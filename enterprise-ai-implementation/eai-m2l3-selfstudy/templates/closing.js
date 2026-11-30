@@ -23,10 +23,19 @@ export const fileHandoff = {
     const steps = h('ol', { class: 'm-fh-steps' }, screen.steps.map((s, i) => h('li', {}, h('i', { 'aria-hidden': 'true' }, String(i + 1)), h('div', {}, h('b', {}, s.title), h('span', {}, s.text)))));
     const link = h('a', { class: 'm-oc-openfile', target: '_blank', rel: 'noopener', hidden: true }, screen.file.open);
     const again = h('button', { class: 'm-fh-again', type: 'button', dataset: { action: 'download' } }, icon('file-check', { size: 18 }), h('span', {}, screen.file.again));
-    again.addEventListener('click', () => { link.href = downloadCards(ctx); link.hidden = false; });
+    // Noy, 30 Nov 2026 (round 11): the ten cards file (card 1 filled) is downloaded here, not on I2; with
+    // screen.locked "download", Next opens after the download (the flag "dl" survives a resume)
+    const got = h('p', { class: 'm-oc-got', 'aria-live': 'polite' });
+    const gate = screen.locked === 'download';
+    const opened = () => { got.textContent = screen.file.done || ''; if (gate) { ctx.complete(); ctx.unlockNext({ focus: false }); } };
+    again.addEventListener('click', () => { link.href = downloadCards(ctx); link.hidden = false; ctx.flags.set('dl', 1); opened(); });
     const doc = h('div', { class: 'm-fh-doc', 'aria-hidden': 'true' }, h('b', {}, screen.file.card1), h('i'), h('i'), h('i'), h('b', { class: 'm-fh-next' }, screen.file.card2), h('i'), h('i'), h('span', {}, 'PDF'));
-    layout(ctx, 'filehandoff', headOf(ctx, 'write'), h('div', { class: 'm-fh' }, steps, h('div', { class: 'm-fh-file' }, doc, again, link, h('p', {}, screen.file.note))));
+    layout(ctx, 'filehandoff', headOf(ctx, 'write'), h('div', { class: 'm-fh' }, steps, h('div', { class: 'm-fh-file' }, doc, again, link, got, h('p', {}, screen.file.note))));
     zones.setHintVisible(false);
+    if (gate) {
+      if (ctx.revisit || ctx.flags.get('dl')) opened();
+      else ctx.need(ctx.ui.footer.need.download);
+    }
     return { unmount() {} };
   },
 };
