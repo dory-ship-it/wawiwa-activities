@@ -37,12 +37,15 @@ export const aiFlags = {
       h('p', { class: 'm-af-context' }, h('b', {}, screen.context.lead), ' ', screen.context.rest));
     // tries (Noy, 29 Nov 2026, DECISIONS.md: flags get two Checks, nothing judged while placing): Check and the feedback
     // sit under the flags in the left column, in the flow (no floating card)
+    const check = !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), (ui.checkWhy.aiFlags || ui.checkWhy.place)) : null;
+    // kit 0.2.3: Check sits in the footer's row, centred between Previous and Next, as on every two-Check screen
+    const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
     const act = h('div', { class: 'm-af-act' }, zones.band);
     layout(ctx, 'aiflags', head,
       h('div', { class: 'm-af' },
         h('div', { class: 'm-af-left' }, h('div', { class: 'm-af-prompt' }, h('p', {}, screen.promptLabel), h('q', {}, screen.prompt)), h('p', { class: 'm-af-traylabel' }, screen.flagsLabel), tray, act, conclusion),
         h('section', { class: 'm-af-draft', 'aria-label': screen.draftLabel }, h('p', { class: 'm-af-draft-h' }, glyph('learn', { size: 18 }), h('span', {}, screen.draftLabel)), rows.map((r) => r.el))),
-      live);
+      checkRow, live);
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 
@@ -60,7 +63,6 @@ export const aiFlags = {
       if (state === 'wrong') r.el.setAttribute('aria-label', `${r.f.label}: ${r.f.value}. ${screen.flag}. ${ui.feedback.wrongPrefix}`);
       else r.el.removeAttribute('aria-label');
     };
-    const check = !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), (ui.checkWhy.aiFlags || ui.checkWhy.place)) : null;
     const sync = () => {
       if (!check || finished) return;
       const left = flags.some((f) => !f.hidden);
@@ -84,7 +86,7 @@ export const aiFlags = {
       if (!ctx.revisit) ctx.answer({ trackingId: screen.tracking[0].id, response: flagged.join(','), result: right ? 'correct' : 'wrong' });
       rows.forEach((r) => setRow(r, r.f.fix ? (flagOf.has(r.id) ? 'correct' : 'moved') : null));
       tray.hidden = true; tray.previousElementSibling.hidden = true;
-      zones.setTool();
+      if (checkRow) checkRow.hidden = true;
       const missed = rows.filter((r) => r.f.fix && !flagOf.has(r.id));
       zones.setFeedback(missed.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: missed[0].f.fix } : { state: 'hint', text: '' });
       conclusion.hidden = false; // the slide's line takes the flags' place, large: the end of the task
@@ -117,7 +119,7 @@ export const aiFlags = {
     if (ctx.revisit) { rows.filter((r) => r.f.fix).forEach((r) => flagOf.set(r.id, null)); finished = false; finish(false); return { unmount() {} }; }
     const dd = dragDrop({ ui, live, targets: rows, nameOf: (el) => el.querySelector('b')?.textContent || el.textContent, onDrop: drop, picked: ui.drag.pickedPlace || ui.drag.picked });
     flags.forEach((f) => dd.add(f));
-    zones.setTool(check); sync();
+    sync();
     ctx.need(ui.footer.need.aiFlags);
     // the hand, on arrival (round 6, Noy: "show exactly where to drag"): it carries the first flag onto a field row,
     // where its pin would sit; the first row, whose field is fine, so the hand shows the move, never the answer

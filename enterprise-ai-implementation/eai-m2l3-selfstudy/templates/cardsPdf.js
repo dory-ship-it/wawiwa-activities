@@ -150,7 +150,7 @@ export function cardsPdf(ctx) {
   for (let n = 1; n <= 10; n += 1) {
     const filled = n === 1;
     const v = (id) => (filled ? mine(id) : '');
-    frame(`${F.cardWord} ${n} ${F.ofWord} 10 - ${F.lessonPart}`, filled ? (mine('pain') || F.card1Title) : F.nextTitle.replace('{n}', String(n)), filled ? F.fromLesson : null); // Noy, 30 Nov 2026: "Pain 3", not "Your next pain"
+    frame(`${F.cardWord} ${n} ${F.ofWord} 10 - ${F.lessonPart}`, filled ? F.card1Title : F.nextTitle.replace('{n}', String(n)), filled ? F.fromLesson : null); // Noy, 30 Nov 2026: "Pain 3", not "Your next pain"
     const fw = W - 2 * M, half = (fw - 16) / 2;
     let yy = H - 108;
     yy = labelled(`c${n}_process`, L.process, L.processHint, M, yy, fw, 20, v('process'));

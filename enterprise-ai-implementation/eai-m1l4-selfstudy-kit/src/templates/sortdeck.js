@@ -21,11 +21,11 @@
 // screen.mode "instant" (0.1.0's behaviour, kept for older lessons; tools/check.mjs warns): every drop judged at once,
 // a wrong drop red for a moment and back to the deck with its line, a card wrong twice moved to its right pile;
 // tracking: each card's FIRST pile, one retry with the final piles when any first drop was wrong.
-import { h, fmt, reducedMotion } from '../util.js?v=853b8c32';
-import { glyph, icon } from '../icons.js?v=853b8c32';
-import { layout } from './stage.js?v=853b8c32';
-import { dragDrop } from '../drag.js?v=853b8c32';
-import { checkButton } from './decision.js?v=853b8c32';
+import { h, fmt, reducedMotion } from '../util.js?v=f0414ef2';
+import { glyph, icon } from '../icons.js?v=f0414ef2';
+import { layout } from './stage.js?v=f0414ef2';
+import { dragDrop } from '../drag.js?v=f0414ef2';
+import { checkButton } from './decision.js?v=f0414ef2';
 
 const keyOf = (c) => String(c.id ?? c.n);
 const COLS_TOP = 304, GAP = 17.92, WRONG_MS = 750; // stage px in main
@@ -175,9 +175,14 @@ export const sortDeck = {
     // a pile's foot stays clear of Previous / Next and Check (72.32 = the footer's 17.92 + 44 + a 10.4 gap)
     function fitColumns() {
       const limit = zones.main.offsetHeight - 72.32;
+      const tooTall = (x) => colRow.offsetTop + x.el.offsetTop + x.placed.offsetTop + x.placed.offsetHeight + 12.8 > limit;
       cols.forEach((x) => {
         delete x.el.dataset.dense;
-        if (colRow.offsetTop + x.el.offsetTop + x.placed.offsetTop + x.placed.offsetHeight + 12.8 > limit) x.el.dataset.dense = 'true';
+        delete x.el.dataset.tight;
+        if (tooTall(x)) x.el.dataset.dense = 'true';
+        // (kit 0.2.3) still too tall (the deck filled again after the first Check, the piles back under it with their
+        // right cards): the cards drop their tags until the deck is empty again
+        if (tooTall(x)) x.el.dataset.tight = 'true';
       });
     }
 

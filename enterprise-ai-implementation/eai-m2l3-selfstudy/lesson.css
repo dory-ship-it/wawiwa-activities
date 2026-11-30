@@ -1664,3 +1664,16 @@
 .w-stage:has(.w-coach-panel[data-demo="true"]) .w-bar { z-index: 42; }
 .w-stage:has(.w-coach-panel[data-demo="true"]) .w-bar::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(6, 14, 22, .55); pointer-events: none; }
 .w-stage:has(.w-coach-panel[data-demo="true"]) .w-bar .w-coach-launcher { z-index: 2; }
+/* H1 (third learner review, 30 Nov 2026): after the first Check the feedback ran under Next; compact trays so the
+   button and the feedback end above Previous / Next */
+.m-st:not([data-done="true"]) .m-st-trays { gap: 6px; }
+.m-st:not([data-done="true"]) .m-st-tray { min-height: 52px; padding: 5px 14px; }
+.m-st:not([data-done="true"]) .m-st-right { gap: 8px; }
+/* F5 (third learner review): after the first Check the feedback ran off the bottom; Check and the feedback sit side
+   by side under the tray, clear of Previous / Next */
+.m-fish-bandbox .w-band { display: flex !important; align-items: center; justify-content: center; gap: 16px; max-width: 900px !important; }
+.m-fish-bandbox .w-band > * { margin: 0 !important; }
+.m-fish-row { gap: 10px !important; }
+.m-fish-row { margin-top: 16px !important; }
+/* C1 (third learner review): with three steps the labels ran together ("6 errorsPaid"); each label keeps to its step */
+.m-flow-step > span { display: block; max-width: 150px; padding-right: 12px; }

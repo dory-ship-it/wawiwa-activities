@@ -7,11 +7,11 @@
 // The motion is the idea itself (a pain becomes a card), once; reduced motion and a revisit show the end state.
 // Content: list { title, mine, others }, button, cardTitle, cardId, painLabel, parts [{ art, title }], stack, line,
 // fallback (when the learner wrote no pain).
-import { h, reducedMotion } from '../src/util.js?v=e86d80bb';
-import { icon } from '../src/icons.js?v=e86d80bb';
-import { layout } from '../src/templates/stage.js?v=e86d80bb';
-import { art } from './art.js?v=e86d80bb';
-import { cardDoc } from './card.js?v=e86d80bb';
+import { h, reducedMotion } from '../src/util.js?v=21c77f7e';
+import { icon } from '../src/icons.js?v=21c77f7e';
+import { layout } from '../src/templates/stage.js?v=21c77f7e';
+import { art } from './art.js?v=21c77f7e';
+import { cardDoc } from './card.js?v=21c77f7e';
 
 // a custom property set through the CSSOM (the page's CSP allows no style attribute)
 const prop = (el, name, value) => { el.style.setProperty(name, value); return el; };

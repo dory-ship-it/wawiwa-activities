@@ -7,11 +7,11 @@
 //          interaction, the final placements ("1.people,2.process").
 // Content: head, bones [{ id, name, hint }] (top three first), cards [{ n, text, bone, feedback: { correct, wrong } }],
 // closing (the line after the last card), label (the key pill).
-import { h, reducedMotion } from '../src/util.js?v=e86d80bb';
-import { glyph } from '../src/icons.js?v=e86d80bb';
-import { layout } from '../src/templates/stage.js?v=e86d80bb';
-import { dragDrop } from '../src/drag.js?v=e86d80bb';
-import { checkButton } from '../src/templates/decision.js?v=e86d80bb';
+import { h, reducedMotion } from '../src/util.js?v=21c77f7e';
+import { glyph } from '../src/icons.js?v=21c77f7e';
+import { layout } from '../src/templates/stage.js?v=21c77f7e';
+import { dragDrop } from '../src/drag.js?v=21c77f7e';
+import { checkButton } from '../src/templates/decision.js?v=21c77f7e';
 
 const W = 1000, H = 300, SPINE = 150;
 // the bones' outer ends (label boxes) and where they meet the spine
@@ -82,6 +82,8 @@ export const fishbone = {
       return { c, b, li: null };
     });
     const check = !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), (ui.checkWhy.fishbone || ui.checkWhy.place)) : null;
+    // kit 0.2.3: Check sits in the footer's row, centred between Previous and Next, as on every two-Check screen
+    const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
     const sync = () => {
       if (!check || finished) return;
       const all = cards.every((y) => at[y.c.n]);
@@ -122,7 +124,7 @@ export const fishbone = {
       if (!ctx.revisit) ctx.answer({ trackingId, response, result: right ? 'correct' : 'wrong' });
       const moved = cards.filter((y) => at[y.c.n] !== y.c.bone);
       cards.forEach((y) => put(y, y.c.bone, at[y.c.n] === y.c.bone ? 'correct' : 'moved'));
-      zones.setTool();
+      if (checkRow) checkRow.hidden = true;
       zones.setFeedback(moved.length
         ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: moved[0].c.feedback.wrong }
         : { state: 'correct', text: screen.closing });
@@ -155,10 +157,10 @@ export const fishbone = {
       return [{ point: () => grab, carry: first, hold: 120 }, { point: () => ({ x: box.left + box.width * 0.5, y: box.top + box.height * 0.62 }), hold: 900 }];
     } }) : null;
     if (g) headEl.append(h('span', { class: 'w-head-tools m-fish-tools' }, g.button));
-    layout(ctx, 'fish', headEl, h('div', { class: 'm-fish-wrap m-fish-sort' }, fish, h('div', { class: 'm-fish-row' }, tray, h('div', { class: 'm-fish-bandbox' }, zones.band))), live);
+    layout(ctx, 'fish', headEl, h('div', { class: 'm-fish-wrap m-fish-sort' }, fish, h('div', { class: 'm-fish-row' }, tray, h('div', { class: 'm-fish-bandbox' }, zones.band))), checkRow, live);
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
-    if (check) { zones.setTool(check); sync(); }
+    if (check) sync();
     if (ctx.revisit) { cards.forEach((y) => put(y, y.c.bone, 'correct')); finished = true; zones.setFeedback({ state: 'correct', text: screen.closing }); ctx.unlockNext({ focus: false }); }
     else ctx.need(ui.footer.need.fishbone);
     return { unmount() {} };

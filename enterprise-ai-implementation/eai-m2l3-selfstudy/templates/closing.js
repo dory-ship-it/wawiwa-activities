@@ -30,7 +30,10 @@ export const fileHandoff = {
     const opened = () => { got.textContent = screen.file.done || ''; if (gate) { ctx.complete(); ctx.unlockNext({ focus: false }); } };
     again.addEventListener('click', () => { link.href = downloadCards(ctx); link.hidden = false; ctx.flags.set('dl', 1); opened(); });
     const doc = h('div', { class: 'm-fh-doc', 'aria-hidden': 'true' }, h('b', {}, screen.file.card1), h('i'), h('i'), h('i'), h('b', { class: 'm-fh-next' }, screen.file.card2), h('i'), h('i'), h('span', {}, 'PDF'));
-    layout(ctx, 'filehandoff', headOf(ctx, 'write'), h('div', { class: 'm-fh' }, steps, h('div', { class: 'm-fh-file' }, doc, again, link, got, h('p', {}, screen.file.note))));
+    // third learner review (30 Nov 2026): a screen with no file.again (K3) offers no download: a new copy has cards
+    // 2 to 10 empty, so the learner keeps working in the file from K1
+    const dl = screen.file.again ? [again, link, got] : [];
+    layout(ctx, 'filehandoff', headOf(ctx, 'write'), h('div', { class: 'm-fh' }, steps, h('div', { class: 'm-fh-file' }, doc, ...dl, h('p', {}, screen.file.note))));
     zones.setHintVisible(false);
     if (gate) {
       if (ctx.revisit || ctx.flags.get('dl')) opened();

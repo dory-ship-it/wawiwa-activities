@@ -21,6 +21,13 @@ unchanged.
   left to move by hand, and Check locks until every item is placed again. The second Check is unchanged (every item
   to its right place, dashed when the lesson moved it, and why). Focus after the first Check: the deck's card, the
   first label in the tray, the first free flag place, the first emptied row.
+- **A pile too tall while the deck holds cards again** (`sortdeck.js` fitColumns, `base.css` `data-tight`): after
+  the first Check the piles go back under the deck with their right cards and tags, so a full pile could reach the
+  footer (EAI S04: the Steps pile to 679px, over Check). Once dense is not enough, the pile's cards drop their tags
+  (`data-tight`); they come back when the deck is empty and the piles move up.
+- **`tools/check-overflow.mjs`**: the dock is a full-width row by design; the overlap and "on nav row" checks measure
+  its button (centred between Previous and Next), so a block over the button or the button on Previous / Next still
+  fails.
 - **New ui defaults** (`src/ui-defaults.json`, the lesson's words win): `feedback.wrongBack` "The wrong ones went
   back. Place them again, then Check." (sortDeck, bpmn, flags), `feedback.wrongCleared` "The wrong ones were cleared.
   Choose again, then Check." (fields). `feedback.changeRed` and `checkWhy.red` are no longer read by these types (kept
@@ -33,6 +40,16 @@ unchanged.
   red card, a click that takes a red item back before placing it again) must expect the item back on the deck, in
   the tray or its place free, and the `wrongBack` line. A-kit's `tests/walk.mjs` and `tests/states.mjs` are updated
   (S03, S12 in the walk; S03, S04, S05b, S09, S12, S13, S16, S18A in the states).
+- **B-kit, DM M2 L2**: S07 (sort, two piles) and S32B (fields) change; nothing in the content.
+
+### Tests of 0.2.3
+
+On the A-kit copy (EAI M1 L4, synced to 0.2.3, its walk and states updated): `check`, `walk`, `test:fit` passed;
+`check:overflow` 0 problems on the two-Check screens (S03, S04, S05b, S09, S12, S13, S16, S18A, 180 states, three
+sizes; the full run's only other lines are S19B's long-note states, as before). In the browser: each type through
+both Checks with wrong items on purpose (the right ones stay, the wrong ones back, Check locked until all are placed,
+the second Check reveals; the dock aligned with Next).
+
 - **A lesson's own two-Check templates** (EAI M2 L3: F5 fishbone, H1 stamps, J1 aiFlags already send the wrong ones
   back): move their Check to the dock too (`h('div', { class: 'w-check-dock' }, check)` as a child of the main, not
   `zones.setTool`), so every two-Check screen of the lesson has it in the same place.

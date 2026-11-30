@@ -11,10 +11,10 @@
 // matching interaction, sent once ("1.public,2.internal,..."). Motion none with reduced motion.
 // Content: label, instruction, from (the pile line, {n}), stampsLabel, traysLabel, tiers [{ id, name }], docs [{ n,
 // kind, title, line, tier, feedback: { correct, wrong } }], closing, hint.
-import { h, fmt, reducedMotion } from '../src/util.js?v=e86d80bb';
-import { glyph } from '../src/icons.js?v=e86d80bb';
-import { layout } from '../src/templates/stage.js?v=e86d80bb';
-import { checkButton } from '../src/templates/decision.js?v=e86d80bb';
+import { h, fmt, reducedMotion } from '../src/util.js?v=21c77f7e';
+import { glyph } from '../src/icons.js?v=21c77f7e';
+import { layout } from '../src/templates/stage.js?v=21c77f7e';
+import { checkButton } from '../src/templates/decision.js?v=21c77f7e';
 
 export const stamps = {
   scene: () => 'focus',
@@ -42,11 +42,13 @@ export const stamps = {
       h('b', {}, t.name), trays[t.id])));
     const live = h('p', { class: 'w-sr-only', 'aria-live': 'polite' });
     const head = h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('sort', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction);
+    const check = !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), (ui.checkWhy.stamps || ui.checkWhy.place)) : null;
+    // kit 0.2.3: Check sits in the footer's row, centred between Previous and Next, as on every two-Check screen
+    const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
     const board = h('div', { class: 'm-st' }, pile, h('div', { class: 'm-st-centre' }, doc, row), h('div', { class: 'm-st-right' }, trayList, h('div', { class: 'm-st-act' }, zones.band)));
-    layout(ctx, 'stamps', head, board, live);
+    layout(ctx, 'stamps', head, board, checkRow, live);
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
-    const check = !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), (ui.checkWhy.stamps || ui.checkWhy.place)) : null;
 
     const sync = () => {
       if (!check || finished) return;
@@ -111,7 +113,7 @@ export const stamps = {
       const moved = screen.docs.filter((d) => at[d.n] && at[d.n] !== d.tier);
       screen.docs.forEach((d) => file(d, d.tier, moved.includes(d) ? 'moved' : 'correct'));
       board.dataset.done = 'true';
-      zones.setTool();
+      if (checkRow) checkRow.hidden = true;
       zones.setFeedback(moved.length
         ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: moved[0].feedback.wrong }
         : { state: 'correct', text: screen.closing });
@@ -131,7 +133,6 @@ export const stamps = {
     }
 
     if (ctx.revisit) { screen.docs.forEach((d) => { at[d.n] = d.tier; }); queue = []; finish(false); return { unmount() {} }; }
-    zones.setTool(check);
     show();
     ctx.need(ui.footer.need.stamps);
     // the hand, on arrival: it points at the stamps (it presses nothing)

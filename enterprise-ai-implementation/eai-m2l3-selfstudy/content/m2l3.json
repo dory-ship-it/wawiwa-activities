@@ -4378,7 +4378,7 @@
       "label": "Home practice",
       "instruction": "Your home practice: five more cards",
       "context": {
-        "lead": "It is in the same file.",
+        "lead": "It is in the file you downloaded on \"Your file\".",
         "rest": "After your ten cards: cards 11 to 15, then two AI checks on the last page."
       },
       "steps": [
@@ -4402,8 +4402,6 @@
       "file": {
         "card1": "Card 11 of 15",
         "card2": "Two AI checks",
-        "again": "Download my cards (PDF)",
-        "open": "Open the file in a new tab",
         "note": "Before the next lesson. Use only the case data in an AI tool, never real client data."
       },
       "ground": {
@@ -4413,7 +4411,8 @@
       "tracking": [],
       "sources": [
         "Home practice page m2l3-homework-opportunity-cards (5 more cards from the second-department mapping, Pain Owner required, AI classification check, AI sensitivity check, upload the PDF in the course)",
-        "L1 (no client data in consumer AI accounts)"
+        "L1 (no client data in consumer AI accounts)",
+        "Third learner review (30 Nov 2026): no download here; a new copy would have cards 2 to 10 empty"
       ]
     },
     {
@@ -4531,13 +4530,10 @@
       },
       "sources": [
         "Home practice page m2l3-homework-opportunity-cards (5 more cards, two AI checks, upload the PDF)",
-        "Student review (30 Nov 2026, planning/student-review/REPORT.md) #3: one home practice place, the cards file (Noy, 30 Nov 2026)"
+        "Student review (30 Nov 2026, planning/student-review/REPORT.md) #3: one home practice place, the cards file (Noy, 30 Nov 2026)",
+        "Third learner review (30 Nov 2026): no download here; a new copy would have cards 2 to 10 empty"
       ],
-      "homework": {
-        "action": "cards",
-        "label": "Download my cards (PDF)"
-      },
-      "next": "Your home practice: cards 11 to 15 and two AI checks, in this file."
+      "next": "Your home practice: cards 11 to 15 and two AI checks, in your cards file."
     }
   ],
   "card": {

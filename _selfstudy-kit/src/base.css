@@ -2118,4 +2118,7 @@ a.w-btn { text-decoration: none; }
    there was no room: a sort's piles already reach the footer's 72px clearance.) */
 .w-check-dock { position: absolute; left: 0; right: 0; bottom: 18.4px; z-index: 4; display: flex; justify-content: center; pointer-events: none; }
 .w-check-dock > .w-btn { pointer-events: auto; }
-.w-check-dock[hidden] { display: none; }
+.w-check-dock[hidden] { display: none; }/* kit 0.2.3: a pile still too tall once dense (the deck filled again after the first Check, the piles under it with
+   their right cards): the cards drop their tags (they come back once the deck is empty and the piles move up) */
+.w-drop[data-tight="true"] .w-placed-tag { display: none; }
+.w-drop[data-tight="true"] .w-placed { margin-top: 4px; padding-top: 1px; padding-bottom: 1px; }

@@ -291,7 +291,8 @@ await arrive(page, 'END');
   const chip = await text(page, '.w-end-chip, [class*="end-chip"]');
   // student review (30 Nov 2026): one home practice place, the cards file; the END button downloads it
   const home = await page.evaluate(() => document.querySelector('[data-action="homework"]')?.textContent.trim() || null);
-  expect(home === S.END.homework.label, `END: the home practice button downloads the cards file ("${home}")`);
+  // third learner review: no download at the end (a new copy would have cards 2 to 10 empty)
+  expect(home === null && !(await page.$('[data-action="download"]')), `END: no download button ("${home}")`);
   expect(!chip || !/yet/.test(chip), `END: the chip "${chip}"`);
   const fin = (await events(page)).filter((e) => e.kind === 'finish');
   expect(fin.length >= 1 && fin[fin.length - 1].status === 'passed', `the lesson finished: ${JSON.stringify(fin[fin.length - 1] || null)}`);

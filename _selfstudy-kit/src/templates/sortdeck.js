@@ -175,9 +175,14 @@ export const sortDeck = {
     // a pile's foot stays clear of Previous / Next and Check (72.32 = the footer's 17.92 + 44 + a 10.4 gap)
     function fitColumns() {
       const limit = zones.main.offsetHeight - 72.32;
+      const tooTall = (x) => colRow.offsetTop + x.el.offsetTop + x.placed.offsetTop + x.placed.offsetHeight + 12.8 > limit;
       cols.forEach((x) => {
         delete x.el.dataset.dense;
-        if (colRow.offsetTop + x.el.offsetTop + x.placed.offsetTop + x.placed.offsetHeight + 12.8 > limit) x.el.dataset.dense = 'true';
+        delete x.el.dataset.tight;
+        if (tooTall(x)) x.el.dataset.dense = 'true';
+        // (kit 0.2.3) still too tall (the deck filled again after the first Check, the piles back under it with their
+        // right cards): the cards drop their tags until the deck is empty again
+        if (tooTall(x)) x.el.dataset.tight = 'true';
       });
     }
 

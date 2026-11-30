@@ -3,11 +3,11 @@
 // index.html?screen=ID&review=1 at 1280 x 720, scaled to 25%), loaded only when it nears the viewport.
 // Under each: id, template, word count (red over 45). A click opens the screen full size in review
 // mode in a new tab. Filters: All, one chapter, Over word limit, Paths (PP1). Review-only strings live here.
-import { h, chapterNo } from '../util.js?v=e86d80bb';
-import { reviewOrder, loadContent } from '../engine.js?v=e86d80bb';
-import { cfg, localKey } from '../config.js?v=e86d80bb';
-import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=e86d80bb';
-import { JOURNEYS, variantOf } from '../adapt.js?v=e86d80bb';
+import { h, chapterNo } from '../util.js?v=21c77f7e';
+import { reviewOrder, loadContent } from '../engine.js?v=21c77f7e';
+import { cfg, localKey } from '../config.js?v=21c77f7e';
+import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=21c77f7e';
+import { JOURNEYS, variantOf } from '../adapt.js?v=21c77f7e';
 
 const root = document.getElementById('review');
 const content = await loadContent(new URL('../', import.meta.url).href); // kit.json, then the content, both asked fresh on every load (FX3: "{ch5}" -> 6, as in the lesson)
