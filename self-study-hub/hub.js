@@ -196,7 +196,7 @@ function buildPrompt(c, f) {
     ...(done.length ? [`- Built lessons in this course to keep the same family: ${done.join(', ')}`] : []),
     ...((f.notes || '').trim() ? ['- Notes from Noy:',...f.notes.trim().split(/\n+/).map((s) => `  ${s.trim()}`)] : []),
     ``,
-    `Start at stage 1 (read the materials). Talk to me in Hebrew.`,
+    `Start at stage 1 (read the materials).`,
   ];
   return out.join('\n');
 }
