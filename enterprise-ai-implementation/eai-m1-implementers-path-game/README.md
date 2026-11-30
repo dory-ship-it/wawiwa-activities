@@ -1,0 +1,9 @@
+# eai-m1-implementers-path-game · The Implementer's Path
+
+Keyboard lane-runner for EAI Module 1. It replaces the Build vs Buy decision game (`eai-m1-decision-game`, `eai-m1-decision-game-3d`) and teaches the same thing: the five calls (scope the capability, the data, Build vs Buy, failure, metric) and the two detours (rescope, sunk cost), with the options and consequences word for word from Practice Studio `activities/eai-m1-decision-game-3d/activity.json`. No coach, chat, PDF or written reflections inside the game: the reflections live on the M1 practice pages.
+
+Wawi the robot runs down a street; at each gate the student steers into the lane of the strongest call. A weak call on scope or on Build vs Buy sends the student on a detour.
+
+Built in Godot 4.7 (web export, no threads, so no special server headers). Do not edit these files by hand: the source is `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-games/godot-runner`; re-export there and copy `exports/runner-web/*` here.
+
+Fixed 16:9 stage. Keyboard only (no touch controls yet). Download about 14.5 MB with gzip (wasm 10.1 MB, data 4.5 MB), measured 30 Nov 2026.
