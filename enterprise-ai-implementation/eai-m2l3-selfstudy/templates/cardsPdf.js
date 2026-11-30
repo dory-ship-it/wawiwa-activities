@@ -83,7 +83,7 @@ export function cardsPdf(ctx) {
   const R = Object.fromEntries(C.rows.map((r) => [r.id, r]));
   const mine = (id) => (R[id] ? ctx.store.get(R[id].store) || '' : '');
   const w = writer();
-  const total = 1 + 10 + 3 + 1;
+  const total = 1 + 10 + (ctx.content.cardsFile.count ? 1 : 0) + 3 + 1;
   let pageN = 0;
   const frame = (kicker, title, chip) => {
     w.newPage(); pageN += 1;
@@ -151,7 +151,16 @@ export function cardsPdf(ctx) {
     yy = labelled(`c${n}_integration`, L.integration, L.integrationHint, M + half + 16, yy, half, 20, '');
   }
 
-  /* pages 12-14: the home practice, cards 11 to 15, two per page */
+  /* page 12: count and mark (K1 step 4; second student review, 30 Nov 2026) */
+  if (F.count) {
+    frame(F.count.title, F.count.title, null);
+    let yc = H - 108;
+    yc = w.para(M, yc, 10, F.count.line, W - 2 * M, { color: MUTED }) - 12;
+    yc = labelled('count_categories', F.count.countLabel, null, M, yc, W - 2 * M, 90, '', true);
+    labelled('count_boundary', F.count.boundaryLabel, null, M, yc, W - 2 * M, 150, '', true);
+  }
+
+  /* the home practice, cards 11 to 15, two per page */
   const HW = F.home;
   for (let p = 0; p < 3; p += 1) {
     frame(`${HW.kicker} - ${F.pageLabel} ${p + 1} / 3`, HW.title, HW.chip);
@@ -163,8 +172,15 @@ export function cardsPdf(ctx) {
       yy = labelled(`c${n}_pain`, HW.labels.pain, null, M, yy, fw, 40, '', true);
       labelled(`c${n}_painowner`, HW.labels.painOwner, HW.labels.required, M, yy, half, 20, '');
       yy = labelled(`c${n}_sponsor`, HW.labels.sponsor, null, M + half + 16, yy, half, 20, '');
-      yy = labelled(`c${n}_category`, HW.labels.category, HW.labels.categoryHint, M, yy, fw, 20, '');
-      yy = labelled(`c${n}_notes`, HW.labels.notes, null, M, yy, fw, 34, '', true) - 10;
+      // second student review (30 Nov 2026): the next lesson places every card on value against effort, so the
+      // home practice cards carry Root Cause, Effort, Value and Integration too
+      yy = labelled(`c${n}_root`, HW.labels.root, null, M, yy, fw, 20, '');
+      const q = (fw - 3 * 12) / 4;
+      labelled(`c${n}_category`, HW.labels.category, null, M, yy, q, 20, '');
+      labelled(`c${n}_effort`, HW.labels.effort, null, M + (q + 12), yy, q, 20, '');
+      labelled(`c${n}_value`, HW.labels.value, null, M + 2 * (q + 12), yy, q, 20, '');
+      yy = labelled(`c${n}_integration`, HW.labels.integration, null, M + 3 * (q + 12), yy, q, 20, '');
+      yy = labelled(`c${n}_notes`, HW.labels.notes, null, M, yy, fw, 24, '', true) - 8;
     }
   }
 

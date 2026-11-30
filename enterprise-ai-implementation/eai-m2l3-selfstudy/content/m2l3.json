@@ -1530,7 +1530,8 @@
             "position": "60% 50%"
           }
         }
-      ]
+      ],
+      "note": "Pick one category per card. A card that spans all four is not broken down enough."
     },
     {
       "id": "D2",
@@ -2538,19 +2539,19 @@
         },
         {
           "n": 5,
-          "text": "Each region books from its own list",
+          "text": "No one checks if another region already booked the vendor",
           "bone": "process",
           "feedback": {
-            "correct": "Process: every region books alone.",
-            "wrong": "It is about how booking runs: the Process bone."
+            "correct": "Process: no step checks the other regions.",
+            "wrong": "It is a missing step in how booking runs: the Process bone."
           }
         },
         {
           "n": 6,
-          "text": "One more vendor list, in an Excel file",
+          "text": "A fourth copy of the vendor list, in Excel",
           "bone": "data",
           "feedback": {
-            "correct": "Data: yet another version of the list.",
+            "correct": "Data: one more version of the same list.",
             "wrong": "It is another copy of the data: the Data bone."
           }
         }
@@ -2566,7 +2567,7 @@
           "id": "M2L3_F5_1",
           "type": "matching",
           "correctResponse": "",
-          "key": "1.people,2.process,3.tools,4.data",
+          "key": "1.people,2.process,3.tools,4.data,5.process,6.data",
           "scored": true,
           "bloom": "Analyze",
           "result": "graded"
@@ -2597,7 +2598,7 @@
       "stage": {
         "top": {
           "kind": "line",
-          "text": "Pareto: a few causes make most of the pain. Here, Process and Data hold most of the causes."
+          "text": "Pareto: a few causes make most of the pain. Here, Process and Data hold 4 of the 6 causes."
         },
         "bottom": {
           "kind": "options",
@@ -3634,7 +3635,7 @@
         {
           "id": "root",
           "label": "Root cause",
-          "model": "OCR at 60%, vendor not reviewed since 2020",
+          "model": "OCR at 60%, vendor not re-evaluated since 2020",
           "given": "800+ contracts with no metadata"
         },
         {
@@ -4458,7 +4459,7 @@
       "ringAlt": "Your score: {p} of 100",
       "passed": {
         "chip": "Passed",
-        "text": "Your cards are ready for the next lesson."
+        "text": "You know how to build a card. Now write the other nine."
       },
       "notPassed": {
         "chip": "Not passed",
@@ -4512,7 +4513,8 @@
       "homework": {
         "action": "cards",
         "label": "Download my cards (PDF)"
-      }
+      },
+      "next": "Your home practice: cards 11 to 15 and two AI checks, in this file."
     }
   ],
   "card": {
@@ -4704,7 +4706,13 @@
         "sponsor": "Sponsor",
         "category": "Solution category",
         "categoryHint": "Agents & Copilots, Workflow Automation, BI, Document AI / OCR or Process Redesign",
-        "notes": "Notes"
+        "notes": "Notes",
+        "root": "Root Cause",
+        "effort": "Effort",
+        "effortHint": "S, M, L or XL",
+        "value": "Value",
+        "valueHint": "Low, Medium or High",
+        "integration": "Integration (0-8)"
       },
       "aiTitle": "Two AI checks",
       "rule": "Use only the case data. Never put real client data into a consumer AI account.",
@@ -4727,6 +4735,12 @@
       "title": "Draft cards with AI, then review",
       "prompt": "You are an AI implementation specialist. For each of the following 10 pains, produce a structured opportunity card with these fields: pain | root cause hypothesis | opportunity | solution category | proposed tools | data sensitivity | effort estimate | value estimate. Output as a markdown table.",
       "after": "Review every card: AI is fast at draft, slower at calibration. Use only the case data, never real client data."
+    },
+    "count": {
+      "title": "Count and mark",
+      "line": "How many cards per category? Mark two cards that sit between two categories, with one line on why.",
+      "countLabel": "Cards per category",
+      "boundaryLabel": "Two boundary cases, and why"
     }
   }
 }

@@ -8,9 +8,9 @@
 // Content: people [{ id, name, role, tag: [x, y], head: [x, y] }] (stage px), lines [{ who, text, audio, role,
 // bubble: [x, y], tail, feedback: { correct, wrong } }], roles { pain, funds }, nextVoice, pitch { before, mid, after,
 // blanks: [{ id, answer, label }], check, feedback: { correct, wrong } }.
-import { h, reducedMotion } from '../src/util.js?v=718fbc17';
-import { layout } from '../src/templates/stage.js?v=718fbc17';
-import { checkButton } from '../src/templates/decision.js?v=718fbc17';
+import { h, reducedMotion } from '../src/util.js?v=e9502514';
+import { layout } from '../src/templates/stage.js?v=e9502514';
+import { checkButton } from '../src/templates/decision.js?v=e9502514';
 
 const BAR = 80.64; // the stage's top bar: the content positions are stage px, the main zone starts under the bar
 const at = (el, [x, y]) => { el.style.left = x + 'px'; el.style.top = (y - BAR) + 'px'; return el; };

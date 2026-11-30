@@ -1580,3 +1580,26 @@
 .m-wc-act { margin-top: 6px; }
 /* I1 without its pill (the step name says "Example card"): the table right under the context line */
 .m-wc { top: 132px; }
+/* second student review fixes (30 Nov 2026) */
+/* F5: the six causes in three columns, two rows, above Previous / Next; the pain's text above the bone boxes */
+.m-fish-row .m-fish-tray { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.m-fish-row .m-fish-tray .m-fish-card { max-width: none; padding: 6px 12px; font-size: 15px; }
+.m-fish-row { grid-template-columns: 1fr 300px; }
+.m-fish-sort .m-fish .m-fish-head { z-index: 3; }
+.m-fish-sort .m-fish .m-fish-head b { background: rgb(223, 238, 236); border-radius: 6px; padding: 0 4px; }
+.m-fish-sort .m-fish-label { width: 205px; }
+/* H4: when the feedback shows, it takes the key line's place (the time bar says the same) */
+.m-ga-right:has(.w-band[data-strip="on"]) .m-ga-key { display: none; }
+/* D1: slide 6's note under the cards */
+.m-cats-note { margin: 18px 0 0; font: 600 17px/1.4 var(--wl-font-ui); color: var(--wl-teal-ink); }
+/* F6: the Pareto chart from the fishbone: Process 2, Data 2, People 1, Tools 1, Policy 0, External 0, labelled */
+.w-stage[data-styles~="focus-chart"] .w-main .w-sheet .w-context { padding-top: 232px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 190'%3E%3Cg fill='%233E868F'%3E%3Crect x='14' y='30' width='38' height='120' rx='2'/%3E%3Crect x='60' y='30' width='38' height='120' rx='2'/%3E%3C/g%3E%3Cg fill='%23CFC8BB'%3E%3Crect x='106' y='90' width='38' height='60' rx='2'/%3E%3Crect x='152' y='90' width='38' height='60' rx='2'/%3E%3Crect x='198' y='147' width='38' height='3'/%3E%3Crect x='244' y='147' width='38' height='3'/%3E%3C/g%3E%3Cpath d='M33 103 L79 57 L125 33 L171 10 L217 10 L263 10' fill='none' stroke='%23255777' stroke-width='2.5' stroke-dasharray='5 5' stroke-linecap='round'/%3E%3Cpath d='M6 150h288' stroke='%2316293A' stroke-width='2'/%3E%3Cg font-family='Assistant,Arial,sans-serif' font-size='13' font-weight='700' fill='%2316293A' text-anchor='middle'%3E%3Ctext x='33' y='168'%3EProcess%3C/text%3E%3Ctext x='79' y='168'%3EData%3C/text%3E%3Ctext x='125' y='168'%3EPeople%3C/text%3E%3Ctext x='171' y='168'%3ETools%3C/text%3E%3Ctext x='217' y='168'%3EPolicy%3C/text%3E%3Ctext x='263' y='185'%3EExternal%3C/text%3E%3Ctext x='33' y='24'%3E2%3C/text%3E%3Ctext x='79' y='24'%3E2%3C/text%3E%3Ctext x='125' y='84'%3E1%3C/text%3E%3Ctext x='171' y='84'%3E1%3C/text%3E%3Ctext x='217' y='141'%3E0%3C/text%3E%3Ctext x='263' y='141'%3E0%3C/text%3E%3C/g%3E%3C/svg%3E") !important }
+.m-fish-row { grid-template-columns: minmax(0, 1fr) 300px; }
+.m-wc { top: 138px; }
+/* F5: the fish a little higher and lower, so two rows of causes end above Previous / Next */
+.m-fish-wrap { top: 150px; }
+.m-fish-sort .m-fish { height: 244px; }
+.m-fish-row { margin-top: 8px; }
+.m-fish-row .m-fish-tray .m-fish-card { padding: 4px 10px; line-height: 1.25; min-height: 44px; }
+.m-fish-bandbox .w-band { min-width: 0 !important; width: 100% !important; margin: 0 !important; }

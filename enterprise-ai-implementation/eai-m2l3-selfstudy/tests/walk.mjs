@@ -285,8 +285,9 @@ await page.waitForFunction(() => window.__l4.current === 'R1', { timeout: 5000 }
 await arrive(page, 'END');
 {
   const chip = await text(page, '.w-end-chip, [class*="end-chip"]');
-  const home = await page.evaluate(() => { const a = document.querySelector('.w-main a[href*="homework"]'); return a ? a.href : null; });
-  expect(home && home.includes('m2l3-homework-opportunity-cards'), `END: the home practice button (${home})`);
+  // student review (30 Nov 2026): one home practice place, the cards file; the END button downloads it
+  const home = await page.evaluate(() => document.querySelector('[data-action="homework"]')?.textContent.trim() || null);
+  expect(home === S.END.homework.label, `END: the home practice button downloads the cards file ("${home}")`);
   expect(!chip || !/yet/.test(chip), `END: the chip "${chip}"`);
   const fin = (await events(page)).filter((e) => e.kind === 'finish');
   expect(fin.length >= 1 && fin[fin.length - 1].status === 'passed', `the lesson finished: ${JSON.stringify(fin[fin.length - 1] || null)}`);
