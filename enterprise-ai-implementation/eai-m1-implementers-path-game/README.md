@@ -6,4 +6,6 @@ Wawi the robot runs down a street; at each gate the three answers stand on the r
 
 Built in Godot 4.7 (web export, no threads, so no special server headers). Do not edit these files by hand: the source is `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-games/godot-runner`; re-export there and copy `exports/runner-web/*` here.
 
-Fixed 16:9 stage. Keyboard only (no touch controls yet). Download about 14.6 MB with gzip (wasm 10.05 MB, data 4.50 MB), measured 30 Nov 2026 (v2).
+Fixed 16:9 stage. Download about 14.6 MB with gzip (wasm 10.05 MB, data 4.52 MB), measured 30 Nov 2026 (v3).
+
+Touch and Slow time (v3): on a touch screen, swipe left or right (or tap the left or right third) to change lane, swipe up to jump, and a fullscreen button sits top right where the browser allows it. The round Slow time button, bottom right (click, tap, or the S or Shift key), slows the run to a quarter for 5 seconds so the student can read the question and the cards, then recharges for 8 seconds.
