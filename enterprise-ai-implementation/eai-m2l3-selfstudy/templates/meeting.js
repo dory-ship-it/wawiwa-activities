@@ -8,18 +8,33 @@
 // Content: people [{ id, name, role, tag: [x, y], head: [x, y] }] (stage px), lines [{ who, text, audio, role,
 // bubble: [x, y], tail, feedback: { correct, wrong } }], roles { pain, funds }, nextVoice, pitch { before, mid, after,
 // blanks: [{ id, answer, label }], check, feedback: { correct, wrong } }.
-import { h, reducedMotion } from '../src/util.js?v=e9502514';
-import { layout } from '../src/templates/stage.js?v=e9502514';
-import { checkButton } from '../src/templates/decision.js?v=e9502514';
+import { h, reducedMotion } from '../src/util.js?v=e86d80bb';
+import { layout } from '../src/templates/stage.js?v=e86d80bb';
+import { checkButton } from '../src/templates/decision.js?v=e86d80bb';
 
-const BAR = 80.64; // the stage's top bar: the content positions are stage px, the main zone starts under the bar
-const at = (el, [x, y]) => { el.style.left = x + 'px'; el.style.top = (y - BAR) + 'px'; return el; };
+// The content positions are points on the meeting photo, measured in a 1280 x 720 window where the photo covers the
+// whole stage. (Noy, 30 Nov 2026: "the ring does not find the speaker again") In a window that is not 16:9 the photo
+// covers the stage differently, so every tag, the ring and the bubble are placed on the photo as it is drawn now:
+// the point's share of the photo (x / 1280, y / 720), on the photo's rendered box, in the scene's own px.
+const REF_W = 1280, REF_H = 720;
+let photoBox = null; // { ix, iy, iw, ih, ox, oy, k }: the photo's box on screen, the scene's origin and scale
+const placed = new Set();
+const pos = (el) => {
+  const [x, y] = el._xy;
+  if (!photoBox) { el.style.left = x + 'px'; el.style.top = (y - 80.64) + 'px'; return; }
+  const { ix, iy, iw, ih, ox, oy, k } = photoBox;
+  el.style.left = (ix + (x / REF_W) * iw - ox) / k + 'px';
+  // (the speech bubble never goes under the top bar when the photo is cropped at the top)
+  el.style.top = Math.max(el.classList.contains('m-mt-bubble') ? 8 : -1e9, (iy + (y / REF_H) * ih - oy) / k) + 'px';
+};
+const at = (el, xy) => { el._xy = xy; placed.add(el); pos(el); return el; };
 
 export const meeting = {
   scene: () => 'focus',
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const still = reducedMotion() || ctx.revisit;
+    placed.clear(); photoBox = null;
     const P = Object.fromEntries(screen.people.map((p) => [p.id, p]));
     const tags = Object.fromEntries(screen.people.map((p) => [p.id, at(h('span', { class: 'm-mt-tag' }, h('b', {}, p.name), ' · ' + p.role, h('span', { class: 'm-mt-role', hidden: true })), p.tag)]));
     const ring = h('span', { class: 'm-mt-ring', 'aria-hidden': 'true' });
@@ -40,6 +55,25 @@ export const meeting = {
     const panel = h('div', { class: 'm-mt-panel' }, zones.instruction, roles, dots, h('div', { class: 'm-mt-band' }, zones.band));
     const scene = h('div', { class: 'm-mt' }, Object.values(tags), ring, bubble, panel);
     layout(ctx, 'meeting', scene);
+    // the photo's rendered box: the ground covers the stage (object-fit cover at the photo's position)
+    const [px, py] = String(screen.photo?.position || '50% 50%').split(/\s+/).map((v) => parseFloat(v) / 100);
+    const img = new Image();
+    const measure = () => {
+      const g = document.querySelector('.w-g-full') || document.querySelector('.w-scene');
+      if (!g || !img.naturalWidth || !scene.offsetWidth) return;
+      const b = g.getBoundingClientRect(), s = scene.getBoundingClientRect();
+      const a = img.naturalWidth / img.naturalHeight;
+      let iw, ih, ix, iy;
+      if (b.width / b.height > a) { iw = b.width; ih = b.width / a; ix = b.left; iy = b.top + (b.height - ih) * (isNaN(py) ? 0.5 : py); }
+      else { ih = b.height; iw = b.height * a; iy = b.top; ix = b.left + (b.width - iw) * (isNaN(px) ? 0.5 : px); }
+      photoBox = { ix, iy, iw, ih, ox: s.left, oy: s.top, k: s.width / scene.offsetWidth };
+      ring.style.setProperty('--fit', String(iw / REF_W / photoBox.k));
+      placed.forEach(pos);
+    };
+    img.addEventListener('load', measure);
+    img.src = screen.photo?.src || '';
+    window.addEventListener('resize', measure);
+    requestAnimationFrame(measure);
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 
@@ -54,7 +88,7 @@ export const meeting = {
       sound.hidden = !l.audio;
       if (l.audio) audio.src = l.audio;
       at(bubble, l.bubble); bubble.style.setProperty('--tail', l.tail + 'px');
-      at(ring, p.head); ring.style.setProperty('--r', (p.ring || 140) + 'px');
+      at(ring, p.head); ring.style.setProperty('--r', `calc(${p.ring || 140}px * var(--fit, 1))`);
       // round 4 (26 Nov 2026, Noy: "are we meant to hear it? the ring does not mark who speaks"): the line plays as it
       // arrives (after the first, a click on Next voice started it); the ring sits on the speaker's face, sized to it,
       // and the rest of the room dims (CSS), so the speaker is unmistakable. The play button replays the line.
@@ -117,6 +151,6 @@ export const meeting = {
     if (!ctx.revisit) ctx.ghost({ type: 'choice', steps: () => [{ el: roles, hold: 900 }] });
     if (ctx.revisit) pitch();
     else { speak(); ctx.need(ui.footer.need.meeting); }
-    return { unmount() { audio.pause(); } };
+    return { unmount() { audio.pause(); window.removeEventListener('resize', measure); placed.clear(); photoBox = null; } };
   },
 };

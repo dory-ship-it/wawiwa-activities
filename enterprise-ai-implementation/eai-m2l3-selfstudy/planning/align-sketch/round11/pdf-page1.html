@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>PDF page 1 sketch</title>
+<style>
+  @font-face { font-family: A; src: url(../../../assets/fonts/assistant-latin-400-normal.woff2); font-weight: 400; }
+  @font-face { font-family: A; src: url(../../../assets/fonts/assistant-latin-700-normal.woff2); font-weight: 700; }
+  @font-face { font-family: A; src: url(../../../assets/fonts/assistant-latin-800-normal.woff2); font-weight: 800; }
+  html, body { margin: 0; background: #d9dde0; }
+  .page { width: 595px; height: 842px; margin: 20px auto; background: #fff; position: relative; font-family: A, sans-serif; color: #16293a; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+  .top { background: #0f2a3d; color: #fff; padding: 38px 42px 30px; }
+  .kick { font: 700 11px/1 A; color: #5ab3aa; letter-spacing: .02em; }
+  h1 { margin: 10px 0 6px; font: 800 34px/1.05 A; }
+  .sub { margin: 0; font: 400 13px/1.4 A; color: #cfe3e0; }
+  .who { display: flex; gap: 18px; padding: 18px 42px 0; }
+  .who label { font: 700 10px/1 A; color: #2f6a72; display: block; margin-bottom: 4px; }
+  .who div { flex: 1; } .who span { display: block; height: 22px; border: 1px solid #b7c3ca; border-radius: 4px; }
+  .steps { padding: 22px 42px 0; display: grid; gap: 12px; }
+  .step { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 10px; background: #f3f6f6; border-left: 5px solid #5ab3aa; }
+  .step.home { border-left-color: #e86f5c; }
+  .n { width: 46px; height: 46px; border-radius: 50%; background: #0f2a3d; color: #5ab3aa; display: grid; place-items: center; font: 800 20px/1 A; }
+  .step b { display: block; font: 800 16px/1.2 A; } .step p { margin: 3px 0 0; font: 400 12px/1.35 A; color: #3c5566; }
+  .tag { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 10px; background: #dfeeec; color: #2f6a72; font: 700 10px/1.4 A; }
+  .hand { margin: 22px 42px 0; padding: 16px 18px; border-radius: 10px; background: #0f2a3d; color: #fff; }
+  .hand b { font: 800 14px/1.2 A; color: #5ab3aa; } .hand p { margin: 4px 0 0; font: 400 12.5px/1.4 A; }
+  .foot { position: absolute; left: 42px; right: 42px; bottom: 22px; font: 400 9px/1 A; color: #7a8a94; display: flex; justify-content: space-between; }
+  .note { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); font: 700 13px/1.4 A; color: #555; direction: rtl; }
+</style></head>
+<body>
+<div class="page">
+  <div class="top">
+    <p class="kick">Implementor · Module 2 · Lesson 3</p>
+    <h1>My opportunity cards</h1>
+    <p class="sub">Ten cards from your top ten pains, ready for the next lesson.</p>
+  </div>
+  <div class="who"><div><label>Name</label><span></span></div><div style="flex:.5"><label>Date</label><span></span></div></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div><b>Card 1 is filled</b><p>You built it in the lesson. Check it once more.</p><span class="tag">Page 2</span></div></div>
+    <div class="step"><span class="n">2</span><div><b>Write cards 2 to 10</b><p>One card per pain from your top ten. About 45 minutes. AI may draft them: the prompt is on page 12.</p><span class="tag">Pages 3 to 11</span></div></div>
+    <div class="step"><span class="n">3</span><div><b>Check every card</b><p>Nine quick checks, one line each.</p><span class="tag">Page 12</span></div></div>
+    <div class="step home"><span class="n">4</span><div><b>Home practice: cards 11 to 15</b><p>Five more cards from your second department, then two AI checks.</p><span class="tag">Pages 13 to 16</span></div></div>
+  </div>
+  <div class="hand"><b>Hand it in</b><p>Save this file, then upload it to the Lesson 3 home practice in your course.</p></div>
+  <div class="foot"><span>M2 L3 · My opportunity cards</span><span>Page 1 / 17</span></div>
+</div>
+</body></html>

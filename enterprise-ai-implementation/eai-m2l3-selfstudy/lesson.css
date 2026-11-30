@@ -1181,7 +1181,7 @@
 .m-st-line { margin: 0; font: 400 18px/1.4 var(--wl-font-ui); color: var(--wl-text-2); }
 .m-st-rules { margin-top: 14px; display: grid; gap: 10px; } .m-st-rules i { height: 8px; border-radius: 4px; background: var(--wl-stone); }
 .m-st-rules i:nth-child(2) { width: 78%; } .m-st-rules i:nth-child(3) { width: 60%; }
--spacing: .5px; transform: rotate(-11deg); background: rgba(255, 255, 255, .85); }
+.m-st-mark { --c: var(--wl-teal); position: absolute; right: 24px; bottom: 26px; padding: 6px 14px; border: 4px solid var(--c); border-radius: 10px; color: var(--c); font: 800 24px/1 var(--wl-font-ui); letter-spacing: .5px; transform: rotate(-11deg); background: rgba(255, 255, 255, .85); }
 .m-st-mark[data-tier="public"] { --c: var(--wl-teal-ink); } .m-st-mark[data-tier="internal"] { --c: var(--wl-teal); } .m-st-mark[data-tier="confidential"] { --c: var(--wl-navy); } .m-st-mark[data-tier="restricted"] { --c: var(--wl-error); }
 .m-st-stamps { display: flex; justify-content: center; gap: 14px; }
 .m-st-stamp { --c: rgb(207, 233, 229); display: grid; justify-items: center; gap: 6px; width: 112px; padding: 8px 4px 10px; border: 2px solid transparent; border-radius: 14px; background: transparent; cursor: pointer; font: 800 15px/1.1 var(--wl-font-ui); color: var(--wl-ink); }
@@ -1603,3 +1603,64 @@
 .m-fish-row { margin-top: 8px; }
 .m-fish-row .m-fish-tray .m-fish-card { padding: 4px 10px; line-height: 1.25; min-height: 44px; }
 .m-fish-bandbox .w-band { min-width: 0 !important; width: 100% !important; margin: 0 !important; }
+/* H1 (Noy, 30 Nov 2026: "it should look like a real stamp on the document"): a bigger inked stamp with a double rim */
+.m-st-mark { padding: 8px 18px; font-size: 30px; border-width: 4px; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .9), inset 0 0 0 5px var(--c); background: rgba(255, 255, 255, .7); }
+.m-st-in li { border-left: 4px solid var(--c, transparent); padding-left: 6px; }
+/* E4, I2 (Noy, 30 Nov 2026: "the card text is blurry"): the card ends flat; a 3D tilt left its text soft */
+.m-oc { transform: none; }
+@keyframes m-oc-rise { 0% { transform: translate(0, 230px) scale(.22); opacity: 0; } 20% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+.m-oc-scene { perspective: none; }
+@keyframes m-oc-card { 0% { transform: translate(-560px, 140px) scale(.24) rotateY(28deg) rotateZ(-6deg); opacity: 0; } 18% { opacity: 1; transform: translate(-560px, 40px) scale(.3) rotateY(28deg) rotateZ(-6deg); } 100% { transform: none; opacity: 1; } }
+/* C0, E3 (Noy, 30 Nov 2026: "the button text is not centred"): a button without the W disc gets even padding */
+.m-why-btn:not(:has(.m-why-btn-w)) { justify-content: center; padding: 0 24px; }
+.m-why-btn:not(:has(.m-why-btn-w)):has(svg) { padding: 0 24px 0 18px; }
+/* E3 (Noy, 30 Nov 2026: "the turquoise lines run over the text"): the guess sits in the text column, clear of the
+   numbered line, and the line ends at the last open part */
+.m-parts-wrap .m-ask { margin-left: 250px; position: relative; z-index: 1; }
+.m-parts-list::before { bottom: auto; height: calc(100% - 36px); }
+/* round of 30 Nov 2026 notes */
+/* E1: the film and its button lower, the film's top level with the heading */
+.m-lib-right { top: 72px; }
+/* E2: "Open the library" in the heading is a link */
+.m-inline-link { color: rgb(26, 95, 180); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.m-inline-link:hover { color: var(--wl-navy); } .m-inline-link:focus-visible { outline: 3px solid var(--wl-navy); outline-offset: 2px; }
+/* F5: the fish as in F3 (its head text sits right), the bank lower with air under the fish, Check and the feedback
+   under the bank, centred */
+.m-fish-sort .m-fish { height: 270px; }
+.m-fish-sort .m-fish .m-fish-head b { background: none; padding: 0; }
+.m-fish-wrap { top: 150px; }
+.m-fish-row { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; margin-top: 26px !important; }
+.m-fish-row .m-fish-tray { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.m-fish-bandbox { display: flex; justify-content: center; }
+.m-fish-bandbox .w-band { max-width: 680px; margin: 0 auto !important; }
+/* I1: a row grows with its "why" line instead of running into the next row */
+.m-wc-table tbody th, .m-wc-table td { height: auto !important; padding-top: 2px; padding-bottom: 2px; }
+.m-wc-right { line-height: 1.25; }
+/* J1: a tighter left column, so the feedback after the first Check stays above Previous */
+.m-af-prompt { padding: 10px 14px; } .m-af-prompt q { font-size: 14px; line-height: 1.35; }
+.m-af-act { margin-top: 8px; gap: 8px; }
+.m-af-prompt[hidden] { display: none; }
+
+/* I2 (Noy, 30 Nov 2026, round 11: "the card opens low"): back to a card already started, so it does not rise from
+   the bottom as on E4; it comes in where it stays, a short fade and lift */
+@media (prefers-reduced-motion: no-preference) {
+  .w-stage[data-styles~="card-return"] .m-oc-in .m-oc { animation: m-oc-return .5s cubic-bezier(.2, .75, .2, 1) 2.3s both; }
+}
+@keyframes m-oc-return { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+.w-stage[data-styles~="card-return"] .m-oc-in .m-oc-folder { top: 100px; }
+/* K1 (round 11): the download is here now; the 'Downloaded' line joins the column, so the file picture is shorter (nothing reaches Next) */
+.m-fh-doc { height: 158px; gap: 6px; }
+.m-fh-file { gap: 8px; }
+.m-fh-doc > i:nth-of-type(5) { display: none; }
+/* H4 (round 11): the why line under the heading; the task moves down to make room */
+.m-ga-why { margin: 6px 0 0; font: 600 19px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.w-main[data-layout="gauge"] .m-ga { top: 188px; }
+/* O2 coach demo (Noy, 30 Nov 2026, round 11, sketch approved): while the coach opens by itself, the screen dims
+   around it, so the eye goes to the coach and the robot; the dim goes with the demo */
+.w-stage:has(.w-coach-panel[data-demo="true"])::after { content: ""; position: absolute; inset: 0; z-index: 40; background: rgba(6, 14, 22, .55); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .w-stage:has(.w-coach-panel[data-demo="true"])::after { animation: m-oc-fadein .4s ease both; } }
+.w-stage:has(.w-coach-panel[data-demo="true"]) .w-coach-panel, .w-stage:has(.w-coach-panel[data-demo="true"]) .w-coach-launcher { z-index: 41; }
+/* the bar is its own layer (z 4): during the demo it rises over the dim and dims itself, all but the robot */
+.w-stage:has(.w-coach-panel[data-demo="true"]) .w-bar { z-index: 42; }
+.w-stage:has(.w-coach-panel[data-demo="true"]) .w-bar::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(6, 14, 22, .55); pointer-events: none; }
+.w-stage:has(.w-coach-panel[data-demo="true"]) .w-bar .w-coach-launcher { z-index: 2; }

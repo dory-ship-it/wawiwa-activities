@@ -142,10 +142,9 @@ await arrive(page, 'F5');
   for (const c of S.F5.cards) await place(c.n, c.n === 1 ? 'tools' : c.bone);
   expect(await locked(), 'F5: nothing judged while placing, Next still locked');
   await click(page, '[data-action="check"]:not([disabled])');
-  const red = await page.evaluate(() => document.querySelectorAll('.m-fish-placed li[data-result="wrong"]').length);
+  const back = await page.evaluate(() => !!document.querySelector('.m-fish-tray .m-fish-card[data-n="1"]'));
   const b = await band(page);
-  expect(red === 1 && b.state === 'wrong', `F5: the first Check marks one red (${red}), the card "${b.verdict}" (${b.state})`);
-  await click(page, '.m-fish-placed li[data-result="wrong"] .m-fish-back');
+  expect(back && b.state === 'wrong', `F5: the first Check sends the wrong cause back to the tray (${back}), "${b.verdict}"`);
   await place(1, S.F5.cards.find((c) => c.n === 1).bone);
   await click(page, '[data-action="check"]:not([disabled])');
   await unlockedBy('F5', 'the second Check');
@@ -186,9 +185,8 @@ await arrive(page, 'H1');
   const stamp = async (tier) => { await click(page, `.m-st-stamp[data-tier="${tier}"]:not([disabled])`); await page.waitForFunction(() => !document.querySelector('.m-st-stamp[disabled]') || document.querySelector('.m-st').dataset.done === 'true', { timeout: 5000 }).catch(() => {}); };
   for (const d of S.H1.docs) await stamp(d.n === 1 ? 'internal' : d.tier);
   await click(page, '[data-action="check"]:not([disabled])');
-  const red = await page.evaluate(() => document.querySelectorAll('.m-st-in li[data-result="wrong"]').length);
-  expect(red === 1, 'H1: the first Check marks one document red');
-  await click(page, '.m-st-in li[data-result="wrong"] .m-st-back');
+  const back = await page.evaluate(() => document.querySelector('.m-st').dataset.done === 'false');
+  expect(back, 'H1: the first Check sends the wrong document back to the pile');
   await stamp(S.H1.docs.find((d) => d.n === 1).tier);
   await click(page, '[data-action="check"]:not([disabled])');
   await unlockedBy('H1', 'the second Check');
@@ -221,9 +219,10 @@ await arrive(page, 'I2');
 {
   await sleep(2800);
   await fillCard(['One close checklist with owners and automatic hand-offs']);
-  await page.waitForSelector('[data-action="download"]', { timeout: 6000 });
-  await click(page, '[data-action="download"]');
-  await unlockedBy('I2', 'card 1 filed, the cards file downloaded');
+  // round 11 (Noy, 30 Nov 2026): no download on I2; card 1 is filed and Next opens
+  await page.waitForSelector('.m-oc-donepanel', { timeout: 6000 });
+  expect(!(await page.$('[data-action="download"]')), 'I2: no download on the first card');
+  await unlockedBy('I2', 'card 1 filed');
   await goNext(page);
 }
 
@@ -235,8 +234,7 @@ await arrive(page, 'J1');
   const flag = async (f) => { await click(page, '.m-af-flag:not([hidden])'); await click(page, `.m-af-row[data-field="${f}"]`); };
   for (const f of ['pain', 'owner', 'sensitivity']) await flag(f);
   await click(page, '[data-action="check"]:not([disabled])');
-  expect(await page.evaluate(() => document.querySelectorAll('.m-af-row[data-flagged="wrong"]').length) === 1, 'J1: the first Check marks one flag red');
-  await click(page, '.m-af-row[data-flagged="wrong"]');
+  expect(await page.evaluate(() => [...document.querySelectorAll('.m-af-flag')].filter((f) => !f.hidden).length) === 1, 'J1: the first Check sends the wrong flag back to the tray');
   await flag('opportunity');
   await click(page, '[data-action="check"]:not([disabled])');
   await unlockedBy('J1', 'the second Check');
@@ -256,6 +254,12 @@ await arrive(page, 'J2');
 /* Your cards */
 await opener('W11');
 await arrive(page, 'K1');
+{
+  // round 11: the ten cards file is downloaded here; Next opens after the download
+  expect(await locked(), 'K1: Next locked before the download');
+  await click(page, '[data-action="download"]');
+  await unlockedBy('K1', 'the cards file downloaded');
+}
 await goNext(page);
 await arrive(page, 'K2');
 {

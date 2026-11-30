@@ -7,11 +7,11 @@
 // The motion is the idea itself (a pain becomes a card), once; reduced motion and a revisit show the end state.
 // Content: list { title, mine, others }, button, cardTitle, cardId, painLabel, parts [{ art, title }], stack, line,
 // fallback (when the learner wrote no pain).
-import { h, reducedMotion } from '../src/util.js?v=e9502514';
-import { icon } from '../src/icons.js?v=e9502514';
-import { layout } from '../src/templates/stage.js?v=e9502514';
-import { art } from './art.js?v=e9502514';
-import { cardDoc } from './card.js?v=e9502514';
+import { h, reducedMotion } from '../src/util.js?v=e86d80bb';
+import { icon } from '../src/icons.js?v=e86d80bb';
+import { layout } from '../src/templates/stage.js?v=e86d80bb';
+import { art } from './art.js?v=e86d80bb';
+import { cardDoc } from './card.js?v=e86d80bb';
 
 // a custom property set through the CSSOM (the page's CSP allows no style attribute)
 const prop = (el, name, value) => { el.style.setProperty(name, value); return el; };
@@ -47,6 +47,8 @@ export const tenCards = {
     const live = h('p', { class: 'w-sr-only', 'aria-live': 'polite' });
     const stage = h('div', { class: 'm-tc', dataset: { beat: '1' } }, list, h('div', { class: 'm-tc-right' }, fan, btn, stackNote), card);
     layout(ctx, 'tenCards', h('div', { class: 'w-focus-head m-tc-head' }, zones.instruction), stage, line, live);
+    // Noy, 30 Nov 2026: the hand points at the button to press (it presses nothing); content ghost.auto plays it on arrival
+    if (!ctx.revisit) ctx.ghost({ type: 'choice', steps: () => [{ el: btn, hold: 1100 }] });
     zones.setHintVisible(false);
 
     const open = (focus) => {

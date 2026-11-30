@@ -144,7 +144,8 @@
       "srCorrect": "Correct answer.",
       "srWrong": "Incorrect answer.",
       "srWrongFinal": "Incorrect answer.",
-      "srNeutral": "Answer recorded."
+      "srNeutral": "Answer recorded.",
+      "wrongBack": "The wrong ones went back. Place them again, then Check."
     },
     "footer": {
       "previous": "Previous",
@@ -382,7 +383,7 @@
       "gotIt": "Got it",
       "tipChip": "What do I do here?",
       "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
-      "demoOn": "F0",
+      "demoOn": "O2",
       "reviewQuestion": "Where do I start with this one?",
       "locked": "No hints during the check. I'm back after you finish it.",
       "openLocked": "Open the coach. Paused during the check."
@@ -863,7 +864,7 @@
           }
         ]
       },
-      "haveTitle": "Have these open",
+      "haveTitle": "Keep these open while you work",
       "have": [
         {
           "icon": "file-text",
@@ -1134,6 +1135,9 @@
         "alt": "",
         "prompt": "assets/img/prompts/ch2-cards.txt",
         "approved": "Noy, 29 Nov 2026: keep this photo (Implementor candidates in planning/temp-photos-r1 declined)"
+      },
+      "ghost": {
+        "auto": true
       }
     },
     {
@@ -1174,11 +1178,11 @@
         "Alignment (Noy, 29 Nov 2026, Self-Study Standard/alignment/DECISIONS.md): the B chapter opener on every chapter"
       ],
       "photo": {
-        "src": "assets/img/ch3-paved-shortcut.jpg",
-        "position": "40% 70%",
+        "src": "assets/img/ch3-paved-shortcut-opener.jpg",
+        "position": "50% 50%",
         "temp": false,
         "alt": "",
-        "prompt": "assets/img/prompts/ch3-paved-shortcut.txt",
+        "prompt": "assets/img/prompts/ch3-paved-shortcut-opener.txt",
         "place": "left-middle"
       }
     },
@@ -1221,7 +1225,10 @@
         "L3 deck slide 5 (the question; paving the cow path; Process Redesign as the fifth category, at the front; when in doubt, light the trade-off)",
         "Noy, 25 Nov 2026 (round 3: context first, the two missing ideas)"
       ],
-      "hint": "Before any tool, ask: would a change in how the work runs solve it?"
+      "hint": "Before any tool, ask: would a change in how the work runs solve it?",
+      "ghost": {
+        "auto": true
+      }
     },
     {
       "id": "C1",
@@ -1274,6 +1281,9 @@
           2,
           6
         ]
+      },
+      "ghost": {
+        "auto": true
       }
     },
     {
@@ -1737,7 +1747,8 @@
         "poster": "assets/video/e1-library-demo-poster.jpg",
         "label": "How to search it",
         "alt": "A silent demo of the library page: filters by department and category, the cases, the spotlights and the download.",
-        "duration": 13
+        "duration": 13,
+        "rate": 0.75
       },
       "open": {
         "label": "Open the library",
@@ -1873,7 +1884,11 @@
         "L3 deck slide 20 (find the closest use case, adapt it)"
       ],
       "hint": "Use the library filters: the department first, then the category.",
-      "photo": false
+      "photo": false,
+      "instructionLink": {
+        "text": "Open the library",
+        "link": "library"
+      }
     },
     {
       "id": "E3",
@@ -1958,6 +1973,9 @@
         "src": "assets/img/e3-leads.jpg",
         "position": "50% 40%",
         "alt": ""
+      },
+      "ghost": {
+        "auto": true
       }
     },
     {
@@ -2694,11 +2712,11 @@
         "Alignment (Noy, 29 Nov 2026, Self-Study Standard/alignment/DECISIONS.md): the B chapter opener on every chapter"
       ],
       "photo": {
-        "src": "assets/img/ch7-late-close.jpg",
-        "position": "75% 40%",
+        "src": "assets/img/ch7-late-close-opener.jpg",
+        "position": "50% 50%",
         "temp": false,
         "alt": "",
-        "prompt": "assets/img/prompts/ch7-late-close.txt",
+        "prompt": "assets/img/prompts/ch7-late-close-opener.txt",
         "place": "left-middle"
       }
     },
@@ -3069,11 +3087,11 @@
         "Alignment (Noy, 29 Nov 2026, Self-Study Standard/alignment/DECISIONS.md): the B chapter opener on every chapter"
       ],
       "photo": {
-        "src": "assets/img/ch8-plug-in.jpg",
-        "position": "35% 50%",
+        "src": "assets/img/ch8-plug-in-opener.jpg",
+        "position": "50% 50%",
         "temp": false,
         "alt": "",
-        "prompt": "assets/img/prompts/ch8-plug-in.txt",
+        "prompt": "assets/img/prompts/ch8-plug-in-opener.txt",
         "place": "left-middle"
       }
     },
@@ -3391,8 +3409,8 @@
         "Round 4: the explanation lines are written for the lesson, to be checked"
       ],
       "cover": {
-        "src": "assets/img/h3-policy.jpg",
-        "position": "50% 60%",
+        "src": "assets/img/h3-podcast.jpg",
+        "position": "50% 42%",
         "alt": ""
       },
       "styles": [
@@ -3432,7 +3450,8 @@
         "L3 deck slide 16 (integration feasibility, \"the silent killer of AI POCs\": API, bulk data, SSO, deploy without the change board, 0 to 2 each, summed on the card; a 9 out of 10 opportunity can take six months, not six weeks)",
         "Persona card Lin Zhao (no SSO across 8+ systems)",
         "Persona card Diana Vasquez (leads from 6 portals)",
-        "Student review (30 Nov 2026, planning/student-review/REPORT.md) #5: slide 16 \"an eight-week IT change-board\"; 0/1/2 read as no/partly/yes"
+        "Student review (30 Nov 2026, planning/student-review/REPORT.md) #5: slide 16 \"an eight-week IT change-board\"; 0/1/2 read as no/partly/yes",
+        "Noy, 30 Nov 2026 (round 11 sketch, approved): why line, one instruction line, SSO glossed"
       ],
       "hint": "Score only what the case tells you. Everything else is a question for IT, before the card goes on.",
       "oppLabel": "Diana's opportunity",
@@ -3453,7 +3472,7 @@
         },
         {
           "id": "sso",
-          "name": "SSO",
+          "name": "SSO (one company login)",
           "fact": "Lin: \"No SSO across 8+ systems.\"",
           "expect": 0
         },
@@ -3477,7 +3496,8 @@
         "done": "SSO is 0: Lin said so. The case says nothing on the other three: ask IT before prioritization.",
         "off": "Where you scored without a fact from the case, ask IT first."
       },
-      "scale": "0 = no · 1 = partly · 2 = yes. Not in the case? Ask IT."
+      "scale": "0 no · 1 partly · 2 yes. Score only what the case says; otherwise Ask IT.",
+      "why": "Weak integration turns weeks into months. Check before you recommend."
     },
     {
       "template": "card",
@@ -3771,7 +3791,6 @@
       "instruction": "Last step: the opportunity, and how big it is",
       "cardStep": "opportunity",
       "intro": "Back to your card",
-      "locked": "download",
       "fill": [
         {
           "row": "opportunity",
@@ -3815,11 +3834,7 @@
         },
         "folder": "Card 1",
         "title": "Card 1 is done",
-        "line": "Now make one card for each of the other nine pains on your top ten. Download your cards file: card 1 is already in it, and nine empty cards wait for you.",
-        "button": "Download my cards (PDF)",
-        "open": "Open the file in a new tab",
-        "done": "Downloaded. Find it in your downloads folder.",
-        "note": "One file for everything: the nine cards now, your home practice later. Fill it in Chrome, Edge or Acrobat Reader."
+        "line": "It goes into your cards file with nine empty cards. You download the file at the end of the lesson."
       },
       "tracking": [
         {
@@ -3850,10 +3865,13 @@
       "sources": [
         "L3 deck slide 17 (the card: opportunity, Effort S/M/L/XL, Value)",
         "L3 deck slide 22 (10 cards)",
-        "Noy, 29 Nov 2026 (one PDF for every card, downloaded at the end of the card)",
+        "Noy, 30 Nov 2026 (round 11): no download on the first card; the file of ten cards is downloaded on K1",
         "Student review (30 Nov 2026, planning/student-review/REPORT.md) #4: the deck defines no scale; OP-014 (slide 17) as the yardstick"
       ],
-      "note": "A first guess is fine. For scale: OP-014 is M effort, High value ($340k a year saved)."
+      "note": "A first guess is fine. For scale: OP-014 is M effort, High value ($340k a year saved).",
+      "styles": [
+        "card-return"
+      ]
     },
     {
       "id": "W10",
@@ -3893,11 +3911,11 @@
         "Alignment (Noy, 29 Nov 2026, Self-Study Standard/alignment/DECISIONS.md): the B chapter opener on every chapter"
       ],
       "photo": {
-        "src": "assets/img/ch10-checking-ai.jpg",
-        "position": "40% 40%",
+        "src": "assets/img/ch10-checking-ai-opener.jpg",
+        "position": "50% 50%",
         "temp": false,
         "alt": "",
-        "prompt": "assets/img/prompts/ch10-checking-ai.txt",
+        "prompt": "assets/img/prompts/ch10-checking-ai-opener.txt",
         "place": "left-middle"
       }
     },
@@ -3989,7 +4007,10 @@
           "value": "Internal",
           "fix": "Tenant payments are payment data: Restricted."
         }
-      ]
+      ],
+      "ghost": {
+        "auto": true
+      }
     },
     {
       "id": "J2",
@@ -4186,11 +4207,11 @@
         "Alignment (Noy, 29 Nov 2026, Self-Study Standard/alignment/DECISIONS.md): the B chapter opener on every chapter"
       ],
       "photo": {
-        "src": "assets/img/ch11-desk-ready.jpg",
-        "position": "55% 60%",
+        "src": "assets/img/ch11-desk-ready-opener.jpg",
+        "position": "50% 50%",
         "temp": false,
         "alt": "",
-        "prompt": "assets/img/prompts/ch11-desk-ready.txt",
+        "prompt": "assets/img/prompts/ch11-desk-ready-opener.txt",
         "place": "left-middle"
       }
     },
@@ -4203,7 +4224,6 @@
         "icon": "write"
       },
       "minutes": 2,
-      "presentation": true,
       "coach": {
         "kind": "own",
         "tip": "Open your cards file and write cards 2 to 10."
@@ -4213,16 +4233,16 @@
       "instruction": "Finish your ten cards",
       "context": {
         "lead": "Your ten cards live in one file.",
-        "rest": "Card 1 is already in it, from the lesson. You write cards 2 to 10 there."
+        "rest": "Card 1 is already filled, from this lesson."
       },
       "steps": [
         {
-          "title": "Open your cards file",
-          "text": "From your downloads folder, in Chrome, Edge or Acrobat Reader. No file? Download it here."
+          "title": "Download your cards file",
+          "text": "Ten cards in one PDF. Open it in Chrome, Edge or Acrobat Reader."
         },
         {
           "title": "Write cards 2 to 10",
-          "text": "One per pain, about 45 minutes. Your place in the lesson is saved. You may let an AI draft them with the prompt in your file, then review every card."
+          "text": "One per pain, about 45 minutes. An AI may draft them with the prompt in the file; review every card."
         },
         {
           "title": "Check each card",
@@ -4238,7 +4258,8 @@
         "card2": "Card 2 of 10",
         "again": "Download my cards (PDF)",
         "open": "Open the file in a new tab",
-        "note": "Save the file each time you stop: your cards stay in it."
+        "note": "Save the file each time you stop: your cards stay in it.",
+        "done": "Downloaded. Find it in your downloads folder."
       },
       "ground": {
         "kind": "dots"
@@ -4248,8 +4269,10 @@
       "sources": [
         "L3 deck slide 22 (10 cards; peer review; category roundtable; boundary cases)",
         "Booklet V4 Lesson 3 worksheet (the targets: 4 departments, 3 of 4 categories, 2 Restricted, 1 process redesign)",
-        "Student review (30 Nov 2026, planning/student-review/REPORT.md) #8: a pause before the checklist; slide 18 AI drafting with review"
-      ]
+        "Student review (30 Nov 2026, planning/student-review/REPORT.md) #8: a pause before the checklist; slide 18 AI drafting with review",
+        "Noy, 30 Nov 2026 (round 11): the PDF of the ten cards, card 1 filled, is downloaded here; Next opens after the download"
+      ],
+      "locked": "download"
     },
     {
       "id": "K2",
@@ -4635,14 +4658,6 @@
     "pageLabel": "page",
     "nameLabel": "Name",
     "dateLabel": "Date",
-    "howTitle": "How to use this file",
-    "how": [
-      "Card 1 is the card you built in the lesson. You can still edit it.",
-      "Cards 2 to 10: one card for each of the other nine pains on your top ten. This is the lesson's practice.",
-      "Home practice: cards 11 to 15, from your second-department mapping, and the two AI checks on the last page.",
-      "Fill it in Chrome, Edge or Acrobat Reader, and save the file each time you stop.",
-      "When it is done, upload this one file to the Lesson 3 home practice in your course, and bring it to the next lesson."
-    ],
     "aimTitle": "Aim for, across your ten cards",
     "aim": [
       "At least 4 departments",
@@ -4666,7 +4681,7 @@
     "ofWord": "OF",
     "lessonPart": "LESSON 3",
     "card1Title": "Your pain",
-    "nextTitle": "Your next pain",
+    "nextTitle": "Pain {n}",
     "fromLesson": "From the lesson",
     "labels": {
       "process": "Process",
@@ -4741,6 +4756,36 @@
       "line": "How many cards per category? Mark two cards that sit between two categories, with one line on why.",
       "countLabel": "Cards per category",
       "boundaryLabel": "Two boundary cases, and why"
-    }
+    },
+    "subtitle": "Ten cards from your top ten pains, ready for the next lesson.",
+    "steps": [
+      {
+        "title": "Card 1 is filled",
+        "text": "You built it in the lesson. Check it once more.",
+        "tag": "Page {card1}"
+      },
+      {
+        "title": "Write cards 2 to 10",
+        "text": "One card per pain from your top ten. About 45 minutes. AI may draft them: the prompt is on page {tools}.",
+        "tag": "Pages {card2} to {card10}"
+      },
+      {
+        "title": "Check every card, then count",
+        "text": "Nine quick checks, one line each. Then the cards per category.",
+        "tag": "Pages {tools} to {count}"
+      },
+      {
+        "title": "Home practice: cards 11 to 15",
+        "text": "Five more cards from your second department, then two AI checks.",
+        "tag": "Pages {home} to {last}",
+        "home": true
+      }
+    ],
+    "hand": {
+      "title": "Hand it in",
+      "text": "Save this file, then upload it to the Lesson 3 home practice in your course. Bring it to the next lesson."
+    },
+    "fillNote": "Fill it in Chrome, Edge or Acrobat Reader. Save each time you stop.",
+    "toolsTitle": "Draft and check"
   }
 }

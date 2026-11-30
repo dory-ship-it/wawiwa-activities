@@ -1,10 +1,12 @@
 // cardsPdf: the learner's cards file (EAI M2 L3, I2 and K1; round 5, 29 Nov 2026, Noy: "find something that works for
 // any SCORM, wherever it sits: download it as a PDF"). One fillable PDF, made in the browser with no server, no storage
 // and no library (a small PDF writer below), so it works in any LMS:
-//   page 1        how to use the file, the targets, the booklet's review checklist, a Name and a Date field
+//   page 1        four steps with their pages, "Hand it in", a Name and a Date field (round 11, 30 Nov 2026)
 //   pages 2-11    cards 1 to 10 (Lesson 3), the booklet's V2 card fields; card 1 is filled from the lesson's card
-//   pages 12-14   the home practice: cards 11 to 15, two per page, the home practice page's fields
-//   page 15       the two AI checks: each prompt and its notes field
+//   page 12       draft and check: slide 18's prompt, the targets, the booklet's review checklist
+//   page 13       count and mark
+//   pages 14-16   the home practice: cards 11 to 15, two per page, the home practice page's fields
+//   page 17       the two AI checks: each prompt and its notes field
 // Every box is a text field (AcroForm, NeedAppearances): Chrome, Edge and Acrobat Reader fill and save it. The words
 // come from content.cardsFile; card 1's values from the lesson store (content.card.rows[].store).
 // Exports: cardsPdf(ctx) -> Blob, downloadCards(ctx) -> the object URL (also for an "open in a new tab" link).
@@ -44,7 +46,9 @@ function writer() {
   const rect = (x, y, w, h, fill) => op(`${fill} rg ${x} ${y} ${w} ${h} re f`);
   const box = (x, y, w, h) => op(`0.75 0.82 0.86 RG 0.8 w ${x} ${y} ${w} ${h} re S`);
   const field = (name, x, y, w, h, value = '', multi = false) => page.fields.push({ name, rect: [x, y, x + w, y + h], value, multi });
-  return { pages, newPage, op, text, para, rect, box, field };
+  // a filled circle (four Bezier quarters)
+  const disc = (cx, cy, r, fill) => { const k = r * 0.5523; op(`${fill} rg ${cx + r} ${cy} m ${cx + r} ${cy + k} ${cx + k} ${cy + r} ${cx} ${cy + r} c ${cx - k} ${cy + r} ${cx - r} ${cy + k} ${cx - r} ${cy} c ${cx - r} ${cy - k} ${cx - k} ${cy - r} ${cx} ${cy - r} c ${cx + k} ${cy - r} ${cx + r} ${cy - k} ${cx + r} ${cy} c f`); };
+  return { pages, newPage, op, text, para, rect, box, field, disc };
 }
 
 function build(pagesSpec) {
@@ -83,7 +87,7 @@ export function cardsPdf(ctx) {
   const R = Object.fromEntries(C.rows.map((r) => [r.id, r]));
   const mine = (id) => (R[id] ? ctx.store.get(R[id].store) || '' : '');
   const w = writer();
-  const total = 1 + 10 + (ctx.content.cardsFile.count ? 1 : 0) + 3 + 1;
+  const total = 1 + 10 + 1 + (ctx.content.cardsFile.count ? 1 : 0) + 3 + 1;
   let pageN = 0;
   const frame = (kicker, title, chip) => {
     w.newPage(); pageN += 1;
@@ -102,37 +106,51 @@ export function cardsPdf(ctx) {
     return y - 6 - bh - 14;
   };
 
-  /* page 1: how to use the file */
-  frame(F.kicker, F.title, null);
-  let y = H - 112;
-  w.text(M, y, 9, F.nameLabel, { bold: true, color: TEAL }); w.box(M + 40, y - 6, 220, 18); w.field('name', M + 40, y - 6, 220, 18);
-  w.text(M + 290, y, 9, F.dateLabel, { bold: true, color: TEAL }); w.box(M + 320, y - 6, 120, 18); w.field('date', M + 320, y - 6, 120, 18);
-  y -= 40;
-  w.text(M, y, 12, F.howTitle, { bold: true, color: DEEP }); y -= 20;
-  F.how.forEach((s, i) => { w.text(M, y, 10, String(i + 1) + '.', { bold: true, color: NAVY }); y = w.para(M + 16, y, 10, s, W - 2 * M - 16) - 4; });
-  y -= 10;
-  w.text(M, y, 12, F.aimTitle, { bold: true, color: DEEP }); y -= 18;
-  F.aim.forEach((s) => { w.rect(M, y - 1, 5, 5, TQ); y = w.para(M + 14, y, 10, s, W - 2 * M - 14) - 2; });
-  y -= 12;
-  w.text(M, y, 12, F.checkTitle, { bold: true, color: DEEP }); y -= 18;
-  F.checklist.forEach((s) => { w.box(M, y - 2, 9, 9); y = w.para(M + 16, y, 9.5, s, W - 2 * M - 16) - 3; });
-  // student review (30 Nov 2026): slide 18's prompt, to draft cards 2 to 10 with AI, then review them
-  if (F.draft) {
-    y -= 12;
-    w.text(M, y, 12, F.draft.title, { bold: true, color: DEEP }); y -= 16;
-    const lines = wrap(F.draft.prompt, 9, W - 2 * M - 20);
-    w.rect(M, y - lines.length * 12 - 8, W - 2 * M, lines.length * 12 + 16, '0.97 0.96 0.945');
-    lines.forEach((l, k) => w.text(M + 10, y - 4 - k * 12, 9, l, { color: INK }));
-    y -= lines.length * 12 + 22;
-    y = w.para(M, y, 9, F.draft.after, W - 2 * M, { color: MUTED });
-  }
+  /* page 1 (Noy, 30 Nov 2026, round 11: "page 1 is unclear, too wordy and boring"): four steps, each with its
+     pages, and "Hand it in"; the prompt, the aims and the checklist are on the page after card 10 */
+  const P = { card1: 2, card2: 3, card10: 11, tools: 12, count: F.count ? 13 : 12 };
+  P.home = P.count + 1; P.last = total;
+  const pages = (s) => String(s).replace(/\{(\w+)\}/g, (_, k) => String(P[k] ?? ''));
+  w.newPage(); pageN += 1;
+  w.rect(0, H - 132, W, 132, DEEP);
+  w.text(M, H - 44, 9, F.kicker, { bold: true, color: TQ });
+  w.text(M, H - 84, 30, F.title, { bold: true, color: '1 1 1' });
+  w.text(M, H - 108, 11, F.subtitle, { color: '0.81 0.89 0.88' });
+  w.text(M, 26, 8, `${F.footer} - ${F.pageLabel} ${pageN} / ${total}`, { color: MUTED });
+  let y = H - 162;
+  w.text(M, y, 9, F.nameLabel, { bold: true, color: TEAL }); w.box(M + 40, y - 6, 260, 18); w.field('name', M + 40, y - 6, 260, 18);
+  w.text(M + 330, y, 9, F.dateLabel, { bold: true, color: TEAL }); w.box(M + 360, y - 6, W - 2 * M - 360, 18); w.field('date', M + 360, y - 6, W - 2 * M - 360, 18);
+  y -= 34;
+  const fw1 = W - 2 * M;
+  F.steps.forEach((s, i) => {
+    const lines = wrap(pages(s.text), 10, fw1 - 92);
+    const bh = 44 + lines.length * 13.5;
+    w.rect(M, y - bh, fw1, bh, '0.953 0.965 0.965');
+    w.rect(M, y - bh, 5, bh, s.home ? '0.91 0.435 0.361' : TQ);
+    w.disc(M + 40, y - bh / 2, 20, DEEP);
+    w.text(M + 40 - width(String(i + 1), 17, true) / 2, y - bh / 2 - 6, 17, String(i + 1), { bold: true, color: TQ });
+    w.text(M + 76, y - 22, 13, s.title, { bold: true, color: INK });
+    lines.forEach((l, k) => w.text(M + 76, y - 38 - k * 13.5, 10, l, { color: MUTED }));
+    const tag = pages(s.tag), tw = width(tag, 8.5, true) + 16;
+    w.rect(fw1 + M - tw - 12, y - 26, tw, 16, '0.875 0.933 0.925');
+    w.text(fw1 + M - tw - 4, y - 21, 8.5, tag, { bold: true, color: TEAL });
+    y -= bh + 12;
+  });
+  y -= 8;
+  const hl = wrap(F.hand.text, 10.5, fw1 - 36);
+  const hh = 40 + hl.length * 14;
+  w.rect(M, y - hh, fw1, hh, DEEP);
+  w.text(M + 18, y - 22, 13, F.hand.title, { bold: true, color: TQ });
+  hl.forEach((l, k) => w.text(M + 18, y - 40 - k * 14, 10.5, l, { color: '1 1 1' }));
+  y -= hh + 18;
+  w.text(M, y, 9.5, F.fillNote, { color: MUTED });
 
   /* pages 2-11: cards 1 to 10 */
   const L = F.labels;
   for (let n = 1; n <= 10; n += 1) {
     const filled = n === 1;
     const v = (id) => (filled ? mine(id) : '');
-    frame(`${F.cardWord} ${n} ${F.ofWord} 10 - ${F.lessonPart}`, filled ? (mine('pain') || F.card1Title) : F.nextTitle, filled ? F.fromLesson : null);
+    frame(`${F.cardWord} ${n} ${F.ofWord} 10 - ${F.lessonPart}`, filled ? (mine('pain') || F.card1Title) : F.nextTitle.replace('{n}', String(n)), filled ? F.fromLesson : null); // Noy, 30 Nov 2026: "Pain 3", not "Your next pain"
     const fw = W - 2 * M, half = (fw - 16) / 2;
     let yy = H - 108;
     yy = labelled(`c${n}_process`, L.process, L.processHint, M, yy, fw, 20, v('process'));
@@ -151,7 +169,24 @@ export function cardsPdf(ctx) {
     yy = labelled(`c${n}_integration`, L.integration, L.integrationHint, M + half + 16, yy, half, 20, '');
   }
 
-  /* page 12: count and mark (K1 step 4; second student review, 30 Nov 2026) */
+  /* page 12: draft and check (round 11: moved here from page 1): slide 18's prompt, the aims, the checklist */
+  frame(F.lessonPart, F.toolsTitle, null);
+  let yt = H - 106;
+  if (F.draft) {
+    w.text(M, yt, 12, F.draft.title, { bold: true, color: DEEP }); yt -= 16;
+    const lines = wrap(F.draft.prompt, 9, W - 2 * M - 20);
+    w.rect(M, yt - lines.length * 12 - 8, W - 2 * M, lines.length * 12 + 16, '0.97 0.96 0.945');
+    lines.forEach((l, k) => w.text(M + 10, yt - 4 - k * 12, 9, l, { color: INK }));
+    yt -= lines.length * 12 + 22;
+    yt = w.para(M, yt, 9, F.draft.after, W - 2 * M, { color: MUTED }) - 14;
+  }
+  w.text(M, yt, 12, F.aimTitle, { bold: true, color: DEEP }); yt -= 18;
+  F.aim.forEach((s) => { w.rect(M, yt - 1, 5, 5, TQ); yt = w.para(M + 14, yt, 10, s, W - 2 * M - 14) - 2; });
+  yt -= 14;
+  w.text(M, yt, 12, F.checkTitle, { bold: true, color: DEEP }); yt -= 18;
+  F.checklist.forEach((s) => { w.box(M, yt - 2, 9, 9); yt = w.para(M + 16, yt, 9.5, s, W - 2 * M - 16) - 3; });
+
+  /* page 13: count and mark (K1 step 4; second student review, 30 Nov 2026) */
   if (F.count) {
     frame(F.count.title, F.count.title, null);
     let yc = H - 108;

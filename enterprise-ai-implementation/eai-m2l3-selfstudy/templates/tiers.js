@@ -5,9 +5,9 @@
 // is in it, and where an AI tool may run on it. The slide's line closes it. The tiers come in once, left to right;
 // none with reduced motion or a revisit. Presentation: Next is open.
 // Content: label, instruction, scale { open, closed }, runLabel, tiers [{ id, name, examples, run, draw }], keyLine.
-import { h, reducedMotion } from '../src/util.js?v=e9502514';
-import { glyph } from '../src/icons.js?v=e9502514';
-import { layout } from '../src/templates/stage.js?v=e9502514';
+import { h, reducedMotion } from '../src/util.js?v=e86d80bb';
+import { glyph } from '../src/icons.js?v=e86d80bb';
+import { layout } from '../src/templates/stage.js?v=e86d80bb';
 
 const NS = 'http://www.w3.org/2000/svg';
 const DRAW = {

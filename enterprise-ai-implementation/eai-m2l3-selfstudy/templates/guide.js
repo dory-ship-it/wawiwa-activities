@@ -8,10 +8,10 @@
 // player (the large Play disc on the picture, then the bar under it: play / pause, time, seek, speed, sound, full
 // screen), the same classes and speeds as the films (src/templates/video.js, src/speeds.js). No captions: it is silent.
 // Content: eyebrow, lead, steps [text], video { src, poster, label, alt, duration }, open { label, href }, delay (ms).
-import { h, fmt, reducedMotion } from '../src/util.js?v=e9502514';
-import { glyph, icon } from '../src/icons.js?v=e9502514';
-import { layout, focusHead } from '../src/templates/stage.js?v=e9502514';
-import { SPEEDS, readRate, keepRate } from '../src/speeds.js?v=e9502514';
+import { h, fmt, reducedMotion } from '../src/util.js?v=e86d80bb';
+import { glyph, icon } from '../src/icons.js?v=e86d80bb';
+import { layout, focusHead } from '../src/templates/stage.js?v=e86d80bb';
+import { SPEEDS, readRate, keepRate } from '../src/speeds.js?v=e86d80bb';
 
 const mmss = (t) => { const s = Math.max(0, Math.floor(t || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
@@ -27,7 +27,8 @@ function player(ctx, v) {
   const fill = h('span', { class: 'w-seek-fill' });
   const seek = h('div', { class: 'w-seek', role: 'slider', tabindex: '0', 'aria-label': t.seek, 'aria-valuemin': '0' }, h('span', { class: 'w-seek-track' }, fill));
   // speed: the films' menu (Normal, 0.5 to 2), kept for the session
-  let rate = readRate();
+  // Noy, 30 Nov 2026 (E1: "the video is a little fast"): the demo starts at its own pace (v.rate) unless the learner chose one
+  let rate = v.rate && readRate() === 1 ? v.rate : readRate();
   const badge = h('span', { class: 'w-speed-badge', 'aria-hidden': 'true' });
   const speedBtn = h('button', { class: 'w-tool w-speed', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, icon('gauge', { size: 24 }), badge);
   const items = SPEEDS.map((x) => h('button', { class: 'w-speed-item', type: 'button', role: 'menuitemradio', 'aria-checked': 'false', dataset: { rate: String(x) } },

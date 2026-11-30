@@ -7,9 +7,9 @@
 // gives and what it leaves to IT. Not scored (a neutral fill-in of the four choices).
 // Content: label, instruction, oppLabel, opportunity, ask (the "Ask IT" label), rows [{ id, name, question, fact, expect }]
 // (expect: a number or "ask"), max, scoreLabel, openLine ({n}), timeLabel, ticks [from, to], keyLine, feedback { done, off }.
-import { h, fmt, reducedMotion } from '../src/util.js?v=e9502514';
-import { glyph } from '../src/icons.js?v=e9502514';
-import { layout } from '../src/templates/stage.js?v=e9502514';
+import { h, fmt, reducedMotion } from '../src/util.js?v=e86d80bb';
+import { glyph } from '../src/icons.js?v=e86d80bb';
+import { layout } from '../src/templates/stage.js?v=e86d80bb';
 
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
@@ -78,7 +78,9 @@ export const gauge = {
     }
 
     layout(ctx, 'gauge',
-      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction),
+      // round 11 (Noy, 30 Nov 2026): one short why line under the heading (screen.why)
+      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction,
+        screen.why ? h('p', { class: 'm-ga-why' }, screen.why) : null),
       h('div', { class: 'm-ga' }, h('div', { class: 'm-ga-left' }, h('p', { class: 'm-ga-opp' }, h('span', {}, screen.oppLabel), screen.opportunity),
         h('ol', { class: 'm-ga-rows' }, rows.map((x) => x.el)),
         // student review (30 Nov 2026): what 0, 1, 2 mean; alignment: the feedback in the flow, under the rows

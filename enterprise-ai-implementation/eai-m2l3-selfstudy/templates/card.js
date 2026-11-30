@@ -11,10 +11,10 @@
 // rows [{ id, label, store }], library { label } }. A screen: variant "build", cardStep (the current step id), intro
 // (the line over the card), fill [{ row, kind: text|select, options, placeholder, maxLength, trackingId, library }],
 // save, feedback. cardDoc() is also used by tenCards (B3), with no current step: the card as it starts.
-import { h, reducedMotion } from '../src/util.js?v=e9502514';
-import { glyph, icon } from '../src/icons.js?v=e9502514';
+import { h, reducedMotion } from '../src/util.js?v=e86d80bb';
+import { glyph, icon } from '../src/icons.js?v=e86d80bb';
 import { downloadCards } from './cardsPdf.js?v=X';
-import { layout } from '../src/templates/stage.js?v=e9502514';
+import { layout } from '../src/templates/stage.js?v=e86d80bb';
 
 export function cardDoc(ctx, { current = null, head = null, body = [] } = {}) {
   const C = ctx.content.card;
@@ -105,6 +105,20 @@ export const card = {
     const F = screen.finish;
     let timers = [];
     function donePanel(animate) {
+      // Noy, 30 Nov 2026 (round 11): with no finish.button, no download here: card 1 is done and Next opens
+      // (the file of ten cards is downloaded on K1, templates/closing.js fileHandoff)
+      if (!F.button) {
+        const panel = h('section', { class: 'm-oc-donepanel' + (animate ? ' m-oc-done-in' : ''), 'aria-labelledby': 'm-oc-done-h' },
+          h('h2', { id: 'm-oc-done-h' }, F.title), h('p', { class: 'm-oc-donepain' }, ctx.store.get(R.pain.store) || C.painFallback),
+          h('p', { class: 'm-oc-doneline' }, F.line));
+        const fold = h('div', { class: 'm-oc-endfolder' + (animate ? ' m-oc-done-in' : ''), 'aria-hidden': 'true' }, h('i', { class: 'f-tab' }), h('i', { class: 'f-back' }), h('i', { class: 'f-front' }), h('b', {}, F.folder));
+        zones.main.querySelector('.m-oc-head')?.remove();
+        scene.replaceWith(h('div', { class: 'm-oc-end' }, fold, panel));
+        zones.setFeedback({ state: 'hint', text: '' });
+        ctx.complete();
+        ctx.unlockNext({ focus: animate });
+        return;
+      }
       const link = h('a', { class: 'm-oc-openfile', target: '_blank', rel: 'noopener', hidden: true }, F.open);
       const btn = h('button', { class: 'm-oc-download', type: 'button', dataset: { action: 'download' } }, icon('file-check', { size: 20 }), h('span', {}, F.button));
       const got = h('p', { class: 'm-oc-got', 'aria-live': 'polite' });

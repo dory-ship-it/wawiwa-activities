@@ -96,10 +96,13 @@ export const aiFlags = {
       const wrong = rows.filter((r) => flagOf.has(r.id) && !r.f.fix);
       if (!wrong.length || checks >= 2) { finish(true); return; }
       rows.forEach((r) => { if (flagOf.has(r.id) && r.f.fix) setRow(r, 'correct'); });
-      wrong.forEach((r) => { setRow(r, 'wrong'); red.add(r.id); });
-      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed });
+      // Noy, 30 Nov 2026: the right flags stay, the wrong ones go back to the tray
+      wrong.forEach((r) => unflag(r));
+      // the prompt has been read: it steps aside for the second try, so the feedback has room above Previous
+      tray.closest('.m-af-left')?.querySelector('.m-af-prompt')?.setAttribute('hidden', '');
+      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
       sync();
-      wrong[0].el.focus(); // the first red row, for the keyboard
+      tray.querySelector('button:not([hidden])')?.focus(); // a flag that came back, for the keyboard
     }
     const drop = (flagEl, id) => {
       const r = rows.find((x) => x.id === id);

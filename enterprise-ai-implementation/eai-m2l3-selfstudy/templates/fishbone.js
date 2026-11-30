@@ -7,11 +7,11 @@
 //          interaction, the final placements ("1.people,2.process").
 // Content: head, bones [{ id, name, hint }] (top three first), cards [{ n, text, bone, feedback: { correct, wrong } }],
 // closing (the line after the last card), label (the key pill).
-import { h, reducedMotion } from '../src/util.js?v=e9502514';
-import { glyph } from '../src/icons.js?v=e9502514';
-import { layout } from '../src/templates/stage.js?v=e9502514';
-import { dragDrop } from '../src/drag.js?v=e9502514';
-import { checkButton } from '../src/templates/decision.js?v=e9502514';
+import { h, reducedMotion } from '../src/util.js?v=e86d80bb';
+import { glyph } from '../src/icons.js?v=e86d80bb';
+import { layout } from '../src/templates/stage.js?v=e86d80bb';
+import { dragDrop } from '../src/drag.js?v=e86d80bb';
+import { checkButton } from '../src/templates/decision.js?v=e86d80bb';
 
 const W = 1000, H = 300, SPINE = 150;
 // the bones' outer ends (label boxes) and where they meet the spine
@@ -134,10 +134,11 @@ export const fishbone = {
       const wrong = cards.filter((y) => at[y.c.n] !== y.c.bone);
       if (!wrong.length || checks >= 2) { finish(true); return; }
       cards.forEach((y) => { if (at[y.c.n] === y.c.bone) put(y, at[y.c.n], 'correct'); });
-      wrong.forEach((y) => { put(y, at[y.c.n], 'wrong'); red.add(y.c.n); });
-      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed });
+      // Noy, 30 Nov 2026: the right ones stay on their bones, the wrong ones go back to the tray (marked, without their bone)
+      wrong.forEach((y) => { takeBack(y); y.b.dataset.back = 'true'; y.b.setAttribute('aria-label', `${y.c.text}. ${ui.feedback.wrongPrefix}`); });
+      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
       sync();
-      fish.querySelector('li[data-result="wrong"] .m-fish-back')?.focus(); // the first red cause, for the keyboard
+      wrong[0].b.focus(); // the first cause that went back, for the keyboard
     }
     boneEls.forEach((x) => { x.id = x.b.id; }); // the drag module passes the target's id
     const dd = dragDrop({ ui, live, targets: boneEls, nameOf: (el) => el.textContent, onDrop: (el, id) => drop(el, boneEls.find((x) => x.id === id)), picked: ui.drag.pickedPlace || ui.drag.picked });

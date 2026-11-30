@@ -11,10 +11,10 @@
 // matching interaction, sent once ("1.public,2.internal,..."). Motion none with reduced motion.
 // Content: label, instruction, from (the pile line, {n}), stampsLabel, traysLabel, tiers [{ id, name }], docs [{ n,
 // kind, title, line, tier, feedback: { correct, wrong } }], closing, hint.
-import { h, fmt, reducedMotion } from '../src/util.js?v=e9502514';
-import { glyph } from '../src/icons.js?v=e9502514';
-import { layout } from '../src/templates/stage.js?v=e9502514';
-import { checkButton } from '../src/templates/decision.js?v=e9502514';
+import { h, fmt, reducedMotion } from '../src/util.js?v=e86d80bb';
+import { glyph } from '../src/icons.js?v=e86d80bb';
+import { layout } from '../src/templates/stage.js?v=e86d80bb';
+import { checkButton } from '../src/templates/decision.js?v=e86d80bb';
 
 export const stamps = {
   scene: () => 'focus',
@@ -98,8 +98,8 @@ export const stamps = {
       if (!still) { btn.classList.remove('m-st-press'); void btn.offsetWidth; btn.classList.add('m-st-press'); }
       const next = () => { file(d, tier, 'open'); queue.shift(); busy = false; show(); if (queue.length) btns[0].focus(); };
       if (still) { setTimeout(next, 500); return; }
-      setTimeout(() => doc.classList.add('m-st-out'), 800);
-      setTimeout(next, 1350);
+      setTimeout(() => doc.classList.add('m-st-out'), 1300); // the stamp stays in view a moment (Noy, 30 Nov 2026)
+      setTimeout(next, 1850);
     };
     btns.forEach((b) => b.addEventListener('click', () => press(b)));
 
@@ -123,10 +123,11 @@ export const stamps = {
       const wrong = screen.docs.filter((d) => at[d.n] !== d.tier);
       if (!wrong.length || checks >= 2) { finish(true); return; }
       screen.docs.forEach((d) => { if (at[d.n] === d.tier) file(d, d.tier, 'correct'); });
-      wrong.forEach((d) => { file(d, at[d.n], 'wrong'); red.add(d.n); });
-      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed });
+      // Noy, 30 Nov 2026: the right ones stay in their trays, the wrong ones go back to the pile to be stamped again
+      wrong.forEach((d) => takeBack(d));
+      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
       sync();
-      trayList.querySelector('li[data-result="wrong"] .m-st-back')?.focus(); // the first red document, for the keyboard
+      btns[0].focus(); // the stamps, for the document that came back
     }
 
     if (ctx.revisit) { screen.docs.forEach((d) => { at[d.n] = d.tier; }); queue = []; finish(false); return { unmount() {} }; }
