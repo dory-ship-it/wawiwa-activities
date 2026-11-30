@@ -49,7 +49,7 @@
             ["Homework 1: case documentation", "file", "1Sv5DUwqsfEY5dbsxZHvvoXlEYUnIMMDA", "students"],
             ["Module 1 folder", "folder", "112k1IxSmY0lNpwSzfkV38LPdyGYSJL6A"]
           ] },
-        { "id": "m2l3", "module": 2, "lesson": 3, "title": "The Challenge, then Opportunity Framework", "status": "ongoing",
+        { "id": "m2l3", "module": 2, "lesson": 3, "title": "The Challenge, then Opportunity Framework", "status": "done",
           "path": "../enterprise-ai-implementation/eai-m2l3-selfstudy/", "content": "content/m2l3.json",
           "materials": [
             ["Deck", "slides", "1bjWwqjBiotMAwzul5tBeUFqotEvyGyFDXOUbW6-C-R8"],
