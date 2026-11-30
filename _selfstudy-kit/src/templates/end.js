@@ -17,7 +17,9 @@ export const end = {
     // the big line with its keyword in the brand accent
     const line = screen.instruction, k = screen.accent ? line.lastIndexOf(screen.accent) : -1;
     zones.instruction.replaceChildren(...(k < 0 ? [line] : [line.slice(0, k), h('span', { class: 'w-end-accent' }, screen.accent), line.slice(k + screen.accent.length)]));
-    const passed = !!ctx.checkState().p;
+    // (kit 0.2.0: as the result screen, passed = passed for good already, or the lesson's score at the pass mark)
+    const sc = ctx.score();
+    const passed = !!ctx.checkState().p || (sc.raw !== null && sc.raw >= content.lesson.completion.passMark);
     const st = passed ? screen.passed : screen.notPassed;
     const chip = h('p', { class: 'w-end-chip', dataset: { passed: String(passed) } },
       passed ? icon('check-circle', { size: 20.48 }) : null, h('span', {}, st.chip));

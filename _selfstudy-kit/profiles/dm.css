@@ -20,12 +20,13 @@
 }
 
 /* ---------- shared: the head, the key line, the band ---------- */
-.w-main { --d-edge: max(64px, calc((100% - 1152px) / 2)); }
+/* (--d-edge, the side margin of the DM layouts: in the kit's base from 0.2.0) */
 .d-head { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 30px; }
-.d-eyebrow { margin: 0 0 8px; font: 700 16.64px/normal var(--wl-font-ui); color: var(--wl-teal-ink); }
+/* the eyebrow over a heading: A's pill (kit 0.2.0, K4; DECISIONS.md: a pill, never a box, never uppercase) */
+.d-eyebrow { display: inline-flex; align-items: center; gap: 8.96px; margin: 0 0 8px; padding: 6.4px 15.36px; border-radius: 25.6px; background: var(--wl-keypill-bg); font: 700 16.64px/normal var(--wl-font-ui); color: var(--wl-teal-ink); }
 .d-head .w-instruction { margin: 0; font: 800 38px/1.1 var(--wl-font-ui); letter-spacing: -.8px; color: var(--wl-ink); }
 .w-stage[data-ground="darkblur"] .d-head .w-instruction { color: var(--wl-white); }
-.w-stage[data-ground="darkblur"] .d-eyebrow { color: var(--wl-aqua-text); }
+.w-stage[data-ground="darkblur"] .d-eyebrow { color: var(--wl-aqua-text); background: rgba(255, 255, 255, .1); }
 .d-band-line { margin: 8px 0 0; font: 400 19px/1.4 var(--wl-font-ui); color: var(--wl-text-2); }
 
 /* the key line: one sentence of the trainer's, in the template's quote style (a turquoise rule, larger type) */
@@ -49,24 +50,7 @@
 
 /* (O1's cover photo fade is the lesson's own: lesson.css, style "cover-fade") */
 
-/* ---------- opener with the component's number (W3, W4) ---------- */
-.d-opener-head { display: flex; align-items: center; gap: 34px; }
-.d-opener-num { flex: none; width: 168px; height: 168px; display: grid; place-items: center; border-radius: 26px; background: var(--wl-turquoise);
-  font: 800 116px/1 var(--wl-font-ui); color: var(--wl-o1-ground); }
-.d-opener-title { min-width: 0; }
-.d-opener-label { margin: 0 0 8px; font: 600 19px/normal var(--wl-font-label); letter-spacing: .04em; color: var(--wl-aqua-text); }
-.w-opener-card[data-kind="numbered"] .w-instruction { font-size: 68px; letter-spacing: -1.6px; }
-.w-main[data-layout="opener"] .w-opener-card[data-kind="numbered"] { width: 900px; gap: 28px; padding: 52px 56px 48px; }
-.w-opener-card[data-kind="numbered"] .w-opener-lead { margin: 0; font-size: 27px; line-height: 1.4; }
-/* (Noy, 15 Nov 2026) the three icons without their words: a quiet row under the line */
-.w-stops[data-icons="true"] { display: flex; gap: 16px; margin-top: 2px; }
-.w-stops[data-icons="true"] .w-stop { display: block; }
-.w-stops[data-icons="true"] .w-stop-icon { width: 60px; height: 60px; }
-.w-stops[data-icons="true"] .w-stop-icon svg { width: 28px; height: 28px; }
-.w-stops[data-plain="true"] { grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 26px; margin-top: 4px; }
-.w-stops[data-plain="true"] .w-stop { grid-template-columns: 40px auto; column-gap: 10px; }
-.w-stops[data-plain="true"] .w-stop-icon { width: 40px; height: 40px; }
-.w-stops[data-plain="true"] .w-stop-body b { font-size: 17.5px; white-space: nowrap; }
+/* (the opener with a number or an icon square, B's look: in the kit's base from 0.2.0, K1) */
 
 /* ---------- O3: what you bring (slide 3's table) ---------- */
 .d-bring { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 150px; display: grid; gap: 12px; }
@@ -292,16 +276,7 @@
 .w-main[data-layout="sort-deck"]:has(.d-task-head-band) { --deck-w: 560px; }
 .w-main[data-layout="sort-deck"]:has(.d-task-head-band) .w-sdeck { top: 126px; }
 .w-main[data-layout="sort-deck"] .w-drops[data-count="2"] .w-placed-text { -webkit-line-clamp: 3; }
-/* (Noy, 15 Nov 2026) the feedback card at the bottom of the screen, between Previous and Next */
-/* (round 3: above the height of Previous and Next, not level with them; the piles are compact to leave it room) */
-.d-float-sort { width: min(820px, calc(100% - 128px)); bottom: 74px; }
-.w-main[data-layout="sort-deck"]:has(.d-float-sort) .w-sdeck { top: 114px; }
-.w-main[data-layout="sort-deck"]:has(.d-float-sort) .w-deck-count { margin-top: 8px; }
-.w-main[data-layout="sort-deck"]:has(.d-float-sort) .w-drops[data-count="2"] .w-drop { min-height: 120px; padding: 10px 16px; }
-.w-main[data-layout="sort-deck"]:has(.d-float-sort) .w-drop-icon { width: 34px; height: 34px; }
-.w-main[data-layout="sort-deck"]:has(.d-float-sort) .w-drop-title { font-size: 20px; }
-.w-main[data-layout="sort-deck"]:has(.d-float-sort) .w-drops[data-count="2"] .w-placed { margin-top: 5px; padding: 3px 10px; font-size: 16px; line-height: 1.22; }
-.w-main[data-layout="sort-deck"]:has(.d-float-sort) .w-drops[data-count="2"] .w-drop-cards { margin-top: 2px; }
+/* (0.1.0's feedbackBottom, the card between Previous and Next, is gone in 0.2.0: K8) */
 
 /* ---------- Videos (Noy, 18 Nov 2026): the big Play button works the way players do: in the middle of the picture,
    a dark see-through disc with a white triangle, over whatever the first frame shows. On a film this is the one
@@ -330,7 +305,7 @@
 /* screens that end in a feedback card stay clear of a two-line card */
 .w-main[data-layout="dm2-checklist"] .d2, .w-main[data-layout="dm2-quiz"] .d2, .w-main[data-layout="dm2-client"] .d2, .w-main[data-layout="dm2-case"] .d2, .w-main[data-layout="dm2-data"] .d2, .w-main[data-layout="dm2-poll"] .d2, .w-main[data-layout="dm2-home"] .d2 { bottom: 114px; }
 .d2-small { margin: 0; font: 400 16px/1.4 var(--wl-font-ui); color: var(--wl-text-2); }
-.d2-box-label { margin: 0; font: 700 14px/normal var(--wl-font-label); letter-spacing: .05em; text-transform: uppercase; color: var(--wl-teal-ink); }
+.d2-box-label { margin: 0; font: 700 15px/normal var(--wl-font-label); color: var(--wl-teal-ink); } /* (K5: never uppercase) */
 .d2-panel { padding: 26px 30px; border: 1px solid var(--wl-line); border-radius: var(--wl-radius-panel); background: var(--wl-white); box-shadow: var(--wl-panel-shadow); }
 .d2 .d2-panel .w-instruction, .d2-case-ask .w-instruction, .d2-poll-ask .w-instruction { margin: 0; color: var(--wl-ink); }
 .d2-center { display: grid; justify-items: center; align-content: start; }
@@ -347,10 +322,11 @@
 .d2-opts-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .d2-opt { margin: 0; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 9px 18px; text-align: left; border: 1.92px solid var(--wl-line-strong); border-radius: 14px; background: var(--wl-white);
   font: 600 17.5px/1.3 var(--wl-font-ui); color: var(--wl-ink); cursor: pointer; }
-.d2-opt-mark { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; border: 1.92px solid var(--wl-line-strong); font: 700 14px/1 var(--wl-font-ui); color: var(--wl-text-2); }
+/* (kit 0.2.0, K9) a radio disc, no letter: empty, a navy dot when chosen, the check or the cross once answered */
+.d2-opt-mark { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; border: 2.56px solid var(--wl-navy); color: var(--wl-white); }
 .d2-opt:hover:not([aria-disabled]) { border-color: var(--wl-navy); }
 .d2-opt[aria-checked="true"] { border-color: var(--wl-navy); background: var(--wl-chip-bg); box-shadow: inset 0 0 0 1px var(--wl-navy); }
-.d2-opt[aria-checked="true"] .d2-opt-mark { border-color: var(--wl-navy); background: var(--wl-navy); color: var(--wl-white); }
+.d2-opt[aria-checked="true"] .d2-opt-mark:empty::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--wl-navy); }
 .d2-opt[aria-disabled] { cursor: default; }
 .d2-opt[data-state="right"] { border-color: var(--wl-correct-head); background: var(--wl-correct-bg); box-shadow: none; }
 .d2-opt[data-state="right"] .d2-opt-mark { border-color: var(--wl-correct-head); background: var(--wl-correct-head); color: var(--wl-white); }
@@ -375,7 +351,7 @@
 /* ---------- S15: the reveal table ---------- */
 .d2-rt { display: grid; gap: 2px; }
 .d2-rt-head, .d2-rt-row { display: grid; grid-template-columns: 300px minmax(0, 1fr) 150px; gap: 10px; align-items: stretch; }
-.d2-rt-head { padding: 0 2px 2px; font: 700 14px/normal var(--wl-font-label); letter-spacing: .05em; text-transform: uppercase; color: var(--wl-teal-ink); }
+.d2-rt-head { padding: 0 2px 2px; font: 700 15px/normal var(--wl-font-label); color: var(--wl-teal-ink); } /* (K5) */
 .d2-rt-head span { padding-left: 14px; }
 .d2-rt-ch { margin: 0; min-height: 44px; padding: 3px 14px; text-align: left; border: 1px solid var(--wl-card-line); border-radius: 10px; background: var(--wl-white); font: 700 16.5px/1.2 var(--wl-font-ui); color: var(--wl-ink); cursor: pointer; }
 .d2-rt-ch:hover { border-color: var(--wl-navy); }
@@ -398,7 +374,7 @@
 .d2-chat { display: grid; gap: 10px; }
 .d2-msg { display: flex; align-items: flex-end; gap: 10px; max-width: 86%; }
 .d2-msg p { margin: 0; padding: 11px 16px; border-radius: 16px 16px 16px 4px; background: var(--wl-neutral-bg); font: 400 17px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
-.d2-msg-who { display: block; font: 700 14px/normal var(--wl-font-label); letter-spacing: .05em; text-transform: uppercase; color: var(--wl-teal-ink); }
+.d2-msg-who { display: block; font: 700 15px/normal var(--wl-font-label); color: var(--wl-teal-ink); } /* (K5) */
 .d2-msg[data-who="you"] { justify-self: end; }
 .d2-msg[data-who="you"] p { border-radius: 16px 16px 4px 16px; background: var(--wl-navy); color: var(--wl-white); }
 .d2-msg[data-who="you"] .d2-msg-who { color: var(--wl-aqua-text); }
@@ -448,6 +424,13 @@
 .d2-case[data-view="answer"], .d2-case[data-view="case"] { grid-template-columns: minmax(0, 860px); justify-content: center; gap: 16px; }
 .d2-case[data-view="answer"] .d2-file { padding: 14px 22px; box-shadow: var(--wl-card-shadow); }
 .d2-case[data-view="answer"] .d2-file-title { font-size: 19px; letter-spacing: 0; }
+/* (kit 0.2.0, K8: the feedback card now sits in the answer panel, under the answer: the answer view a little tighter
+   so the folded case, the answer, the card and the lines beyond it stay inside main) */
+.w-main[data-layout="dm2-case"] .d2-case[data-view="answer"] { top: 4px; bottom: 62px; align-content: safe center; }
+.d2-case[data-view="answer"] .d2-case-ask { gap: 12px; padding: 22px 30px; }
+.w-stage .w-main .d2-case[data-view="answer"] .w-instruction { font-size: 28px; }
+.d2-case[data-view="answer"] .d2-answer { gap: 9px; }
+.d2-case[data-view="answer"] .d2-fb-in .w-strip { padding: 9px 18px; }
 .d2-file-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .d2-file-top > div { display: grid; gap: 6px; }
 .d2-file-toggle { flex: none; margin: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; border: 1.92px solid var(--wl-navy); border-radius: 22px; background: var(--wl-white); font: 700 15.5px/normal var(--wl-font-ui); color: var(--wl-navy); cursor: pointer; }
@@ -456,7 +439,7 @@
 .d2-answer-more .d2-compare li { background: var(--wl-neutral-bg); }
 .d2-answer-more .d2-small { font-size: 17px; color: var(--wl-ink); }
 .d2-file { display: grid; gap: 16px; padding: 28px 32px; border: 1px solid var(--wl-line); border-radius: var(--wl-radius-panel); background: var(--wl-white); box-shadow: var(--wl-panel-shadow); }
-.d2-file-kicker { margin: 0; display: flex; align-items: center; gap: 8px; font: 700 14px/normal var(--wl-font-label); letter-spacing: .05em; text-transform: uppercase; color: var(--wl-teal-ink); }
+.d2-file-kicker { margin: 0; display: flex; align-items: center; gap: 8px; font: 700 15px/normal var(--wl-font-label); color: var(--wl-teal-ink); } /* (K5) */
 .d2-file-title { margin: 0; font: 800 25px/1.2 var(--wl-font-ui); letter-spacing: -.4px; color: var(--wl-ink); }
 .d2-bullets { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
 .d2-bullets li { position: relative; padding-left: 20px; font: 400 16px/1.4 var(--wl-font-ui); color: var(--wl-body-ink); }
@@ -511,7 +494,7 @@
 .d2-poll .d2-panel { width: min(860px, 100%); }
 .d2-poll-ask { display: grid; gap: 18px; }
 .d2-poll-ask .d-eyebrow { margin: 0; }
-.w-stage[data-ground="darkblur"] .d2-panel .d-eyebrow { color: var(--wl-teal-ink); }
+.w-stage[data-ground="darkblur"] .d2-panel .d-eyebrow { color: var(--wl-teal-ink); background: var(--wl-keypill-bg); }
 .d2-quote { margin: 0; padding: 3px 0 3px 20px; border-left: 5px solid var(--wl-turquoise); font: 600 23px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
 .d2-poll-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .d2-poll-opts[data-n="2"] { grid-template-columns: 1fr 1fr; }
@@ -548,7 +531,7 @@
 .d2-fn-stage[data-stage="1"] { width: 100%; } .d2-fn-stage[data-stage="2"] { width: 92%; } .d2-fn-stage[data-stage="3"] { width: 84%; } .d2-fn-stage[data-stage="4"] { width: 76%; background: var(--wl-teal-ink); }
 .d2-fn-n { font: 800 26px/1 var(--wl-font-ui); color: var(--wl-aqua-text); }
 .d2-fn-text { display: grid; gap: 3px; }
-.d2-fn-text b { font: 800 16px/1.2 var(--wl-font-label); letter-spacing: .06em; text-transform: uppercase; }
+.d2-fn-text b { font: 800 17px/1.2 var(--wl-font-label); } /* (K5) */
 .d2-fn-text span { font: 400 14.5px/1.3 var(--wl-font-ui); color: var(--wl-glass-text); }
 .d2-fn-stage[data-stage="4"] .d2-fn-n, .d2-fn-stage[data-stage="4"] .d2-fn-text span { color: var(--wl-white); }
 .d2-fn-rate { padding: 4px 11px; border-radius: 13px; background: color-mix(in srgb, var(--wl-white) 16%, transparent); font: 700 15px/normal var(--wl-font-ui); }
@@ -629,8 +612,6 @@
 /* K6: the closing quote alone */
 .d-close-quote { gap: 26px; }
 .d-close-quote .d-close-line { width: min(900px, 100%); padding-left: 37px; font-size: 24px; }
-/* the opener's icon square (W5 to W8) */
-.d-opener-num svg { width: 96px; height: 96px; }
 /* a chapter of eight steps under a long chapter name (From analysis to a work plan): the steps a little closer, so the bar's parts fit */
 .w-bar:has(li:nth-child(15)) .w-step { width: 66px; }
 /* HS1 (review, 16 Nov 2026): one heading. Every action or question heading is 38px / 800, by layout and never by
@@ -686,36 +667,13 @@
 .w-stage[data-place$="upper"] { --pl-y: -30px; }
 .w-stage[data-place$="lower"] { --pl-y: 30px; }
 
-/* the ground: less blur, the veil on the text side only */
-.w-stage[data-ground="darkblur"]:is([data-place^="left"], [data-place^="right"]) .w-g-blur { inset: -20px; filter: blur(2.5px) saturate(1.1); }
-.w-stage[data-ground="darkblur"]:is([data-place^="left"], [data-place^="right"]) .w-g-veil {
-  background: linear-gradient(var(--pl-dir), rgba(10, 26, 38, .9) 0%, rgba(10, 26, 38, .86) 40%, rgba(10, 26, 38, .62) 56%, rgba(10, 26, 38, .2) 70%, rgba(10, 26, 38, .06) 100%); }
+/* (--pl-dir, --pl-y, the grounds' veils and the opener's placement: in the kit's base from 0.2.0, K1) */
 /* (UX standard 3.9, 17 Nov 2026: contrast is measured against the worst spot of the photo behind the text. The veil
    stays strong to the end of the 640 px text column, then clears. And a label that sits on the light wash of a photo
    gets its own light surface.) */
 .w-stage[data-ground="blur"] .d-bring-head span { justify-self: start; padding: 3px 12px; border-radius: 8px; background: rgba(250, 249, 246, .9); }
 .w-stage[data-ground="blur"] .d-bring-head span:first-child { margin-left: 56px; }
 .w-stage[data-ground="blur"] .d-bring-head span:last-child { margin-left: 14px; }
-.w-stage[data-ground="darkblur"][data-tone="soft"]:is([data-place^="left"], [data-place^="right"]) .w-g-veil {
-  background: linear-gradient(var(--pl-dir), rgba(8, 20, 30, .6) 0%, rgba(8, 20, 30, .45) 45%, rgba(8, 20, 30, .12) 72%, rgba(8, 20, 30, 0) 100%); }
-
-/* (the light wash: the same, in the light tone) */
-.w-stage[data-ground="blur"]:is([data-place^="left"], [data-place^="right"]) .w-wash-photo { inset: -20px; filter: blur(2.5px) saturate(1); }
-.w-stage[data-ground="blur"]:is([data-place^="left"], [data-place^="right"]) .w-wash-veil {
-  background: linear-gradient(var(--pl-dir), rgba(247, 245, 241, .7) 0%, rgba(247, 245, 241, .5) 45%, rgba(247, 245, 241, .14) 72%, rgba(247, 245, 241, 0) 100%); }
-
-/* the opener: the card at the side, the photo darker on the card's side only */
-.w-stage:is([data-place^="left"], [data-place^="right"]) .w-main[data-layout="opener"] .w-opener-card,
-.w-stage:is([data-place^="left"], [data-place^="right"]) .w-main[data-layout="opener"] .w-opener-card[data-kind="statement"] {
-  top: calc(50% - 6px + var(--pl-y, 0px)); transform: translateY(-50%); }
-.w-stage[data-place^="left"] .w-main[data-layout="opener"] .w-opener-card,
-.w-stage[data-place^="left"] .w-main[data-layout="opener"] .w-opener-card[data-kind="statement"] { left: var(--d-edge); right: auto; }
-.w-stage[data-place^="right"] .w-main[data-layout="opener"] .w-opener-card,
-.w-stage[data-place^="right"] .w-main[data-layout="opener"] .w-opener-card[data-kind="statement"] { left: auto; right: var(--d-edge); }
-.w-stage:is([data-place^="left"], [data-place^="right"]):has(.w-main[data-layout="opener"]) .w-g-full { filter: blur(2.5px) saturate(1.05) brightness(.9); }
-.w-stage:is([data-place^="left"], [data-place^="right"]):has(.w-main[data-layout="opener"]) .w-scene::after {
-  background: linear-gradient(var(--pl-dir), rgba(8, 20, 30, .62) 0%, rgba(8, 20, 30, .45) 55%, rgba(8, 20, 30, .08) 82%, rgba(8, 20, 30, 0) 100%); }
-
 /* the closing key line (with or without the board): one column 640 wide at the side */
 .w-stage:is([data-place^="left"], [data-place^="right"]) .d-close-key { gap: 24px; justify-content: safe center; }
 .w-stage[data-place^="left"] .d-close-key { align-items: flex-start; }
@@ -750,9 +708,10 @@
 .w-stage:is([data-place^="left"], [data-place^="right"]) .d2-poll:not(.d2-poll-list) .d2-poll-opt { min-height: 54px; }
 .w-stage[data-place$="upper"] .d2-poll:not(.d2-poll-list) { padding-bottom: 60px; }
 .w-stage[data-place$="lower"] .d2-poll:not(.d2-poll-list) { padding-top: 60px; }
-.w-stage:is([data-place^="left"], [data-place^="right"]) .w-main:is([data-layout="dm2-quiz"], [data-layout="dm2-poll"]):not(:has(.d2-poll-list)) .d-float { width: 494px; transform: none; }
-.w-stage[data-place^="left"] .w-main:is([data-layout="dm2-quiz"], [data-layout="dm2-poll"]):not(:has(.d2-poll-list)) .d-float { left: calc(var(--d-edge) + 146px); }
-.w-stage[data-place^="right"] .w-main:is([data-layout="dm2-quiz"], [data-layout="dm2-poll"]):not(:has(.d2-poll-list)) .d-float { left: auto; right: calc(var(--d-edge) + 146px); }
+/* (the quiz's feedback card is in its panel from 0.2.0, K8; the poll keeps its card at the foot, under the panel's right part) */
+.w-stage:is([data-place^="left"], [data-place^="right"]) .w-main[data-layout="dm2-poll"]:not(:has(.d2-poll-list)) .d-float { width: 494px; transform: none; }
+.w-stage[data-place^="left"] .w-main[data-layout="dm2-poll"]:not(:has(.d2-poll-list)) .d-float { left: calc(var(--d-edge) + 146px); }
+.w-stage[data-place^="right"] .w-main[data-layout="dm2-poll"]:not(:has(.d2-poll-list)) .d-float { left: auto; right: calc(var(--d-edge) + 146px); }
 /* (the case with one panel keeps its width and its height: it only moves to the side) */
 .w-stage[data-tone="soft"][data-place^="left"] .w-sheet-right.w-sheet-one,
 .w-stage[data-tone="soft"][data-place^="left"] .w-main > .w-sheet-right { left: var(--d-edge); right: auto; transform: translateY(calc(-50% - 20px)); }
@@ -775,7 +734,7 @@
 
 /* ---------- CX1 (Noy, 20 Nov 2026): the context of a screen is always clear, never small print ---------- */
 /* the line over a heading (what this screen is: "Simulation one", "Example", the chapter's subject) is a tag */
-.d-eyebrow { display: inline-block; margin: 0 0 8px; padding: 4px 12px; border-radius: 8px; background: var(--wl-keypill-bg); font: 700 17px/1.25 var(--wl-font-ui); letter-spacing: .01em; color: var(--wl-teal-ink); }
+/* (kit 0.2.0, K4: the 8 px tinted box became A's pill, at the top of this file) */
 /* (the result screen's pass-mark line, .d-pass-note: in the kit's base, Core A6) */
 /* a film's heading sits just over the picture, not at the top of the stage */
 .w-video-head { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 16px; box-sizing: border-box; }
@@ -907,7 +866,7 @@
 /* the line that says why a card belongs is shown on the card placed last in its column; the cards above it keep
    their words only, so a full column is three short lines and one reason, not three reasons */
 .w-main[data-layout="sort-deck"] .w-drops[data-count="2"] .w-drop-cards .w-placed:not(:last-child) .w-placed-tag { display: none; }
-.w-main[data-layout="sort-deck"]:has(.d-float-sort) .w-drops[data-count="2"] .w-placed { margin-top: 8px; padding: 7px 12px; }
+
 
 /* ---------- CALL1 (Noy, 22 Nov 2026): the client's call ---------- */
 /* a real phone, cut out, and beside it only the Answer button, then the client's words as they are said */

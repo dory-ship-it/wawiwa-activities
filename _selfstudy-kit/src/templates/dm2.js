@@ -33,15 +33,19 @@ const SVG = 'http://www.w3.org/2000/svg';
 const body = (name, ...kids) => h('div', { class: 'd2 d2-' + name, dataset: { interaction: '' } }, kids);
 const btn = (cls, action, ...kids) => h('button', { class: cls, type: 'button', dataset: { action } }, kids);
 const finish = (ctx, focus) => { ctx.complete(); ctx.unlockNext({ focus }); };
+// kit 0.2.0 (K8, DECISIONS.md: "feedback always under the answers, never a floating toast"): the feedback card inside
+// the panel, right under the answers (or under the action of a neutral screen), in the flow
+const bandIn = (ctx) => h('div', { class: 'w-float d2-fb-in' }, ctx.zones.band);
 const num = (n) => Number(n).toLocaleString('en-US');
 const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 // Answer options as a radio group. lock(i): the answer is in; the right option gets its check, a wrong pick its cross.
+// (kit 0.2.0, K9: a radio disc in front of each answer, a dot when chosen; no A / B / C letters)
 function optionList(ctx, options, name) {
   const { ui } = ctx;
   let sel = -1, locked = false, onChange = () => {};
-  const btns = options.map((o, i) => h('button', { class: 'd2-opt', type: 'button', role: 'radio', 'aria-checked': 'false', dataset: { id: o.id } },
-    h('span', { class: 'd2-opt-mark', 'aria-hidden': 'true' }, letter(i).toUpperCase()), h('span', { class: 'd2-opt-label' }, o.label), h('span', { class: 'w-sr-only' })));
+  const btns = options.map((o) => h('button', { class: 'd2-opt', type: 'button', role: 'radio', 'aria-checked': 'false', dataset: { id: o.id } },
+    h('span', { class: 'd2-opt-mark', 'aria-hidden': 'true' }), h('span', { class: 'd2-opt-label' }, o.label), h('span', { class: 'w-sr-only' })));
   const el = h('div', { class: 'd2-opts', role: 'radiogroup', 'aria-label': name }, btns);
   arrowNav(el, { selector: '.d2-opt' });
   btns.forEach((b, i) => b.addEventListener('click', () => {
@@ -82,12 +86,12 @@ function graded(ctx, { options, trackingId, list, was = null, text = (o) => o.fe
   function settle(i, live) {
     list.lock(i);
     const o = options[i];
-    zones.setFeedback(o.correct ? { state: 'correct', text: text(o, options[right]) } : { state: 'wrong', verdict: ui.feedback.revealed, text: text(o, options[right]) });
-    if (!next) { fill(foot); return; }
-    const nb = btn('w-btn w-btn-action d2-nextround', 'nextRound', h('span', {}, next.label), glyph('g-arrow', { size: 19.2 }));
-    nb.addEventListener('click', next.go);
-    fill(foot, nb);
-    if (live) nb.focus();
+    // (kit 0.2.0, K8: the feedback card sits in the panel under the answers; "Next round" is its action, as the
+    // decision screens' "Next situation", so the panel keeps its height)
+    fill(foot);
+    const go = zones.setFeedback({ ...(o.correct ? { state: 'correct', text: text(o, options[right]) } : { state: 'wrong', verdict: ui.feedback.revealed, text: text(o, options[right]) }),
+      actions: next ? [{ id: 'nextRound', label: next.label, onClick: next.go }] : [] });
+    if (live && go) go.focus();
   }
   list.onChange = () => ready(true);
   check.addEventListener('click', () => {
@@ -221,7 +225,7 @@ export const quiz = {
       if (focus) q.focus({ preventScroll: true });
     }
     walk = roundsOf(ctx, R, show);
-    layout(ctx, 'dm2-quiz', headOf(ctx), body('center', h('section', { class: 'd2-panel d2-quiz' }, prog, q, slot)), floatBand(ctx));
+    layout(ctx, 'dm2-quiz', headOf(ctx), body('center', h('section', { class: 'd2-panel d2-quiz' }, prog, q, slot, bandIn(ctx))));
     walk.start();
     return { unmount() {} };
   },
@@ -255,8 +259,8 @@ export const client = {
       if (focus) list.btns[0].focus({ preventScroll: true });
     }
     walk = roundsOf(ctx, R, show);
-    const panel = h('section', { class: 'd2-panel d2-client' }, h('p', { class: 'd2-lead' }, screen.lead), prog, chat, slot);
-    layout(ctx, 'dm2-client', headOf(ctx), body('center', panel), floatBand(ctx));
+    const panel = h('section', { class: 'd2-panel d2-client' }, h('p', { class: 'd2-lead' }, screen.lead), prog, chat, slot, bandIn(ctx));
+    layout(ctx, 'dm2-client', headOf(ctx), body('center', panel));
     walk.start();
     return { unmount() {} };
   },
@@ -379,7 +383,7 @@ export const caseFile = {
       h('div', { class: 'd2-file-top' }, h('div', {}, h('p', { class: 'd2-file-kicker' }, icon('folder', { size: 20 }), h('span', {}, screen.eyebrow)), h('h2', { class: 'd2-file-title' }, screen.title)), toggle),
       facts);
     const more = h('div', { class: 'd2-answer-more', hidden: true });
-    const ask = h('div', { class: 'd2-case-ask' }, zones.instruction, second, slot);
+    const ask = h('div', { class: 'd2-case-ask' }, zones.instruction, second, slot, bandIn(ctx));
     const el = body('case', file, ask, more);
     el.dataset.view = 'question';
     // after the answer: "answer" (the case folded) or "case" (the case open again, the answer waits)
@@ -409,7 +413,7 @@ export const caseFile = {
     const g = graded(ctx, { options: screen.options, trackingId: screen.tracking[0].id, list, was,
       onAnswer: (i) => { ctx.flags.set('a', i); reveal(i); finish(ctx, true); } });
     fill(slot, list.el, g.foot);
-    layout(ctx, 'dm2-case', el, floatBand(ctx));
+    layout(ctx, 'dm2-case', el);
     if (!g.settled) zones.setFeedback({ state: 'hint', text: screen.hint });
     else { reveal(was ?? screen.options.findIndex((o) => o.correct)); finish(ctx, false); }
     return { unmount() {} };
@@ -482,10 +486,16 @@ export const podcast = {
     });
     speedBtn.addEventListener('click', () => { speed = (speed + 1) % SPEEDS.length; keepRate(SPEEDS[speed]); paintSpeed(); });
     fetch(m.cues).then((r) => r.json()).then((j) => { cues = j.items || []; tick(); }).catch(() => {});
-    const player = h('section', { class: 'd2-pod', role: 'group', 'aria-label': a.controls }, audio,
+    // kit 0.2.0 (K7, DECISIONS.md "Podcast": C's player with a cover photo; from EAI M2 L3's templates/pod.js): the
+    // talk's photo over the player (screen.cover { src, position, alt }; none: the player alone, as before)
+    const c = screen.cover;
+    const cover = c?.src ? h('img', { class: 'd2-pod-cover', src: c.src, alt: c.alt || '' }) : null;
+    if (cover && c.position) cover.style.objectPosition = c.position;
+    const player = h('section', { class: 'd2-pod', role: 'group', 'aria-label': a.controls }, cover, audio,
       h('div', { class: 'd2-pod-row' }, play, h('div', { class: 'd2-pod-mid' }, seek, time)),
       h('div', { class: 'd2-pod-row d2-pod-tools' }, speedBtn));
-    layout(ctx, 'dm2-podcast', headOf(ctx, screen.eyebrow), body('podcast', player, h('div', { class: 'd2-pod-side' }, h('p', { class: 'd2-box-label' }, a.transcript), transcript)), floatBand(ctx));
+    // (K8: a line about the player, "listen first", under the player, not floating at the bottom)
+    layout(ctx, 'dm2-podcast', headOf(ctx, screen.eyebrow), body('podcast', h('div', { class: 'd2-pod-col' }, player, bandIn(ctx)), h('div', { class: 'd2-pod-side' }, h('p', { class: 'd2-box-label' }, a.transcript), transcript)));
     zones.setFeedback({ state: 'hint', text: screen.hint });
     paintSpeed();
     if (heard) done(false);
@@ -523,6 +533,8 @@ export const poll = {
     const ask = h('div', { class: 'd2-poll-ask' }, screen.eyebrow ? h('p', { class: 'd-eyebrow' }, screen.eyebrow) : null,
       screen.quote ? h('blockquote', { class: 'd2-quote' }, screen.quote) : null, zones.instruction, group, after);
     const variant = screen.variant || 'plain';
+    // (kit 0.2.0: the poll keeps its band at the foot of the screen: in the panel it pushed the duel's panel, with its
+    // "after" lines, under the bar; a neutral line, never right or wrong. The K8 "later step" for this type is open.)
     layout(ctx, 'dm2-poll', body('poll d2-poll-' + (duel ? 'duel' : variant),
       duel ? null : slideList,
       variant === 'list' && !duel ? ask : h('section', { class: 'd2-panel' }, ask)), floatBand(ctx));
@@ -636,7 +648,7 @@ export const dataTable = {
     walk = roundsOf(ctx, R, show);
     const key = keyLine(screen.keyLine, 'd-keyline-s');
     layout(ctx, 'dm2-data', headOf(ctx, screen.eyebrow), body('data', h('div', { class: 'd2-dt-wrap' }, table),
-      h('section', { class: 'd2-dt-side' }, prog, q, slot, key, note)), floatBand(ctx));
+      h('section', { class: 'd2-dt-side' }, prog, q, slot, bandIn(ctx), key, note)));
     walk.start();
     key.hidden = !(ctx.revisit || R.every((r) => walk.saved[r.id] !== undefined));
     return { unmount() {} };
@@ -721,7 +733,7 @@ export const homeStop = {
     layout(ctx, 'dm2-home', body('home', h('section', { class: 'd2-panel d2-home' },
       h('figure', { class: 'd2-home-shot' }, picture(screen.image, 'd-wb-img')),
       h('div', { class: 'd2-home-body' }, h('p', { class: 'd-eyebrow' }, screen.eyebrow), zones.instruction, h('ol', { class: 'd2-home-steps' }, steps), keyLine(screen.keyLine, 'd-keyline-s'),
-        h('div', { class: 'd2-home-foot' }, open, h('p', { class: 'd2-small' }, screen.line))))), floatBand(ctx));
+        h('div', { class: 'd2-home-foot' }, open, h('p', { class: 'd2-small' }, screen.line)), bandIn(ctx)))));
     zones.setFeedback({ state: 'hint', text: '' });
     const opened = (live) => { finish(ctx, false); if (live) zones.setFeedback({ state: 'notice', text: screen.openFeedback }); };
     open.addEventListener('click', () => { ctx.flags.set('o', 1); opened(true); });

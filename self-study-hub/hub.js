@@ -71,8 +71,14 @@ function viewCourse(c) {
       l.note ? h('span', { class: 'hb-card-note' }, l.note) : null,
     ];
     // every lesson opens: a built one shows its overview, a planned one its materials
-    return h('li', {}, h('a', { class: 'hb-card hb-lesson', href: `#/${c.id}/${l.id}`, 'data-planned': l.path ? null : 'true' }, inner));
+    const card = h('a', { class: 'hb-card hb-lesson', href: `#/${c.id}/${l.id}`, 'data-planned': l.path ? null : 'true' }, inner);
+    // (Noy, 29 Nov 2026) a planned lesson can be built from its card: the button sits beside the link, not inside it
+    return h('li', { class: l.path ? null : 'hb-has-build' }, card,
+      l.path ? null : h('button', { class: 'hb-build-btn', type: 'button', onclick: () => openBuild(c, l) }, 'Build this lesson'));
   };
+  // (Noy, 29 Nov 2026) one "+ Add a lesson" at the top of the lessons, not one per module
+  const addBtn = h('button', { class: 'hb-btn hb-btn-main hb-add', type: 'button', onclick: () => openBuild(c, null) },
+    h('span', { class: 'hb-add-mark', 'aria-hidden': 'true' }, '+'), 'Add a lesson');
   // one group per module, in order, under a soft heading
   const modules = [...new Set(c.lessons.map((l) => l.module))].sort((a, b) => a - b);
   const groups = modules.map((m) => h('section', { class: 'hb-module', 'aria-labelledby': `hb-m-${m}` },
@@ -91,7 +97,7 @@ function viewCourse(c) {
       h('summary', { class: 'hb-fold-head' }, h('span', { class: 'hb-chev', 'aria-hidden': 'true' }), 'How this course is made',
         h('span', { class: 'hb-fold-hint' }, c.profile.map((p) => p.label).join(' · '))),
       profile),
-    h('h2', { class: 'hb-h2' }, 'Self-study lessons'),
+    h('div', { class: 'hb-h2-row' }, h('h2', { class: 'hb-h2' }, 'Self-study lessons'), addBtn),
     ...groups);
 }
 
@@ -118,9 +124,11 @@ function viewLesson(c, l) {
     h('span', { class: 'hb-kicker' }, `${c.short} · Module ${l.module} · Lesson ${l.lesson}`),
     h('h1', {}, l.title),
     h('span', { class: 'hb-lesson-row' }, badge(l.status), l.note ? h('span', { class: 'hb-card-note' }, l.note) : null));
-  if (!l.path) { // planned: what it is built from
+  if (!l.path) { // planned: what it is built from, and the way to build it
     document.body.dataset.view = 'planned';
-    root.replaceChildren(h('div', { class: 'hb-lesson-head' }, id), materialsBlock(c, l) || h('p', { class: 'hb-card-note' }, 'No materials on Drive yet.'));
+    root.replaceChildren(h('div', { class: 'hb-lesson-head' }, id,
+      h('button', { class: 'hb-btn hb-btn-main', type: 'button', onclick: () => openBuild(c, l) }, 'Build this lesson')),
+      materialsBlock(c, l) || h('p', { class: 'hb-card-note' }, 'No materials on Drive yet.'));
     return;
   }
   // (Noy, 23 Nov 2026) no overview framed inside the hub (its own scroll and a second menu were hard to use):
@@ -137,6 +145,107 @@ function viewLesson(c, l) {
         entry('', learner + '?reset=1', 'Open as a learner', 'As a student sees it, from the start', true)),
       h('p', { class: 'hb-learner-link' }, 'Learner link: ', h('a', { href: learner, target: '_blank', rel: 'noopener' }, learner))),
     materialsBlock(c, l));
+}
+
+// ---- Build with Claude (Noy, 29 Nov 2026) ----
+// A planned lesson's "Build this lesson", or a module's "+ Add a lesson", opens a panel that writes the prompt for a new
+// Claude Code chat: the wawiwa-self-study skill, the course profile, the lesson, its materials and its neighbours.
+// The hub cannot build a lesson itself; it hands Claude everything the skill needs to start at stage 1.
+const SKILL = '/wawiwa-self-study';
+const PROFILE = { eai: 'courses/implementor.md', dm: 'courses/digital-marketing.md' };
+const WORKDIR = 'C:\\Users\\noyam\\Desktop\\Wawiwa';
+// Claude Desktop's documented link: a new Code chat in a folder, the prompt pre-filled, never sent by itself
+// (support.claude.com "Open Claude Desktop with a link"; q up to about 14,000 characters; the folder asks to be trusted).
+const claudeUrl = (prompt) => `claude://code/new?folder=${encodeURIComponent(WORKDIR)}&q=${encodeURIComponent(prompt)}`;
+
+function materialLines(c, l) {
+  const list = !l ? [] : Array.isArray(l.materials) ? l.materials : l.materials ? c.materialSet || [] : [];
+  return list.map(([label, kind, id]) => (id && DRIVE[kind] ? `  - ${label}: ${DRIVE[kind].replace('%', id)}` : `  - ${label}`));
+}
+
+function neighbours(c, mod, les) {
+  const all = c.lessons.filter((x) => x.status !== 'example' || x.path).slice()
+    .sort((a, b) => a.module - b.module || a.lesson - b.lesson);
+  const key = (x) => x.module * 1000 + x.lesson;
+  const k = mod * 1000 + les;
+  const before = all.filter((x) => key(x) < k).pop();
+  const after = all.find((x) => key(x) > k);
+  const line = (x) => `${code(x)} "${x.title}" (${STATUS[x.status] || x.status})`;
+  return { before: before ? line(before) : null, after: after ? line(after) : null };
+}
+
+function buildPrompt(c, f) {
+  const mod = Number(f.module) || '?';
+  const les = Number(f.lesson) || '?';
+  const title = (f.title || '').trim() || '(title to be confirmed from the deck)';
+  const mats = materialLines(c, f.lesson_ref);
+  const extra = (f.links || '').split(/\n+/).map((s) => s.trim()).filter(Boolean).map((s) => `  - ${s}`);
+  const nb = typeof mod === 'number' && typeof les === 'number' ? neighbours(c, mod, les) : {};
+  const done = c.lessons.filter((x) => x.path).map((x) => `${code(x)} "${x.title}"`);
+  const out = [
+    `${SKILL}`,
+    ``,
+    `Build the self-study lesson ${c.short} M${mod} L${les}: "${title}".`,
+    `- Course: ${c.title} (profile ${PROFILE[c.id] || 'none yet: run courses/_new-course.md first'})`,
+    `- Hub entry: self-study-hub/hub.json, course "${c.id}"${f.lesson_ref ? `, lesson "${f.lesson_ref.id}"` : ' (new: add it to hub.json)'}`,
+    `- Materials${mats.length ? ':' : ': none listed in the hub yet'}`,
+    ...mats,
+    ...(c.materialsNote && f.lesson_ref && !Array.isArray(f.lesson_ref.materials) ? ['  Their links are in Self-Study Standard/MATERIALS.md (kept out of the public hub).'] : []),
+    ...(extra.length ? ['- More materials from Noy:', ...extra] : []),
+    `- Self-study lessons around it in the hub: before ${nb.before || 'none'}; after ${nb.after || 'none'}. Also read the class lessons before and after it in the module (stage 1).`,
+    ...(done.length ? [`- Built lessons in this course to keep the same family: ${done.join(', ')}`] : []),
+    ...((f.notes || '').trim() ? ['- Notes from Noy:',...f.notes.trim().split(/\n+/).map((s) => `  ${s.trim()}`)] : []),
+    ``,
+    `Start at stage 1 (read the materials). Talk to me in Hebrew.`,
+  ];
+  return out.join('\n');
+}
+
+let dlg;
+function openBuild(c, l, module) {
+  dlg?.remove();
+  const f = { module: l ? l.module : module || '', lesson: l ? l.lesson : '', title: l ? l.title : '', links: '', notes: '', lesson_ref: l };
+  const pre = h('pre', { class: 'hb-prompt', tabindex: '0', 'aria-label': 'The prompt for Claude' });
+  const status = h('p', { class: 'hb-build-status', role: 'status' });
+  const refresh = () => { pre.textContent = buildPrompt(c, f); };
+  const field = (label, key, attrs = {}, multi = false) => {
+    const input = multi ? h('textarea', { rows: '3', ...attrs }) : h('input', { type: 'text', ...attrs });
+    input.value = f[key] ?? '';
+    input.addEventListener('input', () => { f[key] = input.value; refresh(); });
+    return h('label', { class: 'hb-field' }, h('span', {}, label), input);
+  };
+  // the prompt is also copied, in case the link opens Claude without it
+  const copy = async (thenOpen) => {
+    const p = buildPrompt(c, f);
+    try { await navigator.clipboard.writeText(p); status.textContent = thenOpen ? 'Claude opens a new Code chat with the prompt filled in. Check it and press Enter. (It is also copied, if the box is empty: Ctrl+V.)' : 'Copied. Paste it into a new Claude Code chat (Ctrl+V).'; }
+    catch (e) { status.textContent = thenOpen ? 'Claude opens with the prompt filled in. (Copying failed: if the box is empty, select the prompt above and copy it.)' : 'Could not copy automatically: select the prompt above and press Ctrl+C.'; }
+    if (thenOpen) location.href = claudeUrl(p);
+  };
+  const isNew = !l;
+  dlg = h('dialog', { class: 'hb-dialog', 'aria-labelledby': 'hb-build-h' },
+    h('div', { class: 'hb-dialog-x' }, h('button', { class: 'hb-x', type: 'button', 'aria-label': 'Close', onclick: () => dlg.close() }, '×')),
+    h('span', { class: 'hb-kicker' }, isNew ? `${c.short} · New lesson` : `${c.short} · Module ${l.module} · Lesson ${l.lesson}`),
+    h('h2', { id: 'hb-build-h', class: 'hb-dialog-title' }, isNew ? 'Add a lesson and build it' : `Build "${l.title}"`),
+    h('ol', { class: 'hb-steps' },
+      h('li', {}, isNew ? 'Fill in the lesson and add its material links.' : 'Add any material links the hub does not have (optional).'),
+      h('li', {}, 'Press "Open in Claude": a new Code chat opens in the Wawiwa folder with this prompt filled in.'),
+      h('li', {}, 'Check it and press Enter. The skill takes it from there and asks before anything is built.')),
+    isNew ? h('div', { class: 'hb-field-row' },
+      field('Module', 'module', { inputmode: 'numeric', size: '3' }),
+      field('Lesson', 'lesson', { inputmode: 'numeric', size: '3' }),
+      field('Title', 'title', { placeholder: 'As on the deck' })) : null,
+    field('More material links (one per line)', 'links', { placeholder: 'https://docs.google.com/…' }, true),
+    field('Notes for Claude (optional)', 'notes', { placeholder: 'Anything special about this lesson' }, true),
+    h('h3', { class: 'hb-mat-head' }, 'The prompt'),
+    pre,
+    h('div', { class: 'hb-actions' },
+      h('button', { class: 'hb-btn hb-btn-main', type: 'button', onclick: () => copy(true) }, 'Open in Claude'),
+      h('button', { class: 'hb-btn', type: 'button', onclick: () => copy(false) }, 'Copy the prompt')),
+    status);
+  dlg.addEventListener('close', () => dlg.remove());
+  document.body.append(dlg);
+  refresh();
+  dlg.showModal();
 }
 
 function viewMissing() {
