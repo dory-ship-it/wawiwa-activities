@@ -792,6 +792,8 @@ function fields(ctx) {
   const ready = () => { check.disabled = done || rows.some((x) => !x.sel.value); if (!check.disabled) pointAtCheck(ctx, check); };
   const setRow = (x, res) => {
     x.el.dataset.result = res;
+    // (kit 0.2.2) a red row's select says so to screen readers too
+    if (res === 'wrong') x.sel.setAttribute('aria-invalid', 'true'); else x.sel.removeAttribute('aria-invalid');
     paintAnswer(x.el, res, ui);
     x.state.textContent = res === 'correct' ? ui.feedback.correctPrefix : res === 'wrong' ? ui.feedback.wrongPrefix : '';
   };

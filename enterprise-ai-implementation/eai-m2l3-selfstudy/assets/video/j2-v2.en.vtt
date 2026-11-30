@@ -1,0 +1,105 @@
+WEBVTT
+
+j2-v1-1
+00:00:03.600 --> 00:00:04.750
+First check.
+
+j2-v1-2
+00:00:04.800 --> 00:00:08.450
+Sort your ten pains yourself,
+before you ask any AI.
+
+j2-v1-3
+00:00:08.500 --> 00:00:12.940
+Then give Claude the same list,
+and ask it to sort them too.
+
+j2-v1-4
+00:00:21.413 --> 00:00:25.873
+Now paste your own answers, and
+ask only where you disagree.
+
+j2-v1-5
+00:00:26.053 --> 00:00:27.623
+Here, three of the ten.
+
+j2-v1-6
+00:00:27.673 --> 00:00:30.443
+Then look at why you disagree on each one.
+
+j2-v1-7
+00:00:30.493 --> 00:00:33.893
+That is calibration, not productivity.
+
+j2-v1-8
+00:00:34.193 --> 00:00:35.243
+Second check.
+
+j2-v1-9
+00:00:35.293 --> 00:00:37.983
+Download the list from
+the course library page.
+
+j2-v1-10
+00:00:38.033 --> 00:00:42.893
+Then upload it to NotebookLM,
+now called Gemini Notebook.
+
+j2-v1-11
+00:00:43.093 --> 00:00:48.073
+Describe one pain in your own words,
+and ask for the three closest cases.
+
+j2-v1-12
+00:00:48.353 --> 00:00:50.353
+Here, Robert's contracts.
+
+j2-v1-13
+00:00:55.385 --> 00:00:58.305
+How would you adapt the
+closest case for Robert?
+
+j2-v1-14
+00:01:05.785 --> 00:01:08.275
+Adapt it, never copy it.
+
+j2-v1-15
+00:01:08.325 --> 00:01:12.645
+Robert gets his dates in a register,
+and no AI reviews his clauses.
+
+j2-v1-16
+00:01:19.085 --> 00:01:20.265
+Third check.
+
+j2-v1-17
+00:01:20.805 --> 00:01:22.635
+Before you write any recommendation,
+
+j2-v1-18
+00:01:22.685 --> 00:01:26.405
+ask Claude to check your interview
+notes for sensitive data.
+
+j2-v1-19
+00:01:31.685 --> 00:01:35.715
+A tenant's name and phone number,
+a card number, contract terms.
+
+j2-v1-20
+00:01:35.765 --> 00:01:40.005
+Each one is flagged, with its
+tier, from Internal to Restricted.
+
+j2-v1-21
+00:01:40.205 --> 00:01:42.925
+And one rule for every AI check.
+
+j2-v1-22
+00:01:42.985 --> 00:01:46.995
+Never put real client data
+into a consumer AI account.
+
+j2-v1-23
+00:01:47.045 --> 00:01:49.685
+The data in this film is invented.

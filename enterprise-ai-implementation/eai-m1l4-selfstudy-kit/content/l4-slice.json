@@ -16,7 +16,7 @@
     "title": "Process Modeling and Workflow Mapping",
     "lang": "en",
     "dir": "ltr",
-    "contentVersion": "PK1, 1 Nov 2026 (storyboard v3 + QZ1); kit 0.1.0 copy, 23 Nov 2026; round-12 films",
+    "contentVersion": "PK1, 1 Nov 2026 (storyboard v3 + QZ1); kit 0.1.0 copy, 23 Nov 2026; round-12 films; kit 0.2.1 alignment, 29 Nov 2026",
     "pilot": true,
     "slice": [
       "O1",
@@ -52,6 +52,7 @@
       "S16",
       "S17",
       "S17B",
+      "W5",
       "S18A",
       "S18",
       "S18B",
@@ -60,6 +61,7 @@
       "S19C",
       "S20",
       "S20B",
+      "W6",
       "S21",
       "S21R",
       "S22",
@@ -67,8 +69,8 @@
     ],
     "completion": {
       "rule": "finish",
-      "passMark": 80,
-      "$comment": "Kit 0.1.0 (Noy, 23 Nov 2026): the score comes from the scored questions spread along the lesson: every graded question (tracking scored: true, the film stops and the S21 check among them) counts by its one answer; neutral ones (the own-case fields, S01, S20, S22) never count. Pass mark 80, one attempt, no retake. lesson_status is incomplete until the finish, then passed (sticky) or failed with the score (\"Show failed\"); cmi.core.exit stays suspend. Replaces PK1/QZ1 (score from S21 only, 20 points per item, retake, incomplete below 80)."
+      "passMark": 70,
+      "$comment": "Kit 0.1.0 (Noy, 23 Nov 2026): the score comes from the scored questions spread along the lesson: every graded question (tracking scored: true, the film stops and the S21 check among them) counts by its one answer; neutral ones (the own-case fields, S01, S20, S22) never count. Pass mark 70 (Noy, 29 Nov 2026; was 80), one attempt, no retake. lesson_status is incomplete until the finish, then passed (sticky) or failed with the score (\"Show failed\"); cmi.core.exit stays suspend. Replaces PK1/QZ1 (score from S21 only, 20 points per item, retake, incomplete below 80)."
     },
     "lmsReport": {
       "$comment": "PK1 (Noy, 1 Nov 2026): what the LMS report shows. Each interaction goes out as fill-in, its id followed by the question in words, the learner's answer and the correct answer as text (src/tracking/describe.js), so a teacher can read Blossom's report. These ids are not questions with an answer to check and are never sent (they stay in the lesson's own data and events): the personal-path levels and the S22 takeaway.",
@@ -154,7 +156,6 @@
       "showMe": "Show me how",
       "copy": "Copy",
       "copied": "Copied",
-      "retake": "Retake now",
       "backToCheck": "Back to the check"
     },
     "attempts": {
@@ -191,10 +192,9 @@
       "revealedPlaces": "Here are the right places.",
       "allPlaced": "Every card is in its place.",
       "allPlacedNow": "Every card is in its place now.",
-      "oneMoreTry": "Not quite. One more try.",
       "changeRed": "Change the red ones, then Check.",
       "srCorrect": "Correct answer.",
-      "srWrong": "Incorrect answer. Try again.",
+      "srWrong": "Incorrect answer.",
       "srWrongFinal": "Incorrect answer.",
       "srNeutral": "Answer recorded."
     },
@@ -202,9 +202,9 @@
       "previous": "Previous",
       "next": "Next",
       "locked": {
-        "single": "Next, locked until you choose the right answer or use both attempts",
+        "single": "Next, locked until you choose an answer",
         "warmup": "Next, locked until you make a guess",
-        "multi": "Next, locked until both answers are correct or you use both attempts",
+        "multi": "Next, locked until you check your answers",
         "input": "Next, locked until you save",
         "sort": "Next, locked until every card is in its column",
         "sortDeck": "Next, locked until every card is placed and checked",
@@ -215,8 +215,8 @@
         "cases": "Next, locked until you answer all five cases",
         "fields": "Next, locked until every field has its card and is checked",
         "video": "Next, locked until the video ends and every stop is answered",
-        "fill": "Next, locked until you choose the right line for Field 7 (Gaps) or use both attempts",
-        "metric": "Next, locked until you choose the strongest metric or use both attempts",
+        "fill": "Next, locked until you choose a line for Field 7 (Gaps)",
+        "metric": "Next, locked until you choose a metric",
         "map": "Next, locked until both risk flags are placed and checked",
         "line": "Next, locked until the Start and End flags are placed and checked",
         "openWorkbook": "Next, locked until you open the workbook",
@@ -235,7 +235,7 @@
         "warmup": "Make a guess to continue.",
         "multi": "Choose two answers, then Check.",
         "input": "Fill in the fields, then Save.",
-        "sortDeck": "Place every card, then Check.",
+        "sortDeck": "Place every card to continue.",
         "label": "Place every label, then Check.",
         "pair": "Answer both situations to continue.",
         "tiles": "Open all eight fields.",
@@ -259,8 +259,8 @@
       },
       "needTiles": "Open the {n} remaining fields.",
       "needTiles1": "Open the last field.",
-      "needCards": "Place {n} more cards, then Check.",
-      "needCards1": "Place the last card, then Check.",
+      "needCards": "Place {n} more cards.",
+      "needCards1": "Place the last card.",
       "needCheck": "Press Check to continue.",
       "upNext": "Up next: {what}",
       "upNextChapter": "Up next: Chapter {n}, {title}"
@@ -276,7 +276,8 @@
       "labels": "Place every label first",
       "flags": "Place both flags first",
       "fields": "Fill every field first",
-      "red": "Change the red ones first"
+      "red": "Change the red ones first",
+      "place": "Place every card first"
     },
     "progress": {
       "card": "Card {i} of {n}",
@@ -315,8 +316,8 @@
       "takeaway": "Your takeaway",
       "itemRight": "Right",
       "itemMissed": "Missed",
-      "score": "Knowledge check",
-      "scoreLine": "{x} of {n} right ({p} of 100), attempt {a}. Pass mark: {pass} of 100.",
+      "score": "Lesson score",
+      "scoreLine": "{x} of {n} right ({p} of 100). Pass mark: {pass} of 100.",
       "empty": "Not filled in"
     },
     "slot": {
@@ -803,7 +804,7 @@
       "minutes": 1,
       "presentation": true,
       "eyebrow": "Module 1",
-      "instruction": "Click a lesson to see where today fits.",
+      "instruction": "Click a lesson to see where today fits",
       "line": "Today's map feeds Lessons 5 and 6.",
       "cue": false,
       "ghost": {
@@ -934,7 +935,7 @@
         "icon": "decide"
       },
       "minutes": 2,
-      "instruction": "Choose the cause your Lesson 1 case is most exposed to.",
+      "instruction": "Choose the cause your Lesson 1 case is most exposed to",
       "hint": "Any pick is fine. It is about your own case.",
       "stage": {
         "top": {
@@ -1018,14 +1019,13 @@
       "chapter": "ch0",
       "template": "input",
       "caseCard": true,
-      "lockedNext": "Save to continue",
       "headAbove": true,
       "step": {
         "verb": "Write",
         "icon": "write"
       },
       "minutes": 5,
-      "instruction": "Type your case from Lesson 1.",
+      "instruction": "Type your case from Lesson 1",
       "photo": {
         "src": "assets/img/l4/v2/ch1-s02-laptop-side.jpg",
         "position": "60% 50%",
@@ -1121,7 +1121,6 @@
       },
       "chapter": "ch1",
       "template": "opener",
-      "statement": true,
       "step": {
         "verb": "Read",
         "icon": "key-idea"
@@ -1134,7 +1133,9 @@
       "photo": {
         "src": "assets/img/l4/v2/ch2-w1-tangle-desk.jpg",
         "position": "60% 50%",
-        "temp": false
+        "temp": false,
+        "place": "left-middle",
+        "mirror": true
       },
       "ground": {
         "kind": "full"
@@ -1144,7 +1145,8 @@
         "s6",
         "s7",
         "v2 (9 Nov 2026): replaces the warm-up guess, which the statement answers"
-      ]
+      ],
+      "squareIcon": "key"
     },
     {
       "id": "V1",
@@ -1160,8 +1162,7 @@
         "icon": "watch"
       },
       "minutes": 5,
-      "instruction": "Watch the video. Answer the questions when it stops.",
-      "instructionPilotCopy": true,
+      "instruction": "Watch: what separates a change that works from one you fix later?",
       "title": "Two cases, same lesson",
       "showTitle": false,
       "photo": {
@@ -1172,8 +1173,6 @@
       "ground": {
         "kind": "darkblur"
       },
-      "guidingLabel": "Watch for:",
-      "guidingQuestion": "what separates a change that works from one you fix later?",
       "ghost": {
         "type": "stop",
         "target": "options-sweep",
@@ -1405,13 +1404,12 @@
       },
       "chapter": "ch1",
       "template": "sortDeck",
-      "attempts": 2,
       "step": {
         "verb": "Sort",
         "icon": "sort"
       },
       "minutes": 3,
-      "instruction": "Drag each fact from the film to the cause it shows.",
+      "instruction": "Drag each fact from the film to the cause it shows",
       "hint": "How the work flowed, or a number that checked it?",
       "ground": {
         "kind": "dots"
@@ -1534,7 +1532,7 @@
       "minutes": 2,
       "presentation": true,
       "label": "Key idea",
-      "instruction": "Don't accelerate. Deconstruct.",
+      "instruction": "Don't accelerate, deconstruct",
       "text": "Mapping separates a change that works from one you fix later.",
       "layout": "concept",
       "photo": {
@@ -1599,30 +1597,23 @@
       "lead": "Mapping shows how work really flows: who does each step, what goes in and out.",
       "points": [
         {
-          "icon": "arrows",
-          "title": "Three building blocks",
-          "text": "Trigger, steps, output"
+          "icon": "arrows"
         },
         {
-          "icon": "lanes",
-          "title": "BPMN at a glance",
-          "text": "Read it, know when to use it"
+          "icon": "lanes"
         },
         {
-          "icon": "forms",
-          "title": "The eight fields",
-          "text": "Your main working tool"
+          "icon": "forms"
         },
         {
-          "icon": "eye",
-          "title": "AS-IS rules",
-          "text": "Map what really happens"
+          "icon": "eye"
         }
       ],
       "photo": {
         "src": "assets/img/l4/v2/ch3-w2-hand-sketch.jpg",
         "position": "64% 45%",
-        "temp": false
+        "temp": false,
+        "place": "left-middle"
       },
       "ground": {
         "kind": "full"
@@ -1636,7 +1627,29 @@
         "s14",
         "s16",
         "v2 (9 Nov 2026): the chapter opener replaces the warm-up guess"
-      ]
+      ],
+      "squareIcon": "lanes",
+      "removed": {
+        "points": [
+          {
+            "title": "Three building blocks",
+            "text": "Trigger, steps, output"
+          },
+          {
+            "title": "BPMN at a glance",
+            "text": "Read it, know when to use it"
+          },
+          {
+            "title": "The eight fields",
+            "text": "Your main working tool"
+          },
+          {
+            "title": "AS-IS rules",
+            "text": "Map what really happens"
+          }
+        ],
+        "pointsWhy": "alignment 29 Nov 2026 (DECISIONS.md, CHANGES-PLAN A1 to A13): B opener, the points as icons only"
+      }
     },
     {
       "id": "K2",
@@ -1707,13 +1720,12 @@
       },
       "chapter": "ch2",
       "template": "sortDeck",
-      "attempts": 2,
       "step": {
         "verb": "Sort",
         "icon": "sort"
       },
       "minutes": 4,
-      "instruction": "Drag each HR card to its part of the process.",
+      "instruction": "Drag each HR card to its part of the process",
       "hint": "Drag a card, or click it and then click a column.",
       "hintPilotCopy": true,
       "layout": "sort-deck",
@@ -1911,14 +1923,13 @@
       },
       "chapter": "ch2",
       "template": "bpmn",
-      "attempts": 2,
       "variant": "label",
       "step": {
         "verb": "Label",
         "icon": "label"
       },
       "minutes": 3,
-      "instruction": "Drag each label to its part of the diagram.",
+      "instruction": "Drag each label to its part of the diagram",
       "hint": "Drag a label, or click it and then click its place.",
       "hintPilotCopy": true,
       "layout": "bpmn-label",
@@ -2037,14 +2048,13 @@
       },
       "chapter": "ch2",
       "template": "decision",
-      "attempts": 2,
       "step": {
         "verb": "Decide",
         "icon": "decide"
       },
       "variant": "pair",
       "minutes": 3,
-      "instruction": "Pick the right format for this situation.",
+      "instruction": "Pick the right format for this situation",
       "hint": "Ask how fast you need it and who will use it.",
       "layout": "wide",
       "answerLabel": "Your answer",
@@ -2145,14 +2155,13 @@
       },
       "chapter": "ch2",
       "template": "explorer",
-      "attempts": 2,
       "step": {
         "verb": "Explore",
         "icon": "explore"
       },
       "variant": "tiles",
       "minutes": 5,
-      "instruction": "Open all eight fields.",
+      "instruction": "Open all eight fields",
       "hint": "Open each tile to read what the field asks.",
       "layout": "tiles",
       "ghost": {
@@ -2241,14 +2250,13 @@
       },
       "chapter": "ch2",
       "template": "decision",
-      "attempts": 2,
       "step": {
         "verb": "Spot",
         "icon": "eye"
       },
       "variant": "rounds",
       "minutes": 4,
-      "instruction": "Find which AS-IS rule this map line breaks.",
+      "instruction": "Choose the AS-IS rule this map line breaks",
       "hint": "Compare the line with what really happens on a normal day.",
       "layout": "wide",
       "terms": [
@@ -2370,13 +2378,12 @@
       "chapter": "ch2",
       "template": "input",
       "caseCard": true,
-      "lockedNext": "Save to continue",
       "step": {
         "verb": "Sketch",
         "icon": "sketch"
       },
       "minutes": 4,
-      "instruction": "Sketch your own case in three parts.",
+      "instruction": "Type your own case in three parts",
       "arrange": "chain",
       "stage": {
         "top": {
@@ -2486,35 +2493,28 @@
       },
       "minutes": 1,
       "presentation": true,
-      "instruction": "Map the HR case from Lesson 1, field by field",
+      "instruction": "The HR case, field by field",
       "lead": "A worked example before your own case: repeat HR questions at a 400-person company.",
       "points": [
         {
-          "icon": "route",
-          "title": "Fields 1 to 4",
-          "text": "The process frame"
+          "icon": "route"
         },
         {
-          "icon": "database",
-          "title": "Fields 5 and 6",
-          "text": "Knowledge, sensitivity, control"
+          "icon": "database"
         },
         {
-          "icon": "gauge",
-          "title": "Fields 7 and 8",
-          "text": "Gaps and a success metric"
+          "icon": "gauge"
         },
         {
-          "icon": "flag",
-          "title": "The full map",
-          "text": "Where a question gets lost"
+          "icon": "flag"
         }
       ],
       "photo": {
         "src": "assets/img/l4/v2/ch4-w3-film-staffer.jpg",
         "position": "50% 45%",
         "temp": false,
-        "mirror": true
+        "mirror": true,
+        "place": "left-middle"
       },
       "ground": {
         "kind": "full"
@@ -2527,7 +2527,29 @@
         "s19",
         "s20",
         "v2 (9 Nov 2026): the chapter opener replaces the warm-up guess"
-      ]
+      ],
+      "squareIcon": "forms",
+      "removed": {
+        "points": [
+          {
+            "title": "Fields 1 to 4",
+            "text": "The process frame"
+          },
+          {
+            "title": "Fields 5 and 6",
+            "text": "Knowledge, sensitivity, control"
+          },
+          {
+            "title": "Fields 7 and 8",
+            "text": "Gaps and a success metric"
+          },
+          {
+            "title": "The full map",
+            "text": "Where a question gets lost"
+          }
+        ],
+        "pointsWhy": "alignment 29 Nov 2026 (DECISIONS.md, CHANGES-PLAN A1 to A13): B opener, the points as icons only"
+      }
     },
     {
       "id": "V2",
@@ -2538,14 +2560,12 @@
       },
       "chapter": "ch3",
       "template": "video",
-      "guidingLabel": "Watch for:",
       "step": {
         "verb": "Watch",
         "icon": "watch"
       },
       "minutes": 5,
-      "instruction": "Watch the video. Answer the questions when it stops.",
-      "instructionPilotCopy": true,
+      "instruction": "Watch: how do you turn about 90 messy requests a month into a map you can check later?",
       "title": "Mapping the HR case",
       "showTitle": false,
       "photo": {
@@ -2556,7 +2576,6 @@
       "ground": {
         "kind": "darkblur"
       },
-      "guidingQuestion": "How do you turn about 90 messy requests a month into a map you can check later?",
       "ghost": {
         "type": "stop",
         "target": "options-sweep",
@@ -2819,13 +2838,12 @@
       },
       "chapter": "ch3",
       "template": "sortDeck",
-      "attempts": 2,
       "step": {
         "verb": "Sort",
         "icon": "sort"
       },
       "minutes": 4,
-      "instruction": "Drag each card to its part of Field 5 (Sources).",
+      "instruction": "Drag each card to its part of Field 5 (Sources)",
       "hint": "Drag a card, or click it and then click a column.",
       "layout": "sort-deck",
       "hintShown": true,
@@ -3129,14 +3147,13 @@
       },
       "chapter": "ch3",
       "template": "decision",
-      "attempts": 2,
       "step": {
         "verb": "Decide",
         "icon": "decide"
       },
       "variant": "fill",
       "minutes": 2,
-      "instruction": "Choose what to write in Field 7.",
+      "instruction": "Choose what to write in Field 7",
       "hint": "Write what is true on a normal day, even if it looks bad.",
       "layout": "wide",
       "terms": [
@@ -3383,14 +3400,13 @@
       },
       "chapter": "ch3",
       "template": "decision",
-      "attempts": 2,
       "step": {
         "verb": "Measure",
         "icon": "gauge"
       },
       "variant": "metric",
       "minutes": 3,
-      "instruction": "Pick the strongest success metric.",
+      "instruction": "Pick the strongest success metric",
       "hint": "Ask: three months from now, could someone check it?",
       "layout": "wide",
       "terms": [
@@ -3640,7 +3656,6 @@
       },
       "chapter": "ch3",
       "template": "flags",
-      "attempts": 2,
       "variant": "map",
       "step": {
         "verb": "Flag",
@@ -3892,13 +3907,12 @@
       "chapter": "ch3",
       "template": "input",
       "caseCard": true,
-      "lockedNext": "Save to continue",
       "step": {
         "verb": "Write",
         "icon": "write"
       },
       "minutes": 2,
-      "instruction": "Set one success metric for your case.",
+      "instruction": "Type one success metric for your case",
       "hint": "A rough number is fine. You refine it in Chapter {ch5}.",
       "arrange": "chain",
       "stage": {
@@ -4006,34 +4020,27 @@
       },
       "minutes": 1,
       "presentation": true,
-      "instruction": "Read the HR map like an implementer",
+      "instruction": "Read the HR map critically",
       "lead": "Before anyone adds AI, check the map at four points.",
       "points": [
         {
-          "icon": "start",
-          "title": "Boundaries",
-          "text": "Where it starts and ends"
+          "icon": "start"
         },
         {
-          "icon": "arrows",
-          "title": "Handoffs",
-          "text": "Where a question gets lost"
+          "icon": "arrows"
         },
         {
-          "icon": "hourglass",
-          "title": "Bottlenecks",
-          "text": "Speed a step up, or remove it"
+          "icon": "hourglass"
         },
         {
-          "icon": "fork",
-          "title": "Where AI fits",
-          "text": "What AI takes, what a person keeps"
+          "icon": "fork"
         }
       ],
       "photo": {
         "src": "assets/img/l4/v2/ch5-w4-map-handoff.jpg",
         "position": "60% 40%",
-        "temp": false
+        "temp": false,
+        "place": "left-middle"
       },
       "ground": {
         "kind": "full"
@@ -4047,9 +4054,28 @@
         "s32",
         "s33"
       ],
-      "styles": [
-        "opener-left"
-      ]
+      "squareIcon": "eye",
+      "removed": {
+        "points": [
+          {
+            "title": "Boundaries",
+            "text": "Where it starts and ends"
+          },
+          {
+            "title": "Handoffs",
+            "text": "Where a question gets lost"
+          },
+          {
+            "title": "Bottlenecks",
+            "text": "Speed a step up, or remove it"
+          },
+          {
+            "title": "Where AI fits",
+            "text": "What AI takes, what a person keeps"
+          }
+        ],
+        "pointsWhy": "alignment 29 Nov 2026 (DECISIONS.md, CHANGES-PLAN A1 to A13): B opener, the points as icons only"
+      }
     },
     {
       "id": "S13",
@@ -4061,15 +4087,14 @@
       },
       "chapter": "ch4",
       "template": "flags",
-      "attempts": 2,
       "variant": "line",
       "step": {
         "verb": "Scope",
         "icon": "start"
       },
       "minutes": 3,
-      "instruction": "Click the step where the HR process starts.",
-      "instructionEnd": "Now click the step where it ends.",
+      "instruction": "Click the step where the HR process starts",
+      "instructionEnd": "Now click the step where it ends",
       "lead": "A process starts with a trigger from outside, and ends when someone receives the result.",
       "photo": {
         "src": "assets/img/l4/v2/ch5-w4-map-handoff.jpg",
@@ -4185,7 +4210,7 @@
         "icon": "document"
       },
       "minutes": 3,
-      "instruction": "Choose the four things the map must record at this handoff.",
+      "instruction": "Choose the four things the map must record at this handoff",
       "terms": [
         "handoff"
       ],
@@ -4350,14 +4375,13 @@
       },
       "chapter": "ch4",
       "template": "decision",
-      "attempts": 2,
       "step": {
         "verb": "Ask",
         "icon": "decide"
       },
       "variant": "single",
       "minutes": 3,
-      "instruction": "Choose the first question to ask about this bottleneck.",
+      "instruction": "Choose the first question to ask about this bottleneck",
       "terms": [
         "bottleneck"
       ],
@@ -4624,13 +4648,12 @@
       },
       "chapter": "ch4",
       "template": "sortDeck",
-      "attempts": 2,
       "step": {
         "verb": "Sort",
         "icon": "sort"
       },
       "minutes": 5,
-      "instruction": "Drag each card to Good fit or Poor fit.",
+      "instruction": "Drag each card to Good fit or Poor fit",
       "photo": {
         "src": "assets/img/l4/v2/ch5-s15-stack-hourglass.jpg",
         "position": "48% 50%",
@@ -4920,13 +4943,12 @@
       "chapter": "ch4",
       "template": "decision",
       "variant": "cases",
-      "attempts": 2,
       "step": {
         "verb": "Spot",
         "icon": "eye"
       },
       "minutes": 5,
-      "instruction": "Choose the mistake this case shows.",
+      "instruction": "Choose the mistake this case shows",
       "photo": {
         "src": "assets/img/l4/v2/ch5-w4-map-handoff.jpg",
         "position": "60% 40%",
@@ -5190,13 +5212,12 @@
       "chapter": "ch4",
       "template": "input",
       "caseCard": true,
-      "lockedNext": "Save to continue",
       "step": {
         "verb": "Write",
         "icon": "write"
       },
       "minutes": 3,
-      "instruction": "Type one step for AI and one for a person.",
+      "instruction": "Type one step for AI and one for a person",
       "ground": {
         "kind": "dots"
       },
@@ -5290,30 +5311,23 @@
       "lead": "One short practice, then the same eight fields on your own case.",
       "points": [
         {
-          "icon": "arrows",
-          "title": "Practise first",
-          "text": "On another Lesson 1 case"
+          "icon": "arrows"
         },
         {
-          "icon": "shield",
-          "title": "Keep it safe",
-          "text": "Roles, never names"
+          "icon": "shield"
         },
         {
-          "icon": "workbook",
-          "title": "Fill the workbook",
-          "text": "Then export a PDF"
+          "icon": "workbook"
         },
         {
-          "icon": "check-circle",
-          "title": "Check your map",
-          "text": "Three questions before Lesson 5"
+          "icon": "check-circle"
         }
       ],
       "photo": {
         "src": "assets/img/l4/v2/ch6-w5-hands-notes.jpg",
         "position": "64% 45%",
-        "temp": false
+        "temp": false,
+        "place": "left-middle"
       },
       "ground": {
         "kind": "full"
@@ -5324,7 +5338,29 @@
         "s44",
         "s36",
         "v2 (9 Nov 2026): new chapter opener"
-      ]
+      ],
+      "squareIcon": "workbook",
+      "removed": {
+        "points": [
+          {
+            "title": "Practise first",
+            "text": "On another Lesson 1 case"
+          },
+          {
+            "title": "Keep it safe",
+            "text": "Roles, never names"
+          },
+          {
+            "title": "Fill the workbook",
+            "text": "Then export a PDF"
+          },
+          {
+            "title": "Check your map",
+            "text": "Three questions before Lesson 5"
+          }
+        ],
+        "pointsWhy": "alignment 29 Nov 2026 (DECISIONS.md, CHANGES-PLAN A1 to A13): B opener, the points as icons only"
+      }
     },
     {
       "id": "S18A",
@@ -5337,13 +5373,12 @@
       "chapter": "ch5",
       "template": "decision",
       "variant": "fields",
-      "attempts": 2,
       "step": {
         "verb": "Match",
         "icon": "arrows"
       },
       "minutes": 4,
-      "instruction": "Choose the card for each field.",
+      "instruction": "Choose the card for each field",
       "hint": "Same eight fields. Your own case comes next.",
       "layout": "focus",
       "header": "Practice case: sales call summaries",
@@ -5443,7 +5478,6 @@
       },
       "chapter": "ch5",
       "template": "decision",
-      "attempts": 2,
       "step": {
         "verb": "Decide",
         "icon": "decide"
@@ -5451,7 +5485,7 @@
       "variant": "single",
       "scene": "stage",
       "minutes": 2,
-      "instruction": "Choose what you write in the workbook.",
+      "instruction": "Choose what you write in the workbook",
       "hint": "Before you write anything, remove names and identifying details.",
       "layout": "stage-decision",
       "onePanel": true,
@@ -5529,14 +5563,13 @@
       },
       "chapter": "ch5",
       "template": "input",
-      "lockedNext": "Save to continue",
       "caseCard": true,
       "step": {
         "verb": "Write",
         "icon": "write"
       },
       "minutes": 2,
-      "instruction": "Check your case title, then save it.",
+      "instruction": "Check your case title, then save it",
       "hint": "A general name, e.g. Sales call summaries. No client or person names.",
       "stage": {
         "top": {
@@ -5668,7 +5701,7 @@
         "join": true
       },
       "minutes": 40,
-      "instruction": "Open the workbook and map your case.",
+      "instruction": "Open the workbook and map your case",
       "upNext": "When your PDF is exported, press Next.",
       "hint": "Unknown? Write 'unclear'. It is a valid answer.",
       "previewFX4": {
@@ -5795,7 +5828,7 @@
       },
       "variant": "selfcheck",
       "minutes": 5,
-      "instruction": "Check your map against three questions.",
+      "instruction": "Check your map against three questions",
       "hint": "Answer honestly. 'Not yet' gives you one fix to make.",
       "stage": {
         "top": {
@@ -5902,7 +5935,7 @@
       },
       "variant": "risk",
       "minutes": 2,
-      "instruction": "Choose the mistake your map is most at risk of.",
+      "instruction": "Choose the mistake your map is most at risk of",
       "hint": "The five mistakes from Chapter {ch4}. Any pick is fine.",
       "ghost": {
         "type": "choice",
@@ -5989,38 +6022,29 @@
       "minutes": 1,
       "presentation": true,
       "instruction": "What you can now do",
-      "lead": "A short check follows: 6 questions, pass mark 80.",
+      "lead": "Six questions on what you can now do, then your takeaway.",
       "points": [
         {
-          "icon": "arrows",
-          "title": "Roles and handoffs",
-          "text": "Who is involved, where it passes"
+          "icon": "arrows"
         },
         {
-          "icon": "database",
-          "title": "Sources and sensitivity",
-          "text": "Owners and tags"
+          "icon": "database"
         },
         {
-          "icon": "shield-check",
-          "title": "Controls and gaps",
-          "text": "'Unclear' included"
+          "icon": "shield-check"
         },
         {
-          "icon": "target",
-          "title": "A measurable metric",
-          "text": "A baseline and a target"
+          "icon": "target"
         },
         {
-          "icon": "fork",
-          "title": "Where AI fits",
-          "text": "And where a person decides"
+          "icon": "fork"
         }
       ],
       "photo": {
         "src": "assets/img/l4/v2/ch7-w6-map-done.jpg",
         "position": "66% 45%",
-        "temp": false
+        "temp": false,
+        "place": "left-middle"
       },
       "ground": {
         "kind": "full"
@@ -6030,9 +6054,32 @@
         "s39 (the five learning outcomes, from O3 where they were parked)",
         "v2 (9 Nov 2026): new chapter opener"
       ],
-      "styles": [
-        "opener-left"
-      ]
+      "squareIcon": "flag",
+      "removed": {
+        "points": [
+          {
+            "title": "Roles and handoffs",
+            "text": "Who is involved, where it passes"
+          },
+          {
+            "title": "Sources and sensitivity",
+            "text": "Owners and tags"
+          },
+          {
+            "title": "Controls and gaps",
+            "text": "'Unclear' included"
+          },
+          {
+            "title": "A measurable metric",
+            "text": "A baseline and a target"
+          },
+          {
+            "title": "Where AI fits",
+            "text": "And where a person decides"
+          }
+        ],
+        "pointsWhy": "alignment 29 Nov 2026 (DECISIONS.md, CHANGES-PLAN A1 to A13): B opener, the points as icons only"
+      }
     },
     {
       "id": "S21",
@@ -6081,37 +6128,7 @@
               "correct": false,
               "feedback": "The receiver may not know what happened before. The map hides the most dangerous moment in the process."
             }
-          ],
-          "b": {
-            "trackingId": "L4_S21_1b",
-            "stem": "Lesson 1 case: student inquiries. Field 4 (Handoffs) says 'Coordinator to dean's office.' What is missing?",
-            "options": [
-              {
-                "id": "a",
-                "label": "A rule that coordinators forward within a day",
-                "correct": false,
-                "feedback": "That adds a rule nobody follows today. Record the handoff as it really happens first."
-              },
-              {
-                "id": "b",
-                "label": "What passes, and what if nobody is available",
-                "correct": true,
-                "feedback": "From and to are there. Without what passes and the unavailable case, an inquiry stalls between offices."
-              },
-              {
-                "id": "c",
-                "label": "An AI agent that forwards inquiries",
-                "correct": false,
-                "feedback": "That tool does not exist today. The handoff itself stays as vague as before."
-              },
-              {
-                "id": "d",
-                "label": "Nothing more: the dean's office knows the history",
-                "correct": false,
-                "feedback": "Never assume the receiver knows what happened before. This is the most dangerous moment in the process."
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "i2",
@@ -6143,37 +6160,7 @@
               "correct": false,
               "feedback": "There is no breakdown of categories yet. A solution here stands on unknown foundations."
             }
-          ],
-          "b": {
-            "trackingId": "L4_S21_2b",
-            "stem": "Lesson 1 case: customer service. Which step suits AI first?",
-            "options": [
-              {
-                "id": "a",
-                "label": "Approving refunds above a set amount",
-                "correct": false,
-                "feedback": "Money is at stake and a wrong call is costly. That decision stays with a person."
-              },
-              {
-                "id": "b",
-                "label": "Turning free-text complaints into a topic and urgency",
-                "correct": true,
-                "feedback": "Unstructured text in, a structured label out, at low risk. A person still handles the hard cases."
-              },
-              {
-                "id": "c",
-                "label": "Handling escalated, angry customers on its own",
-                "correct": false,
-                "feedback": "Escalations need empathy and judgment. That is where quality dropped in the fintech case."
-              },
-              {
-                "id": "d",
-                "label": "Rerouting requests before routing is mapped",
-                "correct": false,
-                "feedback": "A disorganized process gets fixed first. AI on top would only speed up the disorder."
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "i3",
@@ -6205,37 +6192,7 @@
               "correct": false,
               "feedback": "That is a feeling, not a number. Nobody could check it later."
             }
-          ],
-          "b": {
-            "trackingId": "L4_S21_3b",
-            "stem": "Lesson 1 case: course feedback. Reading takes 3 to 4 hours per course. Nobody times it. Baseline?",
-            "options": [
-              {
-                "id": "a",
-                "label": "About 3.5 hours per course, marked as estimated",
-                "correct": true,
-                "feedback": "You know the range, so estimate and mark it. An estimated baseline beats none."
-              },
-              {
-                "id": "b",
-                "label": "Nothing until someone times it",
-                "correct": false,
-                "feedback": "Field 8 (Metric) stays empty. In three months, nobody can show whether anything changed."
-              },
-              {
-                "id": "c",
-                "label": "The target, once a tool is chosen",
-                "correct": false,
-                "feedback": "That shows where you hope to land, and nothing about where you stand now."
-              },
-              {
-                "id": "d",
-                "label": "'Much less reading time' for now",
-                "correct": false,
-                "feedback": "That is a feeling, not a number. Nobody could check it later."
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "i4",
@@ -6267,37 +6224,7 @@
               "correct": true,
               "feedback": "Nobody can even estimate the share, so 'unclear' is the honest answer. It shows what to check before Lesson 5."
             }
-          ],
-          "b": {
-            "trackingId": "L4_S21_4b",
-            "stem": "Lesson 1 case: weekly report. Nobody knows who reads it. Where does this go?",
-            "options": [
-              {
-                "id": "a",
-                "label": "Field 3: add a step to survey readers",
-                "correct": false,
-                "feedback": "That adds a step while mapping. The unknown itself stays off the map."
-              },
-              {
-                "id": "b",
-                "label": "Field 6: the manager approves each report",
-                "correct": false,
-                "feedback": "That records a control nobody reported. Lesson 5 would rely on a check that may not exist."
-              },
-              {
-                "id": "c",
-                "label": "Field 8: target more readers",
-                "correct": false,
-                "feedback": "A target with no baseline, while the real problem, that nobody knows the readers, stays hidden."
-              },
-              {
-                "id": "d",
-                "label": "Field 7: 'unclear', to investigate first",
-                "correct": true,
-                "feedback": "Nobody can even estimate who reads it, so 'unclear' is the honest answer to check before Lesson 5."
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "i6",
@@ -6329,44 +6256,14 @@
               "correct": false,
               "feedback": "Public or not, a source goes stale without an owner. Outdated terms then reach every applicant."
             }
-          ],
-          "b": {
-            "trackingId": "L4_S21_6b",
-            "stem": "Lesson 1 case: weekly report. KPIs come from a sheet finance keeps current. Field 5 (Sources) owner?",
-            "options": [
-              {
-                "id": "a",
-                "label": "The operations manager, who uses it weekly",
-                "correct": false,
-                "feedback": "Using a source is not keeping it current. When the sheet goes stale, the map points to the wrong person."
-              },
-              {
-                "id": "b",
-                "label": "Management, who read the final report",
-                "correct": false,
-                "feedback": "Readers of the output own no source. Field 5 names who keeps each source current."
-              },
-              {
-                "id": "c",
-                "label": "The finance team, which keeps it current",
-                "correct": true,
-                "feedback": "The owner is the role that keeps a source correct. When numbers go stale, the map names who fixes them."
-              },
-              {
-                "id": "d",
-                "label": "No one: a sheet is data, not a policy",
-                "correct": false,
-                "feedback": "Data sources need owners too. A sheet nobody keeps current feeds wrong numbers into every report."
-              }
-            ]
-          }
+          ]
         },
         {
           "id": "i5",
           "kind": "tiles",
           "select": 2,
           "trackingId": "L4_S21_5",
-          "instruction": "Find the two errors in this AI-drafted HR map.",
+          "instruction": "Find the two errors in this AI-drafted HR map",
           "hint": "Select two.",
           "tiles": [
             {
@@ -6417,66 +6314,10 @@
               "correct": false,
               "feedback": "This line matches the HR map. Compare each line with what the map really says."
             }
-          ],
-          "b": {
-            "trackingId": "L4_S21_5b",
-            "instruction": "Find the two errors in this AI-drafted map.",
-            "hint": "Select two.",
-            "tiles": [
-              {
-                "n": 1,
-                "text": "Sales call summaries",
-                "correct": false,
-                "feedback": "This line matches the case. Compare each line with what really happens today."
-              },
-              {
-                "n": 2,
-                "text": "A sales call ends",
-                "correct": false,
-                "feedback": "This line matches the case. Compare each line with what really happens today."
-              },
-              {
-                "n": 3,
-                "text": "AI drafts the summary; the rep approves it",
-                "correct": true,
-                "feedback": "An AI step nobody runs today. The AS-IS map now shows a future tool, and the real step is lost."
-              },
-              {
-                "n": 4,
-                "text": "Rep to sales manager, by email",
-                "correct": false,
-                "feedback": "This line matches the case. Compare each line with what really happens today."
-              },
-              {
-                "n": 5,
-                "text": "CRM client notes, sales manager, PUBLIC",
-                "correct": true,
-                "feedback": "Client notes are not public. Tagged PUBLIC, they could be pasted into any tool. Tag them CONFIDENTIAL."
-              },
-              {
-                "n": 6,
-                "text": "No formal control",
-                "correct": false,
-                "feedback": "This line matches the case. Compare each line with what really happens today."
-              },
-              {
-                "n": 7,
-                "text": "Unclear whether managers read the summaries",
-                "correct": false,
-                "feedback": "This line matches the case. Compare each line with what really happens today."
-              },
-              {
-                "n": 8,
-                "text": "About 2 days now, same day in 3 months",
-                "correct": false,
-                "feedback": "This line matches the case. Compare each line with what really happens today."
-              }
-            ]
-          }
+          ]
         }
       ],
       "advance": "after-all-items",
-      "shuffleOnRetake": true,
       "tracking": [
         {
           "id": "L4_S21_1",
@@ -6526,61 +6367,6 @@
           "scored": true,
           "bloom": "Evaluate",
           "result": "graded"
-        },
-        {
-          "id": "L4_S21_1b",
-          "version": "b",
-          "type": "choice",
-          "correctResponse": "b",
-          "scored": true,
-          "bloom": "Analyze",
-          "result": "graded"
-        },
-        {
-          "id": "L4_S21_2b",
-          "version": "b",
-          "type": "choice",
-          "correctResponse": "b",
-          "scored": true,
-          "bloom": "Apply",
-          "result": "graded"
-        },
-        {
-          "id": "L4_S21_3b",
-          "version": "b",
-          "type": "choice",
-          "correctResponse": "a",
-          "scored": true,
-          "bloom": "Apply",
-          "result": "graded"
-        },
-        {
-          "id": "L4_S21_4b",
-          "version": "b",
-          "type": "choice",
-          "correctResponse": "d",
-          "scored": true,
-          "bloom": "Analyze",
-          "result": "graded"
-        },
-        {
-          "id": "L4_S21_6b",
-          "version": "b",
-          "type": "choice",
-          "correctResponse": "c",
-          "scored": true,
-          "bloom": "Apply",
-          "result": "graded"
-        },
-        {
-          "id": "L4_S21_5b",
-          "version": "b",
-          "type": "choice",
-          "multiple": true,
-          "correctResponse": "3,5",
-          "scored": true,
-          "bloom": "Evaluate",
-          "result": "graded"
         }
       ],
       "sources": [
@@ -6598,7 +6384,8 @@
         "L1 booklet Cases 2, 5, 6",
         "HW2 (fluent but wrong AI output)",
         "FX3 (25 Oct 2026): version b of every item, approved text; a on the first attempt, b on a retake, alternating",
-        "QZ1 (1 Nov 2026): item 6 on Goal 2, the owner of a knowledge source (s22, S09), so a learner may miss two items and pass"
+        "QZ1 (1 Nov 2026): item 6 on Goal 2, the owner of a knowledge source (s22, S09), so a learner may miss two items and pass",
+        "alignment 29 Nov 2026 (DECISIONS.md, CHANGES-PLAN A1 to A13): version b of every item removed (one attempt, no retake)"
       ],
       "photo": {
         "src": "assets/img/l4/v2/ch7-w6-map-done.jpg",
@@ -6624,57 +6411,17 @@
         "icon": "gauge"
       },
       "minutes": 2,
-      "instruction": "You got {x} of {n} right.",
+      "instruction": "You got {x} of {n} right",
       "from": "S21",
       "passed": {
         "chip": "Passed",
         "text": "You can map a process and judge where AI fits."
       },
       "notPassed": {
-        "chip": "Not passed yet",
+        "chip": "Not passed",
         "text": "Review what you missed."
       },
       "reviewLabel": "Review Chapter {n}",
-      "missed": [
-        {
-          "item": "i1",
-          "stem": "Field 4 handoff",
-          "text": "Handoff parts",
-          "screen": "S14"
-        },
-        {
-          "item": "i2",
-          "stem": "First AI step",
-          "text": "Good fits for AI",
-          "screen": "K4"
-        },
-        {
-          "item": "i3",
-          "stem": "Report baseline",
-          "stemB": "Feedback baseline",
-          "text": "Baseline, target, date",
-          "screen": "S11"
-        },
-        {
-          "item": "i4",
-          "stem": "Field 7 (Gaps): unknowns",
-          "text": "Why 'unclear' is valid",
-          "screen": "S10"
-        },
-        {
-          "item": "i6",
-          "stem": "Source owner",
-          "text": "Source owners",
-          "screen": "S09"
-        },
-        {
-          "item": "i5",
-          "stem": "HR map errors",
-          "stemB": "Sales map errors",
-          "text": "The HR map",
-          "screen": "S12"
-        }
-      ],
       "ringAlt": "{p} of 100",
       "ringAltPilotCopy": true,
       "tracking": [],
@@ -6694,7 +6441,7 @@
       "ground": {
         "kind": "darkblur"
       },
-      "passNote": "Your score: {p} of 100. Pass mark: 80.",
+      "passNote": "Your score: {p} of 100. Pass mark: {pass}.",
       "pilotCopy": [
         "kit 0.1.0: the heading, the pass-mark line and the not-passed line (the lesson score, one attempt; EAI-FIX-LIST A0, A6)"
       ]
@@ -6716,7 +6463,7 @@
       "scene": "stage",
       "variant": "close",
       "minutes": 3,
-      "instruction": "Pick the takeaway your map proves most.",
+      "instruction": "Pick the takeaway your map proves most",
       "hint": "Without your full map, Lesson 5 cannot run for you.",
       "layout": "stage-decision",
       "options": [
@@ -6740,7 +6487,7 @@
         }
       ],
       "step2": {
-        "instruction": "Keep your map PDF for Lesson 5.",
+        "instruction": "Keep your map PDF for Lesson 5",
         "bridge": {
           "icon": "map",
           "text": "Your workbook PDF is your map. Lesson 5 opens by copying it in, then turns it into your AI architecture."
@@ -6820,14 +6567,12 @@
       "minutes": 0,
       "instruction": "Lesson complete",
       "accent": "complete",
-      "sub": "Process Modeling and Workflow Mapping · Module 1 · Lesson 4",
       "passed": {
         "chip": "Passed"
       },
       "notPassed": {
-        "chip": "Not passed yet"
+        "chip": "Not passed"
       },
-      "next": "Next: Lesson 5, self-study. Keep your map PDF ready.",
       "homework": {
         "href": "@links.homework"
       },
@@ -6843,7 +6588,10 @@
       },
       "removed": {
         "notPassedHint": "You can retake the knowledge check in Wrap-up at any time.",
-        "notPassedHintWhy": "kit 0.1.0: one attempt, no retake (Noy, 23 Nov 2026)"
+        "notPassedHintWhy": "kit 0.1.0: one attempt, no retake (Noy, 23 Nov 2026)",
+        "sub": "Process Modeling and Workflow Mapping · Module 1 · Lesson 4",
+        "next": "Next: Lesson 5, self-study. Keep your map PDF ready.",
+        "why": "alignment 29 Nov 2026 (DECISIONS.md, CHANGES-PLAN A1 to A13): B minimal end, no sub, no next line"
       }
     }
   ]

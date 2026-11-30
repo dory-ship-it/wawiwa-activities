@@ -1,21 +1,28 @@
 // Sort deck (S04, S09, S16), FX5 (Noy, 8 Nov 2026: "look at Rise's sorting"): on the Focus wash, no panel.
-//   head     the instruction (h1) left; "Show me how" right (the hand plays on arrival)
+//   head     the instruction (h1) left; "Show me how" and Check right
 //   deck     ONE card at a time, centred, the cards still to come behind it, the count under it
-//   card     the feedback card, centred under the deck (its own card, apart from the deck): only after
-//            a wrong drop (the card's line for that column) and at the end
+//   card     the feedback card, centred under the deck (its own card, apart from the deck)
 //   columns  the piles, lower, with space above them; they light up while a card is picked up
-// Every drop is judged at once (no Check): a right drop stays in its pile with a teal check and its tag
-// (why it belongs there); a wrong drop shows red with a cross for a moment, then the card goes to the
-// back of the deck and the feedback card says why. A card dropped wrong twice moves to its right pile
-// (dashed, its tag, "Here are the right places." and why). Next unlocks when every card is in its pile.
 // Drag and drop, click the card then a pile, or the keyboard (src/drag.js).
-// Tracking: the same one matching interaction as before, once, when the last card is placed: each card's
-// FIRST pile ("1.a,2.b,..."), correct only if every first drop was right; when any card needed another
-// drop, one retry follows with the final piles.
-import { h, fmt, reducedMotion } from '../util.js?v=4fd882f5';
-import { glyph, icon } from '../icons.js?v=4fd882f5';
-import { layout } from './stage.js?v=4fd882f5';
-import { dragDrop } from '../drag.js?v=4fd882f5';
+//
+// Two checks (kit 0.2.0, Noy 29 Nov 2026: the default; scored or not). Nothing is judged while the cards go down:
+// a placed card is plain (no mark, no tag) and can be picked up again and moved to another pile. Check stays locked
+// until every card is placed ("Place every card to continue"). The first Check: the right cards stay (teal, their
+// tag, locked), the wrong ones turn red in the pile where they are, WITHOUT showing where they belong ("Not quite.
+// Try again."); Check locks until every red card was moved. The second Check: every card goes to its right pile
+// (a card moved by the lesson is dashed, its tag and "why" on click), and the feedback card says why. All right at
+// the first Check: done, with the closing line.
+// Tracking: one matching interaction, once, with the FINAL piles ("1.a,2.b,...": the piles at the deciding Check),
+// correct only if every card was right then. No retry is sent.
+//
+// screen.mode "instant" (0.1.0's behaviour, kept for older lessons; tools/check.mjs warns): every drop judged at once,
+// a wrong drop red for a moment and back to the deck with its line, a card wrong twice moved to its right pile;
+// tracking: each card's FIRST pile, one retry with the final piles when any first drop was wrong.
+import { h, fmt, reducedMotion } from '../util.js?v=d6ac81c6';
+import { glyph, icon } from '../icons.js?v=d6ac81c6';
+import { layout } from './stage.js?v=d6ac81c6';
+import { dragDrop } from '../drag.js?v=d6ac81c6';
+import { checkButton } from './decision.js?v=d6ac81c6';
 
 const keyOf = (c) => String(c.id ?? c.n);
 const COLS_TOP = 304, GAP = 17.92, WRONG_MS = 750; // stage px in main
@@ -23,11 +30,16 @@ const COLS_TOP = 304, GAP = 17.92, WRONG_MS = 750; // stage px in main
 export const sortDeck = {
   mount(ctx) {
     const { screen, ui, zones } = ctx;
+    const instant = screen.mode === 'instant';
     const cards = screen.cards;
+    const byKey = Object.fromEntries(cards.map((c) => [keyOf(c), c]));
     const trackingId = screen.tracking[0].id;
-    const first = {};   // key -> the first pile
-    const misses = {};  // key -> wrong drops so far
-    const done = new Set(); // keys placed (right, or shown after two misses)
+    const first = {};   // instant: key -> the first pile
+    const misses = {};  // instant: key -> wrong drops so far
+    const done = new Set(); // instant: keys placed (right, or shown after two misses)
+    const at = {};      // two checks: key -> the pile it is in now
+    const fixed = new Set(); // two checks: keys judged right at the first Check (locked)
+    let checks = 0;
     let queue = cards.map((_, k) => k), qi = 0, over = false;
 
     /* ---- piles ---- */
@@ -54,16 +66,16 @@ export const sortDeck = {
     const live = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });
     const help = h('span', { class: 'w-sr-only', id: helpId }, fmt(ui.drag.help, { n: cols.length }));
     const deck = h('div', { class: 'w-sdeck', dataset: { interaction: '' } }, stack, counter, help, live);
-    // DM S07 (screen.feedbackBeside): the feedback card beside the deck, so the piles start right under it
-    // (Noy, 15 Nov 2026: the feedback at the bottom of the screen, between Previous and Next: screen.feedbackBottom)
-    const besideDeck = !!screen.feedbackBottom;
-    const float = h('div', { class: besideDeck ? 'w-float d-float d-float-sort' : 'w-float w-float-under' }, zones.band);
+    // (0.1.0's screen.feedbackBottom, the card between Previous and Next, is gone in 0.2.0: the feedback card sits
+    // under the deck, over the piles, on every sort; check.mjs warns on the old option)
+    const float = h('div', { class: 'w-float w-float-under' }, zones.band);
 
     const cur = () => cards[queue[qi]];
-    const dd = dragDrop({ ui, live, targets: cols, nameOf: () => cur().text, onDrop: (_, col) => dropOn(col) });
+    const dd = dragDrop({ ui, live, targets: cols, nameOf: (el) => (el === card ? cur()?.text : byKey[el.dataset.card]?.text), onDrop: (el, col) => (instant ? dropOn(col) : drop2(el, col)) });
     dd.add(card);
 
-    // the hand (on arrival): it grabs the card and drags it down toward the piles, stopping above them
+    // the hand (on the first sort of the lesson; "Show me how" elsewhere): it grabs the card and drags it down
+    // toward the piles, stopping above them (it places nothing and points at no pile)
     const g = !ctx.revisit ? ctx.ghost({ type: screen.ghost?.type || 'drag',
       steps: () => {
         if (stack.dataset.done === 'true') return [];
@@ -73,10 +85,13 @@ export const sortDeck = {
         return [{ point: () => grab, carry: card, hold: 120 }, { point: () => ({ x: grab.x, y: grab.y + (top - 8 * k - r.bottom) }), hold: 700 }];
       } }) : null;
 
+    // two checks: the Check button beside "Show me how" (locked until every card is placed)
+    const check = !instant && !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.place) : null;
+
     layout(ctx, 'sort-deck',
       // DM S07: an explain line under the heading (screen.band, a plain string)
       h('div', { class: 'w-task-head' + (screen.band ? ' d-task-head-band' : '') },
-        h('div', {}, zones.instruction, screen.band ? h('p', { class: 'd-band-line' }, screen.band) : null), h('span', { class: 'w-head-tools' }, g ? g.button : null)),
+        h('div', {}, zones.instruction, screen.band ? h('p', { class: 'd-band-line' }, screen.band) : null), h('span', { class: 'w-head-tools' }, g ? g.button : null, check)),
       deck, float, colRow);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 
@@ -96,33 +111,50 @@ export const sortDeck = {
       probe.dataset.strip = 'on';
       probe.dataset.empty = 'false';
       float.append(probe);
-      const lines = cards.flatMap((c) => Object.values(c.feedback).map((t) => [ui.feedback.revealedPlaces, t]));
+      const lines = [...cards.flatMap((c) => Object.values(c.feedback).map((t) => [ui.feedback.revealedPlaces, t])), [ui.feedback.tryAgain, ui.feedback.changeRed]];
       let stripH = 0;
       for (const [head, t] of lines) {
-        probe.querySelector('.w-band-verdict').textContent = head + ' ';
-        probe.querySelector('.w-band-text').textContent = t;
+        probe.querySelector('.w-band-verdict').textContent = (head || '') + ' ';
+        probe.querySelector('.w-band-text').textContent = t || '';
         stripH = Math.max(stripH, probe.getBoundingClientRect().height / k);
       }
       probe.remove();
-      if (besideDeck) { colRow.style.top = deckBottom + GAP + 'px'; return; }
-      float.style.top = deckBottom + 12.8 + 'px';
-      colRow.style.top = Math.max(COLS_TOP, deckBottom + 12.8 + stripH + GAP) + 'px';
+      geo = { deckTop: (stack.getBoundingClientRect().top - zones.main.getBoundingClientRect().top) / k, deckBottom, stripH };
+      relayout();
+    }
+    // the feedback card and the piles: under the deck while it holds cards; once every card is down (the deck is
+    // empty), they move up into the deck's place, so full piles stay clear of Previous / Next
+    let geo = null;
+    function relayout() {
+      if (!geo) return;
+      const top = stack.dataset.done === 'true' && !instant ? geo.deckTop : geo.deckBottom + 12.8;
+      float.style.top = top + 'px';
+      colRow.style.top = (stack.dataset.done === 'true' && !instant ? top + geo.stripH + GAP : Math.max(COLS_TOP, top + geo.stripH + GAP)) + 'px';
+      fitColumns();
     }
     place();
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (!over || ctx.revisit) place(); });
 
-    // a card in its pile: its text and, once judged, its tag (why). state: 'right' (teal border, check),
-    // 'shown' (moved there after two misses: dashed, check; a button that explains), 'wrong' (red, cross,
-    // for a moment before the card goes back to the deck)
+    // a card in its pile: its text and, once judged right, its tag (why). state: 'pending' (placed, not judged: no
+    // mark, no tag; two checks: a button that picks it up again), 'right' (teal border, check), 'shown' (moved there
+    // by the lesson: dashed, check; a button that explains), 'wrong' (red, cross; two checks: it stays and can be
+    // moved; instant: for a moment before the card goes back to the deck)
     const chips = {};
     function chip(c, state) {
-      const tag = state !== 'wrong' && c.tag ? h('span', { class: 'w-placed-tag' }, c.tag) : null;
+      const tag = (state === 'right' || state === 'shown') && c.tag ? h('span', { class: 'w-placed-tag' }, c.tag) : null;
       const label = h('span', { class: 'w-placed-body' }, h('span', { class: 'w-placed-text' }, c.text), tag);
-      const disc = h('span', { class: 'w-placed-disc', 'aria-hidden': 'true' }, glyph(state === 'wrong' ? 'g-cross' : 'g-check-b', { size: state === 'wrong' ? 13 : 15.36 }));
-      const sr = h('span', { class: 'w-sr-only' }, state === 'wrong' ? ' ' + ui.feedback.wrongPrefix : ' ' + ui.feedback.correctPrefix);
-      const body = state === 'shown'
-        ? h('button', { class: 'w-placed-explain', type: 'button', dataset: { action: 'explain' }, onclick: () => zones.setFeedback({ state: 'neutral', verdict: ui.feedback.revealedPlaces, text: c.feedback.correct }) }, disc, label, sr)
-        : [disc, label, sr];
+      const disc = h('span', { class: 'w-placed-disc', 'aria-hidden': 'true' },
+        state === 'pending' ? glyph('g-grip', { size: 12.8 }) : glyph(state === 'wrong' ? 'g-cross' : 'g-check-b', { size: state === 'wrong' ? 13 : 15.36 }));
+      const sr = h('span', { class: 'w-sr-only' }, state === 'pending' ? '' : state === 'wrong' ? ' ' + ui.feedback.wrongPrefix : ' ' + ui.feedback.correctPrefix);
+      let body = [disc, label, sr];
+      if (state === 'shown') body = h('button', { class: 'w-placed-explain', type: 'button', dataset: { action: 'explain' }, onclick: () => zones.setFeedback({ state: 'neutral', verdict: ui.feedback.revealedPlaces, text: c.feedback.correct }) }, disc, label, sr);
+      else if (!instant && !over && (state === 'pending' || state === 'wrong')) {
+        // (two checks) the placed card is a card again: drag it, or click it then another pile, or keys 1 to n
+        const mv = h('button', { class: 'w-placed-move', type: 'button', 'aria-pressed': 'false', 'aria-describedby': helpId, dataset: { action: 'move', card: keyOf(c) } }, disc, label, sr);
+        mv.addEventListener('click', (e) => e.stopPropagation()); // (its pile must not take the click as a drop)
+        dd.add(mv);
+        body = mv;
+      }
       return h('li', { class: 'w-placed', dataset: { state, card: keyOf(c) } }, body);
     }
     function put(c, colId, state) {
@@ -135,7 +167,7 @@ export const sortDeck = {
     }
     // a pile's foot stays clear of Previous / Next (72.32 = the footer's 17.92 + 44 + a 10.4 gap)
     function fitColumns() {
-      const limit = zones.main.offsetHeight - (besideDeck ? 142 : 72.32); // (the bottom feedback card sits under the piles, above Previous / Next)
+      const limit = zones.main.offsetHeight - 72.32;
       cols.forEach((x) => {
         delete x.el.dataset.dense;
         if (colRow.offsetTop + x.el.offsetTop + x.placed.offsetTop + x.placed.offsetHeight + 12.8 > limit) x.el.dataset.dense = 'true';
@@ -143,18 +175,77 @@ export const sortDeck = {
     }
 
     function show() {
-      const left = cards.length - done.size;
+      const left = instant ? cards.length - done.size : cards.length - Object.keys(at).length;
       if (!over) ctx.need(left > 0 ? fmt(left === 1 ? ui.footer.needCards1 : ui.footer.needCards, { n: left }) : '');
-      if (qi >= queue.length) { stack.dataset.done = 'true'; card.inert = true; counter.textContent = ''; return; }
+      if (qi >= queue.length) { const was = stack.dataset.done; stack.dataset.done = 'true'; card.inert = true; counter.textContent = ''; if (was !== 'true') relayout(); return; }
       stack.dataset.done = 'false';
       card.inert = false;
       const c = cur();
+      const i = (instant ? done.size : qi) + 1;
       text.textContent = c.text;
-      counter.textContent = fmt(ui.progress.deck, { i: done.size + 1, n: cards.length });
-      card.setAttribute('aria-label', fmt(ui.progress.card, { i: done.size + 1, n: cards.length }) + ': ' + c.text);
+      counter.textContent = fmt(ui.progress.deck, { i, n: cards.length });
+      card.setAttribute('aria-label', fmt(ui.progress.card, { i, n: cards.length }) + ': ' + c.text);
       const behind = queue.length - qi - 1;
       under.forEach((u, k) => { u.hidden = behind < 2 - k; });
     }
+
+    /* ---- two checks (the default) ---- */
+    const allPlaced = () => cards.every((c) => keyOf(c) in at);
+    const anyRed = () => Object.values(chips).some((li) => li.dataset.state === 'wrong');
+    function sync() {
+      if (!check) return;
+      check.setWhy(checks ? ui.checkWhy.red : ui.checkWhy.place);
+      check.disabled = over || !allPlaced() || anyRed();
+    }
+    function drop2(el, colId) {
+      if (over) return 'returned';
+      let c;
+      if (el === card) { c = cur(); if (!c) return 'returned'; qi += 1; }
+      else {
+        c = byKey[el.dataset.card];
+        if (!c || fixed.has(keyOf(c)) || at[keyOf(c)] === colId) return 'returned';
+      }
+      at[keyOf(c)] = colId;
+      put(c, colId, 'pending');
+      show();
+      sync();
+      if (qi < queue.length) card.focus({ preventScroll: true });
+      else if (check && !check.disabled) check.focus({ preventScroll: true });
+      else chips[keyOf(c)].querySelector('button')?.focus({ preventScroll: true });
+      return 'placed';
+    }
+    function doCheck() {
+      if (over || !allPlaced() || anyRed()) return;
+      checks += 1;
+      const wrong = cards.filter((c) => at[keyOf(c)] !== c.column);
+      cards.filter((c) => !wrong.includes(c)).forEach((c) => { fixed.add(keyOf(c)); put(c, c.column, 'right'); });
+      if (wrong.length && checks < 2) {
+        // the first Check: the wrong cards red where they are; nothing says where they belong
+        wrong.forEach((c) => put(c, at[keyOf(c)], 'wrong'));
+        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed });
+        sync();
+        chips[keyOf(wrong[0])].querySelector('button')?.focus({ preventScroll: true });
+        return;
+      }
+      // the deciding Check: the learner's piles are the answer; then every card shows its right pile and why
+      const response = cards.map((x) => `${keyOf(x)}.${at[keyOf(x)]}`).join(',');
+      over = true;
+      wrong.forEach((c) => put(c, c.column, 'shown'));
+      end(!wrong.length, response, wrong[0], true);
+    }
+    function end(clean, response, firstWrong, focus) {
+      over = true;
+      stack.dataset.done = 'true';
+      card.inert = true;
+      colRow.dataset.done = 'true';
+      if (check) check.hidden = true;
+      if (!ctx.revisit && response) ctx.answer({ trackingId, response, result: clean ? 'correct' : 'wrong' });
+      zones.setFeedback(clean ? { state: 'correct', text: ui.feedback.allPlaced } : { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: firstWrong?.feedback.correct || '' });
+      ctx.complete();
+      ctx.unlockNext({ focus });
+    }
+
+    /* ---- instant (0.1.0) ---- */
     function dropOn(colId) {
       if (over) return 'returned';
       const n = queue[qi], c = cards[n], k = keyOf(c);
@@ -174,14 +265,14 @@ export const sortDeck = {
         const el = put(c, colId, 'wrong');
         setTimeout(() => { if (chips[k] === el) { el.remove(); delete chips[k]; fitColumns(); } }, reducedMotion() ? 0 : WRONG_MS);
         queue.push(n);
-        zones.setFeedback({ state: 'wrong', text: c.feedback[colId] || c.feedback.wrong });
+        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.oneMoreTry || ui.feedback.tryAgain, text: c.feedback[colId] || c.feedback.wrong });
       }
       show();
-      if (done.size === cards.length) finish(true);
+      if (done.size === cards.length) finishInstant(true);
       else card.focus({ preventScroll: true });
       return 'placed';
     }
-    function finish(focus) {
+    function finishInstant(focus) {
       over = true;
       stack.dataset.done = 'true';
       card.inert = true;
@@ -197,11 +288,12 @@ export const sortDeck = {
     }
 
     show();
+    sync();
     if (ctx.revisit) {
+      over = true;
       cards.forEach((c) => { done.add(keyOf(c)); put(c, c.column, 'right'); });
       qi = queue.length;
       show();
-      over = true;
       stack.dataset.done = 'true';
       colRow.dataset.done = 'true';
       zones.setFeedback({ state: 'correct', text: ui.feedback.allPlaced });

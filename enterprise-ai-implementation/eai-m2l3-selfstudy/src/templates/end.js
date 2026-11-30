@@ -6,9 +6,9 @@
 //           homework link (the content's, as S22's)
 //   footer  Previous only: no Next
 // A presentation screen: nothing is tracked, completion and status stay S22's (Finish).
-import { h, resolveLink } from '../util.js?v=044f9db2';
-import { glyph, icon } from '../icons.js?v=044f9db2';
-import { layout } from './stage.js?v=044f9db2';
+import { h, resolveLink } from '../util.js?v=718fbc17';
+import { glyph, icon } from '../icons.js?v=718fbc17';
+import { layout } from './stage.js?v=718fbc17';
 
 export const end = {
   scene: () => 'end',
@@ -17,7 +17,9 @@ export const end = {
     // the big line with its keyword in the brand accent
     const line = screen.instruction, k = screen.accent ? line.lastIndexOf(screen.accent) : -1;
     zones.instruction.replaceChildren(...(k < 0 ? [line] : [line.slice(0, k), h('span', { class: 'w-end-accent' }, screen.accent), line.slice(k + screen.accent.length)]));
-    const passed = !!ctx.checkState().p;
+    // (kit 0.2.0: as the result screen, passed = passed for good already, or the lesson's score at the pass mark)
+    const sc = ctx.score();
+    const passed = !!ctx.checkState().p || (sc.raw !== null && sc.raw >= content.lesson.completion.passMark);
     const st = passed ? screen.passed : screen.notPassed;
     const chip = h('p', { class: 'w-end-chip', dataset: { passed: String(passed) } },
       passed ? icon('check-circle', { size: 20.48 }) : null, h('span', {}, st.chip));

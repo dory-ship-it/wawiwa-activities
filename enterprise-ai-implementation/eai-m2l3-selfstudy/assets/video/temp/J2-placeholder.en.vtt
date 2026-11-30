@@ -1,0 +1,43 @@
+WEBVTT
+
+NOTE placeholder captions for J2 from the storyboard narration (temp)
+
+J2-1-1
+00:00:00.000 --> 00:00:05.455
+First check: classify your pains yourself.
+
+J2-1-2
+00:00:05.455 --> 00:00:12.727
+Then ask Claude to classify the same list.
+
+J2-1-3
+00:00:12.727 --> 00:00:25.455
+Put both side by side, and look only at the rows where you disagree.
+
+J2-1-4
+00:00:25.455 --> 00:00:30.000
+That is calibration, not productivity.
+
+J2-2-1
+00:00:30.000 --> 00:00:45.231
+Second check: load the use-case library into NotebookLM and ask for the three closest cases to one pain.
+
+J2-2-2
+00:00:45.231 --> 00:00:52.000
+Then adapt the closest one, never copy it.
+
+J2-3-1
+00:00:52.000 --> 00:00:58.000
+Which case would you adapt for Robert?
+
+J2-4-1
+00:00:58.000 --> 00:01:09.200
+Third check: scan an interview transcript for personal data, payment data and contract terms.
+
+J2-4-2
+00:01:09.200 --> 00:01:16.400
+You get a flag report before you recommend anything.
+
+J2-4-3
+00:01:16.400 --> 00:01:30.000
+And one rule for every AI check: never put real client data into a consumer AI account.

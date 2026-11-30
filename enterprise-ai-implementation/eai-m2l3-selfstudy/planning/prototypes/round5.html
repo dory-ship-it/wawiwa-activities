@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>M2 L3 round 5 sketches</title>
+<link rel="stylesheet" href="../../src/fonts.css">
+<style>
+/* Round 5 sketches (29 Nov 2026, after Noy's notes on round4.html I1 to K3; not part of the lesson): context first on
+   every screen, the whole I2 sequence, the one fillable PDF that carries every card, J1 with its key line at the end,
+   K1 tied to the file, K3 with the learner's own cards on the Value / Effort map. */
+:root { --ink: #16293A; --navy: #255777; --deep: #0F2A3D; --teal: #3E868F; --teal-ink: #2F6A72; --tq: #5AB3AA; --aqua: #9FD3CD;
+  --stone: #F7F5F1; --line: #E2DED6; --muted: #55626C; --mint: #E1EFEE; --coral: #E0795F; --font: "Assistant", Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #2b3640; font-family: var(--font); color: var(--ink); display: grid; gap: 14px; padding: 24px; justify-content: center; }
+.label { color: #fff; font: 700 19px/1.4 var(--font); margin: 26px 0 0; max-width: 1280px; }
+.label small { display: block; font-weight: 400; font-size: 16px; color: #c9d3da; }
+.stage { width: 1280px; height: 720px; position: relative; overflow: hidden; border-radius: 6px; background: var(--stone); }
+.bar { position: absolute; inset: 0 0 auto; height: 80px; background: rgba(12, 28, 40, .92); z-index: 5; }
+.dark { background: linear-gradient(rgba(10, 26, 38, .86), rgba(10, 26, 38, .9)), url(../../assets/img/ch2-laptop-paperwork.jpg) center / cover; color: #fff; }
+.replay { position: absolute; right: 16px; bottom: 16px; z-index: 9; font: 700 15px var(--font); padding: 8px 14px; border-radius: 8px; border: 0; background: var(--tq); color: var(--deep); cursor: pointer; }
+.head { position: absolute; left: 64px; right: 64px; top: 100px; z-index: 3; }
+.eyebrow { margin: 0 0 6px; font: 800 16px var(--font); color: var(--teal-ink); }
+.dark .eyebrow { color: var(--aqua); }
+.h1 { margin: 0; font: 800 34px/1.15 var(--font); }
+.ctx { margin: 10px 0 0; max-width: 900px; font: 400 19px/1.45 var(--font); color: var(--muted); }
+.dark .ctx { color: #d6e1e6; }
+.ctx b { color: var(--ink); } .dark .ctx b { color: #fff; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; background: var(--deep); color: #fff; font: 800 16px var(--font); }
+.dark .btn { background: var(--tq); color: var(--deep); }
+.btn.ghost { background: transparent; color: var(--deep); box-shadow: inset 0 0 0 2px var(--deep); }
+.dark .btn.ghost { color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6); }
+.note { font: 600 13px/1.4 var(--font); color: var(--teal-ink); }
+.dark .note { color: var(--aqua); }
+.play .in { animation: rise .7s cubic-bezier(.2, .75, .2, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* I1 */
+.sheet { position: absolute; left: 64px; right: 64px; top: 236px; border-radius: 14px; background: #fff; box-shadow: 0 20px 44px rgba(15, 42, 61, .12); overflow: hidden; }
+.sheet table { width: 100%; border-collapse: collapse; font: 400 15.5px/1.3 var(--font); }
+.sheet th { text-align: left; padding: 11px 16px; font: 800 15px var(--font); background: var(--deep); color: #fff; }
+.sheet th small { display: block; font-weight: 600; font-size: 12.5px; color: var(--aqua); }
+.sheet th.you { background: var(--teal); }
+.sheet td { padding: 6px 16px; border-bottom: 1px solid #efebe4; }
+.sheet td:first-child { font-weight: 800; width: 160px; }
+.sheet td:nth-child(2) { color: #7b858c; width: 420px; background: #fbfaf8; }
+.pick { display: flex; justify-content: space-between; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; border: 1.5px solid var(--tq); background: var(--mint); font: 700 14.5px var(--font); color: var(--teal-ink); }
+.pick::after { content: "\25BE"; }
+.check { position: absolute; right: 64px; bottom: 20px; }
+
+/* the card (I2) */
+.ocard { position: absolute; left: 50%; top: 150px; width: 860px; height: 470px; margin-left: -430px; transform: rotateX(3deg); }
+.ftab { position: absolute; left: 28px; top: -30px; height: 34px; padding: 0 18px; display: flex; align-items: center; gap: 8px; border-radius: 12px 12px 0 0; background: var(--tq); color: var(--deep); font: 800 15px var(--font); }
+.ftab b { width: 10px; height: 10px; border-radius: 50%; background: var(--deep); }
+.cbody { position: absolute; inset: 0; display: grid; grid-template-columns: 250px 1fr; border-radius: 4px 18px 18px 18px; overflow: hidden; box-shadow: 0 40px 80px rgba(0, 0, 0, .45), 0 0 0 1px rgba(90, 179, 170, .5); }
+.side { background: linear-gradient(165deg, #1d4a6b, #163a54 55%, #12465a); padding: 26px 22px; color: #fff; display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; min-height: 58px; position: relative; font: 700 16px var(--font); color: rgba(255, 255, 255, .9); }
+.step::before { content: ""; position: absolute; left: 16px; top: 44px; height: 24px; width: 2px; background: var(--tq); }
+.step:nth-child(5)::before { display: none; }
+.step i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 800 15px var(--font); font-style: normal; background: var(--tq); color: var(--deep); }
+.step.now i { background: #fff; box-shadow: 0 0 0 5px rgba(90, 179, 170, .45); }
+.side .note { margin-top: auto; color: var(--aqua); }
+.paper { background: #fff; padding: 26px 32px; display: grid; align-content: start; gap: 12px; position: relative; color: var(--ink); }
+.mine { padding: 12px 16px; border-radius: 12px; background: var(--mint); }
+.mine span { display: block; font: 700 13px var(--font); color: var(--teal-ink); } .mine p { margin: 0; font: 800 21px/1.2 var(--font); }
+.dl { margin: 0; font: 400 15px/1.35 var(--font); color: var(--muted); } .dl b { color: var(--ink); }
+.qh { margin: 4px 0 0; font: 800 21px var(--font); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field span { display: block; font: 700 13px var(--font); color: var(--teal-ink); margin-bottom: 5px; }
+.field div { height: 44px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--stone); padding: 11px 13px; font: 400 16px var(--font); color: #8a949b; }
+.field.wide { grid-column: 1 / -1; }
+.save { justify-self: end; padding: 11px 24px; border-radius: 10px; background: var(--deep); color: #fff; font: 800 16px var(--font); }
+.stamp { position: absolute; right: 36px; bottom: 40px; padding: 10px 18px; border: 5px solid var(--teal); border-radius: 14px; color: var(--teal); font: 800 25px/1.05 var(--font); text-align: center; transform: rotate(-10deg); opacity: 0; background: rgba(255, 255, 255, .85); }
+.stamp small { display: block; font-size: 14px; letter-spacing: .08em; }
+.folder { position: absolute; left: 80px; top: 300px; width: 230px; height: 200px; opacity: 0; }
+.folder .bk { position: absolute; inset: 22px 0 0; border-radius: 14px; background: linear-gradient(160deg, #2f6f97, #173f5c); }
+.folder .tb { position: absolute; left: 0; top: 0; width: 96px; height: 36px; border-radius: 12px 12px 0 0; background: #2a6a91; }
+.folder .fr { position: absolute; inset: 70px -6px 0; border-radius: 14px; background: linear-gradient(170deg, rgba(64, 140, 180, .96), rgba(24, 66, 98, .98)); box-shadow: 0 18px 30px rgba(0, 0, 0, .35); z-index: 3; }
+.folder .n { position: absolute; left: 0; right: 0; bottom: 34px; z-index: 4; text-align: center; font: 800 17px var(--font); color: #fff; }
+.done-msg { position: absolute; left: 380px; right: 64px; top: 250px; opacity: 0; display: grid; gap: 14px; justify-items: start; }
+.done-msg h2 { margin: 0; font: 800 34px/1.15 var(--font); }
+.done-msg .pain { padding: 10px 16px; border-radius: 10px; background: rgba(90, 179, 170, .18); border-left: 4px solid var(--tq); font: 700 20px var(--font); }
+.done-msg p { margin: 0; font: 400 19px/1.45 var(--font); color: #d6e1e6; max-width: 640px; }
+.done-msg .row { display: flex; gap: 12px; margin-top: 6px; }
+.play .stamp { animation: stampIn .35s .6s both; }
+@keyframes stampIn { from { opacity: 0; transform: rotate(-10deg) scale(1.6); } to { opacity: 1; transform: rotate(-10deg) scale(1); } }
+.play .folder { animation: fadeIn .5s 1.4s both; }
+@keyframes fadeIn { to { opacity: 1; } }
+.play .ocard.i2b { animation: file 1.2s 1.9s cubic-bezier(.5, 0, .3, 1) both; }
+@keyframes file { to { transform: translate(-520px, 230px) scale(.18) rotateY(20deg); opacity: 0; } }
+.play .done-msg { animation: fadeIn .7s 3.1s both; }
+
+/* the PDF */
+.pages { position: absolute; left: 64px; right: 64px; top: 200px; display: flex; gap: 34px; justify-content: center; align-items: flex-start; }
+.pg { width: 300px; height: 424px; background: #fff; border-radius: 4px; box-shadow: 0 24px 50px rgba(0, 0, 0, .35); padding: 22px 22px; display: grid; align-content: start; gap: 8px; position: relative; }
+.pg .ph { display: flex; justify-content: space-between; font: 800 12px var(--font); color: var(--teal-ink); text-transform: uppercase; letter-spacing: .06em; }
+.pg h4 { margin: 0 0 4px; font: 800 18px/1.2 var(--font); color: var(--ink); }
+.pg .f { display: grid; gap: 2px; }
+.pg .f span { font: 700 10.5px var(--font); color: var(--muted); }
+.pg .f i { display: block; min-height: 17px; padding: 3px 7px; border-radius: 4px; border: 1px solid #c9d6dd; background: #eef5f7; font: 400 11px/1.3 var(--font); font-style: normal; color: var(--ink); }
+.pg .f i.e { color: transparent; }
+.pg .tag { position: absolute; right: -10px; top: -12px; padding: 5px 10px; border-radius: 8px; background: var(--tq); color: var(--deep); font: 800 12px var(--font); }
+.pg .tag.hw { background: var(--coral); color: #fff; }
+.pg-cap { color: #c9d3da; font: 600 14px var(--font); text-align: center; margin-top: 10px; }
+
+/* J1 */
+.prompt { position: absolute; left: 64px; top: 262px; width: 420px; border-radius: 16px 16px 16px 4px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2); padding: 16px 18px; font: 500 15.5px/1.5 var(--font); color: #e6eef1; }
+.prompt b { display: block; font: 800 12px var(--font); color: var(--aqua); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 6px; }
+.flags { position: absolute; left: 64px; top: 470px; display: grid; gap: 10px; }
+.flag { display: inline-flex; align-items: center; gap: 10px; width: fit-content; padding: 10px 16px; border-radius: 10px; background: var(--coral); color: #fff; font: 800 15px var(--font); box-shadow: 0 8px 18px rgba(0, 0, 0, .3); }
+.flag.used { opacity: .25; }
+.aicard { position: absolute; left: 530px; right: 64px; top: 262px; border-radius: 16px; background: #fff; color: var(--ink); overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
+.aicard .top { padding: 10px 18px; background: #eef1f3; font: 800 14px var(--font); color: var(--muted); }
+.f2 { display: grid; grid-template-columns: 140px 1fr auto; gap: 12px; align-items: center; padding: 10px 18px; border-bottom: 1px solid #efebe4; }
+.f2 span { font: 800 14px var(--font); color: var(--teal-ink); } .f2 p { margin: 0; font: 400 16px/1.3 var(--font); }
+.f2.flagged { background: #fdf0eb; } .f2 .pin { padding: 3px 9px; border-radius: 7px; background: var(--coral); color: #fff; font: 800 12px var(--font); }
+.f2.fixed { background: #e8f4f2; } .f2 .ok { color: var(--teal); font: 800 13px var(--font); }
+.conclusion { position: absolute; left: 64px; right: 64px; bottom: 34px; padding: 18px 26px; border-radius: 16px; background: rgba(90, 179, 170, .16); border: 1.5px solid var(--tq); display: flex; gap: 22px; align-items: center; box-shadow: 0 0 40px rgba(90, 179, 170, .3); }
+.conclusion b { font: 800 30px/1.1 var(--font); color: #fff; white-space: nowrap; }
+.conclusion span { font: 400 18px/1.4 var(--font); color: #d6e1e6; }
+
+/* K1 */
+.path { position: absolute; left: 64px; top: 286px; width: 700px; }
+.ps { display: grid; grid-template-columns: 50px 1fr; gap: 16px; min-height: 82px; position: relative; }
+.ps::before { content: ""; position: absolute; left: 24px; top: 50px; bottom: 0; width: 2px; background: var(--tq); }
+.ps:last-child::before { display: none; }
+.ps i { width: 50px; height: 50px; border-radius: 50%; background: var(--deep); color: #fff; display: grid; place-items: center; font: 800 20px var(--font); font-style: normal; }
+.ps h4 { margin: 2px 0 2px; font: 800 19px var(--font); } .ps p { margin: 0; font: 400 15.5px/1.4 var(--font); color: var(--muted); }
+.file { position: absolute; right: 64px; top: 270px; width: 360px; display: grid; gap: 14px; justify-items: center; }
+.file .doc { width: 210px; height: 270px; border-radius: 6px; background: #fff; box-shadow: 0 24px 50px rgba(15, 42, 61, .2); padding: 16px; display: grid; gap: 6px; align-content: start; position: relative; }
+.file .doc i { display: block; height: 14px; border-radius: 3px; background: #eef5f7; border: 1px solid #c9d6dd; }
+.file .doc b { font: 800 13px var(--font); color: var(--teal-ink); }
+.file .doc .pdf { position: absolute; right: -12px; bottom: 16px; padding: 4px 10px; border-radius: 6px; background: var(--coral); color: #fff; font: 800 13px var(--font); }
+.file p { margin: 0; text-align: center; font: 600 15px/1.4 var(--font); color: var(--muted); }
+
+/* K3 */
+.k3h { position: absolute; left: 64px; top: 140px; width: 480px; }
+.k3h h2 { margin: 0 0 14px; font: 800 36px/1.12 var(--font); color: #fff; }
+.k3h p { margin: 0 0 12px; font: 400 19px/1.45 var(--font); color: #d6e1e6; }
+.mx { position: absolute; left: 640px; top: 150px; width: 540px; height: 420px; border-left: 3px solid var(--aqua); border-bottom: 3px solid var(--aqua); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.mx > div { border: 1px dashed rgba(255, 255, 255, .18); }
+.mx .qw { background: rgba(90, 179, 170, .14); box-shadow: inset 0 0 0 2px var(--tq), 0 0 40px rgba(90, 179, 170, .35); position: relative; }
+.mx .qw b { position: absolute; left: 12px; top: 10px; font: 800 16px var(--font); color: var(--aqua); }
+.ax { position: absolute; font: 700 14px var(--font); color: #c9d3da; white-space: nowrap; }
+.mc { position: absolute; width: 120px; padding: 6px 8px; border-radius: 6px; background: #fff; box-shadow: 0 6px 14px rgba(0, 0, 0, .35); border-top: 5px solid var(--tq); font: 700 11px/1.25 var(--font); color: var(--ink); }
+.mc.mine { border-top-color: var(--coral); width: 150px; font-size: 12px; box-shadow: 0 0 0 2px var(--coral), 0 10px 24px rgba(0, 0, 0, .4); }
+.play .mc { animation: deal 1s cubic-bezier(.2, .75, .2, 1) both; animation-delay: var(--d); }
+@keyframes deal { from { transform: translate(var(--fx), var(--fy)) scale(.3); opacity: 0; } 20% { opacity: 1; } to { transform: none; opacity: 1; } }
+.k3folder { position: absolute; left: 300px; top: 470px; width: 150px; height: 110px; }
+.k3folder .bk { position: absolute; inset: 14px 0 0; border-radius: 10px; background: linear-gradient(160deg, #2f6f97, #173f5c); }
+.k3folder .tb { position: absolute; left: 0; top: 0; width: 60px; height: 24px; border-radius: 8px 8px 0 0; background: #2a6a91; }
+.k3folder .fr { position: absolute; inset: 40px -4px 0; border-radius: 10px; background: linear-gradient(170deg, rgba(64, 140, 180, .96), rgba(24, 66, 98, .98)); }
+</style>
+</head>
+<body>
+
+<p class="label" dir="rtl">I1 · שקופית 17 · הכרטיס של רוברט, עם הקשר
+<small>שורת הקשר מתחת לכותרת: רוברט התחיל כרטיס, ואנחנו עוזרים לו לסיים. העמודה של OP-014 מסומנת "a finished card, use it as a model" (באפור), והעמודה של רוברט מסומנת "you finish it" (בטורקיז). חמישה שדות לבחירה, ובדיקה אחת בסוף.</small></p>
+<div class="stage">
+  <div class="bar"></div>
+  <div class="head"><p class="eyebrow">Worked example</p><h2 class="h1">Help Robert finish his card</h2>
+    <p class="ctx"><b>Robert Pak, the General Counsel, started a card</b> for his contracts problem. Five fields are still open. Use OP-014, a finished card, as your model.</p></div>
+  <div class="sheet"><table>
+    <tr><th>Field</th><th>OP-014<small>A finished card: use it as a model</small></th><th class="you">Robert's card<small style="color:#0F2A3D">You finish it</small></th></tr>
+    <tr><td>Pain</td><td>Vendor invoices keyed in by hand</td><td><span class="pick">Choose</span></td></tr>
+    <tr><td>Pain Owner</td><td>Henrik, finance analyst</td><td>Robert Pak, General Counsel</td></tr>
+    <tr><td>Root cause</td><td>OCR at 60%, vendor not reviewed since 2020</td><td>800+ contracts with no metadata</td></tr>
+    <tr><td>Opportunity</td><td>Extract invoice fields automatically</td><td><span class="pick">Choose</span></td></tr>
+    <tr><td>Category</td><td>Document AI / OCR</td><td><span class="pick">Choose</span></td></tr>
+    <tr><td>Data sensitivity</td><td>Confidential</td><td><span class="pick">Choose</span></td></tr>
+    <tr><td>Do not</td><td>(none)</td><td><span class="pick">Choose</span></td></tr>
+    <tr><td>Sponsor</td><td>Sarah Chen, CFO</td><td>Robert Pak</td></tr>
+  </table></div>
+  <span class="btn check">Check</span>
+</div>
+
+<p class="label" dir="rtl">I2 · שלב א' · הכרטיס חוזר בפעם האחרונה
+<small>כמו בכל מסכי הכרטיס: הכרטיס יוצא מהתיקייה. הצעד האחרון, "The opportunity", דולק. הלומד כותב את ההזדמנות במשפט אחד, ובוחר Effort ו-Value. Save נפתח רק כשהכל מלא. השורה הקטנה על השמירה מופיעה בתחתית הצד הכהה, כמו בכל מסכי הכרטיס.</small></p>
+<div class="stage dark">
+  <div class="bar"></div>
+  <p class="note" style="position:absolute;left:64px;top:104px;font-size:17px">Back to your card</p>
+  <div class="ocard">
+    <div class="ftab"><b></b>Your card</div>
+    <div class="cbody">
+      <div class="side">
+        <div class="step"><i>&#10003;</i>Your pain</div><div class="step"><i>&#10003;</i>Category and tools</div><div class="step"><i>&#10003;</i>Root cause and people</div><div class="step"><i>&#10003;</i>Data sensitivity</div><div class="step now"><i>5</i>The opportunity</div>
+        <p class="note">Your card is saved through the lesson. At the end you download it as a PDF, to hand in with your home practice and to keep.</p>
+      </div>
+      <div class="paper">
+        <div class="mine"><span>Your pain</span><p>Month-end close takes 14 days</p></div>
+        <p class="dl"><b>Category:</b> Workflow Automation · <b>Data:</b> Confidential</p>
+        <p class="dl"><b>Pain Owner:</b> Henrik · <b>Sponsor:</b> Sarah Chen</p>
+        <p class="qh">Last step: the opportunity, and how big it is</p>
+        <div class="fields"><div class="field wide"><span>Opportunity (one sentence)</span><div>What changes, and for whom</div></div><div class="field"><span>Effort</span><div>S, M, L or XL</div></div><div class="field"><span>Value</span><div>Low, Medium or High</div></div></div>
+        <span class="save">Save</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="label" dir="rtl">I2 · שלב ב' · אחרי Save (לחצי Replay)
+<small>נוחתת חותמת "Ready for Lesson 4", התיקייה מופיעה, והכרטיס נכנס לתוכה. אז מופיע: כרטיס 1 גמור, עם הכאב שלו. מתחתיו: "עכשיו כרטיס לכל אחד מתשעת הכאבים האחרים", והכפתור "Download my cards (PDF)". קובץ אחד, ובו כרטיס 1 כבר ממולא. Next נפתח רק אחרי ההורדה.</small></p>
+<div class="stage dark play" id="i2b">
+  <div class="bar"></div>
+  <div class="folder" aria-hidden="true"><div class="tb"></div><div class="bk"></div><div class="fr"></div><span class="n">Card 1</span></div>
+  <div class="ocard i2b">
+    <div class="ftab"><b></b>Your card</div>
+    <div class="cbody">
+      <div class="side">
+        <div class="step"><i>&#10003;</i>Your pain</div><div class="step"><i>&#10003;</i>Category and tools</div><div class="step"><i>&#10003;</i>Root cause and people</div><div class="step"><i>&#10003;</i>Data sensitivity</div><div class="step"><i>&#10003;</i>The opportunity</div>
+        <p class="note">Your card is saved through the lesson. At the end you download it as a PDF, to hand in with your home practice and to keep.</p>
+      </div>
+      <div class="paper">
+        <div class="mine"><span>Your pain</span><p>Month-end close takes 14 days</p></div>
+        <p class="dl"><b>Category:</b> Workflow Automation</p><p class="dl"><b>Root cause:</b> ownership of the close was never set</p>
+        <p class="dl"><b>Pain Owner:</b> Henrik · <b>Sponsor:</b> Sarah Chen</p><p class="dl"><b>Data:</b> Confidential</p>
+        <p class="dl"><b>Opportunity:</b> one close checklist with owners and automatic hand-offs</p><p class="dl"><b>Effort / Value:</b> M / High</p>
+        <span class="stamp"><small>READY FOR</small>LESSON 4</span>
+      </div>
+    </div>
+  </div>
+  <div class="done-msg">
+    <h2>Card 1 is done</h2>
+    <span class="pain">Month-end close takes 14 days</span>
+    <p>Now make one card for each of the other nine pains on your top ten. Download your cards file: card 1 is already in it, and nine empty cards wait for you.</p>
+    <div class="row"><span class="btn">Download my cards (PDF)</span></div>
+    <span class="note">One file for everything: the nine cards now, your home practice later. Fill it in Chrome, Edge or Acrobat Reader.</span>
+  </div>
+  <button class="replay" type="button" data-replay="i2b">Replay</button>
+</div>
+
+<p class="label" dir="rtl">קובץ ה-PDF · מה הלומד מוריד
+<small>קובץ אחד שאפשר למלא. עמוד 1: כרטיס 1, ממולא מהשיעור (ועדיין אפשר לערוך). עמודים 2–10: תשעה כרטיסים ריקים, עמוד לכל כאב, עם אותם שדות. עמודים 11–15: שיעורי הבית, חמישה כרטיסים נוספים. עמוד 16: שתי בדיקות ה-AI, עם הפרומפטים להעתקה. בראש כל עמוד: שם הלומד ותאריך, אם יש.</small></p>
+<div class="stage dark">
+  <div class="bar"></div>
+  <div class="head"><p class="eyebrow">The file</p><h2 class="h1">M2L3 · My opportunity cards.pdf</h2></div>
+  <div class="pages">
+    <div><div class="pg"><span class="tag">From the lesson</span><div class="ph"><span>Card 1 of 10</span><span>Lesson 3</span></div><h4>Month-end close takes 14 days</h4>
+      <div class="f"><span>Pain Owner</span><i>Henrik, finance analyst</i></div><div class="f"><span>Owner / Sponsor</span><i>Sarah Chen, CFO</i></div><div class="f"><span>Root cause</span><i>Ownership of the close was never set</i></div>
+      <div class="f"><span>Category · Tools</span><i>Workflow Automation</i></div><div class="f"><span>Data sensitivity</span><i>Confidential</i></div><div class="f"><span>Opportunity</span><i>One close checklist with owners and automatic hand-offs</i></div><div class="f"><span>Effort · Value</span><i>M · High</i></div></div>
+      <p class="pg-cap">Page 1: filled from the lesson</p></div>
+    <div><div class="pg"><div class="ph"><span>Card 2 of 10</span><span>Lesson 3</span></div><h4 style="color:#9aa4ab">Your next pain</h4>
+      <div class="f"><span>Pain</span><i class="e">.</i></div><div class="f"><span>Pain Owner</span><i class="e">.</i></div><div class="f"><span>Owner / Sponsor</span><i class="e">.</i></div><div class="f"><span>Root cause</span><i class="e">.</i></div>
+      <div class="f"><span>Category · Tools</span><i class="e">.</i></div><div class="f"><span>Data sensitivity</span><i class="e">.</i></div><div class="f"><span>Opportunity</span><i class="e">.</i></div><div class="f"><span>Effort · Value</span><i class="e">.</i></div></div>
+      <p class="pg-cap">Pages 2 to 10: one empty card per pain</p></div>
+    <div><div class="pg"><span class="tag hw">Home practice</span><div class="ph"><span>Card 11 of 15</span><span>Home practice</span></div><h4 style="color:#9aa4ab">Five more cards</h4>
+      <div class="f"><span>Pain</span><i class="e">.</i></div><div class="f"><span>Pain Owner (required)</span><i class="e">.</i></div><div class="f"><span>Sponsor</span><i class="e">.</i></div><div class="f"><span>Category</span><i class="e">.</i></div><div class="f"><span>Notes</span><i class="e">.</i></div>
+      <p style="margin:10px 0 0;font:700 11px/1.4 var(--font);color:var(--muted)">Then: the AI classification check and the AI sensitivity check (page 16)</p></div>
+      <p class="pg-cap">Pages 11 to 16: the home practice, in the same file</p></div>
+  </div>
+</div>
+
+<p class="label" dir="rtl">J1 · שקופית 18 · קודם ההקשר, המסקנה בסוף
+<small>שורת ההקשר: "בחרנו כאב של NorthRiver ונתנו ל-AI למלא את הכרטיס. מצאו את שלושת השדות שצריך לתקן." המשפט "AI is fast at draft, slower at calibration" לא מופיע בהתחלה. בסקיצה הבאה הוא מגיע אחרי שלושת הדגלים, גדול, כמסקנה.</small></p>
+<div class="stage dark">
+  <div class="bar"></div>
+  <div class="head"><p class="eyebrow">AI Spot</p><h2 class="h1">Find what the AI got wrong</h2>
+    <p class="ctx"><b>We picked one NorthRiver pain and asked an AI to fill the card</b>, with the prompt from the deck. Three fields need a fix. Drag a flag onto each one.</p></div>
+  <div class="prompt"><b>The prompt we gave the AI</b>Turn this pain into an Opportunity Card with the fields pain, opportunity, category, Pain Owner, owner and data sensitivity: "Rent payments are matched to tenants by hand every month."</div>
+  <div class="flags"><span class="flag used">Needs a fix</span><span class="flag">Needs a fix</span><span class="flag">Needs a fix</span></div>
+  <div class="aicard"><div class="top">The AI's draft</div>
+    <div class="f2"><span>Pain</span><p>Rent payments are matched to tenants by hand</p><b></b></div>
+    <div class="f2"><span>Opportunity</span><p>Match rent payments to tenants faster</p><b></b></div>
+    <div class="f2"><span>Category</span><p>Workflow Automation</p><b></b></div>
+    <div class="f2"><span>Pain Owner</span><p>Accounts receivable clerk</p><b></b></div>
+    <div class="f2 flagged"><span>Owner</span><p>TBD</p><b class="pin">Needs a fix</b></div>
+    <div class="f2"><span>Data sensitivity</span><p>Internal</p><b></b></div>
+  </div>
+</div>
+
+<p class="label" dir="rtl">J1 · אחרי שלושת הדגלים
+<small>כל שדה שסומן מראה למה הוא שגוי, בשורה אחת. אז עולה בתחתית המסקנה, גדולה ובולטת, יחד עם ההמשך של שקופית 18: עשרת האחוזים שמתקנים הם מה שוועדת ההיגוי בודקת.</small></p>
+<div class="stage dark">
+  <div class="bar"></div>
+  <div class="head"><p class="eyebrow">AI Spot</p><h2 class="h1">Find what the AI got wrong</h2></div>
+  <div class="aicard" style="left:64px;top:190px;right:64px">
+    <div class="f2"><span>Pain</span><p>Rent payments are matched to tenants by hand</p><b></b></div>
+    <div class="f2 fixed"><span>Opportunity</span><p>Match rent payments to tenants faster <em style="color:#2F6A72">· it only repeats the pain</em></p><b class="ok">&#10003; flagged</b></div>
+    <div class="f2"><span>Category</span><p>Workflow Automation</p><b></b></div>
+    <div class="f2"><span>Pain Owner</span><p>Accounts receivable clerk</p><b></b></div>
+    <div class="f2 fixed"><span>Owner</span><p>TBD <em style="color:#2F6A72">· a card needs a named owner</em></p><b class="ok">&#10003; flagged</b></div>
+    <div class="f2 fixed"><span>Data sensitivity</span><p>Internal <em style="color:#2F6A72">· payment data is Restricted</em></p><b class="ok">&#10003; flagged</b></div>
+  </div>
+  <div class="conclusion"><b>AI is fast at draft, slower at calibration.</b><span>The ten percent you correct is what the steering committee checks.</span></div>
+</div>
+
+<p class="label" dir="rtl">K1 · שקופית 22 · מחובר לקובץ
+<small>ההקשר: כרטיס 1 כבר בקובץ שהורדת. בכיתה כל אחד כותב 10 כרטיסים, ואתה מסיים את שלך כאן, בקובץ. ארבעת הצעדים של שקופית 22 מותאמים לעבודה לבד. מימין: הקובץ, "Download again" למי שאיבד אותו, ושורה על שיעורי הבית באותו קובץ.</small></p>
+<div class="stage">
+  <div class="bar"></div>
+  <div class="head"><p class="eyebrow">Your cards file</p><h2 class="h1">Finish your ten cards</h2>
+    <p class="ctx"><b>Card 1 is already in the file you downloaded.</b> In class, everyone writes ten cards. You write yours here: cards 2 to 10, one for each pain on your top ten.</p></div>
+  <div class="path">
+    <div class="ps"><i>1</i><div><h4>Write cards 2 to 10</h4><p>Aim for 4 departments, 3 categories, 2 Restricted, 1 process redesign</p></div></div>
+    <div class="ps"><i>2</i><div><h4>Check each card</h4><p>Use the checklist on the next screen</p></div></div>
+    <div class="ps"><i>3</i><div><h4>Count by category</h4><p>Where are most of your cards? Where are none?</p></div></div>
+    <div class="ps"><i>4</i><div><h4>Mark two boundary cases</h4><p>Two cards between two categories, one line on why</p></div></div>
+  </div>
+  <div class="file"><div class="doc"><b>Card 1 of 10 &#10003;</b><i></i><i></i><i></i><i></i><b style="color:#9aa4ab">Card 2 of 10</b><i></i><i></i><i></i><span class="pdf">PDF</span></div>
+    <span class="btn ghost">Download again</span>
+    <p>After the lesson, the home practice adds five more cards in the same file. You upload that one file.</p></div>
+</div>
+
+<p class="label" dir="rtl">K3 · שקופית 23 · הכרטיסים שלך על המפה של שיעור 4 (לחצי Replay)
+<small>הכרטיסים יוצאים מהתיקייה של הלומד. על הראשון כתוב הכאב שלו, ועל האחרים "Card 2" עד "Card 10". הם נוחתים על מטריצת ערך מול מאמץ, עם צירים ברורים. פינת "Quick wins" נדלקת, עם השורה: בשיעור 4 מחליטים במה להתחיל.</small></p>
+<div class="stage dark play" id="k3">
+  <div class="bar"></div>
+  <div class="k3h"><p class="eyebrow">Next: Lesson 4</p><h2>In Lesson 4, every card goes on the map.</h2>
+    <p>Value against effort: you decide where to start. Bring all ten cards, the weak ones too, with Effort and Value filled in.</p>
+    <span class="btn">Open the home practice</span></div>
+  <div class="k3folder"><div class="tb"></div><div class="bk"></div><div class="fr"></div></div>
+  <div class="mx"><div class="qw"><b>Quick wins: start here</b></div><div></div><div></div><div></div>
+    <span class="ax" style="left:-34px;top:-26px">High value</span><span class="ax" style="left:-34px;bottom:-26px">Low value</span>
+    <span class="ax" style="left:0;bottom:-28px;transform:translateX(80px)">Low effort</span><span class="ax" style="right:0;bottom:-28px">High effort &#8594;</span>
+    <i class="mc mine" style="left:40px;top:60px;--d:300ms;--fx:-340px;--fy:360px">Month-end close takes 14 days</i>
+    <i class="mc" style="left:300px;top:40px;--d:550ms;--fx:-600px;--fy:380px">Card 2</i>
+    <i class="mc" style="left:330px;top:130px;--d:750ms;--fx:-630px;--fy:290px">Card 3</i>
+    <i class="mc" style="left:70px;top:140px;--d:950ms;--fx:-370px;--fy:280px">Card 4</i>
+    <i class="mc" style="left:60px;top:270px;--d:1150ms;--fx:-360px;--fy:150px">Card 5</i>
+    <i class="mc" style="left:330px;top:290px;--d:1350ms;--fx:-630px;--fy:130px">Card 6</i>
+    <i class="mc" style="left:160px;top:340px;--d:1550ms;--fx:-460px;--fy:80px">Card 7</i>
+  </div>
+  <button class="replay" type="button" data-replay="k3">Replay</button>
+</div>
+
+<script>
+document.querySelectorAll('[data-replay]').forEach((b) => b.addEventListener('click', () => {
+  const s = document.getElementById(b.dataset.replay); s.classList.remove('play'); void s.offsetWidth; s.classList.add('play');
+}));
+</script>
+</body>
+</html>

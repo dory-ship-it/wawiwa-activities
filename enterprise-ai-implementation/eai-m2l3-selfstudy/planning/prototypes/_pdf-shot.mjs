@@ -1,0 +1,14 @@
+﻿import puppeteer from 'puppeteer-core';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { chromePath } from '../../tools/lib.mjs';
+import { ROOT } from '../../tools/serve.mjs';
+const browser = await puppeteer.launch({ executablePath: chromePath(), headless: false, args: ['--window-position=-2400,0', '--window-size=1100,1400'] });
+const page = await browser.newPage(); await page.setViewport({ width: 1100, height: 1400 });
+await page.goto(pathToFileURL(join(ROOT, 'planning/prototypes/r5/test-cards.pdf')).href + '#page=2&zoom=100');
+await new Promise((r) => setTimeout(r, 3500));
+await page.screenshot({ path: join(ROOT, 'planning/prototypes/r5/pdf-p2.png') });
+await page.goto(pathToFileURL(join(ROOT, 'planning/prototypes/r5/test-cards.pdf')).href + '#page=1&zoom=100');
+await new Promise((r) => setTimeout(r, 3000));
+await page.screenshot({ path: join(ROOT, 'planning/prototypes/r5/pdf-p1.png') });
+await browser.close(); console.log('ok');

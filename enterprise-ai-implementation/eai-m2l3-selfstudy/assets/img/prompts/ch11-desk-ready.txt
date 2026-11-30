@@ -1,0 +1,7 @@
+FLUX.1 Krea-dev (Hugging Face space mcp-tools/FLUX.1-Krea-dev), 1344x768, guidance 4.5, 24 steps, seed 47113. Scaled to 1600x914, JPG quality 80.
+The Implementor look (Noy, 29 Nov 2026: "we are on the Implementor template"): EAI M1 L4 v3 colours and turquoise glow (eai-m1l4-selfstudy-v3/assets/img/prompts/v2/PHOTO-SET.md), each photo matched to its chapter, no paper pages. Candidates: planning/chapter-photos/r4 and r5.
+
+Bright morning daylight editorial photograph, side view, 85mm f/1.8. A quiet home desk by a big window: an open silver laptop seen from the side, its screen at a steep angle facing away, a soft turquoise glow along the laptop's lower edge reflecting on the pale wood desk; a white ceramic mug and a small green plant beside it, a wooden chair pulled back, ready for the learner. Airy white and warm wood, shallow depth of field, calm uncluttered. No paper, no steam, no text, no letters, no logos.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: ch11 "Your cards" chapter photo. B bright: a home desk ready for the learner's own work.

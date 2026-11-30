@@ -3,10 +3,10 @@
 // dark ground. Each part is a row: its label, then its line. "Next part" sits where the next row will open; after the
 // last one the key line shows and Next unlocks. Not tracked.
 // Content: label (the key pill), parts [{ label, text }], button (a ui.buttons key), keyLine.
-import { h, reducedMotion } from '../src/util.js?v=044f9db2';
-import { glyph } from '../src/icons.js?v=044f9db2';
-import { art } from './art.js?v=044f9db2';
-import { layout } from '../src/templates/stage.js?v=044f9db2';
+import { h, reducedMotion } from '../src/util.js?v=718fbc17';
+import { glyph } from '../src/icons.js?v=718fbc17';
+import { art } from './art.js?v=718fbc17';
+import { layout } from '../src/templates/stage.js?v=718fbc17';
 
 export const reveal = {
   scene: () => 'focus',
@@ -30,7 +30,10 @@ export const reveal = {
     const head = h('div', { class: 'w-focus-head' },
       h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)),
       screen.context ? h('p', { class: 'm-context-line m-context-dark' }, screen.context) : null, zones.instruction);
-    layout(ctx, 'reveal', head, h('div', { class: 'm-parts-wrap' }, list, key), live);
+    // round 9 (29 Nov 2026, Noy): a photo beside the parts, small, only where the text calls for one (screen.sidePhoto)
+    const side = screen.sidePhoto ? h('img', { class: 'm-parts-photo', src: screen.sidePhoto.src, alt: screen.sidePhoto.alt || '' }) : null;
+    if (side && screen.sidePhoto.position) side.style.objectPosition = screen.sidePhoto.position;
+    layout(ctx, 'reveal', head, h('div', { class: 'm-parts-wrap' + (side ? ' m-parts-withphoto' : '') }, list, key), side, live);
     zones.setHintVisible(false);
     let shown = 0;
     const open = (el, anim) => { el.hidden = false; if (anim && !reducedMotion()) el.classList.add('m-enter'); };

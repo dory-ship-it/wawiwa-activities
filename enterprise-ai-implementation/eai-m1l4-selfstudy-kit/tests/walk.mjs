@@ -13,6 +13,18 @@ import { SCORM, MOCK, C, UI, S, fails, ok, fail, expect, wait, browser, open, pr
 await configureSrc();
 const { variantOf } = await import('../src/adapt.js');
 const L = UI.footer.locked;
+// kit 0.2.0: the kit's default learner strings sit UNDER the lesson's ui (the lesson's words win)
+const { readFileSync } = await import('node:fs');
+const DEF = JSON.parse(readFileSync(new URL('../src/ui-defaults.json', import.meta.url), 'utf8'));
+const FB = { ...DEF.feedback, ...UI.feedback };
+const PASS = C.lesson.completion.passMark;
+// kit 0.2.0 (Noy, 29 Nov 2026): a placement screen is two checks. The walk places everything (nothing judged), then
+// Check; on the first screen of each placement type one item goes to a wrong place on purpose, so the first Check
+// marks it red ("Not quite. Try again."), the walk moves it to its right place and the second Check closes the screen.
+// Only the final answer counts, so these screens still send a right answer.
+const TWO_CHECKS = { S03: true, S12: true };
+const twoChecksBand = (p, id) => expectBand(p, `${id} first Check: the wrong one red, nothing says where it belongs`, { state: 'wrong', text: FB.changeRed, verdict: FB.tryAgain });
+const checkLocked = (p) => p.evaluate(() => !!document.querySelector('[data-action="check"]')?.disabled);
 const right = (opts) => opts.find((o) => o.correct).id;
 const WRONG_ON = { S10: 'a' }; // a wrong first pick on purpose (A3: the band explains the learner's own pick)
 const keys = (n) => String(n);
@@ -87,7 +99,7 @@ async function solve(p, id) {
   if (t === 'decision' && v === 'fields') {
     for (const c of s.cards) { await tabTo(p, `.w-field-select[data-row="${c.column}"]`); await p.select(`.w-field-select[data-row="${c.column}"]`, String(c.id ?? c.n)); }
     await act(p, '[data-action="check"]');
-    await expectBand(p, `${id} right`, { state: 'correct', text: UI.feedback.allPlaced, verdict: UI.feedback.correctPrefix });
+    await expectBand(p, `${id} right`, { state: 'correct', text: FB.allPlaced, verdict: FB.correctPrefix });
     await done(p, id); await goNext(p); return 'fields';
   }
   if (t === 'decision' && v === 'selfcheck') {
@@ -117,21 +129,53 @@ async function solve(p, id) {
     return 'finished';
   }
   if (t === 'sortDeck') {
+    // kit 0.2.0: every card placed (nothing judged; Check locked until the last), then Check
     const cols = s.columns.map((c) => c.id);
-    for (const c of s.cards) { await tabTo(p, '[data-action="card"]'); await press(p, keys(cols.indexOf(c.column) + 1)); await press(p, 'Enter'); await wait(700); }
-    await done(p, id); await goNext(p); return 'sorted';
+    const twice = TWO_CHECKS[id];
+    for (const [k, c] of s.cards.entries()) {
+      const col = twice && k === 0 ? cols.find((x) => x !== c.column) : c.column;
+      expect(await checkLocked(p), `${id} card ${k + 1}: Check locked while cards are left`);
+      await tabTo(p, '[data-action="card"]'); await press(p, keys(cols.indexOf(col) + 1)); await press(p, 'Enter'); await wait(400);
+    }
+    expect(!(await checkLocked(p)) && !(await band(p)).verdict, `${id}: every card placed, nothing judged yet, Check open`);
+    await act(p, '[data-action="check"]');
+    if (twice) {
+      // the first Check: the wrong card red where it is; Check locked until it moves; focus on the red card
+      const c = s.cards[0], key = String(c.id ?? c.n);
+      await twoChecksBand(p, id);
+      expect(await checkLocked(p) && await isActive(p, `.w-placed-move[data-card="${key}"]`), `${id}: Check locked until the red card moves, focus on the red card`);
+      await press(p, keys(cols.indexOf(c.column) + 1)); await press(p, 'Enter'); await wait(400);
+      await act(p, '[data-action="check"]');
+    }
+    await expectBand(p, `${id} right${twice ? ' at the second Check' : ''}`, { state: 'correct', text: FB.allPlaced, verdict: FB.correctPrefix });
+    await done(p, id); await goNext(p); return twice ? 'sorted, two checks' : 'sorted';
   }
   if (t === 'bpmn' && v === 'label') {
+    // kit 0.2.0: every label placed, then Check. (All right here: once every label is down, a red label can be moved
+    // with the mouse only; see ALIGN-REPORT-A, kit finding.)
     const targets = s.targets.map((x) => x.id);
-    for (const l of s.labels) { await tabTo(p, `.w-label-card[data-label="${l.id}"]`); await press(p, keys(targets.indexOf(l.target) + 1)); await press(p, 'Enter'); await wait(700); }
+    for (const l of s.labels) { await tabTo(p, `.w-label-card[data-label="${l.id}"]`); await press(p, keys(targets.indexOf(l.target) + 1)); await press(p, 'Enter'); await wait(400); }
+    await act(p, '[data-action="check"]');
+    await expectBand(p, `${id} right`, { state: 'correct', text: FB.allPlaced, verdict: '' }); // (bpmn sets no verdict on all right)
     await done(p, id); await goNext(p); return 'labelled';
   }
   if (t === 'flags') {
-    const picks = v === 'map' ? s.map.filter((x) => x.correct).map((x) => x.n) : s.flags.map((f) => f.target);
-    // (a placement holds input for a moment while its feedback card comes in)
-    for (const n of picks) { await act(p, `.w-target[data-target="${n}"]`); await wait(700); }
-    if (await p.$('[data-action="check"]:not([disabled])')) await act(p, '[data-action="check"]');
-    await done(p, id); await goNext(p); return 'flagged';
+    // kit 0.2.0: both flags placed (nothing judged), then Check; S12: one flag wrong on purpose, red at the first
+    // Check, sent back by keyboard (Enter on it), placed again, then the second Check
+    const picks = v === 'map' ? s.map.filter((x) => x.correct).map((x) => String(x.n)) : s.flags.map((f) => String(f.target));
+    const twice = TWO_CHECKS[id] && v === 'map';
+    const miss = twice ? String(s.map.find((x) => !x.correct && !picks.includes(String(x.n))).n) : null;
+    const first = twice ? [picks[0], miss] : picks;
+    for (const n of first) { await act(p, `.w-target[data-target="${n}"]`); await wait(400); }
+    await act(p, '[data-action="check"]');
+    if (twice) {
+      await twoChecksBand(p, id);
+      expect(await checkLocked(p), `${id}: Check locked until the red flag moves`);
+      await act(p, `.w-target[data-target="${miss}"]`); await wait(300); // back to the tray
+      await act(p, `.w-target[data-target="${picks[1]}"]`); await wait(300);
+      await act(p, '[data-action="check"]');
+    }
+    await done(p, id); await goNext(p); return twice ? 'flagged, two checks' : 'flagged';
   }
   if (t === 'explorer') {
     for (const tile of s.tiles) await act(p, `.w-tile[data-n="${tile.n}"]`);
@@ -196,11 +240,18 @@ for (const id of SLICE) {
   if (s.template === 'end') heading = s.instruction;
   await arrive(page, id, heading);
   if (s.template === 'result') {
-    const r = await page.evaluate(() => ({ note: document.querySelector('.d-pass-note')?.textContent, chip: document.querySelector('.w-result-chip').textContent.trim(), retake: !!document.querySelector('[data-action="retake"]') }));
+    const r = await page.evaluate(() => ({ note: document.querySelector('.d-pass-note')?.textContent, chip: document.querySelector('.w-result-chip').textContent.trim(), retake: !!document.querySelector('[data-action="retake"]'),
+      rows: [...document.querySelectorAll('.w-missed-item')].map((li) => li.dataset.chapter), links: [...document.querySelectorAll('[data-action="review"]')].map((b) => b.dataset.screen) }));
     const sc = await page.evaluate(() => window.__l4.score());
-    const passed = sc.raw >= C.lesson.completion.passMark;
-    expect(r.note === s.passNote.replace('{p}', sc.raw) && r.chip === s[passed ? 'passed' : 'notPassed'].chip && !r.retake,
+    const passed = sc.raw >= PASS;
+    expect(r.note === s.passNote.replace('{p}', sc.raw).replace('{pass}', PASS) && r.chip === s[passed ? 'passed' : 'notPassed'].chip && !r.retake,
       `${id}: the lesson's score ${sc.x} of ${sc.n}, the pass mark as a small line ("${r.note}", A6), "${r.chip}", no retake (one attempt)`);
+    // kit 0.2.0 (Option 1): one row per chapter with misses (V1 stop 1 in ch1, S10 in ch3, check item 5 in ch6), each
+    // "Review Chapter N" opening that chapter's first screen
+    const firstOf = (ch) => C.chapters.find((x) => x.id === ch).screens.find((x) => SLICE.includes(x));
+    const wantRows = ['ch1', 'ch3', 'ch6'];
+    expect(r.rows.join() === wantRows.join() && r.links.join() === wantRows.map(firstOf).join(),
+      `${id}: one row per chapter with misses (${r.rows.join(', ')}), review links to ${r.links.join(', ')}`);
   }
   if (s.template === 'end') {
     const e = await page.evaluate(() => ({ chip: document.querySelector('.w-end-chip').textContent.trim(), hint: !!document.querySelector('.w-end-hint'), next: !!document.querySelector('.w-next').getClientRects().length }));
@@ -338,9 +389,9 @@ async function scormChecks(p) {
   await r.close();
 }
 
-// one attempt, under 80: the finish reports failed with its score; a relaunch keeps everything, no retake
+// one attempt, under the pass mark (70): the finish reports failed with its score; a relaunch keeps everything, no retake
 async function scormOneAttempt() {
-  console.log('\nSCORM: one attempt, failed under 80');
+  console.log('\nSCORM: one attempt, failed under the pass mark (70)');
   let p = await open('?reset=1&live=0&screen=S21', { lms: {} });
   const items = S.S21.items;
   for (const [k, it] of items.entries()) {
@@ -357,7 +408,7 @@ async function scormOneAttempt() {
   if (await p.evaluate(() => window.__l4.current) !== 'END') await p.click('[data-action="finish"]'); // (the confirm, without the record)
   m = await p.evaluate(() => window.__scormMock.report());
   expect(!retake1 && m.data['cmi.core.lesson_status'] === 'failed' && m.data['cmi.core.score.raw'] === '0' && m.data['cmi.core.exit'] === 'suspend',
-    `SCORM finish under 80: lesson_status ${m.data['cmi.core.lesson_status']}, score.raw ${m.data['cmi.core.score.raw']}, exit "${m.data['cmi.core.exit']}"; no "Retake now" on S21R`);
+    `SCORM finish under 70: lesson_status ${m.data['cmi.core.lesson_status']}, score.raw ${m.data['cmi.core.score.raw']}, exit "${m.data['cmi.core.exit']}"; no "Retake now" on S21R`);
   const before = await p.evaluate(() => JSON.stringify({ a: window.__l4.state.a, d: window.__l4.state.d, k: window.__l4.state.k, fin: window.__l4.state.fin }));
   m = await p.evaluate(() => { window.__l4.tracking.terminate(); return window.__scormMock.report(); });
   const statuses = [...m.statuses], exits = [...m.exits];
@@ -389,10 +440,10 @@ async function scormStatusUnit() {
     return { st: sets.filter(([el]) => el === 'cmi.core.lesson_status').map(([, v]) => v), ex: sets.filter(([el]) => el === 'cmi.core.exit').map(([, v]) => v) };
   };
   const score = (s, p) => ({ kind: 'score', score: s, passed: p, attempt: 1 });
-  const finish = (status, s) => ({ kind: 'finish', status, score: s, passMark: 80, attempt: 1 });
+  const finish = (status, s) => ({ kind: 'finish', status, score: s, passMark: 70, attempt: 1 });
   const paths = {
     'pass then finish': ['save', score(80, true), 'save', finish('passed', 80)],
-    'finish below 80': ['save', score(40, false), finish('failed', 40), 'save'],
+    'finish below 70': ['save', score(40, false), finish('failed', 40), 'save'],
     'check below, finish below': [score(0, false), finish('failed', 0)],
     'finish asks completed': [finish('completed', null)],
     'passed, later finish below': [score(100, true), score(20, false), finish('failed', 20)],

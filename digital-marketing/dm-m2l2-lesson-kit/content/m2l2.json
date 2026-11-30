@@ -9,7 +9,7 @@
     "title": "Strategy and Research: Building the Plan",
     "lang": "en",
     "dir": "ltr",
-    "contentVersion": "P2, 15 Nov 2026 (all seven chapters); kit 0.1.0 copy, 23 Nov 2026",
+    "contentVersion": "P2, 15 Nov 2026 (all seven chapters); kit 0.1.0 copy, 23 Nov 2026; kit 0.2.1 alignment (B1 to B11), 29 Nov 2026",
     "pilot": true,
     "slice": [
       "O1",
@@ -65,8 +65,8 @@
     ],
     "completion": {
       "rule": "finish",
-      "passMark": 80,
-      "$comment": "Kit 0.1.0 (Noy, 23 Nov 2026): the score comes from the scored questions spread along the lesson: every graded question (tracking scored: true, also the film stops) counts by its one answer; neutral ones never count. Pass mark 80, one attempt, no retake; the final check (CHK) stays and counts like the others. lesson_status is incomplete until the finish, then passed (sticky) or failed with the score (Noy, 23 Nov 2026: \"Show failed\"); cmi.core.exit stays suspend. score.raw is the percentage right."
+      "passMark": 70,
+      "$comment": "Kit 0.1.0 (Noy, 23 Nov 2026): the score comes from the scored questions spread along the lesson: every graded question (tracking scored: true, also the film stops) counts by its one answer; neutral ones never count. Pass mark 70 (Noy, 29 Nov 2026; was 80), one attempt, no retake; the final check (CHK) stays and counts like the others. lesson_status is incomplete until the finish, then passed (sticky) or failed with the score (Noy, 23 Nov 2026: \"Show failed\"); cmi.core.exit stays suspend. score.raw is the percentage right."
     },
     "lmsReport": {
       "skip": []
@@ -137,7 +137,6 @@
       "revealedPlaces": "Here are the right places.",
       "allPlaced": "Every card is in its place.",
       "allPlacedNow": "Every card is in its place now.",
-      "oneMoreTry": "Not quite. One more try.",
       "changeRed": "Change the red ones, then Check.",
       "srCorrect": "Correct answer.",
       "srWrong": "Incorrect answer.",
@@ -355,7 +354,7 @@
       "rowOpen": "open",
       "tileDone": "answered",
       "tileLater": "In the workbook",
-      "chooseFirst": "Choose first",
+      "chooseFirst": "Choose one first",
       "boardLabel": "The four components",
       "boardDone": "done",
       "boardNow": "in progress",
@@ -605,7 +604,7 @@
       "presentation": true,
       "coach": {
         "kind": "hello",
-        "tip": "Today finishes the lecture: where we are, our goals, and what the plan costs.",
+        "tip": "This lesson finishes the plan: where you stand, your goals and what the plan costs.",
         "tipDrafted": true
       },
       "instruction": "Strategy and Research: Building the Plan",
@@ -632,17 +631,17 @@
       "chapter": "ch1",
       "template": "moduleMap",
       "step": {
-        "verb": "Where we are",
+        "verb": "Where you are",
         "icon": "map"
       },
       "minutes": 1,
       "presentation": true,
       "coach": {
         "kind": "idea",
-        "tip": "This is one lecture across two sessions. Two components are done, two are today.",
+        "tip": "Two components are done. This lesson covers the other two.",
         "tipDrafted": true
       },
-      "eyebrow": "Where we are",
+      "eyebrow": "Where you are",
       "instruction": "Two components done, two to go",
       "cue": false,
       "ghost": {
@@ -659,14 +658,14 @@
           "id": "c1",
           "kicker": "Competition",
           "status": "done",
-          "text": "Done last session. You have a market map.",
+          "text": "Done in Lesson 1. You have a market map.",
           "n": "01"
         },
         {
           "id": "c2",
           "kicker": "Demand",
           "status": "done",
-          "text": "Done last session. You have a spreadsheet.",
+          "text": "Done in Lesson 1. You have a spreadsheet.",
           "n": "02"
         },
         {
@@ -675,7 +674,7 @@
           "status": "today",
           "n": "03",
           "open": true,
-          "text": "Today. Our assets, honestly measured."
+          "text": "Today. Your assets, honestly measured."
         },
         {
           "id": "c4",
@@ -830,7 +829,7 @@
       "number": "3",
       "label": "Component three",
       "instruction": "Where are we?",
-      "lead": "Our own assets, our own numbers, and an honest position against everything we just found.",
+      "lead": "Your own assets, your own numbers, and an honest position against everything you just found.",
       "points": [
         {
           "icon": "folder"
@@ -874,7 +873,7 @@
         "tip": "Listen for what the client wants to know. The next screens take those questions one at a time.",
         "tipDrafted": true
       },
-      "instruction": "Your client is calling.",
+      "instruction": "Your client is calling",
       "pilotCopy": [
         "instruction",
         "hint",
@@ -943,7 +942,7 @@
         "tipDrafted": true
       },
       "eyebrow": "From the client's call",
-      "instruction": "Open each question and answer it for your business.",
+      "instruction": "Open each question and answer it for your business",
       "pilotCopy": [
         "instruction",
         "the tag over the heading",
@@ -1215,14 +1214,13 @@
         "tip": "Watch how one dimension goes from a question to a decision. The next screen has all eight.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video.",
+      "instruction": "Watch the video",
       "pilotCopy": [
         "instruction",
         "the film's opening line, its title and its closing line (the rest is dimension 01 of slides 7 to 9, with joining words)"
       ],
       "title": "One dimension, from a question to an insight",
       "showTitle": false,
-      "photo": false,
       "ground": {
         "kind": "darkblur"
       },
@@ -1269,7 +1267,7 @@
         "tip": "Read each dimension as a question. The required insight is what turns a number into a decision.",
         "tipDrafted": true
       },
-      "instruction": "Explore the eight insights we are required to produce.",
+      "instruction": "Explore the eight insights you need to produce",
       "hint": "Pick a dimension, then press Explore. Open all eight.",
       "pilotCopy": [
         "instruction (Noy, 18 Nov 2026: the heading says what to do; the slide title is inside it)",
@@ -1421,7 +1419,7 @@
         "tip": "Ask of each card: is it what you see in the data, or what you decide from it?",
         "tipDrafted": true
       },
-      "instruction": "Drag each card to its column.",
+      "instruction": "Drag each card to its column",
       "band": "Possible value: what you see. Required insight: what you decide.",
       "pilotCopy": [
         "band",
@@ -1524,8 +1522,7 @@
       "sources": [
         "s8",
         "s9"
-      ],
-      "feedbackBottom": true
+      ]
     },
     {
       "id": "WB2",
@@ -1677,7 +1674,7 @@
       "number": "4",
       "label": "Component four",
       "instruction": "Our goals",
-      "lead": "What the organisation is actually trying to buy, and how we will know whether we bought it.",
+      "lead": "What the organisation is actually trying to buy, and how you will know whether you bought it.",
       "points": [
         {
           "icon": "target"
@@ -1722,7 +1719,7 @@
         "tipDrafted": true
       },
       "eyebrow": "Our goals",
-      "instruction": "Open the five things an organisation buys online.",
+      "instruction": "Open the five things an organisation buys online",
       "hint": "Open all five cards.",
       "pilotCopy": [
         "hint",
@@ -1788,7 +1785,6 @@
       "variant": "single",
       "scene": "stage",
       "onePanel": true,
-      "attempts": 1,
       "step": {
         "verb": "Decide",
         "icon": "decide"
@@ -1799,7 +1795,7 @@
         "tip": "A goal can be checked later. Look for a number and a date.",
         "tipDrafted": true
       },
-      "instruction": "Pick the one that is a goal.",
+      "instruction": "Pick the one that is a goal",
       "pilotCopy": [
         "instruction",
         "context line (from the slide 11 text: we have to clearly grasp and state the objectives of the organisation)"
@@ -1809,7 +1805,7 @@
       "stage": {
         "top": {
           "kind": "line",
-          "text": "Knowing what the organisation buys is not enough. We have to state it as a goal."
+          "text": "Knowing what the organisation buys is not enough. You have to state it as a goal."
         },
         "bottom": {
           "kind": "options",
@@ -1882,13 +1878,12 @@
         "tip": "Watch for the moment measurement has to start.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video. Answer the questions when it stops.",
+      "instruction": "Watch the video. Answer the questions when it stops",
       "pilotCopy": [
         "instruction",
         "the two stop questions and their answers (built from s12 and its notes)"
       ],
       "title": "Four principles, before we plan anything",
-      "photo": false,
       "ground": {
         "kind": "darkblur"
       },
@@ -2280,7 +2275,7 @@
         "tipDrafted": true
       },
       "eyebrow": "Building an online marketing work plan",
-      "instruction": "Mark the challenges you have already seen in a job.",
+      "instruction": "Mark the challenges you have already seen in a job",
       "pilotCopy": [
         "instruction",
         "hint",
@@ -2366,7 +2361,7 @@
         "tipDrafted": true
       },
       "eyebrow": "Multiple channels, each measured continuously",
-      "instruction": "Open each channel to see what it does for the plan.",
+      "instruction": "Open each channel to see what it does for the plan",
       "pilotCopy": [
         "instruction",
         "hint"
@@ -2479,7 +2474,7 @@
         "tip": "Each channel does a different job. Recall the middle column of the table.",
         "tipDrafted": true
       },
-      "instruction": "Pick the channel.",
+      "instruction": "Pick the channel",
       "pilotCopy": [
         "instruction",
         "the three questions (built from the middle column of the slide 15 table)"
@@ -2618,14 +2613,13 @@
         "tip": "Admitting the limits of your research makes you more useful to a client, not less.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video.",
+      "instruction": "Watch the video",
       "pilotCopy": [
         "instruction",
         "the film's opening line, its title line and its closing line (the rest is slide 16 with joining words)"
       ],
       "title": "Collecting information, analysing it, building a plan",
       "showTitle": false,
-      "photo": false,
       "ground": {
         "kind": "darkblur"
       },
@@ -2673,7 +2667,7 @@
         "tipDrafted": true
       },
       "eyebrow": "Example: one year, six channels, $24,000",
-      "instruction": "Build the example plan, one column at a time.",
+      "instruction": "Build the example plan, one column at a time",
       "pilotCopy": [
         "instruction",
         "hint",
@@ -2804,7 +2798,7 @@
         "tipDrafted": true
       },
       "lead": "You present this plan to a client. Answer three questions.",
-      "instruction": "Choose your reply.",
+      "instruction": "Choose your reply",
       "pilotCopy": [
         "lead (the framing is invented)",
         "instruction",
@@ -3011,7 +3005,7 @@
       },
       "squareIcon": "route",
       "instruction": "Simulations and scenarios",
-      "lead": "Three real situations from the source lecture. Commit to an answer before the answer appears.",
+      "lead": "Three real situations. Commit to an answer before the answer appears.",
       "points": [
         {
           "icon": "compass"
@@ -3463,6 +3457,12 @@
         "the opening line and the closing line of the script"
       ],
       "hint": "Press Play and listen to the end. The transcript is beside the player.",
+      "cover": {
+        "src": "assets/img/m2l2/ch5-simulations.jpg",
+        "position": "80% 28%",
+        "alt": "A woman in a VR headset in a calm, bright room",
+        "source": "the chapter 5 photo (ch5-simulations.jpg), reused; no new photo"
+      },
       "ground": {
         "kind": "dots"
       },
@@ -3687,14 +3687,13 @@
         "tip": "Follow one number through the funnel, then ask what a sale costs.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video. Answer the questions when it stops.",
+      "instruction": "Watch the video. Answer the questions when it stops",
       "pilotCopy": [
         "instruction",
         "the two stop questions and their answers (built from s28, s29 and their notes)"
       ],
       "title": "The funnel, and what a sale costs",
       "showTitle": false,
-      "photo": false,
       "ground": {
         "kind": "darkblur"
       },
@@ -3817,7 +3816,7 @@
         "tipDrafted": true
       },
       "eyebrow": "What the funnel is",
-      "instruction": "Set the sales you need, and read the funnel backwards.",
+      "instruction": "Set the sales you need, and read the funnel backwards",
       "pilotCopy": [
         "instruction",
         "hint",
@@ -3896,7 +3895,7 @@
         "tipDrafted": true
       },
       "eyebrow": "The weekly report: one table, every source, every week",
-      "instruction": "Click a row of the table to answer.",
+      "instruction": "Click a row of the table to answer",
       "pilotCopy": [
         "instruction",
         "hint",
@@ -4190,7 +4189,10 @@
       "words": {
         "max": 105,
         "why": "slide 30's table, eight columns and eight rows, word for word"
-      }
+      },
+      "styles": [
+        "table-low"
+      ]
     },
     {
       "id": "S32",
@@ -4208,7 +4210,7 @@
         "tipDrafted": true
       },
       "eyebrow": "From research to a work plan",
-      "instruction": "Click an element of the plan to see where it comes from.",
+      "instruction": "Click an element of the plan to see where it comes from",
       "pilotCopy": [
         "instruction",
         "hint",
@@ -4268,7 +4270,7 @@
       "right": [
         {
           "id": "channels",
-          "title": "The marketing channels we want to operate in",
+          "title": "The marketing channels you want to operate in",
           "from": [
             "one"
           ],
@@ -4347,7 +4349,6 @@
       "chapter": "ch6",
       "template": "decision",
       "variant": "fields",
-      "attempts": 2,
       "step": {
         "verb": "Match",
         "icon": "arrows"
@@ -4358,7 +4359,7 @@
         "tip": "For each element ask: which research produced the evidence for it?",
         "tipDrafted": true
       },
-      "instruction": "Choose the evidence each part of the plan comes from.",
+      "instruction": "Choose the evidence each part of the plan comes from",
       "bank": false,
       "join": "comes from",
       "choose": "Choose the evidence",
@@ -4466,8 +4467,8 @@
         "tip": "There is no clean answer. Whichever you choose, start collecting data today.",
         "tipDrafted": true
       },
-      "eyebrow": "What are our goals, first and foremost?",
-      "instruction": "Which comes first for us?",
+      "eyebrow": "What are your goals, first and foremost?",
+      "instruction": "Which comes first for you?",
       "pilotCopy": [
         "the two answers (the two halves of the third slide line)",
         "the feedback for \"immediate goals\"",
@@ -4478,7 +4479,7 @@
       "list": [
         "A more complex goal needs more time and more resources, and measuring it gets harder and more sophisticated.",
         "Immediate goals and simple analytics, against long-term goals and CRM or ERP systems.",
-        "If we do not start collecting data today, we cannot analyse it in the future."
+        "If you do not start collecting data today, you cannot analyse it in the future."
       ],
       "listNote": "the slide has four lines; the first is the question and stands as the heading, so the screen does not say it twice",
       "options": [
@@ -4572,7 +4573,7 @@
       "presentation": true,
       "coach": {
         "kind": "idea",
-        "tip": "Five questions, pass mark 80. You can retake the check.",
+        "tip": "Five questions. Your score comes right after.",
         "tipDrafted": true
       },
       "squareIcon": "flag",
@@ -4854,55 +4855,23 @@
         "tip": "Missed one? Open its chapter from the link and read why.",
         "tipDrafted": true
       },
-      "instruction": "You got {x} of {n} right.",
-      "passNote": "Your score: {p} of 100. Pass mark: 80.",
+      "instruction": "You got {x} of {n} right",
+      "passNote": "Your score: {p} of 100. Pass mark: 70.",
       "from": "CHK",
       "pilotCopy": [
         "the passed and not-passed lines",
-        "the short names of the missed items",
-        "kit 0.1.0: the not-passed line and the coach tip without a retake (one attempt, Noy 23 Nov 2026)"
+        "kit 0.1.0: the not-passed line and the coach tip without a retake (one attempt, Noy 23 Nov 2026)",
+        "kit 0.2.0: the missed list is one row per chapter (the kit's words), no per-question stems"
       ],
       "passed": {
         "chip": "Passed",
         "text": "You can turn research into a plan and say what a sale costs."
       },
       "notPassed": {
-        "chip": "Not passed yet",
+        "chip": "Not passed",
         "text": "Review what you missed."
       },
       "reviewLabel": "Review Chapter {n}",
-      "missed": [
-        {
-          "item": "i1",
-          "stem": "The third column",
-          "text": "Value or insight",
-          "screen": "K1"
-        },
-        {
-          "item": "i2",
-          "stem": "A line with no evidence",
-          "text": "Evidence for every line",
-          "screen": "S17C"
-        },
-        {
-          "item": "i3",
-          "stem": "When the tracking goes in",
-          "text": "Measure before the campaign",
-          "screen": "V1"
-        },
-        {
-          "item": "i4",
-          "stem": "Creating demand",
-          "text": "Harvest or create",
-          "screen": "K5"
-        },
-        {
-          "item": "i5",
-          "stem": "What a sale costs",
-          "text": "The economic principle",
-          "screen": "V2"
-        }
-      ],
       "ringAlt": "{p} of 100",
       "photo": false,
       "ground": {
@@ -4931,11 +4900,11 @@
       "presentation": true,
       "coach": {
         "kind": "idea",
-        "tip": "Read the four sentences as they are. Each one is a block of the lecture.",
+        "tip": "Read the four sentences as they are. Each one is a block of the lesson.",
         "tipDrafted": true
       },
       "eyebrow": "Summary",
-      "instruction": "Four sentences that carry the whole lecture",
+      "instruction": "Four sentences that carry the whole lesson",
       "pilotCopy": [
         "the button"
       ],
@@ -5150,23 +5119,22 @@
         "chip": "Passed"
       },
       "notPassed": {
-        "chip": "Not passed yet"
+        "chip": "Not passed"
       },
       "homework": {
         "href": "@links.homework"
       },
       "pilotCopy": [
         "instruction",
-        "the status chips and the retake hint (the template's)"
+        "the status chips (the template's)"
       ],
       "advance": "none",
       "tracking": [],
       "photo": {
-        "src": "assets/img/m2l2/end.jpg",
-        "position": "85% 50%",
+        "src": "assets/img/m2l2/o1-cover-deck-slide1.jpg",
+        "position": "100% 30%",
         "temp": false,
-        "prompt": null,
-        "source": "Generated for this lesson (Z-Image Turbo, seed 863395); prompt, crop and QA in Self- Study/Digital Marketing/M2L2-images/manifest.md"
+        "source": "L2 deck slide 1, picture \"Google Shape;300;p26\" (the course cover, as O1; DECISIONS.md: the end screen on the course photo)"
       },
       "sources": [
         "s39",

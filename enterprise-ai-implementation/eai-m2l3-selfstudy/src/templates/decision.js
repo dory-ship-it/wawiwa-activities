@@ -37,12 +37,12 @@
 //                     steps: three takeaway cards (any one), then the homework line with Open homework
 //                     (new tab), Download my lesson record and Finish lesson.
 // State is never colour alone: a check or cross mark with a label, the verdict word in the strip.
-import { h, fmt, resolveLink } from '../util.js?v=044f9db2';
-import { glyph, icon } from '../icons.js?v=044f9db2';
-import { attachTip } from '../tooltip.js?v=044f9db2';
-import { letter } from '../tracking/index.js?v=044f9db2';
-import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=044f9db2';
-import { targetSteps } from '../ghost.js?v=044f9db2';
+import { h, fmt, resolveLink } from '../util.js?v=718fbc17';
+import { glyph, icon } from '../icons.js?v=718fbc17';
+import { attachTip } from '../tooltip.js?v=718fbc17';
+import { letter } from '../tracking/index.js?v=718fbc17';
+import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=718fbc17';
+import { targetSteps } from '../ghost.js?v=718fbc17';
 
 const isStage = (screen) => screen.variant === 'single' && screen.stage?.top?.kind === 'character';
 const isCase = (screen) => screen.variant === 'single' && screen.scene === 'stage' && !isStage(screen);
@@ -755,7 +755,9 @@ function fields(ctx) {
   const { screen, ui, zones } = ctx;
   const cardsList = screen.cards;
   const trackingId = screen.tracking[0].id;
-  const max = ctx.revisit ? 0 : screen.attempts || 2;
+  // kit 0.2.0 (Noy, 29 Nov 2026): a placement type: always two checks, scored or not (screen.attempts is no longer
+  // read; tools/check.mjs warns), and only the deciding Check is sent (the final rows)
+  const max = ctx.revisit ? 0 : 2;
   const key = (c) => String(c.id ?? c.n);
   let tries = 0, done = false;
   // FX3: the four cards as a visible lettered list (A to D, the S21 letter badges) above the rows; each
@@ -790,6 +792,8 @@ function fields(ctx) {
   const ready = () => { check.disabled = done || rows.some((x) => !x.sel.value); if (!check.disabled) pointAtCheck(ctx, check); };
   const setRow = (x, res) => {
     x.el.dataset.result = res;
+    // (kit 0.2.2) a red row's select says so to screen readers too
+    if (res === 'wrong') x.sel.setAttribute('aria-invalid', 'true'); else x.sel.removeAttribute('aria-invalid');
     paintAnswer(x.el, res, ui);
     x.state.textContent = res === 'correct' ? ui.feedback.correctPrefix : res === 'wrong' ? ui.feedback.wrongPrefix : '';
   };
@@ -806,7 +810,8 @@ function fields(ctx) {
     tries += 1;
     const wrong = rows.filter((x) => cardOf(x)?.column !== x.col.id);
     rows.forEach((x) => setRow(x, wrong.includes(x) ? 'wrong' : 'correct'));
-    ctx.answer({ trackingId, response: response(), result: wrong.length ? 'wrong' : 'correct' });
+    // (one answer: the rows at the deciding Check, all right or the second)
+    if (!wrong.length || tries >= max) ctx.answer({ trackingId, response: response(), result: wrong.length ? 'wrong' : 'correct' });
     if (!wrong.length) { zones.setFeedback({ state: 'correct', text: ui.feedback.allPlaced }); finish(true); return; }
     // the line of the card that belongs in the first wrong row
     const owner = (x) => cardsList.find((c) => c.column === x.col.id);
@@ -821,7 +826,7 @@ function fields(ctx) {
     // locked, and the strip says what to do
     wrong.forEach((x) => { x.sel.value = ''; });
     check.setWhy(ui.checkWhy.red);
-    zones.setFeedback({ state: 'wrong', text: ui.feedback.changeRed });
+    zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed }); // (nothing says which card belongs where)
     check.disabled = true; // a changed row unlocks it again
     wrong[0].sel.focus();
   }
@@ -946,7 +951,7 @@ function lessonRecord(ctx) {
   const vb = ctx.checkVersion() === 'b';
   const s21r = byId(R.result) || { missed: [] };
   const items = sc.raw === null || !byId(R.check) ? '' : byId(R.check).items.map((it) => {
-    const m = s21r.missed.find((x) => x.item === it.id) || {};
+    const m = (s21r.missed || []).find((x) => x.item === it.id) || {};
     const res = ctx.firstAnswer(vb && it.b ? it.b.trackingId : it.trackingId)?.result;
     return `<tr><td>${esc(vb && m.stemB ? m.stemB : m.stem)}</td><td>${esc(res === 'correct' ? r.itemRight : res ? r.itemMissed : r.empty)}</td></tr>`;
   }).join('');

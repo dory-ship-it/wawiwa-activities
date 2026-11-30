@@ -1,0 +1,7 @@
+Z-Image Turbo (Hugging Face space mcp-tools/Z-Image-Turbo), 1536x864 (16:9), 9 steps, shift 3, seed 46031. Scaled to 1600x900, JPG quality 80.
+The Implementor look (Noy, 29 Nov 2026: "we are on the Implementor template"): EAI M1 L4 v3 colours and turquoise glow (eai-m1l4-selfstudy-v3/assets/img/prompts/v2/PHOTO-SET.md), each photo matched to its chapter, no paper pages. Candidates: planning/chapter-photos/r4 and r5.
+
+Cinematic editorial photograph at dusk, 50mm lens, low eye level. A green lawn in front of a dark modern glass building: a neat paved walkway makes a long right-angled detour, while a worn earth footpath cuts straight across the grass, and that worn path is traced by one thin glowing turquoise light line, as if someone is about to pave the shortcut. Cool navy and deep teal colour grade, the warm lit windows as the only warm note, shallow depth of field, calm dark space. No readable text, no letters, no numbers, no logos, no signs.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: ch3 "Process before tool" chapter photo. A dark: the worn shortcut across the lawn, traced in turquoise as if about to be paved ("paving the cow path").

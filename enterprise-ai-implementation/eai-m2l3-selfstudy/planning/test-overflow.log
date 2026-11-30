@@ -1,0 +1,13 @@
+﻿1280x720 G1 first voice: on nav row: m-mt
+1280x720 G1 one answered: on nav row: m-mt
+1280x720 G1 the sentence: on nav row: m-mt
+1024x576 G1 first voice: on nav row: m-mt
+1024x576 G1 one answered: on nav row: m-mt
+1024x576 G1 the sentence: on nav row: m-mt
+1024x576 K2 answered: overlap: m-sc / w-float | on nav row: m-sc
+1920x950 G1 first voice: on nav row: m-mt
+1920x950 G1 one answered: on nav row: m-mt
+1920x950 G1 the sentence: on nav row: m-mt
+1920x950 K2 answered: overlap: m-sc / w-float
+check-overflow: 267 screen states at 1280x720, 1024x576, 1920x950; 11 problem state(s)
+exit 1

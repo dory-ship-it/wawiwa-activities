@@ -977,6 +977,9 @@ a.w-btn { text-decoration: none; }
 .w-sdeck { position: absolute; left: 50%; top: 102.4px; width: var(--deck-w, 435.2px); transform: translateX(-50%); }
 .w-deck-stack { position: relative; }
 .w-deck-stack[data-done="true"] { visibility: hidden; }
+/* kit 0.2.2: the empty deck is hidden as a whole (its counter too), so nothing measures it once the feedback card
+   and the piles move up into its place (check:overflow counted it as a box: false overlaps) */
+.w-sdeck:has(> .w-deck-stack[data-done="true"]) { visibility: hidden; }
 .w-deck-under { position: absolute; inset: 0; border: 1px solid var(--wl-line); border-radius: 15.36px; background: var(--wl-white); }
 .w-deck-under-2 { transform: translate(11.52px, 11.52px); }
 .w-deck-under-1 { transform: translate(5.76px, 5.76px); }

@@ -157,6 +157,8 @@ export const flags = {
       if (t.chip) t.chip.replaceWith(chip); else t.el.append(chip);
       t.home = t.home || (t.chip && t.chip.classList.contains('w-target-chip') ? t.chip : null);
       t.chip = chip;
+      // (kit 0.2.2) the button's name says which flag is there, and when it is red (the name hid both before)
+      t.el.setAttribute('aria-label', t.name + ': ' + (f.text || screen.flagLabel) + (state === 'wrong' ? ' ' + ui.feedback.wrongPrefix : ''));
       cards[screen.flags.indexOf(f)].hidden = true;
       at[f.id] = t.id;
       markActive();
@@ -166,6 +168,7 @@ export const flags = {
       delete t.el.dataset.placed;
       t.el.inert = false;
       if (t.home) { t.chip.replaceWith(t.home); t.chip = t.home; } else { t.chip.remove(); t.chip = null; }
+      t.el.setAttribute('aria-label', t.name);
       cards[screen.flags.indexOf(f)].hidden = false;
       delete at[f.id];
       markActive();
@@ -182,7 +185,9 @@ export const flags = {
     targets.forEach((x) => x.el.addEventListener('click', () => {
       if (over || x.el.inert || dd.picked() || performance.now() - lastDrop < 120) return;
       // (two checks) a click on a placed flag sends it back to the tray
-      if (!instant && x.el.dataset.placed) { const f = screen.flags.find((y) => at[y.id] === x.id); if (f) { unplace(f); sync(); inTray()[0]?.focus({ preventScroll: true }); } return; }
+      // (kit 0.2.2: the flag tray is not shown, so focus stays on this place, now free, and the live line says the
+      // flag was taken back; Enter on a place puts it down again)
+      if (!instant && x.el.dataset.placed) { const f = screen.flags.find((y) => at[y.id] === x.id); if (f) { unplace(f); sync(); x.el.focus({ preventScroll: true }); dd.say(fmt(ui.drag.takenBack || '', { item: f.text || screen.flagLabel })); } return; }
       const next = inTray()[0];
       if (next) dropOn(next, x.id);
     }));
@@ -205,9 +210,11 @@ export const flags = {
       zones.setFeedback({ state: 'hint', text: screen.hint });
       sync();
       const next = inTray()[0];
-      if (next) next.focus({ preventScroll: true }); else if (check && !check.disabled) check.focus({ preventScroll: true });
+      // (kit 0.2.2) every flag down but a red one left: on to the red one
+      if (next) next.focus({ preventScroll: true }); else if (check && !check.disabled) check.focus({ preventScroll: true }); else firstRed()?.el.focus({ preventScroll: true });
       return 'placed';
     }
+    const firstRed = () => targets.find((t) => t.el.dataset.placed === 'wrong');
     function doCheck() {
       if (over || inTray().length || anyRed()) return;
       checks += 1;
@@ -219,6 +226,9 @@ export const flags = {
         aim(pick[wrong[0].id]);
         zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed });
         sync();
+        // (kit 0.2.2) focus on the first red flag's place (Check is locked now; its name ends "Not quite."; the
+        // feedback strip, a live region, says what to do)
+        firstRed()?.el.focus({ preventScroll: true });
         return;
       }
       // the deciding Check: the learner's places are the answer; then every flag goes to a right place

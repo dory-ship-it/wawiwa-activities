@@ -8,11 +8,36 @@ import { CONTENT_PATH, configureSrc } from '../tools/kit.mjs';
 await configureSrc();
 const { variantOf } = await import('../src/adapt.js');
 const shift = (p) => p.keyboard.press('Shift'); // any key stops a ghost hand
+const CONTENT = JSON.parse(readFileSync(CONTENT_PATH, 'utf8'));
+const pause = () => new Promise((r) => setTimeout(r, 250));
+
+// kit 0.2.0 (Noy, 29 Nov 2026), a sort deck in two checks, from the content's own key: every card placed with the
+// first one wrong (nothing judged yet), the first Check (the wrong card red where it is), with three piles or more the
+// red card moved to another wrong pile and the second Check (every card to its right pile, dashed), and all right at once
+function sortStates(id) {
+  const s = CONTENT.screens.find((x) => x.id === id);
+  const ids = s.columns.map((c) => c.id);
+  const right = s.cards.map((c) => c.column);
+  const key = String(s.cards[0].id ?? s.cards[0].n);
+  const off = [ids.find((x) => x !== right[0]), ...right.slice(1)];
+  const third = ids.find((x) => x !== right[0] && x !== off[0]);
+  const check = (p) => click(p, '[data-action="check"]');
+  return [
+    [id, 'all placed, one wrong', async (p) => { await shift(p); await deck(p, off); }],
+    [id, 'checked, red', async (p) => { await shift(p); await deck(p, off); await check(p); }],
+    ...(third ? [[id, 'shown after check 2', async (p) => {
+      await shift(p); await deck(p, off); await check(p);
+      await click(p, `.w-placed-move[data-card="${key}"]`); await click(p, `.w-drop[data-column="${third}"] .w-drop-title`); await check(p);
+    }]] : []),
+    [id, 'done', async (p) => { await shift(p); await deck(p, right); await check(p); }],
+  ];
+}
 
 // FX7/FX8: a graded choice is selected, then checked: after an answer card or a tile, Check is pressed
 // when it can be (a multi-select waits for its last pick; a tile that only opens has no Check)
 const click = async (page, sel) => {
   if (sel.includes('data-action="check"') && !(await page.$(sel + ':not([disabled])'))) return; // (already checked after the pick)
+  if (sel.includes('w-target')) await pause(); // (kit 0.2.0: a click on a place within 120 ms of a drop is ignored)
   await page.click(sel);
   if (/w-opt|w-tile|w-guess/.test(sel)) await page.evaluate(() => { const c = document.querySelector('[data-action="check"]:not([disabled])'); if (c && c.offsetParent) c.click(); });
 };
@@ -25,7 +50,7 @@ const BASE_STATES = [
   ['O2', 'L4 open', async (p) => p.keyboard.press('Shift')], // any key stops the ghost hand
   ['O2', 'L1 open', async (p) => click(p, '.w-map-tab[data-station="l1"]')],
   ['O3', 'deliverable', async () => {}], // v2: the deliverable pair (slide 4)
-  ['W1', 'statement', async () => {}], // v2: the dark statement opener (slide 6)
+  ['W1', 'opener', async () => {}], // alignment 29 Nov 2026: B's opener (icon square, card on the left); was the statement opener
   ['K1', 'key idea', async () => {}],
   ['S02', 'hint', async () => {}],
   ['S02', 'one field, Save locked', async (p) => p.type('.w-input[data-store="L4_CASE_TITLE"]', 'Sales call summaries')],
@@ -36,8 +61,8 @@ const BASE_STATES = [
   }],
   ['S03', 'start', async (p) => p.keyboard.press('Shift')], // v2: sort the film's facts (slide 31)
   ['S03', 'card picked up', async (p) => { await p.keyboard.press('Shift'); await click(p, '[data-action="card"]'); }],
-  ['S03', 'wrong drop', async (p) => { await p.keyboard.press('Shift'); await deck(p, ['metric']); }],
-  ['S03', 'done', async (p) => { await p.keyboard.press('Shift'); await deck(p, ['map', 'metric', 'map', 'metric', 'map', 'metric']); }],
+  // kit 0.2.0 (Noy, 29 Nov 2026): place every card (nothing judged), Check, the wrong ones red, move them, Check again
+  ...sortStates('S03'),
   ['V1', 'play view', async (p) => { await p.waitForFunction(() => document.querySelectorAll('.w-tline').length > 0); }],
   ['V1', 'transcript open', async (p) => { await p.waitForFunction(() => document.querySelectorAll('.w-tline').length > 0); await click(p, '.w-tr'); }],
   ['V1', 'stop, wrong', async (p) => { await toStop(p); await click(p, '.w-stop-view .w-opt[data-id="a"]'); }],
@@ -48,15 +73,21 @@ const BASE_STATES = [
   ['K2', 'HR case on', async (p) => click(p, '[data-action="caseToggle"]')],
   ['S04', 'start', async (p) => p.keyboard.press('Shift')], // any key stops the ghost hand
   ['S04', 'card picked up', async (p) => { await p.keyboard.press('Shift'); await click(p, '[data-action="card"]'); }],
-  // FX5: every drop is judged at once (no Check): a wrong drop flashes red with its line, a right one stays
-  ['S04', 'wrong drop', async (p) => { await p.keyboard.press('Shift'); await deck(p, ['c']); }],
-  ['S04', 'two right', async (p) => { await p.keyboard.press('Shift'); await deck(p, ['a', 'b']); }],
-  ['S04', 'done', async (p) => { await p.keyboard.press('Shift'); await deck(p, ['a', 'b', 'a', 'b', 'b', 'c']); }],
+  // kit 0.2.0: two checks (was FX5: every drop judged at once)
+  ['S04', 'two placed', async (p) => { await p.keyboard.press('Shift'); await deck(p, ['a', 'c']); }],
+  ...sortStates('S04'),
   ['S05a', 'key idea', async () => {}],
   ['S05b', 'start', async (p) => p.keyboard.press('Shift')],
-  ['S05b', 'wrong drop', async (p) => { await p.keyboard.press('Shift'); await labels(p, [['event', 'a']]); }],
-  ['S05b', 'one right', async (p) => { await p.keyboard.press('Shift'); await labels(p, [['swimlane', 'a']]); }],
-  ['S05b', 'done', async (p) => { await p.keyboard.press('Shift'); await labels(p, [['swimlane', 'a'], ['gateway', 'b'], ['event', 'c']]); }],
+  // kit 0.2.0: place every label (nothing judged), Check, the wrong ones red, move them, Check again
+  ['S05b', 'all placed, two wrong', async (p) => { await p.keyboard.press('Shift'); await labels(p, [['swimlane', 'b'], ['gateway', 'a'], ['event', 'c']]); }],
+  ['S05b', 'checked, red', async (p) => { await p.keyboard.press('Shift'); await labels(p, [['swimlane', 'b'], ['gateway', 'a'], ['event', 'c']]); await click(p, '[data-action="check"]'); }],
+  ['S05b', 'shown after check 2', async (p) => {
+    await p.keyboard.press('Shift'); await labels(p, [['swimlane', 'b'], ['gateway', 'a'], ['event', 'c']]); await click(p, '[data-action="check"]');
+    await pause(); // (a click on a place right after a drop is ignored for 120 ms)
+    for (const t of ['a', 'b']) await click(p, `.w-target[data-target="${t}"]`); // the red labels back to the tray
+    await labels(p, [['swimlane', 'b'], ['gateway', 'a']]); await click(p, '[data-action="check"]');
+  }],
+  ['S05b', 'done', async (p) => { await p.keyboard.press('Shift'); await labels(p, [['swimlane', 'a'], ['gateway', 'b'], ['event', 'c']]); await click(p, '[data-action="check"]'); }],
   ['S06', 'hint', async () => {}],
   ['S06', 'situation 1 wrong', async (p) => click(p, '.w-opt[data-id="b"]')],
   ['S06', 'situation 1 right', async (p) => click(p, '.w-opt[data-id="a"]')],
@@ -93,16 +124,20 @@ const BASE_STATES = [
     await playUntil(p, () => document.querySelector('.w-next').dataset.locked === 'false', 'video end');
   }],
   ['S09', 'start', async (p) => p.keyboard.press('Shift')],
-  ['S09', 'wrong drop', async (p) => { await p.keyboard.press('Shift'); await deck(p, ['b']); }],
-  ['S09', 'done', async (p) => { await p.keyboard.press('Shift'); await deck(p, ['a', 'a', 'b', 'c', 'd', 'd']); }],
+  ...sortStates('S09'),
   ['S10', 'wrong', async (p) => click(p, '.w-opt[data-id="d"]')],
   ['S10', 'right', async (p) => click(p, '.w-opt[data-id="c"]')],
   ['S11', 'wrong', async (p) => click(p, '.w-opt[data-id="a"]')],
   ['S11', 'right', async (p) => click(p, '.w-opt[data-id="d"]')],
   ['S12', 'start', async () => {}],
-  ['S12', 'wrong click', async (p) => click(p, '.w-target[data-target="3"]')],
-  ['S12', 'one right', async (p) => click(p, '.w-target[data-target="4"]')],
-  ['S12', 'both right', async (p) => { await click(p, '.w-target[data-target="4"]'); await click(p, '.w-target[data-target="7"]'); }],
+  // kit 0.2.0: place both flags (nothing judged), Check, the wrong one red, move it, Check again
+  ['S12', 'one placed', async (p) => click(p, '.w-target[data-target="3"]')],
+  ['S12', 'checked, one red', async (p) => { await click(p, '.w-target[data-target="4"]'); await click(p, '.w-target[data-target="3"]'); await click(p, '[data-action="check"]'); }],
+  ['S12', 'shown after check 2', async (p) => {
+    await click(p, '.w-target[data-target="4"]'); await click(p, '.w-target[data-target="3"]'); await click(p, '[data-action="check"]');
+    await pause(); await click(p, '.w-target[data-target="3"]'); await click(p, '.w-target[data-target="5"]'); await click(p, '[data-action="check"]');
+  }],
+  ['S12', 'both right', async (p) => { await click(p, '.w-target[data-target="4"]'); await click(p, '.w-target[data-target="7"]'); await click(p, '[data-action="check"]'); }],
   ['S12B', 'hint', async () => {}],
   ['S12B', 'Baseline only, Save locked', async (p) => p.type('.w-input[data-store="L4_CASE_BASELINE"]', 'About 2 days')],
   ['S12B', 'saved, full', async (p) => {
@@ -113,12 +148,16 @@ const BASE_STATES = [
   }],
   ['W4', 'opener', async () => {}], // v2: the chapter opener (the warm-up retired)
   ['S13', 'start', async () => {}],
-  // v2: seven steps, the HR process from 2 to 6; the feedback under the clicked step (the first and last ones too)
-  ['S13', 'start wrong', async (p) => click(p, '.w-target[data-target="3"]')],
-  ['S13', 'start wrong, first step', async (p) => click(p, '.w-target[data-target="1"]')],
+  // v2: seven steps, the HR process from 2 to 6. Kit 0.2.0: Start, then End, then Check; a red flag on the first
+  // and on the last step (the feedback card beside each), moved, then Check again
   ['S13', 'start placed', async (p) => click(p, '.w-target[data-target="2"]')],
-  ['S13', 'end wrong, last step', async (p) => { await click(p, '.w-target[data-target="2"]'); await click(p, '.w-target[data-target="7"]'); }],
-  ['S13', 'both right', async (p) => { await click(p, '.w-target[data-target="2"]'); await click(p, '.w-target[data-target="6"]'); }],
+  ['S13', 'checked, start red, first step', async (p) => { await click(p, '.w-target[data-target="1"]'); await click(p, '.w-target[data-target="6"]'); await click(p, '[data-action="check"]'); }],
+  ['S13', 'checked, end red, last step', async (p) => { await click(p, '.w-target[data-target="2"]'); await click(p, '.w-target[data-target="7"]'); await click(p, '[data-action="check"]'); }],
+  ['S13', 'shown after check 2', async (p) => {
+    await click(p, '.w-target[data-target="2"]'); await click(p, '.w-target[data-target="7"]'); await click(p, '[data-action="check"]');
+    await pause(); await click(p, '.w-target[data-target="7"]'); await click(p, '.w-target[data-target="5"]'); await click(p, '[data-action="check"]');
+  }],
+  ['S13', 'both right', async (p) => { await click(p, '.w-target[data-target="2"]'); await click(p, '.w-target[data-target="6"]'); await click(p, '[data-action="check"]'); }],
   // v2: the handoff record, four of six (multi)
   ['S14', 'hint', async () => {}],
   ['S14', 'four picked', async (p) => { for (const id of ['a', 'b', 'c', 'd']) await click(p, `.w-opt[data-id="${id}"]`); }],
@@ -130,8 +169,7 @@ const BASE_STATES = [
   ['K4', 'key idea', async () => {}],
   ['S16', 'start', async (p) => p.keyboard.press('Shift')],
   ['S16', 'card picked up', async (p) => { await p.keyboard.press('Shift'); await click(p, '[data-action="card"]'); }],
-  ['S16', 'wrong drop', async (p) => { await p.keyboard.press('Shift'); await deck(p, ['poor']); }], // v2: two columns
-  ['S16', 'done', async (p) => { await p.keyboard.press('Shift'); await deck(p, ['good', 'poor', 'good', 'poor', 'poor', 'good']); }],
+  ...sortStates('S16'), // v2: two columns
   // FX2 D1: S17 one case at a time, the mistakes as answer cards
   ['S17', 'case 1', async (p) => p.keyboard.press('Shift')],
   ['S17', 'case 1 wrong', async (p) => { await p.keyboard.press('Shift'); await click(p, '.w-opt[data-id="1"]'); }],
@@ -150,7 +188,8 @@ const BASE_STATES = [
   // FX2 D2: S18A the workbook rows with a select each (row: card)
   ['S18A', 'rows', async () => {}],
   ['S18A', 'checked, two wrong', async (p) => { await fields(p, { a: '1', b: '3', c: '2', d: '4' }); await click(p, '[data-action="check"]'); }],
-  ['S18A', 'shown after attempt 2', async (p) => { await fields(p, { a: '1', b: '3', c: '2', d: '4' }); await click(p, '[data-action="check"]'); await fields(p, { b: '4' }); await click(p, '[data-action="check"]'); }],
+  // kit 0.2.0: the red rows are emptied; Check opens again once every red row has a card
+  ['S18A', 'shown after check 2', async (p) => { await fields(p, { a: '1', b: '3', c: '2', d: '4' }); await click(p, '[data-action="check"]'); await fields(p, { b: '4', c: '1' }); await click(p, '[data-action="check"]'); }],
   ['S18A', 'done', async (p) => { await fields(p, { a: '1', b: '2', c: '3', d: '4' }); await click(p, '[data-action="check"]'); }],
   ['S18', 'hint', async () => {}],
   ['S18', 'wrong (longest line)', async (p) => click(p, '.w-opt[data-id="a"]')],
@@ -199,16 +238,17 @@ const BASE_STATES = [
     await click(p, '.w-kc-tile[data-n="5"]'); await click(p, '.w-kc-tile[data-n="6"]'); await click(p, '[data-action="check"]');
     for (let i = 0; i < 5; i++) await click(p, '[data-action="nextAnswer"]');
   }],
-  ['S21R', 'not passed, all six missed', async (p) => { await attempt(p, { L4_S21_1: 'a|w', L4_S21_2: 'a|w', L4_S21_3: 'b|w', L4_S21_4: 'a|w', L4_S21_6: 'a|w', L4_S21_5: '5,7|w' }, { n: 1, s: 0, p: 0 }); }],
+  // kit 0.2.0 (Option 1): one row per chapter with missed scored questions, "Review Chapter N" opens its first screen
+  ['S21R', 'not passed, all missed', async (p) => { await attempt(p, { L4_S21_1: 'a|w', L4_S21_2: 'a|w', L4_S21_3: 'b|w', L4_S21_4: 'a|w', L4_S21_6: 'a|w', L4_S21_5: '5,7|w' }, { n: 1, s: 0, p: 0 }); }],
   ['S21R', 'passed', async (p) => { await attempt(p, { L4_S21_1: 'c|c', L4_S21_2: 'b|c', L4_S21_3: 'a|c', L4_S21_4: 'd|c', L4_S21_6: 'a|w', L4_S21_5: '3,6|w' }, { n: 1, s: 80, p: 1 }, true); }],
-  ['S14', 'back to the check', async (p) => { await attempt(p, { L4_S21_1: 'a|w' }, { n: 1, s: 0, p: 0 }); await click(p, '[data-action="review"][data-screen="S14"]'); }],
+  ['W4', 'back to the check', async (p) => { await attempt(p, { L4_S21_1: 'a|w' }, { n: 1, s: 0, p: 0 }); await click(p, '[data-action="review"][data-screen="W4"]'); }],
   ['S22', 'takeaway', async (p) => click(p, '.w-takeaway[data-id="b"]')],
   // FX4: Finish no longer asks for the record first (one click finishes and opens END), so step 2 is the state to measure
   ['S22', 'step 2', async (p) => { await click(p, '.w-takeaway[data-id="a"]'); await click(p, '.w-next'); }],
   ['S22', 'record downloaded', async (p) => { await click(p, '.w-takeaway[data-id="a"]'); await click(p, '.w-next'); await click(p, '[data-action="download"]'); }],
-  // FX2 G: the closing screen, passed and not passed yet
+  // FX2 G: the closing screen, passed and not passed
   ['END', 'passed', async (p) => { await attempt(p, { L4_S21_1: 'c|c', L4_S21_2: 'b|c', L4_S21_3: 'a|c', L4_S21_4: 'd|c', L4_S21_6: 'b|c', L4_S21_5: '5,6|c' }, { n: 1, s: 100, p: 1 }, true); await p.evaluate(() => window.__l4.go('END')); }],
-  ['END', 'not passed yet', async (p) => { await attempt(p, { L4_S21_1: 'a|w' }, { n: 1, s: 0, p: 0 }); await p.evaluate(() => window.__l4.go('END')); }],
+  ['END', 'not passed', async (p) => { await attempt(p, { L4_S21_1: 'a|w' }, { n: 1, s: 0, p: 0 }); await p.evaluate(() => window.__l4.go('END')); }],
 ];
 
 // NL4: every note the S19 copy cards show, at its field's maxlength
@@ -235,7 +275,8 @@ async function cases(p, picks) { for (const k of picks) { await click(p, `.w-opt
 // FX2 D2 (S18A): a card chosen in each row given ({ row: card })
 async function fields(p, rows) { for (const [r, c] of Object.entries(rows)) await p.select(`select[data-row="${r}"]`, c); }
 // the sort deck: click the card, then a column, once per column given
-async function deck(p, cols) { for (const col of cols) { await click(p, '[data-action="card"]'); await click(p, `.w-drop[data-column="${col}"]`); } }
+// (kit 0.2.0: a placed card is a button that picks it up again, so the click goes to the pile's title, never onto a card)
+async function deck(p, cols) { for (const col of cols) { await click(p, '[data-action="card"]'); await click(p, `.w-drop[data-column="${col}"] .w-drop-title`); } }
 // links that open a new tab: keep the test inside the module (the tab itself is checked in walk.mjs)
 async function noNewTab(p, sel) { await p.evaluate((s) => document.querySelector(s).addEventListener('click', (e) => e.preventDefault(), { capture: true }), sel); }
 // the video player: no seeking ahead of what was watched, so play muted at 16x to the next stop
@@ -291,18 +332,18 @@ function levelStates(x) {
   if (x.template === 'sortDeck') {
     const cols = x.cards.map((c) => c.column);
     const ids = x.columns.map((c) => c.id); // (v2: S16 has two columns, good and poor)
-    return [['start', shift], ['checked, wrong back', async (p) => { await shift(p); await deck(p, cols.map((c) => (c === ids[0] ? ids[1] : ids[0]))); await click(p, '[data-action="check"]'); }],
+    return [['start', shift], ['checked, all red', async (p) => { await shift(p); await deck(p, cols.map((c) => (c === ids[0] ? ids[1] : ids[0]))); await click(p, '[data-action="check"]'); }],
       ['done', async (p) => { await shift(p); await deck(p, cols); await click(p, '[data-action="check"]'); }]];
   }
   if (x.template === 'flags') {
     const [t1, t2] = x.map.filter((f) => f.correct).map((f) => String(f.n));
     const wrong = String(longest(x.map.filter((f) => !f.correct), (f) => f.feedback).n);
-    return [['start', async () => {}], ['checked, one back (longest line)', async (p) => { await flag(p, 'r1', t1); await flag(p, 'r2', wrong); await click(p, '[data-action="check"]'); }],
+    return [['start', async () => {}], ['checked, one red', async (p) => { await flag(p, 'r1', t1); await flag(p, 'r2', wrong); await click(p, '[data-action="check"]'); }],
       ['both right', async (p) => { await flag(p, 'r1', t1); await flag(p, 'r2', t2); await click(p, '[data-action="check"]'); }]];
   }
   return [];
 }
-const ADAPTIVE = JSON.parse(readFileSync(CONTENT_PATH, 'utf8')).screens.filter((s) => s.variants);
+const ADAPTIVE = CONTENT.screens.filter((s) => s.variants);
 const levelUp = (level) => async (p) => {
   const u = new URL(p.url()); u.searchParams.set('debug', '1'); u.searchParams.set('level', level);
   await p.goto(u.href, { waitUntil: 'networkidle0' });

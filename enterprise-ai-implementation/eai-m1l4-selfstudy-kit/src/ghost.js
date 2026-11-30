@@ -22,13 +22,15 @@
 //     that field after the tap, one character at a time (restore() puts the field back).
 //     The three gutter targets come in from above ("slides down"), never crossing an answer.
 //     Templates keep their position-based steps only for a screen with no target.
-//     seen      false: plays ~600 ms after the screen settles; true: only after 8 s without input
+//     auto      (kit 0.2.0, from the engine) true: plays ~600 ms after the screen settles (the first screen of its type
+//               in the lesson); false: "Show me how" shown from the start, the demo on demand only
+//     seen      (older) true: only after 8 s without input
 //     button    the "Show me" text button (the template places it next to its instruction)
 // Timing: in ~150 ms, then per step a 450 ms move, a tap with a ripple, a short hold; out by 3 s.
 // Any pointer or key input stops it at once. prefers-reduced-motion: no motion, a static hand and
 // arrow at the first target for 3 s.
-import { h, reducedMotion } from './util.js?v=c918cfd7';
-import { glyph } from './icons.js?v=c918cfd7';
+import { h, reducedMotion } from './util.js?v=cd735ea8';
+import { glyph } from './icons.js?v=cd735ea8';
 
 const SETTLE = 600, IDLE = 8000, STATIC = 3000;
 const MOVE = 450, TAP = 140, HOLD = 260, IN = 150, OUT = 200;
@@ -108,9 +110,11 @@ export function targetSteps(scope, target) {
 // (the demo plays then) or after the first wrong answer (reveal(), from the engine). The hand never
 // plays on arrival any more: every type waits for 8 s idle (seen is always true from the engine).
 // delay: ms before the first play on arrival (FX6: O2 waits for its build-up)
-export function createGhost(stage, { ui, steps, restore = null, seen = false, chip = null, onPlay = () => {}, delay = null }) {
+// kit 0.2.0: auto false (from the engine: not the first screen of its type in the lesson) = no play on arrival and
+// no idle timer; "Show me how" is shown from the start and plays the demo on demand.
+export function createGhost(stage, { ui, steps, restore = null, seen = false, auto = true, chip = null, onPlay = () => {}, delay = null }) {
   let timer = null, played = false, cancelled = false;
-  const button = h('button', { class: 'w-showme', type: 'button', hidden: true, dataset: { action: 'showMe' } }, glyph('g-hand', { size: 24.32 }), h('span', {}, ui.buttons.showMe));
+  const button = h('button', { class: 'w-showme', type: 'button', hidden: auto, dataset: { action: 'showMe' } }, glyph('g-hand', { size: 24.32 }), h('span', {}, ui.buttons.showMe));
   const reveal = () => { if (!cancelled) button.hidden = false; };
   // the click that presses "Show me" also stops a running demo first (pointerdown), then replays
   button.addEventListener('click', () => { if (!cancelled) play(); });
@@ -128,7 +132,9 @@ export function createGhost(stage, { ui, steps, restore = null, seen = false, ch
     stopGhost();
     active = run(stage, steps(), restore, chip);
   }
-  if (seen) {
+  if (!auto) {
+    // kit 0.2.0: not the first screen of its type: "Show me how" only, on demand (no play on arrival, no idle timer)
+  } else if (seen) {
     // a seen type: only after 8 s without input (any input restarts the wait)
     document.addEventListener('pointerdown', idleReset, true);
     document.addEventListener('keydown', idleReset, true);

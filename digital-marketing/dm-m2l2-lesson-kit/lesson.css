@@ -3,5 +3,9 @@
  * Options this lesson's content chooses by name (screen.styles); never a screen id.
  *   cover-fade   (the title screen) the deck's cover photo is nearly square: it sits at the right, fading into
  *                the dark ground, so the title reads on the ground and not on the face
+ *   table-low    (the report table) kit 0.2.x's eyebrow pill is taller than the old tinted box, so the heading
+ *                touched the table (check:overflow, 29 Nov 2026): the table starts 10px lower (to move into
+ *                the DM profile's dm2-data rule when the kit takes it)
  */
 .w-stage[data-styles~="cover-fade"] .w-scene-photo { background-size: auto 122%; -webkit-mask-image: linear-gradient(90deg, transparent 33%, black 64%); mask-image: linear-gradient(90deg, transparent 33%, black 64%); }
+.w-stage[data-styles~="table-low"] .w-main[data-layout="dm2-data"] .d2 { top: 124px; }

@@ -8,9 +8,9 @@
 // Content: people [{ id, name, role, tag: [x, y], head: [x, y] }] (stage px), lines [{ who, text, audio, role,
 // bubble: [x, y], tail, feedback: { correct, wrong } }], roles { pain, funds }, nextVoice, pitch { before, mid, after,
 // blanks: [{ id, answer, label }], check, feedback: { correct, wrong } }.
-import { h, reducedMotion } from '../src/util.js?v=044f9db2';
-import { layout } from '../src/templates/stage.js?v=044f9db2';
-import { checkButton } from '../src/templates/decision.js?v=044f9db2';
+import { h, reducedMotion } from '../src/util.js?v=718fbc17';
+import { layout } from '../src/templates/stage.js?v=718fbc17';
+import { checkButton } from '../src/templates/decision.js?v=718fbc17';
 
 const BAR = 80.64; // the stage's top bar: the content positions are stage px, the main zone starts under the bar
 const at = (el, [x, y]) => { el.style.left = x + 'px'; el.style.top = (y - BAR) + 'px'; return el; };
@@ -94,10 +94,12 @@ export const meeting = {
       [s1, s2].forEach((s) => s.addEventListener('change', sync));
       panel.classList.add('m-mt-panel-pitch');
       panel.dataset.answered = 'false';
-      zones.instruction.after(sentence);
+      // student review (30 Nov 2026): slide 13's two reasons for the Pain Owner, over the deck's sentence
+      zones.instruction.after(...(pc.note ? [h('p', { class: 'm-mt-note' }, pc.note)] : []), sentence);
       zones.setFeedback({ state: 'hint', text: screen.hint });
       zones.setTool(check);
       sync();
+      // tries (Noy, 29 Nov 2026, DECISIONS.md): a choice gets one try; a wrong pick shows the right pair and why
       function commit(focus) {
         const ok = s1.value === pc.blanks[0].answer && s2.value === pc.blanks[1].answer;
         if (!ctx.revisit) ctx.answer({ trackingId: screen.tracking[1].id, response: `${s1.value},${s2.value}`, result: ok ? 'correct' : 'wrong' });

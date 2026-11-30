@@ -4,6 +4,10 @@
     "tryAgain": "Not quite. Try again.",
     "changeRed": "Move the red ones, then Check again."
   },
+  "drag": {
+    "placedHelp": "Press Enter to take it back, then place it again.",
+    "takenBack": "Taken back: {item}. Choose a place for it."
+  },
   "checkWhy": {
     "one": "Choose one first",
     "place": "Place every card to continue",

@@ -65,7 +65,9 @@ export const sortDeck = {
     const counter = h('p', { class: 'w-deck-count', 'aria-hidden': 'true' });
     const live = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });
     const help = h('span', { class: 'w-sr-only', id: helpId }, fmt(ui.drag.help, { n: cols.length }));
-    const deck = h('div', { class: 'w-sdeck', dataset: { interaction: '' } }, stack, counter, help, live);
+    // kit 0.2.2: the help line and the live region sit beside the deck, not in it: once every card is down the empty
+    // deck is hidden (base.css), and a placed card that moves still uses both
+    const deck = h('div', { class: 'w-sdeck', dataset: { interaction: '' } }, stack, counter);
     // (0.1.0's screen.feedbackBottom, the card between Previous and Next, is gone in 0.2.0: the feedback card sits
     // under the deck, over the piles, on every sort; check.mjs warns on the old option)
     const float = h('div', { class: 'w-float w-float-under' }, zones.band);
@@ -92,7 +94,7 @@ export const sortDeck = {
       // DM S07: an explain line under the heading (screen.band, a plain string)
       h('div', { class: 'w-task-head' + (screen.band ? ' d-task-head-band' : '') },
         h('div', {}, zones.instruction, screen.band ? h('p', { class: 'd-band-line' }, screen.band) : null), h('span', { class: 'w-head-tools' }, g ? g.button : null, check)),
-      deck, float, colRow);
+      deck, float, colRow, help, live);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 
     /* ---- the feedback card's place and the piles' top, from the tallest card and line (fixed while sorting) ---- */
@@ -211,7 +213,8 @@ export const sortDeck = {
       sync();
       if (qi < queue.length) card.focus({ preventScroll: true });
       else if (check && !check.disabled) check.focus({ preventScroll: true });
-      else chips[keyOf(c)].querySelector('button')?.focus({ preventScroll: true });
+      // (kit 0.2.2) a red card still to move: on to it; else the card just moved
+      else (Object.values(chips).find((li) => li.dataset.state === 'wrong') || chips[keyOf(c)]).querySelector('button')?.focus({ preventScroll: true });
       return 'placed';
     }
     function doCheck() {

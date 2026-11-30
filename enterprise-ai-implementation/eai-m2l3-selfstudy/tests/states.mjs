@@ -5,6 +5,9 @@ import { shift, click, deck, pick, tile, toEnd, toStop, stop, sleep } from '../t
 const voices = (picks) => async (p) => { await shift(p); for (let i = 0; i < picks.length; i++) { await click(p, `.m-mt-role-btn[data-role="${picks[i]}"]`); if (i < picks.length - 1) await click(p, '[data-action="nextVoice"]'); } };
 
 const stampIt = (p, tier) => click(p, `.m-st-stamp[data-tier="${tier}"]`);
+// H1, F5, J1: two Checks (kit 0.2.0, Noy 29 Nov 2026): place everything, then Check
+const stampAll = (tiers) => async (p) => { await shift(p); for (const t of tiers) { await stampIt(p, t); await sleep(700); } };
+const flagAll = (fields) => async (p) => { await shift(p); await sleep(3800); for (const f of fields) { await click(p, '.m-af-flag:not([hidden])'); await click(p, `.m-af-row[data-field="${f}"]`); } };
 const whys = (n) => async (p) => { await shift(p); for (let i = 0; i < n; i++) await click(p, '[data-action="why"]'); };
 const nextSit = (p) => click(p, '[data-action="nextSituation"]');
 const pairs = (ids) => async (p) => { await shift(p); for (let i = 0; i < ids.length; i++) { await pick(p, ids[i]); if (i < ids.length - 1) await nextSit(p); } };
@@ -26,6 +29,7 @@ export const STATES = [
   ['O3', 'empty', shift],
   ['O3', 'saved', async (p) => { await shift(p); await p.type('.m-prep-thread input', 'Month-end close takes 14 days'); await click(p, '[data-action="save"]'); }],
   /* Every pain becomes a card */
+  ['W2', 'opener', shift],
   ['B1', 'arrival', shift],
   ['B1', 'the stop', async (p) => { await shift(p); await toStop(p); }],
   ['B1', 'stop answered', async (p) => { await shift(p); await stop(p, 'a'); }],
@@ -34,6 +38,7 @@ export const STATES = [
   ['B3', 'the list', shift],
   ['B3', 'the card', async (p) => { await shift(p); await click(p, '[data-action="cards"]'); await sleep(2800); }],
   /* Process before tool */
+  ['W3', 'opener', shift],
   ['C0', 'first idea', shift],
   ['C0', 'all ideas', async (p) => { await shift(p); await click(p, '[data-action="idea"]'); await click(p, '[data-action="idea"]'); await sleep(600); }],
   ['C1', 'two lanes', shift],
@@ -43,12 +48,14 @@ export const STATES = [
   ['C2', 'all three', async (p) => { await pairs(['a', 'b', 'c'])(p); await sleep(1300); }],
   /* The four categories */
 
+  ['W4', 'opener', shift],
   ['D1', 'the board', async (p) => { await shift(p); await sleep(1800); }],
   ['D2', 'arrival', shift],
   ['D2', 'one wrong drop', async (p) => { await shift(p); await deck(p, ['agent']); }],
   ['D2', 'all placed', async (p) => { await shift(p); await deck(p, ['doc', 'pr', 'agent', 'auto', 'agent', 'bi']); }],
   /* The use-case library */
 
+  ['W5', 'opener', shift],
   ['E1', 'points', async (p) => { await shift(p); await sleep(3800); }],
   ['E2', 'situation 1', shift],
   ['E2', 'all three', async (p) => { await pairs(['a', 'b', 'b'])(p); await sleep(1300); }],
@@ -59,6 +66,7 @@ export const STATES = [
   ['E4', 'empty rows', async (p) => { await shift(p); await sleep(3000); }],
   ['E4', 'saved', fillCard(['', 'Month-end close acceleration: RPA plus Power BI'])],
   /* Find the root cause */
+  ['W6', 'opener', shift],
   ['F0', 'parts', shift],
   ['F1', 'the pain only', shift],
   ['F1', 'two whys', whys(2)],
@@ -69,24 +77,53 @@ export const STATES = [
   ['F3', 'the fish', async (p) => { await shift(p); await sleep(3500); }],
   ['F4', 'arrival', shift],
   ['F5', 'arrival', shift],
-  ['F5', 'one wrong', fish([[1, 'tools']])],
-  ['F5', 'all placed', fish([[1, 'people'], [2, 'process'], [3, 'tools'], [4, 'data']])],
+  ['F5', 'all placed, unchecked', fish([[1, 'tools'], [2, 'process'], [3, 'tools'], [4, 'data'], [5, 'process'], [6, 'data']])],
+  ['F5', 'first check, one red', async (p) => { await fish([[1, 'tools'], [2, 'process'], [3, 'tools'], [4, 'data'], [5, 'process'], [6, 'data']])(p); await click(p, '[data-action="check"]'); }],
+  ['F5', 'second check', async (p) => { await fish([[1, 'tools'], [2, 'process'], [3, 'tools'], [4, 'data'], [5, 'process'], [6, 'data']])(p); await click(p, '[data-action="check"]'); await click(p, '.m-fish-placed li[data-result="wrong"] .m-fish-back'); await click(p, '.m-fish-card[data-n="1"]'); await click(p, '.m-fish-target[data-bone="data"]'); await click(p, '[data-action="check"]'); }],
+  ['F5', 'all right', async (p) => { await fish([[1, 'people'], [2, 'process'], [3, 'tools'], [4, 'data'], [5, 'process'], [6, 'data']])(p); await click(p, '[data-action="check"]'); }],
   ['F6', 'arrival', shift],
   ['F6', 'wrong', async (p) => { await shift(p); await pick(p, 'a'); }],
   ['F6', 'right', async (p) => { await shift(p); await pick(p, 'b'); }],
   /* Who hurts? */
 
+  ['W7', 'opener', shift],
   ['G1', 'first voice', shift],
   ['G1', 'one answered', voices(['pain'])],
   ['G1', 'the sentence', async (p) => { await voices(['pain', 'funds', 'pain', 'funds', 'pain', 'pain'])(p); await click(p, '[data-action="nextVoice"]'); }],
   ['G2', 'empty rows', async (p) => { await shift(p); await sleep(3000); }],
   ['G2', 'saved', fillCard(['Ownership of the close was never formalized', 'Henrik, finance analyst', 'Sarah Chen, CFO'])],
   /* Can it ship? */
+  ['W8', 'opener', shift],
   ['H0', 'four levels', shift],
   ['H1', 'first document', shift],
-  ['H1', 'one wrong', async (p) => { await shift(p); await stampIt(p, 'internal'); }],
-  ['H1', 'all stamped', async (p) => { await shift(p); for (const t of ['public', 'internal', 'confidential', 'restricted', 'internal', 'confidential']) { await stampIt(p, t); await sleep(1700); } }],
+  ['H1', 'all stamped, unchecked', stampAll(['internal', 'internal', 'confidential', 'restricted', 'internal', 'confidential'])],
+  ['H1', 'first check, one red', async (p) => { await stampAll(['internal', 'internal', 'confidential', 'restricted', 'internal', 'confidential'])(p); await click(p, '[data-action="check"]'); }],
+  ['H1', 'all right', async (p) => { await stampAll(['public', 'internal', 'confidential', 'restricted', 'internal', 'confidential'])(p); await click(p, '[data-action="check"]'); }],
   ['H3', 'ready', shift],
   ['H4', 'no scores', shift],
+  ['H5', 'empty row', async (p) => { await shift(p); await sleep(3000); }],
+  ['H5', 'saved', fillCard([])],
+  /* The card */
+  ['W9', 'opener', shift],
+  ['I1', 'open fields', shift],
+  ['I1', 'checked, one wrong', async (p) => { await shift(p); for (const [r, v] of [['pain', 'a'], ['opportunity', 'a'], ['category', 'c'], ['sensitivity', 'b'], ['donot', 'a']]) await p.select(`#m-wc-${r}`, v); await click(p, '[data-action="check"]'); }],
+  ['I2', 'last step', async (p) => { await shift(p); await sleep(3000); }],
+  ['I2', 'card done', async (p) => { await fillCard(['One close checklist with owners and automatic hand-offs'])(p); await sleep(3200); }],
+  ['I2', 'downloaded', async (p) => { await fillCard(['One close checklist with owners and automatic hand-offs'])(p); await sleep(3200); await click(p, '[data-action="download"]'); }],
+  /* AI Spots */
+  ['W10', 'opener', shift],
+  ['J1', 'the draft', async (p) => { await shift(p); await sleep(3800); }],
+  ['J1', 'first check, one red', async (p) => { await flagAll(['pain', 'owner', 'sensitivity'])(p); await click(p, '[data-action="check"]'); }],
+  ['J1', 'all right', async (p) => { await flagAll(['opportunity', 'owner', 'sensitivity'])(p); await click(p, '[data-action="check"]'); await sleep(900); }],
+  ['J2', 'arrival', shift],
+  /* Your cards */
+  ['W11', 'opener', shift],
+  ['K1', 'the file', shift],
+  ['K2', 'empty', shift],
+  ['K2', 'answered', async (p) => { await shift(p); const b = await p.$$('.m-sc-item'); for (let i = 0; i < b.length; i++) await click(p, `.m-sc-item:nth-child(${i + 1}) .m-sc-btn[data-v="${i === 1 ? 'no' : 'yes'}"]`); }],
+  ['K3', 'home practice', shift],
+  ['K4', 'the map', async (p) => { await shift(p); await sleep(2800); }],
+  ['R1', 'score', shift],
+  ['END', 'end', shift],
   ['H4', 'all rows', async (p) => { await shift(p); for (const [r, v] of [['api', 'ask'], ['bulk', 'ask'], ['sso', '0'], ['deploy', 'ask']]) await click(p, `.m-ga-row:has(#m-ga-${r}) .m-ga-opt[data-v="${v}"]`); await sleep(900); }],
 ];

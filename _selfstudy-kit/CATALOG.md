@@ -318,7 +318,8 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   card to continue"). The first Check marks the wrong cards red where they are (not where they belong), the right
   ones stay with their tag; Check locks until every red card was moved. The second Check moves every card to its
   right pile (dashed, its why on click) and the feedback card says why. Once the deck is empty the feedback card
-  and the piles move up into its place.
+  and the piles move up into its place (kit 0.2.2: the empty deck is hidden). Keyboard (kit 0.2.2): after the first
+  Check focus is on the first red card; keys 1 to n and Enter move it, then focus goes to the next red card, then Check.
 - Fields: `columns`* `[{ id, label, sub, icon, kind, width }]` (`kind`: `good` or `poor` tints), `cards`*
   `[{ id or n, text, column, tag, feedback: { correct, wrong, <columnId> } }]` (`tag`: why, shown on a card judged
   right), `band` (a plain line under the h1), `mode: "instant"` (0.1.0's per-drop judging, a card wrong twice
@@ -333,7 +334,9 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   - `key`: the diagram with numbered markers and their key (a key idea).
   - `label`: drag labels onto "Drop here" targets on the diagram. Kit 0.2.0: two checks, as sortDeck (a placed
     label goes back to the tray on a click; one dropped on a taken place sends that one back); `mode: "instant"`
-    keeps 0.1.0's per-drop judging. `attempts` is no longer read.
+    keeps 0.1.0's per-drop judging. `attempts` is no longer read. Keyboard (kit 0.2.2): a placed or red label is a
+    button on the diagram (Enter takes it back to the tray, where 1 to n and Enter place it); after the first Check
+    focus is on the first red label (its name ends `ui.feedback.wrongPrefix`).
 - Fields: `diagram`* (a key of `content.diagrams`: `{ lanes, nodes, edges, alt }`).
   - key: `key`* `[{ n, marker: [x, y], text }]` (text "Name: line"), `label`, `text`.
   - label: `targets`* `[{ id, rect: [x, y, w, h], chip: [x, y], name }]`, `labels`* `[{ id, code, text, target,
@@ -345,7 +348,9 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 
 #### flags
 - For: place flags on a figure card by clicking a field or step (dragging still works). Kit 0.2.0: two checks, as
-  sortDeck (a click on a placed flag sends it back); `mode: "instant"` keeps 0.1.0's per-drop judging. Variants:
+  sortDeck (a click on a placed flag sends it back); `mode: "instant"` keeps 0.1.0's per-drop judging. Keyboard: every
+  field or step is a button (Enter places the next flag, or takes a placed one back); kit 0.2.2: after the first Check
+  focus is on the red flag's place, and a place's name says which flag is on it and when it is red. Variants:
   - `map`: a map of fields in two columns; flags go on the fields that show the risk (any order).
   - `line`: a process line of steps; a Start flag and an End flag, each its own step.
 - Fields: `flags`* `[{ id, code, text, target, feedback: { <step>, other } }]`, `feedbackCorrect`*, `hint`,

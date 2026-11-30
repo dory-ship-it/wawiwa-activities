@@ -55,7 +55,9 @@ const measure = (page) => page.evaluate(() => {
     }
   }
   // 1b. (Noy: "no object may sit on another") the screen's blocks never overlap: the main's own children,
-  // and the cards/panels one level in, against each other and against the Previous / Next buttons
+  // and the cards/panels one level in, against each other and against the Previous / Next buttons. A hidden block
+  // is no block (vis(): kit 0.2.2, the sort's empty deck is visibility: hidden once every card is down, and the
+  // feedback card and the piles take its place by design; a deck that still holds cards counts as before)
   const blocks = [...main.children, ...[...main.children].flatMap((c) => [...c.children])]
     .filter((el) => vis(el) && el.getBoundingClientRect().width > 40 * k && el.getBoundingClientRect().height > 24 * k && getComputedStyle(el).position === 'absolute');
   for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {

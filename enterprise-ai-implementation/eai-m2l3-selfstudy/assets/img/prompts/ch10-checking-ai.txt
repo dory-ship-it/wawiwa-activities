@@ -1,0 +1,7 @@
+Z-Image Turbo (Hugging Face space mcp-tools/Z-Image-Turbo), 1536x864 (16:9), 9 steps, shift 3, seed 47101. Scaled to 1600x900, JPG quality 80.
+The Implementor look (Noy, 29 Nov 2026: "we are on the Implementor template"): EAI M1 L4 v3 colours and turquoise glow (eai-m1l4-selfstudy-v3/assets/img/prompts/v2/PHOTO-SET.md), each photo matched to its chapter, no paper pages. Candidates: planning/chapter-photos/r4 and r5.
+
+Cinematic editorial photograph, dark office at night, 85mm lens at f/1.8, side view. A consultant leans in toward a laptop whose screen faces away from the camera, chin on hand, eyes narrowed, checking carefully what the AI produced; her face is lit by the turquoise glow of the screen, one finger paused above the trackpad. Cool navy and deep teal colour grade, warm skin as the only warm note, shallow depth of field, calm dark space. No paper, no readable text, no letters, no numbers, no logos.
+
+Rule: no text in the image (no letters, digits, logos). The laptop screen carries blurred pseudo-text lines; out of focus, read as lines.
+Used on: ch10 "AI Spots" chapter photo. A dark: a consultant leans in to check what the AI produced.

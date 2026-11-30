@@ -19,12 +19,12 @@ F4-2-2
 The heating vendor had been booked by two regions at once.
 
 F4-3-1
-00:00:17.000 --> 00:00:20.684
+00:00:17.000 --> 00:00:19.121
 Each region books from its own list.
 
 F4-3-2
-00:00:20.684 --> 00:00:27.000
-The vendor master is split across three systems and an Excel file.
+00:00:19.121 --> 00:00:27.000
+The vendor list lives in three systems that don't talk to each other, plus an Excel file, and the same vendor is listed differently in each.
 
 F4-4-1
 00:00:27.000 --> 00:00:35.000

@@ -10,20 +10,28 @@
 //   line  (S13)  the process line: five numbered steps joined by arrows, a "Drop here" slot above each.
 //                A Start flag and an End flag, each with its own step; a wrong drop returns the flag,
 //                still picked up, with that flag's line for that step (or its general line).
-// Tracking: one interaction when the last flag is placed, from each flag's FIRST drop:
-//   choice (map)     the first fields, in number order ("4,7"), correct only if both were right
-//   matching (line)  the flag's one-character code and its first step ("s.1,e.5"), SCORM 1.2 matching
-import { h, fmt, reducedMotion } from '../util.js?v=4fd882f5';
-import { glyph, icon } from '../icons.js?v=4fd882f5';
-import { layout } from './stage.js?v=4fd882f5';
-import { dragDrop } from '../drag.js?v=4fd882f5';
-// (FX5: no Check here any more)
-// import { checkButton } from './decision.js?v=4fd882f5';
+// Two checks (kit 0.2.0, Noy 29 Nov 2026: the default; scored or not): a click (or a drop) places the next flag
+// as it is (plain, nothing judged); a click on a placed flag sends it back to the tray. Check (beside "Show me
+// how") stays locked until every flag is placed. The first Check: the right flags stay (locked), the wrong ones
+// turn red where they are, without saying where they belong; Check locks until every red flag was moved. The
+// second Check: every flag goes to a right place (dashed when the lesson moved it), and the feedback card says why.
+// Tracking: one interaction with the FINAL places, no retry:
+//   choice (map)     the fields, in number order ("4,7"), correct only if both were right
+//   matching (line)  the flag's one-character code and its step ("s.1,e.5"), SCORM 1.2 matching
+// screen.mode "instant" (0.1.0): every drop judged at once, a flag wrong twice moved to a right place; tracking
+// each flag's FIRST drop, one retry with the final places.
+import { h, fmt, reducedMotion } from '../util.js?v=d6ac81c6';
+import { glyph, icon } from '../icons.js?v=d6ac81c6';
+import { layout } from './stage.js?v=d6ac81c6';
+import { dragDrop } from '../drag.js?v=d6ac81c6';
+import { checkButton } from './decision.js?v=d6ac81c6'; // (kit 0.2.0: Check is back, the two-check flow)
 
 export const flags = {
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const map = screen.variant === 'map';
+    const instant = screen.mode === 'instant';
+    let checks = 0;
     const trackingId = screen.tracking[0].id;
     const type = screen.tracking[0].type;
     const first = {};
@@ -106,8 +114,9 @@ export const flags = {
     // v2 (Noy: "the feedback under it looks odd"): on the process line the feedback sits right under the
     // step that was clicked, its notch pointing at it (aim())
     const float = h('div', { class: 'w-float w-float-side' }, zones.band);
+    const check = !instant && !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.place) : null;
     layout(ctx, 'flags',
-      h('div', { class: 'w-task-head' }, h('div', {}, pair, screen.context ? h('p', { class: 'w-context' }, screen.context) : null, zones.instruction, screen.lead ? h('p', { class: 'w-flag-lead' }, screen.lead) : null), h('span', { class: 'w-head-tools' }, count, g ? g.button : null)),
+      h('div', { class: 'w-task-head' }, h('div', {}, pair, screen.context ? h('p', { class: 'w-context' }, screen.context) : null, zones.instruction, screen.lead ? h('p', { class: 'w-flag-lead' }, screen.lead) : null), h('span', { class: 'w-head-tools' }, count, g ? g.button : null, map ? null : check)),
       h('div', { class: 'w-board w-board-flags', dataset: { interaction: '', variant: screen.variant } },
         card,
         h('div', { class: 'w-flag-side' }, tray, map ? float : null),
@@ -126,6 +135,9 @@ export const flags = {
     };
     zones.setHintVisible(false); // as on S05b: the hint stays for screen readers
     zones.setFeedback({ state: 'hint', text: screen.hint });
+    // (the map: Check in the band's row under the map, beside the feedback; in the head it pushed the lead line onto
+    // the fields)
+    if (map && check) zones.setTool(check);
 
     const isRight = (f, tid) => (map ? !!screen.map.find((x) => String(x.n) === tid)?.correct : f.target === tid);
     const lineFor = (f, tid) => (map ? screen.map.find((x) => String(x.n) === tid).feedback : f.feedback[tid] || f.feedback.other);
@@ -138,8 +150,10 @@ export const flags = {
     let over = false;
     function place(f, t, state) {
       t.el.dataset.placed = state;
-      t.el.inert = true;
-      const chip = h('span', { class: 'w-target-placed', dataset: { state } }, h('span', { class: 'w-placed-disc w-placed-disc-s' }, glyph(state === 'wrong' ? 'g-cross' : 'g-check-b', { size: 12.8 })), f.text || screen.flagLabel);
+      // (two checks: a pending or red flag stays clickable, to send it back; right and shown ones are locked)
+      t.el.inert = instant || state === 'right' || state === 'shown';
+      const chip = h('span', { class: 'w-target-placed', dataset: { state } }, h('span', { class: 'w-placed-disc w-placed-disc-s' },
+        state === 'pending' ? glyph('g-grip', { size: 11 }) : glyph(state === 'wrong' ? 'g-cross' : 'g-check-b', { size: 12.8 })), f.text || screen.flagLabel);
       if (t.chip) t.chip.replaceWith(chip); else t.el.append(chip);
       t.home = t.home || (t.chip && t.chip.classList.contains('w-target-chip') ? t.chip : null);
       t.chip = chip;
@@ -167,12 +181,57 @@ export const flags = {
     let lastDrop = 0; // (the click that ends a drag's or a picked flag's drop must not place a second flag)
     targets.forEach((x) => x.el.addEventListener('click', () => {
       if (over || x.el.inert || dd.picked() || performance.now() - lastDrop < 120) return;
+      // (two checks) a click on a placed flag sends it back to the tray
+      if (!instant && x.el.dataset.placed) { const f = screen.flags.find((y) => at[y.id] === x.id); if (f) { unplace(f); sync(); inTray()[0]?.focus({ preventScroll: true }); } return; }
       const next = inTray()[0];
       if (next) dropOn(next, x.id);
     }));
     // a free right place for a flag moved there after two misses (map: a key field nobody holds)
     const freeFor = (fl) => (map ? String(screen.map.find((x) => x.correct && !Object.values(at).includes(String(x.n))).n) : fl.target);
+    /* ---- two checks (the default) ---- */
+    const anyRed = () => targets.some((t) => t.el.dataset.placed === 'wrong');
+    function sync() {
+      if (!check) return;
+      check.setWhy(checks ? ui.checkWhy.red : ui.checkWhy.place);
+      check.disabled = over || inTray().length > 0 || anyRed();
+    }
+    function drop2(c, tid) {
+      if (over) return 'returned';
+      lastDrop = performance.now();
+      const fl = byCard.get(c);
+      const there = screen.flags.find((x) => x !== fl && at[x.id] === tid);
+      if (there) unplace(there); // the flag that was there goes back to the tray
+      place(fl, targets.find((x) => x.id === tid), 'pending');
+      zones.setFeedback({ state: 'hint', text: screen.hint });
+      sync();
+      const next = inTray()[0];
+      if (next) next.focus({ preventScroll: true }); else if (check && !check.disabled) check.focus({ preventScroll: true });
+      return 'placed';
+    }
+    function doCheck() {
+      if (over || inTray().length || anyRed()) return;
+      checks += 1;
+      const pick = { ...at };
+      const wrong = screen.flags.filter((x) => !isRight(x, pick[x.id]));
+      screen.flags.filter((x) => !wrong.includes(x)).forEach((x) => place(x, targets.find((t) => t.id === pick[x.id]), 'right'));
+      if (wrong.length && checks < 2) {
+        wrong.forEach((x) => place(x, targets.find((t) => t.id === pick[x.id]), 'wrong'));
+        aim(pick[wrong[0].id]);
+        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed });
+        sync();
+        return;
+      }
+      // the deciding Check: the learner's places are the answer; then every flag goes to a right place
+      over = true;
+      wrong.forEach((x) => unplace(x));
+      wrong.forEach((x) => place(x, targets.find((t) => t.id === freeFor(x)), 'shown'));
+      if (check) check.hidden = true;
+      if (map) zones.setTool();
+      done(true, { response: responseOf(pick), clean: !wrong.length });
+    }
+
     function dropOn(c, tid) {
+      if (!instant) return drop2(c, tid);
       if (over) return 'returned';
       lastDrop = performance.now();
       aim(tid);
@@ -203,7 +262,7 @@ export const flags = {
     const responseOf = (pick) => (type === 'matching' ? screen.flags.map((x) => `${x.code}.${pick[x.id]}`).join(',')
       : screen.flags.map((x) => Number(pick[x.id])).sort((p, q) => p - q).join(','));
     const allRight = (pick) => screen.flags.every((x) => isRight(x, pick[x.id])) && new Set(screen.flags.map((x) => pick[x.id])).size === screen.flags.length;
-    function done(focus) {
+    function done(focus, final = null) {
       over = true;
       markActive();
       // v2: on the process line, the steps between the Start and End flags light up as the process
@@ -214,7 +273,11 @@ export const flags = {
         card.dataset.span = 'true';
         aim(ids[Math.round((a + b) / 2)]);
       }
-      if (!ctx.revisit) {
+      if (!ctx.revisit && final) {
+        // (two checks) one answer: the final places
+        ctx.answer({ trackingId, response: final.response, result: final.clean ? 'correct' : 'wrong' });
+        zones.setFeedback(final.clean ? { state: 'correct', verdict: '', text: screen.feedbackCorrect } : { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: screen.feedbackCorrect });
+      } else if (!ctx.revisit) {
         const clean = allRight(first);
         ctx.answer({ trackingId, response: responseOf(first), result: clean ? 'correct' : 'wrong' });
         if (!clean) ctx.answer({ trackingId, response: responseOf(at), result: 'correct' });
@@ -224,6 +287,7 @@ export const flags = {
       ctx.unlockNext({ focus });
     }
     markActive();
+    sync();
 
     if (ctx.revisit) {
       const keys = map ? screen.map.filter((x) => x.correct).map((x) => String(x.n)) : screen.flags.map((f) => f.target);

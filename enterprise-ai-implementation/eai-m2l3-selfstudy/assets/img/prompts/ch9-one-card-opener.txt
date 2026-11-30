@@ -1,0 +1,7 @@
+Z-Image Turbo (Hugging Face space mcp-tools/Z-Image-Turbo), 1536x864 (16:9), 9 steps, shift 3, seed 492058. Scaled to 1600x900, JPG quality 3 (ffmpeg).
+The Implementor look, the chapter photo's scene with its subject moved to the right, so the opener card (left) never hides it (Noy, 29 Nov 2026).
+
+Cinematic editorial photograph, dark desk under a single warm lamp, 50mm lens at f/1.8, slightly high angle. On the right third of the frame: one plain white index card lies alone on a dark wooden desk, its outline traced by a thin glowing turquoise light line, a black pen beside it, a small warm lamp behind. The left two thirds of the frame are calm, empty, dark wood falling into shadow. Cool navy and deep teal colour grade, warm wood and lamp light as the only warm notes, shallow depth of field. No readable text, no letters, no numbers, no logos.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: W9 chapter opener (ground full, photo.place left-middle). The chapter photo itself stays for the chapter's other screens.

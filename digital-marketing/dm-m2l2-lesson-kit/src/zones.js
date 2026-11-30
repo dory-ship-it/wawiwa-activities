@@ -11,8 +11,8 @@
 // every new screen) and the band: the hint row (hint text, the band's tool such as Check or Resume)
 // and the feedback strip (aria-live polite) flush to the bottom edges of the panel it sits in.
 // No learner-facing text here: every string arrives from the content JSON.
-import { h, fmt, reducedMotion } from './util.js?v=4fd882f5';
-import { glyph, icon } from './icons.js?v=4fd882f5';
+import { h, fmt, reducedMotion } from './util.js?v=d6ac81c6';
+import { glyph, icon } from './icons.js?v=d6ac81c6';
 
 const TONE = { correct: 'correct', neutral: 'neutral', wrong: 'wrong', notice: 'neutral', guess: 'neutral', partial: 'neutral', pause: 'neutral' };
 const LEAD = { correct: 'g-ok-disc', wrong: 'g-no-disc', neutral: 'guess' };
@@ -181,8 +181,9 @@ export function createZones(stage, content, { onMenu, onPrev, onNext, onWrong = 
     }
     const tone = toneOf || TONE[state] || 'neutral';
     if (state === 'wrong') onWrong();
-    // FX4: a wrong answer always leaves one more try (the last wrong one reveals the answer instead)
-    const wrongHead = ui.feedback.oneMoreTry || ui.feedback.wrongPrefix;
+    // kit 0.2.0: a choice question has one try and a placement type says "Not quite. Try again." itself (its own
+    // verdict), so a wrong line without a verdict of its own is just "Not quite." (ui.feedback.oneMoreTry is read only by the placement types' mode "instant")
+    const wrongHead = ui.feedback.wrongPrefix;
     let head = verdict ?? (state === 'correct' ? ui.feedback.correctPrefix : state === 'wrong' ? wrongHead : null);
     let line = text || '';
     if (head === null) [head, line] = splitHead(line);

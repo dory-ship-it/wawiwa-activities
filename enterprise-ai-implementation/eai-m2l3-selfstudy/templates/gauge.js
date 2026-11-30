@@ -7,9 +7,9 @@
 // gives and what it leaves to IT. Not scored (a neutral fill-in of the four choices).
 // Content: label, instruction, oppLabel, opportunity, ask (the "Ask IT" label), rows [{ id, name, question, fact, expect }]
 // (expect: a number or "ask"), max, scoreLabel, openLine ({n}), timeLabel, ticks [from, to], keyLine, feedback { done, off }.
-import { h, fmt, reducedMotion } from '../src/util.js?v=044f9db2';
-import { glyph } from '../src/icons.js?v=044f9db2';
-import { layout } from '../src/templates/stage.js?v=044f9db2';
+import { h, fmt, reducedMotion } from '../src/util.js?v=718fbc17';
+import { glyph } from '../src/icons.js?v=718fbc17';
+import { layout } from '../src/templates/stage.js?v=718fbc17';
 
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
@@ -70,7 +70,8 @@ export const gauge = {
       if (all && !ctx.revisit) {
         ctx.answer({ trackingId: screen.tracking[0].id, response: rows.map((x) => `${x.r.id}:${picks[x.r.id]}`).join(','), result: 'neutral' });
         const off = rows.filter((x) => String(x.r.expect) !== picks[x.r.id]);
-        zones.setFeedback({ state: 'neutral', tone: off.length ? 'notice' : 'correct', text: screen.feedback.done + (off.length ? ' ' + screen.feedback.off : '') });
+        const text = screen.feedback.done + (off.length ? ' ' + screen.feedback.off : '');
+        zones.setFeedback(off.length ? { state: 'notice', text } : { state: 'neutral', tone: 'correct', text });
         ctx.complete();
         ctx.unlockNext({ focus: false });
       }
@@ -79,8 +80,10 @@ export const gauge = {
     layout(ctx, 'gauge',
       h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction),
       h('div', { class: 'm-ga' }, h('div', { class: 'm-ga-left' }, h('p', { class: 'm-ga-opp' }, h('span', {}, screen.oppLabel), screen.opportunity),
-        h('ol', { class: 'm-ga-rows' }, rows.map((x) => x.el))), right),
-      h('div', { class: 'w-float d-float m-float' }, zones.band)); // the feedback card between Previous and Next
+        h('ol', { class: 'm-ga-rows' }, rows.map((x) => x.el)),
+        // student review (30 Nov 2026): what 0, 1, 2 mean; alignment: the feedback in the flow, under the rows
+        screen.scale ? h('p', { class: 'm-ga-scale' }, screen.scale) : null), right));
+    right.append(h('div', { class: 'm-ga-act' }, zones.band)); // the feedback under the gauge and the time bar
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
     if (ctx.revisit) {
