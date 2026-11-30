@@ -10,6 +10,6 @@ Controls: arrows or WASD move, 1 to 5 choose the tool, Space uses it, N marks N/
 
 Built in Godot 4.7 (web export, no threads, so no special server headers). Do not edit these files by hand: the source is `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-games/godot-architect` (spec in its `PRD.md`). To rebuild: `godot --headless --path godot-architect --export-release "Web" ../exports/architect-web/index.html` in `wawiwa-games`, then copy `exports/architect-web/*` here.
 
-Fixed 16:9 stage, embed at 1000:560. Download about 14.8 MB with gzip (wasm 10.05 MB, data 4.65 MB, js 0.07 MB), measured 30 Nov 2026.
+Fixed 16:9 stage, embed at 1000:560. Download about 14.8 MB with gzip (wasm 10.05 MB, data 4.67 MB, js 0.07 MB), measured 30 Nov 2026 (with touch controls).
 
-Keyboard only for now; touch controls for phones are phase 5 of the PRD.
+Touch: on a touch screen a floating joystick (drag on the left half) moves Wawi, a round USE button bottom right does what Space does (its label says what: ADD, GATE, TAG, FLAG, RUN, PIN), the tool chips, the failure-type picker, the requirements title bar and the Debrief buttons are tappable, small UNDO / VIEW / N/A / CANCEL buttons sit above USE, and a fullscreen button sits top right where the browser allows it. On a phone the whole UI is drawn larger. The typed open question is keyboard only.
