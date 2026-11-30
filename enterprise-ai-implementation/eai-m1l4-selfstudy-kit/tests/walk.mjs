@@ -20,10 +20,10 @@ const FB = { ...DEF.feedback, ...UI.feedback };
 const PASS = C.lesson.completion.passMark;
 // kit 0.2.0 (Noy, 29 Nov 2026): a placement screen is two checks. The walk places everything (nothing judged), then
 // Check; on the first screen of each placement type one item goes to a wrong place on purpose, so the first Check
-// marks it red ("Not quite. Try again."), the walk moves it to its right place and the second Check closes the screen.
-// Only the final answer counts, so these screens still send a right answer.
+// sends it back ("Not quite. Try again.", kit 0.2.3: the deck or the tray, no red item left), the walk places it
+// right and the second Check closes the screen. Only the final answer counts, so these screens still send a right answer.
 const TWO_CHECKS = { S03: true, S12: true };
-const twoChecksBand = (p, id) => expectBand(p, `${id} first Check: the wrong one red, nothing says where it belongs`, { state: 'wrong', text: FB.changeRed, verdict: FB.tryAgain });
+const twoChecksBand = (p, id) => expectBand(p, `${id} first Check: the wrong one went back, nothing says where it belongs`, { state: 'wrong', text: FB.wrongBack, verdict: FB.tryAgain });
 const checkLocked = (p) => p.evaluate(() => !!document.querySelector('[data-action="check"]')?.disabled);
 const right = (opts) => opts.find((o) => o.correct).id;
 const WRONG_ON = { S10: 'a' }; // a wrong first pick on purpose (A3: the band explains the learner's own pick)
@@ -140,10 +140,12 @@ async function solve(p, id) {
     expect(!(await checkLocked(p)) && !(await band(p)).verdict, `${id}: every card placed, nothing judged yet, Check open`);
     await act(p, '[data-action="check"]');
     if (twice) {
-      // the first Check: the wrong card red where it is; Check locked until it moves; focus on the red card
+      // the first Check (kit 0.2.3): the wrong card back on the deck, no card left in a wrong pile; Check locked until
+      // it is placed again; focus on the deck's card
       const c = s.cards[0], key = String(c.id ?? c.n);
       await twoChecksBand(p, id);
-      expect(await checkLocked(p) && await isActive(p, `.w-placed-move[data-card="${key}"]`), `${id}: Check locked until the red card moves, focus on the red card`);
+      const back = await p.evaluate((k) => ({ deck: document.querySelector('.w-deck-text')?.textContent, inPile: !!document.querySelector(`.w-placed[data-card="${k}"]`) }), key);
+      expect(await checkLocked(p) && await isActive(p, '[data-action="card"]') && back.deck === c.text && !back.inPile, `${id}: the wrong card back on the deck, Check locked, focus on the card`);
       await press(p, keys(cols.indexOf(c.column) + 1)); await press(p, 'Enter'); await wait(400);
       await act(p, '[data-action="check"]');
     }
@@ -151,8 +153,7 @@ async function solve(p, id) {
     await done(p, id); await goNext(p); return twice ? 'sorted, two checks' : 'sorted';
   }
   if (t === 'bpmn' && v === 'label') {
-    // kit 0.2.0: every label placed, then Check. (All right here: once every label is down, a red label can be moved
-    // with the mouse only; see ALIGN-REPORT-A, kit finding.)
+    // kit 0.2.0: every label placed, then Check (all right here; kit 0.2.3: a wrong label goes back to the tray)
     const targets = s.targets.map((x) => x.id);
     for (const l of s.labels) { await tabTo(p, `.w-label-card[data-label="${l.id}"]`); await press(p, keys(targets.indexOf(l.target) + 1)); await press(p, 'Enter'); await wait(400); }
     await act(p, '[data-action="check"]');
@@ -170,8 +171,9 @@ async function solve(p, id) {
     await act(p, '[data-action="check"]');
     if (twice) {
       await twoChecksBand(p, id);
-      expect(await checkLocked(p), `${id}: Check locked until the red flag moves`);
-      await act(p, `.w-target[data-target="${miss}"]`); await wait(300); // back to the tray
+      // (kit 0.2.3) the wrong flag went back by itself: its field is free again
+      const free = await p.evaluate((m) => !document.querySelector(`.w-target[data-target="${m}"]`).dataset.placed, miss);
+      expect(await checkLocked(p) && free, `${id}: the wrong flag went back, Check locked until it is placed again`);
       await act(p, `.w-target[data-target="${picks[1]}"]`); await wait(300);
       await act(p, '[data-action="check"]');
     }

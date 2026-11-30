@@ -1,5 +1,42 @@
 # Kit changelog
 
+## 0.2.3, 30 Nov 2026: Check at the bottom, the wrong ones go back
+
+Noy's notes on EAI M2 L3 D2 (sortDeck), in her words: "the Check button, and the grey text that comes before it, should
+be at the bottom, in the middle of the screen, under the categories. After the first try I want the right answers to
+stay and the mistakes to go back to their place. Same for the Check button here." Applied to every two-Check type, so
+they stay one family: `sortDeck`, `bpmn` label, `flags` (map and line), the decision `fields`. `mode: "instant"` is
+unchanged.
+
+- **Check at the bottom, centred** (`src/base.css` `.w-check-dock`, new): the Check button (its locked label, "Place
+  every card to continue", is its own text) sits in the footer's row, centred between Previous and Next, on every
+  two-Check screen. Before: beside "Show me how" in the head (sortDeck, bpmn, flags line), in the feedback band's row
+  (flags map, fields). Under the piles there was no room (a sort's piles already reach the footer's 72px clearance),
+  so it docks in the footer's row, the same place on every such screen, aligned with Next (44px, its top at Next's).
+  It hides once the screen is done.
+- **The first Check: right ones stay, wrong ones go back.** The right items stay where they are (teal, locked); the
+  wrong ones leave by themselves, without showing where they belong: a sort's cards back on the deck ("1 of 2": the
+  deck holds only those; the feedback card and the piles move back under it), a bpmn label back to the tray, a flag
+  off its place (the place free again), a fields row emptied with no red mark (the right rows lock). No red item is
+  left to move by hand, and Check locks until every item is placed again. The second Check is unchanged (every item
+  to its right place, dashed when the lesson moved it, and why). Focus after the first Check: the deck's card, the
+  first label in the tray, the first free flag place, the first emptied row.
+- **New ui defaults** (`src/ui-defaults.json`, the lesson's words win): `feedback.wrongBack` "The wrong ones went
+  back. Place them again, then Check." (sortDeck, bpmn, flags), `feedback.wrongCleared` "The wrong ones were cleared.
+  Choose again, then Check." (fields). `feedback.changeRed` and `checkWhy.red` are no longer read by these types (kept
+  for lessons' own templates).
+
+### What each lesson must do after `npm run kit:sync -- --to=0.2.3`
+
+- **Every lesson**: `npm run check`, `npm run walk`, `npm run check:overflow`, and the shots of its two-Check screens.
+  A walk or a state script that expects a red item after the first Check (the band's `changeRed` line, focus on a
+  red card, a click that takes a red item back before placing it again) must expect the item back on the deck, in
+  the tray or its place free, and the `wrongBack` line. A-kit's `tests/walk.mjs` and `tests/states.mjs` are updated
+  (S03, S12 in the walk; S03, S04, S05b, S09, S12, S13, S16, S18A in the states).
+- **A lesson's own two-Check templates** (EAI M2 L3: F5 fishbone, H1 stamps, J1 aiFlags already send the wrong ones
+  back): move their Check to the dock too (`h('div', { class: 'w-check-dock' }, check)` as a child of the main, not
+  `zones.setTool`), so every two-Check screen of the lesson has it in the same place.
+
 ## 0.2.2, 30 Nov 2026: keyboard after the first Check, the empty deck, the eyebrow's room
 
 Three kit findings of the alignment pass (Self-Study Standard/alignment/ALIGN-REPORT-A.md, kit findings 1 and 2;

@@ -8,8 +8,11 @@
 // Two checks (kit 0.2.0, Noy 29 Nov 2026: the default; scored or not). Nothing is judged while the cards go down:
 // a placed card is plain (no mark, no tag) and can be picked up again and moved to another pile. Check stays locked
 // until every card is placed ("Place every card to continue"). The first Check: the right cards stay (teal, their
-// tag, locked), the wrong ones turn red in the pile where they are, WITHOUT showing where they belong ("Not quite.
-// Try again."); Check locks until every red card was moved. The second Check: every card goes to its right pile
+// tag, locked), the wrong ones go back to the deck, WITHOUT showing where they belong ("Not quite. Try again." and
+// ui.feedback.wrongBack; kit 0.2.3, Noy 30 Nov 2026: before, they turned red in their piles and had to be moved by
+// hand); Check locks until they are placed again. The second Check: every card goes to its right pile
+// Check sits at the bottom, centred under the piles, between Previous and Next (kit 0.2.3, Noy: "at the bottom, in
+// the middle, under the categories").
 // (a card moved by the lesson is dashed, its tag and "why" on click), and the feedback card says why. All right at
 // the first Check: done, with the closing line.
 // Tracking: one matching interaction, once, with the FINAL piles ("1.a,2.b,...": the piles at the deciding Check),
@@ -87,14 +90,16 @@ export const sortDeck = {
         return [{ point: () => grab, carry: card, hold: 120 }, { point: () => ({ x: grab.x, y: grab.y + (top - 8 * k - r.bottom) }), hold: 700 }];
       } }) : null;
 
-    // two checks: the Check button beside "Show me how" (locked until every card is placed)
+    // two checks: the Check button at the bottom, centred under the piles, in the footer's row (locked until every
+    // card is placed; kit 0.2.3: it was beside "Show me how")
     const check = !instant && !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.place) : null;
+    const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
 
     layout(ctx, 'sort-deck',
       // DM S07: an explain line under the heading (screen.band, a plain string)
       h('div', { class: 'w-task-head' + (screen.band ? ' d-task-head-band' : '') },
-        h('div', {}, zones.instruction, screen.band ? h('p', { class: 'd-band-line' }, screen.band) : null), h('span', { class: 'w-head-tools' }, g ? g.button : null, check)),
-      deck, float, colRow, help, live);
+        h('div', {}, zones.instruction, screen.band ? h('p', { class: 'd-band-line' }, screen.band) : null), h('span', { class: 'w-head-tools' }, g ? g.button : null)),
+      deck, float, colRow, checkRow, help, live);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 
     /* ---- the feedback card's place and the piles' top, from the tallest card and line (fixed while sorting) ---- */
@@ -113,7 +118,7 @@ export const sortDeck = {
       probe.dataset.strip = 'on';
       probe.dataset.empty = 'false';
       float.append(probe);
-      const lines = [...cards.flatMap((c) => Object.values(c.feedback).map((t) => [ui.feedback.revealedPlaces, t])), [ui.feedback.tryAgain, ui.feedback.changeRed]];
+      const lines = [...cards.flatMap((c) => Object.values(c.feedback).map((t) => [ui.feedback.revealedPlaces, t])), [ui.feedback.tryAgain, ui.feedback.wrongBack]];
       let stripH = 0;
       for (const [head, t] of lines) {
         probe.querySelector('.w-band-verdict').textContent = (head || '') + ' ';
@@ -167,7 +172,7 @@ export const sortDeck = {
       fitColumns();
       return chips[key];
     }
-    // a pile's foot stays clear of Previous / Next (72.32 = the footer's 17.92 + 44 + a 10.4 gap)
+    // a pile's foot stays clear of Previous / Next and Check (72.32 = the footer's 17.92 + 44 + a 10.4 gap)
     function fitColumns() {
       const limit = zones.main.offsetHeight - 72.32;
       cols.forEach((x) => {
@@ -180,24 +185,26 @@ export const sortDeck = {
       const left = instant ? cards.length - done.size : cards.length - Object.keys(at).length;
       if (!over) ctx.need(left > 0 ? fmt(left === 1 ? ui.footer.needCards1 : ui.footer.needCards, { n: left }) : '');
       if (qi >= queue.length) { const was = stack.dataset.done; stack.dataset.done = 'true'; card.inert = true; counter.textContent = ''; if (was !== 'true') relayout(); return; }
+      // (kit 0.2.3) the deck filled again after the first Check: the feedback card and the piles go back under it
+      const wasDone = stack.dataset.done === 'true';
       stack.dataset.done = 'false';
+      if (wasDone) relayout();
       card.inert = false;
       const c = cur();
-      const i = (instant ? done.size : qi) + 1;
+      // (two checks: after the first Check the deck holds only the cards that went back, "1 of 2")
+      const i = (instant ? done.size : qi) + 1, n = instant ? cards.length : queue.length;
       text.textContent = c.text;
-      counter.textContent = fmt(ui.progress.deck, { i, n: cards.length });
-      card.setAttribute('aria-label', fmt(ui.progress.card, { i, n: cards.length }) + ': ' + c.text);
+      counter.textContent = fmt(ui.progress.deck, { i, n });
+      card.setAttribute('aria-label', fmt(ui.progress.card, { i, n }) + ': ' + c.text);
       const behind = queue.length - qi - 1;
       under.forEach((u, k) => { u.hidden = behind < 2 - k; });
     }
 
     /* ---- two checks (the default) ---- */
     const allPlaced = () => cards.every((c) => keyOf(c) in at);
-    const anyRed = () => Object.values(chips).some((li) => li.dataset.state === 'wrong');
     function sync() {
       if (!check) return;
-      check.setWhy(checks ? ui.checkWhy.red : ui.checkWhy.place);
-      check.disabled = over || !allPlaced() || anyRed();
+      check.disabled = over || !allPlaced();
     }
     function drop2(el, colId) {
       if (over) return 'returned';
@@ -213,21 +220,25 @@ export const sortDeck = {
       sync();
       if (qi < queue.length) card.focus({ preventScroll: true });
       else if (check && !check.disabled) check.focus({ preventScroll: true });
-      // (kit 0.2.2) a red card still to move: on to it; else the card just moved
-      else (Object.values(chips).find((li) => li.dataset.state === 'wrong') || chips[keyOf(c)]).querySelector('button')?.focus({ preventScroll: true });
+      else chips[keyOf(c)].querySelector('button')?.focus({ preventScroll: true });
       return 'placed';
     }
     function doCheck() {
-      if (over || !allPlaced() || anyRed()) return;
+      if (over || !allPlaced()) return;
       checks += 1;
       const wrong = cards.filter((c) => at[keyOf(c)] !== c.column);
       cards.filter((c) => !wrong.includes(c)).forEach((c) => { fixed.add(keyOf(c)); put(c, c.column, 'right'); });
       if (wrong.length && checks < 2) {
-        // the first Check: the wrong cards red where they are; nothing says where they belong
-        wrong.forEach((c) => put(c, at[keyOf(c)], 'wrong'));
-        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed });
+        // the first Check (kit 0.2.3): the wrong cards leave their piles and go back to the deck, in their order;
+        // nothing says where they belong. Check locks until they are placed again.
+        wrong.forEach((c) => { chips[keyOf(c)]?.remove(); delete chips[keyOf(c)]; delete at[keyOf(c)]; });
+        queue = wrong.map((c) => cards.indexOf(c));
+        qi = 0;
+        show();
+        fitColumns();
         sync();
-        chips[keyOf(wrong[0])].querySelector('button')?.focus({ preventScroll: true });
+        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
+        card.focus({ preventScroll: true });
         return;
       }
       // the deciding Check: the learner's piles are the answer; then every card shows its right pile and why
@@ -241,7 +252,7 @@ export const sortDeck = {
       stack.dataset.done = 'true';
       card.inert = true;
       colRow.dataset.done = 'true';
-      if (check) check.hidden = true;
+      if (checkRow) checkRow.hidden = true;
       if (!ctx.revisit && response) ctx.answer({ trackingId, response, result: clean ? 'correct' : 'wrong' });
       zones.setFeedback(clean ? { state: 'correct', text: ui.feedback.allPlaced } : { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: firstWrong?.feedback.correct || '' });
       ctx.complete();

@@ -2111,3 +2111,11 @@ a.w-btn { text-decoration: none; }
 /* K2: a "Watch:" heading beside the open transcript or a stop (the column narrower) wraps onto two lines, smaller,
    instead of the one-line, cut-off heading */
 .w-main[data-layout="video"]:is([data-side="open"], [data-side="stop"]) .w-video-head .w-instruction[data-lead] { font-size: 21px; line-height: 1.25; white-space: normal; }
+/* kit 0.2.3 (Noy, 30 Nov 2026, EAI M2 L3 D2: "the Check button, and the grey text before it, at the bottom, in the
+   middle of the screen, under the categories"): the two-Check flow's Check (its locked label is its own text) sits in
+   the footer's row, centred between Previous and Next, on every two-Check type (sortDeck, bpmn label, flags, the
+   decision fields): one place for it on every such screen, under the task, never at the side. (Under the piles
+   there was no room: a sort's piles already reach the footer's 72px clearance.) */
+.w-check-dock { position: absolute; left: 0; right: 0; bottom: 18.4px; z-index: 4; display: flex; justify-content: center; pointer-events: none; }
+.w-check-dock > .w-btn { pointer-events: auto; }
+.w-check-dock[hidden] { display: none; }

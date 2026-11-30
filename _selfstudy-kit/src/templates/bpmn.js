@@ -106,9 +106,10 @@ function keyIdea(ctx) {
 // picked up or dragged (none with reduced motion).
 // Two checks (kit 0.2.0, Noy 29 Nov 2026: the default; scored or not): a drop places the label as it is (plain, no
 // mark, nothing judged); a placed label goes back to the tray on a click, and a label dropped on a taken place
-// sends the one there back to the tray. Check (beside "Show me how") stays locked until the tray is empty. The
-// first Check: the right labels stay (solid teal, locked), the wrong ones turn red where they are, without saying
-// where they belong; Check locks until every red label was moved. The second Check: every label goes to its
+// sends the one there back to the tray. Check (at the bottom, centred, between Previous and Next; kit 0.2.3) stays locked until the tray is
+// empty. The first Check: the right labels stay (solid teal, locked), the wrong ones go back to the tray, without
+// saying where they belong (kit 0.2.3, Noy 30 Nov 2026: before, they turned red where they were); Check locks until
+// they are placed again. The second Check: every label goes to its
 // right place (a label moved by the lesson is dashed), and the feedback card says why. All right at the first
 // Check: done. Tracking: one matching interaction, the FINAL places ("s.a,g.b,e.c"), no retry.
 // screen.mode "instant" (0.1.0): every drop judged at once, a label wrong twice moved to its right place;
@@ -160,12 +161,13 @@ function labelTask(ctx) {
     } }) : null;
   const check = !instant && !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.place) : null;
 
+  const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
   layout(ctx, 'bpmn-label',
-    h('div', { class: 'w-task-head' }, zones.instruction, h('span', { class: 'w-head-tools' }, g ? g.button : null, check)),
+    h('div', { class: 'w-task-head' }, zones.instruction, h('span', { class: 'w-head-tools' }, g ? g.button : null)),
     h('div', { class: 'w-board w-board-label', dataset: { interaction: '' } },
       h('div', { class: 'w-bpmn-zoom' }, d.el), tray, h('span', { class: 'w-sr-only', id: helpId }, fmt(ui.drag.helpPlaces, { n: targets.length })),
       h('span', { class: 'w-sr-only', id: placedHelpId }, ui.drag.placedHelp || ''), live,
-      h('div', { class: 'w-float w-float-tray' }, zones.band)));
+      h('div', { class: 'w-float w-float-tray' }, zones.band)), checkRow);
   zones.setFeedback({ state: 'hint', text: screen.hint });
   const misses = {};
   let over = false;
@@ -230,12 +232,9 @@ function labelTask(ctx) {
   targets.forEach((t) => t.el.addEventListener('keydown', (e) => {
     if ((e.key === 'Enter' || e.key === ' ') && t.el.getAttribute('role') === 'button') { e.preventDefault(); t.el.click(); }
   }));
-  const anyRed = () => targets.some((t) => t.el.dataset.placed === 'wrong');
-  const firstRed = () => targets.find((t) => t.el.dataset.placed === 'wrong');
   function sync() {
     if (!check) return;
-    check.setWhy(checks ? ui.checkWhy.red : ui.checkWhy.place);
-    check.disabled = over || inTray().length > 0 || anyRed();
+    check.disabled = over || inTray().length > 0;
     ctx.need(inTray().length ? fmt(inTray().length === 1 ? ui.footer.needCards1 : ui.footer.needCards, { n: inTray().length }) : '');
   }
   function drop2(c, tid) {
@@ -248,22 +247,21 @@ function labelTask(ctx) {
     place(l, t, 'pending');
     sync();
     const next = inTray()[0];
-    // (kit 0.2.2) the tray empty but a red label left: on to the next red one
-    if (next) next.focus({ preventScroll: true }); else if (check && !check.disabled) check.focus({ preventScroll: true }); else firstRed()?.el.focus({ preventScroll: true });
+    if (next) next.focus({ preventScroll: true }); else check?.focus({ preventScroll: true });
     return 'placed';
   }
   function doCheck() {
-    if (over || inTray().length || anyRed()) return;
+    if (over || inTray().length) return;
     checks += 1;
     const wrong = screen.labels.filter((x) => at[x.id] !== x.target);
     screen.labels.filter((x) => !wrong.includes(x)).forEach((x) => place(x, targets.find((t) => t.id === x.target), 'right'));
     if (wrong.length && checks < 2) {
-      wrong.forEach((x) => place(x, targets.find((t) => t.id === at[x.id]), 'wrong'));
-      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed });
+      // (kit 0.2.3) the wrong labels go back to the tray; nothing says where they belong. Focus on the first one
+      // (the feedback strip, a live region, says what to do)
+      wrong.forEach((x) => unplace(x));
+      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
       sync();
-      // (kit 0.2.2) focus on the first red label (its name ends "Not quite."; the feedback strip, a live region,
-      // says what to do), so the keyboard can move it at once
-      firstRed()?.el.focus({ preventScroll: true });
+      inTray()[0]?.focus({ preventScroll: true });
       return;
     }
     const response = screen.labels.map((x) => `${x.code}.${at[x.id]}`).join(',');
@@ -271,7 +269,7 @@ function labelTask(ctx) {
     // every label to its right place (the places are free now: the wrong ones leave theirs first)
     wrong.forEach((x) => unplace(x));
     wrong.forEach((x) => place(x, targets.find((t) => t.id === x.target), 'shown'));
-    if (check) check.hidden = true;
+    if (checkRow) checkRow.hidden = true;
     if (!ctx.revisit) ctx.answer({ trackingId, response, result: wrong.length ? 'wrong' : 'correct' });
     zones.setFeedback(!wrong.length ? { state: 'correct', verdict: '', text: ui.feedback.allPlaced }
       : { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: wrong[0].feedback.correct }); // (the first moved label's why; every moved place is dashed)

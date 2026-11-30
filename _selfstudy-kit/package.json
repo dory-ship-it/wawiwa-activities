@@ -1,6 +1,6 @@
 {
   "name": "wawiwa-selfstudy-kit",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "description": "The shared self-study kit: engine, shell, screen types, base CSS, course profiles and tools for Wawiwa's code-built self-study lessons. Lessons get it by a copy (npm run kit:sync in the lesson), never a live link.",
   "type": "module",

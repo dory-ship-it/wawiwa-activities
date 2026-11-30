@@ -12,8 +12,8 @@ const CONTENT = JSON.parse(readFileSync(CONTENT_PATH, 'utf8'));
 const pause = () => new Promise((r) => setTimeout(r, 250));
 
 // kit 0.2.0 (Noy, 29 Nov 2026), a sort deck in two checks, from the content's own key: every card placed with the
-// first one wrong (nothing judged yet), the first Check (the wrong card red where it is), with three piles or more the
-// red card moved to another wrong pile and the second Check (every card to its right pile, dashed), and all right at once
+// first one wrong (nothing judged yet), the first Check (kit 0.2.3: the wrong card back on the deck), with three piles or
+// more that card placed in another wrong pile and the second Check (every card to its right pile, dashed), and all right at once
 function sortStates(id) {
   const s = CONTENT.screens.find((x) => x.id === id);
   const ids = s.columns.map((c) => c.id);
@@ -24,10 +24,10 @@ function sortStates(id) {
   const check = (p) => click(p, '[data-action="check"]');
   return [
     [id, 'all placed, one wrong', async (p) => { await shift(p); await deck(p, off); }],
-    [id, 'checked, red', async (p) => { await shift(p); await deck(p, off); await check(p); }],
+    [id, 'checked, wrong back on the deck', async (p) => { await shift(p); await deck(p, off); await check(p); }],
     ...(third ? [[id, 'shown after check 2', async (p) => {
       await shift(p); await deck(p, off); await check(p);
-      await click(p, `.w-placed-move[data-card="${key}"]`); await click(p, `.w-drop[data-column="${third}"] .w-drop-title`); await check(p);
+      await deck(p, [third]); await check(p); // (kit 0.2.3: the wrong card is back on the deck)
     }]] : []),
     [id, 'done', async (p) => { await shift(p); await deck(p, right); await check(p); }],
   ];
@@ -80,11 +80,10 @@ const BASE_STATES = [
   ['S05b', 'start', async (p) => p.keyboard.press('Shift')],
   // kit 0.2.0: place every label (nothing judged), Check, the wrong ones red, move them, Check again
   ['S05b', 'all placed, two wrong', async (p) => { await p.keyboard.press('Shift'); await labels(p, [['swimlane', 'b'], ['gateway', 'a'], ['event', 'c']]); }],
-  ['S05b', 'checked, red', async (p) => { await p.keyboard.press('Shift'); await labels(p, [['swimlane', 'b'], ['gateway', 'a'], ['event', 'c']]); await click(p, '[data-action="check"]'); }],
+  ['S05b', 'checked, wrong back in the tray', async (p) => { await p.keyboard.press('Shift'); await labels(p, [['swimlane', 'b'], ['gateway', 'a'], ['event', 'c']]); await click(p, '[data-action="check"]'); }],
   ['S05b', 'shown after check 2', async (p) => {
     await p.keyboard.press('Shift'); await labels(p, [['swimlane', 'b'], ['gateway', 'a'], ['event', 'c']]); await click(p, '[data-action="check"]');
-    await pause(); // (a click on a place right after a drop is ignored for 120 ms)
-    for (const t of ['a', 'b']) await click(p, `.w-target[data-target="${t}"]`); // the red labels back to the tray
+    // (kit 0.2.3: the two wrong labels went back to the tray by themselves)
     await labels(p, [['swimlane', 'b'], ['gateway', 'a']]); await click(p, '[data-action="check"]');
   }],
   ['S05b', 'done', async (p) => { await p.keyboard.press('Shift'); await labels(p, [['swimlane', 'a'], ['gateway', 'b'], ['event', 'c']]); await click(p, '[data-action="check"]'); }],
@@ -132,10 +131,10 @@ const BASE_STATES = [
   ['S12', 'start', async () => {}],
   // kit 0.2.0: place both flags (nothing judged), Check, the wrong one red, move it, Check again
   ['S12', 'one placed', async (p) => click(p, '.w-target[data-target="3"]')],
-  ['S12', 'checked, one red', async (p) => { await click(p, '.w-target[data-target="4"]'); await click(p, '.w-target[data-target="3"]'); await click(p, '[data-action="check"]'); }],
+  ['S12', 'checked, wrong flag back', async (p) => { await click(p, '.w-target[data-target="4"]'); await click(p, '.w-target[data-target="3"]'); await click(p, '[data-action="check"]'); }],
   ['S12', 'shown after check 2', async (p) => {
     await click(p, '.w-target[data-target="4"]'); await click(p, '.w-target[data-target="3"]'); await click(p, '[data-action="check"]');
-    await pause(); await click(p, '.w-target[data-target="3"]'); await click(p, '.w-target[data-target="5"]'); await click(p, '[data-action="check"]');
+    await pause(); await click(p, '.w-target[data-target="5"]'); await click(p, '[data-action="check"]'); // (kit 0.2.3: the wrong flag went back)
   }],
   ['S12', 'both right', async (p) => { await click(p, '.w-target[data-target="4"]'); await click(p, '.w-target[data-target="7"]'); await click(p, '[data-action="check"]'); }],
   ['S12B', 'hint', async () => {}],
@@ -151,11 +150,11 @@ const BASE_STATES = [
   // v2: seven steps, the HR process from 2 to 6. Kit 0.2.0: Start, then End, then Check; a red flag on the first
   // and on the last step (the feedback card beside each), moved, then Check again
   ['S13', 'start placed', async (p) => click(p, '.w-target[data-target="2"]')],
-  ['S13', 'checked, start red, first step', async (p) => { await click(p, '.w-target[data-target="1"]'); await click(p, '.w-target[data-target="6"]'); await click(p, '[data-action="check"]'); }],
-  ['S13', 'checked, end red, last step', async (p) => { await click(p, '.w-target[data-target="2"]'); await click(p, '.w-target[data-target="7"]'); await click(p, '[data-action="check"]'); }],
+  ['S13', 'checked, start back, first step', async (p) => { await click(p, '.w-target[data-target="1"]'); await click(p, '.w-target[data-target="6"]'); await click(p, '[data-action="check"]'); }],
+  ['S13', 'checked, end back, last step', async (p) => { await click(p, '.w-target[data-target="2"]'); await click(p, '.w-target[data-target="7"]'); await click(p, '[data-action="check"]'); }],
   ['S13', 'shown after check 2', async (p) => {
     await click(p, '.w-target[data-target="2"]'); await click(p, '.w-target[data-target="7"]'); await click(p, '[data-action="check"]');
-    await pause(); await click(p, '.w-target[data-target="7"]'); await click(p, '.w-target[data-target="5"]'); await click(p, '[data-action="check"]');
+    await pause(); await click(p, '.w-target[data-target="5"]'); await click(p, '[data-action="check"]'); // (kit 0.2.3: the wrong flag went back)
   }],
   ['S13', 'both right', async (p) => { await click(p, '.w-target[data-target="2"]'); await click(p, '.w-target[data-target="6"]'); await click(p, '[data-action="check"]'); }],
   // v2: the handoff record, four of six (multi)
@@ -188,7 +187,7 @@ const BASE_STATES = [
   // FX2 D2: S18A the workbook rows with a select each (row: card)
   ['S18A', 'rows', async () => {}],
   ['S18A', 'checked, two wrong', async (p) => { await fields(p, { a: '1', b: '3', c: '2', d: '4' }); await click(p, '[data-action="check"]'); }],
-  // kit 0.2.0: the red rows are emptied; Check opens again once every red row has a card
+  // kit 0.2.3: the wrong rows are emptied (no red mark), the right ones lock; Check opens again once every row has a card
   ['S18A', 'shown after check 2', async (p) => { await fields(p, { a: '1', b: '3', c: '2', d: '4' }); await click(p, '[data-action="check"]'); await fields(p, { b: '4', c: '1' }); await click(p, '[data-action="check"]'); }],
   ['S18A', 'done', async (p) => { await fields(p, { a: '1', b: '2', c: '3', d: '4' }); await click(p, '[data-action="check"]'); }],
   ['S18', 'hint', async () => {}],
@@ -332,13 +331,13 @@ function levelStates(x) {
   if (x.template === 'sortDeck') {
     const cols = x.cards.map((c) => c.column);
     const ids = x.columns.map((c) => c.id); // (v2: S16 has two columns, good and poor)
-    return [['start', shift], ['checked, all red', async (p) => { await shift(p); await deck(p, cols.map((c) => (c === ids[0] ? ids[1] : ids[0]))); await click(p, '[data-action="check"]'); }],
+    return [['start', shift], ['checked, all back on the deck', async (p) => { await shift(p); await deck(p, cols.map((c) => (c === ids[0] ? ids[1] : ids[0]))); await click(p, '[data-action="check"]'); }],
       ['done', async (p) => { await shift(p); await deck(p, cols); await click(p, '[data-action="check"]'); }]];
   }
   if (x.template === 'flags') {
     const [t1, t2] = x.map.filter((f) => f.correct).map((f) => String(f.n));
     const wrong = String(longest(x.map.filter((f) => !f.correct), (f) => f.feedback).n);
-    return [['start', async () => {}], ['checked, one red', async (p) => { await flag(p, 'r1', t1); await flag(p, 'r2', wrong); await click(p, '[data-action="check"]'); }],
+    return [['start', async () => {}], ['checked, wrong flag back', async (p) => { await flag(p, 'r1', t1); await flag(p, 'r2', wrong); await click(p, '[data-action="check"]'); }],
       ['both right', async (p) => { await flag(p, 'r1', t1); await flag(p, 'r2', t2); await click(p, '[data-action="check"]'); }]];
   }
   return [];

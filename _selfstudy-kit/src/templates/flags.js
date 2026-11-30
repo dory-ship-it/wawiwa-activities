@@ -11,9 +11,10 @@
 //                A Start flag and an End flag, each with its own step; a wrong drop returns the flag,
 //                still picked up, with that flag's line for that step (or its general line).
 // Two checks (kit 0.2.0, Noy 29 Nov 2026: the default; scored or not): a click (or a drop) places the next flag
-// as it is (plain, nothing judged); a click on a placed flag sends it back to the tray. Check (beside "Show me
-// how") stays locked until every flag is placed. The first Check: the right flags stay (locked), the wrong ones
-// turn red where they are, without saying where they belong; Check locks until every red flag was moved. The
+// as it is (plain, nothing judged); a click on a placed flag sends it back to the tray. Check (at the bottom, centred
+// between Previous and Next; kit 0.2.3) stays locked until every flag is placed. The first Check: the right flags stay (locked), the wrong
+// ones go back (kit 0.2.3, Noy 30 Nov 2026: before, they turned red where they were), without saying where they
+// belong; Check locks until they are placed again. The
 // second Check: every flag goes to a right place (dashed when the lesson moved it), and the feedback card says why.
 // Tracking: one interaction with the FINAL places, no retry:
 //   choice (map)     the fields, in number order ("4,7"), correct only if both were right
@@ -115,12 +116,15 @@ export const flags = {
     // step that was clicked, its notch pointing at it (aim())
     const float = h('div', { class: 'w-float w-float-side' }, zones.band);
     const check = !instant && !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.place) : null;
+    // (kit 0.2.3) Check at the bottom, centred between Previous and Next, in both variants (it was in the head, or
+    // beside the map's feedback)
+    const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
     layout(ctx, 'flags',
-      h('div', { class: 'w-task-head' }, h('div', {}, pair, screen.context ? h('p', { class: 'w-context' }, screen.context) : null, zones.instruction, screen.lead ? h('p', { class: 'w-flag-lead' }, screen.lead) : null), h('span', { class: 'w-head-tools' }, count, g ? g.button : null, map ? null : check)),
+      h('div', { class: 'w-task-head' }, h('div', {}, pair, screen.context ? h('p', { class: 'w-context' }, screen.context) : null, zones.instruction, screen.lead ? h('p', { class: 'w-flag-lead' }, screen.lead) : null), h('span', { class: 'w-head-tools' }, count, g ? g.button : null)),
       h('div', { class: 'w-board w-board-flags', dataset: { interaction: '', variant: screen.variant } },
         card,
         h('div', { class: 'w-flag-side' }, tray, map ? float : null),
-        h('span', { class: 'w-sr-only', id: helpId }, fmt(ui.drag[screen.dragHelp], { n: targets.length })), live));
+        h('span', { class: 'w-sr-only', id: helpId }, fmt(ui.drag[screen.dragHelp], { n: targets.length })), live), checkRow);
     if (!map) card.append(float);
     const aim = (tid) => {
       if (map) return;
@@ -135,9 +139,6 @@ export const flags = {
     };
     zones.setHintVisible(false); // as on S05b: the hint stays for screen readers
     zones.setFeedback({ state: 'hint', text: screen.hint });
-    // (the map: Check in the band's row under the map, beside the feedback; in the head it pushed the lead line onto
-    // the fields)
-    if (map && check) zones.setTool(check);
 
     const isRight = (f, tid) => (map ? !!screen.map.find((x) => String(x.n) === tid)?.correct : f.target === tid);
     const lineFor = (f, tid) => (map ? screen.map.find((x) => String(x.n) === tid).feedback : f.feedback[tid] || f.feedback.other);
@@ -194,11 +195,9 @@ export const flags = {
     // a free right place for a flag moved there after two misses (map: a key field nobody holds)
     const freeFor = (fl) => (map ? String(screen.map.find((x) => x.correct && !Object.values(at).includes(String(x.n))).n) : fl.target);
     /* ---- two checks (the default) ---- */
-    const anyRed = () => targets.some((t) => t.el.dataset.placed === 'wrong');
     function sync() {
       if (!check) return;
-      check.setWhy(checks ? ui.checkWhy.red : ui.checkWhy.place);
-      check.disabled = over || inTray().length > 0 || anyRed();
+      check.disabled = over || inTray().length > 0;
     }
     function drop2(c, tid) {
       if (over) return 'returned';
@@ -210,33 +209,31 @@ export const flags = {
       zones.setFeedback({ state: 'hint', text: screen.hint });
       sync();
       const next = inTray()[0];
-      // (kit 0.2.2) every flag down but a red one left: on to the red one
-      if (next) next.focus({ preventScroll: true }); else if (check && !check.disabled) check.focus({ preventScroll: true }); else firstRed()?.el.focus({ preventScroll: true });
+      // (the flag tray is hidden: with flags still to place focus stays on this place, as before 0.2.2's red flags)
+      if (!next && check) check.focus({ preventScroll: true });
       return 'placed';
     }
-    const firstRed = () => targets.find((t) => t.el.dataset.placed === 'wrong');
     function doCheck() {
-      if (over || inTray().length || anyRed()) return;
+      if (over || inTray().length) return;
       checks += 1;
       const pick = { ...at };
       const wrong = screen.flags.filter((x) => !isRight(x, pick[x.id]));
       screen.flags.filter((x) => !wrong.includes(x)).forEach((x) => place(x, targets.find((t) => t.id === pick[x.id]), 'right'));
       if (wrong.length && checks < 2) {
-        wrong.forEach((x) => place(x, targets.find((t) => t.id === pick[x.id]), 'wrong'));
+        // (kit 0.2.3) the wrong flags go back; their places are free again; nothing says where they belong.
+        // Focus on the first free place (the feedback strip, a live region, says what to do)
+        wrong.forEach((x) => unplace(x));
         aim(pick[wrong[0].id]);
-        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed });
+        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
         sync();
-        // (kit 0.2.2) focus on the first red flag's place (Check is locked now; its name ends "Not quite."; the
-        // feedback strip, a live region, says what to do)
-        firstRed()?.el.focus({ preventScroll: true });
+        targets.find((t) => !t.el.inert && !t.el.dataset.placed)?.el.focus({ preventScroll: true });
         return;
       }
       // the deciding Check: the learner's places are the answer; then every flag goes to a right place
       over = true;
       wrong.forEach((x) => unplace(x));
       wrong.forEach((x) => place(x, targets.find((t) => t.id === freeFor(x)), 'shown'));
-      if (check) check.hidden = true;
-      if (map) zones.setTool();
+      if (checkRow) checkRow.hidden = true;
       done(true, { response: responseOf(pick), clean: !wrong.length });
     }
 
