@@ -9,3 +9,5 @@ Built in Godot 4.7 (web export, no threads, so no special server headers). Do no
 Fixed 16:9 stage. Download about 14.6 MB with gzip (wasm 10.05 MB, data 4.52 MB), measured 30 Nov 2026 (v3).
 
 Touch and Slow time (v3): on a touch screen, swipe left or right (or tap the left or right third) to change lane, swipe up to jump, and a fullscreen button sits top right where the browser allows it. The round Slow time button, bottom right (click, tap, or the S or Shift key), slows the run to a quarter for 5 seconds so the student can read the question and the cards, then recharges for 8 seconds.
+
+Reading time (30 Nov 2026): the situation line under the question is always shown and is larger (20 px, 26 px on a touch screen, was 15 px; a long one wraps to two lines), the consequence line is 26 px on a touch screen, and the run inside a decision zone is slower (3.2 m/s, was 4.2: about 14 seconds to read and choose instead of about 11). Slow time is unchanged (5 seconds, 8 to recharge).

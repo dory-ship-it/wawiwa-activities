@@ -13,3 +13,5 @@ Built in Godot 4.7 (web export, no threads, so no special server headers). Do no
 Fixed 16:9 stage, embed at 1000:560. Download about 14.8 MB with gzip (wasm 10.05 MB, data 4.67 MB, js 0.07 MB), measured 30 Nov 2026 (with touch controls).
 
 Touch: on a touch screen a floating joystick (drag on the left half) moves Wawi, a round USE button bottom right does what Space does (its label says what: ADD, GATE, TAG, FLAG, RUN, PIN), the tool chips, the failure-type picker, the requirements title bar and the Debrief buttons are tappable, small UNDO / VIEW / N/A / CANCEL buttons sit above USE, and a fullscreen button sits top right where the browser allows it. On a phone the whole UI is drawn larger. The typed open question is keyboard only.
+
+Joystick mark (30 Nov 2026): on a touch screen a resting joystick is drawn bottom left with the caption DRAG HERE TO MOVE and a swaying knob, so the student sees where the thumb goes. After the first drag the caption goes and the mark stays faint. The joystick itself still appears under the finger anywhere on the left half.
