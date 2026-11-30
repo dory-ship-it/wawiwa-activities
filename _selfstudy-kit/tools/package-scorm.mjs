@@ -55,6 +55,7 @@ while (queue.length) {
 // the content and every asset path in it (images, videos and captions, posters)
 add('kit.json');
 add(KIT.content);
+add('src/ui-defaults.json'); // kit 0.2.0: the kit's default learner strings, fetched by src/engine.js loadContent
 const walk = (v) => {
   if (typeof v === 'string') { if (/^assets\/\S+\.\w+$/.test(v) && !v.endsWith('.md')) add(v); } // prompt notes stay out
   else if (Array.isArray(v)) v.forEach(walk);

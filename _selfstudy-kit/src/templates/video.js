@@ -47,10 +47,18 @@ export function parseVTT(text) {
 
 export const video = {
   scene: () => 'plain', // a clean dark ground behind the film (Noy, FX2): no chapter photo
+  // kit 0.2.0 (K3, DECISIONS.md "Ground behind the film"): with no screen.ground, the chapter photo blurred under the
+  // dark veil (photo: false still removes the photo: the dark ground alone)
+  ground: () => ({ kind: 'darkblur' }),
 
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const v = ui.video, media = screen.media, stops = screen.stops || [];
+    // kit 0.2.0 (K2, DECISIONS.md "Film heading"; from EAI M2 L3's templates/film.js): a heading in the form
+    // "Watch: <the question the film answers>" sets the word before the colon in bold, the question regular. Only
+    // when the content gives that form: a film with no question keeps a plain heading ("Watch the video").
+    const lead = /^([^:\s]+:)\s+(.+)$/.exec(screen.instruction || '');
+    if (lead) { zones.instruction.replaceChildren(h('b', {}, lead[1]), ' ', lead[2]); zones.instruction.dataset.lead = 'true'; }
     const duration = media.duration;
     const answered = new Set();
     let cues = [], ended = false, done = false, atStop = null, trWasOpen = false;
@@ -352,6 +360,6 @@ export const video = {
     }
     render();
     if (ctx.revisit) { stops.forEach((s) => answered.add(s.id)); done = true; ctx.unlockNext({ focus: false }); render(); }
-    return { unmount() { leaveFull(); document.removeEventListener('fullscreenchange', onFull); document.removeEventListener('pointerdown', outside, true); vid.pause(); vid.removeAttribute('src'); vid.load(); delete zones.main.dataset.side; } };
+    return { unmount() { delete zones.instruction.dataset.lead; leaveFull(); document.removeEventListener('fullscreenchange', onFull); document.removeEventListener('pointerdown', outside, true); vid.pause(); vid.removeAttribute('src'); vid.load(); delete zones.main.dataset.side; } };
   },
 };

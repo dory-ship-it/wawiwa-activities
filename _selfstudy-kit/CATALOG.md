@@ -2,7 +2,7 @@
 
 Every screen type the kit's engine knows: the `TEMPLATES` object in `src/engine.js`. Read from the template
 code itself (`src/templates/*.js`), `src/review/words.js`, `src/tracking/describe.js` and `tools/check.mjs`
-(23 Nov 2026). Where the code and this file disagree, the code wins.
+(23 Nov 2026; kit 0.2.0, 29 Nov 2026). Where the code and this file disagree, the code wins.
 
 ## 1. What a screen type is
 
@@ -25,7 +25,7 @@ A lesson may add its own types (kit.json `"templates"`: module paths); none of t
 | `presentation` | `true`: the screen is done on arrival and Next never locks. Types that never unlock Next themselves need it. |
 | `hint` | The hint line, given to the feedback band (for screen readers: no Hint link on screen, STANDARD 1.5). Counted as a feedback line. |
 | `coach` | `{ kind, tip }`. `kind` picks the AI coach panel's opening line (`practice` by default; the pilots use `hello`, `idea`, `practice`, `workbook`, `review`, `own`; `locked` locks the coach, as on the final check). `tip` answers the chip "What do I do here?". |
-| `photo` | `{ src, position, mirror, place }`, or `false` for no photo at all. Without it: the chapter's photo. `place` (DM) says where the photo is calm, so the text block goes there. |
+| `photo` | `{ src, position, mirror, place }`, or `false` for no photo at all. Without it: the chapter's photo. `place` says where the photo is calm, so the text block goes there (the opener on every profile from kit 0.2.0; the DM screens' own placed layouts in `profiles/dm.css`). |
 | `ground` | `{ kind, side, size, tone }`: the screen's ground (section 4). Without it the template's scene decides. |
 | `scene` | `"stage"` moves a decision screen (single, close) onto the Stage scene. Only `decision` reads it. |
 | `styles` | Named options for this screen's look (section 3). A string or a list. |
@@ -36,7 +36,10 @@ A lesson may add its own types (kit.json `"templates"`: module paths); none of t
 The engine also reads, when present: `minutes` (weight in the progress bar), `locked`, `lockedNext` and
 `needLine` (what a locked Next says), `upNext`, `endOfChapter` (shows the chapter's pause marker),
 `terms` (tooltip terms), `variants` (PP1 personal path: a variant per level), and most interactive types
-read `ghost: { type, target, delay, showMe }` for the "Show me how" hand.
+read `ghost: { type, target, delay, showMe, auto }` for the "Show me how" hand. Kit 0.2.0: the hand plays by itself only on the
+FIRST screen of its interaction type in lesson order (the slice); every later screen of that type shows "Show me how" from the
+start and plays it on demand; `ghost.auto` (true or false) overrides. `lockedNext` is a 0.1.0 field: the footer button is
+always "Next" (`check` warns).
 
 ### Tracking entries
 
@@ -56,7 +59,7 @@ read `ghost: { type, target, delay, showMe }` for the "Show me how" hand.
 
 A tracking entry with `result: "graded"` and `scored: true`, on a screen in the lesson's slice, counts
 toward the lesson score: the questions along the lesson, including film stops. Each counts by its first
-and only answer (one attempt). Score = right answers out of scored questions, 0 to 100. Pass mark 80.
+and only answer (one attempt). Score = right answers out of scored questions, 0 to 100. Pass mark 70 (Noy, 29 Nov 2026).
 A `neutral` entry never counts (`tools/check.mjs` fails if one is marked scored). Every lesson needs at
 least one scored question. Older options the EAI pilot still uses: `completion.scoredScreens` (count only
 those screens), `completion.pointsPerItem` (points per right answer, capped at 100), `completion.retake`.
@@ -117,14 +120,18 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Used: neither pilot uses it now (EAI O3 moved to `deliverable`). No live example.
 
 #### opener
-- For: a chapter's first screen (W). A dark glass card over the full photo: h1, a lead line, the chapter's
-  stops (icon, name, line), an end line. Builds up once.
-- Fields: `lead`, `points` `[{ icon, title, text }]` (icons only when no point has a title), `end`, `number`
-  (a big numbered square beside the title), `squareIcon` (an icon in that square instead), `label` (small
-  line above the title, with number or squareIcon), `statement: true` (a statement opener: no stops, the
-  lead large).
-- Kind: Presentation (set `presentation: true`). Words: 45. Ground: `full` in both pilots.
-- Used: DM W3 (number), W5 (squareIcon); EAI W1 (statement), W2 (stops).
+- For: a chapter's first screen (W). **The standard (DECISIONS.md, B's look, every profile from kit 0.2.0):** a dark
+  card at the side with a big number (`number`) or an icon square (`squareIcon`) beside the title, the lead line,
+  the chapter's icons in a quiet row (`points` with `icon` only), on the chapter photo (`ground: full`), the photo
+  sharp on the other side: `photo.place` (`left-middle` and so on) says where the photo is calm, so the card goes
+  there. Builds up once. The card is about 700px wide (kit 0.2.1), so **the photo's subject must sit on the side away
+  from the card** (the right ~45% with `left-middle`): check the original photo, not only the cropped screen.
+- Fields: `lead`, `points` `[{ icon, title, text }]` (icons only when no point has a title: the standard),
+  `end`, `number`, `squareIcon`, `label` (small line above the title, with number or squareIcon). Still
+  working, not the standard: titled stops (`points[].title`, a centred card), `statement: true` (a statement
+  opener: no stops, the lead large), the EAI option `opener-left` (DEPRECATED: use `photo.place`).
+- Kind: Presentation (set `presentation: true`). Words: 45. Ground: `full`.
+- Used: DM W3 (number), W5 (squareIcon); EAI W1 (statement), W2 (stops), W4 (`opener-left`, to move).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=W3&review=1`
 
 #### deliverable
@@ -222,10 +229,14 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   - selfcheck: `rows`* `[{ id, text, icon, feedback: { yes, notYet }, trackingId }]`, `choices`* (`["yes",
     "notYet"]`, `ui.buttons` keys), `link`* (a `ui.buttons` key; opens `@links.workbook`), `fixLine`, `stage.top.text`.
   - risk: `options`*, `strip` (the note line), `link`, `todayChip` (on options with `today: true`), `stage.top.text`.
-  - cases: `cards`* `[{ id or n, text, column, feedback: { correct, wrong } }]`, `options`* (the column ids).
+  - cases: `cards`* `[{ id or n, text, column, feedback: { correct, wrong } }]`, `options`* (the column ids). A choice
+    per case: one try per case (it picks, it places nothing).
   - fields: `cards`* `[{ id or n, text, column, feedback: { correct } }]`, `columns`* `[{ id, label, sub, n }]`
-    (the rows), `header` (a chip), `attempts` (default 2), `bank: false` (no lettered list; each row one
-    question), `join` (words between item and select), `choose` (the select's empty label).
+    (the rows), `header` (a chip), `bank: false` (no lettered list; each row one question), `join` (words between
+    item and select), `choose` (the select's empty label). A placement type (kit 0.2.0): always two checks (the
+    first marks the wrong rows red and empties them, nothing says which card belongs where; the second sets the
+    right cards), scored or not; only the deciding Check is sent. `attempts` is no longer read. The lettered list
+    (A to D) is the one place letters stay: they tie the cards to the selects.
   - close: `options`*, `step2`* `{ bridge: { icon, text }, homework: { text, href }, instruction, feedback:
     { download, finishConfirm }, confirmFinish }`, `record` (which screens feed the lesson record).
 - Tracking and encoding:
@@ -252,6 +263,8 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Fields: `situations`* `[{ id, text, trackingId, options: [{ id, label, correct, feedback }] }]`, `hint`.
 - Kind: Graded `choice`, one per situation (letter). Scored-capable. Set `variant: "pair"`: the template
   ignores it, but `tools/check.mjs` reads each situation's own options only for variant `pair`.
+- Look (kit 0.2.0): radio discs, no letters; the feedback card inside the panel under the answers, "Next round" as its
+  action. The same for client ("Next question"), caseFile and dataTable.
 - Words: 35 (options not counted).
 - Used: DM S15B (three scored rounds).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S15B&review=1`
@@ -300,31 +313,39 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 
 #### sortDeck
 - For: sort cards into piles (Rise-style): one card at a time on a deck, piles below. Drag, click, or keys.
-  Each drop is judged at once; a card wrong twice moves to its right pile, explained.
+  Kit 0.2.0, two checks (the default, scored or not): nothing is judged while the cards go down; a placed card can
+  be picked up and moved again; Check (beside "Show me how") is locked until every card is placed ("Place every
+  card to continue"). The first Check marks the wrong cards red where they are (not where they belong), the right
+  ones stay with their tag; Check locks until every red card was moved. The second Check moves every card to its
+  right pile (dashed, its why on click) and the feedback card says why. Once the deck is empty the feedback card
+  and the piles move up into its place.
 - Fields: `columns`* `[{ id, label, sub, icon, kind, width }]` (`kind`: `good` or `poor` tints), `cards`*
-  `[{ id or n, text, column, tag, feedback: { correct, wrong, <columnId> } }]` (`tag`: why, shown on the
-  placed card), `band` (a plain line under the h1), `feedbackBottom` (the feedback card between Previous and
-  Next), `hint`, `ghost`, `tracking`* (one entry).
-- Kind: Graded `matching`: each card's first pile, `"1.value,2.insight"`; one retry with the final piles if
-  any first drop was wrong. Scored-capable. Words: 35 (cards not counted). EAI profile option: `tree-glow`.
+  `[{ id or n, text, column, tag, feedback: { correct, wrong, <columnId> } }]` (`tag`: why, shown on a card judged
+  right), `band` (a plain line under the h1), `mode: "instant"` (0.1.0's per-drop judging, a card wrong twice
+  moved to its pile; `check` warns), `hint`, `ghost`, `tracking`* (one entry). `feedbackBottom` is no longer read.
+- Kind: Graded `matching`: the FINAL piles at the deciding Check, `"1.value,2.insight"`, sent once (mode instant:
+  each card's first pile, and one retry with the final piles). Scored-capable. Words: 35 (cards not counted). EAI profile option: `tree-glow`.
 - Used: DM S07 (scored); EAI S03, S04, S09, S16.
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S07&review=1`
 
 #### bpmn
 - For: a process drawn as a BPMN diagram from `content.diagrams`. Variants:
   - `key`: the diagram with numbered markers and their key (a key idea).
-  - `label`: drag labels onto "Drop here" targets on the diagram; each drop judged at once.
+  - `label`: drag labels onto "Drop here" targets on the diagram. Kit 0.2.0: two checks, as sortDeck (a placed
+    label goes back to the tray on a click; one dropped on a taken place sends that one back); `mode: "instant"`
+    keeps 0.1.0's per-drop judging. `attempts` is no longer read.
 - Fields: `diagram`* (a key of `content.diagrams`: `{ lanes, nodes, edges, alt }`).
   - key: `key`* `[{ n, marker: [x, y], text }]` (text "Name: line"), `label`, `text`.
   - label: `targets`* `[{ id, rect: [x, y, w, h], chip: [x, y], name }]`, `labels`* `[{ id, code, text, target,
     feedback: { correct, wrong } }]` (`code`: one character), `dropLabel`*, `diagramAlt`, `hint`, `ghost`, `tracking`*.
 - Kind: key = Presentation (set `presentation: true`), 45 words. label = Graded `matching`, `"s.a,g.b"`
-  (label code . target), 35 words (labels not counted).
+  (label code . target; the final places), 35 words (labels not counted).
 - Used: EAI S05a (key), S05b (label).
 - See it: `enterprise-ai-implementation/eai-m1l4-selfstudy-v3/index.html?screen=S05b&review=1`
 
 #### flags
-- For: place flags on a figure card by clicking a field or step (dragging still works). Variants:
+- For: place flags on a figure card by clicking a field or step (dragging still works). Kit 0.2.0: two checks, as
+  sortDeck (a click on a placed flag sends it back); `mode: "instant"` keeps 0.1.0's per-drop judging. Variants:
   - `map`: a map of fields in two columns; flags go on the fields that show the risk (any order).
   - `line`: a process line of steps; a Start flag and an End flag, each its own step.
 - Fields: `flags`* `[{ id, code, text, target, feedback: { <step>, other } }]`, `feedbackCorrect`*, `hint`,
@@ -333,7 +354,7 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   - line: `line`* `[{ n, text, icon }]`, `instructionEnd` (the h1 once Start is placed), `pair` `[{ label, text,
     tone }]` (two cards above the h1), `lead`.
 - Kind: Graded. map = `choice`, the fields' numbers in order (`"4,7"`, needs `multiple: true`); line =
-  `matching`, `"s.1,e.5"` (flag code . step). Words: 35 (targets and flags not counted). EAI option: `rise-line`.
+  `matching`, `"s.1,e.5"` (flag code . step); the final places, sent once. Words: 35 (targets and flags not counted). EAI option: `rise-line`.
 - Used: EAI S12 (map), S13 (line).
 - See it: `enterprise-ai-implementation/eai-m1l4-selfstudy-v3/index.html?screen=S13&review=1`
 
@@ -432,13 +453,17 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 ### Media
 
 #### video
-- For: a film on a clean dark ground, the player bar under it (play, time, track with stop markers, speed,
+- For: a film on the chapter photo, blurred and dark (kit 0.2.0: the default ground with no `ground`; `photo: false`
+  = the dark ground alone), the player bar under it (play, time, track with stop markers, speed,
   CC, volume, transcript, full screen). At a stop the film pauses and a question panel opens; Resume after
   the answer. Next after the film ends and every stop is answered.
 - Fields: `media`* `{ src*, duration*, captions*: [{ src }], poster, captionPlaces: [{ from, to, place }] }` (WebVTT
   captions; `place`: top, top-left, top-right, bottom-left), `title` (meta line and aria label), `showTitle:
-  false`, `guidingQuestion` and `guidingLabel` (the "Watch for" line), `stops` `[{ id, t, question, options,
-  tracking }]`, `ghost`.
+  false`, `guidingQuestion` and `guidingLabel` (the "Watch for" line: still read, not the standard), `stops`
+  `[{ id, t, question, options, tracking }]`, `ghost`.
+- Heading (DECISIONS.md, kit 0.2.0): when the film answers a question, the h1 is "Watch: <the question>": the kit sets
+  "Watch:" in bold and the question regular, on one line. A film with no question keeps a plain heading ("Watch the
+  video"); no question is required, and a film without stops is normal.
 - Kind: the film is not tracked; each stop is Graded `choice` (letter), scored-capable. Words: 45 (a stop's
   question counted with its options).
 - Used: DM VK1, S16 (no stops), V1, V2 (two scored stops each); EAI V1, V2 (graded, not scored).
@@ -448,9 +473,10 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - For: an audio player beside the script, line by line, the line being spoken marked; the slide's
   observations are the numbered lines. No seeking ahead until heard once. Next when the audio ends.
 - Fields: `media`* `{ src, cues, duration }` (`cues`: a JSON file `{ items: [{ t, end }] }`, one per script line),
-  `podcast`* `{ script: [{ voice, text }] }` (`voice`: `A` or `B`), `observations`*, `eyebrow`, `hint`.
+  `podcast`* `{ script: [{ voice, text }] }` (`voice`: `A` or `B`), `observations`*, `eyebrow` (a pill), `cover`
+  `{ src, position, alt }` (kit 0.2.0: the talk's photo over the player, DECISIONS.md "Podcast"), `hint`.
 - Kind: Not tracked. Words: 35.
-- Used: DM S26.
+- Used: DM S26; EAI M2 L3 H3 (with a cover, through its own templates/pod.js before 0.2.0).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S26&review=1`
 
 #### call
@@ -523,7 +549,7 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Fields: `items`* `[{ id, kind, stem, instruction, hint, options, tiles, select, trackingId, b }]`. A choice item:
   `stem` and `options: [{ id, label, correct, feedback }]`. A tiles item (`kind: "tiles"`): `instruction`,
   `tiles: [{ n, text, correct, feedback }]`, `select` (how many). `b`: a second version for a retake (own
-  `trackingId`). Screen: `instruction` (the small "what to do" line above the stem; an item's `hint` replaces
+  `trackingId`). Choice items show a radio disc (kit 0.2.0; no letters). Screen: `instruction` (the small "what to do" line above the stem; an item's `hint` replaces
   it), `reviewInstruction`*, `shuffleOnRetake`.
 - Kind: Graded. Choice items send the option's `id`, so option ids must be `a`, `b`, `c`, `d` in on-screen
   order (the key is computed as letters). Tiles send numbers (`"3,6"`). Scored-capable. Words: 35 per item
@@ -532,12 +558,15 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=CHK&review=1`
 
 #### result
-- For: the score after the check: a ring with the score, the pass mark as a tick, Passed / Not passed yet
-  and a line; below the pass mark, the items missed with "Review Chapter N" links. "Retake now" only when
-  `completion.retake` is true.
-- Fields: `from`* (the check screen's id), `instruction`* (formatted with `{x}`, `{n}`, `{p}`), `passed`* and
-  `notPassed`* `{ chip, text }`, `missed`* `[{ item, screen, stem, stemB, text }]`, `reviewLabel`* (with `{n}`),
-  `ringAlt`* (with `{p}`), `passNote` (a small line under the h1).
+- For: the lesson's score (DECISIONS.md Option 1; kit 0.2.0): a ring with the score, the pass mark as a tick, the
+  heading, the pass-mark line, Passed / Not passed and a line, then ONE ROW PER CHAPTER with missed scored questions
+  ("Chapter 3 · HR demo" over "2 missed", "Review Chapter 3": it opens the chapter's first screen with "Back to
+  the check"). Works with or without a final check. Passed = the score at or over the pass mark. No retake button,
+  no retake icon (`completion.retake` true brings "Retake now" back: the EAI pilot's older rule).
+- Fields: `instruction`* (`{x}`, `{n}`, `{p}`, `{pass}`: "You got {x} of {n} right"), `passed`* and `notPassed`
+  `{ chip, text }` (the chip's words: "Passed", "Not passed"), `passNote` (`{pass}`: "Pass mark: {pass}"),
+  `ringAlt`* (`{p}`), `reviewLabel` (`{n}`; default `ui.result.review`), `from` (optional: the final check).
+  No longer read: `missed` (no per-question stems). The row words are `ui.result.chapterRow` and `ui.result.missed`.
 - Kind: Presentation (set `presentation: true`); nothing tracked. Words: 45.
 - Used: DM CHKR; EAI S21R.
 - See it: `enterprise-ai-implementation/eai-m1l4-selfstudy-v3/index.html?screen=S21R&review=1`
@@ -548,7 +577,9 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - For: the closing screen in the films' end-card style: logo, the big line, the status chip (no numbers),
   the next-step line, the homework link. Previous only, no Next.
 - Fields: `instruction`* (the big line), `accent` (the word in it set in turquoise), `passed`* `{ chip }`,
-  `notPassed`* `{ chip, hint }`, `sub`, `next`, `homework` `{ href }`.
+  `notPassed`* `{ chip, hint }`, `sub`, `next`, `homework` `{ href }`. The standard (DECISIONS.md): B's minimal end
+  (the line, the chip "Passed" / "Not passed", the home practice button when there is homework; no `sub`, no
+  `next`, no retake hint) on the course photo. Passed is read as on the result screen (kit 0.2.0).
 - Kind: Presentation; nothing tracked (completion is set by Finish or a `finishes` poll). Words: 45.
 - Used: DM END; EAI END.
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=END&review=1`
@@ -568,7 +599,7 @@ is for tests and the review tools only.
 | `compact` | `profiles/dm.css` | `stages` | Tighter stage cards, for four long sentences. |
 | `rise-line` | `profiles/eai.css` | `flags`, variant `line` | The process line draws, then its steps rise one by one. |
 | `rise-rows` | `profiles/eai.css` | `keyColumns` | The good-fit row, then the poor-fit row, rise in turn. |
-| `opener-left` | `profiles/eai.css` | `opener` | The card on the left so the photo shows on the right; the veil darker on the card's side; photo at 5 px blur. |
+| `opener-left` | `profiles/eai.css` | `opener` | DEPRECATED (kit 0.2.0: B's opener with `photo.place` is in the base). The card on the left so the photo shows on the right; the veil darker on the card's side; photo at 5 px blur. |
 | `tree-glow` | `profiles/eai.css` | `sortDeck` on the `dots` ground | A glow behind the deck, and a branching line from the card to the two piles. |
 | `soft-panel` | `profiles/eai.css` | a right-hand sheet | The soft ground's centred, glowing panel without the soft tone. |
 | `stack` | `profiles/eai.css` | soft tone (`ground.tone: "soft"`) | Two blocks stacked in reading order in the middle. |
@@ -599,7 +630,7 @@ The photo is the screen's `photo` or its chapter's. The template's scene still s
 
 Without `ground`, the template's scene decides: `focus` (the default: the light wash), `stage` (the photo
 sharp under the bar: decision with a character or `scene: "stage"`, warmup, opener, handoff `back`), `title` and `end` (the
-photo under the dark title veil), `plain` (video: no photo). `photo: false` removes the photo on any ground.
+photo under the dark title veil). A template may name its own default ground: video's is `darkblur` (kit 0.2.0). `photo: false` removes the photo on any ground.
 
 Not ground kinds: `band` and `light` were FX5 scene looks, retired in FX8 (the engine keeps their branches,
 but no template or ground asks for them). `framed` is a look of the retired FX7 composer (`.w-comp`), not a

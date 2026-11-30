@@ -92,11 +92,10 @@ export function screenViews(s, content, { options = true } = {}) {
   // NL4 S21R, its fullest state (not passed, all five missed): the chip, its line, each missed item's
   // stem and line (FX2 H1: the short stem; the "Review Chapter N" links are buttons, excluded as everywhere)
   if (s.template === 'result') {
-    const check = content.screens.find((x) => x.id === s.from);
-    // (FX3: version b's short stems, stemB, counted as their own state)
-    const missedView = (b) => [s.notPassed.chip, s.notPassed.text, ...s.missed.flatMap((m) => { const it = check.items.find((x) => x.id === m.item); return [(b && m.stemB) || m.stem || it.stem || it.instruction, m.text]; })];
-    return [[`${s.id} passed`, [s.passed.chip, s.passed.text]],
-      [`${s.id} not passed`, missedView(false)], [`${s.id} not passed, version b`, missedView(true)]];
+    // (kit 0.2.0, K6: the rows are one per chapter with misses, made of the chapter names and the kit's words
+    // "Chapter N", "n missed", "Review": not counted, like the menu and the buttons)
+    return [[`${s.id} passed`, [s.passNote, s.passed?.chip, s.passed?.text]],
+      [`${s.id} not passed`, [s.passNote, s.notPassed?.chip, s.notPassed?.text]]];
   }
   // FX2 G END: the line under the big line, the status chip and its hint, the next-step line (logo, h1, link excluded)
   if (s.template === 'end') return [[`${s.id} passed`, [s.sub, s.passed.chip, s.next]], [`${s.id} not passed`, [s.sub, s.notPassed.chip, s.notPassed.hint, s.next]]];
@@ -189,7 +188,7 @@ export function screenFeedback(s, content) {
     ...(s.cards || []).filter((c) => c.tag).map((c) => [s.id + ' card ' + (c.id ?? c.n) + ' tag', c.tag]),
     ...(s.rows || []).filter((r) => r.feedback).flatMap((r) => Object.entries(r.feedback).map(([k, v]) => [`${s.id} ${r.id} ${k}`, v])),
     [`${s.id} fixLine`, s.fixLine], [`${s.id} openFeedback`, s.openFeedback], [`${s.id} returnLine`, s.returnLine],
-    ...(s.template === 'result' ? [[`${s.id} passed`, s.passed.text], [`${s.id} notPassed`, s.notPassed.text], ...s.missed.map((m) => [`${s.id} missed ${m.item}`, m.text])] : []),
+    ...(s.template === 'result' ? [[`${s.id} passed`, s.passed?.text], [`${s.id} notPassed`, s.notPassed?.text]] : []),
     [`${s.id} questionHint`, s.questionHint],
     // v2: the proof card shown after the answer (S15), counted as a feedback line
     [`${s.id} proof`, s.proof ? [s.proof.eyebrow, s.proof.figure, s.proof.text].join(' ') : null],

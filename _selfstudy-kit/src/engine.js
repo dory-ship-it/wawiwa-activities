@@ -9,7 +9,7 @@
 // screen of every chapter in order, nothing is tracked or saved (no SCORM calls, no localStorage
 // writes; the state lives in memory and starts empty), and a slim review toolbar (src/review/) shows
 // the screen's id, template, chapter and word count. Works with ?screen=ID.
-import { h, fmt, chapterNo, resolveChapterRefs } from './util.js?v=c6cd176a';
+import { h, fmt, chapterNo, resolveChapterRefs, mergeDefaults } from './util.js?v=c6cd176a';
 import { createZones } from './zones.js?v=c6cd176a';
 import { createMenu, openDialog } from './menu.js?v=c6cd176a';
 import { initTooltips, applyTerms } from './tooltip.js?v=c6cd176a';
@@ -55,7 +55,11 @@ export async function loadContent(base) {
   const c = await loadConfig(base);
   const res = await fetch(new URL('../' + c.content, base), { cache: 'no-cache' });
   if (!res.ok) throw new Error(c.content + ' HTTP ' + res.status);
-  return resolveChapterRefs(await res.json()); // FX3: "{ch5}" -> 6
+  const content = await res.json();
+  // kit 0.2.0: the kit's default learner strings under the lesson's own (src/ui-defaults.json; the lesson wins)
+  const d = await fetch(new URL('./ui-defaults.json', import.meta.url), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  content.ui = mergeDefaults(content.ui, d);
+  return resolveChapterRefs(content); // FX3: "{ch5}" -> 6
 }
 
 // the lesson's own screen types (kit.json "templates": module paths from the lesson root); each module
@@ -315,7 +319,9 @@ class Lesson {
     // v2 (Noy, 9 Nov 2026): a screen may name its ground from the kit (screen.ground: { kind, side });
     // the template's scene still decides the text colours and panels
     // (Noy, 17 Nov 2026: K1 with no photo at all) photo: false = no photo, not even the chapter's
-    this.zones.setScene(mode, screen.photo === false ? null : screen.photo || chapter?.photo || null, screen.ground || null);
+    // (kit 0.2.0, K3) a template may name its default ground for a screen with none (video: the chapter photo,
+    // blurred and dark, DECISIONS.md "Ground behind the film")
+    this.zones.setScene(mode, screen.photo === false ? null : screen.photo || chapter?.photo || null, screen.ground || (tpl.ground ? tpl.ground(screen) : null));
     // QA1: the next screen's photo loads now, so it is there when that screen opens (no dark gap)
     const after = this.screens[this.order[this.order.indexOf(id) + 1]];
     const afterPhoto = after && after.photo !== false && (after.photo ||this.chapters.find((c) => c.id === after.chapter)?.photo);
@@ -345,6 +351,8 @@ class Lesson {
       chapter,
       setRoute: (route) => this.setRoute(id, route),
       score: () => this.score(),
+      // kit 0.2.0 (K6): every scored question with its screen, chapter and first answer (the result screen's rows)
+      scoredDetail: () => this.scoredDetail(),
       // NL4 knowledge check attempts (S21, S21R): the attempt number, the state kept for it, the end of
       // an attempt, a retake, and a review link that comes back here
       attempt: () => this.state.k?.n || 1,
@@ -430,14 +438,19 @@ class Lesson {
   // those screens (the older "score from the final check only" rule). FX3: only this attempt's version (a
   // tracking entry without a version is version a). QZ1: completion.pointsPerItem gives each right answer
   // that many points, capped at 100; without it, raw is the percentage.
-  scoredIds() {
+  scoredIds() { return this.scoredDetail().map((d) => d.id); }
+
+  // [{ id, screen, chapter, result }] in lesson order: result 'correct', 'wrong' or null (not answered yet)
+  scoredDetail() {
     const c = this.content.lesson.completion || {};
     const v = this.checkVersion();
     const sids = c.scoredScreens || this.slice;
     return sids.flatMap((sid) => {
       const s = this.screens[sid] ? this.view(sid) : null;
-      return s ? [...(s.tracking || []), ...(s.stops || []).map((x) => x.tracking)] : [];
-    }).filter((t) => t && t.scored && t.result !== 'neutral' && (t.version || 'a') === v).map((t) => t.id);
+      return s ? [...(s.tracking || []), ...(s.stops || []).map((x) => x.tracking)]
+        .filter((t) => t && t.scored && t.result !== 'neutral' && (t.version || 'a') === v)
+        .map((t) => ({ id: t.id, screen: sid, chapter: s.chapter, result: this.firstAnswer(t.id)?.result || null })) : [];
+    });
   }
 
   score() {
@@ -605,13 +618,39 @@ class Lesson {
   // without input. One letter per seen type is kept in state.h (suspend data). Returns { button, cancel }.
   ghostFor({ type, steps, restore = null, chip = null, delay = null }) {
     const code = { tabs: 't', stop: 'v', pickTwo: 's', copy: 'y' }[type] || type.charAt(0); // NL4: S19's Copy (y)
-    // FX5 (Noy, 8 Nov 2026): the hand plays on arrival, on every screen that has one (the choice screens
-    // have none), and "Show me how" replays it
-    const seen = false;
-    const g = createGhost(this.stage, { ui: this.ui, steps, restore, seen, chip, delay,
+    // kit 0.2.0 (Noy, 29 Nov 2026: "a demo hand on the first screen of each drag type"): the hand plays by itself
+    // only on the FIRST screen of its interaction type in lesson order (the slice); every later screen of that type
+    // shows "Show me how" from the start and plays it on demand. screen.ghost.auto (true / false) overrides.
+    // (FX5 played it on arrival on every screen that had one.)
+    const screen = this.screens[this.current];
+    const auto = typeof screen?.ghost?.auto === 'boolean' ? screen.ghost.auto : this.firstOfGhostType(type, this.current);
+    (this.ghostSeen ||= {})[type] ??= this.current;
+    const g = createGhost(this.stage, { ui: this.ui, steps, restore, auto, chip, delay,
       onPlay: () => { if (!(this.state.h || '').includes(code)) { this.state.h = (this.state.h || '') + code; this.persist(); } } });
     this.ghosts.push(g);
     return g;
+  }
+
+  // the demo types a screen uses, from its content (the templates' defaults: src/templates/*.js ctx.ghost calls)
+  ghostTypesOf(s) {
+    const own = s.ghost?.type;
+    if (s.template === 'video') return s.ghost && s.ghost.type !== 'stop' ? [s.ghost.type] : [];
+    if (s.template === 'decision') return [...(s.choiceGhost ? [own || 'choice'] : []), ...(['multi', 'fields'].includes(s.variant) ? ['check'] : [])];
+    if (s.template === 'moduleMap') return own ? [own] : [];
+    const d = { sortDeck: 'drag', flags: 'flag', explorer: 'open', bring: 'rows', revealTable: 'rows', questionTiles: 'tiles', questionCards: 'cards', dimensionMap: 'explore',
+      goalCards: 'goals', builder: 'builder', infographic: 'elements', call: 'call', input: 'input' }[s.template]
+      || (s.template === 'bpmn' && s.variant === 'label' ? 'label' : s.template === 'handoff' && !s.variant ? 'copy' : null);
+    return own || d ? [own || d] : [];
+  }
+
+  // true when no slice screen before this one uses the demo type (by its content, or seen running this session:
+  // a lesson's own template names its type at run time)
+  firstOfGhostType(type, id) {
+    const i = this.slice.indexOf(id);
+    const before = this.slice.slice(0, i < 0 ? this.slice.length : i);
+    if (before.some((sid) => this.screens[sid] && this.ghostTypesOf(this.view(sid)).includes(type))) return false;
+    const seenOn = this.ghostSeen?.[type];
+    return !seenOn || seenOn === id || !before.includes(seenOn);
   }
 
   next() {

@@ -129,3 +129,33 @@ body[data-view="planned"] .hb-materials { margin-top: 28px; }
   .hb-top, main { padding-left: 16px; padding-right: 16px; }
   h1 { font-size: 28px; }
 }
+
+/* Build with Claude (Noy, 29 Nov 2026): a planned card's button, the "+" card, and the panel that writes the prompt */
+.hb-has-build { display: flex; flex-direction: column; gap: 8px; }
+.hb-has-build .hb-card { flex: 1 1 auto; }
+.hb-build-btn { align-self: flex-start; min-height: 40px; padding: 0 16px; border: 1px solid var(--navy); border-radius: 8px; background: var(--white);
+  color: var(--navy); font: 700 15px/1 var(--font); cursor: pointer; }
+.hb-build-btn:hover { background: var(--tint); }
+.hb-plus { align-items: flex-start; justify-content: center; width: 100%; border-style: dashed; border-width: 2px; background: transparent; font: inherit; text-align: left; cursor: pointer; }
+.hb-plus:hover { border-color: var(--turquoise); background: var(--tint); }
+.hb-plus-mark { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--turquoise); color: var(--ink); font-size: 28px; font-weight: 800; line-height: 1; }
+.hb-dialog { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 26px 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); color: var(--text-2); font: 400 17px/1.5 var(--font); }
+.hb-dialog::backdrop { background: rgba(22, 41, 58, .45); }
+.hb-dialog-x { position: absolute; top: 12px; right: 12px; margin: 0; }
+.hb-x { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 28px; line-height: 1; cursor: pointer; }
+.hb-x:hover { background: var(--tint); color: var(--ink); }
+.hb-dialog-title { margin: 4px 0 12px; padding-right: 40px; color: var(--ink); font-size: 26px; line-height: 1.2; font-weight: 800; }
+.hb-steps { margin: 0 0 16px; padding-left: 22px; font-size: 16px; }
+.hb-steps li + li { margin-top: 4px; }
+.hb-field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.hb-field input, .hb-field textarea { font: 400 16px/1.4 var(--font); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--ivory); }
+.hb-field textarea { resize: vertical; }
+.hb-field-row { display: grid; grid-template-columns: 90px 90px minmax(0, 1fr); gap: 12px; }
+.hb-prompt { margin: 0 0 14px; max-height: 240px; overflow: auto; padding: 12px 14px; border-radius: 10px; background: var(--tint); color: var(--ink); font: 400 14px/1.5 Consolas, "Courier New", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hb-build-status { min-height: 1.5em; margin: 10px 0 0; color: var(--teal-ink); font-size: 15px; font-weight: 600; }
+@media (max-width: 640px) { .hb-field-row { grid-template-columns: 1fr 1fr; } .hb-field-row .hb-field:last-child { grid-column: 1 / -1; } }
+/* one "+ Add a lesson" beside the lessons heading (Noy, 29 Nov 2026) */
+.hb-h2-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 40px 0 16px; }
+.hb-h2-row .hb-h2 { margin: 0; }
+.hb-add { gap: 8px; cursor: pointer; font-family: var(--font); }
+.hb-add-mark { font-size: 24px; font-weight: 800; line-height: 1; }

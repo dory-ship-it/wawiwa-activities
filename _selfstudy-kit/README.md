@@ -10,6 +10,7 @@ Plan and rules: `Desktop\Wawiwa\Self- Study\Self-Study Standard\KIT-PLAN.md` and
 |---|---|
 | `src/` | the engine (`engine.js`: stage, routing, Next / Previous, scoring, finish), shell (`zones.js`, `menu.js`), state and its SCORM-safe codec (`state.js`), tracking (`tracking/`, SCORM 1.2 and local), the coach (`coach/`, offline tips and the live coach frame), the ghost hand (`ghost.js`), tooltips, drag, the personal path (`adapt.js`), film and audio speeds (`speeds.js`), the lesson's settings (`config.js`, from the lesson's `kit.json`) |
 | `src/templates/` | every screen type of both pilots (EAI M1 L4 and DM M2 L2): see CATALOG.md |
+| `src/ui-defaults.json` | the kit's default learner strings (kit 0.2.0), merged UNDER the lesson's `ui` at load: the lesson's words win; a string only a newer kit needs comes from here |
 | `src/tokens.css`, `src/fonts.css`, `src/base.css` | tokens (the only hex values), self-hosted fonts, the layout and ground kit. **No rule names a screen id.** |
 | `src/review/` | review mode (`?review=1`), the review page (`review.html`), the word counter. Never in the SCORM package |
 | `profiles/` | one file per course: its tokens and look, and the options its lessons may choose. `dm.css` (Digital Marketing), `eai.css` (Implementor) |
@@ -35,7 +36,7 @@ Plan and rules: `Desktop\Wawiwa\Self- Study\Self-Study Standard\KIT-PLAN.md` and
 
 ```json
 {
-  "kit": "0.1.0", "profile": "dm",
+  "kit": "0.2.0", "profile": "dm",
   "id": "dm-m2l2-lesson", "scormId": "dm-m2l2-selfstudy", "code": "M2L2",
   "content": "content/m2l2.json",
   "storageKey": "wawiwa.dm.m2l2.lesson", "idPrefix": "M2L2_", "port": 8141,
@@ -97,7 +98,10 @@ After a change to `content/`, `lesson.css` or `templates/`: `npm run stamp`, the
 ## Rules the kit keeps (from STANDARD.md)
 
 - **No styling by screen id** in shared files or in a lesson. A screen's special look is an option its content names (`"styles": ["case-heading"]`), defined in the base, the profile or the lesson's `lesson.css`.
-- **The score** comes from the scored questions spread along the lesson: every graded interaction with `scored: true` (the film stops too) counts by its one answer; neutral ones never count. Pass mark 80. **One attempt, no retake** (`completion.retake: true` brings the EAI pilot's retake back, and `check` warns). A final check is optional. `lesson_status` is `incomplete` until the finish, then `passed` (sticky) or `failed` with the score (Noy, 23 Nov 2026: "Show failed"); `cmi.core.exit` is always `suspend`.
+- **The score** comes from the scored questions spread along the lesson: every graded interaction with `scored: true` (the film stops too) counts by its one answer; neutral ones never count. Pass mark 70 (Noy, 29 Nov 2026; was 80). **One attempt, no retake** (`completion.retake: true` brings the EAI pilot's retake back, and `check` warns). A final check is optional. `lesson_status` is `incomplete` until the finish, then `passed` (sticky) or `failed` with the score (Noy, 23 Nov 2026: "Show failed"); `cmi.core.exit` is always `suspend`.
+- **Tries** (Noy, 29 Nov 2026): a choice question (decision, quiz, client, caseFile, dataTable, the explorer's question, film stops, check items) has ONE try: a wrong answer shows the right answer and why. A placement type (sortDeck, bpmn label, flags, decision fields) has TWO CHECKS, scored or not, and nothing is judged while placing: place all, Check (locked until all is placed), the wrong ones marked red without their right place, move them, Check again, then every item in its right place with its why. Only the final answer is sent and counted. `mode: "instant"` keeps 0.1.0's per-drop judging (`check` warns).
+- **The demo hand** plays by itself only on the first screen of each interaction type in lesson order; later screens of that type show "Show me how" (`ghost.auto` overrides).
+- **The alignment rules** (Self-Study Standard/alignment/DECISIONS.md) the kit carries: B's chapter opener (number or icon square, `photo.place`); film heading "**Watch:** <question>" when the film has a question; the film on the blurred dark chapter photo; eyebrows as a pill, never uppercase; feedback under the answers; radio discs (letters only in decision `fields`); the result screen with one row per chapter with misses, "Not passed", no retake; the chapters menu scrolls. `npm run check` warns (never fails) on a heading ending in ".", "Not passed yet", "retake" in learner text, `lockedNext`, a locked label other than "Choose one first", uppercase in a stylesheet, `feedbackBottom`.
 - **Film and audio speeds**: 0.5, 0.75, Normal, 1.25, 1.5, 2, kept for the session.
 - **review.html** has one slim line at the top: "Back to the hub" and "Open as a learner", nothing else.
 - **Sound effects** (the CALL ring) go through `ctx.sound(audio)` (src/sfx.js), never `audio.play()`: only on their own screen, a retry on the first click or key when the browser refused, silent in review thumbnails and while the bar's sound button is muted (shown only on a screen with a sound effect; needs `ui.sound` in the content).

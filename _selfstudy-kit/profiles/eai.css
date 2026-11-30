@@ -13,8 +13,10 @@
  * Options (screen.styles):
  *   rise-line       (flags, variant line) the process line draws, then its steps rise one by one   [S13]
  *   rise-rows       (keyColumns) the good-fit row, then the poor-fit row                             [K4]
- *   opener-left     (opener) the card on the left so the photo shows on the right, the veil darker
- *                   on the card's side, the photo kept at 5 px blur                                  [W4, W6]
+ *   opener-left     DEPRECATED (kit 0.2.0): the kit's base has B's opener for every profile (a number or
+ *                   icon square, photo.place). Kept so older content still renders: (opener) the card on
+ *                   the left so the photo shows on the right, the veil darker on the card's side, the
+ *                   photo kept at 5 px blur                                                           [W4, W6]
  *   tree-glow       (sortDeck on the dots ground) a glow behind the deck and a branching line from
  *                   the card to the two piles                                                         [S03]
  *   soft-panel      (a right-hand sheet) the soft ground's centred, glowing panel without the soft

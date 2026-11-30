@@ -1,5 +1,5 @@
 // Knowledge check template (S21), a Focus panel (styled by analogy): scored items one at a time, item dots top right.
-//   choice items  four options 2x2 with letter badges.
+//   choice items  four options 2x2 with radio discs (kit 0.2.0; letter badges before).
 //   tiles item    eight tiles in two columns of four: select two.
 // QZ3 (Noy, 1 Nov 2026): the question itself is the heading (the stem, or the tiles item's instruction),
 // the largest text; above it, small, what to do ("Choose one answer.", the tiles item's "Select two.",
@@ -42,8 +42,10 @@ export const check = {
       btn.querySelector(':scope > .w-opt-mark').replaceChildren(result === 'correct' ? glyph('g-check-b', { size: 16, label: ui.feedback.correctPrefix })
         : result === 'wrong' ? glyph('g-cross', { size: 14.08, label: ui.feedback.wrongPrefix }) : '');
     };
+    // kit 0.2.0 (K9, Noy 29 Nov 2026: radio circles in every choice question, no A / B / C letters): the radio disc
+    // in front of the answer (a dot when chosen); in the review it carries the check or the cross
     const choiceButtons = (it) => it.options.map((o, i) => h('button', { class: 'w-opt w-ans w-kc-opt', type: 'button', 'aria-pressed': 'false', dataset: { id: o.id, letter: letter(i) } },
-      h('span', { class: 'w-kc-letter', 'aria-hidden': 'true' }, letter(i).toUpperCase()), h('span', { class: 'w-opt-label' }, o.label), h('span', { class: 'w-opt-mark' })));
+      h('span', { class: 'w-opt-mark w-ans-mark' }), h('span', { class: 'w-opt-label' }, o.label)));
     const tileButtons = (it) => it.tiles.map((t) => h('button', { class: 'w-opt w-ans w-pick-tile w-kc-tile', type: 'button', 'aria-pressed': 'false', dataset: { n: String(t.n) } },
       h('span', { class: 'w-tile-num', 'aria-hidden': 'true' }, String(t.n)), h('span', { class: 'w-opt-label' }, t.text), h('span', { class: 'w-opt-mark' })));
     const choiceBody = (btns) => {

@@ -1,5 +1,159 @@
 # Kit changelog
 
+## 0.2.1, 29 Nov 2026: a narrower opener card
+
+- `src/base.css`: the numbered or icon opener card (`data-kind="numbered"`, the B opener) is 700px wide instead of 900px, and its h1 is 54px instead of 68px (two lines). The square, label and lead are unchanged. The right ~45% of the photo now stays clear for the photo's subject. Noy approved it on 29 Nov 2026, after M2 L3's openers hid their subject in 3 of 10 photos.
+- CATALOG, opener: the photo's subject must sit on the side away from the card (`photo.place`). Check the original photo.
+- Every lesson: `npm run kit:sync -- --to=0.2.1`, then look at every opener (shots). A long opener title may now take three lines: shorten it.
+
+## 0.2.0, 29 Nov 2026: alignment to DECISIONS.md
+
+The kit side of the alignment (Self-Study Standard/alignment/CHANGES-PLAN.md section 1, K1 to K13, with Noy's
+decisions of 29 Nov 2026, including her change of the tries rule the same day). A lesson moves on purpose:
+`npm run kit:sync -- --to=0.2.0`, then every test. Lessons on 0.1.0 content still render; the differences each lesson
+will see are listed per lesson below.
+
+### What changed in the kit
+
+- **K1 Chapter opener, B's look for every profile.** DM's opener (the dark card with a big number, `screen.number`, or
+  an icon square, `screen.squareIcon`; the label above the title; the icons in a quiet row) and the photo-aware
+  placement (`photo.place`: the card on the calm side, the veil dark on that side only, the photo sharper) moved from
+  `profiles/dm.css` into `src/base.css`. B's look is the default in CATALOG. Titled stops (`points[].title`) and the
+  statement opener still work. The EAI option `opener-left` still works and is **deprecated**.
+- **K2 Film heading.** `video.js`: a heading in the form "Watch: <question>" gets "Watch:" in bold and the question
+  regular, 26 px / 500, on one line (from EAI M2 L3's templates/film.js and lesson.css). Only when the heading has
+  that form: a film with no question keeps its plain heading ("Watch the video"); a question is never required, and
+  films without stops are normal. `guidingQuestion` / `guidingLabel` still work; CATALOG now says the question
+  goes in the h1.
+- **K3 Film ground.** A video screen without `ground` now stands on the chapter photo, blurred under the dark veil
+  (`ground: darkblur` by default). `photo: false` still removes the photo.
+- **K4 Eyebrow.** DM's `.d-eyebrow` (an 8 px tinted box) is now A's pill (rounded, `--wl-keypill-bg`, teal ink; on
+  the dark blur aqua text on a light veil).
+- **K5 Never uppercase.** `text-transform: uppercase` and the letter-spacing went from every small label in
+  `base.css` (K4 captions, the proof card's eyebrow, K1's figure labels and source cards) and `dm.css` (box labels,
+  "TRANSCRIPT", the case-file kicker, the reveal table's heads, chat names, the funnel's stage names); 14 px labels
+  went to 15 px.
+- **K6 Result screen = Option 1, with or without a final check.** `result.js`: passed = the lesson's score at or
+  over the pass mark (or passed for good already). The missed list is ONE ROW PER CHAPTER with missed scored
+  questions ("Chapter 3 · HR demo" over "2 missed", with "Review Chapter 3", which opens the chapter's first screen
+  with "Back to the check"). No per-question stems: `screen.missed` is no longer read for the rows. No retake
+  button and no retake icon (the chip has a check when passed, nothing otherwise). The chip words come from the
+  content (`passed.chip`, `notPassed.chip`). `screen.from` is optional. `passNote`, `instruction`, `ringAlt` and the
+  verdict lines get `{pass}` (with `{x}`, `{n}`, `{p}`). The end screen reads passed the same way.
+- **K7 Podcast cover.** `dm2.js` podcast: `screen.cover { src, position, alt }` shows the talk's photo over the
+  player (from EAI M2 L3's templates/pod.js); CSS `.d2-pod-cover` in `base.css`. No cover: the player as before.
+- **K8 Feedback under the answers.** quiz, client, caseFile and dataTable: the feedback card is inside the panel,
+  right under the answers, in the flow (no more floating at the bottom); quiz and client's "Next round" / "Next
+  question" is the card's action. The podcast's line sits under the player and the home practice's under its
+  button. `feedbackBottom` (sortDeck) is gone: the option is read as nothing, and `check` warns. Not moved: the
+  poll (in its panel the duel's lines pushed the panel under the bar) and the neutral screens that show no visible
+  line (their band holds the hint for screen readers only).
+- **K9 Radio discs.** dm2's options (quiz, client, caseFile) and the final check's choice items show a radio disc
+  (empty, a navy dot when chosen, the check or the cross once answered), no A / B / C letters. Letters stay ONLY in
+  decision `fields`, where they tie the cards to the selects.
+- **K10 Chapters menu scrolls** (`.w-chapters`: Help and Start over stay in view with 11 chapters).
+- **K11 Tries (Noy, 29 Nov 2026, replacing the brief's tries rule).**
+  - Choice questions (decision single, multi, pair, rounds, fill, metric, cases; quiz, client, caseFile, dataTable;
+    the explorer's question; film stops; check items): ONE try, unchanged. A wrong answer shows the right answer and why.
+  - Placement types (sortDeck, bpmn `label`, flags `map` and `line`, decision `fields`): TWO CHECKS, scored or not,
+    and nothing judged while placing. The learner places everything (a placed card can be picked up and moved
+    again); Check stays locked until all is placed ("Place every card to continue"). The first Check marks the wrong
+    placements red, without showing where they belong ("Not quite. Try again." + "Move the red ones, then Check
+    again."), the right ones stay; Check locks until every red one was moved ("Move the red ones first"; the lesson's
+  own `ui.checkWhy.red` wins: A and B say "Change the red ones first"). The second Check moves everything to
+    its right place (dashed when the lesson moved it) with the why line. All right at the first Check: done.
+  - Scoring: only the FINAL answer counts. The one matching (or choice) interaction is sent once, with the
+    placements at the deciding Check; no retry is sent.
+  - `"mode": "instant"` on sortDeck, bpmn label or flags keeps 0.1.0's per-drop judging (each drop judged at once,
+    two drops per item, tracking the first drops plus a retry); `check` warns. `screen.attempts` is no longer read.
+  - `decision cases` stays a choice per case (one try per case): it picks a mistake for a case, it places nothing.
+- **Demo hand.** The ghost hand plays by itself only on the FIRST screen of each interaction type in lesson order
+  (the slice). Every later screen of that type shows "Show me how" from the start and plays it on demand.
+  `screen.ghost.auto` (true or false) overrides. The sort's hand still drags the card toward the piles and stops above
+  them (it places nothing).
+- **K12 Lints** (`tools/check.mjs`, WARNINGS only): a heading ending in "."; "Not passed yet"; "retake" in learner
+  text; `lockedNext`; a locked label other than "Choose one first"; `text-transform: uppercase` in a stylesheet the
+  lesson loads (not the review tools); `feedbackBottom`; plus `mode: "instant"`, `attempts`, `tries`, a result's
+  `missed`, `ui.feedback.oneMoreTry`.
+- **New ui defaults** (`src/ui-defaults.json`, merged UNDER the lesson's ui at load: the lesson's words win; packaged by
+  `npm run package`): `feedback.tryAgain` "Not quite. Try again.", `feedback.changeRed` "Move the red ones, then
+  Check again.", `checkWhy.one` and `dm.chooseFirst` "Choose one first", `checkWhy.place` "Place every card to
+  continue", `checkWhy.red` "Move the red ones first", `result.chapterRow` "Chapter {c} · {title}", `result.missed`
+  "{n} missed", `result.review` "Review Chapter {n}", `result.passed` / `result.notPassed` "Passed" / "Not passed".
+- Also: a wrong line without its own verdict now says `ui.feedback.wrongPrefix` ("Not quite."); `oneMoreTry` is read
+  only by mode "instant". The engine gives templates `ctx.scoredDetail()` (each scored question with its screen,
+  chapter and first answer).
+
+### What each lesson sees on sync, and what it must do
+
+**A-kit, EAI M1 L4** (`enterprise-ai-implementation/eai-m1l4-selfstudy-kit`, profile eai)
+- Look: the sorts S03, S04, S09, S16, the labels S05b, the flags S12 and S13 and the rows S18A change behaviour:
+  place all, then Check, two checks, nothing judged per drop; each sends only its final answer. A Check button sits
+  beside "Show me how" (S12's under the map, beside its feedback card). The hand plays by itself only on the first screen of its type (O2, S02 input, S03 drag,
+  S05b label, S07 open, S12 flag, S19B copy); S04, S09, S16 and S13 show "Show me how" instead. S21's items have radio discs
+  (no letters); S18A keeps its letters. S21R: one row per chapter, no retake icon. Uppercase labels (K1's figure
+  labels and source cards, K4's captions, S15's proof label) are sentence case. Films V1, V2: the ground is
+  unchanged (A sets `ground`); the heading changes only when the content is "Watch: ...".
+- New or changed fields: `squareIcon` + `photo.place` on openers (B look); "Watch: <question>" in a film's h1;
+  `ghost.auto`; `mode: "instant"` (not needed).
+- Must do: pass mark 70 (A1); the A2 to A13 content steps of CHANGES-PLAN section 2; delete every `attempts`
+  (no longer read); drop `lockedNext`; remove `opener-left` when W4 and W6 move to B's look; delete S21R `missed`
+  (not read); update `tests/walk.mjs` and `tests/states.mjs` for the two-check flow on the eight placement screens
+  (the walk's per-drop steps and its expected verdicts change) and for S21's radio discs; then every test.
+
+**B-kit, DM M2 L2** (`digital-marketing/dm-m2l2-lesson-kit`, profile dm)
+- Look: S07 (sort) and S32B (rows) change behaviour: two checks, final answer only; S07's feedback card moves from
+  the bottom (between Previous and Next) to under the deck, and the piles move up once the deck is empty. The
+  eyebrows are A's pill. Uppercase labels go (Transcript, case-file kicker, chat names, funnel stage names). Radio
+  discs on S15B, S17C, S20, S22, S24 and CHK. The feedback of S15B, S17C, S20, S22, S24 and S30 sits inside the
+  panel under the answers ("Next round" / "Next question" in the card). The podcast's notice sits under the player,
+  S36's under its button. CHKR: one row per chapter, no retake icon. The hand plays by itself only on the first
+  screen of each type (O3 rows, S05 tiles, S06 cards, K1 explore, S07 drag, S11 goals, S17 builder, S32 elements,
+  CALL call); S15 (rows, after O3) gets no demo, as its template shows no "Show me how" button. Films: the ground
+  changes only on a film whose `ground` is removed (B4).
+- New or changed fields: `cover { src, position, alt }` on S26 (K7, B5); "Watch: <question>" in the film h1s (B4);
+  `feedbackBottom` no longer read.
+- Must do: pass mark 70 (B1) and the B2 to B11 content steps; delete `feedbackBottom` on S07 and `attempts` on
+  S11B and S32B; set `ui.dm.chooseFirst` to "Choose one first" (B7) or delete it (the default says it); delete
+  CHKR `missed`; update `tests/walk.mjs` and `tests/states.mjs` for S07 and S32B (two checks), for the band
+  action buttons of S15B, S17C and S30, and for the radio discs; run `check:overflow` on S07, S15B, S17C, S20,
+  S22, S24, S30 (the card in the panel); then every test.
+
+**C, EAI M2 L3** (`enterprise-ai-implementation/eai-m2l3-selfstudy`, profile eai)
+- In the same sync: **drop `templates/pod.js` and `templates/film.js` from kit.json `templates`** (the kit now does
+  both: with pod.js left in, the podcast shows two covers). C's `.m-pod-cover` and its film heading rules in
+  lesson.css can go too (the kit's `.d2-pod-cover` and `.w-video-head .w-instruction[data-lead]` match them).
+- Look: **D2 becomes two checks** (it is a sort: place all, Check, the wrong ones red, Check again, then the right
+  places); its first drop is no longer judged, and only its final answer is sent. The chapters menu scrolls (11
+  chapters, Help and Start over reachable). The hand plays by itself only on the first screen of each type.
+- New: `result.js` can be used with no final check (no `from`): the lesson's score, one row per chapter with
+  misses, "Not passed" from the content.
+- Must do: kit.json `"kit": "0.2.0"` (the sync's `--to` writes it); remove the two templates above; update its
+  tests for D2's two checks; C still has "Not passed yet", "Choose first", float feedback on H1 and H4 and uppercase
+  labels in its own code: check now warns on them.
+
+### Tests of 0.2.0
+
+There is no fixture lesson in the kit. The release was tested on two scratch copies of the A-kit and B-kit lessons
+(outside wawiwa-activities, synced to 0.2.0, pass mark set to 70 and a few fields changed to exercise the new
+features). Results:
+- `check`: passed on both (with the new alignment warnings).
+- `test:fit` (both sizes): DM copy 1438 checks, 4 failures, S33 "long-term goals" (the known 0.1.0 failure, the poll
+  is unchanged) at two sizes and, before a fix, S22's answer view; after the fix S20, S22, S24 pass. EAI copy: every
+  state passes up to S21R, then the lesson's own `tests/states.mjs` stops: it clicks a per-item review link
+  (`[data-screen="S14"]`) that 0.2.0 replaced by one row per chapter.
+- `walk` (EAI copy): passes O1 to K1, then stops at S03, the first placement screen: the lesson's walk drives the
+  0.1.0 per-drop flow. `test:review` (EAI copy): passed, the package check included.
+- Screenshots of every changed template: `Self-Study Standard/alignment/kit-020-shots/` (35 states).
+The lessons' own `tests/walk.mjs` and `tests/states.mjs` describe the 0.1.0 flows of the placement screens and the
+result's per-item links: each lesson updates them when it syncs.
+
+## 0.1.0, 29 Nov 2026: pass mark 70
+
+- The standard pass mark is now 70, passed or not passed (Noy, 29 Nov 2026). `tools/check.mjs` fails a lesson whose
+  `completion.passMark` is not 70. Lessons synced before this date (DM M2 L2 kit copy, EAI M1 L4 kit copy) still hold
+  80 and move to 70 in the alignment step; their next `kit:sync` makes `check` ask for it.
+
 ## 0.1.0, 26 Nov 2026: sound effects and the sound button
 
 - New `src/sfx.js`, `ctx.sound(audio) -> { play, stop }`: a template's sound effect sounds only on its own screen

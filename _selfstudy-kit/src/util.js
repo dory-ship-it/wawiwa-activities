@@ -52,6 +52,19 @@ export function resolveLink(content, href) {
 
 export const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
+// The kit's own default learner strings (src/ui-defaults.json, kit 0.2.0) under the lesson's ui: the lesson's
+// words always win; a key only the kit knows (a string a new kit version needs) comes from the defaults.
+export function mergeDefaults(ui, defaults) {
+  if (!defaults || typeof defaults !== 'object') return ui;
+  const out = { ...(ui || {}) };
+  for (const [k, v] of Object.entries(defaults)) {
+    if (k.startsWith('$')) continue; // ($comment)
+    if (!(k in out)) out[k] = v;
+    else if (v && typeof v === 'object' && !Array.isArray(v) && out[k] && typeof out[k] === 'object' && !Array.isArray(out[k])) out[k] = mergeDefaults(out[k], v);
+  }
+  return out;
+}
+
 let uid = 0;
 export const nextId = (prefix) => `${prefix}-${++uid}`;
 
