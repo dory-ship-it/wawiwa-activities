@@ -8,31 +8,31 @@
 // screen of every chapter in order, nothing is tracked or saved (no SCORM calls, no localStorage
 // writes; the state lives in memory and starts empty), and a slim review toolbar (src/review/) shows
 // the screen's id, template, chapter and word count. Works with ?screen=ID.
-import { h, fmt, chapterNo, resolveChapterRefs } from './util.js?v=9b389715';
-import { createZones } from './zones.js?v=9b389715';
-import { createMenu, openDialog } from './menu.js?v=9b389715';
-import { initTooltips, applyTerms } from './tooltip.js?v=9b389715';
-import { loadState, saveState, clearState, emptyState, decode } from './state.js?v=9b389715';
-import { decision } from './templates/decision.js?v=9b389715';
-import { input } from './templates/input.js?v=9b389715';
-import { sortDeck } from './templates/sortdeck.js?v=9b389715';
-import { bpmn } from './templates/bpmn.js?v=9b389715';
-import { flags } from './templates/flags.js?v=9b389715';
-import { explorer } from './templates/explorer.js?v=9b389715';
-import { video } from './templates/video.js?v=9b389715';
-import { handoff } from './templates/handoff.js?v=9b389715';
-import { check } from './templates/check.js?v=9b389715';
-import { result } from './templates/result.js?v=9b389715';
-import { end } from './templates/end.js?v=9b389715';
-import { title, moduleMap, goals, warmup, opener, deliverable, concept, keyParts, keyColumns } from './templates/intro.js?v=9b389715';
-import { createGhost, stopGhost } from './ghost.js?v=9b389715';
-import { createTracking } from './tracking/index.js?v=9b389715';
-import { describe } from './tracking/describe.js?v=9b389715';
-import { createCoach } from './coach/coach.js?v=9b389715';
-import { LEVELS, JOURNEYS, tally, levelAt, variantOf } from './adapt.js?v=9b389715';
-import { bring, workbookStop, questionTiles, questionCards, dimensionMap, goalCards, closing } from './templates/dm.js?v=9b389715';
-import { checklist, revealTable, quiz, client, stages, builder, caseFile, twoCols, podcast, poll, funnelCalc, dataTable, infographic, homeStop, call } from './templates/dm2.js?v=9b389715';
-import { createSfx } from './sfx.js?v=9b389715';
+import { h, fmt, chapterNo, resolveChapterRefs } from './util.js?v=8dc1fe14';
+import { createZones } from './zones.js?v=8dc1fe14';
+import { createMenu, openDialog } from './menu.js?v=8dc1fe14';
+import { initTooltips, applyTerms } from './tooltip.js?v=8dc1fe14';
+import { loadState, saveState, clearState, emptyState, decode } from './state.js?v=8dc1fe14';
+import { decision } from './templates/decision.js?v=8dc1fe14';
+import { input } from './templates/input.js?v=8dc1fe14';
+import { sortDeck } from './templates/sortdeck.js?v=8dc1fe14';
+import { bpmn } from './templates/bpmn.js?v=8dc1fe14';
+import { flags } from './templates/flags.js?v=8dc1fe14';
+import { explorer } from './templates/explorer.js?v=8dc1fe14';
+import { video } from './templates/video.js?v=8dc1fe14';
+import { handoff } from './templates/handoff.js?v=8dc1fe14';
+import { check } from './templates/check.js?v=8dc1fe14';
+import { result } from './templates/result.js?v=8dc1fe14';
+import { end } from './templates/end.js?v=8dc1fe14';
+import { title, moduleMap, goals, warmup, opener, deliverable, concept, keyParts, keyColumns } from './templates/intro.js?v=8dc1fe14';
+import { createGhost, stopGhost } from './ghost.js?v=8dc1fe14';
+import { createTracking } from './tracking/index.js?v=8dc1fe14';
+import { describe } from './tracking/describe.js?v=8dc1fe14';
+import { createCoach } from './coach/coach.js?v=8dc1fe14';
+import { LEVELS, JOURNEYS, tally, levelAt, variantOf } from './adapt.js?v=8dc1fe14';
+import { bring, workbookStop, questionTiles, questionCards, dimensionMap, goalCards, closing } from './templates/dm.js?v=8dc1fe14';
+import { checklist, revealTable, quiz, client, stages, builder, caseFile, twoCols, podcast, poll, funnelCalc, dataTable, infographic, homeStop, call } from './templates/dm2.js?v=8dc1fe14';
+import { createSfx } from './sfx.js?v=8dc1fe14';
 
 const STAGE_W = 1280, STAGE_H = 720;
 const STAGE_W_MAX = 1600; // a wide window widens the stage up to this (about 2.2:1); wider still is letterboxed
@@ -234,7 +234,7 @@ class Lesson {
       // The toolbar is a dynamic import: src/review/ stays out of the SCORM package (no toolbar there).
       const jump = q.get('screen');
       this.go(jump && this.screens[jump] ? jump : this.order[0]);
-      import('./review/toolbar.js?v=9b389715').then((m) => { this.toolbar = m.createToolbar(this); this.toolbar.show(this.current); }).catch(() => {});
+      import('./review/toolbar.js?v=8dc1fe14').then((m) => { this.toolbar = m.createToolbar(this); this.toolbar.show(this.current); }).catch(() => {});
       return;
     }
     if (q.get('reset') === '1') { clearState(); this.state = emptyState(); }
