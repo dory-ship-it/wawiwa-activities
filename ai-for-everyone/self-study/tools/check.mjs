@@ -1,58 +1,117 @@
-// Build check: validates content/s1.json and the files it points at. Exit code 1 on any problem.
-// Runs on every sync PR (P3) and by hand:  node tools/check.mjs
+// Build check: validates the content files and the files they point at. Exit code 1 on any problem.
+// Run:  node tools/check.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseVtt } from './cuts-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
-const content = JSON.parse(readFileSync(join(root, 'content/s1.json'), 'utf8'));
-const KNOWN_TYPES = new Set(['cover-video', 'media-text', 'section', 'agenda', 'timeline-slider', 'reveal', 'carousel', 'audio-hotspots', 'youtube', 'drag-drop', 'table', 'finale']);
+const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+const TOTAL = 22;
+const KNOWN_TYPES = new Set(['cover-video', 'media-text', 'section', 'agenda', 'timeline-slider', 'reveal', 'carousel', 'audio-hotspots', 'youtube']);
+const LANGS = [{ code: 'en', file: 'content/aife.en.json', captions: 'assets/captions/en', note: '| Confidential' }];
+if (existsSync(join(root, 'content/aife.pt-PT.json'))) LANGS.push({ code: 'pt-PT', file: 'content/aife.pt-PT.json', captions: 'assets/captions/pt-PT', note: '| Confidencial' });
 
-if (!Array.isArray(content.screens) || content.screens.length !== 33) problems.push(`expected 33 screens, found ${content.screens?.length}`);
-const ids = new Set();
-content.screens.forEach((s, i) => {
-  if (s.n !== i + 1) problems.push(`screen ${i + 1}: n is ${s.n}`);
-  if (!s.id || ids.has(s.id)) problems.push(`screen ${s.n}: missing or duplicate id`);
-  ids.add(s.id);
-  if (!KNOWN_TYPES.has(s.type)) problems.push(`screen ${s.n}: unknown type "${s.type}"`);
-  if (!s.title) problems.push(`screen ${s.n}: missing title`);
-  if (!('deckSlideId' in s)) problems.push(`screen ${s.n}: missing deckSlideId`);
-  else if (!(s.deckSlideId === null || typeof s.deckSlideId === 'string' || (Array.isArray(s.deckSlideId) && s.deckSlideId.every(x => typeof x === 'string')))) problems.push(`screen ${s.n}: deckSlideId must be null, a string or a list of strings`);
-});
-
-// every referenced file must exist
-const walk = (v, path) => {
-  if (typeof v === 'string') {
-    if (/^(source|assets)\//.test(v) && !existsSync(join(root, v))) problems.push(`${path}: file not found ${v}`);
-  } else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`);
-};
-walk(content, 'content');
-const layout = JSON.parse(readFileSync(join(root, 'src/screens/layout.json'), 'utf8'));
-try { const snap = JSON.parse(readFileSync(join(root, 'content/last-sync.json'), 'utf8')); if (typeof snap.slides !== 'object') problems.push('content/last-sync.json: missing "slides"'); } catch (e) { problems.push('content/last-sync.json: ' + e.message); }
-try { const map = JSON.parse(readFileSync(join(root, 'sync/deck-mapping.json'), 'utf8')); if (!Array.isArray(map.screens) || map.screens.length !== 33) problems.push('sync/deck-mapping.json: expected 33 screens'); } catch (e) { problems.push('sync/deck-mapping.json: ' + e.message); }
-walk(layout, 'layout');
-for (let n = 2; n <= 33; n++) if (!layout.screens[n]) problems.push(`layout missing for screen ${n}`);
-
-// P4.1: no slide arrows (a textless shape whose click only navigates), and every narration id is real media
+const layout = read('src/screens/layout.json');
 const eachObj = (objs, fn) => { for (const o of objs || []) { fn(o); if (o.children) eachObj(o.children, fn); } };
-for (const [n, s] of Object.entries(layout.screens)) {
-  const all = [...s.objects, ...Object.values(s.layers).flatMap(L => L.objects)];
-  eachObj(all, (o) => { const acts = o.on?.click || []; if (o.kind === 'shape' && !o.text && acts.length && acts.every(a => a.goto !== undefined)) problems.push(`screen ${n}: slide arrow ${o.id} is still in the layout (P4.1 removes them)`); });
-  const media = content.screens[n - 1]?.media || {};
-  for (const id of s.narration || []) if (!media[id]?.src) problems.push(`screen ${n}: narration ${id} has no media in content/s1.json`);
+const walkFiles = (v, path) => {
+  if (typeof v === 'string') { if (/^(source|assets)\//.test(v) && !existsSync(join(root, v))) problems.push(`${path}: file not found ${v}`); }
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walkFiles(x, `${path}.${k}`);
+};
+walkFiles(layout, 'layout');
+for (let n = 2; n <= TOTAL; n++) if (!layout.screens[n]) problems.push(`layout missing for screen ${n}`);
+if (Object.keys(layout.screens).length !== TOTAL - 1) problems.push(`layout has ${Object.keys(layout.screens).length} screens, expected ${TOTAL - 1} (2 to ${TOTAL})`);
+
+// caption tracks the layout uses
+const tracks = new Set();
+for (const s of Object.values(layout.screens)) { eachObj(s.objects, (o) => { if (o.video?.captions) tracks.add(o.video.captions); }); for (const a of Object.values(s.audio || {})) if (a.captions) tracks.add(a.captions); }
+
+const cueCount = {};
+for (const L of LANGS) {
+  const content = read(L.file);
+  const tag = `[${L.code}]`;
+  if (content.lang !== L.code) problems.push(`${tag} "lang" is ${content.lang}`);
+  if (!Array.isArray(content.screens) || content.screens.length !== TOTAL) problems.push(`${tag} expected ${TOTAL} screens, found ${content.screens?.length}`);
+  const ids = new Set();
+  content.screens.forEach((s, i) => {
+    if (s.n !== i + 1) problems.push(`${tag} screen ${i + 1}: n is ${s.n}`);
+    if (!s.id || ids.has(s.id)) problems.push(`${tag} screen ${s.n}: missing or duplicate id`);
+    ids.add(s.id);
+    if (!KNOWN_TYPES.has(s.type)) problems.push(`${tag} screen ${s.n}: unknown type "${s.type}"`);
+    if (!s.title) problems.push(`${tag} screen ${s.n}: missing title`);
+    if (s.n > 1 && layout.screens[s.n] && layout.screens[s.n].id !== s.id) problems.push(`${tag} screen ${s.n}: id differs from the layout`);
+  });
+  walkFiles(content, `${tag} content`);
+
+  // no slide arrows (a textless shape whose click only navigates), every narration id is real media,
+  // and nothing leads past the last screen (screens 23-33 of the shared Storyline are not part of this page)
+  for (const [n, s] of Object.entries(layout.screens)) {
+    const all = [...s.objects, ...Object.values(s.layers).flatMap(x => x.objects)];
+    eachObj(all, (o) => {
+      const acts = o.on?.click || [];
+      if (o.kind === 'shape' && !o.text && acts.length && acts.every(a => a.goto !== undefined)) problems.push(`screen ${n}: slide arrow ${o.id} is still in the layout`);
+      for (const a of acts) if (typeof a.goto === 'number' && (a.goto < 1 || a.goto > TOTAL)) problems.push(`screen ${n}: ${o.id} jumps to screen ${a.goto}`);
+    });
+    if (s.dragdrop) problems.push(`screen ${n}: a drag-and-drop is in the layout (screens 23-33 must stay out)`);
+    const media = content.screens[n - 1]?.media || {};
+    for (const id of s.narration || []) if (!media[id]?.src) problems.push(`${tag} screen ${n}: narration ${id} has no media`);
+  }
+
+  // footer rules: "© Wawiwa Tech" everywhere, no year, no author name; the cover note per language
+  const all = JSON.stringify(content);
+  if (/\b(19|20)\d\d\s*©/.test(all) || /©\s*(19|20)\d\d\b/.test(all)) problems.push(`${tag} a footer still carries a year`);
+  if (/Oded/i.test(all)) problems.push(`${tag} an author name is still in the content`);
+  if (content.footer?.text !== '© Wawiwa Tech') problems.push(`${tag} footer text must be "© Wawiwa Tech", found "${content.footer?.text}"`);
+  const cover = content.screens[0]?.footer || {};
+  if (cover.brand !== '© Wawiwa Tech' || cover.note !== L.note) problems.push(`${tag} cover footer must read "© Wawiwa Tech ${L.note}", found "${cover.brand} ${cover.note}"`);
+  if (L.code === 'en' && /Confidencial/.test(all)) problems.push(`${tag} "Confidencial" must be "Confidential" in English`);
+  if (L.code !== 'en' && /Confidential/.test(all)) problems.push(`${tag} "Confidential" must be "Confidencial" in Portuguese`);
+
+  // captions: one file per track, in this language's folder
+  let cues = 0;
+  for (const id of tracks) {
+    const p = `${L.captions}/${id}.vtt`;
+    if (!existsSync(join(root, p))) { problems.push(`${tag} caption file not found ${p}`); continue; }
+    const v = parseVtt(readFileSync(join(root, p), 'utf8'));
+    if (!v.cues.length) problems.push(`${tag} ${p} has no cues`);
+    v.cues.forEach((c, i) => { if (!(c.end > c.start) || !c.text.trim()) problems.push(`${tag} ${p} cue ${i + 1} is empty or has no length`); if (i && c.start < v.cues[i - 1].end) problems.push(`${tag} ${p} cue ${i + 1} starts before the cue before it ends`); });
+    cues += v.cues.length;
+  }
+  cueCount[L.code] = cues;
 }
 
-// Dor's two rules
-const all = JSON.stringify(content);
-if (/\b(19|20)\d\d\s*©/.test(all) || /©\s*(19|20)\d\d\b/.test(all)) problems.push('a footer still carries a year');
-if (/Confidencial/i.test(all)) problems.push('"Confidencial" must be "Confidential"');
-if (!content.footer?.text?.includes('© Oded Israeli, Wawiwa Tech')) problems.push('footer text must be "© Oded Israeli, Wawiwa Tech"');
+// decision 11: every text fix is in the English content, and the media cuts are in use
+const en = read('content/aife.en.json');
+const fixes = read('i18n/en-fixes.json');
+const enAll = JSON.stringify(en);
+for (const f of fixes.text) {
+  const q = (t) => JSON.stringify(t).slice(1, -1);
+  if (/^title/.test(f.field || '')) { if (en.screens[f.screen - 1].title !== f.to) problems.push(`en-fixes: screen ${f.screen} title is not fixed`); continue; }
+  if (!enAll.includes(q(f.to))) problems.push(`en-fixes: screen ${f.screen}: the fixed text is not in the content: "${f.to.trim().slice(0, 50)}…"`);
+  if (enAll.includes(q(f.from))) problems.push(`en-fixes: screen ${f.screen}: the old text is still in the content: "${f.from.trim().slice(0, 50)}…"`);
+}
+const cutsPath = join(root, 'assets/media/cuts.json');
+const cuts = existsSync(cutsPath) ? JSON.parse(readFileSync(cutsPath, 'utf8')) : { cuts: [], notes: ['assets/media/cuts.json not found'] };
+for (const c of cuts.cuts) {
+  if (!existsSync(join(root, c.file))) problems.push(`cuts: file not found ${c.file}`);
+  if (en.screens[c.screen - 1].media?.[c.object]?.src !== c.file) problems.push(`cuts: screen ${c.screen} ${c.object} does not use ${c.file}`);
+  // nothing on the slide's timeline may wait for the old media end
+  const tl = layout.screens[c.screen].timeline;
+  const last = Math.max(...tl.map(t => t.t));
+  if (c.kind === 'video' && tl.some(t => t.actions.some(a => a.hide === c.object) && Math.abs(t.t - c.newDurationMs) > 100)) problems.push(`cuts: screen ${c.screen} still hides ${c.object} at the old time`);
+  if (!(last < 67000)) problems.push(`cuts: screen ${c.screen} timeline was not re-timed`);
+}
 
 // the page must reference only files that exist
 for (const f of ['index.html', 'src/engine.js', 'src/main.js', 'src/fit.js', 'src/frame.css', 'src/fonts.css', 'src/components/index.js', 'src/screen.js', 'src/screens/layout.json', 'source/storyline-published/html5/data/js/paths.js', 'tools/test-fit.mjs', 'package.json']) if (!existsSync(join(root, f))) problems.push(`missing ${f}`);
 const fontsCss = readFileSync(join(root, 'src/fonts.css'), 'utf8');
 for (const m of fontsCss.matchAll(/url\(([^)]+)\)/g)) { const p = join(root, 'src', m[1]); if (!existsSync(p)) problems.push(`fonts.css: file not found ${m[1]}`); }
+// every Storyline font subset the slide fonts name must be declared (the names differ per published block)
+const frameCss = readFileSync(join(root, 'src/frame.css'), 'utf8');
+const declared = new Set([...fontsCss.matchAll(/font-family:'([^']+)'/g)].map(m => m[1]));
+for (const line of frameCss.matchAll(/--font-[a-z-]+:\s*([^;]+);/g)) for (const fam of line[1].matchAll(/'([^']+)'/g)) if (/Charset|CharsBold/.test(fam[1]) && !declared.has(fam[1])) problems.push(`frame.css names the font "${fam[1]}", which fonts.css does not declare`);
 
 if (problems.length) { console.error('CHECK FAILED\n- ' + problems.join('\n- ')); process.exit(1); }
-console.log(`OK: ${content.screens.length} screens, all referenced files present, footer has no year, "Confidential" spelled right.`);
+console.log(`OK: ${LANGS.map(l => l.code).join(' + ')}, ${TOTAL} screens each, all referenced files present, footer "© Wawiwa Tech" with no year and no author, cover note per language, ${fixes.text.length} text fixes in place, ${cuts.cuts.length} media cut${cuts.cuts.length === 1 ? '' : 's'} in use, caption cues: ${Object.entries(cueCount).map(([k, v]) => `${k} ${v}`).join(', ')}.`);
+for (const n of cuts.notes || []) console.log('NOTE: ' + n);

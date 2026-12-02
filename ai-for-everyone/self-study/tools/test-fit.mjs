@@ -3,7 +3,7 @@
 // when any text element is
 //   (a) clipped: scrollWidth > clientWidth or scrollHeight > clientHeight, or it extends past the stage
 //       (or into the footer strip), or
-//   (b) covered: an image, video or iframe box that paints on top of it overlaps its text, or
+//   (b) covered: an image, video or iframe box that paints on top of it overlaps one of its lines, or
 //   (c) under the speaker control, or under the caption strip while captions are on (P5.1);
 // and when the speaker or the caption strip covers any painted slide object (a picture, a filled
 // shape, a button, a video, an input), other than a full-stage background or side panel. With
@@ -35,7 +35,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true) : def; };
 const list = (v) => (typeof v === 'string' ? v.split(',').map(Number).filter(Boolean) : null);
-const SCREENS = list(opt('screens')) || Array.from({ length: 33 }, (_, i) => i + 1);
+const SCREENS = list(opt('screens')) || Array.from({ length: 22 }, (_, i) => i + 1);
 const SHOTS = list(opt('shots'));
 const OUT = opt('out', 'review');
 const TAG = opt('tag', 'shot');
@@ -47,6 +47,7 @@ const CHANGES = !!opt('changes', false);   // also print what the fit pass chang
 const NAV = !!opt('nav', false);           // fix 1: no turquoise slide arrows anywhere; Prev/Next work from every screen
 const AT = opt('at', null) === null ? null : Number(opt('at'));   // --shots: run the timeline only up to this time (ms)
 const CC = opt('cc', null);                // --shots: 'on' (captions on, a real cue showing) or 'off'
+const LAST = 22; // the last screen of this page
 const VIEWPORTS = [{ name: 'desktop', width: 980, height: 620 }, { name: 'phone', width: 375, height: 667 }];
 
 /* ---------- a tiny static server for the folder (no python needed, works in CI) ---------- */
@@ -80,7 +81,7 @@ function sampleCue(n) {
   const files = [];
   const walk = (objs) => { for (const o of objs || []) { if (o.video && o.video.captions) files.push(o.video.captions); walk(o.children); } };
   if (lay) { walk(lay.objects); for (const a of Object.values(lay.audio || {})) if (a.captions) files.push(a.captions); }
-  for (const f of files) { const m = /-->[^\n]*\n([^\n]{30,})/.exec(readFileSync(join(root, f), 'utf8')); if (m) return m[1]; }
+  for (const f of files) { const m = /-->[^\n]*\n([^\n]{30,})/.exec(readFileSync(join(root, `assets/captions/en/${f}.vtt`), 'utf8')); if (m) return m[1]; }
   return 'Sample caption';
 }
 
@@ -117,7 +118,7 @@ const AUDIT = `(function (STRICT) {
   // filled or stroked vector art, box fills. Backgrounds and side panels (95% of the stage's width or height) are design.
   const objects = [];
   for (const el of screen.querySelectorAll(':scope > .obj, :scope > .layer > .obj')) {
-    if (!vis(el) || el.closest('.footer, .small-logo') || el.dataset.transient) continue;
+    if (!vis(el) || el.closest('.footer, .small-logo') || el.dataset.transient || el.dataset.mask) continue; // a mask is background
     const r = rectOf(el); if (r.w >= 0.95 * STAGE_W || r.h >= 0.95 * STAGE_H) continue;
     let u = null;
     for (const o of [el, ...el.querySelectorAll('.obj')]) {
@@ -140,8 +141,8 @@ const AUDIT = `(function (STRICT) {
     if (!br.width) continue;
     checked++;
     const bp = pos(box);
-    let R;
-    if (rotated(box)) R = { x: bp.x, y: bp.y, w: box.offsetWidth, h: box.offsetHeight };
+    let R; const lines = [];
+    if (rotated(box)) { R = { x: bp.x, y: bp.y, w: box.offsetWidth, h: box.offsetHeight }; lines.push(R); }
     else {
       const k = box.offsetWidth / br.width;
       const paras = box.classList.contains('txtbox') ? Array.from(box.querySelectorAll(':scope > p')) : [box];
@@ -151,6 +152,7 @@ const AUDIT = `(function (STRICT) {
         for (const r of range.getClientRects()) {
           if (r.width < 0.5 || r.height < 0.5) continue;
           const l = { x: bp.x + (r.left - br.left) * k, y: bp.y + (r.top - br.top) * k, r: bp.x + (r.right - br.left) * k, b: bp.y + (r.bottom - br.top) * k };
+          lines.push({ x: l.x, y: l.y, w: l.r - l.x, h: l.b - l.y });
           u = u ? { x: Math.min(u.x, l.x), y: Math.min(u.y, l.y), r: Math.max(u.r, l.r), b: Math.max(u.b, l.b) } : l;
         }
       }
@@ -170,7 +172,7 @@ const AUDIT = `(function (STRICT) {
     for (const c of chrome) if (inter(R, c.rect)) fail('covered-by-' + c.kind, c.kind + ' ' + fmt(c.rect) + ' sits over text ' + fmt(R));
     for (const m of media) {
       if (m.el.contains(box) || box.contains(m.el) || m.scope !== scopeOf(box)) continue;
-      if (!inter(R, m.rect)) continue;
+      if (!lines.some(l => inter(l, m.rect))) continue; // line by line, as the engine's fit pass
       const onTop = !!(box.compareDocumentPosition(m.el) & Node.DOCUMENT_POSITION_FOLLOWING);
       if (onTop) fail('covered-by-' + m.kind, m.id + ' ' + fmt(m.rect) + ' paints over text ' + fmt(R));
       else if (STRICT) fail('text-over-' + m.kind, 'text ' + fmt(R) + ' is drawn over ' + m.id + ' ' + fmt(m.rect));
@@ -200,11 +202,11 @@ const FIT_CHANGES = `(function () {
 })`;
 
 // Walks every layer, timeline stop and state of the current screen, auditing each. Uses the engine's
-// test hook (window.__s1Player) when present; without it only the base state is audited.
+// test hook (window.__aifePlayer) when present; without it only the base state is audited.
 const ENUMERATE = `(async function (STRICT) {
   const audit = ${AUDIT};
   const fitChanges = ${FIT_CHANGES};
-  const P = window.__s1Player; const inst = P && P.current && P.current.inst;
+  const P = window.__aifePlayer; const inst = P && P.current && P.current.inst;
   const results = [];
   const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   const settle = async () => { document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); await frame(); if (P && P.fitNow) P.fitNow(); await frame(); };
@@ -255,7 +257,7 @@ const ENUMERATE = `(async function (STRICT) {
 
 // Fix 3: the speaker control. Returns what the screen has and does.
 const NARRATION_CHECK = `(async function () {
-  const P = window.__s1Player; const inst = P && P.current && P.current.inst;
+  const P = window.__aifePlayer; const inst = P && P.current && P.current.inst;
   const btn = document.querySelector('.narration-btn');
   const shown = !!btn && btn.getClientRects().length > 0 && getComputedStyle(btn).display !== 'none';
   const out = { shown, expected: !!(inst && inst.lay && inst.lay.narration && inst.lay.narration.length), ids: inst && inst.lay ? (inst.lay.narration || []) : [] };
@@ -282,7 +284,7 @@ const NARRATION_CHECK = `(async function () {
   return out;
 })`;
 // the keyboard part needs real key presses (a synthetic keydown does not activate a button)
-const FIRST_NARRATION = `(function () { const inst = window.__s1Player.current.inst; const m = inst.media.get(inst.lay.narration[0]); return { paused: m.paused, ended: m.ended }; })()`;
+const FIRST_NARRATION = `(function () { const inst = window.__aifePlayer.current.inst; const m = inst.media.get(inst.lay.narration[0]); return { paused: m.paused, ended: m.ended }; })()`;
 async function keyboardCheck(page, nr) {
   await page.focus('.narration-btn');
   await page.keyboard.press('Space'); await new Promise(r => setTimeout(r, 200));
@@ -327,8 +329,8 @@ async function main() {
         await page.setViewport({ width: vp.width, height: vp.height, deviceScaleFactor: 2 });
         await page.goto(`${base}/index.html?screen=${n}`, { waitUntil: 'load' });
         await ready(page);
-        await page.evaluate((at) => { const P = window.__s1Player; const inst = P && P.current && P.current.inst; if (inst) { for (const t of inst.timers) clearTimeout(t && t.id !== undefined ? t.id : t); inst.timers = []; for (const e of inst.lay.timeline || []) if (at === null || e.t <= at) inst.run(e.actions, null); } document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); if (P && P.fitNow) P.fitNow(); }, AT);
-        if (CC) await page.evaluate((cc, cue) => { const P = window.__s1Player; if ((cc === 'on') !== P.cc) P.toggleCaptions(); if (cc === 'on') P.ctx.caption.set(cue); P.fitNow(); }, CC, sampleCue(n));
+        await page.evaluate((at) => { const P = window.__aifePlayer; const inst = P && P.current && P.current.inst; if (inst) { for (const t of inst.timers) clearTimeout(t && t.id !== undefined ? t.id : t); inst.timers = []; for (const e of inst.lay.timeline || []) if (at === null || e.t <= at) inst.run(e.actions, null); } document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); if (P && P.fitNow) P.fitNow(); }, AT);
+        if (CC) await page.evaluate((cc, cue) => { const P = window.__aifePlayer; if ((cc === 'on') !== P.cc) P.toggleCaptions(); if (cc === 'on') P.ctx.caption.set(cue); P.fitNow(); }, CC, sampleCue(n));
         await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
         const file = join(OUT, `${TAG}-screen-${n}${CC === 'on' ? '-cc' : ''}-${vp.name}.png`);
         await page.screenshot({ path: file });
@@ -350,16 +352,6 @@ async function main() {
         if (VERBOSE) for (const r of results) console.log(`    ${r.state}: ${r.checked} boxes, ${r.media} media`);
         for (const f of bad) console.log(`    ✗ [${f.state}] ${f.id} ${f.kind}: "${f.text}" — ${f.detail}`);
         if (CHANGES) { const seen = new Set(); for (const r of results) for (const c of r.changes || []) { const k = c.id + '|' + c.what; if (seen.has(k)) continue; seen.add(k); console.log(`    · [${r.state}] ${c.id} ${c.what}${c.text ? ' "' + c.text + '"' : ''}`); } }
-        if (n === 33) {
-          // P5.1 fix 3: with a name, the finale greets by name; the no-name wording was checked above
-          await page.evaluate(() => window.__s1Player.ctx.name.set('Dana'));
-          await page.goto(`${base}/index.html?screen=${n}`, { waitUntil: 'load' }); await ready(page);
-          const named = await page.evaluate(() => ({ title: document.title, onStage: Array.from(document.querySelectorAll('.stage .screen .txtbox')).map(e => e.textContent).join(' | ') }));
-          await page.evaluate(() => window.__s1Player.ctx.name.set(''));
-          const okNamed = named.title.includes('session, Dana?') && named.onStage.includes('session, Dana?');
-          if (!okNamed) failures++;
-          console.log(`    name: without a name the title drops the comma; with "Dana" it reads ", Dana?" ${okNamed ? '✓' : '✗ ' + JSON.stringify(named)}`);
-        }
         if (NARRATION) {
           const nr = await page.evaluate(`${NARRATION_CHECK}()`);
           if (nr.shown && !nr.error) await keyboardCheck(page, nr);
@@ -376,22 +368,25 @@ async function main() {
         await page.goto(`${base}/index.html?screen=${n}`, { waitUntil: 'load' });
         await ready(page);
         const r = await page.evaluate(async (n) => {
-          const P = window.__s1Player;
+          const P = window.__aifePlayer;
           const btn = (label) => document.querySelector(`.nav-controls button[aria-label="${label}"]`);
           const shown = (b) => !!b && b.getClientRects().length > 0 && getComputedStyle(b).display !== 'none';
           const tick = () => new Promise(res => setTimeout(res, 60));
           const out = { arrows: document.querySelectorAll('.stage .screen svg path[fill="#5AB3AA"]').length, nextShown: shown(btn('Next')), prevShown: shown(btn('Previous')), submitShown: shown(btn('Submit')) };
-          if (out.nextShown && n < P.total) { btn('Next').click(); await tick(); out.afterNext = P.index + 1; }
+          out.total = P.total; out.nextDisabled = !!btn('Next') && btn('Next').getAttribute('aria-disabled') === 'true';
+          if (out.nextShown) { btn('Next').click(); await tick(); out.afterNext = P.index + 1; if (n === P.total && out.afterNext === n) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); await tick(); out.afterNext = P.index + 1; } }
           if (out.prevShown && n > 1) { P.go(n - 1); await tick(); btn('Previous').click(); await tick(); out.afterPrev = P.index + 1; }
+          if (out.total !== 22) out.afterNext = -1; // the page has exactly 22 screens
           return out;
         }, n);
-        if (!r.nextShown && n === 1) { await page.keyboard.press('ArrowRight'); await new Promise(res => setTimeout(res, 80)); r.afterNext = await page.evaluate(() => window.__s1Player.index + 1); r.keyboard = true; }
-        const gated = n === 28 && !r.nextShown && r.submitShown; // drag-drop: SUBMIT first, as in the original
-        const nextOk = n === 33 || gated || r.afterNext === n + 1;
-        const prevOk = n === 1 || gated || r.afterPrev === n - 1;
+        if (!r.nextShown && n === 1) { await page.keyboard.press('ArrowRight'); await new Promise(res => setTimeout(res, 80)); r.afterNext = await page.evaluate(() => window.__aifePlayer.index + 1); r.keyboard = true; }
+        // the last screen: NEXT is shown but disabled and goes nowhere (as on a Storyline last slide)
+        const last = n === LAST;
+        const nextOk = last ? (r.nextDisabled && r.afterNext === n) : r.afterNext === n + 1;
+        const prevOk = n === 1 || r.afterPrev === n - 1;
         const ok = r.arrows === 0 && nextOk && prevOk;
         if (!ok) failures++;
-        console.log(`screen ${String(n).padStart(2)} nav      ${r.arrows ? '✗ ' + r.arrows + ' slide arrow(s) still drawn' : 'no slide arrows'}; ${gated ? 'Prev/Next hidden until SUBMIT (drag-drop, as the original)' : `Next ${nextOk ? '✓' : '✗'}${r.keyboard ? ' (START screen: keyboard →, no bar buttons, as the original)' : ''} Prev ${prevOk ? '✓' : '✗'}`}`);
+        console.log(`screen ${String(n).padStart(2)} nav      ${r.arrows ? '✗ ' + r.arrows + ' slide arrow(s) still drawn' : 'no slide arrows'}; Next ${nextOk ? '✓' : '✗'}${last ? ' (last screen: disabled, stays here)' : ''}${r.keyboard ? ' (START screen: keyboard →, no bar buttons, as the original)' : ''} Prev ${prevOk ? '✓' : '✗'}`);
       }
     }
     console.log(`\n${failures === 0 ? 'OK' : 'FAILED'}: ${SCREENS.length} screens × ${VIEWPORTS.length} sizes, ${states} states audited, ${failures} failure${failures === 1 ? '' : 's'}.`);
