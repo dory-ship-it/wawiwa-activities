@@ -163,7 +163,7 @@
       "materialsNote": "Links: in MATERIALS.md for now (the Drive folder is shared by link).",
       "lessons": [
         { "id": "m2l2", "module": 2, "lesson": 2, "title": "Strategy and Research: Building the Plan", "status": "done",
-          "path": "../digital-marketing/dm-m2l2-lesson/", "content": "content/m2l2.json", "materials": "dm" },
+          "path": "../digital-marketing/dm-m2l2-lesson-kit/", "content": "content/m2l2.json", "materials": "dm" },
         { "id": "m4l1", "module": 4, "lesson": 1, "title": "Prompt Engineering for Marketing", "status": "planned", "materials": "dm",
           "check": "On Drive this lesson's folder is called \"The World of AI and the New Marketer\". Confirm it is the same lesson." },
         { "id": "m5l3", "module": 5, "lesson": 3, "title": "Advanced Optimisation", "status": "planned", "materials": "dm" },
