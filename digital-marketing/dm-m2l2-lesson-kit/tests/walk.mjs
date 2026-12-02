@@ -206,18 +206,19 @@ await arrive(page, 'S07');
   for (const c of s.cards.slice(1)) await drop(c.column);
   expect(await isActive(page, '[data-action="check"]'), 'S07: every card placed, focus on Check');
   await press(page, 'Enter');
-  // the first Check: the wrong card red where it is, nothing says where it belongs
-  await expectBand(page, 'S07 first Check', { state: 'wrong', text: UI.feedback.changeRed, verdict: UI.feedback.tryAgain || DEFAULTS.feedback.tryAgain });
-  const red = await page.evaluate(() => [...document.querySelectorAll('.w-placed[data-state="wrong"]')].map((x) => x.dataset.card));
-  expect(red.join() === String(c1.n), `S07: after the first Check only the wrong card is red (${red.join()})`);
-  // (kit 0.2.0) the feedback card under the deck, over the piles, clear of Previous / Next
+  // the first Check (kit 0.2.3): the right cards stay, the wrong one goes back on the deck by itself; nothing says
+  // where it belongs; Check locked until it is placed again; focus on the deck's card
+  await expectBand(page, 'S07 first Check', { state: 'wrong', text: UI.feedback.wrongBack || DEFAULTS.feedback.wrongBack, verdict: UI.feedback.tryAgain || DEFAULTS.feedback.tryAgain });
+  const back = await page.evaluate((k) => ({ deck: document.querySelector('.w-deck-text')?.textContent, inPile: !!document.querySelector(`.w-placed[data-card="${k}"]`), red: document.querySelectorAll('.w-placed[data-state="wrong"]').length, locked: !!document.querySelector('[data-action="check"]')?.disabled }), String(c1.n));
+  expect(back.deck === c1.text && !back.inPile && back.red === 0 && back.locked, `S07: the wrong card back on the deck, no red card left, Check locked (${JSON.stringify(back)})`);
+  expect(await isActive(page, '[data-action="card"]'), 'S07: focus on the card back on the deck');
+  // (kit 0.2.3) the feedback card under the deck, over the piles; the piles end above the Check dock and Previous / Next
   const fb = await page.evaluate(() => { const f = document.querySelector('.w-strip').getBoundingClientRect(), d = document.querySelector('.w-drops').getBoundingClientRect(); const n = document.querySelector('.w-next').getBoundingClientRect(); return { over: f.bottom <= d.top + 1, clear: d.bottom <= n.top }; });
   expect(fb.over && fb.clear, 'S07: the feedback card sits under the deck, above the piles; the piles end above Previous / Next');
   await expectLayout(page, 'S07 first Check');
-  // move the red card (focus is on it), then Check again
-  expect(await isActive(page, `.w-placed-move[data-card="${c1.n}"]`), 'S07: focus on the red card');
+  // place it again (focus is on it), then Check again
   await press(page, String(cols.indexOf(c1.column) + 1)); await press(page, 'Enter');
-  expect(await isActive(page, '[data-action="check"]'), 'S07: the red card moved, focus on Check');
+  expect(await isActive(page, '[data-action="check"]'), 'S07: the card placed again, focus on Check');
   await press(page, 'Enter');
   const piles = await page.evaluate(() => [...document.querySelectorAll('.w-drop')].map((d) => [...d.querySelectorAll('.w-placed')].map((x) => x.dataset.state + ':' + x.querySelector('.w-placed-tag')?.textContent).join('|')));
   const tagsOk = s.cards.every((c) => piles[cols.indexOf(c.column)].includes('right:' + c.tag));
@@ -337,8 +338,9 @@ await arrive(page, 'S15');
     const n = await nextState(page);
     if (i === 0 || i === 8) expect(n.locked === (i < 8), `S15: Next ${i < 8 ? 'still locked' : 'unlocked'} after ${i + 1} of 9`);
   }
-  const cells = await page.evaluate(() => [...document.querySelectorAll('.d2-rt-does')].map((x) => x.lastChild.textContent));
-  expect(s.rows.every((r, i) => cells[i] === r.does) && (await text(page, '.d2-rt-foot .d-keyline p')) === s.keyLine, 'S15: all nine middle cells open with the slide\'s wording, the key line under the table');
+  // (kit 0.2.5) a row with media: its words in .d2-rt-text, the picture beside them, aria-hidden
+  const cells = await page.evaluate(() => [...document.querySelectorAll('.d2-rt-does')].map((x) => ({ words: (x.querySelector('.d2-rt-text') || x).lastChild.textContent, pic: x.querySelector('.d2-rt-media')?.getAttribute('aria-hidden') ?? null })));
+  expect(s.rows.every((r, i) => cells[i].words === r.does && (r.media ? cells[i].pic === 'true' : cells[i].pic === null)) && (await text(page, '.d2-rt-foot .d-keyline p')) === s.keyLine, `S15: all nine middle cells open with the slide's wording, ${s.rows.filter((r) => r.media).length} with a picture beside them (hidden from screen readers), the key line under the table`);
   await expectLayout(page, 'S15 all open');
   await goNext(page);
 }

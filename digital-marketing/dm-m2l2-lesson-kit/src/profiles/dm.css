@@ -24,6 +24,12 @@
 .d-head { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 30px; }
 /* the eyebrow over a heading: A's pill (kit 0.2.0, K4; DECISIONS.md: a pill, never a box, never uppercase) */
 .d-eyebrow { display: inline-flex; align-items: center; gap: 8.96px; margin: 0 0 8px; padding: 6.4px 15.36px; border-radius: 25.6px; background: var(--wl-keypill-bg); font: 700 16.64px/normal var(--wl-font-ui); color: var(--wl-teal-ink); }
+/* kit 0.2.2: the pill is 5.5px taller than 0.1.0's box (34.8 against 29.3), and every heading under it had moved
+   down onto what follows (DM M2 L2's report table: the heading touched it). Over a heading at the top of a screen
+   the pill grows up into the free space instead, so the heading and the content keep their 0.1.0 places on every
+   DM screen with an eyebrow (B-kit's lesson option table-low is no longer needed). The pill inside a panel (the
+   poll, the home practice) stays in the panel's flow. */
+.d-head > .d-eyebrow { margin-top: -5.5px; }
 .d-head .w-instruction { margin: 0; font: 800 38px/1.1 var(--wl-font-ui); letter-spacing: -.8px; color: var(--wl-ink); }
 .w-stage[data-ground="darkblur"] .d-head .w-instruction { color: var(--wl-white); }
 .w-stage[data-ground="darkblur"] .d-eyebrow { color: var(--wl-aqua-text); background: rgba(255, 255, 255, .1); }
@@ -539,7 +545,8 @@
 
 /* ---------- S30: the weekly report ---------- */
 .d2-data { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 26px; align-items: start; }
-.w-main[data-layout="dm2-data"] .d2 { top: 114px; }
+/* (kit 0.2.2: 120 from 114; the table sat 5px under the heading even in 0.1.0, 11px now) */
+.w-main[data-layout="dm2-data"] .d2 { top: 120px; }
 .d2-dt-wrap { display: grid; gap: 10px; }
 .d2-dt { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--wl-line); border-radius: var(--wl-radius-card); background: var(--wl-white); box-shadow: var(--wl-card-shadow); overflow: hidden; }
 .d2-dt th, .d2-dt td { height: 46px; padding: 0 12px; text-align: right; border-bottom: 1px solid var(--wl-line); font: 400 16.5px/1.2 var(--wl-font-ui); color: var(--wl-body-ink); white-space: nowrap; }
@@ -562,6 +569,12 @@
 .d2-dt-side { display: grid; gap: 14px; padding: 22px 24px; border: 1px solid var(--wl-line); border-radius: var(--wl-radius-panel); background: var(--wl-white); box-shadow: var(--wl-panel-shadow); }
 .d2-dt-side .d2-q { font-size: 22px; }
 .d2-dt-side .d2-foot { justify-content: flex-start; }
+/* kit 0.2.5 (DM M2 L2 S30, found on 30 Nov 2026): in the side panel (340px) the feedback card's text, its verdict
+   and its "Next round" button shared one row, so the text was squeezed to one word a line and the card ran under
+   Next. Here the button gets its own row under the text, which takes the card's full width. */
+.d2-dt-side .w-strip { flex-wrap: wrap; }
+.d2-dt-side .w-strip-body { flex: 1 1 0; }
+.d2-dt-side .w-band-actions { flex: 1 0 100%; padding-left: 46px; }
 
 /* ---------- S32: from research to a work plan ---------- */
 .d2-info { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto 1fr; gap: 12px 28px; align-items: start; }
@@ -755,7 +768,69 @@
 .d2-pod-side .d2-pod-tr { max-height: 372px; padding: 0 6px 0 0; }
 .d2-pod-tr .d2-tr-line { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; margin: 0 0 4px; padding: 7px 10px; border: 1px solid transparent; border-radius: 12px; font: 400 16.5px/1.4 var(--wl-font-ui); color: var(--wl-body-ink); }
 .d2-pod-tr .d2-tr-line[data-now="true"] { border-color: var(--wl-turquoise); background: var(--wl-keypill-bg); color: var(--wl-ink); }
-.d2-tr-gap { width: 26px; }/* the context tag hugs its words (in a grid it would stretch) */
+.d2-tr-gap { width: 26px; }
+/* kit 0.2.5: the podcast, one component (Dor on S26: never audio alone). media.video: the player plays a 16:9 film in
+   place of the cover (its caption line inside the picture), the controls in one row under it. screen.points: beside
+   the player a "points as said" panel, pointsLayout "now" (one card) or "board" (every point, the current one lit),
+   or, on Transcript, the script */
+.d2-podcast.d2-podcast-v { grid-template-columns: 560px minmax(0, 1fr); gap: 28px; }
+.d2-pod.d2-pod-v { gap: 10px; padding: 14px 14px 12px; }
+.d2-pod-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: var(--wl-o1-ground); cursor: pointer; }
+.d2-pod-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.d2-pod-caption { position: absolute; left: 50%; bottom: 12px; max-width: 88%; margin: 0; padding: 5px 12px; transform: translateX(-50%); border-radius: 8px; background: rgba(8, 18, 26, .78); font: 500 16px/1.35 var(--wl-font-ui); color: var(--wl-white); text-align: center; }
+.d2-pod-v .d2-pod-row { gap: 12px; }
+/* kit 0.2.7: media.video.captions "speaker": each line under its speaker (the film's two windows: A left, B right; the band under them is free) */
+.d2-pod-caption[data-place="speaker"] { bottom: 3%; width: 45%; max-width: none; padding: 4px 10px; font-size: 15px; line-height: 1.3; }
+.d2-pod-caption[data-place="speaker"][data-voice="A"] { left: 25.5%; }
+.d2-pod-caption[data-place="speaker"][data-voice="B"] { left: 74.5%; }
+.d2-pod-v .d2-pod-play { width: 52px; height: 52px; }
+.d2-pod-cc[aria-pressed="true"] { background: var(--wl-white); color: var(--wl-o1-ground); }
+.d2-pod-side.d2-pod-pts { position: relative; align-self: stretch; max-height: 440px; grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: 16px 20px 20px; }
+.d2-pod-sidehead { display: flex; justify-content: flex-end; }
+.d2-pod-pts .d2-pod-trbtn { border-color: var(--wl-card-line); color: var(--wl-navy); }
+.d2-pod-pts .d2-pod-trbtn[aria-pressed="true"] { border-color: var(--wl-navy); background: var(--wl-navy); color: var(--wl-white); }
+.d2-pod-pts[data-view="points"] .d2-pod-tr { display: none; }
+.d2-pod-pts[data-view="script"] .d2-pts { display: none; }
+.d2-pod-pts .d2-pod-tr { max-height: 318px; }
+.d2-pts-said { margin: 0; padding-left: 12px; border-left: 3px solid var(--wl-turquoise); font: 600 17px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.d2-pts .d2-rt-media { width: 220px; }
+.d2-pts .d2-rt-chart { width: 220px; height: auto; }
+.d2-pts .d2-rt-clabel { font-size: 10px; } /* scaled with the chart: 10 x 220/150, about 14.7px on screen */
+.d2-pts .d2-rt-img { width: 220px; height: 100px; }
+.d2-pts .d2-rt-img[data-kind="photo"] { height: 110px; }
+/* "now": one card; before the first point (and with reduced motion) the list of every point instead */
+.d2-pts-now { display: grid; align-content: start; }
+.d2-now { display: grid; gap: 14px; align-content: start; }
+.d2-now-head { min-height: 34px; }
+.d2-now .d2-now-n { width: 34px; height: 34px; font-size: 17px; background: var(--wl-navy); color: var(--wl-white); }
+.d2-now-text { margin: 0; font: 700 21px/1.38 var(--wl-font-ui); color: var(--wl-ink); }
+.d2-pts-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.d2-pts-item { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; padding: 3px 8px; border: 1px solid transparent; border-radius: 10px; font: 400 15px/1.3 var(--wl-font-ui); color: var(--wl-body-ink); }
+.d2-pts-item[data-now="true"] { border-color: var(--wl-turquoise); background: var(--wl-keypill-bg); color: var(--wl-ink); }
+.d2-pts-now[data-started="false"] .d2-now, .d2-pts-now[data-started="true"] .d2-pts-list { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .d2-pts-now[data-started] .d2-now { display: none; }
+  .d2-pts-now[data-started] .d2-pts-list { display: grid; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .d2-now[data-anim="true"] { animation: d2-now-in 320ms var(--wl-ease-out, ease-out) both; }
+}
+@keyframes d2-now-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* "board": every point visible (2 x 2 for four, else three a row); the current one lit, with its visual */
+.d2-pts-b { display: grid; gap: 12px; align-content: start; min-height: 0; overflow-y: auto; } /* a board taller than the panel scrolls inside it (made for a few short points: four corners) */
+.d2-pts-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.d2-pts-board[data-n="2"], .d2-pts-board[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.d2-pts-tile { display: grid; gap: 6px; align-content: start; padding: 12px 14px; border: 1px solid var(--wl-card-line); border-radius: var(--wl-radius-card); background: var(--wl-white); }
+.d2-pts-tile[data-now="true"] { border-color: var(--wl-turquoise); background: var(--wl-keypill-bg); box-shadow: inset 4px 0 0 var(--wl-turquoise); }
+.d2-pts-tile[data-now="true"] .d2-obs-n { background: var(--wl-navy); color: var(--wl-white); }
+.d2-pts-text { margin: 0; font: 600 15.5px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
+.d2-pts-note { margin: 0; padding: 4px 8px; border-radius: 8px; background: var(--wl-neutral-bg); font: 400 14px/1.3 var(--wl-font-ui); color: var(--wl-ink); }
+.d2-pts-pic { display: none; }
+.d2-pts-tile[data-now="true"] .d2-pts-pic { display: block; }
+.d2-pts-b .d2-rt-media { width: 150px; }
+.d2-pts-b .d2-rt-chart { width: 150px; }
+.d2-pts-b .d2-rt-clabel { font-size: 14px; }
+.d2-pts-b .d2-rt-img { width: 150px; height: 68px; }/* the context tag hugs its words (in a grid it would stretch) */
 .d-eyebrow { justify-self: start; width: fit-content; }
 /* a three-way stand (agree, not sure, disagree) is one row, also on a placed panel */
 .w-stage:is([data-place^="left"], [data-place^="right"]) .d2-poll:not(.d2-poll-list) .d2-poll-opts[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -799,6 +874,29 @@
 .w-main[data-layout="dm2-table"] .d2-rt-row[data-open="true"] .d2-rt-does { border: 0; background: none; }
 .w-main[data-layout="dm2-table"] .d2-rt-row[data-open="false"] .d2-rt-does { align-items: center; justify-content: center; border: 1.92px dashed var(--wl-dash); border-radius: 10px; background: var(--wl-drop-bg); }
 .w-main[data-layout="dm2-table"] .d2-rt-row[data-open="false"]:hover { border-color: var(--wl-navy); }
+/* kit 0.2.5: rows[].media, a small chart, drawing or photo beside the row's words once it opens (the words keep
+   their size; the picture is 150 x 68, a photo 150 x 72; the colours are the kit's; drawn in once on open) */
+.d2-rt-does[data-media] { gap: 12px; align-items: center; }
+.w-main[data-layout="dm2-table"] .d2-rt-row[data-open="true"] .d2-rt-does[data-media] { align-items: center; }
+.d2-rt-text { flex: 1 1 auto; min-width: 0; }
+.d2-rt-media { flex: none; display: block; width: 150px; }
+.d2-rt-chart { display: block; overflow: visible; }
+.d2-rt-axis { fill: none; stroke: var(--wl-line-strong); stroke-width: 1.5; }
+.d2-rt-mark { stroke: var(--wl-navy); stroke-width: 2; stroke-dasharray: 4 3; }
+.d2-rt-line { fill: none; stroke: var(--wl-teal); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.d2-rt-line[data-tone="navy"] { stroke: var(--wl-navy); stroke-width: 2.5; }
+.d2-rt-line[data-dashed="true"] { stroke-dasharray: 5 3; }
+.d2-rt-clabel { font: 700 14px var(--wl-font-ui); fill: var(--wl-navy); }
+.d2-rt-clabel[data-tone="teal"] { fill: var(--wl-teal-ink); }
+.d2-rt-img { display: block; width: 150px; height: 68px; object-fit: contain; }
+.d2-rt-img[data-kind="photo"] { height: 72px; object-fit: cover; border-radius: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .d2-rt-media[data-draw="true"] .d2-rt-line:not([data-dashed="true"]) { stroke-dasharray: 1; animation: d2-rt-draw 900ms var(--wl-ease-out, ease-out) both; }
+  .d2-rt-media[data-draw="true"] .d2-rt-clabel, .d2-rt-media[data-draw="true"] .d2-rt-mark, .d2-rt-media[data-draw="true"] .d2-rt-line[data-dashed="true"] { animation: d2-rt-fade 400ms 500ms ease-out both; }
+  .d2-rt-media[data-draw="true"] .d2-rt-img { animation: d2-rt-fade 450ms ease-out both; }
+}
+@keyframes d2-rt-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes d2-rt-fade { from { opacity: 0; } to { opacity: 1; } }
 /* ---------- PLAN1 (Noy, 20 Nov 2026): the example work plan, calmer ---------- */
 /* one button under the table adds the next column (it sits where the checklist's Done sits); the column headings
    read as headings, not as fields; an empty cell is plain, with no hatching */

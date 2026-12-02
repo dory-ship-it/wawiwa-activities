@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 68" width="150" height="68">
+  <!-- S15 "Social media: creates demand that did not exist yet": one post spreads to people. Kit colours (navy #255777, teal #3E868F, line #CFC8BB). -->
+  <g stroke="#CFC8BB" stroke-width="2" stroke-dasharray="3 3" fill="none">
+    <path d="M75 34 L18 12"/><path d="M75 34 L18 56"/><path d="M75 34 L132 12"/><path d="M75 34 L132 56"/><path d="M75 34 L38 34"/><path d="M75 34 L112 34"/>
+  </g>
+  <g fill="#fff" stroke="#255777" stroke-width="2.2">
+    <g transform="translate(18 12)"><circle r="8.5"/><circle cy="-2" r="2.6" fill="#255777" stroke="none"/><path d="M-4.5 4.5 a4.5 3.6 0 0 1 9 0" fill="#255777" stroke="none"/></g>
+    <g transform="translate(18 56)"><circle r="8.5"/><circle cy="-2" r="2.6" fill="#255777" stroke="none"/><path d="M-4.5 4.5 a4.5 3.6 0 0 1 9 0" fill="#255777" stroke="none"/></g>
+    <g transform="translate(132 12)"><circle r="8.5"/><circle cy="-2" r="2.6" fill="#255777" stroke="none"/><path d="M-4.5 4.5 a4.5 3.6 0 0 1 9 0" fill="#255777" stroke="none"/></g>
+    <g transform="translate(132 56)"><circle r="8.5"/><circle cy="-2" r="2.6" fill="#255777" stroke="none"/><path d="M-4.5 4.5 a4.5 3.6 0 0 1 9 0" fill="#255777" stroke="none"/></g>
+    <g transform="translate(38 34)"><circle r="8.5"/><circle cy="-2" r="2.6" fill="#255777" stroke="none"/><path d="M-4.5 4.5 a4.5 3.6 0 0 1 9 0" fill="#255777" stroke="none"/></g>
+    <g transform="translate(112 34)"><circle r="8.5"/><circle cy="-2" r="2.6" fill="#255777" stroke="none"/><path d="M-4.5 4.5 a4.5 3.6 0 0 1 9 0" fill="#255777" stroke="none"/></g>
+  </g>
+  <rect x="58" y="21" width="34" height="26" rx="5" fill="#3E868F"/>
+  <path d="M64 29 H86 M64 35 H80" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M64 41 l2.5 -2.5 2.5 2.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

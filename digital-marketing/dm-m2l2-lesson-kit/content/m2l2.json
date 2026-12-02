@@ -885,19 +885,19 @@
         "kind": "dots"
       },
       "media": {
-        "$comment": "Produced 22 Nov 2026. The call: ElevenLabs, eleven_multilingual_v2, one take, a man's voice (\"Eric\", chosen by Noy from three; the client has no name), stability 0.45, similarity 0.80, style 0.20; trimmed, loudnorm -16 LUFS, mono mp3 96 kbps; call1.cues.json and call1.en.vtt are timed from the take (voice: see the cue file). The ring: synthesised in code (four soft notes, twice, 2.6 s), played at most three times. No third-party audio.",
-        "src": "assets/audio/call1.mp3",
+        "$comment": "Take B, chosen by Noy on 1 Dec 2026 from five (Dor's note: a more authentic, conversational client voice). ElevenLabs, eleven_v3, one take, the same voice as before (\"Eric - Smooth, Trustworthy\"; the client has no name), stability 0.5, similarity 0.80; trimmed, loudnorm -16 LUFS, mono mp3 96 kbps; call1-b.cues.json and call1-b.en.vtt are timed from the take's sentence pauses and checked against word timings. The words are the same as call1. The earlier take (call1.mp3, eleven_multilingual_v2, 22 Nov 2026) stays beside it. Takes and their build script: Self- Study/Digital Marketing/M2L2-call-takes. The ring: synthesised in code (four soft notes, twice, 2.6 s), played at most three times. No third-party audio.",
+        "src": "assets/audio/call1-b.mp3",
         "ring": "assets/audio/ring.mp3",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/audio/call1.en.vtt"
+            "src": "assets/audio/call1-b.en.vtt"
           }
         ],
-        "cues": "assets/audio/call1.cues.json",
-        "duration": 22.52,
-        "length": "0:23",
+        "cues": "assets/audio/call1-b.cues.json",
+        "duration": 21.76,
+        "length": "0:22",
         "temp": false
       },
       "call": {
@@ -2384,14 +2384,53 @@
           "channel": "Paid traffic · PPC, PPV, PPM",
           "does": "Buys attention today, and stops the day the budget stops",
           "taught": "Module 6",
-          "icon": "coin"
+          "icon": "coin",
+          "media": {
+            "$comment": "kit 0.2.5 rows[].media (Dor on S15: vary the text-only cards; Noy, 1 Dec 2026: every few cards something else). Traffic over time: up while paid, down to nothing the day the budget stops (the row's own words). The label is pilotCopy, from the row's line.",
+            "kind": "chart",
+            "points": [
+              0,
+              7,
+              8,
+              8.3,
+              8.5,
+              8.6,
+              8.6,
+              8.7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "marker": {
+              "at": 7.5,
+              "label": "budget stops"
+            }
+          }
         },
         {
           "id": "seo",
           "channel": "Search engine optimisation",
           "does": "Slow to start, compounds, keeps working unpaid",
           "taught": "Module 5",
-          "icon": "search"
+          "icon": "search",
+          "media": {
+            "$comment": "Organic traffic over time: slow to start, then it compounds (the row's own words). No label: the line says it.",
+            "kind": "chart",
+            "points": [
+              0,
+              0.3,
+              0.7,
+              1.2,
+              1.9,
+              2.8,
+              4,
+              5.5,
+              7.3,
+              9.5
+            ]
+          }
         },
         {
           "id": "media",
@@ -2405,7 +2444,12 @@
           "channel": "Social media",
           "does": "Creates demand that did not exist yet. Facebook, LinkedIn, Instagram",
           "taught": "Modules 7 and 8",
-          "icon": "users"
+          "icon": "users",
+          "media": {
+            "$comment": "A drawing: one post spreads to people who were not looking for it (creates demand). Drawn for this lesson in the kit's colours.",
+            "kind": "drawing",
+            "src": "assets/img/m2l2/s15-social.svg"
+          }
         },
         {
           "id": "pr",
@@ -2419,21 +2463,69 @@
           "channel": "Forums and blogs",
           "does": "Where the market already talks. Cheap, slow, high trust",
           "taught": "Module 7",
-          "icon": "list"
+          "icon": "list",
+          "media": {
+            "$comment": "A photo: people already talking (Z-Image Turbo, 1 Dec 2026; prompt in assets/img/prompts/s15-forums.md).",
+            "kind": "photo",
+            "src": "assets/img/m2l2/s15-forums.jpg",
+            "position": "50% 45%"
+          }
         },
         {
           "id": "video",
           "channel": "Video",
           "does": "The format every other channel now wants",
           "taught": "Module 4",
-          "icon": "play"
+          "icon": "play",
+          "media": {
+            "$comment": "A drawing: one video feeds the other channels (Noy, 1 Dec 2026: a drawing here, not a voice clip that only reads the line).",
+            "kind": "drawing",
+            "src": "assets/img/m2l2/s15-video.svg"
+          }
         },
         {
           "id": "comp",
           "channel": "Competitions",
           "does": "A spike in list growth, rarely a spike in customers",
           "taught": "Module 7",
-          "icon": "target"
+          "icon": "target",
+          "media": {
+            "$comment": "A spike in the list, the customers flat (the row's own words). Labels pilotCopy, from the row's line.",
+            "kind": "chart",
+            "series": [
+              {
+                "points": [
+                  1,
+                  1.1,
+                  1.2,
+                  9,
+                  2,
+                  1.5,
+                  1.4,
+                  1.5,
+                  1.4
+                ],
+                "label": "list",
+                "tone": "teal"
+              },
+              {
+                "points": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.6,
+                  0.6,
+                  0.6,
+                  0.6,
+                  0.6,
+                  0.6
+                ],
+                "label": "customers",
+                "tone": "navy",
+                "dashed": true
+              }
+            ]
+          }
         },
         {
           "id": "aff",
@@ -4189,10 +4281,7 @@
       "words": {
         "max": 105,
         "why": "slide 30's table, eight columns and eight rows, word for word"
-      },
-      "styles": [
-        "table-low"
-      ]
+      }
     },
     {
       "id": "S32",
@@ -4573,7 +4662,7 @@
       "presentation": true,
       "coach": {
         "kind": "idea",
-        "tip": "Five questions. Your score comes right after.",
+        "tip": "Five questions. Then your score for the whole lesson.",
         "tipDrafted": true
       },
       "squareIcon": "flag",

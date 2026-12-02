@@ -1,0 +1,42 @@
+{
+  "id": "call1-b",
+  "duration": 21.76,
+  "voice": "Eric - Smooth, Trustworthy, eleven_v3, stability 0.5, similarity 0.8",
+  "items": [
+    {
+      "t": 0,
+      "end": 0.9,
+      "text": "Hi, it's me."
+    },
+    {
+      "t": 1.59,
+      "end": 5.17,
+      "text": "Before we talk about a plan, I want to understand where we stand."
+    },
+    {
+      "t": 5.71,
+      "end": 8.79,
+      "text": "Do we have a website, and what are we already doing online?"
+    },
+    {
+      "t": 9.38,
+      "end": 10.46,
+      "text": "What assets do we have?"
+    },
+    {
+      "t": 11.27,
+      "end": 15.71,
+      "text": "And what do we really know about the market, about our competitors and about the demand?"
+    },
+    {
+      "t": 16.53,
+      "end": 19.31,
+      "text": "Take your time, and answer one question at a time."
+    },
+    {
+      "t": 19.91,
+      "end": 21.53,
+      "text": "Then call me back. Thank you."
+    }
+  ]
+}
