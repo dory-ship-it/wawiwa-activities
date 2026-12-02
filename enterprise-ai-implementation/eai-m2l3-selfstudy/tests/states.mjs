@@ -4,9 +4,7 @@
 import { shift, click, deck, pick, tile, toEnd, toStop, stop, sleep } from '../tools/state-helpers.mjs';
 const voices = (picks) => async (p) => { await shift(p); for (let i = 0; i < picks.length; i++) { await click(p, `.m-mt-role-btn[data-role="${picks[i]}"]`); if (i < picks.length - 1) await click(p, '[data-action="nextVoice"]'); } };
 
-const stampIt = (p, tier) => click(p, `.m-st-stamp[data-tier="${tier}"]`);
-// H1, F5, J1: two Checks (kit 0.2.0, Noy 29 Nov 2026): place everything, then Check
-const stampAll = (tiers) => async (p) => { await shift(p); for (const t of tiers) { await stampIt(p, t); await sleep(700); } };
+// F5, J1: two Checks (kit 0.2.0, Noy 29 Nov 2026): place everything, then Check (H1's stamps replaced 2 Dec 2026)
 const flagAll = (fields) => async (p) => { await shift(p); await sleep(3800); for (const f of fields) { await click(p, '.m-af-flag:not([hidden])'); await click(p, `.m-af-row[data-field="${f}"]`); } };
 const whys = (n) => async (p) => { await shift(p); for (let i = 0; i < n; i++) await click(p, '[data-action="why"]'); };
 const nextSit = (p) => click(p, '[data-action="nextSituation"]');
@@ -95,18 +93,23 @@ export const STATES = [
   /* Can it ship? */
   ['W8', 'opener', shift],
   ['H0', 'four levels', shift],
-  ['H1', 'first document', shift],
-  ['H1', 'all stamped, unchecked', stampAll(['internal', 'internal', 'confidential', 'restricted', 'internal', 'confidential'])],
-  ['H1', 'first check, one back', async (p) => { await stampAll(['internal', 'internal', 'confidential', 'restricted', 'internal', 'confidential'])(p); await click(p, '[data-action="check"]'); }],
-  ['H1', 'all right', async (p) => { await stampAll(['public', 'internal', 'confidential', 'restricted', 'internal', 'confidential'])(p); await click(p, '[data-action="check"]'); }],
+  // H1 "Click the card with the wrong flag" (2 Dec 2026, Dor's note 3): one try
+  ['H1', 'three cards', shift],
+  ['H1', 'a card picked', async (p) => { await shift(p); await click(p, '.w-main .w-opt[data-id="routing"]'); }],
+  ['H1', 'right', async (p) => { await shift(p); await pick(p, 'routing'); }],
+  ['H1', 'wrong, the right card shown', async (p) => { await shift(p); await pick(p, 'listing'); }],
   ['H3', 'ready', shift],
   ['H4', 'no scores', shift],
   ['H5', 'empty row', async (p) => { await shift(p); await sleep(3000); }],
   ['H5', 'saved', fillCard([])],
   /* The card */
   ['W9', 'opener', shift],
-  ['I1', 'open fields', shift],
-  ['I1', 'checked, one wrong', async (p) => { await shift(p); for (const [r, v] of [['pain', 'a'], ['opportunity', 'a'], ['category', 'c'], ['sensitivity', 'b'], ['donot', 'a']]) await p.select(`#m-wc-${r}`, v); await click(p, '[data-action="check"]'); }],
+  // I1 (2 Dec 2026, Noy): mark Robert's words with highlighters; two Checks
+  ['I1', 'the notes', shift],
+  ['I1', 'two marked', async (p) => { await shift(p); await click(p, '.m-mk-s[data-id="s3"]'); await click(p, '.m-mk-s[data-id="s2"]'); await sleep(600); }],
+  ['I1', 'Henrik\'s card open', async (p) => { await shift(p); await click(p, '.m-mk-modelbtn'); }],
+  ['I1', 'first check, one wiped', async (p) => { await shift(p); for (const s of ['s3', 's2', 's4', 's6']) await click(p, `.m-mk-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); await sleep(600); }],
+  ['I1', 'second check, revealed', async (p) => { await shift(p); for (const s of ['s3', 's2', 's4', 's6']) await click(p, `.m-mk-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); await click(p, '.m-mk-s[data-id="s1"]'); await click(p, '[data-action="check"]'); await sleep(600); }],
   ['I2', 'last step', async (p) => { await shift(p); await sleep(3000); }],
   ['I2', 'card done', async (p) => { await fillCard(['One close checklist with owners and automatic hand-offs'])(p); await sleep(3200); }],
   /* AI Spots */

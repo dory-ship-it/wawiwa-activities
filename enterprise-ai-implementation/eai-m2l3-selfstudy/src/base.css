@@ -488,6 +488,10 @@ textarea.w-input { height: 115.2px; min-height: 115.2px; }
 .w-player-col:fullscreen .w-frame { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; border-radius: 0; }
 .w-player-col:fullscreen .w-controls { flex: none; height: 64px; border-radius: 0; }
 .w-player-col:fullscreen .w-caption { bottom: 2.4vh; font-size: max(22px, 1.9vw); }
+/* kit 0.2.4 (Dor, 1 Dec 2026, EAI M2 L3: "the captions' background in full screen does not work"): a caption placed at
+   the top (media.captionPlaces) kept its top AND took the full-screen bottom, so its glass box stretched over the whole
+   picture. At the top it keeps only its top. */
+.w-player-col:fullscreen .w-caption[data-place^="top"] { top: 2.4vh; bottom: auto; }
 .w-player-col:fullscreen .w-tr { display: none; }
 .w-tr[aria-pressed="true"] { color: var(--wl-turquoise); }
 .w-cc-chip { padding: 2.56px 10.24px; border-radius: 5.12px; background: var(--wl-turquoise); font: 600 14.72px/normal var(--wl-font-label); color: var(--wl-o1-ground); }

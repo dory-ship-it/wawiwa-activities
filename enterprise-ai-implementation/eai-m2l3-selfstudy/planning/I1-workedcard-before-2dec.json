@@ -1,0 +1,172 @@
+{
+  "id": "I1",
+  "chapter": "ch9",
+  "template": "workedCard",
+  "step": {
+    "verb": "Example card",
+    "icon": "learn"
+  },
+  "minutes": 4,
+  "coach": {
+    "kind": "practice",
+    "tip": "Use the finished card on the left as your model, row by row."
+  },
+  "hint": "Use the finished card on the left as your model, row by row.",
+  "instruction": "Help Robert finish his card",
+  "context": {
+    "lead": "Robert Pak, the General Counsel, started a card.",
+    "rest": "Five fields are still open. Use OP-014 as your model."
+  },
+  "choose": "Choose",
+  "cols": {
+    "field": "Field",
+    "model": "OP-014",
+    "modelSub": "A finished card: your model",
+    "you": "Robert's card",
+    "youSub": "You finish it"
+  },
+  "rows": [
+    {
+      "id": "pain",
+      "label": "Pain",
+      "model": "3 hours per invoice, 11% error rate",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two renewals missed; one cost $40k"
+        },
+        {
+          "id": "b",
+          "text": "Legal needs an AI contract reviewer"
+        },
+        {
+          "id": "c",
+          "text": "Contracts sit in SharePoint"
+        }
+      ],
+      "answer": "a",
+      "why": "A pain says what hurts and what it costs."
+    },
+    {
+      "id": "owner",
+      "label": "Pain Owner",
+      "model": "Henrik, finance analyst",
+      "given": "Robert Pak, General Counsel"
+    },
+    {
+      "id": "root",
+      "label": "Root cause",
+      "model": "OCR at 60%, vendor not re-evaluated since 2020",
+      "given": "800+ contracts with no metadata"
+    },
+    {
+      "id": "opportunity",
+      "label": "Opportunity",
+      "model": "Extract invoice fields automatically",
+      "options": [
+        {
+          "id": "a",
+          "text": "AI reviews every clause"
+        },
+        {
+          "id": "b",
+          "text": "Renewal dates into a register, with alerts"
+        },
+        {
+          "id": "c",
+          "text": "Use AI in the legal team"
+        }
+      ],
+      "answer": "b",
+      "why": "It fixes the missing metadata, inside what Robert accepts."
+    },
+    {
+      "id": "category",
+      "label": "Category",
+      "model": "Document AI / OCR",
+      "options": [
+        {
+          "id": "a",
+          "text": "AI Agents & Copilots"
+        },
+        {
+          "id": "b",
+          "text": "Business Intelligence"
+        },
+        {
+          "id": "c",
+          "text": "Document AI / OCR"
+        }
+      ],
+      "answer": "c",
+      "why": "Reading fields out of documents is Document AI."
+    },
+    {
+      "id": "sensitivity",
+      "label": "Data sensitivity",
+      "model": "Confidential",
+      "options": [
+        {
+          "id": "a",
+          "text": "Internal"
+        },
+        {
+          "id": "b",
+          "text": "Confidential"
+        },
+        {
+          "id": "c",
+          "text": "Restricted"
+        }
+      ],
+      "answer": "b",
+      "why": "Slide 14: contracts are Confidential."
+    },
+    {
+      "id": "donot",
+      "label": "Do not",
+      "model": "(none)",
+      "options": [
+        {
+          "id": "a",
+          "text": "No AI clause review: metadata only"
+        },
+        {
+          "id": "b",
+          "text": "Do not keep contracts in SharePoint"
+        },
+        {
+          "id": "c",
+          "text": "Nothing to add"
+        }
+      ],
+      "answer": "a",
+      "why": "Robert accepts metadata extraction, not AI clause review."
+    }
+  ],
+  "feedback": {
+    "correct": "Robert's card is complete: a real pain, a fix for the root cause, and the line he will not cross.",
+    "wrong": "{n} of {total} right. The right answers are beside each field."
+  },
+  "ground": {
+    "kind": "dots"
+  },
+  "tracking": [
+    {
+      "id": "M2L3_I1_1",
+      "type": "matching",
+      "correctResponse": "",
+      "key": "pain.a,opportunity.b,category.c,sensitivity.b,donot.a",
+      "scored": true,
+      "bloom": "Apply",
+      "result": "graded"
+    }
+  ],
+  "sources": [
+    "L3 deck slide 17 (the card format, OP-014)",
+    "Knowledge check key Q12 (Robert's contract card with a \"do not\" line: no AI clause review, metadata only)",
+    "Persona card Robert Pak (800+ contracts, no metadata; two missed auto-renewals, one cost $40k)",
+    "L3 deck slide 14 (contracts are Confidential)"
+  ],
+  "photo": false
+}

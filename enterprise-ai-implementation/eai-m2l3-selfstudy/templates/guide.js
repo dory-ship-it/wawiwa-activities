@@ -8,10 +8,10 @@
 // player (the large Play disc on the picture, then the bar under it: play / pause, time, seek, speed, sound, full
 // screen), the same classes and speeds as the films (src/templates/video.js, src/speeds.js). No captions: it is silent.
 // Content: eyebrow, lead, steps [text], video { src, poster, label, alt, duration }, open { label, href }, delay (ms).
-import { h, fmt, reducedMotion } from '../src/util.js?v=21c77f7e';
-import { glyph, icon } from '../src/icons.js?v=21c77f7e';
-import { layout, focusHead } from '../src/templates/stage.js?v=21c77f7e';
-import { SPEEDS, readRate, keepRate } from '../src/speeds.js?v=21c77f7e';
+import { h, fmt, reducedMotion } from '../src/util.js?v=71d5620b';
+import { glyph, icon } from '../src/icons.js?v=71d5620b';
+import { layout, focusHead } from '../src/templates/stage.js?v=71d5620b';
+import { SPEEDS, readRate, keepRate } from '../src/speeds.js?v=71d5620b';
 
 const mmss = (t) => { const s = Math.max(0, Math.floor(t || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 

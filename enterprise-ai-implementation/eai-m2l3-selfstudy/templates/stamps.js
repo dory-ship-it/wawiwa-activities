@@ -11,10 +11,10 @@
 // matching interaction, sent once ("1.public,2.internal,..."). Motion none with reduced motion.
 // Content: label, instruction, from (the pile line, {n}), stampsLabel, traysLabel, tiers [{ id, name }], docs [{ n,
 // kind, title, line, tier, feedback: { correct, wrong } }], closing, hint.
-import { h, fmt, reducedMotion } from '../src/util.js?v=21c77f7e';
-import { glyph } from '../src/icons.js?v=21c77f7e';
-import { layout } from '../src/templates/stage.js?v=21c77f7e';
-import { checkButton } from '../src/templates/decision.js?v=21c77f7e';
+import { h, fmt, reducedMotion } from '../src/util.js?v=71d5620b';
+import { glyph } from '../src/icons.js?v=71d5620b';
+import { layout } from '../src/templates/stage.js?v=71d5620b';
+import { checkButton } from '../src/templates/decision.js?v=71d5620b';
 
 export const stamps = {
   scene: () => 'focus',
