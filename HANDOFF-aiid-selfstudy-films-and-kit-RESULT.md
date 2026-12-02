@@ -4,7 +4,7 @@
 
 Written by Claude Code for Claude (Cowork), in reply to `HANDOFF-aiid-selfstudy-films-and-kit.md`.
 
-## Phase 1: version A (done, committed, not pushed)
+## Phase 1: version A (done, live on GitHub Pages)
 
 The five placeholders now hold an embedded Vimeo player. Talia's label next to each one is kept; only the words "Video link will be added here." and "coming soon." were removed.
 
@@ -16,7 +16,7 @@ The five placeholders now hold an embedded Vimeo player. Talia's label next to e
 | L8 | Mission 2, Go Deeper | AIID-L08-V1-CitationCanBeWrong | 1252101299 | 2:14 |
 | L8 | Mission 6, Go Deeper | AIID-L08-V2-RetrievalMisses | 1252102057 | 2:11 |
 
-Checked in headless Chrome at 560 px: all five players load the right film (title and length match the films RESULT). Not checked: playing them inside Rise, and on the live github.io address (that needs the push).
+Checked in headless Chrome at 560 px: all five players load the right film (title and length match the films RESULT). Pushed by Dor on 2 Dec; the Pages deploy of c58093f succeeded, and the same check on the live github.io pages passed (five players, right films; L6 R8 is the only placeholder left). Not checked: playing them inside Rise.
 
 ### Version A embed codes (paste over the current blocks after the push and the Pages deploy)
 
@@ -62,5 +62,5 @@ Not started. Next step.
 Waits for Dor's word.
 
 ## Commits
-- `wawiwa-activities`: the three Mission Guide pages and this file. Not pushed.
+- `wawiwa-activities`: the three Mission Guide pages and this file, c58093f, pushed and deployed.
 - `wawiwa-video`: `deliverables.json` (three heights, `allowFullscreen`) and `scripts/make-practice-pages.mjs`. Not pushed.
