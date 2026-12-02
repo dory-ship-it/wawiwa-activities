@@ -416,19 +416,15 @@ await arrive(page, 'K5');
 await goNext(page);
 await arrive(page, 'S26');
 {
+  // (2 Dec 2026) S26 is Noy's illustrated podcast film: no stops, Next opens when the film ends
   const s = S.S26;
-  const tr = await page.evaluate(() => [...document.querySelectorAll('.d2-pod-tr p')].map((x) => x.textContent.replace(/^\d*[^:]+: /, '')));
-  expect(JSON.stringify(tr) === JSON.stringify(s.podcast.script.map((l) => l.text)), `S26: the transcript holds the whole script (${tr.length} lines)`);
-  await page.waitForFunction(() => document.querySelector('.d2-audio').readyState >= 1);
-  await act(page, '[data-action="audioPlay"]');
-  await page.evaluate(() => { const a = document.querySelector('.d2-audio'); a.muted = true; a.currentTime = 31.4; }); // (22 Nov 2026: the audio is 1:00; observation 4 is spoken from 29.18 s to 33.6 s)
-  await wait(700);
-  const now = await page.evaluate(() => ({ cap: document.querySelector('.d2-tr-line[data-now="true"]')?.textContent || '', obs: document.querySelector('.d2-tr-line[data-now="true"]')?.dataset.obs, locked: document.querySelector('.w-next').dataset.locked }));
-  expect(now.obs === '4' && now.cap.length > 0 && now.locked === 'true', `S26: inside observation 4's line, observation ${now.obs} is highlighted, the line being spoken reads "${now.cap}", Next still locked`);
-  await page.evaluate(() => { const a = document.querySelector('.d2-audio'); a.currentTime = a.duration - 0.4; a.play(); });
-  await page.waitForFunction(() => document.querySelector('.w-next').dataset.locked === 'false', { timeout: 15000 }).catch(() => {});
-  await expectOpen(page, 'S26 heard to the end');
-  await expectLayout(page, 'S26 ended');
+  const head = await page.evaluate(() => ({ title: !!document.querySelector('.w-video-title'), label: document.querySelector('.w-video').getAttribute('aria-label') }));
+  expect(!head.title && head.label === s.title, `S26: the film is named "${head.label}" for screen readers, no title line on screen`);
+  await page.waitForFunction(() => document.querySelector('.w-video').readyState >= 2);
+  await act(page, '[data-action="bigplay"]');
+  await fast(page, () => document.querySelector('.w-next').dataset.locked === 'false', 'S26 end');
+  expect(await page.evaluate(() => document.querySelector('.w-stop-view').hidden), 'S26: the film ran to its end with no stop');
+  await expectOpen(page, 'S26 ended');
   await goNext(page);
 }
 await arrive(page, 'S26B');

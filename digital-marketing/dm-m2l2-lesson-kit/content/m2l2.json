@@ -1214,9 +1214,9 @@
         "tip": "Watch how one dimension goes from a question to a decision. The next screen has all eight.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video",
+      "instruction": "Watch: from a question to an insight",
       "pilotCopy": [
-        "instruction",
+        "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the film's opening line, its title and its closing line (the rest is dimension 01 of slides 7 to 9, with joining words)"
       ],
       "title": "One dimension, from a question to an insight",
@@ -1878,9 +1878,9 @@
         "tip": "Watch for the moment measurement has to start.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video. Answer the questions when it stops",
+      "instruction": "Watch: four principles of measurement",
       "pilotCopy": [
-        "instruction",
+        "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the two stop questions and their answers (built from s12 and its notes)"
       ],
       "title": "Four principles, before we plan anything",
@@ -2705,9 +2705,9 @@
         "tip": "Admitting the limits of your research makes you more useful to a client, not less.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video",
+      "instruction": "Watch: from research to a work plan",
       "pilotCopy": [
-        "instruction",
+        "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the film's opening line, its title line and its closing line (the rest is slide 16 with joining words)"
       ],
       "title": "Collecting information, analysing it, building a plan",
@@ -3529,130 +3529,55 @@
     {
       "id": "S26",
       "chapter": "ch5",
-      "template": "podcast",
-      "locked": "podcast",
+      "template": "video",
       "step": {
-        "verb": "Listen",
-        "icon": "volume"
+        "verb": "Watch",
+        "icon": "watch"
       },
-      "minutes": 3,
+      "minutes": 2,
       "coach": {
         "kind": "idea",
         "tip": "Listen for the one you disagree with. The argument is the value.",
         "tipDrafted": true
       },
-      "eyebrow": "A few broad observations",
-      "instruction": "Listen: things worth arguing about",
+      "instruction": "Watch: things worth arguing about",
       "pilotCopy": [
-        "instruction",
-        "hint",
-        "the opening line and the closing line of the script"
+        "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)"
       ],
-      "hint": "Press Play and listen to the end. The transcript is beside the player.",
-      "cover": {
-        "src": "assets/img/m2l2/ch5-simulations.jpg",
-        "position": "80% 28%",
-        "alt": "A woman in a VR headset in a calm, bright room",
-        "source": "the chapter 5 photo (ch5-simulations.jpg), reused; no new photo"
-      },
+      "title": "A few broad observations: things worth arguing about",
+      "showTitle": false,
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       },
-      "observations": [
-        "Market education is an expensive strategy. Where demand exists, concentrate on it and find a focused way to meet it.",
-        "Long-tail organic traffic takes a lot of time and a lot of newly created content. It is not a shortcut.",
-        "Competing against major players, monopolies or dominant players is hard. Think partnerships, a different business model, or a large budget.",
-        "Viral marketing and social networks are not stable or predictable business models.",
-        "Spread the investment across several marketing channels.",
-        "Build continuing synergy between the channels: social sharing helps SEO, organic optimisation helps paid keyword conversion, and so on.",
-        "It is difficult to get results if the website or the online activity does not have a clear purpose."
-      ],
       "media": {
-        "$comment": "Recorded again on 22 Nov 2026 with the calmer settings of the films' round 2 (ElevenLabs, eleven_multilingual_v2). Voice A: \"Laura - a top narration voice\" (GZ4PpFJV8ikEGUtBrjK7), the voice of the lesson's films. Voice B: \"Roger - Laid-Back, Casual, Resonant\" (CwhRBWXzGAHq8TQ4Fs17). Both: stability 0.50, similarity 0.80, style 0.15. The seven observations keep slide 26's words; the opening and closing lines are now full sentences. One take per script line, edge silence trimmed, joined with a breath between lines, loudnorm -16 LUFS, mono mp3 96 kbps. p1.en.vtt and p1.cues.json are timed from the takes. No music.",
-        "src": "assets/audio/p1.mp3",
+        "$comment": "Noy's illustrated podcast film (2 Dec 2026, made in another session: Self- Study/Digital Marketing/M2L2-podcast-illustrated). Two hosts talk through slide 26's seven observations; each observation appears as a card in the film. It replaces the audio podcast p1.mp3 (Dor: audio is never alone on a screen). Captions: the script's exact words, timed by local whisper word timings (Self- Study/Digital Marketing/M2L2-podcast-film: transcribe.py, build-captions.mjs). Noy will send an improved film: replace s26-podcast.mp4, rerun the two scripts for the captions, and update duration and length.",
+        "src": "assets/video/s26-podcast.mp4",
+        "poster": "assets/video/s26-podcast-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/audio/p1.en.vtt"
+            "src": "assets/video/s26-podcast.en.vtt"
           }
         ],
-        "cues": "assets/audio/p1.cues.json",
-        "duration": 60.41,
-        "length": "1:00",
-        "temp": false
+        "cues": "assets/video/s26-podcast.cues.json",
+        "duration": 115.433,
+        "length": "1:55",
+        "temp": false,
+        "captionPlaces": []
       },
-      "podcast": {
-        "voices": {
-          "A": "reads each observation word for word from slide 26",
-          "B": "only asks the question the speaker notes ask; never adds a fact"
-        },
-        "note": "Two voices, no names, no faces. Voice A closes on the last observation as the bridge to Module 3.",
-        "script": [
-          {
-            "voice": "A",
-            "text": "Here are a few broad observations, and some things worth arguing about."
-          },
-          {
-            "voice": "A",
-            "obs": 1,
-            "text": "Market education is an expensive strategy. Where demand exists, concentrate on it and find a focused way to meet it."
-          },
-          {
-            "voice": "A",
-            "obs": 2,
-            "text": "Long-tail organic traffic takes a lot of time and a lot of newly created content. It is not a shortcut."
-          },
-          {
-            "voice": "A",
-            "obs": 3,
-            "text": "Competing against major players, monopolies or dominant players is hard. Think partnerships, a different business model, or a large budget."
-          },
-          {
-            "voice": "A",
-            "obs": 4,
-            "text": "Viral marketing and social networks are not stable or predictable business models."
-          },
-          {
-            "voice": "B",
-            "obs": 4,
-            "text": "Is virality really not a business model?"
-          },
-          {
-            "voice": "A",
-            "obs": 5,
-            "text": "Spread the investment across several marketing channels."
-          },
-          {
-            "voice": "A",
-            "obs": 6,
-            "text": "Build continuing synergy between the channels: social sharing helps SEO, organic optimisation helps paid keyword conversion, and so on."
-          },
-          {
-            "voice": "A",
-            "obs": 7,
-            "text": "It is difficult to get results if the website or the online activity does not have a clear purpose."
-          },
-          {
-            "voice": "A",
-            "obs": 7,
-            "text": "In the next module, you will build that website."
-          }
-        ]
+      "stops": [],
+      "advance": "after-video-end",
+      "production": {
+        "note": "The illustrated podcast: slide 26's seven observations as a conversation between two hosts, the observation cards inside the film, the Wawiwa end card. The old audio podcast (p1.mp3 and its transcript) stays in assets/audio, unused."
       },
       "tracking": [],
-      "suspend": [
-        "heard to the end"
-      ],
       "sources": [
         "s26",
         "s26 notes",
         "s37 (the closing line)"
       ],
-      "words": {
-        "max": 121,
-        "why": "slide 26's seven observations stay on screen word for word, beside the player"
-      }
+      "photo": false
     },
     {
       "id": "S26B",
@@ -3779,9 +3704,9 @@
         "tip": "Follow one number through the funnel, then ask what a sale costs.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video. Answer the questions when it stops",
+      "instruction": "Watch: the funnel, and what a sale costs",
       "pilotCopy": [
-        "instruction",
+        "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the two stop questions and their answers (built from s28, s29 and their notes)"
       ],
       "title": "The funnel, and what a sale costs",
