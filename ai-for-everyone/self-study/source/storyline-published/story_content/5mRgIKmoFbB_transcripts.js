@@ -1,0 +1,5 @@
+
+(function() {
+    const data = {"transcripts":[{"name":"captions","cues":[{"start":569,"text":"Hey there,"},{"start":1330,"text":"I'm Tanya,"},{"start":2410,"text":"your AI guide and co-pilot today."},{"start":5570,"text":"We'll break down AI and generative AI,"},{"start":8770,"text":"how they've evolved,"},{"start":10010,"text":"and how AI is reshaping marketing,"},{"start":12649,"text":"making tasks easier."},{"start":14270,"text":"By the end,"},{"start":15060,"text":"you'll know what Gen AI can do and how to start."},{"start":19129,"text":"Mark,"},{"start":19610,"text":"our AI narrator,"},{"start":20809,"text":"will summarize key points and sometimes say what's on the screen."},{"start":25409,"text":"Sound good?"},{"start":26319,"text":"Let's get rolling."}]}]};
+    window.globalLoadJsAsset('story_content/5mRgIKmoFbB_transcripts.js', JSON.stringify(data));
+})();

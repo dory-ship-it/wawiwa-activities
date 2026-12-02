@@ -1,0 +1,74 @@
+{
+ "$comment": "Source fixes approved by Dor on 2 Dec 2026 (chat). Apply to the ENGLISH content right after extraction (P1); i18n/pt-PT.json is keyed on the fixed English. The original Storyline block in Rise is not edited (it needs the .story file and Storyline 360).",
+ "text": [
+  {
+   "screen": 3,
+   "from": "Grasp the fundamentals of Generative AI and its applications in marketing. Understand the business and legal considerations, pros and cons of using Generative AI in marketing.",
+   "to": "Grasp the fundamentals of Generative AI and its applications at work. Understand the business and legal considerations, pros and cons of using Generative AI at work.",
+   "why": "AI for Everyone is not a marketing course (copied from GenAI for Marketing)"
+  },
+  {
+   "screen": 3,
+   "from": "Develop skills in crafting effective AI prompts for marketing planning, content creation, graphic design, video, SEO, and more.",
+   "to": "Develop skills in crafting effective AI prompts for planning, content creation, graphic design, video, SEO, and more.",
+   "why": "same"
+  },
+  {
+   "screen": 3,
+   "from": "Get ready to familiarize yourself with additional AI tools that pop up every day and create a personal/professional strategy for lifelong learning to stay ahead of machines as human marketing talent.",
+   "to": "Get ready to familiarize yourself with additional AI tools that pop up every day and create a personal/professional strategy for lifelong learning to stay ahead of machines as human talent.",
+   "why": "same"
+  },
+  {
+   "screen": 8,
+   "from": " OpenAI's GPT-3 language model (ChatGPT) is released to the public, demonstrating remarkable abilities in natural language processing. ",
+   "to": " OpenAI's GPT-3.5 language model (ChatGPT) is released to the public, demonstrating remarkable abilities in natural language processing. ",
+   "why": "ChatGPT launched in Nov 2022 on GPT-3.5, not GPT-3"
+  },
+  {
+   "screen": 8,
+   "from": "The world enters an AI revolution that continues since. ",
+   "to": "The world enters an AI revolution that has continued ever since. ",
+   "why": "grammar"
+  },
+  {
+   "screen": 8,
+   "from": "The weights of nodes is based on training/experience.",
+   "to": "The weights of the nodes are based on training/experience.",
+   "why": "grammar (end of the neural network paragraph)",
+   "match": "substring"
+  },
+  {
+   "screen": 13,
+   "from": "(Less dominant: Facebook Llama)",
+   "to": "(Less dominant: Meta Llama)",
+   "why": "Llama is Meta's model"
+  },
+  {
+   "screen": 4,
+   "field": "title (slide menu and tab)",
+   "from": "Introduction and Transformation of Marketing by Generative AI",
+   "to": "What is Generative AI, Prompting, Use Cases & Text Generation",
+   "why": "menu title was the marketing course's; now matches the screen"
+  }
+ ],
+ "media": [
+  {
+   "screen": 3,
+   "object": "5mRgIKmoFbB",
+   "file": "story_content/video_6HbJqqIXfNO_9_56_580x386.mp4",
+   "what": "Avatar video (Tanya), 27.9 s",
+   "cut": "Remove the words 'and how AI is reshaping marketing, making tasks easier.' The source VTT puts them between the end of 'how they've evolved,' (09.770) and the start of 'By the end,' (14.270). Find the exact silence edges with ffmpeg silencedetect inside 09.70-14.35 and cut there (about 4.4 s), video and audio together, with a 0.12 s crossfade so the face does not jump hard.",
+   "result": "We'll break down AI and generative AI, how they've evolved. By the end, you'll know what Gen AI can do and how to start."
+  },
+  {
+   "screen": 3,
+   "object": "narrator audio (captions 5ja3woZkoe3)",
+   "file": "story_content/6GMs0qeAUBD_44100_56_0.mp3",
+   "what": "Narrator, 20.2 s",
+   "cut": "Remove the words 'and how it's transforming marketing' inside the cue 'generative AI basics and how it's transforming marketing,' (06.130-09.670). Word timings are needed: run faster-whisper or openai-whisper (base.en, word_timestamps) on this one file in a temporary venv. Cut from the end of 'basics' to the end of 'marketing' (keep the comma pause). If no word timing can be produced, do NOT cut: leave this file unchanged and report it.",
+   "result": "We'll cover the essentials, generative AI basics, prompt engineering for smarter content and SEO. Top AI tools. And how to keep learning with AI to stay ahead of the curve."
+  }
+ ],
+ "rules": "Originals stay untouched in source/storyline-published/. Edited media go to assets/media/ with a -fixed suffix and the content JSON points there. Re-time the EN VTT after each cut (drop the removed cues, apply enNew, shift the later cues). Check the screen 3 timeline: nothing may wait for the old media end time. Listen-check by reporting the new durations and the cut points."
+}

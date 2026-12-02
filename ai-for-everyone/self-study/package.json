@@ -1,0 +1,16 @@
+{
+  "name": "aife-self-study",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI for Everyone · Optional Pre-workshop Self-Study: the Storyline block rebuilt as code, English and European Portuguese, with its build check and text-fit test",
+  "type": "module",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "test:fit": "node tools/test-fit.mjs",
+    "test": "npm run check && node tools/test-fit.mjs --narration --nav",
+    "serve": "python3 -m http.server 8124 --directory ."
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

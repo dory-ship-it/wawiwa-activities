@@ -1,0 +1,479 @@
+{
+ "$comment": "pt-PT strings for the AI for Everyone self-study (22 screens). runs: exact English run text -> Portuguese. Lookup order: exact run; then the run trimmed (re-apply the original leading/trailing spaces); then a run with line breaks is split on \\r\\n|\\r|\\n and each line looked up. titles: per-screen title for the slide menu and the tab. captions: cue-by-cue, matched to the source VTT by the 'en' text; timings come from the source VTT. A cue with drop:true is removed (its audio is cut, see en-fixes.json); a cue with enNew gets that English text in the EN captions and is re-timed after the cut.",
+ "lang": "pt-PT",
+ "source": {
+  "rise": "https://rise.articulate.com/authoring/Y5VbtBgcdX_CU3odT023EhvfYT0hNmJW",
+  "lesson": "Optional Pre-workshop Self-Study",
+  "storyline": "https://articulateusercontent.com/rise/courses/Y5VbtBgcdX_CU3odT023EhvfYT0hNmJW/B0B5fTMzrg0TfRU-/story.html",
+  "read": "2026-12-02"
+ },
+ "footer": {
+  "en": "© Wawiwa Tech",
+  "pt": "© Wawiwa Tech"
+ },
+ "titles": {
+  "en": {
+   "1": "AI awareness - Generative AI for Productivity and Creativity",
+   "2": "Nice to meet you…",
+   "3": "Our Learning Goals",
+   "4": "What is Generative AI, Prompting, Use Cases & Text Generation",
+   "5": "What we’ll cover today…",
+   "6": "What is Artificial Intelligence?",
+   "7": "Evolution of AI - 1950’s",
+   "8": "Evolution of AI - 1980’s",
+   "9": "What is Machine Learning?",
+   "10": "What is Generative AI?",
+   "11": "Narrow vs. General AI",
+   "12": "Why are we making a drama over AI?",
+   "13": "Evolution of GenAI Technologies over the last year or so",
+   "14": "A ChatGPT Poem",
+   "15": "A Perplexity Market Research",
+   "16": "Images",
+   "17": "Image to few-second Video",
+   "18": "Deep Fake is becoming EASY…… Viggle.ai",
+   "19": "Video: avatars are taking front stage…",
+   "20": "Video",
+   "21": "Audio and Songs",
+   "22": "Today, there’s an AI Tool for Everything!"
+  },
+  "pt": {
+   "1": "Sensibilização para a IA - IA Generativa para Produtividade e Criatividade",
+   "2": "Muito prazer…",
+   "3": "Os nossos objetivos de aprendizagem",
+   "4": "O que é a IA Generativa, Prompts, Casos de Uso e Geração de Texto",
+   "5": "O que vamos abordar hoje…",
+   "6": "O que é a Inteligência Artificial?",
+   "7": "Evolução da IA - anos 50",
+   "8": "Evolução da IA - anos 80",
+   "9": "O que é a aprendizagem automática?",
+   "10": "O que é a IA Generativa?",
+   "11": "IA Restrita vs. IA Geral",
+   "12": "Porquê tanto drama à volta da IA?",
+   "13": "Evolução das tecnologias de IA Generativa no último ano",
+   "14": "Um poema do ChatGPT",
+   "15": "Um estudo de mercado com o Perplexity",
+   "16": "Imagens",
+   "17": "De imagem a vídeo de poucos segundos",
+   "18": "Os deepfakes estão a ficar FÁCEIS…… Viggle.ai",
+   "19": "Vídeo: os avatares estão a ganhar protagonismo…",
+   "20": "Vídeo",
+   "21": "Áudio e canções",
+   "22": "Hoje, há uma ferramenta de IA para tudo!"
+  }
+ },
+ "runs": {
+  "AI awareness - Generative AI for Productivity and Creativity": "Sensibilização para a IA - IA Generativa para Produtividade e Criatividade",
+  "Nice to meet you…": "Muito prazer…",
+  "Our Learning Goals": "Os nossos objetivos de aprendizagem",
+  "Understand Generative AI: ": "Compreender a IA Generativa: ",
+  "Grasp the fundamentals of Generative AI and its applications at work. Understand the business and legal considerations, pros and cons of using Generative AI at work.": "Dominar os fundamentos da IA Generativa e as suas aplicações no trabalho. Compreender as questões de negócio e legais, e as vantagens e desvantagens de usar a IA Generativa no trabalho.",
+  "Practice Prompt Engineering: ": "Praticar engenharia de prompts: ",
+  "Develop skills in crafting effective AI prompts for planning, content creation, graphic design, video, SEO, and more.": "Desenvolver competências para criar prompts de IA eficazes para planeamento, criação de conteúdos, design gráfico, vídeo, SEO e muito mais.",
+  "Use AI Tools for your daily jobs: ": "Usar ferramentas de IA no dia a dia: ",
+  "Learn about the leading Generative AI tools and learn how to integrate them in your work for creativity, planning, and execution.": "Conhecer as principais ferramentas de IA Generativa e aprender a integrá-las no seu trabalho para criatividade, planeamento e execução.",
+  "Prepare yourself for lifelong learning alongside AI: ": "Preparar-se para aprender ao longo da vida com a IA: ",
+  "Get ready to familiarize yourself with additional AI tools that pop up every day and create a personal/professional strategy for lifelong learning to stay ahead of machines as human talent.": "Conhecer as novas ferramentas de IA que surgem todos os dias e criar uma estratégia pessoal/profissional de aprendizagem ao longo da vida, para se manter à frente das máquinas como talento humano.",
+  "What is Generative AI, Prompting, Use Cases &": "O que é a IA Generativa, Prompts, Casos de Uso e",
+  "Text Generation": "Geração de Texto",
+  "What we’ll cover today…": "O que vamos abordar hoje…",
+  "Intro to Generative AI:": "Introdução à IA Generativa:",
+  "What is AI and Generative AI?": "O que é a IA e a IA Generativa?",
+  "Evolution and current state of AI technologies": "Evolução e estado atual das tecnologias de IA",
+  "How Generative AI is Transforming work:": "Como a IA Generativa está a transformar o trabalho:",
+  "Tasks made easy or different as a result of AI": "Tarefas que a IA tornou mais fáceis ou diferentes",
+  "The transition of traditional roles to AI-driven models": "A transição das funções tradicionais para modelos orientados pela IA",
+  "ChatGPT and Large Language Models": "O ChatGPT e os Grandes Modelos de Linguagem",
+  "Deep dive into ChatGPT and other large language models": "Análise aprofundada do ChatGPT e de outros grandes modelos de linguagem",
+  "Understanding their role and capabilities": "Compreender o seu papel e as suas capacidades",
+  "Introduction to Prompt Engineering and talking with machines": "Introdução à engenharia de prompts e à conversa com máquinas",
+  "What is Artificial Intelligence?": "O que é a Inteligência Artificial?",
+  "Definition: ": "Definição: ",
+  "Artificial Intelligence (AI) is the simulation of human intelligence processes by machines, especially computer systems.": "A Inteligência Artificial (IA) é a simulação dos processos da inteligência humana por máquinas, sobretudo por sistemas informáticos.",
+  "Examples:": "Exemplos:",
+  "Smart assistants (Siri, Alexa)": "Assistentes inteligentes (Siri, Alexa)",
+  "Online translators": "Tradutores online",
+  "Recommendation systems": "Sistemas de recomendação",
+  "Robotic vacuum cleaners": "Aspiradores robô",
+  "Autonomous vehicles": "Veículos autónomos",
+  "Healthcare diagnostics": "Diagnóstico médico",
+  "Evolution of AI": "Evolução da IA",
+  "*Drag the slider to learn more": "*Arraste o cursor para saber mais",
+  "The Stanford Cart, a small robot controlled by AI, becomes the first to navigate itself successfully.": "O Stanford Cart, um pequeno robô controlado por IA, torna-se o primeiro a deslocar-se sozinho com sucesso.",
+  "The first intelligent industrial robot, the Famulus, is built in Germany.": "É construído na Alemanha o primeiro robô industrial inteligente, o Famulus.",
+  "The first AI program, called ELIZA, is created by Joseph Weizenbaum at MIT. It simulates a conversation with a psychotherapist, though it has no real understanding of the conversation.": "Joseph Weizenbaum cria no MIT o primeiro programa de IA, chamado ELIZA. Simula uma conversa com um psicoterapeuta, embora não compreenda realmente a conversa.",
+  "The term \"artificial intelligence\" is coined by John McCarthy at the Dartmouth Conference, which is considered the birth of AI as a field of study.": "John McCarthy cria o termo «inteligência artificial» na Conferência de Dartmouth, considerada o nascimento da IA como área de estudo.",
+  "Alan Turing publishes his famous paper \"Computing Machinery and Intelligence,\" which introduces the idea of the \"Turing Test\" as a way to evaluate machine intelligence.": "Alan Turing publica o seu famoso artigo «Computing Machinery and Intelligence», que introduz a ideia do «Teste de Turing» como forma de avaliar a inteligência das máquinas.",
+  "November 2022:": "Novembro de 2022:",
+  " OpenAI's GPT-3.5 language model (ChatGPT) is released to the public, demonstrating remarkable abilities in natural language processing. ": " O modelo de linguagem GPT-3.5 da OpenAI (ChatGPT) é disponibilizado ao público e demonstra capacidades notáveis de processamento de linguagem natural. ",
+  "The world enters an AI revolution that has continued ever since. ": "O mundo entra numa revolução da IA que continua até hoje. ",
+  "Artificial Intelligence, interest over time (2004-2024), Google Trends": "Inteligência Artificial, interesse ao longo do tempo (2004-2024), Google Trends",
+  "AlphaGo, an AI created by Google's DeepMind, defeats a world champion in the complex game of ": "O AlphaGo, uma IA criada pela DeepMind da Google, derrota um campeão mundial no complexo jogo de ",
+  "Go": "Go",
+  ".": ".",
+  "IBM's Watson becomes the first AI system to win the quiz show ": "O Watson da IBM torna-se o primeiro sistema de IA a vencer o concurso televisivo ",
+  "Jeopardy!": "Jeopardy!",
+  ", beating human champions.": ", derrotando campeões humanos.",
+  "Google starts working on ": "A Google começa a trabalhar em ",
+  "self-driving cars": "carros autónomos",
+  ", which use AI to navigate roads and obey traffic laws.": ", que usam IA para circular nas estradas e cumprir as regras de trânsito.",
+  "The DARPA Grand Challenge is won by Stanley, an autonomous ": "O DARPA Grand Challenge é ganho pelo Stanley, um ",
+  "robotic vehicle that navigated": "veículo robótico autónomo que percorreu",
+  " a 132-mile desert course.": " um percurso de 132 milhas (cerca de 212 km) no deserto.",
+  "IBM's Deep Blue becomes the first computer program to defeat a world champion in a chess match, beating Garry Kasparov.": "O Deep Blue da IBM torna-se o primeiro programa de computador a derrotar um campeão mundial numa partida de xadrez, vencendo Garry Kasparov.",
+  "The first neural network-based AI system, NETtalk, is developed to allow computers to understand human speech.": "É desenvolvido o NETtalk, o primeiro sistema de IA baseado em redes neuronais, para permitir aos computadores compreender a fala humana.",
+  "What is a Neural Network?": "O que é uma rede neuronal?",
+  "A type of artificial intelligence system that is loosely modeled after the human brain. Just like the brain is made up of interconnected neurons, a neural network is made up of interconnected nodes or units. Each node is a tiny computational machine that receives some input, does a simple operation on that input, and then passes the result on to other connected nodes. The weights of the nodes are based on training/experience.": "Um tipo de sistema de inteligência artificial vagamente inspirado no cérebro humano. Tal como o cérebro é formado por neurónios interligados, uma rede neuronal é formada por nós ou unidades interligados. Cada nó é uma pequena máquina de cálculo que recebe uma entrada, faz uma operação simples sobre ela e passa o resultado a outros nós ligados. O peso de cada nó baseia-se no treino/experiência.",
+  "What is Machine Learning?": "O que é a aprendizagem automática?",
+  "Traditional Machine Learning: ": "Aprendizagem automática tradicional: ",
+  "Rule-based systems, decision trees, support vector machines.": "Sistemas baseados em regras, árvores de decisão, máquinas de vetores de suporte.",
+  "Deep Learning: ": "Aprendizagem profunda (Deep Learning): ",
+  "Neural networks with multiple hidden layers, capable of learning complex patterns.": "Redes neuronais com várias camadas ocultas, capazes de aprender padrões complexos.",
+  "What is Generative AI?": "O que é a IA Generativa?",
+  "Generative AI Revolution:": "Revolução da IA Generativa:",
+  "Programs and algorithms that use": "Programas e algoritmos que usam",
+  "deep learning to ": "aprendizagem profunda para ",
+  "create new ": "criar novos ",
+  "text": "textos",
+  ",": ",",
+  "images": "imagens",
+  ", ": ", ",
+  "audio": "áudio",
+  "video": "vídeo",
+  ", and other": " e outros",
+  "creative content": "conteúdos criativos",
+  " per textual": " a partir de",
+  "commands of the user.": "instruções escritas do utilizador.",
+  "Narrow vs. General AI": "IA Restrita vs. IA Geral",
+  "General AI": "IA Geral",
+  "Narrow AI": "IA Restrita",
+  "Artificial General Intelligence (AGI)": "Inteligência Artificial Geral (AGI)",
+  "*Click to learn more": "*Clique para saber mais",
+  "A type of AI that can understand, learn, and apply knowledge across a wide range of tasks, ": "Um tipo de IA capaz de compreender, aprender e aplicar conhecimento numa grande variedade de tarefas, ",
+  "matching or exceeding human intelligence.": "igualando ou superando a inteligência humana.",
+  "Capable of understanding, learning, and performing any intellectual task that a human can.": "Capaz de compreender, aprender e realizar qualquer tarefa intelectual que um ser humano consiga.",
+  "Specialized in performing specific tasks, such as image recognition or language translation.": "Especializada em tarefas específicas, como o reconhecimento de imagens ou a tradução de línguas.",
+  "Why are we making a drama over AI?": "Porquê tanto drama à volta da IA?",
+  "78% of companies now use AI in operations (2026)": "78% das empresas já usam IA nas operações (2026)",
+  "77% prioritize reskilling as their #1 AI workforce strategy (2025)": "77% dão prioridade à requalificação como principal estratégia de IA para as suas equipas (2025)",
+  "59% of workers will need training by 2030 — yet 11% risk being left behind": "59% dos trabalhadores vão precisar de formação até 2030, mas 11% arriscam ficar para trás",
+  "For professionals: AI adoption is no longer optional, and your upskilling with AI will determine your competitive edge.": "Para os profissionais: adotar a IA já não é opcional, e a atualização das suas competências em IA vai determinar a sua vantagem competitiva.",
+  "Evolution of GenAI Technologies": "Evolução das tecnologias de IA Generativa",
+  "Large Language Models (LLMs) - now mostly Multimodal": "Grandes Modelos de Linguagem (LLMs) - hoje quase todos multimodais",
+  "OpenAI’s ChatGPT": "ChatGPT da OpenAI",
+  "Anthropic’s Claude": "Claude da Anthropic",
+  "Google’s Gemini": "Gemini da Google",
+  "Perplexity.ai": "Perplexity.ai",
+  "(Less dominant: Meta Llama)": "(Menos dominante: Llama da Meta)",
+  "A ChatGPT Poem": "Um poema do ChatGPT",
+  "Generate with AI": "Gerar com IA",
+  "A Perplexity Market Research": "Um estudo de mercado com o Perplexity",
+  "https://www.perplexity.ai/": "https://www.perplexity.ai/",
+  "Click this image to find out more": "Clique nesta imagem para saber mais",
+  "Images": "Imagens",
+  "Midjourney, ChatGPT, Ideogram, Canva, Adobe, …": "Midjourney, ChatGPT, Ideogram, Canva, Adobe, …",
+  "*Click the arrows to see more": "*Clique nas setas para ver mais",
+  "Image to few-second Video": "De imagem a vídeo de poucos segundos",
+  "Video tools become publicly available and better:": "As ferramentas de vídeo ficam acessíveis ao público e cada vez melhores:",
+  "Gemini VEO3, Kling, Seedance, Runway, Pika, Luma, HeyGen, Haiper": "Gemini VEO3, Kling, Seedance, Runway, Pika, Luma, HeyGen, Haiper",
+  "Deep Fake is becoming EASY…… Viggle.ai": "Os deepfakes estão a ficar FÁCEIS…… Viggle.ai",
+  "Video: avatars are taking front stage…": "Vídeo: os avatares estão a ganhar protagonismo…",
+  "This Wawiwa video is promoting this course and it features a VEED-created avatar.": "Este vídeo da Wawiwa promove este curso e apresenta um avatar criado com o VEED.",
+  "Video": "Vídeo",
+  "Kling and Seedance are the current leaders of the AI video category…": "O Kling e o Seedance lideram atualmente a categoria de vídeo com IA…",
+  "Audio and Songs": "Áudio e canções",
+  "ElevenLabs, Suno, Udio, …": "ElevenLabs, Suno, Udio, …",
+  "*Click the speakers to listen": "*Clique nos altifalantes para ouvir",
+  "Today, there’s an AI Tool for Everything!": "Hoje, há uma ferramenta de IA para tudo!",
+  "(and Gemini, Claude, Perplexity, Llama)": "(e Gemini, Claude, Perplexity, Llama)",
+  "Midjourney": "Midjourney",
+  "(and Photoshop, Ideogram, Dall-E, …)": "(e Photoshop, Ideogram, Dall-E, …)",
+  "1": "1",
+  "1950": "1950",
+  "1956": "1956",
+  "1965": "1965",
+  "1972": "1972",
+  "1979": "1979",
+  "1986": "1986",
+  "1997": "1997",
+  "2005": "2005",
+  "2009": "2009",
+  "2011": "2011",
+  "2016": "2016",
+  "2022": "2022"
+ },
+ "ui": {
+  "Menu": "Menu",
+  "Prev": "Anterior",
+  "Next": "Seguinte",
+  "Previous": "Anterior",
+  "Submit": "Submeter",
+  "Slide": "Diapositivo",
+  "Navigation": "Navegação",
+  "Course progress": "Progresso do curso",
+  "Slide menu": "Menu de diapositivos",
+  "Play narration": "Reproduzir narração",
+  "Pause narration": "Pausar narração",
+  "Show captions": "Mostrar legendas",
+  "Hide captions": "Ocultar legendas",
+  "Enter full-screen": "Ecrã inteiro",
+  "Exit full-screen": "Sair do ecrã inteiro",
+  "YouTube video": "Vídeo do YouTube",
+  "The lesson could not load. ": "Não foi possível carregar a lição. ",
+  "START": "COMEÇAR",
+  "Type your first name": "Escreva o seu primeiro nome",
+  "| Confidential": "| Confidencial",
+  "Change language": "Mudar de idioma"
+ },
+ "captions": {
+  "5mRgIKmoFbB": {
+   "screen": 3,
+   "what": "Avatar video (Tanya), 28 s",
+   "cues": [
+    {
+     "en": "Hey there,",
+     "pt": "Olá!"
+    },
+    {
+     "en": "I'm Tanya,",
+     "pt": "Eu sou a Tanya,"
+    },
+    {
+     "en": "your AI guide and co-pilot today.",
+     "pt": "a sua guia e copiloto de IA de hoje."
+    },
+    {
+     "en": "We'll break down AI and generative AI,",
+     "pt": "Vamos explicar a IA e a IA generativa,"
+    },
+    {
+     "en": "how they've evolved,",
+     "enNew": "how they've evolved.",
+     "pt": "como evoluíram."
+    },
+    {
+     "en": "and how AI is reshaping marketing,",
+     "drop": true
+    },
+    {
+     "en": "making tasks easier.",
+     "drop": true
+    },
+    {
+     "en": "By the end,",
+     "pt": "No final,"
+    },
+    {
+     "en": "you'll know what Gen AI can do and how to start.",
+     "pt": "vai saber o que a IA generativa consegue fazer e como começar."
+    },
+    {
+     "en": "Mark,",
+     "pt": "O Mark,"
+    },
+    {
+     "en": "our AI narrator,",
+     "pt": "o nosso narrador de IA,"
+    },
+    {
+     "en": "will summarize key points and sometimes say what's on the screen.",
+     "pt": "vai resumir os pontos principais e, por vezes, ler o que está no ecrã."
+    },
+    {
+     "en": "Sound good?",
+     "pt": "Parece-lhe bem?"
+    },
+    {
+     "en": "Let's get rolling.",
+     "pt": "Vamos começar."
+    }
+   ]
+  },
+  "5ja3woZkoe3": {
+   "screen": 3,
+   "what": "Narrator audio, 20 s",
+   "cues": [
+    {
+     "en": "Hey there,",
+     "pt": "Olá!"
+    },
+    {
+     "en": "I'm your built-in narrator.",
+     "pt": "Sou o narrador deste curso."
+    },
+    {
+     "en": "I will also guide you through this course.",
+     "pt": "Também vou servir de guia ao longo do curso."
+    },
+    {
+     "en": "We'll cover the essentials,",
+     "pt": "Vamos abordar o essencial:"
+    },
+    {
+     "en": "generative AI basics and how it's transforming marketing,",
+     "enNew": "generative AI basics,",
+     "pt": "as bases da IA generativa,"
+    },
+    {
+     "en": "prompt engineering for smarter content and SEO.",
+     "pt": "a engenharia de prompts para conteúdos e SEO mais inteligentes."
+    },
+    {
+     "en": "Top AI tools.",
+     "pt": "As principais ferramentas de IA."
+    },
+    {
+     "en": "And how to keep learning with AI to stay ahead of the curve.",
+     "pt": "E como continuar a aprender com a IA para se manter na linha da frente."
+    }
+   ]
+  },
+  "6FxuIoGHztM": {
+   "screen": 5,
+   "what": "Narrator reads the agenda, 31 s",
+   "cues": [
+    {
+     "en": "Intro to Generative AI:\nWhat is AI and Generative AI?\nEvolution and current",
+     "pt": "Introdução à IA Generativa:\nO que é a IA e a IA Generativa?\nEvolução e estado"
+    },
+    {
+     "en": "state of AI technologies\nHow Generative AI is Transforming work:\nTasks made",
+     "pt": "atual das tecnologias de IA\nComo a IA Generativa está a transformar o trabalho:\nTarefas que a IA"
+    },
+    {
+     "en": "easy or different as a result of AI\nThe transition of traditional roles",
+     "pt": "tornou mais fáceis ou diferentes\nA transição das funções tradicionais"
+    },
+    {
+     "en": "to AI-driven models\nChatGPT and Large Language Models\nDeep dive into ChatGPT",
+     "pt": "para modelos orientados pela IA\nO ChatGPT e os Grandes Modelos de Linguagem\nAnálise aprofundada do ChatGPT"
+    },
+    {
+     "en": "and other large language models\nUnderstanding their role and capabilities",
+     "pt": "e de outros grandes modelos de linguagem\nCompreender o seu papel e as suas capacidades"
+    },
+    {
+     "en": "Introduction to Prompt Engineering and talking with machines",
+     "pt": "Introdução à engenharia de prompts e à conversa com máquinas"
+    }
+   ]
+  },
+  "5nFVT0EVT71": {
+   "screen": 6,
+   "what": "Narrator, 41 s",
+   "cues": [
+    {
+     "en": "Artificial Intelligence AI is the simulation of human intelligence by machines—especially",
+     "pt": "A Inteligência Artificial, ou IA, é a simulação da inteligência humana por máquinas, sobretudo"
+    },
+    {
+     "en": "computer systems. That’s our working definition.\nSo what does that look",
+     "pt": "por sistemas informáticos. É a nossa definição de trabalho.\nComo é que isto se vê"
+    },
+    {
+     "en": "like in real life?\nSmart assistants like Siri and Alexa that listen and",
+     "pt": "na vida real?\nAssistentes inteligentes como a Siri e a Alexa, que ouvem e"
+    },
+    {
+     "en": "act.\nOnline translators that swap languages on the fly.\nRecommendation systems",
+     "pt": "agem.\nTradutores online que mudam de língua num instante.\nSistemas de recomendação"
+    },
+    {
+     "en": "that nudge you toward the next song, show, or product.\nRobotic vacuum cleaners",
+     "pt": "que lhe sugerem a próxima música, série ou produto.\nAspiradores robô"
+    },
+    {
+     "en": "that map your space and learn better routes.\nAutonomous vehicles making",
+     "pt": "que mapeiam o espaço e aprendem percursos melhores.\nVeículos autónomos que"
+    },
+    {
+     "en": "sense of the road in real time.\nAnd healthcare diagnostics spotting patterns",
+     "pt": "interpretam a estrada em tempo real.\nE diagnósticos médicos que detetam padrões"
+    },
+    {
+     "en": "in scans and labs faster than we could alone.\nBottom line: AI is machines",
+     "pt": "em exames e análises mais depressa do que conseguiríamos sozinhos.\nEm resumo: a IA são máquinas"
+    },
+    {
+     "en": "doing human-like thinking—at speed and scale.”",
+     "pt": "a pensar de forma semelhante à humana, com rapidez e em grande escala."
+    }
+   ]
+  },
+  "5pFLqYvbGcK": {
+   "screen": 9,
+   "what": "Narrator, 6 s",
+   "cues": [
+    {
+     "en": "Let’s dive into the awesome world of machine learning:\nThere are 2 types",
+     "pt": "Vamos mergulhar no fantástico mundo da aprendizagem automática:\nExistem 2 tipos"
+    },
+    {
+     "en": "of machine learning",
+     "pt": "de aprendizagem automática"
+    }
+   ]
+  },
+  "5j0P0Rf4Yi4": {
+   "screen": 10,
+   "what": "Narrator, 11 s",
+   "cues": [
+    {
+     "en": "Generative AI Revolution: Programs and algorithms that use deep learning",
+     "pt": "Revolução da IA Generativa: programas e algoritmos que usam aprendizagem profunda"
+    },
+    {
+     "en": "to create new text, images, audio, video, and other creative content per",
+     "pt": "para criar novos textos, imagens, áudio, vídeo e outros conteúdos criativos a partir"
+    },
+    {
+     "en": "textual commands of the user.",
+     "pt": "de instruções escritas do utilizador."
+    }
+   ]
+  },
+  "6nrL4HNpJTw": {
+   "screen": 14,
+   "what": "The ChatGPT poem, read aloud after 'Generate with AI', 24 s",
+   "cues": [
+    {
+     "en": "In the world of marketing, AI’s the new king,\nChanging the game, hear the",
+     "pt": "No mundo do marketing, a IA é a nova rainha,\nMuda as regras do jogo, ouça o"
+    },
+    {
+     "en": "future sing,\nGenerative tools, making magic on the screen,\nTurning dreams",
+     "pt": "futuro que se avizinha,\nFerramentas generativas a fazer magia no ecrã,\nTransformam sonhos"
+    },
+    {
+     "en": "into plans, like you’ve never seen.\nAI in marketing, it’s the way to go,",
+     "pt": "em planos como nunca se viu.\nIA no marketing é o caminho a seguir,"
+    },
+    {
+     "en": "Boosting creativity, making campaigns flow,\nWith Wawiwa, the future’s bright,",
+     "pt": "Mais criatividade, campanhas a fluir,\nCom a Wawiwa, o futuro é brilhante,"
+    },
+    {
+     "en": "AI tools shining, day and night.",
+     "pt": "Ferramentas de IA a brilhar a todo o instante."
+    }
+   ]
+  },
+  "6DKaRbr3Xhv": {
+   "screen": 15,
+   "what": "Avatar, 1.4 s",
+   "cues": [
+    {
+     "en": "Click me to find out more.",
+     "pt": "Clique em mim para saber mais."
+    }
+   ]
+  }
+ },
+ "flags": [
+  "Glossary choices to confirm: 'Sensibilização para a IA' (AI awareness), 'aprendizagem automática' (machine learning), 'aprendizagem profunda' (deep learning), 'IA Restrita / IA Geral' (narrow / general AI), 'engenharia de prompts', 'atualização de competências' (upskilling), 'requalificação' (reskilling).",
+  "Address form: formal, without 'você' and without gender (imperative 'Clique', 'Arraste'; 'o seu').",
+  "The voices on screens 3, 5, 6, 9, 10, 14 and 15 stay in English; Portuguese captions show automatically in Portuguese mode.",
+  "Text inside pictures stays in English: the ChatGPT poem screenshot (14), the Perplexity screenshot (15), tool logos, the Google Trends chart (8).",
+  "Source fixes approved by Dor on 2 Dec 2026, applied to English and Portuguese (see i18n/en-fixes.json): no marketing references in the screen 3 goals, the screen 3 avatar video and the screen 3 narrator (both cut), GPT-3.5 on screen 8, Meta Llama on screen 13, two grammar fixes on screen 8, menu title of screen 4.",
+  "Left as it is: the ChatGPT poem on screen 14 is about marketing; it is an example of ChatGPT output (screenshot and voice)."
+ ]
+}
