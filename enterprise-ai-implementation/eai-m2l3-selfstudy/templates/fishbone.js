@@ -1,16 +1,17 @@
 // fishbone: the Ishikawa diagram of deck slide 12, kept from the slide (the pain as the head, six bones).
 //   learn  (F3, dark ground) the fish draws itself once: the head with the pain, the spine back from it, then the six
 //          bones one after another, each with its name and what to look for (the booklet's lines). Presentation.
-//   sort   (F5, light ground) the same fish with the case's pain; cause cards in a tray under it. Click a card, then
-//          a bone (or Enter on each). Judged at once, Rise style: a right drop stays on its bone with a check; a wrong
-//          one says why and goes back; two misses place it. Bones that get no card stay empty, and the closing line
-//          says why. One graded matching interaction: each card's first bone ("1.people,2.process").
+//   sort   (F5, light ground) the same fish with the case's pain; cause cards in a tray under it. Drag a card onto a
+//          bone (or click a card, then a bone). Two Checks, nothing judged while placing (Noy, 29 Nov 2026): see the
+//          sort below. Bones that get no card stay empty, and the closing line says why. One graded matching
+//          interaction, the final placements ("1.people,2.process").
 // Content: head, bones [{ id, name, hint }] (top three first), cards [{ n, text, bone, feedback: { correct, wrong } }],
 // closing (the line after the last card), label (the key pill).
-import { h, reducedMotion } from '../src/util.js?v=044f9db2';
-import { glyph } from '../src/icons.js?v=044f9db2';
-import { layout } from '../src/templates/stage.js?v=044f9db2';
-import { dragDrop } from '../src/drag.js?v=044f9db2';
+import { h, reducedMotion } from '../src/util.js?v=21c77f7e';
+import { glyph } from '../src/icons.js?v=21c77f7e';
+import { layout } from '../src/templates/stage.js?v=21c77f7e';
+import { dragDrop } from '../src/drag.js?v=21c77f7e';
+import { checkButton } from '../src/templates/decision.js?v=21c77f7e';
 
 const W = 1000, H = 300, SPINE = 150;
 // the bones' outer ends (label boxes) and where they meet the spine
@@ -65,45 +66,82 @@ export const fishbone = {
       return { unmount() {} };
     }
 
-    // sort
+    // sort. Tries (Noy, 29 Nov 2026, DECISIONS.md): a drag gets two Checks and nothing is judged while placing. The
+    // learner places every cause (a placed cause goes back to the tray on a click), then Check: the wrong ones turn red,
+    // without their bone; the right ones stay. Check locks until every red one was moved. The second Check (or a first
+    // with all right) puts every cause on its bone, the moved ones dashed, with the why. Only the final answer counts:
+    // one matching interaction, sent once at the deciding Check ("1.people,2.process").
     const trackingId = screen.tracking[0].id;
-    const first = {}, misses = {};
-    let picked = null;
+    const at = {};               // card n -> bone id it sits on now
+    let checks = 0, finished = false;
+    const red = new Set();       // cards marked wrong at the first Check, still on their wrong bone
     const tray = h('div', { class: 'm-fish-tray', role: 'group', 'aria-label': screen.trayLabel });
-    // round 3 (Noy: "is it a drag? it does not work"): a real drag (the kit's dragDrop: pointer, click then click, keys)
     const cards = screen.cards.map((c) => {
       const b = h('button', { class: 'm-fish-card', type: 'button', 'aria-pressed': 'false', dataset: { n: String(c.n) } }, c.text);
       tray.append(b);
-      return { c, b };
+      return { c, b, li: null };
     });
-    const place = (c, bone, right) => {
-      const x = boneEls.find((y) => y.b.id === bone);
-      x.placed.append(h('li', { dataset: { result: right ? 'correct' : 'placed' } }, glyph('g-check-b', { size: 14 }), h('span', {}, c.text)));
-      cards.find((y) => y.c === c).b.remove();
+    const check = !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), (ui.checkWhy.fishbone || ui.checkWhy.place)) : null;
+    // kit 0.2.3: Check sits in the footer's row, centred between Previous and Next, as on every two-Check screen
+    const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
+    const sync = () => {
+      if (!check || finished) return;
+      const all = cards.every((y) => at[y.c.n]);
+      check.disabled = !all || red.size > 0;
+      check.setWhy(red.size ? ui.checkWhy.red : (ui.checkWhy.fishbone || ui.checkWhy.place));
     };
-    const done = () => {
-      const response = screen.cards.map((c) => `${c.n}.${first[c.n]}`).join(',');
-      const right = screen.cards.every((c) => first[c.n] === c.bone);
-      ctx.answer({ trackingId, response, result: right ? 'correct' : 'wrong' });
-      zones.setFeedback({ state: 'correct', text: screen.closing });
-      ctx.complete();
-      ctx.unlockNext({ focus: true });
+    // a placed cause on its bone: a button that sends it back to the tray (until the lesson judges it)
+    const put = (y, bone, state) => {
+      y.li?.remove();
+      const x = boneEls.find((z) => z.b.id === bone);
+      const back = state === 'open' || state === 'wrong';
+      y.li = h('li', { dataset: { result: state === 'open' ? 'placed-open' : state } },
+        state === 'correct' || state === 'moved' ? glyph('g-check-b', { size: 14 }) : null,
+        // kit 0.2.2 (WCAG 2.1.1): a placed or red cause is a button; Enter sends it back; a red one says "Not quite."
+        back ? h('button', { class: 'm-fish-back', type: 'button', 'aria-label': state === 'wrong' ? `${y.c.text}. ${ui.feedback.wrongPrefix}` : y.c.text, onclick: () => takeBack(y) }, y.c.text) : h('span', {}, y.c.text));
+      x.placed.append(y.li);
+      at[y.c.n] = bone;
+      y.b.remove();
     };
-    // a drop on a bone: judged at once (Rise style). Returns what the drag module does with the card.
+    const takeBack = (y) => {
+      if (finished) return;
+      y.li?.remove(); y.li = null; delete at[y.c.n]; red.delete(y.c.n);
+      tray.append(y.b); y.b.focus(); // the same card element: its drag listeners are still on it
+      sync();
+    };
     const drop = (cardEl, x) => {
-      const c = cards.find((y) => y.b === cardEl).c;
-      first[c.n] ??= x.b.id;
-      let res;
-      if (x.b.id === c.bone) { place(c, c.bone, true); zones.setFeedback({ state: 'correct', text: c.feedback.correct }); live.textContent = c.feedback.correct; res = 'placed'; }
-      else {
-        misses[c.n] = (misses[c.n] || 0) + 1;
-        x.el.classList.add('m-flash'); setTimeout(() => x.el.classList.remove('m-flash'), 700);
-        if (misses[c.n] >= 2) { place(c, c.bone, false); zones.setFeedback({ state: 'wrong', verdict: ui.feedback.revealed, text: c.feedback.wrong }); res = 'placed'; }
-        else { zones.setFeedback({ state: 'wrong', text: c.feedback.wrong }); res = 'returned'; }
-      }
-      if (!tray.children.length) done(); else if (res === 'placed') tray.querySelector('button')?.focus();
-      return res;
+      const y = cards.find((z) => z.b === cardEl);
+      put(y, x.b.id, 'open');
+      live.textContent = '';
+      tray.querySelector('button')?.focus();
+      sync();
+      return 'placed';
     };
+    const finish = (focus) => {
+      finished = true;
+      const response = screen.cards.map((c) => `${c.n}.${at[c.n]}`).join(',');
+      const right = screen.cards.every((c) => at[c.n] === c.bone);
+      if (!ctx.revisit) ctx.answer({ trackingId, response, result: right ? 'correct' : 'wrong' });
+      const moved = cards.filter((y) => at[y.c.n] !== y.c.bone);
+      cards.forEach((y) => put(y, y.c.bone, at[y.c.n] === y.c.bone ? 'correct' : 'moved'));
+      if (checkRow) checkRow.hidden = true;
+      zones.setFeedback(moved.length
+        ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: moved[0].c.feedback.wrong }
+        : { state: 'correct', text: screen.closing });
+      ctx.complete();
+      ctx.unlockNext({ focus });
+    };
+    function doCheck() {
+      checks += 1;
+      const wrong = cards.filter((y) => at[y.c.n] !== y.c.bone);
+      if (!wrong.length || checks >= 2) { finish(true); return; }
+      cards.forEach((y) => { if (at[y.c.n] === y.c.bone) put(y, at[y.c.n], 'correct'); });
+      // Noy, 30 Nov 2026: the right ones stay on their bones, the wrong ones go back to the tray (marked, without their bone)
+      wrong.forEach((y) => { takeBack(y); y.b.dataset.back = 'true'; y.b.setAttribute('aria-label', `${y.c.text}. ${ui.feedback.wrongPrefix}`); });
+      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
+      sync();
+      wrong[0].b.focus(); // the first cause that went back, for the keyboard
+    }
     boneEls.forEach((x) => { x.id = x.b.id; }); // the drag module passes the target's id
     const dd = dragDrop({ ui, live, targets: boneEls, nameOf: (el) => el.textContent, onDrop: (el, id) => drop(el, boneEls.find((x) => x.id === id)), picked: ui.drag.pickedPlace || ui.drag.picked });
     cards.forEach((y) => dd.add(y.b));
@@ -119,10 +157,11 @@ export const fishbone = {
       return [{ point: () => grab, carry: first, hold: 120 }, { point: () => ({ x: box.left + box.width * 0.5, y: box.top + box.height * 0.62 }), hold: 900 }];
     } }) : null;
     if (g) headEl.append(h('span', { class: 'w-head-tools m-fish-tools' }, g.button));
-    layout(ctx, 'fish', headEl, h('div', { class: 'm-fish-wrap m-fish-sort' }, fish, h('div', { class: 'm-fish-row' }, tray, h('div', { class: 'm-fish-bandbox' }, zones.band))), live);
+    layout(ctx, 'fish', headEl, h('div', { class: 'm-fish-wrap m-fish-sort' }, fish, h('div', { class: 'm-fish-row' }, tray, h('div', { class: 'm-fish-bandbox' }, zones.band))), checkRow, live);
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
-    if (ctx.revisit) { screen.cards.forEach((c) => place(c, c.bone, true)); zones.setFeedback({ state: 'correct', text: screen.closing }); ctx.unlockNext({ focus: false }); }
+    if (check) sync();
+    if (ctx.revisit) { cards.forEach((y) => put(y, y.c.bone, 'correct')); finished = true; zones.setFeedback({ state: 'correct', text: screen.closing }); ctx.unlockNext({ focus: false }); }
     else ctx.need(ui.footer.need.fishbone);
     return { unmount() {} };
   },

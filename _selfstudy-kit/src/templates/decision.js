@@ -783,15 +783,20 @@ function fields(ctx) {
   });
   const check = checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.fields);
   const head = h('div', { class: 'w-head-row w-head-q' }, zones.instruction, h('span', { class: 'w-head-tools' }, screen.header ? h('span', { class: 'w-field-chip' }, screen.header) : null));
+  // kit 0.2.3 (Noy, 30 Nov 2026): Check at the bottom, centred between Previous and Next, as in the other two-Check
+  // types (it was at the band's right end)
+  const checkRow = !ctx.revisit ? h('div', { class: 'w-check-dock' }, check) : null;
   // (the list in a column left of the rows, read first: above them the panel ran past its 41cqw limit)
   layout(ctx, 'focus', sheet('focus w-sheet-fields', head, h('div', { class: 'w-fields-grid' + (solo ? ' w-fields-solo' : '') }, cardList,
-    h('ol', { class: 'w-wb-fields', dataset: { interaction: '' } }, rows.map((x) => x.el))), zones.band));
-  zones.setHintVisible(true); // the hint on the band's row, beside the attempt marker and Check
+    h('ol', { class: 'w-wb-fields', dataset: { interaction: '' } }, rows.map((x) => x.el))), zones.band), checkRow);
+  zones.setHintVisible(true); // the hint on the band's row, beside the attempt marker
   zones.setFeedback({ state: 'hint', text: screen.hint });
-  if (!ctx.revisit) { zones.setTool(check); zones.setAttempts(1, max); }
+  if (!ctx.revisit) zones.setAttempts(1, max);
   const ready = () => { check.disabled = done || rows.some((x) => !x.sel.value); if (!check.disabled) pointAtCheck(ctx, check); };
   const setRow = (x, res) => {
     x.el.dataset.result = res;
+    // (kit 0.2.2) a red row's select says so to screen readers too
+    if (res === 'wrong') x.sel.setAttribute('aria-invalid', 'true'); else x.sel.removeAttribute('aria-invalid');
     paintAnswer(x.el, res, ui);
     x.state.textContent = res === 'correct' ? ui.feedback.correctPrefix : res === 'wrong' ? ui.feedback.wrongPrefix : '';
   };
@@ -820,18 +825,19 @@ function fields(ctx) {
       return;
     }
     zones.setAttempts(tries + 1, max);
-    // FX4 (Dor stuck here): the wrong rows are emptied (they keep their red mark), Check says why it is
-    // locked, and the strip says what to do
-    wrong.forEach((x) => { x.sel.value = ''; });
-    check.setWhy(ui.checkWhy.red);
-    zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed }); // (nothing says which card belongs where)
+    // kit 0.2.3 (Noy, 30 Nov 2026: "the right answers stay, the mistakes go back to their place"): the right rows
+    // stay and lock; the wrong rows are emptied, with no red mark left (FX4 kept it); Check locks until each has a
+    // card again, and the strip says what to do (nothing says which card belongs where)
+    rows.forEach((x) => { if (wrong.includes(x)) { x.sel.value = ''; setRow(x, ''); } else x.sel.disabled = true; });
+    check.setWhy(ui.checkWhy.fields);
+    zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongCleared || ui.feedback.wrongBack });
     check.disabled = true; // a changed row unlocks it again
     wrong[0].sel.focus();
   }
   function finish(focus) {
     done = true;
     rows.forEach((x) => { x.sel.disabled = true; });
-    zones.setTool();
+    if (checkRow) checkRow.hidden = true;
     zones.setAttempts(null);
     ctx.complete();
     ctx.unlockNext({ focus });

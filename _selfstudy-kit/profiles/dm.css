@@ -24,6 +24,12 @@
 .d-head { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 30px; }
 /* the eyebrow over a heading: A's pill (kit 0.2.0, K4; DECISIONS.md: a pill, never a box, never uppercase) */
 .d-eyebrow { display: inline-flex; align-items: center; gap: 8.96px; margin: 0 0 8px; padding: 6.4px 15.36px; border-radius: 25.6px; background: var(--wl-keypill-bg); font: 700 16.64px/normal var(--wl-font-ui); color: var(--wl-teal-ink); }
+/* kit 0.2.2: the pill is 5.5px taller than 0.1.0's box (34.8 against 29.3), and every heading under it had moved
+   down onto what follows (DM M2 L2's report table: the heading touched it). Over a heading at the top of a screen
+   the pill grows up into the free space instead, so the heading and the content keep their 0.1.0 places on every
+   DM screen with an eyebrow (B-kit's lesson option table-low is no longer needed). The pill inside a panel (the
+   poll, the home practice) stays in the panel's flow. */
+.d-head > .d-eyebrow { margin-top: -5.5px; }
 .d-head .w-instruction { margin: 0; font: 800 38px/1.1 var(--wl-font-ui); letter-spacing: -.8px; color: var(--wl-ink); }
 .w-stage[data-ground="darkblur"] .d-head .w-instruction { color: var(--wl-white); }
 .w-stage[data-ground="darkblur"] .d-eyebrow { color: var(--wl-aqua-text); background: rgba(255, 255, 255, .1); }
@@ -539,7 +545,8 @@
 
 /* ---------- S30: the weekly report ---------- */
 .d2-data { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 26px; align-items: start; }
-.w-main[data-layout="dm2-data"] .d2 { top: 114px; }
+/* (kit 0.2.2: 120 from 114; the table sat 5px under the heading even in 0.1.0, 11px now) */
+.w-main[data-layout="dm2-data"] .d2 { top: 120px; }
 .d2-dt-wrap { display: grid; gap: 10px; }
 .d2-dt { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--wl-line); border-radius: var(--wl-radius-card); background: var(--wl-white); box-shadow: var(--wl-card-shadow); overflow: hidden; }
 .d2-dt th, .d2-dt td { height: 46px; padding: 0 12px; text-align: right; border-bottom: 1px solid var(--wl-line); font: 400 16.5px/1.2 var(--wl-font-ui); color: var(--wl-body-ink); white-space: nowrap; }

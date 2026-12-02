@@ -83,7 +83,7 @@
 
 /* the depth gauge beside the shaft: from the symptom at the top to the root cause at the bottom */
 .m-depth { width: 118px; margin-right: 26px; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 8px; padding: 4px 0 8px; }
-.m-depth span { font: 700 14px/1.2 var(--wl-font-label); letter-spacing: 1.2px; text-transform: uppercase; color: var(--wl-aqua-text); text-align: center; }
+.m-depth span { font: 700 14px/1.2 var(--wl-font-label); letter-spacing: 0; color: var(--wl-aqua-text); text-align: center; }
 .m-depth i { width: 4px; border-radius: 4px; background: linear-gradient(rgba(159, 211, 205, .2), var(--wl-turquoise)); position: relative; }
 .m-depth i::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 12px; height: 12px; border-right: 4px solid var(--wl-turquoise); border-bottom: 4px solid var(--wl-turquoise); transform: translateX(-50%) rotate(45deg); }
 
@@ -96,7 +96,7 @@
 
 /* the pain, at the surface */
 .m-why-surface { padding: 12px 22px; border-radius: var(--wl-radius-card); background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .2); gap: 16px; }
-.m-surface-label, .m-root-label { font: 700 14px/1 var(--wl-font-label); letter-spacing: 1.2px; text-transform: uppercase; color: var(--wl-aqua-text); flex: none; }
+.m-surface-label, .m-root-label { font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-aqua-text); flex: none; }
 .m-surface-text { font: 700 22px/1.25 var(--wl-font-ui); color: var(--wl-white); }
 
 /* one level: the W badge (W and its number), "Why?", the answer */
@@ -173,7 +173,7 @@
 .m-part-row { display: grid; grid-template-columns: 40px 130px 1fr; align-items: center; gap: 14px; padding: 9px 16px; border-radius: var(--wl-radius-card);
   background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); }
 .m-part-n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 800 16px/1 var(--wl-font-label); background: var(--wl-turquoise); color: var(--wl-o1-ground); }
-.m-part-label { font: 700 14px/1.2 var(--wl-font-label); letter-spacing: 1.2px; text-transform: uppercase; color: var(--wl-aqua-text); }
+.m-part-label { font: 700 14px/1.2 var(--wl-font-label); letter-spacing: 0; color: var(--wl-aqua-text); }
 .m-part-text { font: 600 19px/1.3 var(--wl-font-ui); color: var(--wl-white); }
 
 /* ---------- guide (templates/guide.js, E1) ---------- */
@@ -329,7 +329,7 @@
 .m-cv-sec-head { display: flex; align-items: center; gap: 10px; color: var(--wl-teal-ink); padding-bottom: 2px; }
 .m-cv-sec-head h2 { margin: 0; font: 800 17px/1.1 var(--wl-font-ui); color: var(--wl-ink); }
 .m-cv-field { display: grid; gap: 5px; }
-.m-cv-label { font: 700 14px/1.1 var(--wl-font-label); color: var(--wl-muted); letter-spacing: .6px; text-transform: uppercase; }
+.m-cv-label { font: 700 14px/1.1 var(--wl-font-label); color: var(--wl-muted); letter-spacing: 0; }
 .m-cv-value { font: 600 16px/1.3 var(--wl-font-ui); color: var(--wl-body-ink); min-height: 40px; display: flex; align-items: center; }
 .m-cv-line { min-height: 40px; display: flex; align-items: flex-end; padding-bottom: 6px; border-bottom: 1.5px dotted var(--wl-line-strong); }
 .m-cv-when { font: 600 14px/1 var(--wl-font-ui); color: var(--wl-idle-ink); }
@@ -453,7 +453,7 @@
 .m-t3-title { margin: 2px 0 0; font: 800 30px/1.1 var(--wl-font-ui); color: var(--wl-white); letter-spacing: -.4px; }
 .m-t3-text { margin: 4px 0 0; font: 400 19px/1.4 var(--wl-font-ui); color: var(--wl-glass-text); }
 .m-t3-case { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .2); display: grid; gap: 4px; }
-.m-t3-case span { font: 700 14px/1 var(--wl-font-label); letter-spacing: 1.2px; text-transform: uppercase; color: var(--wl-aqua-text); }
+.m-t3-case span { font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-aqua-text); }
 .m-t3-case b { font: 700 18px/1.35 var(--wl-font-ui); color: var(--wl-white); }
 .m-t3-foot { position: absolute; left: 64px; bottom: 96px; }
 .m-t3-toggle { color: var(--wl-white) !important; border-color: rgba(255, 255, 255, .5) !important; background: transparent !important; }
@@ -547,7 +547,7 @@
 .m-op { position: absolute; left: 50%; transform: translateX(-50%); top: 178px; width: 1130px; background: var(--wl-white); border-radius: 8px;
   box-shadow: 0 1px 0 var(--wl-line), 0 30px 60px -36px rgba(15, 42, 61, .45); overflow: hidden; }
 .m-op-band { display: flex; align-items: center; gap: 16px; padding: 0 22px 0 26px; height: 50px; background: var(--wl-ink); color: var(--wl-white); }
-.m-op-kicker { font: 800 15px/1 var(--wl-font-label); letter-spacing: 2px; text-transform: uppercase; }
+.m-op-kicker { font: 800 15px/1 var(--wl-font-label); letter-spacing: 0; }
 .m-op-id { font: 700 14px/1 var(--wl-font-label); color: var(--wl-turquoise); letter-spacing: 1px; padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, .25); }
 .m-op-client { font: 600 15px/1 var(--wl-font-ui); color: var(--wl-glass-text); }
 .m-op-meter { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 var(--wl-font-ui); color: var(--wl-white); }
@@ -559,7 +559,7 @@
 .m-op-zone { padding: 16px 22px 18px; display: grid; align-content: start; gap: 8px; }
 .m-op-zone + .m-op-zone { border-left: 1px solid var(--wl-line); }
 .m-op-problem { background: var(--wl-ivory); }
-.m-op-zone-h { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font: 800 14px/1 var(--wl-font-label); letter-spacing: 1.6px; text-transform: uppercase; color: var(--wl-teal-ink); }
+.m-op-zone-h { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font: 800 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-teal-ink); }
 .m-op-field { display: grid; gap: 4px; }
 .m-op-label { font: 700 14px/1.1 var(--wl-font-label); color: var(--wl-muted); }
 .m-op-value { font: 600 16px/1.3 var(--wl-font-ui); color: var(--wl-body-ink); }
@@ -573,7 +573,7 @@
 .m-op-why { display: flex; align-items: center; gap: 10px; height: 26px; padding-left: 14px; }
 .m-op-why i { width: 2px; height: 26px; background: var(--wl-turquoise); position: relative; }
 .m-op-why i::after { content: ""; position: absolute; left: -4px; bottom: -2px; width: 8px; height: 8px; border-right: 2px solid var(--wl-turquoise); border-bottom: 2px solid var(--wl-turquoise); transform: rotate(45deg); }
-.m-op-why span { font: 700 14px/1 var(--wl-font-label); letter-spacing: 1px; text-transform: uppercase; color: var(--wl-teal-ink); }
+.m-op-why span { font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-teal-ink); }
 .m-op-root { padding: 8px 12px; border-left: 3px solid var(--wl-turquoise); background: var(--wl-white); border-radius: 0 6px 6px 0; }
 .m-op-small .m-op-value { font-size: 15px; }
 /* the people: two figures */
@@ -624,7 +624,7 @@
 .m-bldg { position: relative; padding: 0 10px; }
 .m-bldg-roof { display: block; position: relative; height: 46px; margin: 0 -10px; }
 .m-bldg-roof::before { content: ""; position: absolute; inset: 0; background: var(--wl-ink); clip-path: polygon(6% 100%, 50% 0, 94% 100%); }
-.m-bldg-roof b { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 800 13px/1 var(--wl-font-label); letter-spacing: 1.6px; text-transform: uppercase; color: var(--wl-white); }
+.m-bldg-roof b { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 800 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-white); }
 .m-bldg-floors { gap: 0 !important; border: 2px solid var(--wl-ink); border-top: 0; background: var(--wl-ivory); }
 .m-bldg-floor { display: grid !important; grid-template-columns: 44px 1fr 74px; align-items: center; gap: 12px; padding: 7px 12px; border-top: 1px solid var(--wl-line-strong); }
 .m-bldg-floor:first-child { border-top: 2px solid var(--wl-ink); }
@@ -667,7 +667,7 @@
 .w-stage:is([data-styles~="process-or-tool"], [data-styles~="library-match"]) .w-situation-now { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
 .w-stage:is([data-styles~="process-or-tool"], [data-styles~="library-match"]) .w-sit-top { background: var(--wl-ink); border-radius: 6px; padding: 18px 24px; }
 .w-stage:is([data-styles~="process-or-tool"], [data-styles~="library-match"]) .w-sit-text { color: var(--wl-white) !important; }
-.w-stage:is([data-styles~="process-or-tool"], [data-styles~="library-match"]) .w-sit-head .w-sit-kicker { font: 700 14px/1 var(--wl-font-label); letter-spacing: 1.4px; text-transform: uppercase; color: var(--wl-teal-ink); }
+.w-stage:is([data-styles~="process-or-tool"], [data-styles~="library-match"]) .w-sit-head .w-sit-kicker { font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-teal-ink); }
 .w-stage[data-styles~="process-or-tool"] .w-ans-two { background: var(--wl-ivory); border: 1.5px solid var(--wl-line-strong); }
 .w-stage[data-styles~="process-or-tool"] .w-ans-two[aria-pressed="true"] { border-color: var(--wl-navy); box-shadow: 0 0 0 3px var(--wl-press-ring); }
 .w-stage:is([data-styles~="process-or-tool"], [data-styles~="library-match"]) .w-sit-done { background: var(--wl-ivory); border: 1px solid var(--wl-line); box-shadow: none; }
@@ -1066,7 +1066,7 @@
 .m-t3-draw2 .card { fill: rgba(255, 255, 255, .12); stroke: var(--wl-aqua-text); stroke-width: 2; }
 .m-t3-draw2 .el { fill: none; stroke: rgba(255, 255, 255, .4); stroke-width: 2; }
 .m-t3-draw2 .wb { fill: var(--wl-o1-ground); stroke: var(--wl-turquoise); stroke-width: 2.5; }
-.m-t3-draw2 .wt { fill: var(--wl-turquoise); font: 800 12px var(--wl-font-ui); text-anchor: middle; }
+.m-t3-draw2 .wt { fill: var(--wl-turquoise); font: 800 14px var(--wl-font-ui); text-anchor: middle; }
 .m-t3-draw2 .rootbox { fill: rgba(90, 179, 170, .28); stroke: var(--wl-turquoise); stroke-width: 2.5; }
 .m-t3-draw2 .ft { fill: rgba(90, 179, 170, .14); stroke: var(--wl-aqua-text); stroke-width: 3; stroke-linejoin: round; }
 .m-t3-draw2 .sp { stroke: var(--wl-turquoise); stroke-width: 4; stroke-linecap: round; }
@@ -1115,10 +1115,10 @@
 .w-video-head > .w-instruction:only-child { margin-top: 28px; }
 /* F0: each column centred (drawing, number, name, line): the page reads centred, not pulled left; words on the drawings */
 .m-t3-col { justify-items: center; text-align: center; }
-.m-t3-draw2 .lb { fill: var(--wl-white); font: 700 13px var(--wl-font-ui); text-anchor: middle; }
+.m-t3-draw2 .lb { fill: var(--wl-white); font: 700 14px var(--wl-font-ui); text-anchor: middle; }
 /* F3, F5: "The pain" over the head's text; the text kept inside the head's outline (narrower, a touch higher) */
 .m-fish .m-fish-head, .w-stage[data-ground="dots"] .m-fish .m-fish-head { left: 822px; width: 136px; display: grid; gap: 2px; justify-items: center; transform: translateY(-56%); }
-.m-fish-headlabel { font: 700 12px/1 var(--wl-font-label); letter-spacing: 1.2px; text-transform: uppercase; color: var(--wl-aqua-text); }
+.m-fish-headlabel { font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-aqua-text); }
 .m-fish .m-fish-head b, .m-fish-sort .m-fish .m-fish-head b { font-size: 16px; line-height: 1.2; }
 .w-stage[data-ground="dots"] .m-fish-headlabel { color: var(--wl-teal-ink); }/* G1: the ring on the speaker's face, sized per person (content people[].ring); the rest of the room dims so the
    speaker is unmistakable; the wave moves while the line plays */
@@ -1163,7 +1163,7 @@
 .m-tier-name { margin: 0; font: 800 25px/1.1 var(--wl-font-ui); color: var(--wl-white); }
 .m-tier-ex { margin: 0; font: 400 17px/1.4 var(--wl-font-ui); color: var(--wl-glass-text); }
 .m-tier-run { margin: auto 0 0; display: grid; gap: 3px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, .08); }
-.m-tier-run span { font: 700 12px/1 var(--wl-font-label); letter-spacing: 1px; text-transform: uppercase; color: var(--wl-aqua-text); }
+.m-tier-run span { font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-aqua-text); }
 .m-tier-run b { font: 700 16px/1.3 var(--wl-font-ui); color: var(--wl-white); }
 .m-tier-key { margin: 10px 0 0; text-align: center; font: 700 21px/1.3 var(--wl-font-ui); color: var(--wl-white); }
 
@@ -1176,12 +1176,12 @@
 .m-st-left { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font: 700 16px/1.2 var(--wl-font-ui); color: var(--wl-muted); }
 .m-st-centre { display: grid; gap: 22px; justify-items: center; }
 .m-st-doc { position: relative; width: 100%; max-width: 470px; min-height: 236px; padding: 24px 28px; border-radius: 10px; background: var(--wl-white); border: 1px solid var(--wl-line); box-shadow: 0 30px 60px rgba(15, 42, 61, .18); }
-.m-st-kind { font: 700 13px/1 var(--wl-font-label); letter-spacing: 1px; text-transform: uppercase; color: var(--wl-muted); }
+.m-st-kind { font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-muted); }
 .m-st-title { margin: 8px 0 8px; font: 800 28px/1.15 var(--wl-font-ui); color: var(--wl-ink); }
 .m-st-line { margin: 0; font: 400 18px/1.4 var(--wl-font-ui); color: var(--wl-text-2); }
 .m-st-rules { margin-top: 14px; display: grid; gap: 10px; } .m-st-rules i { height: 8px; border-radius: 4px; background: var(--wl-stone); }
 .m-st-rules i:nth-child(2) { width: 78%; } .m-st-rules i:nth-child(3) { width: 60%; }
-.m-st-mark { --c: var(--wl-teal); position: absolute; right: 24px; bottom: 26px; padding: 6px 14px; border: 4px solid var(--c); border-radius: 10px; color: var(--c); font: 800 24px/1 var(--wl-font-ui); letter-spacing: 2px; text-transform: uppercase; transform: rotate(-11deg); background: rgba(255, 255, 255, .85); }
+.m-st-mark { --c: var(--wl-teal); position: absolute; right: 24px; bottom: 26px; padding: 6px 14px; border: 4px solid var(--c); border-radius: 10px; color: var(--c); font: 800 24px/1 var(--wl-font-ui); letter-spacing: .5px; transform: rotate(-11deg); background: rgba(255, 255, 255, .85); }
 .m-st-mark[data-tier="public"] { --c: var(--wl-teal-ink); } .m-st-mark[data-tier="internal"] { --c: var(--wl-teal); } .m-st-mark[data-tier="confidential"] { --c: var(--wl-navy); } .m-st-mark[data-tier="restricted"] { --c: var(--wl-error); }
 .m-st-stamps { display: flex; justify-content: center; gap: 14px; }
 .m-st-stamp { --c: rgb(207, 233, 229); display: grid; justify-items: center; gap: 6px; width: 112px; padding: 8px 4px 10px; border: 2px solid transparent; border-radius: 14px; background: transparent; cursor: pointer; font: 800 15px/1.1 var(--wl-font-ui); color: var(--wl-ink); }
@@ -1213,7 +1213,7 @@
 .m-ga { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 168px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: start; }
 .m-ga-left { display: grid; gap: 14px; }
 .m-ga-opp { margin: 0; padding: 12px 18px; border-radius: 12px; background: var(--wl-keypill-bg); font: 700 19px/1.3 var(--wl-font-ui); color: var(--wl-ink); }
-.m-ga-opp span { display: block; margin-bottom: 2px; font: 700 13px/1 var(--wl-font-label); letter-spacing: 1px; text-transform: uppercase; color: var(--wl-teal-ink); }
+.m-ga-opp span { display: block; margin-bottom: 2px; font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-teal-ink); }
 .m-ga-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .m-ga-row { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 16px; align-items: center; padding: 10px 16px; border-radius: 12px; background: var(--wl-white); border: 1px solid var(--wl-line); box-shadow: var(--wl-card-shadow); }
 .m-ga-row h2 { margin: 0; font: 800 19px/1.2 var(--wl-font-ui); color: var(--wl-ink); }
@@ -1239,7 +1239,7 @@
 .m-ga-score { margin: 4px 0 0; font: 800 52px/1 var(--wl-font-ui); color: var(--wl-ink); } .m-ga-score span { font-size: 24px; color: var(--wl-muted); }
 .m-ga-cap { margin: 4px 0 0; font: 700 16px/1.2 var(--wl-font-ui); color: var(--wl-text-2); }
 .m-ga-open { margin: 2px 0 0; min-height: 20px; font: 600 15px/1.2 var(--wl-font-ui); color: var(--wl-navy); }
-.m-ga-time-label { margin: 0 0 8px; font: 700 14px/1 var(--wl-font-label); letter-spacing: 1px; text-transform: uppercase; color: var(--wl-muted); }
+.m-ga-time-label { margin: 0 0 8px; font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-muted); }
 .m-ga-track2 { position: relative; height: 16px; border-radius: 8px; background: var(--wl-stone); }
 .m-ga-time-fill { position: absolute; inset: 0 auto 0 0; width: 20%; border-radius: 8px; background: linear-gradient(90deg, var(--wl-turquoise), var(--wl-coral)); transition: width .8s var(--wl-ease-enter); }
 .m-ga-ticks { display: flex; justify-content: space-between; margin: 8px 0 0; font: 700 15px/1 var(--wl-font-ui); color: var(--wl-text-2); }
@@ -1255,7 +1255,7 @@
 .d-float .w-band-row { display: none; }
 .d2 { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 134px; bottom: 90px; }
 .d2 [hidden] { display: none !important; }
-.d2-box-label { margin: 0; font: 700 14px/normal var(--wl-font-label); letter-spacing: .05em; text-transform: uppercase; color: var(--wl-teal-ink); }
+.d2-box-label { margin: 0; font: 700 14px/normal var(--wl-font-label); letter-spacing: 0; color: var(--wl-teal-ink); }
 .d2-podcast { display: grid; grid-template-columns: 430px minmax(0, 1fr); gap: 36px; align-items: start; }
 .d2-pod { display: grid; gap: 16px; padding: 24px 26px; border-radius: var(--wl-radius-panel); background: var(--wl-o1-ground); box-shadow: var(--wl-panel-shadow); }
 .d2-pod-row { display: flex; align-items: center; gap: 16px; }
@@ -1290,5 +1290,390 @@
 .m-ga-score { font-size: 44px; } .m-ga-score span { font-size: 21px; }
 .m-ga-key { font-size: 16px; }.m-st { height: auto; }
 .m-st[data-done="true"] { grid-template-columns: minmax(0, 560px); justify-content: center; }
-.m-st[data-done="true"] > :not(.m-st-trays) { display: none; }/* H3: the transcript ends above Previous / Next (it scrolls inside) */
-.d2-pod-tr { max-height: 360px; }
+.m-st[data-done="true"] > :not(.m-st-trays):not(.m-st-right) { display: none; }/* H3: the transcript ends above Previous / Next (it scrolls inside) */
+.d2-pod-tr { max-height: 360px; }/* the card's save note (round 4, 29 Nov 2026): small, at the foot of the steps pane, on every card screen */
+.m-oc-side { display: flex; flex-direction: column; }
+.m-oc-savenote { margin: auto 0 0; padding-top: 14px; display: flex; gap: 8px; align-items: flex-start; font: 600 14px/1.4 var(--wl-font-ui); color: var(--wl-aqua-text); }
+.m-oc-savenote svg { flex: none; margin-top: 2px; }/* B3: the card is taller with its save note, so the line moves beside it, under the fan of cards */
+.m-tc-line { left: calc(max(64px, (100% - 1152px) / 2) + 720px); width: 432px; top: 470px; }.m-tc[data-beat="3"] .m-tc-right { height: 230px; }
+.m-tc-line { top: 372px; }.m-tc[data-beat="3"] { height: 230px; }
+/* ==================== chapters 9 to 11 (round 5, 29 Nov 2026) ==================== */
+/* the shared head with a context line (I1, J1, K1, K2): the line under the heading, plain, never crowded */
+.m-wc-context, .m-af-context, .m-cl-context { margin: 10px 0 0; max-width: 860px; font: 400 19px/1.5 var(--wl-font-ui); color: var(--wl-text-2); }
+.m-wc-context b, .m-cl-context b { color: var(--wl-ink); }
+.w-stage[data-ground="darkblur"] .m-af-context { color: var(--wl-glass-text); } .m-af-context b { color: var(--wl-white); }
+
+/* I1 worked card: the slide's table, the model grey, Robert's column lit */
+.m-wc { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 214px; }
+.m-wc-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; background: var(--wl-white); box-shadow: var(--wl-card-shadow); font: 400 16px/1.3 var(--wl-font-ui); }
+.m-wc-table thead th { padding: 10px 16px; text-align: left; font: 800 15px/1.2 var(--wl-font-ui); color: var(--wl-white); background: var(--wl-o1-ground); }
+.m-wc-table thead th small { display: block; margin-top: 2px; font: 600 14px/1.2 var(--wl-font-label); color: var(--wl-aqua-text); }
+.m-wc-table thead th.m-wc-you-h { background: var(--wl-teal-ink); } .m-wc-table thead th.m-wc-you-h small { color: var(--wl-white); }
+.m-wc-table tbody th { width: 150px; padding: 6px 16px; text-align: left; font: 800 15px/1.2 var(--wl-font-ui); color: var(--wl-ink); border-top: 1px solid var(--wl-line); }
+.m-wc-table td { padding: 6px 16px; border-top: 1px solid var(--wl-line); vertical-align: middle; }
+.m-wc-model { width: 380px; color: var(--wl-muted); background: var(--wl-stone); }
+.m-wc-given { color: var(--wl-ink); }
+.m-wc-select { width: 100%; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1.5px solid var(--wl-turquoise); background: var(--wl-keypill-bg); font: 600 15.5px/1 var(--wl-font-ui); color: var(--wl-teal-ink); cursor: pointer; }
+.m-wc-select:focus-visible { outline: var(--wl-focus); outline-offset: 2px; }
+.m-wc-you[data-result="correct"] .m-wc-select { border-color: var(--wl-teal); background: var(--wl-white); color: var(--wl-ink); }
+.m-wc-you[data-result="wrong"] .m-wc-select { border-color: var(--wl-error); background: var(--wl-error-bg); color: var(--wl-ink); }
+.m-wc-right { margin: 4px 0 0; font: 600 14px/1.35 var(--wl-font-ui); color: var(--wl-correct-head); }
+.m-wc-you[data-result="wrong"] .m-wc-right { color: var(--wl-error); }
+
+/* I2: the stamp, the card filed into the folder, then the done panel */
+.m-oc-paper { position: relative; }
+.m-oc-stamp { position: absolute; right: 30px; bottom: 30px; z-index: 3; padding: 10px 18px; border: 5px solid var(--wl-teal); border-radius: 14px; background: rgba(255, 255, 255, .88); color: var(--wl-teal); font: 800 25px/1.05 var(--wl-font-ui); text-align: center; transform: rotate(-10deg); }
+.m-oc-stamp small { display: block; font-size: 14px; letter-spacing: 1.4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .m-oc-stamp { animation: m-oc-stamp .35s .15s both; }
+  .m-oc-filed { transition: transform 1.2s cubic-bezier(.5, 0, .3, 1), opacity 1.2s; transform: translate(-330px, 200px) scale(.2); opacity: 0; }
+  .m-oc-done-in { animation: m-rise .7s var(--wl-ease-enter) both; }
+  .m-oc-donepanel.m-oc-done-in { animation-delay: .25s; }
+}
+@keyframes m-oc-stamp { from { opacity: 0; transform: rotate(-10deg) scale(1.6); } to { opacity: 1; transform: rotate(-10deg) scale(1); } }
+.m-oc-end { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 110px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 60px; align-items: center; }
+.m-oc-endfolder { position: relative; width: 230px; height: 200px; }
+.m-oc-endfolder .f-back { position: absolute; inset: 22px 0 0; border-radius: 14px; background: linear-gradient(160deg, rgb(47, 111, 151), rgb(23, 63, 92)); }
+.m-oc-endfolder .f-tab { position: absolute; left: 0; top: 0; width: 96px; height: 36px; border-radius: 12px 12px 0 0; background: rgb(42, 106, 145); }
+.m-oc-endfolder .f-front { position: absolute; inset: 70px -6px 0; border-radius: 14px; background: linear-gradient(170deg, rgba(64, 140, 180, .96), rgba(24, 66, 98, .98)); box-shadow: 0 18px 30px rgba(0, 0, 0, .35); }
+.m-oc-endfolder b { position: absolute; left: 0; right: 0; bottom: 36px; z-index: 2; text-align: center; font: 800 18px/1 var(--wl-font-ui); color: var(--wl-white); }
+.m-oc-donepanel { display: grid; gap: 14px; justify-items: start; max-width: 680px; }
+.m-oc-donepanel h2 { margin: 0; font: 800 40px/1.1 var(--wl-font-ui); letter-spacing: -.5px; color: var(--wl-white); }
+.m-oc-donepain { margin: 0; padding: 10px 16px; border-left: 4px solid var(--wl-turquoise); border-radius: 0 10px 10px 0; background: rgba(90, 179, 170, .16); font: 700 21px/1.3 var(--wl-font-ui); color: var(--wl-white); }
+.m-oc-doneline { margin: 0; font: 400 19px/1.5 var(--wl-font-ui); color: var(--wl-glass-text); }
+.m-oc-donerow { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 4px; }
+.m-oc-download, .m-fh-again { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--wl-turquoise); color: var(--wl-o1-ground); font: 800 18px/1 var(--wl-font-ui); cursor: pointer; box-shadow: 0 12px 26px rgba(0, 0, 0, .3); }
+.m-oc-download:hover, .m-fh-again:hover { filter: brightness(1.08); }
+.m-oc-download:focus-visible, .m-fh-again:focus-visible, .m-oc-openfile:focus-visible { outline: var(--wl-focus); outline-offset: 3px; }
+.m-oc-openfile { font: 700 16px/1.2 var(--wl-font-ui); color: var(--wl-aqua-text); text-decoration: underline; text-underline-offset: 3px; }
+.m-oc-got { margin: 0; min-height: 22px; font: 700 16px/1.3 var(--wl-font-ui); color: var(--wl-aqua-text); }
+.m-oc-donenote { margin: 0; font: 600 14px/1.4 var(--wl-font-ui); color: var(--wl-glass-text); }
+
+/* J1: the prompt and the flags left, the AI's draft right; the slide's line rises at the end */
+.m-af { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 212px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 44px; align-items: start; }
+.m-af-left { display: grid; gap: 14px; }
+.m-af-prompt { padding: 16px 18px; border-radius: 16px 16px 16px 4px; background: rgb(28, 52, 70); border: 1px solid rgba(255, 255, 255, .16); }
+.m-af-prompt p { margin: 0 0 6px; font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-aqua-text); }
+.m-af-prompt q { quotes: none; font: 400 16px/1.5 var(--wl-font-ui); color: var(--wl-white); }
+.m-af-traylabel { margin: 8px 0 0; font: 700 16px/1.2 var(--wl-font-ui); color: var(--wl-white); }
+.m-af-flags { display: flex; gap: 10px; flex-wrap: wrap; }
+.m-af-flag { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--wl-coral); color: var(--wl-white); font: 800 15px/1 var(--wl-font-ui); cursor: grab; touch-action: none; box-shadow: 0 8px 18px rgba(0, 0, 0, .3); }
+.m-af-flag i { width: 4px; height: 20px; border-radius: 2px; background: var(--wl-white); }
+.m-af-flag[aria-pressed="true"] { outline: 3px solid var(--wl-white); outline-offset: 2px; }
+.m-af-flag.w-dragging { position: relative; z-index: 30; cursor: grabbing; }
+.m-af-draft { border-radius: 16px; background: var(--wl-white); overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .4); }
+.m-af-draft-h { margin: 0; display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: rgb(238, 241, 243); font: 800 14px/1 var(--wl-font-ui); color: var(--wl-muted); }
+.m-af-row { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 48px; padding: 8px 18px; border: 0; border-top: 1px solid var(--wl-line); background: var(--wl-white); text-align: left; cursor: default; font: inherit; }
+.m-af-row > b { font: 800 14px/1.2 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.m-af-cell { display: grid; gap: 2px; }
+.m-af-val { font: 400 16.5px/1.3 var(--wl-font-ui); color: var(--wl-ink); }
+.m-af-why { font: 600 14px/1.3 var(--wl-font-ui); font-style: normal; color: var(--wl-correct-head); }
+.m-af-pin { padding: 4px 10px; border-radius: 7px; background: var(--wl-coral); color: var(--wl-white); font: 800 14px/1 var(--wl-font-ui); font-style: normal; }
+.m-af-row[data-flagged="true"] { background: rgb(232, 244, 242); }
+.m-af-row:is([data-over="true"], [data-chosen="true"]) { outline: 3px solid var(--wl-teal); outline-offset: -3px; }
+.m-af-row.m-flash { background: var(--wl-error-bg); }
+@media (prefers-reduced-motion: no-preference) {
+  .m-af-type { animation: m-af-type .7s steps(24) var(--d, 0ms) both; }
+  .m-af-conclusion:not([hidden]) { animation: m-rise .8s var(--wl-ease-enter) both; }
+}
+@keyframes m-af-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.m-af-conclusion { position: absolute; left: var(--d-edge); right: var(--d-edge); bottom: 22px; z-index: 6; display: flex; align-items: center; gap: 24px; padding: 18px 28px; border-radius: 16px; background: rgb(22, 52, 62); border: 1.5px solid var(--wl-turquoise); box-shadow: 0 0 40px rgba(90, 179, 170, .3); }
+.m-af-conclusion b { font: 800 30px/1.1 var(--wl-font-ui); letter-spacing: -.3px; color: var(--wl-white); white-space: nowrap; }
+.m-af-conclusion span { font: 400 18px/1.4 var(--wl-font-ui); color: var(--wl-glass-text); }
+.m-af-tools { position: absolute; right: 0; top: 0; }
+
+/* K1 the file handoff: the path left, the file right */
+.m-fh { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 232px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 60px; align-items: start; }
+.m-fh-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.m-fh-steps li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; min-height: 78px; }
+.m-fh-steps li::before { content: ""; position: absolute; left: 23px; top: 48px; bottom: 0; width: 2px; background: var(--wl-turquoise); }
+.m-fh-steps li:last-child::before { display: none; }
+.m-fh-steps i { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--wl-o1-ground); color: var(--wl-white); font: 800 19px/1 var(--wl-font-ui); font-style: normal; }
+.m-fh-steps b { display: block; margin-top: 2px; font: 800 19px/1.2 var(--wl-font-ui); color: var(--wl-ink); }
+.m-fh-steps span { font: 400 16px/1.4 var(--wl-font-ui); color: var(--wl-text-2); }
+.m-fh-file { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.m-fh-doc { position: relative; width: 200px; height: 250px; padding: 16px; border-radius: 6px; background: var(--wl-white); box-shadow: 0 24px 50px rgba(15, 42, 61, .18); display: grid; gap: 7px; align-content: start; text-align: left; }
+.m-fh-doc b { font: 800 14px/1 var(--wl-font-ui); color: var(--wl-teal-ink); } .m-fh-doc b.m-fh-next { margin-top: 8px; color: var(--wl-muted); }
+.m-fh-doc i { display: block; height: 14px; border-radius: 3px; background: rgb(238, 245, 247); border: 1px solid rgb(201, 214, 221); }
+.m-fh-doc span { position: absolute; right: -12px; bottom: 16px; padding: 4px 10px; border-radius: 6px; background: var(--wl-coral); color: var(--wl-white); font: 800 14px/1 var(--wl-font-ui); }
+.m-fh-again { min-height: 46px; font-size: 16px; background: var(--wl-o1-ground); color: var(--wl-white); box-shadow: none; }
+.m-fh-file .m-oc-openfile { color: var(--wl-navy); }
+.m-fh-file p { margin: 0; font: 600 15px/1.45 var(--wl-font-ui); color: var(--wl-text-2); }
+
+/* K2 the self-check: the booklet's nine lines, two columns, Yes / Not yet */
+.m-sc { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 218px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+.m-sc-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 8px 12px 8px 16px; border-radius: 12px; background: var(--wl-white); border: 1px solid var(--wl-line); box-shadow: var(--wl-card-shadow); }
+.m-sc-item p { margin: 0; font: 600 15px/1.3 var(--wl-font-ui); color: var(--wl-ink); }
+.m-sc-yn { display: flex; border: 1.5px solid var(--wl-line-strong); border-radius: 9px; overflow: hidden; }
+.m-sc-btn { min-width: 64px; min-height: 36px; padding: 0 10px; border: 0; background: var(--wl-white); font: 800 14px/1 var(--wl-font-ui); color: var(--wl-text-2); cursor: pointer; }
+.m-sc-btn + .m-sc-btn { border-left: 1.5px solid var(--wl-line-strong); }
+.m-sc-btn:focus-visible { outline: var(--wl-focus); outline-offset: -3px; }
+.m-sc-btn[data-v="yes"][aria-pressed="true"] { background: var(--wl-teal-ink); color: var(--wl-white); }
+.m-sc-btn[data-v="no"][aria-pressed="true"] { background: rgb(255, 244, 184); color: var(--wl-ink); }
+.m-sc-fix { grid-column: 1 / -1; margin: 0; font: 600 14px/1.3 var(--wl-font-ui); color: var(--wl-navy); }
+.m-sc-foot { position: absolute; left: var(--d-edge); top: 176px; right: var(--d-edge); text-align: right; }
+.m-sc-count { margin: 0; font: 800 17px/1 var(--wl-font-ui); color: var(--wl-teal-ink); }
+
+/* K3 the bridge: the learner's cards on the Value / Effort map */
+.m-br-left { position: absolute; left: var(--d-edge); top: 60px; width: 460px; display: grid; gap: 14px; justify-items: start; }
+.w-main[data-layout="bridge"] .m-br-left .w-instruction { margin: 0; font: 800 38px/1.12 var(--wl-font-ui); letter-spacing: -.6px; color: var(--wl-white); }
+.m-br-line { margin: 0; font: 400 19px/1.5 var(--wl-font-ui); color: var(--wl-glass-text); }
+.m-br-folder { position: absolute; left: calc(var(--d-edge) + 300px); top: 420px; width: 150px; height: 112px; }
+.m-br-folder .f-back { position: absolute; inset: 14px 0 0; border-radius: 10px; background: linear-gradient(160deg, rgb(47, 111, 151), rgb(23, 63, 92)); }
+.m-br-folder .f-tab { position: absolute; left: 0; top: 0; width: 60px; height: 24px; border-radius: 8px 8px 0 0; background: rgb(42, 106, 145); }
+.m-br-folder .f-front { position: absolute; inset: 40px -4px 0; border-radius: 10px; background: linear-gradient(170deg, rgba(64, 140, 180, .96), rgba(24, 66, 98, .98)); }
+.m-br-map { position: absolute; right: var(--d-edge); top: 74px; width: 540px; height: 420px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; border-left: 3px solid var(--wl-aqua-text); border-bottom: 3px solid var(--wl-aqua-text); }
+.m-br-q { position: relative; border: 1px dashed rgba(255, 255, 255, .18); }
+.m-br-q b { position: absolute; left: 12px; top: 10px; font: 800 15px/1 var(--wl-font-ui); color: rgba(255, 255, 255, .55); }
+.m-br-qw { background: rgba(90, 179, 170, .14); box-shadow: inset 0 0 0 2px var(--wl-turquoise), 0 0 40px rgba(90, 179, 170, .35); }
+.m-br-qw b { color: var(--wl-aqua-text); }
+.m-br-ax { position: absolute; font: 700 14px/1 var(--wl-font-ui); color: var(--wl-glass-text); white-space: nowrap; }
+.m-br-vhi { left: -4px; top: -24px; } .m-br-vlo { left: -4px; bottom: -28px; } .m-br-elo { left: 90px; bottom: -28px; } .m-br-ehi { right: 0; bottom: -28px; }
+.m-br-card { position: absolute; width: 104px; padding: 7px 9px; border-radius: 6px; background: var(--wl-white); border-top: 5px solid var(--wl-turquoise); box-shadow: 0 6px 14px rgba(0, 0, 0, .35); font: 700 14px/1.25 var(--wl-font-ui); font-style: normal; color: var(--wl-ink); }
+.m-br-mine { width: 150px; border-top-color: var(--wl-coral); font-size: 14px; box-shadow: 0 0 0 2px var(--wl-coral), 0 10px 24px rgba(0, 0, 0, .4); z-index: 2; }
+@media (prefers-reduced-motion: no-preference) { .m-br-in { animation: m-br-deal 1s cubic-bezier(.2, .75, .2, 1) var(--d, 0ms) both; } }
+@keyframes m-br-deal { from { transform: translate(var(--fx), var(--fy)) scale(.3); opacity: 0; } 20% { opacity: 1; } to { transform: none; opacity: 1; } }/* I1: compact rows; after Check the why sits beside the choice, not under it, so the table keeps its height */
+.m-wc { top: 210px; }
+.m-wc-table thead th { padding: 8px 16px; }
+.m-wc-table tbody th, .m-wc-table td { padding: 4px 16px; height: 40px; }
+.m-wc-select { min-height: 34px; }
+.m-wc-you:has(.m-wc-select) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 12px; align-items: center; }
+.m-wc-you:has(.m-wc-right[hidden]) { grid-template-columns: 1fr; }
+.m-wc-right { margin: 0; font-size: 14px; line-height: 1.25; }/* J1 round 5b: the context on one line; the draft starts higher; the slide's line takes the flags' place, large */
+.m-af-context { max-width: none; }
+.m-af { top: 196px; }
+.m-af-row { min-height: 44px; padding: 6px 18px; }
+.m-af-why { font-size: 14px; }
+.m-af-conclusion { position: static; display: grid; gap: 10px; padding: 20px 22px; }
+.m-af-conclusion b { white-space: normal; font-size: 32px; line-height: 1.12; }
+.m-af-conclusion span { font-size: 17px; }/* K1: the file column fits above Previous / Next */
+.m-fh { top: 226px; }
+.m-fh-doc { height: 186px; }
+.m-fh-file { gap: 10px; }
+.m-fh-file p { font-size: 14px; }.m-br-folder svg { width: 150px; height: 112px; overflow: visible; }
+.m-br-folder .fb { fill: rgb(35, 85, 120); } .m-br-folder .ff { fill: rgb(52, 120, 160); }
+/* I1: a little tighter, so the feedback card never touches the table */
+.m-wc { top: 204px; }
+.m-wc-table tbody th, .m-wc-table td { height: 38px; }/* fix (round 5): the one-heading film moves its heading with padding, not a margin (a margin collapsed through the head
+   block and pushed the whole player down into Previous / Next); E3's parts start under its context line */
+.w-video-head > .w-instruction:only-child { margin-top: 0; }
+.w-video-head:has(> .w-instruction:only-child) { box-sizing: border-box; padding-top: 28px; }
+.m-parts-wrap { top: 200px; }
+/* ---------- round 6 (29 Nov 2026, Noy's notes from the review page) ---------- */
+/* films: "Watch:" bold, the rest regular, on one line, with room under it */
+.w-video-head .w-instruction { font-weight: 500; font-size: 26px; letter-spacing: -.2px; }
+.w-video-head .w-instruction b { font-weight: 800; }
+.w-video-head:has(> .w-instruction:only-child) { padding-top: 22px; }
+/* F3 and F5: the head's text a little higher in the head */
+.m-fish .m-fish-head, .w-stage[data-ground="dots"] .m-fish .m-fish-head { transform: translateY(-68%); }
+.m-fish-sort .m-fish .m-fish-head, .w-stage[data-ground="dots"] .m-fish-sort .m-fish .m-fish-head { transform: translateY(-63%); }
+/* K4: no label over the heading */
+.m-br-left { top: 96px; }/* F3 fix (round 7): the head's entry animation only fades; its old drop animation ended on transform: none and so
+   undid the head's centring, which left the text low in the head once the motion ran (F5 has no entry animation) */
+.m-fish-head.m-enter { animation-name: m-fish-head-in; }
+@keyframes m-fish-head-in { from { opacity: 0; } to { opacity: 1; } }
+.m-fish .m-fish-head, .w-stage[data-ground="dots"] .m-fish .m-fish-head { transform: translateY(-63%); }/* round 9: a photo beside the text only where it fits and does not crowd (H3 cover, E3 side photo) */
+.m-parts-withphoto { left: max(64px, calc((100% - 1152px) / 2)); transform: none; width: 760px; }
+.m-parts-photo { position: absolute; right: max(64px, calc((100% - 1152px) / 2)); top: 214px; width: 300px; height: 300px; object-fit: cover; border-radius: 16px; box-shadow: 0 20px 44px rgba(0, 0, 0, .35); }/* E3 with its photo: the rows a little tighter, so the key line ends above Previous / Next */
+.m-parts-withphoto { gap: 12px; }
+.m-parts-withphoto .m-part-row { padding: 8px 0; }
+.m-parts-withphoto .m-part-text { gap: 4px; }
+/* ---------- alignment (Noy, 29 Nov 2026, Self-Study Standard/alignment/DECISIONS.md) ---------- */
+/* the card screens (E4, G2, H5, I2): B's closing layout, the small line above the big key line (the step's task), over
+   the card; the card a little shorter so the pair fits above the footer */
+.w-main[data-layout="ocard"] .m-oc-head { position: absolute; left: max(64px, calc((100% - 1152px) / 2)); right: max(64px, calc((100% - 1152px) / 2)); top: 18px; }
+.w-main[data-layout="ocard"] .m-oc-head .m-oc-back { position: static; margin: 0 0 10px; font: 600 18px/1.3 var(--wl-font-label); color: var(--wl-white); }
+.w-main[data-layout="ocard"] .m-oc-head .w-instruction { margin: 0; padding-left: 22px; border-left: 5px solid var(--wl-turquoise); font: 800 34px/1.15 var(--wl-font-ui); letter-spacing: -.4px; color: var(--wl-white); }
+.w-main[data-layout="ocard"] .m-oc-scene { top: 150px; }
+.w-main[data-layout="ocard"] .m-oc-step { min-height: 50px; }
+.w-main[data-layout="ocard"] .m-oc-step::before { top: 42px; height: 16px; }
+.w-main[data-layout="ocard"] .m-oc-side { padding: 20px 22px; }
+/* H0: the 14px labels made the four tier cards taller; a little less air inside them keeps the key line off the footer */
+.m-tier-wrap { top: 160px; }
+.m-tier { gap: 6px; min-height: 250px; padding: 18px 18px 16px; }
+.m-tier-draw { height: 56px; margin-bottom: 2px; }
+/* dark-ground (H3 podcast, K2 self-check; Noy, 29 Nov 2026): the plain dark ground breaks a run of three light screens
+   in chapters 8 and 11; the heading, its lines and the counter turn light on it */
+.w-stage[data-styles~="dark-ground"] .w-instruction { color: var(--wl-white); }
+.w-stage[data-styles~="dark-ground"] .d-eyebrow { color: var(--wl-aqua-text); }
+.w-stage[data-styles~="dark-ground"] .m-cl-context, .w-stage[data-styles~="dark-ground"] .m-cl-context b { color: var(--wl-glass-text); }
+.w-stage[data-styles~="dark-ground"] .m-cl-context b { color: var(--wl-white); }
+.w-stage[data-styles~="dark-ground"] .m-sc-count { color: var(--wl-aqua-text); }
+/* F5 two Checks (Noy, 29 Nov 2026): a placed cause is a small button (back to the tray); red after the first Check;
+   dashed where the lesson moved it */
+.m-fish-label .m-fish-placed li[data-result="placed-open"], .m-fish-label .m-fish-placed li[data-result="wrong"] { display: block; }
+.m-fish-back { display: block; width: 100%; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--wl-card-line); background: var(--wl-white); text-align: left; font: 600 14px/1.25 var(--wl-font-ui); color: var(--wl-ink); cursor: pointer; }
+.m-fish-back:hover { border-color: var(--wl-navy); } .m-fish-back:focus-visible { outline: 3px solid var(--wl-navy); outline-offset: 2px; }
+.m-fish-placed li[data-result="wrong"] .m-fish-back { border: 2px solid var(--wl-error); background: rgb(253, 236, 234); }
+.m-fish-label .m-fish-placed li[data-result="moved"] { padding: 2px 6px; border: 1.5px dashed var(--wl-teal); border-radius: 8px; }
+/* H1 two Checks (Noy, 29 Nov 2026): Check and the feedback sit under the trays, in the flow (no floating card); a stamped
+   document is a small button back to the pile; red after the first Check; dashed where the lesson moved it */
+.m-st-right { display: grid; gap: 12px; align-content: start; }
+.m-st-act { display: grid; gap: 10px; } .m-st-act .w-band { margin: 0; }
+.m-st[data-done="true"] > :not(.m-st-right) { display: none; }
+.m-st-back { display: block; width: 100%; padding: 3px 8px; border-radius: 7px; border: 1px solid var(--wl-card-line); background: var(--wl-white); text-align: left; font: 600 14px/1.25 var(--wl-font-ui); color: var(--wl-ink); cursor: pointer; }
+.m-st-back:hover { border-color: var(--wl-navy); } .m-st-back:focus-visible { outline: 3px solid var(--wl-navy); outline-offset: 2px; }
+.m-st-in li[data-result="wrong"] .m-st-back { border: 2px solid var(--wl-error); background: rgb(253, 236, 234); }
+.m-st-in li[data-result="open"], .m-st-in li[data-result="wrong"] { display: block; }
+.m-st-in li[data-result="moved"] { padding: 2px 6px; border: 1.5px dashed var(--wl-teal); border-radius: 7px; }
+/* J1 two Checks (Noy, 29 Nov 2026): Check and the feedback under the flags, in the flow; a red row after the first Check;
+   a dashed row where the lesson flagged a field the learner missed */
+.m-af-act { display: grid; gap: 10px; margin-top: 12px; } .m-af-act .w-band { margin: 0; }
+.m-af-row[data-flagged="wrong"] { box-shadow: inset 0 0 0 2px var(--wl-error); background: rgb(253, 236, 234); }
+.m-af-row[data-flagged="moved"] { outline: 1.5px dashed var(--wl-teal); outline-offset: -3px; }
+
+/* H1: shorter trays so Check sits above the footer */
+.m-st-trays { gap: 8px; } .m-st-tray { min-height: 62px; }
+/* H1 after the pile: the four trays as two columns, so the trays, Check and the feedback stay above the footer */
+.m-st[data-done="true"] { grid-template-columns: minmax(0, 900px); justify-content: center; }
+.m-st[data-done="true"] .m-st-trays { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.m-st[data-done="true"] .m-st-act { justify-items: center; }
+/* tests (29 Nov 2026): the SVG labels on the three-tool drawings say their colour as text colour too (the contrast
+   check reads color); the coral badges carry white text, so they take the error red (5.9:1); targets at least 44px */
+.m-t3-draw2 .lb { color: var(--wl-white); } .m-t3-draw2 .wt { color: var(--wl-turquoise); }
+.m-af-pin, .m-fh-doc span { background: var(--wl-error); }
+.m-wc-select { min-height: 44px; }
+.m-sc-btn { min-height: 44px; }
+.m-af-flag { background: var(--wl-error); }
+/* I2 (and every card step with lines already done): a little less air in the paper so the card stays inside the stage */
+.w-main[data-layout="ocard"] .m-oc-scene { top: 140px; }
+.w-main[data-layout="ocard"] .m-oc-paper { padding: 18px 26px 18px; gap: 10px; }
+.w-main[data-layout="ocard"] .m-oc-done { font-size: 15px; line-height: 1.3; }
+.w-main[data-layout="ocard"] .m-oc-pain { padding: 10px 16px; }
+.w-main[data-layout="ocard"] .m-oc-pain p { font-size: 20px; }
+/* tests (30 Nov 2026) */
+/* B1 at its stop: the film's bar stays above Previous / Next */
+.w-main[data-layout="video"] .w-video-head { margin-top: 0; }
+/* H1: a stamped document is a full 44px target */
+.m-st-back { min-height: 44px; display: flex; align-items: center; }
+.m-st-in { gap: 4px; }
+/* I1: the selects sit in 44px rows, the table a little tighter */
+.m-wc-table tbody th, .m-wc-table td { height: 44px; padding-top: 0; padding-bottom: 0; }
+.m-wc-table thead th { padding: 6px 16px; }
+/* I2 and K1/K3: "open in a new tab" is a full target */
+.m-oc-openfile { display: inline-flex; align-items: center; min-height: 44px; }
+/* K2: the feedback in the flow under the right column (it has the fewer lines), above the footer */
+.m-sc-act { position: absolute; right: var(--d-edge); width: calc(50% - var(--d-edge) - 11px); bottom: 78px; }
+.m-sc-act .w-band { margin: 0; }
+/* student review fixes (30 Nov 2026) */
+.m-oc-note { margin: -2px 0 0; font: 600 14px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.m-ga-scale { margin: 10px 0 0; font: 700 15px/1.3 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.m-ga-act { margin-top: 10px; } .m-ga-act .w-band { margin: 0; }
+.m-mt-note { margin: 0 0 10px; text-align: center; font: 600 17px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
+/* fit (30 Nov 2026) */
+/* I1: the feedback under the table; given rows (no select) shorter, the heading a little smaller on this layout */
+.w-main[data-layout="workedcard"] .w-instruction { font-size: 42px; }
+.m-wc { top: 186px; }
+.m-wc-table tbody tr:not(:has(select)) th, .m-wc-table tbody tr:not(:has(select)) td { height: 32px; }
+.m-wc-act { margin-top: 8px; } .m-wc-act .w-band { margin: 0; }
+/* H4: a smaller dial so the feedback fits under the time bar */
+.m-ga-right { gap: 8px; } .m-ga-svg { width: 190px; height: 106px; } .m-ga-score { font-size: 38px; }
+/* K2: three columns of three, so the list is short and the feedback sits under it */
+.m-sc { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; }
+.m-sc-item { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; }
+.m-sc-act { left: var(--d-edge); right: var(--d-edge); width: auto; bottom: 74px; }
+.m-sc-item { grid-template-columns: minmax(0, 1fr) auto; }
+/* I1: a one-line table head and the table a little higher, so the feedback ends above Previous / Next */
+.m-wc { top: 168px; }
+.m-wc-table thead th small { display: inline; margin: 0 0 0 8px; }
+.m-wc-table thead th { padding: 8px 16px; }
+.m-wc-act { margin-top: 6px; }
+/* I1 without its pill (the step name says "Example card"): the table right under the context line */
+.m-wc { top: 132px; }
+/* second student review fixes (30 Nov 2026) */
+/* F5: the six causes in three columns, two rows, above Previous / Next; the pain's text above the bone boxes */
+.m-fish-row .m-fish-tray { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.m-fish-row .m-fish-tray .m-fish-card { max-width: none; padding: 6px 12px; font-size: 15px; }
+.m-fish-row { grid-template-columns: 1fr 300px; }
+.m-fish-sort .m-fish .m-fish-head { z-index: 3; }
+.m-fish-sort .m-fish .m-fish-head b { background: rgb(223, 238, 236); border-radius: 6px; padding: 0 4px; }
+.m-fish-sort .m-fish-label { width: 205px; }
+/* H4: when the feedback shows, it takes the key line's place (the time bar says the same) */
+.m-ga-right:has(.w-band[data-strip="on"]) .m-ga-key { display: none; }
+/* D1: slide 6's note under the cards */
+.m-cats-note { margin: 18px 0 0; font: 600 17px/1.4 var(--wl-font-ui); color: var(--wl-teal-ink); }
+/* F6: the Pareto chart from the fishbone: Process 2, Data 2, People 1, Tools 1, Policy 0, External 0, labelled */
+.w-stage[data-styles~="focus-chart"] .w-main .w-sheet .w-context { padding-top: 232px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 190'%3E%3Cg fill='%233E868F'%3E%3Crect x='14' y='30' width='38' height='120' rx='2'/%3E%3Crect x='60' y='30' width='38' height='120' rx='2'/%3E%3C/g%3E%3Cg fill='%23CFC8BB'%3E%3Crect x='106' y='90' width='38' height='60' rx='2'/%3E%3Crect x='152' y='90' width='38' height='60' rx='2'/%3E%3Crect x='198' y='147' width='38' height='3'/%3E%3Crect x='244' y='147' width='38' height='3'/%3E%3C/g%3E%3Cpath d='M33 103 L79 57 L125 33 L171 10 L217 10 L263 10' fill='none' stroke='%23255777' stroke-width='2.5' stroke-dasharray='5 5' stroke-linecap='round'/%3E%3Cpath d='M6 150h288' stroke='%2316293A' stroke-width='2'/%3E%3Cg font-family='Assistant,Arial,sans-serif' font-size='13' font-weight='700' fill='%2316293A' text-anchor='middle'%3E%3Ctext x='33' y='168'%3EProcess%3C/text%3E%3Ctext x='79' y='168'%3EData%3C/text%3E%3Ctext x='125' y='168'%3EPeople%3C/text%3E%3Ctext x='171' y='168'%3ETools%3C/text%3E%3Ctext x='217' y='168'%3EPolicy%3C/text%3E%3Ctext x='263' y='185'%3EExternal%3C/text%3E%3Ctext x='33' y='24'%3E2%3C/text%3E%3Ctext x='79' y='24'%3E2%3C/text%3E%3Ctext x='125' y='84'%3E1%3C/text%3E%3Ctext x='171' y='84'%3E1%3C/text%3E%3Ctext x='217' y='141'%3E0%3C/text%3E%3Ctext x='263' y='141'%3E0%3C/text%3E%3C/g%3E%3C/svg%3E") !important }
+.m-fish-row { grid-template-columns: minmax(0, 1fr) 300px; }
+.m-wc { top: 138px; }
+/* F5: the fish a little higher and lower, so two rows of causes end above Previous / Next */
+.m-fish-wrap { top: 150px; }
+.m-fish-sort .m-fish { height: 244px; }
+.m-fish-row { margin-top: 8px; }
+.m-fish-row .m-fish-tray .m-fish-card { padding: 4px 10px; line-height: 1.25; min-height: 44px; }
+.m-fish-bandbox .w-band { min-width: 0 !important; width: 100% !important; margin: 0 !important; }
+/* H1 (Noy, 30 Nov 2026: "it should look like a real stamp on the document"): a bigger inked stamp with a double rim */
+.m-st-mark { padding: 8px 18px; font-size: 30px; border-width: 4px; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .9), inset 0 0 0 5px var(--c); background: rgba(255, 255, 255, .7); }
+.m-st-in li { border-left: 4px solid var(--c, transparent); padding-left: 6px; }
+/* E4, I2 (Noy, 30 Nov 2026: "the card text is blurry"): the card ends flat; a 3D tilt left its text soft */
+.m-oc { transform: none; }
+@keyframes m-oc-rise { 0% { transform: translate(0, 230px) scale(.22); opacity: 0; } 20% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+.m-oc-scene { perspective: none; }
+@keyframes m-oc-card { 0% { transform: translate(-560px, 140px) scale(.24) rotateY(28deg) rotateZ(-6deg); opacity: 0; } 18% { opacity: 1; transform: translate(-560px, 40px) scale(.3) rotateY(28deg) rotateZ(-6deg); } 100% { transform: none; opacity: 1; } }
+/* C0, E3 (Noy, 30 Nov 2026: "the button text is not centred"): a button without the W disc gets even padding */
+.m-why-btn:not(:has(.m-why-btn-w)) { justify-content: center; padding: 0 24px; }
+.m-why-btn:not(:has(.m-why-btn-w)):has(svg) { padding: 0 24px 0 18px; }
+/* E3 (Noy, 30 Nov 2026: "the turquoise lines run over the text"): the guess sits in the text column, clear of the
+   numbered line, and the line ends at the last open part */
+.m-parts-wrap .m-ask { margin-left: 250px; position: relative; z-index: 1; }
+.m-parts-list::before { bottom: auto; height: calc(100% - 36px); }
+/* round of 30 Nov 2026 notes */
+/* E1: the film and its button lower, the film's top level with the heading */
+.m-lib-right { top: 72px; }
+/* E2: "Open the library" in the heading is a link */
+.m-inline-link { color: rgb(26, 95, 180); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.m-inline-link:hover { color: var(--wl-navy); } .m-inline-link:focus-visible { outline: 3px solid var(--wl-navy); outline-offset: 2px; }
+/* F5: the fish as in F3 (its head text sits right), the bank lower with air under the fish, Check and the feedback
+   under the bank, centred */
+.m-fish-sort .m-fish { height: 270px; }
+.m-fish-sort .m-fish .m-fish-head b { background: none; padding: 0; }
+.m-fish-wrap { top: 150px; }
+.m-fish-row { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; margin-top: 26px !important; }
+.m-fish-row .m-fish-tray { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.m-fish-bandbox { display: flex; justify-content: center; }
+.m-fish-bandbox .w-band { max-width: 680px; margin: 0 auto !important; }
+/* I1: a row grows with its "why" line instead of running into the next row */
+.m-wc-table tbody th, .m-wc-table td { height: auto !important; padding-top: 2px; padding-bottom: 2px; }
+.m-wc-right { line-height: 1.25; }
+/* J1: a tighter left column, so the feedback after the first Check stays above Previous */
+.m-af-prompt { padding: 10px 14px; } .m-af-prompt q { font-size: 14px; line-height: 1.35; }
+.m-af-act { margin-top: 8px; gap: 8px; }
+.m-af-prompt[hidden] { display: none; }
+
+/* I2 (Noy, 30 Nov 2026, round 11: "the card opens low"): back to a card already started, so it does not rise from
+   the bottom as on E4; it comes in where it stays, a short fade and lift */
+@media (prefers-reduced-motion: no-preference) {
+  .w-stage[data-styles~="card-return"] .m-oc-in .m-oc { animation: m-oc-return .5s cubic-bezier(.2, .75, .2, 1) 2.3s both; }
+}
+@keyframes m-oc-return { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+.w-stage[data-styles~="card-return"] .m-oc-in .m-oc-folder { top: 100px; }
+/* K1 (round 11): the download is here now; the 'Downloaded' line joins the column, so the file picture is shorter (nothing reaches Next) */
+.m-fh-doc { height: 158px; gap: 6px; }
+.m-fh-file { gap: 8px; }
+.m-fh-doc > i:nth-of-type(5) { display: none; }
+/* H4 (round 11): the why line under the heading; the task moves down to make room */
+.m-ga-why { margin: 6px 0 0; font: 600 19px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.w-main[data-layout="gauge"] .m-ga { top: 188px; }
+/* O2 coach demo (Noy, 30 Nov 2026, round 11, sketch approved): while the coach opens by itself, the screen dims
+   around it, so the eye goes to the coach and the robot; the dim goes with the demo */
+.w-stage:has(.w-coach-panel[data-demo="true"])::after { content: ""; position: absolute; inset: 0; z-index: 40; background: rgba(6, 14, 22, .55); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .w-stage:has(.w-coach-panel[data-demo="true"])::after { animation: m-oc-fadein .4s ease both; } }
+.w-stage:has(.w-coach-panel[data-demo="true"]) .w-coach-panel, .w-stage:has(.w-coach-panel[data-demo="true"]) .w-coach-launcher { z-index: 41; }
+/* the bar is its own layer (z 4): during the demo it rises over the dim and dims itself, all but the robot */
+.w-stage:has(.w-coach-panel[data-demo="true"]) .w-bar { z-index: 42; }
+.w-stage:has(.w-coach-panel[data-demo="true"]) .w-bar::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(6, 14, 22, .55); pointer-events: none; }
+.w-stage:has(.w-coach-panel[data-demo="true"]) .w-bar .w-coach-launcher { z-index: 2; }
+/* H1 (third learner review, 30 Nov 2026): after the first Check the feedback ran under Next; compact trays so the
+   button and the feedback end above Previous / Next */
+.m-st:not([data-done="true"]) .m-st-trays { gap: 6px; }
+.m-st:not([data-done="true"]) .m-st-tray { min-height: 52px; padding: 5px 14px; }
+.m-st:not([data-done="true"]) .m-st-right { gap: 8px; }
+/* F5 (third learner review): after the first Check the feedback ran off the bottom; Check and the feedback sit side
+   by side under the tray, clear of Previous / Next */
+.m-fish-bandbox .w-band { display: flex !important; align-items: center; justify-content: center; gap: 16px; max-width: 900px !important; }
+.m-fish-bandbox .w-band > * { margin: 0 !important; }
+.m-fish-row { gap: 10px !important; }
+.m-fish-row { margin-top: 16px !important; }
+/* C1 (third learner review): with three steps the labels ran together ("6 errorsPaid"); each label keeps to its step */
+.m-flow-step > span { display: block; max-width: 150px; padding-right: 12px; }

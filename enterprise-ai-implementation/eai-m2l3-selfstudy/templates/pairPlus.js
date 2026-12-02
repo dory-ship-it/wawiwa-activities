@@ -3,9 +3,9 @@
 // third one is done"). When the last situation is answered, it too becomes a done box like the others, so the row ends
 // as identical boxes, all ticked. The rest is the template's own (one try, the feedback card, Next).
 // Three answers (C2: process, tool, or both paths) get a three-way fork in CSS (lesson.css, "three-way").
-import { h } from '../src/util.js?v=044f9db2';
-import { glyph } from '../src/icons.js?v=044f9db2';
-import { decision } from '../src/templates/decision.js?v=044f9db2';
+import { h } from '../src/util.js?v=21c77f7e';
+import { glyph } from '../src/icons.js?v=21c77f7e';
+import { decision } from '../src/templates/decision.js?v=21c77f7e';
 
 export const pairPlus = {
   scene: (screen) => decision.scene(screen),
@@ -23,6 +23,13 @@ export const pairPlus = {
     const c2 = Object.create(ctx);
     c2.complete = () => { ctx.complete(); clearTimeout(timer); timer = setTimeout(finish, ctx.revisit ? 0 : 900); };
     const inner = decision.mount(c2) || { unmount() {} };
+    // Noy, 30 Nov 2026 (E2): the words "Open the library" in the heading are a real link to it, in a new tab
+    const L = ctx.screen.instructionLink, el = ctx.zones.instruction;
+    const at = L ? el.textContent.indexOf(L.text) : -1;
+    if (at >= 0) {
+      const t = el.textContent;
+      el.replaceChildren(t.slice(0, at), h('a', { class: 'm-inline-link', href: ctx.content.links?.[L.link] || L.href, target: '_blank', rel: 'noopener' }, L.text), t.slice(at + L.text.length));
+    }
     return { unmount() { clearTimeout(timer); inner.unmount?.(); } };
   },
 };

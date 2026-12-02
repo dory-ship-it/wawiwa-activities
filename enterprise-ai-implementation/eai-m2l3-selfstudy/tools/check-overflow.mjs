@@ -55,18 +55,23 @@ const measure = (page) => page.evaluate(() => {
     }
   }
   // 1b. (Noy: "no object may sit on another") the screen's blocks never overlap: the main's own children,
-  // and the cards/panels one level in, against each other and against the Previous / Next buttons
+  // and the cards/panels one level in, against each other and against the Previous / Next buttons. A hidden block
+  // is no block (vis(): kit 0.2.2, the sort's empty deck is visibility: hidden once every card is down, and the
+  // feedback card and the piles take its place by design; a deck that still holds cards counts as before)
+  // (kit 0.2.3: the Check dock is a full-width row in the footer's row, by design; what counts is its button, centred
+  // between Previous and Next: it must not touch them, nor any block above it)
+  const boxOf = (el) => (el.matches('.w-check-dock') && el.firstElementChild ? el.firstElementChild : el).getBoundingClientRect();
   const blocks = [...main.children, ...[...main.children].flatMap((c) => [...c.children])]
     .filter((el) => vis(el) && el.getBoundingClientRect().width > 40 * k && el.getBoundingClientRect().height > 24 * k && getComputedStyle(el).position === 'absolute');
   for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {
-    const a = blocks[i].getBoundingClientRect(), b = blocks[j].getBoundingClientRect();
+    const a = boxOf(blocks[i]), b = boxOf(blocks[j]);
     if (blocks[i].contains(blocks[j]) || blocks[j].contains(blocks[i])) continue;
     const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
     if (w > 4 * k && h > 0.5 * k) out.push(`overlap: ${name(blocks[i])} / ${name(blocks[j])}`); // (DM: any vertical overlap counts; S06's closing card once sat 3 px on the cards)
   }
   // (the video player's box is full width, its film sits between Previous and Next: skip the box)
   for (const el of [...main.children].filter((e) => vis(e) && !e.matches('.w-player'))) {
-    const a = el.getBoundingClientRect();
+    const a = boxOf(el);
     if (nav.some((b) => a.right > b.left + 4 && a.left < b.right - 4 && a.bottom > b.top + 4 && a.top < b.bottom - 4)) out.push(`on nav row: ${name(el)}`);
   }
   // 2. text past the stage, under the bar, or into the nav row

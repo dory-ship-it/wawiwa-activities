@@ -1,37 +1,67 @@
 {
-  "version": "0.0.1",
-  "configurations": [
-    {
-      "name": "arch3d",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8123", "--directory", "enterprise-ai-implementation/m1l5-architecture-3d"],
-      "port": 8123
-    },
-    {
-      "name": "fsd-workbooks",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["C:/Users/noyam/Desktop/Wawiwa/Self- Study/Full Stack/Node/Claude outputs/workbook-preview-serve.js", "full-stack-developer"],
-      "port": 5178
-    },
-    {
-      "name": "eai-l4",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["enterprise-ai-implementation/eai-m1l4-selfstudy/tools/serve.mjs"],
-      "port": 8125
-    },
-    {
-      "name": "eai-l4-polish",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["enterprise-ai-implementation/eai-m1l4-selfstudy-polish/tools/serve.mjs"],
-      "port": 8126,
-      "env": { "PORT": "8126" }
-    },
-    {
-      "name": "eai-l4-design",
-      "runtimeExecutable": "node",
-      "runtimeArgs": ["enterprise-ai-implementation/eai-m1l4-selfstudy-v2-design/tools/serve.mjs"],
-      "port": 8127,
-      "env": { "PORT": "8127" }
-    }
-  ]
+    "version":  "0.0.1",
+    "configurations":  [
+                           {
+                               "name":  "arch3d",
+                               "runtimeExecutable":  "python3",
+                               "runtimeArgs":  [
+                                                   "-m",
+                                                   "http.server",
+                                                   "8123",
+                                                   "--directory",
+                                                   "enterprise-ai-implementation/m1l5-architecture-3d"
+                                               ],
+                               "port":  8123
+                           },
+                           {
+                               "name":  "fsd-workbooks",
+                               "runtimeExecutable":  "node",
+                               "runtimeArgs":  [
+                                                   "C:/Users/noyam/Desktop/Wawiwa/Self- Study/Full Stack/Node/Claude outputs/workbook-preview-serve.js",
+                                                   "full-stack-developer"
+                                               ],
+                               "port":  5178
+                           },
+                           {
+                               "name":  "eai-l4",
+                               "runtimeExecutable":  "node",
+                               "runtimeArgs":  [
+                                                   "enterprise-ai-implementation/eai-m1l4-selfstudy/tools/serve.mjs"
+                                               ],
+                               "port":  8125
+                           },
+                           {
+                               "name":  "eai-l4-polish",
+                               "runtimeExecutable":  "node",
+                               "runtimeArgs":  [
+                                                   "enterprise-ai-implementation/eai-m1l4-selfstudy-polish/tools/serve.mjs"
+                                               ],
+                               "port":  8126,
+                               "env":  {
+                                           "PORT":  "8126"
+                                       }
+                           },
+                           {
+                               "name":  "eai-l4-design",
+                               "runtimeExecutable":  "node",
+                               "runtimeArgs":  [
+                                                   "enterprise-ai-implementation/eai-m1l4-selfstudy-v2-design/tools/serve.mjs"
+                                               ],
+                               "port":  8127,
+                               "env":  {
+                                           "PORT":  "8127"
+                                       }
+                           },
+                           {
+                               "name":  "eai-m2l3",
+                               "runtimeExecutable":  "node",
+                               "runtimeArgs":  [
+                                                   "enterprise-ai-implementation/eai-m2l3-selfstudy/tools/serve.mjs"
+                                               ],
+                               "port":  8152,
+                               "env":  {
+                                           "PORT":  "8152"
+                                       }
+                           }
+                       ]
 }

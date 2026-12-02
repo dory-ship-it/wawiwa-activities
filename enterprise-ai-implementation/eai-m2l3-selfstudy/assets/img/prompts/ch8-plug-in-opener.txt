@@ -1,0 +1,7 @@
+FLUX.1 Krea-dev, 1344x768, guidance 4.5, 24 steps, seed 509437333. Scaled to 1600x900.
+The chapter photo's scene with its subject in the right third, so the opener card (left) never hides it (Noy, 30 Nov 2026).
+
+Bright modern daylight editorial photograph, side view, 85mm f/1.8. In the far right third of the frame: a hand plugs one network cable into a compact white server rack, a single soft turquoise status glow lights the port. The left two thirds are a calm, plain, softly lit white wall with a window, empty. Airy white and soft teal, shallow depth of field, uncluttered. No text, no letters, no numbers, no logos, no labels.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: W8 chapter opener (ground full, photo.place left-middle). The chapter photo itself stays for the chapter's other screens.

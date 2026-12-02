@@ -3,8 +3,13 @@
 // the kit's (tools/walk-lib.mjs); the path and what each screen must show are this lesson's.
 // Also: the chapters menu and the coach by keyboard, a workbook link opening in a new tab while the lesson keeps its
 // place, a reload that comes back with the resume prompt, and (kit 0.1.0) the score from the questions along the
-// lesson: this path answers 9 of the 24 scored questions wrong, so it ends under the pass mark: failed, no retake.
-import { SCORM, MOCK, C, UI, S, fails, ok, fail, expect, wait, browser, open, press, shiftTab, isActive, tabTo, act, text, nextState, events, band, expectBand, expectLayout, arrive, expectOpen, goNext, newTabFrom, workbookStop, fast, finishRun, configureSrc } from '../tools/walk-lib.mjs';
+// lesson: this path answers 8 of the 24 scored questions wrong (kit 0.2.0: S07 has two checks, so its final answer
+// is right), so it ends under the pass mark of 70: failed, no retake.
+import { SCORM, MOCK, C, UI, S, fails, ok, fail, expect, wait, browser, open, press, shiftTab, isActive, tabTo, act, text, nextState, events, band, expectBand, expectLayout, arrive, expectOpen, goNext, newTabFrom, workbookStop, fast, finishRun, configureSrc, ROOT } from '../tools/walk-lib.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+// the kit's default learner strings (kit 0.2.0, merged under the lesson's ui at load): "Not quite. Try again."
+const DEFAULTS = JSON.parse(readFileSync(join(ROOT, 'src', 'ui-defaults.json'), 'utf8'));
 
 /* ---------- the path ---------- */
 console.log(SCORM ? '\nmain path in an LMS (mock SCORM 1.2 API)' : '\nmain path, keyboard only');
@@ -192,20 +197,33 @@ await arrive(page, 'S07');
   const band0 = await text(page, '.d-band-line');
   expect(band0 === s.band, `S07: the explain line "${band0}"`);
   const drop = async (col) => { await tabTo(page, '[data-action="card"]'); await press(page, String(cols.indexOf(col) + 1)); await press(page, 'Enter'); };
-  // the first card into the wrong column: red for a moment, it says why and goes back to the deck
+  // kit 0.2.0, two checks (Noy, 29 Nov 2026): nothing is judged while the cards go down. The first card into the
+  // wrong column stays there, plain; the rest into their columns; then Check
   const c1 = s.cards[0];
   await drop(cols.find((c) => c !== c1.column));
-  await expectBand(page, 'S07 wrong drop', { state: 'wrong', text: c1.feedback.wrong, verdict: UI.feedback.oneMoreTry || UI.feedback.wrongPrefix });
-  const fb = await page.evaluate(() => { const m = document.querySelector('.w-main').getBoundingClientRect(), f = document.querySelector('.w-strip').getBoundingClientRect(), d = document.querySelector('.w-drops').getBoundingClientRect(); const n = document.querySelector('.w-next').getBoundingClientRect(); return { below: f.top >= d.bottom - 1, gap: Math.round(m.bottom - f.bottom), above: f.bottom <= n.top }; });
-  // (Noy, round 3) at the bottom of the screen, under the columns, and above the height of Previous / Next
-  expect(fb.below && fb.above && fb.gap < 110, `S07: the feedback card at the bottom of the screen, under the columns and above Previous / Next (${fb.gap}px from the foot)`);
-  await expectLayout(page, 'S07 wrong drop');
-  // then every card right (the first one comes back last)
-  for (const c of [...s.cards.slice(1), c1]) await drop(c.column);
+  const st1 = { state: await page.evaluate(() => document.querySelector('.w-placed')?.dataset.state), band: (await band(page)).state };
+  expect(st1.state === 'pending' && st1.band !== 'wrong', `S07: a placed card is not judged while placing (${st1.state})`);
+  for (const c of s.cards.slice(1)) await drop(c.column);
+  expect(await isActive(page, '[data-action="check"]'), 'S07: every card placed, focus on Check');
+  await press(page, 'Enter');
+  // the first Check (kit 0.2.3): the right cards stay, the wrong one goes back on the deck by itself; nothing says
+  // where it belongs; Check locked until it is placed again; focus on the deck's card
+  await expectBand(page, 'S07 first Check', { state: 'wrong', text: UI.feedback.wrongBack || DEFAULTS.feedback.wrongBack, verdict: UI.feedback.tryAgain || DEFAULTS.feedback.tryAgain });
+  const back = await page.evaluate((k) => ({ deck: document.querySelector('.w-deck-text')?.textContent, inPile: !!document.querySelector(`.w-placed[data-card="${k}"]`), red: document.querySelectorAll('.w-placed[data-state="wrong"]').length, locked: !!document.querySelector('[data-action="check"]')?.disabled }), String(c1.n));
+  expect(back.deck === c1.text && !back.inPile && back.red === 0 && back.locked, `S07: the wrong card back on the deck, no red card left, Check locked (${JSON.stringify(back)})`);
+  expect(await isActive(page, '[data-action="card"]'), 'S07: focus on the card back on the deck');
+  // (kit 0.2.3) the feedback card under the deck, over the piles; the piles end above the Check dock and Previous / Next
+  const fb = await page.evaluate(() => { const f = document.querySelector('.w-strip').getBoundingClientRect(), d = document.querySelector('.w-drops').getBoundingClientRect(); const n = document.querySelector('.w-next').getBoundingClientRect(); return { over: f.bottom <= d.top + 1, clear: d.bottom <= n.top }; });
+  expect(fb.over && fb.clear, 'S07: the feedback card sits under the deck, above the piles; the piles end above Previous / Next');
+  await expectLayout(page, 'S07 first Check');
+  // place it again (focus is on it), then Check again
+  await press(page, String(cols.indexOf(c1.column) + 1)); await press(page, 'Enter');
+  expect(await isActive(page, '[data-action="check"]'), 'S07: the card placed again, focus on Check');
+  await press(page, 'Enter');
   const piles = await page.evaluate(() => [...document.querySelectorAll('.w-drop')].map((d) => [...d.querySelectorAll('.w-placed')].map((x) => x.dataset.state + ':' + x.querySelector('.w-placed-tag')?.textContent).join('|')));
   const tagsOk = s.cards.every((c) => piles[cols.indexOf(c.column)].includes('right:' + c.tag));
   expect(tagsOk, `S07: every card in its column with its tag (${s.cards.filter((c) => c.column === 'value').length} values, ${s.cards.filter((c) => c.column === 'insight').length} insights)`);
-  await expectBand(page, 'S07 done', { state: 'neutral', text: '', verdict: UI.feedback.allPlacedNow });
+  await expectBand(page, 'S07 done', { state: 'correct', text: UI.feedback.allPlaced, verdict: UI.feedback.correctPrefix });
   await expectOpen(page, 'S07', { focused: true });
   await expectLayout(page, 'S07 done');
   await goNext(page);
@@ -320,8 +338,9 @@ await arrive(page, 'S15');
     const n = await nextState(page);
     if (i === 0 || i === 8) expect(n.locked === (i < 8), `S15: Next ${i < 8 ? 'still locked' : 'unlocked'} after ${i + 1} of 9`);
   }
-  const cells = await page.evaluate(() => [...document.querySelectorAll('.d2-rt-does')].map((x) => x.lastChild.textContent));
-  expect(s.rows.every((r, i) => cells[i] === r.does) && (await text(page, '.d2-rt-foot .d-keyline p')) === s.keyLine, 'S15: all nine middle cells open with the slide\'s wording, the key line under the table');
+  // (kit 0.2.5) a row with media: its words in .d2-rt-text, the picture beside them, aria-hidden
+  const cells = await page.evaluate(() => [...document.querySelectorAll('.d2-rt-does')].map((x) => ({ words: (x.querySelector('.d2-rt-text') || x).lastChild.textContent, pic: x.querySelector('.d2-rt-media')?.getAttribute('aria-hidden') ?? null })));
+  expect(s.rows.every((r, i) => cells[i].words === r.does && (r.media ? cells[i].pic === 'true' : cells[i].pic === null)) && (await text(page, '.d2-rt-foot .d-keyline p')) === s.keyLine, `S15: all nine middle cells open with the slide's wording, ${s.rows.filter((r) => r.media).length} with a picture beside them (hidden from screen readers), the key line under the table`);
   await expectLayout(page, 'S15 all open');
   await goNext(page);
 }
@@ -506,7 +525,7 @@ await goNext(page);
 /* Wrap-up */
 await opener(page, 'W8');
 {
-  const s = S.CHK, picks = ['b', 'b', 'c', 'b', 'a']; // four right of five: 80, the pass mark
+  const s = S.CHK, picks = ['b', 'b', 'c', 'b', 'a']; // four right of five
   await page.waitForFunction(() => window.__l4.current === 'CHK');
   await press(page, 'Shift');
   for (const [k, it] of s.items.entries()) {
@@ -521,12 +540,14 @@ await opener(page, 'W8');
   await expectLayout(page, 'CHK review');
   await goNext(page);
   await page.waitForFunction(() => window.__l4.current === 'CHKR');
-  const r = await page.evaluate(() => ({ h: document.querySelector('#w-instruction').textContent, chip: document.querySelector('.w-result-chip').textContent.trim(), missed: [...document.querySelectorAll('.w-missed-item')].map((x) => x.dataset.item || x.textContent).length, links: [...document.querySelectorAll('.w-review-link')].map((x) => x.textContent.trim()) }));
-  // kit 0.1.0: the score is the lesson's (all 24 scored questions, 9 answered wrong on this path: 15 of 24, 63):
-  // under the pass mark; the one check item missed (5) with its review link; no "Retake now" (one attempt)
+  const r = await page.evaluate(() => ({ h: document.querySelector('#w-instruction').textContent, chip: document.querySelector('.w-result-chip').textContent.trim(), rows: [...document.querySelectorAll('.w-missed-item')].map((x) => x.dataset.chapter), links: [...document.querySelectorAll('.w-review-link')].map((x) => x.dataset.screen) }));
+  // the score is the lesson's (all 24 scored questions, 8 answered wrong on this path: 16 of 24, 67): under the pass
+  // mark of 70. Kit 0.2.0 (K6): one row per chapter with missed scored questions (chapters 3 to 7 on this path),
+  // each with "Review Chapter N" to the chapter's first screen; no "Retake now" (one attempt)
   const retake = await page.$('[data-action="retake"]');
-  expect(r.h === 'You got 15 of 24 right.' && r.chip === S.CHKR.notPassed.chip && r.missed === 1 && r.links.length === 1 && !retake,
-    `CHKR: "${r.h}" ${r.chip}, ${r.missed} missed check item with its link "${r.links[0]}", no retake button`);
+  const wantRows = ['ch3', 'ch4', 'ch5', 'ch6', 'ch7'], wantLinks = wantRows.map((id) => C.chapters.find((c) => c.id === id).screens[0]);
+  expect(r.h === 'You got 16 of 24 right' && r.chip === S.CHKR.notPassed.chip && r.rows.join() === wantRows.join() && r.links.join() === wantLinks.join() && !retake,
+    `CHKR: "${r.h}" ${r.chip}, rows for ${r.rows.join(', ')}, review links to ${r.links.join(', ')}, no retake button`);
   await expectLayout(page, 'CHKR not passed');
   await goNext(page);
 }
@@ -579,14 +600,14 @@ const SCORED = C.screens.flatMap((s) => [...(s.tracking || []), ...(s.stops || [
   const answers = ev.filter((e) => e.kind === 'answer');
   const got = Object.fromEntries(answers.map((e) => [e.trackingId, `${e.type}:${e.response}:${e.result}`]));
   expect(answers.length === IDS.length && IDS.every((id) => got[id]), `${answers.length} first-attempt events: ${Object.entries(got).map(([k, v]) => k + ' ' + v).join(' | ')}`);
-  expect(got.M2L2_S07_1?.startsWith('matching:') && got.M2L2_S07_1.endsWith(':wrong') && got.M2L2_S11B_1 === 'choice:a:wrong' && got.M2L2_V1_1 === 'choice:b:correct' && got.M2L2_V1_2 === 'choice:a:wrong' && got.M2L2_S32B_1 === 'matching:1.c,2.a,3.d,4.b:correct',
-    'the first answers as walked: S07 matching wrong (one miss), S11B a wrong, V1 stop 1 b correct, stop 2 a wrong, S32B matching correct');
-  expect(answers.every((e) => e.scored === SCORED.includes(e.trackingId)) && SCORED.length === 24 && ev.filter((e) => e.kind === 'retry').map((e) => e.trackingId).join() === 'M2L2_S07_1', 'the 24 graded questions along the lesson are scored (the check\'s five among them), the neutral tasks are not; the one retry is the S07 card placed again');
+  expect(got.M2L2_S07_1?.startsWith('matching:') && got.M2L2_S07_1.endsWith(':correct') && got.M2L2_S11B_1 === 'choice:a:wrong' && got.M2L2_V1_1 === 'choice:b:correct' && got.M2L2_V1_2 === 'choice:a:wrong' && got.M2L2_S32B_1 === 'matching:1.c,2.a,3.d,4.b:correct',
+    'the answers as walked: S07 matching correct (the final piles after the second Check), S11B a wrong, V1 stop 1 b correct, stop 2 a wrong, S32B matching correct');
+  expect(answers.every((e) => e.scored === SCORED.includes(e.trackingId)) && SCORED.length === 24 && !ev.some((e) => e.kind === 'retry'), 'the 24 graded questions along the lesson are scored (the check\'s five among them), the neutral tasks are not; no retry is sent (kit 0.2.0: only the final answer)');
   const g2 = Object.fromEntries(answers.map((e) => [e.trackingId, e.result]));
-  expect(['M2L2_S15B_2', 'M2L2_S17C_1', 'M2L2_S20_1', 'M2L2_V2_1', 'M2L2_S30_3', 'M2L2_CHK_5'].every((id) => g2[id] === 'wrong') && answers.filter((e) => e.result === 'wrong').length === 9, `the wrong answers as walked (${answers.filter((e) => e.result === 'wrong').map((e) => e.trackingId.slice(5)).join(', ')})`);
+  expect(['M2L2_S15B_2', 'M2L2_S17C_1', 'M2L2_S20_1', 'M2L2_V2_1', 'M2L2_S30_3', 'M2L2_CHK_5'].every((id) => g2[id] === 'wrong') && answers.filter((e) => e.result === 'wrong').length === 8, `the wrong answers as walked (${answers.filter((e) => e.result === 'wrong').map((e) => e.trackingId.slice(5)).join(', ')})`);
   expect(!ev.some((e) => /S14|S26|S28|S33|S38/.test(e.trackingId || '')), 'S14, S26B, S28, S33 and S38 are neutral: no tracking event');
   const fin = ev.filter((e) => e.kind === 'finish');
-  expect(fin.length === 1 && fin[0].status === 'failed' && fin[0].score === 63, `one finish event: ${fin[0]?.status}, score ${fin[0]?.score} (15 of 24, under the pass mark of 80: failed, Noy 23 Nov 2026)`);
+  expect(fin.length === 1 && fin[0].status === 'failed' && fin[0].score === 67, `one finish event: ${fin[0]?.status}, score ${fin[0]?.score} (16 of 24, under the pass mark of 70: failed, Noy 23 Nov 2026)`);
   expect(!ev.some((e) => /S05|S06/.test(e.trackingId || '')), 'S05 and S06 are neutral: no tracking event');
   const st = await page.evaluate(() => window.__l4.state);
   expect(st.g.S05?.a && st.g.S06?.c && st.g.K1?.v?.length === 8 && st.d.length === C.lesson.slice.length, `the neutral answers live in the state only (S05 ${JSON.stringify(st.g.S05.a)}, S06 ${JSON.stringify(st.g.S06.c)}); ${st.d.length} screens done`);
@@ -662,8 +683,8 @@ async function scormChecks(p) {
       || !['correct', 'wrong'].includes(r.result) || r.result !== e.result || !r.latency || !r.time || r.id.length > 255 || /\s/.test(r.id) || r.response.length > 250; });
   expect(!bad.length, 'SCORM: every interaction carries its question in the id, the answer and the correct answer in words, its result, latency, time and weighting (1 for the five items of the check, 0 for practice)' + (bad.length ? ': ' + bad.map((r) => r.id).join(', ') : ''));
   rows.forEach((r) => console.log(`  note ${r.id} | ${r.result} | answered "${r.response.slice(0, 70)}${r.response.length > 70 ? '...' : ''}"`));
-  expect(m.statuses.length && m.statuses.slice(0, -1).every((s) => s === 'incomplete') && m.statuses[m.statuses.length - 1] === 'failed' && d['cmi.core.lesson_status'] === 'failed' && String(d['cmi.core.score.raw']) === '63' && d['cmi.core.exit'] === 'suspend',
-    `SCORM: lesson_status ${d['cmi.core.lesson_status']} (incomplete until the finish, then failed under 80: ${m.statuses.join(', ')}), score.raw ${d['cmi.core.score.raw']} (min ${d['cmi.core.score.min']}, max ${d['cmi.core.score.max']}), exit "${d['cmi.core.exit']}"`);
+  expect(m.statuses.length && m.statuses.slice(0, -1).every((s) => s === 'incomplete') && m.statuses[m.statuses.length - 1] === 'failed' && d['cmi.core.lesson_status'] === 'failed' && String(d['cmi.core.score.raw']) === '67' && d['cmi.core.exit'] === 'suspend',
+    `SCORM: lesson_status ${d['cmi.core.lesson_status']} (incomplete until the finish, then failed under 70: ${m.statuses.join(', ')}), score.raw ${d['cmi.core.score.raw']} (min ${d['cmi.core.score.min']}, max ${d['cmi.core.score.max']}), exit "${d['cmi.core.exit']}"`);
   expect(/^\d{4}:\d{2}:\d{2}\.\d{2}$/.test(d['cmi.core.session_time'] || '') && m.finished, `SCORM: session_time ${d['cmi.core.session_time']}, LMSFinish once`);
   const susp = d['cmi.suspend_data'] || '';
   await configureSrc();

@@ -977,6 +977,9 @@ a.w-btn { text-decoration: none; }
 .w-sdeck { position: absolute; left: 50%; top: 102.4px; width: var(--deck-w, 435.2px); transform: translateX(-50%); }
 .w-deck-stack { position: relative; }
 .w-deck-stack[data-done="true"] { visibility: hidden; }
+/* kit 0.2.2: the empty deck is hidden as a whole (its counter too), so nothing measures it once the feedback card
+   and the piles move up into its place (check:overflow counted it as a box: false overlaps) */
+.w-sdeck:has(> .w-deck-stack[data-done="true"]) { visibility: hidden; }
 .w-deck-under { position: absolute; inset: 0; border: 1px solid var(--wl-line); border-radius: 15.36px; background: var(--wl-white); }
 .w-deck-under-2 { transform: translate(11.52px, 11.52px); }
 .w-deck-under-1 { transform: translate(5.76px, 5.76px); }
@@ -2108,3 +2111,14 @@ a.w-btn { text-decoration: none; }
 /* K2: a "Watch:" heading beside the open transcript or a stop (the column narrower) wraps onto two lines, smaller,
    instead of the one-line, cut-off heading */
 .w-main[data-layout="video"]:is([data-side="open"], [data-side="stop"]) .w-video-head .w-instruction[data-lead] { font-size: 21px; line-height: 1.25; white-space: normal; }
+/* kit 0.2.3 (Noy, 30 Nov 2026, EAI M2 L3 D2: "the Check button, and the grey text before it, at the bottom, in the
+   middle of the screen, under the categories"): the two-Check flow's Check (its locked label is its own text) sits in
+   the footer's row, centred between Previous and Next, on every two-Check type (sortDeck, bpmn label, flags, the
+   decision fields): one place for it on every such screen, under the task, never at the side. (Under the piles
+   there was no room: a sort's piles already reach the footer's 72px clearance.) */
+.w-check-dock { position: absolute; left: 0; right: 0; bottom: 18.4px; z-index: 4; display: flex; justify-content: center; pointer-events: none; }
+.w-check-dock > .w-btn { pointer-events: auto; }
+.w-check-dock[hidden] { display: none; }/* kit 0.2.3: a pile still too tall once dense (the deck filled again after the first Check, the piles under it with
+   their right cards): the cards drop their tags (they come back once the deck is empty and the piles move up) */
+.w-drop[data-tight="true"] .w-placed-tag { display: none; }
+.w-drop[data-tight="true"] .w-placed { margin-top: 4px; padding-top: 1px; padding-bottom: 1px; }

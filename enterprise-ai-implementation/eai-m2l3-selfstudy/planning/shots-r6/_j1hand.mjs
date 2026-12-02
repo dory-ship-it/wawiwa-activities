@@ -1,0 +1,12 @@
+﻿import puppeteer from 'puppeteer-core';
+import { join } from 'node:path';
+import { chromePath } from '../../tools/lib.mjs';
+import { startServer, ROOT } from '../../tools/serve.mjs';
+const server = await startServer(0);
+const browser = await puppeteer.launch({ executablePath: chromePath() });
+const page = await browser.newPage(); await page.setViewport({ width: 1280, height: 720 });
+await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
+await page.goto(`http://127.0.0.1:${server.address().port}/index.html?reset=1&live=0&screen=J1`);
+await new Promise((r) => setTimeout(r, 1200)); await page.click('[data-action="showMe"]'); await new Promise((r) => setTimeout(r, 1700));
+await page.screenshot({ path: join(ROOT, 'planning/shots-r6/after/j1-hand.png') });
+await browser.close(); server.close(); console.log('ok');

@@ -106,9 +106,10 @@ function keyIdea(ctx) {
 // picked up or dragged (none with reduced motion).
 // Two checks (kit 0.2.0, Noy 29 Nov 2026: the default; scored or not): a drop places the label as it is (plain, no
 // mark, nothing judged); a placed label goes back to the tray on a click, and a label dropped on a taken place
-// sends the one there back to the tray. Check (beside "Show me how") stays locked until the tray is empty. The
-// first Check: the right labels stay (solid teal, locked), the wrong ones turn red where they are, without saying
-// where they belong; Check locks until every red label was moved. The second Check: every label goes to its
+// sends the one there back to the tray. Check (at the bottom, centred, between Previous and Next; kit 0.2.3) stays locked until the tray is
+// empty. The first Check: the right labels stay (solid teal, locked), the wrong ones go back to the tray, without
+// saying where they belong (kit 0.2.3, Noy 30 Nov 2026: before, they turned red where they were); Check locks until
+// they are placed again. The second Check: every label goes to its
 // right place (a label moved by the lesson is dashed), and the feedback card says why. All right at the first
 // Check: done. Tracking: one matching interaction, the FINAL places ("s.a,g.b,e.c"), no retry.
 // screen.mode "instant" (0.1.0): every drop judged at once, a label wrong twice moved to its right place;
@@ -120,6 +121,9 @@ function labelTask(ctx) {
   // the task's own description of the diagram (NL3): rows and places, no shape names (they are the answers)
   const dg = content.diagrams[screen.diagram];
   const d = diagram({ ...dg, alt: screen.diagramAlt || dg.alt });
+  // kit 0.2.2: a placed label is a button on the diagram (below), so the diagram is a named group, not an image
+  // (an image's children are hidden from screen readers)
+  if (!instant) d.box.setAttribute('role', 'group');
   const first = {}, at = {};
   let checks = 0, lastDrop = 0;
 
@@ -132,7 +136,7 @@ function labelTask(ctx) {
     return { id: t.id, el, chip, name: t.name };
   });
   const live = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });
-  const helpId = 'w-label-help';
+  const helpId = 'w-label-help', placedHelpId = 'w-label-placed-help';
   const cards = screen.labels.map((l) => h('button', { class: 'w-label-card', type: 'button', 'aria-pressed': 'false', 'aria-describedby': helpId, dataset: { label: l.id } },
     glyph('g-grip', { size: 12.8, className: 'w-grip' }), h('span', {}, l.text)));
   const tray = h('div', { class: 'w-label-tray', role: 'group', 'aria-labelledby': 'w-instruction' }, cards);
@@ -157,11 +161,13 @@ function labelTask(ctx) {
     } }) : null;
   const check = !instant && !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.place) : null;
 
+  const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
   layout(ctx, 'bpmn-label',
-    h('div', { class: 'w-task-head' }, zones.instruction, h('span', { class: 'w-head-tools' }, g ? g.button : null, check)),
+    h('div', { class: 'w-task-head' }, zones.instruction, h('span', { class: 'w-head-tools' }, g ? g.button : null)),
     h('div', { class: 'w-board w-board-label', dataset: { interaction: '' } },
-      h('div', { class: 'w-bpmn-zoom' }, d.el), tray, h('span', { class: 'w-sr-only', id: helpId }, fmt(ui.drag.helpPlaces, { n: targets.length })), live,
-      h('div', { class: 'w-float w-float-tray' }, zones.band)));
+      h('div', { class: 'w-bpmn-zoom' }, d.el), tray, h('span', { class: 'w-sr-only', id: helpId }, fmt(ui.drag.helpPlaces, { n: targets.length })),
+      h('span', { class: 'w-sr-only', id: placedHelpId }, ui.drag.placedHelp || ''), live,
+      h('div', { class: 'w-float w-float-tray' }, zones.band)), checkRow);
   zones.setFeedback({ state: 'hint', text: screen.hint });
   const misses = {};
   let over = false;
@@ -176,15 +182,31 @@ function labelTask(ctx) {
     t.chip.dataset.state = state;
     t.chip.replaceChildren(h('span', { class: 'w-placed-disc w-placed-disc-s' }, state === 'pending' ? glyph('g-grip', { size: 11 }) : glyph(state === 'wrong' ? 'g-cross' : 'g-check-b', { size: 12.8 })), l.text);
     t.chip.removeAttribute('aria-hidden');
-    t.el.setAttribute('aria-label', t.name + ': ' + l.text);
+    t.el.setAttribute('aria-label', t.name + ': ' + l.text + (state === 'wrong' ? ' ' + ui.feedback.wrongPrefix : ''));
+    movable(t, !t.el.inert);
     cards[screen.labels.indexOf(l)].hidden = true;
     at[l.id] = t.id;
+  }
+  // kit 0.2.2 (WCAG 2.1.1, ALIGN-REPORT-A finding 1): a placed label that can still move (placed, or red after the
+  // first Check) is a button on the diagram: Enter or Space (or a click) takes it back to the tray, where the keys
+  // place it again. Before, once the tray was empty, a red label could be moved with the mouse only.
+  function movable(t, on) {
+    if (on && !instant) {
+      t.el.tabIndex = 0;
+      t.el.setAttribute('role', 'button');
+      t.el.setAttribute('aria-describedby', placedHelpId);
+    } else {
+      t.el.removeAttribute('tabindex');
+      t.el.removeAttribute('role');
+      t.el.removeAttribute('aria-describedby');
+    }
   }
   function unplace(l) {
     const t = targets.find((x) => x.id === at[l.id]);
     delete t.el.dataset.placed;
     t.el.inert = false;
     t.el.removeAttribute('aria-label');
+    movable(t, false);
     t.chip.className = 'w-target-chip';
     delete t.chip.dataset.state;
     t.chip.setAttribute('aria-hidden', 'true');
@@ -204,12 +226,15 @@ function labelTask(ctx) {
     unplace(l);
     sync();
     cards[screen.labels.indexOf(l)].focus({ preventScroll: true });
+    dd.say(fmt(ui.drag.takenBack || '', { item: l.text }));
   }));
-  const anyRed = () => targets.some((t) => t.el.dataset.placed === 'wrong');
+  // (kit 0.2.2) the keyboard: Enter or Space on a placed label is its click
+  targets.forEach((t) => t.el.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && t.el.getAttribute('role') === 'button') { e.preventDefault(); t.el.click(); }
+  }));
   function sync() {
     if (!check) return;
-    check.setWhy(checks ? ui.checkWhy.red : ui.checkWhy.place);
-    check.disabled = over || inTray().length > 0 || anyRed();
+    check.disabled = over || inTray().length > 0;
     ctx.need(inTray().length ? fmt(inTray().length === 1 ? ui.footer.needCards1 : ui.footer.needCards, { n: inTray().length }) : '');
   }
   function drop2(c, tid) {
@@ -222,18 +247,21 @@ function labelTask(ctx) {
     place(l, t, 'pending');
     sync();
     const next = inTray()[0];
-    if (next) next.focus({ preventScroll: true }); else if (check && !check.disabled) check.focus({ preventScroll: true });
+    if (next) next.focus({ preventScroll: true }); else check?.focus({ preventScroll: true });
     return 'placed';
   }
   function doCheck() {
-    if (over || inTray().length || anyRed()) return;
+    if (over || inTray().length) return;
     checks += 1;
     const wrong = screen.labels.filter((x) => at[x.id] !== x.target);
     screen.labels.filter((x) => !wrong.includes(x)).forEach((x) => place(x, targets.find((t) => t.id === x.target), 'right'));
     if (wrong.length && checks < 2) {
-      wrong.forEach((x) => place(x, targets.find((t) => t.id === at[x.id]), 'wrong'));
-      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.changeRed });
+      // (kit 0.2.3) the wrong labels go back to the tray; nothing says where they belong. Focus on the first one
+      // (the feedback strip, a live region, says what to do)
+      wrong.forEach((x) => unplace(x));
+      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
       sync();
+      inTray()[0]?.focus({ preventScroll: true });
       return;
     }
     const response = screen.labels.map((x) => `${x.code}.${at[x.id]}`).join(',');
@@ -241,7 +269,7 @@ function labelTask(ctx) {
     // every label to its right place (the places are free now: the wrong ones leave theirs first)
     wrong.forEach((x) => unplace(x));
     wrong.forEach((x) => place(x, targets.find((t) => t.id === x.target), 'shown'));
-    if (check) check.hidden = true;
+    if (checkRow) checkRow.hidden = true;
     if (!ctx.revisit) ctx.answer({ trackingId, response, result: wrong.length ? 'wrong' : 'correct' });
     zones.setFeedback(!wrong.length ? { state: 'correct', verdict: '', text: ui.feedback.allPlaced }
       : { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: wrong[0].feedback.correct }); // (the first moved label's why; every moved place is dashed)

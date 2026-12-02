@@ -328,7 +328,7 @@ const refs = content.screens.flatMap((s) => [
   ...(s.step2?.field ? [[s.id, s.step2.field.trackingId]] : []),
 ]);
 // The score (Noy, 23 Nov 2026; STANDARD 1.2, 1.5): every lesson gives one, from the scored questions spread along
-// the lesson (tracking scored: true, graded only, on slice screens); pass mark 80; one attempt, no retake (a
+// the lesson (tracking scored: true, graded only, on slice screens); pass mark 70 (Noy, 29 Nov 2026; was 80); one attempt, no retake (a
 // completion.retake true is the EAI pilot's older rule: a WARNING). completion.scoredScreens, if kept, limits the count.
 const comp = content.lesson.completion || {};
 const inSlice = new Set(content.lesson.slice);
@@ -337,7 +337,7 @@ const scored = interactions.filter(([s, t]) => t?.scored && (t.version || 'a') =
 const neutralScored = interactions.filter(([, t]) => t?.scored && t.result === 'neutral');
 if (neutralScored.length) metaFail('a neutral interaction is marked scored (neutral questions never count): ' + neutralScored.map(([, t]) => t.id).join(', '));
 if (!scored.length) metaFail('completion: no scored question in the lesson (every lesson gives a score from its questions: mark them scored: true)');
-else if (comp.passMark !== 80) metaFail(`completion: pass mark ${comp.passMark} (the standard is 80)`);
+else if (comp.passMark !== 70) metaFail(`completion: pass mark ${comp.passMark} (the standard is 70)`);
 else ok(`score: ${scored.length} scored questions on ${new Set(scored.map(([s]) => s.id)).size} screens along the lesson (${[...new Set(scored.map(([s]) => s.id))].join(', ')}), pass mark ${comp.passMark}, ${comp.retake ? 'retake ALLOWED' : 'one attempt, no retake'}`);
 if (comp.retake) console.log('  WARNING completion.retake is true: the standard is one attempt, no retake (Noy, 23 Nov 2026)');
 if (comp.scoredScreens) console.log(`  WARNING completion.scoredScreens limits the score to ${comp.scoredScreens.join(', ')} (the standard: the questions along the lesson)`);
@@ -517,6 +517,49 @@ google.length || missingFace.length || lacking.length
   if (!slice.some((s) => s.id === content.ui.coach.demoOn)) bad.push(`ui.coach.demoOn ${content.ui.coach.demoOn} is not a slice screen`);
   bad.length ? fail('coach content: ' + bad.join('; '))
     : ok(`coach: every slice screen has its kind and one tip (${slice.filter((s) => s.coach.tipDrafted).length} drafted, ${slice.filter((s) => s.coach.tip && !s.coach.tipDrafted).length} copied from the hint), at most 20 words`);
+}
+
+/* 16b. kit 0.2.0 alignment lints (Self-Study Standard/alignment/DECISIONS.md): WARNINGS only, never a failure */
+{
+  const warn = [];
+  const slice = new Set(content.lesson.slice);
+  const learnerStrings = [];
+  (function collect(v, path) {
+    if (typeof v === 'string') learnerStrings.push([path, v]);
+    else if (Array.isArray(v)) v.forEach((x, i) => collect(x, x && typeof x === 'object' && typeof x.id === 'string' ? `${path}.${x.id}` : `${path}[${i}]`));
+    // (team records, never shown: removed, pilotCopy, notes)
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (!/^(\$comment|id|src|prompt|source|sources|href|template|variant|chapter|icon|trackingId|correctResponse|type|bloom|result|kind|styles|cues|poster|captions|removed|pilotCopy|notes)$/.test(k)) collect(x, path ? `${path}.${k}` : k); }
+  })({ ui: content.ui, screens: content.screens, chapters: content.chapters }, '');
+  // headings: no full stop at the end ("?" only for a real question)
+  const heads = content.screens.flatMap((s) => [[s.id, s.instruction], [s.id + ' instructionEnd', s.instructionEnd], [s.id + ' step2', s.step2?.instruction]]).filter(([, t]) => typeof t === 'string');
+  const dotted = heads.filter(([, t]) => /\.\s*$/.test(t)).map(([id]) => id);
+  if (dotted.length) warn.push(`${dotted.length} heading(s) end with "." (no full stop at the end of a heading): ${dotted.join(', ')}`);
+  const notYet = learnerStrings.filter(([, t]) => /not passed yet/i.test(t)).map(([p]) => p);
+  if (notYet.length) warn.push(`"Not passed yet" (the standard is "Not passed"): ${notYet.join(', ')}`);
+  const retake = learnerStrings.filter(([p, t]) => /retake/i.test(t) && !/buttons\.retake$/.test(p)).map(([p]) => p);
+  if (retake.length) warn.push(`"retake" in learner text (one attempt, no retake lines): ${retake.join(', ')}`);
+  const lockedNext = content.screens.filter((s) => s.lockedNext).map((s) => s.id);
+  if (lockedNext.length) warn.push(`lockedNext (the footer button is always "Next"): ${lockedNext.join(', ')}`);
+  const LOCKED = 'Choose one first';
+  const labels = [['ui.checkWhy.one', content.ui.checkWhy?.one], ['ui.dm.chooseFirst', content.ui.dm?.chooseFirst]].filter(([, t]) => t !== undefined && t !== LOCKED);
+  if (labels.length) warn.push(`a locked label other than "${LOCKED}": ${labels.map(([k, t]) => `${k} "${t}"`).join(', ')}`);
+  const upper = srcFiles.filter((p) => p.endsWith('.css') && !relative(ROOT, p).startsWith(join('src', 'review')) && /text-transform:\s*uppercase/.test(stripComments(read(p)))).map((p) => relative(ROOT, p));
+  if (upper.length) warn.push(`text-transform: uppercase (eyebrows and small labels are never uppercase) in ${upper.join(', ')}`);
+  const fb = content.screens.filter((s) => s.feedbackBottom).map((s) => s.id);
+  if (fb.length) warn.push(`feedbackBottom is no longer read (the feedback card sits under the answers): ${fb.join(', ')}`);
+  // placement types: the two-check flow is the default; "instant" keeps 0.1.0's judging of every drop
+  const PLACE = (s) => s.template === 'sortDeck' || s.template === 'flags' || (s.template === 'bpmn' && s.variant === 'label');
+  const instant = content.screens.filter((s) => PLACE(s) && s.mode === 'instant' && slice.has(s.id)).map((s) => s.id);
+  if (instant.length) warn.push(`mode "instant" (0.1.0's per-drop judging; the standard is place all, then two checks): ${instant.join(', ')}`);
+  const attempts = content.screens.filter((s) => 'attempts' in s).map((s) => s.id);
+  if (attempts.length) warn.push(`attempts is no longer read (choice questions: one try; placement types: two checks): ${attempts.join(', ')}`);
+  const tries = content.screens.filter((s) => 'tries' in s).map((s) => s.id);
+  if (tries.length) warn.push(`tries is not a kit field: ${tries.join(', ')}`);
+  const missedList = content.screens.filter((s) => s.template === 'result' && s.missed).map((s) => s.id);
+  if (missedList.length) warn.push(`result screen.missed is no longer read (one row per chapter with misses): ${missedList.join(', ')}`);
+  if (content.ui.feedback?.oneMoreTry) warn.push('ui.feedback.oneMoreTry is read only by mode "instant" (the line of a placement screen after the first Check is ui.feedback.tryAgain)');
+  if (warn.length) { console.log(`  WARNING kit 0.2.0 alignment (${warn.length}):`); warn.forEach((w) => console.log('          ' + w)); }
+  else ok('kit 0.2.0 alignment lints: nothing to report');
 }
 
 /* 17. the lesson's own rules (tests/check.mjs export default (content, { ok, fail, words, ROOT, KIT })) */

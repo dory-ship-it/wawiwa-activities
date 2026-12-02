@@ -1,0 +1,7 @@
+Z-Image Turbo (Hugging Face space mcp-tools/Z-Image-Turbo), 1536x864 (16:9), 9 steps, shift 3, seed 47041. Scaled to 1600x900, JPG quality 80.
+The Implementor look (Noy, 29 Nov 2026: "we are on the Implementor template"): EAI M1 L4 v3 colours and turquoise glow (eai-m1l4-selfstudy-v3/assets/img/prompts/v2/PHOTO-SET.md), each photo matched to its chapter, no paper pages. Candidates: planning/chapter-photos/r4 and r5.
+
+Cinematic aerial photograph at dusk, high angle. A dark multi-lane road arrives at a junction and splits cleanly into four separate roads fanning out across a dark city edge; one of the four roads is traced by a thin glowing turquoise light line, the route this case takes. Cool navy and deep teal colour grade, a few warm street lights as the only warm notes, calm, uncluttered, lots of dark space. No readable text, no letters, no numbers, no logos, no signs, no road markings with words.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: ch4 "The four categories" chapter photo. A dark: one road splits into several routes; every pain takes one dominant route.

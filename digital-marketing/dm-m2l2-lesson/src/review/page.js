@@ -3,10 +3,10 @@
 // index.html?screen=ID&review=1 at 1280 x 720, scaled to 25%), loaded only when it nears the viewport.
 // Under each: id, template, word count (red over 45). A click opens the screen full size in review
 // mode in a new tab. Filters: All, one chapter, Over word limit, Paths (PP1). Review-only strings live here.
-import { h, chapterNo, resolveChapterRefs } from '../util.js?v=9b389715';
-import { reviewOrder } from '../engine.js?v=9b389715';
-import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=9b389715';
-import { JOURNEYS, variantOf } from '../adapt.js?v=9b389715';
+import { h, chapterNo, resolveChapterRefs } from '../util.js?v=8dc1fe14';
+import { reviewOrder } from '../engine.js?v=8dc1fe14';
+import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=8dc1fe14';
+import { JOURNEYS, variantOf } from '../adapt.js?v=8dc1fe14';
 
 const root = document.getElementById('review');
 const res = await fetch(new URL('../../content/m2l2.json', import.meta.url), { cache: 'no-cache' }); // asked fresh on every load
@@ -175,7 +175,13 @@ function apply(key) {
 }
 
 document.title = `${content.lesson.code} review · ${content.lesson.title}`;
+// (Noy, 1 Dec 2026: no way back to the hub from this overview) the kit's slim line at the top, by hand in this
+// pre-kit lesson: back to this lesson in the team hub, and the lesson as a learner sees it
+const topLine = h('nav', { class: 'rv-topline', 'aria-label': 'Overview links' },
+  h('a', { class: 'rv-topline-link', href: '../../self-study-hub/#/dm/m2l2', dataset: { action: 'hub' } }, 'Back to the hub'),
+  h('a', { class: 'rv-topline-link', href: 'index.html', target: '_blank', rel: 'noopener', dataset: { action: 'learner' } }, 'Open as a learner'));
 root.append(
+  topLine,
   h('header', { class: 'rv-head' },
     h('h1', { class: 'rv-title' }, `${content.lesson.code} review · ${content.lesson.title}`),
     h('p', { class: 'rv-summary' }, `${order.length} screens · ${groups.length} rows · `, h('b', { dataset: { over: String(overCount > 0) } }, `${overCount} over the word budget (35 practice, 45 presentation)`),

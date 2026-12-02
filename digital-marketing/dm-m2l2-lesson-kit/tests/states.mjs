@@ -30,6 +30,7 @@ export async function seedAlong(p, right) {
 export async function resultAfter(p, ids, right = true) { await seedAlong(p, right); await go(p, 'CHK'); await doCheck(p, ids); await go(p, 'CHKR'); }
 export async function endAfter(p, ids, right = true) { await seedAlong(p, right); await go(p, 'CHK'); await doCheck(p, ids); await p.evaluate(() => window.__l4.finishLesson()); await go(p, 'END'); }
 const ALL_RIGHT = ['b', 'b', 'c', 'b', 'b'], TWO_RIGHT = ['a', 'b', 'c', 'a', 'a'];
+const S07_ONE_WRONG = ['insight', 'insight', 'value', 'insight', 'value', 'insight'];
 
 export const STATES = [
   /* Opening */
@@ -76,10 +77,13 @@ export const STATES = [
   ['K1', 'detail 8, all explored', async (p) => { await shift(p); await allDimensions(p); }],
   ['K1', 'map again, all explored', async (p) => { await shift(p); await allDimensions(p); await click(p, '[data-action="allDimensions"]'); }],
   ['S07', 'start', shift],
-  ['S07', 'one right', async (p) => { await shift(p); await deck(p, ['value']); }],
-  ['S07', 'one wrong', async (p) => { await shift(p); await deck(p, ['insight']); }],
-  ['S07', 'two wrong, shown', async (p) => { await shift(p); await deck(p, ['insight', 'value', 'value', 'insight', 'value', 'insight', 'insight']); }],
-  ['S07', 'done', async (p) => { await shift(p); await deck(p, ['value', 'insight', 'value', 'insight', 'value', 'insight']); }],
+  // kit 0.2.0 (Noy, 29 Nov 2026): two checks, nothing judged while placing (card 1 belongs in "value")
+  ['S07', 'one placed', async (p) => { await shift(p); await deck(p, ['insight']); }],
+  ['S07', 'all placed, Check ready', async (p) => { await shift(p); await deck(p, S07_ONE_WRONG); }],
+  // kit 0.2.3: after the first Check the right cards stay, the wrong one goes back on the deck by itself
+  ['S07', 'first Check, wrong back on the deck', async (p) => { await shift(p); await deck(p, S07_ONE_WRONG); await click(p, '[data-action="check"]:not([disabled])'); }],
+  ['S07', 'second Check, all right', async (p) => { await shift(p); await deck(p, S07_ONE_WRONG); await click(p, '[data-action="check"]:not([disabled])'); await deck(p, ['value']); await click(p, '[data-action="check"]:not([disabled])'); }],
+  ['S07', 'done', async (p) => { await shift(p); await deck(p, ['value', 'insight', 'value', 'insight', 'value', 'insight']); await click(p, '[data-action="check"]:not([disabled])'); }],
   ['WB2', 'before', async () => {}],
   ['WB2', 'opened', openWorkbook],
   ['K2', 'five questions', async () => {}],
@@ -182,6 +186,7 @@ export const STATES = [
   ['S32', 'audience open', async (p) => { await shift(p); await click(p, '.d2-ig-el[data-el="audience"]'); }],
   ['S32', 'four opened, measure open', async (p) => { await shift(p); for (const e of ['ads', 'geo', 'messages', 'measure']) await click(p, `.d2-ig-el[data-el="${e}"]`); }],
   ['S32B', 'rows empty', async () => {}],
+  // kit 0.2.0: two checks; after the first (kit 0.2.3) the wrong rows are emptied, no red mark, the right rows lock, and Check waits for new cards
   ['S32B', 'two wrong', async (p) => fields(p, { a: 2, b: 1, c: 4, d: 3 })],
   ['S32B', 'two wrong twice, shown', async (p) => { await fields(p, { a: 2, b: 1, c: 4, d: 3 }); await fields(p, { b: 1, c: 4 }); }],
   ['S32B', 'all right', async (p) => fields(p, { a: 2, b: 4, c: 1, d: 3 })],

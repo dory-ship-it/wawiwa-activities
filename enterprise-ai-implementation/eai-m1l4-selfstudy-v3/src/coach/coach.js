@@ -25,10 +25,10 @@
 // iframe (src/coach/live.js), kept mounted across screens and hidden on S21; it gets the screen's
 // context on every screen change. If the page does not answer, the offline tips above for the launch.
 // No learner-facing text here: every string arrives from content ui.coach.
-import { h, reducedMotion } from '../util.js?v=7ebc84de';
-import { glyph } from '../icons.js?v=7ebc84de';
-import { ask } from './transport.js?v=7ebc84de';
-import { createLiveFrame, buildContext, caseLabels } from './live.js?v=7ebc84de';
+import { h, reducedMotion } from '../util.js?v=2c073ffe';
+import { glyph } from '../icons.js?v=2c073ffe';
+import { ask } from './transport.js?v=2c073ffe';
+import { createLiveFrame, buildContext, caseLabels } from './live.js?v=2c073ffe';
 
 const HINT_CODE = 'a';
 const TOP = 96, BOTTOM = 632; // the panel's box in stage px

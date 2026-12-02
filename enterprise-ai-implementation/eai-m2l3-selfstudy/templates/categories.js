@@ -5,8 +5,8 @@
 // before any tool), an arrow, then the four tool categories, each with its photo, its name and one line. The cards come
 // in once, in reading order (the order of the decision: process first, then a tool); none with reduced motion.
 // Content: instruction, cards [{ id, name, line, photo: { src, position }, tag, first }].
-import { h, reducedMotion } from '../src/util.js?v=044f9db2';
-import { layout } from '../src/templates/stage.js?v=044f9db2';
+import { h, reducedMotion } from '../src/util.js?v=21c77f7e';
+import { layout } from '../src/templates/stage.js?v=21c77f7e';
 
 export const categories = {
   scene: () => 'focus',
@@ -26,7 +26,9 @@ export const categories = {
     const arrow = h('li', { class: 'm-cat-arrow', 'aria-hidden': 'true' }, h('i'));
     if (!still) { arrow.classList.add('m-cat-in'); arrow.style.setProperty('--d', '260ms'); }
     layout(ctx, 'categories', h('div', { class: 'm-cats-wrap' }, h('div', { class: 'w-focus-head m-cats-head' }, zones.instruction),
-      h('ol', { class: 'm-cats' }, card(first, 0), arrow, rest.map((c, i) => card(c, i + 1)))));
+      h('ol', { class: 'm-cats' }, card(first, 0), arrow, rest.map((c, i) => card(c, i + 1))),
+      // second student review (30 Nov 2026): slide 6's note, one line under the cards
+      screen.note ? h('p', { class: 'm-cats-note' }, screen.note) : null));
     zones.setHintVisible(false);
     return { unmount() {} };
   },

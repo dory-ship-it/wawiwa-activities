@@ -1,0 +1,7 @@
+Z-Image Turbo (Hugging Face space mcp-tools/Z-Image-Turbo), 1536x864 (16:9), 9 steps, shift 3, seed 47071. Scaled to 1600x900, JPG quality 80.
+The Implementor look (Noy, 29 Nov 2026: "we are on the Implementor template"): EAI M1 L4 v3 colours and turquoise glow (eai-m1l4-selfstudy-v3/assets/img/prompts/v2/PHOTO-SET.md), each photo matched to its chapter, no paper pages. Candidates: planning/chapter-photos/r4 and r5.
+
+Cinematic editorial photograph, dark finance office late in the evening, 85mm lens at f/1.8, side view. A tired finance analyst in his thirties sits alone at his desk, eyes closed, pinching the bridge of his nose, his face lit softly by the turquoise light of a monitor turned away from the camera; empty desks fade into darkness behind, city lights blurred through the window. Cool navy and deep teal colour grade, warm skin as the only warm note, calm dark space. No paper, no readable text, no letters, no numbers, no logos.
+
+Rule: no text in the image (no letters, digits, logos). The laptop screens behind him carry blurred pseudo-text; they sit out of focus behind the panel.
+Used on: ch7 "Who hurts?" chapter photo. A dark: the person who feels the pain, a finance analyst alone at month-end close.

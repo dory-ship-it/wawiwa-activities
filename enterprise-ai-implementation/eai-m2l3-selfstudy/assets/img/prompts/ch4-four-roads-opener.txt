@@ -1,0 +1,7 @@
+Z-Image Turbo (Hugging Face space mcp-tools/Z-Image-Turbo), 1536x864 (16:9), 9 steps, shift 3, seed 386162. Scaled to 1600x900, JPG quality 3 (ffmpeg).
+The Implementor look, the chapter photo's scene with its subject moved to the right, so the opener card (left) never hides it (Noy, 29 Nov 2026).
+
+Cinematic aerial photograph at dusk, high angle. At the far right edge of the frame, one dark road arrives and splits into four roads fanning out to the right, one of them traced by a thin glowing turquoise light line. Everything in the left three quarters of the frame is calm, empty, dark open fields with no roads and almost no detail. Cool navy and deep teal colour grade, a few warm street lights at the junction as the only warm notes. No readable text, no letters, no numbers, no logos, no signs.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: W4 chapter opener (ground full, photo.place left-middle). The chapter photo itself stays for the chapter's other screens.

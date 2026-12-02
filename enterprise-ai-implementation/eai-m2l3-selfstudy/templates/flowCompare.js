@@ -4,10 +4,10 @@
 // second lane (a lit box); its result changes, and the key line opens under the lanes. Next after the button.
 // Motion: the tool box drops into the lane once; none with reduced motion.
 // Content: label (the key pill), lanes [{ name, steps: [text], result, tone }], add { button, step, result }, keyLine.
-import { h, reducedMotion } from '../src/util.js?v=044f9db2';
-import { glyph, icon } from '../src/icons.js?v=044f9db2';
-import { art } from './art.js?v=044f9db2';
-import { layout } from '../src/templates/stage.js?v=044f9db2';
+import { h, reducedMotion } from '../src/util.js?v=21c77f7e';
+import { glyph, icon } from '../src/icons.js?v=21c77f7e';
+import { art } from './art.js?v=21c77f7e';
+import { layout } from '../src/templates/stage.js?v=21c77f7e';
 
 export const flowCompare = {
   scene: () => 'focus',
@@ -36,6 +36,8 @@ export const flowCompare = {
     const head = h('div', { class: 'w-focus-head' },
       h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction);
     layout(ctx, 'flow', head, h('div', { class: 'm-flow' }, lanes.map((x) => x.el), h('div', { class: 'm-flow-foot' }, btn, key)), live);
+    // Noy, 30 Nov 2026: the hand points at the button to press (it presses nothing); content ghost.auto plays it on arrival
+    if (!ctx.revisit) ctx.ghost({ type: 'choice', steps: () => [{ el: btn, hold: 1100 }] });
     zones.setHintVisible(false);
 
     const target = lanes[lanes.length - 1];

@@ -1,5 +1,138 @@
 # Kit changelog
 
+## 0.2.3, 30 Nov 2026: Check at the bottom, the wrong ones go back
+
+Noy's notes on EAI M2 L3 D2 (sortDeck), in her words: "the Check button, and the grey text that comes before it, should
+be at the bottom, in the middle of the screen, under the categories. After the first try I want the right answers to
+stay and the mistakes to go back to their place. Same for the Check button here." Applied to every two-Check type, so
+they stay one family: `sortDeck`, `bpmn` label, `flags` (map and line), the decision `fields`. `mode: "instant"` is
+unchanged.
+
+- **Check at the bottom, centred** (`src/base.css` `.w-check-dock`, new): the Check button (its locked label, "Place
+  every card to continue", is its own text) sits in the footer's row, centred between Previous and Next, on every
+  two-Check screen. Before: beside "Show me how" in the head (sortDeck, bpmn, flags line), in the feedback band's row
+  (flags map, fields). Under the piles there was no room (a sort's piles already reach the footer's 72px clearance),
+  so it docks in the footer's row, the same place on every such screen, aligned with Next (44px, its top at Next's).
+  It hides once the screen is done.
+- **The first Check: right ones stay, wrong ones go back.** The right items stay where they are (teal, locked); the
+  wrong ones leave by themselves, without showing where they belong: a sort's cards back on the deck ("1 of 2": the
+  deck holds only those; the feedback card and the piles move back under it), a bpmn label back to the tray, a flag
+  off its place (the place free again), a fields row emptied with no red mark (the right rows lock). No red item is
+  left to move by hand, and Check locks until every item is placed again. The second Check is unchanged (every item
+  to its right place, dashed when the lesson moved it, and why). Focus after the first Check: the deck's card, the
+  first label in the tray, the first free flag place, the first emptied row.
+- **A pile too tall while the deck holds cards again** (`sortdeck.js` fitColumns, `base.css` `data-tight`): after
+  the first Check the piles go back under the deck with their right cards and tags, so a full pile could reach the
+  footer (EAI S04: the Steps pile to 679px, over Check). Once dense is not enough, the pile's cards drop their tags
+  (`data-tight`); they come back when the deck is empty and the piles move up.
+- **`tools/check-overflow.mjs`**: the dock is a full-width row by design; the overlap and "on nav row" checks measure
+  its button (centred between Previous and Next), so a block over the button or the button on Previous / Next still
+  fails.
+- **New ui defaults** (`src/ui-defaults.json`, the lesson's words win): `feedback.wrongBack` "The wrong ones went
+  back. Place them again, then Check." (sortDeck, bpmn, flags), `feedback.wrongCleared` "The wrong ones were cleared.
+  Choose again, then Check." (fields). `feedback.changeRed` and `checkWhy.red` are no longer read by these types (kept
+  for lessons' own templates).
+
+### What each lesson must do after `npm run kit:sync -- --to=0.2.3`
+
+- **Every lesson**: `npm run check`, `npm run walk`, `npm run check:overflow`, and the shots of its two-Check screens.
+  A walk or a state script that expects a red item after the first Check (the band's `changeRed` line, focus on a
+  red card, a click that takes a red item back before placing it again) must expect the item back on the deck, in
+  the tray or its place free, and the `wrongBack` line. A-kit's `tests/walk.mjs` and `tests/states.mjs` are updated
+  (S03, S12 in the walk; S03, S04, S05b, S09, S12, S13, S16, S18A in the states).
+- **B-kit, DM M2 L2**: S07 (sort, two piles) and S32B (fields) change; nothing in the content.
+
+### Tests of 0.2.3
+
+On the A-kit copy (EAI M1 L4, synced to 0.2.3, its walk and states updated): `check`, `walk`, `test:fit` passed;
+`check:overflow` 0 problems on the two-Check screens (S03, S04, S05b, S09, S12, S13, S16, S18A, 180 states, three
+sizes; the full run's only other lines are S19B's long-note states, as before). In the browser: each type through
+both Checks with wrong items on purpose (the right ones stay, the wrong ones back, Check locked until all are placed,
+the second Check reveals; the dock aligned with Next).
+
+- **A lesson's own two-Check templates** (EAI M2 L3: F5 fishbone, H1 stamps, J1 aiFlags already send the wrong ones
+  back): move their Check to the dock too (`h('div', { class: 'w-check-dock' }, check)` as a child of the main, not
+  `zones.setTool`), so every two-Check screen of the lesson has it in the same place.
+
+## 0.2.2, 30 Nov 2026: keyboard after the first Check, the empty deck, the eyebrow's room
+
+Three kit findings of the alignment pass (Self-Study Standard/alignment/ALIGN-REPORT-A.md, kit findings 1 and 2;
+ALIGN-REPORT-B.md, S30 and the S07 false positive).
+
+- **Keyboard after the first Check (WCAG 2.1.1), every two-Check type.**
+  - `bpmn` label (`src/templates/bpmn.js`, EAI S05b): the bug. Once every label was down the tray was empty and the
+    diagram's places were plain divs, so after a wrong first Check a keyboard learner could not reach a red label:
+    Check and Next stayed locked. Now a placed label that can still move (placed, or red) is a button on the diagram
+    (`tabindex`, `role="button"`, its name "<place>: <label>", "Not quite." added when red, described by the new
+    `ui.drag.placedHelp`); Enter or Space takes it back to the tray, where 1 to n and Enter place it, as before the
+    Check (the live line says `ui.drag.takenBack`). After the first Check focus is on the first red label; the
+    feedback strip (aria-live) says "Not quite. Try again." and the lesson's red line. The diagram is a named group
+    in this variant (an image hides its children from screen readers).
+  - `flags` (`src/templates/flags.js`): the places were buttons already, but focus was lost on the locked Check after
+    the first Check. Now focus goes to the red flag's place; a place's name says which flag sits on it and "Not
+    quite." when red; taking a flag back keeps focus on that place and says `ui.drag.takenBack`; with every flag
+    down and a red one left, focus goes to it.
+  - `sortDeck` (`src/templates/sortdeck.js`): focus was on the first red card already; after moving one, focus now
+    goes to the next red card (before: the card just moved), then Check.
+  - decision `fields` (`src/templates/decision.js`): focus was on the first red row's select already; a red row's
+    select now has `aria-invalid="true"` until it changes.
+  - New ui defaults (`src/ui-defaults.json`, the lesson's words win): `drag.placedHelp` "Press Enter to take it
+    back, then place it again.", `drag.takenBack` "Taken back: {item}. Choose a place for it.".
+- **The sort's empty deck is hidden** (`src/base.css`, `.w-sdeck:has(> .w-deck-stack[data-done="true"])`:
+  `visibility: hidden`). Once every card is down the feedback card and the piles move up into the deck's place (by
+  design, 0.2.0); the empty deck box was still measured, so `check:overflow` reported "overlap: w-sdeck / w-float"
+  and "w-sdeck / w-drops" on every checked and done state of a sort. The deck's help line and live region moved out
+  of it (beside it in the main), so they still work for a placed card that moves. `tools/check-overflow.mjs` skips
+  hidden blocks as before (comment added); a deck that still holds cards, and every other block, is measured as
+  before.
+- **The eyebrow's room** (`profiles/dm.css`). 0.2.0's pill is 5.5px taller than 0.1.0's box (34.8 against 29.3), so
+  every heading under an eyebrow had moved 5.5px down onto what follows (DM M2 L2 S30: the heading touched the
+  table). `.d-head > .d-eyebrow { margin-top: -5.5px }`: over a heading at the top of a screen the pill grows up
+  into the free space, and the heading and the content keep their 0.1.0 places on every DM screen with an eyebrow
+  (O3, S05, S06, S11, S14, S15, S17, S26, S28, S30, S32, S35 in DM M2 L2: heading 67.4 to 109.2, as in 0.1.0). The
+  report table (`dm2-data`) also starts at 120px instead of 114 (5px under the heading in 0.1.0, 11px now). The pill
+  in a panel's flow (the poll, the home practice) is unchanged: nothing can sit on it there. The EAI profile has no
+  eyebrow pill over a heading that 0.2.0 changed.
+- CATALOG: the keyboard after the first Check (sortDeck, bpmn, flags), the empty deck.
+
+### What each lesson must do after `npm run kit:sync -- --to=0.2.2`
+
+- **Every lesson**: `npm run check`, `npm run walk`, `npm run check:overflow`. Nothing in the content must change.
+  A walk that expects focus on the card just moved after a red sort card moves (instead of the next red card) or
+  on Check after the first Check of a flags screen needs its expectation updated; A's and B's walks do not.
+- **A-kit, EAI M1 L4**: `tests/walk.mjs` can now drive S05b through both Checks by keyboard (its note says the
+  red label could be moved with the mouse only: put one label on a wrong place on purpose, as on S03). The 54
+  "w-sdeck / w-float" overlaps of S03, S04, S09, S16 are gone.
+- **B-kit, DM M2 L2**: **remove the lesson option `table-low`**: delete `"styles": ["table-low"]` on S30 and its
+  rule and its note in `lesson.css` (the kit now places the table: with the option left in, the table sits at 124px,
+  4px lower than needed, still clear of the band). The 12 S07 overlaps are gone.
+- **C, EAI M2 L3**: nothing beyond the tests (profile eai: the eyebrow change does not apply; D2's sort gets the
+  hidden empty deck and the keyboard focus).
+
+### Tests of 0.2.2
+
+On scratch copies of the A-kit and B-kit lessons (outside wawiwa-activities, synced to 0.2.2; B's copy without
+`table-low`):
+- Keyboard only (a test script of Tab, Shift+Tab, digits, Enter and arrow keys, no clicks), one or two items wrong
+  on purpose, through both Checks: EAI S05b (bpmn label), S03 (sort), S12 (flags map), S13 (flags line), S18A
+  (fields); DM S07 (sort), S32B (fields). All passed: after the first Check focus on the first red item (its name
+  ends "Not quite."), the feedback strip's live text "Not quite. Try again." + the red line, Check and Next locked;
+  every red item moved by keys; Check open; the second Check unlocks Next; no console errors. S05b: Enter on the red
+  label took it back to the tray with focus on it, and placing it right sent the other red label back to the tray
+  with focus on it, then Check.
+- `walk` (the lessons' own): passed on both copies (A: O1 to END, S03 and S12 through both Checks; B: S07 through
+  both Checks).
+- `check:overflow`: B copy 504 states, **0 problem states** (was 32, then 12 on S07). A copy 582 states, **9**: S19B's
+  three "every note full" states at 3 sizes ("text off stage", the copy cards' ellipsis by design, as in
+  ALIGN-REPORT-A); the 54 sort-deck overlaps are gone. Real overlaps are still caught: the piles moved up onto a
+  deck that still holds cards (a test rule on the B copy) gave "w-sdeck / w-drops" and "w-float / w-drops" on all 15
+  S07 states at 3 sizes.
+- Eyebrow: every DM M2 L2 screen with an eyebrow over a heading measured at 1280 x 720: the heading at 67.4 to 109.2
+  (0.1.0: 67.3 to 109; 0.2.1: 72.8 to 114.6); S30's table 10.8px under the heading (0.2.1: -0.6). Shots of S30's
+  seven states without `table-low`: the heading clear of the table.
+- `check`: passed on both. `test:fit` (B copy): 2 failures, S33 "long-term goals" at two sizes (the known poll
+  failure, unchanged).
+
 ## 0.2.1, 29 Nov 2026: a narrower opener card
 
 - `src/base.css`: the numbered or icon opener card (`data-kind="numbered"`, the B opener) is 700px wide instead of 900px, and its h1 is 54px instead of 68px (two lines). The square, label and lead are unchanged. The right ~45% of the photo now stays clear for the photo's subject. Noy approved it on 29 Nov 2026, after M2 L3's openers hid their subject in 3 of 10 photos.
