@@ -100,7 +100,7 @@ class ScreenInstance {
       }
       case 'web': {
         const yt = screen.links?.[obj.id]?.youtube;
-        if (yt) wrap.appendChild(ctx.h('iframe', { src: `https://www.youtube-nocookie.com/embed/${yt}`, title: 'YouTube video', allow: 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture', referrerpolicy: 'strict-origin-when-cross-origin', allowfullscreen: true, loading: 'lazy' }));
+        if (yt) wrap.appendChild(ctx.h('iframe', { src: `https://www.youtube-nocookie.com/embed/${yt}`, title: ctx.T('YouTube video'), allow: 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture', referrerpolicy: 'strict-origin-when-cross-origin', allowfullscreen: true, loading: 'lazy' }));
         break;
       }
       case 'input': {

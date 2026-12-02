@@ -7,6 +7,8 @@
 @font-face{font-family:'Lato';src:url(../assets/fonts/lato-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Lato';src:url(../assets/fonts/lato-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Open Sans';src:url(../assets/fonts/open-sans-variable.woff2) format('woff2');font-weight:300 800;font-style:normal;font-display:swap}
+/* Portuguese regular slide text: a subset of Carlito (SIL OFL 1.1; same widths as Calibri) under its own name; see tools/subset-carlito.py */
+@font-face{font-family:'AIFE Sans PT';src:url(../assets/fonts/aife-sans-pt.woff) format('woff');font-weight:normal;font-style:normal;font-display:swap}
 /* --- Storyline subsets (generated) --- */
 @font-face{font-family:'CalibriBold CharsetBold9A73DBEF';src:url(../assets/fonts/storyline/calibribold-charsetbold9a73dbef.woff) format('woff');font-weight:normal;font-style:normal;font-display:block}
 @font-face{font-family:'Open SansBold CharsBoldACCDD0F6';src:url(../assets/fonts/storyline/open-sansbold-charsboldaccdd0f6.woff) format('woff');font-weight:normal;font-style:normal;font-display:block}

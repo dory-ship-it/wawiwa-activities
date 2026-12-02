@@ -1,6 +1,9 @@
 // Engine: fixed 16:9 stage scaled like the Storyline player, PREV/NEXT, progress, slide menu,
 // keyboard arrows, swipe, per-screen entrance transitions, learner name.
 // Content (text, images, links) comes from content/aife.<lang>.json; design never does.
+// Two languages, one button: English (content/aife.en.json) and European Portuguese
+// (content/aife.pt-PT.json, built by tools/build-pt.mjs). Player labels are asked for by their English
+// text through T(); the Portuguese ones come from the content file's "ui" map (i18n/pt-PT.json → ui).
 import { components } from './components/index.js';
 import { nameStore, withName, withNameRuns } from './store.js';
 import { fitScreen } from './fit.js';
@@ -24,6 +27,38 @@ const ICON = {
   speaker: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path class="wave wave1" d="M14.5 8.6a4.2 4.2 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="wave wave2" d="M17.6 5.6a8.6 8.6 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g class="pause-bars"><rect x="14.6" y="7.5" width="2.4" height="9" rx=".6"/><rect x="18.8" y="7.5" width="2.4" height="9" rx=".6"/></g></svg>',
 };
 
+/* ---- languages ----
+   Which one shows: ?lang=pt / ?lang=en in the URL wins; otherwise the last choice made with the button
+   (localStorage, key aife-ss-lang); otherwise English. The voices stay English, so Portuguese starts with
+   its captions on; English starts with them off, as the original. */
+const LANGS = {
+  en: { file: 'aife.en.json', html: 'en', captions: 'en', switchTo: 'pt', ccDefault: false, fonts: [] },
+  pt: { file: 'aife.pt-PT.json', html: 'pt-PT', captions: 'pt-PT', switchTo: 'en', ccDefault: true, fonts: ["16px 'AIFE Sans PT'", "700 16px 'Open Sans'"] },
+};
+const LANG_KEY = 'aife-ss-lang';
+function initialLang() {
+  const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase().slice(0, 2);
+  if (LANGS[q]) return q;
+  try { const s = localStorage.getItem(LANG_KEY); if (LANGS[s]) return s; } catch { /* storage blocked (private mode, sandboxed embed) */ }
+  return 'en';
+}
+const contentCache = {};
+function loadContent(lang) {
+  const f = LANGS[lang].file;
+  if (!contentCache[lang]) {
+    contentCache[lang] = fetch(new URL('../content/' + f, import.meta.url))
+      .then(r => { if (!r.ok) throw new Error('content/' + f + ' not found (' + r.status + ')'); return r.json(); })
+      .catch((e) => { delete contentCache[lang]; throw e; });
+  }
+  return contentCache[lang];
+}
+// the language's own web fonts, loaded before its text is laid out (the text-fit pass measures with them)
+const loadFonts = (lang) => Promise.all(LANGS[lang].fonts.map(f => document.fonts.load(f))).catch(() => { /* fallback fonts */ });
+
+let UI = {};
+/** Player label in the language on screen. The key is the English label. */
+export const T = (key) => (Object.prototype.hasOwnProperty.call(UI, key) ? UI[key] : key);
+
 const h = (tag, attrs = {}, html = '') => {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -36,12 +71,16 @@ const h = (tag, attrs = {}, html = '') => {
 };
 
 export async function boot(root) {
+  const lang = initialLang();
   const [content, layout, paths] = await Promise.all([
-    fetch(new URL('../content/aife.en.json', import.meta.url)).then(r => { if (!r.ok) throw new Error('content/aife.en.json not found (' + r.status + ')'); return r.json(); }),
+    loadContent(lang),
     fetch(new URL('./screens/layout.json', import.meta.url)).then(r => { if (!r.ok) throw new Error('layout.json not found'); return r.json(); }),
     loadPaths(),
   ]);
-  const player = new Player(root, content, layout, paths);
+  UI = content.ui || {};
+  document.documentElement.lang = LANGS[lang].html;
+  await loadFonts(lang);
+  const player = new Player(root, content, layout, paths, lang);
   player.mount();
   window.__aifePlayer = player; // test hook (tools/test-fit.mjs walks layers and states through it)
   return player;
@@ -60,12 +99,13 @@ function loadPaths() {
 }
 
 class Player {
-  constructor(root, content, layout, paths) {
+  constructor(root, content, layout, paths, lang) {
     this.root = root;
+    this.lang = lang;
     this.content = content;
     this.layoutData = layout;
     this.paths = paths;
-    this.cc = false;                // captions off until the CC button turns them on (the original's displayCaptions = false)
+    this.cc = LANGS[lang].ccDefault; // English: off until the CC button turns them on (the original's displayCaptions = false); Portuguese: on
     this.captionsAvailable = false; // the current screen has captioned media (the CC button shows)
     this.ccListeners = new Set();
     this.submitHandler = null;
@@ -75,14 +115,16 @@ class Player {
     this.viewed = new Set();
     this.current = null; // { screen, el, component, dispose }
     this.navHidden = false;
+    const self = this;
     this.ctx = {
-      content,
+      get content() { return self.content; }, // the language on screen
+      T,
       total: this.total,
       next: () => this.next(),
       prev: () => this.prev(),
       go: (n) => this.go(n),
       asset: (p) => new URL('../' + p, import.meta.url).href,
-      captionPath: (id) => `assets/captions/en/${id}.vtt`, // captions are per language
+      captionPath: (id) => `assets/captions/${LANGS[this.lang].captions}/${id}.vtt`, // captions are per language
       name: nameStore,
       withName: (t) => withName(t, nameStore.get()),
       withNameRuns: (runs) => withNameRuns(runs, nameStore.get()),
@@ -104,11 +146,10 @@ class Player {
     const r = this.root;
     r.innerHTML = '';
     r.setAttribute('role', 'application');
-    r.setAttribute('aria-label', this.content.course.title);
     r.tabIndex = -1;
 
     this.stageWrap = h('div', { class: 'stage-wrap' });
-    this.stage = h('div', { class: 'stage', role: 'region', 'aria-live': 'polite', 'aria-label': 'Slide', tabindex: '-1' });
+    this.stage = h('div', { class: 'stage', role: 'region', 'aria-live': 'polite', tabindex: '-1' });
     this.stageWrap.appendChild(this.stage);
     r.appendChild(this.stageWrap);
 
@@ -117,28 +158,31 @@ class Player {
     r.appendChild(this.capStrip);
 
     // speaker control (P4.1 fix 3): shown only on narrated screens, placed over the slide's top right corner
-    this.narrBtn = h('button', { class: 'narration-btn', type: 'button', 'aria-label': 'Play narration', 'data-state': 'paused', style: 'display:none' }, ICON.speaker);
+    this.narrBtn = h('button', { class: 'narration-btn', type: 'button', 'data-state': 'paused', style: 'display:none' }, ICON.speaker);
     this.narrBtn.addEventListener('click', () => this.toggleNarration());
     r.appendChild(this.narrBtn);
     this.narr = null;
 
     // bottom bar
-    this.bar = h('section', { class: 'bottom-bar', 'aria-label': 'Navigation' });
-    this.progress = h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': this.total, 'aria-label': 'Course progress' }, '<span></span>');
+    this.bar = h('section', { class: 'bottom-bar' });
+    this.progress = h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': this.total }, '<span></span>');
     this.bar.appendChild(this.progress);
 
     const left = h('div', { class: 'nav-left' });
-    this.menuBtn = h('button', { class: 'cs-button', type: 'button', 'aria-label': 'Menu', 'aria-expanded': 'false', 'aria-controls': 'slide-menu' }, ICON.menu + '<span class="label">Menu</span>');
+    // language button: left of Menu; it shows the language you switch TO ("PT" while English shows)
+    this.langBtn = h('button', { class: 'cs-button lang-btn', type: 'button' }, '<span class="label"></span>');
+    left.appendChild(this.langBtn);
+    this.menuBtn = h('button', { class: 'cs-button', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'slide-menu' }, ICON.menu + '<span class="label"></span>');
     left.appendChild(this.menuBtn);
     this.bar.appendChild(left);
 
     const right = h('div', { class: 'nav-controls' });
-    this.ccBtn = h('button', { class: 'cs-button icon-only off', type: 'button', 'aria-label': 'Show captions', 'aria-pressed': 'false', style: 'display:none' }, ICON.cc);
+    this.ccBtn = h('button', { class: 'cs-button icon-only', type: 'button', style: 'display:none' }, ICON.cc);
     right.appendChild(this.ccBtn);
-    this.submitBtn = h('button', { class: 'cs-button', type: 'button', 'aria-label': 'Submit', style: 'display:none' }, '<span class="label">Submit</span>' + ICON.submit);
-    this.fsBtn = h('button', { class: 'cs-button icon-only', type: 'button', 'aria-label': 'Enter full-screen' }, ICON.fsOpen);
-    this.prevBtn = h('button', { class: 'cs-button', type: 'button', 'aria-label': 'Previous' }, ICON.prev + '<span class="label">Prev</span>');
-    this.nextBtn = h('button', { class: 'cs-button', type: 'button', 'aria-label': 'Next' }, '<span class="label">Next</span>' + ICON.next);
+    this.submitBtn = h('button', { class: 'cs-button', type: 'button', 'data-role': 'submit', style: 'display:none' }, '<span class="label"></span>' + ICON.submit);
+    this.fsBtn = h('button', { class: 'cs-button icon-only', type: 'button' }, ICON.fsOpen);
+    this.prevBtn = h('button', { class: 'cs-button', type: 'button', 'data-role': 'prev' }, ICON.prev + '<span class="label"></span>');
+    this.nextBtn = h('button', { class: 'cs-button', type: 'button', 'data-role': 'next' }, '<span class="label"></span>' + ICON.next);
     if (document.fullscreenEnabled) right.appendChild(this.fsBtn);
     right.appendChild(this.prevBtn);
     right.appendChild(this.nextBtn);
@@ -147,13 +191,12 @@ class Player {
     r.appendChild(this.bar);
 
     // menu panel
-    this.menu = h('nav', { class: 'menu-panel', id: 'slide-menu', 'data-open': 'false', 'aria-label': 'Slide menu' });
-    this.menu.appendChild(h('div', { class: 'menu-head' }, `<span>Menu</span><span class="count">${this.total} screens</span>`));
+    this.menu = h('nav', { class: 'menu-panel', id: 'slide-menu', 'data-open': 'false' });
+    this.menu.appendChild(h('div', { class: 'menu-head' }, '<span class="menu-title"></span><span class="count"></span>'));
     const list = h('ol', { class: 'menu-list' });
     this.menuItems = this.screens.map((s, i) => {
       const li = h('li');
       const b = h('button', { class: 'menu-item', type: 'button', 'data-index': i }, `<span class="num">${s.n}</span><span class="t"></span>`);
-      b.querySelector('.t').textContent = withName(s.title, nameStore.get());
       b.addEventListener('click', () => { this.closeMenu(); this.go(i); });
       li.appendChild(b);
       list.appendChild(li);
@@ -166,6 +209,7 @@ class Player {
     this.prevBtn.addEventListener('click', () => this.prev());
     this.nextBtn.addEventListener('click', () => this.next());
     this.menuBtn.addEventListener('click', () => this.toggleMenu());
+    this.langBtn.addEventListener('click', () => this.setLang(LANGS[this.lang].switchTo));
     this.fsBtn.addEventListener('click', () => this.toggleFullscreen());
     this.ccBtn.addEventListener('click', () => this.toggleCaptions());
     this.submitBtn.addEventListener('click', () => { if (this.submitHandler) this.submitHandler(); });
@@ -174,6 +218,7 @@ class Player {
     r.addEventListener('pointerdown', (e) => { if (this.menu.dataset.open === 'true' && !this.menu.contains(e.target) && e.target !== this.menuBtn && !this.menuBtn.contains(e.target)) this.closeMenu(); });
     this.bindSwipe();
 
+    this.applyLanguage();
     this.ro = new ResizeObserver(() => this.layout());
     this.ro.observe(r);
     this.layout();
@@ -181,6 +226,56 @@ class Player {
     const q = new URLSearchParams(location.search).get('screen');
     const start = q ? Math.min(Math.max(parseInt(q, 10) - 1, 0), this.total - 1) : 0;
     this.go(start, { initial: true });
+  }
+
+  /* ---- language ---- */
+  // every label of the player chrome, in the language on screen (slide text comes with the screen itself)
+  applyLanguage() {
+    const L = LANGS[this.lang];
+    UI = this.content.ui || {};
+    document.documentElement.lang = L.html;
+    this.root.dataset.lang = this.lang;
+    this.root.setAttribute('aria-label', this.content.course.title);
+    this.stage.setAttribute('aria-label', T('Slide'));
+    this.bar.setAttribute('aria-label', T('Navigation'));
+    this.progress.setAttribute('aria-label', T('Course progress'));
+    this.langBtn.querySelector('.label').textContent = L.switchTo.toUpperCase();
+    this.langBtn.setAttribute('aria-label', T('Change language'));
+    this.langBtn.dataset.switchTo = L.switchTo;
+    this.menuBtn.setAttribute('aria-label', T('Menu'));
+    this.menuBtn.querySelector('.label').textContent = T('Menu');
+    this.menu.setAttribute('aria-label', T('Slide menu'));
+    this.menu.querySelector('.menu-title').textContent = T('Menu');
+    this.submitBtn.setAttribute('aria-label', T('Submit'));
+    this.submitBtn.querySelector('.label').textContent = T('Submit');
+    this.prevBtn.setAttribute('aria-label', T('Previous'));
+    this.prevBtn.querySelector('.label').textContent = T('Prev');
+    this.nextBtn.setAttribute('aria-label', T('Next'));
+    this.nextBtn.querySelector('.label').textContent = T('Next');
+    this.syncCaptionsButton();
+    this.syncFullscreenIcon();
+    this.syncNarrationLabel();
+  }
+  // The button: same screen, other language. The screen is drawn again (its timeline restarts).
+  async setLang(lang, { remember = true } = {}) {
+    if (!LANGS[lang] || lang === this.lang || this.switching) return;
+    this.switching = true;
+    try {
+      const content = await loadContent(lang);
+      await loadFonts(lang);
+      this.lang = lang;
+      this.content = content;
+      this.screens = content.screens;
+      if (remember) { try { localStorage.setItem(LANG_KEY, lang); } catch { /* storage blocked: the choice lasts for this visit */ } }
+      this.cc = LANGS[lang].ccDefault;
+      this.applyLanguage();
+      this.go(this.index, { keepFocus: true });
+      this.layout();
+    } catch (e) {
+      console.warn('language switch failed, staying in ' + this.lang, e);
+    } finally {
+      this.switching = false;
+    }
   }
 
   /* ---- layout: Storyline's rule — fixed bottom bar, slide fits the rest, 15px above, ≥10px at the sides.
@@ -255,8 +350,9 @@ class Player {
     this.updateChrome();
     if (!opts.initial) {
       // move focus to the slide region so keyboard users continue from the new screen
-      this.stage.focus({ preventScroll: true });
-      try { history.replaceState(null, '', `?screen=${screen.n}`); } catch { /* file:// or sandbox */ }
+      // (a language switch keeps the focus on the language button)
+      if (!opts.keepFocus) this.stage.focus({ preventScroll: true });
+      try { history.replaceState(null, '', `?lang=${this.lang}&screen=${screen.n}`); } catch { /* file:// or sandbox */ }
     }
   }
   next() { if (this.index < this.total - 1) this.go(this.index + 1); }
@@ -266,7 +362,8 @@ class Player {
     const n = this.index + 1;
     this.progress.querySelector('span').style.width = (n / this.total * 100) + '%';
     this.progress.setAttribute('aria-valuenow', n);
-    this.progress.setAttribute('aria-valuetext', `Screen ${n} of ${this.total}`);
+    this.progress.setAttribute('aria-valuetext', `${T('Slide')} ${n} / ${this.total}`);
+    this.menu.querySelector('.count').textContent = `${n} / ${this.total}`;
     this.prevBtn.setAttribute('aria-disabled', this.index === 0 ? 'true' : 'false');
     this.nextBtn.setAttribute('aria-disabled', this.index === this.total - 1 ? 'true' : 'false');
     this.menuItems.forEach((b, i) => {
@@ -298,7 +395,7 @@ class Player {
       const playing = n.list.some(m => !m.paused && !m.ended);
       if (playing && opts.resumeTimeline) opts.resumeTimeline();
       this.narrBtn.dataset.state = playing ? 'playing' : 'paused';
-      this.narrBtn.setAttribute('aria-label', playing ? 'Pause narration' : 'Play narration');
+      this.syncNarrationLabel();
     };
     for (const m of list) for (const ev of ['play', 'pause', 'ended']) m.addEventListener(ev, n.sync);
     this.narr = n;
@@ -311,8 +408,9 @@ class Player {
     this.narr = null;
     this.narrBtn.style.display = 'none';
     this.narrBtn.dataset.state = 'paused';
-    this.narrBtn.setAttribute('aria-label', 'Play narration');
+    this.syncNarrationLabel();
   }
+  syncNarrationLabel() { this.narrBtn.setAttribute('aria-label', this.narrBtn.dataset.state === 'playing' ? T('Pause narration') : T('Play narration')); }
   toggleNarration() {
     const n = this.narr; if (!n) return;
     const playing = n.list.filter(m => !m.paused && !m.ended);
@@ -340,11 +438,14 @@ class Player {
   }
   toggleCaptions() {
     this.cc = !this.cc;
-    this.ccBtn.setAttribute('aria-pressed', String(this.cc));
-    this.ccBtn.setAttribute('aria-label', this.cc ? 'Hide captions' : 'Show captions');
-    this.ccBtn.classList.toggle('off', !this.cc);
+    this.syncCaptionsButton();
     for (const cb of this.ccListeners) cb(this.cc);
     this.layout(); // the caption strip under the slide comes and goes with the captions
+  }
+  syncCaptionsButton() {
+    this.ccBtn.setAttribute('aria-pressed', String(this.cc));
+    this.ccBtn.setAttribute('aria-label', this.cc ? T('Hide captions') : T('Show captions'));
+    this.ccBtn.classList.toggle('off', !this.cc);
   }
 
   /* ---- menu ---- */
@@ -370,7 +471,7 @@ class Player {
   syncFullscreenIcon() {
     const on = !!document.fullscreenElement;
     this.fsBtn.innerHTML = on ? ICON.fsClose : ICON.fsOpen;
-    this.fsBtn.setAttribute('aria-label', on ? 'Exit full-screen' : 'Enter full-screen');
+    this.fsBtn.setAttribute('aria-label', on ? T('Exit full-screen') : T('Enter full-screen'));
   }
 
   /* ---- keyboard: arrows move, Escape closes the menu. Typing in a field is left alone. ---- */

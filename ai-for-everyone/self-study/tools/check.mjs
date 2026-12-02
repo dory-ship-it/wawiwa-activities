@@ -59,7 +59,7 @@ for (const L of LANGS) {
   }
 
   // footer rules: "© Wawiwa Tech" everywhere, no year, no author name; the cover note per language
-  const all = JSON.stringify(content);
+  const all = JSON.stringify({ ...content, ui: Object.values(content.ui || {}) }); // the ui map is keyed on the English labels: only its values are shown
   if (/\b(19|20)\d\d\s*©/.test(all) || /©\s*(19|20)\d\d\b/.test(all)) problems.push(`${tag} a footer still carries a year`);
   if (/Oded/i.test(all)) problems.push(`${tag} an author name is still in the content`);
   if (content.footer?.text !== '© Wawiwa Tech') problems.push(`${tag} footer text must be "© Wawiwa Tech", found "${content.footer?.text}"`);

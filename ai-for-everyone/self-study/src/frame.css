@@ -29,6 +29,17 @@
 
   --bar-h: 65px;
 }
+/* Portuguese. The Calibri subset of the Storyline block has no accented letters (á à â ã ç é ê í ó ô õ ú « »),
+   so a word would mix two fonts. Regular slide text is therefore set as a whole in Calibri where the device
+   has it, otherwise in "AIFE Sans PT" (assets/fonts/aife-sans-pt.woff: a subset of Carlito, which has
+   Calibri's exact widths and line heights; built by tools/subset-carlito.py). Calibri Bold in the block has
+   every Portuguese letter and stays. Arial lacks only "ê": the device's Arial goes first. */
+html[lang="pt-PT"] {
+  --font-calibri: Calibri, 'AIFE Sans PT', Carlito, 'Segoe UI', sans-serif;
+  --font-arial: Arial, 'Arial Charset0_v8wz5YMo9EE9FF07', 'Arial Charset1_ 5xH7VAd7D9CA00F', sans-serif;
+}
+/* START in Portuguese is "COMEÇAR": the Open Sans Bold subset has no Ç, so the whole word uses Open Sans at weight 700 */
+html[lang="pt-PT"] .start-btn { font-family: 'Open Sans', sans-serif; font-weight: 700; }
 
 html, body { height: 100%; margin: 0; padding: 0; background: var(--player-bg); }
 body { font-family: var(--chrome-font); color: var(--text); -webkit-font-smoothing: antialiased; overflow: hidden; }
@@ -119,7 +130,13 @@ button { font: inherit; color: inherit; }
 /* ---- compact chrome for narrow embeds (phones) ---- */
 #player.compact { --bar-h: 48px; }
 #player.compact .nav-controls, #player.compact .nav-left { top: 9px; }
-#player.compact .cs-button { font-size: 12px; padding: 0 8px; }
+#player.compact .cs-button { font-size: 12px; padding: 0 6px; }
+/* phones: the bar also holds the language button and, in Portuguese, longer labels ("Anterior", "Seguinte"),
+   so the gaps close up and Menu shows its icon only (its name stays for screen readers) */
+#player.compact .nav-controls, #player.compact .nav-left { gap: 2px; }
+#player.compact .nav-left { left: 6px; }
+#player.compact .nav-controls { right: 6px; }
+#player.compact .nav-left .cs-button:not(.lang-btn) .label { display: none; }
 #player.compact .menu-panel { width: calc(100% - 20px); }
 
 /* ---- shared slide pieces ---- */
