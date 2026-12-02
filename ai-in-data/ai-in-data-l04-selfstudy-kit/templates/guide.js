@@ -1,0 +1,229 @@
+// AI in Data, Lesson 4 (version B for Talia): the two templates that carry Talia's Mission Guide on the kit.
+// Her condition: the text, the questions, the answers, the order and the numbers stay exactly as they are. So these
+// templates only lay her blocks out; every word on screen comes from the content (content/l04.json, written by
+// planning/build-content.py from her page). This file holds no learner text.
+//
+//   gPage   a page of her guide: the part name over the heading (with its minutes and her card counter), then her
+//           blocks in her order. A presentation screen: nothing locks Next, as on her page.
+//           blocks: p, rule, list, table, pre (a prompt or a verbatim reply, with her Copy button), reveal (her
+//           "Compare with the expected answer": closed until the learner opens it), files (one button per student
+//           file named in bold: a download, or her game's live page in a new tab), checks (her prediction list),
+//           counts and sort (her two self-check widgets, with her own messages from content.guide), cycle (her
+//           re-run diagram), foot (her footer line).
+//           screen.side: blocks in a column beside the text (her counts box beside the steps that name it).
+//           screen.aside: her collapsed help ("Stuck?", the cut list): a button in the head; it swaps the page's
+//           blocks for hers, with Close to come back.
+//   gQuiz   one question of her quizzes, as on her page: a wrong option says her line and can be left for another
+//           try, the right one shows "Correct." and her feedback. The first answer goes to the tracking bus.
+import { h, fmt, resolveLink } from '../src/util.js?v=831881be';
+import { icon } from '../src/icons.js?v=831881be';
+import { layout } from '../src/templates/stage.js?v=831881be';
+
+const runs = (r) => (typeof r === 'string' ? [r] : r.map((x) => (x.b ? h('b', {}, x.t) : x.i ? h('span', { class: 'g-her' }, x.t) : x.ladder ? h('span', { class: 'g-ladder' }, x.t) : x.t)));
+const say = (el, state, text) => { el.dataset.state = state; el.textContent = text; el.hidden = !text; };
+
+/* ---------- her blocks ---------- */
+function preBlock(b, ctx) {
+  const pre = h('pre', {}, b.text);
+  let copy = null;
+  if (b.copy) {
+    const label = h('span', {}, b.copy);
+    copy = h('button', { class: 'w-btn w-btn-ghost g-copy', type: 'button', dataset: { action: 'copy' } }, icon('document', { size: 18 }), label);
+    let timer = 0;
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(b.text); } catch (e) {
+        // (inside a frame the clipboard may be closed: select her text, so Ctrl+C takes it)
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        try { document.execCommand('copy'); } catch (e2) { /* the selection stays */ }
+      }
+      label.textContent = ctx.content.guide.copied;
+      clearTimeout(timer);
+      timer = setTimeout(() => { label.textContent = b.copy; }, 1500);
+    };
+  }
+  return h('figure', { class: 'g-pre', dataset: { kind: b.kind, cols: String(b.cols || 1) } }, h('figcaption', {}, h('span', { class: 'g-pre-label' }, b.label), copy), pre);
+}
+
+function revealBlock(b, ctx, key) {
+  const bodyEl = h('div', { class: 'g-reveal-body', hidden: true }, b.blocks.map((x, i) => block(x, ctx, key + 'r' + i)));
+  const btn = h('button', { class: 'w-btn w-btn-ghost g-reveal-btn', type: 'button', 'aria-expanded': 'false', dataset: { action: 'reveal' } },
+    h('span', {}, b.summary), icon('chevron-right', { size: 18 }));
+  const set = (open) => { bodyEl.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+  btn.onclick = () => { const open = bodyEl.hidden; set(open); ctx.flags.set(key, open ? 1 : 0); };
+  if (ctx.flags.get(key)) set(true);
+  return h('div', { class: 'g-reveal' }, h('p', { class: 'g-q' }, runs(b.q)), btn, bodyEl);
+}
+
+function filesBlock(b, ctx) {
+  return h('div', { class: 'g-files' }, b.items.map((f) => {
+    const href = resolveLink(ctx.content, f.href);
+    return f.newTab
+      ? h('a', { class: 'w-btn w-btn-ghost g-file', href, target: '_blank', rel: 'noopener noreferrer', dataset: { action: 'game' } },
+        icon('external-link', { size: 18 }), h('span', {}, f.name), h('span', { class: 'w-sr-only' }, ' (' + ctx.ui.newTabNote + ')'))
+      : h('a', { class: 'w-btn w-btn-ghost g-file', href, download: f.name, dataset: { action: 'file' } }, icon('file-text', { size: 18 }), h('span', {}, f.name));
+  }));
+}
+
+function checksBlock(b, ctx, key) {
+  const saved = ctx.flags.get(key) || [];
+  return h('div', { class: 'g-checks' }, b.items.map((t, i) => {
+    const box = h('input', { type: 'checkbox' });
+    box.checked = !!saved[i];
+    box.onchange = () => { const now = [...(ctx.flags.get(key) || [])]; now[i] = box.checked ? 1 : 0; ctx.flags.set(key, now); };
+    return h('label', { class: 'g-check' }, box, h('i', { class: 'g-box', 'aria-hidden': 'true' }, icon('check', { size: 16 })), h('span', {}, t));
+  }));
+}
+
+function countsBlock(b, ctx, key) {
+  const G = ctx.content.guide;
+  const saved = ctx.flags.get(key) || {};
+  const fb = h('p', { class: 'g-fb', 'aria-live': 'polite', hidden: true });
+  const inputs = [];
+  const rows = b.rows.map((r, i) => {
+    const input = h('input', { type: 'number', inputmode: 'numeric', id: 'g-count-' + i });
+    if (r.value !== undefined) { input.value = r.value; input.disabled = true; } else {
+      input.value = saved[i] ?? '';
+      input.oninput = () => { const now = { ...(ctx.flags.get(key) || {}) }; now[i] = input.value; ctx.flags.set(key, now); };
+      inputs.push([input, r]);
+    }
+    return h('div', { class: 'g-count' }, h('label', { for: 'g-count-' + i }, r.label), input);
+  });
+  const check = () => {
+    let ok = 0;
+    inputs.forEach(([input, r]) => { const good = input.value !== '' && Number(input.value) === Number(r.answer); input.dataset.state = good ? 'ok' : 'no'; if (good) ok++; });
+    say(fb, ok === inputs.length ? 'ok' : 'no', ok === inputs.length ? G.countsAll : fmt(G.countsSome, { ok, tot: inputs.length }));
+  };
+  const btn = h('button', { class: 'w-btn w-btn-action', type: 'button', dataset: { action: 'counts' }, onclick: () => { ctx.flags.set(key + 'c', 1); check(); } }, b.button);
+  if (ctx.flags.get(key + 'c')) check();
+  return h('div', { class: 'g-counts' }, rows, btn, fb);
+}
+
+function sortBlock(b, ctx, key) {
+  const G = ctx.content.guide;
+  const saved = ctx.flags.get(key) || {};
+  const fb = h('p', { class: 'g-fb', 'aria-live': 'polite', hidden: true });
+  const rows = b.rows.map((r, i) => {
+    const why = h('p', { class: 'g-why', hidden: true });
+    const select = h('select', { 'aria-label': r.text }, h('option', { value: '' }, G.sortChoose), b.classes.map((c) => h('option', { value: c }, c)));
+    select.value = saved[i] || '';
+    select.onchange = () => { const now = { ...(ctx.flags.get(key) || {}) }; now[i] = select.value; ctx.flags.set(key, now); };
+    const el = h('div', { class: 'g-sortrow' }, h('p', { class: 'g-sorttext' }, r.text), select, why);
+    return { el, select, why, r };
+  });
+  const check = () => {
+    let ok = 0;
+    rows.forEach((x) => { const good = x.select.value === x.r.class; x.el.dataset.state = good ? 'ok' : 'no'; x.why.textContent = (good ? G.sortYes : G.sortNo) + x.r.why; x.why.hidden = false; if (good) ok++; });
+    say(fb, ok === rows.length ? 'ok' : 'no', fmt(G.sortDone, { ok }));
+  };
+  const btn = h('button', { class: 'w-btn w-btn-action', type: 'button', dataset: { action: 'sort' }, onclick: () => { ctx.flags.set(key + 'c', 1); check(); } }, b.button);
+  if (ctx.flags.get(key + 'c')) check();
+  return h('div', { class: 'g-sort' }, h('div', { class: 'g-sortrows' }, rows.map((x) => x.el)), h('div', { class: 'g-sortfoot' }, btn, fb));
+}
+
+const cycleBlock = (b) => h('figure', { class: 'g-cycle', role: 'img', 'aria-label': b.alt },
+  h('ol', { 'aria-hidden': 'true' }, b.steps.map((s) => h('li', {}, h('span', {}, s)))),
+  h('div', { class: 'g-cycle-back', 'aria-hidden': 'true' }, h('span', {}, b.back)));
+
+function block(b, ctx, key) {
+  if (b.type === 'p') return h('p', { class: b.kind === 'lead' ? 'g-p g-lead' : 'g-p' }, runs(b.text));
+  if (b.type === 'rule') return h('p', { class: 'g-rule' }, runs(b.text));
+  if (b.type === 'foot') return h('p', { class: 'g-foot' }, b.text);
+  if (b.type === 'list') return h(b.ordered ? 'ol' : 'ul', { class: b.steps ? 'g-list g-steps' : 'g-list' }, b.items.map((i) => h('li', {}, runs(i))));
+  if (b.type === 'table') return h('table', { class: 'g-table' }, h('thead', {}, h('tr', {}, b.head.map((c) => h('th', { scope: 'col' }, c)))),
+    h('tbody', {}, b.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c))))));
+  if (b.type === 'pre') return preBlock(b, ctx);
+  if (b.type === 'reveal') return revealBlock(b, ctx, key);
+  if (b.type === 'files') return filesBlock(b, ctx);
+  if (b.type === 'checks') return checksBlock(b, ctx, key);
+  if (b.type === 'counts') return countsBlock(b, ctx, key);
+  if (b.type === 'sort') return sortBlock(b, ctx, key);
+  if (b.type === 'cycle') return cycleBlock(b);
+  return null;
+}
+// (data-k: the block's place in her guide, for tests/fit-report.mjs)
+const blocks = (list, ctx, prefix) => (list || []).map((b, i) => { const el = block(b, ctx, prefix + i); if (el && b.k) el.dataset.k = b.k; return el; });
+
+// the head: her part name with its minutes (and her card counter, or the question's number), then the heading
+function head(ctx, extra = null) {
+  const { screen } = ctx;
+  const meta = [screen.eyebrow ? h('span', { class: 'g-part' }, screen.eyebrow) : null, screen.chip ? h('span', { class: 'g-chip' }, screen.chip) : null,
+    screen.counter ? h('span', { class: 'g-counter' }, screen.counter) : null,
+    screen.round ? h('span', { class: 'g-counter' }, fmt(ctx.ui.progress.question, { i: screen.round[0], n: screen.round[1] })) : null].filter(Boolean);
+  return h('header', { class: 'g-head' }, h('div', { class: 'g-headtext' }, meta.length ? h('p', { class: 'g-eyebrow' }, meta) : null, ctx.zones.instruction), extra);
+}
+
+function lastScreen(ctx) {
+  if (!ctx.screen.last) return () => {};
+  ctx.zones.nextBtn.hidden = true;
+  return () => { ctx.zones.nextBtn.hidden = false; };
+}
+
+/* ---------- gPage ---------- */
+export const gPage = {
+  scene: () => 'focus',
+  mount(ctx) {
+    const { screen, ui } = ctx;
+    const main = h('div', { class: 'g-main' }, blocks(screen.blocks, ctx, 'b'));
+    const side = screen.side ? h('div', { class: 'g-side' }, blocks(screen.side, ctx, 's')) : null;
+    const bodyEl = h('div', { class: side ? 'g-body g-cols' : 'g-body' }, main, side);
+    let asideBtn = null, asideEl = null;
+    if (screen.aside) {
+      const title = h('h2', { class: 'g-aside-title', tabindex: '-1' }, screen.aside.summary);
+      const close = h('button', { class: 'w-btn w-btn-ghost g-aside-close', type: 'button', dataset: { action: 'aside-close' } }, ui.buttons.close);
+      asideEl = h('div', { class: 'g-aside', hidden: true }, title, blocks(screen.aside.blocks, ctx, 'a'), close);
+      asideBtn = h('button', { class: 'w-btn w-btn-ghost g-aside-btn', type: 'button', 'aria-expanded': 'false', dataset: { action: 'aside' } },
+        icon('help-circle', { size: 18 }), h('span', {}, screen.aside.summary));
+      const set = (open, focus) => {
+        bodyEl.hidden = open; asideEl.hidden = !open; asideBtn.hidden = open;
+        asideBtn.setAttribute('aria-expanded', String(open));
+        if (focus) (open ? title : asideBtn).focus({ preventScroll: true });
+      };
+      asideBtn.onclick = () => set(true, true);
+      close.onclick = () => set(false, true);
+    }
+    layout(ctx, 'g-page', h('section', { class: 'g-panel', dataset: { wide: String(!!side) } }, head(ctx, asideBtn), bodyEl, asideEl));
+    const undo = lastScreen(ctx);
+    return { unmount() { undo(); } };
+  },
+};
+
+/* ---------- gQuiz ---------- */
+export const gQuiz = {
+  scene: () => 'focus',
+  mount(ctx) {
+    const { screen } = ctx;
+    const G = ctx.content.guide;
+    const tid = screen.tracking[0].id;
+    const fb = h('p', { class: 'g-fb', 'aria-live': 'polite', hidden: true });
+    const state = { wrong: [...(ctx.flags.get('w') || [])], done: !!ctx.flags.get('ok') };
+    const buttons = screen.options.map((o) => h('button', { class: 'g-opt', type: 'button', dataset: { id: o.id, action: 'option' } },
+      h('b', { class: 'g-letter' }, o.letter), h('span', {}, o.label)));
+    const paint = () => {
+      screen.options.forEach((o, i) => {
+        const b = buttons[i];
+        const st = state.done && o.correct ? 'right' : state.wrong.includes(o.id) ? 'wrong' : '';
+        if (st) b.dataset.result = st; else delete b.dataset.result;
+        b.disabled = state.done || st === 'wrong';
+      });
+      if (state.done) say(fb, 'ok', G.quizCorrect + screen.fb);
+      else if (state.wrong.length) say(fb, 'no', G.quizWrong);
+    };
+    screen.options.forEach((o, i) => {
+      buttons[i].onclick = () => {
+        ctx.answer({ trackingId: tid, response: o.id, result: o.correct ? 'correct' : 'wrong' });
+        if (o.correct) { state.done = true; ctx.flags.set('ok', 1); } else { state.wrong.push(o.id); ctx.flags.set('w', state.wrong); }
+        paint();
+        // (the pressed button closes: focus goes to the next open option, or to Next once the question is done)
+        (o.correct ? ctx.zones.nextBtn : buttons.find((b) => !b.disabled) || fb).focus?.({ preventScroll: true });
+      };
+    });
+    paint();
+    layout(ctx, 'g-page', h('section', { class: 'g-panel g-quiz' }, head(ctx), h('p', { class: 'g-question' }, screen.question), h('div', { class: 'g-opts' }, buttons), fb));
+    const undo = lastScreen(ctx);
+    return { unmount() { undo(); } };
+  },
+};

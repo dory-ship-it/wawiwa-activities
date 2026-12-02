@@ -1,0 +1,35 @@
+{
+ "$comment": "The two Lesson 4 films, the same cuts as on Vimeo (version A), from the wawiwa-video build artifacts of run 46902025321 (AIID-L04-V1-ChangeClasses, AIID-L04-V2-RerunEverything), scaled to 1280 x 720 for the lesson's own assets/video. Captions: the films' own WebVTT (public/audio/*.vtt from the same artifacts).",
+ "2": {
+  "src": "assets/video/v1.mp4",
+  "poster": "assets/video/v1-poster.jpg",
+  "captions": [
+   {
+    "lang": "en",
+    "label": "English",
+    "src": "assets/video/v1.en.vtt"
+   }
+  ],
+  "duration": 274.112,
+  "length": "4:34",
+  "transcript": "from-captions",
+  "temp": false,
+  "captionPlaces": []
+ },
+ "8": {
+  "src": "assets/video/v2.mp4",
+  "poster": "assets/video/v2-poster.jpg",
+  "captions": [
+   {
+    "lang": "en",
+    "label": "English",
+    "src": "assets/video/v2.en.vtt"
+   }
+  ],
+  "duration": 218.027,
+  "length": "3:38",
+  "transcript": "from-captions",
+  "temp": false,
+  "captionPlaces": []
+ }
+}

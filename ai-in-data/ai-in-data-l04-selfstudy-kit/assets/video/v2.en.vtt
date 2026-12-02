@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.333
+A few days later, Nora needs one lookup formula for Copperleaf's departments.
+
+2
+00:00:08.700 --> 00:00:15.434
+An assistant wrote it from a simple rule: look the value up in the Mapping tab, and return unmapped if there is no match.
+
+3
+00:00:19.367 --> 00:00:32.184
+On a thirty-six row demo batch, with nineteen approved mapping pairs, she ran the prompt three times. All three formulas came back without TRIM, the function that strips stray spaces. It's a real test run, on invented data.
+
+4
+00:00:37.300 --> 00:00:47.331
+The formula left thirteen rows unmapped. Five were Customer Support, five were Info Tech, and one was Sales Ops. And two were Oper, with a space hiding at the end.
+
+5
+00:00:50.967 --> 00:00:56.911
+With TRIM added, eleven rows were unmapped. The same rule produced a different count after the fix.
+
+6
+00:01:00.067 --> 00:01:05.640
+A cleaning run that passes its checks proves one thing: this batch passed, with these rules.
+
+7
+00:01:08.667 --> 00:01:15.819
+It does not prove the rules will pass the next batch. And it does not prove that a fix you make today leaves yesterday's result alone.
+
+8
+00:01:20.267 --> 00:01:29.787
+There's a word for that. A regression is a fix that breaks something that worked. The only way to know is to run the earlier batch again, and compare it with the result you recorded.
+
+9
+00:01:35.267 --> 00:01:50.453
+The re-run cycle has five steps. Diagnose the failure, and name its location. Fix the Skill, not the record. Re-run the first batch. Re-run the later batch. Compare each run with its recorded result, and approve, naming any open items.
+
+10
+00:01:54.067 --> 00:01:59.779
+Fix the Skill, not the record. A hand edit fixes one row today, and teaches nothing to tomorrow's run.
+
+11
+00:02:03.367 --> 00:02:07.872
+The Run Log keeps every run, so you can compare the same batch before and after a change.
+
+12
+00:02:11.733 --> 00:02:26.036
+This is the practice case in the lesson. The first run, on the October to December batch, was recorded. The January batch then failed two checks: two hundred and ten rows in, and only two hundred accounted for, and five unmapped department values.
+
+13
+00:02:31.400 --> 00:02:45.982
+After the Skill was fixed, both batches were re-run. Run three, on the October batch, matched run one, line by line. And run four, on January, showed two hundred and ten rows in, two hundred and ten accounted for, and one duplicate excluded.
+
+14
+00:02:50.633 --> 00:02:54.627
+The match between run three and run one is the proof that the fix broke nothing.
+
+15
+00:02:58.367 --> 00:03:10.906
+Now a hypothetical, labelled as one. Suppose a fix tells the Skill to read Toronto dates day first, and the formula is written for the whole column. Dates for hires in the United States would then be read the wrong way.
+
+16
+00:03:16.033 --> 00:03:22.535
+Only a re-run of an earlier batch with U.S. hires would show it. This is an illustration, not a result from a test.
+
+17
+00:03:26.267 --> 00:03:31.097
+So fix the Skill, not the record. And after every change, re-run every earlier batch.

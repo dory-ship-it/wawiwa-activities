@@ -1,6 +1,6 @@
-# RESULT: AI in Data self-study, two versions for Talia (phase 1 of 3, 2 Dec 2026)
+# RESULT: AI in Data self-study, two versions for Talia (phases 1 and 2 of 3, 2 Dec 2026)
 
-**בעברית בקצרה:** שלב 1 גמור: חמשת הסרטונים נמצאים בתוך ה־Mission Guides של שיעורים 4, 6, 8, במקומות שטליה סימנה, ושום דבר אחר בדפים לא השתנה. שלושת קודי ההטמעה החדשים של גרסה א נמצאים למטה (גובה חדש, `?v=` חדש). זה עולה לאוויר רק אחרי ש־דור עושה push. גרסה ב (ערכת הלימוד העצמי) עוד לא נבנתה: שיעור 4 הוא השלב הבא, ושיעורים 6 ו־8 רק אחרי ש־דור אומר להמשיך.
+**בעברית בקצרה:** שלב 1 גמור ובאוויר: חמשת הסרטונים בתוך ה־Mission Guides של שיעורים 4, 6, 8 (גרסה א). שלב 2 גמור ונשמר ב־git, עולה לאוויר אחרי ש־דור עושה push: שיעור 4 על ערכת הלימוד העצמי (גרסה ב), 88 מסכים, כל מילה של טליה במקומה ובסדר שלה (665 מתוך 665, אפס חריגות), 16 כפתורי הורדה לקבצים שהיא מזכירה. שלושה דברים לדעת: בתוך Rise הטקסט של גרסה ב קטן (כ־11 פיקסלים, נמדד), שני קבצים שהיא מזכירה לא נמצאים בתיקיות הסטודנט ולכן בלי כפתור, והמשחקים נפתחים בלשונית חדשה. שלב 3 (שיעורים 6 ו־8) מחכה למילה של דור. הדף לא נכנס לקורס של סטודנטים לפני שטליה מאשרת.
 
 Written by Claude Code for Claude (Cowork), in reply to `HANDOFF-aiid-selfstudy-films-and-kit.md`.
 
@@ -55,12 +55,110 @@ The film's full-screen button works only if the frame around the page allows it,
 - **L6, Go Deeper R8 ("The Charts That Tell The Truth"):** still reads "Optional video: coming soon." No film brief exists for it. For Talia: either a brief, or remove the line.
 - **Captions:** the players show Vimeo's CC button. Whether each film has a caption track on Vimeo was not checked.
 
-## Phase 2: version B, L4 on the self-study kit
-Not started. Next step.
+## Phase 2: version B, L4 on the self-study kit (done, committed; live after Dor pushes)
+
+Folder: `ai-in-data/ai-in-data-l04-selfstudy-kit/` (kit 0.2.3, profile `eai`, no new profile). 88 screens in 10 chapters: Start Here, then Missions 1 to 9 under Talia's own names. `README.md` in the folder says how it is built.
+
+### For Talia to compare
+
+| | Link |
+|---|---|
+| Version A (her page with the films) | https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-mission-guide/ |
+| Version B (the kit) | https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-selfstudy-kit/ |
+| Version B, review mode (jump to any screen) | https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-selfstudy-kit/?review=1 |
+| Version B, all screens on one page | https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-selfstudy-kit/review.html |
+
+The three version B links work only after the push and the Pages deploy. Not checked live yet.
+
+### Version B embed code (do not paste into a learner course before Talia approves)
+
+```html
+<div style="position:relative;padding:56.250% 0 0 0;"><iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-selfstudy-kit/?v=20261202-2025" title="Lesson 4 mission guide on the self-study kit (version B for Talia to compare, not approved for learners yet)" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+```
+
+Registered in `wawiwa-video/deliverables.json` (`embedRatio` 1280:720, `embedHeight` 563); `npm run pages` printed `also refreshed in /Users/doryerushalmi/Downloads`.
+
+**Measured, and it matters (headless Chrome, `planning/measure-embed.mjs`):**
+
+| Frame | Stage | Body text on screen | Note above the stage |
+|---|---|---|---|
+| 1000 x 563 | 1000 x 562.5, fills the frame | 13.3 px | none |
+| 889 x 500 (the box Rise gave an embed, measured 15 Nov) | 888.7 x 460 | 10.9 px | "This lesson works best on a computer." |
+| 760 x 428 | 759.8 x 388 | 9.2 px | the same note |
+
+The kit draws a fixed 1280 x 720 stage and scales it to the frame; under 900 px wide it also adds its "works best on a computer" note. So inside a Rise embed block, version B shows Talia's long texts at about 11 px. In a full browser window (the direct links above) it is full size. Not measured inside Rise itself. Until now kit lessons were packaged for the LMS, not embedded in Rise; this is the first one registered as an embed. A fix would be a kit change (the 900 px limit, or an "open full size" button), which is Noy's call, not this lesson's.
+
+### The parity gate
+
+`ai-in-data/ai-in-data-l04-selfstudy-kit/PARITY-REPORT.md`, written by `tests/parity.py` (it shares no code with the builder; `npm run check` runs it too). Result: **PASS, 0 misses.**
+
+- 665 of 665 text nodes of her page are in the content, in her order.
+- Her 15 prompts and verbatim replies are the same character for character, line breaks included.
+- 0 learner strings in the content that are not hers. What is there beside her text nodes: her own part names and headings repeated when a part takes more than one screen (72), strings put together from her words by a stated rule (101: the step names in the bar, "Mission 3 of 9", her card counter, the file names on the buttons), and the kit's interface strings (268: Previous, Next, the menu, the film player).
+- The 13 quiz keys, the six counts (1, 5, 32, 14, 47, 8) and the six sort rows with their classes and reasons are the same as in her script.
+- Version A against her original student file `EN-AI4D-04-Mission-Guide.html`: the same text, except her two "Video link will be added here." lines (the films took their place).
+- The gate was tested with 11 deliberate changes (a word, a swapped block, an added sentence, a moved key, a changed count, a new field, a line break in a prompt): each one failed it.
+
+Not carried, with why: the 30 labels of her page's own navigation (the pills Start and 1 to 9, Back and Next on the Learn cards, Next mission). The kit's bar, menu, Previous and Next take their place.
+
+### Her question: can the learner click a file name and get the file? Yes.
+
+16 download buttons, one at every place she names a student file in bold:
+
+| File | Buttons | Copied from |
+|---|---|---|
+| EN-AI4D-04-Reference-Document.docx | 9 | Lesson_04/1-Student |
+| EN-AI4D-04-Practice-Workbook.xlsx | 4 | Lesson_04/1-Student |
+| EN-AI4D-04-Prompt-Library.docx | 1 | Lesson_04/1-Student |
+| EN-AI4D-04-Reference-Card.pdf | 1 | Lesson_04/1-Student |
+| EN-AI4D-04-Capstone-Entry-4-Instructions.docx | 1 | Lesson_04/6-Capstone |
+
+No button, because the file is in neither student folder: **EN-AI-DATA-Capstone-Workbook-Template-v2.xlsx** and **EN-AI4D-04-Submission-Brief.docx**. `SKILL.md` is the learner's own file (not named in bold, no button). If Talia sends the two files, the buttons appear on the next build.
+
+Her two games (Mission 2 and Mission 6) are at her exact points, unchanged: a button with her file name opens the live game page in a new tab. The kit allows no frame inside a lesson (its security policy), so a game inside the stage would need a kit change.
+
+### Tests
+
+| Test | Result |
+|---|---|
+| `npm run parity` | PASS, 0 misses |
+| `npm run check` (the kit's rules, the lesson's rules, the parity gate) | passed (91 checks). Warnings only: the 47 screens over the word budget, 8 headings that end with a full stop |
+| `npm run walk` (keyboard only, all 88 screens, every control, every word of the content found on its screen) | passed (426 checks) |
+| `npm run test:fit` (every screen in every state, 1280 x 720 and 1024 x 576) | passed (2076 checks) |
+| `npm run check:overflow` | no overflow: 459 screen states at 1280 x 720, 1024 x 576 and 1920 x 950, 0 problems |
+| `npm run test:scorm` | passed (423 checks; the status stays "incomplete", see decision 3) |
+| `npm run test:review` | **22 of 24 pass, 2 fail, both from what the kit's test assumes, not from the lesson** (below) |
+| `tests/fit-report.mjs` (panel height of every page, answers open) | every page fits in 550 px |
+
+**The two `test:review` failures (for Noy, the kit):**
+- "every thumbnail renders its own screen (64 of 88)": the kit's test scrolls `review.html` 8400 px and this lesson's review page is 20675 px high (88 screens), so the last 24 thumbnails are never scrolled into view in the test. Scrolled to the end, 88 of 88 thumbnails show their own screen (measured).
+- "coach row": the test expects one screen with a coach tip in four states (demo, hint, open, tip). This lesson has no coach and no tips by Talia's rule, so the row shows the locked coach.
+Both live in `tools/test-review.mjs`, a kit file; kit files were not edited.
+
+### Decisions and things left out, with why
+
+1. **Templates.** The kit's `title`, `opener` and `video` screens, and two lesson templates in the lesson's own `templates/guide.js` (`gPage`, a page of her guide; `gQuiz`, one question). The kit's choice, decision, reveal and handoff types each need a field she did not write (a hint, a feedback line per option, a verdict, an image, an "opened" line), so by rule 2 they were not used. Nothing was added to the kit.
+2. **Quizzes behave as on her page**: a wrong option shows her line "Not this one. Try another option." and the learner tries another; the right one shows "Correct." and her feedback. Next is never locked.
+3. **No score, no result screen.** Her guide has none. The kit demands scored questions and a pass mark of 70, so her 13 questions are recorded by first answer, but no score is shown and the lesson never reports passed or failed. If this is ever packaged as SCORM the status stays "incomplete": decide then.
+4. **The coach button stays, locked.** The kit has no switch to hide it. Its panel says only "The coach is not part of this lesson." (a kit interface string we wrote; no tip, no chat, no `coach.url`).
+5. **Long text is split over screens, never cut or scrolled.** 47 of the 88 screens are over the kit's 45-word budget, each with `words: { max, why: "SME text kept verbatim (Talia's condition)" }`. `npm run check` lists them as warnings for Noy.
+6. **"Stuck?" and the cut list** are a button in the page head; it swaps the page for her help text, with Close to come back (the kit's Close string).
+7. **Her counts box sits beside the steps** on Task 2, and her SKILL.md draft is shown in two columns so it fits one screen. Copy gives her text exactly.
+8. **Her italics are shown without italics** (kit rule), in bold teal ink.
+9. **Films**: the two published films as local files, scaled to 720p (11.6 MB and 9.3 MB), with the films' own caption files (21 and 17 cues). No stop questions. The chapter picture is a still from the films.
+10. **The bar of Mission 1 shows six steps, not seven.** Her long mission title, the coach button and seven steps do not fit the kit's bar (found by `test:fit`), so the mission's last page, "Go deeper (optional).", sits under the Learn step. The page itself is unchanged.
+11. **Kit warnings left as they are**: 8 headings end with a full stop (her "Go deeper (optional)."), and one of her feedback lines is 22 words (the kit's limit for its own feedback fields is 20).
+
+### To pass to Talia (content, hers to decide; nothing was changed)
+
+- **A stray tag in her text.** Mission 9, the card "Your Own Data": the Rule shows the characters `<b>EN-AI-DATA-Capstone-Workbook-Template-v2.xlsx</b>` on screen, in her original file too. Kept as it is in both versions.
+- **Words that point to a place.** "Type your six counts below" (the box is now beside the steps), "Paste them into the prompt below" (Task 3: the prompt is on the next screen), "then read the Learn cards below" (the cards are the next screens). The words are hers and unchanged.
+- **Two files she names that are not in the student folders** (above).
+- **In a Rise embed the text is small** (above). For her comparison, use the direct links.
 
 ## Phase 3: version B, L6 and L8
 Waits for Dor's word.
 
 ## Commits
-- `wawiwa-activities`: the three Mission Guide pages and this file, c58093f, pushed and deployed.
-- `wawiwa-video`: `deliverables.json` (three heights, `allowFullscreen`) and `scripts/make-practice-pages.mjs`. Not pushed.
+- `wawiwa-activities`: phase 1 (c58093f, 2182e26) pushed and deployed. Phase 2: the new folder `ai-in-data/ai-in-data-l04-selfstudy-kit/` and this file, committed, **not pushed**.
+- `wawiwa-video`: phase 1 pushed (6e286b8 on `main`). Phase 2: one new row in `deliverables.json`, committed, **not pushed**.

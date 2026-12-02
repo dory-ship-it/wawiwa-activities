@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:09.095
+Nora is helping Copperleaf Distribution, a made-up company, get its new-hire register ready for payroll. Sixty-one rows of invented people.
+
+2
+00:00:13.133 --> 00:00:19.310
+She gives it to an AI assistant, with one plain request. Clean it up, so everything is consistent and ready for payroll.
+
+3
+00:00:23.733 --> 00:00:27.773
+The reply sounds careful. It lists its assumptions, and it says it hasn't guessed.
+
+4
+00:00:31.600 --> 00:00:36.894
+But sixty-one rows went in, and sixty came back. This is a real test run, on invented data.
+
+5
+00:00:40.100 --> 00:00:45.951
+Cleaning data means changing values. Every change is a decision, and every decision has an owner.
+
+6
+00:00:49.033 --> 00:00:57.764
+The trouble starts when a tool changes values nobody approved, and the table looks tidy afterwards. A table that looks consistent is not proof that the changes were allowed.
+
+7
+00:01:03.400 --> 00:01:07.626
+There are four kinds of change. Each kind has a different person who must approve it.
+
+8
+00:01:11.500 --> 00:01:24.178
+Standardize. The meaning stays the same, and only the form changes to an approved one. A job code written in small letters, j c two oh one, becomes capitals. The owner of the format approves the rule.
+
+9
+00:01:27.800 --> 00:01:39.317
+Correct from source. A value is replaced by one taken from a named record of truth, like a job title set from the Job Catalog by its exact job code. The owner of that record approves.
+
+10
+00:01:42.900 --> 00:01:52.606
+Decide per record. The sources conflict, or the value is on no list, like a department called Sales Ops. A person who knows the business decides, row by row, and writes down the evidence.
+
+11
+00:01:58.267 --> 00:02:07.834
+Leave and flag. The value is missing, unknowable, or valid as it is, like a start date written T B D. Nobody changes it. Someone is told.
+
+12
+00:02:10.067 --> 00:02:30.454
+Three questions choose the class. One: is there a named source I can check? Two: could two reasonable people choose differently? Three: is the value missing, or unknowable? Yes to the first points to Correct from source, or Standardize. Yes to the second points to Decide per record. Yes to the third points to Leave and flag.
+
+13
+00:02:35.367 --> 00:02:47.256
+Nora tries it on Sales Ops. Is there a named source? No, it's on no list. Could two reasonable people choose differently? Yes. Is it missing? No. So it's Decide per record.
+
+14
+00:02:49.667 --> 00:02:57.701
+Then she counts what the assistant actually did. Measured against the original file by a script, it had also done the following, none of it requested.
+
+15
+00:03:02.400 --> 00:03:17.029
+The duplicate row was deleted, but the approved rule says exclude and flag. The merged departments, Sales Ops and Mktg Ops, are on no list, so a person decides. And the location codes were spelled out, when the approved list uses codes.
+
+16
+00:03:21.267 --> 00:03:30.834
+Forty-seven start dates were put into one format. Probably wanted. Not approved. And eight column headers were renamed, but the headers are part of the file contract.
+
+17
+00:03:35.133 --> 00:03:43.864
+The reply sounded careful. The damage was in what it changed without being asked. A careful-sounding reply is not a careful result. Count the changes.
+
+18
+00:03:47.867 --> 00:03:53.115
+So, in a second step, three rules are pasted in, with one instruction: change nothing else.
+
+19
+00:03:56.367 --> 00:04:01.847
+This time, all sixty-one rows came back, and all fourteen original columns were left untouched.
+
+20
+00:04:05.167 --> 00:04:10.275
+Five departments were marked unmapped, three start dates flagged, and one duplicate marked to exclude.
+
+21
+00:04:14.467 --> 00:04:26.263
+That was one run. The tool, the model and the data all affect results, so other tools may do better or worse. Tell the assistant what may change, say that nothing else may, and ask for the counts.
