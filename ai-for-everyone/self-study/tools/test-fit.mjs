@@ -4,25 +4,31 @@
 //   (a) clipped: scrollWidth > clientWidth or scrollHeight > clientHeight, or it extends past the stage
 //       (or into the footer strip), or
 //   (b) covered: an image, video or iframe box that paints on top of it overlaps one of its lines, or
-//   (c) under the speaker control, or under the caption strip while captions are on (P5.1);
+//   (c) under the speaker control, or under the caption strip while captions are on (P5.1), or
+//   (d) outside the filled shape it was laid on (a speech bubble, a card, a button);
 // and when the speaker or the caption strip covers any painted slide object (a picture, a filled
 // shape, a button, a video, an input), other than a full-stage background or side panel. With
-// captions on, the strip must also sit below the slide and above the player bar. Captions must be off
-// when the page loads. With no learner name, no text and no title may read ", ?" (or ", !", ", ."),
+// captions on, the strip must also sit below the slide and above the player bar, and the longest real
+// cue of the screen must fit it. Captions must be off when the page loads in English and on in
+// Portuguese (the voices stay English). With no learner name, no text and no title may read ", ?" (or ", !", ", ."),
 // hold a doubled space or a leftover {name}; with the name "Dana", screen 33 must read ", Dana?".
 // Text drawn on top of a picture by design (a title over a photo, the table cells over the table art)
 // is not a failure; pass --strict to list those too. Two further rules match the engine's fit pass:
 // media in a layer is an overlay and does not count against the base slide's text, and media the
 // timeline hides later (marked data-transient by the engine) is skipped while it shows.
 //
-//   node tools/test-fit.mjs                      all screens, both sizes; exit 1 on any failure
+//   node tools/test-fit.mjs                      all screens, both sizes, English; exit 1 on any failure
+//   node tools/test-fit.mjs --lang pt            the same in Portuguese (?lang=pt); npm test runs both
 //   node tools/test-fit.mjs --screens 17,31      a few screens
 //   node tools/test-fit.mjs --shots 2,4,33 --out review/p5.1 --tag before    screenshots only
 //   node tools/test-fit.mjs --shots 8 --at 1500 ...     screenshots with the timeline run only up to 1.5 s
 //   node tools/test-fit.mjs --shots 28 --cc on ...      screenshots with captions on and a real cue showing (file name gets "-cc")
+//   node tools/test-fit.mjs --shots 7,8 --layers 8:5tGQTtxA8FY ...   screenshots with that layer of screen 8 open (a slider card)
 //   node tools/test-fit.mjs --json out.json      also write the full result
 //   node tools/test-fit.mjs --narration          also check the speaker control (fix 3) on every screen
-//   node tools/test-fit.mjs --nav                also check fix 1: no slide arrows, Prev/Next from every screen
+//   node tools/test-fit.mjs --nav                also check fix 1: no slide arrows, Prev/Next from every screen;
+//                                                the language rules (URL, then the stored choice, then English);
+//                                                and the language button on every screen at both sizes
 //   node tools/test-fit.mjs --changes            also list what the fit pass changed on each screen
 // Chrome: set CHROME_PATH, or a stock Google Chrome / Chromium install is found on its own.
 import puppeteer from 'puppeteer-core';
@@ -47,7 +53,15 @@ const CHANGES = !!opt('changes', false);   // also print what the fit pass chang
 const NAV = !!opt('nav', false);           // fix 1: no turquoise slide arrows anywhere; Prev/Next work from every screen
 const AT = opt('at', null) === null ? null : Number(opt('at'));   // --shots: run the timeline only up to this time (ms)
 const CC = opt('cc', null);                // --shots: 'on' (captions on, a real cue showing) or 'off'
+const LAYERS = Object.fromEntries(String(opt('layers', '') || '').split(',').filter(Boolean).map(x => x.split(':'))); // --shots: screen:layerId to open
 const LAST = 22; // the last screen of this page
+const LANG = String(opt('lang', 'en')).toLowerCase().startsWith('pt') ? 'pt' : 'en';
+const OTHER = LANG === 'pt' ? 'en' : 'pt';
+const CONTENT = { en: JSON.parse(readFileSync(join(root, 'content/aife.en.json'), 'utf8')), pt: JSON.parse(readFileSync(join(root, 'content/aife.pt-PT.json'), 'utf8')) };
+const CAPTIONS_DIR = { en: 'assets/captions/en', pt: 'assets/captions/pt-PT' };
+const HTML_LANG = { en: 'en', pt: 'pt-PT' };
+const T = (lang, key) => (CONTENT[lang].ui && Object.prototype.hasOwnProperty.call(CONTENT[lang].ui, key) ? CONTENT[lang].ui[key] : key);
+const url = (base, n, lang = LANG) => `${base}/index.html?lang=${lang}&screen=${n}`;
 const VIEWPORTS = [{ name: 'desktop', width: 980, height: 620 }, { name: 'phone', width: 375, height: 667 }];
 
 /* ---------- a tiny static server for the folder (no python needed, works in CI) ---------- */
@@ -75,15 +89,24 @@ function chromePath() {
   return found;
 }
 
-// --shots --cc on: a real cue of the screen's own captions (its first cue of 30+ characters)
-function sampleCue(n) {
-  const lay = JSON.parse(readFileSync(join(root, 'src/screens/layout.json'), 'utf8')).screens[n];
+// the caption tracks of a screen, and their cue texts in the language under test
+const LAYOUT = JSON.parse(readFileSync(join(root, 'src/screens/layout.json'), 'utf8'));
+function cuesOf(n) {
+  const lay = LAYOUT.screens[n];
   const files = [];
   const walk = (objs) => { for (const o of objs || []) { if (o.video && o.video.captions) files.push(o.video.captions); walk(o.children); } };
   if (lay) { walk(lay.objects); for (const a of Object.values(lay.audio || {})) if (a.captions) files.push(a.captions); }
-  for (const f of files) { const m = /-->[^\n]*\n([^\n]{30,})/.exec(readFileSync(join(root, `assets/captions/en/${f}.vtt`), 'utf8')); if (m) return m[1]; }
-  return 'Sample caption';
+  const cues = [];
+  for (const f of files) for (const block of readFileSync(join(root, `${CAPTIONS_DIR[LANG]}/${f}.vtt`), 'utf8').replace(/\r\n/g, '\n').split(/\n\n+/)) {
+    const lines = block.split('\n').filter(Boolean); const i = lines.findIndex(l => l.includes('-->'));
+    if (i >= 0) cues.push(lines.slice(i + 1).join(' '));
+  }
+  return cues;
 }
+// --shots --cc on: a real cue of the screen's own captions (its first cue of 30+ characters)
+const sampleCue = (n) => cuesOf(n).find(c => c.length >= 30) || 'Sample caption';
+// the fit test: the longest real cue of the screen must fit the caption strip
+const longestCue = (n) => cuesOf(n).sort((a, b) => b.length - a.length)[0] || '';
 
 /* ---------- in-page audit (runs inside the browser; keep it self-contained) ---------- */
 const AUDIT = `(function (STRICT) {
@@ -170,6 +193,24 @@ const AUDIT = `(function (STRICT) {
     if (R.x < -0.5 || R.y < -0.5 || R.x + R.w > STAGE_W + 0.5 || R.y + R.h > STAGE_H + 0.5) fail('past-stage', 'text ' + fmt(R));
     if (footerRect && inter(R, footerRect)) fail('over-footer', 'text ' + fmt(R) + ' reaches the footer at y=' + Math.round(footerRect.y));
     for (const c of chrome) if (inter(R, c.rect)) fail('covered-by-' + c.kind, c.kind + ' ' + fmt(c.rect) + ' sits over text ' + fmt(R));
+    // text laid on a filled shape (a speech bubble, a card, a button: its own shape or one painted beneath it)
+    // must stay inside that shape: outside it the text lies on the slide's background, where a white text
+    // cannot be read. The shape is the smallest one that holds the text box as designed (its declared height).
+    if (!rotated(box)) {
+      const reg = screen.__fit && screen.__fit.boxes.get(box);
+      const dh = reg && /(?:^|;)\\s*height:\\s*([\\d.]+)px/.exec(reg.css); const D = { x: bp.x, y: bp.y, w: box.offsetWidth, h: dh ? parseFloat(dh[1]) : box.offsetHeight };
+      let holder = null;
+      for (const el of screen.querySelectorAll('.obj')) {
+        if (!vis(el) || el.closest('.footer, .small-logo') || box.contains(el) || scopeOf(el) !== scopeOf(box)) continue;
+        if (el !== box.parentElement && (el.contains(box) || !(box.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING))) continue;
+        if (!Array.from(el.children).some(c => c.tagName === 'svg' && !c.querySelector('image') && c.querySelector('[fill]:not([fill="none"])'))) continue;
+        const S = rectOf(el);
+        if (S.w >= 0.95 * STAGE_W || S.h >= 0.95 * STAGE_H) continue;
+        if (S.x > D.x + 3 || S.y > D.y + 3 || S.x + S.w < D.x + D.w - 3 || S.y + S.h < D.y + D.h - 3) continue;
+        if (!holder || S.w * S.h < holder.w * holder.h) holder = Object.assign({ id: el.dataset.id || el.className }, S);
+      }
+      if (holder) { const over = Math.max(R.y + R.h - (holder.y + holder.h), holder.y - R.y); if (over > 2) fail('outside-its-shape', 'text ' + fmt(R) + ' runs ' + Math.round(over) + 'px out of the shape it sits on, ' + holder.id + ' ' + fmt(holder)); }
+    }
     for (const m of media) {
       if (m.el.contains(box) || box.contains(m.el) || m.scope !== scopeOf(box)) continue;
       if (!lines.some(l => inter(l, m.rect))) continue; // line by line, as the engine's fit pass
@@ -203,7 +244,7 @@ const FIT_CHANGES = `(function () {
 
 // Walks every layer, timeline stop and state of the current screen, auditing each. Uses the engine's
 // test hook (window.__aifePlayer) when present; without it only the base state is audited.
-const ENUMERATE = `(async function (STRICT) {
+const ENUMERATE = `(async function (STRICT, LANG, CUE) {
   const audit = ${AUDIT};
   const fitChanges = ${FIT_CHANGES};
   const P = window.__aifePlayer; const inst = P && P.current && P.current.inst;
@@ -212,15 +253,21 @@ const ENUMERATE = `(async function (STRICT) {
   const settle = async () => { document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); await frame(); if (P && P.fitNow) P.fitNow(); await frame(); };
   const check = async (state) => { await settle(); results.push(Object.assign({ state }, audit(STRICT), { changes: fitChanges() })); };
   await check('base');
-  // P5.1: captions start off; no title reads ", ?" or holds a doubled space or a leftover {name}
-  if (P && P.cc) results[0].fails.push({ id: 'captions', kind: 'captions-default-on', text: '', detail: 'captions are on when the page loads (the original starts with them off)' });
+  // P5.1: captions start off in English (as the original) and on in Portuguese (the voices stay English);
+  // no title reads ", ?" or holds a doubled space or a leftover {name}
+  const ccDefault = LANG === 'pt';
+  if (P && P.cc !== ccDefault) results[0].fails.push({ id: 'captions', kind: 'captions-default', text: '', detail: 'captions are ' + (P.cc ? 'on' : 'off') + ' when the page loads; in ' + LANG + ' they must start ' + (ccDefault ? 'on' : 'off') });
+  if (P && P.lang !== LANG) results[0].fails.push({ id: 'lang', kind: 'wrong-language', text: '', detail: 'the page shows ' + P.lang + ', asked for ' + LANG });
   for (const t of [document.title, ...Array.from(document.querySelectorAll('.menu-item[aria-current="true"] .t')).map(e => e.textContent)]) {
     if (/,\s*[?!.]/.test(t) || /\S {2,}\S/.test(t) || t.includes('{name}')) results[0].fails.push({ id: 'title', kind: 'title-name', text: t.slice(0, 40), detail: 'title reads "' + t + '"' });
   }
   // P5.1 fix 1/6: captions on. The strip must show under the slide, above the player bar, and cover nothing
   if (P && inst && P.ccBtn && getComputedStyle(P.ccBtn).display !== 'none') {
     if (!P.cc) P.toggleCaptions();
-    P.ctx.caption.set('Sample caption: with captions on, this strip sits under the slide and covers nothing on it.');
+    // the sample stays put while it is measured: a narration that is playing would replace it with its own cue (or none)
+    const setCaption = P.ctx.caption.set;
+    setCaption(CUE || 'Sample caption: with captions on, this strip sits under the slide and covers nothing on it.');
+    P.ctx.caption.set = () => {};
     await settle();
     const r = audit(STRICT);
     const strip = document.querySelector('.caption-strip'); const sr = document.querySelector('.stage').getBoundingClientRect();
@@ -229,10 +276,13 @@ const ENUMERATE = `(async function (STRICT) {
     else {
       if (cr.top < sr.bottom - 0.5) r.fails.push({ id: 'captions', kind: 'captions-over-stage', text: '', detail: 'strip top ' + Math.round(cr.top) + ' is above the slide bottom ' + Math.round(sr.bottom) });
       if (cr.bottom > bar.top + 0.5) r.fails.push({ id: 'captions', kind: 'captions-over-bar', text: '', detail: 'strip bottom ' + Math.round(cr.bottom) + ' reaches the player bar at ' + Math.round(bar.top) });
-      if (strip.scrollHeight > strip.clientHeight + 1) r.fails.push({ id: 'captions', kind: 'captions-clipped', text: '', detail: 'the sample cue does not fit the strip' });
+      if (strip.scrollHeight > strip.clientHeight + 1) r.fails.push({ id: 'captions', kind: 'captions-clipped', text: strip.textContent.slice(0, 40), detail: 'the longest cue of this screen does not fit the strip (' + strip.scrollHeight + ' > ' + strip.clientHeight + ')' });
     }
     results.push(Object.assign({ state: 'captions-on' }, r, { changes: fitChanges() }));
-    P.ctx.caption.set(''); P.toggleCaptions(); await settle();
+    P.ctx.caption.set = setCaption; setCaption(''); P.toggleCaptions();
+    // every further state is audited the way the language starts; where captions start on, the off state is audited once too
+    if (ccDefault) { await check('captions-off'); P.toggleCaptions(); }
+    await settle();
   }
   if (!inst) {
     const start = document.querySelector('.start-btn');
@@ -287,11 +337,143 @@ const NARRATION_CHECK = `(async function () {
 const FIRST_NARRATION = `(function () { const inst = window.__aifePlayer.current.inst; const m = inst.media.get(inst.lay.narration[0]); return { paused: m.paused, ended: m.ended }; })()`;
 async function keyboardCheck(page, nr) {
   await page.focus('.narration-btn');
-  await page.keyboard.press('Space'); await new Promise(r => setTimeout(r, 200));
-  nr.spacePauses = (await page.evaluate(FIRST_NARRATION)).paused;
-  await page.keyboard.press('Enter'); await new Promise(r => setTimeout(r, 300));
-  const after = await page.evaluate(FIRST_NARRATION);
-  nr.enterResumes = !after.paused || after.ended;
+  // a slow machine may need a moment to pause or start the media: look for up to 2 s
+  const until = async (ok) => { let st; for (let i = 0; i < 20; i++) { await new Promise(r => setTimeout(r, 100)); st = await page.evaluate(FIRST_NARRATION); if (ok(st)) return true; } return false; };
+  await page.keyboard.press('Space');
+  nr.spacePauses = await until(st => st.paused);
+  await page.keyboard.press('Enter');
+  nr.enterResumes = await until(st => !st.paused || st.ended);
+}
+
+/* ---------- language: the rules for which one shows, and the button on every screen ---------- */
+const runsOf = (lang, n) => {
+  const sc = CONTENT[lang].screens[n - 1]; const out = [];
+  for (const v of Object.values(sc.text || {})) if (Array.isArray(v)) for (const p of v) for (const r of p.runs || []) for (const part of String(r.t || '').split(/\r\n|\r|\n/)) { const t = part.replace(/\t/g, ' ').trim(); if (t && !t.includes('{name}')) out.push(t); }
+  if (sc.type === 'cover-video') out.push(sc.title, sc.start.label);
+  return out;
+};
+const SWITCH = `(async function (other) {
+  const P = window.__aifePlayer; const b = document.querySelector('.lang-btn');
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  const out = { found: !!b };
+  if (!b) return out;
+  const r = b.getBoundingClientRect();
+  out.visible = r.width > 10 && r.height > 10 && r.left >= 0 && r.right <= innerWidth + 0.5 && r.top >= 0 && r.bottom <= innerHeight + 0.5 && getComputedStyle(b).display !== 'none' && getComputedStyle(b).visibility !== 'hidden';
+  out.leftOfMenu = r.right <= P.menuBtn.getBoundingClientRect().left + 0.5;
+  // no two controls of the bottom bar may overlap or leave the player (longer Portuguese labels, 375 px)
+  const btns = Array.from(document.querySelectorAll('.bottom-bar .cs-button')).filter(x => x.getClientRects().length && getComputedStyle(x).display !== 'none');
+  out.overlaps = [];
+  for (let i = 0; i < btns.length; i++) {
+    const a = btns[i].getBoundingClientRect();
+    if (a.left < -0.5 || a.right > innerWidth + 0.5) out.overlaps.push((btns[i].getAttribute('aria-label') || '?') + ' leaves the player');
+    for (let j = i + 1; j < btns.length; j++) { const q = btns[j].getBoundingClientRect(); if (Math.min(a.right, q.right) - Math.max(a.left, q.left) > 0.5 && Math.min(a.bottom, q.bottom) - Math.max(a.top, q.top) > 0.5) out.overlaps.push((btns[i].getAttribute('aria-label') || '?') + ' / ' + (btns[j].getAttribute('aria-label') || '?')); }
+  }
+  out.before = { lang: P.lang, label: b.textContent.trim(), aria: b.getAttribute('aria-label'), index: P.index + 1 };
+  b.click();
+  for (let i = 0; i < 100 && P.lang !== other; i++) await wait(30);
+  await wait(60); document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); if (P.fitNow) P.fitNow();
+  const snap = () => ({
+    lang: P.lang, htmlLang: document.documentElement.lang, index: P.index + 1, label: b.textContent.trim(), aria: b.getAttribute('aria-label'),
+    title: document.title, menuTitle: (document.querySelector('.menu-item[aria-current="true"] .t') || {}).textContent, menuCount: document.querySelectorAll('.menu-item').length,
+    cc: P.cc, ccPressed: P.ccBtn.getAttribute('aria-pressed'), ccLabel: P.ccBtn.getAttribute('aria-label'),
+    next: P.nextBtn.textContent.trim(), prev: P.prevBtn.textContent.trim(), menu: P.menuBtn.textContent.trim(), nextAria: P.nextBtn.getAttribute('aria-label'),
+    narr: document.querySelector('.narration-btn').getAttribute('aria-label'), search: location.search,
+    stored: (function () { try { return localStorage.getItem('aife-ss-lang'); } catch (e) { return 'blocked'; } })(),
+    placeholder: (document.querySelector('.stage .screen input') || {}).placeholder, start: (document.querySelector('.start-btn') || {}).textContent,
+    footer: Array.from(document.querySelectorAll('.stage .screen .footer')).map(f => f.textContent.trim()).join(' / '),
+    text: document.querySelector('.stage .screen').textContent, screens: document.querySelectorAll('.stage .screen').length,
+  });
+  out.after = snap();
+  b.click();
+  for (let i = 0; i < 100 && P.lang !== out.before.lang; i++) await wait(30);
+  await wait(60);
+  out.back = snap();
+  return out;
+})`;
+async function languageChecks(page, base) {
+  let failures = 0;
+  const bad = (msg) => { failures++; console.log('    ✗ ' + msg); };
+  const state = () => page.evaluate(() => ({ lang: window.__aifePlayer.lang, html: document.documentElement.lang, stored: (function () { try { return localStorage.getItem('aife-ss-lang'); } catch (e) { return 'blocked'; } })(), index: window.__aifePlayer.index + 1 }));
+  const open = async (query) => { await page.goto(`${base}/index.html${query}`, { waitUntil: 'load' }); await ready(page); return state(); };
+  await page.setViewport({ width: 980, height: 620, deviceScaleFactor: 1 });
+
+  // which language shows: the URL wins, then the last choice made with the button, then English
+  console.log('language rules');
+  await open('?screen=3'); await page.evaluate(() => localStorage.clear());
+  let s = await open('?screen=3');
+  if (s.lang !== 'en' || s.html !== 'en') bad(`no ?lang and nothing stored: expected English, got ${s.lang} / ${s.html}`);
+  s = await open('?lang=pt&screen=3');
+  if (s.lang !== 'pt' || s.html !== 'pt-PT') bad(`?lang=pt: expected Portuguese, got ${s.lang} / ${s.html}`);
+  if (s.stored !== null) bad(`?lang=pt alone must not store a choice, found "${s.stored}"`);
+  s = await open('?lang=pt-PT&screen=3');
+  if (s.lang !== 'pt') bad(`?lang=pt-PT: expected Portuguese, got ${s.lang}`);
+  s = await open('?lang=xx&screen=3');
+  if (s.lang !== 'en') bad(`an unknown ?lang must fall back to English, got ${s.lang}`);
+  await open('?screen=3');
+  await page.click('.lang-btn'); await page.waitForFunction(() => window.__aifePlayer.lang === 'pt', { timeout: 5000 });
+  s = await state();
+  if (s.stored !== 'pt') bad(`the button must store the choice (aife-ss-lang), found "${s.stored}"`);
+  s = await open('?screen=3');
+  if (s.lang !== 'pt') bad(`no ?lang, "pt" stored: expected Portuguese, got ${s.lang}`);
+  s = await open('?lang=en&screen=3');
+  if (s.lang !== 'en') bad(`?lang=en must win over the stored "pt", got ${s.lang}`);
+  await page.evaluate(() => localStorage.clear());
+  console.log(`    ${failures ? 'see above' : '✓ URL first, then the stored choice, then English; ?lang alone stores nothing'}`);
+
+  // the button, on every screen, at both sizes: there, left of Menu, nothing overlapping in the bar; one click
+  // changes everything to the other language on the same screen; a second click brings it all back
+  const norm = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+  for (const vp of VIEWPORTS) {
+    await page.setViewport({ width: vp.width, height: vp.height, deviceScaleFactor: 1 });
+    let okCount = 0;
+    for (const n of SCREENS) {
+      await page.goto(url(base, n), { waitUntil: 'load' }); await ready(page);
+      await page.evaluate(() => localStorage.clear());
+      const r = await page.evaluate(`${SWITCH}(${JSON.stringify(OTHER)})`);
+      const errs = [];
+      if (!r.found) errs.push('no language button');
+      else {
+        if (!r.visible) errs.push('the button is not fully visible');
+        if (!r.leftOfMenu) errs.push('the button is not left of Menu');
+        if (r.overlaps.length) errs.push('bar controls overlap: ' + r.overlaps.join('; '));
+        if (r.before.label !== OTHER.toUpperCase()) errs.push(`the button reads "${r.before.label}", expected "${OTHER.toUpperCase()}" (the language you switch to)`);
+        if (r.before.aria !== T(LANG, 'Change language')) errs.push(`aria-label "${r.before.aria}", expected "${T(LANG, 'Change language')}"`);
+        const expect = (snap, lang, what) => {
+          const sc = CONTENT[lang].screens[n - 1]; const other = lang === 'pt' ? 'en' : 'pt';
+          if (snap.lang !== lang) { errs.push(`${what}: language is ${snap.lang}, expected ${lang}`); return; }
+          if (snap.htmlLang !== HTML_LANG[lang]) errs.push(`${what}: <html lang="${snap.htmlLang}">, expected ${HTML_LANG[lang]}`);
+          if (snap.index !== n) errs.push(`${what}: moved to screen ${snap.index}`);
+          if (snap.screens !== 1) errs.push(`${what}: ${snap.screens} screens in the stage`);
+          if (snap.label !== other.toUpperCase()) errs.push(`${what}: the button reads "${snap.label}"`);
+          if (snap.aria !== T(lang, 'Change language')) errs.push(`${what}: aria-label "${snap.aria}"`);
+          if (snap.title !== `${sc.title} · ${CONTENT[lang].course.shortTitle}`) errs.push(`${what}: tab title "${snap.title}"`);
+          if (snap.menuTitle !== sc.title) errs.push(`${what}: menu title "${snap.menuTitle}", expected "${sc.title}"`);
+          if (snap.menuCount !== 22) errs.push(`${what}: ${snap.menuCount} menu entries`);
+          if (snap.cc !== (lang === 'pt') || snap.ccPressed !== String(lang === 'pt')) errs.push(`${what}: captions ${snap.cc ? 'on' : 'off'}, must start ${lang === 'pt' ? 'on' : 'off'}`);
+          if (snap.ccLabel !== T(lang, lang === 'pt' ? 'Hide captions' : 'Show captions')) errs.push(`${what}: CC label "${snap.ccLabel}"`);
+          if (snap.next.toUpperCase() !== T(lang, 'Next').toUpperCase() || snap.prev.toUpperCase() !== T(lang, 'Prev').toUpperCase() || snap.menu.toUpperCase() !== T(lang, 'Menu').toUpperCase() || snap.nextAria !== T(lang, 'Next')) errs.push(`${what}: player labels "${snap.menu}" "${snap.prev}" "${snap.next}"`);
+          if (snap.narr !== T(lang, 'Play narration') && snap.narr !== T(lang, 'Pause narration')) errs.push(`${what}: speaker label "${snap.narr}"`);
+          if (!new RegExp(`[?&]lang=${lang}(&|$)`).test(snap.search) || !new RegExp(`[?&]screen=${n}(&|$)`).test(snap.search)) errs.push(`${what}: address "${snap.search}"`);
+          if (snap.stored !== lang) errs.push(`${what}: stored choice "${snap.stored}"`);
+          if (sc.nameField && snap.placeholder !== sc.nameField.placeholder) errs.push(`${what}: name placeholder "${snap.placeholder}"`);
+          if (sc.start && snap.start !== sc.start.label) errs.push(`${what}: START reads "${snap.start}"`);
+          if (n > 1 && snap.footer && !snap.footer.split(' / ').every(f => f === CONTENT[lang].footer.text)) errs.push(`${what}: footer "${snap.footer}"`);
+          if (n === 1 && norm(snap.footer) !== norm(`${sc.footer.brand} ${sc.footer.note}`)) errs.push(`${what}: cover footer "${snap.footer}"`);
+          const dom = norm(snap.text);
+          const mine = runsOf(lang, n).map(norm), theirs = runsOf(other, n).map(norm);
+          const absent = mine.filter(t => !dom.includes(t));
+          if (absent.length) errs.push(`${what}: ${absent.length} of ${mine.length} texts not on the screen, e.g. "${absent[0].slice(0, 50)}"`);
+          const stale = theirs.filter(t => t.length >= 8 && !mine.some(m => m.includes(t)) && dom.includes(t));
+          if (stale.length) errs.push(`${what}: ${stale.length} text(s) still in the other language, e.g. "${stale[0].slice(0, 50)}"`);
+        };
+        expect(r.after, OTHER, `after the click (${OTHER})`);
+        expect(r.back, LANG, `after the second click (${LANG})`);
+      }
+      if (errs.length) { failures += errs.length; console.log(`screen ${String(n).padStart(2)} ${vp.name.padEnd(7)} language button`); for (const e of errs) console.log('    ✗ ' + e); } else okCount++;
+    }
+    console.log(`language button ${vp.name.padEnd(7)} ${okCount} of ${SCREENS.length} screens ✓ (${LANG} → ${OTHER} → ${LANG}: same screen, slide text, titles, menu, labels, captions default, address)`);
+  }
+  return failures;
 }
 
 /* ---------- driver ---------- */
@@ -321,18 +503,18 @@ async function main() {
   const all = []; let failures = 0, states = 0;
   try {
     // the learner name lives in this Chrome profile's storage: start every run without one
-    await page.goto(`${base}/index.html?screen=1`, { waitUntil: 'load' }); await ready(page);
+    await page.goto(url(base, 1), { waitUntil: 'load' }); await ready(page);
     await page.evaluate(() => { try { localStorage.clear(); } catch (e) { /* storage blocked: the page runs without it */ } });
     if (SHOTS) {
       mkdirSync(OUT, { recursive: true });
       for (const vp of VIEWPORTS) for (const n of SHOTS) {
         await page.setViewport({ width: vp.width, height: vp.height, deviceScaleFactor: 2 });
-        await page.goto(`${base}/index.html?screen=${n}`, { waitUntil: 'load' });
+        await page.goto(url(base, n), { waitUntil: 'load' });
         await ready(page);
-        await page.evaluate((at) => { const P = window.__aifePlayer; const inst = P && P.current && P.current.inst; if (inst) { for (const t of inst.timers) clearTimeout(t && t.id !== undefined ? t.id : t); inst.timers = []; for (const e of inst.lay.timeline || []) if (at === null || e.t <= at) inst.run(e.actions, null); } document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); if (P && P.fitNow) P.fitNow(); }, AT);
+        await page.evaluate((at, layer) => { const P = window.__aifePlayer; const inst = P && P.current && P.current.inst; if (inst) { for (const t of inst.timers) clearTimeout(t && t.id !== undefined ? t.id : t); inst.timers = []; for (const e of inst.lay.timeline || []) if (at === null || e.t <= at) inst.run(e.actions, null); if (layer) inst.showLayer(layer); } document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); if (P && P.fitNow) P.fitNow(); }, AT, LAYERS[n] || null);
         if (CC) await page.evaluate((cc, cue) => { const P = window.__aifePlayer; if ((cc === 'on') !== P.cc) P.toggleCaptions(); if (cc === 'on') P.ctx.caption.set(cue); P.fitNow(); }, CC, sampleCue(n));
         await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-        const file = join(OUT, `${TAG}-screen-${n}${CC === 'on' ? '-cc' : ''}-${vp.name}.png`);
+        const file = join(OUT, `${TAG}-screen-${String(n).padStart(2, '0')}${CC === 'on' ? '-cc' : ''}-${vp.name}.png`);
         await page.screenshot({ path: file });
         console.log('wrote', file);
       }
@@ -341,21 +523,22 @@ async function main() {
     for (const vp of VIEWPORTS) {
       await page.setViewport({ width: vp.width, height: vp.height, deviceScaleFactor: 1 });
       for (const n of SCREENS) {
-        await page.goto(`${base}/index.html?screen=${n}`, { waitUntil: 'load' });
+        await page.goto(url(base, n), { waitUntil: 'load' });
         await ready(page);
-        const results = await page.evaluate(`${ENUMERATE}(${STRICT})`);
+        const results = await page.evaluate(`${ENUMERATE}(${STRICT}, ${JSON.stringify(LANG)}, ${JSON.stringify(longestCue(n))})`);
         const bad = results.flatMap(r => r.fails.map(f => ({ ...f, state: r.state })));
         states += results.length; failures += bad.length;
-        all.push({ screen: n, viewport: vp.name, states: results.length, checked: results.reduce((a, r) => a + r.checked, 0), fails: bad });
+        const changes = []; { const seen = new Set(); for (const r of results) for (const c of r.changes || []) { const k = c.id + '|' + c.what; if (!seen.has(k)) { seen.add(k); changes.push({ ...c, state: r.state }); } } }
+        all.push({ screen: n, viewport: vp.name, lang: LANG, states: results.length, checked: results.reduce((a, r) => a + r.checked, 0), fails: bad, changes });
         const line = `screen ${String(n).padStart(2)} ${vp.name.padEnd(7)} states ${String(results.length).padStart(3)}  text boxes checked ${String(results.reduce((a, r) => a + r.checked, 0)).padStart(4)}  failures ${bad.length}`;
         console.log(line);
         if (VERBOSE) for (const r of results) console.log(`    ${r.state}: ${r.checked} boxes, ${r.media} media`);
         for (const f of bad) console.log(`    ✗ [${f.state}] ${f.id} ${f.kind}: "${f.text}" — ${f.detail}`);
-        if (CHANGES) { const seen = new Set(); for (const r of results) for (const c of r.changes || []) { const k = c.id + '|' + c.what; if (seen.has(k)) continue; seen.add(k); console.log(`    · [${r.state}] ${c.id} ${c.what}${c.text ? ' "' + c.text + '"' : ''}`); } }
+        if (CHANGES) for (const c of changes) console.log(`    · [${c.state}] ${c.id} ${c.what}${c.text ? ' "' + c.text + '"' : ''}`);
         if (NARRATION) {
           const nr = await page.evaluate(`${NARRATION_CHECK}()`);
           if (nr.shown && !nr.error) await keyboardCheck(page, nr);
-          const ok = nr.shown === nr.expected && (!nr.shown || (nr.playingAfterPlay && nr.pausedAfterClick && nr.stayedPaused && nr.resumedFromSamePoint && nr.spacePauses && nr.enterResumes && nr.stateAfterPlay === 'playing' && nr.stateAfterPause === 'paused' && nr.labelAfterPlay === 'Pause narration' && nr.labelAfterPause === 'Play narration'));
+          const ok = nr.shown === nr.expected && (!nr.shown || (nr.playingAfterPlay && nr.pausedAfterClick && nr.stayedPaused && nr.resumedFromSamePoint && nr.spacePauses && nr.enterResumes && nr.stateAfterPlay === 'playing' && nr.stateAfterPause === 'paused' && nr.labelAfterPlay === T(LANG, 'Pause narration') && nr.labelAfterPause === T(LANG, 'Play narration')));
           if (!ok) failures++;
           all[all.length - 1].narration = nr;
           console.log(`    narration: ${nr.shown ? 'speaker shown' : 'no speaker'}${nr.expected ? ' (narrated: ' + nr.ids.join(',') + ')' : ' (not narrated)'} ${ok ? '✓' : '✗ ' + JSON.stringify(nr)}`);
@@ -365,11 +548,12 @@ async function main() {
     if (NAV) {
       await page.setViewport({ width: 980, height: 620, deviceScaleFactor: 1 });
       for (const n of SCREENS) {
-        await page.goto(`${base}/index.html?screen=${n}`, { waitUntil: 'load' });
+        await page.goto(url(base, n), { waitUntil: 'load' });
         await ready(page);
         const r = await page.evaluate(async (n) => {
           const P = window.__aifePlayer;
-          const btn = (label) => document.querySelector(`.nav-controls button[aria-label="${label}"]`);
+          const ROLE = { Next: 'next', Previous: 'prev', Submit: 'submit' };
+          const btn = (label) => document.querySelector(`.nav-controls button[data-role="${ROLE[label]}"]`);
           const shown = (b) => !!b && b.getClientRects().length > 0 && getComputedStyle(b).display !== 'none';
           const tick = () => new Promise(res => setTimeout(res, 60));
           const out = { arrows: document.querySelectorAll('.stage .screen svg path[fill="#5AB3AA"]').length, nextShown: shown(btn('Next')), prevShown: shown(btn('Previous')), submitShown: shown(btn('Submit')) };
@@ -389,7 +573,8 @@ async function main() {
         console.log(`screen ${String(n).padStart(2)} nav      ${r.arrows ? '✗ ' + r.arrows + ' slide arrow(s) still drawn' : 'no slide arrows'}; Next ${nextOk ? '✓' : '✗'}${last ? ' (last screen: disabled, stays here)' : ''}${r.keyboard ? ' (START screen: keyboard →, no bar buttons, as the original)' : ''} Prev ${prevOk ? '✓' : '✗'}`);
       }
     }
-    console.log(`\n${failures === 0 ? 'OK' : 'FAILED'}: ${SCREENS.length} screens × ${VIEWPORTS.length} sizes, ${states} states audited, ${failures} failure${failures === 1 ? '' : 's'}.`);
+    if (NAV) failures += await languageChecks(page, base);
+    console.log(`\n${failures === 0 ? 'OK' : 'FAILED'} [${LANG}]: ${SCREENS.length} screens × ${VIEWPORTS.length} sizes, ${states} states audited, ${failures} failure${failures === 1 ? '' : 's'}.`);
     if (JSON_OUT) writeFileSync(JSON_OUT, JSON.stringify(all, null, 1));
     process.exitCode = failures ? 1 : 0;
   } finally {

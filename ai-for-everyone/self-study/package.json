@@ -5,9 +5,12 @@
   "description": "AI for Everyone · Optional Pre-workshop Self-Study: the Storyline block rebuilt as code, English and European Portuguese, with its build check and text-fit test",
   "type": "module",
   "scripts": {
+    "build:pt": "node tools/build-pt.mjs",
     "check": "node tools/check.mjs",
     "test:fit": "node tools/test-fit.mjs",
-    "test": "npm run check && node tools/test-fit.mjs --narration --nav",
+    "test:en": "node tools/test-fit.mjs --lang en --narration --nav",
+    "test:pt": "node tools/test-fit.mjs --lang pt --narration --nav",
+    "test": "npm run check && npm run test:en && npm run test:pt",
     "serve": "python3 -m http.server 8124 --directory ."
   },
   "devDependencies": {

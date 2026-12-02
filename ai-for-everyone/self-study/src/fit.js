@@ -5,7 +5,10 @@
 //   2. stay above the footer strip,
 //   3. never sit under an image, video or iframe that paints on top of it (line by line: a picture
 //      beside short lines, inside the box around all the lines, covers nothing),
-//   4. never sit under the speaker control (its footprint in slide units comes in as an obstacle).
+//   4. never sit under the speaker control (its footprint in slide units comes in as an obstacle),
+//   5. stay inside the filled shape it was laid on (a speech bubble, a card, a button): outside it the
+//      text would lie on the slide's background, where a white text cannot be read. Portuguese is longer,
+//      and the approved English fix on screen 8 ("has continued ever since") added a line to its bubble.
 // Remedies, in Dor's order: (a) a box wider than the stage is clamped so its text wraps; (b) the
 // font shrinks 1px at a time, all runs together, down to a floor of 14px (stage units); (c) still
 // covered at the floor: a covering picture moves down below the text (and shrinks if it would cross
@@ -58,6 +61,28 @@ export function fitScreen(screen, opts = {}) {
     if (direct || el.querySelector(':scope > svg image')) media.push({ el, rect: rectOf(el), scope: scopeOf(el), pushed: false });
   }
 
+  // filled shapes (not pictures, not backgrounds): a text laid on one must stay inside it (rule 5)
+  const shapes = [];
+  for (const el of screen.querySelectorAll('.obj')) {
+    if (!vis(el) || el.closest('.footer, .small-logo')) continue;
+    if (!Array.from(el.children).some(c => c.tagName === 'svg' && !c.querySelector('image') && c.querySelector('[fill]:not([fill="none"])'))) continue;
+    const r = rectOf(el);
+    if (r.w >= BACKDROP * STAGE_W || r.h >= BACKDROP * STAGE_H) continue;
+    shapes.push({ el, scope: scopeOf(el) });
+  }
+  // the smallest filled shape that holds the text box as designed: its own shape, or one painted beneath it
+  function holderOf(box, D, scope) {
+    let best = null;
+    for (const s of shapes) {
+      if (s.scope !== scope || box.contains(s.el)) continue;
+      if (s.el !== box.parentElement && (s.el.contains(box) || !(box.compareDocumentPosition(s.el) & Node.DOCUMENT_POSITION_PRECEDING))) continue;
+      const r = rectOf(s.el);
+      if (r.x > D.x + 3 || r.y > D.y + 3 || r.x + r.w < D.x + D.w - 3 || r.y + r.h < D.y + D.h - 3) continue;
+      if (!best || r.w * r.h < best.area) best = { el: s.el, area: r.w * r.h };
+    }
+    return best;
+  }
+
   const boxes = Array.from(screen.querySelectorAll('.txtbox, .txt')).filter(el => vis(el) && !el.closest('.footer') && el.textContent.replace(/​/g, '').trim());
   for (const box of boxes) fitBox(box);
 
@@ -65,6 +90,7 @@ export function fitScreen(screen, opts = {}) {
     const orig = remember(reg, box);
     const scope = scopeOf(box);
     let bp = pos(box);
+    const holder = holderOf(box, { x: bp.x, y: bp.y, w: box.offsetWidth, h: box.offsetHeight }, scope);
     // (a) a box that runs past the stage is clamped so its text wraps (slide 31's subtitle is 1215 wide)
     if (bp.x + box.offsetWidth > STAGE_W + 2) box.style.width = Math.max(60, STAGE_W - MARGIN - bp.x) + 'px';
     const soft = Math.max(FLOOR, orig.base * SOFT);
@@ -79,9 +105,12 @@ export function fitScreen(screen, opts = {}) {
       const lines = lineRects(box, bp, screen);
       const covering = media.filter(m => m.scope === scope && !m.el.contains(box) && (box.compareDocumentPosition(m.el) & Node.DOCUMENT_POSITION_FOLLOWING) && lines.some(l => inter(l, near(m.rect))));
       const under = obstacles.filter(o => inter(R, near(o))); // the speaker sits above every layer
-      if (!outside && !covering.length && !under.length) break;
+      // rule 5: the text runs out of the top or the bottom of the shape it was laid on
+      let spills = false;
+      if (holder) { const H = rectOf(holder.el); spills = R.y + R.h > H.y + H.h + 1 || R.y < H.y - 1; }
+      if (!outside && !covering.length && !under.length && !spills) break;
       // under the speaker only: past the small shrink, the text's object moves away at full size
-      if (under.length && !outside && !covering.length && !moved && size <= soft + 1e-6) { moved = true; size = orig.base; scaleText(orig, 1); moveAway(box, under[0]); continue; }
+      if (under.length && !outside && !covering.length && !spills && !moved && size <= soft + 1e-6) { moved = true; size = orig.base; scaleText(orig, 1); moveAway(box, under[0]); continue; }
       if (size > FLOOR) { size = Math.max(FLOOR, size - 1); scaleText(orig, size / orig.base); continue; }
       // (c) at the floor and still covered: the picture gives way; under the speaker, the text's object moves away
       for (const m of covering) pushDown(m, R.y + R.h + GAP);

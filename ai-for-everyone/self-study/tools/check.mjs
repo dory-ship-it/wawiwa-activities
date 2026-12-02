@@ -1,6 +1,9 @@
-// Build check: validates the content files and the files they point at. Exit code 1 on any problem.
+// Build check: validates the content files (English and Portuguese) and the files they point at, and that
+// the Portuguese files are exactly what tools/build-pt.mjs builds from the English and i18n/pt-PT.json
+// (so: 0 untranslated runs, every player label translated, 46 cues per language). Exit code 1 on any problem.
 // Run:  node tools/check.mjs
 import { readFileSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseVtt } from './cuts-lib.mjs';
@@ -10,8 +13,10 @@ const problems = [];
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const TOTAL = 22;
 const KNOWN_TYPES = new Set(['cover-video', 'media-text', 'section', 'agenda', 'timeline-slider', 'reveal', 'carousel', 'audio-hotspots', 'youtube']);
-const LANGS = [{ code: 'en', file: 'content/aife.en.json', captions: 'assets/captions/en', note: '| Confidential' }];
-if (existsSync(join(root, 'content/aife.pt-PT.json'))) LANGS.push({ code: 'pt-PT', file: 'content/aife.pt-PT.json', captions: 'assets/captions/pt-PT', note: '| Confidencial' });
+const LANGS = [
+  { code: 'en', file: 'content/aife.en.json', captions: 'assets/captions/en', note: '| Confidential' },
+  { code: 'pt-PT', file: 'content/aife.pt-PT.json', captions: 'assets/captions/pt-PT', note: '| Confidencial' },
+];
 
 const layout = read('src/screens/layout.json');
 const eachObj = (objs, fn) => { for (const o of objs || []) { fn(o); if (o.children) eachObj(o.children, fn); } };
@@ -112,6 +117,21 @@ const frameCss = readFileSync(join(root, 'src/frame.css'), 'utf8');
 const declared = new Set([...fontsCss.matchAll(/font-family:'([^']+)'/g)].map(m => m[1]));
 for (const line of frameCss.matchAll(/--font-[a-z-]+:\s*([^;]+);/g)) for (const fam of line[1].matchAll(/'([^']+)'/g)) if (/Charset|CharsBold/.test(fam[1]) && !declared.has(fam[1])) problems.push(`frame.css names the font "${fam[1]}", which fonts.css does not declare`);
 
+// Portuguese: the same screens, objects and paragraphs as English, and up to date with the translations
+{
+  const en = read('content/aife.en.json'), pt = read('content/aife.pt-PT.json');
+  if (pt.lang !== 'pt-PT') problems.push(`[pt-PT] "lang" must be pt-PT, found "${pt.lang}"`);
+  for (let i = 0; i < TOTAL; i++) {
+    const a = en.screens[i], b = pt.screens[i]; if (!a || !b) continue;
+    const shape = (sc) => JSON.stringify([sc.id, sc.type, Object.entries(sc.text || {}).map(([id, v]) => [id, Array.isArray(v) ? v.map(p => (p.runs || []).length) : 'field']), sc.images, sc.media, sc.links]);
+    if (shape(a) !== shape(b)) problems.push(`[pt-PT] screen ${i + 1}: objects, paragraphs, pictures or media differ from English`);
+  }
+  if (cueCount.en !== cueCount['pt-PT']) problems.push(`caption cues differ: en ${cueCount.en}, pt-PT ${cueCount['pt-PT']}`);
+  if (cueCount.en !== 46) problems.push(`expected 46 caption cues per language (48 in the source minus the 2 cut on screen 3), found ${cueCount.en}`);
+  const r = spawnSync(process.execPath, [join(root, 'tools/build-pt.mjs'), '--check'], { encoding: 'utf8' });
+  if (r.status !== 0) problems.push('[pt-PT] ' + (r.stderr || r.stdout || 'tools/build-pt.mjs --check failed').trim());
+}
+
 if (problems.length) { console.error('CHECK FAILED\n- ' + problems.join('\n- ')); process.exit(1); }
-console.log(`OK: ${LANGS.map(l => l.code).join(' + ')}, ${TOTAL} screens each, all referenced files present, footer "© Wawiwa Tech" with no year and no author, cover note per language, ${fixes.text.length} text fixes in place, ${cuts.cuts.length} media cut${cuts.cuts.length === 1 ? '' : 's'} in use, caption cues: ${Object.entries(cueCount).map(([k, v]) => `${k} ${v}`).join(', ')}.`);
+console.log(`OK: ${LANGS.map(l => l.code).join(' + ')}, ${TOTAL} screens each, all referenced files present, footer "© Wawiwa Tech" with no year and no author, cover note per language, Portuguese up to date with i18n/pt-PT.json (0 untranslated), ${fixes.text.length} text fixes in place, ${cuts.cuts.length} media cut${cuts.cuts.length === 1 ? '' : 's'} in use, caption cues: ${Object.entries(cueCount).map(([k, v]) => `${k} ${v}`).join(', ')}.`);
 for (const n of cuts.notes || []) console.log('NOTE: ' + n);

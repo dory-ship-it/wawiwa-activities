@@ -1,0 +1,113 @@
+screen  1 desktop states   2  text boxes checked    2  failures 0
+screen  2 desktop states   1  text boxes checked    1  failures 0
+screen  3 desktop states  13  text boxes checked   33  failures 0
+    · [timeline@31192] 5hvsnCW8pUj height 57px→84px "•Praticar engenharia de prom"
+    · [timeline@33025] 5prNxvwOqZL height 57px→84px "•Usar ferramentas de IA no d"
+    · [timeline@39275] 6qyvmvZJu9C font 23→22px "•Preparar-se para aprender a"
+screen  4 desktop states   1  text boxes checked    2  failures 0
+screen  5 desktop states   4  text boxes checked    8  failures 0
+screen  6 desktop states  18  text boxes checked   92  failures 0
+    · [base] 6DYJ3IfnHvk height 103px→137px "Definição: A Inteligência Ar"
+screen  7 desktop states  22  text boxes checked   75  failures 0
+    · [base] 6Mc6nEMPi3s font 18.67→16.7px "*Arraste o cursor para saber"
+    · [layer:5pksnQptuFm] 6Sxvt0qaA2v height 79px→98px "O Stanford Cart, um pequeno "
+    · [layer:6iHWpQp1PHg] 60bDAwfNbvc height 118px→137px "Alan Turing publica o seu fa"
+screen  8 desktop states  28  text boxes checked  124  failures 0
+    · [base] 6505TWcof6k font 18.67→16.7px "*Arraste o cursor para saber"
+    · [layer:5tGQTtxA8FY] 6eFguWpkAQO font 16→15px, height 157px→165px "Novembro de 2022: O modelo d"
+    · [layer:5tGQTtxA8FY] 6E66fAML3uj height 15px→32px "Inteligência Artificial, int"
+    · [layer:6euGDjLkvSy] 6JucjVvmz7I height 79px→98px "O AlphaGo, uma IA criada pel"
+    · [layer:5aIEBSMaEA8] 6gpjscS0Vpo height 79px→98px "O Watson da IBM torna-se o p"
+    · [layer:5fntkfg4qzQ] 6TWwGObyaq4 height 79px→117px "A Google começa a trabalhar "
+    · [layer:6AWwIY4dGkN] 5ao0uABaseh height 98px→117px "O DARPA Grand Challenge é ga"
+    · [layer:60NorAUhrFV] 6OAlzHaM1uq height 98px→117px "O Deep Blue da IBM torna-se "
+    · [layer:5gpjtNKMBPH] 6nthD4281bX height 79px→98px "É desenvolvido o NETtalk, o "
+    · [layer:5gpjtNKMBPH] 6GUb6JDXujw height 207px→210px "O que é uma rede neuronal?Um"
+screen  9 desktop states   4  text boxes checked    8  failures 0
+    · [base] 6Vd02aN3YM8 height 290px→328px "Aprendizagem automática trad"
+screen 10 desktop states   4  text boxes checked    8  failures 0
+    · [base] 5g2TM8gTxAh font 28→27px, height 246px→279px "Revolução da IA Generativa:P"
+    · [base] 6V8w74vS3ft object moved 444px,23px → 444px,54.3223px
+    · [base] 6V8w74vS3ft picture resized 490px×490px → 458.678px×458.678px
+    · [captions-off] 6V8w74vS3ft object moved 444px,23px → 444px,49px
+    · [captions-off] 6V8w74vS3ft picture resized 490px×490px → 464px×464px
+screen 11 desktop states   4  text boxes checked   23  failures 0
+    · [layer:61POtrPksGf] 6FMMgtRFhRb height 66px→88px "Um tipo de IA capaz de compr"
+    · [layer:5ZRFLS8LEVY] 6C1cHRgFELK height 186px→213px "Especializada em tarefas esp"
+screen 12 desktop states  14  text boxes checked   34  failures 0
+screen 13 desktop states   1  text boxes checked    2  failures 0
+screen 14 desktop states   4  text boxes checked    8  failures 0
+screen 15 desktop states   7  text boxes checked   17  failures 0
+    · [timeline@2500] 6746627I8NF font 18.67→16.7px, height 46px→61px "Clique nesta imagem para sab"
+    · [show:6746627I8NF] 6746627I8NF height 46px→68px "Clique nesta imagem para sab"
+screen 16 desktop states   5  text boxes checked   15  failures 0
+    · [base] 5caaLfihO0T height 53px→104px "Imagens"
+screen 17 desktop states   1  text boxes checked    2  failures 0
+    · [base] 5mopUpAjz0p font 28→24px "As ferramentas de vídeo fica"
+screen 18 desktop states   1  text boxes checked    1  failures 0
+screen 19 desktop states   1  text boxes checked    2  failures 0
+    · [base] 6fufxsrSYuT height 27px→52px "Este vídeo da Wawiwa promove"
+screen 20 desktop states   1  text boxes checked    2  failures 0
+screen 21 desktop states   1  text boxes checked    3  failures 0
+    · [base] 64LkVVuPbiV height 20px→39px "*Clique nos altifalantes par"
+screen 22 desktop states   1  text boxes checked    4  failures 0
+    · [base] 5wMTsNu3f2Z height 51px→58px "Midjourney"
+screen  1 phone   states   2  text boxes checked    2  failures 0
+screen  2 phone   states   1  text boxes checked    1  failures 0
+screen  3 phone   states  13  text boxes checked   33  failures 0
+    · [timeline@31192] 5hvsnCW8pUj height 57px→84px "•Praticar engenharia de prom"
+    · [timeline@33025] 5prNxvwOqZL height 57px→84px "•Usar ferramentas de IA no d"
+    · [timeline@39275] 6qyvmvZJu9C font 23→22px "•Preparar-se para aprender a"
+screen  4 phone   states   1  text boxes checked    2  failures 0
+screen  5 phone   states   4  text boxes checked    8  failures 0
+    · [base] 6NyBMrFhkxT object moved 852px,50px → 801.504px,50px
+screen  6 phone   states  18  text boxes checked   92  failures 0
+    · [base] 6DYJ3IfnHvk height 103px→137px "Definição: A Inteligência Ar"
+    · [base] 5ksqQEFl6jn object moved 852px,50px → 801.504px,50px
+screen  7 phone   states  22  text boxes checked   75  failures 0
+    · [base] 6Mc6nEMPi3s font 18.67→16.7px "*Arraste o cursor para saber"
+    · [layer:5pksnQptuFm] 6Sxvt0qaA2v height 79px→98px "O Stanford Cart, um pequeno "
+    · [layer:6iHWpQp1PHg] 60bDAwfNbvc height 118px→137px "Alan Turing publica o seu fa"
+screen  8 phone   states  28  text boxes checked  124  failures 0
+    · [base] 6505TWcof6k font 18.67→16.7px "*Arraste o cursor para saber"
+    · [layer:5tGQTtxA8FY] 6eFguWpkAQO font 16→15px, height 157px→165px "Novembro de 2022: O modelo d"
+    · [layer:5tGQTtxA8FY] 6E66fAML3uj height 15px→32px "Inteligência Artificial, int"
+    · [layer:6euGDjLkvSy] 6JucjVvmz7I height 79px→98px "O AlphaGo, uma IA criada pel"
+    · [layer:5aIEBSMaEA8] 6gpjscS0Vpo height 79px→98px "O Watson da IBM torna-se o p"
+    · [layer:5fntkfg4qzQ] 6TWwGObyaq4 height 79px→117px "A Google começa a trabalhar "
+    · [layer:6AWwIY4dGkN] 5ao0uABaseh height 98px→117px "O DARPA Grand Challenge é ga"
+    · [layer:60NorAUhrFV] 6OAlzHaM1uq height 98px→117px "O Deep Blue da IBM torna-se "
+    · [layer:5gpjtNKMBPH] 6nthD4281bX height 79px→98px "É desenvolvido o NETtalk, o "
+    · [layer:5gpjtNKMBPH] 6GUb6JDXujw height 207px→210px "O que é uma rede neuronal?Um"
+screen  9 phone   states   4  text boxes checked    8  failures 0
+    · [base] 6Vd02aN3YM8 height 290px→328px "Aprendizagem automática trad"
+    · [base] 6SaFmufQpZm object moved 852px,50px → 801.504px,50px
+screen 10 phone   states   4  text boxes checked    8  failures 0
+    · [base] 5g2TM8gTxAh font 28→27px, height 246px→279px "Revolução da IA Generativa:P"
+    · [base] 6V8w74vS3ft object moved 444px,23px → 444px,103.496px
+    · [base] 6qghQ2kDhHY object moved 852px,50px → 801.504px,50px
+    · [base] 6V8w74vS3ft picture resized 490px×490px → 409.504px×409.504px
+screen 11 phone   states   4  text boxes checked   23  failures 0
+    · [layer:61POtrPksGf] 6FMMgtRFhRb height 66px→88px "Um tipo de IA capaz de compr"
+    · [layer:5ZRFLS8LEVY] 6C1cHRgFELK height 186px→213px "Especializada em tarefas esp"
+screen 12 phone   states  14  text boxes checked   34  failures 0
+    · [base] 6Ihvu9Bflcw object moved 852px,50px → 801.504px,50px
+screen 13 phone   states   1  text boxes checked    2  failures 0
+screen 14 phone   states   4  text boxes checked    8  failures 0
+screen 15 phone   states   7  text boxes checked   17  failures 0
+    · [timeline@2500] 6746627I8NF font 18.67→16.7px, height 46px→61px "Clique nesta imagem para sab"
+    · [show:6746627I8NF] 6746627I8NF height 46px→68px "Clique nesta imagem para sab"
+screen 16 phone   states   5  text boxes checked   15  failures 0
+    · [base] 5caaLfihO0T height 53px→104px "Imagens"
+screen 17 phone   states   1  text boxes checked    2  failures 0
+    · [base] 5mopUpAjz0p font 28→24px "As ferramentas de vídeo fica"
+screen 18 phone   states   1  text boxes checked    1  failures 0
+screen 19 phone   states   1  text boxes checked    2  failures 0
+    · [base] 6fufxsrSYuT height 27px→52px "Este vídeo da Wawiwa promove"
+screen 20 phone   states   1  text boxes checked    2  failures 0
+screen 21 phone   states   1  text boxes checked    3  failures 0
+    · [base] 64LkVVuPbiV height 20px→39px "*Clique nos altifalantes par"
+screen 22 phone   states   1  text boxes checked    4  failures 0
+    · [base] 5wMTsNu3f2Z height 51px→58px "Midjourney"
+
+OK [pt]: 22 screens × 2 sizes, 276 states audited, 0 failures.

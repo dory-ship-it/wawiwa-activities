@@ -1,0 +1,37 @@
+name: AI for Everyone self-study build check
+
+on:
+  pull_request:
+    paths:
+      - 'ai-for-everyone/self-study/**'
+  push:
+    branches: [main]
+    paths:
+      - 'ai-for-everyone/self-study/**'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-for-everyone/self-study
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ai-for-everyone/self-study/package-lock.json
+      - name: Install the test driver (puppeteer-core; uses the runner's Google Chrome)
+        run: npm ci
+      # 22 screens, referenced files, footer rules, source fixes and media cuts in place, and the Portuguese
+      # files exactly what tools/build-pt.mjs builds (0 untranslated runs, 46 caption cues per language)
+      - name: Validate content, captions and translations
+        run: npm run check
+      # every screen, layer and state at desktop and phone size: no clipped or covered text, nothing under
+      # the speaker control or the caption strip, the speaker control on every narrated screen, Prev/Next,
+      # NEXT disabled on screen 22, the language rules and the language button on every screen
+      - name: English. Text fit, captions, speaker control, navigation, language button
+        run: npm run test:en
+      - name: Portuguese. Text fit, captions, speaker control, navigation, language button
+        run: npm run test:pt

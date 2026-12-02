@@ -7,8 +7,10 @@
 // listed and the build fails (exit code 1), writing nothing.
 // Lookup order for a run (i18n/pt-PT.json → $comment): the exact run; the run trimmed, with its own
 // leading/trailing spaces put back; a run with line breaks is split on \r\n|\r|\n and each line looked up.
-// Run:  node tools/build-pt.mjs
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+// Run:  node tools/build-pt.mjs           build
+//       node tools/build-pt.mjs --check   write nothing; fail when the files on disk are not what a build would
+//                                         write now (someone changed the English, the translations or a file by hand)
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseVtt, writeVtt, normCue } from './cuts-lib.mjs';
@@ -100,9 +102,16 @@ if (missing.length) {
   console.error(`BUILD FAILED: ${missing.length} item(s) without a Portuguese translation. Nothing was written.\n- ` + missing.join('\n- '));
   process.exit(1);
 }
+const files = [['content/aife.pt-PT.json', JSON.stringify(out, null, 2) + '\n'], ...tracks.map(t => ['assets/captions/pt-PT/' + t.id + '.vtt', writeVtt(t.vtt)])];
+if (process.argv.includes('--check')) {
+  const stale = files.filter(([f, text]) => !existsSync(join(root, f)) || readFileSync(join(root, f), 'utf8') !== text).map(([f]) => f);
+  const extra = existsSync(ptDir) ? readdirSync(ptDir).filter(f => f.endsWith('.vtt') && !tracks.some(t => t.id + '.vtt' === f)).map(f => 'assets/captions/pt-PT/' + f + ' (no such English track)') : [];
+  if (stale.length || extra.length) { console.error('PORTUGUESE OUT OF DATE: run "node tools/build-pt.mjs".\n- ' + [...stale, ...extra].join('\n- ')); process.exit(1); }
+  console.log(`OK: Portuguese is up to date: ${runs} runs, 0 untranslated, ${Object.keys(out.ui).length} player labels, ${cues} caption cues.`);
+  process.exit(0);
+}
 mkdirSync(ptDir, { recursive: true });
-for (const t of tracks) writeFileSync(join(ptDir, t.id + '.vtt'), writeVtt(t.vtt));
-writeFileSync(join(root, 'content/aife.pt-PT.json'), JSON.stringify(out, null, 2) + '\n');
+for (const [f, text] of files) writeFileSync(join(root, f), text);
 const titlesEn = new Set(Object.values(pt.titles.en));
 const unused = Object.keys(pt.runs).filter(k => !used.has(k) && !titlesEn.has(k)); // a run that is also a screen title went through titles
 console.log(`OK: content/aife.pt-PT.json written: ${out.screens.length} screens, ${runs} runs translated, 0 untranslated; ${Object.keys(out.ui).length} player labels; ${tracks.length} caption tracks, ${cues} cues in assets/captions/pt-PT/.`);
