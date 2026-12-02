@@ -155,11 +155,10 @@ export const STATES = [
   ['S24', 'answer, wrong pick', async (p) => pick2(p, 'ppc')],
   ['S24', 'answer, right pick', async (p) => pick2(p, 'social')],
   ['K5', 'two columns', async () => {}],
+  // (2 Dec 2026) S26 is Noy's illustrated podcast film, a film screen like S16
   ['S26', 'ready', async () => {}],
-  ['S26', 'speed 0.5', async (p) => { for (let i = 0; i < 4; i++) await click(p, '[data-action="audioSpeed"]'); }],
-  ['S26', 'observation 1', async (p) => audioAt(p, 8)],
-  ['S26', 'observation 4, the question', async (p) => audioAt(p, 35.3)],
-  ['S26', 'ended', audioEnd],
+  ['S26', 'transcript open', async (p) => { await click(p, '.w-tr'); }],
+  ['S26', 'ended', async (p) => { await toEnd(p); }],
   ['S26B', 'question', async () => {}],
   ['S26B', 'chosen', async (p) => click(p, '.d2-poll-opt[data-id="unsure"]')],
   /* The marketing funnel */
