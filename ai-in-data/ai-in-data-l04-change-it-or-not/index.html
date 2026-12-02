@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Change It or Not?</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  /* Unchanged from the Lesson 1 and Lesson 2 activities, so all three sit
+     together in the same course environment. Navy and gold are the activity identity,
+     green marks a correct call, red a wrong one, blue is the request being
+     shown, purple is reserved for anything a model produces. */
+  --bg:#F5F7FA;--surface:#fff;
+  --ink:#22304A;--text:#22304A;--text-dim:#4A566B;--text-light:#778396;
+  --blue:#4E7FC1;--blue-bg:#EEF4FB;
+  --teal:#C9A227;--teal-bg:#FBF5DD;--teal-dark:#0B1F3A;
+  --green:#5CAB88;--green-bg:#EEF7F2;--green-dark:#4A9473;
+  --purple:#8A73C7;--purple-bg:#F4F1FC;
+  --amber:#C98B45;--amber-bg:#FBF3E9;
+  --red:#C75A55;--red-bg:#FBEEED;--red-dark:#A8443F;
+  --line:#DDE4ED;
+  --radius:14px;--shadow:0 2px 12px rgba(34,48,74,.08);--shadow-lg:0 8px 30px rgba(34,48,74,.13);
+}
+body{font-family:'Heebo','Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.screen{display:none;min-height:100vh;padding:2.5rem;}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center;}
+h1,h2{font-family:inherit;}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);}
+
+.btn{
+  padding:1rem 3rem;border-radius:10px;border:none;cursor:pointer;
+  font-family:inherit;font-size:1.1rem;font-weight:800;
+  background:#0B1F3A;color:#fff;transition:all .2s;
+}
+.btn:hover{background:var(--teal-dark);transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,31,58,.32);}
+.btn.next{background:var(--ink);}
+.btn.next:hover{background:#33456A;box-shadow:0 8px 22px rgba(34,48,74,.25);}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+
+/* WELCOME */
+#welcome{text-align:center;gap:1.8rem;}
+#welcome .divider-line{width:44px;height:4px;background:var(--teal);border-radius:2px;}
+#welcome h1{font-size:3.6rem;line-height:1.1;font-weight:900;color:var(--ink);letter-spacing:-.02em;max-width:16em;}
+#welcome h1 em{font-style:normal;color:var(--teal);}
+#welcome p{font-size:1.35rem;color:var(--text-dim);max-width:24em;line-height:1.55;}
+
+/* QUESTION */
+#round-screen{gap:1.2rem;padding:2rem 2.2rem;max-width:1040px;margin:0 auto;width:100%;justify-content:flex-start;}
+.round-header{text-align:center;width:100%;}
+.round-counter{font-size:.73rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:2.5px;}
+.progress-bar{display:flex;gap:.5rem;justify-content:center;margin-top:.6rem;}
+.progress-dot{width:10px;height:10px;border-radius:50%;background:#dde1ec;transition:all .3s;}
+.progress-dot.active{background:var(--teal);transform:scale(1.35);}
+/* Seen, not scored. The dot records where the class has been, and nothing
+   about whether they were right. */
+.progress-dot.done{background:var(--teal);opacity:.45;}
+
+.situation{
+  width:100%;background:var(--surface);border-radius:var(--radius);
+  padding:1.5rem 1.9rem;box-shadow:var(--shadow);border-left:6px solid var(--teal);
+}
+.situation .stitle{
+  font-size:.72rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--teal);margin-bottom:.9rem;
+}
+/* The request itself. It is quoted, not described, because deciding what a
+   request is actually asking for is the whole exercise. */
+.request{background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:8px;
+      padding:1.1rem 1.4rem;}
+.request .rlabel{font-size:.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+      color:var(--blue);margin-bottom:.45rem;}
+.request .rtext{font-size:1.55rem;line-height:1.45;color:var(--ink);font-weight:600;}
+.context{margin-top:.9rem;font-size:1.02rem;color:var(--text-dim);line-height:1.55;}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;width:100%;}
+.opt{
+  display:flex;align-items:center;gap:1rem;width:100%;text-align:left;cursor:pointer;
+  background:var(--surface);border:2px solid var(--line);border-radius:10px;
+  padding:.85rem 1.3rem;font-family:inherit;font-size:1.12rem;
+  color:var(--ink);font-weight:600;transition:all .18s;
+}
+.opt.wide{grid-column:1 / -1;}
+.opt:hover:not(:disabled){border-color:var(--teal);background:var(--teal-bg);transform:translateX(3px);}
+.opt:disabled{cursor:default;transform:none;}
+.opt .k{
+  flex-shrink:0;width:32px;height:32px;border-radius:9px;background:var(--bg);
+  color:var(--text-light);display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;font-weight:800;transition:all .18s;
+}
+/* Colour and shape together, so the signal survives a projector and a
+   learner who does not separate red from green. */
+.opt.right{border-color:var(--green);background:var(--green-bg);}
+.opt.right .k{background:var(--green);color:#fff;border-radius:50%;}
+.opt.wrong{border-color:var(--red);background:var(--red-bg);}
+.opt.wrong .k{background:var(--red);color:#fff;border-radius:50%;}
+.opt.dim{opacity:.4;}
+
+/* REVEAL */
+#reveal{width:100%;display:flex;flex-direction:column;gap:1rem;}
+.reveal-card{
+  width:100%;background:var(--surface);border-radius:var(--radius);
+  padding:1.3rem 1.7rem;box-shadow:var(--shadow-lg);border-left:6px solid var(--green);
+}
+.reveal-card .label{
+  font-size:.7rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--green);margin-bottom:.5rem;
+}
+.reveal-card .head{display:flex;align-items:center;gap:.7rem;margin-bottom:.6rem;}
+.reveal-card .badge{
+  width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;flex-shrink:0;
+}
+.reveal-card .headline{font-size:1.3rem;font-weight:800;color:var(--ink);line-height:1.3;}
+.reveal-card p{font-size:1.08rem;line-height:1.65;color:var(--text-dim);}
+.reveal-actions{display:flex;justify-content:center;}
+
+/* CLOSE */
+#final{text-align:center;gap:1.3rem;}
+#final h2{font-size:2.5rem;font-weight:900;color:var(--ink);line-height:1.15;max-width:17em;}
+.recap{
+  max-width:700px;width:100%;background:var(--surface);border-radius:var(--radius);
+  padding:1.4rem 1.8rem;box-shadow:var(--shadow);text-align:left;
+}
+.recap-point{display:flex;gap:.8rem;padding:.6rem 0;font-size:1.02rem;line-height:1.6;color:var(--text-dim);}
+.recap-point+.recap-point{border-top:1px solid var(--line);}
+.recap-point .num{font-weight:900;color:var(--teal);flex-shrink:0;}
+.recap-point strong{color:var(--ink);}
+.hint{font-size:.82rem;color:var(--text-light);}
+
+@media(max-width:860px){
+  .opts{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .screen{padding:1.4rem;}
+  #welcome h1{font-size:2.2rem;}
+  #welcome p{font-size:1.1rem;}
+  .request .rtext{font-size:1.18rem;}
+  .opt{font-size:1rem;}
+  #final h2{font-size:1.8rem;}
+}
+body{padding-bottom:48px}</style>
+</head>
+<body>
+
+<div id="welcome" class="screen active">
+  <div class="eyebrow">AI for Smarter Data Work &middot; Lesson 4</div>
+  <div class="divider-line"></div>
+  <h1>Change It <em>or Not?</em></h1>
+  <p>Ten proposed changes to the Copperleaf new-hire register. Choose the class for each.</p>
+  <button class="btn" onclick="startActivity()">Start</button>
+</div>
+
+<div id="round-screen" class="screen">
+  <div class="round-header">
+    <div class="round-counter" id="roundCounter">1 / 10</div>
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="situation" id="situation"></div>
+  <div class="opts" id="opts"></div>
+  <div id="reveal"></div>
+  <p class="hint" id="hint">Press 1 to 4 to choose.</p>
+</div>
+
+<div id="final" class="screen">
+  <div class="eyebrow">All ten decisions</div>
+  <h2>Who Authorizes the Change</h2>
+  <div class="recap">
+    <div class="recap-point"><span class="num">1</span><span><strong>Standardize.</strong> Same meaning, different spelling or format. A rule approved once, applied to every matching row.</span></div>
+    <div class="recap-point"><span class="num">2</span><span><strong>Correct from source.</strong> The value is wrong, and a trusted source sets the right one by an exact key.</span></div>
+    <div class="recap-point"><span class="num">3</span><span><strong>Decide per record.</strong> The right value needs context no rule can hold. A person decides each one.</span></div>
+    <div class="recap-point"><span class="num">4</span><span><strong>Leave and flag.</strong> No source supports a change, the value is valid, or the use does not need it.</span></div>
+  </div>
+  <button class="btn" onclick="startActivity()">Play again</button>
+</div>
+
+<script>
+/* The same four classes appear on every case, in the same order. The cases
+   follow the approved storyboard order (A1), which already spreads the
+   correct answers across all four positions. */
+const OPTIONS = [
+  "Standardize",
+  "Correct from source",
+  "Decide per record",
+  "Leave and flag"
+];
+
+const CASES = [
+  { request: "Department_As_Entered is \"Biz Dev\"",
+    context: "The value is on no list. The hire's manager is M-04 and the job code is JC-405.",
+    answer: 2, why: "Two sources point to Sales, but \"Biz Dev\" is on no list and could be a team of its own. A person who knows the business decides, and writes down why." },
+  { request: "Job_Code is \"jc-201\"",
+    context: "The Job Catalog lists JC-201 and nothing like jc-201.",
+    answer: 0, why: "The code means JC-201 in either case. A rule can apply the catalog format to every matching code." },
+  { request: "Job_Title_As_Entered is \"Help desk\" for Job_Code JC-604",
+    context: "The Job Catalog says JC-604 is \"Help Desk Analyst\".",
+    answer: 1, why: "A named record of truth gives the title by exact code. Replace the value from the catalog." },
+  { request: "Location_As_Entered is blank",
+    context: "The hire's department has offices in two cities.",
+    answer: 3, why: "Nothing says where this person works. Guessing from the department would invent a fact. Leave it, flag it and ask." },
+  { request: "Manager_ID is \"m-04\"",
+    context: "The Managers list has M-04 and no m-04.",
+    answer: 0, why: "Same manager, same meaning. The list has one approved format, and a rule can make every ID match it." },
+  { request: "Employment_Type is \"Intern\" for a hire with Job_Code JC-405",
+    context: "JC-405 is Regional Sales Manager in the Job Catalog.",
+    answer: 2, why: "Two fields conflict and either could be the typo. A person checks the offer and decides, row by row." },
+  { request: "Offer_Date is \"pending\"",
+    context: "The offer system export for this hire is not available yet.",
+    answer: 3, why: "There is no date to convert and no source to read. Leave it, flag it and open an item for the owner." },
+  { request: "Source is \"Recruiter Sheet\"",
+    context: "Other rows say \"Recruiter sheet\", and the list of sources is written with a small s.",
+    answer: 0, why: "Same source, same meaning. One approved spelling exists, so a rule can apply it to every row." },
+  { request: "Offer_Date is blank",
+    context: "The offer system export lists this hire with the date 2026-10-06.",
+    answer: 1, why: "A named source holds the value. Fill it from that source and record the source." },
+  { request: "Start date 2026-09-14 comes before the offer date 2026-10-06",
+    context: "The row is otherwise complete.",
+    answer: 2, why: "The sources conflict. Either date could be the typo. A person decides, and writes down the evidence." }
+];
+
+
+let current = 0;
+let seen = [];
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startActivity(){
+  current = 0;
+  seen = [];
+  showCase();
+  showScreen('round-screen');
+}
+
+function dots(){
+  return CASES.map((_, i) => {
+    const cls = i === current ? 'active' : (seen.includes(i) ? 'done' : '');
+    return `<div class="progress-dot ${cls}"></div>`;
+  }).join('');
+}
+
+function situationHTML(c){
+  return `<div class="stitle">The request</div>
+    <div class="request">
+      <div class="rlabel">What someone asked for</div>
+      <div class="rtext">${c.request}</div>
+    </div>
+    <div class="context">${c.context}</div>`;
+}
+
+function showCase(){
+  const c = CASES[current];
+  document.getElementById('roundCounter').textContent = `${current + 1} / ${CASES.length}`;
+  document.getElementById('progressBar').innerHTML = dots();
+  document.getElementById('situation').innerHTML = situationHTML(c);
+  document.getElementById('reveal').innerHTML = '';
+  document.getElementById('hint').style.visibility = 'visible';
+  document.getElementById('opts').innerHTML = OPTIONS.map((o, i) =>
+    `<button class="opt" onclick="choose(${i})">
+       <span class="k">${i + 1}</span><span>${o}</span></button>`).join('');
+}
+
+function choose(n){
+  const c = CASES[current];
+  const buttons = document.querySelectorAll('#opts .opt');
+  if (buttons[0].disabled) return;
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === c.answer){ b.classList.add('right'); b.querySelector('.k').textContent = 'Yes'; }
+    else if (i === n){ b.classList.add('wrong'); b.querySelector('.k').textContent = 'No'; }
+    else { b.classList.add('dim'); }
+  });
+  if (!seen.includes(current)) seen.push(current);
+  document.getElementById('hint').style.visibility = 'hidden';
+  const last = current >= CASES.length - 1;
+  document.getElementById('reveal').innerHTML =
+    `<div class="reveal-card">
+       <div class="label">The answer</div>
+       <div class="head">
+         <div class="badge">${c.answer + 1}</div>
+         <div class="headline">${OPTIONS[c.answer]}</div>
+       </div>
+       <p>${c.why}</p>
+     </div>
+     <div class="reveal-actions">
+       <button class="btn next" id="nextBtn" onclick="nextCase()">${last ? 'Close' : 'Next request'}</button>
+     </div>`;
+  document.getElementById('nextBtn').focus();
+}
+
+function nextCase(){
+  if (current >= CASES.length - 1){ showScreen('final'); return; }
+  current += 1;
+  showCase();
+}
+
+document.addEventListener('keydown', e => {
+  const round = document.getElementById('round-screen').classList.contains('active');
+  if (!round) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const active = document.querySelector('.screen.active .btn');
+      if (active) { active.click(); e.preventDefault(); }
+    }
+    return;
+  }
+  if (e.key >= '1' && e.key <= String(OPTIONS.length)) {
+    choose(parseInt(e.key, 10) - 1);
+  } else if (e.key === 'Enter' || e.key === ' ') {
+    const nb = document.getElementById('nextBtn');
+    if (nb) { nb.click(); e.preventDefault(); }
+  }
+});
+</script>
+<footer style="position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px/1.4 sans-serif;color:#fff;background:#0B1F3A;padding:8px 12px;z-index:50">© 2026 Wawiwa Tech Ltd. All rights reserved. All people and data are synthetic.</footer>
+</body>
+</html>

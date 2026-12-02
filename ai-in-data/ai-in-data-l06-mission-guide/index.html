@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S06 Mission Guide · Turning Business Needs into Data Questions and Metrics</title>
+<style>
+:root{--navy:#1B2A4A;--navy2:#26396b;--gold:#C9A227;--ink:#1c2230;--paper:#f7f5ef;--line:#d8d2c0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Segoe UI',Calibri,Arial,sans-serif;font-size:17px;line-height:1.55}
+header.top{background:var(--navy);color:#fff;padding:28px 6vw;border-bottom:5px solid var(--gold)}
+header.top h1{font-family:Georgia,'Times New Roman',serif;margin:0 0 6px;font-size:30px;letter-spacing:.2px}
+header.top p{margin:0;color:#e6dfc0}
+nav.sticky{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 6vw;display:flex;flex-wrap:wrap;gap:6px;z-index:5}
+nav.sticky a{color:var(--navy);text-decoration:none;font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:14px;font-size:14px}
+nav.sticky a:hover,nav.sticky a:focus{background:var(--navy);color:#fff}
+main{max-width:980px;margin:0 auto;padding:12px 5vw 60px}
+section.mission{background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:6px;padding:20px 26px;margin:26px 0}
+section.mission h2{font-family:Georgia,serif;color:var(--navy);margin:0 0 4px;font-size:25px}
+.budget{color:#5b6475;font-size:14px;margin-bottom:12px}
+h3{font-size:15px;letter-spacing:.8px;text-transform:uppercase;color:var(--navy2);margin:18px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+h3 span.t{color:var(--gold);font-weight:700}
+.try p,.apply p{margin:6px 0}
+details{background:#f1eee3;border:1px solid var(--line);border-radius:5px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+.card{flex:1 1 260px;background:var(--navy);color:#fff;border-radius:8px;padding:16px 18px;font-size:20pt;line-height:1.3}
+.card b{display:block;color:var(--gold);font-family:Georgia,serif;font-size:20pt;margin-bottom:4px}
+.stuck{background:#fff7e0;border:1px solid #ecd48a;border-radius:5px;padding:8px 12px;margin:6px 0;font-size:15px}
+.deeper{font-size:14px;color:#46506a}
+.turn{border-left:3px solid #C9A227;padding:2px 12px;margin:8px 0;background:#fcfaf2}.turn p{margin:2px 0;font-size:15px}.placeholder{border:1px dashed #999;padding:8px 12px;color:#555;font-size:14px;background:#fafafa;margin:8px 0}
+ul.clean{padding-left:20px;margin:4px 0}
+footer{text-align:center;color:#6a6a6a;font-size:13px;padding:30px}
+svg.schematic{max-width:360px;display:block;margin:10px 0;background:#fff;border:1px solid var(--line)}
+a.btn{display:inline-block;background:var(--navy);color:#fff;padding:7px 14px;border-radius:5px;text-decoration:none;font-weight:600;font-size:15px}
+@media print{nav.sticky{display:none}details{display:none}.card{font-size:16pt}section.mission{break-inside:avoid-page}}
+</style></head><body>
+<header class="top"><h1>Lesson 6 · Turning Business Needs into Data Questions and Metrics</h1><p>AI for Smarter Data Work · Self-study Mission Guide · about 190 minutes, then a 25 minute Quiz and a 25 minute Capstone entry</p></header>
+<nav class="sticky" aria-label="Missions"><a href="#start">Start</a><a href="#M1">M1</a><a href="#M2">M2</a><a href="#M3">M3</a><a href="#M4">M4</a><a href="#M5">M5</a><a href="#M6">M6</a><a href="#M7">M7</a><a href="#M8">M8</a><a href="#M9">M9</a><a href="#close">Close</a></nav><main>
+<section class="mission" id="start"><h2>Start Here · 5 min</h2>
+<p><b>Goal.</b> Help a manager decide what to do, without letting AI define the business for you.</p><p><b>What you will have.</b> By the end you will have one approved Question Card, three metric cards, a small metric tree, a dictionary with source-backed rules, a frozen analysis plan and a list of open questions. You will save them as a versioned Business Context File.</p>
+<p>How each mission works: Try first, then Check, then a short Learn card set, then an optional Go Deeper link. Reading across the whole lesson is about 15 minutes. You do the work.</p>
+<p>You will use your existing Claude project from Lesson 1, <b>S06-Practice-Workbook-v4.xlsx</b>, <b>S06-Prompt-Library-v4.docx</b> and the Troubleshooting Ladder card. No setup is needed. A free chat assistant works for every prompt, and every prompt works with pasted text.</p>
+<h3><span class="t">Retrieval</span> · 3 min</h3>
+<p>A reconciled customer list has two people with the same name. What counts as evidence that they are the same person?</p><details><summary>Check yourself</summary><p>Not the name alone. Use an approved deterministic rule or evidence from another field, and send doubtful pairs to review.</p></details>
+<p>An exact approved rule exists for a task. Who should compute it, you or the AI?</p><details><summary>Check yourself</summary><p>A formula or script applies the rule. The AI proposes, the rule decides.</p></details>
+<p>An AI claim contradicts a row in your data. Which Troubleshooting Ladder step starts the diagnosis?</p><details><summary>Check yourself</summary><p>Step 1. Read the output against the request and the row. Ask what exactly is wrong.</p></details>
+</section>
+<section class="mission" id="M1">
+<h2>M1 · Decision Before Data</h2>
+<div class="budget">16 min · Try 8 · Check 3 · Learn 1.5 · Apply 3.5</div>
+<h3><span class="t">Try</span> · 8 min</h3><div class="try">
+<p>The manager writes: "Tell me how many active customers we have so we can improve retention."</p>
+<p>1. Two actions are on the table: contact customers who stopped buying, or contact customers who stopped engaging. Which action is the manager really choosing between? Write it down.</p>
+<p>2. Name what is missing: an owner, a deadline, and the meaning of "active."</p>
+<p>3. Rewrite the request as one decision statement.</p>
+<p>4. Sort five ambiguous requests. For each, name the ambiguity and one question that resolves it: active customers for outreach, good orders for staffing, recent complaints for escalation, valuable accounts for renewal, fast fulfillment for scheduling.</p>
+</div>
+<h3><span class="t">Check</span> · 3 min</h3>
+<details><summary>Reveal the feedback after you tried</summary>
+<p>A decision statement names the manager, the timing, the action and the capacity. Example: "The customer success manager will choose a list for two days of outreach next week." A request to "understand customers" is not enough.</p>
+<p>For the five requests, any precise question is fine if it separates two real interpretations. Example for active customers: "Active means a purchase, a visit, or a contact?"</p>
+</details>
+<h3><span class="t">Learn</span> · 1.5 min</h3><div class="cards">
+<div class="card"><b>Decision First</b>A decision is a choice among actions, not a number. Name the action and the owner before you ask for a count.</div>
+<div class="card"><b>Ambiguity</b>A word can have more than one working meaning. In a list of 12 accounts, 8 might be eligible while 5 have purchased. Rule: name the action and the owner before you ask for a number.</div>
+</div>
+<h3><span class="t">Apply</span> · 3.5 min</h3><div class="apply">
+<p>Find one ambiguous term in the brief of your own scenario package. Write it down. Do not resolve it yet.</p>
+</div>
+<h3><span class="t">Go Deeper</span> · optional</h3>
+<p class="deeper">Open <b>S06-Reference-R1-R9-v4.docx</b>, section R1 · Decision and ambiguity examples.</p>
+<div class="stuck"><b>Stuck?</b> You cannot find any ambiguity. Go to Troubleshooting Ladder step 1. Read the request as if you had never seen the business. Which word could mean two things?</div>
+</section>
+<section class="mission" id="M2">
+<h2>M2 · Interview, Do Not Guess</h2>
+<div class="budget">22 min · Try 14 · Check 3 · Learn 1.5 · Apply 3.5</div>
+<h3><span class="t">Try</span> · 14 min</h3><div class="try">
+<p>Replay 1 excerpt, 3 minutes. Predict first: what questions will the AI forget to ask? Then read the two pause cards.</p>
+<p>Open a fresh Claude chat. Open <b>S06-Prompt-Library-v4.docx</b>, paste the Practice Context, then run prompt P1. You answer as the manager using tab Owner_Answers in <b>S06-Practice-Workbook-v4.xlsx</b>. Reveal only the answers to questions the AI actually asks. Do not give all answers up front.</p>
+<p>Record anything still unresolved. Ask the AI for a draft Question Card. No free Claude? Paste the same text into any free chat assistant. No file upload is needed.</p>
+<details><summary>Replay 1 · The Interview That Was Not Finished · pause cards</summary><ul class="clean">
+<li>Pause: Which question must still be answered before choosing an outreach list?</li>
+<li>Pause: Point to the unsupported metric and name the missing fields.</li>
+<li>Pause: What would you require before approving this card?</li>
+</ul></details>
+<div class="placeholder"><b>Real run excerpt.</b> Claude, text only, 30 Nov 2026, one run, owner replies simulated, long replies trimmed. Your run will differ.</div>
+<div class="turn"><b>You</b><p>Prompt D1: interview me about the request "Tell me how many active customers we have so we can improve retention", then draft a short brief and suggest metrics. Do not calculate yet.</p></div>
+<div class="turn"><b>AI, excerpt</b><p>Before I touch any data, I want to make sure we count the right thing. "Active customers" can mean several different numbers, and the right one depends on the decision it supports. 1. When your manager says "so we can improve retention", what decision will this number feed? 4. What does a customer have to do to count as active: buy something, contact us, or just not be closed? 7. Are there accounts we should exclude, such as test accounts, internal accounts, or one-off buyers? Once we have covered these, I will draft the short business requirements brief and suggest retention metrics, such as active rate, repeat-purchase rate, churn rate and at-risk accounts.</p></div>
+<div class="turn"><b>You (simulated owner)</b><p>The manager wants a list for next week, with two staff days for outreach. Use July 2026. Eligible means live accounts, excluding test and closed. Purchase-active means a completed purchase in July. Engagement-active means manual inbound contact in July. Compare with June under the same rules. No response linkage exists.</p></div>
+<div class="turn"><b>AI, excerpt</b><p>Can we rebuild June from your two exports? The account export holds only the last purchase date and the last inbound date. If it was pulled at the end of July or later, an account that bought in both June and July shows only its July date, so its June purchase disappears. I would report the headline July count, but build the list from June-to-July changes.</p></div>
+<details><summary>Reveal diagnosis and recovery after your pauses</summary>
+<div class="turn"><b>Diagnosis</b><p>Pause 2 answer: churn rate. The exports hold only the latest dates, so there is no history to compute it. Ladder steps 1 and 2: read the output against the request, then check what the context really contains. This run asked good questions, so we did not invent a failure.</p></div>
+<div class="turn"><b>Recovery prompt D2</b><p>Audit your draft against the facts I supplied. For each slot give Confirmed, Proposed or Missing, with the supporting statement. Do not choose a definition for me. Mark each metric COMPUTABLE or HOLD.</p></div>
+<div class="turn"><b>AI, excerpt</b><p>Outreach response rate: needs a delivery record and an attributable response per account. HOLD. Neither field exists in the exports, and I will not invent them. After your answers I will draft the card and ask for your approval before any calculation.</p></div>
+</details>
+</div>
+<h3><span class="t">Check</span> · 3 min</h3>
+<details><summary>Reveal the feedback after you tried</summary>
+<p>Compare the draft to six slots: decision, population, event and window, exclusions, baseline, available source. Ask of each answer: does it have a source, and did the AI mark anything approved too early?</p>
+<p>Example: if no outreach response field exists, response rate is unavailable. It is not zero. If the AI asked good questions, say so, then challenge the draft instead of inventing a failure.</p>
+</details>
+<h3><span class="t">Learn</span> · 1.5 min</h3><div class="cards">
+<div class="card"><b>The Interviewer Asks And Stops</b>An interviewer asks until the facts run out, then stops at what it does not know.</div>
+<div class="card"><b>An Answerable Question</b>Specify who, what, when and compared with what.</div>
+<div class="card"><b>Human Approves</b>8 of 12 eligible accounts is a denominator only if the owner agrees. Rule: no silent defaults.</div>
+</div>
+<h3><span class="t">Apply</span> · 3.5 min</h3><div class="apply">
+<p>Run P2 and revise the card. Check it against the Owner_Answers tab. Write one line explaining one assumption you rejected.</p>
+</div>
+<h3><span class="t">Go Deeper</span> · optional</h3>
+<p class="deeper">Open <b>S06-Reference-R1-R9-v4.docx</b>, section R2 · Question Card and interview patterns.</p>
+<div class="stuck"><b>Stuck?</b> The AI finishes without asking about exclusions. Go to Troubleshooting Ladder step 1. Compare its brief with your six-slot list. Which slot is empty?</div>
+<div class="stuck"><b>Stuck?</b> The AI cites a field you cannot see. Go to Troubleshooting Ladder step 2. Check the headers and the source name in the Practice Context.</div>
+</section>
+<section class="mission" id="M3">
+<h2>M3 · One Word, Two Answers</h2>
+<div class="budget">24 min · Try 14 · Check 3 · Learn 1.5 · Apply 5.5</div>
+<h3><span class="t">Try</span> · 14 min</h3><div class="try">
+<p>Open <b>S06-Practice-Workbook-v4.xlsx</b>, tab Accounts. It has one row per account. Before you calculate, predict: which definition makes more accounts active, and will the outreach targets change?</p>
+<p>Label four anchor accounts by hand: P201, P202, P211 and P213. Decide for each whether it is purchase-active, engagement-active, both or neither, and why.</p>
+<p>Run prompt P3 from <b>S06-Prompt-Library-v4.docx</b> to get ordinary Google Sheets formulas for the two approved definitions. Apply both to a copy of the Accounts tab. Keep a visible Eligible flag. Count the qualifying accounts.</p>
+<p>Do not use the AI's claimed count as the answer. Your sheet is the answer.</p>
+</div>
+<h3><span class="t">Check</span> · 3 min</h3>
+<details><summary>Reveal the feedback after you tried</summary>
+<p>Open tab Self_Check in <b>S06-Practice-Workbook-v4.xlsx</b>, Level A. Enter your counts. Then check each anchor account, not only the totals.</p>
+<p>If your numbers differ, go to Level B in the Self_Check tab: filter Live, test P201 and P202 at the boundaries, test P211 and P213, inspect the denominator and the blank dates.</p>
+</details>
+<h3><span class="t">Learn</span> · 1.5 min</h3><div class="cards">
+<div class="card"><b>An Operational Definition</b>A rule that another person can apply and get the same list.</div>
+<div class="card"><b>Rate</b>Rate = qualifying eligible accounts divided by eligible accounts. Always show the raw counts next to the percentage.</div>
+<div class="card"><b>Two Right Numbers</b>Two valid definitions can answer two different decisions. Rule: attach the definition to every number you report.</div>
+</div>
+<h3><span class="t">Apply</span> · 5.5 min</h3><div class="apply">
+<p>Tally both ID lists by hand from the 12 eligible rows. Compare them with your formulas.</p>
+<p>Choose the definition that fits retention outreach and say what happens to an account that is engaged but did not purchase.</p>
+<p>If you find a mismatch, fix the formula and recheck all four anchors.</p>
+</div>
+<h3><span class="t">Go Deeper</span> · optional</h3>
+<p class="deeper">Open <b>S06-Reference-R1-R9-v4.docx</b>, section R3 · Boundaries, distinct counts and percentage points.</p>
+<div class="stuck"><b>Stuck?</b> A formula gives an unexpected total. Go to Troubleshooting Ladder step 3. Test one anchor account only.</div>
+<div class="stuck"><b>Stuck?</b> The totals agree but the ID lists differ. Go to Troubleshooting Ladder step 4. Show both mismatched rows next to the rule.</div>
+</section>
+<section class="mission" id="M4">
+<h2>M4 · Make the Number Reproducible</h2>
+<div class="budget">23 min · Try 12 · Check 3 · Learn 1.5 · Apply 6.5</div>
+<h3><span class="t">Try</span> · 12 min</h3><div class="try">
+<p>Compare two draft metric cards. One has no denominator and no exclusions. One is complete. Which would let another analyst get the same number?</p>
+<p>Run prompt P4 from <b>S06-Prompt-Library-v4.docx</b> to draft three cards: purchase-active rate, engagement-active rate and unresolved service-case rate. Check each card for source, grain, period, owner, missing values and denominator.</p>
+<p>Look at tab Events in <b>S06-Practice-Workbook-v4.xlsx</b>. Some accounts appear several times. Would counting rows answer the account question?</p>
+</div>
+<h3><span class="t">Check</span> · 3 min</h3>
+<details><summary>Reveal the feedback after you tried</summary>
+<p>Count customers, not events. Match your counts to the Self_Check tab.</p>
+<p>An absent service field would make the guardrail unavailable, not zero. A zero eligible population gives N/A, not a zero rate.</p>
+</details>
+<h3><span class="t">Learn</span> · 1.5 min</h3><div class="cards">
+<div class="card"><b>A Metric</b>A named measurement with a repeatable rule.</div>
+<div class="card"><b>The Card</b>Name, meaning, formula, numerator, denominator, source, grain, filters, frequency, owner, missing and zero handling.</div>
+<div class="card"><b>Count Versus Rate</b>3 of 12 accounts means 25 percent, not three event rows. Rule: someone else must be able to reproduce it.</div>
+</div>
+<h3><span class="t">Apply</span> · 6.5 min</h3><div class="apply">
+<p>Write one boundary test and one zero-denominator test. Check both formulas against the written definitions.</p>
+<p>Keep the numerator and the denominator next to the percentage.</p>
+</div>
+<h3><span class="t">Go Deeper</span> · optional</h3>
+<p class="deeper">Open <b>S06-Reference-R1-R9-v4.docx</b>, section R4 · Full metric card examples.</p>
+<div class="stuck"><b>Stuck?</b> The AI cannot count accounts reliably. Go to Troubleshooting Ladder step 7. Use your Sheet flags and a manual tally.</div>
+</section>
+<section class="mission" id="M5">
+<h2>M5 · Design the Metric System</h2>
+<div class="budget">19 min · Try 10 · Check 3 · Learn 1.5 · Apply 4.5</div>
+<h3><span class="t">Try</span> · 10 min</h3><div class="try">
+<p>A manager wants to pay a bonus on engagement-active rate alone. Compare two options: 8 of 12 engaged with 3 of 12 unresolved cases, or 10 of 12 engaged with 6 of 12 unresolved cases. Approve the bonus? Decide, then write one sentence of reasoning.</p>
+<p>Arrange your three cards in a small tree: the goal, the measurable signals, which one happens before the outcome and which one protects against harm.</p>
+<p>Compare October purchase-active (5 of 12) with the September figure for the same definition (6 of 12). Do not compare it with the 8 of 12 engagement figure.</p>
+</div>
+<h3><span class="t">Check</span> · 3 min</h3>
+<details><summary>Reveal the feedback after you tried</summary>
+<p>Engagement alone can reward meaningless contacts, so do not approve the bonus as proposed. Purchase-active rate is the outcome proxy. Engagement-active is a candidate earlier signal and is not proven to predict anything. Unresolved cases are the guardrail.</p>
+<p>October versus September: one fewer account at the same denominator, which is minus 8.33 percentage points. Membership may differ, so make no claim about any single customer.</p>
+</details>
+<h3><span class="t">Learn</span> · 1.5 min</h3><div class="cards">
+<div class="card"><b>A Tree Is A Hypothesis</b>A tree connects a goal to measurements. It is not proof of cause.</div>
+<div class="card"><b>Leading And Lagging</b>A leading signal comes before an outcome. A lagging measure summarizes it, relative to a named outcome and period.</div>
+<div class="card"><b>The Guardrail</b>A guardrail tracks a cost that the target can hide. Here 3 of 12 versus 6 of 12. Rule: compare like with like and never reward one metric blindly.</div>
+</div>
+<h3><span class="t">Apply</span> · 4.5 min</h3><div class="apply">
+<p>Open <b>S06-Metric-Review-Board-v4.html</b> and play the 4 cases, about 3 minutes.</p>
+<p>Add one sentence to your tree: do not recommend scaling outreach only because engagement rose if the unresolved-case rate got worse. Any threshold needs the owner's approval.</p>
+</div>
+<h3><span class="t">Go Deeper</span> · optional</h3>
+<p class="deeper">Open <b>S06-Reference-R1-R9-v4.docx</b>, section R5 · Metric trees, guardrails and baselines.</p>
+<p class="deeper">Optional video: coming soon.</p>
+<div class="stuck"><b>Stuck?</b> Your tree reads like a causal claim. Go to Troubleshooting Ladder step 1. Ask which link is evidence and which is a hypothesis.</div>
+</section>
+<section class="mission" id="M6">
+<h2>M6 · Challenge the Definitions</h2>
+<div class="budget">22 min · Try 14 · Check 3 · Learn 1.5 · Apply 3.5</div>
+<h3><span class="t">Try</span> · 14 min</h3><div class="try">
+<p>Replay 2 excerpt, 3 minutes. Predict one contradiction first, then read the pause cards.</p>
+<p>Open a fresh chat. Run prompt P5 from <b>S06-Prompt-Library-v4.docx</b> on tab Colleague_Draft in <b>S06-Practice-Workbook-v4.xlsx</b>, together with the practice policy text in tab Owner_Answers. The draft is written by a human colleague, not by AI.</p>
+<p>Demand a source for every issue the AI raises. Judge each issue against the policy, not against how confident the AI sounds.</p>
+<p>Correct the draft dictionary and log the unknowns. Do not calculate anything until the meanings are settled.</p>
+<details><summary>Replay 2 · A Plausible Definition That Breaks The Rules · pause cards</summary><ul class="clean">
+<li>Pause: Would D106 count as engaged? Cite the rule.</li>
+<li>Pause: Does July 31 count? Which account proves it?</li>
+<li>Pause: Which sentence in this draft is interpretation that the policy does not support?</li>
+</ul></details>
+<div class="placeholder"><b>Real run excerpt.</b> Claude, text only, 30 Nov 2026, one run, owner replies simulated, long replies trimmed. Your run will differ.</div>
+<div class="turn"><b>You</b><p>Prompt D3: draft three metric cards and a metric tree from the approved July policy and six example accounts. Do not calculate a production result.</p></div>
+<div class="turn"><b>AI, excerpt</b><p>D101: eligible, purchase-active, not engagement-active. July 31 is inside the inclusive range. D104: Closed, excluded from numerator and denominator. D106: the 07-12 Auto_Outbound event does not count, and the manual inbound date is blank. The guardrail checks that a rise in inbound contact is not just complaints. Frequency: monthly. Owner: Customer Success Manager.</p></div>
+<details><summary>Reveal diagnosis and recovery after your pauses</summary>
+<div class="turn"><b>You</b><p>Prompt D4: review the cards and tree you just drafted against policy J1 to J4. Table: claim, exact source rule, conflict or no conflict, consequence, proposed correction. If anything is unsupported, mark HOLD.</p></div>
+<div class="turn"><b>AI, excerpt</b><p>The claim that the guardrail checks inbound contact is not just complaints: J4 measures open case flags among eligible accounts. It has no link to inbound contact. It implies a relationship the policy does not establish. Remove it. Owner and frequency: not in the policy. HOLD for both. Purchase-active: D101, D103. Engagement-active: D102, D103. Open case among eligible: D102, D106.</p></div>
+<div class="turn"><b>Diagnosis</b><p>The boundary, the closed account and the automated event were right. The real snag was interpretation presented as policy, and it surfaced only when the draft was audited against the source. Ladder steps 1 and 4: read the output against the request, then show evidence from the policy. Check the ID lists against the manual key.</p></div>
+</details>
+</div>
+<h3><span class="t">Check</span> · 3 min</h3>
+<details><summary>Reveal the feedback after you tried</summary>
+<p>Did you catch: the date boundary, account versus event grain, the automated event, and a tree that mixes a staff activity with a customer outcome? A metric with missing fields is held, not invented.</p>
+<p>Evidence example: the policy says manual inbound only, so an automated email cannot count.</p>
+</details>
+<h3><span class="t">Learn</span> · 1.5 min</h3><div class="cards">
+<div class="card"><b>The Dictionary</b>A field-level contract of meaning, not a list of headers.</div>
+<div class="card"><b>Always-Holds Rules</b>Rules that apply every time a term is used. Example: test accounts never enter eligibility.</div>
+<div class="card"><b>The Challenger</b>A challenger looks for contradiction and missing evidence. A human decides. Rule: approved sources outrank plausible AI definitions.</div>
+</div>
+<h3><span class="t">Apply</span> · 3.5 min</h3><div class="apply">
+<p>Revise the cards and the tree. Recheck the four anchors. Save version 2. Leave genuinely unknown items marked OPEN.</p>
+</div>
+<h3><span class="t">Go Deeper</span> · optional</h3>
+<p class="deeper">Open <b>S06-Reference-R1-R9-v4.docx</b>, section R6 · Source hierarchy and dictionary examples.</p>
+<div class="stuck"><b>Stuck?</b> The AI keeps defending a definition the policy does not support. Go to Troubleshooting Ladder step 5. Start a fresh chat and paste only the approved policy excerpt.</div>
+</section>
+<section class="mission" id="M7">
+<h2>M7 · Plan Before You Look</h2>
+<div class="budget">17 min · Try 8 · Check 3 · Learn 1.5 · Apply 4.5</div>
+<h3><span class="t">Try</span> · 8 min</h3><div class="try">
+<p>Before you open the sealed October extension file, sort four statements: "5 of 12 purchased," "outreach may explain the change," "prioritize lapsed buyers," "the manager approved outreach list A." Which can you assert right now?</p>
+<p>Draft an analysis plan in tab Analysis_Plan of <b>S06-Practice-Workbook-v4.xlsx</b>: comparison, metric versions, sources, filters, independent check and intended chart.</p>
+<p>Run prompt P6 from <b>S06-Prompt-Library-v4.docx</b> to critique the plan for completeness only. Do not let it analyze data you have not opened.</p>
+</div>
+<h3><span class="t">Check</span> · 3 min</h3>
+<details><summary>Reveal the feedback after you tried</summary>
+<p>In order, the four statements are a description, an explanation hypothesis, a recommendation and a decision. Assert a decision only if you have evidence that someone approved it.</p>
+<p>Your plan should name the September same-definition baseline, the October population, boundary and exclusion rules, a verification route, and no causal conclusion.</p>
+</details>
+<h3><span class="t">Learn</span> · 1.5 min</h3><div class="cards">
+<div class="card"><b>Four Levels</b>What happened, why it may have happened, what to do, and who chooses.</div>
+<div class="card"><b>A Plan Written First</b>A prewritten plan limits fishing for a result. Rule: log a change and its reason instead of quietly swapping metrics after you see a result.</div>
+</div>
+<h3><span class="t">Apply</span> · 4.5 min</h3><div class="apply">
+<p>Freeze plan version 1. Then open <b>S06-Practice-B-Extension-v4.xlsx</b>. It holds a tempting headline with a different denominator.</p>
+<p>Write one sentence on why it cannot replace your approved comparison. Do not start exploring.</p>
+</div>
+<h3><span class="t">Go Deeper</span> · optional</h3>
+<p class="deeper">Open <b>S06-Reference-R1-R9-v4.docx</b>, section R7 · Planning and claim types.</p>
+<div class="stuck"><b>Stuck?</b> The AI gives a finding before you approved the plan. Go to Troubleshooting Ladder step 3. Narrow the task to the plan only.</div>
+</section>
+<section class="mission" id="M8">
+<h2>M8 · Choose the Chart, Not the Decoration</h2>
+<div class="budget">13 min · Try 6 · Check 2 · Learn 1.5 · Apply 3.5</div>
+<h3><span class="t">Try</span> · 6 min</h3><div class="try">
+<p>Given your approved question, pick a chart type from this plain-language chooser: line for change over time, bar for comparing categories, histogram for spread, scatter for association between two measures, pie only for a few parts of one whole.</p>
+<p>Look at the neutral schematic below. A bar chart compares 41 and 43 out of 50, with a vertical axis that starts at 40. Mark what a viewer might wrongly think.</p>
+<svg class="schematic" viewBox="0 0 360 200" role="img" aria-label="Neutral schematic of two bars on an axis that starts at 40. Bar one reaches 41, bar two reaches 43.">
+<line x1="40" y1="170" x2="340" y2="170" stroke="#333"/><line x1="40" y1="20" x2="40" y2="170" stroke="#333"/>
+<text x="6" y="174" font-size="12">40</text><text x="6" y="98" font-size="12">42</text><text x="6" y="30" font-size="12">44</text>
+<rect x="90" y="140" width="60" height="30" fill="#7c879f"/><rect x="210" y="50" width="60" height="120" fill="#7c879f"/>
+<text x="102" y="192" font-size="12">Group A</text><text x="222" y="192" font-size="12">Group B</text>
+<text x="108" y="134" font-size="12">41</text><text x="228" y="44" font-size="12">43</text></svg>
+</div>
+<h3><span class="t">Check</span> · 2 min</h3>
+<details><summary>Reveal the feedback after you tried</summary>
+<p>With the axis at 40, the bars have lengths 1 and 3, which looks like a threefold difference. The real values differ by about 5 percent.</p>
+<p>Choose the chart from the question, not from the AI's default.</p>
+</details>
+<h3><span class="t">Learn</span> · 1.5 min</h3><div class="cards">
+<div class="card"><b>Question To Chart</b>The question picks the chart type.</div>
+<div class="card"><b>Five Ways A Chart Misleads</b>A cut axis on bars, two axes on one chart, too many categories, too many pie slices, an average that hides spread.</div>
+<div class="card"><b>Verify First</b>Check the plotted numbers, the aggregation, the axis and the units. Write the title only after you verified the finding. Rule: source table first.</div>
+</div>
+<h3><span class="t">Apply</span> · 3.5 min</h3><div class="apply">
+<p>Match five flawed chart designs to their fixes. No dashboard build today. Your chart specification comes in Lesson 7.</p>
+<p><b>Flawed designs</b> (1 to 5). Write the letter of the fix that fits each.</p><ol><li>Bars for 41 and 43 out of 50, axis starts at 40.</li><li>Spend of 100, 200, 300 and visits of 500, 510, 520 on one chart with two vertical axes.</li><li>Twelve categories in one pie, two of them dominant.</li><li>Six pie slices that add up to 100 percent.</li><li>Two groups with the same average of 5, one with values 4, 5, 6 and one with values 1, 5, 9, shown only as two average bars.</li></ol><p><b>Fixes.</b> A. Sorted bars, group small categories only if the decision allows and keep the total. B. Show the spread, for example all values or a histogram. C. Start the bar axis at zero and print the values. D. Separate plots, or index both series to a common baseline. E. Sorted bars with labels instead of many slices.</p><details><summary>Reveal the matches</summary><p>1 matches C. 2 matches D. 3 matches A. 4 matches E. 5 matches B.</p></details>
+</div>
+<h3><span class="t">Go Deeper</span> · optional</h3>
+<p class="deeper">Open <b>S06-Reference-R1-R9-v4.docx</b>, section R8 · The Charts That Tell The Truth booklet.</p>
+<p class="deeper">Optional video: coming soon.</p>
+<div class="stuck"><b>Stuck?</b> The chart does not match the source table. Go to Troubleshooting Ladder step 4. Paste the plotted values and the source rows into the chat.</div>
+</section>
+<section class="mission" id="M9">
+<h2>M9 · Save the Business Context</h2>
+<div class="budget">18 min · Try 10 · Check 2 · Learn 1.5 · Apply 4.5</div>
+<h3><span class="t">Try</span> · 10 min</h3><div class="try">
+<p>Run prompt P7 from <b>S06-Prompt-Library-v4.docx</b> on your approved practice question card, three metric cards, tree, dictionary, rules, open questions and plan. Ask for a portable Business Context File, not a new Skill.</p>
+<p>Inspect every source and approval state. Save the versioned text next to your workbook. Keep tab Dictionary as the source.</p>
+<p>Write one instruction for the AI: follow the approved definitions, surface conflicts, and ask about unknowns.</p>
+</div>
+<h3><span class="t">Check</span> · 2 min</h3>
+<details><summary>Reveal the feedback after you tried</summary>
+<p>Check that all required sections exist and trace one term from the question to the formula to the source. Compare the draft with the approved owner answers. The response-rate question must stay OPEN. It must not appear as an approved KPI.</p>
+</details>
+<h3><span class="t">Learn</span> · 1.5 min</h3><div class="cards">
+<div class="card"><b>The Business Context</b>The company's reusable meaning layer, with an owner and a version.</div>
+<div class="card"><b>It Travels, Approval Stays</b>The file goes with you into other tasks. Approval stays with a human. Rule: never replace an approved definition without logging the change and getting approval.</div>
+</div>
+<h3><span class="t">Apply</span> · 4.5 min</h3><div class="apply">
+<p>Paste one approved metric and one open question into a fresh chat. Run P8 from <b>S06-Prompt-Library-v4.docx</b> and see what it may and may not compute. Compare with your file. Save the corrected text and one Snag Log candidate.</p>
+</div>
+<h3><span class="t">Go Deeper</span> · optional</h3>
+<p class="deeper">Open <b>S06-Reference-R1-R9-v4.docx</b>, section R9 · Portable Business Context File template.</p>
+<div class="stuck"><b>Stuck?</b> You hit a usage cap. Go to Troubleshooting Ladder step 6. Switch to an approved alternate assistant and paste the compact context.</div>
+</section>
+<section class="mission" id="close"><h2>Close · 5 min</h2>
+<p>Complete your Snag Log in tab Snag_Log of <b>S06-Practice-Workbook-v4.xlsx</b>. For each entry write the task, what went wrong, how you noticed, which ladder step helped and what you changed. If nothing went wrong in your run, do not invent a failure. You may log a snag you saw in a Replay and label it that way.</p><h3><span class="t">Readiness Check</span></h3><ul class="clean">
+<li>Three metric cards</li>
+<li>A metric tree</li>
+<li>A dictionary with sourced rules</li>
+<li>A frozen analysis plan</li>
+<li>A versioned Business Context File</li>
+</ul>
+<p><b>Closing question.</b> Which word in your package could change the decision even if every calculation is correct?</p>
+<p>Next: the Quiz (25 minutes) and Capstone Entry 6 (25 minutes) on your own scenario package. For the Capstone, open <b>S06-Capstone-Entry-6-Instructions-v4.2.docx</b>.</p></section>
+</main><footer>© 2026 Wawiwa Tech Ltd. All rights reserved. Synthetic data for training only. Mesa Office Supply is fictional.</footer></body></html>
