@@ -1214,9 +1214,9 @@
         "tip": "Watch how one dimension goes from a question to a decision. The next screen has all eight.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video",
+      "instruction": "Watch: from a question to an insight",
       "pilotCopy": [
-        "instruction",
+        "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the film's opening line, its title and its closing line (the rest is dimension 01 of slides 7 to 9, with joining words)"
       ],
       "title": "One dimension, from a question to an insight",
@@ -1878,9 +1878,9 @@
         "tip": "Watch for the moment measurement has to start.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video. Answer the questions when it stops",
+      "instruction": "Watch: four principles of measurement",
       "pilotCopy": [
-        "instruction",
+        "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the two stop questions and their answers (built from s12 and its notes)"
       ],
       "title": "Four principles, before we plan anything",
@@ -2705,9 +2705,9 @@
         "tip": "Admitting the limits of your research makes you more useful to a client, not less.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video",
+      "instruction": "Watch: from research to a work plan",
       "pilotCopy": [
-        "instruction",
+        "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the film's opening line, its title line and its closing line (the rest is slide 16 with joining words)"
       ],
       "title": "Collecting information, analysing it, building a plan",
@@ -3540,9 +3540,9 @@
         "tip": "Listen for the one you disagree with. The argument is the value.",
         "tipDrafted": true
       },
-      "instruction": "Watch: a few broad observations, and things worth arguing about",
+      "instruction": "Watch: things worth arguing about",
       "pilotCopy": [
-        "instruction (Noy, 2 Dec 2026: the heading says what the podcast is about; \"Watch:\" bold, the topic regular; words from the old podcast eyebrow and heading)"
+        "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)"
       ],
       "title": "A few broad observations: things worth arguing about",
       "showTitle": false,
@@ -3704,9 +3704,9 @@
         "tip": "Follow one number through the funnel, then ask what a sale costs.",
         "tipDrafted": true
       },
-      "instruction": "Watch the video. Answer the questions when it stops",
+      "instruction": "Watch: the funnel, and what a sale costs",
       "pilotCopy": [
-        "instruction",
+        "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the two stop questions and their answers (built from s28, s29 and their notes)"
       ],
       "title": "The funnel, and what a sale costs",
