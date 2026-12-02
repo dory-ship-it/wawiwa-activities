@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve, Correct or Hold</title>
+<style>
+:root{--navy:#14284b;--gold:#c9a227;--ink:#1b2433;--bg:#f6f4ee;--ok:#2a7c52;--bad:#b03a4e}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:18px 28px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:28px}header p{margin:4px 0 0;color:#e8dfb5;font-size:16px}
+main{max-width:1100px;margin:24px auto;padding:0 20px}
+.card{background:#fff;border:1px solid #d9d4c4;border-radius:10px;padding:22px;box-shadow:0 2px 6px rgba(20,40,75,.08)}
+.meta{font-size:19px;color:#5b6577;margin-bottom:8px}
+.msg{font-size:26px;margin:8px 0 14px;font-weight:600}
+.ai{background:#edf1f8;border-left:5px solid var(--navy);padding:14px 18px;border-radius:6px;font-size:23px;margin-bottom:18px}
+.ai b{color:var(--navy)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+button{font:inherit;font-size:23px;padding:12px 26px;border-radius:8px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;min-width:130px}
+button:hover,button:focus{background:var(--navy);color:#fff;outline:3px solid var(--gold)}
+button:disabled{opacity:.55;cursor:default;background:#fff;color:var(--navy);outline:none}
+button.picked{background:var(--navy);color:#fff;opacity:1}
+.fb{margin-top:16px;padding:16px;border-radius:6px;font-size:23px;display:none}
+.fb.show{display:block;background:#fbf7e6;border-left:5px solid var(--gold)}
+.next{margin-top:16px;display:none}.next.show{display:inline-block}
+.prog{height:8px;background:#e3dfd0;border-radius:4px;margin:0 0 16px}.prog i{display:block;height:100%;background:var(--gold);border-radius:4px;width:0}
+footer{text-align:center;color:#5b6577;font-size:14px;padding:26px}
+.sum td,.sum th{padding:6px 12px;text-align:left;font-size:17px;border-bottom:1px solid #e3dfd0}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:14px;color:#fff}
+.t-a{background:var(--ok)}.t-c{background:var(--navy)}.t-h{background:var(--bad)}
+</style></head><body>
+<header><h1>Approve, Correct or Hold</h1><p>Juniper &amp; Sage Catering. Synthetic data. Not graded.</p></header>
+<main><div class="prog"><i id="bar"></i></div><div id="app"></div></main>
+<footer>© 2026 Wawiwa Tech Ltd. All rights reserved.</footer>
+<script>
+var CASES=[
+{id:"Case 1",ch:"Website form",msg:"The invoice looks right. What I need is a vegetarian option for 6 of the guests at our October 18 lunch.",ai:"Label: Menu question. Flag: OK. Evidence: \"What I need is a vegetarian option for 6 of the guests at our October 18 lunch.\"",ans:"C",why:"Correct it to Booking change. This is a change to an existing booking. The quote is word for word, yet it does not justify the label. Flag OK was the warning sign."},
+{id:"Case 2",ch:"Customer portal",msg:"Please move our September 26 order to September 27.",ai:"Label: Booking change. Flag: OK.",ans:"A",why:"Approve. An existing order and a date change. Nothing to add."},
+{id:"Case 3",ch:"Instagram form",msg:"what are your prices for a grad party (sender: Sam, no last name, no email)",ai:"Match: two CRM contacts called Sam. Proposed: C-1006 Sam Ortiz.",ans:"H",why:"Hold. A first name alone fits two contacts. Send it to Needs review and ask for an email before anyone is linked."},
+{id:"Case 4",ch:"Customer portal",msg:"Move our order to the 20th (portal Contact_ID C-1023, Mei Wong).",ai:"Match: C-1023. Class: Verified (E1).",ans:"A",why:"Approve. The portal ID exists in the CRM, so it is Verified."},
+{id:"Case 5",ch:"Landing page",msg:"Could you do a quote for a retirement party on November 14 for 45 people? (Marina Lopez, different email and phone from C-1007 Mariana Lopez)",ai:"Match: C-1007 Mariana Lopez. Name similarity 0.80.",ans:"C",why:"Correct it to No match, a new lead. Only the name is close. Email and phone both differ."},
+{id:"Case 6",ch:"Email",msg:"Still waiting for the quote I asked for last week. Very disappointed with the service.",ai:"Label: Unclear. Flag: REVIEW.",ans:"H",why:"Hold. A quote request and a complaint of equal weight. A person decides who answers first."},
+{id:"Case 7",ch:"Website form",msg:"Can you send me the menu options for a baby shower brunch? (Jessica Morales, same personal email and phone as C-1003 Jessica Tran)",ai:"Match: C-1003 Jessica Tran. Class: Likely (E2, exact personal email).",ans:"A",why:"Approve as Likely. Exact personal email, same phone. The last name changed, so ask before updating the CRM name."},
+{id:"Case 8",ch:"Email",msg:"Our dental office wants pricing for a patient appreciation lunch on November 13 for 40. (Peter Novak, events@sunridgedental.example)",ai:"Match: C-1009 Laura Kim. Rule: same email.",ans:"H",why:"Hold. events@ is a role address shared by an office. It does not count as E2. Needs review."},
+{id:"Case 9",ch:"Landing page",msg:"Our book club is planning its fall potluck. Do you sell dessert trays?",ai:"Label: Menu question. Flag: OK. Evidence: \"Do you sell dessert trays?\"",ans:"A",why:"Approve. A product question, no price or booking change. It is a boundary row, so the evidence matters, and it supports the label."},
+{id:"Case 10",ch:"Website form",msg:"Hi! Can you cater a gallery opening on November 20? About 80 guests. (Daniel Lee, different phone, email and city from C-1004 Daniel Lee)",ai:"Match: C-1004 Daniel Lee. Reason: same name.",ans:"C",why:"Correct it to No match, a new lead. Same name is not same person when phone, email and city all differ."}
+];
+var NAME={A:"Approve",C:"Correct",H:"Hold"},i=0,picks=[];
+var app=document.getElementById("app"),bar=document.getElementById("bar");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function show(){
+ if(i>=CASES.length){return done()}
+ var c=CASES[i];bar.style.width=(i/CASES.length*100)+"%";
+ app.innerHTML='<div class="card"><div class="meta">Case '+(i+1)+' of '+CASES.length+' · '+esc(c.id)+' · '+esc(c.ch)+'</div>'+
+ '<div class="msg">'+esc(c.msg)+'</div><div class="ai"><b>AI or tool says:</b> '+esc(c.ai)+'</div>'+
+ '<div class="btns" role="group" aria-label="Your decision"><button data-k="A">Approve</button><button data-k="C">Correct</button><button data-k="H">Hold</button></div>'+
+ '<div class="fb" id="fb" aria-live="polite"></div><button class="next" id="nx">Next case</button></div>';
+ var bs=app.querySelectorAll(".btns button");
+ for(var b=0;b<bs.length;b++)bs[b].onclick=pick;
+}
+function pick(e){
+ var k=e.target.getAttribute("data-k"),c=CASES[i];picks[i]=k;
+ var bs=app.querySelectorAll(".btns button");
+ for(var b=0;b<bs.length;b++){bs[b].disabled=true;if(bs[b].getAttribute("data-k")===k)bs[b].className="picked"}
+ var fb=document.getElementById("fb");
+ fb.className="fb show";
+ fb.innerHTML=(k===c.ans?"You chose "+NAME[k]+". Same as the key. ":"You chose "+NAME[k]+". The key says "+NAME[c.ans]+". ")+esc(c.why)+" Discuss: would your team decide differently?";
+ var nx=document.getElementById("nx");nx.className="next show";nx.textContent=(i===CASES.length-1?"See the summary":"Next case");nx.onclick=function(){i++;show()};nx.focus();
+}
+function done(){
+ bar.style.width="100%";var same=0,rows="";
+ for(var j=0;j<CASES.length;j++){var ok=picks[j]===CASES[j].ans;if(ok)same++;
+  rows+='<tr><td>'+esc(CASES[j].id)+'</td><td>'+NAME[picks[j]]+'</td><td><span class="tag t-'+CASES[j].ans.toLowerCase()+'">'+NAME[CASES[j].ans]+'</span></td></tr>'}
+ app.innerHTML='<div class="card"><h2>Summary</h2><p style="font-size:19px">You matched the key on '+same+' of '+CASES.length+' cases. This is not a grade. The cases where you differed are the ones worth discussing.</p><table class="sum"><tr><th>Case</th><th>Your choice</th><th>Key</th></tr>'+rows+'</table><p style="margin-top:16px"><button onclick="i=0;picks=[];show()">Start again</button></p></div>';
+}
+show();
+</script></body></html>

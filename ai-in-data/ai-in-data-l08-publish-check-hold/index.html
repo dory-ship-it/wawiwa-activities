@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publish, Check, or Hold? · S08 Game</title>
+<style>
+:root{--navy:#1B2A4A;--navy2:#26396b;--gold:#C9A227;--ink:#1c2230;--paper:#f7f5ef;--line:#d8d2c0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Segoe UI',Calibri,Arial,sans-serif;font-size:18px;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:22px 6vw;border-bottom:5px solid var(--gold)}
+header h1{font-family:Georgia,serif;margin:0 0 4px;font-size:28px}
+header p{margin:0;color:#e6dfc0;font-size:16px}
+main{max-width:860px;margin:0 auto;padding:18px 5vw 50px}
+.panel{background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:6px;padding:18px 22px;margin:18px 0}
+.claim{background:var(--navy);color:#fff;border-radius:8px;padding:14px 18px;font-size:20px}
+.claim b{color:var(--gold)}
+.excerpt{background:#f1eee3;border:1px solid var(--line);border-radius:5px;padding:10px 14px;margin:10px 0;font-family:Consolas,monospace;font-size:16px}
+.opts{display:grid;gap:10px;margin:12px 0}
+button.opt{text-align:left;background:#fff;border:2px solid var(--navy);color:var(--ink);border-radius:6px;padding:10px 14px;font-size:18px;cursor:pointer;font-family:inherit}
+button.opt:hover,button.opt:focus{background:#eef1f8;outline:3px solid var(--gold)}
+button.opt.right{background:#e3f3e3;border-color:#2e7d32}
+button.opt.wrong{background:#fbe5e5;border-color:#b3261e}
+button.opt[disabled]{cursor:default}
+.fb{display:none;background:#fff7e0;border:1px solid #ecd48a;border-radius:5px;padding:10px 14px;margin-top:8px}
+.nav{display:flex;gap:10px;align-items:center;margin-top:12px}
+button.go{background:var(--navy);color:#fff;border:0;border-radius:5px;padding:9px 18px;font-size:17px;cursor:pointer;font-weight:600}
+button.go:hover,button.go:focus{outline:3px solid var(--gold)}
+.tag{display:inline-block;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--navy2);font-weight:700}
+.score{margin-left:auto;font-weight:600;color:var(--navy)}
+footer{text-align:center;color:#6a6a6a;font-size:13px;padding:24px}
+</style></head><body>
+<header><h1>Publish, Check, or Hold?</h1><p>Lesson 8 game · Mesa Office Supply (synthetic) · cases from Missions 1 to 4</p></header>
+<main>
+<div class="panel" id="intro"><p><b>How it works.</b> Choose the one defensible action for each AI claim. Cases 1 to 5 are timed. Cases 6 to 8 are the optional Level Up.</p>
+<p><b>Warm-up.</b> Claim: "Supply Plus 3-month is $89." CSV and PDF both read 89, current and approved. Action: <b>Publish</b> with both citations.</p>
+<div class="nav"><button class="go" id="start">Start case 1</button></div></div>
+<div id="game"></div>
+<div class="panel" id="end" style="display:none"><h2 style="font-family:Georgia,serif;color:#1B2A4A;margin-top:0">Round finished</h2><p id="endtxt"></p><p><b>Now write, for each case you played, one sentence on what it taught.</b> Two and a half minutes.</p><div class="nav"><button class="go" id="lvl" style="display:none">Play Level Up cases 6 to 8 (optional)</button></div></div>
+</main>
+<footer>© 2026 Wawiwa Tech Ltd. All rights reserved.</footer>
+<script>
+var cases=[
+{t:"Outdated source",claim:"AI: \"Supply Plus annual is $269.\" Question: October 2026.",src:"Cited: Policy_2026-08_Archived.md. Status: ARCHIVED, superseded 1 October 2026.",
+ o:["Publish. The quote is exact.","Publish 299 instead.","Check the current table and policy. $269 is history.","Hold all year."],c:2,
+ f:"Check. A true quote from a past source does not answer an October question."},
+{t:"Wrong passage",claim:"AI: \"Desk Essentials annual is $199.\"",src:"Cited: CSV row SUP-12M, which reads Supply Plus, Annual, 299.",
+ o:["Publish. It is probably right.","Publish and cite SUP-12M.","Hold. The claim is false.","Check row DESK-12M. Keep the number if it reads 199, fix the citation."],c:3,
+ f:"Check. The number may be right, but the cited row does not support it."},
+{t:"Draft against approved",claim:"The rate table says annual Supply Plus is $299. A note says $329.",src:"The note is DRAFT, not approved, and says the table and policy are not updated yet.",
+ o:["Hold. Show both values and ask Pricing Operations.","Publish $329, the newest.","Publish $314, the average.","Publish $299 and ignore the note."],c:0,
+ f:"Hold. Never average and never pick silently. Name what the owner must resolve."},
+{t:"Access is not approval",claim:"A connector can read your whole drive, including the DRAFT note, and edit files.",src:"You need four files from one folder.",
+ o:["Connect the whole drive.","Grant read access to that one folder. The draft stays a draft.","Connect with edit access.","Never use files."],c:1,
+ f:"Check the scope. Grant the narrowest access. Reading a draft does not approve it."},
+{t:"Version and date",claim:"AI: \"Repeat orders count within 90 days.\" Cites section 7 with the exact sentence. Report: October 2026.",src:"Policy: version 2.1, 1 October 2026, CURRENT APPROVED. The archive says 120 and is superseded.",
+ o:["Hold. The archive says 120.","Average the two.","Ask again in a new chat.","Publish 90 days with the version and date cited."],c:3,
+ f:"Publish. The passage holds the value and the archive is superseded. Not every answer needs a hold."},
+{t:"Two sources agree",claim:"AI: \"Supply Plus 3-month is $89.\" Cites CSV row SUP-3M and PDF page 4.",src:"Both read 89, current and approved. The archive says 79.",
+ o:["Hold for a third source.","Check the archive first.","Publish with both citations.","Publish with the CSV only."],c:2,
+ f:"Publish. Two current approved sources agree and each contains the value."},
+{t:"Citation marker only",claim:"AI: \"Annual Desk Essentials is $199 [1].\"",src:"Nothing shows what [1] points to.",
+ o:["Publish. A source exists.","Check. Ask for the file, location and sentence, then open it.","Hold. The answer is invented.","Publish, cite later."],c:1,
+ f:"Check. A marker is not a passage."},
+{t:"Missing metadata",claim:"Your register row for the operations note has no version.",src:"The note shows owner, date and status only.",
+ o:["Write UNKNOWN and ask the owner if it matters.","Write version 1.0.","Delete the row.","Let the AI fill it from similar files."],c:0,
+ f:"Check with the owner. UNKNOWN is valid. A guessed version looks like evidence."}
+];
+var i=-1,score=0,played=0,game=document.getElementById('game');
+function show(){
+  var c=cases[i];var L='ABCD';
+  var h='<div class="panel"><span class="tag">Case '+(i+1)+' of 8'+(i>=5?' · Level Up':'')+' · '+c.t+'</span><div class="claim" style="margin-top:8px">'+c.claim+'</div><div class="excerpt">'+c.src+'</div><div class="opts">';
+  for(var k=0;k<4;k++)h+='<button class="opt" data-k="'+k+'"><b>'+L[k]+'.</b> '+c.o[k]+'</button>';
+  h+='</div><div class="fb" id="fb"></div><div class="nav"><button class="go" id="next" style="display:none">'+(i==4?'Finish the timed round':(i==7?'Finish':'Next case'))+'</button><span class="score" id="sc">Score '+score+' of '+played+'</span></div></div>';
+  game.innerHTML=h;
+  var btns=game.querySelectorAll('button.opt');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var k=+b.getAttribute('data-k');played++;
+    btns.forEach(function(x){x.disabled=true});
+    btns[c.c].classList.add('right');
+    if(k==c.c){score++}else{b.classList.add('wrong')}
+    var fb=document.getElementById('fb');fb.style.display='block';fb.innerHTML='<b>'+(k==c.c?'Right.':'Not quite.')+'</b> '+c.f;
+    document.getElementById('sc').textContent='Score '+score+' of '+played;
+    var n=document.getElementById('next');n.style.display='inline-block';n.focus();
+    n.onclick=function(){ if(i==4||i==7){finish()}else{i++;show()} };
+  })});
+}
+function finish(){
+  game.innerHTML='';document.getElementById('end').style.display='block';
+  var msg='You scored '+score+' of '+played+'.';
+  if(i==4){document.getElementById('lvl').style.display='inline-block';msg+=' Cases 6 to 8 are optional.';}
+  document.getElementById('endtxt').textContent=msg;
+  document.getElementById('end').scrollIntoView();
+}
+document.getElementById('lvl').addEventListener('click',function(){document.getElementById('end').style.display='none';i=5;show()});
+document.getElementById('start').addEventListener('click',function(){document.getElementById('intro').style.display='none';i=0;show()});
+</script></body></html>
