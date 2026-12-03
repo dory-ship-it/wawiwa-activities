@@ -1,0 +1,563 @@
+#!/usr/bin/env python3
+"""Builds the lesson's content file from Talia's Mission Guide, word for word (version B, on the self-study kit).
+
+One builder for the guides written in her newer form (Lessons 6 and 8): a header, then sections "Start Here", M1..Mn
+and Close, each a run of parts (h3: "Try · 8 min") with paragraphs, Reveal parts, Learn cards, real-run excerpts,
+"Stuck?" lines, one film or game. What is the lesson's own is in planning/lesson.json (which page, which files, which
+films, which game); this file holds no lesson text. Every learner-facing string is read from her page.
+
+What this file does decide: where a long part is split over screens (by the measured height of each block,
+planning/heights.json; planning/breaks.json by hand), which kit icon a step gets, and which student file a bold file
+name downloads.
+
+Run from the lesson folder:  npm run build   (python3 planning/build-content.py && node tools/stamp.mjs)
+The independent proof that nothing was lost or added is tests/parity.py (PARITY-REPORT.md).
+"""
+import json, os, re, sys
+from collections import Counter
+from html.parser import HTMLParser
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LESSON = os.path.dirname(HERE)
+CFG = json.load(open(os.path.join(HERE, 'lesson.json'), encoding='utf-8'))
+SRC = os.path.normpath(os.path.join(LESSON, CFG['source']))
+OUT = os.path.join(LESSON, CFG['content'])
+VERBATIM = "SME text kept verbatim (Talia's condition)"
+
+# ---------------------------------------------------------------- a small HTML tree
+VOID = {'input', 'br', 'img', 'meta', 'link', 'hr', 'line', 'rect'}
+BLOCK = {'ul', 'ol', 'table', 'div', 'p', 'pre', 'h3', 'h2', 'details', 'section', 'svg'}
+
+
+class Node:
+    def __init__(self, tag, attrs):
+        self.tag, self.attrs, self.kids = tag, dict(attrs), []
+
+    @property
+    def cls(self):
+        return (self.attrs.get('class') or '').split()
+
+    def all(self, pred):
+        out = []
+        for k in self.kids:
+            if isinstance(k, Node):
+                if pred(k):
+                    out.append(k)
+                out += k.all(pred)
+        return out
+
+    def first(self, pred):
+        r = self.all(pred)
+        return r[0] if r else None
+
+    def els(self):
+        return [k for k in self.kids if isinstance(k, Node)]
+
+    def text(self):
+        return ''.join(k if isinstance(k, str) else k.text() for k in self.kids)
+
+
+class Tree(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = Node('root', [])
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        if tag in BLOCK and self.stack[-1].tag == 'p':
+            self.stack.pop()
+        n = Node(tag, attrs)
+        self.stack[-1].kids.append(n)
+        if tag not in VOID:
+            self.stack.append(n)
+
+    def handle_startendtag(self, tag, attrs):
+        self.stack[-1].kids.append(Node(tag, attrs))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == tag:
+                del self.stack[i:]
+                return
+
+    def handle_data(self, data):
+        self.stack[-1].kids.append(data)
+
+
+def has(c):
+    return lambda n: c in n.cls
+
+
+def tag(t):
+    return lambda n: n.tag == t
+
+
+def squash(s):
+    return re.sub(r'\s+', ' ', s)
+
+
+def rich(node, skip=()):
+    """Inline content as runs: plain text, bold (b), her italics (i)."""
+    runs = []
+
+    def walk(n, marks):
+        for k in n.kids:
+            if isinstance(k, str):
+                runs.append([squash(k), dict(marks)])
+            elif k.tag in skip or any(c in skip for c in k.cls):
+                continue
+            elif k.tag == 'b':
+                walk(k, {**marks, 'b': True})
+            elif k.tag == 'i':
+                walk(k, {**marks, 'i': True})
+            else:
+                walk(k, marks)
+    walk(node, {})
+    merged = []
+    for t, m in runs:
+        if not t:
+            continue
+        if merged and merged[-1][1] == m:
+            merged[-1][0] += t
+        else:
+            merged.append([t, m])
+    if merged:
+        merged[0][0] = merged[0][0].lstrip()
+        merged[-1][0] = merged[-1][0].rstrip()
+    merged = [[squash(t), m] for t, m in merged if t]
+    if len(merged) == 1 and not merged[0][1]:
+        return merged[0][0]
+    return [{'t': t, **m} for t, m in merged]
+
+
+def plain(r):
+    return r if isinstance(r, str) else ''.join(x['t'] for x in r)
+
+
+def one(n):
+    return squash(n.text()).strip()
+
+
+# ---------------------------------------------------------------- the source page
+raw = open(SRC, encoding='utf-8').read()
+tree = Tree()
+tree.feed(raw)
+body = tree.root.first(tag('body'))
+header = body.first(tag('header'))
+H1 = one(header.first(tag('h1')))
+SUB = one(header.first(tag('p')))          # "AI for Smarter Data Work · Self-study Mission Guide · about 190 minutes, ..."
+PROGRAM, SUB_REST = SUB.split(' · ', 1)     # her course name leads the line
+FOOT = one(body.first(tag('footer')))
+NAV = [one(a) for a in body.first(tag('nav')).all(tag('a'))]   # her own pills: Start, M1 .. Mn, Close
+
+FILE_RE = re.compile(r'^[A-Za-z0-9_.-]+\.(xlsx|docx|pdf|html|csv|md)$')
+FILES = {}
+for name in CFG['files']:
+    FILES[name] = {'href': 'assets/files/' + name, 'download': True}
+    if not os.path.exists(os.path.join(LESSON, 'assets', 'files', name)):
+        sys.exit('student file missing in assets/files: ' + name)
+# her game: the live game page, unchanged, opened inside the lesson (as in Lesson 4): the button with her file name
+# lays the game over the stage, with Close to come back (templates/guide.js)
+for name, link in CFG['games'].items():
+    FILES[name] = {'href': '@links.' + link, 'game': True}
+NO_FILE = {}  # bold file names with no student file: listed in the build report
+
+
+def files_of(*riches):
+    """A download row for every bold file name in these texts that has a student file."""
+    items = []
+    for r in riches:
+        for run in ([] if isinstance(r, str) else r):
+            name = run['t'].strip()
+            if run.get('b') and FILE_RE.match(name):
+                if name in FILES:
+                    if name not in [i['name'] for i in items]:
+                        items.append({'name': name, **FILES[name]})
+                else:
+                    NO_FILE[name] = NO_FILE.get(name, 0) + 1
+    return {'type': 'files', 'items': items} if items else None
+
+
+def with_files(block, *riches):
+    f = files_of(*riches)
+    return [block, f] if f else [block]
+
+
+# ---------------------------------------------------------------- her blocks
+def turn_of(n):
+    """One turn of a real run: her label in bold (You / AI, excerpt / Diagnosis ...), then the words."""
+    label = one(n.first(tag('b')))
+    kind = 'ai' if label.startswith('AI') else 'note' if label.startswith('Diagnosis') else 'you'
+    return {'type': 'turn', 'kind': kind, 'label': label, 'text': rich(n, skip=('b',)) if n.first(tag('p')) is None else rich(n.first(tag('p')))}
+
+
+def blocks_of(nodes):
+    """Source elements, in order, as content blocks."""
+    out = []
+    for n in nodes:
+        c = n.cls
+        if n.tag == 'p':
+            r = rich(n)
+            if not plain(r):
+                continue
+            out += with_files({'type': 'p', 'text': r}, r)
+        elif n.tag in ('ol', 'ul'):
+            items = [rich(li) for li in n.els() if li.tag == 'li']
+            out += with_files({'type': 'list', 'ordered': n.tag == 'ol', 'items': items}, *items)
+        elif n.tag == 'details':
+            inner = blocks_of([k for k in n.els() if k.tag != 'summary'])
+            out.append({'type': 'reveal', 'summary': one(n.first(tag('summary'))), 'blocks': inner})
+        elif 'try' in c or 'apply' in c:
+            out += blocks_of(n.els())   # her Try and Apply boxes: their blocks, in her order
+        elif 'cards' in c:
+            cards = []
+            for card in n.all(has('card')):
+                cards.append({'title': one(card.first(tag('b'))), 'text': rich(card, skip=('b',))})
+            out.append({'type': 'cards', 'items': cards})
+        elif 'turn' in c:
+            out.append(turn_of(n))
+        elif 'stuck' in c:
+            out.append({'type': 'p', 'kind': 'stuck', 'text': rich(n)})
+        elif 'placeholder' in c:
+            out.append({'type': 'p', 'kind': 'note', 'text': rich(n)})
+        elif n.tag == 'svg':
+            # her diagram, unchanged: her own markup, with its description and its labels
+            m = re.search(r'<svg[^>]*class="schematic".*?</svg>', raw, re.S).group(0)
+            out.append({'type': 'svg', 'alt': n.attrs['aria-label'], 'markup': m, 'texts': [one(t) for t in n.all(tag('text'))]})
+        else:
+            sys.exit('unread source element: <%s class="%s">' % (n.tag, ' '.join(c)))
+    return out
+
+
+# ---------------------------------------------------------------- how much fits on one screen
+# Rough heights in stage pixels; the measure is planning/heights.json, written by tests/fit-report.mjs --write (each
+# block's real height in the browser, answers open). A block with no measure yet gets the estimate below; run the
+# report and build again. planning/breaks.json corrects a part by hand.
+CPL, LINE = 104, 30
+PANEL, HEAD, GAP, SAFE = 536, 64, 14, 6   # (HEAD: her part name with its chip on one row, 45 px, and 18 px under it)
+HEIGHTS = {}
+if os.path.exists(os.path.join(HERE, 'heights.json')):
+    HEIGHTS = json.load(open(os.path.join(HERE, 'heights.json')))
+
+
+def lines(s, cpl):
+    return sum(max(1, -(-len(l) // cpl)) for l in str(s).split('\n'))
+
+
+def est(b):
+    if b.get('k') in HEIGHTS:
+        return HEIGHTS[b['k']]
+    t = b['type']
+    if t == 'p':
+        return lines(plain(b['text']), CPL) * LINE + (26 if b.get('kind') else 0)
+    if t == 'list':
+        return sum(lines(plain(i), CPL - 8) * 28 + 8 for i in b['items'])
+    if t == 'turn':
+        return 44 + lines(plain(b['text']), CPL - 4) * 27 + 26
+    if t == 'cards':
+        return sum(lines(b_['title'] + ' ' + plain(b_['text']), CPL - 10) * 32 + 30 for b_ in b['items'])
+    if t == 'reveal':
+        return 56 + sum(est(x) + 10 for x in b['blocks']) + 20
+    if t == 'files':
+        return 58
+    if t == 'svg':
+        return 250
+    return 40
+
+
+def pack(blocks, budget, breaks=None):
+    """Blocks in order over as few screens as fit. What is never parted: a files row from the block that names the
+    file; her diagram from the line that says "the schematic below"; her Reveal from the question right above it; the AI's turn from the turn it answers; her "Real run excerpt."
+    line from the turn it introduces."""
+    units, forward = [], False
+    for b in blocks:
+        prev = units[-1][-1] if units else None
+        stay = prev is not None and (
+            b['type'] in ('files', 'svg')
+            or forward
+            or (b['type'] == 'reveal' and prev['type'] == 'p' and not prev.get('kind') and len(units[-1]) == 1)
+            or (b['type'] == 'turn' and b['kind'] == 'ai' and prev['type'] == 'turn' and prev['kind'] == 'you'))
+        if stay:
+            units[-1].append(b)
+        else:
+            units.append([b])
+        forward = b['type'] == 'p' and b.get('kind') == 'note'
+    if breaks is not None:  # by hand: the unit index each screen starts at
+        cuts = list(breaks) + [len(units)]
+        return [[b for u in units[cuts[i]:cuts[i + 1]] for b in u] for i in range(len(cuts) - 1)]
+    screens, cur, used = [], [], 0
+    for u in units:
+        hgt = sum(est(b) + GAP for b in u)
+        if cur and used + hgt - GAP > budget:
+            screens.append(cur)
+            cur, used = [], 0
+        cur += u
+        used += hgt
+    if cur:
+        screens.append(cur)
+    return screens
+
+
+def keyed(blocks, k):
+    for i, b in enumerate(blocks):
+        b['k'] = '%s#%d' % (k, i)
+    return blocks
+
+
+def budget_of():
+    return PANEL - HEAD - SAFE
+
+
+BREAKS = {}
+if os.path.exists(os.path.join(HERE, 'breaks.json')):
+    BREAKS = json.load(open(os.path.join(HERE, 'breaks.json')))
+    BREAKS.pop('$comment', None)
+
+# ---------------------------------------------------------------- steps: her part names, a kit icon each
+ICONS = [
+    (r'^Start', 'start'), (r'^M\d', 'flag'), (r'^Try$', 'hand'), (r'^Apply', 'workbook'), (r'^Retrieval', 'history'),
+    (r'^Learn', 'learn'), (r'Check', 'check-circle'), (r'^Go Deeper', 'document'), (r'^Close', 'finish'), (r'^Step', 'stairs'), (r'', 'route'),
+]
+SPARE = ['wrench', 'speech', 'compass', 'lightbulb', 'search', 'list', 'eye', 'ruler', 'tag', 'folder']
+JOIN_STEP = set(tuple(x) for x in CFG.get('joinStep', []))
+
+
+class Chapter:
+    def __init__(self, idx, title, minutes):
+        self.idx, self.id, self.title, self.minutes = idx, 'm%d' % idx, title, minutes
+        self.screens, self.verbs, self.icons = [], set(), set()
+
+    def step(self, verb):
+        if verb in self.verbs or (self.id, verb) in JOIN_STEP:
+            return {'join': True}
+        icon = next(i for p, i in ICONS if re.search(p, verb))
+        if icon in self.icons:
+            icon = next(i for i in SPARE if i not in self.icons)
+        self.verbs.add(verb)
+        self.icons.add(icon)
+        return {'verb': verb, 'icon': icon}
+
+
+SCREENS, CHAPTERS = [], []
+PHOTO = {'src': 'assets/img/nora-desk.jpg', 'position': '50% 50%', 'temp': False, 'place': 'left-middle',
+         'source': "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."}
+
+
+def add(ch, s, verb):
+    n = len(ch.screens) + 1
+    # (the kit's tools open the screens named O2 and O3 for their shell and menu checks: the first three keep the kit's names)
+    sid = 'O%d' % n if ch.idx == 0 and n <= 3 else 'M%dS%02d' % (ch.idx, n)
+    scr = {'id': sid, 'chapter': ch.id, 'coach': {'kind': 'locked'}, 'step': ch.step(verb) if verb else {'join': True}}
+    scr.update(s)
+    scr.setdefault('tracking', [])
+    ch.screens.append(sid)
+    SCREENS.append(scr)
+    return scr
+
+
+def page(ch, verb, instruction, blocks, dark=False, **more):
+    # the look (Dor, 3 Dec 2026: lean on the kit's design): a Learn or Close page is a key idea, on the kit's dark
+    # ground; every page the learner works on is on the light dots ground. No photo behind her text.
+    s = {'template': 'gPage', 'presentation': True, 'instruction': instruction, 'tone': 'dark' if dark else 'light',
+         'ground': {'kind': 'darkblur' if dark else 'dots'}, 'photo': False}
+    s.update({k: v for k, v in more.items() if v})
+    s['blocks'] = blocks
+    return add(ch, s, verb)
+
+
+def pages(ch, verb, instruction, blocks, k, chip=None, dark=False):
+    keyed(blocks, k)
+    out = None
+    for n, scr_blocks in enumerate(pack(blocks, budget_of(), breaks=BREAKS.get(k))):
+        out = page(ch, verb, instruction, scr_blocks, dark=dark, chip=chip, source=k, cont=bool(n) or None)
+    return out
+
+
+FILMS = json.load(open(os.path.join(HERE, 'films.json'), encoding='utf-8'))
+sections = body.all(has('mission'))
+for mi, sec in enumerate(sections):
+    sid = sec.attrs['id']                      # start, M1 .. Mn, close
+    kids = sec.els()
+    h2 = one(kids[0])                          # "M1 · Decision Before Data", "Start Here · 5 min", "Close · 5 min"
+    kids = kids[1:]
+    budget = None
+    if kids and 'budget' in kids[0].cls:
+        budget = one(kids[0])                  # "16 min · Try 8 · Check 3 · Learn 1.5 · Apply 3.5"
+        kids = kids[1:]
+    # her mission heading, split at its dot: the label ("M1") and the name; a heading that ends with its minutes
+    # ("Start Here · 5 min") gives the name and the minutes line
+    left, _, right = h2.partition(' · ')
+    if re.fullmatch(r'\d+ min', right):
+        label, name, lead = None, left, right
+    elif right:
+        label, name, lead = left, right, budget
+    else:
+        label, name, lead = None, left, budget
+    minutes = float(re.match(r'([\d.]+) min', lead).group(1))
+    ch = Chapter(mi, h2 if not re.fullmatch(r'\d+ min', right) else left, minutes)
+    CHAPTERS.append(ch)
+
+    if mi == 0:
+        add(ch, {'template': 'title', 'presentation': True, 'kicker': PROGRAM, 'instruction': H1, 'sub': SUB_REST, 'quote': '', 'start': 'startLesson',
+                 'styles': ['g-title'], 'photo': {k: v for k, v in PHOTO.items() if k != 'place'}, 'layout': 'title'}, NAV[0])
+    opener = {'template': 'opener', 'presentation': True, 'instruction': name, 'lead': lead, 'ground': {'kind': 'full'}}
+    num = re.fullmatch(r'M(\d+)', label or '')
+    if num:
+        opener['number'] = num.group(1)
+        opener['label'] = label
+    else:
+        opener['squareIcon'] = 'flag' if mi == 0 else 'finish'
+        if label:
+            opener['label'] = label
+    add(ch, opener, None if mi == 0 else NAV[mi])
+
+    # her parts: an h3 ("Try · 8 min") and what follows it; what stands before the first h3 is the section's own text
+    parts, cur = [], {'name': None, 'chip': None, 'nodes': []}
+    for k in kids:
+        if k.tag == 'h3':
+            if cur['name'] or cur['nodes']:
+                parts.append(cur)
+            pname = one(k.first(has('t')))
+            rest = one(k)[len(pname):].strip()
+            cur = {'name': pname, 'chip': rest.lstrip('·').strip() or None, 'nodes': []}
+        else:
+            cur['nodes'].append(k)
+    if cur['name'] or cur['nodes']:
+        parts.append(cur)
+
+    last = None
+    for pi, part in enumerate(parts):
+        key = '%s.%d' % (ch.id, pi)
+        pname = part['name'] or name            # the section's own text: under the section's name (a stated repeat)
+        verb = part['name'] or (NAV[mi] if mi else None)
+        dark = bool(re.match(r'^Learn', pname)) or sid == 'close'
+        run, vi = [], 0
+
+        def flush():
+            global last
+            if run:
+                last = pages(ch, verb, pname, blocks_of(run), '%s.a%d' % (key, vi), chip=part['chip'], dark=dark)
+                run.clear()
+        for n in part['nodes']:
+            if 'vid' in n.cls:
+                # her film: the line before the player is its title line
+                tp = run.pop()
+                flush()
+                vi += 1
+                # (the film screen has no chip: her part line stands whole as its heading, "Go Deeper · optional")
+                last = add(ch, {'template': 'video', 'presentation': True, 'instruction': ' · '.join(x for x in (pname, part['chip']) if x), 'title': plain(rich(tp)), 'source': key,
+                                'ground': {'kind': 'darkblur'}, 'media': FILMS[sid], 'stops': []}, verb)
+            else:
+                run.append(n)
+        flush()
+    if mi == len(sections) - 1:
+        last['blocks'].append({'type': 'foot', 'text': FOOT})
+
+# the last screen has no Next
+SCREENS[-1]['last'] = True
+
+# ---------------------------------------------------------------- minutes, word allowances
+for ch in CHAPTERS:
+    mine = [s for s in SCREENS if s['chapter'] == ch.id]
+    for s in mine:
+        s['minutes'] = round(ch.minutes / len(mine), 2)
+
+
+def words(t):
+    return len([w for w in re.split(r'\s+', str(t or '')) if re.search(r'[A-Za-z0-9]', w)])
+
+
+def block_words(b):
+    t = b['type']
+    if t in ('p', 'foot'):
+        return words(plain(b['text']))
+    if t == 'list':
+        return sum(words(plain(i)) for i in b['items'])
+    if t == 'turn':
+        return words(b['label']) + words(plain(b['text']))
+    if t == 'cards':
+        return sum(words(c['title']) + words(plain(c['text'])) for c in b['items'])
+    if t == 'reveal':
+        return words(b['summary']) + sum(block_words(x) for x in b['blocks'])
+    if t == 'files':
+        return sum(1 for f in b['items'])
+    if t == 'svg':
+        return sum(words(x) for x in b['texts'])
+    return 0
+
+
+for s in SCREENS:
+    if s['template'] == 'gPage':
+        n = words(s.get('chip')) + sum(block_words(b) for b in s['blocks'])
+        s['wordCount'] = n
+        if n > 45:
+            s['words'] = {'max': n, 'why': VERBATIM}
+
+# ---------------------------------------------------------------- the coach (ours, not hers: planning/coach.json)
+COACH = json.load(open(os.path.join(HERE, 'coach.json'), encoding='utf-8'))
+
+
+def coach_of(s):
+    """The kit's coach kind of a screen and which of our tips it gets, from what the screen is."""
+    t, head = s['template'], s.get('instruction', '')
+    blocks = s.get('blocks', [])
+    if t == 'title':
+        return 'hello', 'title'
+    if t == 'opener':
+        return 'idea', 'opener'
+    if t == 'video':
+        return 'idea', 'video'
+    if any(f.get('game') for b in blocks if b['type'] == 'files' for f in b['items']):
+        return 'practice', 'game'
+    if s['chapter'] == CHAPTERS[-1].id:  # her closing pages; one with a Reveal part or a check is a practice for the coach
+        if any(b['type'] == 'reveal' for b in blocks):
+            return 'practice', 'selfcheck'
+        return ('practice' if 'Check' in head else 'idea'), 'close'
+    if blocks and all(b['type'] == 'p' and b.get('kind') == 'stuck' for b in blocks):
+        return 'idea', 'stuck'
+    if head.startswith('Go Deeper'):
+        return 'idea', 'deeper'
+    if any(b['type'] == 'turn' for b in blocks):
+        return 'idea', 'replay'
+    if 'Check' in head or head == 'Retrieval':
+        return 'practice', 'selfcheck'
+    if re.match(r'^(Try|Apply|Step)', head):
+        return 'practice', 'task'
+    return 'idea', 'learn'
+
+
+for s in SCREENS:
+    kind, tip = coach_of(s)
+    s['coach'] = {'kind': kind, 'tip': COACH['tips'][tip], 'tipDrafted': True}
+
+# ---------------------------------------------------------------- the content file
+ui = json.load(open(os.path.join(HERE, 'ui.json'), encoding='utf-8'))
+ui['header'] = H1
+ui['menu']['kicker'] = PROGRAM
+ui['coach']['demoOn'] = 'O3'
+ui['record']['fileName'] = CFG['record']
+content = {
+    '$comment': "AI in Data, Lesson %d, self-study on the kit (version B for Talia). WRITTEN BY planning/build-content.py from Talia's Mission Guide (%s): do not edit by hand, change the builder and run it again." % (CFG['n'], CFG['source']),
+    'schemaVersion': 1,
+    'lesson': {
+        'id': CFG['id'], 'code': CFG['code'], 'program': PROGRAM, 'module': '', 'title': H1.split(' · ', 1)[1], 'lang': 'en', 'dir': 'ltr',
+        'contentVersion': 'Version B for Talia, built from the Mission Guide (version A, 2 Dec 2026)',
+        'slice': [s['id'] for s in SCREENS],
+        'completion': {'rule': 'finish', 'passMark': 70,
+                       '$comment': "Her guide for this lesson has no questions with a key (her Check parts are Reveal parts), so the lesson has no scored question, shows no score and has no result screen. The kit's rule asks every lesson for scored questions: npm run check reports that line, for the kit's owner."},
+    },
+    'ui': ui,
+    'guide': {'$comment': "Her guide for this lesson has no script, so there are no interface lines of hers here (Lesson 4 has some)."},
+    'links': dict((link, CFG['live'] + CFG['gamePages'][link] + '/') for link in CFG['games'].values()),
+    'tooltips': {}, 'characters': {}, 'diagrams': {},
+    'chapters': [{'id': c.id, 'n': c.idx, 'title': c.title, 'photo': {k: v for k, v in PHOTO.items()}, 'minutes': c.minutes, 'screens': c.screens,
+                  'inSlice': True, 'pauseMarker': None} for c in CHAPTERS],
+    'screens': SCREENS,
+}
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+json.dump(content, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+open(OUT, 'a').write('\n')
+print('%s: %d screens in %d chapters (%s)' % (CFG['content'], len(SCREENS), len(CHAPTERS), ', '.join('%s %d' % (c.id, len(c.screens)) for c in CHAPTERS)))
+print('pages over the kit word budget (allowed, verbatim): %d' % len([s for s in SCREENS if s.get('words')]))
+print('coach (ours, a test): ' + ', '.join('%s %d' % kv for kv in Counter(coach_of(s)[1] for s in SCREENS).items()))
+print('bold file names with no student file (no button): ' + (', '.join('%s x%d' % kv for kv in NO_FILE.items()) or 'none'))

@@ -1,0 +1,5 @@
+SKU,Plan,Period,Price_USD,Effective_Date,Owner,Approval_Status
+SUP-3M,Supply Plus,3-month,79,2026-08-01,Pricing Operations,ARCHIVED
+SUP-12M,Supply Plus,Annual,269,2026-08-01,Pricing Operations,ARCHIVED
+DESK-3M,Desk Essentials,3-month,49,2026-08-01,Pricing Operations,ARCHIVED
+DESK-12M,Desk Essentials,Annual,179,2026-08-01,Pricing Operations,ARCHIVED

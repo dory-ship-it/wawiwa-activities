@@ -1,0 +1,25 @@
+{
+ "$comment": "What is this lesson's own, for planning/build-content.py (the same builder serves Lessons 6 and 8). source: Talia's Mission Guide as published in version A (her student file with the film in place of her 'coming soon' line). files: her student files (1-Student and 6-Capstone), copied to assets/files; a bold file name in her text gets a download button. games: her game file name, opened as the live game page of this repo, inside the lesson. record: the file name of the learner's record.",
+ "n": 6,
+ "id": "aiid-l06-selfstudy",
+ "code": "L6",
+ "content": "content/l06.json",
+ "source": "../ai-in-data-l06-mission-guide/index.html",
+ "original": "/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/Slide Decks/ENAIFORDATA/_LATEST FROM PRODUCTION/AI in Data Course/Lesson_06/1-Student/S06-Mission-Guide-v4.3.html",
+ "live": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/",
+ "files": [
+  "S06-Capstone-Entry-6-Instructions-v4.2.docx",
+  "S06-Practice-B-Extension-v4.xlsx",
+  "S06-Practice-Workbook-v4.xlsx",
+  "S06-Prompt-Library-v4.docx",
+  "S06-Reference-R1-R9-v4.docx"
+ ],
+ "games": {
+  "S06-Metric-Review-Board-v4.html": "game"
+ },
+ "gamePages": {
+  "game": "ai-in-data-l06-metric-review-board"
+ },
+ "record": "ai-in-data-lesson-6-record.html",
+ "joinStep": []
+}

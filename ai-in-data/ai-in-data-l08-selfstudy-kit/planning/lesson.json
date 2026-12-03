@@ -1,0 +1,28 @@
+{
+ "$comment": "What is this lesson's own, for planning/build-content.py (the same builder serves Lessons 6 and 8). source: Talia's Mission Guide as published in version A (her student file with the film in place of her 'coming soon' line). files: her student files (1-Student and 6-Capstone), copied to assets/files; a bold file name in her text gets a download button. games: her game file name, opened as the live game page of this repo, inside the lesson. record: the file name of the learner's record.",
+ "n": 8,
+ "id": "aiid-l08-selfstudy",
+ "code": "L8",
+ "content": "content/l08.json",
+ "source": "../ai-in-data-l08-mission-guide/index.html",
+ "original": "/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/Slide Decks/ENAIFORDATA/_LATEST FROM PRODUCTION/AI in Data Course/Lesson_08/1-Student/S08-Mission-Guide-v5.html",
+ "live": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/",
+ "files": [
+  "Mesa_Plan_Rates_2026-08.csv",
+  "Mesa_Plan_Rates_2026-10.csv",
+  "October_Operations_Note.md",
+  "Policy_2026-08_Archived.md",
+  "Policy_2026-10_Current.pdf",
+  "S08-Capstone-Entry-8-Instructions-v4.docx",
+  "S08-Practice-Workbook-v4.xlsx",
+  "S08-Prompt-Library-v4.docx"
+ ],
+ "games": {
+  "S08-Publish-Check-Hold-v4.html": "game"
+ },
+ "gamePages": {
+  "game": "ai-in-data-l08-publish-check-hold"
+ },
+ "record": "ai-in-data-lesson-8-record.html",
+ "joinStep": []
+}

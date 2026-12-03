@@ -1,0 +1,26 @@
+{
+  "$comment": "AI in Data, Lesson 6, self-study on the shared kit (_selfstudy-kit): version B for Talia. kit: the kit version it was synced at (npm run kit:sync); profile: the course look, eai (no profile of its own). coach.url: the live coach page of this lesson, on for a check of version B (Dor, 3 Dec 2026; a test draft, not approved by Talia); its origin is also the page's frame-src, which lets her game open inside the lesson. templates: the lesson's own template (her guide page).",
+  "kit": "0.2.3",
+  "profile": "eai",
+  "id": "aiid-l06-selfstudy",
+  "scormId": "aiid-l06-selfstudy",
+  "code": "L6",
+  "content": "content/l06.json",
+  "storageKey": "wawiwa.aiid.l06.kit",
+  "idPrefix": "L6_",
+  "port": 8142,
+  "hub": {
+    "course": "aiid",
+    "lesson": "l06"
+  },
+  "coach": {
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l06-coach/",
+    "caseKeys": []
+  },
+  "review": {
+    "coachScreen": "M1S02"
+  },
+  "templates": [
+    "templates/guide.js"
+  ]
+}

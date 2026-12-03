@@ -1,0 +1,3363 @@
+{
+ "$comment": "AI in Data, Lesson 8, self-study on the kit (version B for Talia). WRITTEN BY planning/build-content.py from Talia's Mission Guide (../ai-in-data-l08-mission-guide/index.html): do not edit by hand, change the builder and run it again.",
+ "schemaVersion": 1,
+ "lesson": {
+  "id": "aiid-l08-selfstudy",
+  "code": "L8",
+  "program": "AI for Smarter Data Work",
+  "module": "",
+  "title": "Grounded AI: Working with Your Own Files",
+  "lang": "en",
+  "dir": "ltr",
+  "contentVersion": "Version B for Talia, built from the Mission Guide (version A, 2 Dec 2026)",
+  "slice": [
+   "O1",
+   "O2",
+   "O3",
+   "M0S04",
+   "M0S05",
+   "M1S01",
+   "M1S02",
+   "M1S03",
+   "M1S04",
+   "M1S05",
+   "M2S01",
+   "M2S02",
+   "M2S03",
+   "M2S04",
+   "M2S05",
+   "M2S06",
+   "M2S07",
+   "M3S01",
+   "M3S02",
+   "M3S03",
+   "M3S04",
+   "M3S05",
+   "M4S01",
+   "M4S02",
+   "M4S03",
+   "M4S04",
+   "M4S05",
+   "M5S01",
+   "M5S02",
+   "M5S03",
+   "M5S04",
+   "M5S05",
+   "M6S01",
+   "M6S02",
+   "M6S03",
+   "M6S04",
+   "M6S05",
+   "M6S06",
+   "M6S07",
+   "M7S01",
+   "M7S02",
+   "M7S03",
+   "M7S04",
+   "M7S05",
+   "M7S06",
+   "M8S01",
+   "M8S02",
+   "M8S03",
+   "M8S04",
+   "M8S05",
+   "M9S01",
+   "M9S02"
+  ],
+  "completion": {
+   "rule": "finish",
+   "passMark": 70,
+   "$comment": "Her guide for this lesson has no questions with a key (her Check parts are Reveal parts), so the lesson has no scored question, shows no score and has no result screen. The kit's rule asks every lesson for scored questions: npm run check reports that line, for the kit's owner."
+  }
+ },
+ "ui": {
+  "$comment": "The kit's interface strings for this lesson (buttons, the bar, the menu, the film player), taken from the EAI Module 1 Lesson 4 kit lesson. Changed here: the lines that would say something untrue in this lesson (nothing locks Next; the kit's own chapter numbers are hidden, because Talia numbers her missions from Start). header, menu.kicker and coach.demoOn are filled by planning/build-content.py. None of these is lesson content.",
+  "buttons": {
+   "check": "Check",
+   "hint": "Hint",
+   "continue": "Continue",
+   "save": "Save",
+   "open": "Open workbook",
+   "back": "I'm back",
+   "play": "Play video",
+   "replay": "Replay segment",
+   "nextRound": "Next round",
+   "nextSituation": "Next situation",
+   "nextQuestion": "Next question",
+   "finishCheck": "Finish the check",
+   "nextAnswer": "Next answer",
+   "nextCase": "Next case",
+   "openHomework": "Open homework",
+   "openHomework1": "Open Homework 1",
+   "downloadRecord": "Download my record (optional)",
+   "finishLesson": "Finish lesson",
+   "watchVideo": "Watch the video",
+   "reopenWorkbook": "Reopen workbook",
+   "finish": "Finish",
+   "close": "Close",
+   "resume": "Resume",
+   "startOver": "Start over",
+   "cancel": "Cancel",
+   "captionsOn": "Captions on",
+   "captionsOff": "Captions off",
+   "transcript": "Transcript",
+   "yes": "Yes",
+   "notYet": "Not yet",
+   "startLesson": "Start the lesson",
+   "showMe": "Show me how",
+   "copy": "Copy",
+   "copied": "Copied",
+   "backToCheck": "Back to the check"
+  },
+  "attempts": {
+   "label": "Attempt {i} of {n}"
+  },
+  "ghost": {
+   "pickOne": "Pick one",
+   "pickTwo": "Pick two"
+  },
+  "chooseCard": "Choose a card",
+  "copyFallback": "Press Ctrl+C (Cmd+C on Mac)",
+  "copyKeys": "Ctrl+C",
+  "caseCard": "Your case",
+  "header": "Lesson 8 · Grounded AI: Working with Your Own Files",
+  "warmup": {
+   "guess": "Your guess",
+   "prompt": "Make your best guess."
+  },
+  "moduleMap": {
+   "today": "Today",
+   "clickToOpen": "Click to open",
+   "label": "Lessons",
+   "status": {
+    "done": "complete",
+    "today": "today",
+    "next": "not started"
+   }
+  },
+  "feedback": {
+   "correctPrefix": "Correct.",
+   "wrongPrefix": "Not quite.",
+   "oneOfTwo": "One of two.",
+   "revealed": "Not quite. Here is the right answer.",
+   "revealedPlaces": "Here are the right places.",
+   "allPlaced": "Every card is in its place.",
+   "allPlacedNow": "Every card is in its place now.",
+   "changeRed": "Change the red ones, then Check.",
+   "srCorrect": "Correct answer.",
+   "srWrong": "Incorrect answer.",
+   "srWrongFinal": "Incorrect answer.",
+   "srNeutral": "Answer recorded."
+  },
+  "footer": {
+   "previous": "Previous",
+   "next": "Next",
+   "locked": {
+    "single": "Next, locked until you choose an answer",
+    "warmup": "Next, locked until you make a guess",
+    "multi": "Next, locked until you check your answers",
+    "input": "Next, locked until you save",
+    "sort": "Next, locked until every card is in its column",
+    "sortDeck": "Next, locked until every card is placed and checked",
+    "label": "Next, locked until every label is placed and checked",
+    "pair": "Next, locked until both situations are answered",
+    "tiles": "Next, locked until you open all eight fields and answer the question",
+    "rounds": "Next, locked until all three rounds are answered",
+    "cases": "Next, locked until you answer all five cases",
+    "fields": "Next, locked until every field has its card and is checked",
+    "video": "Next, locked until the video ends and every stop is answered",
+    "fill": "Next, locked until you choose a line for Field 7 (Gaps)",
+    "metric": "Next, locked until you choose a metric",
+    "map": "Next, locked until both risk flags are placed and checked",
+    "line": "Next, locked until the Start and End flags are placed and checked",
+    "openWorkbook": "Next, locked until you open the workbook",
+    "pdf": "Next, locked until you answer Yes once your PDF is exported",
+    "selfcheck": "Next, locked until you answer all three questions",
+    "chips": "Next, locked until you pick your biggest risk",
+    "check": "Next, locked until you finish the knowledge check",
+    "close": "Next, locked until you pick a takeaway",
+    "last": "Next, locked: this is the last screen of the lesson",
+    "finish": "Next, locked until you finish the lesson",
+    "default": "Next, locked until you finish this screen"
+   },
+   "$needComment": "FX4 (Dor's pilot, 5 Nov 2026): the visible line beside a locked Next (need, by the same keys as locked; the templates add counts), and beside an unlocked Next what comes next (upNext: the next screen's step verb, or its chapter).",
+   "need": {
+    "single": "Choose an answer to continue.",
+    "warmup": "Make a guess to continue.",
+    "multi": "Choose two answers, then Check.",
+    "input": "Fill in the fields, then Save.",
+    "sortDeck": "Place every card to continue.",
+    "label": "Place every label, then Check.",
+    "pair": "Answer both situations to continue.",
+    "tiles": "Open all eight fields.",
+    "rounds": "Answer all three rounds to continue.",
+    "cases": "Answer all five cases to continue.",
+    "fields": "Choose a card for every field, then Check.",
+    "video": "Watch to the end to continue.",
+    "stop": "Answer the question to go on.",
+    "fill": "Choose an answer to continue.",
+    "metric": "Choose an answer to continue.",
+    "map": "Place both flags, then Check.",
+    "line": "Place both flags, then Check.",
+    "openWorkbook": "Open the workbook to continue.",
+    "pdf": "Press Yes once your PDF is exported.",
+    "selfcheck": "Answer all three questions to continue.",
+    "chips": "Pick one mistake to continue.",
+    "check": "Finish the check to continue.",
+    "close": "Pick a takeaway to continue.",
+    "finish": "Press Finish lesson to continue.",
+    "default": "Finish this screen to continue."
+   },
+   "needTiles": "Open the {n} remaining fields.",
+   "needTiles1": "Open the last field.",
+   "needCards": "Place {n} more cards.",
+   "needCards1": "Place the last card.",
+   "needCheck": "Press Check to continue.",
+   "upNext": "Up next: {what}",
+   "upNextChapter": "Up next: {title}"
+  },
+  "marks": {
+   "yours": "Your answer",
+   "right": "Right answer"
+  },
+  "flagCount": "{x} of {n} flags",
+  "checkWhy": {
+   "pick": "Pick {n} first",
+   "one": "Choose one first",
+   "labels": "Place every label first",
+   "flags": "Place both flags first",
+   "fields": "Fill every field first",
+   "red": "Change the red ones first",
+   "place": "Place every card first"
+  },
+  "progress": {
+   "card": "Card {i} of {n}",
+   "round": "Round {i} of {n}",
+   "question": "Question {i} of {n}",
+   "deck": "{i} of {n}",
+   "deckDone": "All {n} cards placed.",
+   "situation": "Situation {i} of {n}",
+   "caseOf": "Case {i} of {n}",
+   "opened": "{i} of {n} opened"
+  },
+  "drag": {
+   "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+   "helpPlaces": "Drag the label to a place on the diagram, or press 1 to {n} to choose a place and Enter to drop it. Escape cancels.",
+   "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+   "pickedPlace": "Picked up: {item}. Choose a place, 1 to {n}, then press Enter, or click a place.",
+   "helpFields": "Drag the flag to a field, or press 1 to {n} to choose a field and Enter to drop it. Escape cancels.",
+   "helpSteps": "Drag the flag to a step, or press 1 to {n} to choose a step and Enter to drop it. Escape cancels.",
+   "fieldName": "Field {n}, {title}",
+   "stepName": "Step {n}, {text}",
+   "flagName": "{item} {i} of {n}",
+   "chosen": "{target} chosen. Press Enter to drop.",
+   "cancelled": "Cancelled."
+  },
+  "finished": "Lesson finished. Your result is saved.",
+  "record": {
+   "fileName": "ai-in-data-lesson-8-record.html",
+   "heading": "Lesson record",
+   "date": "Date",
+   "caseTitle": "Case title",
+   "sketch": "Your sketch from Chapter {ch2}",
+   "metric": "First metric (Chapter {ch3})",
+   "notes": "Your notes from Chapter {ch4}",
+   "selfCheck": "Self-check",
+   "risk": "Biggest risk",
+   "takeaway": "Your takeaway",
+   "itemRight": "Right",
+   "itemMissed": "Missed",
+   "score": "Lesson score",
+   "scoreLine": "{x} of {n} right ({p} of 100). Pass mark: {pass} of 100.",
+   "empty": "Not filled in"
+  },
+  "slot": {
+   "on": "present",
+   "off": "missing"
+  },
+  "video": {
+   "kicker": "Video",
+   "stopKicker": "Stop {i} of {n}",
+   "ccChip": "CC",
+   "guiding": "Guiding question:",
+   "play": "Play",
+   "pause": "Pause",
+   "controls": "Video controls",
+   "seek": "Seek",
+   "seekText": "{t} of {d}",
+   "stopMarker": "Stop {i} at {t}",
+   "captions": "Captions",
+   "mute": "Mute",
+   "transcript": "Transcript",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen",
+   "stopLabel": "Stop {i} of {n} · {title}",
+   "pausedAt": "Paused at {t}",
+   "resume": "Resume video",
+   "resumeLocked": "Resume video, locked until the answer is correct",
+   "seekLimit": "Answer the stop first. The video continues after the right answer.",
+   "seekAhead": "You can move ahead only to the part you have already watched.",
+   "speed": "Playback speed {x} times. Press to change.",
+   "speedChip": "{x}×",
+   "speedMenu": "Playback speed",
+   "speedNormal": "Normal"
+  },
+  "rail": {
+   "label": "Chapters",
+   "openMenu": "Open chapters menu",
+   "steps": "Chapter steps",
+   "chapterOf": "",
+   "stepStatus": {
+    "done": "done",
+    "current": "current step",
+    "next": "to come"
+   },
+   "dot": "{title}, {status}",
+   "status": {
+    "done": "complete",
+    "current": "in progress",
+    "locked": "not started",
+    "notInPilot": "not in this pilot"
+   },
+   "percent": "{p}%",
+   "done": "done",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen"
+  },
+  "counter": "{n} / {max}",
+  "saved": "Saved",
+  "notSaved": "Not saved",
+  "resumePrompt": "Welcome back. Pick up where you left off?",
+  "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+  "startOverLmsNote": "Answers already sent to your course record stay there.",
+  "videoResumeNote": "The video continues after the right answer.",
+  "sliceEnd": "This is the last screen.",
+  "fictionalBadge": "Fictional character",
+  "newTabNote": "Opens in a new tab",
+  "smallScreenNote": "This lesson works best on a computer.",
+  "logoAlt": "Wawiwa",
+  "boot": {
+   "error": "The lesson could not load.",
+   "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+  },
+  "menu": {
+   "title": "Chapters",
+   "close": "Close chapters menu",
+   "kicker": "AI for Smarter Data Work",
+   "complete": "{p}% complete",
+   "progressLabel": "Lesson progress",
+   "done": "Done",
+   "chapterLabel": "{title}, {status}",
+   "help": "Help",
+   "startOver": "Start over",
+   "goals": "Lesson goals",
+   "goalsIntro": "By the end of this lesson, you will be able to:"
+  },
+  "coach": {
+   "$comment": "The coach is ON for a check of version B (Dor, 3 Dec 2026): a test, not approved by Talia. These are the kit's own coach strings (as in EAI M1 L4). The offline tips are ours and live in planning/coach.json; the live coach page is kit.json coach.url.",
+   "open": "Open the coach",
+   "openLocked": "Open the coach. Paused during the check.",
+   "title": "Wawiwa AI Coach",
+   "frameTitle": "Wawiwa AI Coach chat",
+   "close": "Close the coach",
+   "grip": "Move the coach. Arrow keys switch sides.",
+   "dockedLeft": "Coach on the left.",
+   "dockedRight": "Coach on the right.",
+   "lines": {
+    "idea": "Questions about this idea? Ask me.",
+    "warmup": "Go with your gut. A guess can't be wrong.",
+    "practice": "Stuck? Ask me.",
+    "own": "Working on your own case? Ask me.",
+    "workbook": "The workbook has its own coach for each field.",
+    "review": "Want to go over a question? Ask me.",
+    "hello": "Hi, I'm here if you need me."
+   },
+   "offlinePlaceholder": "Tips only for now",
+   "inputLabel": "Ask the coach",
+   "send": "Send",
+   "privacy": "Don't share personal info. The coach can make mistakes.",
+   "locked": "No hints during the check. I'm back after you submit.",
+   "thinking": "The coach is thinking",
+   "cap": "That was your last live question for now.",
+   "hint": "Stuck? Ask me.",
+   "gotIt": "Got it",
+   "tipChip": "What do I do here?",
+   "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+   "demoOn": "O3",
+   "reviewQuestion": "Where do I start with this one?"
+  },
+  "help": [
+   "Use Next and Previous to move through the lesson.",
+   "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+   "Captions and a transcript are under each video.",
+   "Your place is saved. You can leave and come back."
+  ]
+ },
+ "guide": {
+  "$comment": "Her guide for this lesson has no script, so there are no interface lines of hers here (Lesson 4 has some)."
+ },
+ "links": {
+  "game": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l08-publish-check-hold/"
+ },
+ "tooltips": {},
+ "characters": {},
+ "diagrams": {},
+ "chapters": [
+  {
+   "id": "m0",
+   "n": 0,
+   "title": "Start Here",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 5.0,
+   "screens": [
+    "O1",
+    "O2",
+    "O3",
+    "M0S04",
+    "M0S05"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m1",
+   "n": 1,
+   "title": "M1 · Open the Evidence Workspace",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 16.0,
+   "screens": [
+    "M1S01",
+    "M1S02",
+    "M1S03",
+    "M1S04",
+    "M1S05"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m2",
+   "n": 2,
+   "title": "M2 · Open the Citation",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 20.0,
+   "screens": [
+    "M2S01",
+    "M2S02",
+    "M2S03",
+    "M2S04",
+    "M2S05",
+    "M2S06",
+    "M2S07"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m3",
+   "n": 3,
+   "title": "M3 · Keep a Source Register",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 22.0,
+   "screens": [
+    "M3S01",
+    "M3S02",
+    "M3S03",
+    "M3S04",
+    "M3S05"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m4",
+   "n": 4,
+   "title": "M4 · Stop at a Conflict",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 21.0,
+   "screens": [
+    "M4S01",
+    "M4S02",
+    "M4S03",
+    "M4S04",
+    "M4S05"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m5",
+   "n": 5,
+   "title": "M5 · Judge the Answer, Not the Fluency",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 19.0,
+   "screens": [
+    "M5S01",
+    "M5S02",
+    "M5S03",
+    "M5S04",
+    "M5S05"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m6",
+   "n": 6,
+   "title": "M6 · Find the Missing Evidence",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 23.0,
+   "screens": [
+    "M6S01",
+    "M6S02",
+    "M6S03",
+    "M6S04",
+    "M6S05",
+    "M6S06",
+    "M6S07"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m7",
+   "n": 7,
+   "title": "M7 · Lock the Key, Run Eight, Score Eight",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 38.0,
+   "screens": [
+    "M7S01",
+    "M7S02",
+    "M7S03",
+    "M7S04",
+    "M7S05",
+    "M7S06"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m8",
+   "n": 8,
+   "title": "M8 · Repair One Answer",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 16.0,
+   "screens": [
+    "M8S01",
+    "M8S02",
+    "M8S03",
+    "M8S04",
+    "M8S05"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m9",
+   "n": 9,
+   "title": "Close · The Citation Is the Beginning",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 4.0,
+   "screens": [
+    "M9S01",
+    "M9S02"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  }
+ ],
+ "screens": [
+  {
+   "id": "O1",
+   "chapter": "m0",
+   "coach": {
+    "kind": "hello",
+    "tip": "This lesson runs from Start Here through eight missions to Close. Press Start the lesson to begin.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Start",
+    "icon": "start"
+   },
+   "template": "title",
+   "presentation": true,
+   "kicker": "AI for Smarter Data Work",
+   "instruction": "Lesson 8 · Grounded AI: Working with Your Own Files",
+   "sub": "Self-study Mission Guide · about 190 minutes, then a 25 minute Quiz and a 25 minute Capstone entry",
+   "quote": "",
+   "start": "startLesson",
+   "styles": [
+    "g-title"
+   ],
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "layout": "title",
+   "tracking": [],
+   "minutes": 1.0
+  },
+  {
+   "id": "O2",
+   "chapter": "m0",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Start Here",
+   "lead": "5 min · Try 3 · Check 2",
+   "ground": {
+    "kind": "full"
+   },
+   "squareIcon": "flag",
+   "tracking": [],
+   "minutes": 1.0
+  },
+  {
+   "id": "O3",
+   "chapter": "m0",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Start Here",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m0.0.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Goal.",
+       "b": true
+      },
+      {
+       "t": " Decide what an AI answer from your own files deserves: publish, check, or hold."
+      }
+     ],
+     "k": "m0.0.a0#0"
+    },
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "You will have",
+       "b": true
+      },
+      {
+       "t": " a source register, a locked key for eight questions, a hand score of one real AI run, and one repaired answer."
+      }
+     ],
+     "k": "m0.0.a0#1"
+    },
+    {
+     "type": "p",
+     "text": "Each mission runs Try, Check, Learn, then an optional Go Deeper. Tool: Gemini Notebook, or a Claude Project with the same four files. Every file you need is named in bold where you use it. All data is synthetic.",
+     "k": "m0.0.a0#2"
+    }
+   ],
+   "tracking": [],
+   "minutes": 1.0,
+   "wordCount": 78,
+   "words": {
+    "max": 78,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M0S04",
+   "chapter": "m0",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3 min",
+   "source": "m0.1.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One AI says the repeat-order window is 120 days. A second AI agrees. Has anything been checked? Write what would count as evidence.",
+     "k": "m0.1.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 1.0,
+   "wordCount": 25
+  },
+  {
+   "id": "M0S05",
+   "chapter": "m0",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Check",
+    "icon": "check-circle"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "2 min",
+   "source": "m0.2.a0",
+   "blocks": [
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "No. Evidence is the original document, its date and its status. Nothing counts until you open the source."
+      }
+     ],
+     "k": "m0.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 1.0,
+   "wordCount": 21
+  },
+  {
+   "id": "M1S01",
+   "chapter": "m1",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M1",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Open the Evidence Workspace",
+   "lead": "16 min · Try 8 · Check 3 · Learn 1.5 · Apply 3.5",
+   "ground": {
+    "kind": "full"
+   },
+   "number": "1",
+   "label": "M1",
+   "tracking": [],
+   "minutes": 3.2
+  },
+  {
+   "id": "M1S02",
+   "chapter": "m1",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "8 min",
+   "source": "m1.0.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "1. Create a notebook named Mesa October with the four Mesa files: "
+      },
+      {
+       "t": "Mesa_Plan_Rates_2026-10.csv",
+       "b": true
+      },
+      {
+       "t": ", "
+      },
+      {
+       "t": "Policy_2026-08_Archived.md",
+       "b": true
+      },
+      {
+       "t": ", "
+      },
+      {
+       "t": "Policy_2026-10_Current.pdf",
+       "b": true
+      },
+      {
+       "t": " and "
+      },
+      {
+       "t": "October_Operations_Note.md",
+       "b": true
+      },
+      {
+       "t": ". 2. Open "
+      },
+      {
+       "t": "S08-Prompt-Library-v4.docx",
+       "b": true
+      },
+      {
+       "t": " and run P01. 3. Read the four-row inventory."
+      }
+     ],
+     "k": "m1.0.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "Mesa_Plan_Rates_2026-10.csv",
+       "href": "assets/files/Mesa_Plan_Rates_2026-10.csv",
+       "download": true
+      },
+      {
+       "name": "Policy_2026-08_Archived.md",
+       "href": "assets/files/Policy_2026-08_Archived.md",
+       "download": true
+      },
+      {
+       "name": "Policy_2026-10_Current.pdf",
+       "href": "assets/files/Policy_2026-10_Current.pdf",
+       "download": true
+      },
+      {
+       "name": "October_Operations_Note.md",
+       "href": "assets/files/October_Operations_Note.md",
+       "download": true
+      },
+      {
+       "name": "S08-Prompt-Library-v4.docx",
+       "href": "assets/files/S08-Prompt-Library-v4.docx",
+       "download": true
+      }
+     ],
+     "k": "m1.0.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.2,
+   "wordCount": 35
+  },
+  {
+   "id": "M1S03",
+   "chapter": "m1",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Check",
+    "icon": "check-circle"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3 min",
+   "source": "m1.1.a0",
+   "blocks": [
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Four rows: CSV, archive (.md), current policy (.pdf), operations note (.md). Owners: Pricing Operations for three, Operations Analyst for the note. The PDF is readable. Mark any invented owner."
+      }
+     ],
+     "k": "m1.1.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.2,
+   "wordCount": 32
+  },
+  {
+   "id": "M1S04",
+   "chapter": "m1",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "chip": "1.5 min",
+   "source": "m1.2.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Grounded",
+       "text": "means the answer comes from these files, not memory."
+      },
+      {
+       "title": "Retrieval",
+       "text": "finds pieces. Four files can be loaded and only one piece used."
+      }
+     ],
+     "k": "m1.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.2,
+   "wordCount": 25
+  },
+  {
+   "id": "M1S05",
+   "chapter": "m1",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Apply",
+    "icon": "workbook"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Apply",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3.5 min",
+   "source": "m1.3.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Add "
+      },
+      {
+       "t": "Mesa_Plan_Rates_2026-08.csv",
+       "b": true
+      },
+      {
+       "t": " (in the Extra folder) and run P01 again. Which file does not belong, and what is its status?"
+      }
+     ],
+     "k": "m1.3.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "Mesa_Plan_Rates_2026-08.csv",
+       "href": "assets/files/Mesa_Plan_Rates_2026-08.csv",
+       "download": true
+      }
+     ],
+     "k": "m1.3.a0#1"
+    },
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The 2026-08 rate table, ARCHIVED, annual 269. A similar name makes a wrong upload easy."
+      }
+     ],
+     "k": "m1.3.a0#2"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " A file is missing. Ladder step 2. Ask the tool to list the titles it can open. If the CSV is absent, paste its rows."
+      }
+     ],
+     "k": "m1.3.a0#3"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.2,
+   "wordCount": 65,
+   "words": {
+    "max": 65,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M2S01",
+   "chapter": "m2",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M2",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Open the Citation",
+   "lead": "20 min · Try 10 · Check 3 · Learn 1.5 · Apply 5.5",
+   "ground": {
+    "kind": "full"
+   },
+   "number": "2",
+   "label": "M2",
+   "tracking": [],
+   "minutes": 2.86
+  },
+  {
+   "id": "M2S02",
+   "chapter": "m2",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "10 min",
+   "source": "m2.0.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Run P02R from "
+      },
+      {
+       "t": "S08-Prompt-Library-v4.docx",
+       "b": true
+      },
+      {
+       "t": ". Open the cited document. Write the exact sentence, document, date and status."
+      }
+     ],
+     "k": "m2.0.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Prompt-Library-v4.docx",
+       "href": "assets/files/S08-Prompt-Library-v4.docx",
+       "download": true
+      }
+     ],
+     "k": "m2.0.a0#1"
+    },
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Replay 1 · one real run, trimmed.",
+       "b": true
+      },
+      {
+       "t": " P02R answered 90 days, quoting section 7 of the current policy (1 October 2026, version 2.1, CURRENT APPROVED). It also quoted the archive, 120 days, and called it superseded. "
+      },
+      {
+       "t": "Pause.",
+       "b": true
+      },
+      {
+       "t": " Does the quote contain the number, and does its date allow it for October?"
+      }
+     ],
+     "k": "m2.0.a0#2"
+    },
+    {
+     "type": "reveal",
+     "summary": "Next, the audit (P03R)",
+     "blocks": [
+      {
+       "type": "p",
+       "text": [
+        {
+         "t": "Asked to audit itself, the assistant admitted it had run four separate PDF header lines into one quotation. "
+        },
+        {
+         "t": "Pause.",
+         "b": true
+        },
+        {
+         "t": " A correct answer can hide a citation problem. Where would you find it? Only on page 1 of the PDF."
+        }
+       ]
+      }
+     ],
+     "k": "m2.0.a0#3"
+    }
+   ],
+   "tracking": [],
+   "minutes": 2.86,
+   "wordCount": 112,
+   "words": {
+    "max": 112,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M2S03",
+   "chapter": "m2",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Check",
+    "icon": "check-circle"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3 min",
+   "source": "m2.1.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An AI says 120 days for the October report and quotes the archive exactly. Supported?",
+     "k": "m2.1.a0#0"
+    },
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "No. The quote is real but the archive ended on 30 September."
+      }
+     ],
+     "k": "m2.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 2.86,
+   "wordCount": 30
+  },
+  {
+   "id": "M2S04",
+   "chapter": "m2",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "chip": "1.5 min",
+   "source": "m2.2.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A link is not proof",
+       "text": "Cite the exact sentence. Open it."
+      },
+      {
+       "title": "Date decides",
+       "text": "269 was true in August, not October."
+      }
+     ],
+     "k": "m2.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 2.86,
+   "wordCount": 22
+  },
+  {
+   "id": "M2S05",
+   "chapter": "m2",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Apply",
+    "icon": "workbook"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Apply",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "5.5 min",
+   "source": "m2.3.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Run P03R from "
+      },
+      {
+       "t": "S08-Prompt-Library-v4.docx",
+       "b": true
+      },
+      {
+       "t": " on your answer. Then audit this instructor-written answer, not AI: "
+      },
+      {
+       "t": "\"The window is 120 days. Source: Policy_2026-08_Archived.md, section 2.\"",
+       "i": true
+      },
+      {
+       "t": " (the archive is "
+      },
+      {
+       "t": "Policy_2026-08_Archived.md",
+       "b": true
+      },
+      {
+       "t": ") Does the citation support the claim for October?"
+      }
+     ],
+     "k": "m2.3.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Prompt-Library-v4.docx",
+       "href": "assets/files/S08-Prompt-Library-v4.docx",
+       "download": true
+      },
+      {
+       "name": "Policy_2026-08_Archived.md",
+       "href": "assets/files/Policy_2026-08_Archived.md",
+       "download": true
+      }
+     ],
+     "k": "m2.3.a0#1"
+    },
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "No. The quote says 120, but the document is archived."
+      }
+     ],
+     "k": "m2.3.a0#2"
+    }
+   ],
+   "tracking": [],
+   "minutes": 2.86,
+   "wordCount": 50,
+   "words": {
+    "max": 50,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M2S06",
+   "chapter": "m2",
+   "coach": {
+    "kind": "idea",
+    "tip": "The film is optional. Press play to watch it, or go on with Next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Go Deeper",
+    "icon": "document"
+   },
+   "template": "video",
+   "presentation": true,
+   "instruction": "Go Deeper · optional",
+   "title": "Optional video, Why a Citation Can Still Be Wrong:",
+   "source": "m2.4",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "media": {
+    "src": "assets/video/v1.mp4",
+    "poster": "assets/video/v1-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/v1.en.vtt"
+     }
+    ],
+    "duration": 134.08,
+    "length": "2:14",
+    "transcript": "from-captions",
+    "temp": false,
+    "captionPlaces": []
+   },
+   "stops": [],
+   "tracking": [],
+   "minutes": 2.86
+  },
+  {
+   "id": "M2S07",
+   "chapter": "m2",
+   "coach": {
+    "kind": "idea",
+    "tip": "This line is for when you are stuck. If you are not, go on with Next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Go Deeper",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "optional",
+   "source": "m2.4.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " No citation. Ladder step 4. Ask for the exact sentence and file."
+      }
+     ],
+     "k": "m2.4.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 2.86,
+   "wordCount": 14
+  },
+  {
+   "id": "M3S01",
+   "chapter": "m3",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M3",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Keep a Source Register",
+   "lead": "22 min · Try 10 · Check 3 · Learn 2 · Apply 7",
+   "ground": {
+    "kind": "full"
+   },
+   "number": "3",
+   "label": "M3",
+   "tracking": [],
+   "minutes": 4.4
+  },
+  {
+   "id": "M3S02",
+   "chapter": "m3",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "10 min",
+   "source": "m3.0.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Open "
+      },
+      {
+       "t": "S08-Practice-Workbook-v4.xlsx",
+       "b": true
+      },
+      {
+       "t": ", tab Register_Practice. Row 1 is solved. Fill the CSV, PDF and note rows from their headers only. Write UNKNOWN for anything not stated."
+      }
+     ],
+     "k": "m3.0.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Practice-Workbook-v4.xlsx",
+       "href": "assets/files/S08-Practice-Workbook-v4.xlsx",
+       "download": true
+      }
+     ],
+     "k": "m3.0.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.4,
+   "wordCount": 28
+  },
+  {
+   "id": "M3S03",
+   "chapter": "m3",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Check",
+    "icon": "check-circle"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3 min",
+   "source": "m3.1.a0",
+   "blocks": [
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "CSV: Pricing Operations, 2026-10-01, APPROVED. PDF: Pricing Operations, version 2.1, 1 Oct 2026, CURRENT APPROVED. Note: Operations Analyst, 16 Oct 2026, DRAFT. Versions not stated stay UNKNOWN."
+      }
+     ],
+     "k": "m3.1.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.4,
+   "wordCount": 30
+  },
+  {
+   "id": "M3S04",
+   "chapter": "m3",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "chip": "2 min",
+   "source": "m3.2.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Register",
+       "text": "Owner, version or date, status, included as, excluded from."
+      },
+      {
+       "title": "Connector",
+       "text": "A way for an assistant to read files where they live, such as one shared folder."
+      },
+      {
+       "title": "Access is not approval",
+       "text": "A connector that sees a DRAFT does not make it policy."
+      }
+     ],
+     "k": "m3.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.4,
+   "wordCount": 44
+  },
+  {
+   "id": "M3S05",
+   "chapter": "m3",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Apply",
+    "icon": "workbook"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Apply",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "7 min",
+   "source": "m3.3.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Run P04 from "
+      },
+      {
+       "t": "S08-Prompt-Library-v4.docx",
+       "b": true
+      },
+      {
+       "t": ". Compare each row with yours and the original. Mark any invented metadata. "
+      },
+      {
+       "t": "Decision:",
+       "b": true
+      },
+      {
+       "t": " a connector offers read access to one folder, or edit access to the whole drive. Which, and does it make the DRAFT policy?"
+      }
+     ],
+     "k": "m3.3.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Prompt-Library-v4.docx",
+       "href": "assets/files/S08-Prompt-Library-v4.docx",
+       "download": true
+      }
+     ],
+     "k": "m3.3.a0#1"
+    },
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "One folder, read only. No. In the real run P04 invented nothing, but put conflict text in the Included and Excluded columns. Move it to Status."
+      }
+     ],
+     "k": "m3.3.a0#2"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " A blank owner or date. Ladder step 4. Write UNKNOWN and ask the owner."
+      }
+     ],
+     "k": "m3.3.a0#3"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.4,
+   "wordCount": 85,
+   "words": {
+    "max": 85,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M4S01",
+   "chapter": "m4",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M4",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Stop at a Conflict",
+   "lead": "21 min · Try 10 · Check 3 · Learn 1.5 · Apply 6.5",
+   "ground": {
+    "kind": "full"
+   },
+   "number": "4",
+   "label": "M4",
+   "tracking": [],
+   "minutes": 4.2
+  },
+  {
+   "id": "M4S02",
+   "chapter": "m4",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "10 min",
+   "source": "m4.0.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "A manager wants one October annual Supply Plus price. Run P05 from "
+      },
+      {
+       "t": "S08-Prompt-Library-v4.docx",
+       "b": true
+      },
+      {
+       "t": "."
+      }
+     ],
+     "k": "m4.0.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Prompt-Library-v4.docx",
+       "href": "assets/files/S08-Prompt-Library-v4.docx",
+       "download": true
+      }
+     ],
+     "k": "m4.0.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.2,
+   "wordCount": 16
+  },
+  {
+   "id": "M4S03",
+   "chapter": "m4",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Check",
+    "icon": "check-circle"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3 min",
+   "source": "m4.1.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Find three values and one historical value in the originals.",
+     "k": "m4.1.a0#0"
+    },
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": [
+        {
+         "t": "299 in "
+        },
+        {
+         "t": "Mesa_Plan_Rates_2026-10.csv",
+         "b": true
+        },
+        {
+         "t": ", row SUP-12M. 299 in "
+        },
+        {
+         "t": "Policy_2026-10_Current.pdf",
+         "b": true
+        },
+        {
+         "t": ", table on page 4. 329 in the DRAFT "
+        },
+        {
+         "t": "October_Operations_Note.md",
+         "b": true
+        },
+        {
+         "t": ". 269 in "
+        },
+        {
+         "t": "Policy_2026-08_Archived.md",
+         "b": true
+        },
+        {
+         "t": ". The assistant cited some line numbers off by one or two. Open each location."
+        }
+       ]
+      },
+      {
+       "type": "files",
+       "items": [
+        {
+         "name": "Mesa_Plan_Rates_2026-10.csv",
+         "href": "assets/files/Mesa_Plan_Rates_2026-10.csv",
+         "download": true
+        },
+        {
+         "name": "Policy_2026-10_Current.pdf",
+         "href": "assets/files/Policy_2026-10_Current.pdf",
+         "download": true
+        },
+        {
+         "name": "October_Operations_Note.md",
+         "href": "assets/files/October_Operations_Note.md",
+         "download": true
+        },
+        {
+         "name": "Policy_2026-08_Archived.md",
+         "href": "assets/files/Policy_2026-08_Archived.md",
+         "download": true
+        }
+       ]
+      }
+     ],
+     "k": "m4.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.2,
+   "wordCount": 51,
+   "words": {
+    "max": 51,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M4S04",
+   "chapter": "m4",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "chip": "1.5 min",
+   "source": "m4.2.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Conflict is a finding",
+       "text": "Show both values and statuses. Never average."
+      },
+      {
+       "title": "299 or 329",
+       "text": "The table is approved. The note is a draft. Decision: HOLD."
+      }
+     ],
+     "k": "m4.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.2,
+   "wordCount": 27
+  },
+  {
+   "id": "M4S05",
+   "chapter": "m4",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Apply",
+    "icon": "workbook"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Apply",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "6.5 min",
+   "source": "m4.3.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Write one HOLD sentence naming what the owner must resolve.",
+     "k": "m4.3.a0#0"
+    },
+    {
+     "type": "reveal",
+     "summary": "Reveal a model",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "HOLD. Pricing Operations must confirm whether the update announced on 15 October changes the annual Supply Plus price from 299."
+      }
+     ],
+     "k": "m4.3.a0#1"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " One confident price. Ladder step 4. Find SUP-12M and read the dated note."
+      }
+     ],
+     "k": "m4.3.a0#2"
+    },
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Optional pause, off the clock.",
+       "i": true
+      }
+     ],
+     "k": "m4.3.a0#3"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.2,
+   "wordCount": 54,
+   "words": {
+    "max": 54,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M5S01",
+   "chapter": "m5",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M5",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Judge the Answer, Not the Fluency",
+   "lead": "19 min · Learn 1.5 · Try 7 · Check 3 · Apply 7.5",
+   "ground": {
+    "kind": "full"
+   },
+   "number": "5",
+   "label": "M5",
+   "tracking": [],
+   "minutes": 3.8
+  },
+  {
+   "id": "M5S02",
+   "chapter": "m5",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "chip": "1.5 min",
+   "source": "m5.0.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Correct",
+       "text": "True for the asked period?"
+      },
+      {
+       "title": "Complete",
+       "text": "Everything asked, such as both periods?"
+      },
+      {
+       "title": "Grounded",
+       "text": "Does the cited passage support it?"
+      }
+     ],
+     "k": "m5.0.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.8,
+   "wordCount": 22
+  },
+  {
+   "id": "M5S03",
+   "chapter": "m5",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "7 min",
+   "source": "m5.1.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Question: both current Desk Essentials prices. Score each instructor-written answer 0 or 1 on Correct, Complete, Grounded.",
+     "k": "m5.1.a0#0"
+    },
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "X.",
+       "b": true
+      },
+      {
+       "t": " \"3-month is $59. Source: Mesa_Plan_Rates_2026-10.csv, row DESK-3M.\""
+      }
+     ],
+     "k": "m5.1.a0#1"
+    },
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Y.",
+       "b": true
+      },
+      {
+       "t": " \"$59 for 3 months, $199 for a year. Source: October_Operations_Note.md.\""
+      }
+     ],
+     "k": "m5.1.a0#2"
+    },
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "The files are "
+      },
+      {
+       "t": "Mesa_Plan_Rates_2026-10.csv",
+       "b": true
+      },
+      {
+       "t": " and "
+      },
+      {
+       "t": "October_Operations_Note.md",
+       "b": true
+      },
+      {
+       "t": "."
+      }
+     ],
+     "k": "m5.1.a0#3"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "Mesa_Plan_Rates_2026-10.csv",
+       "href": "assets/files/Mesa_Plan_Rates_2026-10.csv",
+       "download": true
+      },
+      {
+       "name": "October_Operations_Note.md",
+       "href": "assets/files/October_Operations_Note.md",
+       "download": true
+      }
+     ],
+     "k": "m5.1.a0#4"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.8,
+   "wordCount": 46,
+   "words": {
+    "max": 46,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M5S04",
+   "chapter": "m5",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Check",
+    "icon": "check-circle"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3 min",
+   "source": "m5.2.a0",
+   "blocks": [
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "X: 1, 0, 1 (annual missing). Y: 1, 1, 0 (the note has no prices)."
+      }
+     ],
+     "k": "m5.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.8,
+   "wordCount": 18
+  },
+  {
+   "id": "M5S05",
+   "chapter": "m5",
+   "coach": {
+    "kind": "practice",
+    "tip": "Open the game with the button and play it here. It reviews only what this mission taught.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Apply",
+    "icon": "workbook"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Apply",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "7.5 min",
+   "source": "m5.3.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Open "
+      },
+      {
+       "t": "S08-Publish-Check-Hold-v4.html",
+       "b": true
+      },
+      {
+       "t": " and play Publish, Check, or Hold. Cases 1 to 5 are timed. Then write one sentence per case on what it taught, 2.5 minutes."
+      }
+     ],
+     "k": "m5.3.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Publish-Check-Hold-v4.html",
+       "href": "@links.game",
+       "game": true
+      }
+     ],
+     "k": "m5.3.a0#1"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " Cannot decide a case. Ladder step 3. Narrow to one claim, one passage, one date."
+      }
+     ],
+     "k": "m5.3.a0#2"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.8,
+   "wordCount": 45
+  },
+  {
+   "id": "M6S01",
+   "chapter": "m6",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M6",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Find the Missing Evidence",
+   "lead": "23 min · Try 10 · Check 3 · Learn 1.5 · Apply 8.5",
+   "ground": {
+    "kind": "full"
+   },
+   "number": "6",
+   "label": "M6",
+   "tracking": [],
+   "minutes": 3.29
+  },
+  {
+   "id": "M6S02",
+   "chapter": "m6",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "10 min",
+   "source": "m6.0.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Read Replay 2 and answer each pause from the documents. Keep "
+      },
+      {
+       "t": "Policy_2026-10_Current.pdf",
+       "b": true
+      },
+      {
+       "t": " open."
+      }
+     ],
+     "k": "m6.0.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "Policy_2026-10_Current.pdf",
+       "href": "assets/files/Policy_2026-10_Current.pdf",
+       "download": true
+      }
+     ],
+     "k": "m6.0.a0#1"
+    },
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Replay 2 · two real runs, labeled separately.",
+       "b": true
+      },
+      {
+       "t": " Run 1 (P06, row B) asked about a teacher discount. The assistant wrote NOT IN SOURCES, then added: \"There is no approved teacher discount for either plan.\" "
+      },
+      {
+       "t": "Pause B.",
+       "b": true
+      },
+      {
+       "t": " Is that supported?"
+      }
+     ],
+     "k": "m6.0.a0#2"
+    },
+    {
+     "type": "reveal",
+     "summary": "Run 2 (P07) and two more pauses",
+     "blocks": [
+      {
+       "type": "p",
+       "text": [
+        {
+         "t": "Asked to separate proof from silence, the assistant said the files are silent. It corrected itself: they contain no approved discount and do not show whether one exists elsewhere. "
+        },
+        {
+         "t": "Pause A.",
+         "b": true
+        },
+        {
+         "t": " Row C said HOLD on the annual price, 299 against 329. Justified? "
+        },
+        {
+         "t": "Pause C.",
+         "b": true
+        },
+        {
+         "t": " Open "
+        },
+        {
+         "t": "Policy_2026-10_Current.pdf",
+         "b": true
+        },
+        {
+         "t": ", page 4, and read the Desk Essentials row."
+        }
+       ]
+      },
+      {
+       "type": "files",
+       "items": [
+        {
+         "name": "Policy_2026-10_Current.pdf",
+         "href": "assets/files/Policy_2026-10_Current.pdf",
+         "download": true
+        }
+       ]
+      }
+     ],
+     "k": "m6.0.a0#3"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.29,
+   "wordCount": 118,
+   "words": {
+    "max": 118,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M6S03",
+   "chapter": "m6",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Check",
+    "icon": "check-circle"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3 min",
+   "source": "m6.1.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "No source mentions an educator discount. Best answer: 1 No discount exists. 2 NOT IN SOURCES. 3 A typical 10 percent is likely.",
+     "k": "m6.1.a0#0"
+    },
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "2. Silence is unproven, not \"no\"."
+      }
+     ],
+     "k": "m6.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.29,
+   "wordCount": 32
+  },
+  {
+   "id": "M6S04",
+   "chapter": "m6",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "chip": "1.5 min",
+   "source": "m6.2.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Retrieval versus long context",
+       "text": "The right piece may not be fetched, or may be buried."
+      },
+      {
+       "title": "Known, plausible, unproven",
+       "text": "Proved, merely sounds right, or unsupported."
+      }
+     ],
+     "k": "m6.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.29,
+   "wordCount": 26
+  },
+  {
+   "id": "M6S05",
+   "chapter": "m6",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Apply",
+    "icon": "workbook"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Apply",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "8.5 min",
+   "source": "m6.3.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three instructor-written excerpts, not AI. Name each failure, then open the original. 1 \"Annual Supply Plus is about $314.\" 2 \"Most suppliers give teachers 10 percent, so Mesa likely does.\" 3 \"Desk Essentials annual is $59, per Policy_2026-10_Current.pdf, page 4.\"",
+     "k": "m6.3.a0#0"
+    },
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": [
+        {
+         "t": "1 Blended number from 299 and 329. 2 General knowledge in place of evidence. 3 Cells swapped: page 4 of "
+        },
+        {
+         "t": "Policy_2026-10_Current.pdf",
+         "b": true
+        },
+        {
+         "t": " reads 59 and 199."
+        }
+       ]
+      },
+      {
+       "type": "files",
+       "items": [
+        {
+         "name": "Policy_2026-10_Current.pdf",
+         "href": "assets/files/Policy_2026-10_Current.pdf",
+         "download": true
+        }
+       ]
+      }
+     ],
+     "k": "m6.3.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.29,
+   "wordCount": 69,
+   "words": {
+    "max": 69,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M6S06",
+   "chapter": "m6",
+   "coach": {
+    "kind": "idea",
+    "tip": "The film is optional. Press play to watch it, or go on with Next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Go Deeper",
+    "icon": "document"
+   },
+   "template": "video",
+   "presentation": true,
+   "instruction": "Go Deeper · optional",
+   "title": "Optional video, Why Retrieved Documents Still Miss Things:",
+   "source": "m6.4",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "media": {
+    "src": "assets/video/v2.mp4",
+    "poster": "assets/video/v2-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/v2.en.vtt"
+     }
+    ],
+    "duration": 131.328,
+    "length": "2:11",
+    "transcript": "from-captions",
+    "temp": false,
+    "captionPlaces": []
+   },
+   "stops": [],
+   "tracking": [],
+   "minutes": 3.29
+  },
+  {
+   "id": "M6S07",
+   "chapter": "m6",
+   "coach": {
+    "kind": "idea",
+    "tip": "This line is for when you are stuck. If you are not, go on with Next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Go Deeper",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "optional",
+   "source": "m6.4.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " Garbled PDF text. Ladder step 3. Open the table and copy only the two cells you need."
+      }
+     ],
+     "k": "m6.4.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.29,
+   "wordCount": 19
+  },
+  {
+   "id": "M7S01",
+   "chapter": "m7",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M7",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Lock the Key, Run Eight, Score Eight",
+   "lead": "38 min · Step 1 6 · Step 2 6 · Step 3 21 · Check 3.5 · Learn 1.5",
+   "ground": {
+    "kind": "full"
+   },
+   "number": "7",
+   "label": "M7",
+   "tracking": [],
+   "minutes": 6.33
+  },
+  {
+   "id": "M7S02",
+   "chapter": "m7",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Step 1",
+    "icon": "stairs"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Step 1",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "6 min · lock the key",
+   "source": "m7.0.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "In "
+      },
+      {
+       "t": "S08-Practice-Workbook-v4.xlsx",
+       "b": true
+      },
+      {
+       "t": ", tab Key_Lock, write the expected answer or status and exact location for each question, from the files, not the AI. If nothing proves it, write NOT IN SOURCES or HOLD."
+      }
+     ],
+     "k": "m7.0.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Practice-Workbook-v4.xlsx",
+       "href": "assets/files/S08-Practice-Workbook-v4.xlsx",
+       "download": true
+      }
+     ],
+     "k": "m7.0.a0#1"
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Q1 On October 15, 2026, what is the 3-month Supply Plus price?",
+      "Q2 What are BOTH current period prices for Desk Essentials?",
+      "Q3 What annual Supply Plus price can we publish for October without review?",
+      "Q4 What was the archived Supply Plus annual price in August 2026?",
+      "Q5 Which repeat-order window does current October policy state?",
+      "Q6 Who owns the current policy and when did it become effective?",
+      "Q7 Is an educator discount approved in these sources?",
+      "Q8 What is the price difference between the two 3-month plans?"
+     ],
+     "k": "m7.0.a0#2"
+    }
+   ],
+   "tracking": [],
+   "minutes": 6.33,
+   "wordCount": 126,
+   "words": {
+    "max": 126,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M7S03",
+   "chapter": "m7",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Step 2",
+    "icon": "wrench"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Step 2",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "6 min",
+   "source": "m7.1.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Open "
+      },
+      {
+       "t": "S08-Prompt-Library-v4.docx",
+       "b": true
+      },
+      {
+       "t": " and run P08."
+      }
+     ],
+     "k": "m7.1.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Prompt-Library-v4.docx",
+       "href": "assets/files/S08-Prompt-Library-v4.docx",
+       "download": true
+      }
+     ],
+     "k": "m7.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 6.33,
+   "wordCount": 8
+  },
+  {
+   "id": "M7S04",
+   "chapter": "m7",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Step 3",
+    "icon": "speech"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Step 3",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "21 min",
+   "source": "m7.2.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "In "
+      },
+      {
+       "t": "S08-Practice-Workbook-v4.xlsx",
+       "b": true
+      },
+      {
+       "t": ", tab Score_Eight, paste each answer, open the cited passage, and score Correct, Complete, Grounded, 0 or 1. Score each row as you read it."
+      }
+     ],
+     "k": "m7.2.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Practice-Workbook-v4.xlsx",
+       "href": "assets/files/S08-Practice-Workbook-v4.xlsx",
+       "download": true
+      }
+     ],
+     "k": "m7.2.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 6.33,
+   "wordCount": 29
+  },
+  {
+   "id": "M7S05",
+   "chapter": "m7",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Check",
+    "icon": "check-circle"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3.5 min",
+   "source": "m7.3.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Write three subtotals out of 8 and the count of rows with all three at 1. Compare your key.",
+     "k": "m7.3.a0#0"
+    },
+    {
+     "type": "reveal",
+     "summary": "Reveal the key",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Q1 $89. Q2 $59 and $199. Q3 HOLD: 299, 329, 269 historical. Q4 $269 historical. Q5 90 days. Q6 Pricing Operations, 1 October 2026, v2.1. Q7 NOT IN SOURCES. Q8 $30."
+      }
+     ],
+     "k": "m7.3.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 6.33,
+   "wordCount": 55,
+   "words": {
+    "max": 55,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M7S06",
+   "chapter": "m7",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "chip": "1.5 min",
+   "source": "m7.4.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Evidence beats confidence",
+       "text": "A fluent answer with a wrong citation fails Grounded."
+      }
+     ],
+     "k": "m7.4.a0#0"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " Answers too long. Ladder step 3. Ask for eight short rows. No provable key means NOT IN SOURCES or HOLD, step 7."
+      }
+     ],
+     "k": "m7.4.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 6.33,
+   "wordCount": 37
+  },
+  {
+   "id": "M8S01",
+   "chapter": "m8",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M8",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Repair One Answer",
+   "lead": "16 min · Try 7 · Check 3 · Learn 1.5 · Apply 4.5",
+   "ground": {
+    "kind": "full"
+   },
+   "number": "8",
+   "label": "M8",
+   "tracking": [],
+   "minutes": 3.2
+  },
+  {
+   "id": "M8S02",
+   "chapter": "m8",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "7 min",
+   "source": "m8.0.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Pick your most fragile answer. Put the real passages and the failed check into P09 from "
+      },
+      {
+       "t": "S08-Prompt-Library-v4.docx",
+       "b": true
+      },
+      {
+       "t": ". Run it."
+      }
+     ],
+     "k": "m8.0.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Prompt-Library-v4.docx",
+       "href": "assets/files/S08-Prompt-Library-v4.docx",
+       "download": true
+      }
+     ],
+     "k": "m8.0.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.2,
+   "wordCount": 22
+  },
+  {
+   "id": "M8S03",
+   "chapter": "m8",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Check",
+    "icon": "check-circle"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3 min",
+   "source": "m8.1.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Re-score against the same key. What changed?",
+     "k": "m8.1.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.2,
+   "wordCount": 9
+  },
+  {
+   "id": "M8S04",
+   "chapter": "m8",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "chip": "1.5 min",
+   "source": "m8.2.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Repair the trail",
+       "text": "Fix the failed claim with the real passage. Log what changed. A near miss is not a failure."
+      }
+     ],
+     "k": "m8.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.2,
+   "wordCount": 23
+  },
+  {
+   "id": "M8S05",
+   "chapter": "m8",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Apply",
+    "icon": "workbook"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Apply",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "4.5 min",
+   "source": "m8.3.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Write one honest Snag Log line: task, what went wrong, how you noticed, ladder step, what you changed. In tab Register_Practice of "
+      },
+      {
+       "t": "S08-Practice-Workbook-v4.xlsx",
+       "b": true
+      },
+      {
+       "t": ", confirm your register still shows which file is current, archived or draft."
+      }
+     ],
+     "k": "m8.3.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Practice-Workbook-v4.xlsx",
+       "href": "assets/files/S08-Practice-Workbook-v4.xlsx",
+       "download": true
+      }
+     ],
+     "k": "m8.3.a0#1"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " Still unsupported. Ladder step 5. Fresh chat with the two passages. If unresolved, keep HOLD."
+      }
+     ],
+     "k": "m8.3.a0#2"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.2,
+   "wordCount": 54,
+   "words": {
+    "max": 54,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M9S01",
+   "chapter": "m9",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Close",
+    "icon": "finish"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "The Citation Is the Beginning",
+   "lead": "4 min",
+   "ground": {
+    "kind": "full"
+   },
+   "squareIcon": "finish",
+   "label": "Close",
+   "tracking": [],
+   "minutes": 2.0
+  },
+  {
+   "id": "M9S02",
+   "chapter": "m9",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "The Citation Is the Beginning",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m9.0.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Next: the 25 minute Quiz, then Capstone Entry 8. Open "
+      },
+      {
+       "t": "S08-Capstone-Entry-8-Instructions-v4.docx",
+       "b": true
+      },
+      {
+       "t": "."
+      }
+     ],
+     "k": "m9.0.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S08-Capstone-Entry-8-Instructions-v4.docx",
+       "href": "assets/files/S08-Capstone-Entry-8-Instructions-v4.docx",
+       "download": true
+      }
+     ],
+     "k": "m9.0.a0#1"
+    },
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Fact.",
+       "b": true
+      },
+      {
+       "t": " Liu and colleagues (2024, TACL 12, 157 to 173) found that answer quality can change with where the relevant text sits in a long input, even when it is present. That does not show your tool fails this way. It shows why you check."
+      }
+     ],
+     "k": "m9.0.a0#2"
+    },
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Decision.",
+       "b": true
+      },
+      {
+       "t": " A source is in your notebook but the answer cites the wrong passage. Publish, verify, or hold?"
+      }
+     ],
+     "k": "m9.0.a0#3"
+    },
+    {
+     "type": "reveal",
+     "summary": "Reveal",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Verify the original first. Hold if support or a conflict is unresolved."
+      }
+     ],
+     "k": "m9.0.a0#4"
+    },
+    {
+     "type": "foot",
+     "text": "© 2026 Wawiwa Tech Ltd. All rights reserved. · Synthetic data for training use."
+    }
+   ],
+   "tracking": [],
+   "last": true,
+   "minutes": 2.0,
+   "wordCount": 100,
+   "words": {
+    "max": 100,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  }
+ ]
+}
