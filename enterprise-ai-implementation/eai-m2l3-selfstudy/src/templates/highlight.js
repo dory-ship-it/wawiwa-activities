@@ -1,81 +1,83 @@
-// markNotes: finish Robert's card by marking his own words in the interview notes (EAI M2 L3, I1; deck slide 17).
-// Noy, 2 Dec 2026 (replaces the worked-card table: "just multiple choice"; her choice, "a real highlighter marker"):
-// the heading and context line stay as they were, only the instruction changes. Left: four highlighters (one per open
-// field) over the interview notes on lined paper. Take a marker, drag it over a sentence (or click it, or Enter): a
-// marker stroke follows the pointer and the sentence lands in its row of Robert's card on the right. The next unused
-// marker comes into the hand. A marked sentence clicked with no marker (or with its own) is wiped. "See Henrik's card"
-// opens the finished model card over Robert's. A placement type (DECISIONS.md, kit 0.2.3): two Checks, nothing judged
-// while marking; the first wipes the wrong marks and locks the right ones, the second (or a first with all right) sets
-// every field from its sentence, the moved ones dashed, with the why. One graded matching interaction, sent once
-// ("pain.s3,root.s2,opp.s5,donot.s6").
+// highlight: mark the source's own words to fill a card (first built for EAI M2 L3 I1, kit 0.2.9; Noy, 2 Dec 2026:
+// "not multiple choice, a real highlighter marker"). Choose it when the learner pulls fields out of a source (an
+// interview, an email, a document) into an artifact: they work on the source itself, not on questions about it.
+// Left: one drawn highlighter per open field over the source on lined paper. Take a marker, drag it over a sentence (or
+// click it, or Enter): the stroke follows the pointer and the sentence lands in its row of the card on the right. The
+// next unused marker comes into the hand. A marked sentence clicked with no marker (or with its own) is wiped. The
+// model link opens a finished model card over the learner's. A placement type (DECISIONS.md, kit 0.2.3): two Checks,
+// nothing judged while marking; the first wipes the wrong marks and locks the right ones, the second (or a first with
+// all right) sets every field from its sentence, the moved ones dashed, with the why. One graded matching
+// interaction, sent once ("pain.s3,root.s2,opp.s5,donot.s6"). Marker colours: data-tone 1 to 6 in the profile.
 // Content: instruction, context { lead, rest }, notesLabel, penLabel, labels [{ id, name, answer, why }] (the markers),
 // targets [{ id, text, card }] (the sentences; card: the line on the card), card { title, sub, rows: [{ marker } or
 // { label, value }] }, model { link, title, sub, close, rows: [{ label, value }] }, feedback { correct, retry }, hint.
-import { h, reducedMotion } from '../src/util.js?v=71d5620b';
-import { glyph } from '../src/icons.js?v=71d5620b';
-import { layout } from '../src/templates/stage.js?v=71d5620b';
-import { checkButton } from '../src/templates/decision.js?v=71d5620b';
+import { h, reducedMotion } from '../util.js?v=60fb76c2';
+import { glyph } from '../icons.js?v=60fb76c2';
+import { layout } from '../templates/stage.js?v=60fb76c2';
+import { checkButton } from '../templates/decision.js?v=60fb76c2';
 
 const NS = 'http://www.w3.org/2000/svg';
 // the highlighter, drawn: a coloured cap, the navy body with a coloured band, the chisel tip (colours from CSS)
 function pen() {
   const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 132 34'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'm-mk-svg');
-  svg.innerHTML = '<rect class="m-mk-c" x="2" y="7" width="22" height="20" rx="4"/><rect class="m-mk-body" x="22" y="5" width="84" height="24" rx="6"/>'
-    + '<rect class="m-mk-c" x="30" y="5" width="10" height="24"/><path class="m-mk-c" d="M106 8 L126 13 L126 21 L106 26 Z"/><path class="m-mk-shade" d="M106 8 L126 13 L126 21 L106 26 Z"/>';
+  svg.setAttribute('viewBox', '0 0 132 34'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'w-hl-svg');
+  svg.innerHTML = '<rect class="w-hl-c" x="2" y="7" width="22" height="20" rx="4"/><rect class="w-hl-body" x="22" y="5" width="84" height="24" rx="6"/>'
+    + '<rect class="w-hl-c" x="30" y="5" width="10" height="24"/><path class="w-hl-c" d="M106 8 L126 13 L126 21 L106 26 Z"/><path class="w-hl-shade" d="M106 8 L126 13 L126 21 L106 26 Z"/>';
   return svg;
 }
 
-export const markNotes = {
+export const highlight = {
   scene: () => 'focus',
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const still = reducedMotion() || ctx.revisit;
     const L = Object.fromEntries(screen.labels.map((m) => [m.id, m]));
+    // each marker's colour goes by its place in the list (data-tone 1 to 6, the profile's marker tints), never by its id
+    const TONE = Object.fromEntries(screen.labels.map((m, i) => [m.id, String(i + 1)]));
     const T = Object.fromEntries(screen.targets.map((t) => [t.id, t]));
     const at = {};              // marker id -> sentence id
     const locked = new Set();   // marker ids right at the first Check
     let hand = null, checks = 0, finished = false;
 
-    // the four highlighters
-    const pens = screen.labels.map((m) => h('button', { class: 'm-mk-pen', type: 'button', 'aria-pressed': 'false', dataset: { mk: m.id } },
-      pen(), h('span', { class: 'm-mk-pen-name' }, h('i', { class: 'm-mk-dot', 'aria-hidden': 'true' }), m.name, h('b', { class: 'm-mk-used', 'aria-hidden': 'true', hidden: true }, glyph('g-check-b', { size: 13 })))));
-    const tray = h('div', { class: 'm-mk-tray', role: 'group', 'aria-label': screen.penLabel }, pens);
+    // the highlighters, one per open field
+    const pens = screen.labels.map((m) => h('button', { class: 'w-hl-pen', type: 'button', 'aria-pressed': 'false', dataset: { mk: m.id, tone: TONE[m.id] } },
+      pen(), h('span', { class: 'w-hl-pen-name' }, h('i', { class: 'w-hl-dot', 'aria-hidden': 'true' }), m.name, h('b', { class: 'w-hl-used', 'aria-hidden': 'true', hidden: true }, glyph('g-check-b', { size: 13 })))));
+    const tray = h('div', { class: 'w-hl-tray', role: 'group', 'aria-label': screen.penLabel }, pens);
     // the notes: one button per sentence, in running text
-    const spans = screen.targets.map((t) => h('span', { class: 'm-mk-s', role: 'button', tabindex: '0', dataset: { id: t.id } }, t.text));
-    const para = h('p', { class: 'm-mk-text' }, spans.flatMap((s) => [s, ' ']));
-    const paper = h('section', { class: 'm-mk-paper', 'aria-label': screen.notesLabel }, h('i', { class: 'm-mk-margin', 'aria-hidden': 'true' }), h('p', { class: 'm-mk-paper-h' }, screen.notesLabel), para);
-    const follower = h('div', { class: 'm-mk-hand', 'aria-hidden': 'true', hidden: true }, pen());
+    const spans = screen.targets.map((t) => h('span', { class: 'w-hl-s', role: 'button', tabindex: '0', dataset: { id: t.id } }, t.text));
+    const para = h('p', { class: 'w-hl-text' }, spans.flatMap((s) => [s, ' ']));
+    const paper = h('section', { class: 'w-hl-paper', 'aria-label': screen.notesLabel }, h('i', { class: 'w-hl-margin', 'aria-hidden': 'true' }), h('p', { class: 'w-hl-paper-h' }, screen.notesLabel), para);
+    const follower = h('div', { class: 'w-hl-hand', 'aria-hidden': 'true', hidden: true }, pen());
 
-    // Robert's card
+    // the card being filled
     const cells = {};
     const cardRows = screen.card.rows.map((r) => {
-      if (!r.marker) return h('li', { class: 'm-mk-row m-mk-given' }, h('span', { class: 'm-mk-k' }, r.label), h('span', { class: 'm-mk-v' }, r.value));
-      const v = h('span', { class: 'm-mk-v' }), mark = h('span', { class: 'm-mk-tick', 'aria-hidden': 'true' });
+      if (!r.marker) return h('li', { class: 'w-hl-row w-hl-given' }, h('span', { class: 'w-hl-k' }, r.label), h('span', { class: 'w-hl-v' }, r.value));
+      const v = h('span', { class: 'w-hl-v' }), mark = h('span', { class: 'w-hl-tick', 'aria-hidden': 'true' });
       cells[r.marker] = { v, mark };
-      return h('li', { class: 'm-mk-row', dataset: { mk: r.marker } }, h('span', { class: 'm-mk-k' }, h('i', { class: 'm-mk-dot', 'aria-hidden': 'true' }), L[r.marker].name), v, mark);
+      return h('li', { class: 'w-hl-row', dataset: { mk: r.marker, tone: TONE[r.marker] } }, h('span', { class: 'w-hl-k' }, h('i', { class: 'w-hl-dot', 'aria-hidden': 'true' }), L[r.marker].name), v, mark);
     });
     const rowOf = (id) => cardRows.find((r) => r.dataset.mk === id);
-    const model = h('div', { class: 'm-mk-model', role: 'region', 'aria-label': screen.model.title, hidden: true },
-      h('p', { class: 'm-mk-model-h' }, h('b', {}, screen.model.title), ' ', h('span', {}, screen.model.sub),
-        h('button', { class: 'm-mk-close', type: 'button', 'aria-label': screen.model.close, onclick: () => toggleModel(false) }, glyph('g-close', { size: 16 }))),
-      h('ul', {}, screen.model.rows.map((r) => h('li', { class: 'm-mk-row m-mk-given' }, h('span', { class: 'm-mk-k' }, r.label), h('span', { class: 'm-mk-v' }, r.value)))));
-    const modelBtn = h('button', { class: 'm-mk-modelbtn', type: 'button', 'aria-expanded': 'false', onclick: () => toggleModel(model.hidden) }, screen.model.link);
-    // Henrik's card lies over Robert's; Robert's rows step out of view (and out of reach) while it is open
-    const toggleModel = (open) => { model.hidden = !open; model.parentElement.dataset.model = open ? 'open' : ''; modelBtn.setAttribute('aria-expanded', String(open)); (open ? model.querySelector('.m-mk-close') : modelBtn).focus(); };
+    const model = h('div', { class: 'w-hl-model', role: 'region', 'aria-label': screen.model.title, hidden: true },
+      h('p', { class: 'w-hl-model-h' }, h('b', {}, screen.model.title), ' ', h('span', {}, screen.model.sub),
+        h('button', { class: 'w-hl-close', type: 'button', 'aria-label': screen.model.close, onclick: () => toggleModel(false) }, glyph('g-close', { size: 16 }))),
+      h('ul', {}, screen.model.rows.map((r) => h('li', { class: 'w-hl-row w-hl-given' }, h('span', { class: 'w-hl-k' }, r.label), h('span', { class: 'w-hl-v' }, r.value)))));
+    const modelBtn = h('button', { class: 'w-hl-modelbtn', type: 'button', 'aria-expanded': 'false', onclick: () => toggleModel(model.hidden) }, screen.model.link);
+    // the model card lies over the learner's; its rows step out of view (and out of reach) while it is open
+    const toggleModel = (open) => { model.hidden = !open; model.parentElement.dataset.model = open ? 'open' : ''; modelBtn.setAttribute('aria-expanded', String(open)); (open ? model.querySelector('.w-hl-close') : modelBtn).focus(); };
     model.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleModel(false); });
-    const card = h('section', { class: 'm-mk-card', 'aria-label': screen.card.title },
-      h('div', { class: 'm-mk-card-h' }, h('p', {}, h('b', {}, screen.card.title), ' ', h('span', {}, screen.card.sub)), modelBtn),
-      h('ul', { class: 'm-mk-rows' }, cardRows), model);
+    const card = h('section', { class: 'w-hl-card', 'aria-label': screen.card.title },
+      h('div', { class: 'w-hl-card-h' }, h('p', {}, h('b', {}, screen.card.title), ' ', h('span', {}, screen.card.sub)), modelBtn),
+      h('ul', { class: 'w-hl-rows' }, cardRows), model);
 
     const live = h('p', { class: 'w-sr-only', 'aria-live': 'polite' });
-    const head = h('div', { class: 'w-focus-head m-wc-head' }, zones.instruction,
-      h('p', { class: 'm-wc-context' }, h('b', {}, screen.context.lead), ' ', screen.context.rest));
-    const check = !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.markNotes) : null;
+    const head = h('div', { class: 'w-focus-head w-hl-head' }, zones.instruction,
+      h('p', { class: 'w-hl-context' }, h('b', {}, screen.context.lead), ' ', screen.context.rest));
+    const check = !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.highlight) : null;
     const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
-    layout(ctx, 'marknotes', head,
+    layout(ctx, 'highlight', head,
       // the feedback card under the notes, where the marking happens (it has the room there)
-      h('div', { class: 'm-mk' }, h('div', { class: 'm-mk-left' }, tray, paper, h('div', { class: 'm-mk-act' }, zones.band)), h('div', { class: 'm-mk-right' }, card)),
+      h('div', { class: 'w-hl' }, h('div', { class: 'w-hl-left' }, tray, paper, h('div', { class: 'w-hl-act' }, zones.band)), h('div', { class: 'w-hl-right' }, card)),
       checkRow, live);
     document.body.append(follower);
     zones.setHintVisible(false);
@@ -85,7 +87,7 @@ export const markNotes = {
     const spanOf = (sid) => spans.find((s) => s.dataset.id === sid);
     const paintSentence = (s) => {
       const mk = Object.keys(at).find((k) => at[k] === s.dataset.id);
-      if (mk) s.dataset.mark = mk; else { delete s.dataset.mark; s.style.removeProperty('--p'); }
+      if (mk) { s.dataset.mark = mk; s.dataset.tone = TONE[mk]; } else { delete s.dataset.mark; delete s.dataset.tone; s.style.removeProperty('--p'); }
       s.setAttribute('aria-label', mk ? `${s.textContent} (${L[mk].name})` : s.textContent);
     };
     const paintRow = (id, state = '') => {
@@ -98,7 +100,7 @@ export const markNotes = {
     const paintPens = () => pens.forEach((p) => {
       const id = p.dataset.mk;
       p.setAttribute('aria-pressed', String(hand === id));
-      p.querySelector('.m-mk-used').hidden = !at[id];
+      p.querySelector('.w-hl-used').hidden = !at[id];
       p.disabled = finished || locked.has(id);
     });
     const sync = () => {
@@ -154,14 +156,14 @@ export const markNotes = {
         if (current && (locked.has(current) || current === hand)) return;
         e.preventDefault();
         drag = { s, p: progress(s, e.clientX, e.clientY), x: e.clientX };
-        s.dataset.drawing = hand; s.style.transition = 'none'; s.style.setProperty('--p', Math.round(drag.p * 100) + '%');
+        s.dataset.drawing = hand; s.dataset.tone = TONE[hand]; s.style.transition = 'none'; s.style.setProperty('--p', Math.round(drag.p * 100) + '%');
       });
       s.addEventListener('click', () => { if (!drag) mark(s); });
       s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mark(s); } });
     });
     const onMove = (e) => {
       if (hand && e.pointerType === 'mouse' && !finished && paper.contains(document.elementFromPoint(e.clientX, e.clientY))) {
-        follower.hidden = false; follower.dataset.mk = hand;
+        follower.hidden = false; follower.dataset.mk = hand; follower.dataset.tone = TONE[hand];
         follower.style.left = e.clientX + 'px'; follower.style.top = e.clientY + 'px';
       } else follower.hidden = true;
       if (!drag) return;
@@ -217,14 +219,14 @@ export const markNotes = {
     if (ctx.revisit) { finish(false); return { unmount: cleanup }; }
     hand = screen.labels[0].id;
     sync();
-    ctx.need(ui.footer.need.markNotes);
+    ctx.need(ui.footer.need.highlight);
     // the hand, on arrival: it shows the gesture (take a marker, sweep over the notes' first line); it marks nothing
     const g = ctx.ghost({ type: 'drag', steps: () => {
       const a = pens[0].getBoundingClientRect(), r = spans[0].getClientRects()[0];
       return [{ point: () => ({ x: a.left + a.width / 2, y: a.top + a.height / 2 }), hold: 500 },
         { point: () => ({ x: r.left + 6, y: r.top + r.height / 2 }), hold: 200 }, { point: () => ({ x: r.right - 6, y: r.top + r.height / 2 }), hold: 700 }];
     } });
-    if (g) tray.append(h('span', { class: 'm-mk-tools' }, g.button)); // "Show me how" at the end of the marker row
+    if (g) tray.append(h('span', { class: 'w-hl-tools' }, g.button)); // "Show me how" at the end of the marker row
     return { unmount: cleanup };
   },
 };

@@ -963,34 +963,33 @@
 .m-fish-tools { position: absolute; right: 0; top: 0; }
 
 /* ---------- meeting (templates/meeting.js, G1) ---------- */
-.w-main[data-layout="meeting"] .m-mt { position: absolute; inset: 0; }
-.m-mt-tag { position: absolute; z-index: 2; transform: translate(-50%, -100%); padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .92); box-shadow: 0 4px 10px rgba(15, 42, 61, .12); white-space: nowrap; font: 600 14px/1.2 var(--wl-font-ui); color: var(--wl-text-2); transition: opacity .3s; }
-.m-mt-tag b { font-weight: 800; color: var(--wl-ink); } .m-mt-tag[data-speaking="true"] { opacity: 0; }
-.m-mt-ring { position: absolute; z-index: 1; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 3px var(--wl-turquoise), 0 0 40px rgba(90, 179, 170, .6); transition: left .45s var(--wl-ease-enter), top .45s var(--wl-ease-enter); }
-.m-mt-bubble { position: absolute; z-index: 3; width: 360px; padding: 14px 16px 16px; border-radius: 18px; background: var(--wl-white); display: grid; gap: 8px;
-  box-shadow: 0 20px 40px rgba(15, 42, 61, .22), 0 0 0 2px var(--wl-turquoise), 0 0 30px rgba(90, 179, 170, .45); transition: left .45s var(--wl-ease-enter), top .45s var(--wl-ease-enter); }
-.m-mt-bubble::after { content: ""; position: absolute; left: var(--tail, 40px); bottom: -14px; margin-left: -14px; border: 14px solid transparent; border-top-color: var(--wl-white); border-bottom: 0; }
-.m-mt-who { font: 600 15px/1.2 var(--wl-font-ui); color: var(--wl-muted); } .m-mt-who b { font-weight: 800; color: var(--wl-ink); }
-.m-mt-sound { display: flex; align-items: center; gap: 12px; } .m-mt-sound[hidden] { display: none; }
-.m-mt-play { flex: none; position: relative; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--wl-o1-ground); cursor: pointer; }
-.m-mt-play::after { content: ""; position: absolute; left: 17px; top: 13px; border: 9px solid transparent; border-left: 14px solid var(--wl-white); border-right: 0; }
-.m-mt-wave { flex: 1; height: 26px; background: repeating-linear-gradient(90deg, var(--wl-turquoise) 0 3px, transparent 3px 7px); clip-path: polygon(0 40%, 6% 20%, 12% 55%, 18% 10%, 24% 60%, 30% 25%, 36% 70%, 42% 15%, 48% 50%, 54% 30%, 60% 65%, 66% 20%, 72% 55%, 78% 35%, 84% 60%, 90% 25%, 100% 45%, 100% 100%, 0 100%); }
-.m-mt-line { margin: 0; font: 600 18px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
-@media (prefers-reduced-motion: no-preference) { .m-mt-pop { animation: m-mt-pop .4s var(--wl-ease-enter) both; } }
-@keyframes m-mt-pop { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
-.m-mt-panel { position: absolute; z-index: 4; left: 50%; bottom: 64px; width: 900px; margin-left: -450px; padding: 16px 22px 14px; border-radius: 20px; background: rgba(255, 255, 255, .95); box-shadow: 0 18px 36px rgba(15, 42, 61, .2); display: grid; gap: 12px; justify-items: center; }
-.w-main[data-layout="meeting"] .m-mt-panel .w-instruction { margin: 0; font: 800 22px/1.2 var(--wl-font-ui); letter-spacing: 0; color: var(--wl-ink); text-align: center; }
-.m-mt-roles { display: flex; gap: 16px; }
-.m-mt-role-btn { min-width: 250px; min-height: 54px; border-radius: 14px; border: 2px solid transparent; font: 800 18px/1 var(--wl-font-ui); cursor: pointer; }
-.m-mt-role-btn[data-role="pain"] { background: var(--wl-keypill-bg); color: var(--wl-teal-ink); } .m-mt-role-btn[data-role="funds"] { background: var(--m-funds-bg); color: var(--wl-navy); }
-.m-mt-role-btn:hover:not(:disabled) { border-color: var(--wl-navy); } .m-mt-role-btn:focus-visible { outline: var(--wl-focus); outline-offset: 2px; }
-.m-mt-role-btn[data-result="correct"] { border-color: var(--wl-teal); box-shadow: 0 0 0 4px var(--wl-teal-glow); } .m-mt-role-btn[data-result="wrong"] { border-color: var(--wl-error); }
-.m-mt-role-btn:disabled { cursor: default; }
-.m-mt-dots { display: flex; gap: 8px; } .m-mt-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--wl-line-strong); }
-.m-mt-dots i[data-state="done"] { background: var(--wl-teal); } .m-mt-dots i[data-state="now"] { background: var(--wl-white); box-shadow: 0 0 0 2px var(--wl-teal); }
-.m-mt-band { width: 100%; } .m-mt-band .w-band { margin: 0; }
-.m-mt-pitch { margin: 0; text-align: center; font: 600 19px/1.9 var(--wl-font-ui); color: var(--wl-ink); }
-.m-mt-select { min-height: 44px; padding: 0 10px; border: 2px solid var(--wl-teal); border-radius: 10px; background: var(--wl-white); font: 700 17px/1 var(--wl-font-ui); color: var(--wl-ink); }
+
+
+ 
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+
 
 /* ---------- pairPlus (C2, E2): identical done boxes, longer branches, a three-way fork ---------- */
 .w-stage:is([data-styles~="library-match"], [data-styles~="three-way"]) .w-sit-row { align-items: stretch; }
@@ -1080,7 +1079,7 @@
 .m-t3-draw2 .ax { stroke: rgba(255, 255, 255, .5); stroke-width: 2.5; stroke-linecap: round; }
 
 /* G1: a wider ring, so it frames the face instead of cutting it */
-.m-mt-ring { width: 156px; height: 156px; margin: -78px 0 0 -78px; }
+
 /* O3 (Noy, 25 Nov 2026): "Who you met" narrower, more room and weight for the right side (what to open, your pain) */
 .m-prep { grid-template-columns: 290px minmax(0, 1fr); gap: 36px; }
 .m-prep-have .m-prep-card-head h2 { font-size: 22px; }
@@ -1122,12 +1121,10 @@
 .m-fish .m-fish-head b, .m-fish-sort .m-fish .m-fish-head b { font-size: 16px; line-height: 1.2; }
 .w-stage[data-ground="dots"] .m-fish-headlabel { color: var(--wl-teal-ink); }/* G1: the ring on the speaker's face, sized per person (content people[].ring); the rest of the room dims so the
    speaker is unmistakable; the wave moves while the line plays */
-.m-mt-ring, .m-mt-ring[style] { width: var(--r, 140px); height: var(--r, 140px); margin: calc(var(--r, 140px) / -2) 0 0 calc(var(--r, 140px) / -2);
-  box-shadow: 0 0 0 3px var(--wl-turquoise), 0 0 34px rgba(90, 179, 170, .7), 0 0 0 2400px rgba(8, 20, 30, .34);
-  transition: left .45s var(--wl-ease-enter), top .45s var(--wl-ease-enter), width .45s var(--wl-ease-enter), height .45s var(--wl-ease-enter), margin .45s var(--wl-ease-enter); }
-.m-mt-ring[hidden] { display: none; }
-@media (prefers-reduced-motion: no-preference) { .m-mt-sound[data-playing="true"] .m-mt-wave { animation: m-mt-wave .9s ease-in-out infinite alternate; } }
-@keyframes m-mt-wave { from { opacity: .45; transform: scaleY(.7); } to { opacity: 1; transform: scaleY(1); } }/* O3: the left box a touch wider, so "Who you met" and "Persona cards" each stay on one line */
+
+
+
+/* O3: the left box a touch wider, so "Who you met" and "Persona cards" each stay on one line */
 .m-prep { grid-template-columns: 330px minmax(0, 1fr); gap: 30px; }
 .m-prep-people .m-prep-card-head h2, .m-prep-people .m-prep-link { white-space: nowrap; }/* O3: with the "Saved" strip the boxes stay clear of Previous / Next */
 .m-prep { top: 166px; }
@@ -1135,12 +1132,12 @@
 .m-t3-text { font-size: 18px; white-space: nowrap; }
 .m-t3-case { margin-top: 8px; padding-top: 8px; }/* G1, answered: the feedback card beside the two choices (not under them), so the panel keeps its height and the
    speaker's face stays clear */
-.m-mt-panel[data-answered="true"] { grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: center; }
-.m-mt-panel[data-answered="true"] .w-instruction, .m-mt-panel[data-answered="true"] .m-mt-dots { grid-column: 1 / -1; }
-.m-mt-panel[data-answered="true"] .m-mt-roles { flex-direction: column; gap: 8px; }
-.m-mt-panel[data-answered="true"] .m-mt-role-btn { min-width: 210px; min-height: 44px; }
-.m-mt-panel[data-answered="true"] .m-mt-band { grid-column: 2; grid-row: 2; }
-.m-mt-panel[data-answered="true"] .m-mt-dots { grid-row: 3; }/* F0 round 4: three drawings as the focus, a name and one line under each; the block centred in the room left */
+
+
+
+
+
+/* F0 round 4: three drawings as the focus, a name and one line under each; the block centred in the room left */
 .m-t3-wrap { top: 196px; }
 .m-t3-col { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
 .m-t3-draw2 { width: 300px; height: 198px; margin-bottom: 18px; }
@@ -1169,83 +1166,78 @@
 
 /* H1 stamps: the pile, one document with the stamps under it, the four trays */
 .m-st { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 172px; height: 380px; display: grid; grid-template-columns: 170px minmax(0, 1fr) 330px; gap: 44px; align-items: start; }
-.m-st-pile { position: relative; height: 210px; margin-top: 20px; }
-.m-st-pile i { position: absolute; inset: 0 0 30px; border-radius: 8px; background: var(--wl-white); border: 1px solid var(--wl-line); box-shadow: 0 6px 14px rgba(15, 42, 61, .1); }
-.m-st-pile i:nth-child(1) { transform: rotate(-6deg) translate(-6px, 10px); } .m-st-pile i:nth-child(2) { transform: rotate(4deg) translate(4px, 6px); } .m-st-pile i:nth-child(3) { transform: rotate(-2deg); }
-.m-st-pile[data-left="2"] i:nth-child(1), .m-st-pile[data-left="1"] i:nth-child(-n+2), .m-st-pile[data-left="0"] i { display: none; }
-.m-st-left { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font: 700 16px/1.2 var(--wl-font-ui); color: var(--wl-muted); }
-.m-st-centre { display: grid; gap: 22px; justify-items: center; }
-.m-st-doc { position: relative; width: 100%; max-width: 470px; min-height: 236px; padding: 24px 28px; border-radius: 10px; background: var(--wl-white); border: 1px solid var(--wl-line); box-shadow: 0 30px 60px rgba(15, 42, 61, .18); }
-.m-st-kind { font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-muted); }
-.m-st-title { margin: 8px 0 8px; font: 800 28px/1.15 var(--wl-font-ui); color: var(--wl-ink); }
-.m-st-line { margin: 0; font: 400 18px/1.4 var(--wl-font-ui); color: var(--wl-text-2); }
-.m-st-rules { margin-top: 14px; display: grid; gap: 10px; } .m-st-rules i { height: 8px; border-radius: 4px; background: var(--wl-stone); }
-.m-st-rules i:nth-child(2) { width: 78%; } .m-st-rules i:nth-child(3) { width: 60%; }
-.m-st-mark { --c: var(--wl-teal); position: absolute; right: 24px; bottom: 26px; padding: 6px 14px; border: 4px solid var(--c); border-radius: 10px; color: var(--c); font: 800 24px/1 var(--wl-font-ui); letter-spacing: .5px; transform: rotate(-11deg); background: rgba(255, 255, 255, .85); }
-.m-st-mark[data-tier="public"] { --c: var(--wl-teal-ink); } .m-st-mark[data-tier="internal"] { --c: var(--wl-teal); } .m-st-mark[data-tier="confidential"] { --c: var(--wl-navy); } .m-st-mark[data-tier="restricted"] { --c: var(--wl-error); }
-.m-st-stamps { display: flex; justify-content: center; gap: 14px; }
-.m-st-stamp { --c: rgb(207, 233, 229); display: grid; justify-items: center; gap: 6px; width: 112px; padding: 8px 4px 10px; border: 2px solid transparent; border-radius: 14px; background: transparent; cursor: pointer; font: 800 15px/1.1 var(--wl-font-ui); color: var(--wl-ink); }
-.m-st-stamp[data-tier="internal"] { --c: var(--wl-turquoise); } .m-st-stamp[data-tier="confidential"] { --c: rgb(46, 106, 147); } .m-st-stamp[data-tier="restricted"] { --c: var(--wl-coral); }
-.m-st-handle { width: 26px; height: 32px; border-radius: 13px 13px 6px 6px; background: rgb(107, 90, 74); }
-.m-st-foot { width: 92px; height: 24px; margin-top: -4px; border-radius: 8px; background: var(--c); box-shadow: 0 4px 0 rgba(0, 0, 0, .15); }
-.m-st-stamp:hover:not(:disabled) { border-color: var(--wl-line-strong); background: var(--wl-white); }
-.m-st-stamp:focus-visible { outline: var(--wl-focus); outline-offset: 2px; }
-.m-st-stamp:disabled { cursor: default; }
-.m-st-stamp[data-result="wrong"] { opacity: .45; border-color: var(--wl-error); }
-.m-st-stamp[data-result="correct"] { border-color: var(--wl-teal); background: var(--wl-white); }
-@media (prefers-reduced-motion: no-preference) {
-  .m-st-press { animation: m-st-press .7s cubic-bezier(.3, .6, .3, 1); }
-  .m-st-mark:not([hidden]) { animation: m-st-mark .3s .3s both; }
-  .m-st-new { animation: m-rise .45s var(--wl-ease-enter) both; }
-  .m-st-out { transition: transform .55s cubic-bezier(.5, 0, .3, 1), opacity .55s; transform: translate(420px, 40px) scale(.15); opacity: 0; }
-}
-@keyframes m-st-press { 0% { transform: none; } 40% { transform: translateY(-150px); } 55% { transform: translateY(-128px) scaleY(.92); } 100% { transform: none; } }
-@keyframes m-st-mark { from { opacity: 0; transform: rotate(-11deg) scale(1.5); } to { opacity: 1; transform: rotate(-11deg) scale(1); } }
-.m-st-trays { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.m-st-tray { --c: rgb(207, 233, 229); display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 78px; padding: 8px 16px; border-radius: 14px; background: var(--wl-white); border: 1px solid var(--wl-line); border-left: 8px solid var(--c); box-shadow: var(--wl-card-shadow); }
-.m-st-tray[data-tier="internal"] { --c: var(--wl-turquoise); } .m-st-tray[data-tier="confidential"] { --c: rgb(46, 106, 147); } .m-st-tray[data-tier="restricted"] { --c: var(--wl-coral); }
-.m-st-tray > b { font: 800 18px/1.1 var(--wl-font-ui); color: var(--wl-ink); }
-.m-st-in { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
-.m-st-in li { display: flex; align-items: center; gap: 6px; font: 600 14px/1.25 var(--wl-font-ui); color: var(--wl-correct-head); }
-.m-st-in li svg { flex: none; color: var(--wl-teal); }
+
+
+  
+
+
+
+
+
+
+
+ 
+ 
+
+   
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
 
 /* H4 the gauge: the four rows left, the dial and the time bar right */
-.m-ga { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 168px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: start; }
-.m-ga-left { display: grid; gap: 14px; }
-.m-ga-opp { margin: 0; padding: 12px 18px; border-radius: 12px; background: var(--wl-keypill-bg); font: 700 19px/1.3 var(--wl-font-ui); color: var(--wl-ink); }
-.m-ga-opp span { display: block; margin-bottom: 2px; font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-teal-ink); }
-.m-ga-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.m-ga-row { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 16px; align-items: center; padding: 10px 16px; border-radius: 12px; background: var(--wl-white); border: 1px solid var(--wl-line); box-shadow: var(--wl-card-shadow); }
-.m-ga-row h2 { margin: 0; font: 800 19px/1.2 var(--wl-font-ui); color: var(--wl-ink); }
-.m-ga-row p { margin: 2px 0 0; font: 400 16px/1.35 var(--wl-font-ui); color: var(--wl-text-2); }
-.m-ga-row p.m-ga-fact { font-weight: 700; color: var(--wl-teal-ink); }
-.m-ga-seg { display: grid; grid-template-columns: repeat(3, 44px) minmax(0, 1fr); border: 1.5px solid var(--wl-line-strong); border-radius: 10px; overflow: hidden; }
-.m-ga-opt { min-height: 44px; border: 0; border-right: 1.5px solid var(--wl-line-strong); background: var(--wl-white); font: 800 16px/1 var(--wl-font-ui); color: var(--wl-text-2); cursor: pointer; }
-.m-ga-opt:last-child { border-right: 0; font-size: 15px; }
-.m-ga-opt:hover { background: var(--wl-stone); }
-.m-ga-opt:focus-visible { outline: var(--wl-focus); outline-offset: -3px; }
-.m-ga-opt[aria-checked="true"] { background: var(--wl-o1-ground); color: var(--wl-white); }
-.m-ga-ask[aria-checked="true"] { background: var(--wl-navy); }
-.m-ga-right { display: grid; gap: 22px; }
-.m-ga-dial { display: grid; justify-items: center; }
-.m-ga-svg { width: 280px; height: 158px; overflow: visible; }
-.m-ga-track, .m-ga-fill { fill: none; stroke-width: 22; stroke-linecap: round; }
-.m-ga-track { stroke: var(--wl-stone); }
-.m-ga-fill { stroke: var(--wl-coral); stroke-dasharray: 0.01 100; transition: stroke-dasharray .8s var(--wl-ease-enter), stroke .3s; }
-.m-ga-right[data-level="mid"] .m-ga-fill { stroke: rgb(232, 170, 84); } .m-ga-right[data-level="high"] .m-ga-fill { stroke: var(--wl-teal); }
-.m-ga-needle { transform-origin: 150px 150px; transition: transform .8s var(--wl-ease-enter); }
-.m-ga-needle path { stroke: var(--wl-o1-ground); stroke-width: 6; stroke-linecap: round; }
-.m-ga-hub { fill: var(--wl-o1-ground); }
-.m-ga-score { margin: 4px 0 0; font: 800 52px/1 var(--wl-font-ui); color: var(--wl-ink); } .m-ga-score span { font-size: 24px; color: var(--wl-muted); }
-.m-ga-cap { margin: 4px 0 0; font: 700 16px/1.2 var(--wl-font-ui); color: var(--wl-text-2); }
-.m-ga-open { margin: 2px 0 0; min-height: 20px; font: 600 15px/1.2 var(--wl-font-ui); color: var(--wl-navy); }
-.m-ga-time-label { margin: 0 0 8px; font: 700 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-muted); }
-.m-ga-track2 { position: relative; height: 16px; border-radius: 8px; background: var(--wl-stone); }
-.m-ga-time-fill { position: absolute; inset: 0 auto 0 0; width: 20%; border-radius: 8px; background: linear-gradient(90deg, var(--wl-turquoise), var(--wl-coral)); transition: width .8s var(--wl-ease-enter); }
-.m-ga-ticks { display: flex; justify-content: space-between; margin: 8px 0 0; font: 700 15px/1 var(--wl-font-ui); color: var(--wl-text-2); }
-.m-ga-key { margin: 0; font: 600 17px/1.4 var(--wl-font-ui); color: var(--wl-ink); }
-.m-ga-still :is(.m-ga-fill, .m-ga-needle, .m-ga-time-fill) { transition: none; }
-@media (prefers-reduced-motion: reduce) { .m-ga-fill, .m-ga-needle, .m-ga-time-fill { transition: none; } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+ 
+
+
+
+
+
+
+
+
+
 
 /* H3 the podcast: the kit's DM podcast (src/templates/dm2.js), its styles as in DM M2 L2 (dm.css S26) */
 .d-head { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 30px; }
@@ -1276,21 +1268,21 @@
 .d2-tr-gap { width: 26px; }/* H1, H4: the feedback card floats between Previous and Next; H4 tighter, so the rows end above it */
 .m-float { z-index: 5; }
 .m-st { top: 164px; }
-.m-st-doc { min-height: 214px; padding: 22px 26px; }
-.m-st-centre { gap: 16px; }
-.m-ga { top: 160px; gap: 48px; }
-.m-ga-left { gap: 10px; }
-.m-ga-opp { padding: 9px 16px; }
-.m-ga-rows { gap: 8px; }
-.m-ga-row { padding: 6px 14px; }
-.m-ga-row p { font-size: 15px; }
-.m-ga-track { stroke: var(--wl-line-strong); }
-.m-ga-right { gap: 14px; }
-.m-ga-svg { width: 230px; height: 130px; }
-.m-ga-score { font-size: 44px; } .m-ga-score span { font-size: 21px; }
-.m-ga-key { font-size: 16px; }.m-st { height: auto; }
+
+
+
+
+
+
+
+
+
+
+
+ 
+.m-st { height: auto; }
 .m-st[data-done="true"] { grid-template-columns: minmax(0, 560px); justify-content: center; }
-.m-st[data-done="true"] > :not(.m-st-trays):not(.m-st-right) { display: none; }/* H3: the transcript ends above Previous / Next (it scrolls inside) */
+/* H3: the transcript ends above Previous / Next (it scrolls inside) */
 .d2-pod-tr { max-height: 360px; }/* the card's save note (round 4, 29 Nov 2026): small, at the foot of the steps pane, on every card screen */
 .m-oc-side { display: flex; flex-direction: column; }
 .m-oc-savenote { margin: auto 0 0; padding-top: 14px; display: flex; gap: 8px; align-items: flex-start; font: 600 14px/1.4 var(--wl-font-ui); color: var(--wl-aqua-text); }
@@ -1299,26 +1291,26 @@
 .m-tc-line { top: 372px; }.m-tc[data-beat="3"] { height: 230px; }
 /* ==================== chapters 9 to 11 (round 5, 29 Nov 2026) ==================== */
 /* the shared head with a context line (I1, J1, K1, K2): the line under the heading, plain, never crowded */
-.m-wc-context, .m-af-context, .m-cl-context { margin: 10px 0 0; max-width: 860px; font: 400 19px/1.5 var(--wl-font-ui); color: var(--wl-text-2); }
-.m-wc-context b, .m-cl-context b { color: var(--wl-ink); }
+.m-af-context, .m-cl-context { margin: 10px 0 0; max-width: 860px; font: 400 19px/1.5 var(--wl-font-ui); color: var(--wl-text-2); }
+.m-cl-context b { color: var(--wl-ink); }
 .w-stage[data-ground="darkblur"] .m-af-context { color: var(--wl-glass-text); } .m-af-context b { color: var(--wl-white); }
 
 /* I1 worked card: the slide's table, the model grey, Robert's column lit */
 .m-wc { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 214px; }
-.m-wc-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; background: var(--wl-white); box-shadow: var(--wl-card-shadow); font: 400 16px/1.3 var(--wl-font-ui); }
-.m-wc-table thead th { padding: 10px 16px; text-align: left; font: 800 15px/1.2 var(--wl-font-ui); color: var(--wl-white); background: var(--wl-o1-ground); }
-.m-wc-table thead th small { display: block; margin-top: 2px; font: 600 14px/1.2 var(--wl-font-label); color: var(--wl-aqua-text); }
-.m-wc-table thead th.m-wc-you-h { background: var(--wl-teal-ink); } .m-wc-table thead th.m-wc-you-h small { color: var(--wl-white); }
-.m-wc-table tbody th { width: 150px; padding: 6px 16px; text-align: left; font: 800 15px/1.2 var(--wl-font-ui); color: var(--wl-ink); border-top: 1px solid var(--wl-line); }
-.m-wc-table td { padding: 6px 16px; border-top: 1px solid var(--wl-line); vertical-align: middle; }
-.m-wc-model { width: 380px; color: var(--wl-muted); background: var(--wl-stone); }
-.m-wc-given { color: var(--wl-ink); }
-.m-wc-select { width: 100%; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1.5px solid var(--wl-turquoise); background: var(--wl-keypill-bg); font: 600 15.5px/1 var(--wl-font-ui); color: var(--wl-teal-ink); cursor: pointer; }
-.m-wc-select:focus-visible { outline: var(--wl-focus); outline-offset: 2px; }
-.m-wc-you[data-result="correct"] .m-wc-select { border-color: var(--wl-teal); background: var(--wl-white); color: var(--wl-ink); }
-.m-wc-you[data-result="wrong"] .m-wc-select { border-color: var(--wl-error); background: var(--wl-error-bg); color: var(--wl-ink); }
-.m-wc-right { margin: 4px 0 0; font: 600 14px/1.35 var(--wl-font-ui); color: var(--wl-correct-head); }
-.m-wc-you[data-result="wrong"] .m-wc-right { color: var(--wl-error); }
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
 
 /* I2: the stamp, the card filed into the folder, then the done panel */
 .m-oc-paper { position: relative; }
@@ -1434,12 +1426,12 @@
 @media (prefers-reduced-motion: no-preference) { .m-br-in { animation: m-br-deal 1s cubic-bezier(.2, .75, .2, 1) var(--d, 0ms) both; } }
 @keyframes m-br-deal { from { transform: translate(var(--fx), var(--fy)) scale(.3); opacity: 0; } 20% { opacity: 1; } to { transform: none; opacity: 1; } }/* I1: compact rows; after Check the why sits beside the choice, not under it, so the table keeps its height */
 .m-wc { top: 210px; }
-.m-wc-table thead th { padding: 8px 16px; }
-.m-wc-table tbody th, .m-wc-table td { padding: 4px 16px; height: 40px; }
-.m-wc-select { min-height: 34px; }
-.m-wc-you:has(.m-wc-select) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 12px; align-items: center; }
-.m-wc-you:has(.m-wc-right[hidden]) { grid-template-columns: 1fr; }
-.m-wc-right { margin: 0; font-size: 14px; line-height: 1.25; }/* J1 round 5b: the context on one line; the draft starts higher; the slide's line takes the flags' place, large */
+
+
+
+
+
+/* J1 round 5b: the context on one line; the draft starts higher; the slide's line takes the flags' place, large */
 .m-af-context { max-width: none; }
 .m-af { top: 196px; }
 .m-af-row { min-height: 44px; padding: 6px 18px; }
@@ -1454,7 +1446,7 @@
 .m-br-folder .fb { fill: rgb(35, 85, 120); } .m-br-folder .ff { fill: rgb(52, 120, 160); }
 /* I1: a little tighter, so the feedback card never touches the table */
 .m-wc { top: 204px; }
-.m-wc-table tbody th, .m-wc-table td { height: 38px; }/* fix (round 5): the one-heading film moves its heading with padding, not a margin (a margin collapsed through the head
+/* fix (round 5): the one-heading film moves its heading with padding, not a margin (a margin collapsed through the head
    block and pushed the whole player down into Previous / Next); E3's parts start under its context line */
 .w-video-head > .w-instruction:only-child { margin-top: 0; }
 .w-video-head:has(> .w-instruction:only-child) { box-sizing: border-box; padding-top: 28px; }
@@ -1508,14 +1500,14 @@
 .m-fish-label .m-fish-placed li[data-result="moved"] { padding: 2px 6px; border: 1.5px dashed var(--wl-teal); border-radius: 8px; }
 /* H1 two Checks (Noy, 29 Nov 2026): Check and the feedback sit under the trays, in the flow (no floating card); a stamped
    document is a small button back to the pile; red after the first Check; dashed where the lesson moved it */
-.m-st-right { display: grid; gap: 12px; align-content: start; }
-.m-st-act { display: grid; gap: 10px; } .m-st-act .w-band { margin: 0; }
-.m-st[data-done="true"] > :not(.m-st-right) { display: none; }
-.m-st-back { display: block; width: 100%; padding: 3px 8px; border-radius: 7px; border: 1px solid var(--wl-card-line); background: var(--wl-white); text-align: left; font: 600 14px/1.25 var(--wl-font-ui); color: var(--wl-ink); cursor: pointer; }
-.m-st-back:hover { border-color: var(--wl-navy); } .m-st-back:focus-visible { outline: 3px solid var(--wl-navy); outline-offset: 2px; }
-.m-st-in li[data-result="wrong"] .m-st-back { border: 2px solid var(--wl-error); background: rgb(253, 236, 234); }
-.m-st-in li[data-result="open"], .m-st-in li[data-result="wrong"] { display: block; }
-.m-st-in li[data-result="moved"] { padding: 2px 6px; border: 1.5px dashed var(--wl-teal); border-radius: 7px; }
+
+ 
+
+
+ 
+
+
+
 /* J1 two Checks (Noy, 29 Nov 2026): Check and the feedback under the flags, in the flow; a red row after the first Check;
    a dashed row where the lesson flagged a field the learner missed */
 .m-af-act { display: grid; gap: 10px; margin-top: 12px; } .m-af-act .w-band { margin: 0; }
@@ -1523,16 +1515,16 @@
 .m-af-row[data-flagged="moved"] { outline: 1.5px dashed var(--wl-teal); outline-offset: -3px; }
 
 /* H1: shorter trays so Check sits above the footer */
-.m-st-trays { gap: 8px; } .m-st-tray { min-height: 62px; }
+ 
 /* H1 after the pile: the four trays as two columns, so the trays, Check and the feedback stay above the footer */
 .m-st[data-done="true"] { grid-template-columns: minmax(0, 900px); justify-content: center; }
-.m-st[data-done="true"] .m-st-trays { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.m-st[data-done="true"] .m-st-act { justify-items: center; }
+
+
 /* tests (29 Nov 2026): the SVG labels on the three-tool drawings say their colour as text colour too (the contrast
    check reads color); the coral badges carry white text, so they take the error red (5.9:1); targets at least 44px */
 .m-t3-draw2 .lb { color: var(--wl-white); } .m-t3-draw2 .wt { color: var(--wl-turquoise); }
 .m-af-pin, .m-fh-doc span { background: var(--wl-error); }
-.m-wc-select { min-height: 44px; }
+
 .m-sc-btn { min-height: 44px; }
 .m-af-flag { background: var(--wl-error); }
 /* I2 (and every card step with lines already done): a little less air in the paper so the card stays inside the stage */
@@ -1545,11 +1537,11 @@
 /* B1 at its stop: the film's bar stays above Previous / Next */
 .w-main[data-layout="video"] .w-video-head { margin-top: 0; }
 /* H1: a stamped document is a full 44px target */
-.m-st-back { min-height: 44px; display: flex; align-items: center; }
-.m-st-in { gap: 4px; }
+
+
 /* I1: the selects sit in 44px rows, the table a little tighter */
-.m-wc-table tbody th, .m-wc-table td { height: 44px; padding-top: 0; padding-bottom: 0; }
-.m-wc-table thead th { padding: 6px 16px; }
+
+
 /* I2 and K1/K3: "open in a new tab" is a full target */
 .m-oc-openfile { display: inline-flex; align-items: center; min-height: 44px; }
 /* K2: the feedback in the flow under the right column (it has the fewer lines), above the footer */
@@ -1557,17 +1549,17 @@
 .m-sc-act .w-band { margin: 0; }
 /* student review fixes (30 Nov 2026) */
 .m-oc-note { margin: -2px 0 0; font: 600 14px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
-.m-ga-scale { margin: 10px 0 0; font: 700 15px/1.3 var(--wl-font-ui); color: var(--wl-teal-ink); }
-.m-ga-act { margin-top: 10px; } .m-ga-act .w-band { margin: 0; }
-.m-mt-note { margin: 0 0 10px; text-align: center; font: 600 17px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
+
+ 
+
 /* fit (30 Nov 2026) */
 /* I1: the feedback under the table; given rows (no select) shorter, the heading a little smaller on this layout */
-.w-main[data-layout="workedcard"] .w-instruction { font-size: 42px; }
+
 .m-wc { top: 186px; }
-.m-wc-table tbody tr:not(:has(select)) th, .m-wc-table tbody tr:not(:has(select)) td { height: 32px; }
-.m-wc-act { margin-top: 8px; } .m-wc-act .w-band { margin: 0; }
+
+ 
 /* H4: a smaller dial so the feedback fits under the time bar */
-.m-ga-right { gap: 8px; } .m-ga-svg { width: 190px; height: 106px; } .m-ga-score { font-size: 38px; }
+  
 /* K2: three columns of three, so the list is short and the feedback sits under it */
 .m-sc { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; }
 .m-sc-item { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; }
@@ -1575,9 +1567,9 @@
 .m-sc-item { grid-template-columns: minmax(0, 1fr) auto; }
 /* I1: a one-line table head and the table a little higher, so the feedback ends above Previous / Next */
 .m-wc { top: 168px; }
-.m-wc-table thead th small { display: inline; margin: 0 0 0 8px; }
-.m-wc-table thead th { padding: 8px 16px; }
-.m-wc-act { margin-top: 6px; }
+
+
+
 /* I1 without its pill (the step name says "Example card"): the table right under the context line */
 .m-wc { top: 132px; }
 /* second student review fixes (30 Nov 2026) */
@@ -1589,7 +1581,7 @@
 .m-fish-sort .m-fish .m-fish-head b { background: rgb(223, 238, 236); border-radius: 6px; padding: 0 4px; }
 .m-fish-sort .m-fish-label { width: 205px; }
 /* H4: when the feedback shows, it takes the key line's place (the time bar says the same) */
-.m-ga-right:has(.w-band[data-strip="on"]) .m-ga-key { display: none; }
+
 /* D1: slide 6's note under the cards */
 .m-cats-note { margin: 18px 0 0; font: 600 17px/1.4 var(--wl-font-ui); color: var(--wl-teal-ink); }
 /* F6: the Pareto chart from the fishbone: Process 2, Data 2, People 1, Tools 1, Policy 0, External 0, labelled */
@@ -1604,8 +1596,8 @@
 .m-fish-row .m-fish-tray .m-fish-card { padding: 4px 10px; line-height: 1.25; min-height: 44px; }
 .m-fish-bandbox .w-band { min-width: 0 !important; width: 100% !important; margin: 0 !important; }
 /* H1 (Noy, 30 Nov 2026: "it should look like a real stamp on the document"): a bigger inked stamp with a double rim */
-.m-st-mark { padding: 8px 18px; font-size: 30px; border-width: 4px; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .9), inset 0 0 0 5px var(--c); background: rgba(255, 255, 255, .7); }
-.m-st-in li { border-left: 4px solid var(--c, transparent); padding-left: 6px; }
+
+
 /* E4, I2 (Noy, 30 Nov 2026: "the card text is blurry"): the card ends flat; a 3D tilt left its text soft */
 .m-oc { transform: none; }
 @keyframes m-oc-rise { 0% { transform: translate(0, 230px) scale(.22); opacity: 0; } 20% { opacity: 1; } 100% { transform: none; opacity: 1; } }
@@ -1637,8 +1629,8 @@
 .m-fish-bandbox { display: flex; justify-content: center; }
 .m-fish-bandbox .w-band { max-width: 680px; margin: 0 auto !important; }
 /* I1: a row grows with its "why" line instead of running into the next row */
-.m-wc-table tbody th, .m-wc-table td { height: auto !important; padding-top: 2px; padding-bottom: 2px; }
-.m-wc-right { line-height: 1.25; }
+
+
 /* J1: a tighter left column, so the feedback after the first Check stays above Previous */
 .m-af-prompt { padding: 10px 14px; } .m-af-prompt q { font-size: 14px; line-height: 1.35; }
 .m-af-act { margin-top: 8px; gap: 8px; }
@@ -1656,8 +1648,8 @@
 .m-fh-file { gap: 8px; }
 .m-fh-doc > i:nth-of-type(5) { display: none; }
 /* H4 (round 11): the why line under the heading; the task moves down to make room */
-.m-ga-why { margin: 6px 0 0; font: 600 19px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
-.w-main[data-layout="gauge"] .m-ga { top: 188px; }
+
+
 /* O2 coach demo (Noy, 30 Nov 2026, round 11, sketch approved): while the coach opens by itself, the screen dims
    around it, so the eye goes to the coach and the robot; the dim goes with the demo */
 .w-stage:has(.w-coach-panel[data-demo="true"])::after { content: ""; position: absolute; inset: 0; z-index: 40; background: rgba(6, 14, 22, .55); pointer-events: none; }
@@ -1669,9 +1661,9 @@
 .w-stage:has(.w-coach-panel[data-demo="true"]) .w-bar .w-coach-launcher { z-index: 2; }
 /* H1 (third learner review, 30 Nov 2026): after the first Check the feedback ran under Next; compact trays so the
    button and the feedback end above Previous / Next */
-.m-st:not([data-done="true"]) .m-st-trays { gap: 6px; }
-.m-st:not([data-done="true"]) .m-st-tray { min-height: 52px; padding: 5px 14px; }
-.m-st:not([data-done="true"]) .m-st-right { gap: 8px; }
+
+
+
 /* F5 (third learner review): after the first Check the feedback ran off the bottom; Check and the feedback sit side
    by side under the tray, clear of Previous / Next */
 .m-fish-bandbox .w-band { display: flex !important; align-items: center; justify-content: center; gap: 16px; max-width: 900px !important; }
@@ -1683,87 +1675,84 @@
 
 /* flagCheck (templates/flagCheck.js, H1 "Week 6", Dor's note 3, Noy approved 2 Dec 2026): three opportunity cards in a
    row, each with its data, its flag and where it runs; the kit's answer-card states (picked navy, right teal, wrong red) */
-.w-main[data-layout="flagcheck"] .w-instruction { font-size: 42px; }
-.m-fc-lead { margin: 10px 0 0; max-width: 900px; font: 400 19px/1.5 var(--wl-font-ui); color: var(--wl-text-2); }
-.m-fc-lead b { color: var(--wl-ink); }
-.m-fc { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 186px; }
-.m-fc-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.w-ans.m-fc-card { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0; padding: 18px 20px 10px; border-radius: 14px; box-shadow: var(--wl-card-shadow); font: 400 15px/1.4 var(--wl-font-ui); }
-.w-ans.m-fc-card:not([data-result="correct"]):not([data-result="wrong"]):not([aria-pressed="true"]) { border: 1.5px solid var(--wl-line); }
-.m-fc-mark { position: absolute; top: 14px; right: 14px; width: 26px; height: 26px; }
-.m-fc-card .w-ans-tag { position: absolute; top: 18px; right: 50px; padding: 0; }
-.m-fc-who { display: block; padding-right: 40px; font: 700 14px/1.3 var(--wl-font-label); color: var(--wl-teal-ink); }
-.m-fc-title { display: block; margin: 6px 0 10px; padding-right: 10px; font: 800 19px/1.3 var(--wl-font-ui); color: var(--wl-ink); }
-.m-fc-card[data-result] .m-fc-who { padding-right: 150px; }
-.m-fc-row { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--wl-line); }
-.m-fc-k { font: 600 14px/1.4 var(--wl-font-ui); color: var(--wl-muted); }
-.m-fc-v { font: 500 15px/1.4 var(--wl-font-ui); color: var(--wl-ink); }
-.m-fc-flag { display: inline-block; padding: 2px 10px; border-radius: 999px; font: 700 14px/1.4 var(--wl-font-ui); }
-.m-fc-flag[data-flag="public"] { background: var(--wl-keypill-bg); color: var(--wl-teal-ink); }
-.m-fc-flag[data-flag="internal"] { background: var(--wl-teal-ink); color: var(--wl-white); }
-.m-fc-flag[data-flag="confidential"] { background: var(--wl-navy); color: var(--wl-white); }
-.m-fc-flag[data-flag="restricted"] { background: var(--wl-error); color: var(--wl-white); }
-.m-fc-fix { display: block; margin-top: 4px; font: 700 14px/1.3 var(--wl-font-ui); color: var(--wl-error); }
-.m-fc-card[data-after="other"] { opacity: .55; }
-.m-fc-act { margin: 16px auto 0; max-width: 860px; } .m-fc-act .w-band { margin: 0; }
-.m-fc-after { display: flex; gap: 10px; align-items: center; margin: 8px 0 0; font: 600 16px/1.4 var(--wl-font-ui); color: var(--wl-teal-ink); }
-.m-fc-after[hidden] { display: none; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
 
 /* markNotes (templates/markNotes.js, I1, Noy approved 2 Dec 2026): Robert's interview notes on lined paper, four
    highlighters, his card filling on the right. The marker colours are tints under ink text (contrast of the ink kept) */
-[data-mk="pain"], [data-mark="pain"], [data-drawing="pain"] { --mk: 249, 214, 92; --mks: rgb(214, 166, 24); }
-[data-mk="root"], [data-mark="root"], [data-drawing="root"] { --mk: 120, 214, 198; --mks: rgb(52, 160, 146); }
-[data-mk="opp"], [data-mark="opp"], [data-drawing="opp"] { --mk: 140, 196, 245; --mks: rgb(64, 138, 204); }
-[data-mk="donot"], [data-mark="donot"], [data-drawing="donot"] { --mk: 245, 160, 190; --mks: rgb(204, 92, 132); }
-.w-main[data-layout="marknotes"] .w-instruction { font-size: 42px; }
-.m-mk { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 146px; display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 30px; align-items: start; }
-.m-mk-svg { display: block; width: 92px; height: 24px; overflow: visible; }
-.m-mk-c { fill: var(--mks); } .m-mk-body { fill: var(--wl-o1-ground); } .m-mk-shade { fill: rgb(0, 0, 0); opacity: .12; }
-.m-mk-tray { display: flex; gap: 6px; align-items: center; margin: 0 0 6px; }
-.m-mk-tools { margin-left: auto; }
-.m-mk-pen { flex: none; white-space: nowrap; display: grid; justify-items: center; gap: 3px; padding: 6px 8px 4px; border: 0; border-radius: 12px; background: none; cursor: pointer; }
-.m-mk-pen:hover:not(:disabled) .m-mk-svg { transform: translateY(-2px); }
-.m-mk-pen[aria-pressed="true"] { background: var(--wl-white); box-shadow: 0 0 0 2.5px var(--wl-navy), 0 8px 20px rgba(15, 42, 61, .15); }
-.m-mk-pen[aria-pressed="true"] .m-mk-svg { opacity: .3; } /* the marker is in the hand */
-.m-mk-pen:disabled { cursor: default; }
-.m-mk-pen:focus-visible, .m-mk-s:focus-visible, .m-mk-modelbtn:focus-visible, .m-mk-close:focus-visible { outline: var(--wl-focus); outline-offset: 2px; }
-.m-mk-pen-name { display: flex; gap: 6px; align-items: center; font: 700 14px/1.2 var(--wl-font-ui); color: var(--wl-ink); }
-.m-mk-used { display: inline-grid; color: var(--wl-teal-ink); } .m-mk-used[hidden] { display: none; }
-.m-mk-dot { flex: none; width: 11px; height: 11px; border-radius: 3px; background: rgb(var(--mk)); }
-.m-mk-paper { position: relative; padding: 12px 26px 12px 54px; border-radius: 6px 14px 14px 6px; background: rgb(255, 253, 247); box-shadow: 0 14px 34px rgba(15, 42, 61, .16); }
-.m-mk-margin { position: absolute; left: 38px; top: 0; bottom: 0; width: 2px; background: var(--wl-turquoise); opacity: .55; }
-.m-mk-paper-h { margin: 0 0 6px; font: 700 14px/1.2 var(--wl-font-label); letter-spacing: .2px; color: var(--wl-muted); }
-.m-mk-text { margin: 0; font: 500 19px/32px var(--wl-font-ui); color: var(--wl-ink); background: repeating-linear-gradient(180deg, transparent 0 31px, var(--wl-line) 31px 32px); }
-.m-mk-s { cursor: pointer; border-radius: .5em .3em; padding: 10px 0; background-clip: content-box; } /* a 44 px tall target; the marker stays the text's height */
-.m-mk-paper[data-hand]:not([data-hand=""]) .m-mk-s:not([data-mark]):not([data-drawing]):hover { background-color: rgba(15, 42, 61, .05); }
-.m-mk-s[data-mark], .m-mk-s[data-drawing], .m-mk-v[data-filled="true"] {
-  background-image: linear-gradient(104deg, rgba(var(--mk), .5) 0%, rgba(var(--mk), .95) 1.4%, rgba(var(--mk), .7) 5.8%, rgba(var(--mk), .5) 94%, rgba(var(--mk), .85) 98.5%, rgba(var(--mk), .3) 100%),
-    linear-gradient(183deg, rgba(var(--mk), 0) 0%, rgba(var(--mk), .35) 7.9%, rgba(var(--mk), 0) 15%);
-  background-repeat: no-repeat; background-size: var(--p, 100%) 100%; -webkit-box-decoration-break: slice; box-decoration-break: slice; }
-.m-mk-s[data-mark] { transition: background-size .45s cubic-bezier(.3, .7, .4, 1); }
-.m-mk-paper[data-hand]:not([data-hand=""]) { cursor: none; }
-.m-mk-paper[data-hand]:not([data-hand=""]) .m-mk-s { cursor: none; }
-.m-mk-hand { position: fixed; z-index: 60; width: 120px; height: 31px; pointer-events: none; transform-origin: 114px 15px; transform: translate(-114px, -15px) rotate(-140deg); filter: drop-shadow(0 8px 10px rgba(15, 42, 61, .3)); }
-.m-mk-hand .m-mk-svg { width: 120px; height: 31px; }
-.m-mk-hand[hidden] { display: none; }
-.m-mk-card { position: relative; background: var(--wl-white); border-radius: 14px; box-shadow: var(--wl-card-shadow); }
-.m-mk-card-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; padding: 0 16px; border-radius: 14px 14px 0 0; background: var(--wl-teal-ink); color: var(--wl-white); }
-.m-mk-card-h p { margin: 0; } .m-mk-card-h b { font: 800 16px/1.2 var(--wl-font-ui); } .m-mk-card-h span { font: 600 14px/1.2 var(--wl-font-label); }
-.m-mk-modelbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--wl-white); font: 600 14px/1.2 var(--wl-font-ui); text-decoration: underline; cursor: pointer; }
-.m-mk-rows, .m-mk-model ul { margin: 0; padding: 0; list-style: none; }
-.m-mk-row { display: grid; grid-template-columns: 116px minmax(0, 1fr) 20px; gap: 10px; align-items: center; min-height: 38px; padding: 6px 16px; border-top: 1px solid var(--wl-line); }
-.m-mk-k { display: flex; gap: 7px; align-items: center; font: 800 14px/1.25 var(--wl-font-ui); color: var(--wl-ink); }
-.m-mk-v { justify-self: start; font: 600 15px/1.3 var(--wl-font-ui); color: var(--wl-ink); }
-.m-mk-v[data-filled="true"] { padding: .1em .35em; margin-left: -.35em; border-radius: .5em .3em; }
-.m-mk-v[data-filled="false"] { justify-self: stretch; height: 24px; border: 1.5px dashed var(--wl-line); border-radius: 6px; }
-.m-mk-given .m-mk-v { font-weight: 500; font-size: 14px; color: var(--wl-muted); }
-.m-mk-tick:not(:empty) { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--wl-teal); color: var(--wl-white); }
-.m-mk-row[data-state="moved"] .m-mk-v { outline: 1.5px dashed var(--wl-teal-ink); outline-offset: 2px; }
-.m-mk-model { position: absolute; z-index: 3; left: 0; right: 0; top: 0; border-radius: 14px; background: var(--wl-white); box-shadow: 0 18px 40px rgba(15, 42, 61, .25); }
-.m-mk-model[hidden] { display: none; }
-.m-mk-card[data-model="open"] > .m-mk-card-h, .m-mk-card[data-model="open"] > .m-mk-rows { visibility: hidden; }
-.m-mk-model-h { display: flex; align-items: center; gap: 8px; margin: 0; min-height: 46px; padding: 0 8px 0 16px; border-radius: 14px 14px 0 0; background: var(--wl-o1-ground); color: var(--wl-white); font: 600 14px/1.2 var(--wl-font-label); }
-.m-mk-model-h b { font: 800 16px/1.2 var(--wl-font-ui); }
-.m-mk-close { margin: 0 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: var(--wl-white); cursor: pointer; }
-.m-mk-act { margin-top: 10px; } .m-mk-act .w-band { margin: 0; }
-@media (prefers-reduced-motion: reduce) { .m-mk-s[data-mark] { transition: none; } .m-mk-pen:hover .m-mk-svg { transform: none; } }
+
+
+
+
+
+
+
+  
+
+
+
+
+
+ /* the marker is in the hand */
+
+
+
+ 
+
+
+
+
+
+ /* a 44 px tall target; the marker stays the text's height */
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+

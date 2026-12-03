@@ -188,16 +188,14 @@
         "tiles": "Next, locked until you open all four categories",
         "tenCards": "Next, locked until you turn your pains into cards",
         "gate": "Next, locked until you see all three ideas",
-        "meeting": "Next, locked until you answer every voice and the sentence",
+        "voices": "Next, locked until you answer every voice and the sentence",
         "tiers": "Next, locked until you finish this screen",
-        "stamps": "Next, locked until every document is stamped",
         "gauge": "Next, locked until every row has an answer",
         "download": "Next, locked until you download your cards",
         "aiFlags": "Next, locked until you flag every field that needs a fix",
         "selfCheck": "Next, locked until every line has an answer",
-        "workedCard": "Next, locked until you check your answers",
-        "flagCheck": "Next, locked until you check your answer",
-        "markNotes": "Next, locked until you check your card"
+        "spotCard": "Next, locked until you check your answer",
+        "highlight": "Next, locked until you check your card"
       },
       "need": {
         "single": "Choose an answer, then Check.",
@@ -237,15 +235,13 @@
         "tiles": "Open all four categories to continue.",
         "tenCards": "Turn your pains into cards to continue.",
         "gate": "Open the next idea to continue.",
-        "meeting": "Answer every voice, then the sentence.",
-        "stamps": "Click a stamp for every document to continue.",
+        "voices": "Answer every voice, then the sentence.",
         "gauge": "Give every row a score, or Ask IT.",
         "download": "Download your cards to continue.",
         "aiFlags": "Flag every field that needs a fix.",
         "selfCheck": "Answer every line to continue.",
-        "workedCard": "Choose every open field, then Check.",
-        "flagCheck": "Click a card, then Check.",
-        "markNotes": "Mark all four fields, then Check."
+        "spotCard": "Click a card, then Check.",
+        "highlight": "Mark all four fields, then Check."
       },
       "needCards": "Place {n} more cards.",
       "needCards1": "Place the last card.",
@@ -267,10 +263,9 @@
       "reply": "Choose a reply first",
       "row": "Click a row first",
       "fishbone": "Drag every cause first",
-      "stamps": "Stamp every document first",
       "aiFlags": "Place every flag first",
-      "card": "Click a card first",
-      "markNotes": "Use all four markers first"
+      "spotCard": "Click a card first",
+      "highlight": "Use all four markers first"
     },
     "progress": {
       "card": "Card {i} of {n}",
@@ -2746,7 +2741,7 @@
         "Round 4 (26 Nov 2026): the six lines voiced with ElevenLabs (one voice per speaker; Sarah the same voice twice), assets/audio/g1",
         "Student review (30 Nov 2026, planning/student-review/REPORT.md) #6: slide 13, the two reasons for the Pain Owner"
       ],
-      "template": "meeting",
+      "template": "voices",
       "instruction": "Listen to each one: feels the pain, or funds the fix?",
       "photo": {
         "src": "assets/img/g1-meeting.jpg",
@@ -3166,7 +3161,7 @@
     {
       "id": "H1",
       "chapter": "ch8",
-      "template": "flagCheck",
+      "template": "spotCard",
       "step": {
         "verb": "Wrong flag",
         "icon": "decide"
@@ -3207,7 +3202,7 @@
         "flag": "Flag",
         "run": "Runs on"
       },
-      "tiers": {
+      "tags": {
         "public": "Public",
         "internal": "Internal",
         "confidential": "Confidential",
@@ -3369,7 +3364,8 @@
       "sources": [
         "L3 deck slide 15 (four corners: build authorization, tool authorization, demand centralization, review and approval flow; light, Modules 3 and 6 teach it)",
         "Persona card Lin Zhao (the AI policy is still in legal review)",
-        "Round 4: the explanation lines are written for the lesson, to be checked"
+        "Round 4: the explanation lines are written for the lesson, to be checked",
+        "Noy, 3 Dec 2026: H3 stays as it was, the transcript open beside the player (templates/podOpen.js), until she decides on the podcast forms."
       ],
       "cover": {
         "src": "assets/img/h3-podcast.jpg",
@@ -3378,7 +3374,8 @@
       },
       "styles": [
         "dark-ground"
-      ]
+      ],
+      "transcriptOpen": true
     },
     {
       "id": "H4",
@@ -3563,7 +3560,7 @@
     {
       "id": "I1",
       "chapter": "ch9",
-      "template": "markNotes",
+      "template": "highlight",
       "step": {
         "verb": "Example card",
         "icon": "learn"

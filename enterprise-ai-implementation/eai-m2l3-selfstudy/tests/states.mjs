@@ -2,7 +2,7 @@
 // and shots.mjs read this list through tools/states.mjs; the keyboard walk is tests/walk.mjs).
 // STATES: [screen id, state name, async (page) => {}], each from a fresh ?reset=1&screen=ID load.
 import { shift, click, deck, pick, tile, toEnd, toStop, stop, sleep } from '../tools/state-helpers.mjs';
-const voices = (picks) => async (p) => { await shift(p); for (let i = 0; i < picks.length; i++) { await click(p, `.m-mt-role-btn[data-role="${picks[i]}"]`); if (i < picks.length - 1) await click(p, '[data-action="nextVoice"]'); } };
+const voices = (picks) => async (p) => { await shift(p); for (let i = 0; i < picks.length; i++) { await click(p, `.w-vc-role-btn[data-role="${picks[i]}"]`); if (i < picks.length - 1) await click(p, '[data-action="nextVoice"]'); } };
 
 // F5, J1: two Checks (kit 0.2.0, Noy 29 Nov 2026): place everything, then Check (H1's stamps replaced 2 Dec 2026)
 const flagAll = (fields) => async (p) => { await shift(p); await sleep(3800); for (const f of fields) { await click(p, '.m-af-flag:not([hidden])'); await click(p, `.m-af-row[data-field="${f}"]`); } };
@@ -106,10 +106,10 @@ export const STATES = [
   ['W9', 'opener', shift],
   // I1 (2 Dec 2026, Noy): mark Robert's words with highlighters; two Checks
   ['I1', 'the notes', shift],
-  ['I1', 'two marked', async (p) => { await shift(p); await click(p, '.m-mk-s[data-id="s3"]'); await click(p, '.m-mk-s[data-id="s2"]'); await sleep(600); }],
-  ['I1', 'Henrik\'s card open', async (p) => { await shift(p); await click(p, '.m-mk-modelbtn'); }],
-  ['I1', 'first check, one wiped', async (p) => { await shift(p); for (const s of ['s3', 's2', 's4', 's6']) await click(p, `.m-mk-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); await sleep(600); }],
-  ['I1', 'second check, revealed', async (p) => { await shift(p); for (const s of ['s3', 's2', 's4', 's6']) await click(p, `.m-mk-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); await click(p, '.m-mk-s[data-id="s1"]'); await click(p, '[data-action="check"]'); await sleep(600); }],
+  ['I1', 'two marked', async (p) => { await shift(p); await click(p, '.w-hl-s[data-id="s3"]'); await click(p, '.w-hl-s[data-id="s2"]'); await sleep(600); }],
+  ['I1', 'Henrik\'s card open', async (p) => { await shift(p); await click(p, '.w-hl-modelbtn'); }],
+  ['I1', 'first check, one wiped', async (p) => { await shift(p); for (const s of ['s3', 's2', 's4', 's6']) await click(p, `.w-hl-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); await sleep(600); }],
+  ['I1', 'second check, revealed', async (p) => { await shift(p); for (const s of ['s3', 's2', 's4', 's6']) await click(p, `.w-hl-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); await click(p, '.w-hl-s[data-id="s1"]'); await click(p, '[data-action="check"]'); await sleep(600); }],
   ['I2', 'last step', async (p) => { await shift(p); await sleep(3000); }],
   ['I2', 'card done', async (p) => { await fillCard(['One close checklist with owners and automatic hand-offs'])(p); await sleep(3200); }],
   /* AI Spots */
@@ -128,5 +128,5 @@ export const STATES = [
   ['K4', 'the map', async (p) => { await shift(p); await sleep(2800); }],
   ['R1', 'score', shift],
   ['END', 'end', shift],
-  ['H4', 'all rows', async (p) => { await shift(p); for (const [r, v] of [['api', 'ask'], ['bulk', 'ask'], ['sso', '0'], ['deploy', 'ask']]) await click(p, `.m-ga-row:has(#m-ga-${r}) .m-ga-opt[data-v="${v}"]`); await sleep(900); }],
+  ['H4', 'all rows', async (p) => { await shift(p); for (const [r, v] of [['api', 'ask'], ['bulk', 'ask'], ['sso', '0'], ['deploy', 'ask']]) await click(p, `.w-ga-row:has(#w-ga-${r}) .w-ga-opt[data-v="${v}"]`); await sleep(900); }],
 ];

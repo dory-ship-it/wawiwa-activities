@@ -569,6 +569,12 @@
 .d2-dt-side { display: grid; gap: 14px; padding: 22px 24px; border: 1px solid var(--wl-line); border-radius: var(--wl-radius-panel); background: var(--wl-white); box-shadow: var(--wl-panel-shadow); }
 .d2-dt-side .d2-q { font-size: 22px; }
 .d2-dt-side .d2-foot { justify-content: flex-start; }
+/* kit 0.2.5 (DM M2 L2 S30, found on 30 Nov 2026): in the side panel (340px) the feedback card's text, its verdict
+   and its "Next round" button shared one row, so the text was squeezed to one word a line and the card ran under
+   Next. Here the button gets its own row under the text, which takes the card's full width. */
+.d2-dt-side .w-strip { flex-wrap: wrap; }
+.d2-dt-side .w-strip-body { flex: 1 1 0; }
+.d2-dt-side .w-band-actions { flex: 1 0 100%; padding-left: 46px; }
 
 /* ---------- S32: from research to a work plan ---------- */
 .d2-info { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto 1fr; gap: 12px 28px; align-items: start; }
@@ -743,8 +749,8 @@
 /* the line over a heading (what this screen is: "Simulation one", "Example", the chapter's subject) is a tag */
 /* (kit 0.2.0, K4: the 8 px tinted box became A's pill, at the top of this file) */
 /* (the result screen's pass-mark line, .d-pass-note: in the kit's base, Core A6) */
-/* a film's heading sits just over the picture, not at the top of the stage */
-.w-video-head { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 16px; box-sizing: border-box; }
+/* kit 0.2.8 (Noy, 2 Dec 2026): a DM film's heading sits high under the bar, as in the template (EAI M2 L3 F4); the CX1
+   rule that pushed it down onto the picture (20 Nov) is gone, base.css places it */
 /* ---------- SIM1 (Noy, 20 Nov 2026): the simulations ---------- */
 /* which simulation this is: a tag that reads at a glance, over the case title */
 .d2-file-kicker { justify-self: start; padding: 6px 14px; border-radius: 9px; background: var(--wl-navy); font: 700 17px/normal var(--wl-font-ui); letter-spacing: .01em; text-transform: none; color: var(--wl-white); }
@@ -762,7 +768,15 @@
 .d2-pod-side .d2-pod-tr { max-height: 372px; padding: 0 6px 0 0; }
 .d2-pod-tr .d2-tr-line { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; margin: 0 0 4px; padding: 7px 10px; border: 1px solid transparent; border-radius: 12px; font: 400 16.5px/1.4 var(--wl-font-ui); color: var(--wl-body-ink); }
 .d2-pod-tr .d2-tr-line[data-now="true"] { border-color: var(--wl-turquoise); background: var(--wl-keypill-bg); color: var(--wl-ink); }
-.d2-tr-gap { width: 26px; }/* the context tag hugs its words (in a grid it would stretch) */
+.d2-tr-gap { width: 26px; }
+/* kit 0.2.8 (Noy, 2 Dec 2026): the Transcript button sits beside the speed button, on the player (as in the video
+   player); pressed, it is filled. The script opens beside the player; while it is closed the player stands alone in
+   the middle, a little larger */
+.d2-pod-trbtn[aria-pressed="true"] { background: var(--wl-white); color: var(--wl-o1-ground); }
+.d2-pod-side[hidden] { display: none; }
+.d2-podcast[data-tr="closed"] { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.d2-podcast[data-tr="closed"] .d2-pod-cover { height: 240px; }
+/* the context tag hugs its words (in a grid it would stretch) */
 .d-eyebrow { justify-self: start; width: fit-content; }
 /* a three-way stand (agree, not sure, disagree) is one row, also on a placed panel */
 .w-stage:is([data-place^="left"], [data-place^="right"]) .d2-poll:not(.d2-poll-list) .d2-poll-opts[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -806,6 +820,29 @@
 .w-main[data-layout="dm2-table"] .d2-rt-row[data-open="true"] .d2-rt-does { border: 0; background: none; }
 .w-main[data-layout="dm2-table"] .d2-rt-row[data-open="false"] .d2-rt-does { align-items: center; justify-content: center; border: 1.92px dashed var(--wl-dash); border-radius: 10px; background: var(--wl-drop-bg); }
 .w-main[data-layout="dm2-table"] .d2-rt-row[data-open="false"]:hover { border-color: var(--wl-navy); }
+/* kit 0.2.5: rows[].media, a small chart, drawing or photo beside the row's words once it opens (the words keep
+   their size; the picture is 150 x 68, a photo 150 x 72; the colours are the kit's; drawn in once on open) */
+.d2-rt-does[data-media] { gap: 12px; align-items: center; }
+.w-main[data-layout="dm2-table"] .d2-rt-row[data-open="true"] .d2-rt-does[data-media] { align-items: center; }
+.d2-rt-text { flex: 1 1 auto; min-width: 0; }
+.d2-rt-media { flex: none; display: block; width: 150px; }
+.d2-rt-chart { display: block; overflow: visible; }
+.d2-rt-axis { fill: none; stroke: var(--wl-line-strong); stroke-width: 1.5; }
+.d2-rt-mark { stroke: var(--wl-navy); stroke-width: 2; stroke-dasharray: 4 3; }
+.d2-rt-line { fill: none; stroke: var(--wl-teal); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.d2-rt-line[data-tone="navy"] { stroke: var(--wl-navy); stroke-width: 2.5; }
+.d2-rt-line[data-dashed="true"] { stroke-dasharray: 5 3; }
+.d2-rt-clabel { font: 700 14px var(--wl-font-ui); fill: var(--wl-navy); }
+.d2-rt-clabel[data-tone="teal"] { fill: var(--wl-teal-ink); }
+.d2-rt-img { display: block; width: 150px; height: 68px; object-fit: contain; }
+.d2-rt-img[data-kind="photo"] { height: 72px; object-fit: cover; border-radius: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .d2-rt-media[data-draw="true"] .d2-rt-line:not([data-dashed="true"]) { stroke-dasharray: 1; animation: d2-rt-draw 900ms var(--wl-ease-out, ease-out) both; }
+  .d2-rt-media[data-draw="true"] .d2-rt-clabel, .d2-rt-media[data-draw="true"] .d2-rt-mark, .d2-rt-media[data-draw="true"] .d2-rt-line[data-dashed="true"] { animation: d2-rt-fade 400ms 500ms ease-out both; }
+  .d2-rt-media[data-draw="true"] .d2-rt-img { animation: d2-rt-fade 450ms ease-out both; }
+}
+@keyframes d2-rt-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes d2-rt-fade { from { opacity: 0; } to { opacity: 1; } }
 /* ---------- PLAN1 (Noy, 20 Nov 2026): the example work plan, calmer ---------- */
 /* one button under the table adds the next column (it sits where the checklist's Done sits); the column headings
    read as headings, not as fields; an empty cell is plain, with no hatching */

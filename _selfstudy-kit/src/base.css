@@ -438,13 +438,14 @@ textarea.w-input { height: 115.2px; min-height: 115.2px; }
 /* the column (heading block, frame, player bar) and the side panel (transcript or stop) bottom-aligned
    in one row, centred on the stage. Sizes in stage px from main's height:
      --v-room   main below the column's top and its heading, less the player bar
-     closed     the frame about 60% of the stage width, at most as high as main allows (the bar may reach
-                the stage foot here: Previous and Next stay clear at its sides)
-     open/stop  about 55%, and the bar stays clear above Previous / Next (72.32 = 17.92 + 44 + 10.4) */
+     every state  about 55% of the stage width, and the bar stays clear above Previous / Next (72.32 = 17.92 +
+                  44 + 10.4), so the same frame fits beside an open panel */
 .w-main[data-layout="video"] { --v-top: 17.92px; --v-head: 104.96px; --v-ctrl: 51.2px; --v-gap: 20.48px;
   --v-room: calc(720px - var(--wl-bar-h) - var(--v-top) - var(--v-head) - var(--v-ctrl));
-  --v-w: min(calc(var(--w-stage-w, 1280px) * .6), calc((var(--v-room) - 17.92px) * 16 / 9)); }
-.w-main[data-layout="video"]:is([data-side="open"], [data-side="stop"]) { --v-w: min(calc(var(--w-stage-w, 1280px) * .55), calc((var(--v-room) - 72.32px) * 16 / 9)); }
+  --v-w: min(calc(var(--w-stage-w, 1280px) * .55), calc((var(--v-room) - 72.32px) * 16 / 9)); }
+/* kit 0.2.8 (Noy, 2 Dec 2026: "a fixed height for the films' heading and for the film's frame"): one frame size in
+   every state, closed, transcript open or a stop (about 699 x 393 on the 1280 stage), so the frame never grows or
+   shrinks; it only slides left when a panel opens beside it. The heading block keeps one height and one type size */
 .w-player { position: absolute; left: 0; right: 0; top: var(--v-top); display: flex; justify-content: center; align-items: flex-end; gap: var(--v-gap); }
 .w-player-col { flex: none; width: var(--v-w); }
 /* the heading block: the instruction (h1), the meta line, "Watch for:" */
@@ -456,8 +457,6 @@ textarea.w-input { height: 115.2px; min-height: 115.2px; }
 .w-guiding b { font-weight: 700; color: var(--wl-aqua-text); }
 /* QA1: in the narrower column (a stop or the transcript open) the heading block keeps its height: the
    h1 on one line, a touch smaller, and "Watch for" smaller too, so neither slips under the frame */
-.w-main[data-layout="video"]:is([data-side="open"], [data-side="stop"]) .w-video-head .w-instruction { font-size: 26.88px; white-space: nowrap; }
-.w-main[data-layout="video"]:is([data-side="open"], [data-side="stop"]) .w-guiding { font-size: 16.64px; line-height: 1.3; }
 /* the frame: never cropped (contain), the picture uncovered but for the caption and the ready Play disc */
 .w-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 15.36px 15.36px 0 0; background: var(--wl-o1-ground); }
 .w-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; background: var(--wl-o1-ground); }
@@ -488,6 +487,10 @@ textarea.w-input { height: 115.2px; min-height: 115.2px; }
 .w-player-col:fullscreen .w-frame { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; border-radius: 0; }
 .w-player-col:fullscreen .w-controls { flex: none; height: 64px; border-radius: 0; }
 .w-player-col:fullscreen .w-caption { bottom: 2.4vh; font-size: max(22px, 1.9vw); }
+/* kit 0.2.4 (Dor, 1 Dec 2026, EAI M2 L3: "the captions' background in full screen does not work"): a caption placed at
+   the top (media.captionPlaces) kept its top AND took the full-screen bottom, so its glass box stretched over the whole
+   picture. At the top it keeps only its top. */
+.w-player-col:fullscreen .w-caption[data-place^="top"] { top: 2.4vh; bottom: auto; }
 .w-player-col:fullscreen .w-tr { display: none; }
 .w-tr[aria-pressed="true"] { color: var(--wl-turquoise); }
 .w-cc-chip { padding: 2.56px 10.24px; border-radius: 5.12px; background: var(--wl-turquoise); font: 600 14.72px/normal var(--wl-font-label); color: var(--wl-o1-ground); }
@@ -2108,9 +2111,9 @@ a.w-btn { text-decoration: none; }
 .w-missed-row { display: grid; min-width: 0; margin: 0; }
 .w-missed-chapter { min-width: 0; font: 600 16px/1.3 var(--wl-font-ui); color: var(--wl-ink); } /* (a long chapter name wraps: never cut off) */
 .w-missed-count { font: 400 15.36px/1.3 var(--wl-font-ui); color: var(--wl-text-2); }
-/* K2: a "Watch:" heading beside the open transcript or a stop (the column narrower) wraps onto two lines, smaller,
-   instead of the one-line, cut-off heading */
-.w-main[data-layout="video"]:is([data-side="open"], [data-side="stop"]) .w-video-head .w-instruction[data-lead] { font-size: 21px; line-height: 1.25; white-space: normal; }
+/* kit 0.2.8: the "Watch:" heading keeps one size in every state (the column no longer narrows); a topic longer than
+   the frame wraps onto a second line inside the heading block, never pushing the frame down */
+.w-video-head .w-instruction[data-lead] { line-height: 1.2; }
 /* kit 0.2.3 (Noy, 30 Nov 2026, EAI M2 L3 D2: "the Check button, and the grey text before it, at the bottom, in the
    middle of the screen, under the categories"): the two-Check flow's Check (its locked label is its own text) sits in
    the footer's row, centred between Previous and Next, on every two-Check type (sortDeck, bpmn label, flags, the

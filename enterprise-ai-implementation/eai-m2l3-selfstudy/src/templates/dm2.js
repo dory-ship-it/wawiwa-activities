@@ -21,12 +21,12 @@
 //   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=71d5620b';
-import { glyph, icon } from '../icons.js?v=71d5620b';
-import { letter } from '../tracking/index.js?v=71d5620b';
-import { layout, picture, arrowNav } from './stage.js?v=71d5620b';
-import { keyLine, boardEl, fill, headOf, floatBand, needLeft, beside } from './dm.js?v=71d5620b';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=71d5620b';
+import { h, fmt, resolveLink } from '../util.js?v=60fb76c2';
+import { glyph, icon } from '../icons.js?v=60fb76c2';
+import { letter } from '../tracking/index.js?v=60fb76c2';
+import { layout, picture, arrowNav } from './stage.js?v=60fb76c2';
+import { keyLine, boardEl, fill, headOf, floatBand, needLeft, beside } from './dm.js?v=60fb76c2';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=60fb76c2';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -487,43 +487,26 @@ export const twoCols = {
 /* ---------- podcast (S26) ---------- */
 // the speed chip steps through the kit's speeds (src/speeds.js) from the session's rate: Normal, 1.25, 1.5, 2, 0.5, 0.75
 //
-// kit 0.2.5, one component for every course (Dor on DM M2 L2 S26: "audio only; add visuals, maybe avatars talking";
-// Noy, 1 Dec 2026: a podcast is never audio alone; each point on screen as it is said, with a small chart or picture):
-//   medium   the audio player with its cover (as before), or media.video { src, poster }: the same player playing a
-//            16:9 film (two avatars) in place of the cover, its caption line in the picture (from the cue file) and
-//            a CC button. Play, seek (no moving ahead until heard once), time, speed and Next-when-it-ends are one code.
-//   points   screen.points [{ id, text, visual?, note?, cues?, from?, to? }]: a "points as said" panel in place of the
-//            script. A point is "on" while one of its cues plays: point.cues (indices into the cue file's items), or
-//            point.from / point.to (seconds), or else the cue item's obs (1-based: points[obs - 1]). Between lines
-//            the last point said stays on. visual: revealTable's media shape (chart, drawing, photo).
-//   pointsLayout (content's choice)
-//            "now"    one card: the current point large, its visual, and the line being said when it is not the
-//                     point itself (B's question). Before the first point, and with reduced motion, the card is a
-//                     list of every point (the current one marked), so every point stays readable.
-//            "board"  every point visible in a grid (2 x 2 for four); the current one lights up and shows its
-//                     visual; point.note is a small note on its tile; under the board, the line being said now.
-//            Both: a Transcript button turns the panel into the script (line by line, the line being said marked)
-//            and back. A podcast without points keeps the script beside the player, as before.
+// kit 0.2.8 (Noy, 2 Dec 2026): the audio player with its cover photo (screen.cover). The transcript is always there,
+// on a Transcript button beside the speed button, as in the video player: it opens beside the player (the player
+// moves left) and closes again; while it is closed the player stands alone in the middle. The avatar film and the
+// "points as said" panel of 0.2.5 to 0.2.7 are out (Noy: that podcast is not good; a new one is coming). Their code
+// is kept in Self-Study Standard/backups/podcast-dm-2026-12-02.
 export const podcast = {
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const a = ui.audio, m = screen.media;
-    const vid = m.video || null;
-    const P = screen.points || null;
-    const lay = P ? (screen.pointsLayout === 'board' ? 'board' : 'now') : null;
     let cues = [], maxT = 0, heard = ctx.revisit || !!ctx.flags.get('h'), speed = Math.max(0, SPEEDS.indexOf(readRate())), dur = m.duration;
-    const audio = vid
-      // (the film keeps the class d2-audio: it is the podcast's media element, so the lessons' walks and states still find it)
-      ? h('video', { class: 'd2-audio d2-pod-video', src: vid.src, poster: vid.poster || null, preload: 'metadata', playsinline: true, tabindex: '-1', 'aria-label': screen.title || a.controls })
-      : h('audio', { class: 'd2-audio', src: m.src, preload: 'metadata' });
+    const audio = h('audio', { class: 'd2-audio', src: m.src, preload: 'metadata' });
     const playIcon = h('span', { class: 'd2-pod-playicon', 'aria-hidden': 'true' }, icon('play', { size: 30 }));
     const play = h('button', { class: 'd2-pod-play', type: 'button', 'aria-label': a.play, dataset: { action: 'audioPlay' } }, playIcon);
     const seek = h('input', { class: 'd2-pod-seek', type: 'range', min: '0', max: String(dur), step: '0.1', value: '0', 'aria-label': a.seek });
     const time = h('span', { class: 'd2-pod-time', 'aria-hidden': 'true' }, fmt(a.seekText, { t: clock(0), d: clock(dur) }));
     const speedBtn = h('button', { class: 'd2-pod-chip', type: 'button', dataset: { action: 'audioSpeed' } });
-    // (Noy, 20 Nov 2026: "the list repeats the podcast; are captions and a script not the same thing?") one text
-    // beside the player, always open: the script, line by line, the line being spoken marked. The slide's seven
-    // observations are the lines with a number. No second list, no caption box, no button to open anything.
+    // (Noy, 20 Nov 2026: "the list repeats the podcast; are captions and a script not the same thing?") one text:
+    // the script, line by line, the line being spoken marked. The slide's seven observations are the lines with a
+    // number. No second list, no caption box.
+    const trBtn = h('button', { class: 'd2-pod-chip d2-pod-trbtn', type: 'button', 'aria-pressed': 'false', 'aria-controls': 'd2-pod-tr', dataset: { action: 'transcript' } }, a.transcript);
     const obsList = screen.observations || [];
     const lines = screen.podcast.script.map((l) => {
       const n = obsList.indexOf(l.text) + 1;
@@ -534,91 +517,19 @@ export const podcast = {
     const paintSpeed = () => { const x = SPEEDS[speed]; audio.playbackRate = x; speedBtn.textContent = fmt(a.speedChip, { x }); speedBtn.setAttribute('aria-label', fmt(a.speed, { x })); };
     const done = (live) => { heard = true; finish(ctx, live); };
 
-    /* ---- the film's parts (media.video) ---- */
-    const caption = vid ? h('p', { class: 'd2-pod-caption', 'aria-hidden': 'true', hidden: true }) : null;
-    const ccBtn = vid ? h('button', { class: 'd2-pod-chip d2-pod-cc', type: 'button', 'aria-label': a.captions, 'aria-pressed': 'true', dataset: { action: 'captions' } }, 'CC') : null;
-
-    /* ---- the points panel (screen.points) ---- */
-    // which point cue k belongs to (-1: none)
-    const pointOfCue = (k) => {
-      if (!P || k < 0) return -1;
-      const c = cues[k];
-      let i = P.findIndex((p) => Array.isArray(p.cues) && p.cues.includes(k));
-      if (i < 0) i = P.findIndex((p) => p.from !== undefined && c.t >= p.from && c.t < (p.to ?? Infinity));
-      if (i < 0 && c.obs) i = c.obs - 1;
-      return i >= 0 && i < P.length ? i : -1;
-    };
-    const visualOf = (p) => { const v = rtMedia(p.visual); if (v) v.classList.add('d2-pt-visual'); return v; };
-    const saidLine = h('p', { class: 'd2-pts-said', 'aria-hidden': 'true' });
-    let pointsEl = null, paintPoints = () => {};
-    if (lay === 'now') {
-      const nowN = h('span', { class: 'd2-obs-n d2-now-n', 'aria-hidden': 'true' });
-      const nowText = h('p', { class: 'd2-now-text' });
-      const nowPic = h('div', { class: 'd2-now-pic' });
-      const card = h('div', { class: 'd2-now' }, h('div', { class: 'd2-now-head' }, nowN), nowText, saidLine, nowPic);
-      const items = P.map((p, i) => h('li', { class: 'd2-pts-item', dataset: { now: 'false' } }, h('span', { class: 'd2-obs-n', 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, p.text)));
-      const list = h('ol', { class: 'd2-pts-list' }, items);
-      pointsEl = h('div', { class: 'd2-pts d2-pts-now', dataset: { started: 'false' } }, card, list);
-      let shown = null;
-      paintPoints = (i, c) => {
-        items.forEach((li, k) => { li.dataset.now = String(k === i); });
-        pointsEl.dataset.started = String(i >= 0);
-        const said = c && i >= 0 && c.text !== P[i].text ? c.text : '';
-        const key = i + '|' + said;
-        if (key === shown) return;
-        shown = key;
-        saidLine.textContent = said; saidLine.hidden = !said;
-        if (i < 0) return;
-        nowN.textContent = String(i + 1);
-        nowText.textContent = P[i].text;
-        const pic = visualOf(P[i]);
-        if (pic) pic.dataset.draw = 'true';
-        nowPic.replaceChildren(...(pic ? [pic] : []));
-        card.dataset.anim = 'false'; void card.offsetWidth; card.dataset.anim = 'true';
-      };
-    } else if (lay === 'board') {
-      const tiles = P.map((p, i) => {
-        const pic = visualOf(p);
-        return h('li', { class: 'd2-pts-tile', dataset: { now: 'false', point: p.id || String(i + 1) } },
-          h('span', { class: 'd2-obs-n', 'aria-hidden': 'true' }, String(i + 1)), h('p', { class: 'd2-pts-text' }, p.text),
-          p.note ? h('p', { class: 'd2-pts-note' }, p.note) : null, pic ? h('div', { class: 'd2-pts-pic' }, pic) : null);
-      });
-      const grid = h('ol', { class: 'd2-pts-board', dataset: { n: String(P.length) } }, tiles);
-      pointsEl = h('div', { class: 'd2-pts d2-pts-b' }, grid, saidLine);
-      let lit = -2;
-      paintPoints = (i, c) => {
-        saidLine.textContent = c ? c.text : ''; saidLine.hidden = !c;
-        if (i === lit) return;
-        lit = i;
-        tiles.forEach((t, k) => {
-          t.dataset.now = String(k === i);
-          const v = t.querySelector('.d2-rt-media');
-          if (v) { delete v.dataset.draw; if (k === i) { void v.offsetWidth; v.dataset.draw = 'true'; } }
-        });
-      };
-    }
-
     function tick() {
       const t = audio.currentTime;
       if (!audio.seeking) maxT = Math.max(maxT, t);
       seek.value = String(t);
       seek.setAttribute('aria-valuetext', fmt(a.seekText, { t: clock(t), d: clock(dur) }));
       time.textContent = fmt(a.seekText, { t: clock(t), d: clock(dur) });
-      const c = cues.find((x) => t >= x.t && t < x.end);
-      const k = c ? cues.indexOf(c) : -1;
+      const k = cues.findIndex((x) => t >= x.t && t < x.end);
       lines.forEach((p, i) => {
         const on = i === k;
         if ((p.dataset.now === 'true') === on) return;
         p.dataset.now = String(on);
         if (on) transcript.scrollTop = Math.max(0, p.offsetTop - transcript.offsetTop - 60);
       });
-      if (vid) { caption.textContent = c ? c.text : ''; caption.hidden = !c || ccBtn.getAttribute('aria-pressed') !== 'true'; }
-      if (P) {
-        // the point on: the cue's own, else the last point said before now (between lines it stays on)
-        let i = pointOfCue(k);
-        if (i < 0) for (let j = cues.length - 1; j >= 0; j--) if (cues[j].t <= t && pointOfCue(j) >= 0) { i = pointOfCue(j); break; }
-        paintPoints(i, c || null);
-      }
     }
     play.addEventListener('click', () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
     const state = () => { const on = !audio.paused && !audio.ended; play.setAttribute('aria-label', on ? a.pause : a.play); playIcon.replaceChildren(icon(on ? 'pause' : 'play', { size: 30 })); };
@@ -637,30 +548,23 @@ export const podcast = {
     // kit 0.2.0 (K7, DECISIONS.md "Podcast": C's player with a cover photo; from EAI M2 L3's templates/pod.js): the
     // talk's photo over the player (screen.cover { src, position, alt }; none: the player alone, as before)
     const cv = screen.cover;
-    const cover = !vid && cv?.src ? h('img', { class: 'd2-pod-cover', src: cv.src, alt: cv.alt || '' }) : null;
+    const cover = cv?.src ? h('img', { class: 'd2-pod-cover', src: cv.src, alt: cv.alt || '' }) : null;
     if (cover && cv.position) cover.style.objectPosition = cv.position;
-    // the film in a 16:9 frame (its caption line inside), the controls in one row under it
-    const frame = vid ? h('div', { class: 'd2-pod-frame' }, audio, caption) : null;
-    const player = vid
-      ? h('section', { class: 'd2-pod d2-pod-v', role: 'group', 'aria-label': a.controls }, frame,
-        h('div', { class: 'd2-pod-row' }, play, h('div', { class: 'd2-pod-mid' }, seek, time), speedBtn, ccBtn))
-      : h('section', { class: 'd2-pod', role: 'group', 'aria-label': a.controls }, cover, audio,
-        h('div', { class: 'd2-pod-row' }, play, h('div', { class: 'd2-pod-mid' }, seek, time)),
-        h('div', { class: 'd2-pod-row d2-pod-tools' }, speedBtn));
-    if (vid) {
-      ccBtn.addEventListener('click', () => { ccBtn.setAttribute('aria-pressed', String(ccBtn.getAttribute('aria-pressed') !== 'true')); tick(); });
-      frame.addEventListener('click', () => play.click());
-    }
-    // with points: the panel (plain text, not live: it follows the talk), or the script when the learner presses
-    // Transcript (aria-controls the script; aria-pressed shows which view is on)
-    const trToggle = P ? h('button', { class: 'd2-pod-chip d2-pod-trbtn', type: 'button', 'aria-pressed': 'false', 'aria-controls': 'd2-pod-tr', dataset: { action: 'transcript' } }, a.transcript) : null;
-    const side = P
-      ? h('div', { class: 'd2-pod-side d2-pod-pts', dataset: { view: 'points', layout: lay } }, h('div', { class: 'd2-pod-sidehead' }, trToggle), pointsEl, transcript)
-      : h('div', { class: 'd2-pod-side' }, h('p', { class: 'd2-box-label' }, a.transcript), transcript);
-    if (P) trToggle.addEventListener('click', () => { const on = trToggle.getAttribute('aria-pressed') !== 'true'; trToggle.setAttribute('aria-pressed', String(on)); side.dataset.view = on ? 'script' : 'points'; tick(); });
+    const player = h('section', { class: 'd2-pod', role: 'group', 'aria-label': a.controls }, cover, audio,
+      h('div', { class: 'd2-pod-row' }, play, h('div', { class: 'd2-pod-mid' }, seek, time)),
+      h('div', { class: 'd2-pod-row d2-pod-tools' }, speedBtn, trBtn));
+    // the script beside the player while Transcript is pressed, else nothing beside it (aria-pressed: open or not)
+    const side = h('div', { class: 'd2-pod-side', hidden: true }, h('p', { class: 'd2-box-label' }, a.transcript), transcript);
     // (K8: a line about the player, "listen first", under the player, not floating at the bottom)
-    layout(ctx, 'dm2-podcast', headOf(ctx, screen.eyebrow), body('podcast' + (vid ? ' d2-podcast-v' : '') + (P ? ' d2-podcast-pts' : ''), h('div', { class: 'd2-pod-col' }, player, bandIn(ctx)), side));
-    if (P) paintPoints(-1, null);
+    const podBody = body('podcast', h('div', { class: 'd2-pod-col' }, player, bandIn(ctx)), side);
+    podBody.dataset.tr = 'closed';
+    trBtn.addEventListener('click', () => {
+      const on = trBtn.getAttribute('aria-pressed') !== 'true';
+      trBtn.setAttribute('aria-pressed', String(on));
+      side.hidden = !on; podBody.dataset.tr = on ? 'open' : 'closed';
+      tick();
+    });
+    layout(ctx, 'dm2-podcast', headOf(ctx, screen.eyebrow), podBody);
     zones.setFeedback({ state: 'hint', text: screen.hint });
     paintSpeed();
     if (heard) done(false);

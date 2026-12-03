@@ -1,16 +1,17 @@
-// meeting: "Who hurts?" as a moment in a NorthRiver meeting (EAI M2 L3, G1; deck slide 13). Round 3 (25 Nov 2026, Noy
-// chose the meeting room over a third drag). A full photo of the meeting; a name tag over each person. One person
-// speaks at a time: their speech bubble lights (the line, with a play button when the line has audio) and a ring marks
-// them. The learner decides from what is said: does this person feel the pain, or fund the fix? One try per line;
-// the feedback card says why. After the six lines, the deck's executive sentence with
-// two blanks: who feels the pain, who carries it (slide 13: "here is who feels it ... here is who carries it").
-// Tracking: [0] the six roles, one graded matching ("1.pain,2.funds,..."); [1] the sentence, graded.
+// voices: "a scene, not a form" (first built for EAI M2 L3 G1, kit 0.2.9). Choose it when the learner sorts people or
+// what they say (roles, stakeholders, objections): the decision happens inside a scene of the case. The real photo
+// fills the stage, a name tag over each person; one person speaks at a time (their bubble lights with the line and a
+// play button when it has audio, a ring sits on their face, the room dims). The learner sorts what is said into one
+// of the roles (screen.roles: any two, or more); one try per line, the feedback card says why. Repeat with variety and
+// one twist (the same person in two roles: the role follows what is said). After the lines, a sentence with two
+// blanks uses the answers (pitch). Tracking: [0] the lines' roles, one graded matching ("1.pain,2.funds,..."); [1]
+// the sentence, graded.
 // Content: people [{ id, name, role, tag: [x, y], head: [x, y] }] (stage px), lines [{ who, text, audio, role,
-// bubble: [x, y], tail, feedback: { correct, wrong } }], roles { pain, funds }, nextVoice, pitch { before, mid, after,
+// bubble: [x, y], tail, feedback: { correct, wrong } }], roles { <roleId>: label } (two or more; lines[].role names one), nextVoice, pitch { before, mid, after,
 // blanks: [{ id, answer, label }], check, feedback: { correct, wrong } }.
-import { h, reducedMotion } from '../src/util.js?v=71d5620b';
-import { layout } from '../src/templates/stage.js?v=71d5620b';
-import { checkButton } from '../src/templates/decision.js?v=71d5620b';
+import { h, reducedMotion } from '../util.js?v=60fb76c2';
+import { layout } from '../templates/stage.js?v=60fb76c2';
+import { checkButton } from '../templates/decision.js?v=60fb76c2';
 
 // The content positions are points on the meeting photo, measured in a 1280 x 720 window where the photo covers the
 // whole stage. (Noy, 30 Nov 2026: "the ring does not find the speaker again") In a window that is not 16:9 the photo
@@ -25,36 +26,36 @@ const pos = (el) => {
   const { ix, iy, iw, ih, ox, oy, k } = photoBox;
   el.style.left = (ix + (x / REF_W) * iw - ox) / k + 'px';
   // (the speech bubble never goes under the top bar when the photo is cropped at the top)
-  el.style.top = Math.max(el.classList.contains('m-mt-bubble') ? 8 : -1e9, (iy + (y / REF_H) * ih - oy) / k) + 'px';
+  el.style.top = Math.max(el.classList.contains('w-vc-bubble') ? 8 : -1e9, (iy + (y / REF_H) * ih - oy) / k) + 'px';
 };
 const at = (el, xy) => { el._xy = xy; placed.add(el); pos(el); return el; };
 
-export const meeting = {
+export const voices = {
   scene: () => 'focus',
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const still = reducedMotion() || ctx.revisit;
     placed.clear(); photoBox = null;
     const P = Object.fromEntries(screen.people.map((p) => [p.id, p]));
-    const tags = Object.fromEntries(screen.people.map((p) => [p.id, at(h('span', { class: 'm-mt-tag' }, h('b', {}, p.name), ' · ' + p.role, h('span', { class: 'm-mt-role', hidden: true })), p.tag)]));
-    const ring = h('span', { class: 'm-mt-ring', 'aria-hidden': 'true' });
-    const who = h('span', { class: 'm-mt-who' });
+    const tags = Object.fromEntries(screen.people.map((p) => [p.id, at(h('span', { class: 'w-vc-tag' }, h('b', {}, p.name), ' · ' + p.role, h('span', { class: 'w-vc-role', hidden: true })), p.tag)]));
+    const ring = h('span', { class: 'w-vc-ring', 'aria-hidden': 'true' });
+    const who = h('span', { class: 'w-vc-who' });
     const audio = h('audio', { preload: 'none' });
-    const play = h('button', { class: 'm-mt-play', type: 'button', 'aria-label': ui.buttons.play || 'Play' });
-    const wave = h('span', { class: 'm-mt-wave', 'aria-hidden': 'true' });
-    const sound = h('span', { class: 'm-mt-sound' }, play, wave);
-    const said = h('p', { class: 'm-mt-line' });
-    const bubble = h('div', { class: 'm-mt-bubble', role: 'group', 'aria-live': 'polite' }, who, sound, said);
+    const play = h('button', { class: 'w-vc-play', type: 'button', 'aria-label': ui.buttons.play });
+    const wave = h('span', { class: 'w-vc-wave', 'aria-hidden': 'true' });
+    const sound = h('span', { class: 'w-vc-sound' }, play, wave);
+    const said = h('p', { class: 'w-vc-line' });
+    const bubble = h('div', { class: 'w-vc-bubble', role: 'group', 'aria-live': 'polite' }, who, sound, said);
     play.addEventListener('click', () => { audio.currentTime = 0; audio.play().catch(() => {}); });
     audio.addEventListener('play', () => { sound.dataset.playing = 'true'; });
     ['pause', 'ended'].forEach((e) => audio.addEventListener(e, () => { sound.dataset.playing = 'false'; }));
-    const r1 = h('button', { class: 'm-mt-role-btn', type: 'button', dataset: { role: 'pain' } }, screen.roles.pain);
-    const r2 = h('button', { class: 'm-mt-role-btn', type: 'button', dataset: { role: 'funds' } }, screen.roles.funds);
-    const roles = h('div', { class: 'm-mt-roles', role: 'group', 'aria-labelledby': 'w-instruction' }, r1, r2);
-    const dots = h('div', { class: 'm-mt-dots', 'aria-hidden': 'true' }, screen.lines.map(() => h('i')));
-    const panel = h('div', { class: 'm-mt-panel' }, zones.instruction, roles, dots, h('div', { class: 'm-mt-band' }, zones.band));
-    const scene = h('div', { class: 'm-mt' }, Object.values(tags), ring, bubble, panel);
-    layout(ctx, 'meeting', scene);
+    // the roles to sort each line into: every key of screen.roles is a role id, its value the button's label
+    const roleBtns = Object.entries(screen.roles).map(([id, label]) => h('button', { class: 'w-vc-role-btn', type: 'button', dataset: { role: id } }, label));
+    const roles = h('div', { class: 'w-vc-roles', role: 'group', 'aria-labelledby': 'w-instruction' }, roleBtns);
+    const dots = h('div', { class: 'w-vc-dots', 'aria-hidden': 'true' }, screen.lines.map(() => h('i')));
+    const panel = h('div', { class: 'w-vc-panel' }, zones.instruction, roles, dots, h('div', { class: 'w-vc-band' }, zones.band));
+    const scene = h('div', { class: 'w-vc' }, Object.values(tags), ring, bubble, panel);
+    layout(ctx, 'voices', scene);
     // the photo's rendered box: the ground covers the stage (object-fit cover at the photo's position)
     const [px, py] = String(screen.photo?.position || '50% 50%').split(/\s+/).map((v) => parseFloat(v) / 100);
     const img = new Image();
@@ -93,8 +94,8 @@ export const meeting = {
       // arrives (after the first, a click on Next voice started it); the ring sits on the speaker's face, sized to it,
       // and the rest of the room dims (CSS), so the speaker is unmistakable. The play button replays the line.
       if (l.audio && i > 0 && !still) { audio.currentTime = 0; audio.play().catch(() => {}); }
-      if (!still) { bubble.classList.remove('m-mt-pop'); void bubble.offsetWidth; bubble.classList.add('m-mt-pop'); }
-      [r1, r2].forEach((b) => { b.disabled = false; b.dataset.result = ''; });
+      if (!still) { bubble.classList.remove('w-vc-pop'); void bubble.offsetWidth; bubble.classList.add('w-vc-pop'); }
+      roleBtns.forEach((b) => { b.disabled = false; b.dataset.result = ''; });
       panel.dataset.answered = 'false';
       paintDots();
     };
@@ -102,34 +103,34 @@ export const meeting = {
       const l = screen.lines[i];
       const right = role === l.role;
       picks.push(`${i + 1}.${role}`);
-      [r1, r2].forEach((b) => { b.disabled = true; b.dataset.result = b.dataset.role === l.role ? 'correct' : b.dataset.role === role ? 'wrong' : ''; });
+      roleBtns.forEach((b) => { b.disabled = true; b.dataset.result = b.dataset.role === l.role ? 'correct' : b.dataset.role === role ? 'wrong' : ''; });
       panel.dataset.answered = 'true'; // round 4: the feedback beside the two choices, so the panel does not grow over the faces
       // (no role tag stays on the person: Sarah speaks twice, once funding and once feeling a pain; the role belongs
       // to what is said)
       const last = i === screen.lines.length - 1;
-      const next = { id: 'nextVoice', label: last ? screen.pitchButton : screen.nextVoice, onClick: () => { audio.pause(); i++; if (last) pitch(); else { zones.setFeedback({ state: 'hint', text: screen.hint }); speak(); r1.focus(); } } };
+      const next = { id: 'nextVoice', label: last ? screen.pitchButton : screen.nextVoice, onClick: () => { audio.pause(); i++; if (last) pitch(); else { zones.setFeedback({ state: 'hint', text: screen.hint }); speak(); roleBtns[0].focus(); } } };
       zones.setFeedback(right ? { state: 'correct', text: l.feedback.correct, actions: [next] } : { state: 'wrong', verdict: ui.feedback.revealed, text: l.feedback.wrong, actions: [next] });
       if (last) ctx.answer({ trackingId: screen.tracking[0].id, response: picks.join(','), result: picks.every((x, k) => x.endsWith('.' + screen.lines[k].role)) ? 'correct' : 'wrong' });
       zones.band.querySelector('[data-action="nextVoice"]')?.focus();
     };
-    [r1, r2].forEach((b) => b.addEventListener('click', () => judge(b.dataset.role)));
+    roleBtns.forEach((b) => b.addEventListener('click', () => judge(b.dataset.role)));
 
     // the executive sentence, after the six lines
     function pitch() {
       i = screen.lines.length; paintDots();
       bubble.hidden = true; ring.hidden = true; roles.hidden = true; dots.hidden = true;
       const pc = screen.pitch;
-      const sel = (b) => h('select', { class: 'm-mt-select', 'aria-label': b.label, dataset: { blank: b.id } }, h('option', { value: '' }, b.label), screen.people.map((p) => h('option', { value: p.id }, p.name)));
+      const sel = (b) => h('select', { class: 'w-vc-select', 'aria-label': b.label, dataset: { blank: b.id } }, h('option', { value: '' }, b.label), screen.people.map((p) => h('option', { value: p.id }, p.name)));
       const s1 = sel(pc.blanks[0]), s2 = sel(pc.blanks[1]);
-      const sentence = h('p', { class: 'm-mt-pitch' }, pc.before, ' ', s1, ' ', pc.mid, ' ', s2, pc.after);
+      const sentence = h('p', { class: 'w-vc-pitch' }, pc.before, ' ', s1, ' ', pc.mid, ' ', s2, pc.after);
       zones.instruction.textContent = pc.instruction;
       const check = checkButton(ui, ui.buttons.check, () => commit(true), ui.checkWhy.one);
       const sync = () => { check.disabled = !(s1.value && s2.value); };
       [s1, s2].forEach((s) => s.addEventListener('change', sync));
-      panel.classList.add('m-mt-panel-pitch');
+      panel.classList.add('w-vc-panel-pitch');
       panel.dataset.answered = 'false';
       // student review (30 Nov 2026): slide 13's two reasons for the Pain Owner, over the deck's sentence
-      zones.instruction.after(...(pc.note ? [h('p', { class: 'm-mt-note' }, pc.note)] : []), sentence);
+      zones.instruction.after(...(pc.note ? [h('p', { class: 'w-vc-note' }, pc.note)] : []), sentence);
       zones.setFeedback({ state: 'hint', text: screen.hint });
       zones.setTool(check);
       sync();
@@ -150,7 +151,7 @@ export const meeting = {
     // the hand, on arrival: it points at the two choices (it presses nothing)
     if (!ctx.revisit) ctx.ghost({ type: 'choice', steps: () => [{ el: roles, hold: 900 }] });
     if (ctx.revisit) pitch();
-    else { speak(); ctx.need(ui.footer.need.meeting); }
+    else { speak(); ctx.need(ui.footer.need.voices); }
     return { unmount() { audio.pause(); window.removeEventListener('resize', measure); placed.clear(); photoBox = null; } };
   },
 };

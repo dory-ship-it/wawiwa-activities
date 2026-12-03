@@ -2,13 +2,15 @@
 
 Every screen type the kit's engine knows: the `TEMPLATES` object in `src/engine.js`. Read from the template
 code itself (`src/templates/*.js`), `src/review/words.js`, `src/tracking/describe.js` and `tools/check.mjs`
-(23 Nov 2026; kit 0.2.0, 29 Nov 2026). Where the code and this file disagree, the code wins.
+(23 Nov 2026; kit 0.2.0, 29 Nov 2026; checked again for kit 0.2.9, 3 Dec 2026). Where the code and this file
+disagree, the code wins.
 
 ## 1. What a screen type is
 
 A lesson is one content JSON (`kit.json` "content"). Each screen in it is one object. Its `template` names
 the screen type; the template draws the screen from the object's fields and decides what Next waits for.
-A lesson may add its own types (kit.json `"templates"`: module paths); none of the two pilots does.
+A lesson may add its own types (kit.json `"templates"`: module paths); none of the two pilots does. EAI M2 L3
+has its own (its `planning/KIT-PORT.md` says which stay and why); four of them moved into the kit in 0.2.9.
 
 ### Fields every screen has
 
@@ -295,6 +297,8 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   column, trackingId, options }]` (option k = row k; `column` highlights a column), `keyLine` (shown after the
   last round), `dotNote`, `eyebrow`, `hint`.
 - Kind: Graded `choice`, one per situation (row letter). Scored-capable. Set `variant: "pair"` (as quiz).
+- Feedback: the card sits in the side panel under the round's question; its "Next round" button has its own row
+  under the text (kit 0.2.5: before, they shared a row and the text ran one word a line).
 - Words: 35.
 - Used: DM S30.
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S30&review=1`
@@ -387,9 +391,13 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 #### revealTable
 - For: a slide's three-column table; the middle cell of a row opens on click. Next after all rows.
 - Fields: `head`* (three names), `rows`* `[{ id, channel, does, taught, icon }]`, `keyLine`, `small`, `eyebrow`,
-  `hint`, `ghost`.
+  `hint`, `ghost`. A row may carry `media` (kit 0.2.5, optional): a small picture beside its words once it opens,
+  `{ kind: "chart", points, label?, series?: [{ points, label?, tone?, dashed? }], marker?: { at, label } }` (drawn
+  from the data) or `{ kind: "drawing" | "photo", src, position? }`; `aria-hidden`, drawn in once on open. Vary it:
+  every few rows something else (a chart, a drawing, a photo), then text again; never a voice clip that only reads
+  the row's line.
 - Kind: Not tracked. Words: 35.
-- Used: DM S15.
+- Used: DM S15 (with media on six rows, kit 0.2.5).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S15&review=1`
 
 #### goalCards
@@ -468,22 +476,33 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   captions; `place`: top, top-left, top-right, bottom-left), `title` (meta line and aria label), `showTitle:
   false`, `guidingQuestion` and `guidingLabel` (the "Watch for" line: still read, not the standard), `stops`
   `[{ id, t, question, options, tracking }]`, `ghost`.
-- Heading (DECISIONS.md, kit 0.2.0): when the film answers a question, the h1 is "Watch: <the question>": the kit sets
-  "Watch:" in bold and the question regular, on one line. A film with no question keeps a plain heading ("Watch the
-  video"); no question is required, and a film without stops is normal.
+- Heading (Noy, 2 Dec 2026): every film's h1 is "**Watch:** <short topic>": a few words of what the film is about, not a
+  question; the kit sets the lead before the colon in bold and the topic regular (any "Word: rest" heading gets that
+  form). A film without stops is normal.
+- Fixed place and size (kit 0.2.8): the heading keeps one place high under the bar and one type size in every state;
+  the frame keeps one size (about 699 x 393 at y 204 on the 1280 stage) whether it is closed, the transcript is open or
+  a stop is open; it only slides left when a panel opens. A topic longer than the frame wraps inside the heading
+  block and never moves the frame.
 - Kind: the film is not tracked; each stop is Graded `choice` (letter), scored-capable. Words: 45 (a stop's
   question counted with its options).
 - Used: DM VK1, S16 (no stops), V1, V2 (two scored stops each); EAI V1, V2 (graded, not scored).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=V1&review=1`
 
 #### podcast
-- For: an audio player beside the script, line by line, the line being spoken marked; the slide's
-  observations are the numbered lines. No seeking ahead until heard once. Next when the audio ends.
+- For: an audio player with its cover photo; the script, line by line, the line being spoken marked, opens from a
+  Transcript button beside the speed button (kit 0.2.8, Noy, 2 Dec 2026, as in the video player): it opens beside
+  the player and closes again; closed, the player stands alone in the middle. The slide's observations are the
+  numbered lines. No seeking ahead until heard once. Next when the audio ends. A hint says "Press Transcript to read
+  along", not "the transcript is beside the player".
 - Fields: `media`* `{ src, cues, duration }` (`cues`: a JSON file `{ items: [{ t, end }] }`, one per script line),
   `podcast`* `{ script: [{ voice, text }] }` (`voice`: `A` or `B`), `observations`*, `eyebrow` (a pill), `cover`
   `{ src, position, alt }` (kit 0.2.0: the talk's photo over the player, DECISIONS.md "Podcast"), `hint`.
+- Never audio alone. This screen is the light form: audio with a picture of the speakers. The main form (Noy, 2 Dec
+  2026) is an illustrated two-host podcast film on a `video` screen, not this one (DM M2 L2 S26; how to make it:
+  skill stage 06, 4a). The avatar film and points panel of 0.2.5 to 0.2.7 are out; their code is in
+  Self-Study Standard/backups/podcast-dm-2026-12-02.
 - Kind: Not tracked. Words: 35.
-- Used: DM S26; EAI M2 L3 H3 (with a cover, through its own templates/pod.js before 0.2.0).
+- Used: DM S26; EAI M2 L3 H3 (with a cover).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S26&review=1`
 
 #### call
@@ -546,6 +565,75 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Kind: Not tracked. Words: 35.
 - Used: DM S36.
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S36&review=1`
+
+### From EAI M2 L3 (kit 0.2.9)
+
+Four types first built as EAI M2 L3's own and approved by Noy, moved into the kit so any lesson can choose them.
+Their look is in the Implementor profile (`profiles/eai.css`); a DM lesson that chooses one adds its look to
+`dm.css`. Each says **when to choose it**, for the crack stage of a lesson plan.
+
+#### highlight
+- For: the learner fills an artifact (a card, a form) from a source by marking the source's own words with drawn
+  highlighters: one marker per open field over the source on lined paper; a stroke follows the pointer (or a click,
+  or Enter); the marked sentence lands in its row of the card beside it. A model card can open over the learner's.
+- When to choose it: a field-by-field extraction from an interview, an email or a document, where a table of
+  dropdowns would be "just multiple choice" (Noy, 2 Dec 2026). Put one sentence in the source that looks right and is
+  not (a solution posing as a pain), so the marking is a real decision.
+- Fields: `context`* `{ lead, rest }` (the line under the h1), `notesLabel`* (the source's label), `penLabel`,
+  `labels`* `[{ id, name, answer, why }]` (the markers, in order: their colours go by place, 1 to 6; `answer` the
+  sentence id; `why` the line when it was missed), `targets`* `[{ id, text, card }]` (the sentences; `card` the short
+  line written on the card), `card`* `{ title, sub, rows: [{ marker } or { label, value }] }` (given rows are read
+  only), `model` `{ link, title, sub, close, rows: [{ label, value }] }`, `feedback`* `{ correct, retry }`, `wiped`
+  (the screen-reader word for a wiped mark), `hint`.
+- Kind: Graded `matching` ("pain.s3,root.s2,..."; `correctResponse` "" and the key in `key`). A placement type: two
+  Checks; the first wipes the wrong marks and locks the right ones, the second sets every field. Words: 35.
+- Crack: pull fields from a source into an artifact > highlight.
+- Used: EAI M2 L3 I1.
+- See it: `enterprise-ai-implementation/eai-m2l3-selfstudy/index.html?screen=I1&review=1`
+
+#### spotCard
+- For: two to four finished cards in a row, each with its rows and one tagged field; the learner clicks the card
+  whose tag is wrong, then Check. The right card shows its fix on the tag row; a line under the feedback points on.
+- When to choose it: the lesson's point is that one field drives what happens next and a wrong value is caught late;
+  an audit of finished work instead of sorting items into levels (Dor, 1 Dec 2026: the sort repeated a game the
+  course has in the lesson that teaches it).
+- Fields: `label`, `lead`* `{ bold, rest }`, `rowLabels`* `{ data, flag, run }`, `tags`* `{ <tagId>: name }`,
+  `options`* `[{ id, who, label, data, flag, run, fix, correct, feedback }]` (`flag` a key of `tags`; `fix` on the
+  right card once answered; every option's `feedback` says why that card is or is not it), `after`, `hint`.
+- Kind: Graded `choice`, one try (the card's letter in on-screen order). Words: 35 (options not counted).
+- Crack: one field drives what happens next, and a wrong value is caught late > spotCard.
+- Used: EAI M2 L3 H1.
+- See it: `enterprise-ai-implementation/eai-m2l3-selfstudy/index.html?screen=H1&review=1`
+
+#### voices
+- For: "a scene, not a form": the case's real photo fills the stage, a name tag over each person; one person speaks
+  at a time (a bubble with the line and its audio, a ring on the face, the room dimmed); the learner sorts each line
+  into one of the roles; one try per line. After the lines, a sentence with two blanks uses the answers.
+- When to choose it: sorting people or what they say (roles, stakeholders, objections). Repeat a simple two-way
+  choice with variety and one twist (the same person in both roles: the role follows what is said), and end by using
+  the answers.
+- Fields: `photo`* (the scene), `people`* `[{ id, name, role, tag: [x, y], head: [x, y], ring }]` (points on the photo
+  in a 1280 x 720 frame), `lines`* `[{ who, text, audio, role, bubble: [x, y], tail, feedback: { correct, wrong } }]`,
+  `roles`* `{ <roleId>: label }` (two or more), `nextVoice`*, `pitchButton`*, `pitch`* `{ instruction, note, before,
+  mid, after, blanks: [{ id, answer, label }], feedback: { correct, wrong } }`, `hint`.
+- Kind: Graded: `tracking[0]` one `matching` for the lines ("1.pain,2.funds,..."), `tracking[1]` the sentence. Words: 35.
+- Crack: sort people or what they say (roles, stakeholders, objections) > voices.
+- Used: EAI M2 L3 G1.
+- See it: `enterprise-ai-implementation/eai-m2l3-selfstudy/index.html?screen=G1&review=1`
+
+#### gauge
+- For: a few dimensions scored 0, 1 or 2 (or "ask" when the case does not say); a half-circle gauge's needle moves to
+  the sum, a line counts the rows still open, and a time bar stretches as the score drops. When every row has an
+  answer, the feedback card says what the case gives and what it leaves open.
+- When to choose it: a total of small scores decides something (feasibility, risk, readiness) and the gaps the case
+  leaves are part of the lesson.
+- Fields: `label`, `why`, `oppLabel`, `opportunity`*, `ask`* (the "ask" choice's label), `rows`* `[{ id, name,
+  question, fact, expect }]` (`expect` 0, 1, 2 or "ask"), `max`, `scoreLabel`, `openLine` ({n}), `timeLabel`, `ticks`
+  [from, to], `scale`, `keyLine`, `feedback`* `{ done, off }`, `hint`.
+- Kind: Neutral `fill-in` ("api:ask,bulk:1,..."), never scored. Words: 35.
+- Crack: small scores add up to a decision (feasibility, risk, readiness), gaps included > gauge.
+- Used: EAI M2 L3 H4.
+- See it: `enterprise-ai-implementation/eai-m2l3-selfstudy/index.html?screen=H4&review=1`
 
 ### Check and result
 

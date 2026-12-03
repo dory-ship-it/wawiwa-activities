@@ -13,7 +13,23 @@
   "checkWhy": {
     "one": "Choose one first",
     "place": "Place every card to continue",
-    "red": "Move the red ones first"
+    "red": "Move the red ones first",
+    "highlight": "Use every marker first",
+    "spotCard": "Click a card first"
+  },
+  "footer": {
+    "locked": {
+      "highlight": "Next, locked until you check your card",
+      "spotCard": "Next, locked until you check your answer",
+      "voices": "Next, locked until you answer every voice and the sentence",
+      "gauge": "Next, locked until every row has an answer"
+    },
+    "need": {
+      "highlight": "Mark every field, then Check.",
+      "spotCard": "Click a card, then Check.",
+      "voices": "Answer every voice, then the sentence.",
+      "gauge": "Give every row a score, or ask."
+    }
   },
   "dm": {
     "chooseFirst": "Choose one first"

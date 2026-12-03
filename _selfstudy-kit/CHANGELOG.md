@@ -1,5 +1,141 @@
 # Kit changelog
 
+## 0.2.9, 3 Dec 2026: four screen types from EAI M2 L3
+
+Noy approved finishing the template: one kit the self-study skill can build any lesson from. EAI M2 L3's own screen
+types were sorted into three (the table is in that lesson's `planning/KIT-PORT.md`): already in the kit, general
+(moved here), or truly the lesson's own (they stay). Four moved, renamed and with general fields; each CATALOG entry
+says when to choose it:
+
+- **highlight** (`src/templates/highlight.js`, from M2 L3's `markNotes`, I1): mark the source's own words with drawn
+  highlighters to fill a card; a placement type, two Checks. The marker colours go by the marker's place (`data-tone`
+  1 to 6), no longer by the lesson's field ids.
+- **spotCard** (`spotcard.js`, from `flagCheck`, H1): click the one finished card whose tag is wrong; one try. The
+  lesson's `tiers` field is `tags`.
+- **voices** (`voices.js`, from `meeting`, G1): "a scene, not a form", the people of a photo say their lines and the
+  learner sorts each into a role. `roles` takes any two (or more) role ids; it was fixed to `pain` and `funds`.
+- **gauge** (`gauge.js`, from `gauge`, H4): dimensions scored 0 to 2 or "ask", a gauge and a time bar answer.
+
+Their CSS moved as it was approved from the lesson's `lesson.css` into `profiles/eai.css` (class prefixes `w-hl-`,
+`w-spot-`, `w-vc-`, `w-ga-`; layouts `highlight`, `spotcard`, `voices`, `gauge`). `src/ui-defaults.json` has their
+locked and need lines and their Check reasons (`checkWhy.highlight`, `checkWhy.spotCard`). `src/engine.js` registers
+them. A DM lesson that chooses one adds its look to `dm.css`.
+
+After `npm run kit:sync -- --to=0.2.9`: nothing to change in a lesson that does not use them. EAI M2 L3 is moved
+onto them (its four lesson files removed, content renamed: `markNotes` > `highlight`, `flagCheck` > `spotCard`,
+`meeting` > `voices`, H1 `tiers` > `tags`); its screens look as before (shots compared before and after the move).
+
+## 0.2.8, 2 Dec 2026: the podcast back to its player, with a Transcript button
+
+Noy: the podcast made for DM M2 L2 S26 (the two-avatar film and the "points as said" panel, 0.2.5 to 0.2.7) is not
+good; it does not stay in the kit or the skill, and a new one is coming. `dm2.js` podcast: the audio player with its
+cover photo, as in 0.2.0; `media.video`, `points` and `pointsLayout` are gone (code kept in Self-Study
+Standard/backups/podcast-dm-2026-12-02). Noy, the same day: the transcript is always there, opened from a button
+beside the speed button, as in a video. One Transcript button after the speed chip (`aria-pressed`, `aria-controls`
+the script); the script panel is closed at first and opens beside the player (`.d2-podcast[data-tr]`); closed, the
+player is centred and larger (cover 240 px high). `dm.css`: the film and panel styles are gone; the pressed button is
+filled.
+
+Also (Noy, 2 Dec 2026): a DM film's heading sat too low, pushed down onto the picture by `dm.css`'s CX1 rule (20
+Nov, `.w-video-head { justify-content: flex-end; padding-bottom: 16px }`) in every DM film. The rule is gone: the
+heading sits high under the bar, as in the template (EAI M2 L3 F4), placed by `base.css`.
+
+Also (Noy, 2 Dec 2026: "a fixed height for the films' heading and for the film's frame"): `base.css` gives the film
+frame one size in every state, closed, transcript open or a stop: 699 x 393 at y 204 on the 1280 stage (it was 768 x
+432 closed and shrank to 699 x 393 when a panel opened). It only slides left when a panel opens. The heading keeps one
+type size in every state (the open / stop overrides, 26.88 px nowrap and 21 px, are gone); a "Watch:" topic longer
+than the frame wraps inside the heading block, never moving the frame. Checked on DM M2 L2 V1 in all three states:
+heading at y 121, frame at y 204, the player bar clear above Previous.
+
+After `npm run kit:sync -- --to=0.2.8`: a podcast screen's hint or coach tip that says "the transcript is beside the
+player" now says "Press Transcript to read along". EAI M2 L3 H3 stays as it is (Noy, 2 Dec 2026): do not sync it
+without asking.
+
+## 0.2.7, 1 Dec 2026: the podcast film's caption under its speaker
+
+Noy, on DM M2 L2 S26 (the two-avatar dialogue): "an avatar and under it the sentence it says, beside it the other
+avatar and under it what it says". `media.video.captions: "speaker"` puts each caption line under its speaker: the
+cue item's `voice` A under the left half of the film, B under the right half (`dm2.js` podcast: the caption carries
+`data-voice`; `dm.css`: 45% wide, at the bottom, centred on 25.5% or 74.5%). Made for a film whose two windows
+leave a free band under them. Without the field the caption stays centred, as in 0.2.5.
+
+After `npm run kit:sync -- --to=0.2.7`: nothing to change in a lesson. DM M2 L2 S26 uses it.
+
+## 0.2.6, 1 Dec 2026: Back to the hub stays in view
+
+Noy: no way back to the hub from a lesson's overview once the page had scrolled (the slim line "Back to the hub ·
+Open as a learner" scrolled away under the sticky header). `src/review/review.css`: `.rv-topline` is sticky at the
+top (z-index 11) and the header sticks under it (`.rv-topline ~ .rv-head { top: 36px }`). Review page only; the
+lesson and the SCORM package are unchanged. The two pre-kit live lessons (EAI M1 L4 v3, DM M2 L2) got the same line
+by hand the same day (commit 8c5ce10). After `npm run kit:sync -- --to=0.2.6`: nothing to change in a lesson.
+## 0.2.5, 1 Dec 2026: pictures in the open cards, a podcast with a film, the report table's feedback
+
+From Dor's review of DM M2 L2 ("excellent, the films are very high level; add more films and even a game"). He named
+S15 ("text-only cards; vary with charts, drawings, voice") and S26 ("audio only; add visuals, maybe avatars talking").
+Noy turned them into template rules on 1 Dec 2026: "every few cards something else, then text again"; a podcast is
+never audio alone (two avatars talking, each observation on screen as it is said, with a small chart or picture). A
+voice clip on a card that only reads its own line adds nothing (Noy: "what does the voice clip add? does it say
+anything that is not written there?"): use a drawing there. Built in the DM copy by the DM session.
+
+- **revealTable `rows[].media`** (optional; `src/templates/dm2.js`, `profiles/dm.css`): once a row opens, a small
+  picture sits beside its words (150 x 68; a photo 150 x 72). `{ kind: "chart", points: [n...], label?,
+  series?: [{ points, label?, tone?: "teal" | "navy", dashed? }], marker?: { at, label } }` is drawn in SVG from the
+  data in the kit's colours (points scaled to the largest value; a marker label past the middle goes one word a
+  line, so it never leaves the chart); `{ kind: "drawing" | "photo", src, position? }` is an image file. The words
+  stay as they are; the picture is `aria-hidden`; it draws in once when the learner opens the row (the line draws,
+  the labels fade in), not on a revisit and not with `prefers-reduced-motion`. A row without media is unchanged.
+- **podcast: one component for every course** (`dm2.js`, `dm.css`; the main session asked for one look for DM S26
+  and EAI M2 L3 H3, not two):
+  - *Medium*: the audio player with its cover, as before, or `media.video { src, poster }`. With a film, the same
+    player (play, seek with no moving ahead until heard once, time, speed chip, Next when it ends) plays a 16:9 film
+    of the voices in place of the cover, with its caption line inside the picture (from the cue file) and a CC
+    button. The film keeps the class `d2-audio`, so the lessons' walks and states find the podcast's media as before.
+  - *Points as said*: `points: [{ id, text, visual?, note?, cues?, from?, to? }]` turns the script panel into a
+    panel that follows the cues. A point is on while one of its cues plays: `cues` (indices into the cue file's
+    items), or `from` / `to` (seconds), or else the cue item's `obs` (1-based, `points[obs - 1]`). Between lines the
+    last point said stays on. `visual` takes revealTable's media shape (chart, drawing, photo).
+  - *`pointsLayout`*, chosen by the content: `"now"` (DM S26): one card, the current point large with its visual,
+    and the line being said when it is not the point itself (B's question). `"board"` (EAI M2 L3 H3, four
+    governance corners): every point visible in a grid (2 x 2 for four, otherwise three a row); the current one lights
+    up and shows its visual; `note` is a small note on its tile; under the board, the line being said now.
+  - Both layouts have a Transcript button that turns the panel into the script and back. Before the first point,
+    and with `prefers-reduced-motion`, every point stays readable (the board always; "now" shows the list of points,
+    the current one marked, instead of the changing card). A podcast without `points` is unchanged.
+- **dataTable, the feedback card in the side panel** (`dm.css`): in the 340px panel the verdict, the text and
+  "Next round" shared one row, so the text ran one word a line and the card reached under Next (S30 round 1 wrong:
+  bottom 696 against Next's top 657; also in the alignment shots). The button now has its own row under the text,
+  which takes the card's width: the card ends at 545 (round 1 wrong) and every round fits.
+
+### What each lesson must do after `npm run kit:sync -- --to=0.2.5`
+
+- **Every lesson**: nothing; `npm run check`. A revealTable without media, a podcast without `points` or
+  `media.video`, a dataTable: the same as 0.2.4 except the dataTable's feedback card, which is now under its text.
+- **DM M2 L2**: S15 has media on six of its nine rows (three charts, two drawings, a photo). S26 has
+  `pointsLayout: "now"`, its seven observations as `points` (each with its visual, lit by the cue file's `obs`) and
+  `media.video`, a placeholder film (`assets/video/temp/s26-placeholder.mp4`, the recorded podcast as its sound,
+  `temp: true`) until the VEED film of the two avatars arrives.
+- **EAI M2 L3 H3** (next): `pointsLayout: "board"`, the four corners as `points` with their drawings, the
+  NorthRiver fact as corner 2's `note`, lit by `h3.cues.json` obs 1 to 4; same audio, no `media.video`.
+
+### Tests of 0.2.5
+
+DM copy synced to 0.2.5: shots of S15 (closed, three open, all open), S26 (ready, speed, observation 1, observation
+4 with B's question, ended) and S30 (every round, wrong and right). The results of `check`, `check:overflow` on S15,
+S26, S30, the full set on the DM copy, and `check` on the A-kit copy are in the DM session's report.
+
+## 0.2.4, 1 Dec 2026: a top caption in full screen
+
+Dor, on EAI M2 L3 (J2's film, every caption placed at the top): "the captions' background in full screen does not
+work". In full screen `.w-player-col:fullscreen .w-caption` sets `bottom: 2.4vh` and outranks
+`.w-caption[data-place^="top"] { bottom: auto }`, so a top caption had a top AND a bottom and its glass box stretched
+over the whole picture (626px tall at 1280x720). New rule in `src/base.css`:
+`.w-player-col:fullscreen .w-caption[data-place^="top"] { top: 2.4vh; bottom: auto; }`; the box is the text's height
+again (44px). A bottom caption is unchanged; the DM profile's own full-screen caption rule is outranked the same way.
+Tested on the A-kit copy (V2), the full-screen rules applied by hand (the built-in browser does not go full screen):
+626px before, 44px after.
+
+After `npm run kit:sync -- --to=0.2.4`: nothing to change in a lesson. A lesson still at 0.2.2 reads 0.2.3 first.
+
 ## 0.2.3, 30 Nov 2026: Check at the bottom, the wrong ones go back
 
 Noy's notes on EAI M2 L3 D2 (sortDeck), in her words: "the Check button, and the grey text that comes before it, should

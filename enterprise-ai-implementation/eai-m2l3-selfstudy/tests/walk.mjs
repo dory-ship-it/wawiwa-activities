@@ -161,11 +161,11 @@ await opener('W7');
 await arrive(page, 'G1');
 {
   const roles = S.G1.lines.map((l) => l.role);
-  for (let i = 0; i < roles.length; i++) { await click(page, `.m-mt-role-btn[data-role="${roles[i]}"]`); await click(page, '[data-action="nextVoice"]'); }
-  await page.waitForSelector('.m-mt-select');
+  for (let i = 0; i < roles.length; i++) { await click(page, `.w-vc-role-btn[data-role="${roles[i]}"]`); await click(page, '[data-action="nextVoice"]'); }
+  await page.waitForSelector('.w-vc-select');
   const [a, b] = S.G1.pitch.blanks.map((x) => x.answer);
-  await page.select('.m-mt-select[data-blank="' + S.G1.pitch.blanks[0].id + '"]', a);
-  await page.select('.m-mt-select[data-blank="' + S.G1.pitch.blanks[1].id + '"]', b);
+  await page.select('.w-vc-select[data-blank="' + S.G1.pitch.blanks[0].id + '"]', a);
+  await page.select('.w-vc-select[data-blank="' + S.G1.pitch.blanks[1].id + '"]', b);
   await click(page, '[data-action="check"]:not([disabled])');
   await unlockedBy('G1', 'six voices sorted, the sentence completed (one try)');
   await goNext(page);
@@ -187,7 +187,7 @@ await arrive(page, 'H1');
   await unlockedBy('H1', 'one try');
   const b = await band(page);
   expect(b.state === 'correct' && b.text === S.H1.options.find((o) => o.correct).feedback, 'H1: the right card says why');
-  expect(await page.evaluate(() => !document.querySelector('.m-fc-after').hidden && !document.querySelector('.m-fc-fix').hidden), 'H1: the right flag and the Module 3 line show after Check');
+  expect(await page.evaluate(() => !document.querySelector('.w-spot-after').hidden && !document.querySelector('.w-spot-fix').hidden), 'H1: the right flag and the Module 3 line show after Check');
   await goNext(page);
 }
 await arrive(page, 'H3');
@@ -195,7 +195,7 @@ await audioEnd(page);
 await unlockedBy('H3', 'the talk heard to its end');
 await goNext(page);
 await arrive(page, 'H4');
-for (const [r, v] of [['api', 'ask'], ['bulk', 'ask'], ['sso', '0'], ['deploy', 'ask']]) await click(page, `.m-ga-row:has(#m-ga-${r}) .m-ga-opt[data-v="${v}"]`);
+for (const [r, v] of [['api', 'ask'], ['bulk', 'ask'], ['sso', '0'], ['deploy', 'ask']]) await click(page, `.w-ga-row:has(#w-ga-${r}) .w-ga-opt[data-v="${v}"]`);
 await unlockedBy('H4', 'four rows scored');
 await goNext(page);
 await arrive(page, 'H5');
@@ -210,8 +210,8 @@ await arrive(page, 'I1');
 {
   // 2 Dec 2026 (Noy): Robert's words marked with highlighters, by keyboard: the next marker comes into the hand by
   // itself, so Enter on each field's sentence, in the markers' order
-  for (const m of S.I1.labels) { await tabTo(page, `.m-mk-s[data-id="${m.answer}"]`); await press(page, 'Enter'); }
-  expect(await page.evaluate(() => [...document.querySelectorAll('.m-mk-row[data-mk] .m-mk-v')].every((v) => v.dataset.filled === 'true')), 'I1: every marked sentence fills its row of the card');
+  for (const m of S.I1.labels) { await tabTo(page, `.w-hl-s[data-id="${m.answer}"]`); await press(page, 'Enter'); }
+  expect(await page.evaluate(() => [...document.querySelectorAll('.w-hl-row[data-mk] .w-hl-v')].every((v) => v.dataset.filled === 'true')), 'I1: every marked sentence fills its row of the card');
   await act(page, '[data-action="check"]');
   await unlockedBy('I1', 'four fields marked and checked');
   expect((await band(page)).text === S.I1.feedback.correct, 'I1: all right, the closing line');
