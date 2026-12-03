@@ -204,7 +204,9 @@ For Noy (the kit; nothing was changed in it):
 - A question type with a retry (a wrong option closes, the learner picks again) does not exist in the kit; the lesson's own `gQuiz` does it on the kit's panel.
 - In the test browser, a full-screen request made at the end of a long keyboard session is refused ("not granted"); alone, by keyboard or mouse, it works. Cause not found; not checked in a real browser.
 
-The Rise block needs no new embed code (same address, same 16:9 box). The page changes after the push and the Pages deploy.
+The Rise block needs no new embed code (same address, same 16:9 box).
+
+Live: pushed by Dor on 3 Dec 2026 (29bb704); the Pages deploy succeeded. `node planning/live-check.mjs`: 123 of 123 committed files served byte for byte (22.2 MB), the page opens with no console error, the 7 link targets answer, both films play with their captions, `review.html` shows 93 cards and 93 thumbnails. Checked by hand on the live address in the app's browser: the live coach opens and answers on Task 5 ("Give me a clue" returned a clue from that screen's step 3, no answer given); the game "Change It or Not?" opens inside the lesson on Mission 2. Full screen on the live address: not confirmed, that browser pane does not enter full screen on any page; to check by hand in Chrome, also once after using the coach.
 
 ## Phase 3: version B, L6 and L8
 Waits for Dor's word.
