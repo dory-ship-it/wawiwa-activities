@@ -3,7 +3,7 @@
 // Every screen: arrive (focus on the heading, Next locked with its reason or open on a presentation screen, the layout
 // fits), then the move that unlocks Next. Buttons and choices by keyboard where the template allows it; boards, drags
 // and stamps by clicks (the kit's click-then-place). The path answers every scored question right except the B1 stop
-// (a wrong pick on purpose, to check the wrong feedback) and makes one wrong placement on F5 and H1 and J1 that the
+// (a wrong pick on purpose, to check the wrong feedback) and makes one wrong placement on F5 and J1 that the
 // second Check fixes (Noy, 29 Nov 2026: two Checks, only the final answer counts). Expected score: 15 of 16, passed.
 import { SCORM, S, UI, expect, open, press, tabTo, act, text, arrive, goNext, finishRun, fast, band, events } from '../tools/walk-lib.mjs';
 import { click, sleep, pick, audioEnd } from '../tools/state-helpers.mjs';
@@ -182,14 +182,12 @@ await arrive(page, 'H0');
 await goNext(page);
 await arrive(page, 'H1');
 {
-  const stamp = async (tier) => { await click(page, `.m-st-stamp[data-tier="${tier}"]:not([disabled])`); await page.waitForFunction(() => !document.querySelector('.m-st-stamp[disabled]') || document.querySelector('.m-st').dataset.done === 'true', { timeout: 5000 }).catch(() => {}); };
-  for (const d of S.H1.docs) await stamp(d.n === 1 ? 'internal' : d.tier);
-  await click(page, '[data-action="check"]:not([disabled])');
-  const back = await page.evaluate(() => document.querySelector('.m-st').dataset.done === 'false');
-  expect(back, 'H1: the first Check sends the wrong document back to the pile');
-  await stamp(S.H1.docs.find((d) => d.n === 1).tier);
-  await click(page, '[data-action="check"]:not([disabled])');
-  await unlockedBy('H1', 'the second Check');
+  // 2 Dec 2026 (Dor's note 3, Noy approved): "Click the card with the wrong flag", one try, by keyboard
+  await pickKey(S.H1.options.find((o) => o.correct).id);
+  await unlockedBy('H1', 'one try');
+  const b = await band(page);
+  expect(b.state === 'correct' && b.text === S.H1.options.find((o) => o.correct).feedback, 'H1: the right card says why');
+  expect(await page.evaluate(() => !document.querySelector('.m-fc-after').hidden && !document.querySelector('.m-fc-fix').hidden), 'H1: the right flag and the Module 3 line show after Check');
   await goNext(page);
 }
 await arrive(page, 'H3');
@@ -210,9 +208,13 @@ await goNext(page);
 await opener('W9');
 await arrive(page, 'I1');
 {
-  for (const r of S.I1.rows.filter((x) => x.options)) await page.select(`#m-wc-${r.id}`, r.answer || r.options.find((o) => o.correct)?.id || r.options[0].id);
-  await click(page, '[data-action="check"]:not([disabled])');
-  await unlockedBy('I1', 'the open fields chosen and checked');
+  // 2 Dec 2026 (Noy): Robert's words marked with highlighters, by keyboard: the next marker comes into the hand by
+  // itself, so Enter on each field's sentence, in the markers' order
+  for (const m of S.I1.labels) { await tabTo(page, `.m-mk-s[data-id="${m.answer}"]`); await press(page, 'Enter'); }
+  expect(await page.evaluate(() => [...document.querySelectorAll('.m-mk-row[data-mk] .m-mk-v')].every((v) => v.dataset.filled === 'true')), 'I1: every marked sentence fills its row of the card');
+  await act(page, '[data-action="check"]');
+  await unlockedBy('I1', 'four fields marked and checked');
+  expect((await band(page)).text === S.I1.feedback.correct, 'I1: all right, the closing line');
   await goNext(page);
 }
 await arrive(page, 'I2');

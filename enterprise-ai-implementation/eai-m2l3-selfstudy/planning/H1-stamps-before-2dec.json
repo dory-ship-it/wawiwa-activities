@@ -1,0 +1,127 @@
+{
+  "id": "H1",
+  "chapter": "ch8",
+  "template": "stamps",
+  "step": {
+    "verb": "Stamp",
+    "icon": "sort"
+  },
+  "minutes": 3,
+  "coach": {
+    "kind": "practice",
+    "tip": "Ask: who would be hurt if this leaked? Nobody, the company, people, or people and money?"
+  },
+  "label": "Data sensitivity",
+  "instruction": "Click the right stamp for each document",
+  "ground": {
+    "kind": "dots"
+  },
+  "tracking": [
+    {
+      "id": "M2L3_H1_1",
+      "type": "matching",
+      "correctResponse": "",
+      "scored": true,
+      "bloom": "Apply",
+      "result": "graded",
+      "key": "1.public,2.internal,3.confidential,4.restricted,5.internal,6.confidential"
+    }
+  ],
+  "sources": [
+    "L3 deck slide 14, read 29 Nov 2026: Public (marketing copy, public FAQs; no constraints), Internal (org chart, internal policies; vendor with DPA), Confidential (customer data, contracts, financials, HR records: performance reviews, compensation, employee files; private cloud), Restricted (PII, PHI, payment data, trade secrets; on-prem or compliant cloud only, legal review required); its line and notes (opportunities die on sensitivity; legal kills it in week 6).",
+    "Knowledge check key Q4 (HR records are Confidential)",
+    "Persona card Robert Pak (800+ contracts in SharePoint)"
+  ],
+  "hint": "Ask: who would be hurt if this leaked? Nobody, the company, people, or people and money?",
+  "from": "{n} more to go",
+  "stampsLabel": "Stamps",
+  "traysLabel": "Stamped documents",
+  "tiers": [
+    {
+      "id": "public",
+      "name": "Public"
+    },
+    {
+      "id": "internal",
+      "name": "Internal"
+    },
+    {
+      "id": "confidential",
+      "name": "Confidential"
+    },
+    {
+      "id": "restricted",
+      "name": "Restricted"
+    }
+  ],
+  "docs": [
+    {
+      "n": 1,
+      "kind": "Leasing team",
+      "title": "Listing copy",
+      "line": "Descriptions of 84 properties, already on the portals",
+      "tier": "public",
+      "feedback": {
+        "correct": "Public: marketing copy, already on the portals for anyone to read.",
+        "wrong": "It is marketing copy, already public: Public."
+      }
+    },
+    {
+      "n": 2,
+      "kind": "HR",
+      "title": "The org chart",
+      "line": "Who reports to whom, across the regions",
+      "tier": "internal",
+      "feedback": {
+        "correct": "Internal: for staff, harmless outside but not for publishing.",
+        "wrong": "It is for staff, not secret: Internal."
+      }
+    },
+    {
+      "n": 3,
+      "kind": "HR",
+      "title": "Performance reviews",
+      "line": "Ratings and notes for every manager",
+      "tier": "confidential",
+      "feedback": {
+        "correct": "Confidential: HR records, like compensation and employee files.",
+        "wrong": "Performance reviews are HR records: Confidential."
+      }
+    },
+    {
+      "n": 4,
+      "kind": "The rent portal",
+      "title": "Tenant payment details",
+      "line": "Card numbers and bank accounts for every tenant",
+      "tier": "restricted",
+      "feedback": {
+        "correct": "Restricted: payment data. On-prem or a compliant cloud, legal review first.",
+        "wrong": "Card numbers and bank accounts are payment data: Restricted."
+      }
+    },
+    {
+      "n": 5,
+      "kind": "HR",
+      "title": "The expense policy",
+      "line": "What staff may spend on travel, and how to claim it",
+      "tier": "internal",
+      "feedback": {
+        "correct": "Internal: an internal policy, for staff only.",
+        "wrong": "An internal policy, for staff: Internal."
+      }
+    },
+    {
+      "n": 6,
+      "kind": "Legal",
+      "title": "Vendor contracts",
+      "line": "Robert's 800 contracts in SharePoint",
+      "tier": "confidential",
+      "feedback": {
+        "correct": "Confidential: contracts sit with customer data and financials. A private cloud.",
+        "wrong": "Contracts sit with customer data and financials: Confidential, not Restricted."
+      }
+    }
+  ],
+  "closing": "Six documents, four levels. The same question decides each one: who would be hurt if it leaked?",
+  "photo": false
+}

@@ -195,7 +195,9 @@
         "download": "Next, locked until you download your cards",
         "aiFlags": "Next, locked until you flag every field that needs a fix",
         "selfCheck": "Next, locked until every line has an answer",
-        "workedCard": "Next, locked until you check your answers"
+        "workedCard": "Next, locked until you check your answers",
+        "flagCheck": "Next, locked until you check your answer",
+        "markNotes": "Next, locked until you check your card"
       },
       "need": {
         "single": "Choose an answer, then Check.",
@@ -241,7 +243,9 @@
         "download": "Download your cards to continue.",
         "aiFlags": "Flag every field that needs a fix.",
         "selfCheck": "Answer every line to continue.",
-        "workedCard": "Choose every open field, then Check."
+        "workedCard": "Choose every open field, then Check.",
+        "flagCheck": "Click a card, then Check.",
+        "markNotes": "Mark all four fields, then Check."
       },
       "needCards": "Place {n} more cards.",
       "needCards1": "Place the last card.",
@@ -264,7 +268,9 @@
       "row": "Click a row first",
       "fishbone": "Drag every cause first",
       "stamps": "Stamp every document first",
-      "aiFlags": "Place every flag first"
+      "aiFlags": "Place every flag first",
+      "card": "Click a card first",
+      "markNotes": "Use all four markers first"
     },
     "progress": {
       "card": "Card {i} of {n}",
@@ -3160,128 +3166,85 @@
     {
       "id": "H1",
       "chapter": "ch8",
-      "template": "stamps",
+      "template": "flagCheck",
       "step": {
-        "verb": "Stamp",
-        "icon": "sort"
+        "verb": "Wrong flag",
+        "icon": "decide"
       },
-      "minutes": 3,
+      "minutes": 2,
       "coach": {
         "kind": "practice",
-        "tip": "Ask: who would be hurt if this leaked? Nobody, the company, people, or people and money?"
+        "tip": "Read each card: what data is it, and which of the four levels does that data sit at?"
       },
       "label": "Data sensitivity",
-      "instruction": "Click the right stamp for each document",
+      "instruction": "Click the card with the wrong flag",
       "ground": {
         "kind": "dots"
       },
       "tracking": [
         {
           "id": "M2L3_H1_1",
-          "type": "matching",
-          "correctResponse": "",
+          "type": "choice",
+          "correctResponse": "b",
           "scored": true,
           "bloom": "Apply",
-          "result": "graded",
-          "key": "1.public,2.internal,3.confidential,4.restricted,5.internal,6.confidential"
+          "result": "graded"
         }
       ],
       "sources": [
-        "L3 deck slide 14, read 29 Nov 2026: Public (marketing copy, public FAQs; no constraints), Internal (org chart, internal policies; vendor with DPA), Confidential (customer data, contracts, financials, HR records: performance reviews, compensation, employee files; private cloud), Restricted (PII, PHI, payment data, trade secrets; on-prem or compliant cloud only, legal review required); its line and notes (opportunities die on sensitivity; legal kills it in week 6).",
-        "Knowledge check key Q4 (HR records are Confidential)",
-        "Persona card Robert Pak (800+ contracts in SharePoint)"
+        "L3 deck slide 14, read 29 Nov 2026: every opportunity card carries a sensitivity flag; the flag drives tool choice and procurement timeline; its note: many opportunities die on data sensitivity, legal will kill it in week 6. Customer data and contracts are Confidential (a private cloud); marketing copy is Public.",
+        "EAI M3 L1 Practical Tool 1 agrees: a CRM record with customer details and a legal contract are Confidential. Examples chosen so both decks agree (the Restricted line differs: question for the head of field, planning/DOR-1DEC.md).",
+        "Dor's note 3 (1 Dec 2026): the old H1 (stamp six documents) repeated The Archive game of M3 L1. Noy approved this sketch on 2 Dec 2026. The old screen: planning/H1-stamps-before-2dec.json.",
+        "Persona cards Diana Vasquez (leasing, leads from 6 portals; listing copy for 84 properties) and Robert Pak (800+ contracts in SharePoint)."
       ],
-      "hint": "Ask: who would be hurt if this leaked? Nobody, the company, people, or people and money?",
-      "from": "{n} more to go",
-      "stampsLabel": "Stamps",
-      "traysLabel": "Stamped documents",
-      "tiers": [
+      "hint": "Read each card: what data is it, and which of the four levels does that data sit at?",
+      "lead": {
+        "bold": "Legal reads every card before work starts.",
+        "rest": "A wrong flag stops the project, and it is found late."
+      },
+      "rowLabels": {
+        "data": "The data",
+        "flag": "Flag",
+        "run": "Runs on"
+      },
+      "tiers": {
+        "public": "Public",
+        "internal": "Internal",
+        "confidential": "Confidential",
+        "restricted": "Restricted"
+      },
+      "options": [
         {
-          "id": "public",
-          "name": "Public"
+          "id": "listing",
+          "who": "Leasing",
+          "label": "Listing descriptions, drafted by AI",
+          "data": "Property descriptions already on the portals",
+          "flag": "public",
+          "run": "Any approved AI tool",
+          "feedback": "The listings are already public, so Public is right. The wrong flag is on the lead routing card."
         },
         {
-          "id": "internal",
-          "name": "Internal"
+          "id": "routing",
+          "who": "Diana · Leasing",
+          "label": "Route every portal lead to an agent",
+          "data": "Renters' names, phones and emails from the portals",
+          "flag": "internal",
+          "run": "A vendor with a DPA",
+          "fix": "should be Confidential",
+          "correct": true,
+          "feedback": "Renters' contact details are customer data: Confidential. A private cloud, and approval time in the plan."
         },
         {
-          "id": "confidential",
-          "name": "Confidential"
-        },
-        {
-          "id": "restricted",
-          "name": "Restricted"
+          "id": "contracts",
+          "who": "Robert · Legal",
+          "label": "Pull metadata from 800 contracts",
+          "data": "Vendor contracts in SharePoint",
+          "flag": "confidential",
+          "run": "A private cloud",
+          "feedback": "Contracts are Confidential, on a private cloud: right. The wrong flag is on the lead routing card."
         }
       ],
-      "docs": [
-        {
-          "n": 1,
-          "kind": "Leasing team",
-          "title": "Listing copy",
-          "line": "Descriptions of 84 properties, already on the portals",
-          "tier": "public",
-          "feedback": {
-            "correct": "Public: marketing copy, already on the portals for anyone to read.",
-            "wrong": "It is marketing copy, already public: Public."
-          }
-        },
-        {
-          "n": 2,
-          "kind": "HR",
-          "title": "The org chart",
-          "line": "Who reports to whom, across the regions",
-          "tier": "internal",
-          "feedback": {
-            "correct": "Internal: for staff, harmless outside but not for publishing.",
-            "wrong": "It is for staff, not secret: Internal."
-          }
-        },
-        {
-          "n": 3,
-          "kind": "HR",
-          "title": "Performance reviews",
-          "line": "Ratings and notes for every manager",
-          "tier": "confidential",
-          "feedback": {
-            "correct": "Confidential: HR records, like compensation and employee files.",
-            "wrong": "Performance reviews are HR records: Confidential."
-          }
-        },
-        {
-          "n": 4,
-          "kind": "The rent portal",
-          "title": "Tenant payment details",
-          "line": "Card numbers and bank accounts for every tenant",
-          "tier": "restricted",
-          "feedback": {
-            "correct": "Restricted: payment data. On-prem or a compliant cloud, legal review first.",
-            "wrong": "Card numbers and bank accounts are payment data: Restricted."
-          }
-        },
-        {
-          "n": 5,
-          "kind": "HR",
-          "title": "The expense policy",
-          "line": "What staff may spend on travel, and how to claim it",
-          "tier": "internal",
-          "feedback": {
-            "correct": "Internal: an internal policy, for staff only.",
-            "wrong": "An internal policy, for staff: Internal."
-          }
-        },
-        {
-          "n": 6,
-          "kind": "Legal",
-          "title": "Vendor contracts",
-          "line": "Robert's 800 contracts in SharePoint",
-          "tier": "confidential",
-          "feedback": {
-            "correct": "Confidential: contracts sit with customer data and financials. A private cloud.",
-            "wrong": "Contracts sit with customer data and financials: Confidential, not Restricted."
-          }
-        }
-      ],
-      "closing": "Six documents, four levels. The same question decides each one: who would be hurt if it leaked?",
+      "after": "Module 3 teaches how to classify every data source.",
       "photo": false
     },
     {
@@ -3600,7 +3563,7 @@
     {
       "id": "I1",
       "chapter": "ch9",
-      "template": "workedCard",
+      "template": "markNotes",
       "step": {
         "verb": "Example card",
         "icon": "learn"
@@ -3608,144 +3571,144 @@
       "minutes": 4,
       "coach": {
         "kind": "practice",
-        "tip": "Use the finished card on the left as your model, row by row."
+        "tip": "Mark what hurts, why it happens, what would fix it, and the line Robert will not cross."
       },
-      "hint": "Use the finished card on the left as your model, row by row.",
+      "hint": "Mark what hurts, why it happens, what would fix it, and the line Robert will not cross.",
       "instruction": "Help Robert finish his card",
       "context": {
         "lead": "Robert Pak, the General Counsel, started a card.",
-        "rest": "Five fields are still open. Use OP-014 as your model."
+        "rest": "Four fields are open: mark his words in the notes."
       },
-      "choose": "Choose",
-      "cols": {
-        "field": "Field",
-        "model": "OP-014",
-        "modelSub": "A finished card: your model",
-        "you": "Robert's card",
-        "youSub": "You finish it"
-      },
-      "rows": [
+      "penLabel": "Markers",
+      "notesLabel": "Interview notes · Robert Pak, General Counsel",
+      "wiped": "mark wiped",
+      "labels": [
         {
           "id": "pain",
-          "label": "Pain",
-          "model": "3 hours per invoice, 11% error rate",
-          "options": [
-            {
-              "id": "a",
-              "text": "Two renewals missed; one cost $40k"
-            },
-            {
-              "id": "b",
-              "text": "Legal needs an AI contract reviewer"
-            },
-            {
-              "id": "c",
-              "text": "Contracts sit in SharePoint"
-            }
-          ],
-          "answer": "a",
-          "why": "A pain says what hurts and what it costs."
-        },
-        {
-          "id": "owner",
-          "label": "Pain Owner",
-          "model": "Henrik, finance analyst",
-          "given": "Robert Pak, General Counsel"
+          "name": "Pain",
+          "answer": "s3",
+          "why": "The pain is what hurts and what it costs: two missed renewals, $40k."
         },
         {
           "id": "root",
-          "label": "Root cause",
-          "model": "OCR at 60%, vendor not re-evaluated since 2020",
-          "given": "800+ contracts with no metadata"
+          "name": "Root cause",
+          "answer": "s2",
+          "why": "The root cause is why it happens: nobody tagged the contracts."
         },
         {
-          "id": "opportunity",
-          "label": "Opportunity",
-          "model": "Extract invoice fields automatically",
-          "options": [
-            {
-              "id": "a",
-              "text": "AI reviews every clause"
-            },
-            {
-              "id": "b",
-              "text": "Renewal dates into a register, with alerts"
-            },
-            {
-              "id": "c",
-              "text": "Use AI in the legal team"
-            }
-          ],
-          "answer": "b",
-          "why": "It fixes the missing metadata, inside what Robert accepts."
-        },
-        {
-          "id": "category",
-          "label": "Category",
-          "model": "Document AI / OCR",
-          "options": [
-            {
-              "id": "a",
-              "text": "AI Agents & Copilots"
-            },
-            {
-              "id": "b",
-              "text": "Business Intelligence"
-            },
-            {
-              "id": "c",
-              "text": "Document AI / OCR"
-            }
-          ],
-          "answer": "c",
-          "why": "Reading fields out of documents is Document AI."
-        },
-        {
-          "id": "sensitivity",
-          "label": "Data sensitivity",
-          "model": "Confidential",
-          "options": [
-            {
-              "id": "a",
-              "text": "Internal"
-            },
-            {
-              "id": "b",
-              "text": "Confidential"
-            },
-            {
-              "id": "c",
-              "text": "Restricted"
-            }
-          ],
-          "answer": "b",
-          "why": "Slide 14: contracts are Confidential."
+          "id": "opp",
+          "name": "Opportunity",
+          "answer": "s5",
+          "why": "It fixes the root cause: pull out the dates, warn before each renewal."
         },
         {
           "id": "donot",
-          "label": "Do not",
-          "model": "(none)",
-          "options": [
-            {
-              "id": "a",
-              "text": "No AI clause review: metadata only"
-            },
-            {
-              "id": "b",
-              "text": "Do not keep contracts in SharePoint"
-            },
-            {
-              "id": "c",
-              "text": "Nothing to add"
-            }
-          ],
-          "answer": "a",
-          "why": "Robert accepts metadata extraction, not AI clause review."
+          "name": "Do not",
+          "answer": "s6",
+          "why": "Robert accepts metadata extraction, not AI clause review: his Do not line."
         }
       ],
+      "targets": [
+        {
+          "id": "s1",
+          "text": "We have over 800 contracts in SharePoint.",
+          "card": "800 contracts in SharePoint"
+        },
+        {
+          "id": "s2",
+          "text": "Nobody ever tagged them: no renewal dates, no notice periods.",
+          "card": "Nobody tagged the contracts"
+        },
+        {
+          "id": "s3",
+          "text": "Two contracts renewed on their own before anyone noticed. One of them cost us $40k.",
+          "card": "Two renewals missed; one cost $40k"
+        },
+        {
+          "id": "s4",
+          "text": "Everyone says legal should get an AI tool too.",
+          "card": "Legal should get an AI tool"
+        },
+        {
+          "id": "s5",
+          "text": "If something pulled out the dates and warned me before each renewal, that would solve it.",
+          "card": "Pull out the dates, warn before renewals"
+        },
+        {
+          "id": "s6",
+          "text": "But I won't have AI reviewing our clauses. That stays with my team.",
+          "card": "No AI reviewing our clauses"
+        }
+      ],
+      "card": {
+        "title": "Robert's card",
+        "sub": "You finish it",
+        "rows": [
+          {
+            "marker": "pain"
+          },
+          {
+            "label": "Pain Owner",
+            "value": "Robert Pak, General Counsel"
+          },
+          {
+            "marker": "root"
+          },
+          {
+            "marker": "opp"
+          },
+          {
+            "label": "Category",
+            "value": "Document AI / OCR"
+          },
+          {
+            "label": "Data sensitivity",
+            "value": "Confidential"
+          },
+          {
+            "marker": "donot"
+          }
+        ]
+      },
+      "model": {
+        "link": "See Henrik's card (OP-014)",
+        "title": "OP-014",
+        "sub": "A finished card: your model",
+        "close": "Close",
+        "rows": [
+          {
+            "label": "Pain",
+            "value": "3 hours per invoice, 11% error rate"
+          },
+          {
+            "label": "Pain Owner",
+            "value": "Henrik, finance analyst"
+          },
+          {
+            "label": "Root cause",
+            "value": "OCR at 60%, vendor not re-evaluated since 2020"
+          },
+          {
+            "label": "Opportunity",
+            "value": "Extract invoice fields automatically"
+          },
+          {
+            "label": "Category",
+            "value": "Document AI / OCR"
+          },
+          {
+            "label": "Data sensitivity",
+            "value": "Confidential"
+          },
+          {
+            "label": "Do not",
+            "value": "(none)"
+          }
+        ]
+      },
       "feedback": {
-        "correct": "Robert's card is complete: a real pain, a fix for the root cause, and the line he will not cross.",
-        "wrong": "{n} of {total} right. The right answers are beside each field."
+        "correct": "Every field is in Robert's own words. \"An AI tool for legal\" is a solution.",
+        "retry": "The wrong marks are wiped. Mark those fields again, then Check."
       },
       "ground": {
         "kind": "dots"
@@ -3755,7 +3718,7 @@
           "id": "M2L3_I1_1",
           "type": "matching",
           "correctResponse": "",
-          "key": "pain.a,opportunity.b,category.c,sensitivity.b,donot.a",
+          "key": "pain.s3,root.s2,opp.s5,donot.s6",
           "scored": true,
           "bloom": "Apply",
           "result": "graded"
@@ -3763,9 +3726,10 @@
       ],
       "sources": [
         "L3 deck slide 17 (the card format, OP-014)",
+        "Persona card Robert Pak (800+ contracts in SharePoint, no metadata; two missed auto-renewals, one cost $40k; open to metadata extraction, closed to AI contract review). The interview notes are written from these facts; \"Everyone says legal should get an AI tool too\" is ours, a solution posing as a pain.",
         "Knowledge check key Q12 (Robert's contract card with a \"do not\" line: no AI clause review, metadata only)",
-        "Persona card Robert Pak (800+ contracts, no metadata; two missed auto-renewals, one cost $40k)",
-        "L3 deck slide 14 (contracts are Confidential)"
+        "L3 deck slide 14 (contracts are Confidential)",
+        "Noy, 2 Dec 2026: the table was \"just multiple choice\"; she chose marking his words with a real highlighter; the heading and context line stay, only the instruction changes. Old screen: planning/I1-workedcard-before-2dec.json."
       ],
       "photo": false
     },

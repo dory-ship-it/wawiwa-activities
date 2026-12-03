@@ -8,9 +8,9 @@
 // Content: people [{ id, name, role, tag: [x, y], head: [x, y] }] (stage px), lines [{ who, text, audio, role,
 // bubble: [x, y], tail, feedback: { correct, wrong } }], roles { pain, funds }, nextVoice, pitch { before, mid, after,
 // blanks: [{ id, answer, label }], check, feedback: { correct, wrong } }.
-import { h, reducedMotion } from '../src/util.js?v=21c77f7e';
-import { layout } from '../src/templates/stage.js?v=21c77f7e';
-import { checkButton } from '../src/templates/decision.js?v=21c77f7e';
+import { h, reducedMotion } from '../src/util.js?v=71d5620b';
+import { layout } from '../src/templates/stage.js?v=71d5620b';
+import { checkButton } from '../src/templates/decision.js?v=71d5620b';
 
 // The content positions are points on the meeting photo, measured in a 1280 x 720 window where the photo covers the
 // whole stage. (Noy, 30 Nov 2026: "the ring does not find the speaker again") In a window that is not 16:9 the photo
