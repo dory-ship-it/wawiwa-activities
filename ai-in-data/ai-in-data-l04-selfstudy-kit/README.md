@@ -50,7 +50,7 @@ npm run check
 npm run walk
 ```
 
-`npm run test:fit` and `npm run check:overflow` test every screen in every state at several sizes (several minutes each). `npm run serve` opens the lesson on port 8141; add `?review=1` for the review mode.
+`npm run test:fit` and `npm run check:overflow` test every screen in every state at several sizes (several minutes each). `npm run serve` opens the lesson on port 8141; add `?review=1` for the review mode. After a push and a successful Pages deploy, `node planning/live-check.mjs` checks the live address (every committed file served unchanged, the downloads, the two films, the review mode).
 
 ## Decisions a reader should know
 

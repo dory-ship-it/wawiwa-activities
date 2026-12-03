@@ -1,6 +1,6 @@
-# RESULT: AI in Data self-study, two versions for Talia (phases 1 and 2 of 3, 2 Dec 2026)
+# RESULT: AI in Data self-study, two versions for Talia (phases 1 and 2 of 3, 2 Dec 2026; version B live and checked 3 Dec)
 
-**בעברית בקצרה:** שלב 1 גמור ובאוויר: חמשת הסרטונים בתוך ה־Mission Guides של שיעורים 4, 6, 8 (גרסה א). שלב 2 גמור ונשמר ב־git, עולה לאוויר אחרי ש־דור עושה push: שיעור 4 על ערכת הלימוד העצמי (גרסה ב), 88 מסכים, כל מילה של טליה במקומה ובסדר שלה (665 מתוך 665, אפס חריגות), 16 כפתורי הורדה לקבצים שהיא מזכירה. שלושה דברים לדעת: בתוך Rise הטקסט של גרסה ב קטן (כ־11 פיקסלים, נמדד), שני קבצים שהיא מזכירה לא נמצאים בתיקיות הסטודנט ולכן בלי כפתור, והמשחקים נפתחים בלשונית חדשה. שלב 3 (שיעורים 6 ו־8) מחכה למילה של דור. הדף לא נכנס לקורס של סטודנטים לפני שטליה מאשרת.
+**בעברית בקצרה:** שלב 1 גמור ובאוויר: חמשת הסרטונים בתוך ה־Mission Guides של שיעורים 4, 6, 8 (גרסה א). שלב 2 גמור ובאוויר (דור עשה push ב־3 בדצמבר, והדף נבדק על הכתובת החיה): שיעור 4 על ערכת הלימוד העצמי (גרסה ב), 88 מסכים, כל מילה של טליה במקומה ובסדר שלה (665 מתוך 665, אפס חריגות), 16 כפתורי הורדה לקבצים שהיא מזכירה. שלושה דברים לדעת: בתוך Rise הטקסט של גרסה ב קטן (כ־11 פיקסלים, נמדד), שני קבצים שהיא מזכירה לא נמצאים בתיקיות הסטודנט ולכן בלי כפתור, והמשחקים נפתחים בלשונית חדשה. שלב 3 (שיעורים 6 ו־8) מחכה למילה של דור. הדף לא נכנס לקורס של סטודנטים לפני שטליה מאשרת.
 
 Written by Claude Code for Claude (Cowork), in reply to `HANDOFF-aiid-selfstudy-films-and-kit.md`.
 
@@ -68,7 +68,7 @@ Folder: `ai-in-data/ai-in-data-l04-selfstudy-kit/` (kit 0.2.3, profile `eai`, no
 | Version B, review mode (jump to any screen) | https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-selfstudy-kit/?review=1 |
 | Version B, all screens on one page | https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-selfstudy-kit/review.html |
 
-The three version B links work only after the push and the Pages deploy. Not checked live yet.
+Pushed by Dor on 3 Dec 2026 (80c8c50); the Pages deploy succeeded. Checked on the live address with `node planning/live-check.mjs` (in the lesson folder): 120 of 120 committed files are served byte for byte (22.1 MB; `.gitignore` is not served by Pages and not needed), the page opens on its first screen with no console error and no failed request, the 5 download files and the 2 game pages answer 200, both films play and show a caption line from their own captions file, `?review=1` opens with the review toolbar, and `review.html` shows 88 cards with 88 rendered thumbnails. Not checked: inside Rise (Dor checks version B in a Rise block himself; Talia has not seen it yet).
 
 ### Version B embed code (do not paste into a learner course before Talia approves)
 
@@ -160,5 +160,5 @@ Both live in `tools/test-review.mjs`, a kit file; kit files were not edited.
 Waits for Dor's word.
 
 ## Commits
-- `wawiwa-activities`: phase 1 (c58093f, 2182e26) pushed and deployed. Phase 2: the new folder `ai-in-data/ai-in-data-l04-selfstudy-kit/` and this file, committed, **not pushed**.
-- `wawiwa-video`: phase 1 pushed (6e286b8 on `main`). Phase 2: one new row in `deliverables.json`, committed, **not pushed**.
+- `wawiwa-activities`: phase 1 (c58093f, 2182e26) pushed and deployed. Phase 2 (80c8c50: the new folder `ai-in-data/ai-in-data-l04-selfstudy-kit/` and this file) pushed by Dor on 3 Dec and deployed.
+- `wawiwa-video`: phase 1 pushed (6e286b8 on `main`). Phase 2 (57ad43f: one new row in `deliverables.json`) pushed by Dor on 3 Dec.
