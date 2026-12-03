@@ -73,6 +73,11 @@ console.log('\n2. the page');
     if (!r.ok) fails.push(`${href}: ${r.status}`);
   }
   expect(out.every((x) => / 200 /.test(x)), `${links.size} link targets of the content answer: ${out.join(', ')}`);
+  // the coach page (kit.json coach.url) and the page's frame-src: the origin that may be framed (the coach, her games)
+  const kit = JSON.parse(readFileSync(join(ROOT, 'kit.json'), 'utf8'));
+  const coach = await fetch(kit.coach.url);
+  const csp = (await (await fetch(LIVE + 'index.html?live-check=' + Date.now())).text()).match(/frame-src ([^;]+);/)?.[1];
+  expect(coach.ok && csp === new URL(kit.coach.url).origin, `the coach page answers ${coach.status} (${kit.coach.url}); the lesson may frame ${csp}`);
 }
 
 console.log('\n3. the films');
@@ -84,7 +89,7 @@ for (const s of C.screens.filter((x) => x.template === 'video')) {
   const vtt = readFileSync(join(ROOT, s.media.captions[0].src), 'utf8');
   const m = vtt.match(/(?:(\d+):)?(\d+):(\d+)\.(\d+) -->/);
   const at = Number(m[1] || 0) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4]) / 1000 + 0.4;
-  await p.evaluate((t) => { const x = document.querySelector('.w-video'); x.pause(); x.currentTime = t; }, at);
+  await p.evaluate((t) => new Promise((done) => { const x = document.querySelector('.w-video'); x.pause(); x.addEventListener('seeked', done, { once: true }); setTimeout(done, 15000); x.currentTime = t; }), at);
   await p.waitForFunction(() => document.querySelector('.w-caption').textContent.trim().length > 0, { timeout: 30000 }).catch(() => {});
   if (await p.evaluate(() => document.querySelector('.w-cc').getAttribute('aria-pressed') !== 'true')) await p.click('.w-cc');
   const v = await p.evaluate(() => { const x = document.querySelector('.w-video'), c = document.querySelector('.w-caption'); return { t: x.currentTime, d: x.duration, cap: c.textContent.trim(), shown: !c.hidden && c.getClientRects().length > 0 }; });

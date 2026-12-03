@@ -1,0 +1,18 @@
+{
+ "$comment": "The coach in this lesson (Dor, 3 Dec 2026: switched on to check version B). NOT Talia's text and not approved by her yet: these are the only learner words in the lesson that are ours. tips: the offline answer to the kit's chip 'What do I do here?' (shown only when the live coach page does not answer), one per kind of screen, at most 20 words, chosen by planning/build-content.py (coach_of). url: the live coach page, built in Practice Studio from the pack drafts/aiid-l04-coach (a test draft); it also sets the page's frame-src, which is what lets her two games open inside the lesson. To switch the coach off again: empty url here, every screen back to kind 'locked' in the builder, npm run kit:sync, npm run build.",
+ "url": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-coach/",
+ "tips": {
+  "title": "This lesson cleans one register in nine missions. Press Start the lesson to begin.",
+  "opener": "A new mission starts here. Press Next for its first step.",
+  "learn": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+  "replay": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+  "task": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+  "sort": "Pick a class for each change with your own judgment first. Then check your choices.",
+  "quiz": "Pick the option you would defend. If it is not right, read it again and try another.",
+  "game": "Open the game with the button and play it here. It reviews only what this mission taught.",
+  "video": "The film is optional. Press play to watch it, or go on with Next.",
+  "deeper": "This reading is optional. The button downloads the reference document.",
+  "selfcheck": "Do what this page asks in your own workbook before you go on.",
+  "pause": "Take the break. Make sure run 1 is recorded before you go on."
+ }
+}

@@ -5,10 +5,10 @@
 // Review-only strings live here, not in the content: this folder is not part of the SCORM package.
 // Hidden inside an iframe (the thumbnails on review.html carry their own labels).
 // PP1: on an adaptive screen it names the level shown and the goal (review only; the learner never sees it).
-import { h, chapterNo } from '../util.js?v=831881be';
-import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=831881be';
+import { h, chapterNo } from '../util.js?v=d89f9362';
+import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=d89f9362';
 
-const CSS = new URL('./review.css?v=831881be', import.meta.url).href;
+const CSS = new URL('./review.css?v=d89f9362', import.meta.url).href;
 
 export function createToolbar(lesson) {
   if (window.self !== window.top) return { show() {} };

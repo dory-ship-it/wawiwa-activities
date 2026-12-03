@@ -178,9 +178,11 @@ FILES = {
     'EN-AI4D-04-Reference-Card.pdf': {'href': 'assets/files/EN-AI4D-04-Reference-Card.pdf', 'download': True},
     'EN-AI4D-04-Reference-Document.docx': {'href': 'assets/files/EN-AI4D-04-Reference-Document.docx', 'download': True},
     'EN-AI4D-04-Capstone-Entry-4-Instructions.docx': {'href': 'assets/files/EN-AI4D-04-Capstone-Entry-4-Instructions.docx', 'download': True},
-    # her two games: the live game pages, unchanged, in a new tab (the kit's page cannot frame another page)
-    'EN-AI4D-04-Activity-Change-It-Or-Not.html': {'href': '@links.changeItOrNot', 'newTab': True},
-    'EN-AI4D-04-Activity-Where-Is-The-Failure.html': {'href': '@links.whereIsTheFailure', 'newTab': True},
+    # her two games: the live game pages, unchanged, opened inside the lesson (Dor, 3 Dec 2026): the button with her file
+    # name lays the game over the stage, with Close to come back (templates/guide.js). The page may frame them because
+    # they are on the coach page's origin (kit.json coach.url sets frame-src)
+    'EN-AI4D-04-Activity-Change-It-Or-Not.html': {'href': '@links.changeItOrNot', 'game': True},
+    'EN-AI4D-04-Activity-Where-Is-The-Failure.html': {'href': '@links.whereIsTheFailure', 'game': True},
 }
 NO_FILE = {}  # bold file names with no student file: listed in the build report
 
@@ -608,11 +610,49 @@ for s in SCREENS:
         if n > 45:
             s['words'] = {'max': n, 'why': VERBATIM}
 
+# ---------------------------------------------------------------- the coach (ours, not hers: planning/coach.json)
+COACH = json.load(open(os.path.join(HERE, 'coach.json'), encoding='utf-8'))
+
+
+def coach_of(s):
+    """The kit's coach kind of a screen and which of our tips it gets, from what the screen is."""
+    t, head = s['template'], s.get('instruction', '')
+    blocks = s.get('blocks', []) + s.get('side', [])
+    has = lambda kind: any(b['type'] == kind for b in blocks)
+    if t == 'title':
+        return 'hello', 'title'
+    if t == 'opener':
+        return 'idea', 'opener'
+    if t == 'video':
+        return 'idea', 'video'
+    if t == 'gQuiz':
+        return 'practice', 'quiz'
+    if any(f.get('game') for b in blocks if b['type'] == 'files' for f in b['items']):
+        return 'practice', 'game'
+    if has('sort') or head.startswith('Sort '):
+        return 'practice', 'sort'
+    if head.startswith('Go deeper'):
+        return 'idea', 'deeper'
+    if head.startswith('Replay'):
+        return 'idea', 'replay'
+    if head == 'Check':
+        return 'practice', 'selfcheck'
+    if head.startswith('Pause point'):
+        return 'idea', 'pause'
+    if head.startswith('Task') or has('checks') or has('counts') or (s.get('eyebrow') or '').startswith('Level Up'):
+        return 'practice', 'task'
+    return 'idea', 'learn'
+
+
+for s in SCREENS:
+    kind, tip = coach_of(s)
+    s['coach'] = {'kind': kind, 'tip': COACH['tips'][tip], 'tipDrafted': True}
+
 # ---------------------------------------------------------------- the content file
 ui = json.load(open(UI, encoding='utf-8'))
 ui['header'] = H1
 ui['menu']['kicker'] = BRAND
-ui['coach']['demoOn'] = SCREENS[-1]['id']
+ui['coach']['demoOn'] = 'O3'
 content = {
     '$comment': "AI in Data, Lesson 4, self-study on the kit (version B for Talia). WRITTEN BY planning/build-content.py from Talia's Mission Guide (../ai-in-data-l04-mission-guide/index.html): do not edit by hand, change the builder and run it again. Every lesson text is hers, word for word and in her order; tests/parity.py proves it (PARITY-REPORT.md). ui holds the kit's interface strings; guide holds her own interface lines.",
     'schemaVersion': 1,
@@ -636,4 +676,6 @@ json.dump(content, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=
 open(OUT, 'a').write('\n')
 print('content/l04.json: %d screens in %d chapters (%s)' % (len(SCREENS), len(CHAPTERS), ', '.join('%s %d' % (c.id, len(c.screens)) for c in CHAPTERS)))
 print('questions: %d; pages over the kit word budget (allowed, verbatim): %d' % (len(TRACK), len([s for s in SCREENS if s.get('words')])))
+from collections import Counter as _C
+print('coach (ours, a test): ' + ', '.join('%s %d' % kv for kv in _C(coach_of(s)[1] for s in SCREENS).items()))
 print('bold file names with no student file (no button): ' + (', '.join('%s x%d' % kv for kv in NO_FILE.items()) or 'none'))

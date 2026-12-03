@@ -1,6 +1,6 @@
 # Parity report: Lesson 4 Mission Guide (Talia) against the kit lesson (version B)
 
-Written by `tests/parity.py` on 2026-12-02. Source: `ai-in-data/ai-in-data-l04-mission-guide/index.html`. Content: `content/l04.json`.
+Written by `tests/parity.py` on 2026-12-03. Source: `ai-in-data/ai-in-data-l04-mission-guide/index.html`. Content: `content/l04.json`.
 
 **Result: PASS.** 0 misses.
 
@@ -8,7 +8,8 @@ Written by `tests/parity.py` on 2026-12-02. Source: `ai-in-data/ai-in-data-l04-m
 |---|---|
 | Source text nodes carried, in the source's order | 665 of 665 |
 | Prompts and verbatim replies, character for character | 15 of 15 |
-| Learner strings in the content that are not hers (and not kit interface) | 0 |
+| Learner strings in the content that are not hers (and not kit interface, and not the coach tips below) | 0 |
+| Coach tips: OURS, not hers (a test; listed below) | 12 different lines on 88 screens |
 | Lines of her script carried (sort rows, classes, her feedback lines) | 18 sort strings, 4 classes, 12 interface lines |
 | Quiz keys (right option of each question) | 13 of 13 the same |
 | Count answers | the same: 1, 5, 32, 14, 47, 8 |
@@ -51,6 +52,25 @@ Written by `tests/parity.py` on 2026-12-02. Source: `ai-in-data/ai-in-data-l04-m
 - chapter names in the menu: her mission number and her mission title ("1 · What Comes Back? Find the Damage"); the bar and the menu line: her header.
 
 **Kit interface strings (268, `content.ui`).** Buttons, the bar, the menu, the film player (Previous, Next, Close, Question 1 of 3, Captions, Transcript and so on). Not lesson content; none is shown inside her text.
+
+## The coach: ours, not hers (a test, Dor 3 Dec 2026)
+
+The coach was switched on to check version B. It is not part of Talia's guide and she has not approved it. In the lesson it is the round button in the bar; nothing of it is shown inside her pages. Two things are ours:
+
+- **The live coach page** (`kit.json` coach.url: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-coach/), framed in the coach panel. Its prompt, grounding pack and screen notes are a test draft written from her guide (Practice Studio, `activities/aiid-l04-coach`).
+- **12 offline tips** (`planning/coach.json`), shown only when the live page does not answer, as the reply to the chip "What do I do here?":
+  - "Read this page at your own pace. Its rule, if it has one, is the part to remember." x 23
+  - "Pick the option you would defend. If it is not right, read it again and try another." x 13
+  - "Do this task yourself first, one step at a time. The mission checks it with you afterwards." x 13
+  - "A new mission starts here. Press Next for its first step." x 10
+  - "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare." x 8
+  - "This reading is optional. The button downloads the reference document." x 8
+  - "Do what this page asks in your own workbook before you go on." x 5
+  - "Pick a class for each change with your own judgment first. Then check your choices." x 2
+  - "Open the game with the button and play it here. It reviews only what this mission taught." x 2
+  - "The film is optional. Press play to watch it, or go on with Next." x 2
+  - "This lesson cleans one register in nine missions. Press Start the lesson to begin." x 1
+  - "Take the break. Make sure run 1 is recorded before you go on." x 1
 
 ## Source text not carried, with why
 

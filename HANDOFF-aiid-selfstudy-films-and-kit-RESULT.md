@@ -156,6 +156,25 @@ Both live in `tools/test-review.mjs`, a kit file; kit files were not edited.
 - **Two files she names that are not in the student folders** (above).
 - **In a Rise embed the text is small** (above). For her comparison, use the direct links.
 
+## Phase 2b: Dor's notes after checking version B in Rise (3 Dec 2026)
+
+In Rise the embed showed only in Preview, not in the editing view (the block looked empty until Preview). Dor's notes, and what was done in `ai-in-data/ai-in-data-l04-selfstudy-kit/`:
+
+| Dor's note | Done |
+|---|---|
+| A full-screen option (the Rise medium block is too small, the big one too big) | One button on every screen, beside Previous: the lesson fills the screen; the same button or Escape brings it back. Where an embed forbids full screen it opens the lesson in its own tab. Not checked inside Rise yet |
+| The games inside the lesson | At her two game points the button with her file name lays the live game page over the stage, with Close. The game scrolls inside its own frame where it is taller than the stage |
+| Switch the coach on, to check | On, as a TEST: the live coach page `ai-in-data/ai-in-data-l04-coach/` (Practice Studio pack `aiid-l04-coach`: prompt, grounding pack and 88 screen notes written from her guide) and 12 offline tips (`planning/coach.json`). The coach answers only on the github.io address (the proxy accepts no other origin), so it can be checked only after the push |
+| Let the learner run ahead in the films | The slider now moves anywhere in both films |
+
+Why the coach was locked before: the handoff's rule 2 (nothing of ours is added; her condition is that the text stays exactly hers), and the kit has no switch that hides the button. The coach's words are the only learner words in the lesson that are not Talia's; `PARITY-REPORT.md` lists them apart from hers. Before learners see it: Talia approves the coach pack, and the go-live is recorded (`wawiwa-policies`, live-ai-coach-enablement).
+
+Tests after these changes: parity PASS, 0 misses (665 of 665; 12 coach tips of ours on 88 screens, listed); `npm run check` passed (91); `npm run walk` and `npm run test:scorm` passed; `node tools/test-coach.mjs` and `node tools/test-coach-live.mjs` passed; `npm run test:fit` was still running when this was committed (0 failures in its first 1,476 checks); `npm run check:overflow` not run again yet.
+
+Still open from Dor's notes (next): the look. Bigger text, and Noy's kit look and her interaction types for the reveal buttons, the quizzes and the sort, with Talia's text unchanged.
+
+Kit changes these point to (for Noy; none was made in the kit): a full-screen button, an allowed-frames list (today frame-src is the coach page's origin only, which is the only reason the games can be framed), a free-seek option for films, a switch that hides the coach button.
+
 ## Phase 3: version B, L6 and L8
 Waits for Dor's word.
 

@@ -2,10 +2,11 @@
 // tools/walk.mjs (npm run walk; npm run test:scorm = the same path against the mock SCORM 1.2 API).
 // On every screen: focus on the heading, Next open (her guide locks nothing), every word of the content on the
 // screen (her prompts and verbatim replies character for character), every control worked by keyboard with her own
-// answers and her own messages, the layout checks of tools/lib.mjs. Then the tracking, the menu, the locked coach,
+// answers and her own messages, the layout checks of tools/lib.mjs. Then the tracking, the menu, the coach (offline), full screen,
 // a resume. The first question of each of her four quizzes is answered wrong once on purpose.
 // One thing is not a key press: the six class lists of her sort are native <select>s, set with Puppeteer's select()
 // (headless Chrome on macOS opens no list popup); focus still reaches each one by Tab.
+const COACH = JSON.parse(readFileSync(new URL('../planning/coach.json', import.meta.url), 'utf8'));
 import { SCORM, C, UI, S, ok, fail, expect, wait, open, press, isActive, tabTo, act, nextState, events, expectLayout, goNext, newTabFrom, finishRun } from '../tools/walk-lib.mjs';
 import { existsSync, statSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -131,23 +132,30 @@ async function workPage(p, id) {
     const c = await p.evaluate(() => { const f = document.querySelector('.g-cycle'); return { role: f.getAttribute('role'), alt: f.getAttribute('aria-label') }; });
     expect(c.role === 'img' && c.alt === cycle.alt, `${id}: her diagram, described for a screen reader with her own description`);
   }
-  // the files she names in bold: a download each; her games: the live page in a new tab
+  // the files she names in bold: a download each; her games: inside the lesson
   const files = all.filter((b) => b.type === 'files').flatMap((b) => b.items);
-  for (const f of files.filter((x) => !x.newTab)) {
+  for (const f of files.filter((x) => !x.game)) {
     const disk = join(ROOT, f.href);
     const a = await p.evaluate((name) => { const l = [...document.querySelectorAll('a[data-action="file"]')].find((x) => x.getAttribute('download') === name); return l ? { href: l.getAttribute('href'), text: l.textContent.trim() } : null; }, f.name);
     const served = a ? await p.evaluate((href) => fetch(href).then((r) => r.ok && r.blob()).then((b) => (b ? b.size : 0)), a.href) : 0;
     expect(a && a.text === f.name && existsSync(disk) && served === statSync(disk).size && served > 0, `${id}: "${f.name}" is a download button (${served} bytes served)`);
   }
-  if (files.some((x) => !x.newTab)) { expect(await tabTo(p, 'a[data-action="file"]'), `${id}: the keyboard reaches the download button`); did.push('files'); }
-  for (const f of files.filter((x) => x.newTab)) {
-    await tabTo(p, 'a[data-action="game"]');
-    const a = await p.evaluate(() => { const l = document.activeElement; return { target: l.target, rel: l.rel, href: l.href, name: l.textContent.trim() }; });
+  if (files.some((x) => !x.game)) { expect(await tabTo(p, 'a[data-action="file"]'), `${id}: the keyboard reaches the download button`); did.push('files'); }
+  for (const f of files.filter((x) => x.game)) {
+    // her game, inside the lesson: Enter on the button with her file name lays the live game page over the stage;
+    // focus on Close; the page under it is inert; Escape takes it away, focus back on the button
+    await tabTo(p, 'button[data-action="game"]');
     const want = C.links[f.href.replace('@links.', '')];
-    const url = await newTabFrom(p);
-    const here = await p.evaluate(() => window.__l4.current);
-    expect(url.startsWith(want) && a.href === want && a.target === '_blank' && /noopener/.test(a.rel) && a.name.includes(f.name) && a.name.includes(UI.newTabNote) && here === id,
-      `${id}: her game "${f.name}" opened ${url || '(no tab)'} in a new tab, the lesson stayed on ${here}`);
+    await press(p, 'Enter');
+    await p.waitForSelector('.g-game-frame', { timeout: 5000 }).catch(() => {});
+    const g = await p.evaluate(() => { const l = document.querySelector('.g-game'), fr = l?.querySelector('iframe'); return l ? { src: fr.src, title: fr.title, name: l.querySelector('.g-game-name').textContent, label: l.getAttribute('aria-label'),
+      close: document.activeElement.dataset.action, inert: document.querySelector('.w-main').inert && document.querySelector('.w-footer').inert, csp: document.querySelector('meta[http-equiv="Content-Security-Policy"]').content } : null; });
+    expect(g && g.src === want && g.title === f.name && g.name === f.name && g.label === f.name && g.close === 'game-close' && g.inert && g.csp.includes('frame-src ' + new URL(want).origin + ';'),
+      `${id}: her game "${f.name}" opens inside the lesson (${g?.src}), focus on Close, the page under it inert`);
+    await expectLayout(p, `${id} game open`);
+    await press(p, 'Escape');
+    const back = await p.evaluate(() => ({ gone: !document.querySelector('.g-game'), focus: document.activeElement.dataset.action, inert: document.querySelector('.w-main').inert, here: window.__l4.current }));
+    expect(back.gone && back.focus === 'game' && !back.inert && back.here === id, `${id}: Escape closes the game, focus back on its button, the lesson still on ${back.here}`);
     did.push('game');
   }
   // her collapsed help
@@ -195,10 +203,18 @@ async function workVideo(p, id) {
   const vtt = readFileSync(join(ROOT, s.media.captions[0].src), 'utf8');
   const first = vtt.match(/(\d+):(\d+):(\d+)\.(\d+) -->/) || vtt.match(/()(\d+):(\d+)\.(\d+) -->/);
   const at = Number(first[1] || 0) * 3600 + Number(first[2]) * 60 + Number(first[3]) + Number(first[4]) / 1000 + 0.4;
-  await p.evaluate((t) => { const x = document.querySelector('.w-video'); x.pause(); x.currentTime = t; }, at);
-  await p.waitForFunction(() => document.querySelector('.w-caption').textContent.trim().length > 0, { timeout: 5000 }).catch(() => {});
+  await p.evaluate((t) => new Promise((done) => { const x = document.querySelector('.w-video'); x.pause(); x.addEventListener('seeked', done, { once: true }); setTimeout(done, 15000); x.currentTime = t; }), at);
+  await p.waitForFunction(() => document.querySelector('.w-caption').textContent.trim().length > 0, { timeout: 15000 }).catch(() => {});
   if (await p.evaluate(() => document.querySelector('.w-cc').getAttribute('aria-pressed') !== 'true')) await act(p, '.w-cc');
   const v = await p.evaluate(() => { const x = document.querySelector('.w-video'), c = document.querySelector('.w-caption'); return { t: x.currentTime, d: x.duration, src: x.currentSrc, cap: c.textContent.trim(), shown: !c.hidden && c.getClientRects().length > 0, stop: !document.querySelector('.w-stop-view')?.hidden }; });
+  // free seeking (Dor, 3 Dec 2026): the slider's End key goes to the end of a film not watched yet, Home back to 0:00
+  await tabTo(p, '.w-seek');
+  await press(p, 'End');
+  await wait(500);
+  const far = await p.evaluate(() => document.querySelector('.w-video').currentTime);
+  await press(p, 'Home');
+  await wait(300);
+  expect(far > s.media.duration - 2, `${id}: the learner can run ahead in the film (End: ${far.toFixed(0)} s of ${s.media.duration.toFixed(0)} s)`);
   expect(v.t > 0 && Math.abs(v.d - s.media.duration) < 1 && v.src.includes(s.media.src) && v.cap && v.shown && fold(vtt).includes(fold(v.cap)) && !v.stop && !(await nextState(p)).locked,
     `${id}: the film plays by keyboard (${v.d.toFixed(0)} s), its caption line shows ("${v.cap.slice(0, 50)}"), no stop question, Next open the whole time (optional, as she wrote)`);
   await p.evaluate(() => document.querySelector('.w-video').pause());
@@ -275,15 +291,30 @@ console.log('\nmenu and coach');
   await expectLayout(page, 'menu open');
   await press(page, 'Escape');
   expect(await isActive(page, '.w-bar-menu') && await page.evaluate(() => document.querySelector('.w-menu-overlay').hidden), 'menu: Escape closes it, focus back on the menu button');
+  // the coach (on, a test; here with ?live=0: the offline panel, as when the live page does not answer): the kit's
+  // opening line of this kind of screen, the chip, and our tip of planning/coach.json as the answer
+  const cs = S.M3S02.coach;
   const l = await page.evaluate(() => { const b = document.querySelector('.w-coach-launcher'); return { label: b.getAttribute('aria-label'), locked: b.dataset.locked }; });
   await act(page, '.w-coach-launcher', 'Enter', { back: true });
   await wait(300);
-  const co = await page.evaluate(() => ({ open: !document.querySelector('.w-coach-panel').hidden, text: document.querySelector('.w-coach-panel').innerText.replace(/\s+/g, ' ').trim(), frame: !!document.querySelector('.w-coach-panel iframe'), input: !!document.querySelector('.w-coach-panel input:not([hidden]), .w-coach-panel textarea:not([hidden])')?.getClientRects().length }));
-  expect(l.locked === 'true' && l.label === UI.coach.openLocked && co.open && co.text === `${UI.coach.title} ${UI.coach.locked}` && !co.frame && !co.input,
-    `coach button (the kit cannot hide it): locked, says only "${UI.coach.locked}", no chat, no tip`);
+  await act(page, '.w-coach-chip');
+  await page.waitForFunction((t) => document.querySelector('.w-coach-panel').innerText.includes(t), { timeout: 5000 }, cs.tip).catch(() => {});
+  const co = await page.evaluate(() => ({ open: !document.querySelector('.w-coach-panel').hidden, text: document.querySelector('.w-coach-panel').innerText.replace(/\s+/g, ' ').trim(), frame: !!document.querySelector('.w-coach-panel iframe') }));
+  expect(l.locked !== 'true' && l.label === UI.coach.open && co.open && !co.frame && co.text.includes(UI.coach.lines[cs.kind]) && co.text.includes(UI.coach.tipChip) && co.text.includes(cs.tip) && Object.values(COACH.tips).includes(cs.tip),
+    `coach (offline): "${UI.coach.lines[cs.kind]}", the chip "${UI.coach.tipChip}", then our tip "${cs.tip}"`);
   await expectLayout(page, 'coach open');
+  await tabTo(page, '.w-coach-close', { back: true });
   await press(page, 'Escape');
   expect(await isActive(page, '.w-coach-launcher'), 'coach: Escape closes it, focus back on the button');
+  // the whole lesson in full screen: one button on every screen, the kit's own two labels
+  const f0 = await page.evaluate(() => { const b = document.querySelector('.g-fs'); return b ? { label: b.getAttribute('aria-label'), tag: b.tagName, n: document.querySelectorAll('.g-fs').length } : null; });
+  await act(page, '.g-fs');
+  await page.waitForFunction(() => !!document.fullscreenElement, { timeout: 3000 }).catch(() => {});
+  const f1 = await page.evaluate(() => ({ on: document.fullscreenElement === document.documentElement, label: document.querySelector('.g-fs').getAttribute('aria-label') }));
+  if (f1.on) { await press(page, 'Enter'); await page.waitForFunction(() => !document.fullscreenElement, { timeout: 3000 }).catch(() => {}); }
+  const f2 = await page.evaluate(() => ({ on: !!document.fullscreenElement, label: document.querySelector('.g-fs').getAttribute('aria-label') }));
+  expect(f0 && f0.n === 1 && f0.tag === 'BUTTON' && f0.label === UI.video.fullscreen && f1.on && f1.label === UI.video.exitFullscreen && !f2.on && f2.label === UI.video.fullscreen,
+    `full screen: one button, "${f0?.label}" fills the screen, "${f1.label}" brings it back`);
 }
 
 /* ---------- resume ---------- */

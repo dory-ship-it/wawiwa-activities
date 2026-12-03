@@ -107,7 +107,7 @@
   }
  },
  "ui": {
-  "$comment": "The kit's interface strings for this lesson (buttons, the bar, the menu, the film player), taken from the EAI Module 1 Lesson 4 kit lesson. Changed here: the lines that would say something untrue in this lesson (the coach is locked on every screen; nothing locks Next; the kit's own chapter numbers are hidden, because Talia numbers her missions from Start). header, menu.kicker and coach.demoOn are filled by planning/build-content.py. None of these is lesson content.",
+  "$comment": "The kit's interface strings for this lesson (buttons, the bar, the menu, the film player), taken from the EAI Module 1 Lesson 4 kit lesson. Changed here: the lines that would say something untrue in this lesson (nothing locks Next; the kit's own chapter numbers are hidden, because Talia numbers her missions from Start). header, menu.kicker and coach.demoOn are filled by planning/build-content.py. None of these is lesson content.",
   "buttons": {
    "check": "Check",
    "hint": "Hint",
@@ -390,9 +390,9 @@
    "goalsIntro": "By the end of this lesson, you will be able to:"
   },
   "coach": {
-   "$comment": "The kit puts the coach button on every screen and has no switch to hide it. Talia's guide has no coach and no hints, so every screen is coach kind 'locked': the button shows a lock and the panel says only the line below.",
+   "$comment": "The coach is ON for a check of version B (Dor, 3 Dec 2026): a test, not approved by Talia. These are the kit's own coach strings (as in EAI M1 L4). The offline tips are ours and live in planning/coach.json; the live coach page is kit.json coach.url.",
    "open": "Open the coach",
-   "openLocked": "The coach. Not part of this lesson.",
+   "openLocked": "Open the coach. Paused during the check.",
    "title": "Wawiwa AI Coach",
    "frameTitle": "Wawiwa AI Coach chat",
    "close": "Close the coach",
@@ -412,14 +412,14 @@
    "inputLabel": "Ask the coach",
    "send": "Send",
    "privacy": "Don't share personal info. The coach can make mistakes.",
-   "locked": "The coach is not part of this lesson.",
+   "locked": "No hints during the check. I'm back after you submit.",
    "thinking": "The coach is thinking",
    "cap": "That was your last live question for now.",
    "hint": "Stuck? Ask me.",
    "gotIt": "Got it",
    "tipChip": "What do I do here?",
-   "demo": "The coach is not part of this lesson.",
-   "demoOn": "M9S09",
+   "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+   "demoOn": "O3",
    "reviewQuestion": "Where do I start with this one?"
   },
   "help": [
@@ -716,7 +716,9 @@
    "id": "O1",
    "chapter": "m0",
    "coach": {
-    "kind": "locked"
+    "kind": "hello",
+    "tip": "This lesson cleans one register in nine missions. Press Start the lesson to begin.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Start",
@@ -746,7 +748,9 @@
    "id": "O2",
    "chapter": "m0",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "A new mission starts here. Press Next for its first step.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -767,7 +771,9 @@
    "id": "O3",
    "chapter": "m0",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Try",
@@ -810,7 +816,9 @@
    "id": "M0S04",
    "chapter": "m0",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -873,7 +881,9 @@
    "id": "M0S05",
    "chapter": "m0",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -937,7 +947,9 @@
    "id": "M0S06",
    "chapter": "m0",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -1001,7 +1013,9 @@
    "id": "M0S07",
    "chapter": "m0",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Learn",
@@ -1050,7 +1064,9 @@
    "id": "M0S08",
    "chapter": "m0",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -1111,7 +1127,9 @@
    "id": "M0S09",
    "chapter": "m0",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -1229,7 +1247,9 @@
    "id": "M1S01",
    "chapter": "m1",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "A new mission starts here. Press Next for its first step.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Mission 1",
@@ -1251,7 +1271,9 @@
    "id": "M1S02",
    "chapter": "m1",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Task 1",
@@ -1305,7 +1327,9 @@
    "id": "M1S03",
    "chapter": "m1",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Replay 1",
@@ -1350,7 +1374,9 @@
    "id": "M1S04",
    "chapter": "m1",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -1402,7 +1428,9 @@
    "id": "M1S05",
    "chapter": "m1",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Task 2",
@@ -1538,7 +1566,9 @@
    "id": "M1S06",
    "chapter": "m1",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Replay 1, Part 2",
@@ -1596,7 +1626,9 @@
    "id": "M1S07",
    "chapter": "m1",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -1653,7 +1685,9 @@
    "id": "M1S08",
    "chapter": "m1",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Learn",
@@ -1697,7 +1731,9 @@
    "id": "M1S09",
    "chapter": "m1",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -1736,7 +1772,9 @@
    "id": "M1S10",
    "chapter": "m1",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -1775,7 +1813,9 @@
    "id": "M1S11",
    "chapter": "m1",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "This reading is optional. The button downloads the reference document.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -1819,7 +1859,9 @@
    "id": "M2S01",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "A new mission starts here. Press Next for its first step.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Mission 2",
@@ -1841,7 +1883,9 @@
    "id": "M2S02",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick a class for each change with your own judgment first. Then check your choices.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Try",
@@ -1868,7 +1912,9 @@
    "id": "M2S03",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick a class for each change with your own judgment first. Then check your choices.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -1937,7 +1983,9 @@
    "id": "M2S04",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Learn",
@@ -2008,7 +2056,9 @@
    "id": "M2S05",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -2057,7 +2107,9 @@
    "id": "M2S06",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -2101,7 +2153,9 @@
    "id": "M2S07",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Check",
@@ -2166,7 +2220,9 @@
    "id": "M2S08",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -2231,7 +2287,9 @@
    "id": "M2S09",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -2296,7 +2354,9 @@
    "id": "M2S10",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -2361,7 +2421,9 @@
    "id": "M2S11",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Open the game with the button and play it here. It reviews only what this mission taught.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Game",
@@ -2402,7 +2464,7 @@
       {
        "name": "EN-AI4D-04-Activity-Change-It-Or-Not.html",
        "href": "@links.changeItOrNot",
-       "newTab": true
+       "game": true
       }
      ],
      "k": "m2.3.a0#1"
@@ -2416,7 +2478,9 @@
    "id": "M2S12",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "The film is optional. Press play to watch it, or go on with Next.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Video 1",
@@ -2454,7 +2518,9 @@
    "id": "M2S13",
    "chapter": "m2",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "This reading is optional. The button downloads the reference document.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Go deeper",
@@ -2499,7 +2565,9 @@
    "id": "M3S01",
    "chapter": "m3",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "A new mission starts here. Press Next for its first step.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Mission 3",
@@ -2521,7 +2589,9 @@
    "id": "M3S02",
    "chapter": "m3",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Task 3",
@@ -2604,7 +2674,9 @@
    "id": "M3S03",
    "chapter": "m3",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -2655,7 +2727,9 @@
    "id": "M3S04",
    "chapter": "m3",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Task 4",
@@ -2739,7 +2813,9 @@
    "id": "M3S05",
    "chapter": "m3",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do what this page asks in your own workbook before you go on.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Check",
@@ -2782,7 +2858,9 @@
    "id": "M3S06",
    "chapter": "m3",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Learn",
@@ -2856,7 +2934,9 @@
    "id": "M3S07",
    "chapter": "m3",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -2901,7 +2981,9 @@
    "id": "M3S08",
    "chapter": "m3",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -2961,7 +3043,9 @@
    "id": "M3S09",
    "chapter": "m3",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "This reading is optional. The button downloads the reference document.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Go deeper",
@@ -3006,7 +3090,9 @@
    "id": "M4S01",
    "chapter": "m4",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "A new mission starts here. Press Next for its first step.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Mission 4",
@@ -3028,7 +3114,9 @@
    "id": "M4S02",
    "chapter": "m4",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Task 5",
@@ -3096,7 +3184,9 @@
    "id": "M4S03",
    "chapter": "m4",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -3152,7 +3242,9 @@
    "id": "M4S04",
    "chapter": "m4",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Learn",
@@ -3192,7 +3284,9 @@
    "id": "M4S05",
    "chapter": "m4",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -3231,7 +3325,9 @@
    "id": "M4S06",
    "chapter": "m4",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Check",
@@ -3296,7 +3392,9 @@
    "id": "M4S07",
    "chapter": "m4",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -3361,7 +3459,9 @@
    "id": "M4S08",
    "chapter": "m4",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -3426,7 +3526,9 @@
    "id": "M4S09",
    "chapter": "m4",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "This reading is optional. The button downloads the reference document.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Go deeper",
@@ -3471,7 +3573,9 @@
    "id": "M5S01",
    "chapter": "m5",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "A new mission starts here. Press Next for its first step.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Mission 5",
@@ -3493,7 +3597,9 @@
    "id": "M5S02",
    "chapter": "m5",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Task 6",
@@ -3570,7 +3676,9 @@
    "id": "M5S03",
    "chapter": "m5",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Learn",
@@ -3617,7 +3725,9 @@
    "id": "M5S04",
    "chapter": "m5",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -3657,7 +3767,9 @@
    "id": "M5S05",
    "chapter": "m5",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Check",
@@ -3722,7 +3834,9 @@
    "id": "M5S06",
    "chapter": "m5",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -3787,7 +3901,9 @@
    "id": "M5S07",
    "chapter": "m5",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read it again and try another.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -3852,7 +3968,9 @@
    "id": "M5S08",
    "chapter": "m5",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do what this page asks in your own workbook before you go on.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -3888,7 +4006,9 @@
    "id": "M5S09",
    "chapter": "m5",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Take the break. Make sure run 1 is recorded before you go on.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Pause point",
@@ -3913,7 +4033,9 @@
    "id": "M5S10",
    "chapter": "m5",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "This reading is optional. The button downloads the reference document.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Go deeper",
@@ -3958,7 +4080,9 @@
    "id": "M6S01",
    "chapter": "m6",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "A new mission starts here. Press Next for its first step.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Mission 6",
@@ -3980,7 +4104,9 @@
    "id": "M6S02",
    "chapter": "m6",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Learn",
@@ -4050,7 +4176,9 @@
    "id": "M6S03",
    "chapter": "m6",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -4100,7 +4228,9 @@
    "id": "M6S04",
    "chapter": "m6",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Replay 2",
@@ -4137,7 +4267,9 @@
    "id": "M6S05",
    "chapter": "m6",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -4201,7 +4333,9 @@
    "id": "M6S06",
    "chapter": "m6",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -4258,7 +4392,9 @@
    "id": "M6S07",
    "chapter": "m6",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -4316,7 +4452,9 @@
    "id": "M6S08",
    "chapter": "m6",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Open the game with the button and play it here. It reviews only what this mission taught.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Game",
@@ -4357,7 +4495,7 @@
       {
        "name": "EN-AI4D-04-Activity-Where-Is-The-Failure.html",
        "href": "@links.whereIsTheFailure",
-       "newTab": true
+       "game": true
       }
      ],
      "k": "m6.2.a0#1"
@@ -4371,7 +4509,9 @@
    "id": "M6S09",
    "chapter": "m6",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "This reading is optional. The button downloads the reference document.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Go deeper",
@@ -4416,7 +4556,9 @@
    "id": "M7S01",
    "chapter": "m7",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "A new mission starts here. Press Next for its first step.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Mission 7",
@@ -4438,7 +4580,9 @@
    "id": "M7S02",
    "chapter": "m7",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Task 7",
@@ -4553,7 +4697,9 @@
    "id": "M7S03",
    "chapter": "m7",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do what this page asks in your own workbook before you go on.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Check",
@@ -4589,7 +4735,9 @@
    "id": "M8S01",
    "chapter": "m8",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "A new mission starts here. Press Next for its first step.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Mission 8",
@@ -4611,7 +4759,9 @@
    "id": "M8S02",
    "chapter": "m8",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Task 8",
@@ -4732,7 +4882,9 @@
    "id": "M8S03",
    "chapter": "m8",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do what this page asks in your own workbook before you go on.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Check",
@@ -4768,7 +4920,9 @@
    "id": "M8S04",
    "chapter": "m8",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Learn",
@@ -4807,7 +4961,9 @@
    "id": "M8S05",
    "chapter": "m8",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "The film is optional. Press play to watch it, or go on with Next.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Video 2",
@@ -4845,7 +5001,9 @@
    "id": "M8S06",
    "chapter": "m8",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "This reading is optional. The button downloads the reference document.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Go deeper",
@@ -4890,7 +5048,9 @@
    "id": "M9S01",
    "chapter": "m9",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "A new mission starts here. Press Next for its first step.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Mission 9",
@@ -4912,7 +5072,9 @@
    "id": "M9S02",
    "chapter": "m9",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Task 9",
@@ -4939,7 +5101,9 @@
    "id": "M9S03",
    "chapter": "m9",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -4974,7 +5138,9 @@
    "id": "M9S04",
    "chapter": "m9",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do what this page asks in your own workbook before you go on.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Check",
@@ -5017,7 +5183,9 @@
    "id": "M9S05",
    "chapter": "m9",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Close",
@@ -5062,7 +5230,9 @@
    "id": "M9S06",
    "chapter": "m9",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -5102,7 +5272,9 @@
    "id": "M9S07",
    "chapter": "m9",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "Read this page at your own pace. Its rule, if it has one, is the part to remember.",
+    "tipDrafted": true
    },
    "step": {
     "join": true
@@ -5191,7 +5363,9 @@
    "id": "M9S08",
    "chapter": "m9",
    "coach": {
-    "kind": "locked"
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Level Up",
@@ -5217,7 +5391,9 @@
    "id": "M9S09",
    "chapter": "m9",
    "coach": {
-    "kind": "locked"
+    "kind": "idea",
+    "tip": "This reading is optional. The button downloads the reference document.",
+    "tipDrafted": true
    },
    "step": {
     "verb": "Go deeper",

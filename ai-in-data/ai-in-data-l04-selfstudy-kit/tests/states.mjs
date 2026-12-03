@@ -30,6 +30,7 @@ export const STATES = CONTENT.screens.flatMap((s) => {
     out.push([s.id, 'sort, all wrong', async (p) => { await choose(p, b.rows.map((r) => b.classes.find((c) => c !== r.class))); await one(p, '[data-action="sort"]'); }]);
     out.push([s.id, 'sort, all right', async (p) => { await choose(p, b.rows.map((r) => r.class)); await one(p, '[data-action="sort"]'); }]);
   }
+  if (blocks.some((b) => b.type === 'files' && b.items.some((f) => f.game))) out.push([s.id, 'game open', async (p) => { await one(p, '[data-action="game"]'); await p.waitForSelector('.g-game-frame'); }]);
   if (s.aside) out.push([s.id, 'help open', (p) => one(p, '[data-action="aside"]')]);
   if (s.template === 'gQuiz') {
     const right = s.options.find((o) => o.correct).id, wrong = s.options.filter((o) => !o.correct).map((o) => o.id);

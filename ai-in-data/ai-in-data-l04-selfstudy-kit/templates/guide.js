@@ -7,17 +7,26 @@
 //           blocks in her order. A presentation screen: nothing locks Next, as on her page.
 //           blocks: p, rule, list, table, pre (a prompt or a verbatim reply, with her Copy button), reveal (her
 //           "Compare with the expected answer": closed until the learner opens it), files (one button per student
-//           file named in bold: a download, or her game's live page in a new tab), checks (her prediction list),
+//           file named in bold: a download; her game's button opens the live game page inside the lesson, laid
+//           over the stage, with Close to come back), checks (her prediction list),
 //           counts and sort (her two self-check widgets, with her own messages from content.guide), cycle (her
 //           re-run diagram), foot (her footer line).
 //           screen.side: blocks in a column beside the text (her counts box beside the steps that name it).
 //           screen.aside: her collapsed help ("Stuck?", the cut list): a button in the head; it swaps the page's
 //           blocks for hers, with Close to come back.
+//   video   the kit's film player, opened for free seeking (below)
 //   gQuiz   one question of her quizzes, as on her page: a wrong option says her line and can be left for another
 //           try, the right one shows "Correct." and her feedback. The first answer goes to the tracking bus.
-import { h, fmt, resolveLink } from '../src/util.js?v=831881be';
-import { icon } from '../src/icons.js?v=831881be';
-import { layout } from '../src/templates/stage.js?v=831881be';
+import { h, fmt, resolveLink } from '../src/util.js?v=d89f9362';
+import { icon } from '../src/icons.js?v=d89f9362';
+import { layout } from '../src/templates/stage.js?v=d89f9362';
+import { video as kitVideo } from '../src/templates/video.js?v=d89f9362';
+
+// Her two films are optional, and the learner may move anywhere in them, forward too (Dor, 3 Dec 2026: four
+// minutes is long; let them run ahead). The kit's player lets a learner seek forward only in a film already
+// watched, and has no switch for it, so this lesson opens its films the way the kit opens a watched one. The
+// name is the kit's ("video"): the engine takes a lesson's template over the kit's of the same name.
+export const video = { ...kitVideo, mount: (ctx) => kitVideo.mount(Object.create(ctx, { revisit: { value: true } })) };
 
 const runs = (r) => (typeof r === 'string' ? [r] : r.map((x) => (x.b ? h('b', {}, x.t) : x.i ? h('span', { class: 'g-her' }, x.t) : x.ladder ? h('span', { class: 'g-ladder' }, x.t) : x.t)));
 const say = (el, state, text) => { el.dataset.state = state; el.textContent = text; el.hidden = !text; };
@@ -58,12 +67,39 @@ function revealBlock(b, ctx, key) {
   return h('div', { class: 'g-reveal' }, h('p', { class: 'g-q' }, runs(b.q)), btn, bodyEl);
 }
 
+// Her game, inside the lesson (Dor, 3 Dec 2026): the button with her file name lays the live game page over the stage
+// below the bar (the game scrolls inside its own frame), under a row with her file name and the kit's Close. Close, or
+// Escape on that row, takes it away and puts the focus back on the button. While it is open the page and the
+// Previous / Next row are inert; the bar, the menu and the coach stay in reach.
+let closeGame = null;
+function gameButton(f, href, ctx) {
+  const btn = h('button', { class: 'w-btn w-btn-ghost g-file', type: 'button', 'aria-haspopup': 'dialog', dataset: { action: 'game' } }, icon('play', { size: 18 }), h('span', {}, f.name));
+  btn.onclick = () => {
+    if (closeGame) return;
+    const under = [ctx.zones.main, ctx.zones.footer];
+    const close = h('button', { class: 'w-btn w-btn-ghost g-game-close', type: 'button', dataset: { action: 'game-close' } }, ctx.ui.buttons.close);
+    const layer = h('section', { class: 'g-game', role: 'dialog', 'aria-label': f.name },
+      h('header', { class: 'g-game-head' }, h('p', { class: 'g-game-name' }, f.name), close),
+      h('iframe', { class: 'g-game-frame', src: href, title: f.name, referrerpolicy: 'no-referrer' }));
+    closeGame = (focus = true) => {
+      layer.remove();
+      under.forEach((el) => { el.inert = false; });
+      closeGame = null;
+      if (focus) btn.focus({ preventScroll: true });
+    };
+    close.onclick = () => closeGame();
+    layer.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); closeGame(); } });
+    under.forEach((el) => { el.inert = true; });
+    btn.closest('.w-stage').append(layer);
+    close.focus({ preventScroll: true });
+  };
+  return btn;
+}
+
 function filesBlock(b, ctx) {
   return h('div', { class: 'g-files' }, b.items.map((f) => {
     const href = resolveLink(ctx.content, f.href);
-    return f.newTab
-      ? h('a', { class: 'w-btn w-btn-ghost g-file', href, target: '_blank', rel: 'noopener noreferrer', dataset: { action: 'game' } },
-        icon('external-link', { size: 18 }), h('span', {}, f.name), h('span', { class: 'w-sr-only' }, ' (' + ctx.ui.newTabNote + ')'))
+    return f.game ? gameButton(f, href, ctx)
       : h('a', { class: 'w-btn w-btn-ghost g-file', href, download: f.name, dataset: { action: 'file' } }, icon('file-text', { size: 18 }), h('span', {}, f.name));
   }));
 }
@@ -162,6 +198,38 @@ function lastScreen(ctx) {
   return () => { ctx.zones.nextBtn.hidden = false; };
 }
 
+/* ---------- the whole lesson in full screen (Dor, 3 Dec 2026) ---------- */
+// One button on every screen, beside Previous: the lesson fills the screen, and the same button (or Escape) brings
+// it back. Asked for the Rise embed, where the stage is small. The kit has no such button (its own is the film
+// player's), so this lesson adds it to the stage once, when the lesson starts; its two labels are the kit's own
+// strings (ui.video.fullscreen, ui.video.exitFullscreen). Where the page may not go full screen (an embed
+// without allowfullscreen), the button opens the lesson in its own tab instead.
+function fullScreenButton(tries = 0) {
+  const lesson = window.__l4, stage = document.querySelector('.w-stage');
+  if (!lesson?.content || !stage) { if (tries < 600) requestAnimationFrame(() => fullScreenButton(tries + 1)); return; }
+  if (lesson.thumb || stage.querySelector('.g-fs')) return; // (a thumbnail on review.html: no button)
+  const ui = lesson.content.ui;
+  const root = document.documentElement;
+  if (!document.fullscreenEnabled) {
+    stage.append(h('a', { class: 'g-fs', href: window.location.href, target: '_blank', rel: 'noopener', 'aria-label': `${ui.video.fullscreen} (${ui.newTabNote})`, title: ui.video.fullscreen, dataset: { action: 'fullscreen' } },
+      icon('maximize', { size: 22 })));
+    return;
+  }
+  const btn = h('button', { class: 'g-fs', type: 'button', dataset: { action: 'fullscreen' } });
+  const paint = () => {
+    const on = document.fullscreenElement === root;
+    btn.replaceChildren(icon(on ? 'minimize' : 'maximize', { size: 22 }));
+    btn.setAttribute('aria-label', on ? ui.video.exitFullscreen : ui.video.fullscreen);
+    btn.title = on ? ui.video.exitFullscreen : ui.video.fullscreen;
+    btn.setAttribute('aria-pressed', String(on));
+  };
+  btn.onclick = () => { (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(() => {}); };
+  document.addEventListener('fullscreenchange', paint);
+  paint();
+  stage.append(btn);
+}
+if (typeof document !== 'undefined') fullScreenButton();
+
 /* ---------- gPage ---------- */
 export const gPage = {
   scene: () => 'focus',
@@ -187,7 +255,7 @@ export const gPage = {
     }
     layout(ctx, 'g-page', h('section', { class: 'g-panel', dataset: { wide: String(!!side) } }, head(ctx, asideBtn), bodyEl, asideEl));
     const undo = lastScreen(ctx);
-    return { unmount() { undo(); } };
+    return { unmount() { closeGame?.(false); undo(); } };
   },
 };
 

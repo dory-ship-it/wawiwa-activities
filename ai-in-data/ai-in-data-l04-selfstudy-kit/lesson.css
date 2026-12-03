@@ -52,9 +52,9 @@
 .g-reveal-btn[aria-expanded="true"] svg { rotate: 90deg; }
 .g-reveal-body { display: flex; flex-direction: column; gap: 8px; }
 
-/* a student file named in bold: one button each */
+/* a student file named in bold: one button each (her game: a button too, it opens the game below) */
 .g-files { display: flex; flex-wrap: wrap; gap: 10px; }
-.g-file { padding: 7px 16px; font: 600 15.5px/1.2 var(--wl-font-ui); text-decoration: none; color: var(--wl-navy); }
+.g-file { padding: 7px 16px; font: 600 15.5px/1.2 var(--wl-font-ui); text-decoration: none; color: var(--wl-navy); cursor: pointer; }
 .g-file:focus-visible { outline: var(--wl-focus); outline-offset: var(--wl-focus-offset); }
 
 /* her prediction list (no score) */
@@ -122,3 +122,18 @@
 
 /* the title screen: her three header lines only (the kit's quote row has no text here) */
 .w-stage[data-styles~="g-title"] .w-o1-quote { display: none; }
+
+/* the whole lesson in full screen: one button on every screen, beside Previous (templates/guide.js) */
+.g-fs { position: absolute; left: 148px; bottom: 17.92px; z-index: 4; width: 46px; height: 46px; box-sizing: border-box; margin: 0; padding: 0; display: grid; place-items: center;
+  border: 1px solid var(--wl-line-strong); border-radius: 7.68px; background: var(--wl-white); color: var(--wl-navy); cursor: pointer; }
+.g-fs:hover { border-color: var(--wl-navy); }
+.g-fs:focus-visible { outline: var(--wl-focus); outline-offset: var(--wl-focus-offset); }
+.w-stage[data-scene="title"] > .g-fs { left: 23.04px; }
+
+/* her game inside the lesson: over the stage below the bar; her file name and Close, then the live game page */
+.g-game { position: absolute; left: 24px; right: 24px; top: 92px; bottom: 16px; z-index: 5; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--wl-radius-panel); background: var(--wl-ivory); box-shadow: var(--wl-panel-shadow); }
+.g-game-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; padding: 0 10px 0 22px; }
+.g-game-name { margin: 0; font: 700 16px/1.3 var(--wl-font-ui); color: var(--wl-ink); }
+.g-game-close { padding: 7px 18px; font-size: 16px; }
+.g-game-frame { flex: 1 1 auto; min-height: 0; width: 100%; border: 0; border-top: 1px solid var(--wl-line); background: var(--wl-white); }

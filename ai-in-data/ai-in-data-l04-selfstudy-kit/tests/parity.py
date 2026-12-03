@@ -170,7 +170,7 @@ def block(b, where):
     elif t == 'files':
         unknown(b, {'type', 'items', 'k'}, w)
         for f in b['items']:
-            unknown(f, {'name', 'href', 'download', 'newTab'}, w)
+            unknown(f, {'name', 'href', 'download', 'game'}, w)
             file_buttons.append((f['name'], where))
     elif t == 'checks':
         unknown(b, {'type', 'items', 'k'}, w)
@@ -209,6 +209,18 @@ def block(b, where):
 
 BASE = {'id', 'chapter', 'coach', 'step', 'template', 'presentation', 'tracking', 'minutes', 'source', 'wordCount', 'words', 'last', 'cont', 'instruction'}
 prev, shown = None, {}
+# the coach (Dor, 3 Dec 2026: on, to check version B): the only learner words that are ours. Every screen's tip must
+# be one of the tips of planning/coach.json, marked as drafted; they are listed in the report, never mixed with hers.
+COACH = json.load(open(os.path.join(HERE, '..', 'planning', 'coach.json'), encoding='utf-8'))
+coach_tips = []
+for s in CONTENT['screens']:
+    c = s.get('coach') or {}
+    unknown(c, {'kind', 'tip', 'tipDrafted'}, s['id'] + ' coach')
+    if c.get('kind') not in ('hello', 'idea', 'practice'):
+        problems.append('%s: coach kind %s' % (s['id'], c.get('kind')))
+    if c.get('tip') not in COACH['tips'].values() or c.get('tipDrafted') is not True:
+        problems.append('%s: a coach tip that is not one of planning/coach.json, or not marked as drafted' % s['id'])
+    coach_tips.append(c.get('tip'))
 for s in CONTENT['screens']:
     w = s['id']
     tpl = s['template']
@@ -412,7 +424,8 @@ L.append('| Check | Result |')
 L.append('|---|---|')
 L.append('| Source text nodes carried, in the source\'s order | %d of %d |' % (len(html_atoms) - len(lost), len(html_atoms)))
 L.append('| Prompts and verbatim replies, character for character | %d of %d |' % (sum(a == b for a, b in zip(content_pres, pre_texts)), len(pre_texts)))
-L.append('| Learner strings in the content that are not hers (and not kit interface) | %d |' % len(added))
+L.append('| Learner strings in the content that are not hers (and not kit interface, and not the coach tips below) | %d |' % len(added))
+L.append('| Coach tips: OURS, not hers (a test; listed below) | %d different lines on %d screens |' % (len(set(coach_tips)), len(coach_tips)))
 L.append('| Lines of her script carried (sort rows, classes, her feedback lines) | %d sort strings, %d classes, %d interface lines |' % (len(SORT) * 3, len(CLASSES), len(G) - 1))
 L.append('| Quiz keys (right option of each question) | %d of %d the same |' % (sum(a == b for a, b in zip(content_correct, correct_src)), len(correct_src)))
 L.append('| Count answers | %s |' % ('the same: ' + ', '.join(fixed_src + answers_src) if content_answers == answers_src and content_fixed == fixed_src else 'DIFFERENT'))
@@ -447,6 +460,15 @@ L.append('- chapter names in the menu: her mission number and her mission title 
 L.append('')
 L.append('**Kit interface strings (%d, `content.ui`).** Buttons, the bar, the menu, the film player (Previous, Next, Close, Question 1 of 3, Captions, Transcript and so on). Not lesson content; none is shown inside her text.' % len(ui_strings))
 L.append('')
+L.append('## The coach: ours, not hers (a test, Dor 3 Dec 2026)')
+L.append('')
+L.append('The coach was switched on to check version B. It is not part of Talia\'s guide and she has not approved it. In the lesson it is the round button in the bar; nothing of it is shown inside her pages. Two things are ours:')
+L.append('')
+L.append('- **The live coach page** (`kit.json` coach.url: %s), framed in the coach panel. Its prompt, grounding pack and screen notes are a test draft written from her guide (Practice Studio, `activities/aiid-l04-coach`).' % COACH['url'])
+L.append('- **%d offline tips** (`planning/coach.json`), shown only when the live page does not answer, as the reply to the chip "What do I do here?":' % len(set(coach_tips)))
+tc = Counter(coach_tips)
+L += ['  - "%s" x %d' % kv for kv in sorted(tc.items(), key=lambda kv: -kv[1])]
+L.append('')
 L.append('## Source text not carried, with why')
 L.append('')
 cc = Counter(chrome)
@@ -455,8 +477,8 @@ L.append('')
 L.append('Everything else on her page is in the content.')
 L.append('')
 open(REPORT, 'w', encoding='utf-8').write('\n'.join(L))
-print('parity: %s, %d misses (%d of %d source text nodes in order; %d prompts and replies exact; %d repeats; %d derived; %d navigation labels not carried). Report: PARITY-REPORT.md'
-      % ('PASS' if not misses else 'FAIL', misses, len(html_atoms) - len(lost), len(html_atoms), sum(a == b for a, b in zip(content_pres, pre_texts)), len(repeats), len(derived_ok), len(chrome)))
+print('parity: %s, %d misses (%d of %d source text nodes in order; %d prompts and replies exact; %d repeats; %d derived; %d navigation labels not carried; %d coach tips of ours on %d screens). Report: PARITY-REPORT.md'
+      % ('PASS' if not misses else 'FAIL', misses, len(html_atoms) - len(lost), len(html_atoms), sum(a == b for a, b in zip(content_pres, pre_texts)), len(repeats), len(derived_ok), len(chrome), len(set(coach_tips)), len(coach_tips)))
 for x in (lost[:12] + added[:12] + derived_bad[:12] + guide_bad + struct_bad + problems):
     print('  MISS', x)
 sys.exit(1 if misses else 0)
