@@ -222,7 +222,8 @@
   "START": "COMEÇAR",
   "Type your first name": "Escreva o seu primeiro nome",
   "| Confidential": "| Confidencial",
-  "Change language": "Mudar de idioma"
+  "Change language": "Mudar de idioma",
+  "AI for Everyone · Self-study": "AI for Everyone · Autoestudo"
  },
  "captions": {
   "5mRgIKmoFbB": {
@@ -466,12 +467,43 @@
      "pt": "Clique em mim para saber mais."
     }
    ]
+  },
+  "5roNUJtCp1c": {
+   "screen": 12,
+   "what": "Avatar video 'Drama over AI', 21.5 s. No caption track in the source: the English cues come from the word timings in tools/data/video_69Nv82mQhJa.words.json (faster-whisper), checked by Opus 3 Dec 2026.",
+   "source": "words.json",
+   "cues": [
+    {
+     "en": "So why all the drama around AI?",
+     "pt": "Então, porquê tanto drama à volta da IA?"
+    },
+    {
+     "en": "Let's take a look.",
+     "pt": "Vamos ver."
+    },
+    {
+     "en": "78% of companies now use AI in operations.",
+     "pt": "78% das empresas já usam IA nas operações."
+    },
+    {
+     "en": "77% prioritize reskilling as their number one AI workforce strategy.",
+     "pt": "77% dão prioridade à requalificação como principal estratégia de IA para as suas equipas."
+    },
+    {
+     "en": "59% of workers will need training by 2030,",
+     "pt": "59% dos trabalhadores vão precisar de formação até 2030,"
+    },
+    {
+     "en": "yet 11% risk being left behind.",
+     "pt": "mas 11% arriscam ficar para trás."
+    }
+   ]
   }
  },
  "flags": [
   "Glossary choices to confirm: 'Sensibilização para a IA' (AI awareness), 'aprendizagem automática' (machine learning), 'aprendizagem profunda' (deep learning), 'IA Restrita / IA Geral' (narrow / general AI), 'engenharia de prompts', 'atualização de competências' (upskilling), 'requalificação' (reskilling).",
   "Address form: formal, without 'você' and without gender (imperative 'Clique', 'Arraste'; 'o seu').",
-  "The voices on screens 3, 5, 6, 9, 10, 14 and 15 stay in English; Portuguese captions show automatically in Portuguese mode.",
+  "Voices (3 Dec 2026): the narrator and the three avatars speak European Portuguese (voices in i18n/voice.json). Please listen to them as well as reading.",
   "Text inside pictures stays in English: the ChatGPT poem screenshot (14), the Perplexity screenshot (15), tool logos, the Google Trends chart (8).",
   "Source fixes approved by Dor on 2 Dec 2026, applied to English and Portuguese (see i18n/en-fixes.json): no marketing references in the screen 3 goals, the screen 3 avatar video and the screen 3 narrator (both cut), GPT-3.5 on screen 8, Meta Llama on screen 13, two grammar fixes on screen 8, menu title of screen 4.",
   "Left as it is: the ChatGPT poem on screen 14 is about marketing; it is an example of ChatGPT output (screenshot and voice)."

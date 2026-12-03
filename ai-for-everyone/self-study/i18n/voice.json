@@ -1,0 +1,94 @@
+{
+ "$comment": "Portuguese voices for the AI for Everyone self-study. Source of truth for tools/voice.mjs. The script for every track is the 'pt' text of its cues in i18n/pt-PT.json (captions = script), so changing a caption in pt-PT.json and pushing regenerates that track's audio. Avatar tracks also need a new lip sync (manual, ElevenLabs web) whenever their text changes. Voices chosen 3 Dec 2026 from the ElevenLabs Voice Library (filter: European Portuguese) and added to My Voices on the Wawiwa ElevenLabs account; to change a voice, change its id here.",
+ "model_id": "eleven_multilingual_v2",
+ "output_format": "mp3_44100_128",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true
+ },
+ "loudness_lufs": -16,
+ "voices": {
+  "narrator": {
+   "id": "FfDQWz2XO4Zsxl1uwh0e",
+   "name": "Paulo Silva - European Portuguese",
+   "replaces": "the English narrator 'Mark'",
+   "alternative": {
+    "id": "aLFUti4k8YKvtQGXv0UO",
+    "name": "Paulo - Diplomatic and Friendly (Lisbon accent)"
+   }
+  },
+  "tanya": {
+   "id": "bBNhdwrIjl4fcVYiRbT2",
+   "name": "Marta - Warm Confident",
+   "replaces": "avatar Tanya, screen 3"
+  },
+  "drama": {
+   "id": "WG4z7mVwYbBsuZ4tvxzm",
+   "name": "Bárbara - Natural & Confident",
+   "replaces": "avatar in 'Drama over AI', screen 12"
+  },
+  "cartoon": {
+   "id": "DMcOknq8n1B6XshFIJKJ",
+   "name": "Patricio Brito - Warm and Friendly",
+   "replaces": "cartoon character, screen 15"
+  }
+ },
+ "tracks": {
+  "5ja3woZkoe3": {
+   "screen": 3,
+   "kind": "narration",
+   "voice": "narrator",
+   "en_media": "assets/media/6GMs0qeAUBD-fixed.mp3"
+  },
+  "6FxuIoGHztM": {
+   "screen": 5,
+   "kind": "narration",
+   "voice": "narrator"
+  },
+  "5nFVT0EVT71": {
+   "screen": 6,
+   "kind": "narration",
+   "voice": "narrator"
+  },
+  "5pFLqYvbGcK": {
+   "screen": 9,
+   "kind": "narration",
+   "voice": "narrator"
+  },
+  "5j0P0Rf4Yi4": {
+   "screen": 10,
+   "kind": "narration",
+   "voice": "narrator"
+  },
+  "6nrL4HNpJTw": {
+   "screen": 14,
+   "kind": "narration",
+   "voice": "narrator",
+   "note": "the ChatGPT poem, read after 'Gerar com IA'"
+  },
+  "5mRgIKmoFbB": {
+   "screen": 3,
+   "kind": "avatar",
+   "voice": "tanya",
+   "en_media": "assets/media/video_6HbJqqIXfNO-fixed.mp4",
+   "lipsync": "assets/media/pt-PT/5mRgIKmoFbB.mp4"
+  },
+  "5roNUJtCp1c": {
+   "screen": 12,
+   "kind": "avatar",
+   "voice": "drama",
+   "en_media": "source/storyline-published/story_content/video_69Nv82mQhJa_9_56_316x398.mp4",
+   "lipsync": "assets/media/pt-PT/5roNUJtCp1c.mp4",
+   "note": "small face in a 316x398 frame: lip sync needs the face-crop route"
+  },
+  "6DKaRbr3Xhv": {
+   "screen": 15,
+   "kind": "avatar",
+   "voice": "cartoon",
+   "en_media": "source/storyline-published/story_content/video_6IVsEXkwo54_9_56_266x270.mp4",
+   "lipsync": "assets/media/pt-PT/6DKaRbr3Xhv.mp4"
+  }
+ }
+}
