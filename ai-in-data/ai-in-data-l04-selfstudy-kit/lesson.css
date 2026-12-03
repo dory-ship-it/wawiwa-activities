@@ -1,0 +1,124 @@
+/* AI in Data, Lesson 4 (version B for Talia): the look of the lesson's own two templates (templates/guide.js).
+   Kit tokens only, no colour of its own. The panel is one ivory sheet, centred, between the bar and the
+   Previous / Next row; a page that does not fit is split into two screens in planning/build-content.py, never scrolled. */
+
+.w-main[data-layout="g-page"] .g-panel { position: absolute; left: 50%; top: 289px; transform: translate(-50%, -50%); z-index: 2;
+  width: 1060px; max-height: 550px; box-sizing: border-box; padding: 20px 30px 22px; display: flex; flex-direction: column;
+  border-radius: var(--wl-radius-panel); background: var(--wl-ivory); box-shadow: var(--wl-panel-shadow);
+  font: 400 17px/1.5 var(--wl-font-ui); color: var(--wl-body-ink); }
+.g-panel [hidden] { display: none !important; }
+.g-panel p, .g-panel ol, .g-panel ul, .g-panel figure, .g-panel h2 { margin: 0; }
+
+/* the head: her part name, its minutes, her counter; then the heading */
+.g-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 13px; }
+.g-headtext { min-width: 0; }
+.g-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 3px; font: 700 15px/1.3 var(--wl-font-label); letter-spacing: .03em; color: var(--wl-teal-ink); }
+.g-chip { padding: 1px 10px; border-radius: 999px; background: var(--wl-chip-bg); font-weight: 600; letter-spacing: 0; color: var(--wl-correct-head); }
+.g-counter { font-weight: 600; letter-spacing: 0; color: var(--wl-muted); }
+.g-panel .w-instruction { margin: 0; font: 800 30px/1.14 var(--wl-font-ui); letter-spacing: -.5px; color: var(--wl-ink); }
+
+/* her blocks */
+.g-body, .g-main, .g-aside { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+.g-cols { flex-direction: row; gap: 26px; align-items: flex-start; }
+.g-cols > .g-main { flex: 1; }
+.g-side { flex: none; width: 408px; }
+.g-p, .g-list { max-width: 930px; }
+.g-lead { font-size: 18px; }
+.g-her { font-weight: 600; color: var(--wl-teal-ink); }
+.g-ladder { font-size: 15px; color: var(--wl-muted); }
+.g-list { padding-left: 26px; display: flex; flex-direction: column; gap: 4px; }
+.g-steps > li::marker { font-weight: 700; color: var(--wl-navy); }
+.g-rule { padding: 9px 14px; border-left: 4px solid var(--wl-teal); border-radius: 0 8px 8px 0; background: var(--wl-keypill-bg); color: var(--wl-ink); }
+.g-foot { font-size: 14px; color: var(--wl-muted); }
+
+.g-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.g-table th { padding: 6px 12px; background: var(--wl-navy); font-weight: 700; text-align: left; color: var(--wl-white); }
+.g-table td { padding: 6px 12px; border-bottom: 1px solid var(--wl-line); vertical-align: top; }
+.g-table td:first-child { font-weight: 600; }
+
+/* a prompt or a verbatim reply: her label, her text as she wrote it, her Copy button */
+.g-pre { border: 1px solid var(--wl-line-strong); border-radius: var(--wl-radius-card); background: var(--wl-white); }
+.g-pre figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; padding: 4px 6px 4px 14px;
+  border-radius: 9px 9px 0 0; background: var(--wl-neutral-bg); font: 600 14.5px/1.35 var(--wl-font-label); color: var(--wl-text-2); }
+.g-pre[data-kind="verbatim"] figcaption { background: var(--wl-keypill-bg); }
+.g-pre pre { margin: 0; padding: 9px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--wl-body-ink); }
+.g-pre[data-cols="2"] pre { columns: 2; column-gap: 34px; column-rule: 1px solid var(--wl-line); }
+.g-copy { flex: none; padding: 6px 14px; font-size: 15px; }
+
+/* her "Compare with the expected answer": closed until asked for */
+.g-reveal { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 11px 14px; border: 1px dashed var(--wl-dash); border-radius: var(--wl-radius-card); background: var(--wl-stone); }
+.g-reveal-btn { padding: 7px 16px; font-size: 16px; }
+.g-reveal-btn svg { transition: rotate .15s; }
+.g-reveal-btn[aria-expanded="true"] svg { rotate: 90deg; }
+.g-reveal-body { display: flex; flex-direction: column; gap: 8px; }
+
+/* a student file named in bold: one button each */
+.g-files { display: flex; flex-wrap: wrap; gap: 10px; }
+.g-file { padding: 7px 16px; font: 600 15.5px/1.2 var(--wl-font-ui); text-decoration: none; color: var(--wl-navy); }
+.g-file:focus-visible { outline: var(--wl-focus); outline-offset: var(--wl-focus-offset); }
+
+/* her prediction list (no score) */
+.g-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.g-check { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 6px 14px;
+  border: 1px solid var(--wl-card-line); border-radius: var(--wl-radius-card); background: var(--wl-white); cursor: pointer; }
+.g-check input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.g-box { flex: none; width: 24px; height: 24px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid var(--wl-navy); border-radius: 6px; background: var(--wl-white); }
+.g-box svg { visibility: hidden; }
+.g-check input:checked + .g-box { background: var(--wl-navy); color: var(--wl-white); }
+.g-check input:checked + .g-box svg { visibility: visible; }
+.g-check input:focus-visible + .g-box { outline: var(--wl-focus); outline-offset: var(--wl-focus-offset); }
+
+/* her two self-check widgets */
+.g-fb { padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+.g-fb[data-state="ok"] { background: var(--wl-correct-bg); color: var(--wl-correct-head); }
+.g-fb[data-state="no"] { background: var(--wl-error-bg); color: var(--wl-error-head); }
+.g-counts { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--wl-card-line); border-radius: var(--wl-radius-card); background: var(--wl-white); }
+.g-count { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.g-count label { font-size: 16px; line-height: 1.3; }
+.g-count input { flex: none; width: 92px; height: 44px; box-sizing: border-box; padding: 0 10px; border: 1.5px solid var(--wl-line-strong); border-radius: 8px;
+  background: var(--wl-white); font: 600 17px/1 var(--wl-font-ui); color: var(--wl-ink); }
+.g-count input:disabled { background: var(--wl-neutral-bg); color: var(--wl-text-2); }
+.g-count input[data-state="ok"] { border-color: var(--wl-teal); background: var(--wl-correct-bg); }
+.g-count input[data-state="no"] { border-color: var(--wl-error); background: var(--wl-error-bg); }
+.g-counts .w-btn { align-self: flex-start; margin-top: 2px; }
+.g-counts .g-fb { font-size: 15.5px; line-height: 1.4; }
+
+.g-sortrows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+.g-sortrow { display: grid; grid-template-columns: 1fr 214px; gap: 3px 12px; align-items: center; padding: 7px 12px; border: 1px solid var(--wl-card-line); border-radius: var(--wl-radius-card); background: var(--wl-white); }
+.g-sorttext { font-size: 15.5px; line-height: 1.35; }
+.g-sortrow select { height: 44px; box-sizing: border-box; padding: 0 8px; border: 1.5px solid var(--wl-line-strong); border-radius: 8px; background: var(--wl-white); font: 600 15px/1 var(--wl-font-ui); color: var(--wl-ink); }
+.g-why { grid-column: 1 / -1; font-size: 14.5px; line-height: 1.35; color: var(--wl-text-2); }
+.g-sortrow[data-state="ok"] { border-color: var(--wl-teal); background: var(--wl-correct-bg); }
+.g-sortrow[data-state="no"] { border-color: var(--wl-error); background: var(--wl-error-bg); }
+.g-sortfoot { display: flex; align-items: center; gap: 16px; margin-top: 10px; }
+
+/* her re-run cycle */
+.g-cycle ol { list-style: none; padding: 0; display: flex; gap: 28px; }
+.g-cycle li { position: relative; flex: 1; }
+.g-cycle li span { display: grid; place-items: center; height: 46px; border-radius: 8px; background: var(--wl-navy); font: 700 16px/1.2 var(--wl-font-ui); color: var(--wl-white); }
+.g-cycle li + li::before { content: ""; position: absolute; left: -25px; top: 50%; width: 14px; height: 3px; margin-top: -1.5px; background: var(--wl-teal); }
+.g-cycle li + li::after { content: ""; position: absolute; left: -12px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left-color: var(--wl-teal); }
+.g-cycle-back { position: relative; height: 20px; margin: 0 8.2% 10px; border: 3px solid var(--wl-teal); border-top: 0; border-radius: 0 0 8px 8px; }
+.g-cycle-back span { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); padding: 0 10px; background: var(--wl-ivory); font: 600 14.5px/1.4 var(--wl-font-ui); color: var(--wl-ink); }
+
+/* her collapsed help: a button in the head; open, it takes the page's place */
+.g-aside-btn { flex: none; padding: 7px 14px; font-size: 15.5px; }
+.g-aside { align-items: flex-start; }
+.g-aside-title { font: 700 20px/1.2 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.g-aside-title:focus { outline: none; }
+.g-aside-close { padding: 7px 18px; font-size: 16px; }
+
+/* one question of her quizzes */
+.g-question { margin-bottom: 11px !important; font: 700 19px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
+.g-opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 11px; }
+.g-opt { display: flex; align-items: center; gap: 14px; min-height: 50px; box-sizing: border-box; margin: 0; padding: 7px 16px; border: 1px solid var(--wl-card-line); border-radius: var(--wl-radius-card);
+  background: var(--wl-white); font: 400 16.5px/1.35 var(--wl-font-ui); text-align: left; color: var(--wl-body-ink); cursor: pointer; }
+.g-opt:hover:not(:disabled) { border-color: var(--wl-navy); }
+.g-opt:focus-visible { outline: var(--wl-focus); outline-offset: var(--wl-focus-offset); }
+.g-opt:disabled { color: var(--wl-body-ink); cursor: default; }
+.g-letter { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--wl-keypill-bg); font-weight: 700; color: var(--wl-navy); }
+.g-opt[data-result="right"] { border-color: var(--wl-teal); background: var(--wl-correct-bg); }
+.g-opt[data-result="wrong"] { border-color: var(--wl-error); background: var(--wl-error-bg); color: var(--wl-text-2); }
+
+/* the title screen: her three header lines only (the kit's quote row has no text here) */
+.w-stage[data-styles~="g-title"] .w-o1-quote { display: none; }

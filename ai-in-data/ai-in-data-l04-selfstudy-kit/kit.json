@@ -1,0 +1,26 @@
+{
+  "$comment": "AI in Data, Lesson 4, self-study on the shared kit (_selfstudy-kit): version B for Talia. kit: the kit version it was synced at (npm run kit:sync); profile: the course look, eai (no profile of its own). coach.url is empty on purpose: Talia's guide has no coach. templates: the lesson's own two templates (her guide page and her quiz question).",
+  "kit": "0.2.3",
+  "profile": "eai",
+  "id": "aiid-l04-selfstudy",
+  "scormId": "aiid-l04-selfstudy",
+  "code": "L4",
+  "content": "content/l04.json",
+  "storageKey": "wawiwa.aiid.l04.kit",
+  "idPrefix": "L4_",
+  "port": 8141,
+  "hub": {
+    "course": "aiid",
+    "lesson": "l04"
+  },
+  "coach": {
+    "url": "",
+    "caseKeys": []
+  },
+  "review": {
+    "coachScreen": "O3"
+  },
+  "templates": [
+    "templates/guide.js"
+  ]
+}

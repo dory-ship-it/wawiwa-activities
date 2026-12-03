@@ -1,0 +1,3 @@
+{
+ "$comment": "Where a part is split by hand (planning/build-content.py BREAKS). Key: mission.part.run (or .cN for a Learn card); value: the unit index each screen starts at (a unit = one block with its files row)."
+}
