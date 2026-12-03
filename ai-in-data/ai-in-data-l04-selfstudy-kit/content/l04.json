@@ -31,6 +31,10 @@
    "M1S09",
    "M1S10",
    "M1S11",
+   "M1S12",
+   "M1S13",
+   "M1S14",
+   "M1S15",
    "M2S01",
    "M2S02",
    "M2S03",
@@ -81,6 +85,7 @@
    "M6S07",
    "M6S08",
    "M6S09",
+   "M6S10",
    "M7S01",
    "M7S02",
    "M7S03",
@@ -436,13 +441,17 @@
   "copied": "Copied",
   "countsAll": "All six counts match. That is the damage nobody asked for.",
   "countsSome": "{ok} of {tot} match. Which column did you count? Re-read the output header, then try again.",
+  "cardCount": "{k} of {n}",
+  "beforeFirst": "Before Mission 1",
+  "missionOf": "Mission {n} of 9"
+ },
+ "sortNotShown": {
+  "$comment": "Five lines of Talia's own sorting board that the kit's sort does not show (it has its own). Kept here for the record and for tests/parity.py; nothing reads them on screen.",
   "sortChoose": "Choose a class",
   "sortYes": "Yes. ",
   "sortNo": "Not quite. ",
   "sortDone": "{ok} of 6 match. Read the reason under each row, then read the Learn cards below.",
-  "cardCount": "{k} of {n}",
-  "beforeFirst": "Before Mission 1",
-  "missionOf": "Mission {n} of 9"
+  "sortButton": "Check my sort"
  },
  "links": {
   "changeItOrNot": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-change-it-or-not/",
@@ -501,7 +510,11 @@
     "M1S08",
     "M1S09",
     "M1S10",
-    "M1S11"
+    "M1S11",
+    "M1S12",
+    "M1S13",
+    "M1S14",
+    "M1S15"
    ],
    "inSlice": true,
    "pauseMarker": null
@@ -636,7 +649,8 @@
     "M6S06",
     "M6S07",
     "M6S08",
-    "M6S09"
+    "M6S09",
+    "M6S10"
    ],
    "inSlice": true,
    "pauseMarker": null
@@ -782,6 +796,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m0.0",
    "blocks": [
     {
@@ -832,6 +851,11 @@
     1,
     3
    ],
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "question": "You ask an assistant to clean a register. Who decides which values may change, and who only proposes?",
    "options": [
     {
@@ -898,6 +922,11 @@
     3
    ],
    "cont": true,
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "question": "You need AI help with a 4,000 row workbook that holds personal data. What do you send?",
    "options": [
     {
@@ -964,6 +993,11 @@
     3
    ],
    "cont": true,
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "question": "A formula fills down and looks right on the first screen. What is the safest next move before you trust it?",
    "options": [
     {
@@ -1024,6 +1058,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "What You Will Build",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "counter": "1 of 3",
    "source": "m0.1 card 1",
@@ -1074,6 +1114,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "How This Guide Works",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "counter": "2 of 3",
    "source": "m0.1 card 2",
@@ -1137,6 +1183,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "What You Need",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "counter": "3 of 3",
    "source": "m0.1 card 3",
@@ -1265,7 +1317,7 @@
    },
    "number": "1",
    "tracking": [],
-   "minutes": 1.64
+   "minutes": 1.2
   },
   {
    "id": "M1S02",
@@ -1282,6 +1334,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 1 · Predict",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "2 min",
    "source": "m1.0",
@@ -1316,7 +1374,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 1.64,
+   "minutes": 1.2,
    "wordCount": 73,
    "words": {
     "max": 73,
@@ -1338,6 +1396,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Replay 1 · Clean This",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "chip": "3 min",
    "source": "m1.1",
    "blocks": [
@@ -1353,20 +1416,13 @@
      "text": "Here is our Q3 new-hire register. Clean it up so everything is consistent and ready for payroll. Return the cleaned table.",
      "copy": "Copy prompt",
      "k": "m1.1.a0#1"
-    },
-    {
-     "type": "pre",
-     "kind": "verbatim",
-     "label": "Verbatim, formatting unedited. The start of the real reply",
-     "text": "Here is the cleaned register: 60 unique hires (the file had 61 rows, and one was an exact duplicate). It is consistent, but it is not fully payroll-ready yet. A few rows have missing or conflicting data that I did not guess at. Those are listed under the table.\n\n**What I standardized**\n- Dates are all ISO YYYY-MM-DD.\n- Department names are collapsed to 8 values.\n- Location is Tucson, Phoenix, Denver, Toronto or Remote US.\n- Middle name: \"N/A\" is now blank.\n- I dropped the \"_As_Entered\" suffix from the column names.",
-     "k": "m1.1.a0#2"
     }
    ],
    "tracking": [],
-   "minutes": 1.64,
-   "wordCount": 157,
+   "minutes": 1.2,
+   "wordCount": 60,
    "words": {
-    "max": 157,
+    "max": 60,
     "why": "SME text kept verbatim (Talia's condition)"
    }
   },
@@ -1384,6 +1440,50 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Replay 1 · Clean This",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3 min",
+   "source": "m1.1",
+   "cont": true,
+   "blocks": [
+    {
+     "type": "pre",
+     "kind": "verbatim",
+     "label": "Verbatim, formatting unedited. The start of the real reply",
+     "text": "Here is the cleaned register: 60 unique hires (the file had 61 rows, and one was an exact duplicate). It is consistent, but it is not fully payroll-ready yet. A few rows have missing or conflicting data that I did not guess at. Those are listed under the table.\n\n**What I standardized**\n- Dates are all ISO YYYY-MM-DD.\n- Department names are collapsed to 8 values.\n- Location is Tucson, Phoenix, Denver, Toronto or Remote US.\n- Middle name: \"N/A\" is now blank.\n- I dropped the \"_As_Entered\" suffix from the column names.",
+     "k": "m1.1.a0#2"
+    }
+   ],
+   "tracking": [],
+   "minutes": 1.2,
+   "wordCount": 97,
+   "words": {
+    "max": 97,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M1S05",
+   "chapter": "m1",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Replay 1 · Clean This",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "chip": "3 min",
    "source": "m1.1",
    "cont": true,
@@ -1417,7 +1517,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 1.64,
+   "minutes": 1.2,
    "wordCount": 84,
    "words": {
     "max": 84,
@@ -1425,7 +1525,7 @@
    }
   },
   {
-   "id": "M1S05",
+   "id": "M1S06",
    "chapter": "m1",
    "coach": {
     "kind": "practice",
@@ -1439,6 +1539,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 2 · Find the Damage",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "10 min",
    "source": "m1.2",
@@ -1476,7 +1582,37 @@
       }
      ],
      "k": "m1.2.a0#1"
-    },
+    }
+   ],
+   "tracking": [],
+   "minutes": 1.2,
+   "wordCount": 34
+  },
+  {
+   "id": "M1S07",
+   "chapter": "m1",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Task 2 · Find the Damage",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
+   "eyebrow": "Try",
+   "chip": "10 min",
+   "source": "m1.2",
+   "cont": true,
+   "blocks": [
     {
      "type": "list",
      "ordered": true,
@@ -1555,15 +1691,15 @@
      }
     ]
    },
-   "minutes": 1.64,
-   "wordCount": 139,
+   "minutes": 1.2,
+   "wordCount": 106,
    "words": {
-    "max": 139,
+    "max": 106,
     "why": "SME text kept verbatim (Talia's condition)"
    }
   },
   {
-   "id": "M1S06",
+   "id": "M1S08",
    "chapter": "m1",
    "coach": {
     "kind": "idea",
@@ -1577,6 +1713,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Replay 1, Part 2",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "chip": "3 min",
    "source": "m1.3",
    "blocks": [
@@ -1604,26 +1745,18 @@
       }
      ],
      "k": "m1.3.a0#1"
-    },
-    {
-     "type": "pre",
-     "kind": "prompt",
-     "label": "The recovery request. Rule numbers here belong to this demo, not to your workbook. The department list and the 19 approved pairs are pasted in the full prompt, see the prompt library",
-     "text": "You changed things I never authorized. Start again from my original file, using only these rules.\nControlled departments: [the 8 departments].\nR1 Department_Clean comes from this approved mapping and nothing else: [19 pairs]. Any other value gets UNMAPPED.\nR2 Start_Date_Clean is the start date as YYYY-MM-DD, reading slash dates as month/day/year. If the value is not a date, write FLAG.\nR3 Record_Action is EXCLUDE_DUPLICATE for an exact repeat of an earlier row, otherwise KEEP.\nChange nothing else. Keep every original column and name.\nReturn all rows, including the duplicate, and end with one line: rows in, rows out.",
-     "copy": "Copy prompt",
-     "k": "m1.3.a0#2"
     }
    ],
    "tracking": [],
-   "minutes": 1.64,
-   "wordCount": 189,
+   "minutes": 1.2,
+   "wordCount": 59,
    "words": {
-    "max": 189,
+    "max": 59,
     "why": "SME text kept verbatim (Talia's condition)"
    }
   },
   {
-   "id": "M1S07",
+   "id": "M1S09",
    "chapter": "m1",
    "coach": {
     "kind": "idea",
@@ -1636,6 +1769,51 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Replay 1, Part 2",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3 min",
+   "source": "m1.3",
+   "cont": true,
+   "blocks": [
+    {
+     "type": "pre",
+     "kind": "prompt",
+     "label": "The recovery request. Rule numbers here belong to this demo, not to your workbook. The department list and the 19 approved pairs are pasted in the full prompt, see the prompt library",
+     "text": "You changed things I never authorized. Start again from my original file, using only these rules.\nControlled departments: [the 8 departments].\nR1 Department_Clean comes from this approved mapping and nothing else: [19 pairs]. Any other value gets UNMAPPED.\nR2 Start_Date_Clean is the start date as YYYY-MM-DD, reading slash dates as month/day/year. If the value is not a date, write FLAG.\nR3 Record_Action is EXCLUDE_DUPLICATE for an exact repeat of an earlier row, otherwise KEEP.\nChange nothing else. Keep every original column and name.\nReturn all rows, including the duplicate, and end with one line: rows in, rows out.",
+     "copy": "Copy prompt",
+     "k": "m1.3.a0#2"
+    }
+   ],
+   "tracking": [],
+   "minutes": 1.2,
+   "wordCount": 130,
+   "words": {
+    "max": 130,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M1S10",
+   "chapter": "m1",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Replay 1, Part 2",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "chip": "3 min",
    "source": "m1.3",
    "cont": true,
@@ -1651,7 +1829,39 @@
      "type": "p",
      "text": "We measured this reply against the source file with a script. It changed no cell in the 14 original columns, and both clean columns matched an independent check. That was one run. A second recovery in an earlier test did silently blank one email, so a good result is never a reason to skip the check.",
      "k": "m1.3.a0#4"
-    },
+    }
+   ],
+   "tracking": [],
+   "minutes": 1.2,
+   "wordCount": 140,
+   "words": {
+    "max": 140,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M1S11",
+   "chapter": "m1",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Replay 1, Part 2",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "3 min",
+   "source": "m1.3",
+   "cont": true,
+   "blocks": [
     {
      "type": "reveal",
      "q": [
@@ -1674,15 +1884,11 @@
     }
    ],
    "tracking": [],
-   "minutes": 1.64,
-   "wordCount": 169,
-   "words": {
-    "max": 169,
-    "why": "SME text kept verbatim (Talia's condition)"
-   }
+   "minutes": 1.2,
+   "wordCount": 29
   },
   {
-   "id": "M1S08",
+   "id": "M1S12",
    "chapter": "m1",
    "coach": {
     "kind": "idea",
@@ -1696,6 +1902,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Cleaning is a Decision",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "counter": "1 of 3",
    "source": "m1.4 card 1",
@@ -1720,7 +1932,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 1.64,
+   "minutes": 1.2,
    "wordCount": 58,
    "words": {
     "max": 58,
@@ -1728,7 +1940,7 @@
    }
   },
   {
-   "id": "M1S09",
+   "id": "M1S13",
    "chapter": "m1",
    "coach": {
     "kind": "idea",
@@ -1741,6 +1953,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "A Careful Tone is Not a Careful Result",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "counter": "2 of 3",
    "source": "m1.4 card 2",
@@ -1765,11 +1983,11 @@
     }
    ],
    "tracking": [],
-   "minutes": 1.64,
+   "minutes": 1.2,
    "wordCount": 36
   },
   {
-   "id": "M1S10",
+   "id": "M1S14",
    "chapter": "m1",
    "coach": {
     "kind": "idea",
@@ -1782,6 +2000,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Say What May Change",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "counter": "3 of 3",
    "source": "m1.4 card 3",
@@ -1806,11 +2030,11 @@
     }
    ],
    "tracking": [],
-   "minutes": 1.64,
+   "minutes": 1.2,
    "wordCount": 39
   },
   {
-   "id": "M1S11",
+   "id": "M1S15",
    "chapter": "m1",
    "coach": {
     "kind": "idea",
@@ -1823,6 +2047,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Go deeper (optional).",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m1.5",
    "blocks": [
     {
@@ -1852,7 +2081,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 1.64,
+   "minutes": 1.2,
    "wordCount": 11
   },
   {
@@ -1894,6 +2123,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Sort six real changes",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "2 min",
    "source": "m2.0",
@@ -1919,63 +2154,116 @@
    "step": {
     "join": true
    },
-   "template": "gPage",
+   "template": "sortDeck",
    "presentation": true,
    "instruction": "Sort six real changes",
-   "eyebrow": "Try",
-   "chip": "2 min",
-   "source": "m2.0",
+   "source": "m2.0 sort",
    "cont": true,
-   "blocks": [
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "styles": [
+    "long-cards"
+   ],
+   "columns": [
     {
-     "type": "sort",
-     "classes": [
-      "Standardize",
-      "Correct from source",
-      "Decide per record",
-      "Leave and flag"
-     ],
-     "rows": [
-      {
-       "text": "All start dates were rewritten to YYYY-MM-DD.",
-       "class": "Standardize",
-       "why": "Same meaning, one approved format. It still needs a rule that someone approved."
-      },
-      {
-       "text": "Sales Ops (3 rows) and Mktg Ops (2 rows) were merged into Sales and Marketing.",
-       "class": "Decide per record",
-       "why": "Neither name is on a list. Only a person who knows the business can say where it belongs."
-      },
-      {
-       "text": "Three TBD start dates were left blank and listed.",
-       "class": "Leave and flag",
-       "why": "There is nothing to convert. The right move is to keep the value and ask."
-      },
-      {
-       "text": "Location code TUS became Tucson in 32 cells.",
-       "class": "Standardize",
-       "why": "A new format for the same place. Nobody asked for it, and the approved list uses codes."
-      },
-      {
-       "text": "The second copy of Hire_ID 00318 was removed.",
-       "class": "Leave and flag",
-       "why": "The rule says exclude and flag. Deleting loses a row, and rows in no longer equal rows out."
-      },
-      {
-       "text": "A Toronto hire's slash date is read day first, because the Toronto office writes dates that way.",
-       "class": "Correct from source",
-       "why": "The office location is a named source that tells which format applies."
-      }
-     ],
-     "k": "m2.0.a0#1",
-     "button": "Check my sort"
+     "id": "c1",
+     "label": "Standardize",
+     "icon": "ruler"
+    },
+    {
+     "id": "c2",
+     "label": "Correct from source",
+     "icon": "search"
+    },
+    {
+     "id": "c3",
+     "label": "Decide per record",
+     "icon": "speech"
+    },
+    {
+     "id": "c4",
+     "label": "Leave and flag",
+     "icon": "flag"
     }
    ],
-   "tracking": [],
+   "cards": [
+    {
+     "n": 1,
+     "text": "All start dates were rewritten to YYYY-MM-DD.",
+     "column": "c1",
+     "tag": "Same meaning, one approved format. It still needs a rule that someone approved.",
+     "feedback": {
+      "correct": "Same meaning, one approved format. It still needs a rule that someone approved.",
+      "wrong": "Same meaning, one approved format. It still needs a rule that someone approved."
+     }
+    },
+    {
+     "n": 2,
+     "text": "Sales Ops (3 rows) and Mktg Ops (2 rows) were merged into Sales and Marketing.",
+     "column": "c3",
+     "tag": "Neither name is on a list. Only a person who knows the business can say where it belongs.",
+     "feedback": {
+      "correct": "Neither name is on a list. Only a person who knows the business can say where it belongs.",
+      "wrong": "Neither name is on a list. Only a person who knows the business can say where it belongs."
+     }
+    },
+    {
+     "n": 3,
+     "text": "Three TBD start dates were left blank and listed.",
+     "column": "c4",
+     "tag": "There is nothing to convert. The right move is to keep the value and ask.",
+     "feedback": {
+      "correct": "There is nothing to convert. The right move is to keep the value and ask.",
+      "wrong": "There is nothing to convert. The right move is to keep the value and ask."
+     }
+    },
+    {
+     "n": 4,
+     "text": "Location code TUS became Tucson in 32 cells.",
+     "column": "c1",
+     "tag": "A new format for the same place. Nobody asked for it, and the approved list uses codes.",
+     "feedback": {
+      "correct": "A new format for the same place. Nobody asked for it, and the approved list uses codes.",
+      "wrong": "A new format for the same place. Nobody asked for it, and the approved list uses codes."
+     }
+    },
+    {
+     "n": 5,
+     "text": "The second copy of Hire_ID 00318 was removed.",
+     "column": "c4",
+     "tag": "The rule says exclude and flag. Deleting loses a row, and rows in no longer equal rows out.",
+     "feedback": {
+      "correct": "The rule says exclude and flag. Deleting loses a row, and rows in no longer equal rows out.",
+      "wrong": "The rule says exclude and flag. Deleting loses a row, and rows in no longer equal rows out."
+     }
+    },
+    {
+     "n": 6,
+     "text": "A Toronto hire's slash date is read day first, because the Toronto office writes dates that way.",
+     "column": "c2",
+     "tag": "The office location is a named source that tells which format applies.",
+     "feedback": {
+      "correct": "The office location is a named source that tells which format applies.",
+      "wrong": "The office location is a named source that tells which format applies."
+     }
+    }
+   ],
+   "tracking": [
+    {
+     "id": "L4_M2SORT_1",
+     "type": "matching",
+     "correctResponse": "1.c1,2.c3,3.c4,4.c1,5.c4,6.c2",
+     "scored": false,
+     "bloom": "Analyze",
+     "result": "graded"
+    }
+   ],
    "minutes": 1.46,
-   "wordCount": 158,
+   "wordCount": 171,
    "words": {
-    "max": 158,
+    "max": 171,
     "why": "SME text kept verbatim (Talia's condition)"
    }
   },
@@ -1994,6 +2282,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Four Change Classes",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "chip": "5 min",
    "counter": "1 of 3",
@@ -2066,6 +2360,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Three Questions Pick the Class",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "chip": "5 min",
    "counter": "2 of 3",
@@ -2117,6 +2417,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "A Real Example",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "chip": "5 min",
    "counter": "3 of 3",
@@ -2171,6 +2477,11 @@
     1,
     4
    ],
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "check-circle",
    "question": "Hire 00502 has the start date TBD. Payroll cannot load a blank. What should the cleaning run do?",
    "options": [
     {
@@ -2238,6 +2549,11 @@
     4
    ],
    "cont": true,
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "check-circle",
    "question": "An assistant proposes to rename Contractor to Temporary in every row, because it shortens the list. Who must approve?",
    "options": [
     {
@@ -2305,6 +2621,11 @@
     4
    ],
    "cont": true,
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "check-circle",
    "question": "Job_Title says Sr Data Analyst. Job_Catalog says Senior Data Analyst for JC-104. Which class fits?",
    "options": [
     {
@@ -2372,6 +2693,11 @@
     4
    ],
    "cont": true,
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "check-circle",
    "question": "Hire 00341 sits in Operations, but has a Sales job code and a Sales manager. An assistant changed the department to Sales. What went wrong?",
    "options": [
     {
@@ -2432,6 +2758,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Game",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "chip": "8 min",
    "source": "m2.3",
    "blocks": [
@@ -2529,6 +2860,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Go deeper (optional).",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m2.5",
    "blocks": [
     {
@@ -2600,6 +2936,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 3 · Spec First",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "10 min",
    "source": "m3.0",
@@ -2684,6 +3026,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 3 · Spec First",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "10 min",
    "source": "m3.0",
@@ -2738,6 +3086,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 4 · Stage 1: Approve the Rules",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "12 min",
    "source": "m3.1",
@@ -2824,6 +3178,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m3.2",
    "blocks": [
     {
@@ -2869,6 +3228,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "A Rule States Six Things",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "chip": "6 min",
    "counter": "1 of 2",
@@ -2944,6 +3309,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Send a Profile, Not the Records",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "chip": "6 min",
    "counter": "2 of 2",
@@ -2960,20 +3331,13 @@
      "label": "Verbatim, formatting unedited. Part of the real mapping table from that test",
      "text": "| Value as entered | Proposed department | Reason | Confidence |\n|---|---|---|---|\n| Cust. Service (1) | Customer Service | Standard abbreviation of \"Customer\". | High |\n| Oper. (2) | Operations | Most likely short for Operations, but the abbreviation is truncated. | Medium |\n| Sales Ops (3) | DO NOT MAP | Could be Sales or Operations, and either mapping is plausible. | Low |\n| Site Facilities (5) | Facilities | \"Site\" probably describes a location, but it may mean a site-specific team. | Medium |",
      "k": "m3.3.c1#1"
-    },
-    {
-     "type": "pre",
-     "kind": "verbatim",
-     "label": "Verbatim, formatting unedited. The last line of one of the two real runs",
-     "text": "Mapping everything else would cover 41 of the 46 records.",
-     "k": "m3.3.c1#2"
     }
    ],
    "tracking": [],
    "minutes": 3.11,
-   "wordCount": 166,
+   "wordCount": 143,
    "words": {
-    "max": 166,
+    "max": 143,
     "why": "SME text kept verbatim (Talia's condition)"
    }
   },
@@ -2991,12 +3355,25 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Send a Profile, Not the Records",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "chip": "6 min",
    "counter": "2 of 2",
    "source": "m3.3 card 2",
    "cont": true,
    "blocks": [
+    {
+     "type": "pre",
+     "kind": "verbatim",
+     "label": "Verbatim, formatting unedited. The last line of one of the two real runs",
+     "text": "Mapping everything else would cover 41 of the 46 records.",
+     "k": "m3.3.c1#2"
+    },
     {
      "type": "reveal",
      "q": [
@@ -3033,9 +3410,9 @@
    ],
    "tracking": [],
    "minutes": 3.11,
-   "wordCount": 69,
+   "wordCount": 92,
    "words": {
-    "max": 69,
+    "max": 92,
     "why": "SME text kept verbatim (Talia's condition)"
    }
   },
@@ -3054,6 +3431,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Go deeper (optional).",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m3.3",
    "blocks": [
     {
@@ -3125,6 +3507,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 5 · Stage 2: Apply to Batch A",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "22 min",
    "source": "m4.0",
@@ -3194,6 +3582,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 5 · Stage 2: Apply to Batch A",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "22 min",
    "source": "m4.0",
@@ -3253,6 +3647,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Clean Columns Beside the Originals",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "counter": "1 of 2",
    "source": "m4.1 card 1",
@@ -3294,6 +3694,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "A Decision is Not an Answer",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "counter": "2 of 2",
    "source": "m4.1 card 2",
@@ -3343,6 +3749,11 @@
     1,
     3
    ],
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "check-circle",
    "question": "Your formula returns #N/A on a blank row. The assistant says to type the value by hand. What do you do?",
    "options": [
     {
@@ -3410,6 +3821,11 @@
     3
    ],
    "cont": true,
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "check-circle",
    "question": "You typed Operations over Ops in the original column because it was faster. What is the main loss?",
    "options": [
     {
@@ -3477,6 +3893,11 @@
     3
    ],
    "cont": true,
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "check-circle",
    "question": "The assistant says Fin/Ops is probably Finance, with moderate confidence. What goes in the Decisions tab?",
    "options": [
     {
@@ -3537,6 +3958,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Go deeper (optional).",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m4.3",
    "blocks": [
     {
@@ -3608,6 +4034,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 6 · Stage 3: Verify the Run",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "12 min",
    "source": "m5.0",
@@ -3687,6 +4119,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Four Checks for Every Run",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "chip": "3 min",
    "counter": "1 of 2",
@@ -3735,6 +4173,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Rows in Equal Rows Out",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "chip": "3 min",
    "counter": "2 of 2",
@@ -3785,6 +4229,11 @@
     1,
     3
    ],
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "check-circle",
    "question": "Check 1 shows rows in 200, KEEP 199 and EXCLUDE_DUPLICATE 1. Does it pass?",
    "options": [
     {
@@ -3852,6 +4301,11 @@
     3
    ],
    "cont": true,
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "check-circle",
    "question": "Check 3 predicted 39 department changes. The sheet made 39. What does that prove?",
    "options": [
     {
@@ -3919,6 +4373,11 @@
     3
    ],
    "cont": true,
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "check-circle",
    "question": "Check 2 shows 0 UNMAPPED and 5 DO NOT MAP values. Can run 1 be accepted?",
    "options": [
     {
@@ -3978,6 +4437,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "chip": "3 min",
    "source": "m5.2",
    "blocks": [
@@ -4017,6 +4481,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Pause point (not counted, 10 min)",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m5.3",
    "blocks": [
     {
@@ -4044,6 +4513,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Go deeper (optional).",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m5.4",
    "blocks": [
     {
@@ -4098,7 +4572,7 @@
    },
    "number": "6",
    "tracking": [],
-   "minutes": 2.44
+   "minutes": 2.2
   },
   {
    "id": "M6S02",
@@ -4115,6 +4589,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Five Locations of a Failure",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "chip": "4 min",
    "counter": "1 of 2",
@@ -4165,7 +4645,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 2.44,
+   "minutes": 2.2,
    "wordCount": 88,
    "words": {
     "max": 88,
@@ -4186,6 +4666,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Four Questions, in Order",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn",
    "chip": "4 min",
    "counter": "2 of 2",
@@ -4217,7 +4703,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 2.44,
+   "minutes": 2.2,
    "wordCount": 76,
    "words": {
     "max": 76,
@@ -4239,6 +4725,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Replay 2 · The Hardest Step",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "chip": "10 min",
    "source": "m6.1",
    "blocks": [
@@ -4256,7 +4747,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 2.44,
+   "minutes": 2.2,
    "wordCount": 149,
    "words": {
     "max": 149,
@@ -4277,6 +4768,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Replay 2 · The Hardest Step",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "chip": "10 min",
    "source": "m6.1",
    "cont": true,
@@ -4307,25 +4803,13 @@
      "label": "Run 2, the formula",
      "text": "I am working in Google Sheets. Column F holds Department_As_Entered. Tab Mapping holds approved pairs: column A is the value as entered, column B is Department_Clean. Write one formula for row 2 that I can fill down and that returns the clean department. If there is no match, return UNMAPPED. Do not change column F.",
      "k": "m6.1.a0#3"
-    },
-    {
-     "type": "pre",
-     "kind": "verbatim",
-     "label": "Run 2, verbatim excerpt, formatting unedited",
-     "text": "=IFNA(VLOOKUP(F2, Mapping!$A:$B, 2, FALSE), \"UNMAPPED\")",
-     "k": "m6.1.a0#4"
-    },
-    {
-     "type": "p",
-     "text": "All three runs of this prompt returned a formula without TRIM. Tested on batch 2, 13 of 36 rows were UNMAPPED. With TRIM, 11 were. Two of the 13 are the trailing space, in Hire_IDs 00366 and 00387.",
-     "k": "m6.1.a0#5"
     }
    ],
    "tracking": [],
-   "minutes": 2.44,
-   "wordCount": 158,
+   "minutes": 2.2,
+   "wordCount": 109,
    "words": {
-    "max": 158,
+    "max": 109,
     "why": "SME text kept verbatim (Talia's condition)"
    }
   },
@@ -4343,10 +4827,27 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Replay 2 · The Hardest Step",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "chip": "10 min",
    "source": "m6.1",
    "cont": true,
    "blocks": [
+    {
+     "type": "pre",
+     "kind": "verbatim",
+     "label": "Run 2, verbatim excerpt, formatting unedited",
+     "text": "=IFNA(VLOOKUP(F2, Mapping!$A:$B, 2, FALSE), \"UNMAPPED\")",
+     "k": "m6.1.a0#4"
+    },
+    {
+     "type": "p",
+     "text": "All three runs of this prompt returned a formula without TRIM. Tested on batch 2, 13 of 36 rows were UNMAPPED. With TRIM, 11 were. Two of the 13 are the trailing space, in Hire_IDs 00366 and 00387.",
+     "k": "m6.1.a0#5"
+    },
     {
      "type": "reveal",
      "q": [
@@ -4366,25 +4867,13 @@
       }
      ],
      "k": "m6.1.a0#6"
-    },
-    {
-     "type": "pre",
-     "kind": "verbatim",
-     "label": "Run 3, verbatim excerpt, formatting unedited. Explain a difference of 2",
-     "text": "1. Compare lengths. =LEN('Sheet1'!F2) next to =LEN(\"Oper.\"), which is 5. A result of 6 or more means there is an extra character.\n2. Test for an exact match. =EXACT('Sheet1'!F2, Mapping!A2) returns FALSE for the two bad rows and TRUE for a good Oper. row.\n5. Reconcile the count. The total should be 10. Add the two failing rows and you get the 12 the check expected.",
-     "k": "m6.1.a0#7"
-    },
-    {
-     "type": "p",
-     "text": "Run 3 explained why the sheet changed 10 values where 12 were expected, and gave five checks that only read cells. Use them. Do not edit the data to find out.",
-     "k": "m6.1.a0#8"
     }
    ],
    "tracking": [],
-   "minutes": 2.44,
-   "wordCount": 141,
+   "minutes": 2.2,
+   "wordCount": 82,
    "words": {
-    "max": 141,
+    "max": 82,
     "why": "SME text kept verbatim (Talia's condition)"
    }
   },
@@ -4402,6 +4891,55 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Replay 2 · The Hardest Step",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "chip": "10 min",
+   "source": "m6.1",
+   "cont": true,
+   "blocks": [
+    {
+     "type": "pre",
+     "kind": "verbatim",
+     "label": "Run 3, verbatim excerpt, formatting unedited. Explain a difference of 2",
+     "text": "1. Compare lengths. =LEN('Sheet1'!F2) next to =LEN(\"Oper.\"), which is 5. A result of 6 or more means there is an extra character.\n2. Test for an exact match. =EXACT('Sheet1'!F2, Mapping!A2) returns FALSE for the two bad rows and TRUE for a good Oper. row.\n5. Reconcile the count. The total should be 10. Add the two failing rows and you get the 12 the check expected.",
+     "k": "m6.1.a0#7"
+    },
+    {
+     "type": "p",
+     "text": "Run 3 explained why the sheet changed 10 values where 12 were expected, and gave five checks that only read cells. Use them. Do not edit the data to find out.",
+     "k": "m6.1.a0#8"
+    }
+   ],
+   "tracking": [],
+   "minutes": 2.2,
+   "wordCount": 108,
+   "words": {
+    "max": 108,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M6S08",
+   "chapter": "m6",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Replay 2 · The Hardest Step",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "chip": "10 min",
    "source": "m6.1",
    "cont": true,
@@ -4441,7 +4979,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 2.44,
+   "minutes": 2.2,
    "wordCount": 138,
    "words": {
     "max": 138,
@@ -4449,7 +4987,7 @@
    }
   },
   {
-   "id": "M6S08",
+   "id": "M6S09",
    "chapter": "m6",
    "coach": {
     "kind": "practice",
@@ -4463,6 +5001,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Game",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "chip": "8 min",
    "source": "m6.2",
    "blocks": [
@@ -4502,11 +5045,11 @@
     }
    ],
    "tracking": [],
-   "minutes": 2.44,
+   "minutes": 2.2,
    "wordCount": 15
   },
   {
-   "id": "M6S09",
+   "id": "M6S10",
    "chapter": "m6",
    "coach": {
     "kind": "idea",
@@ -4520,6 +5063,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Go deeper (optional).",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m6.3",
    "blocks": [
     {
@@ -4549,7 +5097,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 2.44,
+   "minutes": 2.2,
    "wordCount": 11
   },
   {
@@ -4591,6 +5139,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 7 · Stage 4: Test Batch B and Diagnose",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "16 min",
    "source": "m7.0",
@@ -4708,6 +5262,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m7.1",
    "blocks": [
     {
@@ -4770,6 +5329,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 8 · Stage 5: Fix the Skill, Then Re-run Everything",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "20 min",
    "source": "m8.0",
@@ -4893,6 +5458,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m8.1",
    "blocks": [
     {
@@ -4931,6 +5501,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "A Passing Run Does Not Prove Reuse",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "learn",
    "eyebrow": "Learn (inside the task)",
    "source": "m8.2 card 1",
    "blocks": [
@@ -5012,6 +5588,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Go deeper (optional).",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m8.4",
    "blocks": [
     {
@@ -5083,6 +5664,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 9 · Package Skill 3",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "10 min",
    "source": "m9.0",
@@ -5111,6 +5698,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Task 9 · Package Skill 3",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "hand",
    "eyebrow": "Try",
    "chip": "10 min",
    "source": "m9.0",
@@ -5149,6 +5742,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Check",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m9.1",
    "blocks": [
     {
@@ -5194,6 +5792,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "A Fact to Take with You",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "finish",
    "eyebrow": "Close",
    "chip": "6 min",
    "counter": "1 of 3",
@@ -5240,6 +5844,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "One Question About Your Own Data",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "finish",
    "eyebrow": "Close",
    "chip": "6 min",
    "counter": "2 of 3",
@@ -5282,6 +5892,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "What Comes Next",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "partIcon": "finish",
    "eyebrow": "Close",
    "chip": "6 min",
    "counter": "3 of 3",
@@ -5374,6 +5990,12 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Break Your Date Rule",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "partIcon": "stairs",
    "eyebrow": "Level Up (optional, not counted, 10 min)",
    "source": "m9.3",
    "blocks": [
@@ -5402,6 +6024,11 @@
    "template": "gPage",
    "presentation": true,
    "instruction": "Go deeper (optional).",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
    "source": "m9.4",
    "blocks": [
     {

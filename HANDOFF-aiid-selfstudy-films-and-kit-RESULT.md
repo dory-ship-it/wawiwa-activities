@@ -1,6 +1,6 @@
 # RESULT: AI in Data self-study, two versions for Talia (phases 1 and 2 of 3, 2 Dec 2026; version B live and checked 3 Dec)
 
-**בעברית בקצרה:** שלב 1 גמור ובאוויר: חמשת הסרטונים בתוך ה־Mission Guides של שיעורים 4, 6, 8 (גרסה א). שלב 2 גמור ובאוויר (דור עשה push ב־3 בדצמבר, והדף נבדק על הכתובת החיה): שיעור 4 על ערכת הלימוד העצמי (גרסה ב), 88 מסכים, כל מילה של טליה במקומה ובסדר שלה (665 מתוך 665, אפס חריגות), 16 כפתורי הורדה לקבצים שהיא מזכירה. שלושה דברים לדעת: בתוך Rise הטקסט של גרסה ב קטן (כ־11 פיקסלים, נמדד), שני קבצים שהיא מזכירה לא נמצאים בתיקיות הסטודנט ולכן בלי כפתור, והמשחקים נפתחים בלשונית חדשה. שלב 3 (שיעורים 6 ו־8) מחכה למילה של דור. הדף לא נכנס לקורס של סטודנטים לפני שטליה מאשרת.
+**בעברית בקצרה:** שלב 1 גמור ובאוויר: חמשת הסרטונים בתוך ה־Mission Guides של שיעורים 4, 6, 8 (גרסה א). שלב 2 גמור ובאוויר (דור עשה push ב־3 בדצמבר, והדף נבדק על הכתובת החיה): שיעור 4 על ערכת הלימוד העצמי (גרסה ב), 88 מסכים, כל מילה של טליה במקומה ובסדר שלה (665 מתוך 665, אפס חריגות), 16 כפתורי הורדה לקבצים שהיא מזכירה. שלושה דברים לדעת: בתוך Rise הטקסט של גרסה ב קטן (כ־11 פיקסלים, נמדד), שני קבצים שהיא מזכירה לא נמצאים בתיקיות הסטודנט ולכן בלי כפתור, והמשחקים נפתחים בלשונית חדשה. שלב 3 (שיעורים 6 ו־8) מחכה למילה של דור. הדף לא נכנס לקורס של סטודנטים לפני שטליה מאשרת. עדכון מ־3 בדצמבר: אחרי ההערות של דור יש מסך מלא, המשחקים נפתחים בתוך השיעור, המאמן מופעל לבדיקה, וגרסה ב עוצבה מחדש במראה של הערכה של נוי (93 מסכים, 664 מתוך 664); הפרטים בסעיפים Phase 2b ו־Phase 2c למטה.
 
 Written by Claude Code for Claude (Cowork), in reply to `HANDOFF-aiid-selfstudy-films-and-kit.md`.
 
@@ -171,9 +171,40 @@ Why the coach was locked before: the handoff's rule 2 (nothing of ours is added;
 
 Tests after these changes: parity PASS, 0 misses (665 of 665; 12 coach tips of ours on 88 screens, listed); `npm run check` passed (91); `npm run walk` and `npm run test:scorm` passed; `node tools/test-coach.mjs` and `node tools/test-coach-live.mjs` passed; `npm run test:fit` was still running when this was committed (0 failures in its first 1,476 checks); `npm run check:overflow` not run again yet.
 
-Still open from Dor's notes (next): the look. Bigger text, and Noy's kit look and her interaction types for the reveal buttons, the quizzes and the sort, with Talia's text unchanged.
+The look (bigger text, Noy's kit look and her interaction types) is Phase 2c below.
 
 Kit changes these point to (for Noy; none was made in the kit): a full-screen button, an allowed-frames list (today frame-src is the coach page's origin only, which is the only reason the games can be framed), a free-seek option for films, a switch that hides the coach button.
+
+## Phase 2c: the look of version B (Dor's second notes, 3 Dec 2026)
+
+**בעברית בקצרה:** גרסה ב׳ של שיעור 4 עוצבה מחדש לפי ההערות של דור: הטקסט של טליה נשאר מילה במילה (664 מתוך 664, אפס חריגות), אבל המראה הוא של הערכה של נוי. טקסט גדול, דפי Learn על רקע כהה, דפי עבודה על רקע בהיר, השאלות במראה של שאלת הערכה, והמיון של טליה הוא מיון הכרטיסים של נוי. 93 מסכים במקום 88. דבר אחד לאישור של טליה: במיון, חמש שורות מהלוח שלה לא מוצגות והכלל הוא של הערכה (שתי בדיקות). לא נכנס לסטודנטים לפני שטליה מאשרת.
+
+Dor's notes: the text is too small, and the colours and buttons (for example "Compare with the expected answer") can lean on Noy's kit design; only the text must stay Talia's. Where Talia's page has an interaction that Noy's library has, use Noy's.
+
+| What | Before | Now |
+|---|---|---|
+| Text | 16.5 px on one white panel for every page | 20 px, headings 42 px, no panel: the page sits on the kit's ground |
+| Learn and Close pages | the same white panel | the kit's dark ground, white heading, the pill with the part's name, numbered discs for her lists, her Rule as a key line with a turquoise bar |
+| Try, Task, Replay, Check, Game, Go deeper | the same white panel | the kit's light dotted ground; prompts and replies as cards with the kit's Copy button; "Compare with the expected answer", "Stuck?" and the file buttons are kit buttons |
+| Her 13 questions | her own option rows | the kit's question panel: answer cards (her letters A to D kept), Check, the kit's feedback card. Her rule is kept: a wrong option closes with her line "Not this one. Try another option." and the learner picks again |
+| Her sort (Mission 2) | her table with a class menu on each row | the kit's card sort (`sortDeck`): her six changes are the cards, her four classes the piles, her reason on each judged card |
+| Screens | 88 | 93 (bigger text needs more screens; a part that takes more than one screen shows its name and heading again) |
+
+**For Talia to approve (the one place where something of hers is not shown):** the sort. The kit's sort has its own rule (the first Check sends the wrong cards back to the deck, the second shows every card in its right pile with her reason) and its own interface lines. So five lines of her board are not on the screen: "Choose a class", "Yes. ", "Not quite. ", "... of 6 match. Read the reason under each row, then read the Learn cards below." and her button "Check my sort". Her six changes, four classes and six reasons are there word for word. `PARITY-REPORT.md` lists the five lines under their own heading. If she wants her own board back, it is one change in the builder.
+
+Kept with her behaviour, in the kit's look (the kit's library has no type for them that needs no new words): her prediction list (tick boxes, no score), her counting check (six boxes, her two feedback lines), "Compare with the expected answer", "Stuck?".
+
+Parity: PASS, 0 misses. 664 of 664 text nodes of her page in her order (one fewer than before: her sort button is now one of the five lines not shown); 15 prompts and replies exact; 12 coach tips of ours on 93 screens, listed apart.
+
+Tests on this build: parity PASS, 0 misses; `npm run check` passed (91 checks; warnings only: 50 screens over the word budget, 8 headings that end with a full stop); `npm run walk` passed (475 checks: keyboard only, all 93 screens, the sort by keys with one card wrong first, every question, full screen); `npm run test:scorm` passed (471); `node tools/test-coach.mjs` (25) and `node tools/test-coach-live.mjs` (22) passed; `node tests/fit-report.mjs`: every page fits in 536 px and every question with its feedback ends above Previous / Next. `npm run test:fit`, `npm run check:overflow` and `npm run test:review` were running when this was committed; their result is in the next commit. On the build before the redesign (553d753): `test:fit` passed (2,084 checks), `check:overflow` found 0 problems in 465 screen states, `test:review` failed one line, the thumbnail line described above (64 of 88).
+
+For Noy (the kit; nothing was changed in it):
+- Sort cards that are sentences: the kit cuts a placed card to two lines and its reason to one, with an ellipsis. This lesson adds a named style option (`long-cards`, in its own `lesson.css`, as "five-piles" in EAI M2 L3) that wraps both.
+- `tools/test-review.mjs` scrolls far enough for 64 thumbnails; a lesson with more screens fails its thumbnail line.
+- A question type with a retry (a wrong option closes, the learner picks again) does not exist in the kit; the lesson's own `gQuiz` does it on the kit's panel.
+- In the test browser, a full-screen request made at the end of a long keyboard session is refused ("not granted"); alone, by keyboard or mouse, it works. Cause not found; not checked in a real browser.
+
+The Rise block needs no new embed code (same address, same 16:9 box). The page changes after the push and the Pages deploy.
 
 ## Phase 3: version B, L6 and L8
 Waits for Dor's word.

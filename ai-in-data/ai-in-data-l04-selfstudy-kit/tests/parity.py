@@ -133,6 +133,13 @@ def unknown(obj, known, where):
 
 
 G = CONTENT['guide']
+sort_classes = []
+# Her sorting board is the kit's sort (Dor, 3 Dec 2026). Five lines of her own widget have no place in it (the kit's
+# sort has its own lines): they are kept in content.sortNotShown, checked against her page here, and listed in the
+# report for Talia. Her button label is a text node of her page, so it is taken out of the "must be carried" list.
+NOT_SHOWN = {k: v for k, v in CONTENT.get('sortNotShown', {}).items() if not k.startswith('$')}
+if NOT_SHOWN.get('sortButton') in html_atoms:
+    html_atoms.remove(NOT_SHOWN['sortButton'])
 content_pres, content_answers, content_fixed, content_correct, content_sort = [], [], [], [], []
 file_buttons, repeats = [], []
 
@@ -247,7 +254,10 @@ for s in CONTENT['screens']:
         if s['stops']:
             problems.append(w + ': the film has stop questions (the source has none)')
     elif tpl in ('gPage', 'gQuiz'):
-        known = BASE | {'eyebrow', 'chip', 'counter'} | ({'blocks', 'side', 'aside'} if tpl == 'gPage' else {'round', 'question', 'options', 'fb'})
+        # (tone, ground, photo, partIcon: the look only, no words: the kit's ground, no photo, the kit icon of her part)
+        known = BASE | {'eyebrow', 'chip', 'counter', 'tone', 'ground', 'photo', 'partIcon'} | ({'blocks', 'side', 'aside'} if tpl == 'gPage' else {'round', 'question', 'options', 'fb'})
+        if s.get('tone', 'light') not in ('light', 'dark') or s.get('photo') is not False or s.get('ground', {}).get('kind') not in ('dots', 'darkblur'):
+            problems.append(w + ': a look field with an unknown value')
         unknown(s, known, w)
         put(verb, 'derived', w + ' step')
         # her part name, its minutes and its heading are hers the first time a part shows them; on the part's later
@@ -287,6 +297,30 @@ for s in CONTENT['screens']:
             content_correct.append([o['correct'] for o in s['options']].index(True))
             if [t['correctResponse'] for t in s['tracking']] != [chr(97 + content_correct[-1])]:
                 problems.append(w + ': the tracking key is not the right option')
+    elif tpl == 'sortDeck':
+        # her sorting board as the kit's sort: her heading, her four classes as the piles, her six changes as the
+        # cards, her reason on each card (the kit shows it as the card's tag and as its "why"). No other words.
+        unknown(s, BASE | {'ground', 'photo', 'styles', 'columns', 'cards'}, w)
+        put(verb, 'derived', w + ' step')
+        part = s['chapter'] + ' ' + s.get('source', w).split(' ')[0]
+        seen = shown.setdefault(part, set())
+        put(s['instruction'], 'repeat' if s['instruction'] in seen else 'html', w + ' heading')
+        seen.add(s['instruction'])
+        label = {}
+        for c in s['columns']:
+            unknown(c, {'id', 'label', 'icon'}, w + ' pile')
+            put(c['label'], 'js', w)
+            label[c['id']] = c['label']
+        sort_classes = [c['label'] for c in s['columns']]
+        for c in s['cards']:
+            unknown(c, {'n', 'text', 'column', 'tag', 'feedback'}, w + ' card')
+            put(c['text'], 'js', w)
+            put(c['tag'], 'js', w)
+            if c['feedback'] != {'correct': c['tag'], 'wrong': c['tag']}:
+                problems.append('%s card %s: a feedback line that is not her reason' % (w, c['n']))
+            content_sort.append([c['text'], label[c['column']], c['tag']])
+        if [t['correctResponse'] for t in s['tracking']] != [','.join('%d.%s' % (c['n'], c['column']) for c in s['cards'])] or s['tracking'][0]['scored']:
+            problems.append(w + ': the sort key is not her classes, or the sort is scored (hers is not)')
     else:
         problems.append('%s: a template the parity check does not know: %s' % (w, tpl))
     prev = s
@@ -379,8 +413,14 @@ if content_correct != correct_src:
     problems.append('quiz keys: content %s, source %s' % (content_correct, correct_src))
 if content_sort != SORT:
     problems.append('the sort rows (text, class, reason) differ from her script')
-if [b for s in CONTENT['screens'] for b in s.get('blocks', []) if b['type'] == 'sort'][0]['classes'] != CLASSES:
+if sort_classes != CLASSES:
     problems.append('the four classes differ from her script')
+if set(NOT_SHOWN) != {'sortChoose', 'sortYes', 'sortNo', 'sortDone', 'sortButton'}:
+    problems.append('content.sortNotShown must hold the five lines of her sorting board that the kit\'s sort does not show')
+for k, v in NOT_SHOWN.items():
+    parts = [p for p in re.split(r'\{\w+\}', v) if p]
+    if not all(("'" + p + "'") in js or ('>' + p + '<') in open(SRC, encoding='utf-8').read() or (p + "'") in js and ("'" + p) in js for p in parts):
+        problems.append('content.sortNotShown.%s is not a line of her page: %s' % (k, v))
 
 # the source page against Talia's original student file (only the two film placeholders may differ)
 orig_note = 'not compared (the production folder is not mounted)'
@@ -427,6 +467,7 @@ L.append('| Prompts and verbatim replies, character for character | %d of %d |' 
 L.append('| Learner strings in the content that are not hers (and not kit interface, and not the coach tips below) | %d |' % len(added))
 L.append('| Coach tips: OURS, not hers (a test; listed below) | %d different lines on %d screens |' % (len(set(coach_tips)), len(coach_tips)))
 L.append('| Lines of her script carried (sort rows, classes, her feedback lines) | %d sort strings, %d classes, %d interface lines |' % (len(SORT) * 3, len(CLASSES), len(G) - 1))
+L.append('| Lines of her sorting board NOT shown (the sort is the kit\'s; listed below, for Talia) | %d |' % len(NOT_SHOWN))
 L.append('| Quiz keys (right option of each question) | %d of %d the same |' % (sum(a == b for a, b in zip(content_correct, correct_src)), len(correct_src)))
 L.append('| Count answers | %s |' % ('the same: ' + ', '.join(fixed_src + answers_src) if content_answers == answers_src and content_fixed == fixed_src else 'DIFFERENT'))
 L.append('| Version A page against Talia\'s original student file | %s |' % orig_note)
@@ -471,14 +512,18 @@ L += ['  - "%s" x %d' % kv for kv in sorted(tc.items(), key=lambda kv: -kv[1])]
 L.append('')
 L.append('## Source text not carried, with why')
 L.append('')
+L.append('**Her sorting board\'s own lines (%d): for Talia to approve.** Dor, 3 Dec 2026: where her guide has an interaction that the kit\'s library has too, use the kit\'s. So her sorting board ("Sort six real changes") is the kit\'s card sort: her six changes are the cards, her four classes are the piles, her reason is on each card. The kit\'s sort has its own interface lines (Check; "The wrong ones went back. Place them again, then Check."; "Here are the right places."; "Every card is in its place.") and its own rule (two Checks: after the first, the right cards stay and the wrong ones go back to the deck; after the second, every card is shown in its right pile with her reason). These lines of her widget are therefore not shown:' % len(NOT_SHOWN))
+L.append('')
+L += ['- "%s"' % v for v in NOT_SHOWN.values()]
+L.append('')
 cc = Counter(chrome)
 L.append('**The source page\'s own navigation (%d labels).** The kit\'s bar, chapter menu, Previous and Next take their place: %s.' % (len(chrome), '; '.join('"%s" x %d' % kv for kv in cc.items())))
 L.append('')
 L.append('Everything else on her page is in the content.')
 L.append('')
 open(REPORT, 'w', encoding='utf-8').write('\n'.join(L))
-print('parity: %s, %d misses (%d of %d source text nodes in order; %d prompts and replies exact; %d repeats; %d derived; %d navigation labels not carried; %d coach tips of ours on %d screens). Report: PARITY-REPORT.md'
-      % ('PASS' if not misses else 'FAIL', misses, len(html_atoms) - len(lost), len(html_atoms), sum(a == b for a, b in zip(content_pres, pre_texts)), len(repeats), len(derived_ok), len(chrome), len(set(coach_tips)), len(coach_tips)))
+print('parity: %s, %d misses (%d of %d source text nodes in order; %d prompts and replies exact; %d repeats; %d derived; %d navigation labels not carried; %d coach tips of ours on %d screens; %d lines of her sorting board not shown: the kit sort has its own). Report: PARITY-REPORT.md'
+      % ('PASS' if not misses else 'FAIL', misses, len(html_atoms) - len(lost), len(html_atoms), sum(a == b for a, b in zip(content_pres, pre_texts)), len(repeats), len(derived_ok), len(chrome), len(set(coach_tips)), len(coach_tips), len(NOT_SHOWN)))
 for x in (lost[:12] + added[:12] + derived_bad[:12] + guide_bad + struct_bad + problems):
     print('  MISS', x)
 sys.exit(1 if misses else 0)

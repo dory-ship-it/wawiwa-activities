@@ -162,14 +162,21 @@ GUIDE = {
     'copied': js(r"b\.textContent='(Copied)'"),
     'countsAll': js(r"f\.textContent=ok===tot\?'([^']+)'"),
     'countsSome': '{ok}' + js(r"ok\+'( of )'\+tot") + '{tot}' + js(r"tot\+'( match\.[^']+)'"),
-    'sortChoose': js(r'<option value="">([^<]+)</option>'),
-    'sortYes': js(r"\(g\?'(Yes\. )'"),
-    'sortNo': js(r"\(g\?'Yes\. ':'(Not quite\. )'\)"),
-    'sortDone': '{ok}' + js(r"f\.textContent=ok\+'( of 6 match\.[^']+)'"),
     'cardCount': '{k}' + js(r"n\.textContent=\(k\+1\)\+'( of )'\+cs\.length") + '{n}',
     'beforeFirst': js(r"cur==0\?'([^']+)'"),
     'missionOf': js(r"cur==0\?'[^']+':'(Mission )'\+cur") + '{n}' + js(r"\+cur\+'( of 9)'"),
 }
+
+# Her sorting board is the kit's sortDeck here (Dor, 3 Dec 2026: use Noy's interactions where she has the same one).
+# The kit's sort has its own interface lines (Check, "The wrong ones went back...", "Here are the right places."), so
+# these five lines of her widget are not shown; tests/parity.py lists them, for Talia.
+SORT_NOT_SHOWN = {
+    'sortChoose': js(r'<option value="">([^<]+)</option>'),
+    'sortYes': js(r"\(g\?'(Yes\. )'"),
+    'sortNo': js(r"\(g\?'Yes\. ':'(Not quite\. )'\)"),
+    'sortDone': '{ok}' + js(r"f\.textContent=ok\+'( of 6 match\.[^']+)'"),
+}
+SORT_ICONS = ['ruler', 'search', 'speech', 'flag']  # one kit icon a pile (her four classes, in her order)
 
 FILE_RE = re.compile(r'^EN-[A-Za-z0-9-]+\.(xlsx|docx|pdf|html)$')
 FILES = {
@@ -285,8 +292,8 @@ def blocks_of(nodes):
 # Rough heights in stage pixels (tests/states + npm run test:fit are the proof; BREAKS corrects a part by hand).
 # The measure: planning/heights.json, written by tests/fit-report.mjs --write (each block's real height in the browser,
 # answers open). A block with no measure yet gets the estimate below; run the report and build again.
-CPL, LINE, PRE_CPL, PRE_LINE = 118, 25.5, 112, 21
-PANEL, PAD, HEAD, HEAD_PLAIN, GAP, SAFE = 550, 42, 69, 47, 11, 6
+CPL, LINE, PRE_CPL, PRE_LINE = 104, 30, 112, 24
+PANEL, PAD, HEAD, HEAD_PLAIN, GAP, SAFE = 536, 0, 110, 64, 14, 6
 HEIGHTS = {}
 if os.path.exists(os.path.join(HERE, 'heights.json')):
     HEIGHTS = json.load(open(os.path.join(HERE, 'heights.json')))
@@ -301,24 +308,24 @@ def est(b):
         return HEIGHTS[b['k']]
     t = b['type']
     if t == 'p':
-        return lines(plain(b['text']), CPL) * LINE + 12
+        return lines(plain(b['text']), CPL) * LINE
     if t == 'rule':
-        return lines(plain(b['text']), CPL - 6) * LINE + 34
+        return lines(plain(b['text']), CPL - 18) * LINE + 8
     if t == 'list':
-        return sum(lines(plain(i), CPL - 6) * LINE + 6 for i in b['items']) + 12
+        return sum(lines(plain(i), CPL - 8) * 28 + 8 for i in b['items'])
     if t == 'table':
         n = len(b['head'])
-        return sum(max(lines(c, int(CPL * 1.05 / n)) for c in r) * 23 + 15 for r in [b['head']] + b['rows']) + 14
+        return sum(max(lines(c, int(CPL * 1.05 / n)) for c in r) * 27 + 21 for r in [b['head']] + b['rows'])
     if t == 'pre':
-        return 34 + 26 + lines(b['text'].rstrip('\n'), PRE_CPL) * PRE_LINE + 14
+        return 42 + 28 + lines(b['text'].rstrip('\n'), PRE_CPL) * PRE_LINE
     if t == 'reveal':
-        return lines(plain(b['q']), CPL) * LINE + 56 + sum(est(x) for x in b['blocks']) + 26
+        return lines(plain(b['q']), CPL) * LINE + 56 + sum(est(x) + 10 for x in b['blocks']) + 20
     if t == 'files':
         return 58
     if t == 'checks':
-        return len(b['items']) * 50 + 10
+        return -(-len(b['items']) // 2) * 70
     if t == 'cycle':
-        return 150
+        return 170
     if t in ('counts', 'sort'):
         return 0  # placed by hand (PLACE)
     return 40
@@ -354,8 +361,9 @@ def keyed(blocks, k):
     return blocks
 
 
-def budget_of(eyebrow):
-    return PANEL - PAD - (HEAD if eyebrow else HEAD_PLAIN) - SAFE
+def budget_of(row):
+    # (row: the page has a line over its heading: her part name, its minutes or her card counter)
+    return PANEL - PAD - (HEAD if row else HEAD_PLAIN) - SAFE
 
 
 # Splits decided by hand after looking at the screens (key: mission.part, value: the unit index each screen
@@ -393,7 +401,7 @@ class Chapter:
 
 
 JOIN_STEP = {('m1', 'Go deeper')}
-SCREENS, CHAPTERS, TRACK = [], [], []
+SCREENS, CHAPTERS, TRACK, TRACK_SORT = [], [], [], []
 PHOTO = {'src': 'assets/img/nora-desk.jpg', 'position': '50% 50%', 'temp': False, 'place': 'left-middle',
          'source': "A still from the lesson's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."}
 
@@ -410,9 +418,19 @@ def add(ch, s, verb):
     return scr
 
 
+def part_icon(pname):
+    return next(i for p, i in ICONS if re.search(p, pname))
+
+
 def page(ch, verb, instruction, blocks, **more):
-    s = {'template': 'gPage', 'presentation': True, 'instruction': instruction}
+    # the look (Dor, 3 Dec 2026: lean on the kit's design): a Learn or Close page is a key idea, on the kit's dark
+    # ground; every page the learner works on is on the light dots ground. No photo behind her text.
+    pname = more.get('eyebrow') or instruction
+    dark = bool(re.match(r'^(Learn|Close)', pname))
+    s = {'template': 'gPage', 'presentation': True, 'instruction': instruction, 'tone': 'dark' if dark else 'light',
+         'ground': {'kind': 'darkblur' if dark else 'dots'}, 'photo': False, 'partIcon': part_icon(pname) if more.get('eyebrow') else None}
     s.update({k: v for k, v in more.items() if v})
+    s = {k: v for k, v in s.items() if v is not None}
     s['blocks'] = blocks
     return add(ch, s, verb)
 
@@ -496,16 +514,25 @@ for mi, sec in enumerate(missions):
             k = key + sub
             keyed(blocks, k)
             side = [b for b in blocks if b['type'] in ('counts', 'sort')]
-            for n, scr_blocks in enumerate(pack([b for b in blocks if b not in side], budget_of(title), breaks=BREAKS.get(k))):
+            for n, scr_blocks in enumerate(pack([b for b in blocks if b not in side], budget_of(title or chip), breaks=BREAKS.get(k))):
                 last_page = page(ch, verb, instruction, scr_blocks, **head, cont=bool(n) or None)
             if side:
                 # her counting box sits beside the steps that name it; her sorting board has a screen of its own
                 w = side[0]
-                w['button'] = squash(part.first(lambda x: x.tag == 'button' and x.attrs.get('id') in ('dhcheck', 'sortcheck')).text()).strip()
+                button = squash(part.first(lambda x: x.tag == 'button' and x.attrs.get('id') in ('dhcheck', 'sortcheck')).text()).strip()
                 if w['type'] == 'counts':
+                    w['button'] = button
                     last_page['side'] = [w]
                 else:
-                    last_page = page(ch, verb, instruction, [w], **head, cont=True)
+                    SORT_NOT_SHOWN['sortButton'] = button
+                    cid = {c: 'c%d' % (i + 1) for i, c in enumerate(w['classes'])}
+                    cards = [{'n': i + 1, 'text': r['text'], 'column': cid[r['class']], 'tag': r['why'], 'feedback': {'correct': r['why'], 'wrong': r['why']}} for i, r in enumerate(w['rows'])]
+                    TRACK_SORT.append('L4_M%dSORT_1' % mi)
+                    last_page = add(ch, {'template': 'sortDeck', 'presentation': True, 'instruction': instruction, 'source': key + ' sort', 'cont': True,
+                                         'ground': {'kind': 'dots'}, 'photo': False, 'styles': ['long-cards'],
+                                         'columns': [{'id': cid[c], 'label': c, 'icon': SORT_ICONS[i]} for i, c in enumerate(w['classes'])], 'cards': cards,
+                                         'tracking': [{'id': TRACK_SORT[-1], 'type': 'matching', 'correctResponse': ','.join('%d.%s' % (c['n'], c['column']) for c in cards),
+                                                       'scored': False, 'bloom': 'Analyze', 'result': 'graded'}]}, verb)
 
         vi = 0
         for it in items:
@@ -535,7 +562,7 @@ for mi, sec in enumerate(missions):
                     tid = 'L4_M%dQ%d_1' % (mi, len([t for t in TRACK if t.startswith('L4_M%dQ' % mi)]) + 1)
                     TRACK.append(tid)
                     s = {'template': 'gQuiz', 'presentation': True, 'instruction': qtitle, 'eyebrow': pname, 'chip': chip, 'source': '%s question %d' % (key, qi + 1),
-                         'round': [qi + 1, len(qs)], 'cont': bool(qi) or None, 'question': squash(q.first(has('q')).text()).strip(), 'options': opts,
+                         'round': [qi + 1, len(qs)], 'cont': bool(qi) or None, 'ground': {'kind': 'dots'}, 'photo': False, 'partIcon': part_icon(pname), 'question': squash(q.first(has('q')).text()).strip(), 'options': opts,
                          'fb': squash(q.first(has('fb')).text()).strip(),
                          'tracking': [{'id': tid, 'type': 'choice', 'correctResponse': chr(97 + correct), 'scored': True, 'bloom': 'Apply', 'result': 'graded'}]}
                     last_page = add(ch, {k: v for k, v in s.items() if v is not None}, verb)
@@ -609,6 +636,12 @@ for s in SCREENS:
         s['wordCount'] = n
         if n > 45:
             s['words'] = {'max': n, 'why': VERBATIM}
+    elif s['template'] == 'sortDeck':
+        # (her six changes are sentences and each has her reason: all of them are on the screen once the sort is done)
+        n = words(s['instruction']) + sum(words(c['label']) for c in s['columns']) + sum(words(c['text']) + words(c['tag']) for c in s['cards'])
+        s['wordCount'] = n
+        if n > 45:
+            s['words'] = {'max': n, 'why': VERBATIM}
 
 # ---------------------------------------------------------------- the coach (ours, not hers: planning/coach.json)
 COACH = json.load(open(os.path.join(HERE, 'coach.json'), encoding='utf-8'))
@@ -627,6 +660,8 @@ def coach_of(s):
         return 'idea', 'video'
     if t == 'gQuiz':
         return 'practice', 'quiz'
+    if t == 'sortDeck':
+        return 'practice', 'sort'
     if any(f.get('game') for b in blocks if b['type'] == 'files' for f in b['items']):
         return 'practice', 'game'
     if has('sort') or head.startswith('Sort '):
@@ -665,6 +700,7 @@ content = {
     },
     'ui': ui,
     'guide': GUIDE,
+    'sortNotShown': {'$comment': "Five lines of Talia's own sorting board that the kit's sort does not show (it has its own). Kept here for the record and for tests/parity.py; nothing reads them on screen.", **SORT_NOT_SHOWN},
     'links': {'changeItOrNot': LIVE + 'ai-in-data-l04-change-it-or-not/', 'whereIsTheFailure': LIVE + 'ai-in-data-l04-where-is-the-failure/'},
     'tooltips': {}, 'characters': {}, 'diagrams': {},
     'chapters': [{'id': c.id, 'n': c.idx, 'title': c.title, 'photo': {k: v for k, v in PHOTO.items()}, 'minutes': c.minutes, 'screens': c.screens,

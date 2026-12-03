@@ -6,36 +6,37 @@ Written by `tests/parity.py` on 2026-12-03. Source: `ai-in-data/ai-in-data-l04-m
 
 | Check | Result |
 |---|---|
-| Source text nodes carried, in the source's order | 665 of 665 |
+| Source text nodes carried, in the source's order | 664 of 664 |
 | Prompts and verbatim replies, character for character | 15 of 15 |
 | Learner strings in the content that are not hers (and not kit interface, and not the coach tips below) | 0 |
-| Coach tips: OURS, not hers (a test; listed below) | 12 different lines on 88 screens |
-| Lines of her script carried (sort rows, classes, her feedback lines) | 18 sort strings, 4 classes, 12 interface lines |
+| Coach tips: OURS, not hers (a test; listed below) | 12 different lines on 93 screens |
+| Lines of her script carried (sort rows, classes, her feedback lines) | 18 sort strings, 4 classes, 8 interface lines |
+| Lines of her sorting board NOT shown (the sort is the kit's; listed below, for Talia) | 5 |
 | Quiz keys (right option of each question) | 13 of 13 the same |
 | Count answers | the same: 1, 5, 32, 14, 47, 8 |
 | Version A page against Talia's original student file | the same 695 text nodes, except: only in her original ['Video link will be added here.', 'Video link will be added here.']; only in version A nothing |
 
 ## What is in the content beside her text nodes, and why
 
-**Her own lines repeated as a heading (72).** A part that takes more than one screen shows its part name, minutes and heading again on each screen; a quiz shows its name on every question. No new words.
+**Her own lines repeated as a heading (81).** A part that takes more than one screen shows its part name, minutes and heading again on each screen; a quiz shows its name on every question. No new words.
 
 - "Learn" x 11
-- "3 min" x 8
+- "3 min" x 11
 - "Check" x 8
 - "Try" x 7
-- "10 min" x 5
+- "10 min" x 7
 - "4 min" x 4
 - "6 min" x 4
+- "Replay 2 · The Hardest Step" x 4
+- "Replay 1, Part 2" x 3
 - "Mini Quiz 1" x 3
-- "Replay 2 · The Hardest Step" x 3
 - "Start Quiz" x 2
+- "Replay 1 · Clean This" x 2
 - "5 min" x 2
 - "Mini Quiz 2" x 2
 - "Mini Quiz 3" x 2
 - "Close" x 2
-- "Replay 1 · Clean This" x 1
-- "Replay 1, Part 2" x 1
-- "2 min" x 1
+- "Task 2 · Find the Damage" x 1
 - "Sort six real changes" x 1
 - "Task 3 · Spec First" x 1
 - "Send a Profile, Not the Records" x 1
@@ -60,10 +61,10 @@ The coach was switched on to check version B. It is not part of Talia's guide an
 - **The live coach page** (`kit.json` coach.url: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-coach/), framed in the coach panel. Its prompt, grounding pack and screen notes are a test draft written from her guide (Practice Studio, `activities/aiid-l04-coach`).
 - **12 offline tips** (`planning/coach.json`), shown only when the live page does not answer, as the reply to the chip "What do I do here?":
   - "Read this page at your own pace. Its rule, if it has one, is the part to remember." x 23
+  - "Do this task yourself first, one step at a time. The mission checks it with you afterwards." x 14
   - "Pick the option you would defend. If it is not right, read it again and try another." x 13
-  - "Do this task yourself first, one step at a time. The mission checks it with you afterwards." x 13
+  - "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare." x 12
   - "A new mission starts here. Press Next for its first step." x 10
-  - "Read the real conversation and answer the pause question yourself. Then open the expected answer and compare." x 8
   - "This reading is optional. The button downloads the reference document." x 8
   - "Do what this page asks in your own workbook before you go on." x 5
   - "Pick a class for each change with your own judgment first. Then check your choices." x 2
@@ -73,6 +74,14 @@ The coach was switched on to check version B. It is not part of Talia's guide an
   - "Take the break. Make sure run 1 is recorded before you go on." x 1
 
 ## Source text not carried, with why
+
+**Her sorting board's own lines (5): for Talia to approve.** Dor, 3 Dec 2026: where her guide has an interaction that the kit's library has too, use the kit's. So her sorting board ("Sort six real changes") is the kit's card sort: her six changes are the cards, her four classes are the piles, her reason is on each card. The kit's sort has its own interface lines (Check; "The wrong ones went back. Place them again, then Check."; "Here are the right places."; "Every card is in its place.") and its own rule (two Checks: after the first, the right cards stay and the wrong ones go back to the deck; after the second, every card is shown in its right pile with her reason). These lines of her widget are therefore not shown:
+
+- "Choose a class"
+- "Yes. "
+- "Not quite. "
+- "{ok} of 6 match. Read the reason under each row, then read the Learn cards below."
+- "Check my sort"
 
 **The source page's own navigation (30 labels).** The kit's bar, chapter menu, Previous and Next take their place: "Start" x 1; "1" x 1; "2" x 1; "3" x 1; "4" x 1; "5" x 1; "6" x 1; "7" x 1; "8" x 1; "9" x 1; "Back" x 10; "Next" x 9; "Next mission" x 1.
 

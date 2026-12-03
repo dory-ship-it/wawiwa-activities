@@ -58,6 +58,9 @@ for s in C['screens']:
         body = ['The opening screen of this mission (%s). %s' % (CH[s['chapter']], s['lead'])]
     elif tpl == 'video':
         body = ['An optional film: %s' % s['title']]
+    elif tpl == 'sortDeck':
+        body = ['Six changes to sort into %s: %s' % (', '.join(c['label'] for c in s['columns']), ' / '.join(c['text'] for c in s['cards']))]
+        guard = ['Do not say which class a change belongs to; point to the three questions that pick the class.']
     elif tpl == 'gQuiz':
         body = ['Question: %s Options: %s' % (s['question'], ' / '.join(o['label'] for o in s['options']))]
         guard = ['Never say which option is right, and never confirm or reject a choice; ask one question that helps the learner decide.']

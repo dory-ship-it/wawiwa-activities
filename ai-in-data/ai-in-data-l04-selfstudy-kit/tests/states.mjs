@@ -9,9 +9,18 @@ const one = async (p, sel) => { await p.waitForSelector(sel); await p.evaluate((
 const type = (p, values) => p.evaluate((v) => document.querySelectorAll('.g-count input:not([disabled])').forEach((input, i) => {
   input.value = v[i]; input.dispatchEvent(new Event('input', { bubbles: true }));
 }), values);
-const choose = (p, values) => p.evaluate((v) => document.querySelectorAll('.g-sortrow select').forEach((s, i) => {
-  s.value = v[i]; s.dispatchEvent(new Event('change', { bubbles: true }));
-}), values);
+// her question in the kit's look: pick an option, then the kit's Check
+const answer = async (p, id) => { await one(p, `.g-quiz .w-ans[data-id="${id}"]`); await one(p, '[data-action="check"]:not(:disabled)'); };
+// the kit's sort: the deck's card, then a pile (cols: the pile of each card still on the deck, in the deck's order)
+const place = async (p, cols) => {
+  for (const col of cols) {
+    await p.waitForSelector('.w-deck-card:not([inert])');
+    await p.evaluate(() => document.querySelector('.w-deck-card').click());
+    await p.evaluate((c) => document.querySelector(`.w-drop[data-column="${c}"]`).click(), col);
+    await sleep(60);
+  }
+};
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export const STATES = CONTENT.screens.flatMap((s) => {
   const out = [[s.id, 'arrival', async () => {}]];
@@ -25,18 +34,21 @@ export const STATES = CONTENT.screens.flatMap((s) => {
     out.push([s.id, 'counts, some wrong', async (p) => { await type(p, right.map((v, i) => (i % 2 ? v : '1'))); await one(p, '[data-action="counts"]'); }]);
     out.push([s.id, 'counts, all right', async (p) => { await type(p, right); await one(p, '[data-action="counts"]'); }]);
   }
-  if (has('sort')) {
-    const b = blocks.find((x) => x.type === 'sort');
-    out.push([s.id, 'sort, all wrong', async (p) => { await choose(p, b.rows.map((r) => b.classes.find((c) => c !== r.class))); await one(p, '[data-action="sort"]'); }]);
-    out.push([s.id, 'sort, all right', async (p) => { await choose(p, b.rows.map((r) => r.class)); await one(p, '[data-action="sort"]'); }]);
+  if (s.template === 'sortDeck') {
+    const right = s.cards.map((c) => c.column), other = s.cards.map((c) => s.columns.find((x) => x.id !== c.column).id);
+    out.push([s.id, 'all placed', (p) => place(p, right)]);
+    out.push([s.id, 'all right', async (p) => { await place(p, right); await one(p, '[data-action="check"]:not(:disabled)'); }]);
+    out.push([s.id, 'all wrong, first Check', async (p) => { await place(p, other); await one(p, '[data-action="check"]:not(:disabled)'); }]);
+    out.push([s.id, 'all wrong, second Check', async (p) => { await place(p, other); await one(p, '[data-action="check"]:not(:disabled)'); await place(p, other); await one(p, '[data-action="check"]:not(:disabled)'); }]);
   }
   if (blocks.some((b) => b.type === 'files' && b.items.some((f) => f.game))) out.push([s.id, 'game open', async (p) => { await one(p, '[data-action="game"]'); await p.waitForSelector('.g-game-frame'); }]);
   if (s.aside) out.push([s.id, 'help open', (p) => one(p, '[data-action="aside"]')]);
   if (s.template === 'gQuiz') {
     const right = s.options.find((o) => o.correct).id, wrong = s.options.filter((o) => !o.correct).map((o) => o.id);
-    out.push([s.id, 'one wrong', (p) => one(p, `.g-opt[data-id="${wrong[0]}"]`)]);
-    out.push([s.id, 'right', (p) => one(p, `.g-opt[data-id="${right}"]`)]);
-    out.push([s.id, 'all wrong, then right', async (p) => { for (const w of wrong) await one(p, `.g-opt[data-id="${w}"]`); await one(p, `.g-opt[data-id="${right}"]`); }]);
+    out.push([s.id, 'picked', (p) => one(p, `.g-quiz .w-ans[data-id="${wrong[0]}"]`)]);
+    out.push([s.id, 'one wrong', (p) => answer(p, wrong[0])]);
+    out.push([s.id, 'right', (p) => answer(p, right)]);
+    out.push([s.id, 'all wrong, then right', async (p) => { for (const w of wrong) await answer(p, w); await answer(p, right); }]);
   }
   return out;
 });

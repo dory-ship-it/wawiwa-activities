@@ -18,9 +18,14 @@ export default (content, { ok, fail, ROOT }) => {
   // 2. nothing of ours in her pages: no kit activity that needs words she did not write. The coach is the one
   //    exception (Dor, 3 Dec 2026: on, to check version B): the kit's coach kinds, our tips from planning/coach.json
   //    only (marked as drafted, listed in PARITY-REPORT.md), and the live coach page of planning/coach.json
-  const allowed = ['title', 'opener', 'video', 'gPage', 'gQuiz'];
+  //    Her sorting board is the kit's own sortDeck (Dor, 3 Dec 2026: use the kit's interaction where she has the same
+  //    one): exactly one, with her four classes as the piles and no hint or band line of ours.
+  const allowed = ['title', 'opener', 'video', 'gPage', 'gQuiz', 'sortDeck'];
   const other = screens.filter((s) => !allowed.includes(s.template)).map((s) => `${s.id} ${s.template}`);
-  if (other.length) fail('a template outside the five of this lesson: ' + other.join(', ')); else ok(`only her pages, her questions, the films and the kit's title and opener (${screens.length} screens)`);
+  const sorts = screens.filter((s) => s.template === 'sortDeck');
+  if (other.length) fail('a template outside the six of this lesson: ' + other.join(', '));
+  else if (sorts.length !== 1 || sorts[0].band || sorts[0].hint || sorts[0].columns.length !== 4 || sorts[0].cards.length !== 6) fail('her sorting board must be one kit sort: her 6 changes, her 4 classes, no line of ours');
+  else ok(`only her pages, her questions, her sort (the kit's sortDeck), the films and the kit's title and opener (${screens.length} screens)`);
   const COACH = JSON.parse(readFileSync(join(ROOT, 'planning', 'coach.json'), 'utf8'));
   const tips = Object.values(COACH.tips);
   const coach = screens.filter((s) => !['hello', 'idea', 'practice'].includes(s.coach?.kind) || !tips.includes(s.coach.tip) || s.coach.tipDrafted !== true || Object.keys(s.coach).length !== 3).map((s) => s.id);

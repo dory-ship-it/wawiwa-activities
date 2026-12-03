@@ -1,26 +1,33 @@
-// AI in Data, Lesson 4 (version B for Talia): the two templates that carry Talia's Mission Guide on the kit.
+// AI in Data, Lesson 4 (version B for Talia): the templates that carry Talia's Mission Guide on the kit.
 // Her condition: the text, the questions, the answers, the order and the numbers stay exactly as they are. So these
 // templates only lay her blocks out; every word on screen comes from the content (content/l04.json, written by
 // planning/build-content.py from her page). This file holds no learner text.
 //
-//   gPage   a page of her guide: the part name over the heading (with its minutes and her card counter), then her
-//           blocks in her order. A presentation screen: nothing locks Next, as on her page.
+// The look (Dor, 3 Dec 2026: "lean on Noy's UI; stay true to the source in the text"): the kit's own design, not her
+// page's. No panel: her text sits on the open stage, large, as on the kit's own screens. A Learn or Close page is a
+// key idea on the kit's dark ground (screen.tone "dark"); a page the learner works on is on the light dots ground.
+// Her rule is the kit's key line, her steps are numbered discs, her buttons are the kit's buttons.
+//
+//   gPage   a page of her guide: her part name as the kit's pill (with its minutes and her card counter), the heading,
+//           then her blocks in her order. A presentation screen: nothing locks Next, as on her page.
 //           blocks: p, rule, list, table, pre (a prompt or a verbatim reply, with her Copy button), reveal (her
 //           "Compare with the expected answer": closed until the learner opens it), files (one button per student
 //           file named in bold: a download; her game's button opens the live game page inside the lesson, laid
-//           over the stage, with Close to come back), checks (her prediction list),
-//           counts and sort (her two self-check widgets, with her own messages from content.guide), cycle (her
-//           re-run diagram), foot (her footer line).
+//           over the stage, with Close to come back), checks (her prediction list), counts (her counting
+//           self-check, with her own messages from content.guide), cycle (her re-run diagram), foot (her footer line).
 //           screen.side: blocks in a column beside the text (her counts box beside the steps that name it).
 //           screen.aside: her collapsed help ("Stuck?", the cut list): a button in the head; it swaps the page's
 //           blocks for hers, with Close to come back.
+//   gQuiz   one question of her quizzes in the kit's question look (the kit's panel, answer cards with a radio disc,
+//           Check, the kit's feedback card). Her rule is kept: a wrong option says her line and the learner picks
+//           another; the right one shows "Correct." and her feedback. The first answer goes to the tracking bus.
 //   video   the kit's film player, opened for free seeking (below)
-//   gQuiz   one question of her quizzes, as on her page: a wrong option says her line and can be left for another
-//           try, the right one shows "Correct." and her feedback. The first answer goes to the tracking bus.
-import { h, fmt, resolveLink } from '../src/util.js?v=d89f9362';
-import { icon } from '../src/icons.js?v=d89f9362';
-import { layout } from '../src/templates/stage.js?v=d89f9362';
-import { video as kitVideo } from '../src/templates/video.js?v=d89f9362';
+// Her sorting board is the kit's own sortDeck (no template here).
+import { h, fmt, resolveLink } from '../src/util.js?v=4a01234b';
+import { icon } from '../src/icons.js?v=4a01234b';
+import { layout, paintAnswer, arrowNav } from '../src/templates/stage.js?v=4a01234b';
+import { checkButton } from '../src/templates/decision.js?v=4a01234b';
+import { video as kitVideo } from '../src/templates/video.js?v=4a01234b';
 
 // Her two films are optional, and the learner may move anywhere in them, forward too (Dor, 3 Dec 2026: four
 // minutes is long; let them run ahead). The kit's player lets a learner seek forward only in a film already
@@ -29,7 +36,12 @@ import { video as kitVideo } from '../src/templates/video.js?v=d89f9362';
 export const video = { ...kitVideo, mount: (ctx) => kitVideo.mount(Object.create(ctx, { revisit: { value: true } })) };
 
 const runs = (r) => (typeof r === 'string' ? [r] : r.map((x) => (x.b ? h('b', {}, x.t) : x.i ? h('span', { class: 'g-her' }, x.t) : x.ladder ? h('span', { class: 'g-ladder' }, x.t) : x.t)));
-const say = (el, state, text) => { el.dataset.state = state; el.textContent = text; el.hidden = !text; };
+// a result line in the kit's feedback look: a mark (never colour alone), then her line
+const say = (el, state, text) => {
+  el.dataset.state = state;
+  el.replaceChildren(h('span', { class: 'g-fb-mark', 'aria-hidden': 'true' }, icon(state === 'ok' ? 'check' : 'x', { size: 16 })), h('span', {}, text));
+  el.hidden = !text;
+};
 
 /* ---------- her blocks ---------- */
 function preBlock(b, ctx) {
@@ -54,13 +66,15 @@ function preBlock(b, ctx) {
       timer = setTimeout(() => { label.textContent = b.copy; }, 1500);
     };
   }
-  return h('figure', { class: 'g-pre', dataset: { kind: b.kind, cols: String(b.cols || 1) } }, h('figcaption', {}, h('span', { class: 'g-pre-label' }, b.label), copy), pre);
+  return h('figure', { class: 'g-pre', dataset: { kind: b.kind, cols: String(b.cols || 1) } },
+    h('figcaption', {}, h('span', { class: 'g-pre-label' }, icon(b.kind === 'prompt' ? 'speech' : 'document', { size: 18 }), h('span', {}, b.label)), copy), pre);
 }
 
+// her "Compare with the expected answer": the kit's filled button; open, her answer stands under it on the key bar
 function revealBlock(b, ctx, key) {
   const bodyEl = h('div', { class: 'g-reveal-body', hidden: true }, b.blocks.map((x, i) => block(x, ctx, key + 'r' + i)));
-  const btn = h('button', { class: 'w-btn w-btn-ghost g-reveal-btn', type: 'button', 'aria-expanded': 'false', dataset: { action: 'reveal' } },
-    h('span', {}, b.summary), icon('chevron-right', { size: 18 }));
+  const btn = h('button', { class: 'w-btn g-reveal-btn', type: 'button', 'aria-expanded': 'false', dataset: { action: 'reveal' } },
+    icon('eye', { size: 20 }), h('span', {}, b.summary));
   const set = (open) => { bodyEl.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
   btn.onclick = () => { const open = bodyEl.hidden; set(open); ctx.flags.set(key, open ? 1 : 0); };
   if (ctx.flags.get(key)) set(true);
@@ -73,7 +87,7 @@ function revealBlock(b, ctx, key) {
 // Previous / Next row are inert; the bar, the menu and the coach stay in reach.
 let closeGame = null;
 function gameButton(f, href, ctx) {
-  const btn = h('button', { class: 'w-btn w-btn-ghost g-file', type: 'button', 'aria-haspopup': 'dialog', dataset: { action: 'game' } }, icon('play', { size: 18 }), h('span', {}, f.name));
+  const btn = h('button', { class: 'w-btn g-file', type: 'button', 'aria-haspopup': 'dialog', dataset: { action: 'game' } }, icon('play', { size: 20 }), h('span', {}, f.name));
   btn.onclick = () => {
     if (closeGame) return;
     const under = [ctx.zones.main, ctx.zones.footer];
@@ -83,13 +97,14 @@ function gameButton(f, href, ctx) {
       h('iframe', { class: 'g-game-frame', src: href, title: f.name, referrerpolicy: 'no-referrer' }));
     closeGame = (focus = true) => {
       layer.remove();
-      under.forEach((el) => { el.inert = false; });
+      under.forEach((el) => { el.inert = false; el.style.visibility = ''; });
       closeGame = null;
       if (focus) btn.focus({ preventScroll: true });
     };
     close.onclick = () => closeGame();
     layer.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); closeGame(); } });
-    under.forEach((el) => { el.inert = true; });
+    // (and not drawn: the layer covers them)
+    under.forEach((el) => { el.inert = true; el.style.visibility = 'hidden'; });
     btn.closest('.w-stage').append(layer);
     close.focus({ preventScroll: true });
   };
@@ -100,7 +115,7 @@ function filesBlock(b, ctx) {
   return h('div', { class: 'g-files' }, b.items.map((f) => {
     const href = resolveLink(ctx.content, f.href);
     return f.game ? gameButton(f, href, ctx)
-      : h('a', { class: 'w-btn w-btn-ghost g-file', href, download: f.name, dataset: { action: 'file' } }, icon('file-text', { size: 18 }), h('span', {}, f.name));
+      : h('a', { class: 'w-btn g-file', href, download: f.name, dataset: { action: 'file' } }, icon('file-text', { size: 20 }), h('span', {}, f.name));
   }));
 }
 
@@ -110,7 +125,7 @@ function checksBlock(b, ctx, key) {
     const box = h('input', { type: 'checkbox' });
     box.checked = !!saved[i];
     box.onchange = () => { const now = [...(ctx.flags.get(key) || [])]; now[i] = box.checked ? 1 : 0; ctx.flags.set(key, now); };
-    return h('label', { class: 'g-check' }, box, h('i', { class: 'g-box', 'aria-hidden': 'true' }, icon('check', { size: 16 })), h('span', {}, t));
+    return h('label', { class: 'g-check' }, box, h('i', { class: 'g-box', 'aria-hidden': 'true' }, icon('check', { size: 18 })), h('span', {}, t));
   }));
 }
 
@@ -133,31 +148,9 @@ function countsBlock(b, ctx, key) {
     inputs.forEach(([input, r]) => { const good = input.value !== '' && Number(input.value) === Number(r.answer); input.dataset.state = good ? 'ok' : 'no'; if (good) ok++; });
     say(fb, ok === inputs.length ? 'ok' : 'no', ok === inputs.length ? G.countsAll : fmt(G.countsSome, { ok, tot: inputs.length }));
   };
-  const btn = h('button', { class: 'w-btn w-btn-action', type: 'button', dataset: { action: 'counts' }, onclick: () => { ctx.flags.set(key + 'c', 1); check(); } }, b.button);
+  const btn = h('button', { class: 'w-btn w-btn-primary g-counts-btn', type: 'button', dataset: { action: 'counts' }, onclick: () => { ctx.flags.set(key + 'c', 1); check(); } }, b.button);
   if (ctx.flags.get(key + 'c')) check();
   return h('div', { class: 'g-counts' }, rows, btn, fb);
-}
-
-function sortBlock(b, ctx, key) {
-  const G = ctx.content.guide;
-  const saved = ctx.flags.get(key) || {};
-  const fb = h('p', { class: 'g-fb', 'aria-live': 'polite', hidden: true });
-  const rows = b.rows.map((r, i) => {
-    const why = h('p', { class: 'g-why', hidden: true });
-    const select = h('select', { 'aria-label': r.text }, h('option', { value: '' }, G.sortChoose), b.classes.map((c) => h('option', { value: c }, c)));
-    select.value = saved[i] || '';
-    select.onchange = () => { const now = { ...(ctx.flags.get(key) || {}) }; now[i] = select.value; ctx.flags.set(key, now); };
-    const el = h('div', { class: 'g-sortrow' }, h('p', { class: 'g-sorttext' }, r.text), select, why);
-    return { el, select, why, r };
-  });
-  const check = () => {
-    let ok = 0;
-    rows.forEach((x) => { const good = x.select.value === x.r.class; x.el.dataset.state = good ? 'ok' : 'no'; x.why.textContent = (good ? G.sortYes : G.sortNo) + x.r.why; x.why.hidden = false; if (good) ok++; });
-    say(fb, ok === rows.length ? 'ok' : 'no', fmt(G.sortDone, { ok }));
-  };
-  const btn = h('button', { class: 'w-btn w-btn-action', type: 'button', dataset: { action: 'sort' }, onclick: () => { ctx.flags.set(key + 'c', 1); check(); } }, b.button);
-  if (ctx.flags.get(key + 'c')) check();
-  return h('div', { class: 'g-sort' }, h('div', { class: 'g-sortrows' }, rows.map((x) => x.el)), h('div', { class: 'g-sortfoot' }, btn, fb));
 }
 
 const cycleBlock = (b) => h('figure', { class: 'g-cycle', role: 'img', 'aria-label': b.alt },
@@ -168,7 +161,7 @@ function block(b, ctx, key) {
   if (b.type === 'p') return h('p', { class: b.kind === 'lead' ? 'g-p g-lead' : 'g-p' }, runs(b.text));
   if (b.type === 'rule') return h('p', { class: 'g-rule' }, runs(b.text));
   if (b.type === 'foot') return h('p', { class: 'g-foot' }, b.text);
-  if (b.type === 'list') return h(b.ordered ? 'ol' : 'ul', { class: b.steps ? 'g-list g-steps' : 'g-list' }, b.items.map((i) => h('li', {}, runs(i))));
+  if (b.type === 'list') return h(b.ordered ? 'ol' : 'ul', { class: b.steps ? 'g-list g-steps' : 'g-list' }, b.items.map((i) => h('li', {}, h('span', {}, runs(i)))));
   if (b.type === 'table') return h('table', { class: 'g-table' }, h('thead', {}, h('tr', {}, b.head.map((c) => h('th', { scope: 'col' }, c)))),
     h('tbody', {}, b.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c))))));
   if (b.type === 'pre') return preBlock(b, ctx);
@@ -176,20 +169,21 @@ function block(b, ctx, key) {
   if (b.type === 'files') return filesBlock(b, ctx);
   if (b.type === 'checks') return checksBlock(b, ctx, key);
   if (b.type === 'counts') return countsBlock(b, ctx, key);
-  if (b.type === 'sort') return sortBlock(b, ctx, key);
   if (b.type === 'cycle') return cycleBlock(b);
   return null;
 }
 // (data-k: the block's place in her guide, for tests/fit-report.mjs)
 const blocks = (list, ctx, prefix) => (list || []).map((b, i) => { const el = block(b, ctx, prefix + i); if (el && b.k) el.dataset.k = b.k; return el; });
 
-// the head: her part name with its minutes (and her card counter, or the question's number), then the heading
-function head(ctx, extra = null) {
+// the head: her part name as the kit's pill, with its minutes (and her card counter, or the question's number), then
+// the heading. A quiz question: her quiz's name stays the screen's heading (h1), set small beside the pill.
+function head(ctx, extra = null, quiz = false) {
   const { screen } = ctx;
-  const meta = [screen.eyebrow ? h('span', { class: 'g-part' }, screen.eyebrow) : null, screen.chip ? h('span', { class: 'g-chip' }, screen.chip) : null,
+  const pill = screen.eyebrow ? h('span', { class: 'g-pill' }, screen.partIcon ? icon(screen.partIcon, { size: 20 }) : null, h('span', {}, screen.eyebrow)) : null;
+  const meta = [pill, quiz ? ctx.zones.instruction : null, screen.chip ? h('span', { class: 'g-chip' }, screen.chip) : null,
     screen.counter ? h('span', { class: 'g-counter' }, screen.counter) : null,
     screen.round ? h('span', { class: 'g-counter' }, fmt(ctx.ui.progress.question, { i: screen.round[0], n: screen.round[1] })) : null].filter(Boolean);
-  return h('header', { class: 'g-head' }, h('div', { class: 'g-headtext' }, meta.length ? h('p', { class: 'g-eyebrow' }, meta) : null, ctx.zones.instruction), extra);
+  return h('header', { class: 'g-head' }, h('div', { class: 'g-headtext' }, meta.length ? h('div', { class: 'g-eyebrow' }, meta) : null, quiz ? null : ctx.zones.instruction), extra);
 }
 
 function lastScreen(ctx) {
@@ -244,7 +238,7 @@ export const gPage = {
       const close = h('button', { class: 'w-btn w-btn-ghost g-aside-close', type: 'button', dataset: { action: 'aside-close' } }, ui.buttons.close);
       asideEl = h('div', { class: 'g-aside', hidden: true }, title, blocks(screen.aside.blocks, ctx, 'a'), close);
       asideBtn = h('button', { class: 'w-btn w-btn-ghost g-aside-btn', type: 'button', 'aria-expanded': 'false', dataset: { action: 'aside' } },
-        icon('help-circle', { size: 18 }), h('span', {}, screen.aside.summary));
+        icon('help-circle', { size: 20 }), h('span', {}, screen.aside.summary));
       const set = (open, focus) => {
         bodyEl.hidden = open; asideEl.hidden = !open; asideBtn.hidden = open;
         asideBtn.setAttribute('aria-expanded', String(open));
@@ -253,44 +247,64 @@ export const gPage = {
       asideBtn.onclick = () => set(true, true);
       close.onclick = () => set(false, true);
     }
-    layout(ctx, 'g-page', h('section', { class: 'g-panel', dataset: { wide: String(!!side) } }, head(ctx, asideBtn), bodyEl, asideEl));
+    layout(ctx, 'g-page', h('section', { class: 'g-page g-tone', dataset: { tone: screen.tone || 'light', wide: String(!!side) } }, head(ctx, asideBtn), bodyEl, asideEl));
     const undo = lastScreen(ctx);
     return { unmount() { closeGame?.(false); undo(); } };
   },
 };
 
 /* ---------- gQuiz ---------- */
+// The kit's question look: its panel on the dots ground, its answer cards (a radio disc; her letter stays in front
+// of her option), its Check (locked until an option is picked), its feedback card under the panel. Her rule, not
+// the kit's one try: after a wrong Check that option is marked and closed, her line says to try another, and the
+// learner picks again; the right one ends the question with "Correct." and her feedback.
 export const gQuiz = {
   scene: () => 'focus',
   mount(ctx) {
-    const { screen } = ctx;
+    const { screen, ui, zones } = ctx;
     const G = ctx.content.guide;
     const tid = screen.tracking[0].id;
-    const fb = h('p', { class: 'g-fb', 'aria-live': 'polite', hidden: true });
-    const state = { wrong: [...(ctx.flags.get('w') || [])], done: !!ctx.flags.get('ok') };
-    const buttons = screen.options.map((o) => h('button', { class: 'g-opt', type: 'button', dataset: { id: o.id, action: 'option' } },
-      h('b', { class: 'g-letter' }, o.letter), h('span', {}, o.label)));
+    const state = { wrong: [...(ctx.flags.get('w') || [])], done: !!ctx.flags.get('ok'), pick: -1 };
+    const qId = 'g-question';
+    const group = h('div', { class: 'w-options w-ans-list w-ans-cols-1', role: 'group', 'aria-labelledby': qId, dataset: { interaction: '' } });
+    const btns = screen.options.map((o) => h('button', { class: 'w-opt w-ans', type: 'button', 'aria-pressed': 'false', dataset: { id: o.id, action: 'option' } },
+      h('span', { class: 'w-opt-mark w-ans-mark' }), h('b', { class: 'g-letter' }, o.letter), h('span', { class: 'w-opt-label' }, o.label)));
+    group.append(...btns);
+    arrowNav(group);
+    const check = checkButton(ui, ui.buttons.check, () => commit(), ui.checkWhy.one);
     const paint = () => {
       screen.options.forEach((o, i) => {
-        const b = buttons[i];
-        const st = state.done && o.correct ? 'right' : state.wrong.includes(o.id) ? 'wrong' : '';
-        if (st) b.dataset.result = st; else delete b.dataset.result;
-        b.disabled = state.done || st === 'wrong';
+        const b = btns[i];
+        const st = state.done && o.correct ? 'correct' : state.wrong.includes(o.id) ? 'wrong' : '';
+        b.setAttribute('aria-pressed', String(!st && state.pick === i));
+        paintAnswer(b, st, ui);
+        if (state.done || st === 'wrong') b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
       });
-      if (state.done) say(fb, 'ok', G.quizCorrect + screen.fb);
-      else if (state.wrong.length) say(fb, 'no', G.quizWrong);
+      check.disabled = state.done || state.pick < 0;
+      if (state.done) { zones.setTool(); zones.setFeedback({ state: 'correct', verdict: G.quizCorrect.trim(), text: screen.fb }); }
+      else if (state.wrong.length) zones.setFeedback({ state: 'wrong', verdict: '', text: G.quizWrong });
     };
-    screen.options.forEach((o, i) => {
-      buttons[i].onclick = () => {
-        ctx.answer({ trackingId: tid, response: o.id, result: o.correct ? 'correct' : 'wrong' });
-        if (o.correct) { state.done = true; ctx.flags.set('ok', 1); } else { state.wrong.push(o.id); ctx.flags.set('w', state.wrong); }
+    btns.forEach((b, i) => {
+      b.onclick = () => {
+        if (state.done || b.getAttribute('aria-disabled') === 'true') return;
+        state.pick = i;
         paint();
-        // (the pressed button closes: focus goes to the next open option, or to Next once the question is done)
-        (o.correct ? ctx.zones.nextBtn : buttons.find((b) => !b.disabled) || fb).focus?.({ preventScroll: true });
       };
     });
+    function commit() {
+      const o = screen.options[state.pick];
+      if (!o || state.done) return;
+      ctx.answer({ trackingId: tid, response: o.id, result: o.correct ? 'correct' : 'wrong' });
+      if (o.correct) { state.done = true; ctx.flags.set('ok', 1); } else { state.wrong.push(o.id); ctx.flags.set('w', state.wrong); }
+      state.pick = -1;
+      paint();
+      // (the judged card closes: focus goes to the next open option, or to Next once the question is done)
+      (o.correct ? zones.nextBtn : btns.find((b) => b.getAttribute('aria-disabled') !== 'true') || zones.nextBtn).focus?.({ preventScroll: true });
+    }
+    layout(ctx, 'focus', h('section', { class: 'w-sheet w-sheet-focus g-quiz g-tone' }, head(ctx, null, true), h('p', { class: 'g-question', id: qId }, screen.question), group, zones.band));
+    zones.setFeedback({ state: 'hint', text: '' });
+    zones.setTool(check);
     paint();
-    layout(ctx, 'g-page', h('section', { class: 'g-panel g-quiz' }, head(ctx), h('p', { class: 'g-question' }, screen.question), h('div', { class: 'g-opts' }, buttons), fb));
     const undo = lastScreen(ctx);
     return { unmount() { undo(); } };
   },

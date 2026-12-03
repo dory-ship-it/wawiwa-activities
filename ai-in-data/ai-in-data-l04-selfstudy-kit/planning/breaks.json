@@ -1,3 +1,7 @@
 {
- "$comment": "Where a part is split by hand (planning/build-content.py BREAKS). Key: mission.part.run (or .cN for a Learn card); value: the unit index each screen starts at (a unit = one block with its files row)."
+ "$comment": "Where a part is split by hand (planning/build-content.py BREAKS). Key: mission.part.run (or .cN for a Learn card); value: the unit index each screen starts at (a unit = one block with its files row). m1.2.a0 (Task 2): her counting box sits beside her seven steps, so the steps column is narrow and tall; the opening paragraph and the file button take the screen before.",
+ "m1.2.a0": [
+  0,
+  1
+ ]
 }
