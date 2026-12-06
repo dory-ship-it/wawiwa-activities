@@ -1,4 +1,4 @@
-# RESULT: AI in Data self-study, two versions for Talia (phases 1, 2 and 3; 2 to 3 Dec 2026; L4 version B live and checked, L6 and L8 version B committed, live after Dor pushes)
+# RESULT: AI in Data self-study, two versions for Talia (phases 1, 2 and 3; 2 to 3 Dec 2026; L4 version B live and checked, L6 and L8 version B pushed 3 Dec, not live yet: the Pages deploy failed, see Phase 3b)
 
 **בעברית בקצרה:** שלב 1 גמור ובאוויר: חמשת הסרטונים בתוך ה־Mission Guides של שיעורים 4, 6, 8 (גרסה א). שלב 2 גמור ובאוויר (דור עשה push ב־3 בדצמבר, והדף נבדק על הכתובת החיה): שיעור 4 על ערכת הלימוד העצמי (גרסה ב), 88 מסכים, כל מילה של טליה במקומה ובסדר שלה (665 מתוך 665, אפס חריגות), 16 כפתורי הורדה לקבצים שהיא מזכירה. שלושה דברים לדעת: בתוך Rise הטקסט של גרסה ב קטן (כ־11 פיקסלים, נמדד), שני קבצים שהיא מזכירה לא נמצאים בתיקיות הסטודנט ולכן בלי כפתור, והמשחקים נפתחים בלשונית חדשה. שלב 3 נבנה ב־3 בדצמבר ומחכה ל־push של דור: שיעורים 6 ו־8 על הערכה (72 ו־52 מסכים, 403 מתוך 403 ו־300 מתוך 300, אפס חריגות), בלי שאלות עם ציון כי במדריכים שלה אין שאלות עם מפתח; הפרטים בסעיף Phase 3 למטה. הדף לא נכנס לקורס של סטודנטים לפני שטליה מאשרת. עדכון מ־3 בדצמבר: אחרי ההערות של דור יש מסך מלא, המשחקים נפתחים בתוך השיעור, המאמן מופעל לבדיקה, וגרסה ב עוצבה מחדש במראה של הערכה של נוי (93 מסכים, 664 מתוך 664); הפרטים בסעיפים Phase 2b ו־Phase 2c למטה.
 
@@ -299,7 +299,30 @@ Run on the final build of each lesson, one lesson at a time (3 Dec 2026). Logs: 
 - `review.html` of each lesson opens with every screen as a card and no error (opened in the test browser, 3 Dec); the kit's own review test cannot run on these lessons.
 - The handoff file is renamed to `HANDOFF-done-...` once the two live addresses are checked.
 
+## Phase 3b: the deploy failed, and the clean-up of the site (3 to 6 Dec 2026)
+
+**בעברית בקצרה:** אחרי ה־push של 3 בדצמבר ה־deploy של GitHub Pages נכשל ארבע פעמים ברצף (Timeout אחרי 10 דקות בשלב העלאת הקבצים), ולכן שיעורים 6 ו־8 לא עלו לאוויר. הסיבה: האתר שקל 3.7GB מול מגבלה של 1GB. דור החליט ב־6 בדצמבר למחוק גרסאות ישנות. נמחק רק מה שהוכח שלא מוגש ללומדים: שתי תיקיות ניסוי של EAI M1L4 וצילומי המסך של הסקירות בשלוש תיקיות ישנות, יחד 1,565MB. האתר שוקל עכשיו 2,144MB. שום דף של שיעור שעשוי להיות מוטמע לא נמחק. הכול נשאר בהיסטוריה של git.
+
+What happened: Dor pushed on 3 Dec (cd9d5e2, then 2e8dd1e). The Pages run 47170520702 built in about 4 minutes and then timed out in "Deploy to GitHub Pages" after 10 minutes, four attempts in a row (status `syncing_files` to the end). GitHub's status page showed no incident. The uploaded site was 3,457,185,214 bytes against the allowed 1 GB (the same warning is on every earlier run; the deploys that passed on 2 and 3 Dec took 1:45 to 6:43 minutes of the 10). Until a deploy passes, the live site stays on the version of 3 Dec morning: L4 version B is up, L6 and L8 are 404.
+
+Dor's decision (6 Dec): remove old versions. Removed from `main` (everything is still in git history, last present in commit 2e8dd1e):
+
+| Removed | Size | Why it is safe |
+|---|---|---|
+| `enterprise-ai-implementation/eai-m1l4-selfstudy-v2-design/` (whole folder) | 356 MB | Its README: "DESIGN COPY (not the approved lesson) ... nothing here is embedded in Rise" |
+| `enterprise-ai-implementation/eai-m1l4-selfstudy-polish/` (whole folder) | 148 MB | A one-commit trial copy of 1 Nov with a dev-only before/after page; no file anywhere refers to it |
+| `review/` of `eai-m1l4-selfstudy`, `eai-m1l4-selfstudy-fixes`, `eai-m1l4-selfstudy-v2`: the screenshots, logs and films of the review rounds (2,514 files). The `.md` reports stay | 1,062 MB | Review evidence, not part of any page: no `index.html`, `review.html`, `src/` or content file loads from these folders |
+
+Also: the two entries for the removed folders in `.claude/launch.json`. Tracked files: 3,709 MB before, 2,144 MB after (measured).
+
+Left in place on purpose:
+- `eai-m1l4-selfstudy-v3` is the live EAI M1L4 lesson (Rise, the hub), and it loads its two films from `eai-m1l4-selfstudy-v2/assets/video/` (v1.mp4, v2.mp4, posters, captions). So `eai-m1l4-selfstudy-v2` cannot go as a whole.
+- The pages of `eai-m1l4-selfstudy` (499 MB before, 210 MB now), `eai-m1l4-selfstudy-fixes` (733, now 353) and `eai-m1l4-selfstudy-v2` (746, now 354): older versions of the same lesson that may still be linked from Rise, Blossom or a mail. Not checked in Rise. **For Noy to decide:** which of the three can go; `eai-m1l4-selfstudy-kit` replaces v3 once she approves it.
+- Still above GitHub's 1 GB: the site can time out again as it grows. The next weights: `eai-m2l3-selfstudy/planning` (254 MB), the three folders above, `digital-marketing/dm-m2l2-lesson` (114 MB).
+
+Not verified yet: that the next deploy passes, and the live checks of L6 and L8.
+
 ## Commits
-- `wawiwa-activities`: phase 1 (c58093f, 2182e26) pushed and deployed. Phase 2 (80c8c50: the new folder `ai-in-data/ai-in-data-l04-selfstudy-kit/` and this file) pushed by Dor on 3 Dec and deployed. Phase 3: the commit that holds this text (the folders `ai-in-data/ai-in-data-l06-selfstudy-kit/`, `ai-in-data/ai-in-data-l08-selfstudy-kit/`, `ai-in-data/ai-in-data-l06-coach/`, `ai-in-data/ai-in-data-l08-coach/` and this file), committed 3 Dec, not pushed yet.
-- `wawiwa-video`: phase 1 pushed (6e286b8 on `main`). Phase 2 (57ad43f: one new row in `deliverables.json`) pushed by Dor on 3 Dec. Phase 3 (6fff20c: two new rows in `deliverables.json`) committed 3 Dec, not pushed yet.
-- `Practice Studio`: phase 3 (d20a334: the coach packs `activities/aiid-l06-coach`, `activities/aiid-l08-coach` and their four `dist/` pages) committed 3 Dec, not pushed yet.
+- `wawiwa-activities`: phase 1 (c58093f, 2182e26) pushed and deployed. Phase 2 (80c8c50: the new folder `ai-in-data/ai-in-data-l04-selfstudy-kit/` and this file) pushed by Dor on 3 Dec and deployed. Phase 3 (cd9d5e2: the folders `ai-in-data/ai-in-data-l06-selfstudy-kit/`, `ai-in-data/ai-in-data-l08-selfstudy-kit/`, `ai-in-data/ai-in-data-l06-coach/`, `ai-in-data/ai-in-data-l08-coach/` and this file), pushed by Dor on 3 Dec; its deploy failed (Phase 3b). The clean-up of Phase 3b: the commit that holds this text, 6 Dec, not pushed yet.
+- `wawiwa-video`: phase 1 pushed (6e286b8 on `main`). Phase 2 (57ad43f: one new row in `deliverables.json`) pushed by Dor on 3 Dec. Phase 3 (6fff20c: two new rows in `deliverables.json`) pushed by Dor on 3 Dec.
+- `Practice Studio`: phase 3 (d20a334: the coach packs `activities/aiid-l06-coach`, `activities/aiid-l08-coach` and their four `dist/` pages) pushed by Dor on 3 Dec.
