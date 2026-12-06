@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Release, Hold or Inspect</title><style>
+:root{--navy:#0B1F3A;--navy2:#142B4D;--gold:#D4A62A;--paper:#FBF8EF;--ink:#1B2430;--ok:#1F7A4D;--bad:#A33A2B}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px}
+header{background:var(--navy);color:#fff;padding:28px 20px;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:28px}header p{margin:6px 0 0;color:#E9D9A5}
+nav{background:var(--navy2);padding:8px 20px;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;font-size:14px;padding:4px 10px;border:1px solid var(--gold);border-radius:14px}
+main{max-width:860px;margin:0 auto;padding:10px 20px 40px}
+section{background:#fff;border:1px solid #E3DCC4;border-left:6px solid var(--gold);border-radius:8px;padding:18px 22px;margin:22px 0}
+h2{color:var(--navy);margin:0 0 4px;font-size:23px}
+.meta{color:#6B5B1E;font-size:14px;margin-bottom:10px}
+h3{color:var(--navy);margin:16px 0 6px;font-size:17px;text-transform:uppercase;letter-spacing:.04em}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:12px;padding:2px 8px;border-radius:4px;margin-right:6px}
+ol,ul{padding-left:22px}li{margin:4px 0}
+details.prompt{background:var(--navy);color:#fff;border-radius:6px;margin:8px 0}
+details.prompt summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--gold)}
+details.prompt pre{margin:0;padding:10px 14px 14px;white-space:pre-wrap;font-family:Consolas,monospace;font-size:14px;color:#F4F1E4}
+.card{background:#FFF9E3;border:1px solid var(--gold);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card.learn{background:#EEF3FA;border-color:#9DB2D0}
+.stuck{background:#FBEDE9;border:1px solid #DDA79D;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:15px}
+.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 12px;border:1px solid #B9B29A;background:#fff;border-radius:6px;font-size:16px;cursor:pointer}
+.opt:hover{border-color:var(--navy)}
+.opt.right{background:#E2F3EA;border-color:var(--ok)}.opt.wrong{background:#F8E1DD;border-color:var(--bad)}
+.fb{display:none;margin-top:6px;font-size:15px}
+.reveal{background:var(--navy);color:var(--gold);border:0;border-radius:5px;padding:6px 12px;cursor:pointer;font-weight:700}
+.ans{display:none;margin-top:8px;padding:8px 12px;background:#E2F3EA;border-left:4px solid var(--ok)}
+.ai{background:#F3F3F3;border-left:4px solid #888;padding:8px 12px;white-space:pre-wrap;font-size:15px;margin:8px 0}
+.fix{background:#E2F3EA;border-left:4px solid var(--ok);padding:8px 12px;white-space:pre-wrap;font-size:15px;margin:8px 0}
+.pr{background:var(--navy);color:#F4F1E4;padding:8px 12px;white-space:pre-wrap;font-family:Consolas,monospace;font-size:14px;border-radius:6px;margin:8px 0}
+.ladder li{margin:3px 0}
+footer{text-align:center;color:#666;font-size:13px;padding:20px}
+.print-note{display:none}
+
+@media print{nav{display:none}details.prompt pre{white-space:pre-wrap}.ans{display:none!important}.fb{display:none!important}button.reveal{display:none}.opt{border:1px solid #999}section{break-inside:avoid-page}details.prompt{display:block}}
+
+.big{font-size:19px;margin:14px 0}.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1;min-width:120px;padding:12px;font-size:17px;border-radius:6px;border:2px solid #0B1F3A;background:#fff;cursor:pointer;font-weight:700}.row button:hover{background:#FFF9E3}
+</style></head><body><header><h1>Release, Hold or Inspect</h1><p>Lesson 12 · 8 cases · 5 minutes</p></header><main><section><div id="app"></div></section></main><footer>© 2026 Wawiwa Tech Ltd. All rights reserved.</footer>
+<script>
+var C=[{"s": "Format_Check PASS. AI_Status READY. The coordinator typed APPROVED. Already_Done NO.", "a": "Release", "w": "All checks passed and a person approved. The draft is created, still unsent."}, {"s": "Format_Check PASS. AI_Status READY. Approval is blank.", "a": "Hold", "w": "Ready is not approved. The record waits for the coordinator."}, {"s": "The run created the draft, then failed. The processed marker is blank.", "a": "Inspect", "w": "Partial failure. Check whether the draft exists before any retry, or a second draft appears."}, {"s": "The AI reply starts with a sentence, then the JSON. Format_Check says REJECT.", "a": "Inspect", "w": "Read what came back and fix the prompt. Do not loosen the check."}, {"s": "Format_Check PASS. AI_Status REVIEW. No decision typed.", "a": "Hold", "w": "The rule escalates it to a person. Nobody approved, nothing goes out."}, {"s": "The trigger fired twice for P-201. An earlier DRAFT row exists.", "a": "Hold", "w": "The second run is skipped. One record, one draft."}, {"s": "Units used: 30 of 30. The next record is ready to run.", "a": "Hold", "w": "Stop. Do not buy more and do not retry blindly."}, {"s": "Format_Check PASS. AI_Status REVIEW. The coordinator typed APPROVED after reading the note.", "a": "Release", "w": "A person made the call. The draft is created, still unsent."}];var i=0,score=0;
+function show(){var a=document.getElementById('app');if(i>=C.length){a.innerHTML='<h2>Done</h2><p class="big">Score: '+score+' of '+C.length+'</p><p>Release means checks passed and a person approved. Hold means a rule or a person says wait or stop. Inspect means look before you act.</p><button class="reveal" onclick="i=0;score=0;show()">Play again</button>';return;}
+a.innerHTML='<div class="meta">Case '+(i+1)+' of '+C.length+'</div><p class="big">'+C[i].s+'</p><div class="row"><button onclick="pick(\'Release\')">Release</button><button onclick="pick(\'Hold\')">Hold</button><button onclick="pick(\'Inspect\')">Inspect</button></div><div id="fb"></div>';}
+function pick(x){var ok=x===C[i].a;if(ok)score++;document.getElementById('fb').innerHTML='<div class="card" style="border-color:'+(ok?'#1F7A4D':'#A33A2B')+'"><strong>'+(ok?'Yes. ':'Not quite. ')+'Answer: '+C[i].a+'.</strong> '+C[i].w+'</div><button class="reveal" onclick="i++;show()">Next</button>';var b=document.querySelectorAll('.row button');for(var k=0;k<b.length;k++)b[k].disabled=true;}
+show();
+</script></body></html>

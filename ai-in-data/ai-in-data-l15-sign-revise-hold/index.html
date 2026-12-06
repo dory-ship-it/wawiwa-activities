@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign, Revise or Hold · Lesson 15</title>
+<style>
+:root{--navy:#1F3864;--gold:#C9A24A;--bg:#F4F6F9;--ok:#2A7C52;--rev:#2F6DB5;--hold:#B03A4E}
+*{box-sizing:border-box}body{margin:0;font-family:Heebo,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1c2733}
+header{background:var(--navy);color:#fff;padding:18px 24px;border-bottom:5px solid var(--gold)}
+h1{margin:0;font-size:28px}header p{margin:6px 0 0;opacity:.9}
+main{max-width:1100px;margin:22px auto;padding:0 16px}
+.card{background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(20,35,60,.12);padding:26px}
+.meta{display:flex;justify-content:space-between;font-weight:700;color:var(--navy);margin-bottom:12px}
+h2{font-size:25px;margin:6px 0 14px}ul{font-size:24px;line-height:1.55;padding-left:22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+button{font:inherit;font-size:20px;font-weight:700;border:0;border-radius:10px;padding:14px 26px;cursor:pointer;color:#fff;flex:1;min-width:140px}
+button:focus-visible{outline:4px solid var(--gold)}button:disabled{opacity:.45;cursor:default}
+.s{background:var(--ok)}.r{background:var(--rev)}.h{background:var(--hold)}.n{background:var(--navy)}
+.fb{margin-top:18px;padding:16px 18px;border-radius:10px;background:#EEF2F8;font-size:19px;line-height:1.5}
+.fb b{display:block;margin-bottom:6px}
+footer{text-align:center;font-size:13px;color:#667;margin:20px}
+</style></head><body>
+<header><h1>Sign, Revise or Hold</h1><p>Sign what the numbers carry. Revise the wording or the chart. Hold when the evidence is missing or in conflict. All cases are fictional.</p></header>
+<main><div class="card" id="app"></div></main>
+<footer>© 2026 Wawiwa Tech Ltd. All rights reserved.</footer>
+<script>
+const CASES=[
+{t:"Most orders now ship within a day",e:["212 of 460 orders shipped within 1 day (46.1%)","Last month: 188 of 455 (41.3%)"],a:"Revise",w:"The numbers are fine. The word most is not, because 46.1% is under half. Say it improved to just under half."},
+{t:"On-time delivery was essentially flat",e:["167 of 200 on time (83.5%), last month 162 of 200 (81.0%)","The page says one month is not enough to call a trend","Recommendation: keep the plan and look again in March. Owner: Priya"],a:"Sign",w:"The title claims no more than the data, the counts are there, the limit is stated and the action is small with an owner."},
+{t:"Close the weekend help desk",e:["3 of 4 complaints this week arrived on a weekend","No data on weekend volume or other weeks"],a:"Hold",w:"4 complaints and no base volume cannot carry a closure. Get several weeks and the number of weekend requests first."},
+{t:"Return rate improved to 12.4%",e:["The KPI cell shows 12.4%","The narrative sentence under it says 14.2%","The report is marked ready to send"],a:"Hold",w:"One measure with two values. A person decides which is right and why before anything goes out."},
+{t:"The new menu raised sales by 6%",e:["Sales up 6% in the week the new menu started","A local festival ran the same week"],a:"Revise",w:"The 6% can stay. The cause cannot. Write that sales rose in the menu and festival week and the two cannot be separated."},
+{t:"Satisfaction jumped this quarter",e:["Bar chart: 91% to 93%","The axis starts at 90%, so the second bar is 3 times taller"],a:"Revise",w:"Start the axis at zero or show the 2 numbers. The title should say up 2 points."},
+{t:"71.2% of refunds were paid within 3 days",e:["37 of 52 refunds within 3 days","2 refunds have no payment date and the page lists them as unknown","Recommendation: check those 2, review on March 1. Owner: Lee"],a:"Sign",w:"Count and base are shown, the gap is named and the next step matches the evidence."},
+{t:"Active members grew 8%",e:["This month counts anyone who logged in","Last month counted only paying members","The page does not mention the change"],a:"Hold",w:"The definition changed, so the 8% compares two different things. Restate both months on one definition first."}
+];
+let i=0,score=0,deck=CASES;
+const app=document.getElementById('app');
+function start(){app.innerHTML='<h2>Teams of 3. Say your reason before you click.</h2><div class="btns"><button class="n" id="full">Play 8 cases</button><button class="n" id="short">Short round, 5 cases</button></div>';
+document.getElementById('full').onclick=()=>{deck=CASES;go()};document.getElementById('short').onclick=()=>{deck=[0,2,3,4,6].map(k=>CASES[k]);go()};}
+function go(){i=0;score=0;show()}
+function show(){const c=deck[i];
+app.innerHTML=`<div class="meta"><span>Case ${i+1} of ${deck.length}</span><span>Score ${score}</span></div><h2>${c.t}</h2><ul>${c.e.map(x=>`<li>${x}</li>`).join('')}</ul><div class="btns"><button class="s" data-v="Sign">1 · Sign</button><button class="r" data-v="Revise">2 · Revise</button><button class="h" data-v="Hold">3 · Hold</button></div><div id="out" aria-live="polite"></div>`;
+app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>pick(b.dataset.v));}
+function pick(v){const c=deck[i];if(document.querySelector('.fb'))return;const ok=v===c.a;if(ok)score++;
+app.querySelectorAll('[data-v]').forEach(b=>b.disabled=true);
+app.querySelector('.meta span:last-child').textContent='Score '+score;
+document.getElementById('out').innerHTML=`<div class="fb"><b>${ok?'Agreed.':'We would '+c.a.toLowerCase()+' this one.'} Answer: ${c.a}</b>${c.w}</div><div class="btns"><button class="n" id="next">${i+1<deck.length?'Next case':'See result'}</button></div>`;
+document.getElementById('next').onclick=()=>{i++;i<deck.length?show():end()};}
+function end(){app.innerHTML=`<h2>Your team agreed on ${score} of ${deck.length}</h2><ul><li>Which case split your team?</li><li>Which of these could happen to your own page?</li></ul><div class="btns"><button class="n" id="again">Play again</button></div>`;document.getElementById('again').onclick=start;}
+document.addEventListener('keydown',e=>{const m={'1':'Sign','2':'Revise','3':'Hold'}[e.key];if(m&&app.querySelector('[data-v]:not(:disabled)'))pick(m)});
+start();
+</script></body></html>

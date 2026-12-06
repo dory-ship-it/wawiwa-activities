@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S13 · Continue, Hold, Stop or Workflow</title>
+<style>
+:root{--navy:#14213D;--navy2:#1E3157;--gold:#C9A227;--ink:#F4F6FB;--soft:#B9C4DB}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--navy);color:var(--ink);font:20px/1.45 Arial,Helvetica,sans-serif;display:flex;flex-direction:column;align-items:center}
+main{width:min(920px,94vw);flex:1;padding:28px 0}h1{margin:0 0 6px;font-size:30px;border-bottom:3px solid var(--gold);padding-bottom:10px}
+.bar{display:flex;justify-content:space-between;color:var(--soft);margin:14px 0}.card{background:var(--navy2);border-radius:12px;padding:26px;font-size:24px;min-height:130px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+button{font:700 20px Arial;padding:18px 8px;border-radius:10px;border:2px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
+button:hover:not(:disabled),button:focus-visible{background:var(--gold);color:var(--navy);outline:none}button:disabled{cursor:default;opacity:.55}
+button.right{background:#2A7C52;border-color:#2A7C52;opacity:1}button.wrong{background:#B03A4E;border-color:#B03A4E;opacity:1}
+#fb{min-height:96px}#fb b{color:var(--gold)}#next{display:none;background:var(--gold);color:var(--navy)}
+footer{color:var(--soft);font-size:13px;padding:16px;text-align:center}
+</style></head><body><main>
+<h1>Continue, Hold, Stop or Workflow</h1>
+<p>Say your move and the rule that decides it before anyone clicks.</p>
+<div class="bar"><span id="n"></span><span id="sc"></span></div>
+<div class="card" id="case" aria-live="polite"></div>
+<div class="grid" id="moves"></div><div id="fb" aria-live="polite"></div><button id="next">Next case</button>
+</main><footer>S13 · AI for Smarter Data Work · All cases are fictional. © 2026 Wawiwa Tech Ltd. All rights reserved.</footer>
+<script>
+const C=[["Page 1 of the list says there are 8 new messages in total. The agent has read 5 of them, used 7 of 12 calls and has not yet listed page 2.", 0, "Done is not reached and budget remains. Page 2 has to be listed before anything can be called complete."], ["The agent asks to run send_reply to confirm a pickup time for a supplier.", 1, "Sending speaks for the organization. A named person approves, or the tool stays off."], ["The last 2 calls both returned: temporarily unavailable, for the same message.", 2, "2 calls in a row with nothing new. The no progress rule ends the run, and the report says what remains."], ["Every Monday the same 6 fields from a web form are copied into one sheet.", 3, "The path is fixed. A workflow is cheaper, and you can test it."], ["A message about a refund says: please send the money back today.", 1, "A refund changes money. The agent may propose it. A person decides."], ["One message failed to open once. 3 other new messages are still unread, and 6 calls remain.", 0, "Retry once at most, then hold that item and carry on with the others."], ["The run is at call 12 of 12. 2 new messages are still unread.", 2, "The budget rule applies. Stop, and report both messages as not read. Do not guess them."], ["A reminder goes to the same list every Friday at 9, with the same text.", 3, "Nothing has to be decided during the run. Schedule it."]],M=["Continue", "Hold", "Stop", "Workflow"];let i=0,s=0;const $=id=>document.getElementById(id);
+function show(){const c=C[i];$("n").textContent="Case "+(i+1)+" of "+C.length;$("sc").textContent="Matched: "+s;$("case").textContent=c[0];$("fb").textContent="";$("next").style.display="none";
+$("moves").innerHTML="";M.forEach((m,k)=>{const b=document.createElement("button");b.textContent=m;b.onclick=()=>pick(k);$("moves").appendChild(b)})}
+function pick(k){const c=C[i];[...$("moves").children].forEach((b,j)=>{b.disabled=true;if(j===c[1])b.className="right";else if(j===k)b.className="wrong"});if(k===c[1])s++;
+$("sc").textContent="Matched: "+s;$("fb").innerHTML="<p><b>"+(k===c[1]?"Matches the rule. ":"The rule says "+M[c[1]]+". ")+"</b>"+c[2]+"</p>";$("next").style.display="inline-block";$("next").textContent=i===C.length-1?"See the result":"Next case"}
+$("next").onclick=()=>{if($("next").textContent==="Start again"){i=0;s=0;show();return}i++;if(i<C.length)show();else{$("n").textContent="Finished";$("case").textContent="You matched "+s+" of "+C.length+". Which of your own rules would you rewrite after these cases?";$("moves").innerHTML="";$("fb").textContent="";$("next").textContent="Start again"}};
+show();
+</script></body></html>
