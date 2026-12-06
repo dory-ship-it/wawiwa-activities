@@ -1,6 +1,6 @@
-# RESULT: AI in Data, Talia's fixes, coach go-live (Phase 1)
+# RESULT: AI in Data, Talia's fixes, coach go-live (Phase 1), Lessons 10 to 15 pages (Phase 2)
 
-Handoff: `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/HANDOFF-aiid-talia-fixes-and-l10-l15.md`. Done by Claude Code on 6 Dec 2026. Phase 1 is done and already live: the pages went out inside Dor's commit `d957547` ("Portuguese", 11:54, pushed), and the Pages deploy of 10:08 UTC succeeded (checked on the live address: the sort is `gSort`, the coach page has no test-draft wording). Phase 2 (L10 to L15 pages) has not started: it waits for Dor's go after this report. Rise was not touched.
+Handoff: `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/HANDOFF-aiid-talia-fixes-and-l10-l15.md`. Done by Claude Code on 6 Dec 2026. Phase 1 is done and already live: the pages went out inside Dor's commit `d957547` ("Portuguese", 11:54, pushed), and the Pages deploy of 10:08 UTC succeeded (checked on the live address: the sort is `gSort`, the coach page has no test-draft wording). Phase 2 (L10 to L15 pages) is done and committed (see the Phase 2 section at the end); Phase 3 waits for Dor's go. Rise was not touched.
 
 ## בקצרה (עברית)
 
@@ -96,7 +96,7 @@ Run on 6 Dec 2026 after the last change, each lesson in its own folder (logs in 
 - 30-day notice to the college (CGC / Maricopa) about the live coach: open in the record.
 - Anthropic API retention window: not set; never say "zero retention".
 - After the push: open each of the three lessons on the live address and send one message to the coach.
-- Phase 2 waits for your go.
+- Phase 3 (L10, L12, L14 on the kit) waits for your go.
 
 ## Where it is saved
 
@@ -109,4 +109,150 @@ Push (one command, Dor):
 
 ```bash
 git -C "/Volumes/WawiwaPRO-G40/Wawiwa/Practice Studio" push origin main && git -C "/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/wawiwa-video" push origin main && git -C /Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities push origin main
+```
+
+
+---
+
+# Phase 2: Lessons 10 to 15 student pages, three reflections (6 Dec 2026)
+
+## בקצרה (עברית)
+
+- תשעת הדפים של טליה (שלושה Mission Guides ושישה משחקים) מתארחים בלי שום שינוי, כל אחד בתיקייה משלו.
+- הבדיקה: אין בהם אחסון מקומי (localStorage), אין סקריפטים או גופנים מבחוץ, ואין קישורים לקבצים מקומיים. יש קישור חיצוני אחד (L14) ושבע שורות "Optional video: coming soon." שנשארות עד שיהיו סרטונים.
+- שלושה דפי reflection חדשים (L11, L13, L15) בנויים בדיוק כמו של L9: אותה הנחיית מערכת, ורק השאלה, חומר הרקע והקישורים שונים. חומר הרקע נכתב מהמצגת ומכרטיס העזר של השיעור, וטליה צריכה לקרוא אותו לפני שתלמידים משתמשים.
+- הגבהים נמדדו בכל המצבים (560 ורחב, הגבוה ביותר +16); 12 שורות נוספו לגיליון קודי ההטמעה.
+- הדפים כבר חיים (נכנסו לקומיט "Portuguese" של דור, 311cda7). לא נגעתי ב-Rise. דור: לדחוף את wawiwa-video ואת קובץ התוצאה, ואז Cowork מטמיע ב-Rise.
+
+## The pages, unchanged
+
+Source: `/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/Slide Decks/ENAIFORDATA/_LATEST FROM PRODUCTION/AI in Data Course/Lesson_1N/1-Student/`. Each `index.html` is a byte copy.
+
+| Folder | Source | embedHeight |
+|---|---|---|
+| ai-in-data-l10-mission-guide | Lesson_10/1-Student/S10-Mission-Guide-v4.html | 23430 |
+| ai-in-data-l10-send-or-hold | Lesson_10/1-Student/S10-Send-or-Hold-v4.html | 757 |
+| ai-in-data-l11-release-fix-hold | Lesson_11/1-Student/S11-Game-Release-Fix-Hold-v4.html | 738 |
+| ai-in-data-l12-mission-guide | Lesson_12/1-Student/S12-Mission-Guide-v4.html | 18499 |
+| ai-in-data-l12-release-hold-inspect | Lesson_12/1-Student/S12-Release-Hold-Inspect-v4.html | 649 |
+| ai-in-data-l13-continue-hold-stop | Lesson_13/1-Student/S13-Game-Continue-Hold-Stop-v4.html | 865 |
+| ai-in-data-l14-mission-guide | Lesson_14/1-Student/S14-Mission-Guide-v4.html | 27060 |
+| ai-in-data-l14-release-hold-escalate | Lesson_14/1-Student/S14-Game-Release-Hold-Escalate-v4.html | 675 |
+| ai-in-data-l15-sign-revise-hold | Lesson_15/1-Student/S15-Game-Sign-Revise-Hold-v4.html | 882 |
+
+What the check found (reported, nothing fixed):
+- No localStorage, sessionStorage, IndexedDB or cookies. No outside script, stylesheet or font (system fonts only). No link to a local file. No `window.top`, `alert`, `print` or full-screen call. All nine carry "© 2026 Wawiwa Tech Ltd." and no SME name.
+- One outside link: the L14 Mission Guide cites Golle, 2006 (`https://crypto.stanford.edu/~pgolle/papers/census.pdf`) with no `target="_blank"`, so inside Rise a click opens the PDF inside the guide's own frame (or nothing, if that site refuses framing). Not tested in Rise.
+- Video placeholders, left as they are until the films exist: L10 four times "Optional video: coming soon." (Go deeper), L12 once ("Optional video: coming soon. Topic: Where the Human Goes."), L14 twice.
+- The guides name student files (workbooks, prompt libraries, templates) as text, with no download link, as in the L4 to L9 version A guides.
+
+## Three Mode B reflections
+
+`ai-in-data-l11-reflection`, `ai-in-data-l13-reflection`, `ai-in-data-l15-reflection`: copies of `ai-in-data-l09-reflection` with only the page title, the grounding pack and the `window.ACTIVITY` object changed (checked by diff; the system prompt and the reply prompt are equal to L9's, checked in the build). Grounding from the lesson deck (`_LATEST FROM PRODUCTION/AI_in_DATA_Session1N-*.pptx`) and the lesson's Reference Card only; nothing from 2-Instructor, 3-Instructor-Demos, 5-Quiz or a KEY file. The question type follows the lesson's graded item.
+
+| Lesson | Graded item (closing line) | The question | What to review |
+|---|---|---|---|
+| 11 | Milestone 2 - Lesson 11 | Your safety fix makes the "ignore your role" test pass. Would you release this version to a colleague, and what do you check first? | Re-run all 8, find the break (slides 16, 17) · Which version can go out? (slides 18, 20) · S11-Reference-Card-v4.pdf |
+| 13 | Lesson 13 Submission | For the giving desk's inbox agent, write one stop rule and name one action that must wait for a person. Who enforces each? | Stop rules you can test (slides 14, 15) · Too free or too timid (slides 11, 18) · S13-Reference-Card-v4.pdf |
+| 15 | Lesson 15 Quiz | An older draft for Dana is titled "Most requests now close on time." Would you sign that title, and if not, what would you write? | A title is a claim (slides 7, 8) · Every number has an address (slides 12, 13) · S15-Reference-Card-v4.pdf |
+
+Closing lines exactly as the handoff gives them. Each pack forbids writing any part of the graded item (Milestone 2, the submission, the quiz) and names the lesson's own demo facts only.
+
+Two things for Dor and Talia:
+- **SME read.** The three grounding packs are new and Claude-written (the system prompt is not). Talia should read them before learners use the pages. They sit inside each `index.html` (`window.LIVE.grounding`).
+- **Unit numbers do not match.** The L11 and L13 decks say "Unit 4 · Recurring Data Work, Assistants and Automation" and the L15 deck "Unit 5 · Agents, Governance and Communication", while the L5 to L9 reflection packs list an eight-unit roadmap (L10 to L11 as Unit 5, L12 to L13 as Unit 6, L14 to L15 as Unit 7). The new packs name later lessons by title only and use no unit numbers. The L5 to L9 packs were not changed.
+
+## Live coach record
+
+The three reflections are live AI pages (`LIVE.enabled = true`, as L5, L7, L9). Rows 138 to 140 (and Hebrew row 5) were added to `/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/Practice Studio - Compliance/Live AI Coach - Per-Center Enablement Record.md`. **Found while doing it:** the live reflections of Lessons 1, 2, 3, 5, 7 and 9 have no rows in that record. Not added here (their go-live dates are not mine to write); Dor's to decide.
+
+## Heights
+
+`node tools/measure-states.mjs <guide|game|reflection> <folder>...` (new, repo root): headless Chrome, widths 560, 760, 820 and 1000, the tallest + 16.
+- Guides: every `<details>` open, every Reveal (`.ans`) shown, every option of every question clicked, ending on the tallest feedback. All three are scrolling pages (not tabbed). At 1000 px they are 17748, 15363 and 22391, so a wide column shows empty space under the page.
+- Games: every button in every case, twice (page order, then reverse order, so each case is also seen with another answer). The tallest is always at 560 px.
+- Reflections: question, the coach's reply (the proxy was blocked, so the page's own fallback reply showed), What to review, Done. The tallest state is the question card with the answer typed (484 at 560, 490 at 760 and wider). A live reply could be longer than the fallback; one up to about seven lines still fits.
+- Checked against pages measured before: L6 and L8 guides give the same 22937 and 13954; the L8 game gives 892 + 16 = 908 at 820 px, as recorded.
+
+## Embed codes (Phase 2)
+
+Lesson 10 mission guide:
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l10-mission-guide/?v=20261206-1253" title="Lesson 10 mission guide" width="100%" height="23430" style="border:0;" loading="lazy"></iframe>
+```
+
+Lesson 10 class game: Send or Hold?:
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l10-send-or-hold/?v=20261206-1253" title="Lesson 10 class game: Send or Hold?" width="100%" height="757" style="border:0;" loading="lazy"></iframe>
+```
+
+Lesson 11 class game: Release, Fix or Hold?:
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l11-release-fix-hold/?v=20261206-1253" title="Lesson 11 class game: Release, Fix or Hold?" width="100%" height="738" style="border:0;" loading="lazy"></iframe>
+```
+
+Lesson 11 reflection: testing an assistant before release (in class):
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l11-reflection/?v=20261206-1253" title="Lesson 11 reflection: testing an assistant before release (in class)" width="100%" height="506" style="border:0;" loading="lazy"></iframe>
+```
+
+Lesson 12 mission guide:
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l12-mission-guide/?v=20261206-1253" title="Lesson 12 mission guide" width="100%" height="18499" style="border:0;" loading="lazy"></iframe>
+```
+
+Lesson 12 class game: Release, Hold or Inspect:
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l12-release-hold-inspect/?v=20261206-1253" title="Lesson 12 class game: Release, Hold or Inspect" width="100%" height="649" style="border:0;" loading="lazy"></iframe>
+```
+
+Lesson 13 class game: Continue, Hold, Stop or Workflow:
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l13-continue-hold-stop/?v=20261206-1253" title="Lesson 13 class game: Continue, Hold, Stop or Workflow" width="100%" height="865" style="border:0;" loading="lazy"></iframe>
+```
+
+Lesson 13 reflection: stop rules and a person on the action (in class):
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l13-reflection/?v=20261206-1253" title="Lesson 13 reflection: stop rules and a person on the action (in class)" width="100%" height="506" style="border:0;" loading="lazy"></iframe>
+```
+
+Lesson 14 mission guide:
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l14-mission-guide/?v=20261206-1253" title="Lesson 14 mission guide" width="100%" height="27060" style="border:0;" loading="lazy"></iframe>
+```
+
+Lesson 14 class game: Release, Hold or Escalate:
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l14-release-hold-escalate/?v=20261206-1253" title="Lesson 14 class game: Release, Hold or Escalate" width="100%" height="675" style="border:0;" loading="lazy"></iframe>
+```
+
+Lesson 15 class game: Sign, Revise or Hold:
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l15-sign-revise-hold/?v=20261206-1253" title="Lesson 15 class game: Sign, Revise or Hold" width="100%" height="882" style="border:0;" loading="lazy"></iframe>
+```
+
+Lesson 15 reflection: a title the page can prove (in class):
+```html
+<iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l15-reflection/?v=20261206-1253" title="Lesson 15 reflection: a title the page can prove (in class)" width="100%" height="506" style="border:0;" loading="lazy"></iframe>
+```
+
+All twelve are also in `~/Downloads/Wawiwa - Practice Embed Codes.html` (`npm run pages` printed "also refreshed in /Users/doryerushalmi/Downloads"). The sheet was built from `main` merged with the films branch `content/aiid-l10-l14-hope` in a temporary copy, so it keeps that branch's rows (EAI M3 es-MX, the L10 to L14 films) as well.
+
+## Not measured (Phase 2)
+
+- The pages inside Rise (Rise was not touched).
+- A live coach reply on the three reflections (the fallback reply was used for the height).
+- The L14 outside link inside a Rise frame.
+- Phones.
+
+## Where it is saved (Phase 2)
+
+- wawiwa-activities: the 12 folders went out in Dor's commit `311cda7` ("Portuguese", 12:39, pushed) and `tools/measure-states.mjs` in his `54a24e4` / `82a2db8`; all 12 pages answer 200 on the live address. This file: its own commit after those. Not pushed.
+- wawiwa-video: `deliverables.json` on `main`, commit `2bd04b7`, made in a temporary worktree (the checkout itself stays on the other session's branch). Not pushed.
+- Drive (not git): rows 138 to 140 and Hebrew row 5 in the Per-Center Enablement Record.
+
+Push (one command, Dor):
+
+```bash
+git -C "/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/wawiwa-video" push origin main && git -C /Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities push origin main
 ```
