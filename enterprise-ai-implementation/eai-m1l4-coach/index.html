@@ -503,7 +503,7 @@ body {
 .tag-revise { background: var(--w-revise); }
 .tag-none { background: var(--w-turquoise-deep); }
 
-.feedback-line { font-size: 0.93rem; margin: 4px 0; color: var(--w-slate); }
+.feedback-line { font-size: 0.93rem; margin: 4px 0; color: var(--w-slate); white-space: pre-line; }
 .ok-line { color: var(--w-ready); font-weight: 600; }
 .pii-line { color: var(--w-red-deep); font-weight: 600; }
 .routing-line {
@@ -2665,6 +2665,7 @@ body.format-chat #activity-root { padding: 0; height: 100%; }
   padding: 9px 13px;
   border-radius: 16px;
   overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 .chat-coach {
   background: #fff;
@@ -4005,12 +4006,27 @@ window.CENTER = {"skin": "rise"};
         }
         var u = data.usage || {};
         usedTokens += (u.input_tokens || 0) + (u.output_tokens || 0);
-        return data.text || '';
+        return normalizeReply(data.text || '');
       });
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       throw err;
     });
+  }
+
+  /* Line breaks (Shikama, Orlab, 16 Sep 2026: line-break characters shown in
+     the coach when asking in Japanese). A line break the model writes as text
+     (a literal "\\n", "\\r\\n" or "<br>") becomes a real one; text in
+     `backticks` is code and stays exactly as written. */
+  function normalizeReply(text) {
+    var parts = String(text || '').split('`');
+    for (var i = 0; i < parts.length; i += 2) {
+      parts[i] = parts[i]
+        .replace(/\r\n?/g, '\n')
+        .replace(/\\r\\n|\\n/g, '\n')
+        .replace(/<br\s*\/?>/gi, '\n');
+    }
+    return parts.join('`').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   }
 
   function parseTag(text) {
