@@ -20,5 +20,5 @@
   "review": {
     "coachScreen": "S06"
   },
-  "templates": []
+  "templates": ["templates/bottleRange.js"]
 }

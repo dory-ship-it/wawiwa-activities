@@ -4,6 +4,15 @@
 // The first state of a screen is its arrival. The helpers for the kit's screen types: tools/state-helpers.mjs.
 import { shift, sleep, click, clickAll, noNewTab, openWorkbook, deck, pick, tile, dimension, allGoals, playUntil, toStop, toEnd, stop, resume, pick2, nextRound, rounds2, row, audioAt, audioEnd, fields, doCheck, go } from '../tools/state-helpers.mjs';
 
+// (6 Dec 2026) K1, the bottle range: throw at bottle k (its keyboard button) and wait for its card
+export async function bottle(p, k) {
+  const open = () => p.waitForFunction(() => { const s = document.querySelector('.br-scrim'); return s && !s.hidden; }, { timeout: 4000 });
+  await p.waitForSelector('.br-key');
+  await p.evaluate((i) => document.querySelectorAll('.br-key')[i].click(), k);
+  // the ball may still be in flight from a page that was not ready yet: throw once more
+  await open().catch(async () => { await p.evaluate((i) => document.querySelectorAll('.br-key')[i].click(), k); await open(); });
+  await sleep(1300);
+}
 // (kit 0.2.10) the podcast stage at t seconds, paused (after the film was heard once: seeking is free)
 export async function psAt(p, t) {
   await p.evaluate(async (x) => { const v = document.querySelector('.w-video'); v.pause(); v.currentTime = x; await new Promise((r) => v.addEventListener('seeked', r, { once: true })); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, t);
@@ -71,16 +80,11 @@ export const STATES = [
   ['WB1', 'opened', openWorkbook],
   ['VK1', 'ready', async () => {}],
   ['VK1', 'ended', async (p) => { await toEnd(p); }],
-  ['K1', 'map', shift],
-  ['K1', 'map, node 1 selected', async (p) => { await shift(p); await p.evaluate(() => document.querySelectorAll('.d-dim-node')[0].click()); }],
-  ['K1', 'map, node 2 selected', async (p) => { await shift(p); await p.evaluate(() => document.querySelectorAll('.d-dim-node')[1].click()); }],
-  ['K1', 'map, node 8 selected', async (p) => { await shift(p); await p.evaluate(() => document.querySelectorAll('.d-dim-node')[7].click()); }],
-  ['K1', 'detail 1', async (p) => { await shift(p); await dimension(p, 0); }],
-  ['K1', 'detail 2', async (p) => { await shift(p); await dimension(p, 1); }],
-  ['K1', 'detail 4', async (p) => { await shift(p); await dimension(p, 3); }],
-  ['K1', 'detail 7', async (p) => { await shift(p); await dimension(p, 6); }],
-  ['K1', 'detail 8, all explored', async (p) => { await shift(p); await allDimensions(p); }],
-  ['K1', 'map again, all explored', async (p) => { await shift(p); await allDimensions(p); await click(p, '[data-action="allDimensions"]'); }],
+  // (6 Dec 2026) K1 is the bottle range: a bottle opens its card; every card has another kind of media
+  ['K1', 'range', async () => {}],
+  ...[0, 1, 2, 3, 4, 5, 6, 7].map((k) => ['K1', `card ${k + 1}`, async (p) => { await bottle(p, k); }]),
+  ['K1', 'all eight, the table', async (p) => { for (let k = 0; k < 8; k++) { await bottle(p, k); if (k < 7) await click(p, '[data-action="rangeBack"]'); } await click(p, '[data-action="rangeBack"]'); await sleep(600); }],
+  ['K1', 'all eight, back on the range', async (p) => { for (let k = 0; k < 8; k++) { await bottle(p, k); if (k < 7) await click(p, '[data-action="rangeBack"]'); } await click(p, '[data-action="rangeBack"]'); await click(p, '[data-action="rangeDone"]'); }],
   ['S07', 'start', shift],
   // kit 0.2.0 (Noy, 29 Nov 2026): two checks, nothing judged while placing (card 1 belongs in "value")
   ['S07', 'one placed', async (p) => { await shift(p); await deck(p, ['insight']); }],
