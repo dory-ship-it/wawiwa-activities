@@ -156,39 +156,41 @@ await arrive(page, 'VK1');
 }
 await arrive(page, 'K1');
 {
+  // (6 Dec 2026) K1 is the bottle range: every bottle, from the keyboard, opens its card (another media kind each
+  // time) with the slide's three rows; after the eighth the card offers the table; Next opens with the eighth
   const dims = S.K1.dimensions;
-  const first = await page.evaluate(() => ({ kicker: document.querySelector('.d-dim-card .d-dim-kicker').textContent, nums: [...document.querySelectorAll('.d-dim-disc')].some((d) => /\d/.test(d.textContent)), icons: document.querySelectorAll('.d-dim-disc svg').length }));
-  expect(first.kicker === `${dims[0].n} · ${dims[0].name}` && !first.nums && first.icons >= 8, `K1 map: eight icon nodes without numbers, the card shows "${first.kicker}"`);
-  // arrows move along the nodes; Enter selects
-  await tabTo(page, '.d-dim-node');
-  await press(page, 'ArrowRight', 2);
-  await press(page, 'Enter');
-  const third = await page.evaluate(() => ({ kicker: document.querySelector('.d-dim-card .d-dim-kicker').textContent, q: document.querySelector('.d-dim-cardq').textContent }));
-  expect(third.kicker === `${dims[2].n} · ${dims[2].name}` && third.q === dims[2].question, `K1 map: arrows and Enter open "${third.kicker}" with its question`);
-  await press(page, 'ArrowLeft', 2);
-  await press(page, 'Enter');
-  await act(page, '[data-action="explore"]');
+  const kinds = new Set();
   for (const [i, d] of dims.entries()) {
-    const v = await page.evaluate(() => ({ focus: document.activeElement?.className, q: document.querySelector('.d-dim-q').textContent, kicker: document.querySelector('.d-dim-detail .d-dim-kicker').textContent,
-      chips: [...document.querySelectorAll('.d-dim-chips li')].map((x) => x.textContent), insight: document.querySelector('.d-dim-insight').textContent, key: document.querySelector('.d-dim-map .d-keyline p').textContent, flow: document.querySelectorAll('.d-dim-step').length,
-      current: document.querySelector('.d-dim-list') ? 'list' : null, next: document.querySelector('.d-dim-detail .d-dim-next') ? 'link' : null }));
-    const wantNext = null; // (20 Nov 2026) the detail has one control, "All dimensions"; the map picks the next dimension
-    expect(v.focus === 'd-dim-q' && v.q === d.question && v.kicker === `${d.n} · ${d.name}` && v.chips.join('|') === d.values.join('|') && v.insight === d.insight && v.key === S.K1.keyLine && v.flow === 3 && v.current === null && v.next === wantNext,
-      `K1 detail ${d.n}: focus on the question, no list of names, three steps, values [${v.chips.join(', ')}], the insight, the key line under the map, no Next link`);
+    await page.focus(`.br-key[data-dim="${d.id}"]`);
+    await press(page, 'Enter');
+    await page.waitForFunction(() => !document.querySelector('.br-scrim').hidden, { timeout: 6000 });
+    await wait(900);
+    const c = await page.evaluate(() => ({ title: document.querySelector('.br-title').textContent, q: document.querySelector('.br-q > p:last-child').textContent, chips: [...document.querySelectorAll('.br-chips li')].map((x) => x.textContent), insight: document.querySelector('.br-i > p:last-child').textContent,
+      kind: document.querySelector('.br-kind').textContent, media: !!document.querySelector('.br-media > *'), focus: document.activeElement?.dataset.action }));
+    kinds.add(c.kind);
+    expect(c.title === `${d.n} · ${d.name}` && c.q === d.question && c.chips.join('|') === d.values.join('|') && c.insight === d.insight && c.media && c.focus === 'rangeBack',
+      `K1 bottle ${d.n}: the card "${c.title}" (${c.kind}) with the slide's question, values and insight, focus on its button`);
     const n = await nextState(page);
     expect(n.locked === (i < dims.length - 1), `K1: Next ${i < dims.length - 1 ? 'still locked' : 'unlocked'} after ${i + 1} of 8`);
-    if (i === 0) await expectLayout(page, 'K1 detail 01');
-    if (dims[i + 1]) {
-      await act(page, '[data-action="allDimensions"]', 'Enter', { back: true });
-      const card = await page.evaluate(() => document.querySelector('.d-dim-card .d-dim-kicker').textContent);
-      expect(card === `${dims[i + 1].n} · ${dims[i + 1].name}`, `K1: back on the map, the card is on "${card}"`);
-      await act(page, '[data-action="explore"]');
+    if (i === 0) await expectLayout(page, 'K1 card 01');
+    if (d.media.kind === 'narration') {
+      await act(page, '.br-listen');
+      await wait(400);
+      const playing = await page.evaluate(() => ({ paused: document.querySelector('.br-narr audio').paused, label: document.querySelector('.br-listen').getAttribute('aria-label') }));
+      expect(!playing.paused && playing.label === S.K1.rangeUi.pause, `K1: the narration plays, its button says "${playing.label}"`);
+      await page.focus('[data-action="rangeBack"]');
+    }
+    await press(page, 'Enter');
+    if (i < dims.length - 1) {
+      await page.waitForFunction(() => document.querySelector('.br-scrim').hidden);
+      if (d.media.kind === 'narration') expect(await page.evaluate(() => document.querySelector('.br-narr audio')?.paused !== false), 'K1: closing the card stops the narration');
     }
   }
-  await expectLayout(page, 'K1 detail 08');
-  await act(page, '[data-action="allDimensions"]', 'Enter', { back: true });
-  const map = await page.evaluate(() => ({ view: document.querySelector('.w-main').dataset.view, visited: document.querySelectorAll('.d-dim-node[data-visited="true"]').length, focus: document.activeElement?.dataset.dim }));
-  expect(map.view === 'map' && map.visited === 8 && map.focus === dims[7].id, `K1: back on the map, ${map.visited} nodes with a check, focus on the node left`);
+  expect(kinds.size >= 6, `K1: the cards vary: ${[...kinds].join(', ')}`);
+  const table = await page.evaluate(() => ({ rows: document.querySelectorAll('.br-table tbody tr').length, key: document.querySelector('.br-key-line')?.textContent }));
+  expect(table.rows === 8 && table.key === S.K1.keyLine, `K1: after the eighth, the table of the slides (${table.rows} rows) and the key line`);
+  await expectLayout(page, 'K1 table');
+  await act(page, '[data-action="rangeDone"]');
   await goNext(page);
 }
 await arrive(page, 'S07');
@@ -659,8 +661,8 @@ console.log('\nresume');
 {
   await page.evaluate(() => window.__l4.go('K1'));
   const r = await open('');
-  const b = await r.evaluate(() => ({ at: window.__l4.current, dialog: document.querySelector('.w-dialog-text')?.textContent, visited: document.querySelectorAll('.d-dim-node[data-visited="true"]').length }));
-  expect(b.at === 'K1' && b.dialog === UI.resumePrompt && b.visited === 8, `reload: back on ${b.at} with "${b.dialog}", the eight explored dimensions kept`);
+  const b = await r.evaluate(() => ({ at: window.__l4.current, dialog: document.querySelector('.w-dialog-text')?.textContent, visited: document.querySelectorAll('.br-key[data-open="true"]').length }));
+  expect(b.at === 'K1' && b.dialog === UI.resumePrompt && b.visited === 8, `reload: back on ${b.at} with "${b.dialog}", the eight broken bottles kept`);
   await press(r, 'Enter');
   expect(!(await r.$('.w-dialog')) && !r.errors.length, 'resume: Enter on Resume closes the prompt, no console errors');
   await r.close();

@@ -173,7 +173,8 @@
         "check": "Next, locked until you finish the check",
         "homeStop": "Next, locked until you open the home practice",
         "last": "Next, locked: this is the last screen of the lesson",
-        "podcastStage": "Next, locked until the podcast ends"
+        "podcastStage": "Next, locked until the podcast ends",
+        "bottleRange": "Next, locked until you open all eight bottles"
       },
       "need": {
         "single": "Choose an answer, then Check.",
@@ -202,7 +203,8 @@
         "fields": "Choose a card for every row, then Check.",
         "check": "Finish the check to continue.",
         "homeStop": "Open the home practice to continue.",
-        "podcastStage": "Watch to the end to continue."
+        "podcastStage": "Watch to the end to continue.",
+        "bottleRange": "Open all eight bottles to continue."
       },
       "needCards": "Place {n} more cards.",
       "needCards1": "Place the last card.",
@@ -1257,8 +1259,8 @@
     {
       "id": "K1",
       "chapter": "ch2",
-      "template": "dimensionMap",
-      "locked": "dimensionMap",
+      "template": "bottleRange",
+      "locked": "bottleRange",
       "step": {
         "verb": "Dimensions",
         "icon": "compass"
@@ -1269,19 +1271,17 @@
         "tip": "Read each dimension as a question. The required insight is what turns a number into a decision.",
         "tipDrafted": true
       },
-      "instruction": "Explore the eight insights you need to produce",
-      "hint": "Pick a dimension, then press Explore. Open all eight.",
+      "instruction": "Hit a bottle to open a dimension",
+      "hint": "Drag the ball, aim at a bottle, let go",
       "pilotCopy": [
-        "instruction (Noy, 18 Nov 2026: the heading says what to do; the slide title is inside it)",
-        "hint"
+        "instruction and hint (6 Dec 2026, the bottle range)",
+        "the media lines, labels and example figures of the eight cards (illustrations, marked \"example\" on screen)",
+        "the budgets narration (the slide's words, read aloud)"
       ],
       "keyLine": "The third column is what a client pays for.",
       "photo": false,
       "ground": {
         "kind": "darkblur"
-      },
-      "ghost": {
-        "type": "explore"
       },
       "dimensions": [
         {
@@ -1298,7 +1298,31 @@
             "low",
             "zero"
           ],
-          "insight": "Traffic volumes in the market and on competitors' sites are critical to understanding the market and our ability to operate in it"
+          "insight": "Traffic volumes in the market and on competitors' sites are critical to understanding the market and our ability to operate in it",
+          "media": {
+            "kind": "bars",
+            "label": "Chart",
+            "title": "Monthly visits",
+            "alt": "A bar chart of monthly visits: you, low, against three rivals, higher",
+            "bars": [
+              [
+                "You",
+                33
+              ],
+              [
+                "Rival A",
+                100
+              ],
+              [
+                "Rival B",
+                74
+              ],
+              [
+                "Rival C",
+                50
+              ]
+            ]
+          }
         },
         {
           "id": "assets",
@@ -1310,7 +1334,14 @@
           "values": [
             "Number of websites and webpages"
           ],
-          "insight": "Against our own assets: what is our ability to operate, and what investment is needed"
+          "insight": "Against our own assets: what is our ability to operate, and what investment is needed",
+          "media": {
+            "kind": "picture",
+            "label": "Picture",
+            "you": "You: 12 pages",
+            "them": "Competitor: 2,400 pages",
+            "alt": "A small site of 12 pages next to a competitor with a wall of 2,400 pages"
+          }
         },
         {
           "id": "demand",
@@ -1322,7 +1353,30 @@
           "values": [
             "From Google: empirical quantitative data"
           ],
-          "insight": "SEO, focus, and organic traffic"
+          "insight": "SEO, focus, and organic traffic",
+          "media": {
+            "kind": "searches",
+            "label": "Chart",
+            "title": "Searches per month",
+            "alt": "Monthly searches for three terms: vitamin c serum 12,100, night cream 6,600, skin routine 2,900",
+            "rows": [
+              [
+                "vitamin c serum",
+                "12,100",
+                260
+              ],
+              [
+                "night cream",
+                "6,600",
+                160
+              ],
+              [
+                "skin routine",
+                "2,900",
+                90
+              ]
+            ]
+          }
         },
         {
           "id": "budgets",
@@ -1334,7 +1388,14 @@
           "values": [
             "Levels of financial investment"
           ],
-          "insight": "What level of spend we are being asked to compete with, and whether we can"
+          "insight": "What level of spend we are being asked to compete with, and whether we can",
+          "media": {
+            "kind": "narration",
+            "label": "Listen",
+            "src": "assets/audio/k1-budgets.mp3",
+            "length": "0:12",
+            "note": "The narrator reads this dimension aloud"
+          }
         },
         {
           "id": "geo",
@@ -1346,7 +1407,13 @@
           "values": [
             "Countries and regions"
           ],
-          "insight": "Where the market is, and where we should be focusing our activity"
+          "insight": "Where the market is, and where we should be focusing our activity",
+          "media": {
+            "kind": "map",
+            "label": "Map",
+            "title": "Where the demand is",
+            "alt": "A map with pulsing pins on the regions where the demand is"
+          }
         },
         {
           "id": "focus",
@@ -1361,7 +1428,19 @@
             "messages",
             "content"
           ],
-          "insight": "What our focus is, what we choose to focus on, and how to do it"
+          "insight": "What our focus is, what we choose to focus on, and how to do it",
+          "media": {
+            "kind": "animation",
+            "label": "Animation",
+            "words": [
+              "Brands",
+              "keywords",
+              "messages",
+              "content"
+            ],
+            "end": "Focus",
+            "alt": "Animation: brands, keywords, messages and content gather into one focus"
+          }
         },
         {
           "id": "social",
@@ -1377,7 +1456,12 @@
             "followers",
             "posts"
           ],
-          "insight": "Building a social media work plan"
+          "insight": "Building a social media work plan",
+          "media": {
+            "kind": "feed",
+            "label": "Picture",
+            "alt": "A social media feed, its posts coming in one after another"
+          }
         },
         {
           "id": "content",
@@ -1389,12 +1473,20 @@
           "values": [
             "What content is produced, at what scope, and where it is distributed"
           ],
-          "insight": "What content is effective, how much is needed, and how to distribute it"
+          "insight": "What content is effective, how much is needed, and how to distribute it",
+          "media": {
+            "kind": "calendar",
+            "label": "Calendar",
+            "title": "One month of content",
+            "them": "Competitor: 19 pieces",
+            "you": "You: 4 pieces",
+            "alt": "One month of content: a competitor publishes 19 pieces, you publish 4"
+          }
         }
       ],
       "words": {
         "max": 60,
-        "why": "each detail view shows one dimension word for word from slides 7 to 9 (question, values, insight) and the key line. Standard practice budget: 35"
+        "why": "each card shows one dimension word for word from slides 7 to 9 (question, values, insight); the table after the eighth shows all eight rows of slides 8 and 9. Standard practice budget: 35"
       },
       "tracking": [],
       "suspend": [
@@ -1405,7 +1497,32 @@
         "s8",
         "s9",
         "s8 notes and the trainer guide (the key line)"
-      ]
+      ],
+      "range": {
+        "bg": "assets/img/m2l2/k1-range.jpg",
+        "alt": "A Wild West bottle range: eight glass bottles on a plank over two barrels"
+      },
+      "rangeUi": {
+        "back": "Back to the bottles",
+        "seeAll": "See all eight",
+        "done": "Done",
+        "table": "The insights we are required to produce",
+        "cols": [
+          "Dimension",
+          "Possible values",
+          "Required insight"
+        ],
+        "count": "{i} of {n}",
+        "miss": "Missed. Drag the ball and try again",
+        "throwAt": "Throw at {name}",
+        "example": "example",
+        "listen": "Listen",
+        "pause": "Pause",
+        "resume": "Resume",
+        "again": "Listen again",
+        "replay": "Play again"
+      },
+      "$commentRange": "The bottle range (Noy and Dor, 6 Dec 2026): a reveal game for a screen with a lot of new text. It replaces the dimension map (map + detail views): every bottle hit opens one dimension with a different kind of media, the full table of slides 8 and 9 after the eighth. Prototype rounds: Self- Study/Digital Marketing/M2L2-k1-bottles. Background: assets/img/prompts/k1-range.md."
     },
     {
       "id": "S07",
