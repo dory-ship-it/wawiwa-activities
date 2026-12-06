@@ -14,11 +14,11 @@
 // 74 high from 16, node columns 97.5 apart from 145, step boxes 84 x 42, events r 14, gateway 22.
 // Tracking (label): one matching interaction, by each label's one-character code (SCORM 1.2 matching:
 // "s.a,g.b,e.c"): kit 0.2.0 the FINAL places (two checks); mode "instant" each label's FIRST target.
-import { h, fmt, reducedMotion } from '../util.js?v=4a01234b';
-import { glyph } from '../icons.js?v=4a01234b';
-import { layout } from './stage.js?v=4a01234b';
-import { dragDrop } from '../drag.js?v=4a01234b';
-import { checkButton } from './decision.js?v=4a01234b'; // (kit 0.2.0: Check is back, the two-check flow)
+import { h, fmt, reducedMotion } from '../util.js?v=92dc916b';
+import { glyph } from '../icons.js?v=92dc916b';
+import { layout } from './stage.js?v=92dc916b';
+import { dragDrop } from '../drag.js?v=92dc916b';
+import { checkButton } from './decision.js?v=92dc916b'; // (kit 0.2.0: Check is back, the two-check flow)
 
 const U = 1.28; // stage px per diagram unit
 const G = { W: 600, H: 254, PAD: 16, LANE: 74, HEAD: 96, X0: 145, PITCH: 97.5, STEP_W: 84, STEP_H: 42, R: 14, GATE: 22 };

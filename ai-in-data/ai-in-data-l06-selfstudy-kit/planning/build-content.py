@@ -559,5 +559,5 @@ json.dump(content, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=
 open(OUT, 'a').write('\n')
 print('%s: %d screens in %d chapters (%s)' % (CFG['content'], len(SCREENS), len(CHAPTERS), ', '.join('%s %d' % (c.id, len(c.screens)) for c in CHAPTERS)))
 print('pages over the kit word budget (allowed, verbatim): %d' % len([s for s in SCREENS if s.get('words')]))
-print('coach (ours, a test): ' + ', '.join('%s %d' % kv for kv in Counter(coach_of(s)[1] for s in SCREENS).items()))
+print('coach (ours, live for learners since 6 Dec 2026): ' + ', '.join('%s %d' % kv for kv in Counter(coach_of(s)[1] for s in SCREENS).items()))
 print('bold file names with no student file (no button): ' + (', '.join('%s x%d' % kv for kv in NO_FILE.items()) or 'none'))

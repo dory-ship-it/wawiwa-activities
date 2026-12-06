@@ -5,7 +5,7 @@
 // answers and her own messages, the layout checks of tools/lib.mjs. Then the tracking, the menu, the coach (offline), full screen,
 // a resume. The first question of each of her four quizzes is answered wrong once on purpose.
 // Her questions are in the kit's question look (pick, Check, the kit's feedback card; her rule: a wrong option can be
-// left for another try). Her sort is the kit's sortDeck, worked by its keys (a pile's number, then Enter).
+// left for another try). Her sorting board (Talia, 5 Dec 2026) is worked by keyboard: Tab to each class menu, a class, her button.
 const COACH = JSON.parse(readFileSync(new URL('../planning/coach.json', import.meta.url), 'utf8'));
 import { SCORM, C, UI, S, ok, fail, expect, wait, open, press, isActive, tabTo, act, nextState, events, expectLayout, goNext, newTabFrom, finishRun, band } from '../tools/walk-lib.mjs';
 import { existsSync, statSync, readFileSync } from 'node:fs';
@@ -31,14 +31,16 @@ function wordsOf(list, out = []) {
     if (b.type === 'checks') out.push(...b.items);
     if (b.type === 'counts') { b.rows.forEach((r) => out.push(r.label)); out.push(b.button); }
     if (b.type === 'cycle') out.push(...b.steps, b.back);
+    if (b.type === 'note') out.push(...b.lines);
+    if (b.type === 'sort') { b.rows.forEach((r) => out.push(r.text)); out.push(b.button); }
   }
   return out.filter(Boolean);
 }
 async function expectWords(p, id) {
   const s = S[id];
-  const kit = !['gPage', 'gQuiz'].includes(s.template);
+  const kit = !['gPage', 'gQuiz', 'gSort'].includes(s.template);
   const want = kit ? [s.kicker, s.instruction, s.sub, s.lead, s.label, s.number, s.title, ...(s.columns || []).map((c) => c.label), s.cards?.[0].text]
-    : [s.eyebrow, s.chip, s.counter, s.instruction, s.question, s.fb && null, ...(s.options || []).flatMap((o) => [o.letter, o.label]), ...wordsOf(s.blocks), ...wordsOf(s.side), s.aside?.summary, ...wordsOf(s.aside?.blocks)];
+    : [s.eyebrow, s.chip, s.counter, s.instruction, s.question, s.fb && null, ...(s.options || []).flatMap((o) => [o.letter, o.label]), ...wordsOf(s.blocks), ...wordsOf(s.side), s.aside?.summary, ...wordsOf(s.aside?.blocks), ...wordsOf(s.sort ? [s.sort] : [])];
   const got = await p.evaluate((sel) => { const el = document.querySelector(sel); return { text: el.textContent, pres: [...el.querySelectorAll('pre')].map((x) => x.textContent) }; }, kit ? '.w-main' : '.g-page, .g-quiz');
   const page = fold(got.text);
   const missing = want.filter(Boolean).map(fold).filter((t) => !page.includes(t));
@@ -186,30 +188,33 @@ async function workQuiz(p, id) {
   return note;
 }
 
-// her sort as the kit's sortDeck, by keys: the first card in a wrong pile, Check (it goes back to the deck), then right
-// (the kit's own line of a first Check with a wrong card: not in planning/ui.json, the kit's default)
-const WRONG_BACK = UI.feedback.wrongBack || JSON.parse(readFileSync(join(ROOT, 'src', 'ui-defaults.json'), 'utf8')).feedback.wrongBack;
+// her sorting board, by keyboard (Talia, 5 Dec 2026): Tab to each row's class menu and choose (the first row wrong on
+// purpose), then her button. Every row must say "Yes. " or "Not quite. " and her reason, and her line how many of 6 match.
 async function workSort(p, id) {
-  const s = S[id];
-  const n = (col) => String(s.columns.findIndex((c) => c.id === col) + 1);
-  const drop = async (col) => { await tabTo(p, '.w-deck-card'); await press(p, n(col)); await press(p, 'Enter'); };
-  for (const [i, c] of s.cards.entries()) await drop(i === 0 ? s.columns.find((x) => x.id !== c.column).id : c.column);
+  const s = S[id], w = s.sort;
+  const rows = await p.evaluate(() => [...document.querySelectorAll('.g-sort-select')].map((x) => [x.value, x.options[0].textContent, x.getAttribute('aria-labelledby')]));
+  expect(rows.length === 6 && rows.every(([v, first]) => v === '' && first === G_SORT_CHOOSE()), `${id}: her six rows, each menu on "${rows[0]?.[1]}"`);
+  const choice = w.rows.map((r, i) => (i === 0 ? w.classes.find((c) => c !== r.class) : r.class));
+  for (const [i, c] of choice.entries()) {
+    expect(await tabTo(p, `.g-sort-row:nth-child(${i + 1}) .g-sort-select`), `${id}: the keyboard reaches the class menu of row ${i + 1}`);
+    await p.select(`.g-sort-row:nth-child(${i + 1}) .g-sort-select`, c);
+  }
   expect(!(await nextState(p)).locked, `${id}: Next stays open while sorting (her guide locks nothing)`);
-  await expectLayout(p, `${id} all placed`);
-  await act(p, CHECK);
-  let f = await band(p);
-  const one = await p.evaluate(() => ({ deck: document.querySelector('.w-deck-text').textContent, right: document.querySelectorAll('.w-placed[data-state="right"]').length }));
-  expect(f.on && f.state === 'wrong' && f.text === WRONG_BACK && one.deck === s.cards[0].text && one.right === s.cards.length - 1,
-    `${id}: the first Check: ${one.right} cards stay with her reason, the wrong one is back on the deck ("${f.text}")` + (f.on && f.state === 'wrong' && one.deck === s.cards[0].text ? '' : ` [band ${f.on ? 'on' : 'off'}, ${f.state}; deck "${one.deck}"]`));
-  await expectLayout(p, `${id} first Check`);
-  await drop(s.cards[0].column);
-  await act(p, CHECK);
-  f = await band(p);
-  const placed = await p.evaluate(() => [...document.querySelectorAll('.w-placed')].map((x) => [x.dataset.card, x.querySelector('.w-placed-tag')?.textContent, x.closest('.w-drop').dataset.column]));
-  expect(f.on && f.state === 'correct' && f.text === UI.feedback.allPlaced && s.cards.every((c) => placed.some(([k, t, col]) => k === String(c.n) && t === c.tag && col === c.column)),
-    `${id}: the second Check: every change in her class, her reason on each card ("${f.text}")`);
+  await tabTo(p, '[data-action="sort-check"]');
+  await press(p, 'Enter');
+  await wait(200);
+  const got = await p.evaluate(() => ({ rows: [...document.querySelectorAll('.g-sort-fb')].map((f) => [f.hidden, f.dataset.state, f.textContent]), total: [document.querySelector('.g-sort-total').hidden, document.querySelector('.g-sort-total').textContent, document.querySelector('.g-sort-total').getAttribute('aria-live')] }));
+  const want = w.rows.map((r, i) => [false, i === 0 ? 'no' : 'ok', (i === 0 ? G.sortNo : G.sortYes) + r.why]);
+  expect(JSON.stringify(got.rows) === JSON.stringify(want), `${id}: every row says her "Yes. " or "Not quite. " and her reason (row 1: "${got.rows[0]?.[2].slice(0, 60)}")`);
+  expect(!got.total[0] && got.total[1] === fmt(G.sortDone, { ok: 5 }) && got.total[2] === 'polite', `${id}: her line "${got.total[1]}"`);
+  await expectLayout(p, `${id} checked, one wrong`);
+  await p.select('.g-sort-row:nth-child(1) .g-sort-select', w.rows[0].class);
+  await act(p, '[data-action="sort-check"]');
+  const total = await p.evaluate(() => document.querySelector('.g-sort-total').textContent);
+  expect(total === fmt(G.sortDone, { ok: 6 }), `${id}: as on her page, the learner can change a class and check again ("${total}")`);
   return 'sorted, one wrong first';
 }
+const G_SORT_CHOOSE = () => G.sortChoose;
 
 async function workVideo(p, id) {
   const s = S[id];
@@ -252,7 +257,7 @@ for (const [k, id] of SLICE.entries()) {
   if (s.template === 'title') { await act(page, '[data-action="start"]'); LOG.push(`${id} start`); continue; }
   if (s.template === 'gPage') note = await workPage(page, id);
   if (s.template === 'gQuiz') note = await workQuiz(page, id);
-  if (s.template === 'sortDeck') note = await workSort(page, id);
+  if (s.template === 'gSort') note = await workSort(page, id);
   if (s.template === 'video') note = await workVideo(page, id);
   if (note !== 'read') await expectLayout(page, `${id} done`);
   LOG.push(`${id} ${note}`);

@@ -21,13 +21,18 @@
 //   gQuiz   one question of her quizzes in the kit's question look (the kit's panel, answer cards with a radio disc,
 //           Check, the kit's feedback card). Her rule is kept: a wrong option says her line and the learner picks
 //           another; the right one shows "Correct." and her feedback. The first answer goes to the tracking bus.
+//   gSort   her sorting board (Talia, 5 Dec 2026: the kit's card sort may stay only if every row gets feedback and
+//           the learner sees how many of 6 match; it does neither, so her board is back, in the kit's look): her six
+//           changes, a class menu on each, her button. Checked, every row says her "Yes. " or "Not quite. " and her
+//           reason, and her line says how many of 6 match. As on her page, the learner may change a class and check
+//           again. It records nothing, as on her page.
 //   video   the kit's film player, opened for free seeking (below)
-// Her sorting board is the kit's own sortDeck (no template here).
-import { h, fmt, resolveLink } from '../src/util.js?v=4a01234b';
-import { icon } from '../src/icons.js?v=4a01234b';
-import { layout, paintAnswer, arrowNav } from '../src/templates/stage.js?v=4a01234b';
-import { checkButton } from '../src/templates/decision.js?v=4a01234b';
-import { video as kitVideo } from '../src/templates/video.js?v=4a01234b';
+// Block "note" (Talia, 5 Dec 2026): where her text names the Capstone workbook, her line in place of a button.
+import { h, fmt, resolveLink } from '../src/util.js?v=92dc916b';
+import { icon } from '../src/icons.js?v=92dc916b';
+import { layout, paintAnswer, arrowNav } from '../src/templates/stage.js?v=92dc916b';
+import { checkButton } from '../src/templates/decision.js?v=92dc916b';
+import { video as kitVideo } from '../src/templates/video.js?v=92dc916b';
 
 // Her two films are optional, and the learner may move anywhere in them, forward too (Dor, 3 Dec 2026: four
 // minutes is long; let them run ahead). The kit's player lets a learner seek forward only in a film already
@@ -119,6 +124,10 @@ function filesBlock(b, ctx) {
   }));
 }
 
+// Talia's line where a file has no button (the Capstone workbook: the learner keeps the one started in Lesson 2)
+const noteBlock = (b) => h('p', { class: 'g-note' }, h('span', { class: 'g-note-mark', 'aria-hidden': 'true' }, icon('info', { size: 20 })),
+  h('span', {}, b.lines.join(' ')));
+
 function checksBlock(b, ctx, key) {
   const saved = ctx.flags.get(key) || [];
   return h('div', { class: 'g-checks' }, b.items.map((t, i) => {
@@ -170,6 +179,7 @@ function block(b, ctx, key) {
   if (b.type === 'checks') return checksBlock(b, ctx, key);
   if (b.type === 'counts') return countsBlock(b, ctx, key);
   if (b.type === 'cycle') return cycleBlock(b);
+  if (b.type === 'note') return noteBlock(b);
   return null;
 }
 // (data-k: the block's place in her guide, for tests/fit-report.mjs)
@@ -250,6 +260,37 @@ export const gPage = {
     layout(ctx, 'g-page', h('section', { class: 'g-page g-tone', dataset: { tone: screen.tone || 'light', wide: String(!!side) } }, head(ctx, asideBtn), bodyEl, asideEl));
     const undo = lastScreen(ctx);
     return { unmount() { closeGame?.(false); undo(); } };
+  },
+};
+
+/* ---------- gSort ---------- */
+export const gSort = {
+  scene: () => 'focus',
+  mount(ctx) {
+    const { screen } = ctx;
+    const G = ctx.content.guide, w = screen.sort;
+    const saved = ctx.flags.get('v') || [];
+    const rows = w.rows.map((r, i) => {
+      const textId = 'g-sort-' + i;
+      const select = h('select', { class: 'g-sort-select', 'aria-labelledby': textId, dataset: { action: 'sort-class' } },
+        h('option', { value: '' }, G.sortChoose), w.classes.map((c) => h('option', { value: c }, c)));
+      select.value = saved[i] || '';
+      select.onchange = () => { const now = [...(ctx.flags.get('v') || [])]; now[i] = select.value; ctx.flags.set('v', now); };
+      const fb = h('p', { class: 'g-fb g-sort-fb', hidden: true });
+      return { r, select, fb, el: h('li', { class: 'g-sort-row' }, h('span', { class: 'g-sort-text', id: textId }, r.text), select, fb) };
+    });
+    const total = h('p', { class: 'g-fb g-sort-total', 'aria-live': 'polite', hidden: true });
+    const check = () => {
+      let ok = 0;
+      rows.forEach(({ r, select, fb }) => { const good = select.value === r.class; say(fb, good ? 'ok' : 'no', (good ? G.sortYes : G.sortNo) + r.why); if (good) ok++; });
+      say(total, ok === rows.length ? 'ok' : 'no', fmt(G.sortDone, { ok }));
+    };
+    const btn = h('button', { class: 'w-btn w-btn-primary g-sort-btn', type: 'button', dataset: { action: 'sort-check' }, onclick: () => { ctx.flags.set('c', 1); check(); } }, w.button);
+    if (ctx.flags.get('c')) check();
+    const board = h('div', { class: 'g-sort', dataset: { k: w.k || '' } }, h('ol', { class: 'g-sort-rows' }, rows.map((x) => x.el)), h('div', { class: 'g-sort-foot' }, btn, total));
+    layout(ctx, 'g-page', h('section', { class: 'g-page g-tone', dataset: { tone: screen.tone || 'light', wide: 'false' } }, head(ctx), h('div', { class: 'g-body' }, board)));
+    const undo = lastScreen(ctx);
+    return { unmount() { undo(); } };
   },
 };
 

@@ -395,7 +395,7 @@
    "goalsIntro": "By the end of this lesson, you will be able to:"
   },
   "coach": {
-   "$comment": "The coach is ON for a check of version B (Dor, 3 Dec 2026): a test, not approved by Talia. These are the kit's own coach strings (as in EAI M1 L4). The offline tips are ours and live in planning/coach.json; the live coach page is kit.json coach.url.",
+   "$comment": "The coach is ON (Dor, 3 Dec 2026; live for learners: Talia allowed it in her email of 5 Dec 2026, Dor approved on 6 Dec, recorded in the Per-Center Enablement Record). These are the kit's own coach strings (as in EAI M1 L4). The offline tips are ours and live in planning/coach.json; the live coach page is kit.json coach.url.",
    "open": "Open the coach",
    "openLocked": "Open the coach. Paused during the check.",
    "title": "Wawiwa AI Coach",
@@ -443,15 +443,11 @@
   "countsSome": "{ok} of {tot} match. Which column did you count? Re-read the output header, then try again.",
   "cardCount": "{k} of {n}",
   "beforeFirst": "Before Mission 1",
-  "missionOf": "Mission {n} of 9"
- },
- "sortNotShown": {
-  "$comment": "Five lines of Talia's own sorting board that the kit's sort does not show (it has its own). Kept here for the record and for tests/parity.py; nothing reads them on screen.",
+  "missionOf": "Mission {n} of 9",
   "sortChoose": "Choose a class",
   "sortYes": "Yes. ",
   "sortNo": "Not quite. ",
-  "sortDone": "{ok} of 6 match. Read the reason under each row, then read the Learn cards below.",
-  "sortButton": "Check my sort"
+  "sortDone": "{ok} of 6 match. Read the reason under each row, then read the Learn cards on the next screen."
  },
  "links": {
   "changeItOrNot": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l04-change-it-or-not/",
@@ -1634,7 +1630,7 @@
       "Count the middle name cells that changed.",
       "Count the start dates that were reformatted.",
       "Count the column headers that were renamed.",
-      "Type your six counts below to check them."
+      "Type your six counts in the box to check them."
      ],
      "steps": true,
      "k": "m1.2.a0#2"
@@ -1692,9 +1688,9 @@
     ]
    },
    "minutes": 1.2,
-   "wordCount": 106,
+   "wordCount": 108,
    "words": {
-    "max": 106,
+    "max": 108,
     "why": "SME text kept verbatim (Talia's condition)"
    }
   },
@@ -2154,116 +2150,67 @@
    "step": {
     "join": true
    },
-   "template": "sortDeck",
+   "template": "gSort",
    "presentation": true,
    "instruction": "Sort six real changes",
    "source": "m2.0 sort",
    "cont": true,
+   "tone": "light",
    "ground": {
     "kind": "dots"
    },
    "photo": false,
-   "styles": [
-    "long-cards"
-   ],
-   "columns": [
-    {
-     "id": "c1",
-     "label": "Standardize",
-     "icon": "ruler"
-    },
-    {
-     "id": "c2",
-     "label": "Correct from source",
-     "icon": "search"
-    },
-    {
-     "id": "c3",
-     "label": "Decide per record",
-     "icon": "speech"
-    },
-    {
-     "id": "c4",
-     "label": "Leave and flag",
-     "icon": "flag"
-    }
-   ],
-   "cards": [
-    {
-     "n": 1,
-     "text": "All start dates were rewritten to YYYY-MM-DD.",
-     "column": "c1",
-     "tag": "Same meaning, one approved format. It still needs a rule that someone approved.",
-     "feedback": {
-      "correct": "Same meaning, one approved format. It still needs a rule that someone approved.",
-      "wrong": "Same meaning, one approved format. It still needs a rule that someone approved."
+   "eyebrow": "Try",
+   "chip": "2 min",
+   "partIcon": "hand",
+   "sort": {
+    "type": "sort",
+    "classes": [
+     "Standardize",
+     "Correct from source",
+     "Decide per record",
+     "Leave and flag"
+    ],
+    "rows": [
+     {
+      "text": "All start dates were rewritten to YYYY-MM-DD.",
+      "class": "Standardize",
+      "why": "Same meaning, one approved format. It still needs a rule that someone approved."
+     },
+     {
+      "text": "Sales Ops (3 rows) and Mktg Ops (2 rows) were merged into Sales and Marketing.",
+      "class": "Decide per record",
+      "why": "Neither name is on a list. Only a person who knows the business can say where it belongs."
+     },
+     {
+      "text": "Three TBD start dates were left blank and listed.",
+      "class": "Leave and flag",
+      "why": "There is nothing to convert. The right move is to keep the value and ask."
+     },
+     {
+      "text": "Location code TUS became Tucson in 32 cells.",
+      "class": "Standardize",
+      "why": "A new format for the same place. Nobody asked for it, and the approved list uses codes."
+     },
+     {
+      "text": "The second copy of Hire_ID 00318 was removed.",
+      "class": "Leave and flag",
+      "why": "The rule says exclude and flag. Deleting loses a row, and rows in no longer equal rows out."
+     },
+     {
+      "text": "A Toronto hire's slash date is read day first, because the Toronto office writes dates that way.",
+      "class": "Correct from source",
+      "why": "The office location is a named source that tells which format applies."
      }
-    },
-    {
-     "n": 2,
-     "text": "Sales Ops (3 rows) and Mktg Ops (2 rows) were merged into Sales and Marketing.",
-     "column": "c3",
-     "tag": "Neither name is on a list. Only a person who knows the business can say where it belongs.",
-     "feedback": {
-      "correct": "Neither name is on a list. Only a person who knows the business can say where it belongs.",
-      "wrong": "Neither name is on a list. Only a person who knows the business can say where it belongs."
-     }
-    },
-    {
-     "n": 3,
-     "text": "Three TBD start dates were left blank and listed.",
-     "column": "c4",
-     "tag": "There is nothing to convert. The right move is to keep the value and ask.",
-     "feedback": {
-      "correct": "There is nothing to convert. The right move is to keep the value and ask.",
-      "wrong": "There is nothing to convert. The right move is to keep the value and ask."
-     }
-    },
-    {
-     "n": 4,
-     "text": "Location code TUS became Tucson in 32 cells.",
-     "column": "c1",
-     "tag": "A new format for the same place. Nobody asked for it, and the approved list uses codes.",
-     "feedback": {
-      "correct": "A new format for the same place. Nobody asked for it, and the approved list uses codes.",
-      "wrong": "A new format for the same place. Nobody asked for it, and the approved list uses codes."
-     }
-    },
-    {
-     "n": 5,
-     "text": "The second copy of Hire_ID 00318 was removed.",
-     "column": "c4",
-     "tag": "The rule says exclude and flag. Deleting loses a row, and rows in no longer equal rows out.",
-     "feedback": {
-      "correct": "The rule says exclude and flag. Deleting loses a row, and rows in no longer equal rows out.",
-      "wrong": "The rule says exclude and flag. Deleting loses a row, and rows in no longer equal rows out."
-     }
-    },
-    {
-     "n": 6,
-     "text": "A Toronto hire's slash date is read day first, because the Toronto office writes dates that way.",
-     "column": "c2",
-     "tag": "The office location is a named source that tells which format applies.",
-     "feedback": {
-      "correct": "The office location is a named source that tells which format applies.",
-      "wrong": "The office location is a named source that tells which format applies."
-     }
-    }
-   ],
-   "tracking": [
-    {
-     "id": "L4_M2SORT_1",
-     "type": "matching",
-     "correctResponse": "1.c1,2.c3,3.c4,4.c1,5.c4,6.c2",
-     "scored": false,
-     "bloom": "Analyze",
-     "result": "graded"
-    }
-   ],
+    ],
+    "k": "m2.0.a0#1",
+    "button": "Check my sort"
+   },
+   "tracking": [],
    "minutes": 1.46,
-   "wordCount": 171,
+   "wordCount": 162,
    "words": {
-    "max": 171,
+    "max": 162,
     "why": "SME text kept verbatim (Talia's condition)"
    }
   },
@@ -2985,7 +2932,7 @@
         "t": ". Copy the 14 headers and the dummy row from it."
        }
       ],
-      "Paste them into the prompt below and send it. Do not paste real rows.",
+      "Paste them into the prompt on the next screen and send it. Do not paste real rows.",
       "Check the answer with the seven items in Spec_Check. One is solved for you: the Department column.",
       "If a check fails, ask the assistant to fix only that point."
      ],
@@ -3006,9 +2953,9 @@
    ],
    "tracking": [],
    "minutes": 3.11,
-   "wordCount": 83,
+   "wordCount": 86,
    "words": {
-    "max": 83,
+    "max": 86,
     "why": "SME text kept verbatim (Talia's condition)"
    }
   },
@@ -5771,11 +5718,24 @@
       }
      ],
      "k": "m9.1.a0#0"
+    },
+    {
+     "type": "note",
+     "name": "EN-AI-DATA-Capstone-Workbook-Template-v2.xlsx",
+     "lines": [
+      "Keep working in the Capstone Workbook you started in Lesson 2.",
+      "It is on the Capstone page of this course."
+     ],
+     "k": "m9.1.a0#1"
     }
    ],
    "tracking": [],
    "minutes": 1.78,
-   "wordCount": 33
+   "wordCount": 53,
+   "words": {
+    "max": 53,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
   },
   {
    "id": "M9S05",
@@ -5868,7 +5828,7 @@
        "b": true
       },
       {
-       "t": " Write your answer in the Snag_Log tab of <b>EN-AI-DATA-Capstone-Workbook-Template-v2.xlsx</b>."
+       "t": " Write your answer in the Snag_Log tab of EN-AI-DATA-Capstone-Workbook-Template-v2.xlsx."
       }
      ],
      "k": "m9.2.c1#1"
@@ -5945,6 +5905,11 @@
     {
      "type": "files",
      "items": [
+      {
+       "name": "EN-AI4D-04-Submission-Brief.docx",
+       "href": "assets/files/EN-AI4D-04-Submission-Brief.docx",
+       "download": true
+      },
       {
        "name": "EN-AI4D-04-Capstone-Entry-4-Instructions.docx",
        "href": "assets/files/EN-AI4D-04-Capstone-Entry-4-Instructions.docx",

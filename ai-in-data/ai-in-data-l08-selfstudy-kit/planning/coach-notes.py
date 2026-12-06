@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The live coach's pack for this lesson, written from the lesson's own content (content/*.json): the screen notes and
-the grounding pack, in Talia's words. The coach is a test (Dor, 3 Dec 2026), not Talia's; the pack is a TEST DRAFT.
+the grounding pack, in Talia's words. The coach is ours, not Talia's; it is live for learners since Talia allowed it (5 Dec 2026).
 
   screen-notes.md    one bullet per screen, in the format Practice Studio reads (generator/chat_screens_from_md.py):
                      - <screen id> (<present | practice>): <what the screen shows, cut to fit> <what the coach must not give>
@@ -49,7 +49,7 @@ def said(b):
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 lines = ['# Screen notes: %s (version B on the self-study kit)' % NAME, '',
-         'TEST DRAFT, 3 Dec 2026. Written by wawiwa-activities/ai-in-data/%s/planning/coach-notes.py from the lesson\'s content: what each screen shows, in the words of Talia\'s Mission Guide, and what the coach must not give. Never an answer key.' % FOLDER, '']
+         'Live for learners (Talia allowed the coach, 5 Dec 2026; Dor approved 6 Dec). Written by wawiwa-activities/ai-in-data/%s/planning/coach-notes.py from the lesson\'s content: what each screen shows, in the words of Talia\'s Mission Guide, and what the coach must not give. Never an answer key.' % FOLDER, '']
 for s in C['screens']:
     tpl, kind = s['template'], TYPE[s['coach']['kind']]
     head = s.get('instruction', '')
@@ -87,7 +87,7 @@ print('%d screen notes into %s/screen-notes.md (longest %d characters)' % (len(C
 # ---------------------------------------------------------------- the grounding pack, in her words
 title = next(s for s in C['screens'] if s['template'] == 'title')
 G = ['# Grounding pack: %s self-study coach' % NAME, '',
-     'TEST DRAFT (3 Dec 2026), not approved by the SME yet. Source: Talia\'s Lesson %d Mission Guide, in her words (written by wawiwa-activities/ai-in-data/%s/planning/coach-notes.py from the lesson\'s content). The coach reasons only from this pack and the current screen\'s note. Wawiwa IP only: never add learner text here. Sent with every call.' % (CFG['n'], FOLDER), '',
+     'Live for learners (Talia allowed the coach, 5 Dec 2026; she reviews its texts). Source: Talia\'s Lesson %d Mission Guide, in her words (written by wawiwa-activities/ai-in-data/%s/planning/coach-notes.py from the lesson\'s content). The coach reasons only from this pack and the current screen\'s note. Wawiwa IP only: never add learner text here. Sent with every call.' % (CFG['n'], FOLDER), '',
      '## The lesson', title['instruction'] + '. ' + title['kicker'] + '.', '']
 by_ch = {c['id']: [s for s in C['screens'] if s['chapter'] == c['id'] and s['template'] == 'gPage'] for c in C['chapters']}
 first = C['chapters'][0]['id']

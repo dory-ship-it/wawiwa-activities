@@ -354,7 +354,7 @@
    "goalsIntro": "By the end of this lesson, you will be able to:"
   },
   "coach": {
-   "$comment": "The coach is ON for a check of version B (Dor, 3 Dec 2026): a test, not approved by Talia. These are the kit's own coach strings (as in EAI M1 L4). The offline tips are ours and live in planning/coach.json; the live coach page is kit.json coach.url.",
+   "$comment": "The coach is ON (Dor, 3 Dec 2026; live for learners: Talia allowed it in her email of 5 Dec 2026, Dor approved on 6 Dec, recorded in the Per-Center Enablement Record). These are the kit's own coach strings (as in EAI M1 L4). The offline tips are ours and live in planning/coach.json; the live coach page is kit.json coach.url.",
    "open": "Open the coach",
    "openLocked": "Open the coach. Paused during the check.",
    "title": "Wawiwa AI Coach",

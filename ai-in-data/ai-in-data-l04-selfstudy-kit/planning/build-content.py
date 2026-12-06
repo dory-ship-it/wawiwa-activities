@@ -20,6 +20,23 @@ UI = os.path.join(HERE, 'ui.json')            # the kit's interface strings for 
 FILMS = os.path.join(HERE, 'films.json')      # the two films: file, captions, length
 VERBATIM = "SME text kept verbatim (Talia's condition)"
 LIVE = 'https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/'
+# Talia's answers (her email of 5 Dec 2026, approved by Dor 6 Dec): three lines of hers that point to a place on her
+# page ("below") say where the thing is in version B. Version B only: in version A the box and the prompt really are
+# below. tests/parity.py holds its own copy of this list and reports it as "changed with Talia's approval, 5 Dec".
+APPROVED = [
+    ('Type your six counts below to check them.', 'Type your six counts in the box to check them.'),
+    ('Paste them into the prompt below and send it. Do not paste real rows.', 'Paste them into the prompt on the next screen and send it. Do not paste real rows.'),
+    (' of 6 match. Read the reason under each row, then read the Learn cards below.', ' of 6 match. Read the reason under each row, then read the Learn cards on the next screen.'),
+]
+APPROVED_USED = {}
+
+
+def approved(t):
+    for old, new in APPROVED:
+        if t == old:
+            APPROVED_USED[old] = APPROVED_USED.get(old, 0) + 1
+            return new
+    return t
 
 # ---------------------------------------------------------------- a small HTML tree
 VOID = {'input', 'br', 'img', 'meta', 'link', 'hr'}
@@ -123,7 +140,7 @@ def rich(node, skip=()):
     if merged:
         merged[0][0] = merged[0][0].lstrip()
         merged[-1][0] = merged[-1][0].rstrip()
-    merged = [[squash(t), m] for t, m in merged if t]
+    merged = [[approved(squash(t)), m] for t, m in merged if t]
     if len(merged) == 1 and not merged[0][1]:
         return merged[0][0]
     return [{'t': t, **m} for t, m in merged]
@@ -167,16 +184,16 @@ GUIDE = {
     'missionOf': js(r"cur==0\?'[^']+':'(Mission )'\+cur") + '{n}' + js(r"\+cur\+'( of 9)'"),
 }
 
-# Her sorting board is the kit's sortDeck here (Dor, 3 Dec 2026: use Noy's interactions where she has the same one).
-# The kit's sort has its own interface lines (Check, "The wrong ones went back...", "Here are the right places."), so
-# these five lines of her widget are not shown; tests/parity.py lists them, for Talia.
-SORT_NOT_SHOWN = {
+# Her sorting board, back (Talia, 5 Dec 2026: the kit's card sort may stay only if every row gets "Yes. " or
+# "Not quite. " and the learner sees how many of 6 match; the kit's sort does neither, so her board is back, in the
+# kit's look: templates/guide.js gSort). Her own lines, read from her script; her count line with Talia's approved
+# "on the next screen" (the Learn cards are the next screens).
+GUIDE.update({
     'sortChoose': js(r'<option value="">([^<]+)</option>'),
     'sortYes': js(r"\(g\?'(Yes\. )'"),
     'sortNo': js(r"\(g\?'Yes\. ':'(Not quite\. )'\)"),
-    'sortDone': '{ok}' + js(r"f\.textContent=ok\+'( of 6 match\.[^']+)'"),
-}
-SORT_ICONS = ['ruler', 'search', 'speech', 'flag']  # one kit icon a pile (her four classes, in her order)
+    'sortDone': '{ok}' + approved(js(r"f\.textContent=ok\+'( of 6 match\.[^']+)'")),
+})
 
 FILE_RE = re.compile(r'^EN-[A-Za-z0-9-]+\.(xlsx|docx|pdf|html)$')
 FILES = {
@@ -185,6 +202,8 @@ FILES = {
     'EN-AI4D-04-Reference-Card.pdf': {'href': 'assets/files/EN-AI4D-04-Reference-Card.pdf', 'download': True},
     'EN-AI4D-04-Reference-Document.docx': {'href': 'assets/files/EN-AI4D-04-Reference-Document.docx', 'download': True},
     'EN-AI4D-04-Capstone-Entry-4-Instructions.docx': {'href': 'assets/files/EN-AI4D-04-Capstone-Entry-4-Instructions.docx', 'download': True},
+    # Talia, 5 Dec 2026: a button (copied from Lesson_04/4-Submission)
+    'EN-AI4D-04-Submission-Brief.docx': {'href': 'assets/files/EN-AI4D-04-Submission-Brief.docx', 'download': True},
     # her two games: the live game pages, unchanged, opened inside the lesson (Dor, 3 Dec 2026): the button with her file
     # name lays the game over the stage, with Close to come back (templates/guide.js). The page may frame them because
     # they are on the coach page's origin (kit.json coach.url sets frame-src)
@@ -192,6 +211,12 @@ FILES = {
     'EN-AI4D-04-Activity-Where-Is-The-Failure.html': {'href': '@links.whereIsTheFailure', 'game': True},
 }
 NO_FILE = {}  # bold file names with no student file: listed in the build report
+# Talia, 5 Dec 2026: no button for the Capstone workbook (the learner keeps the one started in Lesson 2). In the
+# button's place, her line with the course's Lesson rule. No link: a Rise page has no stable address inside SCORM.
+# Her words from her email, not from her page: tests/parity.py lists them as "added with Talia's approval, 5 Dec".
+NOTE_INSTEAD = {
+    'EN-AI-DATA-Capstone-Workbook-Template-v2.xlsx': ['Keep working in the Capstone Workbook you started in Lesson 2.', 'It is on the Capstone page of this course.'],
+}
 
 
 def files_of(*riches):
@@ -201,6 +226,8 @@ def files_of(*riches):
         for run in ([] if isinstance(r, str) else r):
             name = run['t'].strip()
             if run.get('b') and FILE_RE.match(name):
+                if name in NOTE_INSTEAD:
+                    continue
                 if name in FILES:
                     if name not in [i['name'] for i in items]:
                         items.append({'name': name, **FILES[name]})
@@ -209,9 +236,19 @@ def files_of(*riches):
     return {'type': 'files', 'items': items} if items else None
 
 
+def notes_of(*riches):
+    out = []
+    for r in riches:
+        for run in ([] if isinstance(r, str) else r):
+            name = run['t'].strip()
+            if run.get('b') and name in NOTE_INSTEAD and not any(n['name'] == name for n in out):
+                out.append({'type': 'note', 'name': name, 'lines': NOTE_INSTEAD[name]})
+    return out
+
+
 def with_files(block, *riches):
     f = files_of(*riches)
-    return [block, f] if f else [block]
+    return [block] + ([f] if f else []) + notes_of(*riches)
 
 
 # ---------------------------------------------------------------- her blocks
@@ -322,6 +359,8 @@ def est(b):
         return lines(plain(b['q']), CPL) * LINE + 56 + sum(est(x) + 10 for x in b['blocks']) + 20
     if t == 'files':
         return 58
+    if t == 'note':
+        return 64
     if t == 'checks':
         return -(-len(b['items']) // 2) * 70
     if t == 'cycle':
@@ -335,7 +374,7 @@ def pack(blocks, budget, breaks=None):
     """Blocks in order over as few screens as fit; a files row stays with the block that names the file."""
     units = []
     for b in blocks:
-        if b['type'] == 'files' and units:
+        if b['type'] in ('files', 'note') and units:
             units[-1].append(b)
         else:
             units.append([b])
@@ -524,15 +563,13 @@ for mi, sec in enumerate(missions):
                     w['button'] = button
                     last_page['side'] = [w]
                 else:
-                    SORT_NOT_SHOWN['sortButton'] = button
-                    cid = {c: 'c%d' % (i + 1) for i, c in enumerate(w['classes'])}
-                    cards = [{'n': i + 1, 'text': r['text'], 'column': cid[r['class']], 'tag': r['why'], 'feedback': {'correct': r['why'], 'wrong': r['why']}} for i, r in enumerate(w['rows'])]
-                    TRACK_SORT.append('L4_M%dSORT_1' % mi)
-                    last_page = add(ch, {'template': 'sortDeck', 'presentation': True, 'instruction': instruction, 'source': key + ' sort', 'cont': True,
-                                         'ground': {'kind': 'dots'}, 'photo': False, 'styles': ['long-cards'],
-                                         'columns': [{'id': cid[c], 'label': c, 'icon': SORT_ICONS[i]} for i, c in enumerate(w['classes'])], 'cards': cards,
-                                         'tracking': [{'id': TRACK_SORT[-1], 'type': 'matching', 'correctResponse': ','.join('%d.%s' % (c['n'], c['column']) for c in cards),
-                                                       'scored': False, 'bloom': 'Analyze', 'result': 'graded'}]}, verb)
+                    # her board on a screen of its own: her six changes, a class menu on each, her button; checked, every
+                    # row says "Yes. " or "Not quite. " and her reason, and her line says how many of 6 match. It
+                    # records nothing (as on her page; the kit's checks cannot read a key from a lesson template)
+                    w['button'] = button
+                    last_page = add(ch, {k: v for k, v in {'template': 'gSort', 'presentation': True, 'instruction': instruction, 'source': key + ' sort', 'cont': True,
+                                         'tone': 'light', 'ground': {'kind': 'dots'}, 'photo': False, 'eyebrow': head['eyebrow'], 'chip': head['chip'],
+                                         'partIcon': part_icon(pname), 'sort': w}.items() if v is not None}, verb)
 
         vi = 0
         for it in items:
@@ -620,6 +657,8 @@ def block_words(b):
         return sum(words(r['text']) + words(r['why']) for r in b['rows'])
     if t == 'cycle':
         return sum(words(x) for x in b['steps']) + words(b['back'])
+    if t == 'note':
+        return sum(words(x) for x in b['lines'])
     return 0
 
 
@@ -636,9 +675,9 @@ for s in SCREENS:
         s['wordCount'] = n
         if n > 45:
             s['words'] = {'max': n, 'why': VERBATIM}
-    elif s['template'] == 'sortDeck':
-        # (her six changes are sentences and each has her reason: all of them are on the screen once the sort is done)
-        n = words(s['instruction']) + sum(words(c['label']) for c in s['columns']) + sum(words(c['text']) + words(c['tag']) for c in s['cards'])
+    elif s['template'] == 'gSort':
+        # (her six changes are sentences and each has her reason: all of them are on the screen once the sort is checked)
+        n = words(s.get('eyebrow')) + words(s['instruction']) + block_words(s['sort'])
         s['wordCount'] = n
         if n > 45:
             s['words'] = {'max': n, 'why': VERBATIM}
@@ -660,7 +699,7 @@ def coach_of(s):
         return 'idea', 'video'
     if t == 'gQuiz':
         return 'practice', 'quiz'
-    if t == 'sortDeck':
+    if t == 'gSort':
         return 'practice', 'sort'
     if any(f.get('game') for b in blocks if b['type'] == 'files' for f in b['items']):
         return 'practice', 'game'
@@ -700,7 +739,6 @@ content = {
     },
     'ui': ui,
     'guide': GUIDE,
-    'sortNotShown': {'$comment': "Five lines of Talia's own sorting board that the kit's sort does not show (it has its own). Kept here for the record and for tests/parity.py; nothing reads them on screen.", **SORT_NOT_SHOWN},
     'links': {'changeItOrNot': LIVE + 'ai-in-data-l04-change-it-or-not/', 'whereIsTheFailure': LIVE + 'ai-in-data-l04-where-is-the-failure/'},
     'tooltips': {}, 'characters': {}, 'diagrams': {},
     'chapters': [{'id': c.id, 'n': c.idx, 'title': c.title, 'photo': {k: v for k, v in PHOTO.items()}, 'minutes': c.minutes, 'screens': c.screens,
@@ -713,5 +751,8 @@ open(OUT, 'a').write('\n')
 print('content/l04.json: %d screens in %d chapters (%s)' % (len(SCREENS), len(CHAPTERS), ', '.join('%s %d' % (c.id, len(c.screens)) for c in CHAPTERS)))
 print('questions: %d; pages over the kit word budget (allowed, verbatim): %d' % (len(TRACK), len([s for s in SCREENS if s.get('words')])))
 from collections import Counter as _C
-print('coach (ours, a test): ' + ', '.join('%s %d' % kv for kv in _C(coach_of(s)[1] for s in SCREENS).items()))
+print('coach (ours, live for learners since 6 Dec 2026): ' + ', '.join('%s %d' % kv for kv in _C(coach_of(s)[1] for s in SCREENS).items()))
 print('bold file names with no student file (no button): ' + (', '.join('%s x%d' % kv for kv in NO_FILE.items()) or 'none'))
+print("Talia's approved wording (5 Dec), times applied: " + '; '.join('"%s" x%d' % (o[:40], APPROVED_USED.get(o, 0)) for o, n in APPROVED))
+if any(APPROVED_USED.get(o, 0) != 1 for o, n in APPROVED):
+    sys.exit('an approved change was not applied exactly once')

@@ -183,7 +183,7 @@ def block(b, where):
 
 BASE = {'id', 'chapter', 'coach', 'step', 'template', 'presentation', 'tracking', 'minutes', 'source', 'wordCount', 'words', 'last', 'cont', 'instruction'}
 shown = {}
-# the coach (Dor, 3 Dec 2026: on, to check version B): the only learner words that are ours. Every screen's tip must
+# the coach (Dor, 3 Dec 2026; live for learners since Talia allowed it, 5 Dec 2026): the only learner words that are ours. Every screen's tip must
 # be one of the tips of planning/coach.json, marked as drafted; they are listed in the report, never mixed with hers.
 COACH = json.load(open(os.path.join(LESSON, 'planning', 'coach.json'), encoding='utf-8'))
 coach_tips = []
@@ -347,9 +347,15 @@ if os.path.exists(ORIGINAL):
     only_o = sorted((oa - sa).elements())
     only_s = sorted((sa - oa).elements())
     orig_note = 'the same %d text nodes, except: only in her original %s; only in version A %s' % (sum((oa & sa).values()), only_o or 'nothing', only_s or 'nothing')
-    # a film stands where her line said "coming soon": her line without those two words stays as the film's title
+    # a film stands where her line said "coming soon": her line without those two words stays as the film's title.
+    # Lines Talia herself took out (lesson.json "removedByTalia", her email of 5 Dec 2026) are in her original only.
+    removed = Counter(x['text'] for x in CFG.get('removedByTalia', []))
+    gone = sorted((Counter(only_o) & removed).elements())
+    if gone != sorted(removed.elements()):
+        problems.append('lesson.json removedByTalia: not every removed line is gone from version A (%s)' % sorted((removed - Counter(gone)).elements()))
+    only_o = sorted((Counter(only_o) - removed).elements())
     if len(only_o) != len(only_s) or any(a != b + ' coming soon.' for a, b in zip(only_o, only_s)) or o.script != src.script:
-        problems.append('version A differs from Talia\'s original beyond the film in place of "coming soon"')
+        problems.append('version A differs from Talia\'s original beyond the film in place of "coming soon" and the lines she took out')
 
 ui_strings = []
 
@@ -381,10 +387,11 @@ L.append('| Check | Result |')
 L.append('|---|---|')
 L.append('| Source text nodes carried, in the source\'s order | %d of %d |' % (len(html_atoms) - len(lost), len(html_atoms)))
 L.append('| Learner strings in the content that are not hers (and not kit interface, and not the coach tips below) | %d |' % len(added))
-L.append('| Coach tips: OURS, not hers (a test; listed below) | %d different lines on %d screens |' % (len(set(coach_tips)), len(coach_tips)))
+L.append('| Coach tips: OURS, not hers (listed below) | %d different lines on %d screens |' % (len(set(coach_tips)), len(coach_tips)))
 L.append('| Her diagrams, her own markup unchanged | %d of %d |' % (len(content_svg), len(alt_texts)))
 L.append('| Questions with a key, scores | none in her guide, none in the lesson |')
 L.append('| Version A page against Talia\'s original student file | %s |' % orig_note)
+L.append('| Taken out with Talia\'s approval, 5 Dec 2026 (both versions; lesson.json removedByTalia) | %s |' % ('; '.join('"%s" (%s)' % (x['text'], x['where']) for x in CFG.get('removedByTalia', [])) or 'nothing'))
 L.append('')
 if lost:
     L.append('## Lost or out of order')
@@ -417,11 +424,11 @@ L.append('- chapter names in the menu: her section headings (without the minutes
 L.append('')
 L.append('**Kit interface strings (%d, `content.ui`).** Buttons, the bar, the menu, the film player (Previous, Next, Close, Captions, Transcript and so on). Not lesson content; none is shown inside her text.' % len(ui_strings))
 L.append('')
-L.append('## The coach: ours, not hers (a test, Dor 3 Dec 2026)')
+L.append('## The coach: ours, not hers (live for learners: Talia allowed it, 5 Dec 2026)')
 L.append('')
-L.append('The coach is on to check version B. It is not part of Talia\'s guide and she has not approved it. In the lesson it is the round button in the bar; nothing of it is shown inside her pages. Two things are ours:')
+L.append('The coach is not part of Talia\'s guide. Talia allowed it for learners (her email, 5 Dec 2026; Dor approved 6 Dec); its texts are ours and she reviews them (`ai-in-data/AIID-coach-pack-for-Talia.md`). In the lesson it is the round button in the bar; nothing of it is shown inside her pages. Two things are ours:')
 L.append('')
-L.append('- **The live coach page** (`kit.json` coach.url: %s), framed in the coach panel. Its prompt, grounding pack and screen notes are a test draft written from her guide (Practice Studio, `activities/aiid-l%02d-coach`).' % (COACH['url'], CFG['n']))
+L.append('- **The live coach page** (`kit.json` coach.url: %s), framed in the coach panel. Its prompt, grounding pack and screen notes were written from her guide (Practice Studio, `activities/aiid-l%02d-coach`).' % (COACH['url'], CFG['n']))
 L.append('- **%d offline tips** (`planning/coach.json`), shown only when the live page does not answer, as the reply to the chip "What do I do here?":' % len(set(coach_tips)))
 tc = Counter(coach_tips)
 L += ['  - "%s" x %d' % kv for kv in sorted(tc.items(), key=lambda kv: -kv[1])]

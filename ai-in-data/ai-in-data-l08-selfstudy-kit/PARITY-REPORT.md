@@ -1,6 +1,6 @@
 # Parity report: Lesson 8 Mission Guide (Talia) against the kit lesson (version B)
 
-Written by `tests/parity.py` on 2026-12-03. Source: `ai-in-data/ai-in-data-l08-mission-guide/index.html`. Content: `content/l08.json`.
+Written by `tests/parity.py` on 2026-12-06. Source: `ai-in-data/ai-in-data-l08-mission-guide/index.html`. Content: `content/l08.json`.
 
 **Result: PASS.** 0 misses.
 
@@ -8,10 +8,11 @@ Written by `tests/parity.py` on 2026-12-03. Source: `ai-in-data/ai-in-data-l08-m
 |---|---|
 | Source text nodes carried, in the source's order | 300 of 300 |
 | Learner strings in the content that are not hers (and not kit interface, and not the coach tips below) | 0 |
-| Coach tips: OURS, not hers (a test; listed below) | 8 different lines on 52 screens |
+| Coach tips: OURS, not hers (listed below) | 8 different lines on 52 screens |
 | Her diagrams, her own markup unchanged | 0 of 0 |
 | Questions with a key, scores | none in her guide, none in the lesson |
 | Version A page against Talia's original student file | the same 309 text nodes, except: only in her original ['Optional video, Why Retrieved Documents Still Miss Things: coming soon.', 'Optional video, Why a Citation Can Still Be Wrong: coming soon.']; only in version A ['Optional video, Why Retrieved Documents Still Miss Things:', 'Optional video, Why a Citation Can Still Be Wrong:'] |
+| Taken out with Talia's approval, 5 Dec 2026 (both versions; lesson.json removedByTalia) | nothing |
 
 ## What is in the content beside her text nodes, and why
 
@@ -30,11 +31,11 @@ Written by `tests/parity.py` on 2026-12-03. Source: `ai-in-data/ai-in-data-l08-m
 
 **Kit interface strings (268, `content.ui`).** Buttons, the bar, the menu, the film player (Previous, Next, Close, Captions, Transcript and so on). Not lesson content; none is shown inside her text.
 
-## The coach: ours, not hers (a test, Dor 3 Dec 2026)
+## The coach: ours, not hers (live for learners: Talia allowed it, 5 Dec 2026)
 
-The coach is on to check version B. It is not part of Talia's guide and she has not approved it. In the lesson it is the round button in the bar; nothing of it is shown inside her pages. Two things are ours:
+The coach is not part of Talia's guide. Talia allowed it for learners (her email, 5 Dec 2026; Dor approved 6 Dec); its texts are ours and she reviews them (`ai-in-data/AIID-coach-pack-for-Talia.md`). In the lesson it is the round button in the bar; nothing of it is shown inside her pages. Two things are ours:
 
-- **The live coach page** (`kit.json` coach.url: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l08-coach/), framed in the coach panel. Its prompt, grounding pack and screen notes are a test draft written from her guide (Practice Studio, `activities/aiid-l08-coach`).
+- **The live coach page** (`kit.json` coach.url: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l08-coach/), framed in the coach panel. Its prompt, grounding pack and screen notes were written from her guide (Practice Studio, `activities/aiid-l08-coach`).
 - **8 offline tips** (`planning/coach.json`), shown only when the live page does not answer, as the reply to the chip "What do I do here?":
   - "Do this task yourself first, one step at a time. The mission checks it with you afterwards." x 17
   - "A new part of the lesson starts here. Press Next for its first step." x 10

@@ -4,7 +4,7 @@
 One bullet per screen, in the format Practice Studio reads (generator/chat_screens_from_md.py):
   - <screen id> (<present | practice>): <what the screen shows, in Talia's words, cut to fit> <what the coach must not give>
 A note holds only what the learner can see on arrival: never the right option of a question, a count, the class of a
-change, or the text under "Compare with the expected answer". The coach is a test (Dor, 3 Dec 2026), not Talia's.
+change, or the text under "Compare with the expected answer". The coach is ours, not Talia's; it is live for learners since Talia allowed it (5 Dec 2026).
 
 Usage: python3 planning/coach-notes.py "<Practice Studio>/drafts/aiid-l04-coach/screen-notes.md"
 """
@@ -40,6 +40,8 @@ def said(b):
         return 'Changes to sort into %s: %s' % (', '.join(b['classes']), ' / '.join(r['text'] for r in b['rows'])), 'Do not say which class a change belongs to; point to the three questions that pick the class.'
     if t == 'cycle':
         return 'The cycle: %s, then %s.' % (', '.join(b['steps']), b['back']), ''
+    if t == 'note':
+        return ' '.join(b['lines']), ''
     if t == 'files':
         g = [f['name'] for f in b['items'] if f.get('game')]
         return ('The game opens inside the lesson.' if g else ''), ('Do not give the answer of a case in the game.' if g else '')
@@ -47,7 +49,7 @@ def said(b):
 
 
 lines = ['# Screen notes: AI in Data, Lesson 4 (version B on the self-study kit)', '',
-         'TEST DRAFT, 3 Dec 2026. Written by wawiwa-activities/ai-in-data/ai-in-data-l04-selfstudy-kit/planning/coach-notes.py from the lesson\'s content: what each screen shows, in the words of Talia\'s Mission Guide, and what the coach must not give. Never an answer key.', '']
+         'Live for learners (Talia allowed the coach, 5 Dec 2026; Dor approved 6 Dec). Written by wawiwa-activities/ai-in-data/ai-in-data-l04-selfstudy-kit/planning/coach-notes.py from the lesson\'s content: what each screen shows, in the words of Talia\'s Mission Guide, and what the coach must not give. Never an answer key.', '']
 for s in C['screens']:
     tpl, kind = s['template'], TYPE[s['coach']['kind']]
     head = ' · '.join(x for x in [s.get('eyebrow'), s.get('instruction')] if x)
@@ -58,9 +60,9 @@ for s in C['screens']:
         body = ['The opening screen of this mission (%s). %s' % (CH[s['chapter']], s['lead'])]
     elif tpl == 'video':
         body = ['An optional film: %s' % s['title']]
-    elif tpl == 'sortDeck':
-        body = ['Six changes to sort into %s: %s' % (', '.join(c['label'] for c in s['columns']), ' / '.join(c['text'] for c in s['cards']))]
-        guard = ['Do not say which class a change belongs to; point to the three questions that pick the class.']
+    elif tpl == 'gSort':
+        t, g = said(s['sort'])
+        body, guard = [t], [g]
     elif tpl == 'gQuiz':
         body = ['Question: %s Options: %s' % (s['question'], ' / '.join(o['label'] for o in s['options']))]
         guard = ['Never say which option is right, and never confirm or reject a choice; ask one question that helps the learner decide.']
