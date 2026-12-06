@@ -416,14 +416,26 @@ await arrive(page, 'K5');
 await goNext(page);
 await arrive(page, 'S26');
 {
-  // (2 Dec 2026) S26 is Noy's illustrated podcast film: no stops, Next opens when the film ends
+  // (6 Dec 2026, kit 0.2.10) S26 is the podcast stage: the film big, then in the corner beside the seven points, then
+  // big again; Next opens when the film ends
   const s = S.S26;
-  const head = await page.evaluate(() => ({ title: !!document.querySelector('.w-video-title'), label: document.querySelector('.w-video').getAttribute('aria-label') }));
-  expect(!head.title && head.label === s.title, `S26: the film is named "${head.label}" for screen readers, no title line on screen`);
-  await page.waitForFunction(() => document.querySelector('.w-video').readyState >= 2);
+  const head = await page.evaluate(() => ({ title: !!document.querySelector('.w-video-title'), label: document.querySelector('.w-video').getAttribute('aria-label'), mode: document.querySelector('.w-ps').dataset.mode }));
+  expect(!head.title && head.label === s.title && head.mode === 'big', `S26: the film is named "${head.label}" for screen readers, no title line on screen, the stage opens big`);
+  await page.waitForFunction(() => document.querySelector('.w-video').readyState >= 2 && document.querySelectorAll('.w-ps-tile').length === 7);
+  // a future tile does nothing and says so; the tiles are buttons with names
+  const tile7 = await page.evaluate(() => { const b = document.querySelector('.w-ps-tile[data-point="7"]'); return { dis: b.getAttribute('aria-disabled'), name: b.getAttribute('aria-label') }; });
+  expect(tile7.dis === 'true' && /Point 7 of 7/.test(tile7.name), `S26: an unheard tile is disabled: "${tile7.name}"`);
   await act(page, '[data-action="bigplay"]');
   await fast(page, () => document.querySelector('.w-next').dataset.locked === 'false', 'S26 end');
-  expect(await page.evaluate(() => document.querySelector('.w-stop-view').hidden), 'S26: the film ran to its end with no stop');
+  const end = await page.evaluate(() => ({ mode: document.querySelector('.w-ps').dataset.mode, lit: document.querySelectorAll('.w-ps-tile:not([aria-disabled])').length }));
+  expect(end.mode === 'big' && end.lit === 7, `S26: the film ran to its end, the stage big again, all ${end.lit} tiles heard`);
+  // the stage follows the time backwards too: point 3's card at 62 s, in the corner
+  const back = await page.evaluate(async () => { const v = document.querySelector('.w-video'); v.pause(); v.currentTime = 62; await new Promise((r) => v.addEventListener('seeked', r, { once: true })); await new Promise((r) => requestAnimationFrame(r)); const c = [...document.querySelectorAll('.w-ps-card')].find((x) => x.dataset.on === 'true'); return { mode: document.querySelector('.w-ps').dataset.mode, card: c?.querySelector('.w-ps-name').textContent }; });
+  expect(back.mode === 'corner' && back.card === 'Dominant players', `S26: seeking back to 62 s: corner, the card "${back.card}"`);
+  await act(page, '.w-ps-trbtn');
+  const tr = await page.evaluate(() => ({ open: !document.querySelector('.w-ps-tr').hidden, now: document.querySelector('.w-ps-tline[aria-current="true"]')?.textContent }));
+  expect(tr.open && /Then it's hard/.test(tr.now || ''), `S26: Transcript opens beside the film, the line said marked: "${(tr.now || '').slice(0, 40)}"`);
+  await expectLayout(page, 'S26 transcript open');
   await expectOpen(page, 'S26 ended');
   await goNext(page);
 }

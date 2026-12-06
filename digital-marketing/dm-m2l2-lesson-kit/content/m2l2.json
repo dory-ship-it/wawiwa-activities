@@ -172,7 +172,8 @@
         "fields": "Next, locked until every row has its card and is checked",
         "check": "Next, locked until you finish the check",
         "homeStop": "Next, locked until you open the home practice",
-        "last": "Next, locked: this is the last screen of the lesson"
+        "last": "Next, locked: this is the last screen of the lesson",
+        "podcastStage": "Next, locked until the podcast ends"
       },
       "need": {
         "single": "Choose an answer, then Check.",
@@ -200,7 +201,8 @@
         "infographic": "Open four elements to continue.",
         "fields": "Choose a card for every row, then Check.",
         "check": "Finish the check to continue.",
-        "homeStop": "Open the home practice to continue."
+        "homeStop": "Open the home practice to continue.",
+        "podcastStage": "Watch to the end to continue."
       },
       "needCards": "Place {n} more cards.",
       "needCards1": "Place the last card.",
@@ -3529,7 +3531,7 @@
     {
       "id": "S26",
       "chapter": "ch5",
-      "template": "video",
+      "template": "podcastStage",
       "step": {
         "verb": "Watch",
         "icon": "watch"
@@ -3545,31 +3547,22 @@
         "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)"
       ],
       "title": "A few broad observations: things worth arguing about",
-      "showTitle": false,
-      "ground": {
-        "kind": "darkblur"
-      },
       "media": {
-        "$comment": "Noy's illustrated podcast film (2 Dec 2026, made in another session: Self- Study/Digital Marketing/M2L2-podcast-illustrated). Two hosts talk through slide 26's seven observations; each observation appears as a card in the film. It replaces the audio podcast p1.mp3 (Dor: audio is never alone on a screen). Captions: the script's exact words, timed by local whisper word timings (Self- Study/Digital Marketing/M2L2-podcast-film: transcribe.py, build-captions.mjs). Noy will send an improved film: replace s26-podcast.mp4, rerun the two scripts for the captions, and update duration and length.",
-        "src": "assets/video/s26-podcast.mp4",
-        "poster": "assets/video/s26-podcast-poster.jpg",
+        "$comment": "The podcast stage (kit 0.2.10, Noy approved 3 and 6 Dec 2026): the hosts-only film from Self- Study/Digital Marketing/M2L2-podcast-illustrated/out/s26-podcast-stage.*. The stage draws the seven points from the cue file's points and their drawings (s26-podcast-stage-icons, beside the cue file); the phases (big, corner, big) come from its modes. duration equals the cue file's.",
+        "src": "assets/video/s26-podcast-stage.mp4",
+        "poster": "assets/video/s26-podcast-stage-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/s26-podcast.en.vtt"
+            "src": "assets/video/s26-podcast-stage.en.vtt"
           }
         ],
-        "cues": "assets/video/s26-podcast.cues.json",
-        "duration": 115.433,
-        "length": "1:55",
-        "temp": false,
-        "captionPlaces": []
+        "cues": "assets/video/s26-podcast-stage.cues.json",
+        "duration": 129.47
       },
-      "stops": [],
-      "advance": "after-video-end",
       "production": {
-        "note": "The illustrated podcast: slide 26's seven observations as a conversation between two hosts, the observation cards inside the film, the Wawiwa end card. The old audio podcast (p1.mp3 and its transcript) stays in assets/audio, unused."
+        "note": "Slide 26's seven observations as a conversation between two hosts, Grace and Daniel (made in another session, M2L2-podcast-illustrated). The film is big at the open and the close; during the talk it sits in the corner and each point grows on the stage as a card. Earlier versions (p1.mp3, s26-podcast.mp4) stay in assets, unused."
       },
       "tracking": [],
       "sources": [

@@ -4,6 +4,11 @@
 // The first state of a screen is its arrival. The helpers for the kit's screen types: tools/state-helpers.mjs.
 import { shift, sleep, click, clickAll, noNewTab, openWorkbook, deck, pick, tile, dimension, allGoals, playUntil, toStop, toEnd, stop, resume, pick2, nextRound, rounds2, row, audioAt, audioEnd, fields, doCheck, go } from '../tools/state-helpers.mjs';
 
+// (kit 0.2.10) the podcast stage at t seconds, paused (after the film was heard once: seeking is free)
+export async function psAt(p, t) {
+  await p.evaluate(async (x) => { const v = document.querySelector('.w-video'); v.pause(); v.currentTime = x; await new Promise((r) => v.addEventListener('seeked', r, { once: true })); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, t);
+  await sleep(300);
+}
 export async function allTiles(p, ga = false) {
   await tile(p, 1, ['y']);
   await tile(p, 2, ['web', 'social']);
@@ -155,10 +160,13 @@ export const STATES = [
   ['S24', 'answer, wrong pick', async (p) => pick2(p, 'ppc')],
   ['S24', 'answer, right pick', async (p) => pick2(p, 'social')],
   ['K5', 'two columns', async () => {}],
-  // (2 Dec 2026) S26 is Noy's illustrated podcast film, a film screen like S16
+  // (6 Dec 2026, kit 0.2.10) S26 is the podcast stage: the film big, then in the corner beside the points, then big again
   ['S26', 'ready', async () => {}],
-  ['S26', 'transcript open', async (p) => { await click(p, '.w-tr'); }],
+  ['S26', 'transcript open', async (p) => { await click(p, '.w-ps-trbtn'); }],
   ['S26', 'ended', async (p) => { await toEnd(p); }],
+  ['S26', 'corner, a card open', async (p) => { await toEnd(p); await psAt(p, 35); }],
+  ['S26', 'corner, between points', async (p) => { await toEnd(p); await psAt(p, 46); }],
+  ['S26', 'corner, transcript open', async (p) => { await toEnd(p); await psAt(p, 62); await click(p, '.w-ps-trbtn'); }],
   ['S26B', 'question', async () => {}],
   ['S26B', 'chosen', async (p) => click(p, '.d2-poll-opt[data-id="unsure"]')],
   /* The marketing funnel */

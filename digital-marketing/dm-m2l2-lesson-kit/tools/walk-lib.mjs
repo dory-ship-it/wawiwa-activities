@@ -139,7 +139,7 @@ export async function fast(p, done, what) {
     if (await p.evaluate(done)) return true;
     last = await p.evaluate((prev) => {
       const v = document.querySelector('.w-video');
-      if (document.querySelector('.w-stop-view').hidden && !v.ended && (v.paused || Math.abs(v.currentTime - prev) < 0.01)) { v.pause(); v.currentTime = v.currentTime; v.muted = true; v.playbackRate = 4; v.play().catch(() => {}); }
+      if (document.querySelector('.w-stop-view')?.hidden !== false && !v.ended && (v.paused || Math.abs(v.currentTime - prev) < 0.01)) { v.pause(); v.currentTime = v.currentTime; v.muted = true; v.playbackRate = 4; v.play().catch(() => {}); }
       return v.currentTime;
     }, last);
     await wait(500);

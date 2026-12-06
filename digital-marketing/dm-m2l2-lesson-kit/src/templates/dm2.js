@@ -21,12 +21,12 @@
 //   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=1ceeb049';
-import { glyph, icon } from '../icons.js?v=1ceeb049';
-import { letter } from '../tracking/index.js?v=1ceeb049';
-import { layout, picture, arrowNav } from './stage.js?v=1ceeb049';
-import { keyLine, boardEl, fill, headOf, floatBand, needLeft, beside } from './dm.js?v=1ceeb049';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=1ceeb049';
+import { h, fmt, resolveLink } from '../util.js?v=f92c9b70';
+import { glyph, icon } from '../icons.js?v=f92c9b70';
+import { letter } from '../tracking/index.js?v=f92c9b70';
+import { layout, picture, arrowNav } from './stage.js?v=f92c9b70';
+import { keyLine, boardEl, fill, headOf, floatBand, needLeft, beside } from './dm.js?v=f92c9b70';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=f92c9b70';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -501,7 +501,7 @@ export const podcast = {
     const playIcon = h('span', { class: 'd2-pod-playicon', 'aria-hidden': 'true' }, icon('play', { size: 30 }));
     const play = h('button', { class: 'd2-pod-play', type: 'button', 'aria-label': a.play, dataset: { action: 'audioPlay' } }, playIcon);
     const seek = h('input', { class: 'd2-pod-seek', type: 'range', min: '0', max: String(dur), step: '0.1', value: '0', 'aria-label': a.seek });
-    const time = h('span', { class: 'd2-pod-time', 'aria-hidden': 'true' }, fmt(a.seekText, { t: clock(0), d: clock(dur) }));
+    const time = h('span', { class: 'd2-pod-time', 'aria-hidden': 'true' }, `${clock(0)} / ${clock(dur)}`); // as in the films (Noy, 6 Dec 2026)
     const speedBtn = h('button', { class: 'd2-pod-chip', type: 'button', dataset: { action: 'audioSpeed' } });
     // (Noy, 20 Nov 2026: "the list repeats the podcast; are captions and a script not the same thing?") one text:
     // the script, line by line, the line being spoken marked. The slide's seven observations are the lines with a
@@ -522,7 +522,7 @@ export const podcast = {
       if (!audio.seeking) maxT = Math.max(maxT, t);
       seek.value = String(t);
       seek.setAttribute('aria-valuetext', fmt(a.seekText, { t: clock(t), d: clock(dur) }));
-      time.textContent = fmt(a.seekText, { t: clock(t), d: clock(dur) });
+      time.textContent = `${clock(t)} / ${clock(dur)}`;
       const k = cues.findIndex((x) => t >= x.t && t < x.end);
       lines.forEach((p, i) => {
         const on = i === k;

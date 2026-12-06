@@ -13,7 +13,42 @@
   "checkWhy": {
     "one": "Choose one first",
     "place": "Place every card to continue",
-    "red": "Move the red ones first"
+    "red": "Move the red ones first",
+    "highlight": "Use every marker first",
+    "spotCard": "Click a card first"
+  },
+  "footer": {
+    "locked": {
+      "highlight": "Next, locked until you check your card",
+      "spotCard": "Next, locked until you check your answer",
+      "voices": "Next, locked until you answer every voice and the sentence",
+      "gauge": "Next, locked until every row has an answer",
+      "podcastStage": "Next, locked until the podcast ends"
+    },
+    "need": {
+      "highlight": "Mark every field, then Check.",
+      "spotCard": "Click a card, then Check.",
+      "voices": "Answer every voice, then the sentence.",
+      "gauge": "Give every row a score, or ask.",
+      "podcastStage": "Watch to the end to continue."
+    }
+  },
+  "podcastStage": {
+    "controls": "Podcast controls",
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Seek",
+    "seekText": "{t} of {d}",
+    "seekAhead": "You can move ahead only to the part you have already watched.",
+    "speed": "Playback speed {x} times. Press to change.",
+    "speedChip": "{x}×",
+    "captions": "Captions",
+    "ccChip": "CC",
+    "transcript": "Transcript",
+    "points": "The points of the talk",
+    "tile": "Point {n} of {total}: {name}. Play from here",
+    "tileLater": "Point {n} of {total}: {name}. Not heard yet",
+    "card": "Point {n}: {name}. {text}"
   },
   "dm": {
     "chooseFirst": "Choose one first"

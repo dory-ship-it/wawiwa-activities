@@ -1,0 +1,275 @@
+{
+  "id": "s26-podcast-stage",
+  "duration": 129.47,
+  "title": "Seven observations worth arguing about",
+  "speakers": {
+    "A": "Grace · Host",
+    "B": "Daniel · Guest"
+  },
+  "modes": [
+    {
+      "t": 0,
+      "mode": "big"
+    },
+    {
+      "t": 29.27,
+      "mode": "corner"
+    },
+    {
+      "t": 116.3,
+      "mode": "big"
+    }
+  ],
+  "points": [
+    {
+      "n": 1,
+      "name": "Market education",
+      "text": "An expensive strategy. Where demand already exists, focus on meeting it.",
+      "icon": "s26-podcast-stage-icons/obs-1.svg",
+      "t": 29.866,
+      "end": 43.589
+    },
+    {
+      "n": 2,
+      "name": "Long-tail SEO",
+      "text": "It takes a lot of time and a lot of new content. It is not a shortcut.",
+      "icon": "s26-podcast-stage-icons/obs-2.svg",
+      "t": 48.149,
+      "end": 55.483
+    },
+    {
+      "n": 3,
+      "name": "Dominant players",
+      "text": "Competing against major players or monopolies is hard.",
+      "icon": "s26-podcast-stage-icons/obs-3.svg",
+      "t": 59.794,
+      "end": 69.885
+    },
+    {
+      "n": 4,
+      "name": "Viral marketing",
+      "text": "Not a stable or predictable business model.",
+      "icon": "s26-podcast-stage-icons/obs-4.svg",
+      "t": 74.175,
+      "end": 87.538
+    },
+    {
+      "n": 5,
+      "name": "Several channels",
+      "text": "Spread the investment across several marketing channels.",
+      "icon": "s26-podcast-stage-icons/obs-5.svg",
+      "t": 87.538,
+      "end": 92.464
+    },
+    {
+      "n": 6,
+      "name": "Channel synergy",
+      "text": "Social sharing helps SEO. Organic optimisation helps paid conversion.",
+      "icon": "s26-podcast-stage-icons/obs-6.svg",
+      "t": 92.464,
+      "end": 104.926
+    },
+    {
+      "n": 7,
+      "name": "A clear purpose",
+      "text": "Without a clear purpose, a website or online activity gets no results.",
+      "icon": "s26-podcast-stage-icons/obs-7.svg",
+      "t": 104.926,
+      "end": 111.698
+    }
+  ],
+  "items": [
+    {
+      "t": 6.6,
+      "end": 9.15,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Hi everyone, and welcome back. I'm Grace.",
+      "obs": null
+    },
+    {
+      "t": 9.7,
+      "end": 17.248,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "With me today is Daniel. He works on marketing plans every day, so he's seen a lot of them go right, and wrong. Daniel, welcome!",
+      "obs": null
+    },
+    {
+      "t": 17.848,
+      "end": 19.7,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Thanks, Grace. It's really good to be here.",
+      "obs": null
+    },
+    {
+      "t": 20.25,
+      "end": 27.152,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "So today we're going through a few broad observations about marketing, and some things worth arguing about. Ready?",
+      "obs": null
+    },
+    {
+      "t": 27.652,
+      "end": 29.566,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Ready. Let's start with the expensive one.",
+      "obs": null
+    },
+    {
+      "t": 29.966,
+      "end": 31.056,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Market education?",
+      "obs": 1
+    },
+    {
+      "t": 31.336,
+      "end": 36.634,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Exactly. Market education is an expensive strategy, because you have to create the demand first.",
+      "obs": null
+    },
+    {
+      "t": 37.034,
+      "end": 43.389,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "So where the demand already exists, you concentrate on it, and find a focused way to meet it. Right?",
+      "obs": null
+    },
+    {
+      "t": 43.689,
+      "end": 47.849,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Right. And what about SEO? A lot of people treat it like a free shortcut.",
+      "obs": null
+    },
+    {
+      "t": 48.249,
+      "end": 55.133,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Honestly, it isn't. Long-tail organic traffic takes a lot of time, and a lot of newly created content.",
+      "obs": 2
+    },
+    {
+      "t": 55.583,
+      "end": 59.444,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Fair enough. And what if the market already has one giant in it?",
+      "obs": null
+    },
+    {
+      "t": 59.894,
+      "end": 64.717,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Then it's hard. Competing against major players, monopolies or dominant players is hard.",
+      "obs": 3
+    },
+    {
+      "t": 65.217,
+      "end": 69.585,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "So you'd look at partnerships, a different business model, or a really large budget.",
+      "obs": null
+    },
+    {
+      "t": 69.985,
+      "end": 73.725,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Exactly. Now here's one I want your take on. What about going viral?",
+      "obs": null
+    },
+    {
+      "t": 74.275,
+      "end": 79.534,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Hmm. I'd say viral marketing and social networks are not stable or predictable business models.",
+      "obs": 4
+    },
+    {
+      "t": 79.754,
+      "end": 82.9,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Hold on, really? Virality isn't a business model at all?",
+      "obs": null
+    },
+    {
+      "t": 83.3,
+      "end": 87.038,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "You can't plan a business on it. That's my argument. What do you think?",
+      "obs": null
+    },
+    {
+      "t": 87.638,
+      "end": 92.164,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Okay, I'll give you that. So we spread the investment across several marketing channels.",
+      "obs": 5
+    },
+    {
+      "t": 92.564,
+      "end": 99.948,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Yes, and we make them work together. Social sharing helps SEO, and organic optimisation helps paid keyword conversion.",
+      "obs": 6
+    },
+    {
+      "t": 100.398,
+      "end": 104.576,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "So the channels keep feeding each other. I like that. And the last one?",
+      "obs": null
+    },
+    {
+      "t": 105.026,
+      "end": 111.248,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "This one's simple. It's difficult to get results if the website or the online activity doesn't have a clear purpose.",
+      "obs": 7
+    },
+    {
+      "t": 111.798,
+      "end": 116.201,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Which is exactly where the next module starts. You're going to build that website.",
+      "obs": null
+    },
+    {
+      "t": 116.701,
+      "end": 119.325,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Good luck with it. And thanks again for having me.",
+      "obs": null
+    },
+    {
+      "t": 119.825,
+      "end": 123.969,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Thank you, Daniel. And thanks, everyone, for listening. See you next time!",
+      "obs": null
+    }
+  ]
+}
