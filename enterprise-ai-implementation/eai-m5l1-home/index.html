@@ -339,7 +339,7 @@ function callProxy(kind, call){
   var timer = ctl && setTimeout(function(){ ctl.abort(); }, CALL_TIMEOUT_MS);
   return fetch(LIVE.proxy_url, { method:'POST', headers:{'Content-Type':'application/json'},
     signal: ctl?ctl.signal:undefined,
-    body: JSON.stringify({kind:kind, system:system(), grounding:LIVE.grounding, call:call,
+    body: JSON.stringify({kind:kind, system:system(), grounding:LIVE.grounding, call:callText(call),
       session:{used_tokens:usedTokens}})
   }).then(function(r){ if(timer) clearTimeout(timer);
     return r.json().then(function(d){
@@ -386,11 +386,30 @@ var NOTE_OFF='Checked against this lesson\'s rubric on this device.';
 /* mode: 'live'    the reply came back from the proxy
    'offline' a genuine fallback, proxy unreachable or token cap reached
    'plain'   a local pre-check before any call was made, so it claims neither */
+/* Line breaks (Shikama, Orlab, 16 Sep 2026: line-break characters shown in the
+   coach when asking in Japanese). A line break the model writes as text (a
+   literal "\\n", "\\r\\n" or "<br>") becomes a real one; text in `backticks` stays. */
+function normReply(txt){
+  var parts=String(txt==null?'':txt).split('`');
+  for(var i=0;i<parts.length;i+=2){
+    parts[i]=parts[i].replace(/\r\n?/g,'\n').replace(/\\r\\n|\\n/g,'\n').replace(/<br\s*\/?>/gi,'\n');
+  }
+  return parts.join('`').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+/* The coach call goes to the proxy as text. An object here reached the model
+   as "[object Object]", so the coach never saw the answer. */
+function callText(call){
+  if(call==null) return '';
+  if(typeof call!=='object') return String(call);
+  return Object.keys(call).map(function(k){
+    var v=call[k]; return k+': '+(typeof v==='string'?v:JSON.stringify(v));
+  }).join('\n');
+}
 function render(el, txt, mode){
   el.hidden=false;
   var note = mode==='live' ? NOTE_LIVE : (mode==='offline' ? NOTE_OFF : '');
   el.innerHTML='<div class="ch"><span class="mark"><svg viewBox="0 0 24 24"><path d="M12 3.6l1.55 4.85L18.4 10l-4.85 1.55L12 16.4l-1.55-4.85L5.6 10l4.85-1.55z"/></svg></span><b>Coach</b></div>'
-    + '<p class="body">'+String(txt).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</p>'
+    + '<p class="body">'+normReply(txt).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</p>'
     + (note?'<span class="note">'+note+'</span>':'');
 }
 document.querySelectorAll('button.coach').forEach(function(btn){
