@@ -75,8 +75,20 @@ function serve() {
     if (p.endsWith('/')) p += 'index.html';
     const file = normalize(join(root, p));
     if (!file.startsWith(root) || !existsSync(file) || statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
-    res.writeHead(200, { 'Content-Type': MIME[extname(file).slice(1)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
-    createReadStream(file).pipe(res);
+    // byte ranges, as GitHub Pages serves them: a browser reads a video whose index sits at the end of the file that way
+    const size = statSync(file).size;
+    const head = { 'Content-Type': MIME[extname(file).slice(1)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (m && (m[1] || m[2])) {
+      const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+      const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+      if (start >= size || start > end) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }); res.end(); return; }
+      res.writeHead(206, { ...head, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
+      if (req.method === 'HEAD') res.end(); else createReadStream(file, { start, end }).pipe(res);
+      return;
+    }
+    res.writeHead(200, { ...head, 'Content-Length': size });
+    if (req.method === 'HEAD') res.end(); else createReadStream(file).pipe(res);
   });
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve({ server, base: `http://127.0.0.1:${server.address().port}` })));
 }

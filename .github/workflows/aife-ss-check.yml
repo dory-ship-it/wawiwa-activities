@@ -25,7 +25,8 @@ jobs:
       - name: Install the test driver (puppeteer-core; uses the runner's Google Chrome)
         run: npm ci
       # 22 screens, referenced files, footer rules, source fixes and media cuts in place, and the Portuguese
-      # files exactly what tools/build-pt.mjs builds (0 untranslated runs, 46 caption cues per language)
+      # files exactly what tools/build-pt.mjs builds (0 untranslated runs, 52 caption cues per language), every
+      # voice track of i18n/voice.json with a voice id and a script
       - name: Validate content, captions and translations
         run: npm run check
       # every screen, layer and state at desktop and phone size: no clipped or covered text, nothing under
