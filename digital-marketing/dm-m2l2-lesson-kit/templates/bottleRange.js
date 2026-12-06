@@ -7,9 +7,9 @@
 // Content: instruction, hint, keyLine, range { bg, alt }, dimensions [{ id, n, name, icon, question, values, insight,
 //   media { kind: bars | picture | searches | narration | map | animation | feed | calendar, label, ... } }],
 //   rangeUi { open, back, seeAll, done, table, cols[3], hit, miss, throwAt, example, listen, pause, resume, again, replay }.
-import { h, fmt, reducedMotion } from '../src/util.js?v=8f14112f';
-import { icon } from '../src/icons.js?v=8f14112f';
-import { layout } from '../src/templates/stage.js?v=8f14112f';
+import { h, fmt, reducedMotion } from '../src/util.js?v=a2b03ffd';
+import { icon } from '../src/icons.js?v=a2b03ffd';
+import { layout } from '../src/templates/stage.js?v=a2b03ffd';
 
 // every colour comes from lesson.css (--br-* tokens), read once at mount
 const C = {};

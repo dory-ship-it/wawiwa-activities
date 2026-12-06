@@ -11,10 +11,10 @@
 // Content: instruction, context { lead, rest }, notesLabel, penLabel, labels [{ id, name, answer, why }] (the markers),
 // targets [{ id, text, card }] (the sentences; card: the line on the card), card { title, sub, rows: [{ marker } or
 // { label, value }] }, model { link, title, sub, close, rows: [{ label, value }] }, feedback { correct, retry }, hint.
-import { h, reducedMotion } from '../util.js?v=8f14112f';
-import { glyph } from '../icons.js?v=8f14112f';
-import { layout } from '../templates/stage.js?v=8f14112f';
-import { checkButton } from '../templates/decision.js?v=8f14112f';
+import { h, reducedMotion } from '../util.js?v=a2b03ffd';
+import { glyph } from '../icons.js?v=a2b03ffd';
+import { layout } from '../templates/stage.js?v=a2b03ffd';
+import { checkButton } from '../templates/decision.js?v=a2b03ffd';
 
 const NS = 'http://www.w3.org/2000/svg';
 // the highlighter, drawn: a coloured cap, the navy body with a coloured band, the chisel tip (colours from CSS)
