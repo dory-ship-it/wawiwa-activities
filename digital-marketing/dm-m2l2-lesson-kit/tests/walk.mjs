@@ -166,9 +166,9 @@ await arrive(page, 'K1');
     await page.waitForFunction(() => !document.querySelector('.br-scrim').hidden, { timeout: 6000 });
     await wait(900);
     const c = await page.evaluate(() => ({ title: document.querySelector('.br-title').textContent, q: document.querySelector('.br-q > p:last-child').textContent, chips: [...document.querySelectorAll('.br-chips li')].map((x) => x.textContent), insight: document.querySelector('.br-i > p:last-child').textContent,
-      kind: document.querySelector('.br-kind').textContent, media: !!document.querySelector('.br-media > *'), focus: document.activeElement?.dataset.action }));
+      kind: document.querySelector('.br-card').dataset.kind, label: !!document.querySelector('.br-kind'), media: !!document.querySelector('.br-media > *'), focus: document.activeElement?.dataset.action }));
     kinds.add(c.kind);
-    expect(c.title === `${d.n} · ${d.name}` && c.q === d.question && c.chips.join('|') === d.values.join('|') && c.insight === d.insight && c.media && c.focus === 'rangeBack',
+    expect(c.title === `${d.n} · ${d.name}` && c.q === d.question && c.chips.join('|') === d.values.join('|') && c.insight === d.insight && c.media && !c.label && c.focus === 'rangeBack',
       `K1 bottle ${d.n}: the card "${c.title}" (${c.kind}) with the slide's question, values and insight, focus on its button`);
     const n = await nextState(page);
     expect(n.locked === (i < dims.length - 1), `K1: Next ${i < dims.length - 1 ? 'still locked' : 'unlocked'} after ${i + 1} of 8`);

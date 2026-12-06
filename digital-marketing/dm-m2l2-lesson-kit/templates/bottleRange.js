@@ -7,9 +7,9 @@
 // Content: instruction, hint, keyLine, range { bg, alt }, dimensions [{ id, n, name, icon, question, values, insight,
 //   media { kind: bars | picture | searches | narration | map | animation | feed | calendar, label, ... } }],
 //   rangeUi { open, back, seeAll, done, table, cols[3], hit, miss, throwAt, example, listen, pause, resume, again, replay }.
-import { h, fmt, reducedMotion } from '../src/util.js?v=843229d9';
-import { icon } from '../src/icons.js?v=843229d9';
-import { layout } from '../src/templates/stage.js?v=843229d9';
+import { h, fmt, reducedMotion } from '../src/util.js?v=8f14112f';
+import { icon } from '../src/icons.js?v=8f14112f';
+import { layout } from '../src/templates/stage.js?v=8f14112f';
 
 // every colour comes from lesson.css (--br-* tokens), read once at mount
 const C = {};
@@ -271,11 +271,12 @@ export const bottleRange = {
     function openCard(b) {
       lastKey = document.activeElement;
       current?.stop?.();
-      const m = media(b.media, ui); current = m;
+      // (Noy, 6 Dec 2026) no "Chart" / "Map" label on the card: it looked like a button; the kind stays as data
+      const m = media(b.media, ui); current = m; card.dataset.kind = b.media.kind;
       const all = opened.size === dims.length;
       const cont = h('button', { class: 'w-btn br-cont', type: 'button', dataset: { action: 'rangeBack' } }, h('span', {}, all ? ui.seeAll : ui.back), icon('arrow-right', { size: 18 }));
       cont.addEventListener('click', () => { current?.stop?.(); if (all) openTable(); else close(); });
-      show(h('div', { class: 'br-head' }, h('span', { class: 'br-badge', 'aria-hidden': 'true' }, icon(b.icon, { size: 26 })), h('h2', { id: 'br-title', class: 'br-title' }, `${b.n} · ${b.name}`), h('span', { class: 'br-kind' }, b.media.label)),
+      show(h('div', { class: 'br-head' }, h('span', { class: 'br-badge', 'aria-hidden': 'true' }, icon(b.icon, { size: 26 })), h('h2', { id: 'br-title', class: 'br-title' }, `${b.n} · ${b.name}`)),
         h('div', { class: 'br-body' }, h('div', { class: 'br-media' }, m),
           h('div', { class: 'br-stack' }, tile('br-q', 'help-circle', ctx.ui.dm.question, h('p', {}, b.question)), tile('br-v', 'eye', ctx.ui.dm.values, h('ul', { class: 'br-chips' }, b.values.map((v) => h('li', {}, v)))), tile('br-i', 'lightbulb', ctx.ui.dm.insight, h('p', {}, b.insight)))),
         h('div', { class: 'br-foot' }, h('span', { class: 'br-foot-count' }, fmt(ui.count, { i: opened.size, n: dims.length })), cont));
