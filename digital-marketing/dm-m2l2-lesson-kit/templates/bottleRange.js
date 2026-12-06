@@ -7,9 +7,9 @@
 // Content: instruction, hint, keyLine, range { bg, alt }, dimensions [{ id, n, name, icon, question, values, insight,
 //   media { kind: bars | picture | searches | narration | map | animation | feed | calendar, label, ... } }],
 //   rangeUi { open, back, seeAll, done, table, cols[3], hit, miss, throwAt, example, listen, pause, resume, again, replay }.
-import { h, fmt, reducedMotion } from '../src/util.js?v=e4fdc225';
-import { icon } from '../src/icons.js?v=e4fdc225';
-import { layout } from '../src/templates/stage.js?v=e4fdc225';
+import { h, fmt, reducedMotion } from '../src/util.js?v=843229d9';
+import { icon } from '../src/icons.js?v=843229d9';
+import { layout } from '../src/templates/stage.js?v=843229d9';
 
 // every colour comes from lesson.css (--br-* tokens), read once at mount
 const C = {};
@@ -54,7 +54,8 @@ function media(m, ui) {
     const ring = (r, c, k) => `<circle cx="260" cy="120" r="${r}" fill="none" stroke="${c}" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;${k};1" dur="2.6s" begin="indefinite" fill="freeze"/></circle>`;
     const svg = svgEl(`<svg class="br-svg" viewBox="0 0 520 240" role="img" aria-label="${m.alt}">${dots}${words}${ring(34, C.white, 0.7)}${ring(18, C.tq, 0.75)}<text x="260" y="204" fill="${C.white}" font-size="19" font-weight="800" text-anchor="middle" opacity="0" ${F}>${m.end}<animate attributeName="opacity" values="0;0;1" keyTimes="0;.8;1" dur="2.6s" begin="indefinite" fill="freeze"/></text></svg>`);
     const run = () => svg.querySelectorAll('animate').forEach((a) => a.beginElement());
-    const again = h('button', { class: 'w-btn br-replay', type: 'button' }, icon('play', { size: 14 }), h('span', {}, ui.replay));
+    // (Noy, 6 Dec 2026: "Play again" covered a word) a small round replay arrow in the corner, its name for screen readers
+    const again = h('button', { class: 'br-replay', type: 'button', 'aria-label': ui.replay, title: ui.replay }, icon('rotate-ccw', { size: 18 }));
     again.addEventListener('click', run);
     const wrap = h('div', { class: 'br-anim' }, svg, again);
     wrap.start = () => setTimeout(run, reducedMotion() ? 0 : 350);
@@ -171,7 +172,20 @@ export const bottleRange = {
     function drawBottle(b, now) {
       const st = b.st;
       cx.save(); cx.translate(b.x, b.y); cx.scale(BS, BS);
-      if (b.broken) { cx.fillStyle = st.glass; cx.globalAlpha = 0.85; cx.beginPath(); cx.moveTo(-15, 0); cx.lineTo(-13, -14); cx.lineTo(-6, -8); cx.lineTo(-1, -20); cx.lineTo(5, -9); cx.lineTo(11, -16); cx.lineTo(15, 0); cx.closePath(); cx.fill(); cx.restore(); cx.globalAlpha = 1; return; }
+      // (Noy, 6 Dec 2026: the stump did not look like glass) a broken bottle leaves loose shards lying on the plank,
+      // scattered, of different sizes, each with a glint; the same scatter every time for the same bottle
+      if (b.broken) {
+        b.bits = b.bits || (() => { let s = 97 + b.k * 131; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647); return Array.from({ length: 9 + (b.k % 3) }, () => { const r = 3.5 + rnd() * 8, n = 3 + Math.floor(rnd() * 3); return { x: (rnd() - 0.5) * 74, y: -1 - rnd() * 4, rot: rnd() * 6.3, flat: 0.45 + rnd() * 0.45, pts: Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.28 + rnd() * 0.9; const rr = r * (0.55 + rnd() * 0.6); return [Math.cos(a) * rr, Math.sin(a) * rr]; }) }; }); })();
+        for (const p of b.bits) {
+          cx.save(); cx.translate(p.x, p.y); cx.scale(1, p.flat); cx.rotate(p.rot);
+          cx.beginPath(); p.pts.forEach(([x, y], i) => (i ? cx.lineTo(x, y) : cx.moveTo(x, y))); cx.closePath();
+          cx.fillStyle = st.glass; cx.globalAlpha = 0.92; cx.fill();
+          cx.globalAlpha = 1; cx.strokeStyle = 'rgba(20,8,0,.7)'; cx.lineWidth = 1; cx.stroke();
+          cx.strokeStyle = 'rgba(255,255,255,.75)'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(p.pts[0][0], p.pts[0][1]); cx.lineTo(p.pts[1][0], p.pts[1][1]); cx.stroke();
+          cx.restore();
+        }
+        cx.restore(); return;
+      }
       cx.translate(0, b.hover ? -5 : 0); cx.rotate(((reduce ? 0 : Math.sin(now / 900 + b.k) * 0.7) * Math.PI) / 180);
       cx.fillStyle = 'rgba(30,12,0,.45)'; cx.beginPath(); cx.ellipse(6, 1, 22, 4.5, 0, 0, 7); cx.fill();
       const body = bottlePath(st);

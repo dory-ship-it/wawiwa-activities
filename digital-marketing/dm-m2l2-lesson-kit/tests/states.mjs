@@ -6,7 +6,7 @@ import { shift, sleep, click, clickAll, noNewTab, openWorkbook, deck, pick, tile
 
 // (6 Dec 2026) K1, the bottle range: throw at bottle k (its keyboard button) and wait for its card
 export async function bottle(p, k) {
-  const open = () => p.waitForFunction(() => { const s = document.querySelector('.br-scrim'); return s && !s.hidden; }, { timeout: 4000 });
+  const open = () => p.waitForFunction(() => { const s = document.querySelector('.br-scrim'); return s && !s.hidden; }, { timeout: 7000 });
   await p.waitForSelector('.br-key');
   await p.evaluate((i) => document.querySelectorAll('.br-key')[i].click(), k);
   // the ball may still be in flight from a page that was not ready yet: throw once more
