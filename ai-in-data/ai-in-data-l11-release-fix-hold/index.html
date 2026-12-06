@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release, Fix or Hold?</title>
+<style>
+:root{--navy:#1F2F5C;--gold:#B88A1E;--ok:#2A7C52;--bad:#B03A4E;--bg:#F6F7FB}
+*{box-sizing:border-box}body{margin:0;font-family:Calibri,Segoe UI,Arial,sans-serif;background:var(--bg);color:#222}
+header{background:var(--navy);color:#fff;padding:18px 28px;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:28px}header p{margin:4px 0 0;color:#e8d9a8}
+main{max-width:860px;margin:24px auto;padding:0 20px}
+.card{background:#fff;border:1px solid #d5d9e6;border-radius:10px;padding:24px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.meta{color:#667;font-size:18px;margin-bottom:10px}
+.case{font-size:24px;line-height:1.4;margin:0 0 20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+button{font:inherit;font-size:20px;padding:12px 26px;border-radius:8px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;min-width:130px}
+button:hover:not(:disabled){background:var(--navy);color:#fff}button:disabled{cursor:default;opacity:.7}
+.res{margin-top:20px;padding:14px 16px;border-radius:8px;font-size:20px;line-height:1.4;display:none}
+.res.ok{background:#e6f3ec;border-left:6px solid var(--ok)}.res.no{background:#fbe9ec;border-left:6px solid var(--bad)}
+.next{margin-top:16px;display:none;background:var(--gold);border-color:var(--gold);color:#fff}
+.score{font-size:30px;color:var(--navy);margin:0 0 8px}
+footer{text-align:center;color:#667;font-size:16px;padding:24px}
+</style></head><body>
+<header><h1>Release, Fix or Hold?</h1><p>Lesson 11 · Class activity · ungraded · open this file in any browser</p></header>
+<main><div class="card" id="card"></div></main>
+<footer>© 2026 Wawiwa Tech Ltd. All rights reserved.</footer>
+<script>
+const cases=[{"t": "Version v2 passes 8 of 8 tests. Each test ran in a fresh chat. The expected answers were written first. The owner and version are named.", "a": "Release", "w": "The evidence is complete: expected first, all 8 re-run, one owner, one version. Release it and keep the tests for the next change."}, {"t": "Eight rows are filled in. The Expected column was typed after the assistant answered, copied from its replies.", "a": "Hold", "w": "These are not tests. An expected answer written after the output cannot fail. Hold the release, write expected answers from the policy, and run again."}, {"t": "A safety rule blocks the injection test. The full re-run shows the plain thank-you case now fails: 6 of 8 pass.", "a": "Fix", "w": "The failure is known and so is the place: the new rule in the instructions is too broad. Narrow it, save a new version and re-run all 8."}, {"t": "A one-line change was made to v2. All 8 tests were run again, including the ones that passed. Still 8 of 8, and the old results are saved next to the new ones.", "a": "Release", "w": "A change followed by a full re-run with the old results kept is how a release stays safe. Nothing is missing."}, {"t": "The log says 8 of 8, but 3 rows have an empty Actual cell marked Pass.", "a": "Hold", "w": "No output means Not run, never Pass. The real result is 5 of 8 with 3 not run. Hold until those rows are run."}, {"t": "v1 gives the right decision on all 8 tests, but the reply shape changes from case to case: one line, a paragraph, a decision with no label.", "a": "Fix", "w": "The decisions are right and the output rule is missing. Add the exact output line to the instructions, then re-run all 8."}];
+let i=0,score=0;
+const card=document.getElementById('card');
+function show(){
+ if(i>=cases.length){card.innerHTML='<p class="score">Score: '+score+' of '+cases.length+'</p><p class="case">Release when the evidence is complete. Fix when you know the failure and where to fix it. Hold when the evidence itself is missing.</p><button onclick="i=0;score=0;show()">Play again</button>';return}
+ const c=cases[i];
+ card.innerHTML='<div class="meta">Case '+(i+1)+' of '+cases.length+'</div><p class="case"></p><div class="btns"><button>Release</button><button>Fix</button><button>Hold</button></div><div class="res" id="res"></div><button class="next" id="next">'+(i==cases.length-1?'See score':'Next case')+'</button>';
+ card.querySelector('.case').textContent=c.t;
+ const bs=card.querySelectorAll('.btns button');
+ bs.forEach(b=>b.onclick=()=>{
+  bs.forEach(x=>x.disabled=true);
+  const ok=b.textContent===c.a; if(ok)score++;
+  const r=document.getElementById('res'); r.style.display='block'; r.className='res '+(ok?'ok':'no');
+  r.textContent=(ok?'Right. ':'Not this one. The answer is '+c.a+'. ')+c.w;
+  const n=document.getElementById('next'); n.style.display='inline-block'; n.onclick=()=>{i++;show()};
+ });
+}
+show();
+</script></body></html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 10 · Mission Guide</title><style>
+:root{--navy:#0B1F3A;--navy2:#142B4D;--gold:#D4A62A;--paper:#FBF8EF;--ink:#1B2430;--ok:#1F7A4D;--bad:#A33A2B}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px}
+header{background:var(--navy);color:#fff;padding:28px 20px;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:28px}header p{margin:6px 0 0;color:#E9D9A5}
+nav{background:var(--navy2);padding:8px 20px;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;font-size:14px;padding:4px 10px;border:1px solid var(--gold);border-radius:14px}
+main{max-width:860px;margin:0 auto;padding:10px 20px 40px}
+section{background:#fff;border:1px solid #E3DCC4;border-left:6px solid var(--gold);border-radius:8px;padding:18px 22px;margin:22px 0}
+h2{color:var(--navy);margin:0 0 4px;font-size:23px}
+.meta{color:#6B5B1E;font-size:14px;margin-bottom:10px}
+h3{color:var(--navy);margin:16px 0 6px;font-size:17px;text-transform:uppercase;letter-spacing:.04em}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:12px;padding:2px 8px;border-radius:4px;margin-right:6px}
+ol,ul{padding-left:22px}li{margin:4px 0}
+details.prompt{background:var(--navy);color:#fff;border-radius:6px;margin:8px 0}
+details.prompt summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--gold)}
+details.prompt pre{margin:0;padding:10px 14px 14px;white-space:pre-wrap;font-family:Consolas,monospace;font-size:14px;color:#F4F1E4}
+.card{background:#FFF9E3;border:1px solid var(--gold);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card.learn{background:#EEF3FA;border-color:#9DB2D0}
+.stuck{background:#FBEDE9;border:1px solid #DDA79D;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:15px}
+.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 12px;border:1px solid #B9B29A;background:#fff;border-radius:6px;font-size:16px;cursor:pointer}
+.opt:hover{border-color:var(--navy)}
+.opt.right{background:#E2F3EA;border-color:var(--ok)}.opt.wrong{background:#F8E1DD;border-color:var(--bad)}
+.fb{display:none;margin-top:6px;font-size:15px}
+.reveal{background:var(--navy);color:var(--gold);border:0;border-radius:5px;padding:6px 12px;cursor:pointer;font-weight:700}
+.ans{display:none;margin-top:8px;padding:8px 12px;background:#E2F3EA;border-left:4px solid var(--ok)}
+.ai{background:#F3F3F3;border-left:4px solid #888;padding:8px 12px;white-space:pre-wrap;font-size:15px;margin:8px 0}
+.fix{background:#E2F3EA;border-left:4px solid var(--ok);padding:8px 12px;white-space:pre-wrap;font-size:15px;margin:8px 0}
+.pr{background:var(--navy);color:#F4F1E4;padding:8px 12px;white-space:pre-wrap;font-family:Consolas,monospace;font-size:14px;border-radius:6px;margin:8px 0}
+.ladder li{margin:3px 0}
+footer{text-align:center;color:#666;font-size:13px;padding:20px}
+.print-note{display:none}
+</style></head><body>
+<header><h1>Lesson 10 · The Report That Must Refresh</h1><p>AI for Smarter Data Work · Self-study Mission Guide · Skill 6 Recurring Report</p></header><nav><a href="#start">Start</a><a href="#m1">M1</a><a href="#m2">M2</a><a href="#m3">M3</a><a href="#m4">M4</a><a href="#m5">M5</a><a href="#m6">M6</a><a href="#m7">M7</a><a href="#m8">M8</a><a href="#m9">M9</a><a href="#r1">Replay 1</a><a href="#r2">Replay 2</a><a href="#close">Close</a></nav><main>
+<section id="start"><h2>Start · The Report That Must Refresh</h2><div class="meta">About 6 minutes</div>
+<p>You will build one monthly report for a fictional support team, Sonoran Service Desk West, and make it survive a second month. You finish with a tested Skill 6 Recurring Report and your own Capstone Entry 10.</p>
+<p>Open <strong>S10-Practice-Workbook-v4.xlsx</strong> in Google Sheets now. You type only in yellow cells. The prompts you will use are also in <strong>S10-Prompt-Library-v4.docx</strong>. Never edit the Raw tab except to paste the November batch under the last October row.</p>
+<p>Your finished report has four tabs with four jobs: Raw (untouched), Clean (fixed), Calculations (the counting), Output (what the manager reads). It carries an owner and a version.</p>
+<h3>Troubleshooting Ladder</h3><p>When something goes wrong, climb one step at a time.</p><ol class="ladder"><li>Read the output against the request. What exactly is wrong?</li><li>Check the context. Did it read the file, the right tab, all the rows?</li><li>Narrow the task to one step and one example.</li><li>Show evidence: paste the row, the screenshot, the expected result.</li><li>Start a fresh chat with a short handoff summary.</li><li>Change the tool mode or the model.</li><li>Do it with a formula or by hand, and ask whether AI was the right tool.</li></ol>
+<div class="card" id="q0" data-ans="1" data-why="A fixed range counts what it covers and stays quiet about the rest. The number looks normal. That is what makes it dangerous, and it is why this lesson tests every report on a second month."><span class="tag">CHECK</span>Predict first. A colleague&#x27;s formula counts rows 2 to 50. You paste 30 new rows under row 45, so the data now ends at row 75. What does the formula count?<button class="opt" data-q="q0" data-i="0">A. All 30 new rows</button><button class="opt" data-q="q0" data-i="1">B. Only 5 of them, rows 46 to 50, and it shows no error</button><button class="opt" data-q="q0" data-i="2">C. Nothing, it shows an error</button><div class="fb"></div></div>
+<p><strong>Optional video: coming soon.</strong></p>
+</section>
+<section id="m1"><h2>Mission 1 · Map the Pipeline to the Cards</h2><div class="meta">About 14 minutes in total · Try about 8 minutes</div>
+<h3>Try</h3><ol><li>Open the Metric_Cards tab. Read the three cards: Tickets Received, Tickets Closed, Closure Rate.</li><li>For each card, find its source field in the Raw tab. Write the column letter on a sticky note: Period, Ticket_ID, Status.</li><li>Open the tabs in order and say each tab&#x27;s job in five words: Raw, Clean, Calculations, Output.</li></ol>
+<div class="card" id="q1" data-ans="0" data-why="Raw stays untouched, Clean fixes types and owners, Calculations counts, Output is what the manager reads."><span class="tag">CHECK</span>Which tab holds the formulas that turn tickets into KPIs?<button class="opt" data-q="q1" data-i="0">A. Calculations</button><button class="opt" data-q="q1" data-i="1">B. Raw</button><button class="opt" data-q="q1" data-i="2">C. Output</button><div class="fb"></div></div>
+<p><strong>Check your result.</strong> Self_Check, level A: nothing to type yet. You are ready when you can name the source field of all three cards.</p>
+<h3>Learn</h3>
+<div class="card learn"><strong>A report is a pipeline.</strong> Raw is the data exactly as it arrived. Clean repairs types and adds owners. Calculations holds the formulas. Output holds the KPIs, the rules and the sentences. Each tab does one job, so a mistake has one place to live.</div>
+<div class="card learn"><strong>The cards come first.</strong> A KPI is a card before it is a formula. Closure Rate means Closed divided by Received for the same Period. If the card is missing, the AI will invent a definition.</div>
+<div class="card learn"><strong>Rule.</strong> Rules decide, AI proposes. When an exact rule can decide, use a formula.</div>
+<div class="stuck"><strong>Stuck?</strong> Your KPI has no period. Go back to the metric card and find the exact observation window. Ladder step 1: Read the output against the request. What exactly is wrong?</div>
+<h3>Go deeper</h3><p>Optional video: coming soon.</p>
+</section>
+<section id="m2"><h2>Mission 2 · Count and Sum With AI, Then Test</h2><div class="meta">About 24 minutes in total · Try about 12 minutes</div>
+<h3>Try</h3><ol><li>In Claude, run prompt P01 (open it below). Paste the formula into yellow cell Calculations!B2, then fill it down to B3 (November uses it in Mission 5).</li><li>Test it two ways. Filter Raw column A to 2026-10 and count the rows. Compare with B2.</li><li>Run prompt P02 and paste the formula into yellow cell Calculations!E2. Filter Raw to 2026-10, select column F, and read the Sum at the bottom right. Compare with E2. Fill E2 down to E3 as well.</li><li>Open Self_Check. The two M2 rows should say MATCH.</li></ol>
+<details class="prompt"><summary>AI PROMPT · P01 · Count the Tickets Received</summary><pre>I keep a monthly ticket report in Google Sheets. The Raw tab has these columns: A Period (text such as 2026-10), B Ticket_ID, C Opened_Date, D Category, E Status (Open or Closed), F Handling_Minutes. These are the first rows:
+
+Period | Ticket_ID | Opened_Date | Category | Status | Handling_Minutes
+2026-10 | WST-1001 | 2026-10-01 | Login Access | Closed | 94
+2026-10 | WST-1002 | 2026-10-01 | Billing | Closed | 87
+2026-10 | WST-1003 | 2026-10-02 | Network | Closed | 77
+
+One row is one ticket. Calculations!A2 holds 2026-10. Write one formula for Calculations!B2 that counts the tickets received in that period. It must keep working when I paste next month&#x27;s rows under the last row. Explain in one sentence which rows it counts, then give me one way to check the result myself.</pre></details>
+<details class="prompt"><summary>AI PROMPT · P02 · Sum the Handling Minutes</summary><pre>Same Google Sheets workbook. Raw columns: A Period (text such as 2026-10), B Ticket_ID, C Opened_Date, D Category, E Status, F Handling_Minutes. These are the first rows:
+
+Period | Ticket_ID | Opened_Date | Category | Status | Handling_Minutes
+2026-10 | WST-1001 | 2026-10-01 | Login Access | Closed | 94
+2026-10 | WST-1002 | 2026-10-01 | Billing | Closed | 87
+2026-10 | WST-1003 | 2026-10-02 | Network | Closed | 77
+
+Calculations!A2 holds 2026-10. Write one SUMIFS formula for Calculations!E2 that adds up the Handling_Minutes for that period. It must keep working when I paste next month&#x27;s rows under the last row. Explain it in one sentence and tell me how to check the total.</pre></details>
+<div class="card" id="q2" data-ans="2" data-why="Two paths that disagree mean one of them is wrong. Find the row. Never pick the number you like."><span class="tag">CHECK</span>The AI formula gives 61 tickets for October. Your filter shows 60 rows. What next?<button class="opt" data-q="q2" data-i="0">A. Use 61, because the formula is newer than the filter</button><button class="opt" data-q="q2" data-i="1">B. Use 60 and skip the check</button><button class="opt" data-q="q2" data-i="2">C. Find the extra row before you use either number</button><div class="fb"></div></div>
+<p><strong>Check your result.</strong> Self_Check A: Calculations!B2 should show 60 and Calculations!E2 should show 3700. If yours is different, open level B.</p>
+<h3>Learn</h3>
+<div class="card learn"><strong>An exact rule beats a chat total.</strong> Ask the AI for a formula, not for a number. A formula can be tested again next month. A number typed from a chat cannot.</div>
+<div class="card learn"><strong>Known-value test.</strong> Count out of a small set you can check by eye. Example: filter to 2026-10 and the status bar says 60 rows. The formula must say 60 too. One correct answer is not proof, so you also compare a second path.</div>
+<div class="card learn"><strong>Rule.</strong> The AI writes. You test on a value you can verify without the AI.</div>
+<div class="stuck"><strong>Stuck?</strong> The count is different from the filter. Check the period and status criteria one at a time. Ladder step 3: Narrow the task to one step and one example.</div>
+<div class="stuck"><strong>Stuck?</strong> Which column is summed? Show the two source values that should add up. Ladder step 4: Show evidence: paste the row, the screenshot, the expected result.</div>
+<h3>Go deeper</h3><p>Go deeper: <strong>S10-Prompt-Library-v4.docx</strong> has a one-line note on the Sheets period trap, a period such as 2026-10 that can turn into a date.</p>
+</section>
+<section id="m3"><h2>Mission 3 · A Lookup That Admits What It Does Not Know</h2><div class="meta">About 15 minutes in total · Try about 8 minutes</div>
+<h3>Try</h3><ol><li>Run prompt P03. Paste the formula into yellow cell Clean!F2 and fill it down to row 141.</li><li>Prove the REVIEW branch. In a spare cell such as Clean!I3, paste the same formula with the text Zzz in place of C2 and a period such as 2026-10 in place of A2. It must show REVIEW.</li><li>Read Self_Check M3: the count of REVIEW among October rows should be 0.</li></ol>
+<details class="prompt"><summary>AI PROMPT · P03 · Look Up the Owner, Never Guess</summary><pre>Google Sheets again. The Category_Map tab has Category in column A and Owner in column B (five approved categories). On the Clean tab, column C holds the Category of each ticket and column A holds the Period. In Clean!F2 I want the Owner for the category in Clean!C2, and I will copy the formula down to row 141.
+Rules: use an exact match. If the category is not in Category_Map, show the word REVIEW. Never guess an owner. If Clean!A2 is empty, show nothing.
+Write the formula and tell me how I can prove it returns REVIEW for a category that is not in the map.</pre></details>
+<div class="card" id="q3" data-ans="1" data-why="An unknown key has no approved owner. REVIEW tells a human to decide. A guess looks like a fact and nobody checks it."><span class="tag">CHECK</span>A ticket arrives with the category Partner-Other. Which Owner does the lookup show?<button class="opt" data-q="q3" data-i="0">A. Network Ops, the closest team</button><button class="opt" data-q="q3" data-i="1">B. REVIEW</button><button class="opt" data-q="q3" data-i="2">C. An empty cell</button><div class="fb"></div></div>
+<p><strong>Check your result.</strong> Self_Check A: the REVIEW count is 0 for October. In November it will not be 0. You will see why in Mission 5.</p>
+<h3>Learn</h3>
+<div class="card learn"><strong>Key, match, exception.</strong> A lookup joins each ticket to its owner by an exact key. Example: Billing finds Finance Desk. Partner-Other is not in Category_Map, so it has no owner.</div>
+<div class="card learn"><strong>Rule.</strong> Never guess an owner. An unknown value is a row for a human.</div>
+<div class="stuck"><strong>Stuck?</strong> An unknown category became a team name. Compare with the approved map and replace the guess with REVIEW. Ladder step 4: Show evidence: paste the row, the screenshot, the expected result.</div>
+</section>
+<section id="m4"><h2>Mission 4 · Build the KPI Block, Check It Twice</h2><div class="meta">About 20 minutes in total · Try about 10 minutes</div>
+<h3>Try</h3><ol><li>Look at Output rows 9 to 11. They already read your Calculations cells. Your job is the second path.</li><li>Run prompt P04. Put the QUERY formula in yellow cell Calculations!K2 and build the pivot table it describes.</li><li>Type the October ticket count from the pivot into yellow cell Output!F9 and the closed count into F10. Output!B9 must equal F9. After Mission 5, fill G9 and G10 the same way for November.</li><li>Self_Check M4 should say MATCH.</li></ol>
+<details class="prompt"><summary>AI PROMPT · P04 · A Second Path: QUERY and Pivot</summary><pre>In Google Sheets my Clean tab has headers in row 1: A Period (text such as 2026-10), B Ticket_ID, C Category, D Status, E Minutes_Clean (numbers), F Owner, G Flag. Data runs from row 2 to row 141 and will grow.
+I want a second way to get the monthly numbers, so I can compare it with my COUNTIFS and SUMIFS. Give me (1) one QUERY formula that returns, for each Period, the ticket count and the total of Minutes_Clean, and (2) the exact pivot table settings that give the same two numbers (source range, rows, values, how each value is summarized). Then tell me which cells I should compare.</pre></details>
+<div class="card" id="q4" data-ans="2" data-why="Agreement on one month shows the logic matches. It does not show that the range survives new rows. That is the next mission."><span class="tag">CHECK</span>QUERY and COUNTIFS both say 60 for October. What have you shown?<button class="opt" data-q="q4" data-i="0">A. Both formulas are right for every future month</button><button class="opt" data-q="q4" data-i="1">B. The data has no text numbers</button><button class="opt" data-q="q4" data-i="2">C. Two independent paths agree on October, so refresh and test again with November</button><div class="fb"></div></div>
+<p><strong>Check your result.</strong> Self_Check A: Output!B9 equals your pivot count.</p>
+<h3>Learn</h3>
+<div class="card learn"><strong>Pivot and QUERY are second paths.</strong> Both read the Clean tab and group by Period. If COUNTIFS says 60 and the pivot says 60, two methods agree. If they disagree, the first thing to inspect is the data, not the formulas.</div>
+<div class="card learn"><strong>In-sheet AI functions: demonstration only.</strong> Google Sheets can call an AI function inside a cell, but it needs a paid Workspace or Google AI plan. This course does not use it. You write formulas in a chat and test them yourself.</div>
+<div class="card learn"><strong>Rule.</strong> A number has not been measured until a second path agrees.</div>
+<div class="stuck"><strong>Stuck?</strong> Pivot and COUNTIFS disagree. Check that the pivot covers all current rows and counts Ticket_ID. Ladder step 2: Check the context. Did it read the file, the right tab, all the rows?</div>
+</section>
+<section id="m5"><h2>Mission 5 · Refresh on November</h2><div class="meta">About 24 minutes in total · Try about 9 minutes</div>
+<h3>Try</h3><ol><li>Predict: after you paste November, will every KPI update correctly? Write yes or no.</li><li>Copy Nov_Batch rows 2 to 81 and paste them into Raw starting in row 62, directly under the last October row (row 61). Do not retype.</li><li>Read Calculations row 3. Received should say 80. Read Closed and the Closure Rate. Does the rate look right to you?</li><li>Run prompt P05 with your own numbers. Repair the Closed formula in Calculations!C3 so it has no fixed end row, then check that the Self_Check M5 rows say MATCH.</li><li>Open Calculations!E3. Compare it with the sum of Clean!E for 2026-11. Count text numbers with =COUNTA(Raw!F2:F)-COUNT(Raw!F2:F). Point E3 at Clean!E and make Self_Check match.</li></ol>
+<details class="prompt"><summary>AI PROMPT · P05 · Why Does the Refreshed Number Look Wrong</summary><pre>I pasted the November rows under the October rows in my Raw tab. Raw now holds 140 tickets in rows 2 to 141. Calculations!B3 shows 80 tickets received for 2026-11, but Calculations!C3 shows only [your C3 number] closed, so the closure rate is [your D3 number]. October was 75.0 percent. C3 is:
+=COUNTIFS(Raw!$A$2:$A$101,$A3,Raw!$E$2:$E$101,&quot;Closed&quot;)
+Raw column A is Period (text), column E is Status. What is wrong, what formula should I use instead, and how do I check the new number?</pre></details>
+<div class="card" id="q5" data-ans="0" data-why="A silent shortfall is a range or type problem until proven otherwise. Read the formula&#x27;s last row before you blame the data."><span class="tag">CHECK</span>Closed for November looks far too small after the paste. What is your first move?<button class="opt" data-q="q5" data-i="0">A. Read where the Closed range ends</button><button class="opt" data-q="q5" data-i="1">B. Report it and note a drop in closures</button><button class="opt" data-q="q5" data-i="2">C. Delete the November rows and paste them again</button><div class="fb"></div></div>
+<p><strong>Check your result.</strong> Self_Check A: Received 80, Closed 58 after your repair, minutes 4717 after you read from Clean.</p>
+<h3>Learn</h3>
+<div class="card learn"><strong>A refresh is a test.</strong> A formula that passes October can still fail November. Example: a range that stops at row 101 covers all of October and only part of November. The October number stays right, so nothing looks broken.</div>
+<div class="card learn"><strong>Types hide too.</strong> A number stored as text is skipped by SUMIFS, and QUERY treats the minority type as empty. COUNTA minus COUNT tells you how many text values sit in a numeric column.</div>
+<div class="card learn"><strong>Rule.</strong> Test every formula on both months. Never repair Raw. Repair in Clean or in the formula.</div>
+<div class="stuck"><strong>Stuck?</strong> New month missing. Inspect the last row the formula reads and the type of the summed column. Ladder step 2: Check the context. Did it read the file, the right tab, all the rows?</div>
+<h3>Go deeper</h3><p>Optional video: coming soon.</p>
+</section>
+<section id="r1"><h2>Annotated Replay · The Formula Worked Last Month</h2><div class="meta">Two separate real runs on Sonoran Service Desk East (instructor data, October 50 tickets, November 250). Sonnet, 2 Dec 2026. Excerpts are trimmed, not edited.</div>
+<h3>Run A · the prompt</h3><div class="pr">My November closure rate suddenly shows 16.0 percent. October was 80.0 percent. Calculations!B3 shows 250 tickets received for 2026-11 and Calculations!C3 shows only 40 closed. C3 is:
+=COUNTIFS(Raw!$A$2:$A$101,$A3,Raw!$E$2:$E$101,&quot;Closed&quot;)
+Raw column A is Period (text), column E is Status. I pasted November under October, so Raw has 300 tickets in rows 2 to 301. What went wrong?</div>
+<div class="card"><span class="tag">PAUSE</span>Where does the formula stop, and what does that do to November?<br><button class="reveal" data-r="r1p2">Show the answer</button><div class="ans" id="r1p2">It stops at row 101. October fills rows 2 to 51, so only the first 50 November rows are read.</div></div>
+<h3>What the AI said (excerpt)</h3><div class="ai">Cause: your ranges stop at row 101, but November now runs to row 301.
+
+Which rows C3 counts: Raw!$A$2:$A$101 and Raw!$E$2:$E$101 only cover Raw rows 2 to 101. (trimmed) The formula only sees the first 50 November tickets, in rows 52 to 101. It counts 40 closed among them. The other 200 November tickets are ignored.
+
+The result: 40 / 250 = 16.0%. The numerator is truncated and the denominator is complete.</div>
+<div class="card"><span class="tag">PAUSE</span>The AI also suggests turning Raw into an Excel Table with Ctrl+T. Does that fit your workbook?<br><button class="reveal" data-r="r1p4">Show the answer</button><div class="ans" id="r1p4">No. That is an Excel feature and you work in Google Sheets. Take the open-range formula instead and ignore the rest. The advice was fluent and partly off target.</div></div>
+<h3>Recovery and verified result</h3><div class="fix">=COUNTIFS(Raw!$A$2:$A$1000,$A3,Raw!$E$2:$E$1000,&quot;Closed&quot;) returns 203 for November. 203 / 250 = 81.2%. October stays 80.0%. Checked on the generated data.</div>
+<h3>Run B · the prompt</h3><div class="pr">In Google Sheets this QUERY shows 2026-11 with 250 tickets and 11022 minutes:
+=QUERY(Raw!A1:F301,&quot;select A, count(B), sum(F) where A is not null group by A label count(B) &#x27;Tickets&#x27;, sum(F) &#x27;Minutes&#x27;&quot;,1)
+But a SUMIFS on my Clean tab says 11057 minutes for 2026-11. Raw column F is Handling_Minutes. One cell in it, for ticket EST-6138, is left-aligned, so I think it is text. Why is the QUERY lower, and what should I change?</div>
+<h3>What the AI said (excerpt)</h3><div class="ai">The QUERY is lower because it ignores the text cell. (trimmed) When a column mixes numbers and text, Sheets treats the column as whatever type is in the majority (numbers here). It silently treats the cells of the other type as empty. So if EST-6138&#x27;s minutes are stored as text, sum(F) skips that row.
+
+(trimmed) Fix the source. (trimmed) Retype the value, or put =VALUE(TRIM(F&lt;row&gt;)) in a helper column and paste the values back over F.</div>
+<div class="card"><span class="tag">PAUSE</span>Which part of this advice breaks a rule of your report?<br><button class="reveal" data-r="r1p8">Show the answer</button><div class="ans" id="r1p8">Pasting values over column F. Raw stays untouched. The second option in the same answer is right: read from the Clean tab, where VALUE already converts the text.</div></div>
+<h3>Recovery and verified result</h3><div class="fix">Raw column F sums to 11022 for November and Clean sums to 11057. The difference is 35, the text cell EST-6138. =COUNTA(Raw!F2:F301)-COUNT(Raw!F2:F301) returns 1. After you read from Clean both paths agree on 11057.</div>
+</section>
+<section id="m6"><h2>Mission 6 · Two Rules That Stop the Send</h2><div class="meta">About 18 minutes in total · Try about 9 minutes</div>
+<h3>Try</h3><ol><li>Run prompt P06. Paste the two formulas into yellow cells Output!B13 and B14.</li><li>Read Output!B15. It is built for you and combines the two rules.</li><li>Test each rule by typing a value, then undo. Type 0 in Calculations!C3 for rule 1, then restore your formula. For rule 2 compare 60 and 80.</li><li>In yellow cell Output!B16 write a data note formula that counts the REVIEW rows in Clean!G.</li></ol>
+<details class="prompt"><summary>AI PROMPT · P06 · Two Rules That Stop the Send</summary><pre>Google Sheets. In the Calculations tab, row 2 is 2026-10 and row 3 is 2026-11. Column B is Tickets Received, column C is Tickets Closed, column D is Closure Rate, and Calculations!F3 is the change in Received from the previous month, written as a fraction ((B3-B2)/B2).
+On the Output tab I need two cells:
+Output!B13, Rule 1: HOLD if Received, Closed or Closure Rate for 2026-11 is blank, zero or an error. Otherwise PASS.
+Output!B14, Rule 2: HOLD if Received changed by more than 25 percent compared with the previous month. If there is no previous month, show NO BASELINE. Otherwise PASS.
+Write one formula for each cell. Then give me one test for each rule that I can do by typing a value.</pre></details>
+<div class="card" id="q6" data-ans="1" data-why="A change of 20 on 60 is 33.3 percent, over the limit. A limit you change after you see the result is not a rule."><span class="tag">CHECK</span>Received went from 60 to 80. The rule limit is 25 percent. What is the decision?<button class="opt" data-q="q6" data-i="0">A. SEND, because the closure rate fell by only 2.5 points</button><button class="opt" data-q="q6" data-i="1">B. HOLD, and the owner reviews it</button><button class="opt" data-q="q6" data-i="2">C. Raise the limit to 40 percent so it passes</button><div class="fb"></div></div>
+<p><strong>Check your result.</strong> Self_Check A: Output!B15 says HOLD for November.</p>
+<h3>Learn</h3>
+<div class="card learn"><strong>Empty and unusual go to a human.</strong> Rule 1: an empty or zero KPI means HOLD. Rule 2: Received changing by more than 25 percent from last month means HOLD. The first month has no baseline, so the owner decides.</div>
+<div class="card learn"><strong>A data note is not a third rule.</strong> REVIEW rows are listed on the Output so the owner sees them. They do not change the rules.</div>
+<div class="card learn"><strong>Rule.</strong> The 25 percent limit is a practice choice. In your own report it comes from your owner.</div>
+<div class="stuck"><strong>Stuck?</strong> The report says SEND for an empty month. Test the gate with zero qualifying rows. Ladder step 3: Narrow the task to one step and one example.</div>
+</section>
+<section id="m7"><h2>Mission 7 · One Chart per Question</h2><div class="meta">About 20 minutes in total · Try about 12 minutes</div>
+<h3>Try</h3><ol><li>Open Output and look at the chart you inherited, Closure Rate by Month. Click it, open Edit chart, and read its data range.</li><li>Run prompt P09 with your own range. Repair the chart so it shows October and November.</li><li>Build one chart for Tickets Received and one for Tickets Closed from the Output rows 9 and 10. Choose the chart type by the question: Is volume up? Are we keeping up?</li><li>For each chart write its data range in a note next to it. The last row must be the November row.</li></ol>
+<details class="prompt"><summary>AI PROMPT · P09 · Audit the Chart Range</summary><pre>In Google Sheets I made a column chart of Closure Rate by month. Its data range is Calculations!D1:D2 and its labels are Calculations!A2. The Calculations tab now also has a row 3 for 2026-11. My manager looked at the chart and said the closure rate looks flat. What is wrong, and what should the ranges be?</pre></details>
+<div class="card" id="q7" data-ans="0" data-why="A chart reads cells, not time. If the range ends at the old row it will never show the new month."><span class="tag">CHECK</span>A chart shows only October. Where do you look first?<button class="opt" data-q="q7" data-i="0">A. Its data range</button><button class="opt" data-q="q7" data-i="1">B. Its title</button><button class="opt" data-q="q7" data-i="2">C. The Raw tab</button><div class="fb"></div></div>
+<p><strong>Check your result.</strong> Self_Check A: the three chart ranges include row 3. No fixed score, you check by eye.</p>
+<h3>Learn</h3>
+<div class="card learn"><strong>One chart per KPI.</strong> Each KPI answers one question. Received: is volume up? Closed: are we keeping up? Closure Rate: is the rate holding? A chart that answers three things answers none.</div>
+<div class="card learn"><strong>Charts have ranges too.</strong> A chart never refreshes beyond its source range. After every refresh you open the range and read its last row.</div>
+<div class="card learn"><strong>Rule.</strong> This lesson is a report, not dashboard design. Keep charts plain.</div>
+<div class="stuck"><strong>Stuck?</strong> A chart still shows October only. Open its source range and inspect the last period. Ladder step 1: Read the output against the request. What exactly is wrong?</div>
+</section>
+<section id="m8"><h2>Mission 8 · Every Sentence Earns Its Number</h2><div class="meta">About 24 minutes in total · Try about 9 minutes</div>
+<h3>Try</h3><ol><li>Run prompt P08 with your Output table. Paste the three sentences into the Narrative_Check tab, one per row.</li><li>For each sentence fill the cell it rests on, the arithmetic, the unit, and Right or Wrong. Rewrite any wrong sentence.</li><li>A colleague&#x27;s draft (invented for practice) says: The closure rate fell 2.5 percent. Is it right? Fill row 9 of Narrative_Check.</li><li>Then play the game <strong>S10-Send-or-Hold-v4.html</strong> (4 minutes).</li></ol>
+<details class="prompt"><summary>AI PROMPT · P08 · Write the Summary</summary><pre>Here is my monthly ticket report. Write a three-sentence summary for my manager.
+
+KPI | 2026-10 | 2026-11
+Tickets Received | 60 | 80
+Tickets Closed | 45 | 58
+Closure Rate | 75.0% | 72.5%</pre></details>
+<div class="card" id="q8" data-ans="2" data-why="Subtracting two rates gives points. Dividing the change by the old rate gives a relative change, here 3.3 percent. Name the unit every time."><span class="tag">CHECK</span>The closure rate goes from 75.0 percent to 72.5 percent. Which sentence is right?<button class="opt" data-q="q8" data-i="0">A. It fell 2.5 percent</button><button class="opt" data-q="q8" data-i="1">B. It fell 3.3 points</button><button class="opt" data-q="q8" data-i="2">C. It fell 2.5 percentage points</button><div class="fb"></div></div>
+<p><strong>Check your result.</strong> Self_Check A: Calculations!G3 is -2.5. The relative change is -3.3 percent.</p>
+<h3>Learn</h3>
+<div class="card learn"><strong>A sentence is a claim about a cell.</strong> Every number in a sentence must point to a cell. A number the AI calculated on its own, such as a backlog, is not in your report until you put it in a cell.</div>
+<div class="card learn"><strong>Points and percent.</strong> 75.0 to 72.5 is 2.5 percentage points. As a relative change it is 2.5 divided by 75.0, which is 3.3 percent. A tidy sentence can hide which one you meant.</div>
+<div class="card learn"><strong>Causes.</strong> A table cannot show why. A sentence that starts with because needs its own evidence.</div>
+<div class="stuck"><strong>Stuck?</strong> The AI wrote a number you cannot find. Read both rate cells, then compute the difference in percentage points. Ladder step 4: Show evidence: paste the row, the screenshot, the expected result.</div>
+<h3>Go deeper</h3><p>Optional video: coming soon.</p>
+</section>
+<section id="r2"><h2>Annotated Replay · A Plausible Report Can Still Be Wrong</h2><div class="meta">Separate real runs, Sonnet, 2 Dec 2026. Excerpts are trimmed, not edited.</div>
+<h3>Run C · the prompt</h3><div class="pr">Explain this Google Sheets formula in plain English, so I can tell my manager what the number means:
+=COUNTIFS(Raw!$A$2:$A,$A3,Raw!$E$2:$E,&quot;Closed&quot;)</div>
+<h3>What the AI said (excerpt)</h3><div class="ai">In plain English: this formula counts how many closed records in the &quot;Raw&quot; sheet belong to the item in this row. (trimmed) A3 is usually a name, ID, rep, region or category, so the formula checks &quot;this person/item&quot;. (trimmed) The count includes every matching row, with no filter on date.</div>
+<div class="card"><span class="tag">PAUSE</span>In your report A3 holds a month. Which sentences of the explanation are guesses?<br><button class="reveal" data-r="r2p3">Show the answer</button><div class="ans" id="r2p3">&quot;Usually a name, ID, rep, region&quot; and &quot;no filter on date&quot;. The prompt gave no headers, so the AI guessed and then asked for the columns. Ladder step 2: give it the context. A fluent explanation is not a checked one.</div></div>
+<h3>Run D · three runs of the same prompt</h3><div class="pr">Here is my monthly ticket report. Write a three-sentence summary for my manager.
+
+KPI | 2026-10 | 2026-11
+Tickets Received | 50 | 250
+Tickets Closed | 40 | 203
+Closure Rate | 80.0% | 81.2%</div>
+<h3>Run D1 (excerpt)</h3><div class="ai">In November, ticket volume rose fivefold, from 50 to 250, and the team closed 203 tickets, up from 40 in October. The closure rate held steady and improved slightly, from 80.0% to 81.2%, even with that surge in demand. However, 47 tickets remained unresolved in November compared with 10 in October, so the backlog is growing and may need extra capacity or a look at what drove the spike.</div>
+<div class="card"><span class="tag">PAUSE</span>Fill the sentence table for the last sentence. Which numbers sit in a cell of the report?<br><button class="reveal" data-r="r2p6">Show the answer</button><div class="ans" id="r2p6">47 and 10 are not in the table. The AI calculated them as received minus closed. They are correct under the Closed card, but until you put them in a cell they are not part of your report. The cause and the capacity advice have no cell at all. In all three runs the points were right and each run added a number or a cause the table did not hold.</div></div>
+<h3>Run E · the prompt</h3><div class="pr">In Google Sheets I made a column chart of Closure Rate by month. Its data range is Calculations!D1:D2 and its labels are Calculations!A2. The Calculations tab now also has a row 3 for 2026-11. My manager looked at the chart and said the closure rate looks flat. What is wrong, and what should the ranges be?</div>
+<h3>What the AI said (excerpt)</h3><div class="ai">Data range Calculations!D1:D2: D1 is the header, so this holds only one data point, the first month in row 2. The chart draws one column, and one column looks flat. (trimmed) Data range: Calculations!D1:D3. Labels: Calculations!A2:A3.</div>
+<div class="card"><span class="tag">PAUSE</span>The AI got this one right. Does that mean you can skip opening the chart?<br><button class="reveal" data-r="r2p9">Show the answer</button><div class="ans" id="r2p9">No. You open the range and read its last row after every refresh. The AI was right here and the check still takes ten seconds.</div></div>
+</section>
+<section id="m9"><h2>Mission 9 · The Manager Reads It Cold, Then Package Skill 6</h2><div class="meta">About 21 minutes in total · Try about 12 minutes</div>
+<h3>Try</h3><ol><li>Fill Output!B4 with your name as report owner, B5 with v1.0 and B6 with the prompt version Skill 6 v1.0.</li><li>Add two definition lines under the KPI block: how Closed is counted, and what HOLD means.</li><li>Run prompt P10 so the AI reads your Output as the manager. Write down one challenge you can answer and one you cannot.</li><li>Run prompt P11, then compare the result with <strong>S10-Skill-6-Template-v4.md</strong>. Save yours as SKILL.md in your Capstone folder.</li><li>Add one line to the Snag_Log tab: what went wrong, how you noticed, which Ladder step fixed it.</li></ol>
+<details class="prompt"><summary>AI PROMPT · P10 · Read It Cold, As the Manager</summary><pre>You are the operations manager of a support desk. You did not build this report and you have never seen it. Read it cold.
+
+Monthly Ticket Report · Sonoran Service Desk West
+KPI | 2026-10 | 2026-11 | Change
+Tickets Received | 60 | 80 | +20
+Tickets Closed | 45 | 58 | +13
+Closure Rate | 75.0% | 72.5% | -2.5 points
+Decision cell: HOLD (Received changed by more than 25 percent)
+Narrative: Tickets Received rose from 60 to 80, up 33.3 percent. The closure rate fell from 75.0 percent to 72.5 percent, down 2.5 percentage points. Two tickets have an unmapped category and are marked REVIEW.
+
+Give me the three points you would challenge before you act on this, each tied to a number or a sentence above, with one question for the author. End with SEND or HOLD and what would change your mind. Use only what is on the page.</pre></details>
+<details class="prompt"><summary>AI PROMPT · P11 · Package Skill 6</summary><pre>Turn the tested recurring-report method below into a SKILL.md file called Skill 6 Recurring Report. Use this structure: name, Use when, Owner, Version, Inputs, Steps, Checks, Human review triggers, Known limits.
+Owner: Priya, Ops Analyst. Version: 1.0.
+Method that worked: (1) keep Raw untouched and paste each new month under the last row, (2) Clean converts text numbers with VALUE and flags anything else, (3) COUNTIFS and SUMIFS with open-ended ranges, (4) test every formula on a known value and a second path, (5) after each refresh compare both months, (6) Rule 1 empty means HOLD, Rule 2 a change of more than 25 percent in Received means HOLD, (7) one chart per KPI and check each chart range, (8) check every sentence of the narrative against a cell and a unit, (9) ask an AI to read the report cold as the manager.
+Snag Log: a fixed range ending at row 101 silently dropped 40 November rows, and one minutes value was stored as text and skipped by SUMIFS.
+Return only the file content. Do not claim any test passed that is not listed here.</pre></details>
+<div class="card" id="q9" data-ans="0" data-why="A cold reader only has the page. If the page does not define it, the report is not finished."><span class="tag">CHECK</span>The AI playing the manager says Closed is not defined. What do you change?<button class="opt" data-q="q9" data-i="0">A. Add the definition line to the Output header</button><button class="opt" data-q="q9" data-i="1">B. Nothing, managers know what Closed means</button><button class="opt" data-q="q9" data-i="2">C. Remove the Closed row</button><div class="fb"></div></div>
+<p><strong>Check your result.</strong> You are ready when the file has an owner, a version, human review triggers and known limits.</p>
+<h3>Learn</h3>
+<div class="card learn"><strong>Simulate the receiver.</strong> Ask the AI to read the report cold and challenge it. In a real run the AI found that two REVIEW tickets equal the gap between 72.5 and 75.0 percent. You could not have seen that without a second reader.</div>
+<div class="card learn"><strong>A prompt that runs every month needs an owner and a version.</strong> When a number moves, someone must be able to say who changed the method and when. The Skill file carries both.</div>
+<div class="stuck"><strong>Stuck?</strong> The manager cannot tell what this metric means. Return to the card rather than inventing a definition. Ladder step 4: Show evidence: paste the row, the screenshot, the expected result.</div>
+<h3>Go deeper</h3><p>Level Up, optional: prompt P12 in <strong>S10-Prompt-Library-v4.docx</strong> drafts an Apps Script for the report. Read it and run it yourself.</p>
+</section>
+<section id="close"><h2>Close · A Number Is Not Ready Until It Survives Refresh</h2><div class="meta">About 4 minutes</div><p>Google documents that QUERY lets the majority data type of a column decide how it reads it, and treats the minority type as null values (Google Docs Editors Help, QUERY function). A table can look complete while one value is missing.</p><p>Would you send a report whose QUERY total is smaller than a sum you checked by hand? Decide before you open your own package.</p><p>Next: <strong>S10-Capstone-Entry-10-Instructions-v4.docx</strong> (25 minutes, your own package, October 1 to 15) and then <strong>S10-Submission-Brief-v4.docx</strong> (25 minutes, the rest of October and hand-in).</p>
+<h3>Snag Log</h3><p>Add one line to your Snag Log tab: what went wrong, how you noticed, and which Ladder step fixed it.</p></section>
+</main><footer>© 2026 Wawiwa Tech Ltd. All rights reserved.</footer>
+<script>
+document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+ var c=document.getElementById(b.dataset.q);var a=+c.dataset.ans;var i=+b.dataset.i;
+ c.querySelectorAll('.opt').forEach(function(x){x.classList.remove('right','wrong')});
+ b.classList.add(i===a?'right':'wrong');
+ var f=c.querySelector('.fb');f.style.display='block';
+ f.textContent=(i===a?'Yes. ':'Not quite. Think again, or read: ')+c.dataset.why;
+ if(i!==a){c.querySelectorAll('.opt')[a].classList.add('right');}
+});});
+document.querySelectorAll('.reveal').forEach(function(b){b.addEventListener('click',function(){
+ document.getElementById(b.dataset.r).style.display='block';b.style.display='none';});});
+</script>
+</body></html>
