@@ -1,0 +1,19 @@
+{
+ "$comment": "The Lesson 6 film, the same cut as on Vimeo (version A), from the wawiwa-video build artifact of run 46902025321 (AIID-L06-V2-OneGoalThreeMetrics), scaled to 1280 x 720 for the lesson's own assets/video. Captions: the film's own WebVTT (public/audio/*.vtt of the same artifact). Key: the id of her section the film stands in.",
+ "M5": {
+  "src": "assets/video/v1.mp4",
+  "poster": "assets/video/v1-poster.jpg",
+  "captions": [
+   {
+    "lang": "en",
+    "label": "English",
+    "src": "assets/video/v1.en.vtt"
+   }
+  ],
+  "duration": 200.512,
+  "length": "3:20",
+  "transcript": "from-captions",
+  "temp": false,
+  "captionPlaces": []
+ }
+}

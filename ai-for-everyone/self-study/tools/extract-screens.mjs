@@ -34,11 +34,11 @@ const isYearLine = (o) => o.textLib && /\b(19|20)\d\d\s*©|©\s*(19|20)\d\d\b|©
 // The player bar has PREV/NEXT, so they are left out (P4.1 fix 1, Dor 6 Oct 2026).
 const isSlideArrow = (o) => o.kind === 'vectorshape' && !(o.textLib && o.textLib.length) && (o.events || []).some(e => (e.actions || []).some(a => a.kind === 'history_prev' || a.kind === 'gotoplay'));
 // captions are per language: the layout keeps the track id, the engine opens assets/captions/<en|pt-PT>/<id>.vtt
-const hasCaptions = (id) => existsSync(join(SC, id + '_captions.js')) ? id : null;
-// Screen 12's avatar video ("Drama over AI.mp4") speaks but has no caption track in the source (work-order
-// decision 6; its word timings are in tools/data/video_69Nv82mQhJa.words.json for whoever writes the captions).
-// It still gets the speaker control, like every other voice.
-const VOICE_WITHOUT_CAPTIONS = new Set(['5roNUJtCp1c']);
+// Screen 12's avatar video ("Drama over AI.mp4") speaks but has no caption track in the source. Its captions
+// are written from word timings (tools/en-captions-from-words.mjs; voices work-order, decision 6): such a
+// track is marked "source": "words.json" in i18n/pt-PT.json → captions.
+const CAPTIONS_FROM_WORDS = new Set(Object.entries(JSON.parse(readFileSync(join(root, 'i18n/pt-PT.json'), 'utf8')).captions).filter(([, t]) => t.source === 'words.json').map(([id]) => id));
+const hasCaptions = (id) => (existsSync(join(SC, id + '_captions.js')) || CAPTIONS_FROM_WORDS.has(id)) ? id : null;
 const YOUTUBE = {}; // webobject html → youtube id
 for (const f of readdirSync(SC).filter(f => f.endsWith('.html')).map(f => f.replace(/\.html$/, ''))) {
   const html = readFileSync(join(SC, f + '.html'), 'utf8');
@@ -347,7 +347,7 @@ function convertSlide(n) {
   // Slide 21's songs have neither, so they are not narration.
   const timelinePlays = new Set(out.timeline.flatMap(t => t.actions.filter(a => a.play).map(a => a.play)));
   const narration = [];
-  walkObjs(out.objects, (o) => { if (o.kind === 'video' && o.video.autoplay && (o.video.captions || VOICE_WITHOUT_CAPTIONS.has(o.id))) narration.push(o.id); });
+  walkObjs(out.objects, (o) => { if (o.kind === 'video' && o.video.autoplay && o.video.captions) narration.push(o.id); });
   for (const [aid, a] of Object.entries(out.audio)) if (a.captions || timelinePlays.has(aid)) narration.push(aid);
   if (narration.length) out.narration = narration;
   // text boxes animated "by paragraph": the full box is an invisible container, its fragments carry the visuals

@@ -1,0 +1,35 @@
+{
+ "$comment": "The two Lesson 8 films, the same cuts as on Vimeo (version A), from the wawiwa-video build artifacts of run 46902025321 (AIID-L08-V1-CitationCanBeWrong, AIID-L08-V2-RetrievalMisses), scaled to 1280 x 720 for the lesson's own assets/video. Captions: the films' own WebVTT (public/audio/*.vtt of the same artifacts). Key: the id of her section the film stands in.",
+ "M2": {
+  "src": "assets/video/v1.mp4",
+  "poster": "assets/video/v1-poster.jpg",
+  "captions": [
+   {
+    "lang": "en",
+    "label": "English",
+    "src": "assets/video/v1.en.vtt"
+   }
+  ],
+  "duration": 134.08,
+  "length": "2:14",
+  "transcript": "from-captions",
+  "temp": false,
+  "captionPlaces": []
+ },
+ "M6": {
+  "src": "assets/video/v2.mp4",
+  "poster": "assets/video/v2-poster.jpg",
+  "captions": [
+   {
+    "lang": "en",
+    "label": "English",
+    "src": "assets/video/v2.en.vtt"
+   }
+  ],
+  "duration": 131.328,
+  "length": "2:11",
+  "transcript": "from-captions",
+  "temp": false,
+  "captionPlaces": []
+ }
+}

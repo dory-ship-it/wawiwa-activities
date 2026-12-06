@@ -27,6 +27,7 @@ class ScreenInstance {
     this.nodes = new Map();   // id → { obj, wrap, visual, textBox, state, visited, layer }
     this.layers = new Map();  // id → { el, def, open }
     this.media = new Map();   // id → HTMLMediaElement
+    this.tracks = new Map();  // id → { voice, own, enSrc }: the voice of the language on screen (see mediaSrc)
     this.timers = [];         // base timeline: { id, fn, remaining, started }, pausable with the narration
     this.anims = [];
     this.disposed = false;
@@ -50,10 +51,10 @@ class ScreenInstance {
       const src = this.screen.media?.[aid]?.src;
       if (!src) continue;
       const audio = ctx.h('audio', { preload: 'auto' });
-      audio.src = ctx.asset(src); audio.volume = VOLUME;
+      audio.src = ctx.asset(this.mediaSrc(aid, src, audio)); audio.volume = VOLUME;
       el.appendChild(audio);
       this.media.set(aid, audio);
-      if (a.captions) this.captionsFor(audio, a.captions);
+      if (a.captions) this.captionsFor(audio, a.captions, aid);
     }
     // media the base timeline hides later (screen 3's avatar video plays over the goals, then goes):
     // marked so the text-fit pass leaves it alone while it shows
@@ -61,9 +62,36 @@ class ScreenInstance {
     if (lay.dragdrop) this.dragdrop = makeDragDrop(this, lay.dragdrop);
   }
 
-  captionsFor(mediaEl, trackId) {
+  /* The file a voice track plays in the language on screen. English: the original media. A language with
+     voices of its own (Portuguese): its own audio, or its lip-synced video, when that exists ("own"); until
+     then the English media. If its own file then fails to load, the English media takes over: the page
+     never goes silent because a file is missing. */
+  mediaSrc(id, enSrc, el) {
+    const voice = this.ctx.voice(id);
+    const t = { voice, own: !!(voice && voice.own && voice.src), enSrc };
+    this.tracks.set(id, t);
+    if (!t.own) return enSrc;
+    el.addEventListener('error', () => {
+      if (this.disposed || !t.own) return;
+      t.own = false;
+      const wanted = el.dataset.wanted === '1';
+      el.src = this.ctx.asset(enSrc);
+      if (this.captions) this.captions.setTimes(el, this.englishTimes(t));
+      this.englishVoice = true;
+      if (this.mounted) this.ctx.setCaptionsAvailable(!!this.hasCaptions, true);
+      if (wanted) this.play(id);
+    });
+    return voice.src;
+  }
+  // the times of a track's cues in the English media (the Portuguese caption file carries the Portuguese ones)
+  englishTimes(t) { return t.voice ? t.voice.cues.map(c => ({ start: c.enStart, end: c.enEnd })) : null; }
+
+  captionsFor(mediaEl, trackId, mediaId) {
     if (!this.captions) { this.captions = createCaptions(this.ctx); this.hasCaptions = true; }
-    this.captions.bind(mediaEl, this.ctx.asset(this.ctx.captionPath(trackId)));
+    const t = this.tracks.get(mediaId) || { voice: null, own: false };
+    // a language with its own voices whose track still plays English: captions start on for this screen
+    if (this.ctx.dubbed() && !t.own) this.englishVoice = true;
+    this.captions.bind(mediaEl, this.ctx.asset(this.ctx.captionPath(trackId)), t.own ? null : this.englishTimes(t));
   }
 
   renderObject(obj, parent, layerId) {
@@ -91,10 +119,10 @@ class ScreenInstance {
         const v = ctx.h('video', { playsinline: true, preload: 'auto', poster: m.poster ? ctx.asset(m.poster) : null, 'aria-label': m.alt || 'Video' });
         if (obj.video?.controls) v.controls = true;
         if (obj.video?.loop) v.loop = true;
-        v.src = ctx.asset(m.src); v.volume = VOLUME;
+        v.src = ctx.asset(this.mediaSrc(obj.id, m.src, v)); v.volume = VOLUME;
         wrap.appendChild(v);
         this.media.set(obj.id, v);
-        if (obj.video?.captions) this.captionsFor(v, obj.video.captions);
+        if (obj.video?.captions) this.captionsFor(v, obj.video.captions, obj.id);
         if (!obj.on?.click) obj.on = { ...(obj.on || {}), click: [{ toggle: obj.id }] };
         break;
       }
@@ -262,9 +290,44 @@ class ScreenInstance {
   play(id) {
     const m = this.media.get(id); if (!m) return;
     m.volume = VOLUME;
+    m.dataset.wanted = '1'; // if its file fails to load, the English media starts in its place (see mediaSrc)
     m.play().catch(() => { /* no gesture yet: the learner can click to play */ });
   }
-  pause(id) { const m = this.media.get(id); if (m) m.pause(); }
+  pause(id) { const m = this.media.get(id); if (m) { delete m.dataset.wanted; m.pause(); } }
+
+  /* The base timeline in the language on screen. The original's times follow the English voice (a bullet
+     appears as it is said). Where a track plays this language's own media, the events that fall while it
+     speaks move with it: piecewise-linearly from the English cue starts to this language's cue starts, and
+     after its last cue by the difference between where the two voices stop. Nothing changes in English,
+     nor for a track that still plays the English media. */
+  retime(timeline) {
+    const segs = [];
+    for (const [id, t] of this.tracks) {
+      if (!t.own || !t.voice?.cues?.length) continue;
+      const n = this.nodes.get(id);
+      const played = timeline.find(e => e.actions.some(a => a.play === id));
+      const start = played ? played.t : (n?.obj.kind === 'video' && n.obj.video?.autoplay && !n.obj.hidden ? 0 : null);
+      if (start === null) continue; // started by a click: nothing on the base timeline follows it
+      segs.push({ start, cues: t.voice.cues });
+    }
+    if (!segs.length) return timeline;
+    segs.sort((a, b) => a.start - b.start);
+    const within = (cues) => {
+      const xs = [0], ys = [0];
+      const add = (x, y) => { if (x > xs[xs.length - 1] && y >= ys[ys.length - 1]) { xs.push(x); ys.push(y); } };
+      for (const c of cues) add(c.enStart, c.ptStart);
+      const last = cues[cues.length - 1]; add(last.enEnd, last.ptEnd);
+      return (t) => {
+        const k = xs.length - 1;
+        if (t >= xs[k]) return t + (ys[k] - xs[k]);
+        let i = 0; while (t >= xs[i + 1]) i++;
+        return ys[i] + (t - xs[i]) * (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]);
+      };
+    };
+    let F = (t) => t;
+    for (const s of segs) { const before = F, at = before(s.start), g = within(s.cues); F = (t) => (t < s.start ? before(t) : at + g(t - s.start)); }
+    return timeline.map(e => ({ ...e, t: Math.max(0, Math.round(F(e.t))) }));
+  }
 
   schedule(timeline, layer) {
     for (const entry of timeline) {
@@ -303,14 +366,16 @@ class ScreenInstance {
   /* ---------- lifecycle ---------- */
   mount() {
     const { ctx, lay } = this;
-    ctx.setCaptionsAvailable(!!this.hasCaptions);
+    this.mounted = true;
+    ctx.setCaptionsAvailable(!!this.hasCaptions, !!this.englishVoice);
     // narration control (fix 3): the screen's narrated media, listed from the original slide data
     const ids = lay.narration || [];
     const list = ids.map(id => this.media.get(id)).filter(Boolean);
     if (list.length) ctx.narration.set(list, { start: () => this.startNarration(ids), pauseTimeline: () => this.pauseTimeline(), resumeTimeline: () => this.resumeTimeline() });
     // autoplaying videos start with the screen
     for (const [id, n] of this.nodes) if (n.obj.kind === 'video' && n.obj.video?.autoplay && !n.obj.hidden) this.play(id);
-    this.schedule(lay.timeline || [], null);
+    this.timeline = this.retime(lay.timeline || []);
+    this.schedule(this.timeline, null);
     if (this.dragdrop) this.dragdrop.mount();
   }
   dispose() {

@@ -9,9 +9,15 @@ const one = async (p, sel) => { await p.waitForSelector(sel); await p.evaluate((
 const type = (p, values) => p.evaluate((v) => document.querySelectorAll('.g-count input:not([disabled])').forEach((input, i) => {
   input.value = v[i]; input.dispatchEvent(new Event('input', { bubbles: true }));
 }), values);
-const choose = (p, values) => p.evaluate((v) => document.querySelectorAll('.g-sortrow select').forEach((s, i) => {
-  s.value = v[i]; s.dispatchEvent(new Event('change', { bubbles: true }));
-}), values);
+// her question in the kit's look: pick an option, then the kit's Check
+const answer = async (p, id) => { await one(p, `.g-quiz .w-ans[data-id="${id}"]`); await one(p, '[data-action="check"]:not(:disabled)'); };
+// her sorting board: a class in each row's menu (values: her class names, '' = none), then her button
+const sortAs = async (p, values) => {
+  await p.waitForSelector('.g-sort-select');
+  await p.evaluate((v) => document.querySelectorAll('.g-sort-select').forEach((x, i) => { x.value = v[i]; x.dispatchEvent(new Event('change', { bubbles: true })); }), values);
+  await one(p, '[data-action="sort-check"]');
+};
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export const STATES = CONTENT.screens.flatMap((s) => {
   const out = [[s.id, 'arrival', async () => {}]];
@@ -25,17 +31,21 @@ export const STATES = CONTENT.screens.flatMap((s) => {
     out.push([s.id, 'counts, some wrong', async (p) => { await type(p, right.map((v, i) => (i % 2 ? v : '1'))); await one(p, '[data-action="counts"]'); }]);
     out.push([s.id, 'counts, all right', async (p) => { await type(p, right); await one(p, '[data-action="counts"]'); }]);
   }
-  if (has('sort')) {
-    const b = blocks.find((x) => x.type === 'sort');
-    out.push([s.id, 'sort, all wrong', async (p) => { await choose(p, b.rows.map((r) => b.classes.find((c) => c !== r.class))); await one(p, '[data-action="sort"]'); }]);
-    out.push([s.id, 'sort, all right', async (p) => { await choose(p, b.rows.map((r) => r.class)); await one(p, '[data-action="sort"]'); }]);
+  if (s.template === 'gSort') {
+    const right = s.sort.rows.map((r) => r.class), other = s.sort.rows.map((r) => s.sort.classes.find((c) => c !== r.class));
+    out.push([s.id, 'checked, nothing chosen', (p) => sortAs(p, right.map(() => ''))]);
+    out.push([s.id, 'checked, all wrong', (p) => sortAs(p, other)]);
+    out.push([s.id, 'checked, half right', (p) => sortAs(p, right.map((c, i) => (i % 2 ? c : other[i])))]);
+    out.push([s.id, 'checked, all right', (p) => sortAs(p, right)]);
   }
+  if (blocks.some((b) => b.type === 'files' && b.items.some((f) => f.game))) out.push([s.id, 'game open', async (p) => { await one(p, '[data-action="game"]'); await p.waitForSelector('.g-game-frame'); }]);
   if (s.aside) out.push([s.id, 'help open', (p) => one(p, '[data-action="aside"]')]);
   if (s.template === 'gQuiz') {
     const right = s.options.find((o) => o.correct).id, wrong = s.options.filter((o) => !o.correct).map((o) => o.id);
-    out.push([s.id, 'one wrong', (p) => one(p, `.g-opt[data-id="${wrong[0]}"]`)]);
-    out.push([s.id, 'right', (p) => one(p, `.g-opt[data-id="${right}"]`)]);
-    out.push([s.id, 'all wrong, then right', async (p) => { for (const w of wrong) await one(p, `.g-opt[data-id="${w}"]`); await one(p, `.g-opt[data-id="${right}"]`); }]);
+    out.push([s.id, 'picked', (p) => one(p, `.g-quiz .w-ans[data-id="${wrong[0]}"]`)]);
+    out.push([s.id, 'one wrong', (p) => answer(p, wrong[0])]);
+    out.push([s.id, 'right', (p) => answer(p, right)]);
+    out.push([s.id, 'all wrong, then right', async (p) => { for (const w of wrong) await answer(p, w); await answer(p, right); }]);
   }
   return out;
 });

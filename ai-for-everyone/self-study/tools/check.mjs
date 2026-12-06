@@ -1,12 +1,14 @@
 // Build check: validates the content files (English and Portuguese) and the files they point at, and that
 // the Portuguese files are exactly what tools/build-pt.mjs builds from the English and i18n/pt-PT.json
-// (so: 0 untranslated runs, every player label translated, 46 cues per language). Exit code 1 on any problem.
+// (so: 0 untranslated runs, every player label translated, 52 cues per language), and that every voice
+// track of i18n/voice.json has a voice id and a script. Exit code 1 on any problem.
 // Run:  node tools/check.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseVtt } from './cuts-lib.mjs';
+import { describeTracks, readTiming, buildIndex, CACHE_FILE, INDEX_FILE } from './voice-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
@@ -127,11 +129,40 @@ for (const line of frameCss.matchAll(/--font-[a-z-]+:\s*([^;]+);/g)) for (const 
     if (shape(a) !== shape(b)) problems.push(`[pt-PT] screen ${i + 1}: objects, paragraphs, pictures or media differ from English`);
   }
   if (cueCount.en !== cueCount['pt-PT']) problems.push(`caption cues differ: en ${cueCount.en}, pt-PT ${cueCount['pt-PT']}`);
-  if (cueCount.en !== 46) problems.push(`expected 46 caption cues per language (48 in the source minus the 2 cut on screen 3), found ${cueCount.en}`);
+  if (cueCount.en !== 52) problems.push(`expected 52 caption cues per language (48 in the source, minus the 2 cut on screen 3, plus the 6 written for screen 12), found ${cueCount.en}`);
   const r = spawnSync(process.execPath, [join(root, 'tools/build-pt.mjs'), '--check'], { encoding: 'utf8' });
   if (r.status !== 0) problems.push('[pt-PT] ' + (r.stderr || r.stdout || 'tools/build-pt.mjs --check failed').trim());
 }
 
+// Portuguese voices (i18n/voice.json): every track has a voice id and a script in i18n/pt-PT.json, every
+// narrated media of the page has a track, and the generated files agree with each other
+const notes = [];
+let voiceLine = '';
+{
+  const v = describeTracks(root);
+  problems.push(...v.problems.map(p => 'voices: ' + p));
+  const narrated = new Set(Object.values(layout.screens).flatMap(s => s.narration || []));
+  for (const id of narrated) if (!v.tracks.some(t => t.id === id)) problems.push(`voices: ${id} is a voice of the page but has no track in i18n/voice.json`);
+  for (const t of v.tracks) {
+    if (!narrated.has(t.id)) problems.push(`voices: track ${t.id} of i18n/voice.json is not a voice of screen ${t.screen}`);
+    if (!existsSync(join(root, 'assets/captions/en', t.id + '.vtt'))) problems.push(`voices: track ${t.id} has no English captions (assets/captions/en/${t.id}.vtt)`);
+    const timing = readTiming(root, t);
+    if (existsSync(join(root, t.timing)) !== existsSync(join(root, t.audio))) problems.push(`voices: track ${t.id}: its audio and its timing file must both be there or both be missing (${t.audio}, ${t.timing})`);
+    if (timing && (!Array.isArray(timing.cues) || timing.cues.length !== t.cues.length)) notes.push(`voices: track ${t.id}: its audio has ${timing.cues?.length} cues, its script now has ${t.cues.length}; the voice workflow regenerates it on push`);
+    else if (timing && timing.hash !== t.hash) notes.push(`voices: track ${t.id}: its audio is older than its script or voice settings; the voice workflow regenerates it on push`);
+    if (t.lipsync && existsSync(join(root, t.lipsync)) && !timing) problems.push(`voices: ${t.lipsync} is there but track ${t.id} has no Portuguese audio: a lip-synced video without the audio it was made from`);
+  }
+  const cachePath = join(root, CACHE_FILE);
+  if (existsSync(cachePath)) for (const [id, c] of Object.entries(JSON.parse(readFileSync(cachePath, 'utf8')).tracks || {})) if (c.mock) problems.push(`voices: track ${id} was made with tools/voice-mock.mjs (a test tone, not a voice): it must not be committed`);
+  const indexPath = join(root, INDEX_FILE);
+  if (!existsSync(indexPath)) problems.push(`voices: ${INDEX_FILE} is missing (the page reads it; tools/voice.mjs writes it)`);
+  else if (readFileSync(indexPath, 'utf8') !== buildIndex(root)) problems.push(`voices: ${INDEX_FILE} does not list the timing files beside it; it is written by tools/voice.mjs, never by hand`);
+  const withAudio = v.tracks.filter(t => readTiming(root, t));
+  const avatars = v.tracks.filter(t => t.kind === 'avatar');
+  voiceLine = ` Voices: ${v.tracks.length} tracks, each with a voice id and a script; Portuguese audio for ${withAudio.length}, lip-synced video for ${avatars.filter(t => existsSync(join(root, t.lipsync))).length} of ${avatars.length} avatars.`;
+}
+
 if (problems.length) { console.error('CHECK FAILED\n- ' + problems.join('\n- ')); process.exit(1); }
-console.log(`OK: ${LANGS.map(l => l.code).join(' + ')}, ${TOTAL} screens each, all referenced files present, footer "© Wawiwa Tech" with no year and no author, cover note per language, Portuguese up to date with i18n/pt-PT.json (0 untranslated), ${fixes.text.length} text fixes in place, ${cuts.cuts.length} media cut${cuts.cuts.length === 1 ? '' : 's'} in use, caption cues: ${Object.entries(cueCount).map(([k, v]) => `${k} ${v}`).join(', ')}.`);
+console.log(`OK: ${LANGS.map(l => l.code).join(' + ')}, ${TOTAL} screens each, all referenced files present, footer "© Wawiwa Tech" with no year and no author, cover note per language, Portuguese up to date with i18n/pt-PT.json (0 untranslated), ${fixes.text.length} text fixes in place, ${cuts.cuts.length} media cut${cuts.cuts.length === 1 ? '' : 's'} in use, caption cues: ${Object.entries(cueCount).map(([k, v]) => `${k} ${v}`).join(', ')}.${voiceLine}`);
+for (const n of notes) console.log('NOTE: ' + n);
 for (const n of cuts.notes || []) console.log('NOTE: ' + n);

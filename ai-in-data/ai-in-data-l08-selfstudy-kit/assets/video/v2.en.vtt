@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:07.562
+Back at Mesa Office Supply, a made-up company, Nora has the four pricing files loaded, and one question to answer.
+
+2
+00:00:11.367 --> 00:00:22.187
+A grounded tool doesn't read everything at once. It selects pieces that look relevant, and writes from those. If a needed piece isn't selected, the answer can be incomplete, without any warning.
+
+3
+00:00:27.233 --> 00:00:28.766
+Loaded doesn't mean used.
+
+4
+00:00:31.300 --> 00:00:39.288
+In a real run on the four Mesa files, the assistant wrote, not in sources, for a teacher discount. Then it added that no approved discount exists.
+
+5
+00:00:43.733 --> 00:00:51.581
+When it was asked to separate proof from silence, it corrected itself. The files are silent, and don't show whether a discount exists elsewhere.
+
+6
+00:00:56.033 --> 00:00:59.052
+Silence in the files is not proof that something doesn't exist.
+
+7
+00:01:02.533 --> 00:01:19.948
+A separate risk is long input. Research on long inputs, by Liu and others in 2024, found that answer quality can depend on where the relevant text sits, even when it's present. This is evidence of a risk to check for, not proof that any one tool fails this way today.
+
+8
+00:01:23.633 --> 00:01:35.986
+Tables inside PDFs add a third risk: a value can be read under the wrong column. The PDF table on page four reads Desk Essentials, fifty-nine for three months, and one hundred ninety-nine annual.
+
+9
+00:01:39.567 --> 00:01:44.768
+A reader or tool that swaps the columns reports fifty-nine for the year. Open the table to check.
+
+10
+00:01:48.500 --> 00:01:55.838
+So sort what you have into three labels: known, plausible, unproven. And use, not in sources, for the last.
+
+11
+00:01:58.167 --> 00:02:04.204
+Retrieval finds pieces. It doesn't read everything. For any number that matters, check the original rows.

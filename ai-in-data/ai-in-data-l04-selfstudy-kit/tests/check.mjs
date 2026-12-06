@@ -15,12 +15,22 @@ export default (content, { ok, fail, ROOT }) => {
   const line = (p.stdout || p.stderr || '').trim().split('\n')[0];
   if (p.status === 0) ok(line); else fail(line || 'tests/parity.py did not run');
 
-  // 2. nothing of ours: no coach, no tips, no kit activity that needs words she did not write
-  const allowed = ['title', 'opener', 'video', 'gPage', 'gQuiz'];
+  // 2. nothing of ours in her pages: no kit activity that needs words she did not write. The coach is the one
+  //    exception (Dor, 3 Dec 2026: on, to check version B): the kit's coach kinds, our tips from planning/coach.json
+  //    only (marked as drafted, listed in PARITY-REPORT.md), and the live coach page of planning/coach.json
+  //    Her sorting board is hers again (Talia, 5 Dec 2026: every row gets "Yes. " / "Not quite. " and the learner
+  //    sees how many of 6 match), the lesson's gSort: exactly one, her six rows and four classes, no line of ours.
+  const allowed = ['title', 'opener', 'video', 'gPage', 'gQuiz', 'gSort'];
   const other = screens.filter((s) => !allowed.includes(s.template)).map((s) => `${s.id} ${s.template}`);
-  if (other.length) fail('a template outside the five of this lesson: ' + other.join(', ')); else ok(`only her pages, her questions, the films and the kit's title and opener (${screens.length} screens)`);
-  const coach = screens.filter((s) => s.coach?.kind !== 'locked' || s.coach.tip || s.coach.question).map((s) => s.id);
-  if (coach.length || kit.coach?.url) fail('a coach line or a coach address: ' + (coach.join(', ') || 'kit.json coach.url')); else ok('no coach address and no coach tip on any screen (every screen: coach locked)');
+  const sorts = screens.filter((s) => s.template === 'gSort');
+  if (other.length) fail('a template outside the six of this lesson: ' + other.join(', '));
+  else if (sorts.length !== 1 || sorts[0].band || sorts[0].hint || sorts[0].sort.classes.length !== 4 || sorts[0].sort.rows.length !== 6) fail('her sorting board must be one: her 6 changes, her 4 classes, no line of ours');
+  else ok(`only her pages, her questions, her sorting board, the films and the kit's title and opener (${screens.length} screens)`);
+  const COACH = JSON.parse(readFileSync(join(ROOT, 'planning', 'coach.json'), 'utf8'));
+  const tips = Object.values(COACH.tips);
+  const coach = screens.filter((s) => !['hello', 'idea', 'practice'].includes(s.coach?.kind) || !tips.includes(s.coach.tip) || s.coach.tipDrafted !== true || Object.keys(s.coach).length !== 3).map((s) => s.id);
+  if (coach.length || kit.coach?.url !== COACH.url) fail('the coach is not as planning/coach.json says: ' + (coach.join(', ') || 'kit.json coach.url'));
+  else ok(`the coach is on (a test, not Talia's): ${new Set(screens.map((s) => s.coach.tip)).size} tips of planning/coach.json on ${screens.length} screens, the live page ${COACH.url}`);
   const stops = screens.filter((s) => s.template === 'video' && s.stops?.length).map((s) => s.id);
   if (stops.length) fail('a film with stop questions (she wrote none): ' + stops.join(', ')); else ok('the films have no stop questions');
   const hints = screens.filter((s) => s.hint || s.feedback || s.tip).map((s) => s.id);
@@ -35,9 +45,9 @@ export default (content, { ok, fail, ROOT }) => {
   // 4. the files she names: each button is a file in assets/files; each game is a live page of this repository
   const blocks = (s) => [...(s.blocks || []), ...(s.side || []), ...(s.aside?.blocks || [])];
   const files = screens.flatMap((s) => blocks(s).filter((b) => b.type === 'files').flatMap((b) => b.items.map((f) => [s.id, f])));
-  const bad = files.filter(([, f]) => (f.newTab ? !content.links[f.href.replace('@links.', '')]?.startsWith('https://dory-ship-it.github.io/wawiwa-activities/') : !(f.href.startsWith('assets/files/') && f.href.endsWith('/' + f.name) && existsSync(join(ROOT, f.href)))));
+  const bad = files.filter(([, f]) => (f.game ? !content.links[f.href.replace('@links.', '')]?.startsWith('https://dory-ship-it.github.io/wawiwa-activities/') : !(f.href.startsWith('assets/files/') && f.href.endsWith('/' + f.name) && existsSync(join(ROOT, f.href)))));
   if (bad.length) fail('a file button without its file: ' + bad.map(([id, f]) => `${id} ${f.name}`).join(', '));
-  else ok(`${files.filter(([, f]) => !f.newTab).length} download buttons, each for a student file in assets/files under her own file name; ${files.filter(([, f]) => f.newTab).length} game links to the live game pages`);
+  else ok(`${files.filter(([, f]) => !f.game).length} download buttons, each for a student file in assets/files under her own file name; ${files.filter(([, f]) => f.game).length} games opened inside the lesson from their live pages`);
 
   // 5. every question: four of her options, one right, scored by the first answer
   const quiz = screens.filter((s) => s.template === 'gQuiz');

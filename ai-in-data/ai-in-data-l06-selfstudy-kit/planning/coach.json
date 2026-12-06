@@ -1,0 +1,17 @@
+{
+ "$comment": "The coach in this lesson (Dor, 3 Dec 2026: on, to check version B; live for learners: Talia allowed it in her email of 5 Dec 2026, Dor approved on 6 Dec, recorded in the Per-Center Enablement Record). NOT Talia's text (she reviews it in ai-in-data/AIID-coach-pack-for-Talia.md): these are the only learner words in the lesson that are ours. tips: the offline answer to the kit's chip 'What do I do here?' (shown only when the live coach page does not answer), one per kind of screen, at most 20 words, chosen by planning/build-content.py (coach_of). url: the live coach page, built in Practice Studio from the pack drafts/aiid-l06-coach; it also sets the page's frame-src, which is what lets her game open inside the lesson. To switch the coach off again: empty url here, every screen back to kind 'locked' in the builder, npm run kit:sync, npm run build.",
+ "url": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l06-coach/",
+ "tips": {
+  "title": "This lesson runs from Start Here through nine missions to Close. Press Start the lesson to begin.",
+  "opener": "A new part of the lesson starts here. Press Next for its first step.",
+  "learn": "Read this page at your own pace. It names the ideas this mission works with.",
+  "replay": "Read the real run and answer each pause yourself first. Then open the answer and compare.",
+  "task": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+  "game": "Open the game with the button and play it here. It reviews only what this mission taught.",
+  "video": "The film is optional. Press play to watch it, or go on with Next.",
+  "deeper": "This reading is optional. The button downloads the reference document.",
+  "selfcheck": "Answer in your own words first. Then open the answer and compare it with yours.",
+  "stuck": "This line is for when you are stuck. If you are not, go on with Next.",
+  "close": "This page closes the lesson. Finish what it asks, then see what comes next."
+ }
+}

@@ -2,11 +2,12 @@
 // tools/walk.mjs (npm run walk; npm run test:scorm = the same path against the mock SCORM 1.2 API).
 // On every screen: focus on the heading, Next open (her guide locks nothing), every word of the content on the
 // screen (her prompts and verbatim replies character for character), every control worked by keyboard with her own
-// answers and her own messages, the layout checks of tools/lib.mjs. Then the tracking, the menu, the locked coach,
+// answers and her own messages, the layout checks of tools/lib.mjs. Then the tracking, the menu, the coach (offline), full screen,
 // a resume. The first question of each of her four quizzes is answered wrong once on purpose.
-// One thing is not a key press: the six class lists of her sort are native <select>s, set with Puppeteer's select()
-// (headless Chrome on macOS opens no list popup); focus still reaches each one by Tab.
-import { SCORM, C, UI, S, ok, fail, expect, wait, open, press, isActive, tabTo, act, nextState, events, expectLayout, goNext, newTabFrom, finishRun } from '../tools/walk-lib.mjs';
+// Her questions are in the kit's question look (pick, Check, the kit's feedback card; her rule: a wrong option can be
+// left for another try). Her sorting board (Talia, 5 Dec 2026) is worked by keyboard: Tab to each class menu, a class, her button.
+const COACH = JSON.parse(readFileSync(new URL('../planning/coach.json', import.meta.url), 'utf8'));
+import { SCORM, C, UI, S, ok, fail, expect, wait, open, press, isActive, tabTo, act, nextState, events, expectLayout, goNext, newTabFrom, finishRun, band } from '../tools/walk-lib.mjs';
 import { existsSync, statSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../tools/walk-lib.mjs';
@@ -29,17 +30,18 @@ function wordsOf(list, out = []) {
     if (b.type === 'files') b.items.forEach((f) => out.push(f.name));
     if (b.type === 'checks') out.push(...b.items);
     if (b.type === 'counts') { b.rows.forEach((r) => out.push(r.label)); out.push(b.button); }
-    if (b.type === 'sort') { b.rows.forEach((r) => out.push(r.text)); out.push(...b.classes, b.button); }
     if (b.type === 'cycle') out.push(...b.steps, b.back);
+    if (b.type === 'note') out.push(...b.lines);
+    if (b.type === 'sort') { b.rows.forEach((r) => out.push(r.text)); out.push(b.button); }
   }
   return out.filter(Boolean);
 }
 async function expectWords(p, id) {
   const s = S[id];
-  const kit = !['gPage', 'gQuiz'].includes(s.template);
-  const want = kit ? [s.kicker, s.instruction, s.sub, s.lead, s.label, s.number, s.title]
-    : [s.eyebrow, s.chip, s.counter, s.instruction, s.question, s.fb && null, ...(s.options || []).flatMap((o) => [o.letter, o.label]), ...wordsOf(s.blocks), ...wordsOf(s.side), s.aside?.summary, ...wordsOf(s.aside?.blocks)];
-  const got = await p.evaluate((sel) => ({ text: document.querySelector(sel).textContent, pres: [...document.querySelectorAll(sel + ' pre')].map((x) => x.textContent) }), kit ? '.w-main' : '.g-panel');
+  const kit = !['gPage', 'gQuiz', 'gSort'].includes(s.template);
+  const want = kit ? [s.kicker, s.instruction, s.sub, s.lead, s.label, s.number, s.title, ...(s.columns || []).map((c) => c.label), s.cards?.[0].text]
+    : [s.eyebrow, s.chip, s.counter, s.instruction, s.question, s.fb && null, ...(s.options || []).flatMap((o) => [o.letter, o.label]), ...wordsOf(s.blocks), ...wordsOf(s.side), s.aside?.summary, ...wordsOf(s.aside?.blocks), ...wordsOf(s.sort ? [s.sort] : [])];
+  const got = await p.evaluate((sel) => { const el = document.querySelector(sel); return { text: el.textContent, pres: [...el.querySelectorAll('pre')].map((x) => x.textContent) }; }, kit ? '.w-main' : '.g-page, .g-quiz');
   const page = fold(got.text);
   const missing = want.filter(Boolean).map(fold).filter((t) => !page.includes(t));
   const pres = [...(s.blocks || []), ...(s.side || []), ...(s.aside?.blocks || [])].flatMap((b) => (b.type === 'reveal' ? b.blocks : [b])).filter((b) => b.type === 'pre').map((b) => b.text);
@@ -59,7 +61,7 @@ async function arrive(p, id) {
   await expectWords(p, id);
   await expectLayout(p, id);
 }
-const fb = (p, sel = '.g-panel > .g-fb, .g-counts .g-fb, .g-sortfoot .g-fb') => p.evaluate((x) => { const e = [...document.querySelectorAll(x)].find((f) => !f.hidden); return e ? { text: e.textContent, state: e.dataset.state, live: e.getAttribute('aria-live') } : null; }, sel);
+const fb = (p, sel = '.g-counts .g-fb') => p.evaluate((x) => { const e = [...document.querySelectorAll(x)].find((f) => !f.hidden); return e ? { text: e.textContent, state: e.dataset.state, live: e.getAttribute('aria-live') } : null; }, sel);
 
 async function workPage(p, id) {
   const s = S[id];
@@ -109,45 +111,36 @@ async function workPage(p, id) {
     expect(f?.text === G.countsAll && f.state === 'ok', `${id}: all counts right: "${f?.text}"`);
     did.push('counts');
   }
-  // her sort: all right but one, her reasons under each row
-  const sort = all.find((b) => b.type === 'sort');
-  if (sort) {
-    for (let i = 0; i < sort.rows.length; i++) {
-      await tabTo(p, `.g-sortrow:nth-child(${i + 1}) select`);
-      const pick = i === 0 ? sort.classes.find((c) => c !== sort.rows[0].class) : sort.rows[i].class;
-      await p.select(`.g-sortrow:nth-child(${i + 1}) select`, pick);
-    }
-    await act(p, '[data-action="sort"]');
-    const r = await p.evaluate(() => [...document.querySelectorAll('.g-sortrow')].map((x) => ({ state: x.dataset.state, why: x.querySelector('.g-why').textContent, label: x.querySelector('select').getAttribute('aria-label') })));
-    const f = await fb(p);
-    const wantWhy = sort.rows.map((x, i) => (i === 0 ? G.sortNo : G.sortYes) + x.why);
-    expect(r.map((x) => x.why).join('|') === wantWhy.join('|') && r.every((x, i) => x.label === sort.rows[i].text) && f?.text === fmt(G.sortDone, { ok: sort.rows.length - 1 }),
-      `${id}: her sort checked, ${sort.rows.length - 1} of ${sort.rows.length} right, her reason under each row, "${f?.text}"`);
-    did.push('sort');
-  }
   // her re-run diagram
   const cycle = all.find((b) => b.type === 'cycle');
   if (cycle) {
     const c = await p.evaluate(() => { const f = document.querySelector('.g-cycle'); return { role: f.getAttribute('role'), alt: f.getAttribute('aria-label') }; });
     expect(c.role === 'img' && c.alt === cycle.alt, `${id}: her diagram, described for a screen reader with her own description`);
   }
-  // the files she names in bold: a download each; her games: the live page in a new tab
+  // the files she names in bold: a download each; her games: inside the lesson
   const files = all.filter((b) => b.type === 'files').flatMap((b) => b.items);
-  for (const f of files.filter((x) => !x.newTab)) {
+  for (const f of files.filter((x) => !x.game)) {
     const disk = join(ROOT, f.href);
     const a = await p.evaluate((name) => { const l = [...document.querySelectorAll('a[data-action="file"]')].find((x) => x.getAttribute('download') === name); return l ? { href: l.getAttribute('href'), text: l.textContent.trim() } : null; }, f.name);
     const served = a ? await p.evaluate((href) => fetch(href).then((r) => r.ok && r.blob()).then((b) => (b ? b.size : 0)), a.href) : 0;
     expect(a && a.text === f.name && existsSync(disk) && served === statSync(disk).size && served > 0, `${id}: "${f.name}" is a download button (${served} bytes served)`);
   }
-  if (files.some((x) => !x.newTab)) { expect(await tabTo(p, 'a[data-action="file"]'), `${id}: the keyboard reaches the download button`); did.push('files'); }
-  for (const f of files.filter((x) => x.newTab)) {
-    await tabTo(p, 'a[data-action="game"]');
-    const a = await p.evaluate(() => { const l = document.activeElement; return { target: l.target, rel: l.rel, href: l.href, name: l.textContent.trim() }; });
+  if (files.some((x) => !x.game)) { expect(await tabTo(p, 'a[data-action="file"]'), `${id}: the keyboard reaches the download button`); did.push('files'); }
+  for (const f of files.filter((x) => x.game)) {
+    // her game, inside the lesson: Enter on the button with her file name lays the live game page over the stage;
+    // focus on Close; the page under it is inert; Escape takes it away, focus back on the button
+    await tabTo(p, 'button[data-action="game"]');
     const want = C.links[f.href.replace('@links.', '')];
-    const url = await newTabFrom(p);
-    const here = await p.evaluate(() => window.__l4.current);
-    expect(url.startsWith(want) && a.href === want && a.target === '_blank' && /noopener/.test(a.rel) && a.name.includes(f.name) && a.name.includes(UI.newTabNote) && here === id,
-      `${id}: her game "${f.name}" opened ${url || '(no tab)'} in a new tab, the lesson stayed on ${here}`);
+    await press(p, 'Enter');
+    await p.waitForSelector('.g-game-frame', { timeout: 5000 }).catch(() => {});
+    const g = await p.evaluate(() => { const l = document.querySelector('.g-game'), fr = l?.querySelector('iframe'); return l ? { src: fr.src, title: fr.title, name: l.querySelector('.g-game-name').textContent, label: l.getAttribute('aria-label'),
+      close: document.activeElement.dataset.action, inert: document.querySelector('.w-main').inert && document.querySelector('.w-footer').inert, csp: document.querySelector('meta[http-equiv="Content-Security-Policy"]').content } : null; });
+    expect(g && g.src === want && g.title === f.name && g.name === f.name && g.label === f.name && g.close === 'game-close' && g.inert && g.csp.includes('frame-src ' + new URL(want).origin + ';'),
+      `${id}: her game "${f.name}" opens inside the lesson (${g?.src}), focus on Close, the page under it inert`);
+    await expectLayout(p, `${id} game open`);
+    await press(p, 'Escape');
+    const back = await p.evaluate(() => ({ gone: !document.querySelector('.g-game'), focus: document.activeElement.dataset.action, inert: document.querySelector('.w-main').inert, here: window.__l4.current }));
+    expect(back.gone && back.focus === 'game' && !back.inert && back.here === id, `${id}: Escape closes the game, focus back on its button, the lesson still on ${back.here}`);
     did.push('game');
   }
   // her collapsed help
@@ -164,27 +157,64 @@ async function workPage(p, id) {
 }
 
 const WRONG_FIRST = new Set(); // the first question of each quiz
+const CHECK = '[data-action="check"]';
+const opt = (id) => `.g-quiz .w-ans[data-id="${id}"]`;
 async function workQuiz(p, id) {
   const s = S[id];
   const good = right(s.options);
   let note = 'right';
+  const c0 = await p.evaluate((x) => { const b = document.querySelector(x); return { off: b.disabled, text: b.textContent.trim() }; }, CHECK);
+  expect(c0.off && c0.text === UI.checkWhy.one, `${id}: the kit's Check is locked until an option is picked ("${c0.text}")`);
   if (s.round[0] === 1) {
     WRONG_FIRST.add(s.tracking[0].id);
     const bad = s.options.find((o) => !o.correct).id;
-    await act(p, `.g-opt[data-id="${bad}"]`);
-    const f = await fb(p);
-    const st = await p.evaluate((x) => ({ off: document.querySelector(`.g-opt[data-id="${x}"]`).disabled, others: [...document.querySelectorAll('.g-opt:not(:disabled)')].length, focus: document.activeElement.className }), bad);
-    expect(f?.text === G.quizWrong && f.state === 'no' && f.live === 'polite' && st.off && st.others === s.options.length - 1 && st.focus === 'g-opt' && !(await nextState(p)).locked,
-      `${id}: a wrong option says "${f?.text}", that option closes, the others stay open, Next stays open`);
+    await act(p, opt(bad));
+    expect(await p.evaluate((x) => document.querySelector(x).getAttribute('aria-pressed') === 'true', opt(bad)) && !(await p.evaluate((x) => document.querySelector(x).disabled, CHECK)), `${id}: a picked option is marked, Check opens`);
+    await expectLayout(p, `${id} picked`);
+    await act(p, CHECK);
+    const f = await band(p);
+    const st = await p.evaluate((x) => { const b = document.querySelector(x); return { off: b.getAttribute('aria-disabled') === 'true', mark: b.dataset.result, others: document.querySelectorAll('.g-quiz .w-ans:not([aria-disabled="true"])').length, focus: document.activeElement.classList.contains('w-ans') && document.activeElement.getAttribute('aria-disabled') !== 'true' }; }, opt(bad));
+    expect(f.on && f.state === 'wrong' && f.verdict === '' && f.text === G.quizWrong && f.live === 'polite' && st.off && st.mark === 'wrong' && st.others === s.options.length - 1 && st.focus && !(await nextState(p)).locked,
+      `${id}: a wrong option says "${f.text}" in the kit's feedback card, that option closes, focus on an open one, Next stays open`);
     await expectLayout(p, `${id} one wrong`);
     note = 'wrong, then right';
   }
-  await act(p, `.g-opt[data-id="${good}"]`);
-  const f = await fb(p);
-  const st = await p.evaluate(() => ({ open: [...document.querySelectorAll('.g-opt:not(:disabled)')].length, right: document.querySelector('.g-opt[data-result="right"]')?.dataset.id }));
-  expect(f?.text === G.quizCorrect + s.fb && f.state === 'ok' && st.open === 0 && st.right === good && await isActive(p, '.w-next'), `${id}: the right option says "${G.quizCorrect.trim()}" and her feedback, focus on Next`);
+  await act(p, opt(good));
+  await act(p, CHECK);
+  const f = await band(p);
+  const st = await p.evaluate(() => ({ open: document.querySelectorAll('.g-quiz .w-ans:not([aria-disabled="true"])').length, right: document.querySelector('.g-quiz .w-ans[data-result="correct"]')?.dataset.id, check: document.querySelectorAll('[data-action="check"]').length }));
+  expect(f.on && f.state === 'correct' && f.verdict === G.quizCorrect.trim() && f.text === s.fb && st.open === 0 && st.right === good && !st.check && await isActive(p, '.w-next'),
+    `${id}: the right option says "${f.verdict}" and her feedback, Check is gone, focus on Next`);
   return note;
 }
+
+// her sorting board, by keyboard (Talia, 5 Dec 2026): Tab to each row's class menu and choose (the first row wrong on
+// purpose), then her button. Every row must say "Yes. " or "Not quite. " and her reason, and her line how many of 6 match.
+async function workSort(p, id) {
+  const s = S[id], w = s.sort;
+  const rows = await p.evaluate(() => [...document.querySelectorAll('.g-sort-select')].map((x) => [x.value, x.options[0].textContent, x.getAttribute('aria-labelledby')]));
+  expect(rows.length === 6 && rows.every(([v, first]) => v === '' && first === G_SORT_CHOOSE()), `${id}: her six rows, each menu on "${rows[0]?.[1]}"`);
+  const choice = w.rows.map((r, i) => (i === 0 ? w.classes.find((c) => c !== r.class) : r.class));
+  for (const [i, c] of choice.entries()) {
+    expect(await tabTo(p, `.g-sort-row:nth-child(${i + 1}) .g-sort-select`), `${id}: the keyboard reaches the class menu of row ${i + 1}`);
+    await p.select(`.g-sort-row:nth-child(${i + 1}) .g-sort-select`, c);
+  }
+  expect(!(await nextState(p)).locked, `${id}: Next stays open while sorting (her guide locks nothing)`);
+  await tabTo(p, '[data-action="sort-check"]');
+  await press(p, 'Enter');
+  await wait(200);
+  const got = await p.evaluate(() => ({ rows: [...document.querySelectorAll('.g-sort-fb')].map((f) => [f.hidden, f.dataset.state, f.textContent]), total: [document.querySelector('.g-sort-total').hidden, document.querySelector('.g-sort-total').textContent, document.querySelector('.g-sort-total').getAttribute('aria-live')] }));
+  const want = w.rows.map((r, i) => [false, i === 0 ? 'no' : 'ok', (i === 0 ? G.sortNo : G.sortYes) + r.why]);
+  expect(JSON.stringify(got.rows) === JSON.stringify(want), `${id}: every row says her "Yes. " or "Not quite. " and her reason (row 1: "${got.rows[0]?.[2].slice(0, 60)}")`);
+  expect(!got.total[0] && got.total[1] === fmt(G.sortDone, { ok: 5 }) && got.total[2] === 'polite', `${id}: her line "${got.total[1]}"`);
+  await expectLayout(p, `${id} checked, one wrong`);
+  await p.select('.g-sort-row:nth-child(1) .g-sort-select', w.rows[0].class);
+  await act(p, '[data-action="sort-check"]');
+  const total = await p.evaluate(() => document.querySelector('.g-sort-total').textContent);
+  expect(total === fmt(G.sortDone, { ok: 6 }), `${id}: as on her page, the learner can change a class and check again ("${total}")`);
+  return 'sorted, one wrong first';
+}
+const G_SORT_CHOOSE = () => G.sortChoose;
 
 async function workVideo(p, id) {
   const s = S[id];
@@ -195,10 +225,18 @@ async function workVideo(p, id) {
   const vtt = readFileSync(join(ROOT, s.media.captions[0].src), 'utf8');
   const first = vtt.match(/(\d+):(\d+):(\d+)\.(\d+) -->/) || vtt.match(/()(\d+):(\d+)\.(\d+) -->/);
   const at = Number(first[1] || 0) * 3600 + Number(first[2]) * 60 + Number(first[3]) + Number(first[4]) / 1000 + 0.4;
-  await p.evaluate((t) => { const x = document.querySelector('.w-video'); x.pause(); x.currentTime = t; }, at);
-  await p.waitForFunction(() => document.querySelector('.w-caption').textContent.trim().length > 0, { timeout: 5000 }).catch(() => {});
+  await p.evaluate((t) => new Promise((done) => { const x = document.querySelector('.w-video'); x.pause(); x.addEventListener('seeked', done, { once: true }); setTimeout(done, 15000); x.currentTime = t; }), at);
+  await p.waitForFunction(() => document.querySelector('.w-caption').textContent.trim().length > 0, { timeout: 15000 }).catch(() => {});
   if (await p.evaluate(() => document.querySelector('.w-cc').getAttribute('aria-pressed') !== 'true')) await act(p, '.w-cc');
   const v = await p.evaluate(() => { const x = document.querySelector('.w-video'), c = document.querySelector('.w-caption'); return { t: x.currentTime, d: x.duration, src: x.currentSrc, cap: c.textContent.trim(), shown: !c.hidden && c.getClientRects().length > 0, stop: !document.querySelector('.w-stop-view')?.hidden }; });
+  // free seeking (Dor, 3 Dec 2026): the slider's End key goes to the end of a film not watched yet, Home back to 0:00
+  await tabTo(p, '.w-seek');
+  await press(p, 'End');
+  await wait(500);
+  const far = await p.evaluate(() => document.querySelector('.w-video').currentTime);
+  await press(p, 'Home');
+  await wait(300);
+  expect(far > s.media.duration - 2, `${id}: the learner can run ahead in the film (End: ${far.toFixed(0)} s of ${s.media.duration.toFixed(0)} s)`);
   expect(v.t > 0 && Math.abs(v.d - s.media.duration) < 1 && v.src.includes(s.media.src) && v.cap && v.shown && fold(vtt).includes(fold(v.cap)) && !v.stop && !(await nextState(p)).locked,
     `${id}: the film plays by keyboard (${v.d.toFixed(0)} s), its caption line shows ("${v.cap.slice(0, 50)}"), no stop question, Next open the whole time (optional, as she wrote)`);
   await p.evaluate(() => document.querySelector('.w-video').pause());
@@ -219,6 +257,7 @@ for (const [k, id] of SLICE.entries()) {
   if (s.template === 'title') { await act(page, '[data-action="start"]'); LOG.push(`${id} start`); continue; }
   if (s.template === 'gPage') note = await workPage(page, id);
   if (s.template === 'gQuiz') note = await workQuiz(page, id);
+  if (s.template === 'gSort') note = await workSort(page, id);
   if (s.template === 'video') note = await workVideo(page, id);
   if (note !== 'read') await expectLayout(page, `${id} done`);
   LOG.push(`${id} ${note}`);
@@ -275,13 +314,19 @@ console.log('\nmenu and coach');
   await expectLayout(page, 'menu open');
   await press(page, 'Escape');
   expect(await isActive(page, '.w-bar-menu') && await page.evaluate(() => document.querySelector('.w-menu-overlay').hidden), 'menu: Escape closes it, focus back on the menu button');
+  // the coach (on, a test; here with ?live=0: the offline panel, as when the live page does not answer): the kit's
+  // opening line of this kind of screen, the chip, and our tip of planning/coach.json as the answer
+  const cs = S.M3S02.coach;
   const l = await page.evaluate(() => { const b = document.querySelector('.w-coach-launcher'); return { label: b.getAttribute('aria-label'), locked: b.dataset.locked }; });
   await act(page, '.w-coach-launcher', 'Enter', { back: true });
   await wait(300);
-  const co = await page.evaluate(() => ({ open: !document.querySelector('.w-coach-panel').hidden, text: document.querySelector('.w-coach-panel').innerText.replace(/\s+/g, ' ').trim(), frame: !!document.querySelector('.w-coach-panel iframe'), input: !!document.querySelector('.w-coach-panel input:not([hidden]), .w-coach-panel textarea:not([hidden])')?.getClientRects().length }));
-  expect(l.locked === 'true' && l.label === UI.coach.openLocked && co.open && co.text === `${UI.coach.title} ${UI.coach.locked}` && !co.frame && !co.input,
-    `coach button (the kit cannot hide it): locked, says only "${UI.coach.locked}", no chat, no tip`);
+  await act(page, '.w-coach-chip');
+  await page.waitForFunction((t) => document.querySelector('.w-coach-panel').innerText.includes(t), { timeout: 5000 }, cs.tip).catch(() => {});
+  const co = await page.evaluate(() => ({ open: !document.querySelector('.w-coach-panel').hidden, text: document.querySelector('.w-coach-panel').innerText.replace(/\s+/g, ' ').trim(), frame: !!document.querySelector('.w-coach-panel iframe') }));
+  expect(l.locked !== 'true' && l.label === UI.coach.open && co.open && !co.frame && co.text.includes(UI.coach.lines[cs.kind]) && co.text.includes(UI.coach.tipChip) && co.text.includes(cs.tip) && Object.values(COACH.tips).includes(cs.tip),
+    `coach (offline): "${UI.coach.lines[cs.kind]}", the chip "${UI.coach.tipChip}", then our tip "${cs.tip}"`);
   await expectLayout(page, 'coach open');
+  await tabTo(page, '.w-coach-close', { back: true });
   await press(page, 'Escape');
   expect(await isActive(page, '.w-coach-launcher'), 'coach: Escape closes it, focus back on the button');
 }
@@ -296,5 +341,26 @@ console.log('\nresume');
   const kept = await r.evaluate(() => Object.keys(window.__l4.state.a).length);
   expect(!(await r.$('.w-dialog')) && kept === QUESTIONS.length && !r.errors.length, `resume: Enter closes the prompt, the ${kept} answers are kept, no console errors`);
   await r.close();
+}
+
+console.log('\nfull screen');
+{
+  // the whole lesson in full screen: one button on every screen, the kit's own two labels
+  // (on a page of its own, by Tab from the heading. Asked at the end of this long keyboard session instead, the test
+  // browser refuses the request, "not granted" (focus and activation in place); the same on the build of 3 Dec 2026
+  // (553d753), cause not found, not checked in a real browser. For the kit's owner and for a check by hand.)
+  const fp = await open('?reset=1&live=0&debug=1&screen=M3S02');
+  const f0 = await fp.evaluate(() => { const b = document.querySelector('.g-fs'); return b ? { label: b.getAttribute('aria-label'), tag: b.tagName, n: document.querySelectorAll('.g-fs').length } : null; });
+  await fp.evaluate(() => { const r = Element.prototype.requestFullscreen; Element.prototype.requestFullscreen = function (...a) { return r.apply(this, a).catch((e) => { window.__fsWhy = e.message; throw e; }); }; });
+  const tabs = (await fp.browser().pages()).length;
+  await act(fp, '.g-fs');
+  await fp.waitForFunction(() => !!document.fullscreenElement, { timeout: 3000 }).catch(() => {});
+  const f1 = await fp.evaluate(() => ({ on: document.fullscreenElement === document.documentElement, label: document.querySelector('.g-fs').getAttribute('aria-label') }));
+  if (f1.on) { await press(fp, 'Enter'); await fp.waitForFunction(() => !document.fullscreenElement, { timeout: 3000 }).catch(() => {}); }
+  const f2 = await fp.evaluate(() => ({ on: !!document.fullscreenElement, label: document.querySelector('.g-fs').getAttribute('aria-label') }));
+  expect(f0 && f0.n === 1 && f0.tag === 'BUTTON' && f0.label === UI.video.fullscreen && f1.on && f1.label === UI.video.exitFullscreen && !f2.on && f2.label === UI.video.fullscreen,
+    `full screen: one button, "${f0?.label}" fills the screen, "${f1.label}" brings it back`
+    + (f1.on ? '' : ` [the browser refused: ${await fp.evaluate(() => `${window.__fsWhy}; focus ${document.hasFocus()}; ${document.visibilityState}; activation ${navigator.userActivation?.hasBeenActive}`)}; ${tabs} tabs open]`));
+  await fp.close();
 }
 await finishRun('walk');

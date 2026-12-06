@@ -1,5 +1,5 @@
 {
- "$comment": "The kit's interface strings for this lesson (buttons, the bar, the menu, the film player), taken from the EAI Module 1 Lesson 4 kit lesson. Changed here: the lines that would say something untrue in this lesson (the coach is locked on every screen; nothing locks Next; the kit's own chapter numbers are hidden, because Talia numbers her missions from Start). header, menu.kicker and coach.demoOn are filled by planning/build-content.py. None of these is lesson content.",
+ "$comment": "The kit's interface strings for this lesson (buttons, the bar, the menu, the film player), taken from the EAI Module 1 Lesson 4 kit lesson. Changed here: the lines that would say something untrue in this lesson (nothing locks Next; the kit's own chapter numbers are hidden, because Talia numbers her missions from Start). header, menu.kicker and coach.demoOn are filled by planning/build-content.py. None of these is lesson content.",
  "buttons": {
   "check": "Check",
   "hint": "Hint",
@@ -282,9 +282,9 @@
   "goalsIntro": "By the end of this lesson, you will be able to:"
  },
  "coach": {
-  "$comment": "The kit puts the coach button on every screen and has no switch to hide it. Talia's guide has no coach and no hints, so every screen is coach kind 'locked': the button shows a lock and the panel says only the line below.",
+  "$comment": "The coach is ON (Dor, 3 Dec 2026; live for learners: Talia allowed it in her email of 5 Dec 2026, Dor approved on 6 Dec, recorded in the Per-Center Enablement Record). These are the kit's own coach strings (as in EAI M1 L4). The offline tips are ours and live in planning/coach.json; the live coach page is kit.json coach.url.",
   "open": "Open the coach",
-  "openLocked": "The coach. Not part of this lesson.",
+  "openLocked": "Open the coach. Paused during the check.",
   "title": "Wawiwa AI Coach",
   "frameTitle": "Wawiwa AI Coach chat",
   "close": "Close the coach",
@@ -304,13 +304,13 @@
   "inputLabel": "Ask the coach",
   "send": "Send",
   "privacy": "Don't share personal info. The coach can make mistakes.",
-  "locked": "The coach is not part of this lesson.",
+  "locked": "No hints during the check. I'm back after you submit.",
   "thinking": "The coach is thinking",
   "cap": "That was your last live question for now.",
   "hint": "Stuck? Ask me.",
   "gotIt": "Got it",
   "tipChip": "What do I do here?",
-  "demo": "The coach is not part of this lesson.",
+  "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
   "demoOn": "O3",
   "reviewQuestion": "Where do I start with this one?"
  },

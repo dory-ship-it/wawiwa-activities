@@ -3,7 +3,7 @@
   "lang": "pt-PT",
   "course": {
     "title": "AI for Everyone: Generative AI Workshop for Productivity and Creativity",
-    "shortTitle": "AI for Everyone · Self-study",
+    "shortTitle": "AI for Everyone · Autoestudo",
     "lesson": "Optional Pre-workshop Self-Study",
     "source": {
       "storyline": "https://articulateusercontent.com/rise/courses/Y5VbtBgcdX_CU3odT023EhvfYT0hNmJW/B0B5fTMzrg0TfRU-/story.html"
@@ -33,7 +33,8 @@
     "START": "COMEÇAR",
     "Type your first name": "Escreva o seu primeiro nome",
     "| Confidential": "| Confidencial",
-    "Change language": "Mudar de idioma"
+    "Change language": "Mudar de idioma",
+    "AI for Everyone · Self-study": "AI for Everyone · Autoestudo"
   },
   "screens": [
     {

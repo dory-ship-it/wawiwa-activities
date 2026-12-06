@@ -1,0 +1,60 @@
+name: AI for Everyone self-study voices (Portuguese)
+
+# Generates the Portuguese voices of ai-for-everyone/self-study with ElevenLabs.
+# The script of every track is its Portuguese captions in i18n/pt-PT.json: change a caption, push, and this
+# job regenerates that track's audio, its captions and its timings, and commits them. Nothing else changes.
+# The API key is the repo secret ELEVENLABS_API_KEY. Without it the job does nothing and succeeds.
+# The commit below touches only generated files, never the two trigger paths, so it cannot start itself again.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ai-for-everyone/self-study/i18n/pt-PT.json'
+      - 'ai-for-everyone/self-study/i18n/voice.json'
+
+permissions:
+  contents: write
+
+concurrency: aife-voice
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-for-everyone/self-study
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install ffmpeg
+        run: sudo apt-get install -y -qq ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      # The tool prints the tracks it regenerated and the characters it sent to the job summary, and the line
+      # "Lip sync needed: <tracks>" when the audio of an avatar changed.
+      - name: Generate the voices that changed
+        id: voice
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: node tools/voice.mjs
+      # Also after a failure: a track that was generated has cost its characters and is kept.
+      - name: Commit the generated files
+        if: ${{ !cancelled() }}
+        env:
+          TRACKS: ${{ steps.voice.outputs.tracks }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -e i18n/voice-cache.json ]; then git add -- i18n/voice-cache.json; fi
+          git add -A -- assets/media/pt-PT assets/captions/pt-PT
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git commit -q -m "AIFE voices: regenerate ${TRACKS:-captions and index only}"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then echo "Pushed."; exit 0; fi
+            echo "main moved meanwhile: rebasing (attempt $attempt)"
+            git fetch -q origin main && git rebase --autostash origin/main
+          done
+          echo "::error::The generated files could not be pushed. Run the workflow again: the cache was not saved, so the tracks will be generated again."
+          exit 1
