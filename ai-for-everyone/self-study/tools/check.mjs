@@ -1,6 +1,6 @@
 // Build check: validates the content files (English and Portuguese) and the files they point at, and that
 // the Portuguese files are exactly what tools/build-pt.mjs builds from the English and i18n/pt-PT.json
-// (so: 0 untranslated runs, every player label translated, 46 cues per language). Exit code 1 on any problem.
+// (so: 0 untranslated runs, every player label translated, 52 cues per language). Exit code 1 on any problem.
 // Run:  node tools/check.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -127,7 +127,7 @@ for (const line of frameCss.matchAll(/--font-[a-z-]+:\s*([^;]+);/g)) for (const 
     if (shape(a) !== shape(b)) problems.push(`[pt-PT] screen ${i + 1}: objects, paragraphs, pictures or media differ from English`);
   }
   if (cueCount.en !== cueCount['pt-PT']) problems.push(`caption cues differ: en ${cueCount.en}, pt-PT ${cueCount['pt-PT']}`);
-  if (cueCount.en !== 46) problems.push(`expected 46 caption cues per language (48 in the source minus the 2 cut on screen 3), found ${cueCount.en}`);
+  if (cueCount.en !== 52) problems.push(`expected 52 caption cues per language (48 in the source, minus the 2 cut on screen 3, plus the 6 written for screen 12), found ${cueCount.en}`);
   const r = spawnSync(process.execPath, [join(root, 'tools/build-pt.mjs'), '--check'], { encoding: 'utf8' });
   if (r.status !== 0) problems.push('[pt-PT] ' + (r.stderr || r.stdout || 'tools/build-pt.mjs --check failed').trim());
 }

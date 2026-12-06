@@ -1,0 +1,4 @@
+{
+ "$comment": "Portuguese voices of the AI for Everyone self-study that exist as files. Written by tools/voice.mjs from the <track>.timing.json files beside it; read by the page (src/engine.js). A narration track listed here plays its \"src\" in Portuguese mode. An avatar track plays its \"lipsync\" video when that file exists; until then the English video plays with Portuguese captions. Times are ms.",
+ "tracks": {}
+}
