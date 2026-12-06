@@ -2,7 +2,7 @@
 // Widths 560 and 1000 (760 and 820 for the record); embedHeight = the tallest + 16.
 //   guide       every <details> open, every [hidden] part and every .ans (Reveal) shown, then in each question
 //               every option clicked in turn, ending on the option whose feedback is tallest.
-//   game        clicks every visible button once per state of the page, in page order, until only an end button
+//   game        two passes (buttons in page order, then in reverse order), each clicking every visible button once per state of the page, in page order, until only an end button
 //               ("Play again", "Start again", "Restart") is left; the height is taken after every click.
 //   reflection  types an answer, sends it (the coach proxy is blocked, so the page's own fallback reply shows),
 //               then "What to review" and "I'm done"; the height is taken at each step.
@@ -60,22 +60,23 @@ async function guide() {
   return { max, steps: groups };
 }
 
-async function game() {
+async function game(reverse = false) {
   // A button is "spent" once it was clicked in a given state of the page (its index plus the page text), so a
   // Next button that the game reuses from case to case is clicked again in every new case.
   let max = await height(), clicks = 0;
   for (; clicks < 400; clicks++) {
-    const clicked = await page.evaluate(() => {
+    const clicked = await page.evaluate((reverse) => {
       const END = /play again|restart|start over|start again/i;
       window.__spent = window.__spent || new Set();
       const state = document.body.innerText;
-      const list = [...document.querySelectorAll('button')];
+      const all = [...document.querySelectorAll('button')];
+      const list = reverse ? all.slice().reverse() : all;
       const k = list.findIndex((x) => !x.disabled && x.offsetParent && !END.test(x.textContent) && !window.__spent.has(list.indexOf(x) + '|' + state));
       if (k < 0) return false;
       window.__spent.add(k + '|' + state);
       list[k].click();
       return true;
-    });
+    }, reverse);
     if (!clicked) break;
     await wait(60);
     max = Math.max(max, await height());
@@ -101,7 +102,13 @@ for (const folder of folders) {
     await page.setViewport({ width: w, height: 200 });
     await page.goto(`http://127.0.0.1:${port}/ai-in-data/${folder}/`, { waitUntil: 'networkidle0' });
     await page.evaluate(() => document.fonts.ready);
-    const r = await ({ guide, game, reflection })[kind]();
+    let r = await ({ guide, game, reflection })[kind]();
+    if (kind === 'game') {
+      // second pass, buttons in reverse order, so every case is also seen with another answer and its feedback
+      await page.goto(`http://127.0.0.1:${port}/ai-in-data/${folder}/`, { waitUntil: 'networkidle0' });
+      const r2 = await game(true);
+      r = { max: Math.max(r.max, r2.max), steps: r.steps + r2.steps };
+    }
     out[w] = r.max; steps = r.steps;
   }
   const max = Math.max(...Object.values(out));
