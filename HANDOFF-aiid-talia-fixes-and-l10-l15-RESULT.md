@@ -1,6 +1,6 @@
 # RESULT: AI in Data, Talia's fixes, coach go-live (Phase 1)
 
-Handoff: `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/HANDOFF-aiid-talia-fixes-and-l10-l15.md`. Done by Claude Code on 6 Dec 2026. Phase 1 is done and committed; it is live only after Dor pushes and the Pages deploy succeeds. Phase 2 (L10 to L15 pages) has not started: it waits for Dor's go after this report. Rise was not touched.
+Handoff: `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/HANDOFF-aiid-talia-fixes-and-l10-l15.md`. Done by Claude Code on 6 Dec 2026. Phase 1 is done and already live: the pages went out inside Dor's commit `d957547` ("Portuguese", 11:54, pushed), and the Pages deploy of 10:08 UTC succeeded (checked on the live address: the sort is `gSort`, the coach page has no test-draft wording). Phase 2 (L10 to L15 pages) has not started: it waits for Dor's go after this report. Rise was not touched.
 
 ## בקצרה (עברית)
 
@@ -8,7 +8,7 @@ Handoff: `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/HANDOFF-aiid-ta
 - מיון L4: חזר לוח המיון של טליה (במראה של הערכה), כי המיון של הערכה לא יודע לתת משוב לכל שורה ולהראות "... of 6 match.". זה מה שהיא ביקשה.
 - ההוכחה: בדיקת ההתאמה עוברת בשלושת השיעורים, 0 החמצות (L4 665/665, L6 402/402, L8 300/300). כל שינוי שטליה אישרה רשום ב־PARITY-REPORT.md עם הטקסט הישן והחדש.
 - המאמן: נרשם ברשומת ההפעלה; המודל נקרא מה־Worker החי (claude-opus-4-8). החבילה לטליה: `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/ai-in-data/AIID-coach-pack-for-Talia.md` ועותק Word בתיקיית הקורס בכונן.
-- דור: לדחוף שלושה מאגרים (פקודה למטה), ואז להדביק מחדש ב־Rise את שלושת קודי גרסה B (הכותרת השתנתה). קוד L6 גרסה A: רשות (36 פיקסלים).
+- הדפים כבר חיים: הם נכנסו לקומיט "Portuguese" של דור (d957547) ונדחפו. נשאר לדחוף שני מאגרים (Practice Studio, wawiwa-video; פקודה למטה), ואז להדביק מחדש ב־Rise את שלושת קודי גרסה B (הכותרת השתנתה). קוד L6 גרסה A: רשות (36 פיקסלים).
 - פתוח אצל דור: הודעת 30 יום למכללה (CGC / Maricopa), חלון השמירה של ה־API, שיחה אמיתית אחת על הכתובת החיה אחרי הדחיפה.
 
 ## What was done, item by item (Talia's email of 5 Dec 2026)
@@ -62,7 +62,19 @@ All codes are also in `~/Downloads/Wawiwa - Practice Embed Codes.html` (`npm run
 
 ## Tests
 
-TESTS_TABLE
+Run on 6 Dec 2026 after the last change, each lesson in its own folder (logs in `planning/*.log`).
+
+| Test | L4 | L6 | L8 |
+|---|---|---|---|
+| parity (`python3 tests/parity.py`) | PASS 665/665 | PASS 402/402 | PASS 300/300 |
+| `npm run check` | passed | 2 known fails (see Noy 4) | 1 known fail (see Noy 4) |
+| `npm run walk` (keyboard, every screen) | passed (incl. the sort: one row wrong, every row "Yes. "/"Not quite. " + reason, "5 of 6", fixed, "6 of 6") | passed | passed on the second run (first run: the full-screen line, see Noy 5) |
+| `npm run test:scorm` | passed | passed | passed |
+| `node tools/test-coach.mjs` | passed | passed | passed |
+| `node tools/test-coach-live.mjs` | passed (first run: the Tab step, see Noy 5) | passed | passed |
+| `npm run test:fit` | passed | passed | not re-run (L8 learner text did not change) |
+| `npm run check:overflow` | 525 states, 0 problems | 267 states, 0 problems | not re-run (as above) |
+| `npm run test:review` | cannot run (no graded question, known) | same | same |
 
 ## Not measured
 
@@ -88,4 +100,13 @@ TESTS_TABLE
 
 ## Where it is saved
 
-COMMITS
+- wawiwa-activities: all Phase 1 files in `d957547` (Dor's commit "Portuguese", pushed; it took the work as it stood at 11:54, including a first draft of this file). This file, final: its own commit after that.
+- Practice Studio (`/Volumes/WawiwaPRO-G40/Wawiwa/Practice Studio`, main): `2a6ad8c`, the three coach packs and their built pages. Not pushed.
+- wawiwa-video (`/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/wawiwa-video`, main): `1c968c7`, `deliverables.json` only. Committed on main in a temporary worktree, because that checkout is on another session's branch `content/aiid-l10-l14-hope`; the same change is still uncommitted there (identical, merges cleanly). Not pushed.
+- Drive (not git): the Per-Center Enablement Record rows, and `AIID-coach-pack-for-Talia.docx` in the AI in Data course folder.
+
+Push (one command, Dor):
+
+```bash
+git -C "/Volumes/WawiwaPRO-G40/Wawiwa/Practice Studio" push origin main && git -C "/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/wawiwa-video" push origin main && git -C /Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities push origin main
+```

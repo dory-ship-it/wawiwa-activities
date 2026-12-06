@@ -1,4 +1,401 @@
 {
  "$comment": "Portuguese voices of the AI for Everyone self-study that exist as files. Written by tools/voice.mjs from the <track>.timing.json files beside it; read by the page (src/engine.js). A narration track listed here plays its \"src\" in Portuguese mode. An avatar track plays its \"lipsync\" video when that file exists; until then the English video plays with Portuguese captions. Times are ms.",
- "tracks": {}
+ "tracks": {
+  "5ja3woZkoe3": {
+   "screen": 3,
+   "kind": "narration",
+   "src": "assets/media/pt-PT/5ja3woZkoe3.mp3",
+   "enDurationMs": 18518,
+   "ptDurationMs": 21966,
+   "cues": [
+    {
+     "enStart": 90,
+     "enEnd": 680,
+     "ptStart": 0,
+     "ptEnd": 580
+    },
+    {
+     "enStart": 769,
+     "enEnd": 2049,
+     "ptStart": 1533,
+     "ptEnd": 3204
+    },
+    {
+     "enStart": 2130,
+     "enEnd": 4000,
+     "ptStart": 3587,
+     "ptEnd": 5793
+    },
+    {
+     "enStart": 4250,
+     "enEnd": 5690,
+     "ptStart": 6235,
+     "ptEnd": 7872
+    },
+    {
+     "enStart": 6130,
+     "enEnd": 7995,
+     "ptStart": 8475,
+     "ptEnd": 10495
+    },
+    {
+     "enStart": 8415,
+     "enEnd": 11095,
+     "ptStart": 10820,
+     "ptEnd": 14698
+    },
+    {
+     "enStart": 12024,
+     "enEnd": 13345,
+     "ptStart": 15302,
+     "ptEnd": 17380
+    },
+    {
+     "enStart": 15374,
+     "enEnd": 18214,
+     "ptStart": 18077,
+     "ptEnd": 21966
+    }
+   ]
+  },
+  "6FxuIoGHztM": {
+   "screen": 5,
+   "kind": "narration",
+   "src": "assets/media/pt-PT/6FxuIoGHztM.mp3",
+   "enDurationMs": 31022,
+   "ptDurationMs": 38870,
+   "cues": [
+    {
+     "enStart": 75,
+     "enEnd": 6090,
+     "ptStart": 0,
+     "ptEnd": 7477
+    },
+    {
+     "enStart": 6240,
+     "enEnd": 12023,
+     "ptStart": 7500,
+     "ptEnd": 14420
+    },
+    {
+     "enStart": 12173,
+     "enEnd": 16597,
+     "ptStart": 14478,
+     "ptEnd": 19063
+    },
+    {
+     "enStart": 16747,
+     "enEnd": 22611,
+     "ptStart": 19133,
+     "ptEnd": 27806
+    },
+    {
+     "enStart": 22761,
+     "enEnd": 26942,
+     "ptStart": 28084,
+     "ptEnd": 34354
+    },
+    {
+     "enStart": 27092,
+     "enEnd": 30947,
+     "ptStart": 35306,
+     "ptEnd": 38870
+    }
+   ]
+  },
+  "5nFVT0EVT71": {
+   "screen": 6,
+   "kind": "narration",
+   "src": "assets/media/pt-PT/5nFVT0EVT71.mp3",
+   "enDurationMs": 41273,
+   "ptDurationMs": 54056,
+   "cues": [
+    {
+     "enStart": 75,
+     "enEnd": 5231,
+     "ptStart": 0,
+     "ptEnd": 7384
+    },
+    {
+     "enStart": 5381,
+     "enEnd": 9573,
+     "ptStart": 7442,
+     "ptEnd": 12806
+    },
+    {
+     "enStart": 9723,
+     "enEnd": 14205,
+     "ptStart": 12852,
+     "ptEnd": 19575
+    },
+    {
+     "enStart": 14355,
+     "enEnd": 19929,
+     "ptStart": 19644,
+     "ptEnd": 25682
+    },
+    {
+     "enStart": 20079,
+     "enEnd": 24573,
+     "ptStart": 25728,
+     "ptEnd": 30906
+    },
+    {
+     "enStart": 24723,
+     "enEnd": 28473,
+     "ptStart": 30999,
+     "ptEnd": 35794
+    },
+    {
+     "enStart": 28623,
+     "enEnd": 33071,
+     "ptStart": 35817,
+     "ptEnd": 41077
+    },
+    {
+     "enStart": 33221,
+     "enEnd": 38307,
+     "ptStart": 41135,
+     "ptEnd": 49448
+    },
+    {
+     "enStart": 38457,
+     "enEnd": 41163,
+     "ptStart": 49517,
+     "ptEnd": 54056
+    }
+   ]
+  },
+  "5pFLqYvbGcK": {
+   "screen": 9,
+   "kind": "narration",
+   "src": "assets/media/pt-PT/5pFLqYvbGcK.mp3",
+   "enDurationMs": 5616,
+   "ptDurationMs": 6920,
+   "cues": [
+    {
+     "enStart": 75,
+     "enEnd": 4314,
+     "ptStart": 0,
+     "ptEnd": 5248
+    },
+    {
+     "enStart": 4464,
+     "enEnd": 5498,
+     "ptStart": 5271,
+     "ptEnd": 6920
+    }
+   ]
+  },
+  "5j0P0Rf4Yi4": {
+   "screen": 10,
+   "kind": "narration",
+   "src": "assets/media/pt-PT/5j0P0Rf4Yi4.mp3",
+   "enDurationMs": 11311,
+   "ptDurationMs": 14071,
+   "cues": [
+    {
+     "enStart": 75,
+     "enEnd": 4569,
+     "ptStart": 0,
+     "ptEnd": 5515
+    },
+    {
+     "enStart": 4719,
+     "enEnd": 9248,
+     "ptStart": 5898,
+     "ptEnd": 11691
+    },
+    {
+     "enStart": 9398,
+     "enEnd": 11210,
+     "ptStart": 11749,
+     "ptEnd": 14071
+    }
+   ]
+  },
+  "6nrL4HNpJTw": {
+   "screen": 14,
+   "kind": "narration",
+   "src": "assets/media/pt-PT/6nrL4HNpJTw.mp3",
+   "enDurationMs": 23536,
+   "ptDurationMs": 25263,
+   "cues": [
+    {
+     "enStart": 75,
+     "enEnd": 5219,
+     "ptStart": 0,
+     "ptEnd": 5492
+    },
+    {
+     "enStart": 5369,
+     "enEnd": 10397,
+     "ptStart": 5561,
+     "ptEnd": 11761
+    },
+    {
+     "enStart": 10547,
+     "enEnd": 15308,
+     "ptStart": 11831,
+     "ptEnd": 16242
+    },
+    {
+     "enStart": 15458,
+     "enEnd": 20962,
+     "ptStart": 16567,
+     "ptEnd": 22395
+    },
+    {
+     "enStart": 21112,
+     "enEnd": 23423,
+     "ptStart": 22570,
+     "ptEnd": 25263
+    }
+   ]
+  },
+  "5mRgIKmoFbB": {
+   "screen": 3,
+   "kind": "avatar",
+   "audio": "assets/media/pt-PT/5mRgIKmoFbB.audio.mp3",
+   "lipsync": "assets/media/pt-PT/5mRgIKmoFbB.mp4",
+   "enDurationMs": 23647,
+   "ptDurationMs": 22848,
+   "cues": [
+    {
+     "enStart": 569,
+     "enEnd": 1240,
+     "ptStart": 0,
+     "ptEnd": 580
+    },
+    {
+     "enStart": 1330,
+     "enEnd": 2240,
+     "ptStart": 964,
+     "ptEnd": 2055
+    },
+    {
+     "enStart": 2410,
+     "enEnd": 5070,
+     "ptStart": 2206,
+     "ptEnd": 4389
+    },
+    {
+     "enStart": 5570,
+     "enEnd": 8449,
+     "ptStart": 4772,
+     "ptEnd": 7372
+    },
+    {
+     "enStart": 8770,
+     "enEnd": 9770,
+     "ptStart": 7546,
+     "ptEnd": 8615
+    },
+    {
+     "enStart": 9970,
+     "enEnd": 10489,
+     "ptStart": 9311,
+     "ptEnd": 9950
+    },
+    {
+     "enStart": 10760,
+     "enEnd": 14230,
+     "ptStart": 9973,
+     "ptEnd": 13909
+    },
+    {
+     "enStart": 14829,
+     "enEnd": 15150,
+     "ptStart": 14292,
+     "ptEnd": 14930
+    },
+    {
+     "enStart": 15310,
+     "enEnd": 16429,
+     "ptStart": 15047,
+     "ptEnd": 16440
+    },
+    {
+     "enStart": 16509,
+     "enEnd": 20529,
+     "ptStart": 16614,
+     "ptEnd": 20678
+    },
+    {
+     "enStart": 21109,
+     "enEnd": 21779,
+     "ptStart": 21003,
+     "ptEnd": 21758
+    },
+    {
+     "enStart": 22019,
+     "enEnd": 23019,
+     "ptStart": 21885,
+     "ptEnd": 22848
+    }
+   ]
+  },
+  "5roNUJtCp1c": {
+   "screen": 12,
+   "kind": "avatar",
+   "audio": "assets/media/pt-PT/5roNUJtCp1c.audio.mp3",
+   "lipsync": "assets/media/pt-PT/5roNUJtCp1c.mp4",
+   "enDurationMs": 21500,
+   "ptDurationMs": 22013,
+   "cues": [
+    {
+     "enStart": 0,
+     "enEnd": 1940,
+     "ptStart": 0,
+     "ptEnd": 2508
+    },
+    {
+     "enStart": 2780,
+     "enEnd": 3360,
+     "ptStart": 2891,
+     "ptEnd": 3669
+    },
+    {
+     "enStart": 4320,
+     "enEnd": 6960,
+     "ptStart": 3994,
+     "ptEnd": 7651
+    },
+    {
+     "enStart": 7900,
+     "enEnd": 13640,
+     "ptStart": 8034,
+     "ptEnd": 14327
+    },
+    {
+     "enStart": 14680,
+     "enEnd": 17800,
+     "ptStart": 14768,
+     "ptEnd": 19156
+    },
+    {
+     "enStart": 18580,
+     "enEnd": 21080,
+     "ptStart": 19482,
+     "ptEnd": 22013
+    }
+   ]
+  },
+  "6DKaRbr3Xhv": {
+   "screen": 15,
+   "kind": "avatar",
+   "audio": "assets/media/pt-PT/6DKaRbr3Xhv.audio.mp3",
+   "lipsync": "assets/media/pt-PT/6DKaRbr3Xhv.mp4",
+   "enDurationMs": 1440,
+   "ptDurationMs": 1672,
+   "cues": [
+    {
+     "enStart": 39,
+     "enEnd": 1269,
+     "ptStart": 0,
+     "ptEnd": 1672
+    }
+   ]
+  }
+ }
 }

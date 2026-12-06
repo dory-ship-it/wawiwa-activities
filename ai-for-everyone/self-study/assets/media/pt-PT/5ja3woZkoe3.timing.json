@@ -1,0 +1,62 @@
+{
+ "$comment": "Cue times of this track in the English media and in the generated Portuguese audio (ms). Written by tools/voice.mjs; the page re-times the screen with them.",
+ "track": "5ja3woZkoe3",
+ "screen": 3,
+ "kind": "narration",
+ "voice": "narrator",
+ "hash": "747b7f909489d1b1a942fa6b6272b04e48b2811f78ffe6b294727041e568422a",
+ "enMedia": "assets/media/6GMs0qeAUBD-fixed.mp3",
+ "enDurationMs": 18518,
+ "ptMedia": "assets/media/pt-PT/5ja3woZkoe3.mp3",
+ "ptDurationMs": 21966,
+ "cues": [
+  {
+   "enStart": 90,
+   "enEnd": 680,
+   "ptStart": 0,
+   "ptEnd": 580
+  },
+  {
+   "enStart": 769,
+   "enEnd": 2049,
+   "ptStart": 1533,
+   "ptEnd": 3204
+  },
+  {
+   "enStart": 2130,
+   "enEnd": 4000,
+   "ptStart": 3587,
+   "ptEnd": 5793
+  },
+  {
+   "enStart": 4250,
+   "enEnd": 5690,
+   "ptStart": 6235,
+   "ptEnd": 7872
+  },
+  {
+   "enStart": 6130,
+   "enEnd": 7995,
+   "ptStart": 8475,
+   "ptEnd": 10495
+  },
+  {
+   "enStart": 8415,
+   "enEnd": 11095,
+   "ptStart": 10820,
+   "ptEnd": 14698
+  },
+  {
+   "enStart": 12024,
+   "enEnd": 13345,
+   "ptStart": 15302,
+   "ptEnd": 17380
+  },
+  {
+   "enStart": 15374,
+   "enEnd": 18214,
+   "ptStart": 18077,
+   "ptEnd": 21966
+  }
+ ]
+}

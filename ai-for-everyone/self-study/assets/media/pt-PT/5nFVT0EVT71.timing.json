@@ -1,0 +1,68 @@
+{
+ "$comment": "Cue times of this track in the English media and in the generated Portuguese audio (ms). Written by tools/voice.mjs; the page re-times the screen with them.",
+ "track": "5nFVT0EVT71",
+ "screen": 6,
+ "kind": "narration",
+ "voice": "narrator",
+ "hash": "416ec7b109c333c7cfa36c0eeae509f0e6c9abcc88b0d53c4bb5ec25bd1e49d1",
+ "enMedia": "source/storyline-published/story_content/6J76TQK5uIO_44100_56_0.mp3",
+ "enDurationMs": 41273,
+ "ptMedia": "assets/media/pt-PT/5nFVT0EVT71.mp3",
+ "ptDurationMs": 54056,
+ "cues": [
+  {
+   "enStart": 75,
+   "enEnd": 5231,
+   "ptStart": 0,
+   "ptEnd": 7384
+  },
+  {
+   "enStart": 5381,
+   "enEnd": 9573,
+   "ptStart": 7442,
+   "ptEnd": 12806
+  },
+  {
+   "enStart": 9723,
+   "enEnd": 14205,
+   "ptStart": 12852,
+   "ptEnd": 19575
+  },
+  {
+   "enStart": 14355,
+   "enEnd": 19929,
+   "ptStart": 19644,
+   "ptEnd": 25682
+  },
+  {
+   "enStart": 20079,
+   "enEnd": 24573,
+   "ptStart": 25728,
+   "ptEnd": 30906
+  },
+  {
+   "enStart": 24723,
+   "enEnd": 28473,
+   "ptStart": 30999,
+   "ptEnd": 35794
+  },
+  {
+   "enStart": 28623,
+   "enEnd": 33071,
+   "ptStart": 35817,
+   "ptEnd": 41077
+  },
+  {
+   "enStart": 33221,
+   "enEnd": 38307,
+   "ptStart": 41135,
+   "ptEnd": 49448
+  },
+  {
+   "enStart": 38457,
+   "enEnd": 41163,
+   "ptStart": 49517,
+   "ptEnd": 54056
+  }
+ ]
+}
