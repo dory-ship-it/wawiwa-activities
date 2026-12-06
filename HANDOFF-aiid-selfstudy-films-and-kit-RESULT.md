@@ -1,8 +1,8 @@
-# RESULT: AI in Data self-study, two versions for Talia (phases 1, 2 and 3; 2 to 3 Dec 2026; L4 version B live and checked, L6 and L8 version B pushed 3 Dec, not live yet: the Pages deploy failed, see Phase 3b)
+# RESULT: AI in Data self-study, two versions for Talia (phases 1, 2 and 3; 2 to 6 Dec 2026; all done: L4, L6 and L8 version B are live and checked on the live address; L6 and L8 went live on 6 Dec after the site clean-up, see Phase 3b)
 
-**בעברית בקצרה:** שלב 1 גמור ובאוויר: חמשת הסרטונים בתוך ה־Mission Guides של שיעורים 4, 6, 8 (גרסה א). שלב 2 גמור ובאוויר (דור עשה push ב־3 בדצמבר, והדף נבדק על הכתובת החיה): שיעור 4 על ערכת הלימוד העצמי (גרסה ב), 88 מסכים, כל מילה של טליה במקומה ובסדר שלה (665 מתוך 665, אפס חריגות), 16 כפתורי הורדה לקבצים שהיא מזכירה. שלושה דברים לדעת: בתוך Rise הטקסט של גרסה ב קטן (כ־11 פיקסלים, נמדד), שני קבצים שהיא מזכירה לא נמצאים בתיקיות הסטודנט ולכן בלי כפתור, והמשחקים נפתחים בלשונית חדשה. שלב 3 נבנה ב־3 בדצמבר ומחכה ל־push של דור: שיעורים 6 ו־8 על הערכה (72 ו־52 מסכים, 403 מתוך 403 ו־300 מתוך 300, אפס חריגות), בלי שאלות עם ציון כי במדריכים שלה אין שאלות עם מפתח; הפרטים בסעיף Phase 3 למטה. הדף לא נכנס לקורס של סטודנטים לפני שטליה מאשרת. עדכון מ־3 בדצמבר: אחרי ההערות של דור יש מסך מלא, המשחקים נפתחים בתוך השיעור, המאמן מופעל לבדיקה, וגרסה ב עוצבה מחדש במראה של הערכה של נוי (93 מסכים, 664 מתוך 664); הפרטים בסעיפים Phase 2b ו־Phase 2c למטה.
+**בעברית בקצרה:** שלב 1 גמור ובאוויר: חמשת הסרטונים בתוך ה־Mission Guides של שיעורים 4, 6, 8 (גרסה א). שלב 2 גמור ובאוויר (דור עשה push ב־3 בדצמבר, והדף נבדק על הכתובת החיה): שיעור 4 על ערכת הלימוד העצמי (גרסה ב), 88 מסכים, כל מילה של טליה במקומה ובסדר שלה (665 מתוך 665, אפס חריגות), 16 כפתורי הורדה לקבצים שהיא מזכירה. שלושה דברים לדעת: בתוך Rise הטקסט של גרסה ב קטן (כ־11 פיקסלים, נמדד), שני קבצים שהיא מזכירה לא נמצאים בתיקיות הסטודנט ולכן בלי כפתור, והמשחקים נפתחים בלשונית חדשה. שלב 3 גמור ובאוויר מ־6 בדצמבר (נבדק על הכתובת החיה, אחרי ניקוי האתר שבסעיף Phase 3b): שיעורים 6 ו־8 על הערכה (72 ו־52 מסכים, 403 מתוך 403 ו־300 מתוך 300, אפס חריגות), בלי שאלות עם ציון כי במדריכים שלה אין שאלות עם מפתח; הפרטים בסעיף Phase 3 למטה. הדף לא נכנס לקורס של סטודנטים לפני שטליה מאשרת. עדכון מ־3 בדצמבר: אחרי ההערות של דור יש מסך מלא, המשחקים נפתחים בתוך השיעור, המאמן מופעל לבדיקה, וגרסה ב עוצבה מחדש במראה של הערכה של נוי (93 מסכים, 664 מתוך 664); הפרטים בסעיפים Phase 2b ו־Phase 2c למטה.
 
-Written by Claude Code for Claude (Cowork), in reply to `HANDOFF-aiid-selfstudy-films-and-kit.md`.
+Written by Claude Code for Claude (Cowork), in reply to `HANDOFF-aiid-selfstudy-films-and-kit.md` (renamed on 6 Dec, when all three phases were done, to `HANDOFF-done-2026-12-06-aiid-selfstudy-films-and-kit.md`).
 
 ## Phase 1: version A (done, live on GitHub Pages)
 
@@ -293,11 +293,11 @@ Run on the final build of each lesson, one lesson at a time (3 Dec 2026). Logs: 
 
 ### Not done, not verified
 
-- Not live yet: after Dor's push and the Pages deploy, `node planning/live-check.mjs` in each folder checks the live address (files, links, films, review page). The live coach pages answer only once they are deployed; locally the lesson was tested with the offline coach and with the kit's stub of the live frame.
+- Live since 6 Dec and checked on the live address (the details are at the end of Phase 3b). Not checked: a conversation with the live coach on the live address; before the deploy the lesson was tested with the offline coach and with the kit's stub of the live frame.
 - Full screen: passes in the walk (keyboard, test browser). Not checked in a real browser or inside Rise.
 - Inside Rise: not checked.
 - `review.html` of each lesson opens with every screen as a card and no error (opened in the test browser, 3 Dec); the kit's own review test cannot run on these lessons.
-- The handoff file is renamed to `HANDOFF-done-...` once the two live addresses are checked.
+- The handoff file was renamed to `HANDOFF-done-2026-12-06-aiid-selfstudy-films-and-kit.md` on 6 Dec, after the two live addresses were checked.
 
 ## Phase 3b: the deploy failed, and the clean-up of the site (3 to 6 Dec 2026)
 
@@ -320,9 +320,29 @@ Left in place on purpose:
 - The pages of `eai-m1l4-selfstudy` (499 MB before, 210 MB now), `eai-m1l4-selfstudy-fixes` (733, now 353) and `eai-m1l4-selfstudy-v2` (746, now 354): older versions of the same lesson that may still be linked from Rise, Blossom or a mail. Not checked in Rise. **For Noy to decide:** which of the three can go; `eai-m1l4-selfstudy-kit` replaces v3 once she approves it.
 - Still above GitHub's 1 GB: the site can time out again as it grows. The next weights: `eai-m2l3-selfstudy/planning` (254 MB), the three folders above, `digital-marketing/dm-m2l2-lesson` (114 MB).
 
-Not verified yet: that the next deploy passes, and the live checks of L6 and L8.
+### The deploy passed, and the live check (6 Dec 2026)
+
+**בעברית בקצרה:** דור עשה push לניקוי ב־6 בדצמבר, וה־deploy עבר בפעם הראשונה (כ־4 דקות). שיעורים 6 ו־8 בגרסה ב באוויר ונבדקו על הכתובת החיה: כל הקבצים זהים למה שב־git, הדף נפתח בלי שגיאות, כל כפתורי ההורדה עונים, שלושת הסרטונים מתנגנים עם כתוביות, ודף הסקירה נפתח. השיעור החי של EAI M1L4 ושני הסרטונים שלו עדיין עונים. שתי התיקיות שנמחקו מחזירות 404, כמצופה.
+
+Dor pushed the clean-up (a43c19b) on 6 Dec. The Pages run 47630672244 passed on its first attempt: build 08:59:10 to 09:01:42 UTC, deploy 09:01:46 to 09:03:05 UTC (1:19 minutes of the 10 allowed).
+
+`node planning/live-check.mjs`, run in each folder against the live address on 6 Dec:
+
+| | Lesson 6 | Lesson 8 |
+|---|---|---|
+| Served files | 120 of 120 committed files served unchanged (10.3 MB) | 126 of 126 (12.7 MB) |
+| The page | opens on O1, no console error, no failed request | the same |
+| Link targets of the content | 6 targets, all 200 | 9 targets, all 200 |
+| The coach page | 200, and the same bytes as the committed file | the same |
+| Films | M5S07 plays (201 s) with captions | M2S06 (134 s) and M6S06 (131 s) play with captions |
+| Review | `?review=1` opens with the toolbar; `review.html` shows 72 cards | the same; 52 cards |
+| Result | live check passed | live check passed |
+
+Also checked after the deploy (HTTP status): the L4 version B lesson 200; the live EAI lesson `enterprise-ai-implementation/eai-m1l4-selfstudy-v3/` 200 and its six film files under `eai-m1l4-selfstudy-v2/assets/video/` 200; the pages of `eai-m1l4-selfstudy`, `-fixes`, `-v2` and `-kit` 200; the two removed folders (`-v2-design`, `-polish`) 404, as intended.
+
+Not checked: the lessons inside Rise, full screen in a real browser, a conversation with the live coach on the live address, and whether any Rise block or mail still links to the two removed folders (their README and the repositories say no; Rise itself was not opened).
 
 ## Commits
-- `wawiwa-activities`: phase 1 (c58093f, 2182e26) pushed and deployed. Phase 2 (80c8c50: the new folder `ai-in-data/ai-in-data-l04-selfstudy-kit/` and this file) pushed by Dor on 3 Dec and deployed. Phase 3 (cd9d5e2: the folders `ai-in-data/ai-in-data-l06-selfstudy-kit/`, `ai-in-data/ai-in-data-l08-selfstudy-kit/`, `ai-in-data/ai-in-data-l06-coach/`, `ai-in-data/ai-in-data-l08-coach/` and this file), pushed by Dor on 3 Dec; its deploy failed (Phase 3b). The clean-up of Phase 3b: the commit that holds this text, 6 Dec, not pushed yet.
+- `wawiwa-activities`: phase 1 (c58093f, 2182e26) pushed and deployed. Phase 2 (80c8c50: the new folder `ai-in-data/ai-in-data-l04-selfstudy-kit/` and this file) pushed by Dor on 3 Dec and deployed. Phase 3 (cd9d5e2: the folders `ai-in-data/ai-in-data-l06-selfstudy-kit/`, `ai-in-data/ai-in-data-l08-selfstudy-kit/`, `ai-in-data/ai-in-data-l06-coach/`, `ai-in-data/ai-in-data-l08-coach/` and this file), pushed by Dor on 3 Dec; its deploy failed (Phase 3b). The clean-up of Phase 3b (a43c19b), pushed by Dor on 6 Dec and deployed; L6 and L8 went live with it. The live results and the rename of the handoff file: the commit that holds this text, 6 Dec.
 - `wawiwa-video`: phase 1 pushed (6e286b8 on `main`). Phase 2 (57ad43f: one new row in `deliverables.json`) pushed by Dor on 3 Dec. Phase 3 (6fff20c: two new rows in `deliverables.json`) pushed by Dor on 3 Dec.
 - `Practice Studio`: phase 3 (d20a334: the coach packs `activities/aiid-l06-coach`, `activities/aiid-l08-coach` and their four `dist/` pages) pushed by Dor on 3 Dec.
