@@ -1,5 +1,48 @@
 # Kit changelog
 
+## 0.2.10, 3 Dec 2026: the podcast stage (podcastStage)
+
+Noy, 6 Dec 2026, on the shots: no marks on the seek line (the point ticks are gone), and the time as in the films,
+"0:35 / 2:09", not "0:35 of 2:09". The light podcast (`dm2.js` podcast) shows its time the same way now.
+
+Noy approved a new main podcast form on 3 Dec 2026, "the podcast stage" (sketch: `Self- Study/Digital
+Marketing/M2L2-podcast-illustrated/podcast-stage-proposal.png`; mock: `work/mock/stage.html` there). A new screen
+type, **podcastStage** (`src/templates/podcastStage.js`, registered in `src/engine.js`; CATALOG.md says when to choose
+it: "a slide of discussion points or observations > podcastStage"):
+
+- Three phases read from the film's cue file (`media.cues`: `modes`, `points`, `items`, `speakers`): **big** (the
+  film fills the stage area), **corner** (the film a 348 x 196 tile at the right with the speaker's name pill and the
+  player under it; the stage panel with one tile per point, 4 + 3 for seven; the point being discussed grows into a
+  big card over the blurred tiles and shrinks back when its span ends; card to card when there is no gap), **big**
+  again for the close. Nothing about the film is typed in the content.
+- Driven by the film's `currentTime` only: every animation frame while it plays, and on seek, rate change, pause
+  and timeupdate. Right at every speed and after a seek either way; a jump sets the new state at once, only the
+  film playing on animates. Motion: the film moves and scales in 0.6 s, a card in 0.45 s, ease-out (FLIP, Web
+  Animations API); with `prefers-reduced-motion` a crossfade.
+- The player: play, the track with a tick per point (no moving ahead of what was heard until the film was heard
+  once), the speed chip (the kit's speeds, kept for the session, as the podcast), CC, and Transcript beside them (the
+  cue file's lines, the one being said marked). Captions from the VTT under the stage, never over the card. A lit tile
+  is a button that plays from its point; a tile not heard yet is `aria-disabled` and says so. The card is announced
+  once per point, politely. The film never plays by itself; Next when it ends.
+- Look: `src/base.css`, the `w-ps-` block (every profile); the ground `deep` (`.w-stage[data-ground="deep"]`, the
+  template's default); tokens `--wl-ps-*` in `src/tokens.css` (the ground's three colours, the light teal of the
+  names, the cream of the sentence, the panel, card and tile glass, the edges and glow); the film's own type, Space
+  Grotesk 600 / 700 and Manrope 600, now in `assets/fonts` and `src/fonts.css` (SIL OFL 1.1). The "Watch:" heading
+  keeps the film heading's place (y 121), and everything ends above main y 572, clear of Previous / Next.
+- Strings: `ui.podcastStage` and `footer.locked.podcastStage` / `footer.need.podcastStage` in `src/ui-defaults.json`.
+- `src/review/words.js`: a presenting type (45 words); the points are the film's own cards (the cue file), not counted.
+- `tools/check.mjs`: 12c checks a podcast stage's files, its duration against the cue file, the modes, points and
+  lines in order, the drawings; three contrast pairs for the new tokens. `tools/lib.mjs`: the tiles blurred behind
+  the open card are a backdrop (no "text over text"). `tools/walk-lib.mjs` and `tools/state-helpers.mjs`: the film
+  helpers (`fast`, `playUntil`) work on a screen with no stop panel; `tools/walk-wrong.mjs` plays a podcast stage to
+  its end as it does a video.
+
+After `npm run kit:sync -- --to=0.2.10`: nothing to change in a lesson that does not use it. A lesson that moves a
+screen to `podcastStage` gives it `media { src, poster, captions, cues, duration }` and the film's cue file with its
+drawings beside it; a lesson whose own `tests/check.mjs` wants every template's locked line in its content adds
+`ui.footer.locked.podcastStage` and `ui.footer.need.podcastStage` there. Proved on a test copy of DM M2 L2 (S26),
+not on the live lesson.
+
 ## 0.2.9, 3 Dec 2026: four screen types from EAI M2 L3
 
 Noy approved finishing the template: one kit the self-study skill can build any lesson from. EAI M2 L3's own screen

@@ -8,7 +8,7 @@ export const MAX_SCREEN_WORDS = 45, MAX_FEEDBACK_WORDS = 25;
 // 35 words, its answer options NOT counted (choice labels and their lines, cards to sort, labels and flags
 // to place, tiles, the check's options); presentation screens keep 45. Feedback lines: 20 at most.
 export const MAX_PRACTICE_WORDS = 35, MAX_FEEDBACK_FX4 = 20;
-const PRESENTING = ['title', 'moduleMap', 'goals', 'opener', 'deliverable', 'concept', 'keyParts', 'keyColumns', 'video', 'result', 'end', 'closing'];
+const PRESENTING = ['title', 'moduleMap', 'goals', 'opener', 'deliverable', 'concept', 'keyParts', 'keyColumns', 'video', 'podcastStage', 'result', 'end', 'closing'];
 export const isPractice = (s) => !s.presentation && !PRESENTING.includes(s.template) && !(s.template === 'bpmn' && s.variant === 'key');
 // DM M2 L2: a screen whose slide text is kept word for word by the work order may state its own limit and the
 // reason (screen.words: { max, why }); tools/check.mjs lists every such screen as a WARNING for Noy
@@ -63,6 +63,9 @@ export function screenViews(s, content, { options = true } = {}) {
   }
   if (s.template === 'twoCols') return [[s.id, [...s.cols.flatMap((c) => [c.title, c.text]), s.keyLine]]];
   if (s.template === 'podcast') return [[s.id, [s.eyebrow, ...s.observations]]];
+  // kit 0.2.10: the podcast stage's points, names and sentences are the film's own cards (its cue file, like its captions):
+  // not counted; the screen itself adds its eyebrow only
+  if (s.template === 'podcastStage') return [[s.id, [s.eyebrow]]];
   // the call's lines are its captions (as a film's captions, they are not counted): the screen itself shows the caller only
   if (s.template === 'call') return [[s.id, [s.eyebrow, s.call.caller]]];
   if (s.template === 'poll') return [[s.id, [s.eyebrow, s.quote, ...(s.list || []), ...opt(s.options.map((o) => o.label))]],

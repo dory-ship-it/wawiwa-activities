@@ -106,6 +106,24 @@
   --wl-coral-soft: rgba(242, 112, 95, .14);  /* problem icon disc on dark grounds */
   --wl-teal-glow: rgba(62, 134, 143, .22);   /* light screens: the glow round a field marked right */
 
+  /* kit 0.2.10: the podcast stage (podcastStage, Noy 3 Dec 2026, podcast-stage-proposal.png): a dark stage, because
+     the film is dark. The ground's radial gradient, the point names' light teal and the cream of the big card's
+     sentence; the number chips are --wl-turquoise with a --wl-ps-ground-lo number */
+  --wl-ps-ground-hi: #143A4F;     /* the ground's lit centre */
+  --wl-ps-ground: #0F2B3C;        /* the ground's middle */
+  --wl-ps-ground-lo: #0A1F2C;     /* the ground's edge; the number on a teal chip (also the contrast base) */
+  --wl-ps-teal-text: #8FD6CF;     /* point names, the speaker pill, the outline buttons */
+  --wl-ps-cream: #FFF8EC;         /* the big card's sentence, the captions, the time */
+  --wl-ps-panel: rgba(9, 28, 40, .55);        /* the stage panel */
+  --wl-ps-card: rgba(9, 28, 40, .96);         /* the big card */
+  --wl-ps-tile: rgba(15, 43, 60, .9);         /* a tile's dark glass */
+  --wl-ps-edge: rgba(90, 179, 170, .35);      /* the panel's and the tiles' teal edge */
+  --wl-ps-edge-strong: rgba(90, 179, 170, .7); /* the big card's and the film's edge */
+  --wl-ps-glow: rgba(90, 179, 170, .25);      /* the soft teal glow */
+  --wl-font-ps-head: "Space Grotesk", "Assistant", Arial, sans-serif;
+  --wl-font-ps-body: "Manrope", "Assistant", Arial, sans-serif;
+  --wl-ps-ease: cubic-bezier(.16, 1, .3, 1); /* ease-out for the film (0.6 s) and the cards (0.45 s) */
+
   /* (a course profile adds its own tokens in its own :root block: profiles/<id>.css) */
 
   /* type: no text under 14px; Next is white on red, so 18.66px bold or more (large text) */

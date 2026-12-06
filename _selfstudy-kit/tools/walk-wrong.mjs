@@ -66,7 +66,7 @@ async function act(st) {
       document.querySelector('[data-action="save"]').click(); return 'saved';
     });
   }
-  if (t === 'video') {
+  if (t === 'video' || t === 'podcastStage') { // (kit 0.2.10: the podcast stage plays its film the same way, no stops)
     return F(async () => {
       const vid = document.querySelector('video.w-video');
       const stop = document.querySelector('.w-stop-view');

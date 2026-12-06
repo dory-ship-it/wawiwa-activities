@@ -2,7 +2,7 @@
 
 Every screen type the kit's engine knows: the `TEMPLATES` object in `src/engine.js`. Read from the template
 code itself (`src/templates/*.js`), `src/review/words.js`, `src/tracking/describe.js` and `tools/check.mjs`
-(23 Nov 2026; kit 0.2.0, 29 Nov 2026; checked again for kit 0.2.9, 3 Dec 2026). Where the code and this file
+(23 Nov 2026; kit 0.2.0, 29 Nov 2026; checked again for kit 0.2.9, 3 Dec 2026; podcastStage added in 0.2.10). Where the code and this file
 disagree, the code wins.
 
 ## 1. What a screen type is
@@ -497,13 +497,45 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Fields: `media`* `{ src, cues, duration }` (`cues`: a JSON file `{ items: [{ t, end }] }`, one per script line),
   `podcast`* `{ script: [{ voice, text }] }` (`voice`: `A` or `B`), `observations`*, `eyebrow` (a pill), `cover`
   `{ src, position, alt }` (kit 0.2.0: the talk's photo over the player, DECISIONS.md "Podcast"), `hint`.
-- Never audio alone. This screen is the light form: audio with a picture of the speakers. The main form (Noy, 2 Dec
-  2026) is an illustrated two-host podcast film on a `video` screen, not this one (DM M2 L2 S26; how to make it:
-  skill stage 06, 4a). The avatar film and points panel of 0.2.5 to 0.2.7 are out; their code is in
+- Never audio alone. This screen is the light form: audio with a picture of the speakers. The main form is the
+  `podcastStage` below (Noy, 3 Dec 2026; before it, 2 Dec, the illustrated film on a `video` screen; how to make the
+  film: skill stage 06, 4a). The avatar film and points panel of 0.2.5 to 0.2.7 are out; their code is in
   Self-Study Standard/backups/podcast-dm-2026-12-02.
 - Kind: Not tracked. Words: 35.
 - Used: DM S26; EAI M2 L3 H3 (with a cover).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S26&review=1`
+
+#### podcastStage
+- For: the illustrated two-host podcast film on a dark stage, in the three phases of a real podcast (kit 0.2.10; Noy,
+  3 Dec 2026, `Self- Study/Digital Marketing/M2L2-podcast-illustrated/podcast-stage-proposal.png`). **big** (the open):
+  the film fills the stage area. **corner** (the talk): the film shrinks to a small 16:9 tile at the right, a speaker
+  name pill on it and the player under it (play, the track with a tick per point, speed, CC, Transcript); the stage
+  panel shows one tile per point (heard ones lit, the rest dim). While a point is being discussed its tile grows into
+  a big card in the middle (number, name, one sentence, its drawing) over the blurred tiles, and shrinks back into its
+  tile when its span ends; points with no gap go card to card. **big** again (the close): the thank-you and the end
+  card. Everything follows the film's time (every frame while it plays, and on seek, speed and pause), so it is right at
+  every speed and after any seek. Captions from the VTT under the stage, never over the card; the Transcript button
+  beside speed lists the cue file's lines, the one being said marked. A lit tile plays from its point; no moving
+  ahead of what was heard until the film was heard once. The film never plays by itself; Next when it ends.
+- Fields: `media`* `{ src*, poster*, captions*: [{ lang, label, src }], cues*, duration* }`, `title` (the film's name
+  for screen readers), `eyebrow` (a pill at the right of the heading), `instruction`* ("**Watch:** <short topic>", the
+  lead set bold as in `video`), `hint` (screen readers only), `ground` (default `deep`, the dark radial ground).
+  Nothing is typed in the content beyond these: the cue file (`media.cues`) holds `{ duration, title, speakers: { A,
+  B }, modes: [{ t, mode: "big" | "corner" }], points: [{ n, name, text, icon, t, end }], items: [{ t, end, voice,
+  speaker, text }] }`; `icon` is a drawing's path from the cue file's folder; the pill shows `speakers[voice]` as
+  written (write it in capitals there if the film's look wants them). `npm run check` fails when a file is missing,
+  `media.duration` differs from the cue file's, the modes or points are out of order or overlap, or a drawing is
+  missing.
+- Look: `src/base.css` (the `w-ps-` block, every profile), tokens `--wl-ps-*` in `src/tokens.css`, Space Grotesk and
+  Manrope (`src/fonts.css`, the film's own type). Motion: the film 0.6 s, a card 0.45 s, ease-out; a crossfade with
+  `prefers-reduced-motion`.
+- When to choose it: the slide is a list of discussion points or observations worth arguing about, and the lesson
+  makes a talk of them (two hosts, a host and a guest) instead of a list: the point stays on screen, big, while it is
+  argued. Not for a film that teaches a process (that is `video`) or for audio with a cover photo (`podcast`).
+- Crack: a slide of discussion points or observations > podcastStage.
+- Kind: Not tracked (presentation for the word budget: 45; the points are the film's own cards and are not counted).
+- Used: the DM M2 L2 test copy (S26, kit 0.2.10, not the live lesson yet).
+- See it: once a lesson uses it, `index.html?screen=<ID>&review=1`.
 
 #### call
 - For: a phone rings; the learner answers; the client's recorded call plays and its lines appear as said.
@@ -722,10 +754,11 @@ The photo is the screen's `photo` or its chapter's. The template's scene still s
 | `darkblur` | The photo blurred under a dark veil. With `tone: "soft"`: a lighter veil, and the task in one centred panel lit at its edge. |
 | `split` | The left 44% the photo, blurred and dark; the rest a light ivory ground. |
 | `dots` | No photo: the stone ground with a dot grid. |
+| `deep` | No photo: the podcast stage's dark radial ground (#143A4F to #0F2B3C to #0A1F2C, tokens `--wl-ps-ground-*`; kit 0.2.10). `podcastStage`'s default. |
 
 Without `ground`, the template's scene decides: `focus` (the default: the light wash), `stage` (the photo
 sharp under the bar: decision with a character or `scene: "stage"`, warmup, opener, handoff `back`), `title` and `end` (the
-photo under the dark title veil). A template may name its own default ground: video's is `darkblur` (kit 0.2.0). `photo: false` removes the photo on any ground.
+photo under the dark title veil). A template may name its own default ground: video's is `darkblur` (kit 0.2.0), podcastStage's `deep` (kit 0.2.10). `photo: false` removes the photo on any ground.
 
 Not ground kinds: `band` and `light` were FX5 scene looks, retired in FX8 (the engine keeps their branches,
 but no template or ground asks for them). `framed` is a look of the retired FX7 composer (`.w-comp`), not a

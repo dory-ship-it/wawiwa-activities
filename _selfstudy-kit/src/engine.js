@@ -38,6 +38,8 @@ import { highlight } from './templates/highlight.js?v=c6cd176a';
 import { spotCard } from './templates/spotcard.js?v=c6cd176a';
 import { voices } from './templates/voices.js?v=c6cd176a';
 import { gauge } from './templates/gauge.js?v=c6cd176a';
+// kit 0.2.10: the podcast stage (CATALOG.md: podcastStage)
+import { podcastStage } from './templates/podcastStage.js?v=c6cd176a';
 import { loadConfig, cfg } from './config.js?v=c6cd176a';
 import { createSfx } from './sfx.js?v=c6cd176a';
 
@@ -54,7 +56,9 @@ const TEMPLATES = { decision, input, sortDeck, bpmn, flags, explorer, video, han
   // first built for DM M2 L2, phase 2 (src/templates/dm2.js)
   checklist, revealTable, quiz, client, stages, builder, caseFile, twoCols, podcast, poll, funnelCalc, dataTable, infographic, homeStop, call,
   // first built for EAI M2 L3 (kit 0.2.9)
-  highlight, spotCard, voices, gauge };
+  highlight, spotCard, voices, gauge,
+  // kit 0.2.10 (Noy, 3 Dec 2026)
+  podcastStage };
 
 // the content file named in kit.json, fetched fresh (cache: 'no-cache': the browser asks the server every
 // time whether it changed; tools/stamp.mjs stamps the code, not the content). Shared with src/review/page.js.

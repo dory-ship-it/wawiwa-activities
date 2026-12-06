@@ -21,12 +21,12 @@
 //   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=f0414ef2';
-import { glyph, icon } from '../icons.js?v=f0414ef2';
-import { letter } from '../tracking/index.js?v=f0414ef2';
-import { layout, picture, arrowNav } from './stage.js?v=f0414ef2';
-import { keyLine, boardEl, fill, headOf, floatBand, needLeft, beside } from './dm.js?v=f0414ef2';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=f0414ef2';
+import { h, fmt, resolveLink } from '../util.js?v=0b550a09';
+import { glyph, icon } from '../icons.js?v=0b550a09';
+import { letter } from '../tracking/index.js?v=0b550a09';
+import { layout, picture, arrowNav } from './stage.js?v=0b550a09';
+import { keyLine, boardEl, fill, headOf, floatBand, needLeft, beside } from './dm.js?v=0b550a09';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=0b550a09';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -144,6 +144,54 @@ export const checklist = {
 };
 
 /* ---------- revealTable (S15) ---------- */
+// kit 0.2.5 (Dor on DM M2 L2 S15: "text-only cards; vary with charts, drawings"; Noy, 1 Dec 2026: "every few cards
+// something else, then text again"): a row may carry rows[].media, shown beside its words once it opens. The words
+// stay as they are; the picture is decoration for the eye (aria-hidden), drawn in once when the learner opens the row
+// (not on a revisit, not with reduced motion). A row without media is unchanged.
+//   { kind: "chart", points: [n...], label?, series?: [{ points, label?, tone?: "teal"|"navy", dashed? }],
+//     marker?: { at: index, label } }   a small line chart drawn from the data (points scaled to the largest value)
+//   { kind: "drawing" | "photo", src, position? }   a drawing (an SVG or PNG file) or a photo (cropped to fill)
+const CW = 150, CH = 68, CPAD = 4;
+function rtChart(m) {
+  const series = m.series || [{ points: m.points, label: m.label, tone: 'teal' }];
+  const max = Math.max(1e-9, ...series.flatMap((s) => s.points));
+  const n = Math.max(...series.map((s) => s.points.length));
+  const x = (i) => CPAD + 2 + (i * (CW - 2 * CPAD - 4)) / Math.max(1, n - 1);
+  const y = (v) => CH - CPAD - 4 - (v / max) * (CH - 2 * CPAD - 10);
+  const el = (tag, attrs) => { const e = document.createElementNS(SVG, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+  const svg = el('svg', { class: 'd2-rt-chart', viewBox: `0 0 ${CW} ${CH}`, width: CW, height: CH, focusable: 'false' });
+  svg.append(el('path', { class: 'd2-rt-axis', d: `M${CPAD} ${CPAD} V${CH - CPAD} H${CW - CPAD}` }));
+  if (m.marker) {
+    const mx = x(m.marker.at);
+    svg.append(el('line', { class: 'd2-rt-mark', x1: mx, y1: CPAD, x2: mx, y2: CH - CPAD }));
+    if (m.marker.label) {
+      // right of the marker; past the middle each word on its own line, so a label never leaves the chart
+      const words = mx > CW / 2 ? m.marker.label.split(' ') : [m.marker.label];
+      words.forEach((w, i) => { const t = el('text', { class: 'd2-rt-clabel', x: mx + 5, y: 30 + i * 16 }); t.textContent = w; svg.append(t); });
+    }
+  }
+  series.forEach((s, k) => {
+    const pts = s.points.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    // pathLength 1 lets the line draw in (dasharray 1); a dashed line keeps real lengths for its dashes
+    svg.append(el('polyline', { class: 'd2-rt-line', points: pts, ...(s.dashed ? {} : { pathLength: '1' }), 'data-tone': s.tone || (k ? 'navy' : 'teal'), 'data-dashed': String(!!s.dashed) }));
+    if (s.label) {
+      // the label sits by the series' highest point (its peak), or at its end when it is flat
+      const pk = s.points.indexOf(Math.max(...s.points));
+      const flat = Math.max(...s.points) - Math.min(...s.points) < max * 0.15;
+      const at = flat ? s.points.length - 1 : pk;
+      const t = el('text', { class: 'd2-rt-clabel', 'data-tone': s.tone || (k ? 'navy' : 'teal'), x: flat ? CW - CPAD : Math.min(x(at) + 6, CW - 40), y: flat ? y(s.points[at]) - 14 : Math.max(16, y(s.points[at]) + 4), 'text-anchor': flat ? 'end' : 'start' });
+      t.textContent = s.label; svg.append(t);
+    }
+  });
+  return svg;
+}
+function rtMedia(m) {
+  if (!m) return null;
+  let pic = null;
+  if (m.kind === 'chart') pic = rtChart(m);
+  else if (m.src) { pic = h('img', { class: 'd2-rt-img', src: m.src, alt: '', dataset: { kind: m.kind } }); if (m.position) pic.style.objectPosition = m.position; }
+  return pic ? h('span', { class: 'd2-rt-media', 'aria-hidden': 'true', dataset: { kind: m.kind } }, pic) : null;
+}
 export const revealTable = {
   mount(ctx) {
     const { screen, ui, zones } = ctx;
@@ -158,7 +206,10 @@ export const revealTable = {
         if (el.dataset.open === 'true') return;
         el.dataset.open = 'true';
         b.setAttribute('aria-expanded', 'true');
-        out.replaceChildren(h('span', { class: 'w-sr-only' }, screen.head[1] + ': '), r.does);
+        const media = rtMedia(r.media);
+        if (media) { out.dataset.media = r.media.kind; out.replaceChildren(h('span', { class: 'd2-rt-text' }, h('span', { class: 'w-sr-only' }, screen.head[1] + ': '), r.does), media); }
+        else out.replaceChildren(h('span', { class: 'w-sr-only' }, screen.head[1] + ': '), r.does);
+        if (media && live) media.dataset.draw = 'true';
         if (!live) return;
         opened.add(r.id);
         ctx.flags.set('r', [...opened]);
@@ -435,6 +486,12 @@ export const twoCols = {
 
 /* ---------- podcast (S26) ---------- */
 // the speed chip steps through the kit's speeds (src/speeds.js) from the session's rate: Normal, 1.25, 1.5, 2, 0.5, 0.75
+//
+// kit 0.2.8 (Noy, 2 Dec 2026): the audio player with its cover photo (screen.cover). The transcript is always there,
+// on a Transcript button beside the speed button, as in the video player: it opens beside the player (the player
+// moves left) and closes again; while it is closed the player stands alone in the middle. The avatar film and the
+// "points as said" panel of 0.2.5 to 0.2.7 are out (Noy: that podcast is not good; a new one is coming). Their code
+// is kept in Self-Study Standard/backups/podcast-dm-2026-12-02.
 export const podcast = {
   mount(ctx) {
     const { screen, ui, zones } = ctx;
@@ -444,27 +501,29 @@ export const podcast = {
     const playIcon = h('span', { class: 'd2-pod-playicon', 'aria-hidden': 'true' }, icon('play', { size: 30 }));
     const play = h('button', { class: 'd2-pod-play', type: 'button', 'aria-label': a.play, dataset: { action: 'audioPlay' } }, playIcon);
     const seek = h('input', { class: 'd2-pod-seek', type: 'range', min: '0', max: String(dur), step: '0.1', value: '0', 'aria-label': a.seek });
-    const time = h('span', { class: 'd2-pod-time', 'aria-hidden': 'true' }, fmt(a.seekText, { t: clock(0), d: clock(dur) }));
+    const time = h('span', { class: 'd2-pod-time', 'aria-hidden': 'true' }, `${clock(0)} / ${clock(dur)}`); // as in the films (Noy, 6 Dec 2026)
     const speedBtn = h('button', { class: 'd2-pod-chip', type: 'button', dataset: { action: 'audioSpeed' } });
-    // (Noy, 20 Nov 2026: "the list repeats the podcast; are captions and a script not the same thing?") one text
-    // beside the player, always open: the script, line by line, the line being spoken marked. The slide's seven
-    // observations are the lines with a number. No second list, no caption box, no button to open anything.
+    // (Noy, 20 Nov 2026: "the list repeats the podcast; are captions and a script not the same thing?") one text:
+    // the script, line by line, the line being spoken marked. The slide's seven observations are the lines with a
+    // number. No second list, no caption box.
+    const trBtn = h('button', { class: 'd2-pod-chip d2-pod-trbtn', type: 'button', 'aria-pressed': 'false', 'aria-controls': 'd2-pod-tr', dataset: { action: 'transcript' } }, a.transcript);
+    const obsList = screen.observations || [];
     const lines = screen.podcast.script.map((l) => {
-      const n = screen.observations.indexOf(l.text) + 1;
+      const n = obsList.indexOf(l.text) + 1;
       return h('p', { class: 'd2-tr-line', dataset: n ? { obs: String(n) } : {} }, n ? h('span', { class: 'd2-obs-n', 'aria-hidden': 'true' }, String(n)) : h('span', { class: 'd2-tr-gap', 'aria-hidden': 'true' }),
         h('span', {}, h('b', { class: 'w-sr-only' }, (l.voice === 'A' ? a.voiceA : a.voiceB) + ': '), l.text));
     });
     const transcript = h('div', { class: 'd2-pod-tr', id: 'd2-pod-tr', tabindex: '0', role: 'region', 'aria-label': a.transcript }, lines);
     const paintSpeed = () => { const x = SPEEDS[speed]; audio.playbackRate = x; speedBtn.textContent = fmt(a.speedChip, { x }); speedBtn.setAttribute('aria-label', fmt(a.speed, { x })); };
     const done = (live) => { heard = true; finish(ctx, live); };
+
     function tick() {
       const t = audio.currentTime;
       if (!audio.seeking) maxT = Math.max(maxT, t);
       seek.value = String(t);
       seek.setAttribute('aria-valuetext', fmt(a.seekText, { t: clock(t), d: clock(dur) }));
-      time.textContent = fmt(a.seekText, { t: clock(t), d: clock(dur) });
-      const c = cues.find((x) => t >= x.t && t < x.end);
-      const k = c ? cues.indexOf(c) : -1;
+      time.textContent = `${clock(t)} / ${clock(dur)}`;
+      const k = cues.findIndex((x) => t >= x.t && t < x.end);
       lines.forEach((p, i) => {
         const on = i === k;
         if ((p.dataset.now === 'true') === on) return;
@@ -488,14 +547,24 @@ export const podcast = {
     fetch(m.cues).then((r) => r.json()).then((j) => { cues = j.items || []; tick(); }).catch(() => {});
     // kit 0.2.0 (K7, DECISIONS.md "Podcast": C's player with a cover photo; from EAI M2 L3's templates/pod.js): the
     // talk's photo over the player (screen.cover { src, position, alt }; none: the player alone, as before)
-    const c = screen.cover;
-    const cover = c?.src ? h('img', { class: 'd2-pod-cover', src: c.src, alt: c.alt || '' }) : null;
-    if (cover && c.position) cover.style.objectPosition = c.position;
+    const cv = screen.cover;
+    const cover = cv?.src ? h('img', { class: 'd2-pod-cover', src: cv.src, alt: cv.alt || '' }) : null;
+    if (cover && cv.position) cover.style.objectPosition = cv.position;
     const player = h('section', { class: 'd2-pod', role: 'group', 'aria-label': a.controls }, cover, audio,
       h('div', { class: 'd2-pod-row' }, play, h('div', { class: 'd2-pod-mid' }, seek, time)),
-      h('div', { class: 'd2-pod-row d2-pod-tools' }, speedBtn));
+      h('div', { class: 'd2-pod-row d2-pod-tools' }, speedBtn, trBtn));
+    // the script beside the player while Transcript is pressed, else nothing beside it (aria-pressed: open or not)
+    const side = h('div', { class: 'd2-pod-side', hidden: true }, h('p', { class: 'd2-box-label' }, a.transcript), transcript);
     // (K8: a line about the player, "listen first", under the player, not floating at the bottom)
-    layout(ctx, 'dm2-podcast', headOf(ctx, screen.eyebrow), body('podcast', h('div', { class: 'd2-pod-col' }, player, bandIn(ctx)), h('div', { class: 'd2-pod-side' }, h('p', { class: 'd2-box-label' }, a.transcript), transcript)));
+    const podBody = body('podcast', h('div', { class: 'd2-pod-col' }, player, bandIn(ctx)), side);
+    podBody.dataset.tr = 'closed';
+    trBtn.addEventListener('click', () => {
+      const on = trBtn.getAttribute('aria-pressed') !== 'true';
+      trBtn.setAttribute('aria-pressed', String(on));
+      side.hidden = !on; podBody.dataset.tr = on ? 'open' : 'closed';
+      tick();
+    });
+    layout(ctx, 'dm2-podcast', headOf(ctx, screen.eyebrow), podBody);
     zones.setFeedback({ state: 'hint', text: screen.hint });
     paintSpeed();
     if (heard) done(false);

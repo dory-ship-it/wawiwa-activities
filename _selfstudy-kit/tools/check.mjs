@@ -170,6 +170,10 @@ const PAIRS = [
   ['wl-glass-text', 'wl-stage-ground', 4.5, 'glass text on the dark stage ground'],
   ['wl-o1-ground', 'wl-turquoise', 4.5, 'a number or icon on a turquoise square'],
   ['wl-teal-ink', 'wl-ivory', 4.5, 'a card kicker on ivory'],
+  // kit 0.2.10: the podcast stage (its dark ground's lightest point and darkest edge)
+  ['wl-ps-teal-text', 'wl-ps-ground-hi', 4.5, 'podcast stage: point names, the speaker pill, outline buttons'],
+  ['wl-ps-cream', 'wl-ps-ground-hi', 4.5, 'podcast stage: the card sentence, captions, the time'],
+  ['wl-ps-ground-lo', 'wl-turquoise', 4.5, 'podcast stage: the number on its teal chip, Play, a pressed button'],
   // the lesson's own pairs (its profile tokens, its screens): tests/check.mjs export pairs
   ...(LESSON?.pairs || []),
 ];
@@ -396,6 +400,26 @@ const draftCaps = videos.filter((s) => s.media?.captionsDraft);
 if (draftCaps.length) {
   console.log(`  WARNING ${draftCaps.length} film(s) with DRAFT captions (written from the production script, not checked against the audio; replace with the film's own captions):`);
   draftCaps.forEach((s) => console.log(`          ${s.id}: ${s.media.captions[0].src}`));
+}
+// 12c. kit 0.2.10: the podcast stage reads its film, poster, captions and cue file (modes, points, items, the drawings
+// beside the cue file); the content's duration is the cue file's, and the cue times are in order inside the film
+for (const s of content.screens.filter((x) => x.template === 'podcastStage')) {
+  const m = s.media || {};
+  const bad = (msg) => { mediaFails++; fail(`${s.id}: ${msg}`); };
+  [m.src, m.poster, m.cues, ...(m.captions || []).map((c) => c.src)].filter((p) => !p || !existsSync(join(ROOT, p))).forEach((p) => bad(`media file missing ${p}`));
+  if (!m.captions?.length) bad('media.captions (the film\'s VTT) is required');
+  if (!m.cues || !existsSync(join(ROOT, m.cues))) continue;
+  let cue;
+  try { cue = JSON.parse(read(join(ROOT, m.cues))); } catch (e) { bad(`${m.cues} does not parse: ${e.message}`); continue; }
+  const D = cue.duration;
+  if (!(m.duration > 0) || m.duration !== D) bad(`media.duration ${m.duration} differs from ${m.cues} (${D})`);
+  const modes = cue.modes || [], pts = cue.points || [], items = cue.items || [];
+  if (!modes.length || modes[0].t !== 0 || modes.some((x, i) => !['big', 'corner'].includes(x.mode) || (i && x.t <= modes[i - 1].t) || x.t >= D)) bad(`${m.cues}: modes must start at 0, rise inside the film and be "big" or "corner"`);
+  if (!pts.length || pts.some((p, i) => !p.name || !p.text || !(p.t < p.end) || p.end > D || (i && p.t < pts[i - 1].end))) bad(`${m.cues}: every point needs name, text, t < end inside the film, in order, never overlapping`);
+  pts.filter((p) => p.icon && !existsSync(join(ROOT, dirname(m.cues), p.icon))).forEach((p) => bad(`${m.cues}: point ${p.n} drawing missing ${p.icon}`));
+  if (items.some((x, i) => !(x.t < x.end) || !x.text || (i && x.t < items[i - 1].t))) bad(`${m.cues}: items need t < end and text, in order`);
+  if (!mediaFails) ok(`${s.id}: podcast stage media exist; ${modes.length} modes, ${pts.length} points (drawings ${pts.filter((p) => p.icon).length}), ${items.length} lines, ${D}s as in the content`);
+  if (m.temp) tempMedia.push(`${s.id}: ${m.src}`);
 }
 if (tempMedia.length) {
   console.log(`  WARNING ${tempMedia.length} temp video files in use (silent placeholders from tools/make-placeholder-video.mjs, replace with the films):`);

@@ -2125,3 +2125,104 @@ a.w-btn { text-decoration: none; }
    their right cards): the cards drop their tags (they come back once the deck is empty and the piles move up) */
 .w-drop[data-tight="true"] .w-placed-tag { display: none; }
 .w-drop[data-tight="true"] .w-placed { margin-top: 4px; padding-top: 1px; padding-bottom: 1px; }
+
+/* ================== kit 0.2.10: the podcast stage (podcastStage, src/templates/podcastStage.js) ================== */
+/* Noy, 3 Dec 2026 (podcast-stage-proposal.png): the illustrated podcast film on a dark stage, in three phases read from
+   the film's cue file: "big" (the film fills the stage area), "corner" (the film a small 16:9 tile at the right, the
+   stage panel left with one tile per point; the point being discussed grows into a big card in the middle), "big"
+   again for the close. Stage px on the 1280 x 720 stage, from main's top (the bar's foot):
+     the heading      the film heading's fixed place (kit 0.2.8): y 121 on the stage
+     the panel        x 48, 812 x 392 at main y 87.36 (stage y 168 to 560)
+     the film         corner: 348 x 196 at x 884; big: 620 x 349, centred (at x 48 with the transcript open)
+     the player bar   under the film; the caption under the panel (corner) or under the bar (big); all of it ends
+                      above main y 570, clear of Previous / Next (main y 577) */
+.w-stage[data-ground="deep"] { background-color: var(--wl-ps-ground-lo); background-image: radial-gradient(120% 100% at 30% 20%, var(--wl-ps-ground-hi), var(--wl-ps-ground) 55%, var(--wl-ps-ground-lo)); }
+.w-ps { --ps-x: calc((var(--w-stage-w, 1280px) - 1184px) / 2); --ps-top: 87.36px; position: absolute; left: 0; right: 0; top: 0; height: 572px; color: var(--wl-ps-cream); } /* (ends above the nav row: main y 577) */
+.w-ps :focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 3px; }
+.w-ps .w-instruction:focus-visible { outline: none; } /* (the heading takes the focus on arrival for screen readers; it is not a control) */
+/* the heading: the film heading's block (base .w-video-head: "Watch:" bold, the topic regular, 26 px) */
+.w-ps-head { position: absolute; left: var(--ps-x); top: 17.92px; width: 1184px; height: 69px; box-sizing: border-box; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.w-ps-head .w-instruction { flex: 1 1 auto; min-width: 0; }
+.w-ps-eyebrow { flex: none; margin: 22px 0 0; padding: 6px 14px; border: 1.5px solid var(--wl-ps-edge-strong); border-radius: 999px; font: 600 15px/1.2 var(--wl-font-ps-head); color: var(--wl-ps-teal-text); }
+
+/* the stage panel and its tiles */
+.w-ps-panel { position: absolute; left: var(--ps-x); top: var(--ps-top); width: 812px; height: 392px; box-sizing: border-box; border: 1.5px solid var(--wl-ps-edge); border-radius: 24px; background: var(--wl-ps-panel);
+  transition: opacity .45s var(--wl-ps-ease), visibility 0s linear 0s; }
+.w-ps[data-mode="big"] .w-ps-panel { opacity: 0; visibility: hidden; transition: opacity .3s var(--wl-ps-ease), visibility 0s linear .3s; }
+.w-ps-grid { position: absolute; inset: 22px; display: grid; grid-template-columns: repeat(var(--ps-cols, 4), minmax(0, 1fr)); grid-template-rows: repeat(var(--ps-rows, 2), minmax(0, 1fr)); gap: 16px;
+  transition: filter .45s var(--wl-ps-ease), opacity .45s var(--wl-ps-ease); }
+.w-ps-grid[data-behind="true"] { filter: blur(3px); opacity: .3; }
+.w-ps-tile { all: unset; box-sizing: border-box; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 12px; border: 1.5px solid var(--wl-ps-edge); border-radius: 18px;
+  background: var(--wl-ps-tile); cursor: pointer; transition: opacity .45s var(--wl-ps-ease), border-color .2s; }
+.w-ps-tile:hover:not([aria-disabled="true"]) { border-color: var(--wl-ps-edge-strong); }
+.w-ps-tile[aria-disabled="true"] { opacity: .32; cursor: default; }
+.w-ps-chip { flex: none; width: 34px; height: 34px; box-sizing: border-box; display: grid; place-items: center; border-radius: 50%; background: var(--wl-turquoise); font: 700 18px/1 var(--wl-font-ps-head); color: var(--wl-ps-ground-lo); }
+.w-ps-tile[aria-disabled="true"] .w-ps-chip { background: transparent; border: 2px solid var(--wl-turquoise); color: var(--wl-ps-teal-text); }
+.w-ps-name { font: 600 17px/1.2 var(--wl-font-ps-head); color: var(--wl-ps-teal-text); }
+.w-ps-tile .w-ps-art { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: contain; object-position: 50% 100%; }
+
+/* the big card: in the middle of the panel, over the blurred tiles */
+.w-ps-card { position: absolute; left: 56px; top: 18px; width: 700px; height: 356px; box-sizing: border-box; display: flex; flex-direction: column; padding: 30px 40px 24px; transform-origin: 0 0;
+  border: 2px solid var(--wl-ps-edge-strong); border-radius: 26px; background: var(--wl-ps-card); box-shadow: 0 0 60px var(--wl-ps-glow), 0 40px 80px rgba(0, 0, 0, .45); }
+.w-ps-card[data-on="false"] { visibility: hidden; }
+.w-ps-card-in { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.w-ps-card-head { flex: none; display: flex; align-items: center; gap: 22px; }
+.w-ps-card .w-ps-chip { width: 74px; height: 74px; font-size: 40px; }
+.w-ps-card .w-ps-name { font-size: 40px; line-height: 1.1; }
+.w-ps-card-text { flex: 1 1 auto; min-height: 0; margin: 20px 0 10px; overflow: hidden; font: 600 40px/1.25 var(--wl-font-ps-body); color: var(--wl-ps-cream); } /* reduced by the template until it fits */
+.w-ps-card .w-ps-art { flex: none; align-self: center; width: 420px; height: 96px; object-fit: contain; }
+
+/* the film: one video that moves between the corner and the big place (the template's FLIP animation, 0.6 s) */
+.w-ps-film { position: absolute; top: var(--ps-top); box-sizing: border-box; overflow: hidden; transform-origin: 0 0; border: 2px solid var(--wl-ps-edge-strong); border-radius: 22px; background: var(--wl-o1-ground); box-shadow: 0 0 30px var(--wl-ps-glow); }
+.w-ps[data-mode="big"] .w-ps-film { left: calc(var(--ps-x) + 282px); width: 620px; height: 348.75px; }
+.w-ps[data-mode="big"][data-tr="open"] .w-ps-film { left: var(--ps-x); }
+.w-ps[data-mode="corner"] .w-ps-film { left: calc(var(--ps-x) + 836px); width: 348px; height: 195.75px; }
+.w-ps-film .w-video { object-fit: cover; }
+.w-ps-film .w-bigplay { z-index: 1; }
+.w-ps[data-phase="playing"] .w-ps-film .w-bigplay { display: none; }
+.w-ps-who { position: absolute; left: 12px; bottom: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border: 1.5px solid var(--wl-ps-edge-strong); border-radius: 999px;
+  background: rgba(9, 28, 40, .85); font: 700 14px/1.2 var(--wl-font-ps-head); letter-spacing: 1.5px; color: var(--wl-ps-teal-text); white-space: nowrap; }
+.w-ps-who::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--wl-coral); }
+.w-ps[data-mode="big"] .w-ps-who { display: none; }
+
+/* the player bar: corner = the track on its own line, then play, speed, CC, Transcript; big = one row under the film */
+.w-ps-controls { position: absolute; display: grid; align-items: center; column-gap: 10px; row-gap: 6px; }
+.w-ps[data-mode="corner"] .w-ps-controls { left: calc(var(--ps-x) + 836px); top: calc(var(--ps-top) + 199.75px); width: 348px; row-gap: 0;
+  grid-template-columns: 44px auto auto auto 1fr; grid-template-areas: "seek seek seek seek time" "play speed cc tr ."; }
+.w-ps[data-mode="big"] .w-ps-controls { left: calc(var(--ps-x) + 282px); top: calc(var(--ps-top) + 358.75px); width: 620px;
+  grid-template-columns: 44px auto 1fr auto auto auto; grid-template-areas: "play time seek speed cc tr"; }
+.w-ps[data-mode="big"][data-tr="open"] .w-ps-controls { left: var(--ps-x); }
+.w-ps-play { grid-area: play; }
+.w-ps-time { grid-area: time; justify-self: end; font: 600 14.5px/1 var(--wl-font-ps-body); color: var(--wl-ps-cream); white-space: nowrap; }
+.w-ps-speed { grid-area: speed; }
+.w-ps-cc { grid-area: cc; }
+.w-ps-trbtn { grid-area: tr; }
+.w-ps-play, .w-ps-btn { all: unset; box-sizing: border-box; height: 44px; min-width: 44px; display: grid; place-items: center; border-radius: 22px; cursor: pointer; }
+.w-ps-play { width: 44px; background: var(--wl-turquoise); color: var(--wl-ps-ground-lo); }
+.w-ps-btn { padding: 0 14px; border: 1.5px solid var(--wl-turquoise); font: 700 15px/1 var(--wl-font-ps-head); color: var(--wl-ps-teal-text); white-space: nowrap; }
+.w-ps-btn[aria-pressed="true"] { background: var(--wl-turquoise); color: var(--wl-ps-ground-lo); }
+.w-ps-cc[aria-pressed="true"] { background: transparent; color: var(--wl-ps-teal-text); box-shadow: inset 0 0 0 1.5px var(--wl-turquoise); }
+.w-ps-cc[aria-pressed="false"] { border-style: dashed; }
+.w-ps-seek { grid-area: seek; position: relative; height: 44px; cursor: pointer; touch-action: none; border-radius: 8px; }
+.w-ps-track { position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: rgba(255, 255, 255, .15); }
+.w-ps-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--wl-turquoise); }
+
+/* the caption: from the film's VTT, under the panel (corner) or under the player bar (big), never over the card */
+.w-ps-caption { position: absolute; margin: 0; text-align: center; font: 600 19px/1.3 var(--wl-font-ps-body); color: var(--wl-ps-cream); }
+.w-ps-caption span { display: inline; padding: 4px 12px; border-radius: 8px; background: var(--wl-quote-glass); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.w-ps[data-mode="corner"] .w-ps-caption { left: var(--ps-x); top: calc(var(--ps-top) + 404px); width: 812px; }
+.w-ps[data-mode="big"] .w-ps-caption { left: calc(var(--ps-x) + 282px); top: calc(var(--ps-top) + 414.75px); width: 620px; }
+.w-ps[data-mode="big"][data-tr="open"] .w-ps-caption { left: var(--ps-x); }
+
+/* the transcript (the Transcript button beside speed): beside the film, the line being said marked */
+.w-ps-tr { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; border: 1.5px solid var(--wl-ps-edge); border-radius: 18px; background: var(--wl-ps-card); }
+.w-ps[data-mode="corner"] .w-ps-tr { left: calc(var(--ps-x) + 836px); top: calc(var(--ps-top) + 297.75px); width: 348px; height: 180px; }
+.w-ps[data-mode="big"] .w-ps-tr { left: calc(var(--ps-x) + 644px); top: var(--ps-top); width: 540px; height: 402.75px; }
+.w-ps-tr-head { flex: none; margin: 0; padding: 10px 16px 4px; font: 700 15px/1.2 var(--wl-font-ps-head); color: var(--wl-ps-teal-text); }
+.w-ps-tr-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 8px 8px; }
+.w-ps-tline { margin: 0 0 2px; padding: 5px 8px; border-radius: 8px; font: 600 14.5px/1.4 var(--wl-font-ps-body); color: rgba(255, 248, 236, .82); }
+.w-ps-tline b { font-weight: 700; color: var(--wl-ps-teal-text); }
+.w-ps-tline[aria-current="true"] { background: rgba(90, 179, 170, .2); color: var(--wl-ps-cream); }
+@media (prefers-reduced-motion: reduce) {
+  .w-ps-panel, .w-ps-grid, .w-ps-tile { transition-duration: .2s; }
+}
