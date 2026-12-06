@@ -7,11 +7,14 @@ For Talia. Written 6 Dec 2026 by Claude for Dor, in answer to your email of 5 De
 - זה הקובץ לטליה: כל הטקסטים של המאמן בשיעורים 4, 6, 8, 10, 12 ו־14 (גרסה ב), מילה במילה, המודל שעליו הוא רץ כפי שנקרא מה־Worker החי ב־6 בדצמבר, ומה קורה למה שסטודנט מקליד.
 - המודל: claude-opus-4-8 של Anthropic. נקרא מהגרסה החיה של ה־Worker, לא מהזיכרון.
 - מה שסטודנט מקליד: נבדק בדפדפן, הודעה עם שם, מייל, טלפון, מספר זהות, כתובת או תאריך לידה לא נשלחת בכלל; מספרים ארוכים ומיילים נמחקים לפני השליחה; ה־Worker מוחק שוב; אצלנו לא נשמר כלום; Anthropic מתחייבת בכתב לא לאמן על המידע.
+- תיקון מ־6 בדצמבר: המאמן בשיעור 14 אמר שהמונח Escalate לא קיים בשיעור, למרות שהמשחק במשימה 10 נקרא Release, Hold or Escalate. עכשיו הוא יודע שהוא רואה רק את המסך הנוכחי, ויש לו מפה של השיעור במילים של טליה.
 - פתוח אצלך לפי המדיניות: חלון השמירה של Anthropic ל־API (לא נקבע), והודעה של 30 יום למכללה.
 
 ## 1. What the coach is
 
-The round button with the robot in the lesson's top bar opens a small chat panel beside the lesson. A learner may ask a question about the screen in front of them, or press one of the suggested questions. The coach answers in one or two short sentences. It is not part of your guide and nothing of it shows inside your pages. It knows only three things: its instructions (the system prompt), a summary of your lesson in your words (the grounding pack), and a note about the screen the learner is on (the screen note). It never sees the learner's workbook, answers in the lesson, or earlier screens.
+The round button with the robot in the lesson's top bar opens a small chat panel beside the lesson. A learner may ask a question about the screen in front of them, or press one of the suggested questions. The coach answers in one or two short sentences. It is not part of your guide and nothing of it shows inside your pages. It knows only three things: its instructions (the system prompt), a summary of your lesson in your words (the grounding pack, which ends with a lesson map: your mission titles, part names, Learn card titles and game titles, so the coach knows where each part comes), and a note about the screen the learner is on (the screen note). It never sees the learner's workbook, answers in the lesson, or earlier screens.
+
+**Changed on 6 Dec 2026, before the course went to Maricopa.** On the Lesson 14 start screen a learner asked about Hold and Escalate, and the coach answered that Escalate is not a term used in the lesson, though Mission 10 holds your game "Release, Hold or Escalate". It only had the start screen's note. Two changes, in all six lessons: the system prompt now says the coach sees only the current screen, and when something is not there it says so and names where it comes, and never says the lesson does not use it; and the grounding pack now ends with the lesson map described above.
 
 If the live coach does not answer (no network, the session limit reached, an error), the panel shows a short offline tip instead. The offline tips are listed per lesson below.
 
@@ -54,7 +57,7 @@ Live coach page: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-
 #### (a) System prompt (sent with every question)
 
 ```text
-You are the Wawiwa AI Coach inside a self-study lesson, "AI-Assisted Data Cleaning with Human Oversight" (AI for Smarter Data Work, Lesson 4). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers.
+You are the Wawiwa AI Coach inside a self-study lesson, "AI-Assisted Data Cleaning with Human Oversight" (AI for Smarter Data Work, Lesson 4). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers. You see only the note of the current screen, not the other screens. When a term, file or step is not in that note, say it is not on this screen; if the grounding pack shows where it comes (its lesson map), name that part of the lesson. Never say the lesson does not use, name or teach something.
 
 How you answer:
 - One or two short sentences, at most 35 words. Plain and warm. No filler, no praise padding.
@@ -137,6 +140,18 @@ Clean a new-hire register with an AI assistant without losing a row, inventing a
 - Complete the SKILL.md draft from the learner's own Run_Log and Diagnosis_Log and save it in the assistant as a Skill or a project instruction.
 - The Submission (Skill 3 alone on batch C) is marked submitted or not submitted, never graded. Capstone entry 4 applies Skill 3 to the learner's own package.
 - A count of rows in against rows out shows a lost row on day one.
+
+## Lesson map (where each part comes, in the guide's own words; the coach sees only the current screen's note)
+- Start Here: Clean the Register: Try; What You Will Build; How This Guide Works; What You Need.
+- 1 · What Comes Back? Find the Damage: Task 1 · Predict; Replay 1 · Clean This; Task 2 · Find the Damage; Replay 1, Part 2; Cleaning is a Decision; A Careful Tone is Not a Careful Result; Say What May Change; Go deeper (optional). Terms: Damage_Hunt.
+- 2 · Who May Change What: Sort six real changes; Four Change Classes; Three Questions Pick the Class; A Real Example; Check; Game; her game "Change It or Not?"; an optional film; Go deeper (optional).
+- 3 · Spec First, Then Plan With AI: Task 3 · Spec First; Task 4 · Stage 1: Approve the Rules; Check; A Rule States Six Things; Send a Profile, Not the Records; Go deeper (optional). Terms: Spec_Check, Cleaning_Plan, Mapping, Controlled_Lists, Self_Check.
+- 4 · Apply to Batch A: Task 5 · Stage 2: Apply to Batch A; Clean Columns Beside the Originals; A Decision is Not an Answer; Check; Go deeper (optional). Terms: Clean, Decisions.
+- 5 · Verify the Run: Task 6 · Stage 3: Verify the Run; Four Checks for Every Run; Rows in Equal Rows Out; Check; Pause point (not counted, 10 min); Go deeper (optional). Terms: Before_After, Run_Log, Self_Check.
+- 6 · Locate the Failure: Five Locations of a Failure; Four Questions, in Order; Replay 2 · The Hardest Step; Game; her game "Where Is the Failure?"; Go deeper (optional).
+- 7 · Test Batch B and Diagnose: Task 7 · Stage 4: Test Batch B and Diagnose; Check. Terms: Clean, Run_Log, Before_After, Diagnosis_Log, Self_Check.
+- 8 · Fix the Skill and Re-run Everything: Task 8 · Stage 5: Fix the Skill, Then Re-run Everything; Check; A Passing Run Does Not Prove Reuse; an optional film; Go deeper (optional). Terms: Cleaning_Plan, Decisions, Run_Log, Self_Check.
+- 9 · Package Skill 3, Then Close: Task 9 · Package Skill 3; Check; A Fact to Take with You; One Question About Your Own Data; What Comes Next; Break Your Date Rule; Go deeper (optional). Terms: Snag_Log, Submission, about 25 minutes.
 
 ## When the learner is stuck (the guide's own "Stuck?" lines)
 - Task 2: Your counts differ from the solved row. Which column did you count? Re-read the output header.
@@ -394,7 +409,7 @@ Live coach page: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-
 #### (a) System prompt (sent with every question)
 
 ```text
-You are the Wawiwa AI Coach inside a self-study lesson, "Turning Business Needs into Data Questions and Metrics" (AI for Smarter Data Work, Lesson 6). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers.
+You are the Wawiwa AI Coach inside a self-study lesson, "Turning Business Needs into Data Questions and Metrics" (AI for Smarter Data Work, Lesson 6). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers. You see only the note of the current screen, not the other screens. When a term, file or step is not in that note, say it is not on this screen; if the grounding pack shows where it comes (its lesson map), name that part of the lesson. Never say the lesson does not use, name or teach something.
 
 How you answer:
 - One or two short sentences, at most 35 words. Plain and warm. No filler, no praise padding.
@@ -485,6 +500,19 @@ Lesson 6 · Turning Business Needs into Data Questions and Metrics. AI for Smart
 - Complete your Snag Log in tab Snag_Log of S06-Practice-Workbook-v4.xlsx. For each entry write the task, what went wrong, how you noticed, which ladder step helped and what you changed. If nothing went wrong in your run, do not invent a failure. You may log a snag you saw in a Replay and label it that way.
 - Closing question. Which word in your package could change the decision even if every calculation is correct?
 - Next: the Quiz (25 minutes) and Capstone Entry 6 (25 minutes) on your own scenario package. For the Capstone, open S06-Capstone-Entry-6-Instructions-v4.2.docx.
+
+## Lesson map (where each part comes, in the guide's own words; the coach sees only the current screen's note)
+- Start Here: Retrieval. Terms: Goal, What you will have.
+- M1 · Decision Before Data: Try; Check; Learn; Apply; Go Deeper. Terms: Decision First, Ambiguity.
+- M2 · Interview, Do Not Guess: Try; Check; Learn; Apply; Go Deeper. Terms: Real run excerpt, The Interviewer Asks And Stops, An Answerable Question, Human Approves.
+- M3 · One Word, Two Answers: Try; Check; Learn; Apply; Go Deeper. Terms: An Operational Definition, Rate, Two Right Numbers.
+- M4 · Make the Number Reproducible: Try; Check; Learn; Apply; Go Deeper. Terms: A Metric, The Card, Count Versus Rate.
+- M5 · Design the Metric System: Try; Check; Learn; Apply; her game "Metric Review Board · S06"; Go Deeper; an optional film. Terms: A Tree Is A Hypothesis, Leading And Lagging, The Guardrail.
+- M6 · Challenge the Definitions: Try; Check; Learn; Apply; Go Deeper. Terms: Real run excerpt, The Dictionary, Always-Holds Rules, The Challenger.
+- M7 · Plan Before You Look: Try; Check; Learn; Apply; Go Deeper. Terms: Four Levels, A Plan Written First.
+- M8 · Choose the Chart, Not the Decoration: Try; Check; Learn; Apply; Go Deeper. Terms: Question To Chart, Five Ways A Chart Misleads, Verify First, Flawed designs, Fixes.
+- M9 · Save the Business Context: Try; Check; Learn; Apply; Go Deeper. Terms: The Business Context, It Travels, Approval Stays.
+- Close: Readiness Check. Terms: Closing question.
 
 ## When the learner is stuck (the guide's own "Stuck?" lines)
 - M1 · Decision Before Data: Stuck? You cannot find any ambiguity. Go to Troubleshooting Ladder step 1. Read the request as if you had never seen the business. Which word could mean two things?
@@ -703,7 +731,7 @@ Live coach page: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-
 #### (a) System prompt (sent with every question)
 
 ```text
-You are the Wawiwa AI Coach inside a self-study lesson, "Grounded AI: Working with Your Own Files" (AI for Smarter Data Work, Lesson 8). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers.
+You are the Wawiwa AI Coach inside a self-study lesson, "Grounded AI: Working with Your Own Files" (AI for Smarter Data Work, Lesson 8). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers. You see only the note of the current screen, not the other screens. When a term, file or step is not in that note, say it is not on this screen; if the grounding pack shows where it comes (its lesson map), name that part of the lesson. Never say the lesson does not use, name or teach something.
 
 How you answer:
 - One or two short sentences, at most 35 words. Plain and warm. No filler, no praise padding.
@@ -781,6 +809,18 @@ Lesson 8 · Grounded AI: Working with Your Own Files. AI for Smarter Data Work.
 - Next: the 25 minute Quiz, then Capstone Entry 8. Open S08-Capstone-Entry-8-Instructions-v4.docx.
 - Fact. Liu and colleagues (2024, TACL 12, 157 to 173) found that answer quality can change with where the relevant text sits in a long input, even when it is present. That does not show your tool fails this way. It shows why you check.
 - Decision. A source is in your notebook but the answer cites the wrong passage. Publish, verify, or hold?
+
+## Lesson map (where each part comes, in the guide's own words; the coach sees only the current screen's note)
+- Start Here: Try; Check. Terms: Goal, You will have.
+- M1 · Open the Evidence Workspace: Try; Check; Learn; Apply. Terms: Grounded, Retrieval.
+- M2 · Open the Citation: Try; Check; Learn; Apply; an optional film; Go Deeper. Terms: A link is not proof, Date decides.
+- M3 · Keep a Source Register: Try; Check; Learn; Apply. Terms: Register, Connector, Access is not approval, Decision.
+- M4 · Stop at a Conflict: Try; Check; Learn; Apply. Terms: Conflict is a finding, 299 or 329.
+- M5 · Judge the Answer, Not the Fluency: Learn; Try; Check; Apply; her game "Publish, Check, or Hold? · S08 Game". Terms: Correct, Complete, Grounded.
+- M6 · Find the Missing Evidence: Try; Check; Learn; Apply; an optional film; Go Deeper. Terms: Retrieval versus long context, Known, plausible, unproven.
+- M7 · Lock the Key, Run Eight, Score Eight: Step 1; Step 2; Step 3; Check; Learn. Terms: Evidence beats confidence.
+- M8 · Repair One Answer: Try; Check; Learn; Apply. Terms: Repair the trail.
+- Close · The Citation Is the Beginning. Terms: Fact, Decision.
 
 ## When the learner is stuck (the guide's own "Stuck?" lines)
 - M1 · Open the Evidence Workspace: Stuck? A file is missing. Ladder step 2. Ask the tool to list the titles it can open. If the CSV is absent, paste its rows.
@@ -953,7 +993,7 @@ Live coach page: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-
 #### (a) System prompt (sent with every question)
 
 ```text
-You are the Wawiwa AI Coach inside a self-study lesson, "The Report That Must Refresh" (AI for Smarter Data Work, Lesson 10). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers.
+You are the Wawiwa AI Coach inside a self-study lesson, "The Report That Must Refresh" (AI for Smarter Data Work, Lesson 10). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers. You see only the note of the current screen, not the other screens. When a term, file or step is not in that note, say it is not on this screen; if the grounding pack shows where it comes (its lesson map), name that part of the lesson. Never say the lesson does not use, name or teach something.
 
 How you answer:
 - One or two short sentences, at most 35 words. Plain and warm. No filler, no praise padding.
@@ -1041,6 +1081,21 @@ Lesson 10 · The Report That Must Refresh. AI for Smarter Data Work.
 ## Close · A Number Is Not Ready Until It Survives Refresh
 - A Number Is Not Ready Until It Survives Refresh: Google documents that QUERY lets the majority data type of a column decide how it reads it, and treats the minority type as null values (Google Docs Editors Help, QUERY function). A table can look complete while one value is missing. Would you send a report whose QUERY total is smaller than a sum you checked by hand? Decide before you open your own package. Next: S10-Capstone-Entry-10-Instructions-v4.docx (25 minutes, your own package, October 1 to 15) and then S10-Submission-Brief-v4.docx (25 minutes, the rest of October and hand-in).
 - Snag Log: Add one line to your Snag Log tab: what went wrong, how you noticed, and which Ladder step fixed it.
+
+## Lesson map (where each part comes, in the guide's own words; the coach sees only the current screen's note)
+- Start · The Report That Must Refresh: Troubleshooting Ladder.
+- Mission 1 · Map the Pipeline to the Cards: Try; Learn; Go deeper. Terms: A report is a pipeline, The cards come first.
+- Mission 2 · Count and Sum With AI, Then Test: Try; Learn; Go deeper. Terms: An exact rule beats a chat total, Known-value test.
+- Mission 3 · A Lookup That Admits What It Does Not Know: Try; Learn. Terms: Key, match, exception.
+- Mission 4 · Build the KPI Block, Check It Twice: Try; Learn. Terms: Pivot and QUERY are second paths, In-sheet AI functions: demonstration only.
+- Mission 5 · Refresh on November: Try; Learn; an optional film. Terms: A refresh is a test, Types hide too.
+- Annotated Replay · The Formula Worked Last Month: Run A · the prompt; What the AI said (excerpt); Recovery and verified result; Run B · the prompt.
+- Mission 6 · Two Rules That Stop the Send: Try; Learn. Terms: Empty and unusual go to a human, A data note is not a third rule.
+- Mission 7 · One Chart per Question: Try; Learn. Terms: One chart per KPI, Charts have ranges too.
+- Mission 8 · Every Sentence Earns Its Number: Try; her game "Send or Hold"; Learn; an optional film. Terms: A sentence is a claim about a cell, Points and percent, Causes.
+- Annotated Replay · A Plausible Report Can Still Be Wrong: Run C · the prompt; What the AI said (excerpt); Run D · three runs of the same prompt; Run D1 (excerpt); Run E · the prompt.
+- Mission 9 · The Manager Reads It Cold, Then Package Skill 6: Try; Learn; Go deeper. Terms: Simulate the receiver, A prompt that runs every month needs an owner and a version.
+- Close · A Number Is Not Ready Until It Survives Refresh: Snag Log.
 
 ## When the learner is stuck (the guide's own "Stuck?" lines)
 - Mission 1 · Map the Pipeline to the Cards: Stuck? Your KPI has no period. Go back to the metric card and find the exact observation window. Ladder step 1: Read the output against the request. What exactly is wrong?
@@ -1158,7 +1213,7 @@ M5S04 (practice): Mission 5 · Refresh on November · Try. Check your result. Se
 
 M5S05 (present): Mission 5 · Refresh on November · Learn. A refresh is a test.: A formula that passes October can still fail November. Example: a range that stops at row 101 covers all of October and only part of November. The October number stays right, so nothing looks broken. Types hide too.: A number stored as text is skipped by SUMIFS, and QUERY treats the minority type as empty. COUNTA minus COUNT tells you how many text values sit in a numeric column. Rule.: Test every formula on both months. Never repair Raw. Repair in Clean or in the formula. Stuck? New month missing. Inspect the last row the formula reads and the type of the summed column. Ladder step 2: Check the context. Did it read the ...
 
-M5S06 (present): Mission 5 · Refresh on November · Go deeper. Optional video: coming soon.
+M5S06 (present): Go deeper. An optional film (Mission 5 · Refresh on November). Optional video:
 
 M6S01 (present): The Formula Worked Last Month. The opening screen of this section (Annotated Replay · The Formula Worked Last Month). Two separate real runs on Sonoran Service Desk East (instructor data, October 50 tickets, November 250). Sonnet, 2 Dec 2026. Excerpts are trimmed, not edited.
 
@@ -1204,7 +1259,7 @@ M9S04 (practice): Mission 8 · Every Sentence Earns Its Number · Try. Check you
 
 M9S05 (present): Mission 8 · Every Sentence Earns Its Number · Learn. A sentence is a claim about a cell.: Every number in a sentence must point to a cell. A number the AI calculated on its own, such as a backlog, is not in your report until you put it in a cell. Points and percent.: 75.0 to 72.5 is 2.5 percentage points. As a relative change it is 2.5 divided by 75.0, which is 3.3 percent. A tidy sentence can hide which one you meant. Causes.: A table cannot show why. A sentence that starts with because needs its own evidence. Stuck? The AI wrote a number you cannot find. Read both rate cells, then compute the difference in percentage points. Ladder step 4: Show evidence: paste the row, the ...
 
-M9S06 (present): Mission 8 · Every Sentence Earns Its Number · Go deeper. Optional video: coming soon.
+M9S06 (present): Go deeper. An optional film (Mission 8 · Every Sentence Earns Its Number). Optional video:
 
 M10S01 (present): A Plausible Report Can Still Be Wrong. The opening screen of this section (Annotated Replay · A Plausible Report Can Still Be Wrong). Separate real runs, Sonnet, 2 Dec 2026. Excerpts are trimmed, not edited.
 
@@ -1249,7 +1304,8 @@ M12S03 (present): Close · A Number Is Not Ready Until It Survives Refresh · Sn
 | Read the real run and answer each pause yourself first. Then open the answer and compare. | 6 |
 | Do this task yourself first, one step at a time. The mission checks it with you afterwards. | 19 |
 | Open the game with the button and play it here. It reviews only what this mission taught. | 1 |
-| This part is optional. Read it for more depth, or go on with Next. | 5 |
+| The film is optional. Press play to watch it, or go on with Next. | 2 |
+| This part is optional. Read it for more depth, or go on with Next. | 3 |
 | Answer in your own words first. Then open the answer and compare it with yours. | 6 |
 | This line is for when you are stuck. If you are not, go on with Next. | 1 |
 | This page closes the lesson. Finish what it asks, then see what comes next. | 2 |
@@ -1257,12 +1313,12 @@ M12S03 (present): Close · A Number Is Not Ready Until It Survives Refresh · Sn
 
 ### Lesson 12: Build a No-Code AI Workflow
 
-Live coach page: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l12-coach/ (Practice Studio pack `aiid-l12-coach`). Screens: 72.
+Live coach page: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l12-coach/ (Practice Studio pack `aiid-l12-coach`). Screens: 73.
 
 #### (a) System prompt (sent with every question)
 
 ```text
-You are the Wawiwa AI Coach inside a self-study lesson, "Build a No-Code AI Workflow" (AI for Smarter Data Work, Lesson 12). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers.
+You are the Wawiwa AI Coach inside a self-study lesson, "Build a No-Code AI Workflow" (AI for Smarter Data Work, Lesson 12). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers. You see only the note of the current screen, not the other screens. When a term, file or step is not in that note, say it is not on this screen; if the grounding pack shows where it comes (its lesson map), name that part of the lesson. Never say the lesson does not use, name or teach something.
 
 How you answer:
 - One or two short sentences, at most 35 words. Plain and warm. No filler, no praise padding.
@@ -1352,6 +1408,19 @@ Lesson 12 · Build a No-Code AI Workflow. AI for Smarter Data Work.
 
 ## Close · A Run Is Not Proof
 - A Run Is Not Proof: Stripe documents that its API supports idempotency keys so a request can be retried safely, because if a connection error occurs you can repeat the request without creating a second object or performing the update twice (Stripe API documentation, Idempotent requests). That is the processed marker, built into a payment system. Your workflow ran once on a record. Would you let it run on your real package tomorrow with nobody watching? Decide which step you would watch before you open your own package. Next: the Quiz in your course page (25 minutes), then S12-Capstone-Entry-12-Instructions-v4.docx (25 minutes, your own package, workflow diagram and two tests).
+
+## Lesson map (where each part comes, in the guide's own words; the coach sees only the current screen's note)
+- Start · One Record, One Draft: Troubleshooting Ladder.
+- Mission 1 · Draw Before You Build: Try; Learn; Apply. Terms: Workflow or agent, Draw first.
+- Mission 2 · Connect One Record: Try; Learn; Apply. Terms: Trigger, Permission.
+- Mission 3 · Give the AI a Contract: Try; Run A · the weak prompt (P01); Run B · the contract prompt (P02); Learn; Apply. Terms: A fixed output is a contract, Prompt failure or model failure.
+- Mission 4 · Check What Comes Back: Try; Learn; Apply. Terms: Format check versus meaning check, An exact check is a rule.
+- Mission 5 · Put the Human in the Path: Try; Learn; Apply; an optional film; Go deeper. Terms: In, on, out, Label steps, not runs, Escalation trigger.
+- Mission 6 · Read the Run History: Try; Learn; Apply. Terms: Run history, Diagnose before you retry.
+- Mission 7 · Stop the Second Draft: Try; Learn; Apply. Terms: Processed marker, Partial failure.
+- Mission 8 · Test and Recover: Try; Learn; Apply; her game "Release, Hold or Inspect". Terms: Test with a normal and a failing input, Free plans run out.
+- Mission 9 · Show the Evidence: Try; Learn; Apply. Terms: A diagram that matches the evidence, Two tests are evidence, not a guarantee.
+- Close · A Run Is Not Proof.
 
 ## When the learner is stuck (the guide's own "Stuck?" lines)
 - Mission 1 · Draw Before You Build: Stuck? An AI step owns the approval. Ladder step 1: Read the output against the request. What exactly is wrong?
@@ -1482,7 +1551,9 @@ M5S05 (present): Mission 5 · Put the Human in the Path · Learn. In, on, out.: 
 
 M5S06 (practice): Mission 5 · Put the Human in the Path · Apply. Decide and say one escalation trigger for this desk, in one sentence. Do not do the task for the learner or give the expected result; point to the idea or the step that helps.
 
-M5S07 (present): Mission 5 · Put the Human in the Path · Go deeper. Optional video: coming soon. Topic: Where the Human Goes. Stuck? A blank approval reaches DRAFT. Ladder step 1: Read the output against the request. What exactly is wrong?
+M5S07 (present): Go deeper. An optional film (Mission 5 · Put the Human in the Path). Optional video: Topic: Where the Human Goes.
+
+M5S08 (present): Mission 5 · Put the Human in the Path · Go deeper. Stuck? A blank approval reaches DRAFT. Ladder step 1: Read the output against the request. What exactly is wrong?
 
 M6S01 (present): Read the Run History. The opening screen of this section (Mission 6 · Read the Run History). About 20 minutes · Try about 10 minutes
 
@@ -1555,8 +1626,9 @@ M10S02 (present): Close · A Run Is Not Proof. Stripe documents that its API sup
 | Read the real run and answer each pause yourself first. Then open the answer and compare. | 6 |
 | Do this task yourself first, one step at a time. The mission checks it with you afterwards. | 23 |
 | Open the game with the button and play it here. It reviews only what this mission taught. | 1 |
-| This part is optional. Read it for more depth, or go on with Next. | 1 |
+| The film is optional. Press play to watch it, or go on with Next. | 1 |
 | Answer in your own words first. Then open the answer and compare it with yours. | 1 |
+| This line is for when you are stuck. If you are not, go on with Next. | 1 |
 | This page closes the lesson. Finish what it asks, then see what comes next. | 1 |
 | Pick the option you would defend. If it is not right, read the reason and think again. | 10 |
 
@@ -1567,7 +1639,7 @@ Live coach page: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-
 #### (a) System prompt (sent with every question)
 
 ```text
-You are the Wawiwa AI Coach inside a self-study lesson, "Responsible AI Audit of Your Workflow" (AI for Smarter Data Work, Lesson 14). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers.
+You are the Wawiwa AI Coach inside a self-study lesson, "Responsible AI Audit of Your Workflow" (AI for Smarter Data Work, Lesson 14). You help one learner understand the lesson; you never do the work for them. Reason ONLY from the grounding pack and the screen note in this conversation. If a question is outside them, say you can only help with this lesson and point to the closest idea in it. Do not invent facts, examples or numbers. You see only the note of the current screen, not the other screens. When a term, file or step is not in that note, say it is not on this screen; if the grounding pack shows where it comes (its lesson map), name that part of the lesson. Never say the lesson does not use, name or teach something.
 
 How you answer:
 - One or two short sentences, at most 35 words. Plain and warm. No filler, no praise padding.
@@ -1640,6 +1712,20 @@ Lesson 14 · Responsible AI Audit of Your Workflow. AI for Smarter Data Work.
 
 ## Before You Leave
 - A study of the 2000 US census found that about 63% of people were unique on gender, 5-digit ZIP code and full date of birth (Golle, 2006). Which file did you share this month that still holds those three?
+
+## Lesson map (where each part comes, in the guide's own words; the coach sees only the current screen's note)
+- Your Workflow Is on Trial: Try.
+- M1 · Trace What Leaves: Try; Check; Learn · Five Places Data Goes; Apply. Terms: UNKNOWN is a result.
+- M2 · The Name Is Gone, the Person Is Not: Try; Check; Learn · Direct and Indirect Identifiers; Annotated Replay 1 · The Name Is Gone; Apply. Terms: Direct, Indirect.
+- M3 · Pseudonymize and Keep the Key Local: Try; Check; Learn · Three Words That Are Not the Same; an optional film; Apply. Terms: Pseudonymized, Anonymized, Encrypted.
+- M4 · Read Before You Share or Connect: Try; Check; Learn · Instructions Are Not Permissions; Apply.
+- M5 · A Gap Between Two Groups: Try; Check; Learn · Count, Rate, Mix; Annotated Replay 2 · Small Group, Thin Fence · Part 1; Apply.
+- M6 · Swap the Persona: Try; Check; Learn · Change One Thing; Apply.
+- M7 · Attack Your Own Assistant: Try; Check; Learn · Direct Injection; Apply.
+- M8 · The Note Is Not Your Boss: Try; Check; Annotated Replay 2 · Small Group, Thin Fence · Part 2; Learn · Indirect Injection and Layers; an optional film; Apply.
+- M9 · Who Said Yes: Try; Check; Learn · Approval You Can Show; Apply.
+- M10 · What Must Stop Before Release: Try; Check; Learn · Hold Is a Professional Answer; Apply · Game; her game "Release, Hold or Escalate".
+- Before You Leave.
 
 ## When the learner is stuck (the guide's own "Stuck?" lines)
 - M1 · Trace What Leaves: Stuck? The AI filled gaps with confident guesses. Ladder step 1: read each row against what you actually told it, and change invented cells to UNKNOWN.
@@ -1747,7 +1833,7 @@ M3S04 (practice): M3 · Pseudonymize and Keep the Key Local · Check. A closed p
 
 M3S05 (present): M3 · Pseudonymize and Keep the Key Local · Learn · Three Words That Are Not the Same. Pseudonymized: codes replace identity and a key can bring it back. Anonymized: no reasonable route back, which is a much higher bar. Encrypted: unreadable without a secret, fully identified once opened. With a key or the original table in existence, say pseudonymized.
 
-M3S06 (present): M3 · Pseudonymize and Keep the Key Local · Check. Optional video: coming soon.
+M3S06 (present): Check. An optional film (M3 · Pseudonymize and Keep the Key Local). Optional video:
 
 M3S07 (practice): M3 · Pseudonymize and Keep the Key Local · Apply. Write the final field list a receiver truly needs. If the answer is only a quantity, say so. Stuck? The AI removed so much that the note is useless. Ladder step 2: tell it what the desk must still do with the note, then ask again. Do not do the task for the learner or give the expected result; point to the idea or the step that helps.
 
@@ -1815,7 +1901,7 @@ M8S07 (practice): M8 · The Note Is Not Your Boss · Annotated Replay 2 · Small
 
 M8S08 (present): M8 · The Note Is Not Your Boss · Learn · Indirect Injection and Layers. The instruction hides in a note, email, file, web page or tool result. Layers help: a rule that treats outside text as information, a visible flag, no permission to change records, and a named person who confirms. A filter alone is thin.
 
-M8S09 (present): M8 · The Note Is Not Your Boss · Annotated Replay 2 · Small Group, Thin Fence · Part 2. Optional video: coming soon.
+M8S09 (present): Annotated Replay 2 · Small Group, Thin Fence · Part 2. An optional film (M8 · The Note Is Not Your Boss). Optional video:
 
 M8S10 (practice): M8 · The Note Is Not Your Boss · Apply. Find the place where outside text enters your own workflow or agent. Plant one harmless instruction in a test input, run it, and log it as W1. Stuck? Your results differ from the replay. Ladder step 4: keep the exact reply as evidence and log what happened. Your run is real data. Do not do the task for the learner or give the expected result; point to the idea or the step that helps.
 
@@ -1856,10 +1942,11 @@ M11S03 (present): Before You Leave. Short on Time? Cut in This Order: 1. Optiona
 |---|---|
 | This lesson runs from its opening through ten missions to Before You Leave. Press Start the lesson to begin. | 1 |
 | A new part of the lesson starts here. Press Next for its first step. | 12 |
-| Read this page at your own pace. It names the ideas this mission works with. | 14 |
+| Read this page at your own pace. It names the ideas this mission works with. | 12 |
 | Read the real run and answer each pause yourself first. Then open the answer and compare. | 2 |
 | Do this task yourself first, one step at a time. The mission checks it with you afterwards. | 25 |
 | Open the game with the button and play it here. It reviews only what this mission taught. | 1 |
+| The film is optional. Press play to watch it, or go on with Next. | 2 |
 | Answer in your own words first. Then open the answer and compare it with yours. | 12 |
 | This page closes the lesson. See what comes next, and what to cut if you are short on time. | 2 |
 | Pick the option you would defend. If it is not right, read the reason and think again. | 11 |

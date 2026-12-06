@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:11.231
+At the Desert Mesa Giving Desk, a made-up nonprofit, Nora has just built a workflow for six gift records. Each run reads a note, and proposes a draft that is never sent.
+
+2
+00:00:15.300 --> 00:00:21.151
+So how do you choose whether a person approves each step of a workflow, only watches it, or is not involved?
+
+3
+00:00:25.033 --> 00:00:34.460
+A workflow has known steps, and each step has one owner: a rule, the AI, or a person. When the steps are known, a workflow is safer than an agent.
+
+4
+00:00:37.467 --> 00:00:44.897
+In the loop means the flow stops until the person acts. A draft that would go to a donor waits, until the coordinator types approved.
+
+5
+00:00:48.967 --> 00:00:57.651
+On the loop means the flow runs, and the person watches the history and can stop it. Every run lands in the run history, and someone reads it.
+
+6
+00:01:01.133 --> 00:01:06.474
+Out of the loop means nobody watches each run. A step that only writes a log can run on its own.
+
+7
+00:01:10.000 --> 00:01:20.170
+The choice follows the cost of a wrong output. A draft that goes to a donor has a high cost, so a person approves it. A step that only writes a log has a low cost, so it can run alone.
+
+8
+00:01:25.167 --> 00:01:40.492
+In the weak-prompt runs, two of two replies started with text instead of a brace, and failed the format check. With the contract prompt, the AI returned a valid JSON object in eighteen of eighteen runs. But a valid shape does not mean a person can skip approval.
+
+9
+00:01:45.900 --> 00:01:47.850
+The AI proposes. A person approves.
+
+10
+00:01:50.400 --> 00:02:03.821
+An escalation trigger is a rule that sends a case to a person. Good triggers are exact: status is review, or the note is blank. Bad triggers are vague: anything odd. A trigger is an exact rule, not a feeling.
+
+11
+00:02:07.267 --> 00:02:17.855
+On Nora's six records, P two oh one, approved, gives a draft. P two oh five, rejected, gives a hold. And P two oh two, with a review status and no decision, is escalated.
+
+12
+00:02:21.433 --> 00:02:31.882
+At Brightwater Community Food Bank, another made-up nonprofit, seventy-one of a hundred and ninety-seven online gift notes are blank. A blank note is an escalation, not a guess.
+
+13
+00:02:36.100 --> 00:02:53.190
+Now one decision for you. Pick one step in your own workflow, ask what a wrong output would cost, and choose: in, on, or out. Then test the human gate with a failing input, not only a normal one. Two tests are evidence, not a guarantee.
+
+14
+00:02:55.400 --> 00:03:00.787
+One last fact. A safe retry carries a key, so a run that is tried again does not do the work twice.

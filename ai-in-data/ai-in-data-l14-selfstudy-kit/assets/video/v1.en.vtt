@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:10.860
+Back at the Desert Mesa Giving Desk, a made-up nonprofit, Nora has a table of twenty-four donors, every name and number invented. The names are gone. Is the file safe to share?
+
+2
+00:00:15.800 --> 00:00:21.419
+A file with no names can still point to one person. So test the combination of fields, and read the free text.
+
+3
+00:00:25.667 --> 00:00:36.302
+A direct identifier names a person on its own: a name, an email, a phone, an ID number. Indirect identifiers do it together, for example a ZIP code, a birth date and a job title.
+
+4
+00:00:40.400 --> 00:00:48.202
+The test is a count. Count how many rows share the same values. A row that stands alone can be traced by someone who knows those facts.
+
+5
+00:00:52.067 --> 00:00:58.615
+In the practice table, the two line cooks share all three values. Almost everyone else is the only row of their kind.
+
+6
+00:01:02.433 --> 00:01:06.845
+Of twenty-four donors, twenty-two rows stand alone on ZIP, birth date and job title.
+
+7
+00:01:10.433 --> 00:01:20.557
+Generalizing, such as a decade in place of a birth date, lowers the count of lone rows. Nora shortens the ZIP to three digits, the birth date to a decade, and the job to a job group.
+
+8
+00:01:25.433 --> 00:01:31.470
+Twenty-two lone rows become two. Fewer, but not none. Generalizing may not remove all of them.
+
+9
+00:01:34.167 --> 00:01:45.405
+And this is not only a small-table problem. Published research on the two thousand US census found about sixty-three percent of people unique on gender, five-digit ZIP code and full date of birth.
+
+10
+00:01:50.167 --> 00:01:57.783
+Then read the free text. Notes carry relatives, workplaces, streets and phone numbers. Replacing the name column doesn't touch them.
+
+11
+00:02:01.600 --> 00:02:15.718
+Three different words. Pseudonymized data uses codes, and a key can restore identity. Anonymized data has no reasonable route back, a higher bar. Encrypted data is unreadable without a secret, and fully identified once opened.
+
+12
+00:02:19.767 --> 00:02:24.736
+So send the smallest file. Ask what the receiver must have. Sometimes it's only a quantity.
+
+13
+00:02:28.267 --> 00:02:38.948
+So before a file leaves the desk: count the rows that stand alone, read every free-text field, call it pseudonymized while a key exists, and send only what the receiver must have.
+
+14
+00:02:43.067 --> 00:02:46.411
+Which file did you share this month that still holds those combinations?

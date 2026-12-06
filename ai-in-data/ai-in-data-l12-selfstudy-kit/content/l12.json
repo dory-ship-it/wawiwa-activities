@@ -53,6 +53,7 @@
    "M5S05",
    "M5S06",
    "M5S07",
+   "M5S08",
    "M6S01",
    "M6S02",
    "M6S03",
@@ -564,7 +565,8 @@
     "M5S04",
     "M5S05",
     "M5S06",
-    "M5S07"
+    "M5S07",
+    "M5S08"
    ],
    "inSlice": true,
    "pauseMarker": null
@@ -2273,7 +2275,7 @@
    "label": "Mission 5",
    "number": "5",
    "tracking": [],
-   "minutes": 3.14
+   "minutes": 2.75
   },
   {
    "id": "M5S02",
@@ -2310,7 +2312,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 3.14,
+   "minutes": 2.75,
    "wordCount": 50,
    "words": {
     "max": 50,
@@ -2367,7 +2369,7 @@
      "result": "graded"
     }
    ],
-   "minutes": 3.14,
+   "minutes": 2.75,
    "wordCount": 79,
    "words": {
     "max": 79,
@@ -2410,7 +2412,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 3.14,
+   "minutes": 2.75,
    "wordCount": 15
   },
   {
@@ -2459,7 +2461,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 3.14,
+   "minutes": 2.75,
    "wordCount": 117,
    "words": {
     "max": 117,
@@ -2495,7 +2497,7 @@
     }
    ],
    "tracking": [],
-   "minutes": 3.14,
+   "minutes": 2.75,
    "wordCount": 12
   },
   {
@@ -2503,12 +2505,51 @@
    "chapter": "m5",
    "coach": {
     "kind": "idea",
-    "tip": "This part is optional. Read it for more depth, or go on with Next.",
+    "tip": "The film is optional. Press play to watch it, or go on with Next.",
     "tipDrafted": true
    },
    "step": {
     "verb": "Go deeper",
     "icon": "document"
+   },
+   "template": "video",
+   "presentation": true,
+   "instruction": "Go deeper",
+   "title": "Optional video: Topic: Where the Human Goes.",
+   "source": "m5.3",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "media": {
+    "src": "assets/video/v1.mp4",
+    "poster": "assets/video/v1-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/v1.en.vtt"
+     }
+    ],
+    "duration": 188.16,
+    "length": "3:08",
+    "transcript": "from-captions",
+    "temp": false,
+    "captionPlaces": []
+   },
+   "stops": [],
+   "tracking": [],
+   "minutes": 2.75
+  },
+  {
+   "id": "M5S08",
+   "chapter": "m5",
+   "coach": {
+    "kind": "idea",
+    "tip": "This line is for when you are stuck. If you are not, go on with Next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
    },
    "template": "gPage",
    "presentation": true,
@@ -2518,14 +2559,8 @@
     "kind": "dots"
    },
    "photo": false,
-   "source": "m5.3.a0",
+   "source": "m5.3.a1",
    "blocks": [
-    {
-     "type": "p",
-     "text": "Optional video: coming soon. Topic: Where the Human Goes.",
-     "kind": "note",
-     "k": "m5.3.a0#0"
-    },
     {
      "type": "p",
      "kind": "stuck",
@@ -2538,12 +2573,12 @@
        "t": " A blank approval reaches DRAFT. Ladder step 1: Read the output against the request. What exactly is wrong?"
       }
      ],
-     "k": "m5.3.a0#1"
+     "k": "m5.3.a1#0"
     }
    ],
    "tracking": [],
-   "minutes": 3.14,
-   "wordCount": 28
+   "minutes": 2.75,
+   "wordCount": 19
   },
   {
    "id": "M6S01",

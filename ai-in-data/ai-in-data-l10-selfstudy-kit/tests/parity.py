@@ -224,7 +224,7 @@ def heading(s, w, name):
         put(name, 'derived', w + ' section name')
 
 
-quizzes = []
+quizzes, films = [], []
 for s in CONTENT['screens']:
     w = s['id']
     tpl = s['template']
@@ -264,8 +264,24 @@ for s in CONTENT['screens']:
             put(o['letter'] + '. ' + o['label'], 'html', w + ' option')  # (her button text: the letter shown apart)
         put(s['why'], 'html', w + ' reason')
         quizzes.append(s)
+    elif tpl == 'video':
+        # her film: a screen of its own where version A holds a Vimeo player, her line before it ("Optional video:") as its title
+        unknown(s, BASE | {'title', 'ground', 'media', 'stops'}, w)
+        heading(s, w, s['instruction'])
+        put(s['title'], 'html', w + ' film title')
+        if s['stops']:
+            problems.append(w + ': the film has stop questions (the source has none)')
+        m = s['media']
+        for f in [m['src'], m['poster']] + [c['src'] for c in m.get('captions', [])]:
+            if not os.path.exists(os.path.join(LESSON, f)):
+                problems.append(w + ': film file missing: ' + f)
+        films.append(s)
     else:
         problems.append('%s: a template the parity check does not know: %s' % (w, tpl))
+
+players = len(re.findall(r'player\.vimeo\.com/video/', RAW))
+if players != len(films):
+    problems.append('%d film screens in the content, %d players in version A' % (len(films), players))
 
 # her script's feedback openings: in content.guide, each exactly one string of her script
 GUIDE = {k: v for k, v in CONTENT['guide'].items() if k != '$comment'}
@@ -355,7 +371,7 @@ if os.path.exists(ORIGINAL):
     if gone != sorted(removed.elements()):
         problems.append('lesson.json removedByTalia: not every removed line is gone from version A (%s)' % sorted((removed - Counter(gone)).elements()))
     only_o = sorted((Counter(only_o) - removed).elements())
-    if len(only_o) != len(only_s) or any(a != b + ' coming soon.' for a, b in zip(only_o, only_s)) or o.script != src.script or o.cards != src.cards:
+    if len(only_o) != len(only_s) or any(a.replace(' coming soon.', '', 1) != b for a, b in zip(only_o, only_s)) or o.script != src.script or o.cards != src.cards:
         problems.append('version A differs from Talia\'s original beyond the film in place of "coming soon" and the lines she took out')
 
 ui_strings = []

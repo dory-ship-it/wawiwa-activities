@@ -2280,33 +2280,40 @@
    "chapter": "m5",
    "coach": {
     "kind": "idea",
-    "tip": "This part is optional. Read it for more depth, or go on with Next.",
+    "tip": "The film is optional. Press play to watch it, or go on with Next.",
     "tipDrafted": true
    },
    "step": {
     "verb": "Go deeper",
     "icon": "document"
    },
-   "template": "gPage",
+   "template": "video",
    "presentation": true,
    "instruction": "Go deeper",
-   "tone": "light",
+   "title": "Optional video:",
+   "source": "m5.2",
    "ground": {
-    "kind": "dots"
+    "kind": "darkblur"
    },
-   "photo": false,
-   "source": "m5.2.a0",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Optional video: coming soon.",
-     "kind": "note",
-     "k": "m5.2.a0#0"
-    }
-   ],
+   "media": {
+    "src": "assets/video/v1.mp4",
+    "poster": "assets/video/v1-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/v1.en.vtt"
+     }
+    ],
+    "duration": 180.352,
+    "length": "3:00",
+    "transcript": "from-captions",
+    "temp": false,
+    "captionPlaces": []
+   },
+   "stops": [],
    "tracking": [],
-   "minutes": 4.0,
-   "wordCount": 4
+   "minutes": 4.0
   },
   {
    "id": "M6S01",
@@ -3299,33 +3306,40 @@
    "chapter": "m9",
    "coach": {
     "kind": "idea",
-    "tip": "This part is optional. Read it for more depth, or go on with Next.",
+    "tip": "The film is optional. Press play to watch it, or go on with Next.",
     "tipDrafted": true
    },
    "step": {
     "verb": "Go deeper",
     "icon": "document"
    },
-   "template": "gPage",
+   "template": "video",
    "presentation": true,
    "instruction": "Go deeper",
-   "tone": "light",
+   "title": "Optional video:",
+   "source": "m9.2",
    "ground": {
-    "kind": "dots"
+    "kind": "darkblur"
    },
-   "photo": false,
-   "source": "m9.2.a0",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Optional video: coming soon.",
-     "kind": "note",
-     "k": "m9.2.a0#0"
-    }
-   ],
+   "media": {
+    "src": "assets/video/v2.mp4",
+    "poster": "assets/video/v2-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/v2.en.vtt"
+     }
+    ],
+    "duration": 169.045,
+    "length": "2:49",
+    "transcript": "from-captions",
+    "temp": false,
+    "captionPlaces": []
+   },
+   "stops": [],
    "tracking": [],
-   "minutes": 4.0,
-   "wordCount": 4
+   "minutes": 4.0
   },
   {
    "id": "M10S01",

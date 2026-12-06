@@ -389,6 +389,11 @@ class Chapter:
 
 
 SCREENS, CHAPTERS, TRACK = [], [], []
+# her films (version A: a Vimeo player where her line said "coming soon"); in the kit the same cut as a local file,
+# keyed by the id of her section the film stands in (planning/films.json; none: no film in this lesson)
+_FP = os.path.join(HERE, 'films.json')
+FILMS = {k: v for k, v in json.load(open(_FP, encoding='utf-8')).items() if not k.startswith('$')} if os.path.exists(_FP) else {}
+
 PHOTO = {'src': 'assets/img/nora-desk.jpg', 'position': '50% 50%', 'temp': False, 'place': 'left-middle',
          'source': "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."}
 
@@ -491,6 +496,14 @@ for mi, sec in enumerate(sections):
                                 'ground': {'kind': 'dots'}, 'photo': False, 'question': q['question'], 'options': q['options'], 'why': q['why'],
                                 'tracking': [{'id': tid, 'type': 'choice', 'correctResponse': chr(97 + q['ans']), 'scored': True, 'bloom': 'Apply', 'result': 'graded'}]},
                            verb)
+            elif n.tag == 'div' and 'vid' in n.cls:
+                # her film: the line before the player ("Optional video:") is its title line; the film gets a screen of its own
+                tp = run.pop()
+                assert plain(rich(tp)).startswith('Optional video'), sid
+                flush()
+                vi += 1
+                last = add(ch, {'template': 'video', 'presentation': True, 'instruction': pname, 'title': plain(rich(tp)), 'source': key,
+                                'ground': {'kind': 'darkblur'}, 'media': FILMS[sid], 'stops': []}, verb)
             else:
                 run.append(n)
         flush()

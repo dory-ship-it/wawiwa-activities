@@ -8,10 +8,10 @@ Written by `tests/parity.py` on 2026-12-06. Source: `ai-in-data/ai-in-data-l14-m
 |---|---|
 | Source text nodes carried, in the source's order | 549 of 549 |
 | Learner strings in the content that are not hers (and not kit interface, and not the coach tips below) | 0 |
-| Coach tips: OURS, not hers (listed below) | 9 different lines on 80 screens |
+| Coach tips: OURS, not hers (listed below) | 10 different lines on 80 screens |
 | Her questions, each with her key and her line of feedback per option | 11 of 11 |
 | Her script's two Copy messages, word for word | "Copied"; "Select the text and copy" |
-| Version A page against Talia's original student file | the same 561 text nodes, except: only in her original nothing; only in version A nothing |
+| Version A page against Talia's original student file | the same 559 text nodes, except: only in her original ['Optional video: coming soon.', 'Optional video: coming soon.']; only in version A ['Optional video:', 'Optional video:'] |
 
 ## What is in the content beside her text nodes, and why
 
@@ -39,13 +39,14 @@ Written by `tests/parity.py` on 2026-12-06. Source: `ai-in-data/ai-in-data-l14-m
 The coach is not part of Talia's guide. Its texts are ours. Talia allowed the coach for learners in this course (her email, 5 Dec 2026; Dor approved this lesson 6 Dec) and gets its texts (`ai-in-data/AIID-coach-pack-for-Talia.md`). In the lesson it is the round button in the bar; nothing of it is shown inside her pages. Two things are ours:
 
 - **The live coach page** (`kit.json` coach.url: https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l14-coach/), framed in the coach panel. Its prompt, grounding pack and screen notes were written from her guide (Practice Studio, `activities/aiid-l14-coach`).
-- **9 offline tips** (`planning/coach.json`), shown only when the live page does not answer, as the reply to the chip "What do I do here?":
+- **10 offline tips** (`planning/coach.json`), shown only when the live page does not answer, as the reply to the chip "What do I do here?":
   - "Do this task yourself first, one step at a time. The mission checks it with you afterwards." x 25
-  - "Read this page at your own pace. It names the ideas this mission works with." x 14
   - "A new part of the lesson starts here. Press Next for its first step." x 12
+  - "Read this page at your own pace. It names the ideas this mission works with." x 12
   - "Answer in your own words first. Then open the answer and compare it with yours." x 12
   - "Pick the option you would defend. If it is not right, read the reason and think again." x 11
   - "Read the real run and answer each pause yourself first. Then open the answer and compare." x 2
+  - "The film is optional. Press play to watch it, or go on with Next." x 2
   - "This page closes the lesson. See what comes next, and what to cut if you are short on time." x 2
   - "This lesson runs from its opening through ten missions to Before You Leave. Press Start the lesson to begin." x 1
   - "Open the game with the button and play it here. It reviews only what this mission taught." x 1

@@ -2343,32 +2343,39 @@
    "chapter": "m3",
    "coach": {
     "kind": "idea",
-    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tip": "The film is optional. Press play to watch it, or go on with Next.",
     "tipDrafted": true
    },
    "step": {
     "join": true
    },
-   "template": "gPage",
+   "template": "video",
    "presentation": true,
    "instruction": "Check",
-   "tone": "light",
+   "title": "Optional video:",
+   "source": "m3.1",
    "ground": {
-    "kind": "dots"
+    "kind": "darkblur"
    },
-   "photo": false,
-   "source": "m3.1.a3",
-   "blocks": [
-    {
-     "type": "p",
-     "kind": "note",
-     "text": "Optional video: coming soon.",
-     "k": "m3.1.a3#0"
-    }
-   ],
+   "media": {
+    "src": "assets/video/v1.mp4",
+    "poster": "assets/video/v1-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/v1.en.vtt"
+     }
+    ],
+    "duration": 173.888,
+    "length": "2:54",
+    "transcript": "from-captions",
+    "temp": false,
+    "captionPlaces": []
+   },
+   "stops": [],
    "tracking": [],
-   "minutes": 2.86,
-   "wordCount": 4
+   "minutes": 2.86
   },
   {
    "id": "M3S07",
@@ -4207,32 +4214,39 @@
    "chapter": "m8",
    "coach": {
     "kind": "idea",
-    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tip": "The film is optional. Press play to watch it, or go on with Next.",
     "tipDrafted": true
    },
    "step": {
     "join": true
    },
-   "template": "gPage",
+   "template": "video",
    "presentation": true,
    "instruction": "Annotated Replay 2 · Small Group, Thin Fence · Part 2",
-   "tone": "light",
+   "title": "Optional video:",
+   "source": "m8.2",
    "ground": {
-    "kind": "dots"
+    "kind": "darkblur"
    },
-   "photo": false,
-   "source": "m8.2.a2",
-   "blocks": [
-    {
-     "type": "p",
-     "kind": "note",
-     "text": "Optional video: coming soon.",
-     "k": "m8.2.a2#0"
-    }
-   ],
+   "media": {
+    "src": "assets/video/v2.mp4",
+    "poster": "assets/video/v2-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/v2.en.vtt"
+     }
+    ],
+    "duration": 147.392,
+    "length": "2:27",
+    "transcript": "from-captions",
+    "temp": false,
+    "captionPlaces": []
+   },
+   "stops": [],
    "tracking": [],
-   "minutes": 2.4,
-   "wordCount": 4
+   "minutes": 2.4
   },
   {
    "id": "M8S10",
