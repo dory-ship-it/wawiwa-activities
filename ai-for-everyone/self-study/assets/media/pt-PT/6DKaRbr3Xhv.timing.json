@@ -1,0 +1,20 @@
+{
+ "$comment": "Cue times of this track in the English media and in the generated Portuguese audio (ms). Written by tools/voice.mjs; the page re-times the screen with them.",
+ "track": "6DKaRbr3Xhv",
+ "screen": 15,
+ "kind": "avatar",
+ "voice": "cartoon",
+ "hash": "d49bf431f3eda6c1ead926d31da727d09fec7fca5da75cc1c4087fb77f947e90",
+ "enMedia": "source/storyline-published/story_content/video_6IVsEXkwo54_9_56_266x270.mp4",
+ "enDurationMs": 1440,
+ "ptMedia": "assets/media/pt-PT/6DKaRbr3Xhv.audio.mp3",
+ "ptDurationMs": 1672,
+ "cues": [
+  {
+   "enStart": 39,
+   "enEnd": 1269,
+   "ptStart": 0,
+   "ptEnd": 1672
+  }
+ ]
+}

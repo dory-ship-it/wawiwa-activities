@@ -1,0 +1,50 @@
+{
+ "$comment": "Cue times of this track in the English media and in the generated Portuguese audio (ms). Written by tools/voice.mjs; the page re-times the screen with them.",
+ "track": "6FxuIoGHztM",
+ "screen": 5,
+ "kind": "narration",
+ "voice": "narrator",
+ "hash": "77a5fc4d4a15e82b21be21db233654294c8a9b814b8facf410d1bb8e5402a132",
+ "enMedia": "source/storyline-published/story_content/6EUhrg8SV0q_44100_56_0.mp3",
+ "enDurationMs": 31022,
+ "ptMedia": "assets/media/pt-PT/6FxuIoGHztM.mp3",
+ "ptDurationMs": 38870,
+ "cues": [
+  {
+   "enStart": 75,
+   "enEnd": 6090,
+   "ptStart": 0,
+   "ptEnd": 7477
+  },
+  {
+   "enStart": 6240,
+   "enEnd": 12023,
+   "ptStart": 7500,
+   "ptEnd": 14420
+  },
+  {
+   "enStart": 12173,
+   "enEnd": 16597,
+   "ptStart": 14478,
+   "ptEnd": 19063
+  },
+  {
+   "enStart": 16747,
+   "enEnd": 22611,
+   "ptStart": 19133,
+   "ptEnd": 27806
+  },
+  {
+   "enStart": 22761,
+   "enEnd": 26942,
+   "ptStart": 28084,
+   "ptEnd": 34354
+  },
+  {
+   "enStart": 27092,
+   "enEnd": 30947,
+   "ptStart": 35306,
+   "ptEnd": 38870
+  }
+ ]
+}

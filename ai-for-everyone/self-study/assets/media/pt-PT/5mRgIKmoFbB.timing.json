@@ -1,0 +1,86 @@
+{
+ "$comment": "Cue times of this track in the English media and in the generated Portuguese audio (ms). Written by tools/voice.mjs; the page re-times the screen with them.",
+ "track": "5mRgIKmoFbB",
+ "screen": 3,
+ "kind": "avatar",
+ "voice": "tanya",
+ "hash": "47630bf3458e1c251480a00582611ce98285ab322007d28a4b836881bc42722b",
+ "enMedia": "assets/media/video_6HbJqqIXfNO-fixed.mp4",
+ "enDurationMs": 23647,
+ "ptMedia": "assets/media/pt-PT/5mRgIKmoFbB.audio.mp3",
+ "ptDurationMs": 22848,
+ "cues": [
+  {
+   "enStart": 569,
+   "enEnd": 1240,
+   "ptStart": 0,
+   "ptEnd": 580
+  },
+  {
+   "enStart": 1330,
+   "enEnd": 2240,
+   "ptStart": 964,
+   "ptEnd": 2055
+  },
+  {
+   "enStart": 2410,
+   "enEnd": 5070,
+   "ptStart": 2206,
+   "ptEnd": 4389
+  },
+  {
+   "enStart": 5570,
+   "enEnd": 8449,
+   "ptStart": 4772,
+   "ptEnd": 7372
+  },
+  {
+   "enStart": 8770,
+   "enEnd": 9770,
+   "ptStart": 7546,
+   "ptEnd": 8615
+  },
+  {
+   "enStart": 9970,
+   "enEnd": 10489,
+   "ptStart": 9311,
+   "ptEnd": 9950
+  },
+  {
+   "enStart": 10760,
+   "enEnd": 14230,
+   "ptStart": 9973,
+   "ptEnd": 13909
+  },
+  {
+   "enStart": 14829,
+   "enEnd": 15150,
+   "ptStart": 14292,
+   "ptEnd": 14930
+  },
+  {
+   "enStart": 15310,
+   "enEnd": 16429,
+   "ptStart": 15047,
+   "ptEnd": 16440
+  },
+  {
+   "enStart": 16509,
+   "enEnd": 20529,
+   "ptStart": 16614,
+   "ptEnd": 20678
+  },
+  {
+   "enStart": 21109,
+   "enEnd": 21779,
+   "ptStart": 21003,
+   "ptEnd": 21758
+  },
+  {
+   "enStart": 22019,
+   "enEnd": 23019,
+   "ptStart": 21885,
+   "ptEnd": 22848
+  }
+ ]
+}

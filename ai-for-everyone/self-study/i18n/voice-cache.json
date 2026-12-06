@@ -1,4 +1,86 @@
 {
  "$comment": "Cost guard of tools/voice.mjs. Per track: the sha256 of (voice id, model, settings, script) its audio was made from. A track is sent to ElevenLabs again only when that hash changes or its files are missing. Do not edit by hand.",
- "tracks": {}
+ "tracks": {
+  "5ja3woZkoe3": {
+   "hash": "747b7f909489d1b1a942fa6b6272b04e48b2811f78ffe6b294727041e568422a",
+   "screen": 3,
+   "kind": "narration",
+   "voice": "narrator",
+   "voiceId": "FfDQWz2XO4Zsxl1uwh0e",
+   "chars": 300,
+   "generated": "2026-12-06T10:08:16.849Z"
+  },
+  "6FxuIoGHztM": {
+   "hash": "77a5fc4d4a15e82b21be21db233654294c8a9b814b8facf410d1bb8e5402a132",
+   "screen": 5,
+   "kind": "narration",
+   "voice": "narrator",
+   "voiceId": "FfDQWz2XO4Zsxl1uwh0e",
+   "chars": 499,
+   "generated": "2026-12-06T10:08:20.795Z"
+  },
+  "5nFVT0EVT71": {
+   "hash": "416ec7b109c333c7cfa36c0eeae509f0e6c9abcc88b0d53c4bb5ec25bd1e49d1",
+   "screen": 6,
+   "kind": "narration",
+   "voice": "narrator",
+   "voiceId": "FfDQWz2XO4Zsxl1uwh0e",
+   "chars": 724,
+   "generated": "2026-12-06T10:08:26.377Z"
+  },
+  "5pFLqYvbGcK": {
+   "hash": "0de8705f1c6411525b63cdd9f32330c3dc74191428ac717a94b0dcdbc8b64a46",
+   "screen": 9,
+   "kind": "narration",
+   "voice": "narrator",
+   "voiceId": "FfDQWz2XO4Zsxl1uwh0e",
+   "chars": 106,
+   "generated": "2026-12-06T10:08:27.510Z"
+  },
+  "5j0P0Rf4Yi4": {
+   "hash": "ac869d404c2c150c2bf19defe47fe4b753b87e80f1d6662c7a5411c204cccf7c",
+   "screen": 10,
+   "kind": "narration",
+   "voice": "narrator",
+   "voiceId": "FfDQWz2XO4Zsxl1uwh0e",
+   "chars": 204,
+   "generated": "2026-12-06T10:08:29.323Z"
+  },
+  "6nrL4HNpJTw": {
+   "hash": "d52d524778d5b5e775aebe0ec91a3d2ae4801807db5f2b6a87e7bd2cb4155199",
+   "screen": 14,
+   "kind": "narration",
+   "voice": "narrator",
+   "voiceId": "FfDQWz2XO4Zsxl1uwh0e",
+   "chars": 353,
+   "generated": "2026-12-06T10:08:32.270Z"
+  },
+  "5mRgIKmoFbB": {
+   "hash": "47630bf3458e1c251480a00582611ce98285ab322007d28a4b836881bc42722b",
+   "screen": 3,
+   "kind": "avatar",
+   "voice": "tanya",
+   "voiceId": "bBNhdwrIjl4fcVYiRbT2",
+   "chars": 319,
+   "generated": "2026-12-06T10:08:35.504Z"
+  },
+  "5roNUJtCp1c": {
+   "hash": "19b66d66cc5de377ee816044741c44c5fcf3de1899b1eda4b614302e09ffe8d4",
+   "screen": 12,
+   "kind": "avatar",
+   "voice": "drama",
+   "voiceId": "WG4z7mVwYbBsuZ4tvxzm",
+   "chars": 275,
+   "generated": "2026-12-06T10:08:38.228Z"
+  },
+  "6DKaRbr3Xhv": {
+   "hash": "d49bf431f3eda6c1ead926d31da727d09fec7fca5da75cc1c4087fb77f947e90",
+   "screen": 15,
+   "kind": "avatar",
+   "voice": "cartoon",
+   "voiceId": "DMcOknq8n1B6XshFIJKJ",
+   "chars": 30,
+   "generated": "2026-12-06T10:08:38.993Z"
+  }
+ }
 }
