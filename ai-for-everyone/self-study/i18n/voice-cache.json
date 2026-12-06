@@ -1,0 +1,4 @@
+{
+ "$comment": "Cost guard of tools/voice.mjs. Per track: the sha256 of (voice id, model, settings, script) its audio was made from. A track is sent to ElevenLabs again only when that hash changes or its files are missing. Do not edit by hand.",
+ "tracks": {}
+}
