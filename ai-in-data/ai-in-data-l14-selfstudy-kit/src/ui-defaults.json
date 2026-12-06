@@ -1,0 +1,28 @@
+{
+  "$comment": "Kit 0.2.0: the kit's default learner strings. src/engine.js loadContent merges them UNDER the lesson's ui (content.ui): the lesson's own words always win; a key the lesson lacks comes from here. Kit file: edit it in _selfstudy-kit, never in a lesson.",
+  "feedback": {
+    "tryAgain": "Not quite. Try again.",
+    "changeRed": "Move the red ones, then Check again.",
+    "wrongBack": "The wrong ones went back. Place them again, then Check.",
+    "wrongCleared": "The wrong ones were cleared. Choose again, then Check."
+  },
+  "drag": {
+    "placedHelp": "Press Enter to take it back, then place it again.",
+    "takenBack": "Taken back: {item}. Choose a place for it."
+  },
+  "checkWhy": {
+    "one": "Choose one first",
+    "place": "Place every card to continue",
+    "red": "Move the red ones first"
+  },
+  "dm": {
+    "chooseFirst": "Choose one first"
+  },
+  "result": {
+    "chapterRow": "Chapter {c} · {title}",
+    "missed": "{n} missed",
+    "review": "Review Chapter {n}",
+    "notPassed": "Not passed",
+    "passed": "Passed"
+  }
+}

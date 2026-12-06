@@ -1,0 +1,27 @@
+{
+ "$comment": "What is this lesson's own, for planning/build-content.py (the builder of her Lesson 14 form). source: Talia's Mission Guide as published in version A. files: her student files (1-Student and 6-Capstone), copied to assets/files; a bold file name in her text gets a download button. games: her game file name, opened as the live game page of this repo, inside the lesson. record: the file name of the learner's record.",
+ "n": 14,
+ "id": "aiid-l14-selfstudy",
+ "code": "L14",
+ "content": "content/l14.json",
+ "source": "../ai-in-data-l14-mission-guide/index.html",
+ "original": "/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/Slide Decks/ENAIFORDATA/_LATEST FROM PRODUCTION/AI in Data Course/Lesson_14/1-Student/S14-Mission-Guide-v4.html",
+ "live": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/",
+ "files": [
+  "S14-Business-Context-v4.md",
+  "S14-Capstone-Entry-14-v4.docx",
+  "S14-Gift-Policy-v4.md",
+  "S14-Practice-Workbook-v4.xlsx",
+  "S14-Prompt-Library-v4.docx",
+  "S14-Shadow-Assistant-Instructions-v4.txt",
+  "S14-Shared-Skill-v4.md",
+  "S14-Weak-Test-Copy-v4.txt"
+ ],
+ "games": {
+  "S14-Game-Release-Hold-Escalate-v4.html": "game"
+ },
+ "gamePages": {
+  "game": "ai-in-data-l14-release-hold-escalate"
+ },
+ "record": "ai-in-data-lesson-14-record.html"
+}

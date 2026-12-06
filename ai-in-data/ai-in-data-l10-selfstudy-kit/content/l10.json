@@ -1,0 +1,4052 @@
+{
+ "$comment": "AI in Data, Lesson 10, self-study on the kit (version B). WRITTEN BY planning/build-content.py from Talia's Mission Guide (../ai-in-data-l10-mission-guide/index.html): do not edit by hand, change the builder and run it again.",
+ "schemaVersion": 1,
+ "lesson": {
+  "id": "aiid-l10-selfstudy",
+  "code": "L10",
+  "program": "AI for Smarter Data Work",
+  "module": "",
+  "title": "The Report That Must Refresh",
+  "lang": "en",
+  "dir": "ltr",
+  "contentVersion": "Version B, built from the Mission Guide (version A, 6 Dec 2026)",
+  "slice": [
+   "O1",
+   "O2",
+   "O3",
+   "M0S04",
+   "M0S05",
+   "M0S06",
+   "M1S01",
+   "M1S02",
+   "M1S03",
+   "M1S04",
+   "M1S05",
+   "M1S06",
+   "M2S01",
+   "M2S02",
+   "M2S03",
+   "M2S04",
+   "M2S05",
+   "M2S06",
+   "M2S07",
+   "M3S01",
+   "M3S02",
+   "M3S03",
+   "M3S04",
+   "M3S05",
+   "M4S01",
+   "M4S02",
+   "M4S03",
+   "M4S04",
+   "M4S05",
+   "M5S01",
+   "M5S02",
+   "M5S03",
+   "M5S04",
+   "M5S05",
+   "M5S06",
+   "M6S01",
+   "M6S02",
+   "M6S03",
+   "M6S04",
+   "M6S05",
+   "M6S06",
+   "M6S07",
+   "M7S01",
+   "M7S02",
+   "M7S03",
+   "M7S04",
+   "M7S05",
+   "M8S01",
+   "M8S02",
+   "M8S03",
+   "M8S04",
+   "M8S05",
+   "M9S01",
+   "M9S02",
+   "M9S03",
+   "M9S04",
+   "M9S05",
+   "M9S06",
+   "M10S01",
+   "M10S02",
+   "M10S03",
+   "M10S04",
+   "M10S05",
+   "M10S06",
+   "M10S07",
+   "M11S01",
+   "M11S02",
+   "M11S03",
+   "M11S04",
+   "M11S05",
+   "M11S06",
+   "M12S01",
+   "M12S02",
+   "M12S03"
+  ],
+  "completion": {
+   "rule": "finish",
+   "passMark": 70,
+   "$comment": "The kit asks every lesson for scored questions and a pass mark of 70. Her CHECK questions carry it (the first answer counts); the lesson shows no score and has no result screen, because her guide has none."
+  }
+ },
+ "ui": {
+  "$comment": "The kit's interface strings for this lesson (buttons, the bar, the menu, the film player), taken from the EAI Module 1 Lesson 4 kit lesson. Changed here: the lines that would say something untrue in this lesson (nothing locks Next; the kit's own chapter numbers are hidden, because Talia numbers her missions from Start). header, menu.kicker and coach.demoOn are filled by planning/build-content.py. None of these is lesson content.",
+  "buttons": {
+   "check": "Check",
+   "hint": "Hint",
+   "continue": "Continue",
+   "save": "Save",
+   "open": "Open workbook",
+   "back": "I'm back",
+   "play": "Play video",
+   "replay": "Replay segment",
+   "nextRound": "Next round",
+   "nextSituation": "Next situation",
+   "nextQuestion": "Next question",
+   "finishCheck": "Finish the check",
+   "nextAnswer": "Next answer",
+   "nextCase": "Next case",
+   "openHomework": "Open homework",
+   "openHomework1": "Open Homework 1",
+   "downloadRecord": "Download my record (optional)",
+   "finishLesson": "Finish lesson",
+   "watchVideo": "Watch the video",
+   "reopenWorkbook": "Reopen workbook",
+   "finish": "Finish",
+   "close": "Close",
+   "resume": "Resume",
+   "startOver": "Start over",
+   "cancel": "Cancel",
+   "captionsOn": "Captions on",
+   "captionsOff": "Captions off",
+   "transcript": "Transcript",
+   "yes": "Yes",
+   "notYet": "Not yet",
+   "startLesson": "Start the lesson",
+   "showMe": "Show me how",
+   "copy": "Copy",
+   "copied": "Copied",
+   "backToCheck": "Back to the check"
+  },
+  "attempts": {
+   "label": "Attempt {i} of {n}"
+  },
+  "ghost": {
+   "pickOne": "Pick one",
+   "pickTwo": "Pick two"
+  },
+  "chooseCard": "Choose a card",
+  "copyFallback": "Press Ctrl+C (Cmd+C on Mac)",
+  "copyKeys": "Ctrl+C",
+  "caseCard": "Your case",
+  "header": "Lesson 10 · The Report That Must Refresh",
+  "warmup": {
+   "guess": "Your guess",
+   "prompt": "Make your best guess."
+  },
+  "moduleMap": {
+   "today": "Today",
+   "clickToOpen": "Click to open",
+   "label": "Lessons",
+   "status": {
+    "done": "complete",
+    "today": "today",
+    "next": "not started"
+   }
+  },
+  "feedback": {
+   "correctPrefix": "Correct.",
+   "wrongPrefix": "Not quite.",
+   "oneOfTwo": "One of two.",
+   "revealed": "Not quite. Here is the right answer.",
+   "revealedPlaces": "Here are the right places.",
+   "allPlaced": "Every card is in its place.",
+   "allPlacedNow": "Every card is in its place now.",
+   "changeRed": "Change the red ones, then Check.",
+   "srCorrect": "Correct answer.",
+   "srWrong": "Incorrect answer.",
+   "srWrongFinal": "Incorrect answer.",
+   "srNeutral": "Answer recorded."
+  },
+  "footer": {
+   "previous": "Previous",
+   "next": "Next",
+   "locked": {
+    "single": "Next, locked until you choose an answer",
+    "warmup": "Next, locked until you make a guess",
+    "multi": "Next, locked until you check your answers",
+    "input": "Next, locked until you save",
+    "sort": "Next, locked until every card is in its column",
+    "sortDeck": "Next, locked until every card is placed and checked",
+    "label": "Next, locked until every label is placed and checked",
+    "pair": "Next, locked until both situations are answered",
+    "tiles": "Next, locked until you open all eight fields and answer the question",
+    "rounds": "Next, locked until all three rounds are answered",
+    "cases": "Next, locked until you answer all five cases",
+    "fields": "Next, locked until every field has its card and is checked",
+    "video": "Next, locked until the video ends and every stop is answered",
+    "fill": "Next, locked until you choose a line for Field 7 (Gaps)",
+    "metric": "Next, locked until you choose a metric",
+    "map": "Next, locked until both risk flags are placed and checked",
+    "line": "Next, locked until the Start and End flags are placed and checked",
+    "openWorkbook": "Next, locked until you open the workbook",
+    "pdf": "Next, locked until you answer Yes once your PDF is exported",
+    "selfcheck": "Next, locked until you answer all three questions",
+    "chips": "Next, locked until you pick your biggest risk",
+    "check": "Next, locked until you finish the knowledge check",
+    "close": "Next, locked until you pick a takeaway",
+    "last": "Next, locked: this is the last screen of the lesson",
+    "finish": "Next, locked until you finish the lesson",
+    "default": "Next, locked until you finish this screen"
+   },
+   "$needComment": "FX4 (Dor's pilot, 5 Nov 2026): the visible line beside a locked Next (need, by the same keys as locked; the templates add counts), and beside an unlocked Next what comes next (upNext: the next screen's step verb, or its chapter).",
+   "need": {
+    "single": "Choose an answer to continue.",
+    "warmup": "Make a guess to continue.",
+    "multi": "Choose two answers, then Check.",
+    "input": "Fill in the fields, then Save.",
+    "sortDeck": "Place every card to continue.",
+    "label": "Place every label, then Check.",
+    "pair": "Answer both situations to continue.",
+    "tiles": "Open all eight fields.",
+    "rounds": "Answer all three rounds to continue.",
+    "cases": "Answer all five cases to continue.",
+    "fields": "Choose a card for every field, then Check.",
+    "video": "Watch to the end to continue.",
+    "stop": "Answer the question to go on.",
+    "fill": "Choose an answer to continue.",
+    "metric": "Choose an answer to continue.",
+    "map": "Place both flags, then Check.",
+    "line": "Place both flags, then Check.",
+    "openWorkbook": "Open the workbook to continue.",
+    "pdf": "Press Yes once your PDF is exported.",
+    "selfcheck": "Answer all three questions to continue.",
+    "chips": "Pick one mistake to continue.",
+    "check": "Finish the check to continue.",
+    "close": "Pick a takeaway to continue.",
+    "finish": "Press Finish lesson to continue.",
+    "default": "Finish this screen to continue."
+   },
+   "needTiles": "Open the {n} remaining fields.",
+   "needTiles1": "Open the last field.",
+   "needCards": "Place {n} more cards.",
+   "needCards1": "Place the last card.",
+   "needCheck": "Press Check to continue.",
+   "upNext": "Up next: {what}",
+   "upNextChapter": "Up next: {title}"
+  },
+  "marks": {
+   "yours": "Your answer",
+   "right": "Right answer"
+  },
+  "flagCount": "{x} of {n} flags",
+  "checkWhy": {
+   "pick": "Pick {n} first",
+   "one": "Choose one first",
+   "labels": "Place every label first",
+   "flags": "Place both flags first",
+   "fields": "Fill every field first",
+   "red": "Change the red ones first",
+   "place": "Place every card first"
+  },
+  "progress": {
+   "card": "Card {i} of {n}",
+   "round": "Round {i} of {n}",
+   "question": "Question {i} of {n}",
+   "deck": "{i} of {n}",
+   "deckDone": "All {n} cards placed.",
+   "situation": "Situation {i} of {n}",
+   "caseOf": "Case {i} of {n}",
+   "opened": "{i} of {n} opened"
+  },
+  "drag": {
+   "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+   "helpPlaces": "Drag the label to a place on the diagram, or press 1 to {n} to choose a place and Enter to drop it. Escape cancels.",
+   "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+   "pickedPlace": "Picked up: {item}. Choose a place, 1 to {n}, then press Enter, or click a place.",
+   "helpFields": "Drag the flag to a field, or press 1 to {n} to choose a field and Enter to drop it. Escape cancels.",
+   "helpSteps": "Drag the flag to a step, or press 1 to {n} to choose a step and Enter to drop it. Escape cancels.",
+   "fieldName": "Field {n}, {title}",
+   "stepName": "Step {n}, {text}",
+   "flagName": "{item} {i} of {n}",
+   "chosen": "{target} chosen. Press Enter to drop.",
+   "cancelled": "Cancelled."
+  },
+  "finished": "Lesson finished. Your result is saved.",
+  "record": {
+   "fileName": "ai-in-data-lesson-10-record.html",
+   "heading": "Lesson record",
+   "date": "Date",
+   "caseTitle": "Case title",
+   "sketch": "Your sketch from Chapter {ch2}",
+   "metric": "First metric (Chapter {ch3})",
+   "notes": "Your notes from Chapter {ch4}",
+   "selfCheck": "Self-check",
+   "risk": "Biggest risk",
+   "takeaway": "Your takeaway",
+   "itemRight": "Right",
+   "itemMissed": "Missed",
+   "score": "Lesson score",
+   "scoreLine": "{x} of {n} right ({p} of 100). Pass mark: {pass} of 100.",
+   "empty": "Not filled in"
+  },
+  "slot": {
+   "on": "present",
+   "off": "missing"
+  },
+  "video": {
+   "kicker": "Video",
+   "stopKicker": "Stop {i} of {n}",
+   "ccChip": "CC",
+   "guiding": "Guiding question:",
+   "play": "Play",
+   "pause": "Pause",
+   "controls": "Video controls",
+   "seek": "Seek",
+   "seekText": "{t} of {d}",
+   "stopMarker": "Stop {i} at {t}",
+   "captions": "Captions",
+   "mute": "Mute",
+   "transcript": "Transcript",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen",
+   "stopLabel": "Stop {i} of {n} · {title}",
+   "pausedAt": "Paused at {t}",
+   "resume": "Resume video",
+   "resumeLocked": "Resume video, locked until the answer is correct",
+   "seekLimit": "Answer the stop first. The video continues after the right answer.",
+   "seekAhead": "You can move ahead only to the part you have already watched.",
+   "speed": "Playback speed {x} times. Press to change.",
+   "speedChip": "{x}×",
+   "speedMenu": "Playback speed",
+   "speedNormal": "Normal"
+  },
+  "rail": {
+   "label": "Chapters",
+   "openMenu": "Open chapters menu",
+   "steps": "Chapter steps",
+   "chapterOf": "",
+   "stepStatus": {
+    "done": "done",
+    "current": "current step",
+    "next": "to come"
+   },
+   "dot": "{title}, {status}",
+   "status": {
+    "done": "complete",
+    "current": "in progress",
+    "locked": "not started",
+    "notInPilot": "not in this pilot"
+   },
+   "percent": "{p}%",
+   "done": "done",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen"
+  },
+  "counter": "{n} / {max}",
+  "saved": "Saved",
+  "notSaved": "Not saved",
+  "resumePrompt": "Welcome back. Pick up where you left off?",
+  "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+  "startOverLmsNote": "Answers already sent to your course record stay there.",
+  "videoResumeNote": "The video continues after the right answer.",
+  "sliceEnd": "This is the last screen.",
+  "fictionalBadge": "Fictional character",
+  "newTabNote": "Opens in a new tab",
+  "smallScreenNote": "This lesson works best on a computer.",
+  "logoAlt": "Wawiwa",
+  "boot": {
+   "error": "The lesson could not load.",
+   "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+  },
+  "menu": {
+   "title": "Chapters",
+   "close": "Close chapters menu",
+   "kicker": "AI for Smarter Data Work",
+   "complete": "{p}% complete",
+   "progressLabel": "Lesson progress",
+   "done": "Done",
+   "chapterLabel": "{title}, {status}",
+   "help": "Help",
+   "startOver": "Start over",
+   "goals": "Lesson goals",
+   "goalsIntro": "By the end of this lesson, you will be able to:"
+  },
+  "coach": {
+   "$comment": "The coach is ON (Dor, 3 Dec 2026; live for learners: Talia allowed it in her email of 5 Dec 2026, Dor approved on 6 Dec, recorded in the Per-Center Enablement Record). These are the kit's own coach strings (as in EAI M1 L4). The offline tips are ours and live in planning/coach.json; the live coach page is kit.json coach.url.",
+   "open": "Open the coach",
+   "openLocked": "Open the coach. Paused during the check.",
+   "title": "Wawiwa AI Coach",
+   "frameTitle": "Wawiwa AI Coach chat",
+   "close": "Close the coach",
+   "grip": "Move the coach. Arrow keys switch sides.",
+   "dockedLeft": "Coach on the left.",
+   "dockedRight": "Coach on the right.",
+   "lines": {
+    "idea": "Questions about this idea? Ask me.",
+    "warmup": "Go with your gut. A guess can't be wrong.",
+    "practice": "Stuck? Ask me.",
+    "own": "Working on your own case? Ask me.",
+    "workbook": "The workbook has its own coach for each field.",
+    "review": "Want to go over a question? Ask me.",
+    "hello": "Hi, I'm here if you need me."
+   },
+   "offlinePlaceholder": "Tips only for now",
+   "inputLabel": "Ask the coach",
+   "send": "Send",
+   "privacy": "Don't share personal info. The coach can make mistakes.",
+   "locked": "No hints during the check. I'm back after you submit.",
+   "thinking": "The coach is thinking",
+   "cap": "That was your last live question for now.",
+   "hint": "Stuck? Ask me.",
+   "gotIt": "Got it",
+   "tipChip": "What do I do here?",
+   "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+   "demoOn": "O3",
+   "reviewQuestion": "Where do I start with this one?"
+  },
+  "help": [
+   "Use Next and Previous to move through the lesson.",
+   "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+   "Captions and a transcript are under each video.",
+   "Your place is saved. You can leave and come back."
+  ]
+ },
+ "guide": {
+  "quizYes": "Yes. ",
+  "quizNo": "Not quite. Think again, or read: ",
+  "$comment": "Her page's own interface lines, read from her script: the openings of her CHECK feedback. Shown before her reason."
+ },
+ "links": {
+  "game": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l10-send-or-hold/"
+ },
+ "tooltips": {},
+ "characters": {},
+ "diagrams": {},
+ "chapters": [
+  {
+   "id": "m0",
+   "n": 0,
+   "title": "Start · The Report That Must Refresh",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 6.0,
+   "screens": [
+    "O1",
+    "O2",
+    "O3",
+    "M0S04",
+    "M0S05",
+    "M0S06"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m1",
+   "n": 1,
+   "title": "Mission 1 · Map the Pipeline to the Cards",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 14.0,
+   "screens": [
+    "M1S01",
+    "M1S02",
+    "M1S03",
+    "M1S04",
+    "M1S05",
+    "M1S06"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m2",
+   "n": 2,
+   "title": "Mission 2 · Count and Sum With AI, Then Test",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 24.0,
+   "screens": [
+    "M2S01",
+    "M2S02",
+    "M2S03",
+    "M2S04",
+    "M2S05",
+    "M2S06",
+    "M2S07"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m3",
+   "n": 3,
+   "title": "Mission 3 · A Lookup That Admits What It Does Not Know",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 15.0,
+   "screens": [
+    "M3S01",
+    "M3S02",
+    "M3S03",
+    "M3S04",
+    "M3S05"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m4",
+   "n": 4,
+   "title": "Mission 4 · Build the KPI Block, Check It Twice",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 20.0,
+   "screens": [
+    "M4S01",
+    "M4S02",
+    "M4S03",
+    "M4S04",
+    "M4S05"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m5",
+   "n": 5,
+   "title": "Mission 5 · Refresh on November",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 24.0,
+   "screens": [
+    "M5S01",
+    "M5S02",
+    "M5S03",
+    "M5S04",
+    "M5S05",
+    "M5S06"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m6",
+   "n": 6,
+   "title": "Annotated Replay · The Formula Worked Last Month",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 0,
+   "screens": [
+    "M6S01",
+    "M6S02",
+    "M6S03",
+    "M6S04",
+    "M6S05",
+    "M6S06",
+    "M6S07"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m7",
+   "n": 7,
+   "title": "Mission 6 · Two Rules That Stop the Send",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 18.0,
+   "screens": [
+    "M7S01",
+    "M7S02",
+    "M7S03",
+    "M7S04",
+    "M7S05"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m8",
+   "n": 8,
+   "title": "Mission 7 · One Chart per Question",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 20.0,
+   "screens": [
+    "M8S01",
+    "M8S02",
+    "M8S03",
+    "M8S04",
+    "M8S05"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m9",
+   "n": 9,
+   "title": "Mission 8 · Every Sentence Earns Its Number",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 24.0,
+   "screens": [
+    "M9S01",
+    "M9S02",
+    "M9S03",
+    "M9S04",
+    "M9S05",
+    "M9S06"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m10",
+   "n": 10,
+   "title": "Annotated Replay · A Plausible Report Can Still Be Wrong",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 0,
+   "screens": [
+    "M10S01",
+    "M10S02",
+    "M10S03",
+    "M10S04",
+    "M10S05",
+    "M10S06",
+    "M10S07"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m11",
+   "n": 11,
+   "title": "Mission 9 · The Manager Reads It Cold, Then Package Skill 6",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 21.0,
+   "screens": [
+    "M11S01",
+    "M11S02",
+    "M11S03",
+    "M11S04",
+    "M11S05",
+    "M11S06"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "m12",
+   "n": 12,
+   "title": "Close · A Number Is Not Ready Until It Survives Refresh",
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "minutes": 4.0,
+   "screens": [
+    "M12S01",
+    "M12S02",
+    "M12S03"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  }
+ ],
+ "screens": [
+  {
+   "id": "O1",
+   "chapter": "m0",
+   "coach": {
+    "kind": "hello",
+    "tip": "This lesson runs from Start through nine missions and two replays to Close. Press Start the lesson to begin.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Start",
+    "icon": "start"
+   },
+   "template": "title",
+   "presentation": true,
+   "kicker": "AI for Smarter Data Work",
+   "instruction": "Lesson 10 · The Report That Must Refresh",
+   "sub": "Self-study Mission Guide · Skill 6 Recurring Report",
+   "quote": "",
+   "start": "startLesson",
+   "styles": [
+    "g-title"
+   ],
+   "photo": {
+    "src": "assets/img/nora-desk.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "source": "A still from the course's own films (wawiwa-video/public/shots/aiid/scene_last.jpg, Nora at her desk), 1920 x 1080."
+   },
+   "layout": "title",
+   "tracking": [],
+   "minutes": 1.0
+  },
+  {
+   "id": "O2",
+   "chapter": "m0",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "The Report That Must Refresh",
+   "lead": "About 6 minutes",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Start",
+   "squareIcon": "flag",
+   "tracking": [],
+   "minutes": 1.0
+  },
+  {
+   "id": "O3",
+   "chapter": "m0",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "The Report That Must Refresh",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m0.0.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You will build one monthly report for a fictional support team, Sonoran Service Desk West, and make it survive a second month. You finish with a tested Skill 6 Recurring Report and your own Capstone Entry 10.",
+     "k": "m0.0.a0#0"
+    },
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Open "
+      },
+      {
+       "t": "S10-Practice-Workbook-v4.xlsx",
+       "b": true
+      },
+      {
+       "t": " in Google Sheets now. You type only in yellow cells. The prompts you will use are also in "
+      },
+      {
+       "t": "S10-Prompt-Library-v4.docx",
+       "b": true
+      },
+      {
+       "t": ". Never edit the Raw tab except to paste the November batch under the last October row."
+      }
+     ],
+     "k": "m0.0.a0#1"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S10-Practice-Workbook-v4.xlsx",
+       "href": "assets/files/S10-Practice-Workbook-v4.xlsx",
+       "download": true
+      },
+      {
+       "name": "S10-Prompt-Library-v4.docx",
+       "href": "assets/files/S10-Prompt-Library-v4.docx",
+       "download": true
+      }
+     ],
+     "k": "m0.0.a0#2"
+    },
+    {
+     "type": "p",
+     "text": "Your finished report has four tabs with four jobs: Raw (untouched), Clean (fixed), Calculations (the counting), Output (what the manager reads). It carries an owner and a version.",
+     "k": "m0.0.a0#3"
+    }
+   ],
+   "tracking": [],
+   "minutes": 1.0,
+   "wordCount": 104,
+   "words": {
+    "max": 104,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M0S04",
+   "chapter": "m0",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Troubleshooting Ladder",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m0.1.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When something goes wrong, climb one step at a time.",
+     "k": "m0.1.a0#0"
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Read the output against the request. What exactly is wrong?",
+      "Check the context. Did it read the file, the right tab, all the rows?",
+      "Narrow the task to one step and one example.",
+      "Show evidence: paste the row, the screenshot, the expected result.",
+      "Start a fresh chat with a short handoff summary.",
+      "Change the tool mode or the model.",
+      "Do it with a formula or by hand, and ask whether AI was the right tool."
+     ],
+     "k": "m0.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 1.0,
+   "wordCount": 85,
+   "words": {
+    "max": 85,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M0S05",
+   "chapter": "m0",
+   "coach": {
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read the reason and think again.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gQuiz",
+   "presentation": true,
+   "instruction": "CHECK",
+   "eyebrow": "Troubleshooting Ladder",
+   "source": "m0.1 question",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "question": "Predict first. A colleague's formula counts rows 2 to 50. You paste 30 new rows under row 45, so the data now ends at row 75. What does the formula count?",
+   "options": [
+    {
+     "id": "a",
+     "letter": "A",
+     "label": "All 30 new rows"
+    },
+    {
+     "id": "b",
+     "letter": "B",
+     "label": "Only 5 of them, rows 46 to 50, and it shows no error",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "letter": "C",
+     "label": "Nothing, it shows an error"
+    }
+   ],
+   "why": "A fixed range counts what it covers and stays quiet about the rest. The number looks normal. That is what makes it dangerous, and it is why this lesson tests every report on a second month.",
+   "tracking": [
+    {
+     "id": "L10_STARTQ_1",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "minutes": 1.0,
+   "wordCount": 101,
+   "words": {
+    "max": 101,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M0S06",
+   "chapter": "m0",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Troubleshooting Ladder",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m0.1.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Optional video: coming soon.",
+       "b": true
+      }
+     ],
+     "kind": "note",
+     "k": "m0.1.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 1.0,
+   "wordCount": 4
+  },
+  {
+   "id": "M1S01",
+   "chapter": "m1",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M1",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Map the Pipeline to the Cards",
+   "lead": "About 14 minutes in total · Try about 8 minutes",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Mission 1",
+   "number": "1",
+   "tracking": [],
+   "minutes": 2.33
+  },
+  {
+   "id": "M1S02",
+   "chapter": "m1",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m1.0.a0",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Open the Metric_Cards tab. Read the three cards: Tickets Received, Tickets Closed, Closure Rate.",
+      "For each card, find its source field in the Raw tab. Write the column letter on a sticky note: Period, Ticket_ID, Status.",
+      "Open the tabs in order and say each tab's job in five words: Raw, Clean, Calculations, Output."
+     ],
+     "k": "m1.0.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 2.33,
+   "wordCount": 53,
+   "words": {
+    "max": 53,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M1S03",
+   "chapter": "m1",
+   "coach": {
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read the reason and think again.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gQuiz",
+   "presentation": true,
+   "instruction": "CHECK",
+   "eyebrow": "Try",
+   "source": "m1.0 question",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "question": "Which tab holds the formulas that turn tickets into KPIs?",
+   "options": [
+    {
+     "id": "a",
+     "letter": "A",
+     "label": "Calculations",
+     "correct": true
+    },
+    {
+     "id": "b",
+     "letter": "B",
+     "label": "Raw"
+    },
+    {
+     "id": "c",
+     "letter": "C",
+     "label": "Output"
+    }
+   ],
+   "why": "Raw stays untouched, Clean fixes types and owners, Calculations counts, Output is what the manager reads.",
+   "tracking": [
+    {
+     "id": "L10_M1Q_1",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "minutes": 2.33,
+   "wordCount": 40
+  },
+  {
+   "id": "M1S04",
+   "chapter": "m1",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m1.0.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Check your result.",
+       "b": true
+      },
+      {
+       "t": " Self_Check, level A: nothing to type yet. You are ready when you can name the source field of all three cards."
+      }
+     ],
+     "k": "m1.0.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 2.33,
+   "wordCount": 24
+  },
+  {
+   "id": "M1S05",
+   "chapter": "m1",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m1.1.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A report is a pipeline.",
+       "text": "Raw is the data exactly as it arrived. Clean repairs types and adds owners. Calculations holds the formulas. Output holds the KPIs, the rules and the sentences. Each tab does one job, so a mistake has one place to live."
+      },
+      {
+       "title": "The cards come first.",
+       "text": "A KPI is a card before it is a formula. Closure Rate means Closed divided by Received for the same Period. If the card is missing, the AI will invent a definition."
+      },
+      {
+       "title": "Rule.",
+       "text": "Rules decide, AI proposes. When an exact rule can decide, use a formula."
+      }
+     ],
+     "k": "m1.1.a0#0"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " Your KPI has no period. Go back to the metric card and find the exact observation window. Ladder step 1: Read the output against the request. What exactly is wrong?"
+      }
+     ],
+     "k": "m1.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 2.33,
+   "wordCount": 126,
+   "words": {
+    "max": 126,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M1S06",
+   "chapter": "m1",
+   "coach": {
+    "kind": "idea",
+    "tip": "This part is optional. Read it for more depth, or go on with Next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Go deeper",
+    "icon": "document"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Go deeper",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m1.2.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Optional video: coming soon.",
+     "kind": "note",
+     "k": "m1.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 2.33,
+   "wordCount": 4
+  },
+  {
+   "id": "M2S01",
+   "chapter": "m2",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M2",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Count and Sum With AI, Then Test",
+   "lead": "About 24 minutes in total · Try about 12 minutes",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Mission 2",
+   "number": "2",
+   "tracking": [],
+   "minutes": 3.43
+  },
+  {
+   "id": "M2S02",
+   "chapter": "m2",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m2.0.a0",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "In Claude, run prompt P01 (open it below). Paste the formula into yellow cell Calculations!B2, then fill it down to B3 (November uses it in Mission 5).",
+      "Test it two ways. Filter Raw column A to 2026-10 and count the rows. Compare with B2.",
+      "Run prompt P02 and paste the formula into yellow cell Calculations!E2. Filter Raw to 2026-10, select column F, and read the Sum at the bottom right. Compare with E2. Fill E2 down to E3 as well.",
+      "Open Self_Check. The two M2 rows should say MATCH."
+     ],
+     "k": "m2.0.a0#0"
+    },
+    {
+     "type": "prompt",
+     "label": "AI PROMPT · P01 · Count the Tickets Received",
+     "text": "I keep a monthly ticket report in Google Sheets. The Raw tab has these columns: A Period (text such as 2026-10), B Ticket_ID, C Opened_Date, D Category, E Status (Open or Closed), F Handling_Minutes. These are the first rows:\n\nPeriod | Ticket_ID | Opened_Date | Category | Status | Handling_Minutes\n2026-10 | WST-1001 | 2026-10-01 | Login Access | Closed | 94\n2026-10 | WST-1002 | 2026-10-01 | Billing | Closed | 87\n2026-10 | WST-1003 | 2026-10-02 | Network | Closed | 77\n\nOne row is one ticket. Calculations!A2 holds 2026-10. Write one formula for Calculations!B2 that counts the tickets received in that period. It must keep working when I paste next month's rows under the last row. Explain in one sentence which rows it counts, then give me one way to check the result myself.",
+     "k": "m2.0.a0#1"
+    },
+    {
+     "type": "prompt",
+     "label": "AI PROMPT · P02 · Sum the Handling Minutes",
+     "text": "Same Google Sheets workbook. Raw columns: A Period (text such as 2026-10), B Ticket_ID, C Opened_Date, D Category, E Status, F Handling_Minutes. These are the first rows:\n\nPeriod | Ticket_ID | Opened_Date | Category | Status | Handling_Minutes\n2026-10 | WST-1001 | 2026-10-01 | Login Access | Closed | 94\n2026-10 | WST-1002 | 2026-10-01 | Billing | Closed | 87\n2026-10 | WST-1003 | 2026-10-02 | Network | Closed | 77\n\nCalculations!A2 holds 2026-10. Write one SUMIFS formula for Calculations!E2 that adds up the Handling_Minutes for that period. It must keep working when I paste next month's rows under the last row. Explain it in one sentence and tell me how to check the total.",
+     "k": "m2.0.a0#2"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.43,
+   "wordCount": 103,
+   "words": {
+    "max": 103,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M2S03",
+   "chapter": "m2",
+   "coach": {
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read the reason and think again.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gQuiz",
+   "presentation": true,
+   "instruction": "CHECK",
+   "eyebrow": "Try",
+   "source": "m2.0 question",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "question": "The AI formula gives 61 tickets for October. Your filter shows 60 rows. What next?",
+   "options": [
+    {
+     "id": "a",
+     "letter": "A",
+     "label": "Use 61, because the formula is newer than the filter"
+    },
+    {
+     "id": "b",
+     "letter": "B",
+     "label": "Use 60 and skip the check"
+    },
+    {
+     "id": "c",
+     "letter": "C",
+     "label": "Find the extra row before you use either number",
+     "correct": true
+    }
+   ],
+   "why": "Two paths that disagree mean one of them is wrong. Find the row. Never pick the number you like.",
+   "tracking": [
+    {
+     "id": "L10_M2Q_1",
+     "type": "choice",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "minutes": 3.43,
+   "wordCount": 70,
+   "words": {
+    "max": 70,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M2S04",
+   "chapter": "m2",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m2.0.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Check your result.",
+       "b": true
+      },
+      {
+       "t": " Self_Check A: Calculations!B2 should show 60 and Calculations!E2 should show 3700. If yours is different, open level B."
+      }
+     ],
+     "k": "m2.0.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.43,
+   "wordCount": 21
+  },
+  {
+   "id": "M2S05",
+   "chapter": "m2",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m2.1.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "An exact rule beats a chat total.",
+       "text": "Ask the AI for a formula, not for a number. A formula can be tested again next month. A number typed from a chat cannot."
+      },
+      {
+       "title": "Known-value test.",
+       "text": "Count out of a small set you can check by eye. Example: filter to 2026-10 and the status bar says 60 rows. The formula must say 60 too. One correct answer is not proof, so you also compare a second path."
+      },
+      {
+       "title": "Rule.",
+       "text": "The AI writes. You test on a value you can verify without the AI."
+      }
+     ],
+     "k": "m2.1.a0#0"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " The count is different from the filter. Check the period and status criteria one at a time. Ladder step 3: Narrow the task to one step and one example."
+      }
+     ],
+     "k": "m2.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.43,
+   "wordCount": 120,
+   "words": {
+    "max": 120,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M2S06",
+   "chapter": "m2",
+   "coach": {
+    "kind": "idea",
+    "tip": "This line is for when you are stuck. If you are not, go on with Next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m2.1.a0",
+   "cont": true,
+   "blocks": [
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " Which column is summed? Show the two source values that should add up. Ladder step 4: Show evidence: paste the row, the screenshot, the expected result."
+      }
+     ],
+     "k": "m2.1.a0#2"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.43,
+   "wordCount": 27
+  },
+  {
+   "id": "M2S07",
+   "chapter": "m2",
+   "coach": {
+    "kind": "idea",
+    "tip": "This part is optional. Read it for more depth, or go on with Next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Go deeper",
+    "icon": "document"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Go deeper",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m2.2.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Go deeper: "
+      },
+      {
+       "t": "S10-Prompt-Library-v4.docx",
+       "b": true
+      },
+      {
+       "t": " has a one-line note on the Sheets period trap, a period such as 2026-10 that can turn into a date."
+      }
+     ],
+     "k": "m2.2.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S10-Prompt-Library-v4.docx",
+       "href": "assets/files/S10-Prompt-Library-v4.docx",
+       "download": true
+      }
+     ],
+     "k": "m2.2.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.43,
+   "wordCount": 24
+  },
+  {
+   "id": "M3S01",
+   "chapter": "m3",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M3",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "A Lookup That Admits What It Does Not Know",
+   "lead": "About 15 minutes in total · Try about 8 minutes",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Mission 3",
+   "number": "3",
+   "tracking": [],
+   "minutes": 3.0
+  },
+  {
+   "id": "M3S02",
+   "chapter": "m3",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m3.0.a0",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Run prompt P03. Paste the formula into yellow cell Clean!F2 and fill it down to row 141.",
+      "Prove the REVIEW branch. In a spare cell such as Clean!I3, paste the same formula with the text Zzz in place of C2 and a period such as 2026-10 in place of A2. It must show REVIEW.",
+      "Read Self_Check M3: the count of REVIEW among October rows should be 0."
+     ],
+     "k": "m3.0.a0#0"
+    },
+    {
+     "type": "prompt",
+     "label": "AI PROMPT · P03 · Look Up the Owner, Never Guess",
+     "text": "Google Sheets again. The Category_Map tab has Category in column A and Owner in column B (five approved categories). On the Clean tab, column C holds the Category of each ticket and column A holds the Period. In Clean!F2 I want the Owner for the category in Clean!C2, and I will copy the formula down to row 141.\nRules: use an exact match. If the category is not in Category_Map, show the word REVIEW. Never guess an owner. If Clean!A2 is empty, show nothing.\nWrite the formula and tell me how I can prove it returns REVIEW for a category that is not in the map.",
+     "k": "m3.0.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.0,
+   "wordCount": 76,
+   "words": {
+    "max": 76,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M3S03",
+   "chapter": "m3",
+   "coach": {
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read the reason and think again.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gQuiz",
+   "presentation": true,
+   "instruction": "CHECK",
+   "eyebrow": "Try",
+   "source": "m3.0 question",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "question": "A ticket arrives with the category Partner-Other. Which Owner does the lookup show?",
+   "options": [
+    {
+     "id": "a",
+     "letter": "A",
+     "label": "Network Ops, the closest team"
+    },
+    {
+     "id": "b",
+     "letter": "B",
+     "label": "REVIEW",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "letter": "C",
+     "label": "An empty cell"
+    }
+   ],
+   "why": "An unknown key has no approved owner. REVIEW tells a human to decide. A guess looks like a fact and nobody checks it.",
+   "tracking": [
+    {
+     "id": "L10_M3Q_1",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "minutes": 3.0,
+   "wordCount": 56,
+   "words": {
+    "max": 56,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M3S04",
+   "chapter": "m3",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m3.0.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Check your result.",
+       "b": true
+      },
+      {
+       "t": " Self_Check A: the REVIEW count is 0 for October. In November it will not be 0. You will see why in Mission 5."
+      }
+     ],
+     "k": "m3.0.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.0,
+   "wordCount": 26
+  },
+  {
+   "id": "M3S05",
+   "chapter": "m3",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m3.1.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Key, match, exception.",
+       "text": "A lookup joins each ticket to its owner by an exact key. Example: Billing finds Finance Desk. Partner-Other is not in Category_Map, so it has no owner."
+      },
+      {
+       "title": "Rule.",
+       "text": "Never guess an owner. An unknown value is a row for a human."
+      }
+     ],
+     "k": "m3.1.a0#0"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " An unknown category became a team name. Compare with the approved map and replace the guess with REVIEW. Ladder step 4: Show evidence: paste the row, the screenshot, the expected result."
+      }
+     ],
+     "k": "m3.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.0,
+   "wordCount": 76,
+   "words": {
+    "max": 76,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M4S01",
+   "chapter": "m4",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M4",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Build the KPI Block, Check It Twice",
+   "lead": "About 20 minutes in total · Try about 10 minutes",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Mission 4",
+   "number": "4",
+   "tracking": [],
+   "minutes": 4.0
+  },
+  {
+   "id": "M4S02",
+   "chapter": "m4",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m4.0.a0",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Look at Output rows 9 to 11. They already read your Calculations cells. Your job is the second path.",
+      "Run prompt P04. Put the QUERY formula in yellow cell Calculations!K2 and build the pivot table it describes.",
+      "Type the October ticket count from the pivot into yellow cell Output!F9 and the closed count into F10. Output!B9 must equal F9. After Mission 5, fill G9 and G10 the same way for November.",
+      "Self_Check M4 should say MATCH."
+     ],
+     "k": "m4.0.a0#0"
+    },
+    {
+     "type": "prompt",
+     "label": "AI PROMPT · P04 · A Second Path: QUERY and Pivot",
+     "text": "In Google Sheets my Clean tab has headers in row 1: A Period (text such as 2026-10), B Ticket_ID, C Category, D Status, E Minutes_Clean (numbers), F Owner, G Flag. Data runs from row 2 to row 141 and will grow.\nI want a second way to get the monthly numbers, so I can compare it with my COUNTIFS and SUMIFS. Give me (1) one QUERY formula that returns, for each Period, the ticket count and the total of Minutes_Clean, and (2) the exact pivot table settings that give the same two numbers (source range, rows, values, how each value is summarized). Then tell me which cells I should compare.",
+     "k": "m4.0.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 85,
+   "words": {
+    "max": 85,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M4S03",
+   "chapter": "m4",
+   "coach": {
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read the reason and think again.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gQuiz",
+   "presentation": true,
+   "instruction": "CHECK",
+   "eyebrow": "Try",
+   "source": "m4.0 question",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "question": "QUERY and COUNTIFS both say 60 for October. What have you shown?",
+   "options": [
+    {
+     "id": "a",
+     "letter": "A",
+     "label": "Both formulas are right for every future month"
+    },
+    {
+     "id": "b",
+     "letter": "B",
+     "label": "The data has no text numbers"
+    },
+    {
+     "id": "c",
+     "letter": "C",
+     "label": "Two independent paths agree on October, so refresh and test again with November",
+     "correct": true
+    }
+   ],
+   "why": "Agreement on one month shows the logic matches. It does not show that the range survives new rows. That is the next mission.",
+   "tracking": [
+    {
+     "id": "L10_M4Q_1",
+     "type": "choice",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "minutes": 4.0,
+   "wordCount": 73,
+   "words": {
+    "max": 73,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M4S04",
+   "chapter": "m4",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m4.0.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Check your result.",
+       "b": true
+      },
+      {
+       "t": " Self_Check A: Output!B9 equals your pivot count."
+      }
+     ],
+     "k": "m4.0.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 10
+  },
+  {
+   "id": "M4S05",
+   "chapter": "m4",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m4.1.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Pivot and QUERY are second paths.",
+       "text": "Both read the Clean tab and group by Period. If COUNTIFS says 60 and the pivot says 60, two methods agree. If they disagree, the first thing to inspect is the data, not the formulas."
+      },
+      {
+       "title": "In-sheet AI functions: demonstration only.",
+       "text": "Google Sheets can call an AI function inside a cell, but it needs a paid Workspace or Google AI plan. This course does not use it. You write formulas in a chat and test them yourself."
+      },
+      {
+       "title": "Rule.",
+       "text": "A number has not been measured until a second path agrees."
+      }
+     ],
+     "k": "m4.1.a0#0"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " Pivot and COUNTIFS disagree. Check that the pivot covers all current rows and counts Ticket_ID. Ladder step 2: Check the context. Did it read the file, the right tab, all the rows?"
+      }
+     ],
+     "k": "m4.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 127,
+   "words": {
+    "max": 127,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M5S01",
+   "chapter": "m5",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M5",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Refresh on November",
+   "lead": "About 24 minutes in total · Try about 9 minutes",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Mission 5",
+   "number": "5",
+   "tracking": [],
+   "minutes": 4.0
+  },
+  {
+   "id": "M5S02",
+   "chapter": "m5",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m5.0.a0",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Predict: after you paste November, will every KPI update correctly? Write yes or no.",
+      "Copy Nov_Batch rows 2 to 81 and paste them into Raw starting in row 62, directly under the last October row (row 61). Do not retype.",
+      "Read Calculations row 3. Received should say 80. Read Closed and the Closure Rate. Does the rate look right to you?",
+      "Run prompt P05 with your own numbers. Repair the Closed formula in Calculations!C3 so it has no fixed end row, then check that the Self_Check M5 rows say MATCH.",
+      "Open Calculations!E3. Compare it with the sum of Clean!E for 2026-11. Count text numbers with =COUNTA(Raw!F2:F)-COUNT(Raw!F2:F). Point E3 at Clean!E and make Self_Check match."
+     ],
+     "k": "m5.0.a0#0"
+    },
+    {
+     "type": "prompt",
+     "label": "AI PROMPT · P05 · Why Does the Refreshed Number Look Wrong",
+     "text": "I pasted the November rows under the October rows in my Raw tab. Raw now holds 140 tickets in rows 2 to 141. Calculations!B3 shows 80 tickets received for 2026-11, but Calculations!C3 shows only [your C3 number] closed, so the closure rate is [your D3 number]. October was 75.0 percent. C3 is:\n=COUNTIFS(Raw!$A$2:$A$101,$A3,Raw!$E$2:$E$101,\"Closed\")\nRaw column A is Period (text), column E is Status. What is wrong, what formula should I use instead, and how do I check the new number?",
+     "k": "m5.0.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 124,
+   "words": {
+    "max": 124,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M5S03",
+   "chapter": "m5",
+   "coach": {
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read the reason and think again.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gQuiz",
+   "presentation": true,
+   "instruction": "CHECK",
+   "eyebrow": "Try",
+   "source": "m5.0 question",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "question": "Closed for November looks far too small after the paste. What is your first move?",
+   "options": [
+    {
+     "id": "a",
+     "letter": "A",
+     "label": "Read where the Closed range ends",
+     "correct": true
+    },
+    {
+     "id": "b",
+     "letter": "B",
+     "label": "Report it and note a drop in closures"
+    },
+    {
+     "id": "c",
+     "letter": "C",
+     "label": "Delete the November rows and paste them again"
+    }
+   ],
+   "why": "A silent shortfall is a range or type problem until proven otherwise. Read the formula's last row before you blame the data.",
+   "tracking": [
+    {
+     "id": "L10_M5Q_1",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "minutes": 4.0,
+   "wordCount": 70,
+   "words": {
+    "max": 70,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M5S04",
+   "chapter": "m5",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m5.0.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Check your result.",
+       "b": true
+      },
+      {
+       "t": " Self_Check A: Received 80, Closed 58 after your repair, minutes 4717 after you read from Clean."
+      }
+     ],
+     "k": "m5.0.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 19
+  },
+  {
+   "id": "M5S05",
+   "chapter": "m5",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m5.1.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A refresh is a test.",
+       "text": "A formula that passes October can still fail November. Example: a range that stops at row 101 covers all of October and only part of November. The October number stays right, so nothing looks broken."
+      },
+      {
+       "title": "Types hide too.",
+       "text": "A number stored as text is skipped by SUMIFS, and QUERY treats the minority type as empty. COUNTA minus COUNT tells you how many text values sit in a numeric column."
+      },
+      {
+       "title": "Rule.",
+       "text": "Test every formula on both months. Never repair Raw. Repair in Clean or in the formula."
+      }
+     ],
+     "k": "m5.1.a0#0"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " New month missing. Inspect the last row the formula reads and the type of the summed column. Ladder step 2: Check the context. Did it read the file, the right tab, all the rows?"
+      }
+     ],
+     "k": "m5.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 126,
+   "words": {
+    "max": 126,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M5S06",
+   "chapter": "m5",
+   "coach": {
+    "kind": "idea",
+    "tip": "This part is optional. Read it for more depth, or go on with Next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Go deeper",
+    "icon": "document"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Go deeper",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m5.2.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Optional video: coming soon.",
+     "kind": "note",
+     "k": "m5.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 4
+  },
+  {
+   "id": "M6S01",
+   "chapter": "m6",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Replay 1",
+    "icon": "history"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "The Formula Worked Last Month",
+   "lead": "Two separate real runs on Sonoran Service Desk East (instructor data, October 50 tickets, November 250). Sonnet, 2 Dec 2026. Excerpts are trimmed, not edited.",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Annotated Replay",
+   "squareIcon": "history",
+   "tracking": [],
+   "minutes": 0.0
+  },
+  {
+   "id": "M6S02",
+   "chapter": "m6",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Run A · the prompt",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m6.0.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "you",
+     "text": "My November closure rate suddenly shows 16.0 percent. October was 80.0 percent. Calculations!B3 shows 250 tickets received for 2026-11 and Calculations!C3 shows only 40 closed. C3 is:\n=COUNTIFS(Raw!$A$2:$A$101,$A3,Raw!$E$2:$E$101,\"Closed\")\nRaw column A is Period (text), column E is Status. I pasted November under October, so Raw has 300 tickets in rows 2 to 301. What went wrong?",
+     "k": "m6.0.a0#0"
+    },
+    {
+     "type": "reveal",
+     "tag": "PAUSE",
+     "q": "Where does the formula stop, and what does that do to November?",
+     "summary": "Show the answer",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "It stops at row 101. October fills rows 2 to 51, so only the first 50 November rows are read."
+      }
+     ],
+     "k": "m6.0.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 92,
+   "words": {
+    "max": 92,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M6S03",
+   "chapter": "m6",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "What the AI said (excerpt)",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m6.1.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "ai",
+     "text": "Cause: your ranges stop at row 101, but November now runs to row 301.\n\nWhich rows C3 counts: Raw!$A$2:$A$101 and Raw!$E$2:$E$101 only cover Raw rows 2 to 101. (trimmed) The formula only sees the first 50 November tickets, in rows 52 to 101. It counts 40 closed among them. The other 200 November tickets are ignored.\n\nThe result: 40 / 250 = 16.0%. The numerator is truncated and the denominator is complete.",
+     "k": "m6.1.a0#0"
+    },
+    {
+     "type": "reveal",
+     "tag": "PAUSE",
+     "q": "The AI also suggests turning Raw into an Excel Table with Ctrl+T. Does that fit your workbook?",
+     "summary": "Show the answer",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "No. That is an Excel feature and you work in Google Sheets. Take the open-range formula instead and ignore the rest. The advice was fluent and partly off target."
+      }
+     ],
+     "k": "m6.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 120,
+   "words": {
+    "max": 120,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M6S04",
+   "chapter": "m6",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read the real run and answer each pause yourself first. Then open the answer and compare.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Recovery and verified result",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m6.2.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "fix",
+     "text": "=COUNTIFS(Raw!$A$2:$A$1000,$A3,Raw!$E$2:$E$1000,\"Closed\") returns 203 for November. 203 / 250 = 81.2%. October stays 80.0%. Checked on the generated data.",
+     "k": "m6.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 16
+  },
+  {
+   "id": "M6S05",
+   "chapter": "m6",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read the real run and answer each pause yourself first. Then open the answer and compare.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Run B · the prompt",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m6.3.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "you",
+     "text": "In Google Sheets this QUERY shows 2026-11 with 250 tickets and 11022 minutes:\n=QUERY(Raw!A1:F301,\"select A, count(B), sum(F) where A is not null group by A label count(B) 'Tickets', sum(F) 'Minutes'\",1)\nBut a SUMIFS on my Clean tab says 11057 minutes for 2026-11. Raw column F is Handling_Minutes. One cell in it, for ticket EST-6138, is left-aligned, so I think it is text. Why is the QUERY lower, and what should I change?",
+     "k": "m6.3.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 72,
+   "words": {
+    "max": 72,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M6S06",
+   "chapter": "m6",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "What the AI said (excerpt)",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m6.4.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "ai",
+     "text": "The QUERY is lower because it ignores the text cell. (trimmed) When a column mixes numbers and text, Sheets treats the column as whatever type is in the majority (numbers here). It silently treats the cells of the other type as empty. So if EST-6138's minutes are stored as text, sum(F) skips that row.\n\n(trimmed) Fix the source. (trimmed) Retype the value, or put =VALUE(TRIM(F<row>)) in a helper column and paste the values back over F.",
+     "k": "m6.4.a0#0"
+    },
+    {
+     "type": "reveal",
+     "tag": "PAUSE",
+     "q": "Which part of this advice breaks a rule of your report?",
+     "summary": "Show the answer",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Pasting values over column F. Raw stays untouched. The second option in the same answer is right: read from the Clean tab, where VALUE already converts the text."
+      }
+     ],
+     "k": "m6.4.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 119,
+   "words": {
+    "max": 119,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M6S07",
+   "chapter": "m6",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read the real run and answer each pause yourself first. Then open the answer and compare.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Recovery and verified result",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m6.5.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "fix",
+     "text": "Raw column F sums to 11022 for November and Clean sums to 11057. The difference is 35, the text cell EST-6138. =COUNTA(Raw!F2:F301)-COUNT(Raw!F2:F301) returns 1. After you read from Clean both paths agree on 11057.",
+     "k": "m6.5.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 34
+  },
+  {
+   "id": "M7S01",
+   "chapter": "m7",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M6",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Two Rules That Stop the Send",
+   "lead": "About 18 minutes in total · Try about 9 minutes",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Mission 6",
+   "number": "6",
+   "tracking": [],
+   "minutes": 3.6
+  },
+  {
+   "id": "M7S02",
+   "chapter": "m7",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m7.0.a0",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Run prompt P06. Paste the two formulas into yellow cells Output!B13 and B14.",
+      "Read Output!B15. It is built for you and combines the two rules.",
+      "Test each rule by typing a value, then undo. Type 0 in Calculations!C3 for rule 1, then restore your formula. For rule 2 compare 60 and 80.",
+      "In yellow cell Output!B16 write a data note formula that counts the REVIEW rows in Clean!G."
+     ],
+     "k": "m7.0.a0#0"
+    },
+    {
+     "type": "prompt",
+     "label": "AI PROMPT · P06 · Two Rules That Stop the Send",
+     "text": "Google Sheets. In the Calculations tab, row 2 is 2026-10 and row 3 is 2026-11. Column B is Tickets Received, column C is Tickets Closed, column D is Closure Rate, and Calculations!F3 is the change in Received from the previous month, written as a fraction ((B3-B2)/B2).\nOn the Output tab I need two cells:\nOutput!B13, Rule 1: HOLD if Received, Closed or Closure Rate for 2026-11 is blank, zero or an error. Otherwise PASS.\nOutput!B14, Rule 2: HOLD if Received changed by more than 25 percent compared with the previous month. If there is no previous month, show NO BASELINE. Otherwise PASS.\nWrite one formula for each cell. Then give me one test for each rule that I can do by typing a value.",
+     "k": "m7.0.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.6,
+   "wordCount": 77,
+   "words": {
+    "max": 77,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M7S03",
+   "chapter": "m7",
+   "coach": {
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read the reason and think again.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gQuiz",
+   "presentation": true,
+   "instruction": "CHECK",
+   "eyebrow": "Try",
+   "source": "m7.0 question",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "question": "Received went from 60 to 80. The rule limit is 25 percent. What is the decision?",
+   "options": [
+    {
+     "id": "a",
+     "letter": "A",
+     "label": "SEND, because the closure rate fell by only 2.5 points"
+    },
+    {
+     "id": "b",
+     "letter": "B",
+     "label": "HOLD, and the owner reviews it",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "letter": "C",
+     "label": "Raise the limit to 40 percent so it passes"
+    }
+   ],
+   "why": "A change of 20 on 60 is 33.3 percent, over the limit. A limit you change after you see the result is not a rule.",
+   "tracking": [
+    {
+     "id": "L10_M6Q_1",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "minutes": 3.6,
+   "wordCount": 77,
+   "words": {
+    "max": 77,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M7S04",
+   "chapter": "m7",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m7.0.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Check your result.",
+       "b": true
+      },
+      {
+       "t": " Self_Check A: Output!B15 says HOLD for November."
+      }
+     ],
+     "k": "m7.0.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.6,
+   "wordCount": 10
+  },
+  {
+   "id": "M7S05",
+   "chapter": "m7",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m7.1.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Empty and unusual go to a human.",
+       "text": "Rule 1: an empty or zero KPI means HOLD. Rule 2: Received changing by more than 25 percent from last month means HOLD. The first month has no baseline, so the owner decides."
+      },
+      {
+       "title": "A data note is not a third rule.",
+       "text": "REVIEW rows are listed on the Output so the owner sees them. They do not change the rules."
+      },
+      {
+       "title": "Rule.",
+       "text": "The 25 percent limit is a practice choice. In your own report it comes from your owner."
+      }
+     ],
+     "k": "m7.1.a0#0"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " The report says SEND for an empty month. Test the gate with zero qualifying rows. Ladder step 3: Narrow the task to one step and one example."
+      }
+     ],
+     "k": "m7.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.6,
+   "wordCount": 112,
+   "words": {
+    "max": 112,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M8S01",
+   "chapter": "m8",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M7",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "One Chart per Question",
+   "lead": "About 20 minutes in total · Try about 12 minutes",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Mission 7",
+   "number": "7",
+   "tracking": [],
+   "minutes": 4.0
+  },
+  {
+   "id": "M8S02",
+   "chapter": "m8",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m8.0.a0",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Open Output and look at the chart you inherited, Closure Rate by Month. Click it, open Edit chart, and read its data range.",
+      "Run prompt P09 with your own range. Repair the chart so it shows October and November.",
+      "Build one chart for Tickets Received and one for Tickets Closed from the Output rows 9 and 10. Choose the chart type by the question: Is volume up? Are we keeping up?",
+      "For each chart write its data range in a note next to it. The last row must be the November row."
+     ],
+     "k": "m8.0.a0#0"
+    },
+    {
+     "type": "prompt",
+     "label": "AI PROMPT · P09 · Audit the Chart Range",
+     "text": "In Google Sheets I made a column chart of Closure Rate by month. Its data range is Calculations!D1:D2 and its labels are Calculations!A2. The Calculations tab now also has a row 3 for 2026-11. My manager looked at the chart and said the closure rate looks flat. What is wrong, and what should the ranges be?",
+     "k": "m8.0.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 99,
+   "words": {
+    "max": 99,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M8S03",
+   "chapter": "m8",
+   "coach": {
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read the reason and think again.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gQuiz",
+   "presentation": true,
+   "instruction": "CHECK",
+   "eyebrow": "Try",
+   "source": "m8.0 question",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "question": "A chart shows only October. Where do you look first?",
+   "options": [
+    {
+     "id": "a",
+     "letter": "A",
+     "label": "Its data range",
+     "correct": true
+    },
+    {
+     "id": "b",
+     "letter": "B",
+     "label": "Its title"
+    },
+    {
+     "id": "c",
+     "letter": "C",
+     "label": "The Raw tab"
+    }
+   ],
+   "why": "A chart reads cells, not time. If the range ends at the old row it will never show the new month.",
+   "tracking": [
+    {
+     "id": "L10_M7Q_1",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "minutes": 4.0,
+   "wordCount": 50,
+   "words": {
+    "max": 50,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M8S04",
+   "chapter": "m8",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m8.0.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Check your result.",
+       "b": true
+      },
+      {
+       "t": " Self_Check A: the three chart ranges include row 3. No fixed score, you check by eye."
+      }
+     ],
+     "k": "m8.0.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 19
+  },
+  {
+   "id": "M8S05",
+   "chapter": "m8",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m8.1.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "One chart per KPI.",
+       "text": "Each KPI answers one question. Received: is volume up? Closed: are we keeping up? Closure Rate: is the rate holding? A chart that answers three things answers none."
+      },
+      {
+       "title": "Charts have ranges too.",
+       "text": "A chart never refreshes beyond its source range. After every refresh you open the range and read its last row."
+      },
+      {
+       "title": "Rule.",
+       "text": "This lesson is a report, not dashboard design. Keep charts plain."
+      }
+     ],
+     "k": "m8.1.a0#0"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " A chart still shows October only. Open its source range and inspect the last period. Ladder step 1: Read the output against the request. What exactly is wrong?"
+      }
+     ],
+     "k": "m8.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 97,
+   "words": {
+    "max": 97,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M9S01",
+   "chapter": "m9",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M8",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "Every Sentence Earns Its Number",
+   "lead": "About 24 minutes in total · Try about 9 minutes",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Mission 8",
+   "number": "8",
+   "tracking": [],
+   "minutes": 4.0
+  },
+  {
+   "id": "M9S02",
+   "chapter": "m9",
+   "coach": {
+    "kind": "practice",
+    "tip": "Open the game with the button and play it here. It reviews only what this mission taught.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m9.0.a0",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Run prompt P08 with your Output table. Paste the three sentences into the Narrative_Check tab, one per row.",
+      "For each sentence fill the cell it rests on, the arithmetic, the unit, and Right or Wrong. Rewrite any wrong sentence.",
+      "A colleague's draft (invented for practice) says: The closure rate fell 2.5 percent. Is it right? Fill row 9 of Narrative_Check.",
+      [
+       {
+        "t": "Then play the game "
+       },
+       {
+        "t": "S10-Send-or-Hold-v4.html",
+        "b": true
+       },
+       {
+        "t": " (4 minutes)."
+       }
+      ]
+     ],
+     "k": "m9.0.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S10-Send-or-Hold-v4.html",
+       "href": "@links.game",
+       "game": true
+      }
+     ],
+     "k": "m9.0.a0#1"
+    },
+    {
+     "type": "prompt",
+     "label": "AI PROMPT · P08 · Write the Summary",
+     "text": "Here is my monthly ticket report. Write a three-sentence summary for my manager.\n\nKPI | 2026-10 | 2026-11\nTickets Received | 60 | 80\nTickets Closed | 45 | 58\nClosure Rate | 75.0% | 72.5%",
+     "k": "m9.0.a0#2"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 74,
+   "words": {
+    "max": 74,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M9S03",
+   "chapter": "m9",
+   "coach": {
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read the reason and think again.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gQuiz",
+   "presentation": true,
+   "instruction": "CHECK",
+   "eyebrow": "Try",
+   "source": "m9.0 question",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "question": "The closure rate goes from 75.0 percent to 72.5 percent. Which sentence is right?",
+   "options": [
+    {
+     "id": "a",
+     "letter": "A",
+     "label": "It fell 2.5 percent"
+    },
+    {
+     "id": "b",
+     "letter": "B",
+     "label": "It fell 3.3 points"
+    },
+    {
+     "id": "c",
+     "letter": "C",
+     "label": "It fell 2.5 percentage points",
+     "correct": true
+    }
+   ],
+   "why": "Subtracting two rates gives points. Dividing the change by the old rate gives a relative change, here 3.3 percent. Name the unit every time.",
+   "tracking": [
+    {
+     "id": "L10_M8Q_1",
+     "type": "choice",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "minutes": 4.0,
+   "wordCount": 62,
+   "words": {
+    "max": 62,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M9S04",
+   "chapter": "m9",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m9.0.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Check your result.",
+       "b": true
+      },
+      {
+       "t": " Self_Check A: Calculations!G3 is -2.5. The relative change is -3.3 percent."
+      }
+     ],
+     "k": "m9.0.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 14
+  },
+  {
+   "id": "M9S05",
+   "chapter": "m9",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m9.1.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A sentence is a claim about a cell.",
+       "text": "Every number in a sentence must point to a cell. A number the AI calculated on its own, such as a backlog, is not in your report until you put it in a cell."
+      },
+      {
+       "title": "Points and percent.",
+       "text": "75.0 to 72.5 is 2.5 percentage points. As a relative change it is 2.5 divided by 75.0, which is 3.3 percent. A tidy sentence can hide which one you meant."
+      },
+      {
+       "title": "Causes.",
+       "text": "A table cannot show why. A sentence that starts with because needs its own evidence."
+      }
+     ],
+     "k": "m9.1.a0#0"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " The AI wrote a number you cannot find. Read both rate cells, then compute the difference in percentage points. Ladder step 4: Show evidence: paste the row, the screenshot, the expected result."
+      }
+     ],
+     "k": "m9.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 124,
+   "words": {
+    "max": 124,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M9S06",
+   "chapter": "m9",
+   "coach": {
+    "kind": "idea",
+    "tip": "This part is optional. Read it for more depth, or go on with Next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Go deeper",
+    "icon": "document"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Go deeper",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m9.2.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Optional video: coming soon.",
+     "kind": "note",
+     "k": "m9.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 4.0,
+   "wordCount": 4
+  },
+  {
+   "id": "M10S01",
+   "chapter": "m10",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Replay 2",
+    "icon": "history"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "A Plausible Report Can Still Be Wrong",
+   "lead": "Separate real runs, Sonnet, 2 Dec 2026. Excerpts are trimmed, not edited.",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Annotated Replay",
+   "squareIcon": "history",
+   "tracking": [],
+   "minutes": 0.0
+  },
+  {
+   "id": "M10S02",
+   "chapter": "m10",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read the real run and answer each pause yourself first. Then open the answer and compare.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Run C · the prompt",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m10.0.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "you",
+     "text": "Explain this Google Sheets formula in plain English, so I can tell my manager what the number means:\n=COUNTIFS(Raw!$A$2:$A,$A3,Raw!$E$2:$E,\"Closed\")",
+     "k": "m10.0.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 19
+  },
+  {
+   "id": "M10S03",
+   "chapter": "m10",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "What the AI said (excerpt)",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m10.1.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "ai",
+     "text": "In plain English: this formula counts how many closed records in the \"Raw\" sheet belong to the item in this row. (trimmed) A3 is usually a name, ID, rep, region or category, so the formula checks \"this person/item\". (trimmed) The count includes every matching row, with no filter on date.",
+     "k": "m10.1.a0#0"
+    },
+    {
+     "type": "reveal",
+     "tag": "PAUSE",
+     "q": "In your report A3 holds a month. Which sentences of the explanation are guesses?",
+     "summary": "Show the answer",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "\"Usually a name, ID, rep, region\" and \"no filter on date\". The prompt gave no headers, so the AI guessed and then asked for the columns. Ladder step 2: give it the context. A fluent explanation is not a checked one."
+      }
+     ],
+     "k": "m10.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 109,
+   "words": {
+    "max": 109,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M10S04",
+   "chapter": "m10",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read the real run and answer each pause yourself first. Then open the answer and compare.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Run D · three runs of the same prompt",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m10.2.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "you",
+     "text": "Here is my monthly ticket report. Write a three-sentence summary for my manager.\n\nKPI | 2026-10 | 2026-11\nTickets Received | 50 | 250\nTickets Closed | 40 | 203\nClosure Rate | 80.0% | 81.2%",
+     "k": "m10.2.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 28
+  },
+  {
+   "id": "M10S05",
+   "chapter": "m10",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Run D1 (excerpt)",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m10.3.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "ai",
+     "text": "In November, ticket volume rose fivefold, from 50 to 250, and the team closed 203 tickets, up from 40 in October. The closure rate held steady and improved slightly, from 80.0% to 81.2%, even with that surge in demand. However, 47 tickets remained unresolved in November compared with 10 in October, so the backlog is growing and may need extra capacity or a look at what drove the spike.",
+     "k": "m10.3.a0#0"
+    },
+    {
+     "type": "reveal",
+     "tag": "PAUSE",
+     "q": "Fill the sentence table for the last sentence. Which numbers sit in a cell of the report?",
+     "summary": "Show the answer",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "47 and 10 are not in the table. The AI calculated them as received minus closed. They are correct under the Closed card, but until you put them in a cell they are not part of your report. The cause and the capacity advice have no cell at all. In all three runs the points were right and each run added a number or a cause the table did not hold."
+      }
+     ],
+     "k": "m10.3.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 161,
+   "words": {
+    "max": 161,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M10S06",
+   "chapter": "m10",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read the real run and answer each pause yourself first. Then open the answer and compare.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Run E · the prompt",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m10.4.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "you",
+     "text": "In Google Sheets I made a column chart of Closure Rate by month. Its data range is Calculations!D1:D2 and its labels are Calculations!A2. The Calculations tab now also has a row 3 for 2026-11. My manager looked at the chart and said the closure rate looks flat. What is wrong, and what should the ranges be?",
+     "k": "m10.4.a0#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 56,
+   "words": {
+    "max": 56,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M10S07",
+   "chapter": "m10",
+   "coach": {
+    "kind": "practice",
+    "tip": "Answer in your own words first. Then open the answer and compare it with yours.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "What the AI said (excerpt)",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m10.5.a0",
+   "blocks": [
+    {
+     "type": "turn",
+     "kind": "ai",
+     "text": "Data range Calculations!D1:D2: D1 is the header, so this holds only one data point, the first month in row 2. The chart draws one column, and one column looks flat. (trimmed) Data range: Calculations!D1:D3. Labels: Calculations!A2:A3.",
+     "k": "m10.5.a0#0"
+    },
+    {
+     "type": "reveal",
+     "tag": "PAUSE",
+     "q": "The AI got this one right. Does that mean you can skip opening the chart?",
+     "summary": "Show the answer",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "No. You open the range and read its last row after every refresh. The AI was right here and the check still takes ten seconds."
+      }
+     ],
+     "k": "m10.5.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 0.0,
+   "wordCount": 80,
+   "words": {
+    "max": 80,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M11S01",
+   "chapter": "m11",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "M9",
+    "icon": "flag"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "The Manager Reads It Cold, Then Package Skill 6",
+   "lead": "About 21 minutes in total · Try about 12 minutes",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Mission 9",
+   "number": "9",
+   "tracking": [],
+   "minutes": 3.5
+  },
+  {
+   "id": "M11S02",
+   "chapter": "m11",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m11.0.a0",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Fill Output!B4 with your name as report owner, B5 with v1.0 and B6 with the prompt version Skill 6 v1.0.",
+      "Add two definition lines under the KPI block: how Closed is counted, and what HOLD means.",
+      "Run prompt P10 so the AI reads your Output as the manager. Write down one challenge you can answer and one you cannot.",
+      [
+       {
+        "t": "Run prompt P11, then compare the result with "
+       },
+       {
+        "t": "S10-Skill-6-Template-v4.md",
+        "b": true
+       },
+       {
+        "t": ". Save yours as SKILL.md in your Capstone folder."
+       }
+      ],
+      "Add one line to the Snag_Log tab: what went wrong, how you noticed, which Ladder step fixed it."
+     ],
+     "k": "m11.0.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S10-Skill-6-Template-v4.md",
+       "href": "assets/files/S10-Skill-6-Template-v4.md",
+       "download": true
+      }
+     ],
+     "k": "m11.0.a0#1"
+    },
+    {
+     "type": "prompt",
+     "label": "AI PROMPT · P10 · Read It Cold, As the Manager",
+     "text": "You are the operations manager of a support desk. You did not build this report and you have never seen it. Read it cold.\n\nMonthly Ticket Report · Sonoran Service Desk West\nKPI | 2026-10 | 2026-11 | Change\nTickets Received | 60 | 80 | +20\nTickets Closed | 45 | 58 | +13\nClosure Rate | 75.0% | 72.5% | -2.5 points\nDecision cell: HOLD (Received changed by more than 25 percent)\nNarrative: Tickets Received rose from 60 to 80, up 33.3 percent. The closure rate fell from 75.0 percent to 72.5 percent, down 2.5 percentage points. Two tickets have an unmapped category and are marked REVIEW.\n\nGive me the three points you would challenge before you act on this, each tied to a number or a sentence above, with one question for the author. End with SEND or HOLD and what would change your mind. Use only what is on the page.",
+     "k": "m11.0.a0#2"
+    },
+    {
+     "type": "prompt",
+     "label": "AI PROMPT · P11 · Package Skill 6",
+     "text": "Turn the tested recurring-report method below into a SKILL.md file called Skill 6 Recurring Report. Use this structure: name, Use when, Owner, Version, Inputs, Steps, Checks, Human review triggers, Known limits.\nOwner: Priya, Ops Analyst. Version: 1.0.\nMethod that worked: (1) keep Raw untouched and paste each new month under the last row, (2) Clean converts text numbers with VALUE and flags anything else, (3) COUNTIFS and SUMIFS with open-ended ranges, (4) test every formula on a known value and a second path, (5) after each refresh compare both months, (6) Rule 1 empty means HOLD, Rule 2 a change of more than 25 percent in Received means HOLD, (7) one chart per KPI and check each chart range, (8) check every sentence of the narrative against a cell and a unit, (9) ask an AI to read the report cold as the manager.\nSnag Log: a fixed range ending at row 101 silently dropped 40 November rows, and one minutes value was stored as text and skipped by SUMIFS.\nReturn only the file content. Do not claim any test passed that is not listed here.",
+     "k": "m11.0.a0#3"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.5,
+   "wordCount": 110,
+   "words": {
+    "max": 110,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M11S03",
+   "chapter": "m11",
+   "coach": {
+    "kind": "practice",
+    "tip": "Pick the option you would defend. If it is not right, read the reason and think again.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gQuiz",
+   "presentation": true,
+   "instruction": "CHECK",
+   "eyebrow": "Try",
+   "source": "m11.0 question",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "question": "The AI playing the manager says Closed is not defined. What do you change?",
+   "options": [
+    {
+     "id": "a",
+     "letter": "A",
+     "label": "Add the definition line to the Output header",
+     "correct": true
+    },
+    {
+     "id": "b",
+     "letter": "B",
+     "label": "Nothing, managers know what Closed means"
+    },
+    {
+     "id": "c",
+     "letter": "C",
+     "label": "Remove the Closed row"
+    }
+   ],
+   "why": "A cold reader only has the page. If the page does not define it, the report is not finished.",
+   "tracking": [
+    {
+     "id": "L10_M9Q_1",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "minutes": 3.5,
+   "wordCount": 62,
+   "words": {
+    "max": 62,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M11S04",
+   "chapter": "m11",
+   "coach": {
+    "kind": "practice",
+    "tip": "Do this task yourself first, one step at a time. The mission checks it with you afterwards.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Try",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m11.0.a1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Check your result.",
+       "b": true
+      },
+      {
+       "t": " You are ready when the file has an owner, a version, human review triggers and known limits."
+      }
+     ],
+     "k": "m11.0.a1#0"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.5,
+   "wordCount": 20
+  },
+  {
+   "id": "M11S05",
+   "chapter": "m11",
+   "coach": {
+    "kind": "idea",
+    "tip": "Read this page at your own pace. It names the ideas this mission works with.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Learn",
+    "icon": "learn"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Learn",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m11.1.a0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Simulate the receiver.",
+       "text": "Ask the AI to read the report cold and challenge it. In a real run the AI found that two REVIEW tickets equal the gap between 72.5 and 75.0 percent. You could not have seen that without a second reader."
+      },
+      {
+       "title": "A prompt that runs every month needs an owner and a version.",
+       "text": "When a number moves, someone must be able to say who changed the method and when. The Skill file carries both."
+      }
+     ],
+     "k": "m11.1.a0#0"
+    },
+    {
+     "type": "p",
+     "kind": "stuck",
+     "text": [
+      {
+       "t": "Stuck?",
+       "b": true
+      },
+      {
+       "t": " The manager cannot tell what this metric means. Return to the card rather than inventing a definition. Ladder step 4: Show evidence: paste the row, the screenshot, the expected result."
+      }
+     ],
+     "k": "m11.1.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.5,
+   "wordCount": 107,
+   "words": {
+    "max": 107,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M11S06",
+   "chapter": "m11",
+   "coach": {
+    "kind": "idea",
+    "tip": "This part is optional. Read it for more depth, or go on with Next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Go deeper",
+    "icon": "document"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Go deeper",
+   "tone": "light",
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "source": "m11.2.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Level Up, optional: prompt P12 in "
+      },
+      {
+       "t": "S10-Prompt-Library-v4.docx",
+       "b": true
+      },
+      {
+       "t": " drafts an Apps Script for the report. Read it and run it yourself."
+      }
+     ],
+     "k": "m11.2.a0#0"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S10-Prompt-Library-v4.docx",
+       "href": "assets/files/S10-Prompt-Library-v4.docx",
+       "download": true
+      }
+     ],
+     "k": "m11.2.a0#1"
+    }
+   ],
+   "tracking": [],
+   "minutes": 3.5,
+   "wordCount": 21
+  },
+  {
+   "id": "M12S01",
+   "chapter": "m12",
+   "coach": {
+    "kind": "idea",
+    "tip": "A new part of the lesson starts here. Press Next for its first step.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Close",
+    "icon": "finish"
+   },
+   "template": "opener",
+   "presentation": true,
+   "instruction": "A Number Is Not Ready Until It Survives Refresh",
+   "lead": "About 4 minutes",
+   "ground": {
+    "kind": "full"
+   },
+   "label": "Close",
+   "squareIcon": "finish",
+   "tracking": [],
+   "minutes": 1.33
+  },
+  {
+   "id": "M12S02",
+   "chapter": "m12",
+   "coach": {
+    "kind": "idea",
+    "tip": "This page closes the lesson. Finish what it asks, then see what comes next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "join": true
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "A Number Is Not Ready Until It Survives Refresh",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m12.0.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Google documents that QUERY lets the majority data type of a column decide how it reads it, and treats the minority type as null values (Google Docs Editors Help, QUERY function). A table can look complete while one value is missing.",
+     "k": "m12.0.a0#0"
+    },
+    {
+     "type": "p",
+     "text": "Would you send a report whose QUERY total is smaller than a sum you checked by hand? Decide before you open your own package.",
+     "k": "m12.0.a0#1"
+    },
+    {
+     "type": "p",
+     "text": [
+      {
+       "t": "Next: "
+      },
+      {
+       "t": "S10-Capstone-Entry-10-Instructions-v4.docx",
+       "b": true
+      },
+      {
+       "t": " (25 minutes, your own package, October 1 to 15) and then "
+      },
+      {
+       "t": "S10-Submission-Brief-v4.docx",
+       "b": true
+      },
+      {
+       "t": " (25 minutes, the rest of October and hand-in)."
+      }
+     ],
+     "k": "m12.0.a0#2"
+    },
+    {
+     "type": "files",
+     "items": [
+      {
+       "name": "S10-Capstone-Entry-10-Instructions-v4.docx",
+       "href": "assets/files/S10-Capstone-Entry-10-Instructions-v4.docx",
+       "download": true
+      },
+      {
+       "name": "S10-Submission-Brief-v4.docx",
+       "href": "assets/files/S10-Submission-Brief-v4.docx",
+       "download": true
+      }
+     ],
+     "k": "m12.0.a0#3"
+    }
+   ],
+   "tracking": [],
+   "minutes": 1.33,
+   "wordCount": 89,
+   "words": {
+    "max": 89,
+    "why": "SME text kept verbatim (Talia's condition)"
+   }
+  },
+  {
+   "id": "M12S03",
+   "chapter": "m12",
+   "coach": {
+    "kind": "idea",
+    "tip": "This page closes the lesson. Finish what it asks, then see what comes next.",
+    "tipDrafted": true
+   },
+   "step": {
+    "verb": "Snag Log",
+    "icon": "list"
+   },
+   "template": "gPage",
+   "presentation": true,
+   "instruction": "Snag Log",
+   "tone": "dark",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "source": "m12.1.a0",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Add one line to your Snag Log tab: what went wrong, how you noticed, and which Ladder step fixed it.",
+     "k": "m12.1.a0#0"
+    },
+    {
+     "type": "foot",
+     "text": "© 2026 Wawiwa Tech Ltd. All rights reserved."
+    }
+   ],
+   "tracking": [],
+   "last": true,
+   "minutes": 1.33,
+   "wordCount": 27
+  }
+ ]
+}

@@ -15,7 +15,7 @@ from collections import OrderedDict
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PS = '/Volumes/WawiwaPRO-G40/Wawiwa/Practice Studio'
 OUT_MD = os.path.join(REPO, 'ai-in-data', 'AIID-coach-pack-for-Talia.md')
-LESSONS = [4, 6, 8]
+LESSONS = [4, 6, 8, 10, 12, 14]   # (10, 12, 14 added 6 Dec 2026, Phase 3 of the handoff)
 
 # Read from the live Worker on 6 Dec 2026 with `wrangler deployments list` and `wrangler versions view` (read only):
 # the deployment in force is version 2b349d20-aa31-483a-9171-558d5bbe851a (uploaded 22 Nov 2026).
@@ -58,13 +58,13 @@ def fence(text):
 
 
 L = []
-L.append('# The AI coach in AI in Data, Lessons 4, 6 and 8: its texts, its model, and what happens to what a learner types')
+L.append('# The AI coach in AI in Data, Lessons 4, 6, 8, 10, 12 and 14: its texts, its model, and what happens to what a learner types')
 L.append('')
-L.append('For Talia. Written 6 Dec 2026 by Claude for Dor, in answer to your email of 5 Dec. Every coach text below is copied from the files the coach is built from, word for word (by `wawiwa-activities/tools/make-aiid-coach-pack.py`). Anything not measured is marked **not measured**.')
+L.append('For Talia. Written 6 Dec 2026 by Claude for Dor, in answer to your email of 5 Dec (Lessons 10, 12 and 14 added the same day, when their version B was built). Every coach text below is copied from the files the coach is built from, word for word (by `wawiwa-activities/tools/make-aiid-coach-pack.py`). Anything not measured is marked **not measured**.')
 L.append('')
 L.append('## בעברית בקצרה (לדור)')
 L.append('')
-L.append('- זה הקובץ לטליה: כל הטקסטים של המאמן בשיעורים 4, 6 ו־8 (גרסה ב), מילה במילה, המודל שעליו הוא רץ כפי שנקרא מה־Worker החי ב־6 בדצמבר, ומה קורה למה שסטודנט מקליד.')
+L.append('- זה הקובץ לטליה: כל הטקסטים של המאמן בשיעורים 4, 6, 8, 10, 12 ו־14 (גרסה ב), מילה במילה, המודל שעליו הוא רץ כפי שנקרא מה־Worker החי ב־6 בדצמבר, ומה קורה למה שסטודנט מקליד.')
 L.append('- המודל: claude-opus-4-8 של Anthropic. נקרא מהגרסה החיה של ה־Worker, לא מהזיכרון.')
 L.append('- מה שסטודנט מקליד: נבדק בדפדפן, הודעה עם שם, מייל, טלפון, מספר זהות, כתובת או תאריך לידה לא נשלחת בכלל; מספרים ארוכים ומיילים נמחקים לפני השליחה; ה־Worker מוחק שוב; אצלנו לא נשמר כלום; Anthropic מתחייבת בכתב לא לאמן על המידע.')
 L.append('- פתוח אצלך לפי המדיניות: חלון השמירה של Anthropic ל־API (לא נקבע), והודעה של 30 יום למכללה.')
@@ -93,7 +93,7 @@ L.append('5. **What Wawiwa keeps: nothing.** The relay has no database or storag
 L.append('6. **The provider (Anthropic).** The request is processed by Anthropic under its commercial terms with a data processing agreement. Anthropic confirmed in writing (9 Aug 2026) that it does not train its models on this data. How long Anthropic keeps API requests: **not set by Wawiwa yet** (an open item of Wawiwa\'s policy, owned by Dor). We do not claim "zero retention": Anthropic does not offer it on this plan.')
 L.append('7. **What the learner sees about it.** Under the box: "Don\'t share personal info. The coach can make mistakes."')
 L.append('')
-L.append('**Not measured:** a real learner conversation on the live address for Lessons 6 and 8 (Lesson 4 was tried once on 3 Dec 2026: the coach gave a clue, not the answer); how often the coach is used; what each conversation costs.')
+L.append('**Not measured:** a real learner conversation on the live address for Lessons 6, 8, 10, 12 and 14 (Lesson 4 was tried once on 3 Dec 2026: the coach gave a clue, not the answer); how often the coach is used; what each conversation costs.')
 L.append('')
 L.append('## 4. The texts, lesson by lesson')
 L.append('')
