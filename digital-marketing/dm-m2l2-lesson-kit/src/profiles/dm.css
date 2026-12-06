@@ -80,7 +80,7 @@
 .d-bring-out .d-keyline p { font: 400 20px/1.4 var(--wl-font-ui); letter-spacing: 0; color: var(--wl-body-ink); }
 
 /* ---------- workbook stop (WB0 to WB3): the same panel every time ---------- */
-.w-sheet-wb { width: min(960px, calc(100% - 204.8px)); padding: 30px 32px; }
+.w-sheet-wb { width: min(1060px, calc(100% - 120px)); padding: 30px 32px; } /* kit 0.2.11 (Noy, 6 Dec 2026): a heading never leaves one word alone on its second line ("Part N of 4"); the card widens a little */
 .d-wb-grid { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 36px; align-items: center; }
 .d-wb-shot { margin: 0; overflow: hidden; border: 1px solid var(--wl-line); border-radius: 14px; background: var(--wl-white); }
 .d-wb-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }

@@ -16,6 +16,7 @@
 // 10. every interaction has full tracking metadata, ids are unique, graded keys match the options
 // 11. no arrow glyph (U+2192) in ui strings or src: the font subset has none, use the arrow icon
 // 12. hex allowlist (NL1): every hex colour in src/ is one of the --wl-* tokens in src/tokens.css
+//     (12b films, 12c the podcast stage, 12d the reveal game: their files and fields)
 // 13. image slots: src file exists, alt set, prompt file exists; the scene photos (chapter.photo,
 //     screen.photo) exist; every screen of a chapter names its step (verb + a glyph icon); a WARNING
 //     lists every temp image (not a failure)
@@ -174,6 +175,16 @@ const PAIRS = [
   ['wl-ps-teal-text', 'wl-ps-ground-hi', 4.5, 'podcast stage: point names, the speaker pill, outline buttons'],
   ['wl-ps-cream', 'wl-ps-ground-hi', 4.5, 'podcast stage: the card sentence, captions, the time'],
   ['wl-ps-ground-lo', 'wl-turquoise', 4.5, 'podcast stage: the number on its teal chip, Play, a pressed button'],
+  // kit 0.2.11: the reveal game's card (its tiles, the key tile, the buttons) and the bottles' name tags
+  ['wl-white', 'wl-rg-panel', 4.5, 'reveal game: the card title, the key line'],
+  ['wl-white', 'wl-rg-slate', 4.5, 'reveal game: a tile\'s text, the chips, the table'],
+  ['wl-white', 'wl-rg-insight', 4.5, 'reveal game: the key tile\'s text'],
+  ['wl-rg-aqua', 'wl-rg-slate', 4.5, 'reveal game: tile labels'],
+  ['wl-rg-aqua', 'wl-rg-panel', 4.5, 'reveal game: the summary table\'s head on the card'],
+  ['wl-rg-muted', 'wl-rg-panel', 4.5, 'reveal game: the count at the card\'s foot'],
+  ['wl-white', 'wl-rg-btn', 4.5, 'reveal game and card media: the buttons'],
+  ['wl-rg-tag-ink', 'wl-rg-tag-b', 4.5, 'bottles: a name tag (the canvas; the key button names it for screen readers)'],
+  ['wl-md-muted', 'wl-rg-slate', 4.5, 'card media: the narration\'s note'],
   // the lesson's own pairs (its profile tokens, its screens): tests/check.mjs export pairs
   ...(LESSON?.pairs || []),
 ];
@@ -328,7 +339,8 @@ const refs = content.screens.flatMap((s) => [
   ...(s.steps || []).flatMap((st) => [...(st.rows || []).map((r) => [s.id, r.trackingId]), ...(st.trackingId ? [[s.id, st.trackingId]] : [])]),
   ...(s.situations || []).map((x) => [s.id, x.trackingId]),
   ...(s.rounds || []).map((r) => [s.id, r.trackingId]),
-  ...(s.items || []).flatMap((it) => [[s.id, it.trackingId], ...(it.b ? [[s.id, it.b.trackingId]] : [])]),
+  // (kit 0.2.11: a reveal game's items are pieces to open, not questions: nothing tracked)
+  ...(s.template === 'revealGame' ? [] : s.items || []).flatMap((it) => [[s.id, it.trackingId], ...(it.b ? [[s.id, it.b.trackingId]] : [])]),
   ...(s.step2?.field ? [[s.id, s.step2.field.trackingId]] : []),
 ]);
 // The score (Noy, 23 Nov 2026; STANDARD 1.2, 1.5): every lesson gives one, from the scored questions spread along
@@ -420,6 +432,30 @@ for (const s of content.screens.filter((x) => x.template === 'podcastStage')) {
   if (items.some((x, i) => !(x.t < x.end) || !x.text || (i && x.t < items[i - 1].t))) bad(`${m.cues}: items need t < end and text, in order`);
   if (!mediaFails) ok(`${s.id}: podcast stage media exist; ${modes.length} modes, ${pts.length} points (drawings ${pts.filter((p) => p.icon).length}), ${items.length} lines, ${D}s as in the content`);
   if (m.temp) tempMedia.push(`${s.id}: ${m.src}`);
+}
+// 12d. kit 0.2.11: a reveal game: a mechanic the kit knows, 2 to 12 items with unique ids and names, every item's
+// media a known kind (a narration's audio file exists), the backdrop file, enough slots, the summary's columns
+{
+  const { MECHANICS } = await import('../src/templates/revealGame.js').catch(() => ({ MECHANICS: null }));
+  const { MEDIA_KINDS } = await import('../src/media.js');
+  for (const s of content.screens.filter((x) => x.template === 'revealGame')) {
+    const bad = []; const items = s.items || [];
+    const mech = s.mechanic || 'bottles';
+    // (a lesson may add its own mechanic from its own templates/ module with registerMechanic: a warning, not a failure)
+    if (MECHANICS && !MECHANICS[mech]) console.log(`  WARNING ${s.id}: mechanic "${mech}" is not one of the kit's (${Object.keys(MECHANICS).join(', ')}): a lesson module must register it`);
+    if (items.length < 2 || items.length > 12) bad.push(`${items.length} items (2 to 12)`);
+    if (new Set(items.map((i) => i.id)).size !== items.length || items.some((i) => !i.id || !i.name)) bad.push('every item needs a unique id and a name');
+    const parts = s.parts || [{ key: 'text' }];
+    items.filter((i) => !parts.some((p) => i[p.key] != null && i[p.key] !== '')).forEach((i) => bad.push(`item ${i.id} has none of the parts (${parts.map((p) => p.key).join(', ')})`));
+    items.filter((i) => i.media && !MEDIA_KINDS.includes(i.media.kind)).forEach((i) => bad.push(`item ${i.id}: media kind "${i.media.kind}" unknown (${MEDIA_KINDS.join(', ')})`));
+    items.filter((i) => i.media && i.media.kind !== 'narration' && !i.media.alt).forEach((i) => bad.push(`item ${i.id}: media needs alt`));
+    items.filter((i) => i.media?.kind === 'narration' && (!i.media.src || !existsSync(join(ROOT, i.media.src)))).forEach((i) => bad.push(`item ${i.id}: narration file missing ${i.media.src}`));
+    if (s.backdrop?.src && !existsSync(join(ROOT, s.backdrop.src))) bad.push(`backdrop missing ${s.backdrop.src}`);
+    if (s.slots && s.slots.length < items.length) bad.push(`${s.slots.length} slots for ${items.length} items`);
+    if (s.summary?.cols && s.summary.cols.some((c) => !c.key || !c.label)) bad.push('summary.cols need key and label');
+    if (bad.length) { mediaFails++; fail(`${s.id}: reveal game: ${bad.join('; ')}`); }
+    else ok(`${s.id}: reveal game (${mech}): ${items.length} items, media ${[...new Set(items.map((i) => i.media?.kind).filter(Boolean))].join(', ')}${s.backdrop?.src ? ', backdrop exists' : ''}`);
+  }
 }
 if (tempMedia.length) {
   console.log(`  WARNING ${tempMedia.length} temp video files in use (silent placeholders from tools/make-placeholder-video.mjs, replace with the films):`);

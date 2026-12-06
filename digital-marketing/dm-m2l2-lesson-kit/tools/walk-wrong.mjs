@@ -159,6 +159,16 @@ async function act(st) {
       return 'placed';
     }, t);
   }
+  if (t === 'revealGame') { // (kit 0.2.11: open the next closed item from its key button, then close its card)
+    return F(async () => {
+      const scrim = document.querySelector('.w-rg-scrim');
+      if (scrim && !scrim.hidden) { (document.querySelector('[data-action="revealDone"]') || document.querySelector('[data-action="revealBack"]'))?.click(); return 'card closed'; }
+      const key = document.querySelector('.w-rg-key[data-open="false"]');
+      key?.click();
+      await new Promise((r) => setTimeout(r, 1400));
+      return key ? 'opened ' + key.dataset.item : 'nothing to open';
+    });
+  }
   if (t === 'handoff' && v === 'back') {
     // "Not yet" first (the reopen link shows), then Yes
     if (await F(() => document.querySelector('.w-pdf-fix').hidden)) return click('[data-action="pdfNotYet"]') && 'pdf not yet';

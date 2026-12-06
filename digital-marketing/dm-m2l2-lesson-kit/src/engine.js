@@ -9,39 +9,41 @@
 // screen of every chapter in order, nothing is tracked or saved (no SCORM calls, no localStorage
 // writes; the state lives in memory and starts empty), and a slim review toolbar (src/review/) shows
 // the screen's id, template, chapter and word count. Works with ?screen=ID.
-import { h, fmt, chapterNo, resolveChapterRefs, mergeDefaults } from './util.js?v=a2b03ffd';
-import { createZones } from './zones.js?v=a2b03ffd';
-import { createMenu, openDialog } from './menu.js?v=a2b03ffd';
-import { initTooltips, applyTerms } from './tooltip.js?v=a2b03ffd';
-import { loadState, saveState, clearState, emptyState, decode } from './state.js?v=a2b03ffd';
-import { decision } from './templates/decision.js?v=a2b03ffd';
-import { input } from './templates/input.js?v=a2b03ffd';
-import { sortDeck } from './templates/sortdeck.js?v=a2b03ffd';
-import { bpmn } from './templates/bpmn.js?v=a2b03ffd';
-import { flags } from './templates/flags.js?v=a2b03ffd';
-import { explorer } from './templates/explorer.js?v=a2b03ffd';
-import { video } from './templates/video.js?v=a2b03ffd';
-import { handoff } from './templates/handoff.js?v=a2b03ffd';
-import { check } from './templates/check.js?v=a2b03ffd';
-import { result } from './templates/result.js?v=a2b03ffd';
-import { end } from './templates/end.js?v=a2b03ffd';
-import { title, moduleMap, goals, warmup, opener, deliverable, concept, keyParts, keyColumns } from './templates/intro.js?v=a2b03ffd';
-import { createGhost, stopGhost } from './ghost.js?v=a2b03ffd';
-import { createTracking } from './tracking/index.js?v=a2b03ffd';
-import { describe } from './tracking/describe.js?v=a2b03ffd';
-import { createCoach } from './coach/coach.js?v=a2b03ffd';
-import { LEVELS, JOURNEYS, tally, levelAt, variantOf } from './adapt.js?v=a2b03ffd';
-import { bring, workbookStop, questionTiles, questionCards, dimensionMap, goalCards, closing } from './templates/dm.js?v=a2b03ffd';
-import { checklist, revealTable, quiz, client, stages, builder, caseFile, twoCols, podcast, poll, funnelCalc, dataTable, infographic, homeStop, call } from './templates/dm2.js?v=a2b03ffd';
+import { h, fmt, chapterNo, resolveChapterRefs, mergeDefaults } from './util.js?v=9026e4c7';
+import { createZones } from './zones.js?v=9026e4c7';
+import { createMenu, openDialog } from './menu.js?v=9026e4c7';
+import { initTooltips, applyTerms } from './tooltip.js?v=9026e4c7';
+import { loadState, saveState, clearState, emptyState, decode } from './state.js?v=9026e4c7';
+import { decision } from './templates/decision.js?v=9026e4c7';
+import { input } from './templates/input.js?v=9026e4c7';
+import { sortDeck } from './templates/sortdeck.js?v=9026e4c7';
+import { bpmn } from './templates/bpmn.js?v=9026e4c7';
+import { flags } from './templates/flags.js?v=9026e4c7';
+import { explorer } from './templates/explorer.js?v=9026e4c7';
+import { video } from './templates/video.js?v=9026e4c7';
+import { handoff } from './templates/handoff.js?v=9026e4c7';
+import { check } from './templates/check.js?v=9026e4c7';
+import { result } from './templates/result.js?v=9026e4c7';
+import { end } from './templates/end.js?v=9026e4c7';
+import { title, moduleMap, goals, warmup, opener, deliverable, concept, keyParts, keyColumns } from './templates/intro.js?v=9026e4c7';
+import { createGhost, stopGhost } from './ghost.js?v=9026e4c7';
+import { createTracking } from './tracking/index.js?v=9026e4c7';
+import { describe } from './tracking/describe.js?v=9026e4c7';
+import { createCoach } from './coach/coach.js?v=9026e4c7';
+import { LEVELS, JOURNEYS, tally, levelAt, variantOf } from './adapt.js?v=9026e4c7';
+import { bring, workbookStop, questionTiles, questionCards, dimensionMap, goalCards, closing } from './templates/dm.js?v=9026e4c7';
+import { checklist, revealTable, quiz, client, stages, builder, caseFile, twoCols, podcast, poll, funnelCalc, dataTable, infographic, homeStop, call } from './templates/dm2.js?v=9026e4c7';
 // kit 0.2.9: four types first built for EAI M2 L3 (CATALOG.md: highlight, spotCard, voices, gauge)
-import { highlight } from './templates/highlight.js?v=a2b03ffd';
-import { spotCard } from './templates/spotcard.js?v=a2b03ffd';
-import { voices } from './templates/voices.js?v=a2b03ffd';
-import { gauge } from './templates/gauge.js?v=a2b03ffd';
+import { highlight } from './templates/highlight.js?v=9026e4c7';
+import { spotCard } from './templates/spotcard.js?v=9026e4c7';
+import { voices } from './templates/voices.js?v=9026e4c7';
+import { gauge } from './templates/gauge.js?v=9026e4c7';
 // kit 0.2.10: the podcast stage (CATALOG.md: podcastStage)
-import { podcastStage } from './templates/podcastStage.js?v=a2b03ffd';
-import { loadConfig, cfg } from './config.js?v=a2b03ffd';
-import { createSfx } from './sfx.js?v=a2b03ffd';
+import { podcastStage } from './templates/podcastStage.js?v=9026e4c7';
+// kit 0.2.11: the reveal game (CATALOG.md: revealGame)
+import { revealGame } from './templates/revealGame.js?v=9026e4c7';
+import { loadConfig, cfg } from './config.js?v=9026e4c7';
+import { createSfx } from './sfx.js?v=9026e4c7';
 
 const STAGE_W = 1280, STAGE_H = 720;
 const STAGE_W_MAX = 1600; // a wide window widens the stage up to this (about 2.2:1); wider still is letterboxed
@@ -58,7 +60,9 @@ const TEMPLATES = { decision, input, sortDeck, bpmn, flags, explorer, video, han
   // first built for EAI M2 L3 (kit 0.2.9)
   highlight, spotCard, voices, gauge,
   // kit 0.2.10 (Noy, 3 Dec 2026)
-  podcastStage };
+  podcastStage,
+  // kit 0.2.11 (Noy, 6 Dec 2026)
+  revealGame };
 
 // the content file named in kit.json, fetched fresh (cache: 'no-cache': the browser asks the server every
 // time whether it changed; tools/stamp.mjs stamps the code, not the content). Shared with src/review/page.js.
@@ -268,7 +272,7 @@ class Lesson {
       // The toolbar is a dynamic import: src/review/ stays out of the SCORM package (no toolbar there).
       const jump = q.get('screen');
       this.go(jump && this.screens[jump] ? jump : this.order[0]);
-      import('./review/toolbar.js?v=a2b03ffd').then((m) => { this.toolbar = m.createToolbar(this); this.toolbar.show(this.current); }).catch(() => {});
+      import('./review/toolbar.js?v=9026e4c7').then((m) => { this.toolbar = m.createToolbar(this); this.toolbar.show(this.current); }).catch(() => {});
       return;
     }
     if (q.get('reset') === '1') { clearState(); this.state = emptyState(); }

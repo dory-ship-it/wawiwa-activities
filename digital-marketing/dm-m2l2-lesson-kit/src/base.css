@@ -2229,3 +2229,85 @@ a.w-btn { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .w-ps-panel, .w-ps-grid, .w-ps-tile { transition-duration: .2s; }
 }
+
+/* ---------- kit 0.2.11: the reveal game (revealGame, src/templates/revealGame.js; from DM M2 L2 K1, the bottle range,
+   Noy and Dor, 6 Dec 2026). One panel in the main zone between the bar and Previous / Next, its task and progress
+   inside it, a key button over every item, the card over the game. Colours: the --wl-rg-* tokens (a profile may
+   change them, so DM and EAI both use it). ---------- */
+.w-main[data-layout="reveal-game"] .w-rg-game { position: absolute; left: 24px; right: 24px; top: 12px; bottom: 76px; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 0 0 1px var(--wl-rg-edge), 0 0 28px var(--wl-rg-glow); }
+.w-rg-inner { position: absolute; inset: 0; }
+.w-rg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: default; }
+.w-rg-game[data-grab="true"] .w-rg-canvas { cursor: grab; }
+.w-rg-game[data-aiming="true"] .w-rg-canvas { cursor: grabbing; }
+.w-rg-hud { position: absolute; top: 18px; left: 22px; right: 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; pointer-events: none; }
+.w-rg-game[data-card="open"] .w-rg-hud { visibility: hidden; }
+.w-rg-task { background: var(--wl-rg-hud); border: 1px solid var(--wl-rg-edge); border-radius: 12px; padding: 10px 16px 11px; color: var(--wl-white); }
+.w-rg-task .w-instruction { margin: 0; font: 800 24px/1.15 var(--wl-font-ui); color: var(--wl-white); letter-spacing: -.2px; }
+.w-rg-hint { display: block; margin-top: 3px; font: 600 15px/1.3 var(--wl-font-ui); color: var(--wl-rg-aqua); }
+.w-rg-right { display: flex; gap: 10px; align-items: center; pointer-events: auto; }
+.w-rg-score { display: flex; align-items: center; gap: 9px; background: var(--wl-rg-hud); border: 1px solid var(--wl-rg-edge); border-radius: 999px; padding: 8px 14px 8px 10px; color: var(--wl-white); font: 700 15px/1 var(--wl-font-ui); }
+.w-rg-dots { display: flex; gap: 5px; }
+.w-rg-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--wl-rg-dot); transition: background .3s, transform .3s; }
+.w-rg-dots i[data-on="true"] { background: var(--wl-turquoise); transform: scale(1.12); }
+.w-rg-sumbtn { display: inline-flex; align-items: center; gap: 7px; background: var(--wl-rg-hud); border: 1px solid var(--wl-rg-edge); border-radius: 999px; padding: 8px 14px; color: var(--wl-white); font: 700 15px/1 var(--wl-font-ui); cursor: pointer; }
+.w-rg-sumbtn:focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 2px; }
+/* one key button over every item: focusable for the keyboard, not in the way of the mouse (placed by the mechanic's keyBox) */
+.w-rg-keys { position: absolute; inset: 0; pointer-events: none; }
+.w-rg-key { position: absolute; margin: 0; padding: 0; border: 0; background: none; border-radius: 30px; pointer-events: none; }
+.w-rg-key:focus-visible { outline: 3px dashed var(--wl-rg-gold); outline-offset: 2px; }
+/* the card: a dialog over the game (Escape closes it) */
+.w-rg-scrim { position: absolute; inset: 0; background: var(--wl-rg-scrim); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; }
+.w-rg-scrim[hidden] { display: none; }
+.w-rg-card { width: 92%; max-height: 94%; overflow: auto; background: var(--wl-rg-panel); border-radius: 16px; box-shadow: 0 0 0 1px var(--wl-rg-edge), 0 18px 48px rgba(0, 0, 0, .5); padding: 22px 26px; display: grid; gap: 16px; }
+.w-rg-head { display: flex; align-items: center; gap: 14px; }
+.w-rg-badge { width: 54px; height: 54px; border-radius: 50%; background: var(--wl-turquoise); display: grid; place-items: center; color: var(--wl-o1-ground); flex: none; box-shadow: 0 0 0 6px rgba(90, 179, 170, .2); }
+.w-rg-title { margin: 0; font: 800 30px/1.1 var(--wl-font-ui); color: var(--wl-white); }
+.w-rg-body { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: stretch; }
+.w-rg-body[data-media="none"] { grid-template-columns: 1fr; }
+.w-rg-media { border-radius: 12px; background: var(--wl-rg-slate); overflow: hidden; display: grid; place-items: center; min-height: 190px; position: relative; }
+.w-rg-stack { display: grid; gap: 10px; align-content: start; }
+.w-rg-tile { margin: 0; background: var(--wl-rg-slate); border-radius: 12px; padding: 12px 15px; }
+.w-rg-lab { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; font: 700 14px/1 var(--wl-font-ui); color: var(--wl-rg-aqua); }
+.w-rg-labic { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .1); }
+.w-rg-tile p { margin: 0; font: 700 18px/1.3 var(--wl-font-ui); color: var(--wl-white); }
+.w-rg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.w-rg-chips li { font: 400 15px/1 var(--wl-font-ui); color: var(--wl-white); border: 1px solid var(--wl-rg-chip); border-radius: 999px; padding: 6px 10px; }
+.w-rg-tile[data-tone="key"] { background: var(--wl-rg-insight); box-shadow: inset 0 0 0 1px var(--wl-turquoise), 0 0 18px var(--wl-rg-glow); }
+.w-rg-tile[data-tone="key"] .w-rg-labic { background: var(--wl-turquoise); color: var(--wl-o1-ground); }
+.w-rg-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.w-rg-foot-count { font: 600 14px/1 var(--wl-font-ui); color: var(--wl-rg-muted); }
+.w-rg-key-line { margin: 0; font: 700 16px/1.3 var(--wl-font-ui); color: var(--wl-white); border-left: 4px solid var(--wl-turquoise); padding-left: 12px; }
+.w-rg-cont { display: inline-flex; align-items: center; gap: 8px; background: var(--wl-rg-btn); color: var(--wl-white); border: 0; font: 700 17px/1 var(--wl-font-ui); padding: 13px 20px; border-radius: 10px; min-height: 44px; }
+.w-rg-cont:hover { background: var(--wl-rg-btn-hover); }
+/* the summary table after the last item */
+.w-rg-card[data-view="summary"] { padding: 16px 22px; gap: 10px; }
+.w-rg-card[data-view="summary"] .w-rg-badge { width: 44px; height: 44px; }
+.w-rg-card[data-view="summary"] .w-rg-title { font-size: 25px; }
+.w-rg-table { width: 100%; border-collapse: separate; border-spacing: 0 4px; font: 400 14px/1.25 var(--wl-font-ui); color: var(--wl-white); }
+.w-rg-table thead th { text-align: left; font: 700 14px/1 var(--wl-font-ui); color: var(--wl-rg-aqua); padding: 0 10px 2px; }
+.w-rg-table tbody th, .w-rg-table td { background: var(--wl-rg-slate); padding: 5px 10px; vertical-align: top; text-align: left; }
+.w-rg-table tbody th { border-radius: 9px 0 0 9px; font-weight: 700; }
+.w-rg-table td:last-child { border-radius: 0 9px 9px 0; background: var(--wl-rg-insight); }
+@media (prefers-reduced-motion: no-preference) {
+  .w-rg-card { animation: w-rg-rise .45s cubic-bezier(.2, 1.2, .4, 1); }
+  .w-rg-tile { opacity: 0; transform: translateY(10px); animation: w-rg-in .4s ease-out forwards; }
+}
+@keyframes w-rg-rise { from { transform: translateY(24px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes w-rg-in { to { opacity: 1; transform: none; } }
+
+/* ---------- kit 0.2.11: the card media (src/media.js; any screen type, the reveal game's cards first) ---------- */
+.w-md-svg { width: 100%; height: auto; max-height: 230px; display: block; color: var(--wl-white); }
+.w-md-listen { display: inline-flex; align-items: center; gap: 8px; background: var(--wl-md-btn); color: var(--wl-white); border: 0; font: 700 17px/1 var(--wl-font-ui); padding: 13px 20px; border-radius: 10px; min-height: 44px; }
+.w-md-listen:hover { background: var(--wl-md-btn-hover); }
+/* the animation's replay: a small round arrow in the corner (Noy, 6 Dec 2026: "Play again" covered a word) */
+.w-md-replay { position: absolute; left: 10px; top: 10px; width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .1); border: 1px solid rgba(90, 179, 170, .5); color: var(--wl-md-aqua); cursor: pointer; }
+.w-md-replay:hover { background: rgba(90, 179, 170, .25); color: var(--wl-white); }
+.w-md-replay:focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 2px; }
+.w-md-anim { position: relative; width: 100%; }
+.w-md-narr { display: grid; gap: 14px; justify-items: center; padding: 18px; }
+.w-md-note { margin: 0; font: 600 14px/1.3 var(--wl-font-ui); color: var(--wl-md-muted); }
+.w-md-wave { display: flex; align-items: center; gap: 4px; height: 64px; }
+.w-md-wave i { width: 6px; border-radius: 3px; background: var(--wl-turquoise); opacity: .55; }
+.w-md-wave[data-on="true"] i { opacity: 1; animation: w-md-wave 1s ease-in-out infinite; }
+@keyframes w-md-wave { 50% { transform: scaleY(.35); } }

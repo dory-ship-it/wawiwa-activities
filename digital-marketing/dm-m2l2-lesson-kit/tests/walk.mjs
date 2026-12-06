@@ -158,39 +158,49 @@ await arrive(page, 'K1');
 {
   // (6 Dec 2026) K1 is the bottle range: every bottle, from the keyboard, opens its card (another media kind each
   // time) with the slide's three rows; after the eighth the card offers the table; Next opens with the eighth
-  const dims = S.K1.dimensions;
+  // (kit 0.2.11: the kit's revealGame, mechanic bottles; the parts question, values, insight; Escape closes a card)
+  const dims = S.K1.items;
   const kinds = new Set();
   for (const [i, d] of dims.entries()) {
-    await page.focus(`.br-key[data-dim="${d.id}"]`);
+    await page.focus(`.w-rg-key[data-item="${d.id}"]`);
     await press(page, 'Enter');
-    await page.waitForFunction(() => !document.querySelector('.br-scrim').hidden, { timeout: 6000 });
+    await page.waitForFunction(() => !document.querySelector('.w-rg-scrim').hidden, { timeout: 6000 });
     await wait(900);
-    const c = await page.evaluate(() => ({ title: document.querySelector('.br-title').textContent, q: document.querySelector('.br-q > p:last-child').textContent, chips: [...document.querySelectorAll('.br-chips li')].map((x) => x.textContent), insight: document.querySelector('.br-i > p:last-child').textContent,
-      kind: document.querySelector('.br-card').dataset.kind, label: !!document.querySelector('.br-kind'), media: !!document.querySelector('.br-media > *'), focus: document.activeElement?.dataset.action }));
+    const c = await page.evaluate(() => ({ title: document.querySelector('.w-rg-title').textContent, q: document.querySelector('.w-rg-tile[data-part="question"] > p:last-child').textContent, chips: [...document.querySelectorAll('.w-rg-chips li')].map((x) => x.textContent), insight: document.querySelector('.w-rg-tile[data-part="insight"] > p:last-child').textContent,
+      key: document.querySelector('.w-rg-tile[data-part="insight"]').dataset.tone, kind: document.querySelector('.w-rg-card').dataset.kind, pill: !!document.querySelector('.w-rg-kind'), media: !!document.querySelector('.w-rg-media > *'), focus: document.activeElement?.dataset.action,
+      dialog: document.querySelector('.w-rg-card').getAttribute('role') === 'dialog' && document.getElementById(document.querySelector('.w-rg-card').getAttribute('aria-labelledby')) === document.querySelector('.w-rg-title') }));
     kinds.add(c.kind);
-    expect(c.title === `${d.n} · ${d.name}` && c.q === d.question && c.chips.join('|') === d.values.join('|') && c.insight === d.insight && c.media && !c.label && c.focus === 'rangeBack',
+    expect(c.title === `${d.n} · ${d.name}` && c.q === d.question && c.chips.join('|') === d.values.join('|') && c.insight === d.insight && c.key === 'key' && c.kind === d.media.kind && !c.pill && c.media && c.focus === 'revealBack' && c.dialog,
       `K1 bottle ${d.n}: the card "${c.title}" (${c.kind}) with the slide's question, values and insight, focus on its button`);
     const n = await nextState(page);
     expect(n.locked === (i < dims.length - 1), `K1: Next ${i < dims.length - 1 ? 'still locked' : 'unlocked'} after ${i + 1} of 8`);
     if (i === 0) await expectLayout(page, 'K1 card 01');
     if (d.media.kind === 'narration') {
-      await act(page, '.br-listen');
+      await act(page, '.w-md-listen');
       await wait(400);
-      const playing = await page.evaluate(() => ({ paused: document.querySelector('.br-narr audio').paused, label: document.querySelector('.br-listen').getAttribute('aria-label') }));
-      expect(!playing.paused && playing.label === S.K1.rangeUi.pause, `K1: the narration plays, its button says "${playing.label}"`);
-      await page.focus('[data-action="rangeBack"]');
+      const playing = await page.evaluate(() => ({ paused: document.querySelector('.w-md-narr audio').paused, label: document.querySelector('.w-md-listen').getAttribute('aria-label') }));
+      expect(!playing.paused && playing.label === S.K1.labels.pause, `K1: the narration plays, its button says "${playing.label}"`);
+      await page.focus('[data-action="revealBack"]');
+    }
+    if (i === 0) {
+      // Escape closes the card, focus back on the bottle's key button
+      await press(page, 'Escape');
+      await page.waitForFunction(() => document.querySelector('.w-rg-scrim').hidden);
+      const back = await page.evaluate(() => document.activeElement?.dataset.item);
+      expect(back === d.id, `K1: Escape closes the card, focus back on the key button of "${back}"`);
+      continue;
     }
     await press(page, 'Enter');
     if (i < dims.length - 1) {
-      await page.waitForFunction(() => document.querySelector('.br-scrim').hidden);
-      if (d.media.kind === 'narration') expect(await page.evaluate(() => document.querySelector('.br-narr audio')?.paused !== false), 'K1: closing the card stops the narration');
+      await page.waitForFunction(() => document.querySelector('.w-rg-scrim').hidden);
+      if (d.media.kind === 'narration') expect(await page.evaluate(() => document.querySelector('.w-md-narr audio')?.paused !== false), 'K1: closing the card stops the narration');
     }
   }
   expect(kinds.size >= 6, `K1: the cards vary: ${[...kinds].join(', ')}`);
-  const table = await page.evaluate(() => ({ rows: document.querySelectorAll('.br-table tbody tr').length, key: document.querySelector('.br-key-line')?.textContent }));
+  const table = await page.evaluate(() => ({ rows: document.querySelectorAll('.w-rg-table tbody tr').length, key: document.querySelector('.w-rg-key-line')?.textContent }));
   expect(table.rows === 8 && table.key === S.K1.keyLine, `K1: after the eighth, the table of the slides (${table.rows} rows) and the key line`);
   await expectLayout(page, 'K1 table');
-  await act(page, '[data-action="rangeDone"]');
+  await act(page, '[data-action="revealDone"]');
   await goNext(page);
 }
 await arrive(page, 'S07');
@@ -661,7 +671,7 @@ console.log('\nresume');
 {
   await page.evaluate(() => window.__l4.go('K1'));
   const r = await open('');
-  const b = await r.evaluate(() => ({ at: window.__l4.current, dialog: document.querySelector('.w-dialog-text')?.textContent, visited: document.querySelectorAll('.br-key[data-open="true"]').length }));
+  const b = await r.evaluate(() => ({ at: window.__l4.current, dialog: document.querySelector('.w-dialog-text')?.textContent, visited: document.querySelectorAll('.w-rg-key[data-open="true"]').length }));
   expect(b.at === 'K1' && b.dialog === UI.resumePrompt && b.visited === 8, `reload: back on ${b.at} with "${b.dialog}", the eight broken bottles kept`);
   await press(r, 'Enter');
   expect(!(await r.$('.w-dialog')) && !r.errors.length, 'resume: Enter on Resume closes the prompt, no console errors');

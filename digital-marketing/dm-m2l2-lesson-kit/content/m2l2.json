@@ -174,7 +174,7 @@
         "homeStop": "Next, locked until you open the home practice",
         "last": "Next, locked: this is the last screen of the lesson",
         "podcastStage": "Next, locked until the podcast ends",
-        "bottleRange": "Next, locked until you open all eight bottles"
+        "revealGame": "Next, locked until you open all eight bottles"
       },
       "need": {
         "single": "Choose an answer, then Check.",
@@ -204,7 +204,7 @@
         "check": "Finish the check to continue.",
         "homeStop": "Open the home practice to continue.",
         "podcastStage": "Watch to the end to continue.",
-        "bottleRange": "Open all eight bottles to continue."
+        "revealGame": "Open all eight bottles to continue."
       },
       "needCards": "Place {n} more cards.",
       "needCards1": "Place the last card.",
@@ -1259,8 +1259,8 @@
     {
       "id": "K1",
       "chapter": "ch2",
-      "template": "bottleRange",
-      "locked": "bottleRange",
+      "template": "revealGame",
+      "mechanic": "bottles",
       "step": {
         "verb": "Dimensions",
         "icon": "compass"
@@ -1283,14 +1283,13 @@
       "ground": {
         "kind": "darkblur"
       },
-      "dimensions": [
+      "items": [
         {
           "id": "traffic",
           "n": "01",
           "name": "Traffic volume",
           "icon": "chart-line",
           "question": "Where do we stand against the competition, and what can we do in light of that?",
-          "valuesText": "Very high, high, medium, low, zero",
           "values": [
             "Very high",
             "high",
@@ -1330,7 +1329,6 @@
           "name": "Digital asset scope",
           "icon": "world-www",
           "question": "Are our orders of magnitude comparable? Can we produce content at that range, and in what timeframe?",
-          "valuesText": "Number of websites and webpages",
           "values": [
             "Number of websites and webpages"
           ],
@@ -1349,7 +1347,6 @@
           "name": "Consumer demand",
           "icon": "search",
           "question": "What do our clients want, and who is currently meeting that demand?",
-          "valuesText": "From Google: empirical quantitative data",
           "values": [
             "From Google: empirical quantitative data"
           ],
@@ -1384,7 +1381,6 @@
           "name": "Marketing budgets",
           "icon": "coin",
           "question": "We can now build initial models.",
-          "valuesText": "Levels of financial investment",
           "values": [
             "Levels of financial investment"
           ],
@@ -1403,7 +1399,6 @@
           "name": "Geographical location",
           "icon": "map-pin",
           "question": "Are we focused on the right market?",
-          "valuesText": "Countries and regions",
           "values": [
             "Countries and regions"
           ],
@@ -1421,7 +1416,6 @@
           "name": "Market focus",
           "icon": "target",
           "question": "Does it exist? For us? For our competitors?",
-          "valuesText": "Brands, keywords, messages, content",
           "values": [
             "Brands",
             "keywords",
@@ -1448,7 +1442,6 @@
           "name": "Social network activity",
           "icon": "users",
           "question": "What do we actually have to do?",
-          "valuesText": "Pages, groups, discussions, followers, posts",
           "values": [
             "Pages",
             "groups",
@@ -1469,7 +1462,6 @@
           "name": "Competitors' content strategy",
           "icon": "file-text",
           "question": "What are they doing, and at what volume?",
-          "valuesText": "What content is produced, at what scope, and where it is distributed",
           "values": [
             "What content is produced, at what scope, and where it is distributed"
           ],
@@ -1484,6 +1476,42 @@
           }
         }
       ],
+      "parts": [
+        {
+          "key": "question",
+          "label": "The question",
+          "icon": "help-circle"
+        },
+        {
+          "key": "values",
+          "label": "Possible values",
+          "icon": "eye",
+          "as": "chips"
+        },
+        {
+          "key": "insight",
+          "label": "Required insight",
+          "icon": "lightbulb",
+          "tone": "key"
+        }
+      ],
+      "summary": {
+        "title": "The insights we are required to produce",
+        "cols": [
+          {
+            "key": "name",
+            "label": "Dimension"
+          },
+          {
+            "key": "values",
+            "label": "Possible values"
+          },
+          {
+            "key": "insight",
+            "label": "Required insight"
+          }
+        ]
+      },
       "words": {
         "max": 60,
         "why": "each card shows one dimension word for word from slides 7 to 9 (question, values, insight); the table after the eighth shows all eight rows of slides 8 and 9. Standard practice budget: 35"
@@ -1498,23 +1526,22 @@
         "s9",
         "s8 notes and the trainer guide (the key line)"
       ],
-      "range": {
-        "bg": "assets/img/m2l2/k1-range.jpg",
+      "backdrop": {
+        "src": "assets/img/m2l2/k1-range.jpg",
         "alt": "A Wild West bottle range: eight glass bottles on a plank over two barrels"
       },
-      "rangeUi": {
+      "rail": {
+        "y": 333,
+        "from": 248,
+        "to": 990
+      },
+      "labels": {
         "back": "Back to the bottles",
         "seeAll": "See all eight",
         "done": "Done",
-        "table": "The insights we are required to produce",
-        "cols": [
-          "Dimension",
-          "Possible values",
-          "Required insight"
-        ],
         "count": "{i} of {n}",
         "miss": "Missed. Drag the ball and try again",
-        "throwAt": "Throw at {name}",
+        "open": "Throw at {name}",
         "example": "example",
         "listen": "Listen",
         "pause": "Pause",
@@ -1522,7 +1549,7 @@
         "again": "Listen again",
         "replay": "Play again"
       },
-      "$commentRange": "The bottle range (Noy and Dor, 6 Dec 2026): a reveal game for a screen with a lot of new text. It replaces the dimension map (map + detail views): every bottle hit opens one dimension with a different kind of media, the full table of slides 8 and 9 after the eighth. Prototype rounds: Self- Study/Digital Marketing/M2L2-k1-bottles. Background: assets/img/prompts/k1-range.md."
+      "$commentRange": "The bottle range, on the kit's revealGame (mechanic bottles, kit 0.2.11) (Noy and Dor, 6 Dec 2026): a reveal game for a screen with a lot of new text. It replaces the dimension map (map + detail views): every bottle hit opens one dimension with a different kind of media, the full table of slides 8 and 9 after the eighth. Prototype rounds: Self- Study/Digital Marketing/M2L2-k1-bottles. Background: assets/img/prompts/k1-range.md."
     },
     {
       "id": "S07",
