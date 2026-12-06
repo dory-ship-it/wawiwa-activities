@@ -9,8 +9,11 @@
 // and when the speaker or the caption strip covers any painted slide object (a picture, a filled
 // shape, a button, a video, an input), other than a full-stage background or side panel. With
 // captions on, the strip must also sit below the slide and above the player bar, and the longest real
-// cue of the screen must fit it. Captions must be off when the page loads in English and on in
-// Portuguese (the voices stay English). With no learner name, no text and no title may read ", ?" (or ", !", ", ."),
+// cue of the screen must fit it. Captions must be off when the page loads, except on a Portuguese screen
+// whose voice is still English (no Portuguese audio yet, or an avatar without its lip-synced video): there
+// they must be on. With --narration the voices are checked too: in Portuguese every track must play its
+// Portuguese file when it exists (assets/media/pt-PT/index.json, the lip-synced video) and the English
+// media when it does not, and the screen's timeline must follow the voice that plays. With no learner name, no text and no title may read ", ?" (or ", !", ", ."),
 // hold a doubled space or a leftover {name}; with the name "Dana", screen 33 must read ", Dana?".
 // Text drawn on top of a picture by design (a title over a photo, the table cells over the table art)
 // is not a failure; pass --strict to list those too. Two further rules match the engine's fit pass:
@@ -91,11 +94,26 @@ function chromePath() {
 
 // the caption tracks of a screen, and their cue texts in the language under test
 const LAYOUT = JSON.parse(readFileSync(join(root, 'src/screens/layout.json'), 'utf8'));
-function cuesOf(n) {
+function captionTracks(n) {
   const lay = LAYOUT.screens[n];
   const files = [];
   const walk = (objs) => { for (const o of objs || []) { if (o.video && o.video.captions) files.push(o.video.captions); walk(o.children); } };
-  if (lay) { walk(lay.objects); for (const a of Object.values(lay.audio || {})) if (a.captions) files.push(a.captions); }
+  if (lay) { walk(lay.objects); for (const L of Object.values(lay.layers || {})) walk(L.objects); for (const a of Object.values(lay.audio || {})) if (a.captions) files.push(a.captions); }
+  return files;
+}
+// The Portuguese voices that exist as files (tools/voice.mjs lists them in assets/media/pt-PT/index.json).
+// own: the track plays Portuguese media (its audio, or for an avatar its lip-synced video); else English media.
+const VOICE_INDEX = (() => { try { return JSON.parse(readFileSync(join(root, 'assets/media/pt-PT/index.json'), 'utf8')).tracks || {}; } catch { return {}; } })();
+function voiceOf(lang, id) {
+  const t = lang === 'pt' ? VOICE_INDEX[id] : null;
+  if (!t) return null;
+  const src = t.kind === 'narration' ? t.src : t.lipsync;
+  return { ...t, src, own: !!src && existsSync(join(root, src)) };
+}
+// captions start on only where a Portuguese screen still plays an English voice
+const ccStartsOn = (lang, n) => lang === 'pt' && captionTracks(n).some(id => !(voiceOf(lang, id) || {}).own);
+function cuesOf(n) {
+  const files = captionTracks(n);
   const cues = [];
   for (const f of files) for (const block of readFileSync(join(root, `${CAPTIONS_DIR[LANG]}/${f}.vtt`), 'utf8').replace(/\r\n/g, '\n').split(/\n\n+/)) {
     const lines = block.split('\n').filter(Boolean); const i = lines.findIndex(l => l.includes('-->'));
@@ -244,7 +262,7 @@ const FIT_CHANGES = `(function () {
 
 // Walks every layer, timeline stop and state of the current screen, auditing each. Uses the engine's
 // test hook (window.__aifePlayer) when present; without it only the base state is audited.
-const ENUMERATE = `(async function (STRICT, LANG, CUE) {
+const ENUMERATE = `(async function (STRICT, LANG, CUE, CC_ON) {
   const audit = ${AUDIT};
   const fitChanges = ${FIT_CHANGES};
   const P = window.__aifePlayer; const inst = P && P.current && P.current.inst;
@@ -253,10 +271,10 @@ const ENUMERATE = `(async function (STRICT, LANG, CUE) {
   const settle = async () => { document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); await frame(); if (P && P.fitNow) P.fitNow(); await frame(); };
   const check = async (state) => { await settle(); results.push(Object.assign({ state }, audit(STRICT), { changes: fitChanges() })); };
   await check('base');
-  // P5.1: captions start off in English (as the original) and on in Portuguese (the voices stay English);
+  // captions start off (as the original), except on a Portuguese screen whose voice is still English;
   // no title reads ", ?" or holds a doubled space or a leftover {name}
-  const ccDefault = LANG === 'pt';
-  if (P && P.cc !== ccDefault) results[0].fails.push({ id: 'captions', kind: 'captions-default', text: '', detail: 'captions are ' + (P.cc ? 'on' : 'off') + ' when the page loads; in ' + LANG + ' they must start ' + (ccDefault ? 'on' : 'off') });
+  const ccDefault = CC_ON;
+  if (P && P.cc !== ccDefault) results[0].fails.push({ id: 'captions', kind: 'captions-default', text: '', detail: 'captions are ' + (P.cc ? 'on' : 'off') + ' when the screen opens; in ' + LANG + ' they must start ' + (ccDefault ? 'on (its voice is English)' : 'off') + ' here' });
   if (P && P.lang !== LANG) results[0].fails.push({ id: 'lang', kind: 'wrong-language', text: '', detail: 'the page shows ' + P.lang + ', asked for ' + LANG });
   for (const t of [document.title, ...Array.from(document.querySelectorAll('.menu-item[aria-current="true"] .t')).map(e => e.textContent)]) {
     if (/,\s*[?!.]/.test(t) || /\S {2,}\S/.test(t) || t.includes('{name}')) results[0].fails.push({ id: 'title', kind: 'title-name', text: t.slice(0, 40), detail: 'title reads "' + t + '"' });
@@ -333,6 +351,48 @@ const NARRATION_CHECK = `(async function () {
   out.stateAfterResume = btn.dataset.state;
   return out;
 })`;
+// The voices of the screen on the page: what each track plays and the timeline the screen runs.
+const VOICE_STATE = `(function () {
+  const P = window.__aifePlayer; const inst = P && P.current && P.current.inst;
+  if (!inst || !inst.tracks) return null;
+  const out = { tracks: {}, timeline: (inst.timeline || []).map(e => e.t), base: (inst.lay.timeline || []).map(e => e.t) };
+  for (const [id, t] of inst.tracks) {
+    const m = inst.media.get(id); const n = inst.nodes.get(id);
+    const played = (inst.lay.timeline || []).findIndex(e => e.actions.some(a => a.play === id));
+    out.tracks[id] = { own: !!t.own, src: m ? decodeURIComponent(new URL(m.getAttribute('src'), location.href).pathname) : null,
+      startIndex: played, autoplay: !!(n && n.obj.kind === 'video' && n.obj.video && n.obj.video.autoplay && !n.obj.hidden) };
+  }
+  return out;
+})()`;
+// → problems (strings). In English, and for a track without Portuguese media, everything is the original's.
+function voiceProblems(n, vs) {
+  const out = [];
+  if (!vs) return out;
+  const enMedia = CONTENT.en.screens[n - 1].media || {};
+  const segs = [];
+  for (const [id, t] of Object.entries(vs.tracks)) {
+    const v = voiceOf(LANG, id);
+    const want = v && v.own ? v.src : (enMedia[id] || {}).src;
+    if (!t.src || !want || !t.src.endsWith('/' + want)) out.push(`${id} plays ${t.src}, expected ${want}${v && v.own ? ' (its Portuguese media exists)' : ' (the English media: no Portuguese media for it yet)'}`);
+    if (t.own !== !!(v && v.own)) out.push(`${id}: the page says ${t.own ? 'Portuguese' : 'English'} media, the files say ${v && v.own ? 'Portuguese' : 'English'}`);
+    if (v && v.own && (t.startIndex >= 0 || t.autoplay)) segs.push({ id, v, baseStart: t.startIndex >= 0 ? vs.base[t.startIndex] : 0, start: t.startIndex >= 0 ? vs.timeline[t.startIndex] : 0 });
+  }
+  if (vs.timeline.length !== vs.base.length) { out.push(`the timeline has ${vs.timeline.length} events, the original ${vs.base.length}`); return out; }
+  if (!segs.length) { if (vs.timeline.some((t, i) => t !== vs.base[i])) out.push(`the timeline was re-timed (${vs.timeline.join(',')}) although no track plays Portuguese media (original: ${vs.base.join(',')})`); return out; }
+  segs.sort((a, b) => a.baseStart - b.baseStart);
+  for (let i = 1; i < vs.timeline.length; i++) if (vs.timeline[i] < vs.timeline[i - 1]) out.push(`timeline out of order after re-timing: ${vs.timeline.join(',')}`);
+  vs.base.forEach((bt, i) => {
+    const seg = [...segs].reverse().find(s => bt >= s.baseStart);
+    if (!seg) { if (vs.timeline[i] !== bt) out.push(`event at ${bt} ms comes before any Portuguese voice and moved to ${vs.timeline[i]}`); return; }
+    // an event keeps its place among the cues of the voice it follows: said during cue k in English, shown during cue k in Portuguese
+    const c = seg.v.cues, en = bt - seg.baseStart, pt = vs.timeline[i] - seg.start, last = c[c.length - 1];
+    if (en >= last.enEnd) { if (Math.abs((pt - last.ptEnd) - (en - last.enEnd)) > 2) out.push(`event at ${bt} ms (${en - last.enEnd} ms after the English voice stops) is ${pt - last.ptEnd} ms after the Portuguese voice stops`); return; }
+    let k = -1; while (k + 1 < c.length && en >= c[k + 1].enStart) k++;
+    const lo = k < 0 ? 0 : c[k].ptStart, hi = k + 1 < c.length ? c[k + 1].ptStart : last.ptEnd;
+    if (pt < lo - 2 || pt > hi + 2) out.push(`event at ${bt} ms falls in English cue ${k + 1} of ${seg.id} but lands at ${pt} ms of the Portuguese voice, outside that cue (${lo} to ${hi} ms)`);
+  });
+  return out;
+}
 // the keyboard part needs real key presses (a synthetic keydown does not activate a button)
 const FIRST_NARRATION = `(function () { const inst = window.__aifePlayer.current.inst; const m = inst.media.get(inst.lay.narration[0]); return { paused: m.paused, ended: m.ended }; })()`;
 async function keyboardCheck(page, nr) {
@@ -449,8 +509,9 @@ async function languageChecks(page, base) {
           if (snap.title !== `${sc.title} · ${CONTENT[lang].course.shortTitle}`) errs.push(`${what}: tab title "${snap.title}"`);
           if (snap.menuTitle !== sc.title) errs.push(`${what}: menu title "${snap.menuTitle}", expected "${sc.title}"`);
           if (snap.menuCount !== 22) errs.push(`${what}: ${snap.menuCount} menu entries`);
-          if (snap.cc !== (lang === 'pt') || snap.ccPressed !== String(lang === 'pt')) errs.push(`${what}: captions ${snap.cc ? 'on' : 'off'}, must start ${lang === 'pt' ? 'on' : 'off'}`);
-          if (snap.ccLabel !== T(lang, lang === 'pt' ? 'Hide captions' : 'Show captions')) errs.push(`${what}: CC label "${snap.ccLabel}"`);
+          const ccOn = ccStartsOn(lang, n);
+          if (snap.cc !== ccOn || snap.ccPressed !== String(ccOn)) errs.push(`${what}: captions ${snap.cc ? 'on' : 'off'}, must start ${ccOn ? 'on' : 'off'} on this screen`);
+          if (snap.ccLabel !== T(lang, ccOn ? 'Hide captions' : 'Show captions')) errs.push(`${what}: CC label "${snap.ccLabel}"`);
           if (snap.next.toUpperCase() !== T(lang, 'Next').toUpperCase() || snap.prev.toUpperCase() !== T(lang, 'Prev').toUpperCase() || snap.menu.toUpperCase() !== T(lang, 'Menu').toUpperCase() || snap.nextAria !== T(lang, 'Next')) errs.push(`${what}: player labels "${snap.menu}" "${snap.prev}" "${snap.next}"`);
           if (snap.narr !== T(lang, 'Play narration') && snap.narr !== T(lang, 'Pause narration')) errs.push(`${what}: speaker label "${snap.narr}"`);
           if (!new RegExp(`[?&]lang=${lang}(&|$)`).test(snap.search) || !new RegExp(`[?&]screen=${n}(&|$)`).test(snap.search)) errs.push(`${what}: address "${snap.search}"`);
@@ -497,7 +558,10 @@ async function main() {
   const page = await browser.newPage();
   // keep the test local and quick: no YouTube, no video/audio bytes unless the narration check needs them
   await page.setRequestInterception(true);
-  page.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) || (!NARRATION && /\.(mp4|mp3)(\?|$)/.test(u))) r.abort(); else r.continue(); });
+  // (a HEAD request only asks whether a file exists: the page looks for the lip-synced videos that way.
+  // Portuguese media is always let through: a Portuguese file that fails to load makes the page fall back to English.)
+  const skipMedia = !NARRATION && !(LANG === 'pt' && Object.keys(VOICE_INDEX).length);
+  page.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) || (skipMedia && r.method() !== 'HEAD' && /\.(mp4|mp3)(\?|$)/.test(u))) r.abort(); else r.continue(); });
   page.on('pageerror', (e) => console.error('  page error:', e.message));
 
   const all = []; let failures = 0, states = 0;
@@ -525,7 +589,9 @@ async function main() {
       for (const n of SCREENS) {
         await page.goto(url(base, n), { waitUntil: 'load' });
         await ready(page);
-        const results = await page.evaluate(`${ENUMERATE}(${STRICT}, ${JSON.stringify(LANG)}, ${JSON.stringify(longestCue(n))})`);
+        // what the voices of this screen are, read before the audit below stops its timeline
+        const vs = NARRATION ? await page.evaluate(VOICE_STATE) : null;
+        const results = await page.evaluate(`${ENUMERATE}(${STRICT}, ${JSON.stringify(LANG)}, ${JSON.stringify(longestCue(n))}, ${ccStartsOn(LANG, n)})`);
         const bad = results.flatMap(r => r.fails.map(f => ({ ...f, state: r.state })));
         states += results.length; failures += bad.length;
         const changes = []; { const seen = new Set(); for (const r of results) for (const c of r.changes || []) { const k = c.id + '|' + c.what; if (!seen.has(k)) { seen.add(k); changes.push({ ...c, state: r.state }); } } }
@@ -541,7 +607,11 @@ async function main() {
           const ok = nr.shown === nr.expected && (!nr.shown || (nr.playingAfterPlay && nr.pausedAfterClick && nr.stayedPaused && nr.resumedFromSamePoint && nr.spacePauses && nr.enterResumes && nr.stateAfterPlay === 'playing' && nr.stateAfterPause === 'paused' && nr.labelAfterPlay === T(LANG, 'Pause narration') && nr.labelAfterPause === T(LANG, 'Play narration')));
           if (!ok) failures++;
           all[all.length - 1].narration = nr;
-          console.log(`    narration: ${nr.shown ? 'speaker shown' : 'no speaker'}${nr.expected ? ' (narrated: ' + nr.ids.join(',') + ')' : ' (not narrated)'} ${ok ? '✓' : '✗ ' + JSON.stringify(nr)}`);
+          const vp2 = voiceProblems(n, vs); failures += vp2.length;
+          all[all.length - 1].voices = vs;
+          const voiced = vs ? Object.entries(vs.tracks).map(([id, t]) => `${id} ${t.own ? 'Portuguese' : 'English'}`).join(', ') : '';
+          console.log(`    narration: ${nr.shown ? 'speaker shown' : 'no speaker'}${nr.expected ? ' (narrated: ' + nr.ids.join(',') + ')' : ' (not narrated)'} ${ok ? '✓' : '✗ ' + JSON.stringify(nr)}${voiced && nr.expected ? `; voices: ${voiced}${vs.timeline.some((t, i) => t !== vs.base[i]) ? '; timeline ' + vs.base.join(',') + ' → ' + vs.timeline.join(',') : ''} ${vp2.length ? '' : '✓'}` : ''}`);
+          for (const e of vp2) console.log('    ✗ voices: ' + e);
         }
       }
     }
@@ -574,6 +644,12 @@ async function main() {
       }
     }
     if (NAV) failures += await languageChecks(page, base);
+    {
+      const ids = [...new Set(SCREENS.flatMap(n => (LAYOUT.screens[n] && LAYOUT.screens[n].narration) || []))];
+      const own = ids.filter(id => (voiceOf('pt', id) || {}).own);
+      const waiting = ids.filter(id => VOICE_INDEX[id] && VOICE_INDEX[id].kind === 'avatar' && !(voiceOf('pt', id) || {}).own);
+      console.log(`Portuguese voices on disk: ${own.length} of ${ids.length} tracks play Portuguese media${own.length ? ' (' + own.join(', ') + ')' : ''}; ${ids.length - own.length} play the English media with Portuguese captions on${waiting.length ? ' (avatars waiting for their lip-synced video: ' + waiting.join(', ') + ')' : ''}.`);
+    }
     console.log(`\n${failures === 0 ? 'OK' : 'FAILED'} [${LANG}]: ${SCREENS.length} screens × ${VIEWPORTS.length} sizes, ${states} states audited, ${failures} failure${failures === 1 ? '' : 's'}.`);
     if (JSON_OUT) writeFileSync(JSON_OUT, JSON.stringify(all, null, 1));
     process.exitCode = failures ? 1 : 0;

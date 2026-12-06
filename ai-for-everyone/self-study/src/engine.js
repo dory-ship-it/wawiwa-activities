@@ -29,11 +29,15 @@ const ICON = {
 
 /* ---- languages ----
    Which one shows: ?lang=pt / ?lang=en in the URL wins; otherwise the last choice made with the button
-   (localStorage, key aife-ss-lang); otherwise English. The voices stay English, so Portuguese starts with
-   its captions on; English starts with them off, as the original. */
+   (localStorage, key aife-ss-lang); otherwise English.
+   Voices: English plays the original media. Portuguese has its own voices (tools/voice.mjs writes them and
+   lists them in assets/media/pt-PT/index.json): a narration track listed there plays its Portuguese audio; an
+   avatar track plays its lip-synced video once that file exists. A track that has neither yet plays the
+   English media. Captions start off, as the original, except on a Portuguese screen that still plays an
+   English voice: there they start on. The CC button toggles everywhere, and a choice made with it stays. */
 const LANGS = {
-  en: { file: 'aife.en.json', html: 'en', captions: 'en', switchTo: 'pt', ccDefault: false, fonts: [] },
-  pt: { file: 'aife.pt-PT.json', html: 'pt-PT', captions: 'pt-PT', switchTo: 'en', ccDefault: true, fonts: ["16px 'AIFE Sans PT'", "700 16px 'Open Sans'"] },
+  en: { file: 'aife.en.json', html: 'en', captions: 'en', switchTo: 'pt', voices: null, fonts: [] },
+  pt: { file: 'aife.pt-PT.json', html: 'pt-PT', captions: 'pt-PT', switchTo: 'en', voices: 'assets/media/pt-PT/index.json', fonts: ["16px 'AIFE Sans PT'", "700 16px 'Open Sans'"] },
 };
 const LANG_KEY = 'aife-ss-lang';
 function initialLang() {
@@ -51,6 +55,32 @@ function loadContent(lang) {
       .catch((e) => { delete contentCache[lang]; throw e; });
   }
   return contentCache[lang];
+}
+// The language's own voices: { trackId: { kind, src, own, cues: [{ enStart, enEnd, ptStart, ptEnd }] } }.
+// own = the media of this language is there to play (src); not own = the English media plays, and "cues"
+// still gives its captions their English times. Any failure means no voices: the page plays English.
+const voiceCache = {};
+const fileExists = (p) => fetch(new URL('../' + p, import.meta.url), { method: 'HEAD', cache: 'no-cache' }).then(r => r.ok).catch(() => false);
+function loadVoices(lang) {
+  const index = LANGS[lang].voices;
+  if (!index) return Promise.resolve({});
+  if (!voiceCache[lang]) {
+    voiceCache[lang] = (async () => {
+      const out = {};
+      try {
+        const r = await fetch(new URL('../' + index, import.meta.url), { cache: 'no-cache' });
+        if (!r.ok) return out;
+        const tracks = (await r.json()).tracks || {};
+        await Promise.all(Object.entries(tracks).map(async ([id, t]) => {
+          if (!t || !Array.isArray(t.cues) || !t.cues.length) return;
+          if (t.kind === 'narration' && t.src) out[id] = { kind: t.kind, cues: t.cues, src: t.src, own: true };
+          else if (t.kind === 'avatar' && t.lipsync) { const own = await fileExists(t.lipsync); out[id] = { kind: t.kind, cues: t.cues, src: own ? t.lipsync : null, own }; }
+        }));
+      } catch { /* no index, or it cannot be read: English voices */ }
+      return out;
+    })();
+  }
+  return voiceCache[lang];
 }
 // the language's own web fonts, loaded before its text is laid out (the text-fit pass measures with them)
 const loadFonts = (lang) => Promise.all(LANGS[lang].fonts.map(f => document.fonts.load(f))).catch(() => { /* fallback fonts */ });
@@ -72,15 +102,16 @@ const h = (tag, attrs = {}, html = '') => {
 
 export async function boot(root) {
   const lang = initialLang();
-  const [content, layout, paths] = await Promise.all([
+  const [content, voices, layout, paths] = await Promise.all([
     loadContent(lang),
+    loadVoices(lang),
     fetch(new URL('./screens/layout.json', import.meta.url)).then(r => { if (!r.ok) throw new Error('layout.json not found'); return r.json(); }),
     loadPaths(),
   ]);
   UI = content.ui || {};
   document.documentElement.lang = LANGS[lang].html;
   await loadFonts(lang);
-  const player = new Player(root, content, layout, paths, lang);
+  const player = new Player(root, content, layout, paths, lang, voices);
   player.mount();
   window.__aifePlayer = player; // test hook (tools/test-fit.mjs walks layers and states through it)
   return player;
@@ -99,13 +130,19 @@ function loadPaths() {
 }
 
 class Player {
-  constructor(root, content, layout, paths, lang) {
+  constructor(root, content, layout, paths, lang, voices) {
     this.root = root;
     this.lang = lang;
     this.content = content;
+    this.voices = voices || {};
     this.layoutData = layout;
     this.paths = paths;
-    this.cc = LANGS[lang].ccDefault; // English: off until the CC button turns them on (the original's displayCaptions = false); Portuguese: on
+    // Captions: off until the CC button turns them on (the original's displayCaptions = false), except on a
+    // screen that says they should start on (Portuguese, while its voice is still English). A choice made
+    // with the button (ccUser) wins on every screen until the language changes.
+    this.cc = false;
+    this.ccUser = null;
+    this.ccDefault = false;
     this.captionsAvailable = false; // the current screen has captioned media (the CC button shows)
     this.ccListeners = new Set();
     this.submitHandler = null;
@@ -125,13 +162,15 @@ class Player {
       go: (n) => this.go(n),
       asset: (p) => new URL('../' + p, import.meta.url).href,
       captionPath: (id) => `assets/captions/${LANGS[this.lang].captions}/${id}.vtt`, // captions are per language
+      dubbed: () => !!LANGS[this.lang].voices, // this language has voices of its own (the original media is not its voice)
+      voice: (id) => this.voices[id] || null,   // the track's entry in this language's voices, or null
       name: nameStore,
       withName: (t) => withName(t, nameStore.get()),
       withNameRuns: (runs) => withNameRuns(runs, nameStore.get()),
       hideNav: (hidden) => this.setNavHidden(hidden),
       setNavHidden: (hidden) => this.setNavHidden(hidden),
       setSubmit: (fn) => this.setSubmit(fn),
-      setCaptionsAvailable: (on) => { this.captionsAvailable = on; this.ccBtn.style.display = on ? '' : 'none'; this.layout(); },
+      setCaptionsAvailable: (on, startOn = false) => { this.captionsAvailable = on; this.ccDefault = !!(on && startOn); this.ccBtn.style.display = on ? '' : 'none'; this.applyCaptions(); this.layout(); },
       cc: { get: () => this.cc, on: (cb) => { this.ccListeners.add(cb); return () => this.ccListeners.delete(cb); } },
       caption: { set: (text) => { this.capStrip.textContent = text || ''; } },
       narration: { set: (list, opts) => this.setNarration(list, opts), clear: () => this.clearNarration() },
@@ -261,13 +300,14 @@ class Player {
     if (!LANGS[lang] || lang === this.lang || this.switching) return;
     this.switching = true;
     try {
-      const content = await loadContent(lang);
+      const [content, voices] = await Promise.all([loadContent(lang), loadVoices(lang)]);
       await loadFonts(lang);
       this.lang = lang;
       this.content = content;
+      this.voices = voices;
       this.screens = content.screens;
       if (remember) { try { localStorage.setItem(LANG_KEY, lang); } catch { /* storage blocked: the choice lasts for this visit */ } }
-      this.cc = LANGS[lang].ccDefault;
+      this.ccUser = null; // captions start again the way this language starts them
       this.applyLanguage();
       this.go(this.index, { keepFocus: true });
       this.layout();
@@ -437,10 +477,17 @@ class Player {
     this.submitBtn.style.display = fn ? '' : 'none';
   }
   toggleCaptions() {
-    this.cc = !this.cc;
-    this.syncCaptionsButton();
-    for (const cb of this.ccListeners) cb(this.cc);
+    this.ccUser = !this.cc;
+    this.applyCaptions();
     this.layout(); // the caption strip under the slide comes and goes with the captions
+  }
+  // captions are on when the learner chose so with the button, else when this screen starts with them on
+  applyCaptions() {
+    const cc = this.ccUser === null ? this.ccDefault : this.ccUser;
+    const changed = cc !== this.cc;
+    this.cc = cc;
+    this.syncCaptionsButton();
+    if (changed) for (const cb of this.ccListeners) cb(cc);
   }
   syncCaptionsButton() {
     this.ccBtn.setAttribute('aria-pressed', String(this.cc));
