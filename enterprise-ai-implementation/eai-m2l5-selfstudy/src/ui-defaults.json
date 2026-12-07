@@ -1,0 +1,104 @@
+{
+  "$comment": "Kit 0.2.0: the kit's default learner strings. src/engine.js loadContent merges them UNDER the lesson's ui (content.ui): the lesson's own words always win; a key the lesson lacks comes from here. Kit file: edit it in _selfstudy-kit, never in a lesson.",
+  "feedback": {
+    "tryAgain": "Not quite. Try again.",
+    "changeRed": "Move the red ones, then Check again.",
+    "wrongBack": "The wrong ones went back. Place them again, then Check.",
+    "wrongCleared": "The wrong ones were cleared. Choose again, then Check."
+  },
+  "warmup": {
+    "prompt": "Pick one. Any answer is fine.",
+    "guess": "Your guess"
+  },
+  "drag": {
+    "placedHelp": "Press Enter to take it back, then place it again.",
+    "takenBack": "Taken back: {item}. Choose a place for it."
+  },
+  "checkWhy": {
+    "one": "Choose one first",
+    "place": "Place every card to continue",
+    "red": "Move the red ones first",
+    "highlight": "Use every marker first",
+    "spotCard": "Click a card first"
+  },
+  "footer": {
+    "locked": {
+      "highlight": "Next, locked until you check your card",
+      "spotCard": "Next, locked until you check your answer",
+      "voices": "Next, locked until you answer every voice and the sentence",
+      "gauge": "Next, locked until every row has an answer",
+      "podcastStage": "Next, locked until the podcast ends",
+      "revealGame": "Next, locked until you open every piece"
+    },
+    "need": {
+      "highlight": "Mark every field, then Check.",
+      "spotCard": "Click a card, then Check.",
+      "voices": "Answer every voice, then the sentence.",
+      "gauge": "Give every row a score, or ask.",
+      "podcastStage": "Watch to the end to continue.",
+      "revealGame": "Open every piece to continue."
+    },
+    "needLeft": "{n} more to go.",
+    "needLeft1": "One more to go."
+  },
+  "media": {
+    "example": "example",
+    "listen": "Listen",
+    "pause": "Pause",
+    "resume": "Resume",
+    "again": "Listen again",
+    "replay": "Play again"
+  },
+  "revealGame": {
+    "count": "{i} of {n}",
+    "back": "Back to the game",
+    "seeAll": "See them all",
+    "done": "Done",
+    "summary": "All of them together",
+    "colName": "Name",
+    "colText": "What it is",
+    "open": "Open {name}",
+    "bottles": {
+      "hint": "Drag the ball, aim at a bottle, let go",
+      "back": "Back to the bottles",
+      "miss": "Missed. Drag the ball and try again",
+      "open": "Throw at {name}"
+    }
+  },
+  "podcastStage": {
+    "controls": "Podcast controls",
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Seek",
+    "seekText": "{t} of {d}",
+    "seekAhead": "You can move ahead only to the part you have already watched.",
+    "speed": "Playback speed {x} times. Press to change.",
+    "speedChip": "{x}×",
+    "captions": "Captions",
+    "ccChip": "CC",
+    "transcript": "Transcript",
+    "points": "The points of the talk",
+    "tile": "Point {n} of {total}: {name}. Play from here",
+    "tileLater": "Point {n} of {total}: {name}. Not heard yet",
+    "card": "Point {n}: {name}. {text}"
+  },
+  "dm": {
+    "chooseFirst": "Choose one first"
+  },
+  "result": {
+    "chapterRow": "Chapter {c} · {title}",
+    "missed": "{n} missed",
+    "review": "Review Chapter {n}",
+    "notPassed": "Not passed",
+    "passed": "Passed"
+  },
+  "highlight": {
+    "kept": "{n} right and kept.",
+    "again": "Mark {names} again, then Check.",
+    "and": "and",
+    "markAgain": "Mark again",
+    "keptSr": "kept",
+    "was": "Your pick:",
+    "right": "Right:"
+  }
+}

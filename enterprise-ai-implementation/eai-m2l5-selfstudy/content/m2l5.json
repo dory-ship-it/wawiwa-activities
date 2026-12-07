@@ -1,0 +1,3559 @@
+{
+  "$comment": "EAI M2 L5 self-study (ROI: Quantitative and Qualitative). Every word the learner sees. Chapter 1 built 6 Dec 2026 (skill pilot); the other chapters follow planning/BOARD.md after Noy approves chapter 1.",
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "eai-m2l5-selfstudy",
+    "code": "M2L5",
+    "program": "Enterprise AI Implementation Specialist",
+    "module": "Module 2",
+    "title": "ROI: Quantitative and Qualitative",
+    "lang": "en",
+    "dir": "ltr",
+    "contentVersion": "Build 1, 6 Dec 2026: chapter 1 (O1 to O5) for the first-chapter gate; kit 0.2.10",
+    "slice": [
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5",
+      "W2",
+      "A2",
+      "B1",
+      "B2a",
+      "B2k",
+      "B2",
+      "W3",
+      "C1",
+      "C1b",
+      "C2",
+      "W4",
+      "D1",
+      "D2",
+      "D2b",
+      "D3",
+      "W5",
+      "V2",
+      "E1",
+      "E0",
+      "E2",
+      "W6",
+      "G1",
+      "G2",
+      "G3",
+      "W7",
+      "F2",
+      "H2",
+      "H3",
+      "F3",
+      "F4",
+      "R1",
+      "END"
+    ],
+    "completion": {
+      "rule": "finish",
+      "passMark": 70,
+      "$comment": "Pass mark 70, one attempt, no retake (STANDARD 1.5)."
+    },
+    "lmsReport": {
+      "skip": []
+    }
+  },
+  "ui": {
+    "buttons": {
+      "check": "Check",
+      "hint": "Hint",
+      "continue": "Continue",
+      "open": "Open the workbook",
+      "play": "Play",
+      "replay": "Replay segment",
+      "close": "Close",
+      "resume": "Resume",
+      "startOver": "Start over",
+      "cancel": "Cancel",
+      "captionsOn": "Captions on",
+      "captionsOff": "Captions off",
+      "transcript": "Transcript",
+      "yes": "Yes",
+      "startLesson": "Start the lesson",
+      "showMe": "Show me how",
+      "openWorkbook": "Open the workbook",
+      "explore": "Explore",
+      "done": "Done",
+      "canAnswer": "I can answer",
+      "gap": "Gap",
+      "allDimensions": "All dimensions",
+      "nextItem": "Next: {name}",
+      "no": "No",
+      "nextQuestion": "Next question",
+      "finishCheck": "Finish the check",
+      "nextAnswer": "Next answer",
+      "retake": "Retake now",
+      "backToCheck": "Back to the check",
+      "openHomework": "Open the home practice",
+      "nextRound": "Next round",
+      "nextStage": "Show the next stage",
+      "nextSentence": "Show the next sentence",
+      "send": "Send",
+      "fillColumn": "Fill this column",
+      "why": "Why?",
+      "save": "Save",
+      "nextSituation": "Next situation",
+      "add": "Add an AI agent to the Northeast",
+      "part": "Next part",
+      "openLibrary": "Open the library",
+      "nextIdea": "Next idea",
+      "addAuto": "Add payment automation",
+      "nextCause": "Next cause",
+      "copy": "Copy",
+      "copied": "Copied",
+      "notYet": "Not yet",
+      "reopenWorkbook": "Open it again"
+    },
+    "attempts": {
+      "label": "Attempt {i} of {n}"
+    },
+    "ghost": {
+      "pickOne": "Pick one",
+      "pickTwo": "Pick two"
+    },
+    "header": "Lesson 3 · The Challenge, then Opportunity Framework",
+    "moduleMap": {
+      "today": "Today",
+      "clickToOpen": "Click to open",
+      "label": "The six lessons of Module 2",
+      "status": {
+        "done": "done",
+        "today": "today, current",
+        "next": "to come"
+      }
+    },
+    "feedback": {
+      "correctPrefix": "Correct.",
+      "wrongPrefix": "Not quite.",
+      "oneOfTwo": "One of two.",
+      "revealed": "Not quite. Here is the right answer.",
+      "revealedPlaces": "Here are the right places.",
+      "allPlaced": "Every card is in its place.",
+      "allPlacedNow": "Every card is in its place now.",
+      "srCorrect": "Correct answer.",
+      "srWrong": "Incorrect answer.",
+      "srWrongFinal": "Incorrect answer.",
+      "srNeutral": "Answer recorded.",
+      "wrongBack": "The wrong ones went back. Place them again, then Check."
+    },
+    "footer": {
+      "previous": "Previous",
+      "next": "Next",
+      "locked": {
+        "single": "Next, locked until you check your answer",
+        "sortDeck": "Next, locked until every card is placed",
+        "video": "Next, locked until the video ends and every stop is answered",
+        "openWorkbook": "Next, locked until you open the workbook",
+        "bring": "Next, locked until you open all three rows",
+        "questionTiles": "Next, locked until you answer all four questions",
+        "questionCards": "Next, locked until you mark all six questions",
+        "dimensionMap": "Next, locked until you explore all eight dimensions",
+        "goalCards": "Next, locked until you open all five goal types",
+        "default": "Next, locked until you finish this screen",
+        "checklist": "Next, locked until you mark at least one challenge and press Done",
+        "revealTable": "Next, locked until you open all nine channels",
+        "quiz": "Next, locked until all three rounds are answered",
+        "builder": "Next, locked until all five columns are filled",
+        "client": "Next, locked until you answer the three questions of the client",
+        "caseFile": "Next, locked until you commit to an answer",
+        "podcast": "Next, locked until the audio ends",
+        "call": "Next, locked until the call ends",
+        "poll": "Next, locked until you choose",
+        "funnelCalc": "Next, locked until you change the number of sales once",
+        "dataTable": "Next, locked until all three rounds are answered",
+        "infographic": "Next, locked until you open four elements of the plan",
+        "fields": "Next, locked until every row has its card and is checked",
+        "check": "Next, locked until you finish the check",
+        "homeStop": "Next, locked until you open the home practice",
+        "last": "Next, locked: this is the last screen of the lesson",
+        "prep": "Next, locked until you save the pain you will follow",
+        "whys": "Next, locked until you reach the root cause",
+        "card": "Next, locked until you save your card",
+        "flowCompare": "Next, locked until you add the agent",
+        "reveal": "Next, locked until you open every part",
+        "whysPractice": "Next, locked until you reach the root",
+        "fishbone": "Next, locked until every cause is on its bone",
+        "pair": "Next, locked until you answer every situation",
+        "tiles": "Next, locked until you open all four categories",
+        "tenCards": "Next, locked until you turn your pains into cards",
+        "gate": "Next, locked until you see all three ideas",
+        "voices": "Next, locked until you answer every voice and the sentence",
+        "tiers": "Next, locked until you finish this screen",
+        "gauge": "Next, locked until every row has an answer",
+        "download": "Next, locked until you download your cards",
+        "aiFlags": "Next, locked until you flag every field that needs a fix",
+        "selfCheck": "Next, locked until every line has an answer",
+        "spotCard": "Next, locked until you check your answer",
+        "highlight": "Next, locked until you check your card"
+      },
+      "need": {
+        "single": "Choose an answer, then Check.",
+        "sortDeck": "Drag every card to continue.",
+        "video": "Watch to the end to continue.",
+        "stop": "Answer the question to go on.",
+        "openWorkbook": "Open the workbook to continue.",
+        "bring": "Open all three rows to continue.",
+        "questionTiles": "Answer all four questions to continue.",
+        "questionCards": "Mark all six questions to continue.",
+        "dimensionMap": "Explore all eight dimensions to continue.",
+        "goalCards": "Open all five goal types to continue.",
+        "default": "Finish this screen to continue.",
+        "checklist": "Mark at least one challenge, then press Done.",
+        "revealTable": "Open all nine channels to continue.",
+        "quiz": "Answer all three rounds to continue.",
+        "builder": "Fill all five columns to continue.",
+        "client": "Answer the three questions to continue.",
+        "caseFile": "Choose an answer, then Check.",
+        "podcast": "Listen to the end to continue.",
+        "call": "Answer the call and listen to the end to continue.",
+        "poll": "Choose one to continue.",
+        "funnelCalc": "Change the number of sales once to continue.",
+        "dataTable": "Answer all three rounds to continue.",
+        "infographic": "Open four elements to continue.",
+        "fields": "Choose a card for every row, then Check.",
+        "check": "Finish the check to continue.",
+        "homeStop": "Open the home practice to continue.",
+        "prep": "Write and save your pain for today.",
+        "whys": "Ask why until you reach the root cause.",
+        "card": "Fill the lit rows, then Save.",
+        "flowCompare": "Add the agent to see what happens.",
+        "reveal": "Open every part to continue.",
+        "whysPractice": "Pick the next why at every level.",
+        "fishbone": "Drag every cause onto its bone.",
+        "pair": "Answer every situation to continue.",
+        "tiles": "Open all four categories to continue.",
+        "tenCards": "Turn your pains into cards to continue.",
+        "gate": "Open the next idea to continue.",
+        "voices": "Answer every voice, then the sentence.",
+        "gauge": "Give every row a score, or Ask IT.",
+        "download": "Download your cards to continue.",
+        "aiFlags": "Flag every field that needs a fix.",
+        "selfCheck": "Answer every line to continue.",
+        "spotCard": "Click a card, then Check.",
+        "highlight": "Mark all four fields, then Check."
+      },
+      "needCards": "Place {n} more cards.",
+      "needCards1": "Place the last card.",
+      "upNext": "Up next: {what}",
+      "upNextChapter": "Up next: Chapter {n}, {title}",
+      "needLeft": "{n} more to go.",
+      "needLeft1": "One more to go.",
+      "needTiles": "{n} more to open.",
+      "needTiles1": "One more to open."
+    },
+    "marks": {
+      "yours": "Your answer",
+      "right": "Right answer"
+    },
+    "checkWhy": {
+      "pick": "Pick {n} first",
+      "one": "Choose one first",
+      "fields": "Fill every row first",
+      "reply": "Choose a reply first",
+      "row": "Click a row first",
+      "fishbone": "Drag every cause first",
+      "aiFlags": "Place every flag first",
+      "spotCard": "Click a card first",
+      "highlight": "Use all four markers first"
+    },
+    "progress": {
+      "card": "Card {i} of {n}",
+      "deck": "{i} of {n}",
+      "deckDone": "All {n} cards placed.",
+      "opened": "{i} of {n} opened",
+      "item": "{i} of {n}",
+      "question": "Question {i} of {n}",
+      "round": "Round {i} of {n}",
+      "turn": "Question {i} of {n}",
+      "situation": "Situation {i} of {n}"
+    },
+    "drag": {
+      "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+      "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+      "chosen": "{target} chosen. Press Enter to drop.",
+      "cancelled": "Cancelled."
+    },
+    "video": {
+      "kicker": "Video",
+      "stopKicker": "Stop {i} of {n}",
+      "ccChip": "CC",
+      "guiding": "Guiding question:",
+      "play": "Play",
+      "pause": "Pause",
+      "controls": "Video controls",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "stopMarker": "Stop {i} at {t}",
+      "captions": "Captions",
+      "mute": "Mute",
+      "transcript": "Transcript",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "stopLabel": "Stop {i} of {n} · {title}",
+      "pausedAt": "Paused at {t}",
+      "resume": "Resume video",
+      "resumeLocked": "Resume video, locked until the answer is correct",
+      "seekLimit": "Answer the stop first. The video continues after the right answer.",
+      "seekAhead": "You can move ahead only to the part you have already watched.",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "speedMenu": "Playback speed",
+      "speedNormal": "Normal"
+    },
+    "rail": {
+      "label": "Chapters",
+      "openMenu": "Open chapters menu",
+      "steps": "Chapter steps",
+      "chapterOf": "Chapter {n} of {total}",
+      "stepStatus": {
+        "done": "done",
+        "current": "current step",
+        "next": "to come"
+      },
+      "dot": "{title}, {status}",
+      "status": {
+        "done": "complete",
+        "current": "in progress",
+        "locked": "not started",
+        "notInPilot": "coming in a later part"
+      },
+      "percent": "{p}%",
+      "done": "done",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen"
+    },
+    "saved": "Saved",
+    "notSaved": "Not saved",
+    "resumePrompt": "Welcome back. Pick up where you left off?",
+    "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+    "startOverLmsNote": "Answers already sent to your course record stay there.",
+    "videoResumeNote": "The video continues after the right answer.",
+    "sliceEnd": "End of the lesson.",
+    "newTabNote": "Opens in a new tab",
+    "smallScreenNote": "This lesson works best on a computer.",
+    "logoAlt": "Wawiwa",
+    "boot": {
+      "error": "The lesson could not load.",
+      "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+    },
+    "menu": {
+      "title": "Chapters",
+      "close": "Close chapters menu",
+      "kicker": "Module 2 · Lesson 3",
+      "complete": "{p}% complete",
+      "progressLabel": "Lesson progress",
+      "done": "Done",
+      "chapterLabel": "{title}, {status}",
+      "help": "Help",
+      "startOver": "Start over"
+    },
+    "coach": {
+      "open": "Open the coach",
+      "title": "Wawiwa AI Coach",
+      "close": "Close the coach",
+      "grip": "Move the coach. Arrow keys switch sides.",
+      "dockedLeft": "Coach on the left.",
+      "dockedRight": "Coach on the right.",
+      "lines": {
+        "idea": "Questions about this idea? Ask me.",
+        "practice": "Stuck? Ask me.",
+        "workbook": "Fill this part in the workbook, then come back here.",
+        "hello": "Hi, I'm here if you need me.",
+        "review": "Want to go over a question? Ask me.",
+        "locked": "No hints during the check.",
+        "own": "Working on your own card? Ask me."
+      },
+      "offlinePlaceholder": "Tips only for now",
+      "inputLabel": "Ask the coach",
+      "send": "Send",
+      "privacy": "Don't share personal info. The coach can make mistakes.",
+      "thinking": "The coach is thinking",
+      "cap": "That was your last live question for now.",
+      "hint": "Stuck? Ask me.",
+      "gotIt": "Got it",
+      "tipChip": "What do I do here?",
+      "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+      "demoOn": "O2",
+      "reviewQuestion": "Where do I start with this one?",
+      "locked": "No hints during the check. I'm back after you finish it.",
+      "openLocked": "Open the coach. Paused during the check."
+    },
+    "help": [
+      "Read the heading on each screen: it tells you what to do.",
+      "Feedback appears in a card under each task.",
+      "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+      "The videos and the audio stop for questions or have a transcript beside them.",
+      "Your place is saved. You can leave and come back."
+    ],
+    "dm": {
+      "$comment": "New UI copy for the DM lesson templates (pilotCopy, listed in planning/REPORT-P1.md).",
+      "rowClosed": "Click to see",
+      "rowOpen": "open",
+      "tileDone": "answered",
+      "tileLater": "In the workbook",
+      "chooseFirst": "Choose one first",
+      "boardLabel": "The four components",
+      "boardDone": "done",
+      "boardNow": "in progress",
+      "boardNext": "to come",
+      "visited": "explored",
+      "question": "The question",
+      "values": "Possible values",
+      "insight": "Required insight",
+      "dimensions": "Dimensions",
+      "mapHint": "Pick a dimension",
+      "opened": "opened",
+      "where": "Where the answer lives",
+      "newTab": "Opens in a new tab",
+      "seen": "I have seen this",
+      "example": "Example",
+      "youReply": "You",
+      "client": "Client",
+      "rightReply": "The right reply",
+      "caseFile": "Case file",
+      "yourAnswer": "Your answer",
+      "salesNeeded": "Sales you need",
+      "fewer": "One sale fewer",
+      "more": "One sale more",
+      "noCost": "no media cost",
+      "research": "Your research",
+      "plan": "The work plan",
+      "comesFrom": "Where it comes from",
+      "yourView": "Your view",
+      "filled": "filled",
+      "hiddenCell": "Click to see",
+      "showCase": "Show the case",
+      "backToAnswer": "Back to the answer",
+      "done": "done"
+    },
+    "chooseCard": "Choose a card",
+    "counter": "{n} / {max}",
+    "audio": {
+      "play": "Play",
+      "pause": "Pause",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "transcript": "Transcript",
+      "captions": "Captions",
+      "now": "Now",
+      "voiceA": "Voice one",
+      "voiceB": "Voice two",
+      "controls": "Audio controls",
+      "seekAhead": "You can move ahead only to the part you have already heard."
+    },
+    "warmup": {
+      "prompt": "Pick one. Any answer is fine.",
+      "guess": "Your guess"
+    },
+    "record": {
+      "empty": "Not written yet"
+    }
+  },
+  "links": {
+    "homework": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/m2l5-homework-roi/"
+  },
+  "tooltips": {},
+  "characters": {},
+  "chapters": [
+    {
+      "id": "ch1",
+      "n": 0,
+      "title": "Opening",
+      "photo": {
+        "src": "assets/img/o1-course-cover.jpg",
+        "position": "70% 40%",
+        "temp": false,
+        "alt": "",
+        "source": "Implementor course cover, copied from EAI M2 L3 (its O1), itself from EAI M1 L4 v3 (deck slide 1)"
+      },
+      "minutes": 5,
+      "screens": [
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch2",
+      "n": 1,
+      "title": "The ROI hypothesis",
+      "photo": {
+        "src": "assets/img/ch2-empty-training-room.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "place": "left-middle",
+        "source": "Generated for this lesson: Z-Image Turbo, prompt and seed in assets/img/prompts/ch2-empty-training-room.txt"
+      },
+      "minutes": 12,
+      "screens": [
+        "W2",
+        "A2",
+        "B1",
+        "B2a",
+        "B2k",
+        "B2"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch3",
+      "n": 2,
+      "title": "Do the math",
+      "photo": {
+        "src": "assets/img/ch3-paper-stack-temp.jpg",
+        "position": "50% 50%",
+        "mirror": true,
+        "temp": true,
+        "alt": "",
+        "place": "left-middle",
+        "source": "TEMPORARY: EAI M1 L4 v3 course photo (assets/img/l4/v2/ch5-s15-paper-stack.jpg), mirrored, until the chapter photo is generated (HF quota out on 6 Dec 2026)",
+        "prompt": "assets/img/prompts/ch3-paper-stack-temp.txt"
+      },
+      "minutes": 11,
+      "screens": [
+        "W3",
+        "C1",
+        "C1b",
+        "C2"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch4",
+      "n": 3,
+      "title": "When value is not dollars",
+      "photo": {
+        "src": "assets/img/ch4-late-close.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "place": "left-middle",
+        "source": "Implementor course photo: EAI M2 L3 assets/img/ch7-late-close-opener.jpg (a tired analyst late at night, subject in the right third), reused for the value that is not in dollars (burnout, employee experience)"
+      },
+      "minutes": 11,
+      "screens": [
+        "W4",
+        "D1",
+        "D2",
+        "D2b",
+        "D3"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch5",
+      "n": 4,
+      "title": "Before the room",
+      "photo": {
+        "src": "assets/img/ch5-checking-ai.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "place": "left-middle",
+        "source": "Implementor course photo: EAI M2 L3 assets/img/ch10-checking-ai-opener.jpg (checking an AI draft, subject in the right third), reused for red-teaming the ROI before the room"
+      },
+      "minutes": 14,
+      "screens": [
+        "W5",
+        "V2",
+        "E1",
+        "E0",
+        "E2"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch6",
+      "n": 5,
+      "title": "Your ROI model",
+      "photo": {
+        "src": "assets/img/ch6-desk-ready.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "place": "left-middle",
+        "source": "Implementor course photo: EAI M2 L3 assets/img/ch11-desk-ready-opener.jpg (a desk ready for the learner's own work, subject in the right third)"
+      },
+      "minutes": 15,
+      "screens": [
+        "W6",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch7",
+      "n": 6,
+      "title": "Your memo",
+      "photo": {
+        "src": "assets/img/ch7-one-binder.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "place": "left-middle",
+        "source": "Implementor course photo: EAI M2 L3 assets/img/ch5-closest-case.jpg (one binder pulled from the shelf, subject in the right third), reused for the one case that does not reduce to dollars"
+      },
+      "minutes": 18,
+      "screens": [
+        "W7",
+        "F2",
+        "H2",
+        "H3",
+        "F3",
+        "F4",
+        "R1",
+        "END"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    }
+  ],
+  "screens": [
+    {
+      "id": "O1",
+      "chapter": "ch1",
+      "template": "title",
+      "step": {
+        "verb": "Start",
+        "icon": "start"
+      },
+      "minutes": 1,
+      "presentation": true,
+      "coach": {
+        "kind": "hello",
+        "tip": "Today each opportunity on your shortlist gets a number and a story."
+      },
+      "instruction": "ROI: Quantitative and Qualitative",
+      "kicker": "Module 2 · Lesson 5",
+      "sub": "From 'we should do this' to the math, the story, and the case for action under executive scrutiny.",
+      "quote": "AI is the tool. Value is the goal.",
+      "start": "startLesson",
+      "photo": {
+        "src": "assets/img/o1-course-cover.jpg",
+        "position": "70% 40%",
+        "temp": false,
+        "alt": "",
+        "source": "Implementor course cover, copied from EAI M2 L3 (its O1), itself from EAI M1 L4 v3 (deck slide 1)"
+      },
+      "tracking": [],
+      "sources": [
+        "L5 deck slide 1 (title, subtitle, quote)"
+      ],
+      "hint": "Today each opportunity on your shortlist gets a number and a story."
+    },
+    {
+      "id": "O2",
+      "chapter": "ch1",
+      "template": "moduleMap",
+      "step": {
+        "verb": "Where you are",
+        "icon": "map"
+      },
+      "minutes": 1,
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Open Lessons 3 and 4 to see what you bring. Today you put numbers on it."
+      },
+      "eyebrow": "Where you are",
+      "instruction": "Your second self-study lesson",
+      "line": "Lesson 3 was self-study, Lesson 4 with the trainer, and today is self-study again.",
+      "cue": false,
+      "ghost": {
+        "type": "tabs",
+        "target": "l3",
+        "delay": 1200
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "layout": "wide",
+      "styles": [
+        "six-stations",
+        "calm",
+        "own-tags"
+      ],
+      "stations": [
+        {
+          "id": "l1",
+          "n": "01",
+          "kicker": "Discovery",
+          "status": "done",
+          "text": "You interviewed a NorthRiver manager and logged three pains."
+        },
+        {
+          "id": "l2",
+          "n": "02",
+          "kicker": "As-Is mapping",
+          "status": "done",
+          "text": "You mapped a process and listed your top pains."
+        },
+        {
+          "id": "l3",
+          "n": "03",
+          "kicker": "Opportunity cards",
+          "status": "done",
+          "text": "Each pain became an Opportunity Card with its Pain Owner.",
+          "title": "Self-study"
+        },
+        {
+          "id": "l4",
+          "n": "04",
+          "kicker": "Prioritization",
+          "status": "done",
+          "text": "You scored your cards and ranked your shortlist."
+        },
+        {
+          "id": "l5",
+          "n": "05",
+          "kicker": "ROI",
+          "status": "today",
+          "open": true,
+          "text": "Today. Your top opportunities get a number and a story.",
+          "title": "Self-study"
+        },
+        {
+          "id": "l6",
+          "n": "06",
+          "kicker": "Roadmap and pitch",
+          "status": "next",
+          "text": "Your ROI goes into a ten-slide deck."
+        }
+      ],
+      "tracking": [],
+      "sources": [
+        "Self-study mapping: L3 and L5 on their own, L1, L2, L4, L6 with the trainer (Noy, 6 Dec 2026: show that L3 was self-study too)",
+        "L4 deck slide 15 (\"You leave with a prioritized shortlist\")",
+        "L5 deck slides 2 and 14",
+        "L6 deck slide 10"
+      ],
+      "hint": "Open Lessons 3 and 4 to see what you bring. Today you put numbers on it."
+    },
+    {
+      "id": "O3",
+      "chapter": "ch1",
+      "template": "guessFigure",
+      "step": {
+        "verb": "Guess",
+        "icon": "guess"
+      },
+      "minutes": 1,
+      "coach": {
+        "kind": "idea",
+        "tip": "Any guess is fine. It is not scored."
+      },
+      "instruction": "Of 100 employees, 81 get AI training. How many use the tools fully in their work?",
+      "panel": {
+        "title": "A quick guess",
+        "chip": "Not scored"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "About 60"
+        },
+        {
+          "id": "b",
+          "label": "About 35"
+        },
+        {
+          "id": "c",
+          "label": "About 20"
+        },
+        {
+          "id": "d",
+          "label": "About 8"
+        }
+      ],
+      "feedback": {
+        "verdict": "The answer: about 8.",
+        "text": "The rest got the training and never changed how they work."
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [
+        {
+          "id": "M2L5_O3_1",
+          "type": "choice",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Remember",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 2 and its note (\"Open with the 81/8 stat. It is the orienting frame for the entire lesson.\")",
+        "Noy, 6 Dec 2026: sketch A (the fact as 100 people beside the question)"
+      ],
+      "hint": "Any guess is fine. It is not scored.",
+      "figure": {
+        "kicker": "100 employees",
+        "total": 100,
+        "lit": 81,
+        "keep": 8,
+        "cols": 20,
+        "label": "100 people: 81 got AI training, 8 use the tools fully.",
+        "before": {
+          "title": "81 got AI training.",
+          "legend": [
+            "trained",
+            "not trained"
+          ]
+        },
+        "after": {
+          "title": "81 got trained. 8 use it fully.",
+          "mark": "8 use it fully.",
+          "line": "A 10x gap. ROI work closes it, not more training."
+        }
+      }
+    },
+    {
+      "id": "O4",
+      "chapter": "ch1",
+      "template": "deliverable",
+      "step": {
+        "verb": "What you make",
+        "icon": "goals"
+      },
+      "minutes": 1,
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "You build one model and choose the card for one memo. Both go into one file."
+      },
+      "label": "What you make",
+      "instruction": "Two things for the executive room",
+      "parts": [
+        {
+          "id": "number",
+          "icon": "coin",
+          "title": "A number a CFO will sign",
+          "text": "One ROI model, with the month it pays back."
+        },
+        {
+          "id": "story",
+          "icon": "file-text",
+          "title": "A story a COO will repeat",
+          "text": "One memo, where the value is not in dollars."
+        }
+      ],
+      "foot": {
+        "icon": "folder",
+        "text": "One file, handed in with your home practice."
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [],
+      "sources": [
+        "L5 deck slide 2 (\"a number a CFO will sign and a story a COO will repeat\")",
+        "L5 deck slide 13 (the hands-on output)",
+        "Capstone Brief V4 Artifact 4 and the Qualitative ROI Memo"
+      ],
+      "hint": "You build one model and choose the card for one memo. Both go into one file."
+    },
+    {
+      "id": "O5",
+      "chapter": "ch1",
+      "template": "prep",
+      "step": {
+        "verb": "Get ready",
+        "icon": "workbook"
+      },
+      "minutes": 1,
+      "coach": {
+        "kind": "practice",
+        "tip": "Take the top opportunity on your shortlist. You build its ROI model in this lesson."
+      },
+      "eyebrow": "Before you start",
+      "instruction": "Open your cards and your shortlist",
+      "people": {
+        "title": "Who you met",
+        "link": {
+          "label": "Persona cards",
+          "href": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/m2l1-pair-interview/"
+        },
+        "items": [
+          {
+            "initials": "SC",
+            "name": "Sarah Chen",
+            "role": "CFO"
+          },
+          {
+            "initials": "MH",
+            "name": "Marcus Holloway",
+            "role": "Property Operations"
+          },
+          {
+            "initials": "DV",
+            "name": "Diana Vasquez",
+            "role": "Leasing and Sales"
+          },
+          {
+            "initials": "RP",
+            "name": "Robert Pak",
+            "role": "General Counsel"
+          },
+          {
+            "initials": "LZ",
+            "name": "Lin Zhao",
+            "role": "IT"
+          }
+        ]
+      },
+      "haveTitle": "Keep these open while you work",
+      "have": [
+        {
+          "icon": "file-text",
+          "label": "Your cards file",
+          "from": "Lesson 3"
+        },
+        {
+          "icon": "list",
+          "label": "Your shortlist",
+          "from": "Lesson 4"
+        }
+      ],
+      "field": {
+        "label": "Write the top opportunity on your shortlist",
+        "help": "It goes with you through this lesson: you build its ROI model.",
+        "store": "opp1",
+        "trackingId": "M2L5_O5_1",
+        "maxLength": 160,
+        "placeholder": "Its name, from your card"
+      },
+      "save": "save",
+      "feedback": {
+        "saved": "Saved. It comes back when you build your model.",
+        "empty": "Write one opportunity first."
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "tracking": [
+        {
+          "id": "M2L5_O5_1",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "L4 deck slide 15 (the shortlist)",
+        "L5 deck slide 13 (\"picks one Opportunity Card from their Lesson 3 set\")",
+        "Booklet V4 Lesson 1 persona cards (the NorthRiver people)"
+      ],
+      "hint": "Take the top opportunity on your shortlist. You build its ROI model in this lesson."
+    },
+    {
+      "id": "W2",
+      "chapter": "ch2",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Overview",
+        "icon": "map"
+      },
+      "minutes": 1,
+      "coach": {
+        "kind": "idea",
+        "tip": "Most AI pilots stall for the same five reasons. An ROI hypothesis fixes two of them."
+      },
+      "hint": "Most AI pilots stall for the same five reasons. An ROI hypothesis fixes two of them.",
+      "instruction": "From a wish to a case",
+      "label": "The ROI hypothesis",
+      "number": "2",
+      "lead": "88% of AI pilots stall. A clear ROI hypothesis fixes two of the five reasons.",
+      "points": [
+        {
+          "icon": "learn"
+        }
+      ],
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "photo": {
+        "src": "assets/img/ch2-empty-training-room.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "place": "left-middle",
+        "source": "Generated for this lesson: Z-Image Turbo, prompt and seed in assets/img/prompts/ch2-empty-training-room.txt"
+      },
+      "sources": [
+        "L5 deck slide 3 (88%, five causes)",
+        "Alignment (DECISIONS.md): the B chapter opener"
+      ]
+    },
+    {
+      "id": "A2",
+      "chapter": "ch2",
+      "template": "categories",
+      "presentation": true,
+      "step": {
+        "verb": "Five causes",
+        "icon": "learn"
+      },
+      "minutes": 2,
+      "coach": {
+        "kind": "idea",
+        "tip": "Read all five. The last two are where a number helps."
+      },
+      "hint": "Read all five. The last two are where a number helps.",
+      "instruction": "Why 88% of AI pilots stall",
+      "styles": [
+        "causes"
+      ],
+      "cards": [
+        {
+          "id": "process",
+          "name": "Flawed process",
+          "line": "Paving the cow path makes it faster, not better.",
+          "photo": {
+            "src": "assets/img/a2-cow-path.jpg",
+            "position": "50% 50%"
+          }
+        },
+        {
+          "id": "owner",
+          "name": "No business owner",
+          "line": "IT-led, far from the people who feel the pain.",
+          "photo": {
+            "src": "assets/img/a2-it-led.jpg",
+            "position": "50% 50%"
+          }
+        },
+        {
+          "id": "change",
+          "name": "No change management",
+          "line": "The launch happens. The support does not.",
+          "photo": {
+            "src": "assets/img/a2-no-change.jpg",
+            "position": "50% 50%"
+          }
+        },
+        {
+          "id": "gov",
+          "name": "Weak governance",
+          "line": "Many pilots, no shared standard.",
+          "photo": {
+            "src": "assets/img/a2-governance.jpg",
+            "position": "50% 50%"
+          },
+          "tag": "ROI work fixes this"
+        },
+        {
+          "id": "kpi",
+          "name": "No KPIs",
+          "line": "No one can prove ROI, so no one funds more.",
+          "photo": {
+            "src": "assets/img/a2-no-kpis.jpg",
+            "position": "50% 50%"
+          },
+          "tag": "ROI work fixes this"
+        }
+      ],
+      "note": "The other three need change management, in a later module.",
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "tracking": [],
+      "sources": [
+        "L5 deck slide 3 and its note (the five causes; ROI work addresses 4 and 5; walk all five)",
+        "Noy, 6 Dec 2026: photo cards (option B), not the reveal list used a lot in M2 L3"
+      ]
+    },
+    {
+      "id": "B1",
+      "chapter": "ch2",
+      "template": "wishCard",
+      "step": {
+        "verb": "Four parts",
+        "icon": "key-idea"
+      },
+      "minutes": 2,
+      "coach": {
+        "kind": "idea",
+        "tip": "Click each part to add it to the note."
+      },
+      "hint": "Click each part to add it to the note.",
+      "label": "Key idea",
+      "instruction": "Turn the wish into an ROI hypothesis",
+      "wish": {
+        "text": "This will save the finance team a lot of time.",
+        "stamp": "Wish list",
+        "done": "ROI hypothesis"
+      },
+      "parts": [
+        {
+          "id": "base",
+          "title": "Cost baseline",
+          "text": "what it costs today"
+        },
+        {
+          "id": "save",
+          "title": "Savings or uplift",
+          "text": "what comes back"
+        },
+        {
+          "id": "inv",
+          "title": "Investment",
+          "text": "build, licenses, change"
+        },
+        {
+          "id": "month",
+          "title": "Break-even month",
+          "text": "when it pays for itself"
+        }
+      ],
+      "keyLine": "Now you can tell the CFO when it pays for itself.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": false,
+      "tracking": [],
+      "sources": [
+        "L5 deck slide 4 (the four boxes and the wish-list line) and its note",
+        "Noy, 6 Dec 2026: sketch A, a wish that comes true, plain dark ground",
+        "L5 deck slide 4 note (vague ROI is the number-one reason AI initiatives die in procurement) as the context line"
+      ],
+      "action": "Click the four parts to write them on the note.",
+      "addLabel": "Add",
+      "ghost": {
+        "auto": true
+      },
+      "context": "Vague ROI is the top reason AI projects die in procurement."
+    },
+    {
+      "id": "B2a",
+      "chapter": "ch2",
+      "template": "tools3",
+      "presentation": true,
+      "step": {
+        "verb": "Three KPIs",
+        "icon": "chart"
+      },
+      "minutes": 1,
+      "coach": {
+        "kind": "idea",
+        "tip": "Three is the magic number. One is too easy to game. Five is too many to track."
+      },
+      "hint": "Three is the magic number. One is too easy to game. Five is too many to track.",
+      "label": "Key idea",
+      "instruction": "Three KPIs that survive a CFO review",
+      "parts": [
+        {
+          "id": "lead",
+          "title": "Leading",
+          "text": "Weekly. Catches problems early.",
+          "draw": "weekly",
+          "labels": [
+            "Weekly",
+            "Catch it early"
+          ]
+        },
+        {
+          "id": "lag",
+          "title": "Lagging",
+          "text": "Quarterly. Reports the value.",
+          "draw": "quarterly",
+          "labels": [
+            "Quarterly",
+            "The value"
+          ]
+        },
+        {
+          "id": "guard",
+          "title": "Guardrail",
+          "text": "Continuous. Catches harm.",
+          "draw": "guardrail",
+          "labels": [
+            "Must not drop",
+            "Caught"
+          ]
+        }
+      ],
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": false,
+      "tracking": [],
+      "sources": [
+        "L5 deck slide 5 (kept from the slide: three columns, cadence, what each catches, the examples)",
+        "Knowledge Check V2 Q9"
+      ]
+    },
+    {
+      "id": "B2k",
+      "chapter": "ch2",
+      "template": "kpiBoard",
+      "step": {
+        "verb": "Live board",
+        "icon": "explore"
+      },
+      "minutes": 3,
+      "coach": {
+        "kind": "idea",
+        "tip": "Watch all three tiles. A good number can hide a bad one."
+      },
+      "hint": "Watch all three tiles. A good number can hide a bad one.",
+      "label": "Try it",
+      "context": "An AI tool now routes support tickets. Here are its three KPIs.",
+      "instruction": "Move week by week until something goes wrong",
+      "weeks": 6,
+      "weekLabel": "Week {n} of 6",
+      "nextWeek": "Next week",
+      "ask": "Which KPI caught the harm?",
+      "askHint": "Click the tile that caught it.",
+      "tiles": [
+        {
+          "id": "leading",
+          "kind": "Leading",
+          "cadence": "Weekly",
+          "metric": "Ticket triage time",
+          "trend": [
+            10,
+            8,
+            6.5,
+            5,
+            4.2,
+            3.6
+          ],
+          "status": "Faster every week"
+        },
+        {
+          "id": "lagging",
+          "kind": "Lagging",
+          "cadence": "Quarterly",
+          "metric": "Hours recovered",
+          "pending": "Reported at quarter end"
+        },
+        {
+          "id": "guardrail",
+          "kind": "Guardrail",
+          "cadence": "Continuous",
+          "metric": "Customer satisfaction (CSAT)",
+          "trend": [
+            8,
+            8,
+            7.9,
+            6.4,
+            5.6,
+            4.8
+          ],
+          "status": "Steady",
+          "alertFrom": 4,
+          "alert": "Dropping"
+        }
+      ],
+      "right": "guardrail",
+      "feedback": {
+        "guardrail": "Triage got faster while customers got angrier. Only the guardrail saw it.",
+        "leading": "Triage time looks great. That is the trap: it cannot see harm.",
+        "lagging": "The quarterly report comes too late. The guardrail saw it in week 4."
+      },
+      "keyLine": "One KPI is too easy to game. Three catch what one hides.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": false,
+      "tracking": [],
+      "sources": [
+        "L5 deck slide 5 and its note (\"faster ticket triage, lower CSAT: the guardrail catches it\"; \"One is too easy to game\")",
+        "Noy, 6 Dec 2026: more life, a game; R25"
+      ]
+    },
+    {
+      "id": "B2",
+      "chapter": "ch2",
+      "template": "sortDeck",
+      "step": {
+        "verb": "Sort",
+        "icon": "sort"
+      },
+      "minutes": 3,
+      "coach": {
+        "kind": "practice",
+        "tip": "Ask how often you would read it, and what it protects."
+      },
+      "hint": "Ask how often you would read it, and what it protects.",
+      "instruction": "Drag each KPI of the invoice case to its kind",
+      "band": "A finance team handles 800 vendor invoices a month. These are the KPIs of its new AI tool.",
+      "ground": {
+        "kind": "dots"
+      },
+      "layout": "sort-deck",
+      "columns": [
+        {
+          "id": "lead",
+          "label": "Leading",
+          "sub": "Weekly",
+          "icon": "chart-line"
+        },
+        {
+          "id": "lag",
+          "label": "Lagging",
+          "sub": "Quarterly",
+          "icon": "coin"
+        },
+        {
+          "id": "guard",
+          "label": "Guardrail",
+          "sub": "Continuous",
+          "icon": "shield"
+        }
+      ],
+      "cards": [
+        {
+          "n": 1,
+          "text": "Invoices per person, each week",
+          "column": "lead",
+          "tag": "Catches a slowdown early.",
+          "feedback": {
+            "correct": "Catches a slowdown early.",
+            "wrong": "You read it every week to catch problems early: Leading."
+          }
+        },
+        {
+          "n": 2,
+          "text": "Dollars saved this quarter",
+          "column": "lag",
+          "tag": "The value, each quarter.",
+          "feedback": {
+            "correct": "The value, each quarter.",
+            "wrong": "It reports the value after it builds up: Lagging."
+          }
+        },
+        {
+          "n": 3,
+          "text": "Approval errors stay under 2%",
+          "column": "guard",
+          "tag": "A line you must not cross.",
+          "feedback": {
+            "correct": "A line you must not cross.",
+            "wrong": "It must not get worse while you speed up: Guardrail."
+          }
+        },
+        {
+          "n": 4,
+          "text": "Drafts accepted without edits",
+          "column": "lead",
+          "tag": "An early sign of good use.",
+          "feedback": {
+            "correct": "An early sign of good use.",
+            "wrong": "An early weekly sign of use: Leading."
+          }
+        },
+        {
+          "n": 5,
+          "text": "Hours recovered for the finance team",
+          "column": "lag",
+          "tag": "The result you report.",
+          "feedback": {
+            "correct": "The result you report.",
+            "wrong": "It is the result you report: Lagging."
+          }
+        },
+        {
+          "n": 6,
+          "text": "Customer complaints",
+          "column": "guard",
+          "tag": "Catches harm to the service.",
+          "feedback": {
+            "correct": "Catches harm to the service.",
+            "wrong": "It catches harm: Guardrail."
+          }
+        }
+      ],
+      "tracking": [
+        {
+          "id": "M2L5_B2_1",
+          "type": "matching",
+          "correctResponse": "1.lead,2.lag,3.guard,4.lead,5.lag,6.guard",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 5 (the three columns and their examples) and its note (faster triage, lower CSAT)",
+        "L5 deck slide 7 (the invoice case KPIs)",
+        "Taught before on B2a (R8: learn before practice)",
+        "L5 deck slide 7 (the invoice case: 800 invoices a month) as the context line"
+      ],
+      "styles": [
+        "roomy-head"
+      ]
+    },
+    {
+      "id": "W3",
+      "chapter": "ch3",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Overview",
+        "icon": "map"
+      },
+      "minutes": 1,
+      "coach": {
+        "kind": "idea",
+        "tip": "The break-even month is the line that earns the budget."
+      },
+      "hint": "The break-even month is the line that earns the budget.",
+      "instruction": "Four numbers, one month",
+      "label": "Do the math",
+      "number": "3",
+      "lead": "Walk one case end to end, then ask what happens if you are wrong.",
+      "points": [
+        {
+          "icon": "watch"
+        },
+        {
+          "icon": "chart"
+        }
+      ],
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "photo": {
+        "src": "assets/img/ch3-paper-stack-temp.jpg",
+        "position": "50% 50%",
+        "mirror": true,
+        "temp": true,
+        "alt": "",
+        "place": "left-middle",
+        "source": "TEMPORARY: EAI M1 L4 v3 course photo (assets/img/l4/v2/ch5-s15-paper-stack.jpg), mirrored, until the chapter photo is generated (HF quota out on 6 Dec 2026)",
+        "prompt": "assets/img/prompts/ch3-paper-stack-temp.txt"
+      },
+      "sources": [
+        "L5 deck slides 6 to 8",
+        "Alignment (DECISIONS.md): the B chapter opener"
+      ]
+    },
+    {
+      "id": "C1",
+      "chapter": "ch3",
+      "template": "video",
+      "step": {
+        "verb": "Watch",
+        "icon": "watch"
+      },
+      "minutes": 3,
+      "coach": {
+        "kind": "idea",
+        "tip": "Follow the four numbers and the month the two lines cross."
+      },
+      "hint": "Follow the four numbers and the month the two lines cross.",
+      "instruction": "Watch: the invoice case, line by line",
+      "title": "The invoice case, line by line",
+      "photo": {
+        "src": "assets/img/ch3-paper-stack-temp.jpg",
+        "position": "50% 50%",
+        "mirror": true,
+        "temp": true,
+        "alt": "",
+        "place": "left-middle",
+        "source": "TEMPORARY: EAI M1 L4 v3 course photo (assets/img/l4/v2/ch5-s15-paper-stack.jpg), mirrored, until the chapter photo is generated (HF quota out on 6 Dec 2026)",
+        "prompt": "assets/img/prompts/ch3-paper-stack-temp.txt"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "ghost": null,
+      "media": {
+        "src": "assets/video/v1-temp.mp4",
+        "poster": "assets/video/v1-temp-poster.jpg",
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/v1-temp.en.vtt"
+          }
+        ],
+        "duration": 6,
+        "length": "0:06",
+        "temp": true,
+        "captionPlaces": []
+      },
+      "stops": [],
+      "tracking": [],
+      "sources": [
+        "V1 script approved by Noy, 6 Dec 2026 (planning/V1-SCRIPT.md); TEMPORARY placeholder film until V1 is delivered"
+      ],
+      "showTitle": false
+    },
+    {
+      "id": "C1b",
+      "chapter": "ch3",
+      "template": "breakEven",
+      "step": {
+        "verb": "Try it",
+        "icon": "guess"
+      },
+      "minutes": 4,
+      "coach": {
+        "kind": "idea",
+        "tip": "Move one slider at a time and watch where the lines cross."
+      },
+      "hint": "Move one slider at a time and watch where the lines cross.",
+      "label": "Try it",
+      "context": "The invoice case: $120K in year one, about $2.18M saved a year.",
+      "instruction": "Move the sliders and watch the month",
+      "invest": 120000,
+      "savingsYear": 2180000,
+      "months": 6,
+      "sliders": {
+        "share": {
+          "label": "Savings that arrive",
+          "min": 50,
+          "max": 100,
+          "step": 10,
+          "value": 100
+        },
+        "build": {
+          "label": "Build time",
+          "min": 1,
+          "max": 3,
+          "value": 1,
+          "unit": "months",
+          "unitOne": "month"
+        }
+      },
+      "readout": "Break-even:",
+      "taskLabel": "Try {i} of {n}",
+      "chart": {
+        "save": "Savings",
+        "invest": "Investment",
+        "month": "M{n}",
+        "mark": "Month {n}",
+        "alt": "Savings pass the investment in month {n}"
+      },
+      "tasks": [
+        {
+          "text": "Savings arrive at half. When does it pay back?",
+          "share": 50,
+          "build": 1,
+          "done": "Month 3. Still inside the year."
+        },
+        {
+          "text": "Keep half, and the build slips to 2 months.",
+          "share": 50,
+          "build": 2,
+          "done": "Month 4. That band is what the CFO needs to see."
+        }
+      ],
+      "keyLine": "One number is a wish. A range is a calibrated case.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": false,
+      "tracking": [],
+      "sources": [
+        "L5 deck slide 7 (the invoice case: $120K year one, about $2.18M savings, 4-week build, payback month 2)",
+        "Slide 8 (worst = key assumptions miss by half; \"One number is a wish. A range is a calibrated case.\")",
+        "FACTS.md decision 4 (month 1 is the build, savings from month 2)"
+      ]
+    },
+    {
+      "id": "C2",
+      "chapter": "ch3",
+      "template": "rowTable",
+      "step": {
+        "verb": "The table",
+        "icon": "chart"
+      },
+      "minutes": 3,
+      "coach": {
+        "kind": "practice",
+        "tip": "Use what the film showed: the parts, the line that leads, what the worst case changes."
+      },
+      "hint": "Use what the film showed: the parts, the line that leads, what the worst case changes.",
+      "label": "The invoice case",
+      "context": "The numbers from the film, with the worst case beside them.",
+      "instruction": "Click a row to answer each question",
+      "head": [
+        "Part",
+        "Base case",
+        "Worst case"
+      ],
+      "rows": [
+        [
+          "Cost baseline",
+          "$2.56M a year",
+          "$2.56M a year"
+        ],
+        [
+          "Savings",
+          "about $2.18M a year",
+          "about $1.09M a year"
+        ],
+        [
+          "Build",
+          "$20K",
+          "$20K"
+        ],
+        [
+          "Licenses",
+          "$60K a year",
+          "$60K a year"
+        ],
+        [
+          "Change management",
+          "$40K",
+          "$40K"
+        ],
+        [
+          "Break-even month",
+          "Month 2",
+          "Month 3"
+        ]
+      ],
+      "progress": "Question {i} of {n}",
+      "keyLine": "One number is a wish. A range is a calibrated case.",
+      "finalColumn": 2,
+      "ground": {
+        "kind": "dots"
+      },
+      "tracking": [
+        {
+          "id": "M2L5_C2_1",
+          "type": "choice",
+          "correctResponse": "",
+          "scored": true,
+          "bloom": "Remember",
+          "result": "graded",
+          "key": "e"
+        },
+        {
+          "id": "M2L5_C2_2",
+          "type": "choice",
+          "correctResponse": "",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded",
+          "key": "f"
+        },
+        {
+          "id": "M2L5_C2_3",
+          "type": "choice",
+          "correctResponse": "",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "key": "b"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 7 (the invoice model), slide 6 (change management most often underestimated; lead with the payback month), slide 8 (worst case: the key assumption misses by half)",
+        "FACTS.md decisions 2 to 4 (worst case at half: month 3)",
+        "Taught first in the film C1 (R8)"
+      ],
+      "rounds": [
+        {
+          "id": "1",
+          "text": "Which part do teams underestimate most often?",
+          "correct": 4,
+          "column": 0,
+          "trackingId": "M2L5_C2_1",
+          "feedback": {
+            "correct": "Right. Change management is the most common error.",
+            "wrong": "It is change management: teams underestimate it most often."
+          }
+        },
+        {
+          "id": "2",
+          "text": "Which line goes first in the executive deck?",
+          "correct": 5,
+          "column": 0,
+          "trackingId": "M2L5_C2_2",
+          "feedback": {
+            "correct": "Right. The break-even month earns the budget.",
+            "wrong": "Lead with the break-even month, not the lifetime value."
+          }
+        },
+        {
+          "id": "3",
+          "text": "The worst case: which line did you change?",
+          "correct": 1,
+          "column": 2,
+          "trackingId": "M2L5_C2_3",
+          "feedback": {
+            "correct": "Right. Savings at half, and it still pays back in month 3.",
+            "wrong": "The worst case halves the savings. It still pays back in month 3."
+          }
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "chapter": "ch4",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Overview",
+        "icon": "map"
+      },
+      "minutes": 1,
+      "coach": {
+        "kind": "idea",
+        "tip": "Some value never shows up in a spreadsheet. You still make the case."
+      },
+      "hint": "Some value never shows up in a spreadsheet. You still make the case.",
+      "instruction": "When value is not dollars",
+      "label": "Qualitative ROI",
+      "number": "4",
+      "lead": "The mistake is to skip the case. The discipline is to make it anyway.",
+      "points": [
+        {
+          "icon": "explore"
+        },
+        {
+          "icon": "speech"
+        },
+        {
+          "icon": "write"
+        }
+      ],
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "photo": {
+        "src": "assets/img/ch4-late-close.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "place": "left-middle",
+        "source": "Implementor course photo: EAI M2 L3 assets/img/ch7-late-close-opener.jpg (a tired analyst late at night, subject in the right third), reused for the value that is not in dollars (burnout, employee experience)"
+      },
+      "sources": [
+        "L5 deck slide 9 (\"The mistake is to skip the case. The discipline is to make the case anyway.\")",
+        "Alignment: the B chapter opener"
+      ]
+    },
+    {
+      "id": "D1",
+      "chapter": "ch4",
+      "template": "explorer",
+      "variant": "tiles",
+      "step": {
+        "verb": "Eight kinds",
+        "icon": "explore"
+      },
+      "minutes": 2,
+      "coach": {
+        "kind": "idea",
+        "tip": "Turn every card. Each one is value a CFO cannot see in the spreadsheet."
+      },
+      "hint": "Turn every card. Each one is value a CFO cannot see in the spreadsheet.",
+      "instruction": "Turn each card: value no spreadsheet captures",
+      "styles": [
+        "flip-tiles"
+      ],
+      "ground": {
+        "kind": "dots"
+      },
+      "tiles": [
+        {
+          "n": 1,
+          "icon": "shield",
+          "title": "Risk reduction",
+          "back": "Fewer rare incidents, fraud caught, breach windows closed."
+        },
+        {
+          "n": 2,
+          "icon": "users",
+          "title": "Employee experience",
+          "back": "People stay: less attrition, less knowledge lost."
+        },
+        {
+          "n": 3,
+          "icon": "hourglass",
+          "title": "Burnout reduction",
+          "back": "Routine work moves off people, to higher-value work."
+        },
+        {
+          "n": 4,
+          "icon": "speech",
+          "title": "Brand reputation",
+          "back": "The story you can tell when something goes public."
+        },
+        {
+          "n": 5,
+          "icon": "lightbulb",
+          "title": "Learning velocity",
+          "back": "The team learns faster; know-how becomes searchable."
+        },
+        {
+          "n": 6,
+          "icon": "fork",
+          "title": "Optionality",
+          "back": "Today's pilot opens tomorrow's platform."
+        },
+        {
+          "n": 7,
+          "icon": "spark",
+          "title": "Innovation signaling",
+          "back": "A forward-leaning signal to customers, regulators, talent."
+        },
+        {
+          "n": 8,
+          "icon": "check-circle",
+          "title": "Error reduction",
+          "back": "Mistakes caught before they hit a customer or the books."
+        }
+      ],
+      "tracking": [],
+      "sources": [
+        "L5 deck slide 9 (the eight categories, one line each) and its note",
+        "Trainer guide block D (the three newer categories on par with the first five)",
+        "LIBRARY-DECISIONS: tiles look like flip cards in new lessons"
+      ]
+    },
+    {
+      "id": "D2",
+      "chapter": "ch4",
+      "template": "voices",
+      "step": {
+        "verb": "Listen",
+        "icon": "watch"
+      },
+      "minutes": 3,
+      "coach": {
+        "kind": "practice",
+        "tip": "Listen to what each one loses. Then pick the kind of value it is."
+      },
+      "hint": "Listen to what each one loses. Then pick the kind of value it is.",
+      "instruction": "Listen to each one: which value would a fix bring?",
+      "photo": {
+        "src": "assets/img/d2-meeting.jpg",
+        "position": "50% 50%",
+        "temp": false,
+        "alt": "",
+        "prompt": "assets/img/prompts/d2-meeting.txt",
+        "source": "EAI M2 L3 G1 meeting photo of the NorthRiver cast (approved by Noy, 29 Nov 2026), reused with the same name tags"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "people": [
+        {
+          "id": "sarah",
+          "name": "Sarah Chen",
+          "role": "CFO",
+          "tag": [
+            221,
+            280
+          ],
+          "head": [
+            238,
+            350
+          ],
+          "ring": 128
+        },
+        {
+          "id": "diana",
+          "name": "Diana",
+          "role": "Leasing",
+          "tag": [
+            352,
+            322
+          ],
+          "head": [
+            362,
+            374
+          ],
+          "ring": 112
+        },
+        {
+          "id": "henrik",
+          "name": "Henrik",
+          "role": "Finance",
+          "tag": [
+            590,
+            322
+          ],
+          "head": [
+            592,
+            378
+          ],
+          "ring": 124
+        },
+        {
+          "id": "marcus",
+          "name": "Marcus",
+          "role": "Operations",
+          "tag": [
+            850,
+            292
+          ],
+          "head": [
+            840,
+            358
+          ],
+          "ring": 128
+        },
+        {
+          "id": "lin",
+          "name": "Lin",
+          "role": "IT",
+          "tag": [
+            1020,
+            236
+          ],
+          "head": [
+            982,
+            326
+          ],
+          "ring": 136
+        }
+      ],
+      "roles": {
+        "learning": "Learning velocity",
+        "risk": "Risk reduction",
+        "burnout": "Burnout reduction",
+        "error": "Error reduction"
+      },
+      "lines": [
+        {
+          "who": "marcus",
+          "text": "Anita knows the whole Northeast portfolio from memory... and she's close to retirement.",
+          "audio": "assets/audio/d2/d2-1-marcus.mp3",
+          "role": "learning",
+          "bubble": [
+            560,
+            110
+          ],
+          "tail": 290,
+          "feedback": {
+            "correct": "Know-how in one head. Making it searchable is learning velocity.",
+            "wrong": "Her know-how leaves with her. Making it searchable is learning velocity."
+          }
+        },
+        {
+          "who": "lin",
+          "text": "Off-boarding is still manual. People leave... and keep their access.",
+          "audio": "assets/audio/d2/d2-2-lin.mp3",
+          "role": "risk",
+          "bubble": [
+            700,
+            90
+          ],
+          "tail": 320,
+          "feedback": {
+            "correct": "An open access window is a risk you can close.",
+            "wrong": "Leavers keep access: a breach window. That is risk reduction."
+          }
+        },
+        {
+          "who": "diana",
+          "text": "Two of us write the listing copy for eighty-four properties.",
+          "audio": "assets/audio/d2/d2-3-diana.mp3",
+          "role": "burnout",
+          "bubble": [
+            300,
+            120
+          ],
+          "tail": 50,
+          "feedback": {
+            "correct": "Routine work moved off two people: burnout reduction.",
+            "wrong": "It is routine work on two people. Moving it off them is burnout reduction."
+          }
+        },
+        {
+          "who": "sarah",
+          "text": "The audit found six errors in our vendor list. That lands on my desk.",
+          "audio": "assets/audio/d2/d2-4-sarah.mp3",
+          "role": "error",
+          "bubble": [
+            64,
+            100
+          ],
+          "tail": 150,
+          "feedback": {
+            "correct": "Mistakes caught before they hit the books: error reduction.",
+            "wrong": "Six errors in the books: catching them early is error reduction."
+          }
+        }
+      ],
+      "nextVoice": "Next voice",
+      "pitchButton": "To the memo",
+      "pitch": {
+        "instruction": "Pick whose story opens each memo",
+        "note": "A pain owner with a real story makes the memo land.",
+        "before": "A Learning velocity memo opens with",
+        "mid": "'s story. A Risk reduction memo opens with",
+        "after": "'s.",
+        "blanks": [
+          {
+            "id": "learn",
+            "answer": "marcus",
+            "label": "Learning velocity"
+          },
+          {
+            "id": "risk",
+            "answer": "lin",
+            "label": "Risk reduction"
+          }
+        ],
+        "feedback": {
+          "correct": "Marcus tells Anita's story; Lin tells the open-access story.",
+          "wrong": "Marcus holds Anita's story. Lin holds the open-access one."
+        }
+      },
+      "tracking": [
+        {
+          "id": "M2L5_D2_1",
+          "type": "matching",
+          "correctResponse": "",
+          "key": "1.learning,2.risk,3.burnout,4.error",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        },
+        {
+          "id": "M2L5_D2_2",
+          "type": "choice",
+          "correctResponse": "",
+          "key": "marcus,lin",
+          "scored": false,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 9 (the categories, taught first on D1, R8)",
+        "NorthRiver persona cards (Booklet V4): Marcus (Anita holds the Northeast portfolio in memory, near retirement), Lin (manual off-boarding leaks access), Diana (two people write copy for 84 properties), Sarah (the audit flagged six vendor-master inconsistencies)",
+        "Voices: the M2 L3 cast voice ids (ElevenLabs, eleven_multilingual_v2; Marcus pqHfZKP75CvOlQylNhV4 0.5, Lin pFZP5JQG7iQjIQuC4Bku 0.5, Diana cgSgspJ2msm6clMCkdW9 0.45; Sarah reused from M2 L3 g1-6)"
+      ],
+      "styles": [
+        "four-roles"
+      ]
+    },
+    {
+      "id": "D2b",
+      "chapter": "ch4",
+      "template": "keyParts",
+      "presentation": true,
+      "step": {
+        "verb": "Four parts",
+        "icon": "learn"
+      },
+      "minutes": 2,
+      "coach": {
+        "kind": "idea",
+        "tip": "Categories say what counts. A pattern gives you the executive sentence."
+      },
+      "hint": "Categories say what counts. A pattern gives you the executive sentence.",
+      "label": "Key idea",
+      "instruction": "Every executive sentence has four parts",
+      "text": "Same four parts in all three patterns.",
+      "styles": [
+        "four-parts"
+      ],
+      "parts": [
+        {
+          "id": "today",
+          "title": "Today-state",
+          "text": "The pain now.",
+          "case": "One leak a year, $2M."
+        },
+        {
+          "id": "interv",
+          "title": "Intervention",
+          "text": "What it does.",
+          "case": "This solution."
+        },
+        {
+          "id": "delta",
+          "title": "Expected delta",
+          "text": "The change.",
+          "case": "One in three years."
+        },
+        {
+          "id": "calib",
+          "title": "Calibration",
+          "text": "The honest range.",
+          "case": "Worst case still positive."
+        }
+      ],
+      "caseToggle": "See the risk example",
+      "caseLabel": "Risk",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [],
+      "sources": [
+        "L5 deck slide 10 (the three patterns) and its note (\"Each shows the structure: today-state, intervention, expected delta, calibrated framing\")",
+        "Booklet V4 memo structure"
+      ],
+      "photo": false
+    },
+    {
+      "id": "D3",
+      "chapter": "ch4",
+      "template": "highlight",
+      "step": {
+        "verb": "Mark it",
+        "icon": "write"
+      },
+      "minutes": 3,
+      "coach": {
+        "kind": "practice",
+        "tip": "Find the pain now, what the solution does, the change, and the honest framing."
+      },
+      "hint": "Find the pain now, what the solution does, the change, and the honest framing.",
+      "instruction": "Mark the four parts of this sentence",
+      "context": {
+        "lead": "The employee experience pattern, from the deck.",
+        "rest": "Mark each part with its marker."
+      },
+      "penLabel": "Markers",
+      "notesLabel": "Executive sentence · Employee experience",
+      "wiped": "mark wiped",
+      "labels": [
+        {
+          "id": "today",
+          "name": "Today-state",
+          "answer": "s1",
+          "why": "The today-state is the pain now: 22% turnover a year."
+        },
+        {
+          "id": "interv",
+          "name": "Intervention",
+          "answer": "s3",
+          "why": "The intervention is what the solution does: it removes the top exit-interview pain."
+        },
+        {
+          "id": "delta",
+          "name": "Expected delta",
+          "answer": "s4",
+          "why": "The delta is the change you expect: 4 to 6 points in 18 months."
+        },
+        {
+          "id": "calib",
+          "name": "Calibration",
+          "answer": "s5",
+          "why": "The calibration frames it honestly: a real financial case, morale as the multiplier."
+        }
+      ],
+      "targets": [
+        {
+          "id": "s1",
+          "text": "Today, the customer-success team turns over at 22 percent per year.",
+          "card": "Turnover is 22% a year"
+        },
+        {
+          "id": "s2",
+          "text": "Each replacement costs roughly $30K.",
+          "card": "Each replacement costs $30K"
+        },
+        {
+          "id": "s3",
+          "text": "This solution removes the most-cited pain in our exit interviews.",
+          "card": "Removes the top exit-interview pain"
+        },
+        {
+          "id": "s4",
+          "text": "We expect turnover to drop 4 to 6 points over 18 months.",
+          "card": "Turnover down 4 to 6 points in 18 months"
+        },
+        {
+          "id": "s5",
+          "text": "The financial case is real; the morale case is the multiplier.",
+          "card": "Real money; morale multiplies it"
+        }
+      ],
+      "card": {
+        "title": "Your memo skeleton",
+        "sub": "Employee experience",
+        "rows": [
+          {
+            "marker": "today"
+          },
+          {
+            "marker": "interv"
+          },
+          {
+            "marker": "delta"
+          },
+          {
+            "marker": "calib"
+          }
+        ]
+      },
+      "feedback": {
+        "correct": "Every part is there. The $30K is the cost of today, not the change."
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "tracking": [
+        {
+          "id": "M2L5_D3_1",
+          "type": "matching",
+          "correctResponse": "",
+          "key": "today.s1,interv.s3,delta.s4,calib.s5",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 10, Pattern 2 (the employee experience sentence, word for word) and its note",
+        "Taught first on D2b (the four parts, R8)"
+      ],
+      "model": {
+        "link": "See the risk example",
+        "title": "Risk reduction",
+        "sub": "The same four parts",
+        "close": "Close",
+        "rows": [
+          {
+            "label": "Today-state",
+            "value": "One data leak a year, about $2M each"
+          },
+          {
+            "label": "Intervention",
+            "value": "This solution"
+          },
+          {
+            "label": "Expected delta",
+            "value": "Down to one in three years"
+          },
+          {
+            "label": "Calibration",
+            "value": "Best case $4M avoided; worst case still positive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "W5",
+      "chapter": "ch5",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Overview",
+        "icon": "map"
+      },
+      "minutes": 1,
+      "coach": {
+        "kind": "idea",
+        "tip": "Face the hardest questions in private, before the CFO asks them."
+      },
+      "hint": "Face the hardest questions in private, before the CFO asks them.",
+      "instruction": "Before the room",
+      "label": "Defend it",
+      "number": "5",
+      "lead": "Face the hardest questions in private. The room becomes execution, not improv.",
+      "points": [
+        {
+          "icon": "decide"
+        },
+        {
+          "icon": "explore"
+        },
+        {
+          "icon": "label"
+        }
+      ],
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "photo": {
+        "src": "assets/img/ch5-checking-ai.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "place": "left-middle",
+        "source": "Implementor course photo: EAI M2 L3 assets/img/ch10-checking-ai-opener.jpg (checking an AI draft, subject in the right third), reused for red-teaming the ROI before the room"
+      },
+      "sources": [
+        "L5 deck slide 12 (\"The room becomes execution, not improv.\")",
+        "Alignment: the B chapter opener"
+      ]
+    },
+    {
+      "id": "V2",
+      "chapter": "ch5",
+      "template": "video",
+      "step": {
+        "verb": "Watch",
+        "icon": "watch"
+      },
+      "minutes": 3,
+      "coach": {
+        "kind": "idea",
+        "tip": "Watch which numbers go in the prompt, and which case goes in the deck."
+      },
+      "hint": "Watch which numbers go in the prompt, and which case goes in the deck.",
+      "instruction": "Watch: Copilot builds the model",
+      "title": "Copilot builds the model",
+      "showTitle": false,
+      "photo": false,
+      "ground": {
+        "kind": "darkblur"
+      },
+      "ghost": null,
+      "media": {
+        "src": "assets/video/v2-temp.mp4",
+        "poster": "assets/video/v2-temp-poster.jpg",
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/v2-temp.en.vtt"
+          }
+        ],
+        "duration": 6,
+        "length": "0:06",
+        "temp": true,
+        "captionPlaces": []
+      },
+      "stops": [],
+      "tracking": [],
+      "sources": [
+        "V2 script (planning/V2-SCRIPT.md), awaiting Noy; TEMPORARY placeholder film",
+        "L5 deck slide 11 (the prompt, three runs, pre-commit the case for the deck); trainer guide part E (demonstrated twice)"
+      ]
+    },
+    {
+      "id": "E1",
+      "chapter": "ch5",
+      "template": "promptNotes",
+      "step": {
+        "verb": "The prompt",
+        "icon": "explore"
+      },
+      "minutes": 2,
+      "coach": {
+        "kind": "idea",
+        "tip": "Every number in the prompt is an assumption. Calibrate each one to your client."
+      },
+      "hint": "Every number in the prompt is an assumption. Calibrate each one to your client.",
+      "label": "AI Spot",
+      "context": "Build the model with Microsoft 365 Copilot in Excel.",
+      "instruction": "Click the underlined parts of the prompt",
+      "promptLabel": "Prompt for Microsoft 365 Copilot in Excel",
+      "emptyNote": "Each underlined number is an assumption. Click one.",
+      "changeLabel": "Change it when:",
+      "prompt": [
+        "Build a 3-year ROI model for each opportunity. Assumptions: ",
+        {
+          "id": "labor",
+          "text": "$80/hr loaded labor cost"
+        },
+        "; ",
+        {
+          "id": "vendor",
+          "text": "4 percent vendor contract increase per year"
+        },
+        "; ",
+        {
+          "id": "buffer",
+          "text": "30 percent buffer on build-cost estimates"
+        },
+        ". Output: cumulative savings, cumulative investment, break-even month per initiative."
+      ],
+      "notes": {
+        "labor": {
+          "title": "$80 an hour, loaded",
+          "text": "Base salary plus benefits, facilities and tools: about 1.5 times base.",
+          "change": "your client pays a different market rate."
+        },
+        "vendor": {
+          "title": "4% a year on vendor contracts",
+          "text": "The default for SaaS contracts in stable markets.",
+          "change": "inputs are volatile: regulated industries, foreign-currency contracts."
+        },
+        "buffer": {
+          "title": "30% on build cost",
+          "text": "The production gap: integration, security review and change management before go-live.",
+          "change": "never lower it to make the case look better."
+        }
+      },
+      "foot": "Use an enterprise account, or anonymize: no confidential client data in a consumer AI account.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": false,
+      "tracking": [],
+      "sources": [
+        "L5 deck slide 11 (the prompt, word for word, and why each assumption value) and its note",
+        "Trainer guide front matter (the data-handling rule on every AI Spot)",
+        "FACTS.md decision 2 (the 30% build buffer stays inside the prompt)"
+      ]
+    },
+    {
+      "id": "E0",
+      "chapter": "ch5",
+      "template": "cfoRoom",
+      "step": {
+        "verb": "The CFO room",
+        "icon": "decide"
+      },
+      "minutes": 5,
+      "coach": {
+        "kind": "practice",
+        "tip": "Sarah wants to see you have faced the worst case, not that you are sure."
+      },
+      "hint": "Sarah wants to see you have faced the worst case, not that you are sure.",
+      "label": "The CFO room",
+      "context": "Your invoice case is on the table. Sarah has three questions.",
+      "instruction": "What do you answer?",
+      "person": {
+        "name": "Sarah Chen",
+        "role": "CFO"
+      },
+      "portrait": {
+        "src": "assets/img/d2-meeting.jpg",
+        "focus": [
+          238,
+          400
+        ],
+        "zoom": 2.2
+      },
+      "meterLabel": "Credibility",
+      "progress": "Question {i} of {n}",
+      "nextQuestion": "Next question",
+      "rounds": [
+        {
+          "ask": "What if your time-savings assumption is half what you said?",
+          "audio": "assets/audio/e0/e0-q1-ask.mp3",
+          "options": [
+            {
+              "id": "a",
+              "label": "We still pay back inside the year. Here is the worst-case line: month 3.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "label": "Our base case is conservative, so that will not happen."
+            },
+            {
+              "id": "c",
+              "label": "Over five years, the NPV is still strong."
+            }
+          ],
+          "reply": {
+            "correct": {
+              "text": "Good. A range I can plan around.",
+              "audio": "assets/audio/e0/e0-q1-right.mp3"
+            },
+            "wrong": {
+              "text": "Every base case is \"conservative.\" Show me the worst case.",
+              "audio": "assets/audio/e0/e0-q1-wrong.mp3"
+            }
+          },
+          "feedback": {
+            "correct": "A calibrated worst case earns more trust than a confident base case.",
+            "wrong": "Answer with the worst-case month: month 3, still inside the year."
+          },
+          "trackingId": "M2L5_E0_1"
+        },
+        {
+          "ask": "Where does the $2.56M baseline come from?",
+          "audio": "assets/audio/e0/e0-q2-ask.mp3",
+          "options": [
+            {
+              "id": "a",
+              "label": "3 hours x 800 invoices x 12 months x $80, plus 11% rework.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "label": "The AI calculated it from industry benchmarks."
+            },
+            {
+              "id": "c",
+              "label": "It is a typical figure for a team our size."
+            }
+          ],
+          "reply": {
+            "correct": {
+              "text": "Auditable. I can check every input.",
+              "audio": "assets/audio/e0/e0-q2-right.mp3"
+            },
+            "wrong": {
+              "text": "Then I can't check it. Show me the inputs.",
+              "audio": "assets/audio/e0/e0-q2-wrong.mp3"
+            }
+          },
+          "feedback": {
+            "correct": "Every number traces back to its source data.",
+            "wrong": "A number with no source is a guess. Show hours, volume, rate and rework."
+          },
+          "trackingId": "M2L5_E0_2"
+        },
+        {
+          "ask": "And what did you budget for change management?",
+          "audio": "assets/audio/e0/e0-q3-ask.mp3",
+          "options": [
+            {
+              "id": "a",
+              "label": "$40K for training and change management, inside the $120K.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "label": "Nothing. The team will pick it up."
+            },
+            {
+              "id": "c",
+              "label": "We will add it later if adoption is slow."
+            }
+          ],
+          "reply": {
+            "correct": {
+              "text": "Good. That's the line most cases forget.",
+              "audio": "assets/audio/e0/e0-q3-right.mp3"
+            },
+            "wrong": {
+              "text": "That's where these projects stall. Put a number on it.",
+              "audio": "assets/audio/e0/e0-q3-wrong.mp3"
+            }
+          },
+          "feedback": {
+            "correct": "Change management is the cost teams underestimate most often.",
+            "wrong": "Underestimating change management is the most common error. The case holds $40K."
+          },
+          "trackingId": "M2L5_E0_3"
+        }
+      ],
+      "close": {
+        "high": {
+          "text": "This one I can take to the board.",
+          "audio": "assets/audio/e0/e0-close-high.mp3"
+        },
+        "low": {
+          "text": "Fix those answers before you bring this to the room.",
+          "audio": "assets/audio/e0/e0-close-low.mp3"
+        }
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": false,
+      "tracking": [
+        {
+          "id": "M2L5_E0_1",
+          "type": "choice",
+          "correctResponse": "",
+          "scored": true,
+          "bloom": "Evaluate",
+          "result": "graded",
+          "key": "a"
+        },
+        {
+          "id": "M2L5_E0_2",
+          "type": "choice",
+          "correctResponse": "",
+          "scored": true,
+          "bloom": "Evaluate",
+          "result": "graded",
+          "key": "a"
+        },
+        {
+          "id": "M2L5_E0_3",
+          "type": "choice",
+          "correctResponse": "",
+          "scored": true,
+          "bloom": "Evaluate",
+          "result": "graded",
+          "key": "a"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 8 (the CFO question and the credible answer)",
+        "Slide 7 (the baseline inputs; $40K training and change management in the $120K year one)",
+        "Slide 6 (\"underestimating change management is the most common error\")",
+        "Knowledge Check V2 Q20 and Q21e (\"where in the source data does this number come from?\")",
+        "L6 deck (\"every ROI number against the source data\")",
+        "Slide 13 note (\"the mock-CFO challenge is the most valuable part of the lesson\")",
+        "Voice: Sarah, the M2 L3 cast voice (ElevenLabs EXAVITQu4vr4xnSDxMaL, stability 0.5)",
+        "Replaces the plain E0 question (R25)"
+      ],
+      "askPrefix": "Sarah:"
+    },
+    {
+      "id": "E2",
+      "chapter": "ch5",
+      "template": "flags",
+      "variant": "map",
+      "step": {
+        "verb": "Red-team",
+        "icon": "label"
+      },
+      "minutes": 3,
+      "coach": {
+        "kind": "practice",
+        "tip": "Read it as a 30-year skeptical CFO. What would you attack first?"
+      },
+      "hint": "Read it as a 30-year skeptical CFO. What would you attack first?",
+      "context": "An AI drafted this model of the invoice case. Be the skeptical CFO.",
+      "instruction": "Click the three weakest lines to flag them",
+      "flagLabel": "Weak line",
+      "dragHelp": "flags",
+      "flags": [
+        {
+          "id": "f1",
+          "code": "1",
+          "text": "Weak"
+        },
+        {
+          "id": "f2",
+          "code": "2",
+          "text": "Weak"
+        },
+        {
+          "id": "f3",
+          "code": "3",
+          "text": "Weak"
+        }
+      ],
+      "map": [
+        {
+          "n": 1,
+          "title": "Cost baseline",
+          "text": "3 h x 800 invoices x 12 x $80, plus 11% rework",
+          "correct": false,
+          "feedback": "Sound: every input is shown."
+        },
+        {
+          "n": 2,
+          "title": "Savings",
+          "text": "About $2.18M a year, with the 25% buffer",
+          "correct": false,
+          "feedback": "Sound: the buffer is in."
+        },
+        {
+          "n": 3,
+          "title": "Change management",
+          "text": "$0: the team will pick it up",
+          "correct": true,
+          "feedback": "The part teams underestimate most often. $0 is a wish."
+        },
+        {
+          "n": 4,
+          "title": "Build and licenses",
+          "text": "$20K build, $60K licenses a year",
+          "correct": false,
+          "feedback": "Sound: both are named."
+        },
+        {
+          "n": 5,
+          "title": "Payback",
+          "text": "Pays for itself quickly",
+          "correct": true,
+          "feedback": "No break-even month: that is a wish list."
+        },
+        {
+          "n": 6,
+          "title": "Range",
+          "text": "Savings of $2.18M, certain",
+          "correct": true,
+          "feedback": "One number, no range: what if it is half?"
+        }
+      ],
+      "feedbackCorrect": "Those are the three a CFO attacks first. Fix them before the room.",
+      "ground": {
+        "kind": "dots"
+      },
+      "tracking": [
+        {
+          "id": "M2L5_E2_1",
+          "type": "choice",
+          "correctResponse": "3,5,6",
+          "multiple": true,
+          "scored": true,
+          "bloom": "Evaluate",
+          "result": "graded"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 12 (the skeptical-CFO red team: the three weakest assumptions)",
+        "Weak lines taught earlier: change management (slide 6, the film, C2), no break-even month (slide 4, B1), one number (slide 8, the film, C2, E0) (R8)"
+      ]
+    },
+    {
+      "id": "W6",
+      "chapter": "ch6",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Overview",
+        "icon": "map"
+      },
+      "minutes": 1,
+      "coach": {
+        "kind": "idea",
+        "tip": "Now your own top opportunity: one model, one memo, three weaknesses to fix."
+      },
+      "hint": "Now your own top opportunity: one model, one memo, three weaknesses to fix.",
+      "instruction": "Your ROI",
+      "label": "Your turn",
+      "number": "6",
+      "lead": "Your top opportunity, built step by step: the baseline, the break-even month, three KPIs.",
+      "points": [
+        {
+          "icon": "write"
+        },
+        {
+          "icon": "goals"
+        }
+      ],
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "photo": {
+        "src": "assets/img/ch6-desk-ready.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "place": "left-middle",
+        "source": "Implementor course photo: EAI M2 L3 assets/img/ch11-desk-ready-opener.jpg (a desk ready for the learner's own work, subject in the right third)"
+      },
+      "sources": [
+        "L5 deck slide 13 (the output: a calibrated model, a memo, three known weaknesses)",
+        "Alignment: the B chapter opener"
+      ]
+    },
+    {
+      "id": "G1",
+      "chapter": "ch6",
+      "template": "roiBuilder",
+      "part": "baseline",
+      "step": {
+        "verb": "Baseline",
+        "icon": "write"
+      },
+      "minutes": 5,
+      "coach": {
+        "kind": "own",
+        "tip": "Ask the Pain Owner for time and volume. Use a loaded rate: about 1.5 times base pay."
+      },
+      "hint": "Ask the Pain Owner for time and volume. Use a loaded rate: about 1.5 times base pay.",
+      "label": "Your model",
+      "context": "Start with what the work costs today.",
+      "instruction": "Write the cost baseline of your top opportunity",
+      "inputs": [
+        {
+          "id": "hours",
+          "label": "Hours per item today",
+          "store": "roiHours",
+          "placeholder": "3",
+          "demo": 2,
+          "prefix": "",
+          "suffix": "h"
+        },
+        {
+          "id": "items",
+          "label": "Items a month",
+          "store": "roiItems",
+          "placeholder": "800",
+          "demo": 500,
+          "prefix": "",
+          "suffix": ""
+        },
+        {
+          "id": "rate",
+          "label": "Loaded rate an hour",
+          "store": "roiRate",
+          "placeholder": "80",
+          "demo": 60,
+          "prefix": "$",
+          "suffix": ""
+        },
+        {
+          "id": "rework",
+          "label": "Rework",
+          "store": "roiRework",
+          "placeholder": "11",
+          "demo": 10,
+          "prefix": "",
+          "suffix": "%"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Cost baseline",
+          "store": "roiBase",
+          "trackingId": "M2L5_G1_1"
+        }
+      ],
+      "text": {
+        "formula": "{hours} h x {items} x 12 months x {rate} = {labor}, plus {rework}% rework",
+        "total": "{total} a year",
+        "empty": "Fill the four numbers to see your baseline."
+      },
+      "feedback": {
+        "saved": "Saved. Next: what it saves and when it pays back."
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": false,
+      "tracking": [
+        {
+          "id": "M2L5_G1_1",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 6 (baseline: hours x headcount x loaded labor + rework + tooling) and slide 7 (3 h x 800 x 12 x $80 + 11% rework)",
+        "Booklet V4 Lesson 5 worksheet phase 1 (baseline lines)",
+        "Slide 11 note ($80/hr loaded, about 1.5 times base)"
+      ]
+    },
+    {
+      "id": "G2",
+      "chapter": "ch6",
+      "template": "roiBuilder",
+      "part": "payback",
+      "step": {
+        "verb": "Break-even",
+        "icon": "chart"
+      },
+      "minutes": 6,
+      "coach": {
+        "kind": "own",
+        "tip": "Count change management in the investment. It is the cost teams forget most."
+      },
+      "hint": "Count change management in the investment. It is the cost teams forget most.",
+      "instruction": "Now find your break-even month",
+      "show": {
+        "label": "Your cost baseline is",
+        "store": "roiBase"
+      },
+      "buffer": 0.25,
+      "inputs": [
+        {
+          "id": "after",
+          "label": "Hours per item with the tool",
+          "store": "roiAfter",
+          "placeholder": "0.5",
+          "demo": 0.5,
+          "prefix": "",
+          "suffix": "h"
+        },
+        {
+          "id": "build",
+          "label": "Build",
+          "store": "roiBuild",
+          "placeholder": "20000",
+          "demo": 30000,
+          "prefix": "$",
+          "suffix": ""
+        },
+        {
+          "id": "lic",
+          "label": "Licenses, year one",
+          "store": "roiLic",
+          "placeholder": "60000",
+          "demo": 40000,
+          "prefix": "$",
+          "suffix": ""
+        },
+        {
+          "id": "change",
+          "label": "Training and change management",
+          "store": "roiChange",
+          "placeholder": "40000",
+          "demo": 25000,
+          "prefix": "$",
+          "suffix": ""
+        },
+        {
+          "id": "months",
+          "label": "Build time",
+          "store": "roiMonths",
+          "placeholder": "1",
+          "demo": 2,
+          "prefix": "",
+          "suffix": "months"
+        }
+      ],
+      "fields": [
+        {
+          "label": "Cost baseline",
+          "store": "roiBase",
+          "trackingId": "M2L5_G2_1"
+        },
+        {
+          "label": "Savings after 25% buffer",
+          "store": "roiSave",
+          "trackingId": "M2L5_G2_2"
+        },
+        {
+          "label": "Investment",
+          "store": "roiInv",
+          "trackingId": "M2L5_G2_3"
+        },
+        {
+          "label": "Break-even month",
+          "store": "roiMonth",
+          "trackingId": "M2L5_G2_4"
+        }
+      ],
+      "text": {
+        "savings": "{n} a year",
+        "invest": "{n} year one",
+        "month": "Month {n} (savings at half: month {w})",
+        "savingsLabel": "Savings after the 25% buffer",
+        "investLabel": "Investment",
+        "monthLabel": "Break-even",
+        "empty": "Fill every number to see your break-even month.",
+        "noBase": "Write your cost baseline on the screen before first.",
+        "afterTooHigh": "Hours with the tool must be fewer than hours today.",
+        "changeZero": "$0 for change management? Underestimating it is the most common error."
+      },
+      "chart": {
+        "save": "Savings",
+        "invest": "Investment",
+        "worst": "Savings at half",
+        "month": "{n}",
+        "mark": "Month {n}",
+        "alt": "Your savings pass the investment in month {n}"
+      },
+      "feedback": {
+        "saved": "Saved. That is your ROI hypothesis, with its range."
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "styles": [
+        "own-numbers"
+      ],
+      "tracking": [
+        {
+          "id": "M2L5_G2_1",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        },
+        {
+          "id": "M2L5_G2_2",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Create",
+          "result": "neutral"
+        },
+        {
+          "id": "M2L5_G2_3",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Create",
+          "result": "neutral"
+        },
+        {
+          "id": "M2L5_G2_4",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Create",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 6 (savings with a 25 to 30% buffer; investment = build + license + change management; lead with the payback month)",
+        "Slide 7 (the worked example: build, licenses, $40K training and change management)",
+        "Slide 8 (worst = savings at half)",
+        "Home practice m2l5-homework-roi (savings x 0.75, worst at 50%)",
+        "FACTS.md decision 4 (savings start after the build)"
+      ]
+    },
+    {
+      "id": "G3",
+      "chapter": "ch6",
+      "template": "input",
+      "step": {
+        "verb": "Your KPIs",
+        "icon": "label"
+      },
+      "minutes": 3,
+      "saveWhenFilled": true,
+      "coach": {
+        "kind": "own",
+        "tip": "One you check weekly, one you report quarterly, one that catches harm."
+      },
+      "hint": "One you check weekly, one you report quarterly, one that catches harm.",
+      "instruction": "Write three KPIs for your opportunity",
+      "stage": {
+        "top": {
+          "text": "Three KPIs that survive a CFO review."
+        },
+        "bottom": "Kept in this lesson, and copied to your home practice next."
+      },
+      "fields": [
+        {
+          "label": "Leading, weekly",
+          "store": "kpiLead",
+          "trackingId": "M2L5_G3_1",
+          "maxLength": 80,
+          "placeholder": "e.g. invoices processed per FTE",
+          "demo": "Invoices processed per FTE"
+        },
+        {
+          "label": "Lagging, quarterly",
+          "store": "kpiLag",
+          "trackingId": "M2L5_G3_2",
+          "maxLength": 80,
+          "placeholder": "e.g. dollars saved",
+          "demo": "Dollars saved"
+        },
+        {
+          "label": "Guardrail",
+          "store": "kpiGuard",
+          "trackingId": "M2L5_G3_3",
+          "maxLength": 80,
+          "placeholder": "e.g. approval error rate under 2%",
+          "demo": "Approval error rate under 2%"
+        }
+      ],
+      "feedback": {
+        "saved": "Saved. Your model is complete.",
+        "empty": "Fill all three first."
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": false,
+      "tracking": [
+        {
+          "id": "M2L5_G3_1",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        },
+        {
+          "id": "M2L5_G3_2",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        },
+        {
+          "id": "M2L5_G3_3",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 5 (leading weekly, lagging quarterly, guardrail continuous)",
+        "Slide 7 (the invoice KPIs: throughput per FTE, dollars saved, approval error rate under 2%)",
+        "Booklet phase 1 (three KPIs)"
+      ]
+    },
+    {
+      "id": "W7",
+      "chapter": "ch7",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Overview",
+        "icon": "map"
+      },
+      "minutes": 1,
+      "coach": {
+        "kind": "idea",
+        "tip": "A different opportunity now: one whose value does not reduce to dollars."
+      },
+      "hint": "A different opportunity now: one whose value does not reduce to dollars.",
+      "instruction": "Your memo",
+      "label": "Your turn",
+      "number": "7",
+      "lead": "A one-page memo for a different opportunity, then the skeptical CFO on all of it.",
+      "points": [
+        {
+          "icon": "sketch"
+        },
+        {
+          "icon": "coach"
+        }
+      ],
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "photo": {
+        "src": "assets/img/ch7-one-binder.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "place": "left-middle",
+        "source": "Implementor course photo: EAI M2 L3 assets/img/ch5-closest-case.jpg (one binder pulled from the shelf, subject in the right third), reused for the one case that does not reduce to dollars"
+      },
+      "sources": [
+        "L5 deck slide 13 phases 2 and 3",
+        "Alignment: the B chapter opener"
+      ]
+    },
+    {
+      "id": "F2",
+      "chapter": "ch7",
+      "template": "input",
+      "arrange": "pair",
+      "saveWhenFilled": true,
+      "step": {
+        "verb": "Your memo",
+        "icon": "sketch"
+      },
+      "minutes": 2,
+      "coach": {
+        "kind": "own",
+        "tip": "Pick a different opportunity, one whose value does not reduce to dollars."
+      },
+      "hint": "Pick a different opportunity, one whose value does not reduce to dollars.",
+      "instruction": "Choose the opportunity for your memo",
+      "stage": {
+        "top": {
+          "text": "A different one from your shortlist, where the value is not in dollars."
+        },
+        "bottom": "You write the memo itself in your home practice."
+      },
+      "fields": [
+        {
+          "label": "Opportunity",
+          "store": "memoOpp",
+          "trackingId": "M2L5_F2_1",
+          "maxLength": 80,
+          "placeholder": "Its name, from your card"
+        },
+        {
+          "label": "Pattern",
+          "store": "memoPattern",
+          "trackingId": "M2L5_F2_2",
+          "maxLength": 40,
+          "placeholder": "Risk, experience or optionality"
+        }
+      ],
+      "feedback": {
+        "saved": "Saved. It goes to your home practice next.",
+        "empty": "Fill both first."
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "tracking": [
+        {
+          "id": "M2L5_F2_1",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        },
+        {
+          "id": "M2L5_F2_2",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 13 phase 2 (a memo for a different opportunity, one of the three patterns)"
+      ],
+      "styles": [
+        "own-numbers"
+      ]
+    },
+    {
+      "id": "H2",
+      "chapter": "ch7",
+      "template": "input",
+      "step": {
+        "verb": "Memo start",
+        "icon": "learn"
+      },
+      "minutes": 5,
+      "saveWhenFilled": true,
+      "coach": {
+        "kind": "own",
+        "tip": "Adapt the numbers, hold the structure: today, the change, the expected delta."
+      },
+      "hint": "Adapt the numbers, hold the structure: today, the change, the expected delta.",
+      "instruction": "Write the three lines your memo stands on",
+      "stage": {
+        "top": {
+          "text": "Your memo opportunity:",
+          "show": "memoOpp"
+        },
+        "bottom": "You write the full page in your home practice."
+      },
+      "fields": [
+        {
+          "label": "Today",
+          "store": "memoToday",
+          "trackingId": "M2L5_H2_1",
+          "maxLength": 160,
+          "multiline": true,
+          "placeholder": "e.g. 22% turnover a year, $30K per replacement"
+        },
+        {
+          "label": "The change",
+          "store": "memoChange",
+          "trackingId": "M2L5_H2_2",
+          "maxLength": 160,
+          "multiline": true,
+          "placeholder": "What the AI tool changes, and for whom"
+        },
+        {
+          "label": "Expected delta",
+          "store": "memoDelta",
+          "trackingId": "M2L5_H2_3",
+          "maxLength": 160,
+          "multiline": true,
+          "placeholder": "e.g. turnover down 4 to 6 points in 18 months"
+        }
+      ],
+      "feedback": {
+        "saved": "Saved. That is the spine of your memo.",
+        "empty": "Fill all three first."
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": false,
+      "tracking": [
+        {
+          "id": "M2L5_H2_1",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Create",
+          "result": "neutral"
+        },
+        {
+          "id": "M2L5_H2_2",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Create",
+          "result": "neutral"
+        },
+        {
+          "id": "M2L5_H2_3",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Create",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "L5 deck slide 10 (each pattern: today-state, intervention, expected delta; the employee-experience example: 22% turnover, $30K per replacement, 4 to 6 points over 18 months; \"Adapt the numbers, hold the structure.\")",
+        "Booklet phase 2 (today-state, intervention, expected delta)"
+      ],
+      "arrange": "chain"
+    },
+    {
+      "id": "H3",
+      "chapter": "ch7",
+      "template": "promptRun",
+      "step": {
+        "verb": "Red-team",
+        "icon": "coach"
+      },
+      "minutes": 6,
+      "coach": {
+        "kind": "idea",
+        "tip": "Let the AI attack your case first. Fix what it finds before the room."
+      },
+      "hint": "Let the AI attack your case first. Fix what it finds before the room.",
+      "label": "AI Spot",
+      "context": "Be your own skeptical CFO before Sarah is.",
+      "instruction": "Run the prompt on your case, then write what it found",
+      "promptLabel": "Skeptical-CFO red team",
+      "prompt": "You are a 30-year skeptical CFO reviewing this case. Identify the three weakest assumptions in the ROI model and the two weakest claims in the memo. Push back on each, hard.",
+      "include": {
+        "label": "My case:",
+        "rows": [
+          {
+            "label": "Cost baseline",
+            "store": "roiBase"
+          },
+          {
+            "label": "Savings after 25% buffer",
+            "store": "roiSave"
+          },
+          {
+            "label": "Investment",
+            "store": "roiInv"
+          },
+          {
+            "label": "Break-even",
+            "store": "roiMonth"
+          },
+          {
+            "label": "Memo: today",
+            "store": "memoToday"
+          },
+          {
+            "label": "Memo: the change",
+            "store": "memoChange"
+          },
+          {
+            "label": "Memo: expected delta",
+            "store": "memoDelta"
+          }
+        ]
+      },
+      "foot": "Use an enterprise AI account, or anonymize: no confidential client data in a consumer account.",
+      "fields": [
+        {
+          "label": "The three weakest assumptions",
+          "store": "redWeak",
+          "trackingId": "M2L5_H3_1",
+          "maxLength": 300,
+          "multiline": true,
+          "placeholder": "What the AI attacked first"
+        },
+        {
+          "label": "What you will change",
+          "store": "redFix",
+          "trackingId": "M2L5_H3_2",
+          "maxLength": 300,
+          "multiline": true,
+          "placeholder": "Before the executive review"
+        }
+      ],
+      "feedback": {
+        "saved": "Saved. The room becomes execution, not improv.",
+        "empty": "Fill both first."
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "tracking": [
+        {
+          "id": "M2L5_H3_1",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        },
+        {
+          "id": "M2L5_H3_2",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "Home practice m2l5-homework-roi (the skeptical-CFO prompt, word for word; \"What you would change before the executive review\")",
+        "L5 deck slide 12 (red team before the room; \"The room becomes execution, not improv.\")",
+        "Slide 13 phase 3 (three weakest assumptions, two weakest claims)",
+        "Trainer guide front matter (the data rule on every AI Spot)"
+      ]
+    },
+    {
+      "id": "F3",
+      "chapter": "ch7",
+      "template": "handoff",
+      "step": {
+        "verb": "Home practice",
+        "icon": "explore"
+      },
+      "minutes": 2,
+      "coach": {
+        "kind": "workbook",
+        "tip": "Paste your numbers, finish the memo, run the red team, then save the PDF."
+      },
+      "hint": "Paste your numbers, finish the memo, run the red team, then save the PDF.",
+      "instruction": "Open your home practice and paste what you wrote",
+      "eyebrow": "Home practice",
+      "chip": "Before the next lesson",
+      "handoff": {
+        "href": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/m2l5-homework-roi/",
+        "rel": "noopener"
+      },
+      "copyCards": {
+        "label": "Copy into your home practice",
+        "cards": [
+          {
+            "id": "model",
+            "from": "G2",
+            "label": "Your ROI model"
+          },
+          {
+            "id": "memo",
+            "from": "H2",
+            "label": "Your memo"
+          }
+        ]
+      },
+      "privacy": "Nothing leaves your browser until you hand it in.",
+      "openFeedback": "Opened in a new tab.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": false,
+      "tracking": [],
+      "sources": [
+        "Existing home practice page m2l5-homework-roi (models for the top three, the memo, the skeptical-CFO red team, Save as PDF, hand in on the LMS)",
+        "Trainer guide Lesson 5 home practice",
+        "L5 deck slide 14 (bring your top-three models and the memo)"
+      ]
+    },
+    {
+      "id": "F4",
+      "chapter": "ch7",
+      "template": "opener",
+      "statement": true,
+      "presentation": true,
+      "step": {
+        "verb": "Next lesson",
+        "icon": "goals"
+      },
+      "minutes": 1,
+      "coach": {
+        "kind": "hello",
+        "tip": "Bring your three models and the memo. The next lesson turns them into ten slides."
+      },
+      "hint": "Bring your three models and the memo. The next lesson turns them into ten slides.",
+      "instruction": "The math is the credibility floor. The story is the ceiling",
+      "label": "Next lesson",
+      "lead": "Bring your three models and your memo. The next lesson turns them into the ten slides that get budget approved.",
+      "points": [],
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "photo": {
+        "src": "assets/img/f4-one-card.jpg",
+        "position": "50% 50%",
+        "temp": false,
+        "alt": "",
+        "place": "left-middle",
+        "source": "Implementor course photo: EAI M2 L3 assets/img/ch9-one-card-opener.jpg (one glowing card on a dark desk, subject in the right half), reused for bringing your model and memo to the next lesson"
+      },
+      "sources": [
+        "L5 deck slide 14 (\"The math is the credibility floor. The story is the credibility ceiling.\" and the bridge to L6)",
+        "L6 deck slide 10 (the ten slides)"
+      ]
+    },
+    {
+      "id": "R1",
+      "chapter": "ch7",
+      "template": "result",
+      "presentation": true,
+      "step": {
+        "verb": "Score",
+        "icon": "check"
+      },
+      "minutes": 1,
+      "coach": {
+        "kind": "idea",
+        "tip": "Your score comes from the scored questions along the lesson. Review any chapter listed here."
+      },
+      "hint": "Your score comes from the scored questions along the lesson. Review any chapter listed here.",
+      "instruction": "You got {x} of {n} right",
+      "passNote": "Your score: {p} of 100. Pass mark: {pass}.",
+      "ringAlt": "Your score: {p} of 100",
+      "passed": {
+        "chip": "Passed",
+        "text": "You can put a number and a story on an opportunity."
+      },
+      "notPassed": {
+        "chip": "Not passed",
+        "text": "Look again at what you missed before the next lesson."
+      },
+      "ground": {
+        "kind": "darkblur",
+        "tone": "soft"
+      },
+      "tracking": [],
+      "sources": [
+        "Alignment (DECISIONS.md): the result screen, pass mark 70, no retake"
+      ]
+    },
+    {
+      "id": "END",
+      "chapter": "ch7",
+      "template": "end",
+      "step": {
+        "verb": "Finish",
+        "icon": "start"
+      },
+      "minutes": 0,
+      "presentation": true,
+      "coach": {
+        "kind": "hello",
+        "tip": "Your home practice: two more models, the memo, the red team."
+      },
+      "hint": "Your home practice: two more models, the memo, the red team.",
+      "instruction": "Lesson complete",
+      "accent": "complete",
+      "passed": {
+        "chip": "Passed"
+      },
+      "notPassed": {
+        "chip": "Not passed"
+      },
+      "homework": {
+        "href": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/m2l5-homework-roi/"
+      },
+      "advance": "none",
+      "tracking": [],
+      "photo": {
+        "src": "assets/img/o1-course-cover.jpg",
+        "position": "70% 40%",
+        "temp": false,
+        "alt": "",
+        "source": "Implementor course cover, copied from EAI M2 L3 (its O1), itself from EAI M1 L4 v3 (deck slide 1)"
+      },
+      "sources": [
+        "Alignment: B minimal end with the course photo and the home practice button"
+      ]
+    }
+  ]
+}

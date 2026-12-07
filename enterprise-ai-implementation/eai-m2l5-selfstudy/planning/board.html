@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לוח השיעור: אימפלמנטור מודול 2 שיעור 5</title>
+<style>
+  :root{
+    --bg:#F4F6F7; --card:#FFFFFF; --ink:#16232E; --ink2:#44525E; --muted:#66737E;
+    --hair:#DDE3E7; --navy:#255777; --teal:#2E6E76; --tealsoft:#E0EFED;
+    --amber:#8A5A00; --ambersoft:#FFF4DD; --score:#255777; --scoresoft:#E3EDF4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Assistant","Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6}
+  header{background:#0F2B3C;color:#fff;padding:28px 24px 24px}
+  header .in{max-width:1080px;margin:0 auto}
+  header .k{color:#9FD3CC;font-weight:700;font-size:14px}
+  header h1{margin:6px 0 4px;font-size:30px;line-height:1.25}
+  header p{margin:0;color:#CFE3E8;max-width:760px}
+  nav{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--hair)}
+  nav .in{max-width:1080px;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px}
+  nav a{color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border-radius:8px}
+  nav a:hover,nav a:focus-visible{background:var(--tealsoft);outline:none}
+  main{max-width:1080px;margin:0 auto;padding:24px 16px 60px}
+  section{margin:0 0 28px}
+  h2{font-size:22px;margin:0 0 12px}
+  .box{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:20px 22px}
+  .box p{margin:0 0 10px}
+  .ask{border-inline-start:4px solid var(--teal)}
+  .warn{border-inline-start:4px solid var(--amber);background:var(--ambersoft)}
+  .chapter{background:var(--card);border:1px solid var(--hair);border-radius:14px;margin:0 0 16px;overflow:hidden}
+  .chapter .top{display:flex;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--hair);background:#FAFBFC}
+  .num{flex:0 0 44px;height:44px;border-radius:10px;background:#0F2B3C;color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .chapter h3{margin:0;font-size:19px}
+  .chapter .job{margin:2px 0 0;color:var(--ink2);font-size:15px}
+  .row{display:grid;grid-template-columns:56px 1fr 210px;gap:14px;padding:14px 20px;border-top:1px solid var(--hair);align-items:start}
+  .row:first-of-type{border-top:0}
+  .id{font-weight:700;color:var(--navy);direction:ltr;text-align:right}
+  .what b{font-weight:700}
+  .what .en{direction:ltr;unicode-bidi:isolate;font-style:normal;color:var(--ink2)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+  .chip{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:#EEF1F3;color:var(--ink2);direction:ltr}
+  .chip.he{direction:rtl}
+  .chip.sc{background:var(--scoresoft);color:var(--score)}
+  .chip.sk{background:var(--ambersoft);color:var(--amber)}
+  .chip.hold{background:#FBE3E1;color:#8E1B12}
+  .chip.opt{background:var(--tealsoft);color:var(--teal)}
+  .row.option{background:#F6FBFA}
+  ul{margin:6px 0 0;padding-inline-start:20px}
+  li{margin:4px 0}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .shots figure{margin:0;background:#fff;border:1px solid var(--hair);border-radius:10px;overflow:hidden}
+  .shots img{width:100%;display:block}
+  .shots figcaption{font-size:13px;color:var(--muted);padding:6px 10px}
+  .en-block{direction:ltr;text-align:left;font-size:14px;color:var(--ink2);background:#FAFBFC;border:1px solid var(--hair);border-radius:10px;padding:12px 14px;margin-top:8px}
+  @media (max-width:760px){.row{grid-template-columns:44px 1fr}.meta{grid-column:2}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="k">אימפלמנטור · מודול 2 · שיעור 5 · לוח לאישור</div>
+  <h1>ROI: Quantitative and Qualitative</h1>
+  <p>הלומד מגיע עם הרשימה הקצרה שלו ויוצא עם מספר שמנהל כספים יחתום עליו וסיפור שמנהל תפעול יחזור עליו. שבעה פרקים. כאן אפשר לבדוק כל מסך לפני שכותבים קוד.</p>
+</div></header>
+<nav aria-label="ניווט בלוח"><div class="in">
+  <a href="#ask">שאלות אלייך</a><a href="#ch1">1 פתיחה</a><a href="#ch2">2 למה</a><a href="#ch3">3 ההשערה</a><a href="#ch4">4 החישוב</a><a href="#ch5">5 לא בדולרים</a><a href="#ch6">6 לפני הישיבה</a><a href="#ch7">7 שלך</a><a href="#score">ציון וקובץ</a><a href="#cover">כיסוי השקפים</a><a href="#hof">ראש התחום</a><a href="#ref">דוגמאות</a>
+</div></nav>
+<main>
+
+<section id="ask">
+  <h2>מה אני צריך ממך</h2>
+  <div class="box ask">
+    <p><b>אישור ללוח.</b> אחרי האישור אשרטט רק את חמשת המסכים החדשים (מסומנים "סקיצה"), ואז אבנה את פרק 1.</p>
+    <p><b>שלוש החלטות שלך:</b></p>
+    <ul>
+      <li><b>Copilot בבית.</b> בכיתה כל אחד בונה את המודל באקסל עם Copilot. לבד לא בטוח שיש לו. ההצעה: השיעור מלמד את הפרומפט ומה לבדוק (פרק 6), והמודל עצמו נבנה בשיעור על הכרטיס שלו (פרק 7). מי שיש לו Copilot ממשיך באקסל בתרגול הבית.</li>
+      <li><b>אתגר מנהל הכספים.</b> בכיתה זה בזוגות. לבד: קודם הוא עצמו משחק את מנהל הכספים הספקן על מודל לדוגמה (פרק 6), ואז מריץ את אותו פרומפט של המצגת על העבודה שלו (פרק 7).</li>
+      <li><b>פודקאסט, כן או לא.</b> הצעה אחת: שני מנחים עוברים על חמש הסיבות שפיילוטים נתקעים (פרק 2). זה ימים של עבודה על הסרטון, ולכן זו הצעה ולא ברירת מחדל.</li>
+    </ul>
+  </div>
+  <div class="box warn" style="margin-top:12px">
+    <p><b>הסתירות במספרים: החלטתי לבד, מתוך החומרים.</b> מרווח הביטחון של 25% הולך על החיסכון, כמו בדף העבודה ובתרגול הבית. "המקרה הגרוע" הוא חיסכון בחצי, כמו בשקף 8. בדוגמת החשבוניות, החודש הראשון הוא חודש הבנייה, ולכן ההחזר בחודש 2. אף שאלה בציון לא תלויה בפרט שנוי במחלוקת. <a href="#hof">השאלות לראש התחום</a> נשארות אם תרצי להעביר, אבל אני לא מחכה להן.</p>
+  </div>
+</section>
+
+<section id="ch1">
+<div class="chapter">
+  <div class="top"><div class="num">1</div><div><h3>פתיחה</h3><p class="job">איפה הלומד עומד, מה הוא מביא איתו (הרשימה הקצרה), ומה ייצא איתו.</p></div></div>
+  <div class="row"><div class="id">O1</div><div class="what">מסך הפתיחה: שם השיעור, משפט המשנה מהשקף הראשון, והציטוט <span class="en">"AI is the tool. Value is the goal."</span> על תמונת הקורס, כמו בשיעור 3.</div><div class="meta"><span class="chip">title</span><span class="chip he">תמונת הקורס</span></div></div>
+  <div class="row"><div class="id">O2</div><div class="what">"איפה אתה": ששת השיעורים של המודול כתחנות, שיעור 5 פתוח. <b>כל תחנה מסומנת: למידה עצמית (שיעורים 3 ו-5) או עם המדריך (1, 2, 4, 6).</b> משפט המצב: בנית את הכרטיסים לבד בשיעור 3, דירגת אותם עם המדריך בשיעור 4, והיום אתה שם עליהם מספרים, שוב לבד. <b>כאן המאמן נפתח לבד פעם אחת</b> וכל השאר מתעמעם.</div><div class="meta"><span class="chip">moduleMap C</span><span class="chip he">תמונה מטושטשת כהה</span></div></div>
+  <div class="row"><div class="id">O3</div><div class="what">מה תצא איתו: שני כרטיסים גדולים. <span class="en">"A number a CFO will sign"</span> (מודל אחד) ו-<span class="en">"A story a COO will repeat"</span> (מזכר אחד). שורה למטה: קובץ אחד, מוגש עם תרגול הבית.</div><div class="meta"><span class="chip">deliverable</span><span class="chip he">תמונה מטושטשת כהה</span></div></div>
+  <div class="row"><div class="id">O4</div><div class="what">"הכן": כותב את שלוש ההזדמנויות שבראש הרשימה שלו (מהכרטיסים של שיעור 3, שדורגו בשיעור 4), ואת בעל הכאב של הראשונה. הן חוזרות בפרק 7 ובקובץ.</div><div class="meta"><span class="chip">prep</span><span class="chip he">נקודות</span><span class="chip he">ללא ציון</span></div></div>
+</div>
+</section>
+
+<section id="ch2">
+<div class="chapter">
+  <div class="top"><div class="num">2</div><div><h3>למה צריך החזר השקעה</h3><p class="job">הפער שעבודת ההחזר סוגרת, ושתי הסיבות לתקיעה שהיא פותרת. שקפים 2 ו-3.</p></div></div>
+  <div class="row"><div class="id">W2</div><div class="what">פתיחת פרק: כרטיס כהה משמאל עם המספר 2, תמונה חדה מימין.</div><div class="meta"><span class="chip">opener</span><span class="chip he">תמונה מלאה</span></div></div>
+  <div class="row"><div class="id">A1</div><div class="what"><b>ניחוש ואז 100 דמויות.</b> "מתוך 100 עובדים שעברו הדרכה, כמה משתמשים בכלים באמת?" (בלי ציון). ואז 81 נדלקות כ"עברו הדרכה", וכולן חוץ מ-8 מתעמעמות. הניחוש שלו נשאר מסומן.</div><div class="meta"><span class="chip">warmup</span><span class="chip sk he">סקיצה</span><span class="chip he">נקודות</span></div></div>
+  <div class="row option"><div class="id">A2P</div><div class="what"><b>הצעה בלבד:</b> פודקאסט, שני מנחים עוברים על חמש הסיבות. המדריך כותב "לעבור על כל החמש, המטאפורה של שביל הפרות עובדת".</div><div class="meta"><span class="chip">podcastStage</span><span class="chip opt he">החלטה שלך</span></div></div>
+  <div class="row"><div class="id">A2</div><div class="what">חמישה פיילוטים תקועים, אחד בכל פעם, כל אחד במילים של המצגת. לכל אחד: "עבודת החזר פותרת" או "צריך ניהול שינוי". שניים הם של ההחזר.</div><div class="meta"><span class="chip">pairPlus</span><span class="chip sc he">בציון, 5</span><span class="chip he">תמונה מטושטשת כהה</span></div></div>
+</div>
+</section>
+
+<section id="ch3">
+<div class="chapter">
+  <div class="top"><div class="num">3</div><div><h3>השערת ההחזר</h3><p class="job">ממה עשויה השערת החזר, ושלושת המדדים שיוצאים ממנה. שקפים 4, 5, 6.</p></div></div>
+  <div class="row"><div class="id">W3</div><div class="what">פתיחת פרק, המספר 3.</div><div class="meta"><span class="chip">opener</span><span class="chip he">תמונה מלאה</span></div></div>
+  <div class="row"><div class="id">B1</div><div class="what"><b>נשמר משקף 4:</b> ארבע קופסאות בשורה. למעלה טענה מעורפלת עם חותמת <span class="en">"Wish list"</span>. כל קופסה שנפתחת מראה את הנוסחה שלה משקף 6. כשנפתחת הרביעית (חודש ההחזר), החותמת מתחלפת ל-<span class="en">"ROI hypothesis"</span>.</div><div class="meta"><span class="chip">reveal</span><span class="chip sk he">סקיצה</span><span class="chip he">נקודות</span></div></div>
+  <div class="row"><div class="id">B2</div><div class="what"><b>נשמר משקף 5:</b> גוררים תשעה מדדים מהמצגת לשלוש עמודות (מקדים, מאחר, הגנה). שתי בדיקות. אחרי: הדוגמה של המצגת, טיפול מהיר יותר בפניות ושביעות רצון יורדת, ורק מדד ההגנה תפס את זה.</div><div class="meta"><span class="chip">sortDeck</span><span class="chip sc he">בציון</span><span class="chip he">תמונה מטושטשת כהה</span></div></div>
+</div>
+</section>
+
+<section id="ch4">
+<div class="chapter">
+  <div class="top"><div class="num">4</div><div><h3>לעשות את החישוב</h3><p class="job">ארבעת החלקים מההתחלה ועד הסוף, ואז טווח במקום מספר. שקפים 6, 7, 8.</p></div></div>
+  <div class="row"><div class="id">W4</div><div class="what">פתיחת פרק, המספר 4.</div><div class="meta"><span class="chip">opener</span><span class="chip he">תמונה מלאה</span></div></div>
+  <div class="row"><div class="id">C1</div><div class="what"><b>סרטון:</b> <span class="en">"Watch: the invoice case, line by line"</span>, כשתי דקות. המספרים מוכפלים על המסך, שני קווים מצטברים (חיסכון והשקעה) נחצים, וחודש ההחזר נדלק. עצירה אחת לפני החיתוך: "מתי זה מחזיר את עצמו?"</div><div class="meta"><span class="chip">video</span><span class="chip he">תמונה מטושטשת כהה</span></div></div>
+  <div class="row"><div class="id">C2</div><div class="what"><b>מחוון:</b> גורר כמה מהחיסכון הצפוי באמת מגיע, מהמקרה הטוב דרך הצפוי ועד הגרוע (חצי), ורואה את חודש ההחזר זז (חודש 2 בצפוי, חודש 3 בגרוע). גם במקרה הגרוע זה מחזיר את עצמו בתוך השנה.</div><div class="meta"><span class="chip">slider</span><span class="chip sk he">סקיצה</span><span class="chip he">נקודות</span></div></div>
+  <div class="row"><div class="id">C3</div><div class="what">Sarah Chen, מנהלת הכספים של המקרה, שואלת את השאלה של המצגת: <span class="en">"What if your time-savings assumption is half what you said?"</span> ארבע תשובות, הנכונה היא של המצגת. התשובה על NPV שגויה (שקף 6: להוביל בחודש ההחזר).</div><div class="meta"><span class="chip">decision</span><span class="chip sc he">בציון</span><span class="chip he">תמונה של הדמות</span></div></div>
+</div>
+</section>
+
+<section id="ch5">
+<div class="chapter">
+  <div class="top"><div class="num">5</div><div><h3>כשהערך הוא לא דולרים</h3><p class="job">שמונה הקטגוריות ושלוש התבניות שבונות את המשפט למנהלים. שקפים 9 ו-10.</p></div></div>
+  <div class="row"><div class="id">W5</div><div class="what">פתיחת פרק, המספר 5.</div><div class="meta"><span class="chip">opener</span><span class="chip he">תמונה מלאה</span></div></div>
+  <div class="row"><div class="id">D1</div><div class="what">שמונה הקטגוריות <b>ככרטיסים שמתהפכים</b> (המראה שביקשת לאריחים בשיעורים חדשים). מקדימה שם וסמל, מאחור המשפט של המצגת. כל כמה כרטיסים ציור במקום טקסט.</div><div class="meta"><span class="chip">explorer tiles</span><span class="chip sk he">סקיצה</span><span class="chip he">נקודות</span></div></div>
+  <div class="row"><div class="id">D2</div><div class="what">שלושה כאבים מהמקרה שהלומד מכיר משיעור 3: Anita שזוכרת את כל התיק בראש ועומדת לפרוש, החידושים האוטומטיים ש-Robert פספס, והצוות של שניים של Diana שכותב תיאורים ל-84 נכסים. לכל אחד בוחרים קטגוריה. <b>שימי לב:</b> התשובות הנכונות הן הקריאה שלי של הגדרות המצגת.</div><div class="meta"><span class="chip">decision cases</span><span class="chip sc he">בציון, 3</span><span class="chip he">תמונה מטושטשת כהה</span></div></div>
+  <div class="row"><div class="id">D3</div><div class="what"><b>מרקר על המשפט האמיתי:</b> המשפט של תבנית "חוויית עובד" מהמצגת על נייר שורות. ארבעה מרקרים (המצב היום, ההתערבות, השינוי הצפוי, הכיול), וכל סימון נוחת בשלד של מזכר לצידו. ביטוי אחד נראה כמו השינוי והוא בעצם העלות של היום. בסוף: <span class="en">"A memo, not a slide."</span></div><div class="meta"><span class="chip">highlight</span><span class="chip sc he">בציון</span><span class="chip he">נקודות</span></div></div>
+</div>
+</section>
+
+<section id="ch6">
+<div class="chapter">
+  <div class="top"><div class="num">6</div><div><h3>לפני הישיבה</h3><p class="job">שיטת העבודה עם בינה מלאכותית: לבנות את המודל עם Copilot, ואז לתקוף אותו. שקפים 11 ו-12.</p></div></div>
+  <div class="row"><div class="id">W6</div><div class="what">פתיחת פרק, המספר 6.</div><div class="meta"><span class="chip">opener</span><span class="chip he">תמונה מלאה</span></div></div>
+  <div class="row"><div class="id">E1</div><div class="what">הפרומפט ל-Copilot על המסך, שלוש ההנחות שלו מסומנות. לחיצה על כל אחת פותחת למה הערך הזה ומתי לשנות אותו. שורה למטה: לא מדביקים נתוני לקוח סודיים בחשבון פרטי.</div><div class="meta"><span class="chip">tools3</span><span class="chip he">תמונה מטושטשת כהה</span></div></div>
+  <div class="row"><div class="id">E2</div><div class="what"><b>הוא מנהל הכספים הספקן:</b> מודל של כרטיס החשבוניות שבינה מלאכותית ניסחה. מסמן את שלוש השורות שמנהל כספים יתקוף (אין עלות לניהול שינוי, חיסכון גדול מהעלות של היום, מספר עגול בלי מקור). שתי בדיקות. אחרי: הפרומפט וארבעת התפקידים (כספים, מערכות מידע, משפטי, מנכ"ל).</div><div class="meta"><span class="chip">aiFlags</span><span class="chip sc he">בציון</span><span class="chip he">נקודות</span></div></div>
+</div>
+</section>
+
+<section id="ch7">
+<div class="chapter">
+  <div class="top"><div class="num">7</div><div><h3>ההחזר שלך</h3><p class="job">המודל והמזכר של הלומד, בקובץ אחד, והגשר לשיעור הבא. שקפים 13 ו-14.</p></div></div>
+  <div class="row"><div class="id">W7</div><div class="what">פתיחת פרק, המספר 7.</div><div class="meta"><span class="chip">opener</span><span class="chip he">תמונה מלאה</span></div></div>
+  <div class="row"><div class="id">F1</div><div class="what">המודל שלו על ההזדמנות הראשונה: עלות היום, חיסכון שנתי, השקעה בשנה הראשונה, עלות שוטפת. לידם, תוך כדי הקלדה, מופיעים החיסכון אחרי מרווח הביטחון, חודש ההחזר והטווח מגרוע לטוב.</div><div class="meta"><span class="chip">input</span><span class="chip sk he">סקיצה</span><span class="chip he">תמונה מטושטשת כהה</span></div></div>
+  <div class="row"><div class="id">F2</div><div class="what">המזכר: בוחר את ההזדמנות השנייה ואת התבנית (אחת משמונה). את המזכר עצמו כותבים בקובץ.</div><div class="meta"><span class="chip">input</span><span class="chip he">נקודות</span></div></div>
+  <div class="row"><div class="id">F3</div><div class="what"><b>הורדה אחת</b>, הבא מחכה לה. בקובץ: עמוד 1 מפה (צעדים עם מספרי עמודים, "להגשה"), המודל שלו ממולא, המזכר למילוי, דף התקיפה (הפרומפט, שלוש הנחות חלשות, שתי טענות חלשות), ושני המודלים של תרגול הבית.</div><div class="meta"><span class="chip">fileHandoff</span><span class="chip he">תמונה מטושטשת כהה</span></div></div>
+  <div class="row"><div class="id">F4</div><div class="what">תרגול הבית במסך משלו: מה, איפה, איך מגישים, עד מתי (לפני השיעור הבא).</div><div class="meta"><span class="chip">homeStop</span><span class="chip he">תמונה מטושטשת כהה</span></div></div>
+  <div class="row"><div class="id">F5</div><div class="what">הגשר: <span class="en">"The math is the credibility floor. The story is the credibility ceiling."</span> ואז: להביא את שלושת המודלים ואת המזכר, השיעור הבא הופך אותם לעשרת השקפים שמקבלים תקציב.</div><div class="meta"><span class="chip">bridge</span><span class="chip he">תמונה מלאה</span></div></div>
+  <div class="row"><div class="id">R1</div><div class="what">התוצאה: ציון, ציון עובר 70, שורה לכל פרק עם מה שפוספס.</div><div class="meta"><span class="chip">result</span></div></div>
+  <div class="row"><div class="id">END</div><div class="what">מסך הסיום המינימלי על תמונת הקורס, עם כפתור לתרגול הבית. הוא זה שמדווח למערכת שהשיעור הסתיים.</div><div class="meta"><span class="chip">end</span></div></div>
+</div>
+</section>
+
+<section id="score">
+  <h2>ציון, סרטון וקובץ</h2>
+  <div class="box">
+    <p><b>ציון:</b> 12 שאלות בציון בפרקים 2 עד 6. בחירה (ניסיון אחד): חמשת הפיילוטים, השאלה של Sarah, שלושת הכאבים. גרירה וסימון (שתי בדיקות, רק הסופית נספרת): המדדים, המרקר, מודל הבינה המלאכותית. בלי מבחן בסוף. ציון עובר 70.</p>
+    <p><b>סרטון אחד</b> (פרק 4): כרטיס החשבוניות, כשתי דקות, מספרים וקווים בתנועה, הקול הקבוע. התסריט אחרי האישור ואחרי התשובה של ראש התחום, ויגיע אלייך לפני שמתחילים.</p>
+    <p><b>העבודה של הלומד:</b> תשובות קצרות נשמרות בשיעור. המזכר והתקיפה ארוכים, ולכן הם בקובץ אחד שנוצר בדפדפן (כמו בשיעור 3), עם תרגול הבית בפנים. דף תרגול הבית הקיים נשאר כמו שהוא.</p>
+    <p><b>תמונות:</b> סט חדש לפרקים במראה של הקורס, כל תמונה מתאימה לפרק שלה (חדר הדרכה אחרי מפגש, שולחן עם ערימת חשבוניות, ידיים על מחשבון, שולחן ריק של מי שעזב, חדר ישיבות לפני פגישה, השולחן של הלומד עם הקובץ). פנים רק של Sarah.</p>
+    <p><b>המאמן:</b> טיפים קבועים בכל מסך. המאמן החי צריך חבילה ואישור משלו, לא חלק מפרק 1.</p>
+  </div>
+</section>
+
+<section id="cover">
+  <h2>כל שקף מקבל מקום</h2>
+  <div class="box">
+    <ul>
+      <li>שקף 1: O1. שקף 2: O3 ו-A1. שקף 3: A2 (והפודקאסט אם תבחרי).</li>
+      <li>שקף 4: B1. שקף 5: B2. שקף 6: הנוסחאות ב-B1, ובסרטון.</li>
+      <li>שקף 7: הסרטון. שקף 8: C2 ו-C3.</li>
+      <li>שקף 9: D1, והמשפט בסוף D3. שקף 10: D3 (ו-D2 משתמש בקטגוריות).</li>
+      <li>שקף 11: E1. שקף 12: E2.</li>
+      <li>שקף 13: F1 עד F4. אתגר הזוגות הופך לתקיפה עם בינה מלאכותית, השיטה של שקף 12 עצמו.</li>
+      <li>שקף 14: F5.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="hof">
+  <h2>שאלות לראש התחום</h2>
+  <div class="box">
+    <p>אפשר להעביר כמו שהן, אבל הן לא עוצרות כלום: על כל אחת החלטתי מתוך החומרים (למעלה, בראש הדף). אם תגיע תשובה, המסכים לבדוק הם הסרטון, המחוון ו-F1.</p>
+    <div class="en-block">
+      <p><b>1. On which number does the buffer go?</b> EAI-M02-L05, slides 6 and 11. Slide 6, the booklet's ROI reference and Knowledge Check Q20 apply a 25 to 30% demo-to-production buffer to the expected savings. Slide 11 (the Copilot prompt) applies a 30% buffer to the build-cost estimates, for the same reason ("the production gap"). Options: (a) savings only; (b) both, savings 25% and build cost 30%; (c) slide 11 should read "savings". The self-study learner applies the buffer to their own numbers, alone.</p>
+      <p><b>2. What is the worst case?</b> Slide 8 and the booklet: best = 90th percentile, base = 50th, worst = 10th, "key assumptions miss by half". Slide 11: Base / Expected (with the 30% build buffer) / Worst = "savings come in 20 percent below estimate". The Capstone Brief V4 says the student pre-commits "base, expected, or worst". Which set should the learner use, and is worst a 50% or a 20% miss? It matters for a scored question and for the capstone.</p>
+      <p><b>3. The worked example's payback month.</b> Slide 7: year-one investment $120K, annual savings about $2.18M (about $182K a month), "cumulative savings cross cumulative investment in month 2", year-one net about $2.06M. If savings start in month 1 the crossing is in month 1. Is the reason that the 4-week build comes first, with no savings in month 1? If so, should year-one net count 11 months of savings? And is the 25% buffer already inside the "0.5 hours per invoice"? The lesson walks this arithmetic step by step.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ref">
+  <h2>מאיפה הסגנון (שיעור 3, אותו מודול)</h2>
+  <div class="shots">
+    <figure><img src="reference/02-W2-opener.png" alt=""><figcaption>פתיחת פרק</figcaption></figure>
+    <figure><img src="reference/05-D2-arrival.png" alt=""><figcaption>גרירה למיון</figcaption></figure>
+    <figure><img src="reference/06-E3-first-part.png" alt=""><figcaption>חלקים שנפתחים</figcaption></figure>
+    <figure><img src="reference/07-F6-arrival.png" alt=""><figcaption>החלטה</figcaption></figure>
+    <figure><img src="reference/10-I1-the-notes.png" alt=""><figcaption>מרקר על המקור</figcaption></figure>
+    <figure><img src="reference/11-K1-the-file.png" alt=""><figcaption>הורדת הקובץ</figcaption></figure>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

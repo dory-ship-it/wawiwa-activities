@@ -1,0 +1,7 @@
+Z-Image Turbo (Hugging Face space mcp-tools/Z-Image-Turbo), 1536x864 (16:9), 9 steps, shift 3, seed 883277. Scaled to 1600x900, JPG.
+The Implementor look (as EAI M2 L3's chapter photos: A dark, navy and teal grade, one thin turquoise line), matched to the chapter: the Last Mile, training that never turned into use.
+
+Cinematic editorial photograph, a corporate training room just after an AI training session, evening, 50mm lens, side view at eye level. On the right third of the frame: rows of empty chairs and tables with closed laptops and a few certificates of completion face down, a large wall screen glowing softly turquoise, abandoned. The left two thirds of the frame are calm, dark, empty space falling into shadow. One thin glowing turquoise light line runs along the edge of the tables. Cool navy and deep teal colour grade, warm ceiling light as the only warm note, shallow depth of field. No people, no readable text, no letters, no numbers, no logos, no signs.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: ch2 "Why ROI matters": W2 opener (ground full, photo.place left-middle, subject in the right third) and the chapter's other screens.
