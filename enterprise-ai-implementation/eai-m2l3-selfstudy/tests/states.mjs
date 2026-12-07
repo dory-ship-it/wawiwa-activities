@@ -1,7 +1,14 @@
 // EAI M2 L3: the states of every screen, driven with the mouse (the kit's tools/test-fit.mjs, check-overflow.mjs
 // and shots.mjs read this list through tools/states.mjs; the keyboard walk is tests/walk.mjs).
 // STATES: [screen id, state name, async (page) => {}], each from a fresh ?reset=1&screen=ID load.
-import { shift, click, deck, pick, tile, toEnd, toStop, stop, sleep } from '../tools/state-helpers.mjs';
+import { shift, click, deck, pick, tile, toEnd, toStop, stop, sleep, go } from '../tools/state-helpers.mjs';
+// I1: root s4 and opp s1 wrong at the first Check, then s1 and s4 (both wrong again) at the second
+const i1TwoFixed = async (p) => { await shift(p); for (const s of ['s3', 's4', 's1', 's6']) await click(p, `.w-hl-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); await sleep(800); await click(p, '.w-hl-s[data-id="s1"]'); await click(p, '.w-hl-s[data-id="s4"]'); await click(p, '[data-action="check"]'); await sleep(2000); };
+// (7 Dec 2026) the podcast stage at t seconds, paused (after the film was heard once: seeking is free)
+async function psAt(p, t) {
+  await p.evaluate(async (x) => { const v = document.querySelector('.w-video'); v.pause(); v.currentTime = x; await new Promise((r) => v.addEventListener('seeked', r, { once: true })); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, t);
+  await sleep(300);
+}
 const voices = (picks) => async (p) => { await shift(p); for (let i = 0; i < picks.length; i++) { await click(p, `.w-vc-role-btn[data-role="${picks[i]}"]`); if (i < picks.length - 1) await click(p, '[data-action="nextVoice"]'); } };
 
 // F5, J1: two Checks (kit 0.2.0, Noy 29 Nov 2026): place everything, then Check (H1's stamps replaced 2 Dec 2026)
@@ -98,7 +105,13 @@ export const STATES = [
   ['H1', 'a card picked', async (p) => { await shift(p); await click(p, '.w-main .w-opt[data-id="routing"]'); }],
   ['H1', 'right', async (p) => { await shift(p); await pick(p, 'routing'); }],
   ['H1', 'wrong, the right card shown', async (p) => { await shift(p); await pick(p, 'listing'); }],
+  // (7 Dec 2026) H3 is the podcast stage: the film big, then in the corner beside the four corners, then big again
   ['H3', 'ready', shift],
+  ['H3', 'transcript open', async (p) => { await shift(p); await click(p, '.w-ps-trbtn'); }],
+  ['H3', 'ended', async (p) => { await shift(p); await toEnd(p); }],
+  ['H3', 'corner, a card open', async (p) => { await shift(p); await toEnd(p); await psAt(p, 36); }],
+  ['H3', 'corner, between points', async (p) => { await shift(p); await toEnd(p); await psAt(p, 43); }],
+  ['H3', 'corner, transcript open', async (p) => { await shift(p); await toEnd(p); await psAt(p, 50); await click(p, '.w-ps-trbtn'); }],
   ['H4', 'no scores', shift],
   ['H5', 'empty row', async (p) => { await shift(p); await sleep(3000); }],
   ['H5', 'saved', fillCard([])],
@@ -110,6 +123,13 @@ export const STATES = [
   ['I1', 'Henrik\'s card open', async (p) => { await shift(p); await click(p, '.w-hl-modelbtn'); }],
   ['I1', 'first check, one wiped', async (p) => { await shift(p); for (const s of ['s3', 's2', 's4', 's6']) await click(p, `.w-hl-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); await sleep(600); }],
   ['I1', 'second check, revealed', async (p) => { await shift(p); for (const s of ['s3', 's2', 's4', 's6']) await click(p, `.w-hl-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); await click(p, '.w-hl-s[data-id="s1"]'); await click(p, '[data-action="check"]'); await sleep(600); }],
+  // kit 0.2.12 (Noy, 6 Dec 2026): what each Check kept and changed. Two wrong (root s4, opp s1): the red flash, the
+  // "Mark again" rows, then both wrong again: struck through beside the right words; coming back, the same, still
+  ['I1', 'first check, red flash', async (p) => { await shift(p); for (const s of ['s3', 's4', 's1', 's6']) await click(p, `.w-hl-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); }],
+  ['I1', 'first check, two wiped', async (p) => { await shift(p); for (const s of ['s3', 's4', 's1', 's6']) await click(p, `.w-hl-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); await sleep(900); }],
+  ['I1', 'second check, two fixed', i1TwoFixed],
+  ['I1', 'second check, all four fixed', async (p) => { await shift(p); for (let k = 0; k < 2; k++) { for (const s of ['s1', 's4', 's2', 's5']) await click(p, `.w-hl-s[data-id="${s}"]`); await click(p, '[data-action="check"]'); await sleep(800); } await sleep(1200); }],
+  ['I1', 'coming back, two fixed', async (p) => { await i1TwoFixed(p); await go(p, 'I2'); await go(p, 'I1'); await sleep(300); }],
   ['I2', 'last step', async (p) => { await shift(p); await sleep(3000); }],
   ['I2', 'card done', async (p) => { await fillCard(['One close checklist with owners and automatic hand-offs'])(p); await sleep(3200); }],
   /* AI Spots */

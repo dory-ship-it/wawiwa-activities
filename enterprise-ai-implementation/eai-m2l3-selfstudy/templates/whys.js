@@ -8,9 +8,9 @@
 // Content: label (the key pill), cardField (which field of the learner's card this fills), surface
 // { label, text }, whys [text], root { label, text }, button (a ui.buttons key).
 // Kit candidate: written for this lesson's templates/; noted in _selfstudy-kit/REPORT.md for the catalog.
-import { h, reducedMotion } from '../src/util.js?v=60fb76c2';
-import { glyph } from '../src/icons.js?v=60fb76c2';
-import { layout } from '../src/templates/stage.js?v=60fb76c2';
+import { h, reducedMotion } from '../src/util.js?v=963a8c0a';
+import { glyph } from '../src/icons.js?v=963a8c0a';
+import { layout } from '../src/templates/stage.js?v=963a8c0a';
 
 export const whys = {
   scene: () => 'focus',

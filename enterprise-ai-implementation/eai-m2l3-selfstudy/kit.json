@@ -1,6 +1,6 @@
 {
   "$comment": "This lesson on the shared self-study kit (_selfstudy-kit, README.md there). kit: the kit version it was synced at (npm run kit:sync); profile: the course look (_selfstudy-kit/profiles/<profile>.css); every other field is this lesson's own. The first Implementor lesson on the kit.",
-  "kit": "0.2.9",
+  "kit": "0.2.12",
   "profile": "eai",
   "id": "eai-m2l3-selfstudy",
   "scormId": "eai-m2l3-selfstudy",
@@ -36,7 +36,6 @@
     "templates/tiers.js",
     "templates/aiFlags.js",
     "templates/closing.js",
-    "templates/endCards.js",
-    "templates/podOpen.js"
+    "templates/endCards.js"
   ]
 }

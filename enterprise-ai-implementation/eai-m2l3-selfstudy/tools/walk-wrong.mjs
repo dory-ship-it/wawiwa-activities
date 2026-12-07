@@ -66,7 +66,7 @@ async function act(st) {
       document.querySelector('[data-action="save"]').click(); return 'saved';
     });
   }
-  if (t === 'video') {
+  if (t === 'video' || t === 'podcastStage') { // (kit 0.2.10: the podcast stage plays its film the same way, no stops)
     return F(async () => {
       const vid = document.querySelector('video.w-video');
       const stop = document.querySelector('.w-stop-view');
@@ -158,6 +158,16 @@ async function act(st) {
       targets[targets.length - 1].click();
       return 'placed';
     }, t);
+  }
+  if (t === 'revealGame') { // (kit 0.2.11: open the next closed item from its key button, then close its card)
+    return F(async () => {
+      const scrim = document.querySelector('.w-rg-scrim');
+      if (scrim && !scrim.hidden) { (document.querySelector('[data-action="revealDone"]') || document.querySelector('[data-action="revealBack"]'))?.click(); return 'card closed'; }
+      const key = document.querySelector('.w-rg-key[data-open="false"]');
+      key?.click();
+      await new Promise((r) => setTimeout(r, 1400));
+      return key ? 'opened ' + key.dataset.item : 'nothing to open';
+    });
   }
   if (t === 'handoff' && v === 'back') {
     // "Not yet" first (the reopen link shows), then Yes

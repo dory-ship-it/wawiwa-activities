@@ -7,3 +7,9 @@
 @font-face { font-family: "Roboto"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/roboto-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Roboto"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/roboto-latin-500-normal.woff2) format("woff2"); }
 @font-face { font-family: "Roboto"; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fonts/roboto-latin-700-normal.woff2) format("woff2"); }
+/* kit 0.2.10: the podcast stage (podcastStage) speaks the illustrated podcast film's type, so the points on the stage
+   match the film's own cards: Space Grotesk 600 / 700 and Manrope 600, latin subsets from @fontsource (SIL OFL 1.1),
+   the same files the film was rendered with (Self- Study/Digital Marketing/M2L2-podcast-illustrated/work/fonts) */
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/space-grotesk-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/manrope-latin-600-normal.woff2) format("woff2"); }
