@@ -82,6 +82,7 @@ a.hb-card:hover { border-color: var(--turquoise); box-shadow: 0 0 0 1px var(--tu
 .hb-profile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 640px) { .hb-profile { grid-template-columns: 1fr; } }
 .hb-prof { padding: 16px 18px; border-radius: 10px; background: var(--tint); }
+.hb-prof:last-child:nth-child(odd) { grid-column: 1 / -1; } /* an odd last card spans the row, never alone in a half (6 Dec 2026) */
 .hb-prof-label { margin: 0; color: var(--teal-ink); font-size: 15px; font-weight: 700; }
 .hb-prof-what { margin: 4px 0 0; color: var(--ink); font-size: 17px; font-weight: 600; line-height: 1.35; }
 .hb-prof-how { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); font-size: 15px; line-height: 1.45; }
