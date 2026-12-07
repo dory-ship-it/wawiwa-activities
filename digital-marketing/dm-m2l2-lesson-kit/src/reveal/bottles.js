@@ -40,6 +40,9 @@ export const bottles = {
     return Array.from({ length: n }, (_, k) => ({ x: from + k * step, y: RAIL }));
   },
   keyBox: (it) => ({ x: it.x - 30, y: it.y - 122, w: 60, h: 132 }),
+  // kit 0.3.1 (INT-18): where a click or tap on an opened item reopens its card: its place on the plank, the shards
+  // lying there and its paper name tag under it (the tag is 100 wide, up to three lines)
+  openBox: (it) => ({ x: it.x - 52, y: it.y - 122, w: 104, h: 186 }),
 
   create(api) {
     const { cx, items, reduce, game } = api;

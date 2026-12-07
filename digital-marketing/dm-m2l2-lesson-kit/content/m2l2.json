@@ -1566,7 +1566,7 @@
         "tipDrafted": true
       },
       "instruction": "Drag each card to its column",
-      "band": "Possible value: what you see. Required insight: what you decide.",
+      "band": "Possible value: what you read off the data, like a traffic level from very high to zero. Required insight: what you decide from it.",
       "pilotCopy": [
         "band",
         "the three tags"
@@ -1593,10 +1593,10 @@
           "n": 1,
           "text": "Countries and regions",
           "column": "value",
-          "tag": "A value you read off the data. Nobody acts on it yet.",
+          "tag": "The countries and regions your data covers: a value you read off it. Nobody acts on it yet.",
           "feedback": {
-            "correct": "A value you read off the data. Nobody acts on it yet.",
-            "wrong": "A value you read off the data. Nobody acts on it yet."
+            "correct": "The countries and regions your data covers: a value you read off it. Nobody acts on it yet.",
+            "wrong": "The countries and regions your data covers: a value you read off it. Nobody acts on it yet."
           }
         },
         {
@@ -1613,10 +1613,10 @@
           "n": 3,
           "text": "Very high, high, medium, low, zero",
           "column": "value",
-          "tag": "A value you read off the data. Nobody acts on it yet.",
+          "tag": "How much traffic the market gets, rated from very high to zero: a value you read off the data.",
           "feedback": {
-            "correct": "A value you read off the data. Nobody acts on it yet.",
-            "wrong": "A value you read off the data. Nobody acts on it yet."
+            "correct": "How much traffic the market gets, rated from very high to zero: a value you read off the data.",
+            "wrong": "How much traffic the market gets, rated from very high to zero: a value you read off the data."
           }
         },
         {
@@ -1685,7 +1685,7 @@
         "tipDrafted": true
       },
       "instruction": "Workbook time · Part 2 of 4",
-      "line": "Go back to your workbook tab and fill 2. The insight table: three dimensions, and the insight each one requires.",
+      "line": "Go back to your workbook tab and fill 2. The insight table: the three dimensions that matter most in your market, and the insight each one requires.",
       "part": 2,
       "image": {
         "src": "assets/img/m2l2/workbook-page.png",
@@ -2421,11 +2421,12 @@
         "tipDrafted": true
       },
       "eyebrow": "Building an online marketing work plan",
-      "instruction": "Mark the challenges you have already seen in a job",
+      "instruction": "Mark the challenges you have met, or expect in your own business",
       "pilotCopy": [
         "instruction",
         "hint",
-        "the toggle and Done"
+        "the toggle and Done",
+        "instruction (Nofar and Noy, 7 Dec 2026: a learner with no job behind them marks what they expect in the business they work on)"
       ],
       "hint": "Mark at least one, then press Done.",
       "ground": {
@@ -2965,7 +2966,7 @@
           "1,000 visits per month",
           "1,000 visits",
           "Creating and managing the campaigns",
-          "$8,000"
+          "$8,000 = 1,000 × $8"
         ],
         [
           "Social networks",
@@ -3014,8 +3015,8 @@
         "trainer guide block 5"
       ],
       "words": {
-        "max": 148,
-        "why": "slide 17's work plan table, six columns and six rows, word for word"
+        "max": 153,
+        "why": "slide 17's work plan table, six columns and six rows, word for word; the PPC budget shows its arithmetic (Nofar, 7 Dec 2026)"
       },
       "cta": "Add the next column: {name}"
     },
@@ -3407,7 +3408,7 @@
       "eyebrow": "Simulation 2 of 3",
       "title": "A new product, in a competitive domestic market",
       "facts": [
-        "A company is launching a new product into Israel's competitive market. The product is genuinely valuable and offers significant advantages.",
+        "A company is launching a new product into a competitive domestic market. The product is genuinely valuable and offers significant advantages.",
         "There is no customer awareness of the new product in the domestic market.",
         "Direct competitors receive thousands of organic users per month, while offering an inferior product at a higher price. No budgets are allocated to marketing.",
         "The product has focused keywords with search volumes of about 10,000 per month in the domestic market.",
@@ -3486,8 +3487,8 @@
         "s23 notes"
       ],
       "words": {
-        "max": 169,
-        "why": "slides 22 and 23: the case and its answer word for word (+2, 20 Nov 2026: the tag says which simulation of the three)"
+        "max": 170,
+        "why": "slides 22 and 23: the case and its answer word for word (+2, 20 Nov 2026: the tag says which simulation of the three); the case says 'a competitive domestic market', no country (Nofar, 7 Dec 2026)"
       },
       "factTags": [
         {
@@ -3755,7 +3756,7 @@
         }
       ],
       "feedback": {
-        "any": "The author's view is on the slide. The argument is the value."
+        "any": "The author's view is in the podcast you heard. The argument is the value."
       },
       "photo": {
         "src": "assets/img/m2l2/s26b.jpg",
@@ -4729,7 +4730,7 @@
       },
       "squareIcon": "flag",
       "instruction": "Wrap-up",
-      "lead": "A short check, the summary, and your home practice.",
+      "lead": "A short check with one try, the summary, and your home practice.",
       "points": [
         {
           "icon": "check"
@@ -5139,7 +5140,7 @@
         "Every line of it names the evidence from your own research that produced it.",
         "Draw your weekly report table with your own traffic sources in the first column, even though it is empty. You will fill it in from Module 6 onward."
       ],
-      "line": "Upload the four files to the course.",
+      "line": "Upload steps 1, 2, 3 and 5 to the course: four files.",
       "image": {
         "src": "assets/img/m2l2/home-practice-page.png",
         "alt": "The home practice page, Home practice: finish the plan.",
@@ -5176,8 +5177,8 @@
         "L2 home practice"
       ],
       "words": {
-        "max": 121,
-        "why": "slide 36's five instructions word for word"
+        "max": 126,
+        "why": "slide 36's five instructions word for word; the upload line names the steps that make the four files (Nofar, 7 Dec 2026)"
       },
       "keyLine": "A line with no evidence comes out.",
       "keyLineNote": "the second sentence of the slide's fourth instruction, under the list (review, 16 Nov 2026: the key line out of the numbered list)"

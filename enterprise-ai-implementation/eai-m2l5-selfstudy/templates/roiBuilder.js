@@ -12,11 +12,11 @@
 // Content: part, label, context, instruction, show { label, store } (payback), inputs [{ id, label, store, prefix,
 // suffix, placeholder, demo }], fields [{ label, store, trackingId }], text { formula, savings, invest, month, worst,
 // changeZero, afterTooHigh, empty }, chart (labels), buffer, feedback { saved }.
-import { h } from '../src/util.js?v=2ed3962c';
-import { glyph } from '../src/icons.js?v=2ed3962c';
-import { layout, sheet } from '../src/templates/stage.js?v=2ed3962c';
-import { scaleOf } from '../src/ghost.js?v=2ed3962c';
-import { roiChart, money, breakEvenMonth } from './roiChart.js?v=2ed3962c';
+import { h } from '../src/util.js?v=e77f5dd1';
+import { glyph } from '../src/icons.js?v=e77f5dd1';
+import { layout, sheet } from '../src/templates/stage.js?v=e77f5dd1';
+import { scaleOf } from '../src/ghost.js?v=e77f5dd1';
+import { roiChart, money, breakEvenMonth } from './roiChart.js?v=e77f5dd1';
 
 const num = (s) => { const v = parseFloat(String(s ?? '').replace(/[$,%\s]/g, '')); return isFinite(v) ? v : NaN; };
 const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ''));
@@ -30,11 +30,13 @@ export const roiBuilder = {
       const input = h('input', { class: 'w-input m-rb-in', id: 'm-rb-' + f.id, type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: f.placeholder || null, dataset: { store: f.store } });
       input.value = ctx.store.get(f.store) || '';
       const box = h('span', { class: 'm-rb-box' }, f.prefix ? h('span', { class: 'm-rb-fix' }, f.prefix) : null, input, f.suffix ? h('span', { class: 'm-rb-fix' }, f.suffix) : null);
-      return { f, input, el: h('div', { class: 'm-rb-field' }, h('label', { class: 'm-rb-label', for: input.id }, f.label), box) };
+      return { f, input, el: h('div', { class: 'm-rb-field' }, h('label', { class: 'm-rb-label', for: input.id }, f.label), f.help ? h('span', { class: 'm-rb-help' }, f.help) : null, box) };
     });
     const v = (id) => num(ins.find((x) => x.f.id === id)?.input.value);
     const save = h('button', { class: 'w-btn w-btn-primary w-btn-end', type: 'button', dataset: { action: 'save' } }, glyph('g-lock', { size: 20.48, className: 'w-btn-lock' }), h('span', {}, ui.buttons.save));
     const out = h('div', { class: 'm-rb-out', 'aria-live': 'polite' });
+    // (personal path, support: a worked line under the fields, the deck's own example)
+    const example = screen.example ? h('p', { class: 'm-rb-example' }, screen.example) : null;
     const warn = h('p', { class: 'm-rb-warn', hidden: true });
 
     // payback: the baseline from F1a on top, the chart beside the fields
@@ -55,7 +57,7 @@ export const roiBuilder = {
       restore: () => ins.forEach((x, i) => { if (before) { x.input.value = before[i]; x.input.dispatchEvent(new Event('input')); } }) }) : null;
 
     const head = h('div', { class: 'w-head-row w-head-q' }, zones.instruction, h('span', { class: 'w-head-tools' }, g ? g.button : null));
-    const form = h('div', { class: 'm-rb-form', dataset: { part: screen.part } }, h('div', { class: 'm-rb-fields' }, ins.map((x) => x.el)), out, warn,
+    const form = h('div', { class: 'm-rb-form', dataset: { part: screen.part } }, h('div', { class: 'm-rb-fields' }, ins.map((x) => x.el)), example, out, warn,
       h('div', { class: 'w-actionbar' }, save));
     const body = pay ? h('div', { class: 'm-rb-two' }, form, h('figure', { class: 'm-rb-chart' }, chart.svg)) : form;
     layout(ctx, 'focus', sheet('focus m-rb-sheet', screen.label ? h('p', { class: 'w-key-label m-rb-label-top' }, glyph('write', { size: 23.04 }), h('span', {}, screen.label)) : null,
@@ -68,8 +70,11 @@ export const roiBuilder = {
       if (!pay) {
         const hrs = v('hours'), items = v('items'), rate = v('rate'), rw = v('rework');
         if ([hrs, items, rate, rw].some((n) => !(n >= 0)) || !(hrs > 0 && items > 0 && rate > 0)) { out.replaceChildren(h('p', { class: 'm-rb-wait' }, T.empty)); return null; }
-        const labor = hrs * items * 12 * rate, total = labor * (1 + rw / 100);
-        out.replaceChildren(h('p', { class: 'm-rb-formula' }, fill(T.formula, { hours: hrs, items: items.toLocaleString('en-US'), rate: money(rate), labor: money(labor), rework: rw })),
+        // (personal path, stretch: the tools the work pays for today, slide 6's third baseline line)
+        const toolsIn = ins.find((x) => x.f.id === 'tools'), tools = toolsIn && toolsIn.input.value.trim() ? v('tools') : 0; // (optional: empty = none)
+        if (!(tools >= 0)) { out.replaceChildren(h('p', { class: 'm-rb-wait' }, T.empty)); return null; }
+        const labor = hrs * items * 12 * rate, total = labor * (1 + rw / 100) + tools;
+        out.replaceChildren(h('p', { class: 'm-rb-formula' }, fill(T.formula, { hours: hrs, items: items.toLocaleString('en-US'), rate: money(rate), labor: money(labor), rework: rw, tools: money(tools) })),
           h('p', { class: 'm-rb-total' }, h('span', {}, screen.fields[0].label), h('b', {}, fill(T.total, { total: money(total) }))));
         return { stores: { roiBaseN: String(Math.round(total)), [screen.fields[0].store]: fill(T.total, { total: money(total) }) } };
       }
@@ -83,7 +88,9 @@ export const roiBuilder = {
       chart.draw({ invest, monthly, build: months, worstMonthly: monthly / 2, yMax: Math.max(invest * 1.25, monthly * (12 - months)) });
       if (change === 0) { warn.textContent = T.changeZero; warn.hidden = false; }
       const row = (label, value) => h('p', { class: 'm-rb-row' }, h('span', {}, label), h('b', {}, value));
-      const s = { save: fill(T.savings, { n: money(buffered) }), inv: fill(T.invest, { n: money(invest) }), month: fill(T.month, { n: be, w: worst }) };
+      // (personal path, stretch: the labor rate +/- screen.sensitivity, slide 11's iteration; savings move with the rate)
+      const k = screen.sensitivity, lo = k ? breakEvenMonth(invest, monthly * (1 - k), months) : null, hi = k ? breakEvenMonth(invest, monthly * (1 + k), months) : null;
+      const s = { save: fill(T.savings, { n: money(buffered) }), inv: fill(T.invest, { n: money(invest) }), month: fill(k ? T.monthSens : T.month, { n: be, w: worst, lo, hi }) };
       out.replaceChildren(row(T.savingsLabel, s.save), row(T.investLabel, s.inv), row(T.monthLabel, s.month));
       return { stores: { [screen.fields[1].store]: s.save, [screen.fields[2].store]: s.inv, [screen.fields[3].store]: s.month } };
     }

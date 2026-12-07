@@ -1,0 +1,7 @@
+FLUX.1 Krea-dev (Hugging Face space mcp-tools/FLUX.1-Krea-dev), 1344x768, guidance 4.5, 24 steps; scaled to 1600x914, JPG. The Implementor look (EAI M1 L4 v3 PHOTO-SET: navy and teal grade, subject in the right third, calm space on the left for the card).
+Seed 1978188621.
+
+Cinematic editorial photograph, evening, a dark wooden desk, 85mm f/1.8, side view. On the right third: a professional in her thirties writing by hand on a single sheet of paper, pen in hand, thoughtful; a desk lamp gives warm light; a laptop beside her glows soft turquoise and thin glowing turquoise network lines drift faintly in the dark air. The paper surface is out of focus. Left two thirds dark calm space. Cool navy and teal grade. No readable text, no letters, no logos.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: ch7 "Your memo": W7 opener (writing the one-page memo) and the screens behind.

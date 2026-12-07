@@ -59,9 +59,11 @@ const stripAction = () => F(() => { const b = document.querySelector('.w-band-ac
 async function act(st) {
   const t = st.template, v = st.variant;
   if (t === 'warmup') return clickAll('.w-ans:first-of-type') && 'guess';
+  // kit 0.3.1: DM's bring (O3): open every row
+  if (t === 'bring') return clickAll('.d-bring-row[data-open="false"] .d-bring-btn') && 'rows opened';
   if (t === 'input') {
     return F(() => {
-      document.querySelectorAll('.w-input').forEach((i) => { i.value = i.value || 'Test entry'; i.dispatchEvent(new Event('input')); });
+      document.querySelectorAll('.w-input, .w-main textarea, .w-main input[type="text"]').forEach((i) => { i.value = i.value || 'Test entry'; i.dispatchEvent(new Event('input', { bubbles: true })); });
       const box = document.querySelector('.w-checkbox'); if (box && !box.checked) box.click();
       document.querySelector('[data-action="save"]').click(); return 'saved';
     });
@@ -186,7 +188,19 @@ async function act(st) {
       return 'check';
     });
   }
-  return 'nothing';
+  // kit 0.3.1 (it stopped at EAI M2 L3 O3, a lesson's free-text screen): any screen with free text fields (a lesson's own
+  // template too) gets a test entry in each and Save; a screen with no handler is skipped with a note (kept in the log,
+  // so the walk still reaches the end and says what it did not answer)
+  const filled = await F(() => {
+    const fields = [...document.querySelectorAll('.w-main textarea, .w-main input[type="text"], .w-main input:not([type])')].filter((i) => !i.disabled && i.offsetParent);
+    if (!fields.length) return false;
+    fields.forEach((i) => { if (!i.value) { i.value = 'Test entry'; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); } });
+    const save = document.querySelector('.w-main [data-action="save"]:not([disabled]), .w-band-tool [data-action="save"]:not([disabled])');
+    save?.click();
+    return save ? 'filled and saved' : 'filled';
+  });
+  if (filled) return filled;
+  return F(() => { const L = window.__l4, i = L.slice.indexOf(L.current); if (i >= 0 && i < L.slice.length - 1 && typeof L.go === 'function') { L.go(L.slice[i + 1]); return 'SKIPPED (no handler for this screen type)'; } return 'nothing'; });
 }
 
 const log = [];

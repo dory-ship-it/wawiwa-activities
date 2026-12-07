@@ -195,7 +195,8 @@
         "aiFlags": "Next, locked until you flag every field that needs a fix",
         "selfCheck": "Next, locked until every line has an answer",
         "spotCard": "Next, locked until you check your answer",
-        "highlight": "Next, locked until you check your card"
+        "highlight": "Next, locked until you check your card",
+        "podcastStage": "Next, locked until the podcast ends"
       },
       "need": {
         "single": "Choose an answer, then Check.",
@@ -241,7 +242,8 @@
         "aiFlags": "Flag every field that needs a fix.",
         "selfCheck": "Answer every line to continue.",
         "spotCard": "Click a card, then Check.",
-        "highlight": "Mark all four fields, then Check."
+        "highlight": "Mark all four fields, then Check.",
+        "podcastStage": "Watch to the end to continue."
       },
       "needCards": "Place {n} more cards.",
       "needCards1": "Place the last card.",
@@ -3245,117 +3247,34 @@
     {
       "id": "H3",
       "chapter": "ch8",
-      "template": "podcast",
-      "locked": "podcast",
+      "template": "podcastStage",
+      "locked": "podcastStage",
       "step": {
-        "verb": "Listen",
-        "icon": "volume"
+        "verb": "Watch",
+        "icon": "watch"
       },
       "minutes": 3,
       "coach": {
         "kind": "idea",
-        "tip": "Press Play and listen to the end. The transcript is beside the player."
+        "tip": "Press Play and watch to the end. Each corner opens on the screen while they talk about it."
       },
       "eyebrow": "AI governance",
-      "instruction": "Listen: who decides about AI here?",
-      "hint": "Press Play and listen to the end. The transcript is beside the player.",
-      "ground": {
-        "kind": "darkblur"
-      },
+      "instruction": "Watch: who decides about AI here?",
+      "hint": "Press Play and watch to the end. Each corner opens on the screen while they talk about it.",
       "photo": false,
-      "observations": [
-        "Who may build AI tools?",
-        "Which tools are approved?",
-        "Who collects the requests?",
-        "Who signs off?"
-      ],
       "media": {
-        "$comment": "Recorded 26 Nov 2026 with ElevenLabs (eleven_multilingual_v2), the DM S26 settings: voice A \"Laura - a top narration voice\" (GZ4PpFJV8ikEGUtBrjK7, the course voice, speed 0.85), voice B \"Roger - Laid-Back, Casual, Resonant\" (CwhRBWXzGAHq8TQ4Fs17, speed 0.9); stability 0.50, similarity 0.80, style 0.15. One take per script line (assets/audio/h3-takes), edge silence trimmed, a 0.6 s breath between lines, loudnorm -16 LUFS, mono mp3 96 kbps (planning/_build-h3-audio.mjs). No music.",
-        "src": "assets/audio/h3.mp3",
+        "$comment": "The podcast stage (kit podcastStage; Noy, 7 Dec 2026): the illustrated Elena and Sam film, hosts only, lips synced, made in Self- Study/EAI/M2L3-podcast-illustrated (the lesson's own H3 script and takes, plus a greeting and a thank-you close). The stage draws the four corners from the cue file's points and drawings (h3-podcast-stage-icons, beside the cue file); the phases (big, corner, big) come from its modes. duration equals the cue file's.",
+        "src": "assets/video/h3-podcast-stage.mp4",
+        "poster": "assets/video/h3-podcast-stage-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/audio/h3.en.vtt"
+            "src": "assets/video/h3-podcast-stage.en.vtt"
           }
         ],
-        "cues": "assets/audio/h3.cues.json",
-        "duration": 79.34,
-        "length": "1:19",
-        "temp": false
-      },
-      "podcast": {
-        "voices": {
-          "A": "explains the four corners of slide 15",
-          "B": "only asks the next question"
-        },
-        "note": "Two voices, no names. The four corner questions are slide 15's four corners as questions.",
-        "script": [
-          {
-            "voice": "A",
-            "text": "Before a card goes anywhere, someone has to be allowed to build it. That is governance, and every client has four corners of it."
-          },
-          {
-            "voice": "B",
-            "text": "Four corners. Where do we start?"
-          },
-          {
-            "voice": "A",
-            "obs": 1,
-            "text": "Who may build AI tools?"
-          },
-          {
-            "voice": "A",
-            "text": "In some companies anyone can build an assistant over a weekend. In others only IT may. Your card has to fit that rule."
-          },
-          {
-            "voice": "B",
-            "text": "And the second corner?"
-          },
-          {
-            "voice": "A",
-            "obs": 2,
-            "text": "Which tools are approved?"
-          },
-          {
-            "voice": "A",
-            "text": "If the tool on your card is not on the approved list, add the approval time to your plan. At NorthRiver, Lin's AI policy is still in legal review, so nothing is approved yet."
-          },
-          {
-            "voice": "B",
-            "text": "So the tool question waits on legal."
-          },
-          {
-            "voice": "A",
-            "obs": 3,
-            "text": "Who collects the requests?"
-          },
-          {
-            "voice": "A",
-            "text": "When every department sends its own AI requests, the same idea gets built three times. One place should collect them, and your cards go there."
-          },
-          {
-            "voice": "B",
-            "text": "And the last corner?"
-          },
-          {
-            "voice": "A",
-            "obs": 4,
-            "text": "Who signs off?"
-          },
-          {
-            "voice": "A",
-            "text": "Name who approves a card before it ships: security, legal, the sponsor. If nobody can, that is a finding too."
-          },
-          {
-            "voice": "B",
-            "text": "Is that the whole of governance?"
-          },
-          {
-            "voice": "A",
-            "text": "No. Modules 3 and 6 go deeper. For now, check the four corners for every card, and write down what you do not know."
-          }
-        ]
+        "cues": "assets/video/h3-podcast-stage.cues.json",
+        "duration": 107.21
       },
       "tracking": [],
       "suspend": [
@@ -3365,17 +3284,12 @@
         "L3 deck slide 15 (four corners: build authorization, tool authorization, demand centralization, review and approval flow; light, Modules 3 and 6 teach it)",
         "Persona card Lin Zhao (the AI policy is still in legal review)",
         "Round 4: the explanation lines are written for the lesson, to be checked",
-        "Noy, 3 Dec 2026: H3 stays as it was, the transcript open beside the player (templates/podOpen.js), until she decides on the podcast forms."
+        "Noy, 7 Dec 2026: H3 is the podcast stage with the illustrated Elena and Sam film (the old audio player and templates/podOpen.js are gone); the script is the lesson's own, with a greeting and a thank-you close added"
       ],
-      "cover": {
-        "src": "assets/img/h3-podcast.jpg",
-        "position": "50% 42%",
-        "alt": ""
-      },
       "styles": [
         "dark-ground"
       ],
-      "transcriptOpen": true
+      "title": "Four corners of AI governance"
     },
     {
       "id": "H4",

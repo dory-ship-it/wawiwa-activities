@@ -24,10 +24,23 @@ const fieldText = (fields = []) => fields.flatMap((f) => [f.label, f.placeholder
 // an explain band (NL3): its label and items, or its one term and definition
 const bandText = (b) => (!b ? [] : typeof b === 'string' ? [b] : b.items ? [b.label, ...b.items.flatMap((x) => (typeof x === 'object' ? [x.term, x.text] : [x]))] : [b.term, b.text]);
 
+// kit 0.3.0: a lesson's own template reports its words (the template object's words(screen, { opt, content })), so it
+// is counted like a kit type (before 0.3.0 it counted 0). It returns its views, [[name, [strings]], ...], or one flat
+// list of strings (one view, named by the screen id). The h1 and buttons are left out, as everywhere; answer options go
+// through opt(), so a practice screen does not count them. Registered by src/engine.js (lessonTemplates) in the browser
+// and by tools/kit.mjs (lessonWords) in Node.
+const LESSON_WORDS = {};
+export const registerWords = (template, fn) => { LESSON_WORDS[template] = fn; };
+export const hasWords = (template) => typeof LESSON_WORDS[template] === 'function';
+
 // One entry per view the learner sees at once on screen s: [name, strings on screen]
 export function screenViews(s, content, { options = true } = {}) {
   // opt(list): answer options, left out of a practice screen's count (FX4)
   const opt = (list) => (options ? list : []);
+  if (LESSON_WORDS[s.template]) {
+    const v = LESSON_WORDS[s.template](s, { opt, content }) || [];
+    return v.length && Array.isArray(v[0]) && typeof v[0][0] === 'string' && Array.isArray(v[0][1]) ? v : [[s.id, v.flat(Infinity)]];
+  }
   // DM M2 L2 templates (src/templates/dm.js). Buttons and the h1 are excluded, as everywhere; chips to choose
   // are answer options (opt); a learner's own answers are not counted.
   if (s.template === 'bring') return [[s.id + ' all rows open', [s.eyebrow, ...s.head, ...s.rows.flatMap((r) => [r.bring, r.becomes, r.keyLine])]]];
@@ -138,7 +151,7 @@ export function screenViews(s, content, { options = true } = {}) {
   if (s.template === 'title') return [[s.id, [s.program, s.kicker, s.sub, s.quote]]];
   if (s.template === 'moduleMap') {
     // the open lesson's panel shows its own line only (its title already sits on the open tab)
-    const stations = s.stations.flatMap((x) => [x.kicker, x.title]);
+    const stations = s.stations.flatMap((x) => [x.kicker, x.title, x.format]); // (kit 0.3.1: the format tag)
     return s.stations.map((x) => [`${s.id} ${x.id} open`, [s.eyebrow, s.line, ...stations, content.ui.moduleMap.today, x.text]]);
   }
   if (s.template === 'goals') return [[s.id, [s.eyebrow, s.deliverable.label, s.deliverable.text, ...s.goals.map((g) => g.label)]]];

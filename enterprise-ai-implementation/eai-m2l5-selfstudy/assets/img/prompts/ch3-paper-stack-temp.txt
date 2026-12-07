@@ -1,7 +1,0 @@
-﻿PLACEHOLDER until the HF quota renews (6 Dec 2026): the EAI M1 L4 v3 course photo ch5-s15-paper-stack.jpg, mirrored.
-The chapter photo to generate (Z-Image Turbo, 1536x864, 9 steps, shift 3):
-
-Cinematic editorial photograph, a dark finance office in the evening, 85mm lens, side view. On the right third of the frame: a pair of hands at a desk working a calculator beside a stack of vendor invoices and a laptop whose screen glows soft turquoise, a thin glowing turquoise light line running along the desk edge like a rising chart line. The left two thirds of the frame are calm, dark, empty office falling into shadow. Cool navy and deep teal colour grade, warm desk lamp light as the only warm note, shallow depth of field. No faces, no readable text, no letters, no numbers, no logos.
-
-Rule: no text in the image (no letters, digits, logos).
-Used on: ch3 'Do the math': W3 opener (photo.place left-middle) and the film screen ground.

@@ -16,8 +16,8 @@
 // Strings: ui.media (src/ui-defaults.json): example, listen, pause, resume, again, replay. A screen type may pass
 // its own merged over them. Colours: the --wl-md-* tokens (src/tokens.css; a profile may change them).
 // Look: base.css, the w-md- block. A new kind: registerMedia('kind', (m, strings, C) => element).
-import { h, reducedMotion } from './util.js?v=9026e4c7';
-import { icon } from './icons.js?v=9026e4c7';
+import { h, reducedMotion } from './util.js?v=c8b9411f';
+import { icon } from './icons.js?v=c8b9411f';
 
 const TOKENS = { aqua: '--wl-md-aqua', gold: '--wl-md-gold', tq: '--wl-md-teal', white: '--wl-md-white', muted: '--wl-md-muted', ground: '--wl-md-ink',
   slate2: '--wl-md-slate', mist: '--wl-md-mist', line1: '--wl-md-line-1', line2: '--wl-md-line-2', coral: '--wl-md-coral' };
@@ -76,7 +76,7 @@ const KINDS = {
     const btn = h('button', { class: 'w-btn w-md-listen', type: 'button', 'aria-label': ui.listen }, ic, label);
     const wave = h('div', { class: 'w-md-wave', dataset: { on: 'false' }, 'aria-hidden': 'true' }, Array.from({ length: 26 }, (_, n) => { const i = h('i'); i.style.height = 14 + ((n * 37) % 45) + 'px'; i.style.animationDelay = (n % 7) * 0.1 + 's'; return i; }));
     const set = (name, text) => { ic.replaceChildren(icon(name, { size: 16 })); label.textContent = text; btn.setAttribute('aria-label', text); };
-    btn.addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
+    btn.addEventListener('click', () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); }); // (kit 0.3.1: a card closed right after Listen aborts the play: no page error)
     audio.addEventListener('play', () => { wave.dataset.on = 'true'; set('pause', ui.pause); });
     audio.addEventListener('pause', () => { wave.dataset.on = 'false'; if (!audio.ended) set('play', ui.resume); });
     audio.addEventListener('ended', () => { wave.dataset.on = 'false'; audio.currentTime = 0; set('play', ui.again); });

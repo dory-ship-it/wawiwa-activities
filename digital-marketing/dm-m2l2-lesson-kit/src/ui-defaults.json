@@ -1,5 +1,5 @@
 {
-  "$comment": "Kit 0.2.0: the kit's default learner strings. src/engine.js loadContent merges them UNDER the lesson's ui (content.ui): the lesson's own words always win; a key the lesson lacks comes from here. Kit file: edit it in _selfstudy-kit, never in a lesson.",
+  "$comment": "Kit 0.2.0: the kit's default learner strings. src/engine.js loadContent merges them UNDER the lesson's ui (content.ui): the lesson's own words always win; a key the lesson lacks comes from here. Kit file: edit it in _selfstudy-kit, never in a lesson. Kit 0.3.1: the strings check 20 (TST-15) found missing from lessons on flags, input and handoff (from EAI M1 L4).",
   "feedback": {
     "tryAgain": "Not quite. Try again.",
     "changeRed": "Move the red ones, then Check again.",
@@ -12,7 +12,11 @@
   },
   "drag": {
     "placedHelp": "Press Enter to take it back, then place it again.",
-    "takenBack": "Taken back: {item}. Choose a place for it."
+    "takenBack": "Taken back: {item}. Choose a place for it.",
+    "pickedPlace": "Picked up: {item}. Choose a place, 1 to {n}, then press Enter, or click a place.",
+    "fieldName": "Field {n}, {title}",
+    "stepName": "Step {n}, {text}",
+    "flagName": "{item} {i} of {n}"
   },
   "checkWhy": {
     "one": "Choose one first",
@@ -85,11 +89,37 @@
   "dm": {
     "chooseFirst": "Choose one first"
   },
+  "menu": {
+    "here": "You are here",
+    "now": "Now: {step}"
+  },
+  "flags": {
+    "placeAll": "Place every flag first"
+  },
+  "keyParts": {
+    "hide": "Hide the examples"
+  },
   "result": {
     "chapterRow": "Chapter {c} · {title}",
     "missed": "{n} missed",
     "review": "Review Chapter {n}",
     "notPassed": "Not passed",
-    "passed": "Passed"
-  }
+    "passed": "Passed",
+    "andMore": "and {n} more"
+  },
+  "highlight": {
+    "kept": "{n} right and kept.",
+    "again": "Mark {names} again, then Check.",
+    "and": "and",
+    "markAgain": "Mark again",
+    "keptSr": "kept",
+    "was": "Your pick:",
+    "right": "Right:"
+  },
+  "buttons": {
+    "openHomework1": "Open Homework 1"
+  },
+  "caseCard": "Your case",
+  "copyKeys": "Ctrl+C",
+  "copyFallback": "Press Ctrl+C (Cmd+C on Mac)"
 }

@@ -191,8 +191,18 @@ await arrive(page, 'H1');
   await goNext(page);
 }
 await arrive(page, 'H3');
-await audioEnd(page);
-await unlockedBy('H3', 'the talk heard to its end');
+{
+  // (7 Dec 2026) H3 is the podcast stage: the Elena and Sam film big, then in the corner beside the four corners,
+  // then big again; Next opens when the film ends
+  const head = await page.evaluate(() => ({ label: document.querySelector('.w-video').getAttribute('aria-label'), mode: document.querySelector('.w-ps').dataset.mode }));
+  expect(head.label === S.H3.title && head.mode === 'big', `H3: the film is named "${head.label}" for screen readers, the stage opens big`);
+  await page.waitForFunction(() => document.querySelector('.w-video').readyState >= 2 && document.querySelectorAll('.w-ps-tile').length === 4);
+  await act(page, '[data-action="bigplay"]');
+  await fast(page, () => document.querySelector('.w-next').dataset.locked === 'false', 'H3 end');
+  const end = await page.evaluate(() => ({ mode: document.querySelector('.w-ps').dataset.mode, lit: document.querySelectorAll('.w-ps-tile:not([aria-disabled])').length }));
+  expect(end.mode === 'big' && end.lit === 4, `H3: the film ran to its end, the stage big again, all ${end.lit} corners heard`);
+  await unlockedBy('H3', 'the podcast watched to its end');
+}
 await goNext(page);
 await arrive(page, 'H4');
 for (const [r, v] of [['api', 'ask'], ['bulk', 'ask'], ['sso', '0'], ['deploy', 'ask']]) await click(page, `.w-ga-row:has(#w-ga-${r}) .w-ga-opt[data-v="${v}"]`);

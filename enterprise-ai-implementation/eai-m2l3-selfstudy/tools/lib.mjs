@@ -159,6 +159,7 @@ export function measureLayout() {
   const LAYERS = [
     ['.w-ghost', 'the ghost hand and its chip pass over the content on purpose (a demo, gone at the first key)'],
     ['.w-tip', 'the glossary tooltip sits over the text it explains while it is open'],
+    ['.w-ps-grid[data-behind="true"]', 'kit 0.2.10: the podcast stage\'s tiles, blurred and dimmed behind the open card: a backdrop, not text to read'],
   ];
   const layered = (el) => LAYERS.some(([sel]) => el.closest(sel));
   // CO1: opaque layers over the screen (the coach panel and its first-use hint): a text run under one is

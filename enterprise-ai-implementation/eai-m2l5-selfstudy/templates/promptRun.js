@@ -7,10 +7,10 @@
 // fill-in each, and unlocks Next.
 // Content: label, context, instruction, promptLabel, prompt, include { label, rows [{ label, store }] }, foot, fields
 // [{ label, store, trackingId, maxLength, placeholder, multiline }], feedback { saved, empty }.
-import { h } from '../src/util.js?v=2ed3962c';
-import { glyph } from '../src/icons.js?v=2ed3962c';
-import { layout, sheet } from '../src/templates/stage.js?v=2ed3962c';
-import { field } from '../src/templates/input.js?v=2ed3962c';
+import { h } from '../src/util.js?v=e77f5dd1';
+import { glyph } from '../src/icons.js?v=e77f5dd1';
+import { layout, sheet } from '../src/templates/stage.js?v=e77f5dd1';
+import { field } from '../src/templates/input.js?v=e77f5dd1';
 
 export const promptRun = {
   scene: () => 'focus',
@@ -33,10 +33,12 @@ export const promptRun = {
     const save = h('button', { class: 'w-btn w-btn-primary w-btn-end', type: 'button', dataset: { action: 'save' } }, glyph('g-lock', { size: 20.48, className: 'w-btn-lock' }), h('span', {}, ui.buttons.save));
     const fillState = () => { save.disabled = controls.some((c) => !c.input.value.trim()); };
     controls.forEach((c) => c.input.addEventListener('input', fillState));
-    const right = h('div', { class: 'm-pr-side' }, controls.map((c) => c.el), announcer, h('div', { class: 'w-actionbar' }, save));
+    // (a field marked side 'left' sits under the prompt card: the personal path's extra field fits that way)
+    const left = screen.fields.map((f, i) => (f.side === 'left' ? controls[i].el : null)).filter(Boolean);
+    const right = h('div', { class: 'm-pr-side' }, screen.fields.map((f, i) => (f.side === 'left' ? null : controls[i].el)), announcer, h('div', { class: 'w-actionbar' }, save));
 
     layout(ctx, 'focus', sheet('focus m-pr-sheet', h('p', { class: 'w-key-label m-rb-label-top' }, glyph('coach', { size: 23.04 }), h('span', {}, screen.label)),
-      screen.context ? h('p', { class: 'm-context-line' }, screen.context) : null, zones.instruction, h('div', { class: 'm-pr-two' }, card, right), zones.band));
+      screen.context ? h('p', { class: 'm-context-line' }, screen.context) : null, zones.instruction, h('div', { class: 'm-pr-two' }, left.length ? h('div', { class: 'm-pr-side' }, card, left) : card, right), zones.band));
     zones.setHintVisible(false);
 
     save.addEventListener('click', () => {

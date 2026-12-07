@@ -2139,3 +2139,24 @@
 .m-pr-side .w-field { gap: 4px; }
 .m-pr-card { align-self: start; }
 .m-pr-two { margin-top: 6px; }
+
+/* roiBuilder, personal path: the help line under a label (support), the worked example line (support) */
+.m-rb-help { font: 600 13px/1.3 var(--wl-font-ui); color: var(--wl-text-2); }
+.m-rb-example { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--wl-card-line); font: 600 15px/1.4 var(--wl-font-ui); color: var(--wl-text-2); }
+/* five-fields (G1 stretch): five baseline fields on one row */
+[data-styles~="five-fields"] .m-rb-fields { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+/* roiBuilder, personal path round 2: help lines on one row, inputs aligned at the bottom, the result label never wraps */
+.m-rb-form[data-part="payback"] .m-rb-fields { align-items: end; }
+.m-rb-form[data-part="payback"] .m-rb-field:has(.m-rb-help) .m-rb-label { min-height: 0; }
+.m-rb-help { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-rb-row > span { flex: none; white-space: nowrap; }
+.m-rb-row > b { text-align: right; }
+/* three-fields (H3 stretch): the third field fits beside the prompt card */
+[data-styles~="three-fields"] .m-pr-side .w-input { height: 62px; }
+[data-styles~="three-fields"] .m-pr-side { gap: 4px; }
+[data-styles~="three-fields"] .m-pr-side .w-field-label { font-size: 17px; }
+/* promptRun round 3: lower fields and a tighter prompt, so the extra field of the personal path fits too */
+.m-pr-side .w-input { height: 72px; }
+.m-pr-text { font-size: 14px; line-height: 1.45; padding: 10px 14px; }
+.m-pr-side .w-input { height: 62px; }
+.m-pr-foot { padding: 4px 14px 8px; }

@@ -6,9 +6,9 @@
 // score drops. When every row has an answer, the feedback card says what the case gives and what it leaves open.
 // Not scored (a neutral fill-in of the row choices).// Content: label, instruction, oppLabel, opportunity, ask (the "Ask IT" label), rows [{ id, name, question, fact, expect }]
 // (expect: a number or "ask"), max, scoreLabel, openLine ({n}), timeLabel, ticks [from, to], keyLine, feedback { done, off }.
-import { h, fmt, reducedMotion } from '../util.js?v=2ed3962c';
-import { glyph } from '../icons.js?v=2ed3962c';
-import { layout } from '../templates/stage.js?v=2ed3962c';
+import { h, fmt, reducedMotion } from '../util.js?v=e77f5dd1';
+import { glyph } from '../icons.js?v=e77f5dd1';
+import { layout } from '../templates/stage.js?v=e77f5dd1';
 
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); return e; };

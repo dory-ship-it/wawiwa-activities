@@ -14,11 +14,11 @@
 // 74 high from 16, node columns 97.5 apart from 145, step boxes 84 x 42, events r 14, gateway 22.
 // Tracking (label): one matching interaction, by each label's one-character code (SCORM 1.2 matching:
 // "s.a,g.b,e.c"): kit 0.2.0 the FINAL places (two checks); mode "instant" each label's FIRST target.
-import { h, fmt, reducedMotion } from '../util.js?v=9026e4c7';
-import { glyph } from '../icons.js?v=9026e4c7';
-import { layout } from './stage.js?v=9026e4c7';
-import { dragDrop } from '../drag.js?v=9026e4c7';
-import { checkButton } from './decision.js?v=9026e4c7'; // (kit 0.2.0: Check is back, the two-check flow)
+import { h, fmt, reducedMotion } from '../util.js?v=c8b9411f';
+import { glyph } from '../icons.js?v=c8b9411f';
+import { frame } from './stage.js?v=c8b9411f';
+import { dragDrop } from '../drag.js?v=c8b9411f';
+import { checkButton } from './decision.js?v=c8b9411f'; // (kit 0.2.0: Check is back, the two-check flow)
 
 const U = 1.28; // stage px per diagram unit
 const G = { W: 600, H: 254, PAD: 16, LANE: 74, HEAD: 96, X0: 145, PITCH: 97.5, STEP_W: 84, STEP_H: 42, R: 14, GATE: 22 };
@@ -92,12 +92,10 @@ function keyIdea(ctx) {
     return h('li', {}, h('span', { class: 'w-bpmn-key-n', 'aria-hidden': 'true' }, String(k.n)),
       h('p', {}, h('b', {}, k.text.slice(0, c + 1)), ' ' + k.text.slice(c + 2)));
   }));
-  layout(ctx, 'bpmn-key',
-    h('div', { class: 'w-focus-head' },
-      h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)),
-      zones.instruction,
-      h('p', { class: 'w-concept-text' }, screen.text)),
-    h('div', { class: 'w-board w-board-key' }, d.el, keyList));
+  frame(ctx, 'bpmn-key', { // kit 0.3.0: the one frame (stage.js frame)
+    head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'learn', action: screen.text || null },
+    body: h('div', { class: 'w-board w-board-key' }, d.el, keyList),
+  });
 }
 
 /* ---------- label (S05b) ---------- */
@@ -162,12 +160,14 @@ function labelTask(ctx) {
   const check = !instant && !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.place) : null;
 
   const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
-  layout(ctx, 'bpmn-label',
-    h('div', { class: 'w-task-head' }, zones.instruction, h('span', { class: 'w-head-tools' }, g ? g.button : null)),
-    h('div', { class: 'w-board w-board-label', dataset: { interaction: '' } },
+  frame(ctx, 'bpmn-label', { kind: 'stage', // kit 0.3.0: the one frame (stage.js frame)
+    head: { context: screen.context || null, tools: g ? g.button : null },
+    body: h('div', { class: 'w-board w-board-label', dataset: { interaction: '' } },
       h('div', { class: 'w-bpmn-zoom' }, d.el), tray, h('span', { class: 'w-sr-only', id: helpId }, fmt(ui.drag.helpPlaces, { n: targets.length })),
       h('span', { class: 'w-sr-only', id: placedHelpId }, ui.drag.placedHelp || ''), live,
-      h('div', { class: 'w-float w-float-tray' }, zones.band)), checkRow);
+      h('div', { class: 'w-float w-float-tray' }, zones.band)),
+    extra: [checkRow],
+  });
   zones.setFeedback({ state: 'hint', text: screen.hint });
   const misses = {};
   let over = false;
