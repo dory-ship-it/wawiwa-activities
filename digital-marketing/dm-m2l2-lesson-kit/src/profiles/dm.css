@@ -937,3 +937,97 @@
 .d2-call-line { margin: 0; padding: 3px 0 3px 16px; border-left: 4px solid transparent; font: 400 20px/1.38 var(--wl-font-ui); color: var(--wl-body-ink); }
 .d2-call-line[data-now="true"] { border-left-color: var(--wl-turquoise); font-weight: 600; color: var(--wl-ink); }
 @media (prefers-reduced-motion: reduce) { .d2-call-phone, .d2-call-phone .d2-call-avatar { animation: none !important; } }
+
+/* ==================== kit 0.3.1: the DM types in the kit's one frame (KIT-FIX-PLAN A2) ====================
+   dm.js dmFrame(): the head is the frame's (stage.js head(), class d-head: the DM h1 and its colours on the dark
+   ground), in the grid row, not placed at top 30; the body region starts 32 px under it and ends 24 px over the nav
+   row; a shorter body is centred. Each type's own inside is unchanged. head: false (poll, caseFile, homeStop): the
+   panel is centred in the whole region. */
+.w-main[data-frame] > .d-head { left: auto; right: auto; top: auto; padding-top: 0; }
+.w-main[data-frame] > .w-body > :is(.d2, .d-bring, .d-qt, .d-qcs, .d-goalwrap, .d-dim-map, .d-dim-detailview, .d-close-q) { width: 100%; box-sizing: border-box; }
+/* the tables and the checklist fill the region's height (their rows share it) */
+.w-main[data-frame]:is([data-layout="dm2-table"], [data-layout="dm2-checklist"], [data-layout="dm2-builder"]) > .w-body > .d2 { flex: 1 1 auto; min-height: 0; }
+/* the buttons, the closing card, the foot line and the feedback card: centred under the body, at their own width */
+.w-main[data-frame] > .w-body > :is(.d2-cl-done, .d2-b-cta, .d-closing, .d2-rt-foot, .d-float) { align-self: center; }
+.w-main[data-frame] > .w-body > .d-float { width: min(720px, 100%); }
+.w-main[data-frame] > .w-body > .d-closing { width: min(760px, 100%); box-sizing: border-box; }
+.w-main[data-frame] > .w-body > .d2-rt-foot { width: min(900px, 100%); }
+/* an empty band (the hint, for screen readers only) takes no room in the flow */
+.w-main[data-frame] > .w-body > .w-float:has(> .w-band[data-empty="true"]) { position: absolute !important; }
+/* the dimension map: the back button beside the small h1 in the detail view */
+.w-main[data-frame][data-view="detail"] .d-dim-head .w-head-text { flex-direction: row; align-items: center; gap: 14px; }
+.w-main[data-frame][data-view="detail"] .d-dim-head .w-instruction { font: 600 18px/1.3 var(--wl-font-ui); letter-spacing: 0; color: var(--wl-on-glass); }
+.w-main[data-frame] > .w-body > .d-dim-detailview { flex: 1 1 auto; min-height: 0; }
+/* the questions closing (K2): the list and the board side by side, centred in the region */
+.w-main[data-frame] > .w-body > .d-close-q { height: auto; }
+/* a panel whose h1 is inside it: 32 px from the heading block to the answers (CPY-08) */
+.d2-poll-ask > .w-instruction + .d2-poll-opts { margin-top: 14px; }
+.d2-case-ask > .d2-slot { margin-top: 14px; }
+.d2-case[data-view="answer"] .d2-case-ask > .d2-slot { margin-top: 20px; }
+.d2-home-body > .w-instruction + .d2-home-steps { margin-top: 20px; }
+/* homeStop (Nofar's review, 7 Dec 2026): the steps at the body text size (below: 18 px) */
+/* the workbook stop: 32 px from the heading to its line (CPY-08) */
+.d-wb-body > .w-instruction + .d-wb-line { margin-top: 32px; }
+/* the closing key line and quote (their own centred column, a hero frame like the opener): 32 px under the small h1 */
+.d-close-key, .d-close-quote, .w-stage:is([data-place^="left"], [data-place^="right"]) .d-close-key { gap: 32px; }
+/* the poll, the quiz: the feedback card in the panel, under the answers, at the panel's width (INT-19) */
+.d2-poll-ask > .d2-fb-in .w-band-row { display: none; }
+/* the case with one panel (decision, soft dark ground) moves to the photo's calm side (PL1 above): it keeps the placed
+   veil, as the kit gives the screens that set main[data-photo-side] (base.css PL1, kit 0.3.1) */
+.w-stage[data-ground="darkblur"][data-tone="soft"]:is([data-place^="left"], [data-place^="right"]):has(.w-main > .w-sheet-right) .w-g-blur { inset: -20px; filter: blur(2.5px) saturate(1.1); }
+.w-stage[data-ground="darkblur"][data-tone="soft"]:is([data-place^="left"], [data-place^="right"]):has(.w-main > .w-sheet-right) .w-g-veil {
+  background: linear-gradient(var(--pl-dir), rgba(8, 20, 30, .6) 0%, rgba(8, 20, 30, .45) 45%, rgba(8, 20, 30, .12) 72%, rgba(8, 20, 30, 0) 100%); }
+/* kit 0.3.1: a dense screen keeps inside the frame's region (LAY-04: nothing in the nav row), its look unchanged */
+/* the six question cards (S06): once every card is marked, the cards hug their words and the head's "one at a time"
+   line steps out, so the closing card fits under them */
+.w-main[data-frame][data-layout="dm-cards"] > .w-body { gap: 14px; }
+.w-main[data-frame][data-layout="dm-cards"]:has(.d-closing:not([hidden])) .d-qc { height: auto; }
+.w-main[data-frame][data-layout="dm-cards"]:has(.d-closing:not([hidden])) > .w-head .w-head-action { display: none; }
+/* the duel (S33): once a side is chosen, the two cards drop their icons, so the meaning lines fit under the feedback */
+.d2-poll-duel .d2-poll-ask:has([aria-checked="true"]) { gap: 14px; }
+.d2-poll-duel .d2-poll-ask:has([aria-checked="true"]) .d2-duel-icon { display: none; }
+.d2-poll-duel .d2-poll-ask:has([aria-checked="true"]) .d2-duel-opt { padding: 14px 18px 16px; }
+/* the client (S17C): an answered turn leaves no empty slot (its list hidden, its foot empty) */
+.d2-client { gap: 12px; }
+.d2-client .d2-slot:not(:has(> .d2-opts:not([hidden]), > .d2-foot:not(:empty))) { display: none; }
+/* the case answer (S20 to S24): with lines beyond the answer, they stand beside the answer, not under it */
+.d2-case[data-view="answer"]:has(> .d2-answer-more:not([hidden])) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); justify-content: stretch; align-items: start; column-gap: 24px; }
+.d2-case[data-view="answer"]:has(> .d2-answer-more:not([hidden])) > .d2-file { grid-column: 1 / -1; }
+.d2-case[data-view="answer"] > .d2-answer-more { align-self: start; }
+/* the infographic (S32) and the work plan (S17): tighter rows */
+.w-main[data-frame][data-layout="dm2-info"] .d2-ig-els { gap: 4px; }
+.w-main[data-frame][data-layout="dm2-builder"] :is(.d2-b th, .d2-b td) { padding-top: 4px; padding-bottom: 4px; }
+/* the home practice (S36): the steps at 18 px; the panel's gaps tighter so it keeps inside the region */
+.d2-home-steps li { font-size: 18px; line-height: 1.36; }
+.d2-home-steps { gap: 6px; }
+.d2-home-body { gap: 10px; }
+.d2-home.d2-panel { padding-top: 18px; padding-bottom: 18px; }/* (kit 0.3.1, second pass) */
+.w-main[data-frame][data-layout="dm-cards"]:has(.d-closing:not([hidden])) .d-qc { padding: 10px 16px; gap: 6px; }
+.w-main[data-frame][data-layout="dm-cards"] > .w-body > .d-closing { padding: 12px 24px; gap: 4px; }
+.d2-client .d2-msg p { padding: 8px 14px; }
+.d2-client .d2-chat { gap: 8px; }
+.d2-client.d2-panel { padding-top: 22px; padding-bottom: 22px; }
+/* the duel, answered: the panel takes the region's width, so the meaning lines keep to one line each */
+.d2-poll-duel:has([aria-checked="true"]) .d2-panel { width: 100%; padding-top: 20px; padding-bottom: 20px; }
+.d2-poll-duel .d2-poll-ask:has([aria-checked="true"]) > .w-instruction + .d2-poll-opts { margin-top: 18px; }
+.d2-poll-duel .d2-poll-after { gap: 10px; }
+.d2-home-body > .w-instruction + .d2-home-steps { margin-top: 24px; }
+/* the home practice: once opened, its notice takes the place of the line beside the button, in the same row */
+.d2-home-foot .d2-fb-in { flex: 1 1 auto; min-width: 0; }
+.d2-home-foot:has(.d2-fb-in .w-band:not([data-empty="true"])) > .d2-small { display: none; }
+/* text on a placed photo keeps 4.5:1 (ACC-01): the two columns' glass is darker; the case answer's last line on the
+   light wash gets its own light surface */
+.w-stage[data-ground="darkblur"]:is([data-place^="left"], [data-place^="right"]) .d2-cols .d2-col { background: rgba(10, 26, 38, .62); }
+.d2-case[data-view="answer"] > .d2-answer-more > .d2-small { padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .92); color: var(--wl-text-2); }.d2-home-steps { gap: 4px; }
+.d2-home-steps li { line-height: 1.3; }
+.d2-home-body { gap: 8px; }
+.w-main[data-frame][data-layout="dm2-data"] :is(.d2-dt th, .d2-dt td):not(thead th) { height: 43px; }
+.w-main[data-frame][data-layout="dm-tiles"] .d-qt:not([data-open=""]) .d-tile-body { padding-bottom: 12px; }
+.w-main[data-frame][data-layout="dm2-case"] .d2-file { padding: 24px 30px; }/* the table that opens (S15): nine cards share the region under a two-row head, so their own air is tighter (their
+   words never run over each other) */
+.w-main[data-frame][data-layout="dm2-table"] > .w-body { gap: 10px; }
+.w-main[data-frame][data-layout="dm2-table"] .d2-rt { gap: 8px; }
+.w-main[data-frame][data-layout="dm2-table"] .d2-rt-row { padding: 8px 12px 8px 14px; row-gap: 4px; }
+.w-main[data-frame][data-layout="dm2-table"] .d2-rt-does { font-size: 15.5px; line-height: 1.32; }
+.w-main[data-frame][data-layout="dm2-table"] .d2-rt-ch { font-size: 17px; }
+.w-main[data-frame][data-layout="dm2-table"] .d2-rt-ch .d2-disc { width: 32px; height: 32px; }

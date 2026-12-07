@@ -75,6 +75,15 @@
 
   /* FX1: the top bar of planning/design-reference/hybrid-cinematic/theme-kit13-topbar.html (Kit 13) */
   --wl-bar-stage-bg: rgba(12, 28, 40, .42);    /* the dark bar on every screen (FX3: Focus too): translucent over the photo (.smoke), blur 14px */
+  --wl-bar-photo-bg: rgba(12, 28, 40, .8);     /* kit 0.3.0: the bar over a sharp photo (ground full, a chapter photo): the step labels keep 4.5:1 over a bright photo */
+
+  /* kit 0.3.0: the one frame of every screen type (base.css "kit 0.3.0"). Two heading sizes: a head on the ground
+     (focus) and a head in a panel or beside a photo (panel, stage). A profile may set its own two values. */
+  --wl-h1-focus: 56.32px;
+  --wl-h1-panel: 38.4px;
+  --wl-frame-top: 30px;        /* from the bar to the head */
+  --wl-frame-bottom: 86px;     /* the body region ends 24 px above the nav row (main 639.36 high, the nav row's top at 577.4) */
+  --wl-head-gap: 32px;         /* the head's real bottom to the body region (STANDARD 1.3) */
   --wl-bar-on-dark-rule: rgba(255, 255, 255, .25);  /* divider */
   --wl-bar-on-dark-text: rgba(255, 255, 255, .82);  /* "Chapter N of 7", step labels */
   --wl-bar-on-dark-disc: rgba(255, 255, 255, .12);  /* a step to come: disc */

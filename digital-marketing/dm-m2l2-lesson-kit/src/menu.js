@@ -1,7 +1,7 @@
 // The chapters menu (createMenu, below) and the in-page dialog used for Help, the Start over confirm
 // and the resume prompt (never window.confirm).
-import { h, trapTab, focusables } from './util.js?v=9026e4c7';
-import { glyph } from './icons.js?v=9026e4c7';
+import { h, trapTab, focusables } from './util.js?v=c8b9411f';
+import { glyph } from './icons.js?v=c8b9411f';
 
 // In-page modal dialog. actions: [{ id, label, primary, cancel, onClick(close) }].
 // body: optional extra node under the text. inert: elements made inert while open. Returns { close, root }.
@@ -70,11 +70,13 @@ export function createMenu(stage, content, { zones, getMenu, onChapter, onStartO
   function render() {
     const model = getMenu();
     list.replaceChildren(...model.chapters.map((c) => h('li', {},
-      h('button', { class: 'w-chapter', type: 'button', dataset: { status: c.status, chapter: String(c.n) }, 'aria-label': c.label,
-        'aria-current': c.current ? 'step' : null, 'aria-disabled': c.clickable ? null : 'true',
+      // kit 0.3.1: the chapter being viewed (c.here) is marked: a turquoise edge, "You are here" and the step being viewed
+      h('button', { class: 'w-chapter', type: 'button', dataset: { status: c.status, chapter: String(c.n), ...(c.here ? { here: 'true' } : {}) }, 'aria-label': c.label,
+        'aria-current': c.here ? 'location' : c.current ? 'step' : null, 'aria-disabled': c.clickable ? null : 'true',
         onclick: () => { if (c.clickable) { close(false); onChapter(c.n); } } },
       h('span', { class: 'w-menu-disc', 'aria-hidden': 'true' }, c.status === 'done' ? glyph('g-check', { size: 16.64 }) : String(c.no)),
-      h('span', { class: 'w-chapter-title' }, c.title)))));
+      h('span', { class: 'w-chapter-text' }, h('span', { class: 'w-chapter-title' }, c.title),
+        c.here ? h('span', { class: 'w-chapter-here', 'aria-hidden': 'true' }, [ui.menu.here, c.now].filter(Boolean).join(' · ')) : null)))));
   }
 
   const inertShell = (on) => { zones.bar.inert = on; zones.main.inert = on; zones.footer.inert = on; };
