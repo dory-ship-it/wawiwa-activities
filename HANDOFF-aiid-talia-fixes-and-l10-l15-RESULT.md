@@ -1,4 +1,4 @@
-# RESULT: AI in Data, Talia's fixes, coach go-live (Phase 1), Lessons 10 to 15 pages (Phase 2)
+# RESULT: AI in Data, Talia's fixes, coach go-live (Phase 1), Lessons 10 to 15 pages (Phase 2), Lessons 10, 12, 14 version B (Phase 3)
 
 Handoff: `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/HANDOFF-aiid-talia-fixes-and-l10-l15.md`. Done by Claude Code on 6 Dec 2026. Phase 1 is done and already live: the pages went out inside Dor's commit `d957547` ("Portuguese", 11:54, pushed), and the Pages deploy of 10:08 UTC succeeded (checked on the live address: the sort is `gSort`, the coach page has no test-draft wording). Phase 2 (L10 to L15 pages) is done and committed (see the Phase 2 section at the end); Phase 3 waits for Dor's go. Rise was not touched.
 
@@ -255,4 +255,127 @@ Push (one command, Dor):
 
 ```bash
 git -C "/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/wawiwa-video" push origin main && git -C /Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities push origin main
+```
+
+---
+
+# Phase 3: Lessons 10, 12, 14 version B on the self-study kit, live coach (6 Dec 2026)
+
+## בקצרה (עברית)
+
+- שלב 3 גמור: שיעורים 10, 12 ו־14 בגרסה ב על ערכת הלמידה העצמית, במראה של נוי, עם המשחקים של טליה בתוך השיעור, כפתורי הורדה לקבצי הסטודנט שלה, ומאמן צ'אט חי בכל שיעור.
+- ההוכחה: בדיקת ההתאמה עוברת בשלושת השיעורים, 0 החמצות (L10 343/343, L12 321/321, L14 549/549). כל השאלות עם המפתח שלה.
+- סטייה מה־handoff: "אותו builder" לא היה אפשרי. שיעורים 10 ו־12 כתובים בצורה אחת, 14 בצורה אחרת, ושתיהן שונות מ־6 ו־8. לכן builder אחד ל־10 ו־12 ו־builder נפרד ל־14, עם אותה תבנית, אותו מראה ואותה בדיקת התאמה.
+- המאמן: נרשם ברשומת ההפעלה (שורות 141 עד 143, ושורה 6 בעברית); הטקסטים שלו נוספו לחבילה של טליה (md ו־docx).
+- סרטים: עוד אין. ב־wawiwa-video אין RESULT לסרטים של 10 עד 14, אז שורות "Optional video: coming soon." של טליה נשארו, ושלב 7 (הסרטים בגרסה א) מחכה.
+- נשאר לדור: לדחוף שלושה מאגרים (פקודה למטה), ולהטמיע ב־Rise את שלושת הקודים.
+
+## What was built
+
+| | L10 | L12 | L14 |
+|---|---|---|---|
+| Folder | `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/ai-in-data/ai-in-data-l10-selfstudy-kit/` | `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/ai-in-data/ai-in-data-l12-selfstudy-kit/` | `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/ai-in-data/ai-in-data-l14-selfstudy-kit/` |
+| Source (version A, unchanged) | `ai-in-data-l10-mission-guide/index.html` | `ai-in-data-l12-mission-guide/index.html` | `ai-in-data-l14-mission-guide/index.html` |
+| Screens | 74 | 72 | 80 |
+| Her questions (graded, her key) | 10 | 10 | 11 |
+| Her game, inside the lesson | Send or Hold (`ai-in-data-l10-send-or-hold`) | Release, Hold, Inspect (`ai-in-data-l12-release-hold-inspect`) | Release, Hold, Escalate (`ai-in-data-l14-release-hold-escalate`) |
+| Student files, download buttons | Capstone Entry 10 Instructions, Practice Workbook, Prompt Library, Skill 6 Template, Submission Brief (from `4-Submission`, checked: no key) | Capstone Entry 12 Instructions, Practice Workbook, Prompt Library | Business Context, Gift Policy, Practice Workbook, Prompt Library, Shadow Assistant Instructions, Shared Skill, Weak Test Copy, Capstone Entry 14 |
+| Live coach page | `ai-in-data-l10-coach/` | `ai-in-data-l12-coach/` | `ai-in-data-l14-coach/` |
+
+Kit: 0.2.3, the same as Lessons 4, 6, 8 (Noy's kit repo is now at 0.2.10; not updated here, so the six lessons stay on one version). Films: none yet for these lessons, so her "Optional video: coming soon." lines stay where she put them.
+
+**Not the same builder (said before writing):** the handoff asked for the L4/L6/L8 builder. Lessons 10 and 12 use one HTML form (cards with `data-why`, a script with her two feedback openings), Lesson 14 another (`div.q` with feedback per option, links, help boxes, cases, tables), and both differ from Lessons 6 and 8. So `planning/build-content.py` is shared by L10 and L12, and L14 has its own. Template (`templates/guide.js`), look (`lesson.css`), coach notes (`planning/coach-notes.py`) and tests (`tests/check.mjs`, `walk.mjs`, `review.mjs`) are the same file in all three. The parity gate (`tests/parity.py`, independent from the builder) is shared by L10 and L12, own for L14.
+
+What the template gained (for Noy): her links, a closed answer with its question, her prompt in a layer with her own Copy word (L14), conversation turns with a label, boxes with a title, tables, case text, tag cards, meta lines, and `gQuiz` in two forms: her two openings plus the reason (L10, L12; a wrong first answer also shows the right option, as in her page) or each option's own feedback (L14, the right option is not shown, as in her page). Only the first answer is recorded (SCORM), as in L4.
+
+## Parity
+
+| Lesson | Result | Source nodes | Questions | Coach tips of ours |
+|---|---|---|---|---|
+| L10 | PASS, 0 misses | 343 / 343 | 10, her key | 11 on 74 screens |
+| L12 | PASS, 0 misses | 321 / 321 | 10, her key | 10 on 72 screens |
+| L14 | PASS, 0 misses | 549 / 549 | 11, her key | 9 on 80 screens |
+
+Reports: `PARITY-REPORT.md` in each kit folder. No text of hers was changed or left out.
+
+## Coach go-live (L10, L12, L14)
+
+- Same approval as Lessons 4, 6, 8: Talia allowed the coach for this course (5 Dec), Dor approved these lessons in the handoff (6 Dec).
+- Record: rows 141 to 143 and Hebrew row 6 in `/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/Practice Studio - Compliance/Live AI Coach - Per-Center Enablement Record.md`.
+- Packs: `/Volumes/WawiwaPRO-G40/Wawiwa/Practice Studio/activities/aiid-l10-coach/`, `aiid-l12-coach/`, `aiid-l14-coach/`; screen notes from the version B content (74, 72, 80), built with `config/center.coach-live.json`, copied to `ai-in-data/ai-in-data-l1N-coach/index.html` (byte-identical to `dist/`).
+- Model and limits: as Phase 1 (live Worker 2b349d20: `claude-opus-4-8`, 300 output tokens, 60,000 tokens per session).
+- Pack for Talia, now Lessons 4, 6, 8, 10, 12 and 14: `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/ai-in-data/AIID-coach-pack-for-Talia.md` and `/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/Slide Decks/ENAIFORDATA/_LATEST FROM PRODUCTION/AI in Data Course/AIID-coach-pack-for-Talia.docx` (tool: `tools/make-aiid-coach-pack.py`).
+
+## Embed codes (Phase 3)
+
+New blocks in Rise (16:9, the same as Lessons 4, 6, 8: `embedRatio` 1280:720, `embedHeight` 563; same kit, same stage, so the Phase 1 stage measurements hold; not measured again, not checked inside Rise):
+
+Lesson 10, version B:
+```html
+<div style="position:relative;padding:56.250% 0 0 0;"><iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l10-selfstudy-kit/?v=20261206-1352" title="Lesson 10 mission guide on the self-study kit" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+```
+
+Lesson 12, version B:
+```html
+<div style="position:relative;padding:56.250% 0 0 0;"><iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l12-selfstudy-kit/?v=20261206-1352" title="Lesson 12 mission guide on the self-study kit" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+```
+
+Lesson 14, version B:
+```html
+<div style="position:relative;padding:56.250% 0 0 0;"><iframe src="https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l14-selfstudy-kit/?v=20261206-1352" title="Lesson 14 mission guide on the self-study kit" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+```
+
+Also in `~/Downloads/Wawiwa - Practice Embed Codes.html` (`npm run pages` printed "also refreshed in /Users/doryerushalmi/Downloads"). The coach pages have no row, as for Lessons 4, 6, 8: they open from the kit's coach button, not as an embed.
+
+## Tests (Phase 3)
+
+Run on 6 Dec 2026, each lesson in its own folder.
+
+| Test | L10 | L12 | L14 |
+|---|---|---|---|
+| parity (`python3 tests/parity.py`) | PASS 343/343 | PASS 321/321 | PASS 549/549 |
+| `npm run check` | passed (warnings only: 38 screens over the word budget) | passed (37) | passed (44) |
+| `node tests/fit-report.mjs` | every page fits in 536 px | same | same |
+| `npm run walk` (keyboard, every screen, every question, first answer wrong) | passed, 351 checks | passed, 307 | passed, 428 (second run, after the link fix) |
+| `npm run test:fit` (every screen in every state, 1280 x 720 and 1024 x 576) | passed, 1,724 | passed, 1,652 | passed, 1,924 (second run) |
+| `npm run test:scorm` | passed, 347 | passed, 303 | passed, 424 (second run) |
+| `npm run check:overflow` | 363 states, 0 problems | 333 states, 0 problems | 441 states, 0 problems |
+| `npm run test:review` | 1 known fail: thumbnails 61 of 74 | same, 59 of 72 | same, 64 of 80 |
+| `node tools/test-coach.mjs` | passed | passed | passed |
+| `node tools/test-coach-live.mjs` | 1 fail, review mode only (For Noy 2) | passed | passed |
+
+The review-test line is the kit's known limit (it scrolls far enough for about 60 thumbnails), recorded for Lessons 4, 6, 8.
+
+**Fixed after the first run (L14):** her one outside link (M11S02, "Golle, 2006") was 28 px high, under the 44 px touch target. It now has 8 px of padding above and below, and its paragraph 8 px of room underneath (`lesson.css`, the same file in all three kits; Lessons 10 and 12 have no outside link, so nothing changes there). Walk, fit, scorm, overflow and coach-live were run again on L14 and passed; every page still fits.
+
+## Not measured (Phase 3)
+
+- One real conversation with the live coach on the published address (L10, L12, L14).
+- The three lessons inside a Rise block, on a phone, with a screen reader.
+- On Windows (Segoe UI): not measured; measured on a Mac.
+
+## For Noy (Phase 3)
+
+1. The template additions above, and `gQuiz`, live in each lesson's `templates/guide.js`; if the kit wants them, they are ready to lift.
+2. The kit's review bar (`?review=1`) covers the coach button when a lesson's title is long (L10, "Mission 1 · Map the Pipeline to the Cards"), so `tools/test-coach-live.mjs` fails its review-mode line on L10. Learners never see that bar.
+3. As before: the review test scrolls far enough for about 61 to 64 thumbnails; word budget warnings (L10 38, L12 37, L14 44 screens, her text kept word for word); the side menu (Talia, item 7).
+
+## Open for Dor (Phase 3)
+
+- Push the three repositories (below), then add the three blocks in Rise.
+- After the push: open each lesson on the live address and send one message to the coach.
+- Films for Lessons 10 to 14: when the wawiwa-video RESULT exists, they go into version A and here (step 7 of the handoff).
+- As before: the 30-day notice to the college, the Anthropic API retention window.
+
+## Where it is saved (Phase 3)
+
+- wawiwa-activities: the three kit folders (`ai-in-data/ai-in-data-l10-selfstudy-kit/`, `-l12-`, `-l14-`), the three coach pages (`ai-in-data/ai-in-data-l10-coach/`, `-l12-`, `-l14-`), `tools/make-aiid-coach-pack.py`, `ai-in-data/AIID-coach-pack-for-Talia.md`, this file: one commit, the next after `fd88395` (its hash is in the report to Dor). Not pushed.
+- Practice Studio (`/Volumes/WawiwaPRO-G40/Wawiwa/Practice Studio`, main): `73e1224`, the three coach packs and their built pages. Not pushed.
+- wawiwa-video (`/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/wawiwa-video`, main): `2810325`, `deliverables.json` only, committed on main in a temporary worktree (that checkout stays on another session's branch `content/aiid-l10-l14-hope`, untouched). Not pushed.
+- Drive (not git): rows 141 to 143 and Hebrew row 6 in the Per-Center Enablement Record; `AIID-coach-pack-for-Talia.docx` in the AI in Data course folder (backups of both before the change: scratchpad only).
+
+Push (one command, Dor):
+
+```bash
+git -C "/Volumes/WawiwaPRO-G40/Wawiwa/Practice Studio" push origin main && git -C "/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/wawiwa-video" push origin main && git -C /Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities push origin main
 ```

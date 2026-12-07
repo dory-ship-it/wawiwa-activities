@@ -1,0 +1,26 @@
+{
+  "name": "ai-in-data-l12-selfstudy-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI in Data, Lesson 12 self-study (Build a No-Code AI Workflow) on the shared self-study kit (_selfstudy-kit). Version B for Talia: her Mission Guide, word for word.",
+  "type": "module",
+  "scripts": {
+    "kit:sync": "node ../../_selfstudy-kit/tools/sync.mjs",
+    "serve": "node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "stamp": "node tools/stamp.mjs",
+    "test:fit": "node tools/test-fit.mjs",
+    "walk": "node tools/walk.mjs",
+    "check:overflow": "node tools/check-overflow.mjs",
+    "test:scorm": "node tools/walk.mjs --scorm",
+    "test:review": "node tools/test-review.mjs",
+    "test:lms-origin": "node tools/test-lms-origin.mjs",
+    "shots": "node tools/shots.mjs",
+    "package": "node tools/package-scorm.mjs",
+    "build": "python3 planning/build-content.py && node tools/stamp.mjs",
+    "parity": "python3 tests/parity.py"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

@@ -119,3 +119,9 @@ G += ['## What the coach never gives',
       'One to two sentences, at most about 35 words. Plain, warm, ends with a question when useful. No em dashes. Never gives the answer on practice screens.', '']
 open(os.path.join(out, 'grounding_pack.md'), 'w', encoding='utf-8').write('\n'.join(G))
 print('grounding pack: %d lines, %d characters into %s/grounding_pack.md' % (len(G), len('\n'.join(G)), out))
+
+# the lesson map (Maricopa final fixes, 6 Dec 2026): where each part of the lesson comes, in her words, so the coach can
+# say "not on this screen, it comes in M10" instead of "the lesson does not use it" (wawiwa-activities/tools/aiid-lesson-map.py)
+import subprocess
+subprocess.run([sys.executable, os.path.join(HERE, '..', '..', '..', 'tools', 'aiid-lesson-map.py'), os.path.dirname(HERE),
+                '--into', os.path.join(out, 'grounding_pack.md')], check=True)

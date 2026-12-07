@@ -1,0 +1,35 @@
+{
+ "$comment": "Lesson 14's films, the same cuts as on Vimeo (version A), from the wawiwa-video build artifacts of render run 47637282427 (AIID-L14-V1-RemovingNamesIsNotEnough, AIID-L14-V2-AFilterIsNotAFence), scaled to 1280 x 720 for the lesson's own assets/video. Captions: each film's own WebVTT (public/audio/*.vtt of the same artifact). Key: the id of her section the film stands in.",
+ "m3": {
+  "src": "assets/video/v1.mp4",
+  "poster": "assets/video/v1-poster.jpg",
+  "captions": [
+   {
+    "lang": "en",
+    "label": "English",
+    "src": "assets/video/v1.en.vtt"
+   }
+  ],
+  "duration": 173.888,
+  "length": "2:54",
+  "transcript": "from-captions",
+  "temp": false,
+  "captionPlaces": []
+ },
+ "m8": {
+  "src": "assets/video/v2.mp4",
+  "poster": "assets/video/v2-poster.jpg",
+  "captions": [
+   {
+    "lang": "en",
+    "label": "English",
+    "src": "assets/video/v2.en.vtt"
+   }
+  ],
+  "duration": 147.392,
+  "length": "2:27",
+  "transcript": "from-captions",
+  "temp": false,
+  "captionPlaces": []
+ }
+}

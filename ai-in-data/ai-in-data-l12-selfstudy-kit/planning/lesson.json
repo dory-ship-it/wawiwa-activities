@@ -1,0 +1,22 @@
+{
+ "$comment": "What is this lesson's own, for planning/build-content.py (the same builder serves Lessons 10 and 12, her v4 card form). source: Talia's Mission Guide as published in version A. files: her student files (1-Student and 6-Capstone), copied to assets/files; a bold file name in her text gets a download button. games: her game file name, opened as the live game page of this repo, inside the lesson. record: the file name of the learner's record.",
+ "n": 12,
+ "id": "aiid-l12-selfstudy",
+ "code": "L12",
+ "content": "content/l12.json",
+ "source": "../ai-in-data-l12-mission-guide/index.html",
+ "original": "/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/Slide Decks/ENAIFORDATA/_LATEST FROM PRODUCTION/AI in Data Course/Lesson_12/1-Student/S12-Mission-Guide-v4.html",
+ "live": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/",
+ "files": [
+  "S12-Capstone-Entry-12-Instructions-v4.docx",
+  "S12-Practice-Workbook-v4.xlsx",
+  "S12-Prompt-Library-v4.docx"
+ ],
+ "games": {
+  "S12-Release-Hold-Inspect-v4.html": "game"
+ },
+ "gamePages": {
+  "game": "ai-in-data-l12-release-hold-inspect"
+ },
+ "record": "ai-in-data-lesson-12-record.html"
+}

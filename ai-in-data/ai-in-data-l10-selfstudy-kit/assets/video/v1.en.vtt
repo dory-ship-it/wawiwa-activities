@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:10.024
+Nora builds the monthly ticket report for Sonoran Service Desk West, a made-up support team in Phoenix. In October, every number in it was right.
+
+2
+00:00:13.567 --> 00:00:22.530
+So why does a report that was correct last month give a wrong number this month, with no error? In the next few minutes, three ways it breaks, and one habit that catches them.
+
+3
+00:00:28.067 --> 00:00:40.048
+October said forty-five of sixty tickets closed, seventy-five percent. November says thirty-one of eighty, thirty-eight point eight percent. No error, no warning. Nothing on the page looks broken.
+
+4
+00:00:44.067 --> 00:00:57.302
+A report is rebuilt from raw data every month, but the formulas were tested on the first month only. A second month changes three things: how many rows exist, what types the values have, and which categories appear.
+
+5
+00:01:01.433 --> 00:01:12.346
+Fixed ranges are the first failure. A formula that reads rows two to one hundred and one gives the right number for a month that fits, then quietly counts only part of the next month.
+
+6
+00:01:16.533 --> 00:01:25.960
+In the practice workbook, Closed shows thirty-one of eighty, a rate of thirty-eight point eight percent. The true count is fifty-eight, and seventy-two and a half percent.
+
+7
+00:01:30.767 --> 00:01:36.340
+Types are the second failure. A number saved as text is skipped by SUMIFS. It still looks like a number.
+
+8
+00:01:40.200 --> 00:01:49.534
+In one real test run, the formula the assistant wrote summed November's minutes to four thousand six hundred and seventy-five. The true total is four thousand seven hundred and seventeen.
+
+9
+00:01:55.567 --> 00:02:04.251
+In QUERY, the majority type of a column decides, and the minority type is treated as empty. So count your text numbers with COUNTA minus COUNT.
+
+10
+00:02:07.800 --> 00:02:20.385
+A new category is the third. In November, two tickets arrive as Partner-Other, a category the map has never seen. A lookup that guesses an owner hides the gap. A lookup that shows review sends it to a person.
+
+11
+00:02:24.667 --> 00:02:28.243
+So here's the habit. A report must be tested on two months, not one.
+
+12
+00:02:31.533 --> 00:02:42.679
+Read the last row of every range. Count text numbers with COUNTA minus COUNT. Use open ranges. Show review for an unknown value. And never repair Raw. Repair in Clean.
+
+13
+00:02:45.467 --> 00:02:53.176
+And when a number looks off, start where the ladder starts. Step one: read the output against the request. What exactly is wrong?

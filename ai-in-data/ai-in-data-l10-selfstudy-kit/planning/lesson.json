@@ -1,0 +1,24 @@
+{
+ "$comment": "What is this lesson's own, for planning/build-content.py (the same builder serves Lessons 10 and 12, her v4 card form). source: Talia's Mission Guide as published in version A. files: her student files (1-Student, 4-Submission and 6-Capstone), copied to assets/files; a bold file name in her text gets a download button. games: her game file name, opened as the live game page of this repo, inside the lesson. record: the file name of the learner's record.",
+ "n": 10,
+ "id": "aiid-l10-selfstudy",
+ "code": "L10",
+ "content": "content/l10.json",
+ "source": "../ai-in-data-l10-mission-guide/index.html",
+ "original": "/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/Slide Decks/ENAIFORDATA/_LATEST FROM PRODUCTION/AI in Data Course/Lesson_10/1-Student/S10-Mission-Guide-v4.html",
+ "live": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/",
+ "files": [
+  "S10-Capstone-Entry-10-Instructions-v4.docx",
+  "S10-Practice-Workbook-v4.xlsx",
+  "S10-Prompt-Library-v4.docx",
+  "S10-Skill-6-Template-v4.md",
+  "S10-Submission-Brief-v4.docx"
+ ],
+ "games": {
+  "S10-Send-or-Hold-v4.html": "game"
+ },
+ "gamePages": {
+  "game": "ai-in-data-l10-send-or-hold"
+ },
+ "record": "ai-in-data-lesson-10-record.html"
+}

@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:09.745
+Back at Sonoran Service Desk West, the numbers survived November. Now Nora writes the three sentences her manager will actually read, with an assistant's help.
+
+2
+00:00:14.567 --> 00:00:17.493
+So how do you check that every sentence of a report is true?
+
+3
+00:00:20.867 --> 00:00:28.901
+Start here. A sentence in a report is a claim about a cell. If it has a number, the number must point to a cell, and carry a unit.
+
+4
+00:00:32.167 --> 00:00:38.018
+One sentence, three questions. Which cell does it rest on? What is the arithmetic? And what is the unit?
+
+5
+00:00:41.600 --> 00:00:56.368
+Subtracting two rates gives percentage points. Dividing the change by the old rate gives a relative change. Seventy-five to seventy-two and a half percent is two and a half points, or three point three percent relative. Both can be true. They are not the same sentence.
+
+6
+00:01:02.833 --> 00:01:10.449
+AI writes tidy sentences. In real runs, it added numbers that were correct but not in the table, and causes that no cell can support.
+
+7
+00:01:14.333 --> 00:01:22.228
+Here's one, on a second desk's numbers. The assistant wrote that forty-seven tickets remained unresolved in November, compared with ten in October.
+
+8
+00:01:26.833 --> 00:01:36.214
+The report has received and closed. It has no backlog cell. The AI calculated forty-seven and ten itself, from received minus closed. Correct, and not in your report.
+
+9
+00:01:40.700 --> 00:01:46.644
+So put calculated numbers in a cell, or remove them. And a sentence that starts with because needs its own evidence.
+
+10
+00:01:51.000 --> 00:02:00.985
+Here's the habit. Fill the sentence table: one row for every sentence, with its cell, its arithmetic and its unit. A sentence with no cell gets a cell, or it goes.
+
+11
+00:02:04.667 --> 00:02:15.580
+Then ask the AI to read the report cold, the way the manager will. In one real run, it noticed that two review tickets equal the gap between seventy-two and a half and seventy-five percent.
+
+12
+00:02:20.167 --> 00:02:27.690
+Fifty-eight of eighty is seventy-two and a half. Sixty of eighty is seventy-five. The whole drop is two tickets, and the sentence should say so.
+
+13
+00:02:32.467 --> 00:02:41.291
+Every number needs a cell, and a unit. Points and percent are different claims. A because needs its own evidence. And ask the AI to read the report cold.

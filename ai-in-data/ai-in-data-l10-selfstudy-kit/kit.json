@@ -1,0 +1,26 @@
+{
+  "$comment": "AI in Data, Lesson 10, self-study on the shared kit (_selfstudy-kit): version B for Talia, built like Lessons 6 and 8 (kit 0.2.3, the same as theirs). coach.url: the live coach page of this lesson; its origin is also the page's frame-src, which lets her game open inside the lesson. Live for learners: Talia allowed the coach for this course (her email of 5 Dec 2026) and asked for its texts, which are in ai-in-data/AIID-coach-pack-for-Talia.md; Dor approved Lessons 10, 12 and 14 on 6 Dec; recorded in the Per-Center Enablement Record. templates: the lesson's own templates (her guide page, her CHECK questions).",
+  "kit": "0.2.3",
+  "profile": "eai",
+  "id": "aiid-l10-selfstudy",
+  "scormId": "aiid-l10-selfstudy",
+  "code": "L10",
+  "content": "content/l10.json",
+  "storageKey": "wawiwa.aiid.l10.kit",
+  "idPrefix": "L10_",
+  "port": 8144,
+  "hub": {
+    "course": "aiid",
+    "lesson": "l10"
+  },
+  "coach": {
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l10-coach/",
+    "caseKeys": []
+  },
+  "review": {
+    "coachScreen": "M1S02"
+  },
+  "templates": [
+    "templates/guide.js"
+  ]
+}

@@ -1,0 +1,153 @@
+/* AI in Data, Lessons 10 and 12 (version B for Talia; built from the Lessons 6 and 8 look): the look of the lesson's own template (templates/guide.js).
+   Dor, 3 Dec 2026: lean on the kit's design (Noy's), keep every word of Talia's. So: no panel, her text large on the
+   open stage as on the kit's own screens; a Learn or Close page on the kit's dark ground (data-tone "dark"), a
+   working page on the light dots ground; her Learn cards, her real-run turns and her "Stuck?" lines as cards; the
+   kit's buttons. Kit tokens only, no colour of its own. A page that does not fit is split into two screens in
+   planning/build-content.py, never scrolled. */
+
+/* the two tones: every colour of a block is one of these, so a block looks right on both grounds */
+.g-tone { --g-ink: var(--wl-ink); --g-text: var(--wl-body-ink); --g-muted: var(--wl-muted); --g-accent: var(--wl-teal-ink); --g-bar: var(--wl-teal);
+  --g-card: var(--wl-white); --g-card-2: var(--wl-neutral-bg); --g-card-line: var(--wl-card-line); --g-line: var(--wl-line-strong);
+  --g-pill-bg: var(--wl-keypill-bg); --g-pill-ink: var(--wl-teal-ink); --g-chip-bg: var(--wl-chip-bg); --g-chip-ink: var(--wl-correct-head);
+  --g-btn-bg: var(--wl-navy); --g-btn-ink: var(--wl-white); --g-out-bg: var(--wl-white); --g-out-ink: var(--wl-navy); --g-shadow: var(--wl-float-shadow); }
+.g-tone[data-tone="dark"] { --g-ink: var(--wl-white); --g-text: var(--wl-glass-text); --g-muted: var(--wl-on-glass); --g-accent: var(--wl-aqua-text); --g-bar: var(--wl-turquoise);
+  --g-card: var(--wl-bar-on-dark-disc); --g-card-2: var(--wl-bar-on-dark-disc); --g-card-line: var(--wl-bar-on-dark-rule); --g-line: var(--wl-bar-on-dark-rule);
+  --g-pill-bg: var(--wl-bar-on-dark-disc); --g-pill-ink: var(--wl-aqua-text); --g-chip-bg: var(--wl-turquoise); --g-chip-ink: var(--wl-o1-ground);
+  --g-btn-bg: var(--wl-turquoise); --g-btn-ink: var(--wl-o1-ground); --g-out-bg: transparent; --g-out-ink: var(--wl-white); --g-shadow: none; }
+
+/* a page of her guide: the open stage between the bar and the Previous / Next row */
+.w-main[data-layout="g-page"] .g-page { position: absolute; left: max(64px, calc((100% - 1152px) / 2)); right: max(64px, calc((100% - 1152px) / 2)); top: 26px; z-index: 2;
+  max-height: 536px; box-sizing: border-box; display: flex; flex-direction: column; font: 400 22px/1.5 var(--wl-font-ui); color: var(--g-text); }
+.g-tone [hidden] { display: none !important; }
+.g-tone p, .g-tone ol, .g-tone ul, .g-tone figure, .g-tone h2 { margin: 0; }
+.g-page b { font-weight: 700; color: var(--g-ink); }
+
+/* the head: her part name as the heading, its minutes as the kit's chip beside it */
+.g-head { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 18px; }
+.g-chip { padding: 4px 12px; border-radius: 6px; background: var(--g-chip-bg); font: 600 17px/1.3 var(--wl-font-label); color: var(--g-chip-ink); }
+.g-page .w-instruction { margin: 0; font: 800 42px/1.08 var(--wl-font-ui); letter-spacing: -1px; color: var(--g-ink); }
+
+/* her blocks */
+.g-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.g-p { max-width: 1040px; }
+.g-her { font-weight: 600; color: var(--g-accent); }
+.g-foot { font-size: 15px; color: var(--g-muted); }
+/* her lists: numbered discs, or dots */
+.g-list { max-width: 1040px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; counter-reset: g; }
+.g-list > li { position: relative; min-height: 32px; padding-left: 46px; line-height: 1.4; counter-increment: g; }
+ol.g-list > li::before { content: counter(g); position: absolute; left: 0; top: 0; width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--g-btn-bg); font: 700 16px/1 var(--wl-font-ui); color: var(--g-btn-ink); }
+ul.g-list > li::before { content: ""; position: absolute; left: 11px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--g-bar); }
+
+/* her "Stuck?" line and her "Real run excerpt." line: a boxed note at its place */
+.g-note { display: flex; align-items: flex-start; gap: 12px; max-width: 1040px; box-sizing: border-box; padding: 10px 16px; border: 1px solid var(--g-card-line); border-radius: var(--wl-radius-card);
+  background: var(--g-card-2); font-size: 19.5px; line-height: 1.45; }
+.g-note > svg { flex: none; margin-top: 3px; color: var(--g-accent); }
+.g-note[data-kind="stuck"] { border-color: var(--g-pill-bg); background: var(--g-pill-bg); }
+.g-note[data-kind="note"] { border-style: dashed; color: var(--g-muted); }
+
+/* her small note line on a replay, and her card with a tag and a line */
+.g-meta { max-width: 1040px; font: 600 16.5px/1.4 var(--wl-font-label); color: var(--g-muted); }
+.g-tagcard { border-color: var(--g-pill-bg); }
+
+/* her real-run excerpts: the prompt sent (her dark box), the AI's answer, the fix; an icon each, her lines kept */
+.g-turn { display: flex; align-items: flex-start; gap: 12px; max-width: 1120px; box-sizing: border-box; padding: 9px 16px 10px 12px; border: 1px solid var(--g-card-line); border-left: 5px solid var(--g-line);
+  border-radius: var(--wl-radius-card); background: var(--g-card); }
+.g-turn-mark { flex: none; margin-top: 3px; color: var(--g-muted); }
+.g-turn-body { min-width: 0; }
+.g-turn figcaption { margin-bottom: 3px; font: 700 15px/1.3 var(--wl-font-label); color: var(--g-accent); }
+.g-turn p { white-space: pre-wrap; font-size: 18px; line-height: 1.42; }
+.g-turn[data-kind="you"] { border-left-color: var(--g-btn-bg); }
+.g-turn[data-kind="you"] p { font: 400 16.5px/1.38 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--g-ink); }
+.g-turn[data-kind="you"] .g-turn-mark { color: var(--g-accent); }
+.g-turn[data-kind="ai"] { background: var(--g-card-2); }
+.g-turn[data-kind="fix"] { border-left-color: var(--g-bar); }
+.g-turn[data-kind="fix"] .g-turn-mark { color: var(--g-accent); }
+
+/* her Learn cards, on the dark ground: her title, then her line */
+.g-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.g-card { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border: 1px solid var(--g-card-line); border-radius: var(--wl-radius-card); background: var(--g-card); font-size: 24px; line-height: 1.35; color: var(--g-ink); }
+.g-card-title { font: 800 27px/1.2 var(--wl-font-ui); color: var(--g-accent); }
+.g-page .g-card-title { color: var(--g-accent); }
+
+/* her own diagram, as on her page: white, with a hairline. Her labels are 12 units of a 360-unit drawing; the kit
+   asks for 14 px text, and its check reads the font size as written, so the labels are set to 14 units (her words,
+   her numbers and her drawing are untouched) */
+.g-svg svg { display: block; width: 440px; max-width: 100%; height: auto; border: 1px solid var(--g-card-line); background: var(--wl-white); }
+.g-svg svg text { font-size: 14px; }
+
+/* her Reveal part: the kit's filled button with her summary; open, her answer on the key bar */
+.g-reveal { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+/* her PAUSE question: her tag, then her question */
+.g-q { max-width: 1040px; font-weight: 700; color: var(--g-ink); }
+.g-tag { display: inline-block; margin-right: 10px; padding: 2px 10px; border-radius: 6px; background: var(--g-pill-bg); font: 700 15px/1.4 var(--wl-font-label); letter-spacing: .04em; color: var(--g-pill-ink); vertical-align: 3px; }
+.g-reveal-btn { padding: 8px 22px 8px 18px; border: 1.92px solid var(--g-btn-bg); background: var(--g-btn-bg); font: 700 17.28px/normal var(--wl-font-ui); color: var(--g-btn-ink); }
+.g-reveal-btn:hover { filter: brightness(1.1); }
+.g-reveal-btn[aria-expanded="true"] { background: var(--g-out-bg); color: var(--g-out-ink); }
+.g-reveal-body { align-self: stretch; display: flex; flex-direction: column; gap: 10px; padding: 2px 0 2px 18px; border-left: 5px solid var(--g-bar); }
+
+/* a student file named in bold: one button each (her game: the filled button, it opens the game below) */
+.g-files { display: flex; flex-wrap: wrap; gap: 12px; }
+.g-file { padding: 8px 20px 8px 16px; border: 1.92px solid var(--g-btn-bg); background: var(--g-out-bg); font: 700 17.28px/1.2 var(--wl-font-ui); text-decoration: none; color: var(--g-out-ink); cursor: pointer; }
+.g-file:hover { filter: brightness(1.06); }
+.g-file[data-action="game"] { background: var(--g-btn-bg); color: var(--g-btn-ink); }
+.g-file:focus-visible { outline: var(--wl-focus); outline-offset: var(--wl-focus-offset); }
+
+/* the title screen: her three header lines only (the kit's quote row has no text here) */
+.w-stage[data-styles~="g-title"] .w-o1-quote { display: none; }
+
+/* the whole lesson in full screen: one button on every screen, beside Previous (templates/guide.js) */
+.g-fs { position: absolute; left: 148px; bottom: 17.92px; z-index: 4; width: 46px; height: 46px; box-sizing: border-box; margin: 0; padding: 0; display: grid; place-items: center;
+  border: 1px solid var(--wl-line-strong); border-radius: 7.68px; background: var(--wl-white); color: var(--wl-navy); cursor: pointer; }
+.g-fs:hover { border-color: var(--wl-navy); }
+.g-fs:focus-visible { outline: var(--wl-focus); outline-offset: var(--wl-focus-offset); }
+.w-stage[data-scene="title"] > .g-fs { left: 23.04px; }
+
+/* her game inside the lesson: over the stage below the bar; her file name and Close, then the live game page */
+.g-game { position: absolute; left: 24px; right: 24px; top: 92px; bottom: 16px; z-index: 5; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--wl-radius-panel); background: var(--wl-ivory); box-shadow: var(--wl-panel-shadow); }
+.g-game-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; padding: 0 10px 0 22px; }
+.g-game-name { margin: 0; font: 700 16px/1.3 var(--wl-font-ui); color: var(--wl-ink); }
+.g-game-close { padding: 7px 18px; font-size: 16px; }
+.g-game-frame { flex: 1 1 auto; min-height: 0; width: 100%; border: 0; border-top: 1px solid var(--wl-line); background: var(--wl-white); }
+
+/* her AI prompt: her summary is the button; her prompt opens over the stage (the game's layer), with the kit's Copy */
+.g-prompt-btn { text-align: left; }
+.g-game-tools { display: flex; align-items: center; gap: 8px; }
+.g-copy { display: inline-flex; align-items: center; gap: 6px; }
+.g-prompt-body { flex: 1 1 auto; min-height: 0; overflow: auto; border-top: 1px solid var(--wl-line); background: var(--wl-white); }
+.g-prompt-text { margin: 0; padding: 18px 24px 22px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 17px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--wl-ink); }
+.g-prompt-text:focus-visible { outline: var(--wl-focus); outline-offset: -4px; }
+
+/* one CHECK question: the kit's question panel; her part name as the pill, her tag beside it, her question large */
+.g-headtext { min-width: 0; }
+.g-eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 10px; font: 600 16px/1.3 var(--wl-font-label); color: var(--g-muted); }
+.g-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 15px; border-radius: 26px; background: var(--g-pill-bg); font: 700 16px/1.3 var(--wl-font-label); color: var(--g-pill-ink); }
+.w-sheet.g-quiz { padding-top: 20px; padding-bottom: 20px; }
+.w-sheet.g-quiz .g-head { margin-bottom: 0; }
+.w-sheet.g-quiz .g-eyebrow { margin-bottom: 10px; }
+.w-sheet.g-quiz .w-instruction { margin: 0; font: 700 16px/1.3 var(--wl-font-label); letter-spacing: .04em; color: var(--wl-ink); }
+.w-sheet.g-quiz .g-question { margin: 0 0 14px; font: 800 24px/1.24 var(--wl-font-ui); letter-spacing: -.3px; color: var(--wl-ink); }
+.w-stage[data-ground="dots"] .w-sheet.g-quiz .w-ans-list { gap: 8px; }
+.w-sheet.g-quiz .w-ans { padding-top: 10px; padding-bottom: 10px; }
+.g-letter { flex: none; min-width: 16px; font: 800 19px/1 var(--wl-font-ui); color: var(--wl-navy); }
+
+/* Lesson 14: her card with a title, her table, her case line, her link */
+.g-box { display: flex; flex-direction: column; gap: 10px; max-width: 1120px; box-sizing: border-box; padding: 14px 18px; border: 1px solid var(--g-card-line); border-radius: var(--wl-radius-card); background: var(--g-card); box-shadow: var(--g-shadow); }
+.g-box-title { font: 800 21px/1.25 var(--wl-font-ui); color: var(--g-accent); }
+.g-box .g-list { font-size: 19px; }
+.g-table { max-width: 100%; overflow-x: auto; border: 1px solid var(--g-card-line); border-radius: var(--wl-radius-card); background: var(--wl-white); }
+.g-table table { border-collapse: collapse; width: 100%; font: 400 14.5px/1.3 var(--wl-font-ui); color: var(--wl-ink); }
+.g-table th { padding: 6px 8px; background: var(--wl-navy); text-align: left; font-weight: 700; color: var(--wl-white); }
+.g-table td { padding: 5px 8px; border-top: 1px solid var(--wl-line); vertical-align: top; }
+.g-case { margin: 0; padding: 10px 16px; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--g-card-line); border-radius: var(--wl-radius-card); background: var(--g-card-2);
+  font: 400 17px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--g-ink); }
+.g-link { color: var(--g-accent); text-decoration: underline; padding-block: 8px; } /* inline padding: a 44 px touch target without moving the line */
+.g-p:has(.g-link) { padding-bottom: 8px; } /* room for that padding under the last line */
+.g-link:focus-visible { outline: var(--wl-focus); outline-offset: 2px; }
+/* (inside her card, a little tighter: her "Files for this lesson" card lists eight files, each also a button) */
+.g-box .g-list { gap: 4px; font-size: 18px; }
+.g-box .g-list > li { min-height: 28px; }
+.g-box .g-files { gap: 8px; }
+.g-box .g-file { padding: 5px 14px 5px 11px; font-size: 15px; }
+.g-box .g-p { font-size: 18px; line-height: 1.4; }
