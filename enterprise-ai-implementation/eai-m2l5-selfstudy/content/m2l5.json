@@ -56,6 +56,38 @@
     },
     "lmsReport": {
       "skip": []
+    },
+    "adapt": {
+      "$comment": "Personal path (Noy, 7 Dec 2026; kit src/adapt.js): silent, never shown. Entering ch6 sets the level of the own-model screens (G1-G3) from the first answers to the 7 quantitative items (B2, C2 x3, E0 x3: 6-7 right = stretch, 3-5 core, 0-2 support; fewer than 4 answered = core). Entering ch7 sets the level of the memo and red-team screens (H2, H3) from the 4 qualitative and red-team items (D2 x2, D3, E2: a stretch learner stays with 3-4, a support learner stays with 0-1, else core). No scored screen varies: the score is the same for everyone.",
+      "checkpoints": [
+        {
+          "key": "c6",
+          "chapter": "ch6",
+          "trackingId": "M2L5_PATH_C6",
+          "minAnswered": 4,
+          "items": [
+            "M2L5_B2_1",
+            "M2L5_C2_1",
+            "M2L5_C2_2",
+            "M2L5_C2_3",
+            "M2L5_E0_1",
+            "M2L5_E0_2",
+            "M2L5_E0_3"
+          ]
+        },
+        {
+          "key": "c7",
+          "chapter": "ch7",
+          "trackingId": "M2L5_PATH_C7",
+          "minAnswered": 3,
+          "items": [
+            "M2L5_D2_1",
+            "M2L5_D2_2",
+            "M2L5_D3_1",
+            "M2L5_E2_1"
+          ]
+        }
+      ]
     }
   },
   "ui": {
@@ -513,14 +545,12 @@
       "n": 2,
       "title": "Do the math",
       "photo": {
-        "src": "assets/img/ch3-paper-stack-temp.jpg",
-        "position": "50% 50%",
-        "mirror": true,
-        "temp": true,
+        "src": "assets/img/ch3-hands-invoices.jpg",
+        "position": "60% 50%",
+        "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "TEMPORARY: EAI M1 L4 v3 course photo (assets/img/l4/v2/ch5-s15-paper-stack.jpg), mirrored, until the chapter photo is generated (HF quota out on 6 Dec 2026)",
-        "prompt": "assets/img/prompts/ch3-paper-stack-temp.txt"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch3-hands-invoices.txt"
       },
       "minutes": 11,
       "screens": [
@@ -537,12 +567,12 @@
       "n": 3,
       "title": "When value is not dollars",
       "photo": {
-        "src": "assets/img/ch4-late-close.jpg",
+        "src": "assets/img/ch4-two-colleagues.jpg",
         "position": "60% 50%",
         "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "Implementor course photo: EAI M2 L3 assets/img/ch7-late-close-opener.jpg (a tired analyst late at night, subject in the right third), reused for the value that is not in dollars (burnout, employee experience)"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch4-two-colleagues.txt"
       },
       "minutes": 11,
       "screens": [
@@ -560,12 +590,12 @@
       "n": 4,
       "title": "Before the room",
       "photo": {
-        "src": "assets/img/ch5-checking-ai.jpg",
+        "src": "assets/img/ch5-before-the-room.jpg",
         "position": "60% 50%",
         "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "Implementor course photo: EAI M2 L3 assets/img/ch10-checking-ai-opener.jpg (checking an AI draft, subject in the right third), reused for red-teaming the ROI before the room"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch5-before-the-room.txt"
       },
       "minutes": 14,
       "screens": [
@@ -583,12 +613,12 @@
       "n": 5,
       "title": "Your ROI model",
       "photo": {
-        "src": "assets/img/ch6-desk-ready.jpg",
+        "src": "assets/img/ch6-hands-model.jpg",
         "position": "60% 50%",
         "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "Implementor course photo: EAI M2 L3 assets/img/ch11-desk-ready-opener.jpg (a desk ready for the learner's own work, subject in the right third)"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch6-hands-model.txt"
       },
       "minutes": 15,
       "screens": [
@@ -605,12 +635,12 @@
       "n": 6,
       "title": "Your memo",
       "photo": {
-        "src": "assets/img/ch7-one-binder.jpg",
+        "src": "assets/img/ch7-writing-memo.jpg",
         "position": "60% 50%",
         "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "Implementor course photo: EAI M2 L3 assets/img/ch5-closest-case.jpg (one binder pulled from the shelf, subject in the right third), reused for the one case that does not reduce to dollars"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch7-writing-memo.txt"
       },
       "minutes": 18,
       "screens": [
@@ -1280,7 +1310,6 @@
       "ground": {
         "kind": "darkblur"
       },
-      "photo": false,
       "tracking": [],
       "sources": [
         "L5 deck slide 5 and its note (\"faster ticket triage, lower CSAT: the guardrail catches it\"; \"One is too easy to game\")",
@@ -1441,14 +1470,12 @@
       },
       "tracking": [],
       "photo": {
-        "src": "assets/img/ch3-paper-stack-temp.jpg",
-        "position": "50% 50%",
-        "mirror": true,
-        "temp": true,
+        "src": "assets/img/ch3-hands-invoices.jpg",
+        "position": "60% 50%",
+        "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "TEMPORARY: EAI M1 L4 v3 course photo (assets/img/l4/v2/ch5-s15-paper-stack.jpg), mirrored, until the chapter photo is generated (HF quota out on 6 Dec 2026)",
-        "prompt": "assets/img/prompts/ch3-paper-stack-temp.txt"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch3-hands-invoices.txt"
       },
       "sources": [
         "L5 deck slides 6 to 8",
@@ -1472,32 +1499,29 @@
       "instruction": "Watch: the invoice case, line by line",
       "title": "The invoice case, line by line",
       "photo": {
-        "src": "assets/img/ch3-paper-stack-temp.jpg",
-        "position": "50% 50%",
-        "mirror": true,
-        "temp": true,
+        "src": "assets/img/ch3-hands-invoices.jpg",
+        "position": "60% 50%",
+        "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "TEMPORARY: EAI M1 L4 v3 course photo (assets/img/l4/v2/ch5-s15-paper-stack.jpg), mirrored, until the chapter photo is generated (HF quota out on 6 Dec 2026)",
-        "prompt": "assets/img/prompts/ch3-paper-stack-temp.txt"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch3-hands-invoices.txt"
       },
       "ground": {
         "kind": "darkblur"
       },
       "ghost": null,
       "media": {
-        "src": "assets/video/v1-temp.mp4",
-        "poster": "assets/video/v1-temp-poster.jpg",
+        "src": "assets/video/v1.mp4",
+        "poster": "assets/video/v1-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/v1-temp.en.vtt"
+            "src": "assets/video/v1.en.vtt"
           }
         ],
-        "duration": 6,
-        "length": "0:06",
-        "temp": true,
+        "duration": 173.5,
+        "length": "2:54",
         "captionPlaces": []
       },
       "stops": [],
@@ -1571,7 +1595,6 @@
       "ground": {
         "kind": "darkblur"
       },
-      "photo": false,
       "tracking": [],
       "sources": [
         "L5 deck slide 7 (the invoice case: $120K year one, about $2.18M savings, 4-week build, payback month 2)",
@@ -1744,12 +1767,12 @@
       },
       "tracking": [],
       "photo": {
-        "src": "assets/img/ch4-late-close.jpg",
+        "src": "assets/img/ch4-two-colleagues.jpg",
         "position": "60% 50%",
         "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "Implementor course photo: EAI M2 L3 assets/img/ch7-late-close-opener.jpg (a tired analyst late at night, subject in the right third), reused for the value that is not in dollars (burnout, employee experience)"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch4-two-colleagues.txt"
       },
       "sources": [
         "L5 deck slide 9 (\"The mistake is to skip the case. The discipline is to make the case anyway.\")",
@@ -2288,12 +2311,12 @@
       },
       "tracking": [],
       "photo": {
-        "src": "assets/img/ch5-checking-ai.jpg",
+        "src": "assets/img/ch5-before-the-room.jpg",
         "position": "60% 50%",
         "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "Implementor course photo: EAI M2 L3 assets/img/ch10-checking-ai-opener.jpg (checking an AI draft, subject in the right third), reused for red-teaming the ROI before the room"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch5-before-the-room.txt"
       },
       "sources": [
         "L5 deck slide 12 (\"The room becomes execution, not improv.\")",
@@ -2317,7 +2340,6 @@
       "instruction": "Watch: Copilot builds the model",
       "title": "Copilot builds the model",
       "showTitle": false,
-      "photo": false,
       "ground": {
         "kind": "darkblur"
       },
@@ -2403,7 +2425,6 @@
       "ground": {
         "kind": "darkblur"
       },
-      "photo": false,
       "tracking": [],
       "sources": [
         "L5 deck slide 11 (the prompt, word for word, and why each assumption value) and its note",
@@ -2560,7 +2581,6 @@
       "ground": {
         "kind": "darkblur"
       },
-      "photo": false,
       "tracking": [
         {
           "id": "M2L5_E0_1",
@@ -2734,12 +2754,12 @@
       },
       "tracking": [],
       "photo": {
-        "src": "assets/img/ch6-desk-ready.jpg",
+        "src": "assets/img/ch6-hands-model.jpg",
         "position": "60% 50%",
         "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "Implementor course photo: EAI M2 L3 assets/img/ch11-desk-ready-opener.jpg (a desk ready for the learner's own work, subject in the right third)"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch6-hands-model.txt"
       },
       "sources": [
         "L5 deck slide 13 (the output: a calibrated model, a memo, three known weaknesses)",
@@ -2820,7 +2840,6 @@
       "ground": {
         "kind": "darkblur"
       },
-      "photo": false,
       "tracking": [
         {
           "id": "M2L5_G1_1",
@@ -2834,8 +2853,79 @@
       "sources": [
         "L5 deck slide 6 (baseline: hours x headcount x loaded labor + rework + tooling) and slide 7 (3 h x 800 x 12 x $80 + 11% rework)",
         "Booklet V4 Lesson 5 worksheet phase 1 (baseline lines)",
-        "Slide 11 note ($80/hr loaded, about 1.5 times base)"
-      ]
+        "Slide 11 note ($80/hr loaded, about 1.5 times base)",
+        "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content"
+      ],
+      "goal": "Write the cost baseline of the learner's top opportunity",
+      "variants": {
+        "support": {
+          "hint": "Start from the example line. Swap in your own four numbers.",
+          "coach": {
+            "kind": "own",
+            "tip": "Start from the example line. Swap in your own four numbers."
+          },
+          "example": "Example: 3 h x 800 invoices x 12 months x $80, plus 11% rework = $2.56M a year."
+        },
+        "stretch": {
+          "hint": "Count the tools the work pays for today. A baseline is more than hours.",
+          "coach": {
+            "kind": "own",
+            "tip": "Count the tools the work pays for today. A baseline is more than hours."
+          },
+          "inputs": [
+            {
+              "id": "hours",
+              "label": "Hours per item today",
+              "store": "roiHours",
+              "placeholder": "3",
+              "demo": 2,
+              "prefix": "",
+              "suffix": "h"
+            },
+            {
+              "id": "items",
+              "label": "Items a month",
+              "store": "roiItems",
+              "placeholder": "800",
+              "demo": 500,
+              "prefix": "",
+              "suffix": ""
+            },
+            {
+              "id": "rate",
+              "label": "Loaded rate an hour",
+              "store": "roiRate",
+              "placeholder": "80",
+              "demo": 60,
+              "prefix": "$",
+              "suffix": ""
+            },
+            {
+              "id": "rework",
+              "label": "Rework",
+              "store": "roiRework",
+              "placeholder": "11",
+              "demo": 10,
+              "prefix": "",
+              "suffix": "%"
+            },
+            {
+              "id": "tools",
+              "label": "Tools today, a year",
+              "store": "roiTools",
+              "placeholder": "15000",
+              "demo": 12000,
+              "prefix": "$"
+            }
+          ],
+          "text": {
+            "formula": "{hours} h x {items} x 12 months x {rate} = {labor}, plus {rework}% rework, plus {tools} tools"
+          },
+          "styles": [
+            "five-fields"
+          ]
+        }
+      }
     },
     {
       "id": "G2",
@@ -2996,8 +3086,82 @@
         "Slide 7 (the worked example: build, licenses, $40K training and change management)",
         "Slide 8 (worst = savings at half)",
         "Home practice m2l5-homework-roi (savings x 0.75, worst at 50%)",
-        "FACTS.md decision 4 (savings start after the build)"
-      ]
+        "FACTS.md decision 4 (savings start after the build)",
+        "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content"
+      ],
+      "goal": "Find the break-even month of the learner's own model, with its worst case",
+      "variants": {
+        "support": {
+          "hint": "Each field says what goes in it. Count change management too.",
+          "coach": {
+            "kind": "own",
+            "tip": "Each field says what goes in it. Count change management too."
+          },
+          "inputs": [
+            {
+              "id": "after",
+              "label": "Hours per item with the tool",
+              "store": "roiAfter",
+              "placeholder": "0.5",
+              "demo": 0.5,
+              "prefix": "",
+              "suffix": "h",
+              "help": "One item, with the tool"
+            },
+            {
+              "id": "build",
+              "label": "Build",
+              "store": "roiBuild",
+              "placeholder": "20000",
+              "demo": 30000,
+              "prefix": "$",
+              "suffix": "",
+              "help": "One-time cost"
+            },
+            {
+              "id": "lic",
+              "label": "Licenses, year one",
+              "store": "roiLic",
+              "placeholder": "60000",
+              "demo": 40000,
+              "prefix": "$",
+              "suffix": "",
+              "help": "Year-one cost"
+            },
+            {
+              "id": "change",
+              "label": "Training and change management",
+              "store": "roiChange",
+              "placeholder": "40000",
+              "demo": 25000,
+              "prefix": "$",
+              "suffix": "",
+              "help": "The cost teams forget"
+            },
+            {
+              "id": "months",
+              "label": "Build time",
+              "store": "roiMonths",
+              "placeholder": "1",
+              "demo": 2,
+              "prefix": "",
+              "suffix": "months",
+              "help": "Before savings start"
+            }
+          ]
+        },
+        "stretch": {
+          "hint": "Then test it: does the month move if labor costs 20% more or less?",
+          "coach": {
+            "kind": "own",
+            "tip": "Then test it: does the month move if labor costs 20% more or less?"
+          },
+          "sensitivity": 0.2,
+          "text": {
+            "monthSens": "Month {n} (half: {w}; labor +/-20%: {hi} to {lo})"
+          }
+        }
+      }
     },
     {
       "id": "G3",
@@ -3054,7 +3218,6 @@
       "ground": {
         "kind": "darkblur"
       },
-      "photo": false,
       "tracking": [
         {
           "id": "M2L5_G3_1",
@@ -3084,8 +3247,62 @@
       "sources": [
         "L5 deck slide 5 (leading weekly, lagging quarterly, guardrail continuous)",
         "Slide 7 (the invoice KPIs: throughput per FTE, dollars saved, approval error rate under 2%)",
-        "Booklet phase 1 (three KPIs)"
-      ]
+        "Booklet phase 1 (three KPIs)",
+        "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content"
+      ],
+      "goal": "Set three KPIs for the learner's opportunity",
+      "variants": {
+        "support": {
+          "hint": "Pick from the deck's examples, then make each one yours.",
+          "coach": {
+            "kind": "own",
+            "tip": "Pick from the deck's examples, then make each one yours."
+          },
+          "stage": {
+            "top": {
+              "text": "Leading: draft acceptance. Lagging: dollars saved. Guardrail: error rate or complaints."
+            }
+          }
+        },
+        "stretch": {
+          "hint": "Give the guardrail a number it must not cross.",
+          "coach": {
+            "kind": "own",
+            "tip": "Give the guardrail a number it must not cross."
+          },
+          "stage": {
+            "top": {
+              "text": "Three KPIs, and a threshold on the guardrail."
+            }
+          },
+          "fields": [
+            {
+              "label": "Leading, weekly",
+              "store": "kpiLead",
+              "trackingId": "M2L5_G3_1",
+              "maxLength": 80,
+              "placeholder": "e.g. invoices processed per FTE",
+              "demo": "Invoices processed per FTE"
+            },
+            {
+              "label": "Lagging, quarterly",
+              "store": "kpiLag",
+              "trackingId": "M2L5_G3_2",
+              "maxLength": 80,
+              "placeholder": "e.g. dollars saved",
+              "demo": "Dollars saved"
+            },
+            {
+              "label": "Guardrail, with its threshold",
+              "store": "kpiGuard",
+              "trackingId": "M2L5_G3_3",
+              "maxLength": 80,
+              "placeholder": "e.g. approval error rate must not exceed 2%",
+              "demo": "Approval error rate must not exceed 2%"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "W7",
@@ -3119,12 +3336,12 @@
       },
       "tracking": [],
       "photo": {
-        "src": "assets/img/ch7-one-binder.jpg",
+        "src": "assets/img/ch7-writing-memo.jpg",
         "position": "60% 50%",
         "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "Implementor course photo: EAI M2 L3 assets/img/ch5-closest-case.jpg (one binder pulled from the shelf, subject in the right third), reused for the one case that does not reduce to dollars"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch7-writing-memo.txt"
       },
       "sources": [
         "L5 deck slide 13 phases 2 and 3",
@@ -3258,7 +3475,6 @@
       "ground": {
         "kind": "darkblur"
       },
-      "photo": false,
       "tracking": [
         {
           "id": "M2L5_H2_1",
@@ -3287,9 +3503,121 @@
       ],
       "sources": [
         "L5 deck slide 10 (each pattern: today-state, intervention, expected delta; the employee-experience example: 22% turnover, $30K per replacement, 4 to 6 points over 18 months; \"Adapt the numbers, hold the structure.\")",
-        "Booklet phase 2 (today-state, intervention, expected delta)"
+        "Booklet phase 2 (today-state, intervention, expected delta)",
+        "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content"
       ],
-      "arrange": "chain"
+      "arrange": "chain",
+      "goal": "Write the three lines the learner's memo stands on",
+      "variants": {
+        "support": {
+          "hint": "Finish each sentence with your own case.",
+          "coach": {
+            "kind": "own",
+            "tip": "Finish each sentence with your own case."
+          },
+          "fields": [
+            {
+              "label": "Today",
+              "store": "memoToday",
+              "trackingId": "M2L5_H2_1",
+              "maxLength": 160,
+              "multiline": true,
+              "placeholder": "Today, ..."
+            },
+            {
+              "label": "The change",
+              "store": "memoChange",
+              "trackingId": "M2L5_H2_2",
+              "maxLength": 160,
+              "multiline": true,
+              "placeholder": "This solution ..."
+            },
+            {
+              "label": "Expected delta",
+              "store": "memoDelta",
+              "trackingId": "M2L5_H2_3",
+              "maxLength": 160,
+              "multiline": true,
+              "placeholder": "We expect ..."
+            }
+          ]
+        },
+        "stretch": {
+          "hint": "Add the calibration: what is certain, and what is the multiplier.",
+          "coach": {
+            "kind": "own",
+            "tip": "Add the calibration: what is certain, and what is the multiplier."
+          },
+          "fields": [
+            {
+              "label": "Today",
+              "store": "memoToday",
+              "trackingId": "M2L5_H2_1",
+              "maxLength": 160,
+              "multiline": true,
+              "placeholder": "Where it stands today"
+            },
+            {
+              "label": "The change",
+              "store": "memoChange",
+              "trackingId": "M2L5_H2_2",
+              "maxLength": 160,
+              "multiline": true,
+              "placeholder": "What the tool changes"
+            },
+            {
+              "label": "Expected delta",
+              "store": "memoDelta",
+              "trackingId": "M2L5_H2_3",
+              "maxLength": 160,
+              "multiline": true,
+              "placeholder": "The change you expect"
+            },
+            {
+              "label": "Calibration",
+              "store": "memoCalib",
+              "trackingId": "M2L5_H2_4",
+              "maxLength": 160,
+              "multiline": true,
+              "placeholder": "What is certain, what is not"
+            }
+          ],
+          "tracking": [
+            {
+              "id": "M2L5_H2_1",
+              "type": "fill-in",
+              "correctResponse": null,
+              "scored": false,
+              "bloom": "Create",
+              "result": "neutral"
+            },
+            {
+              "id": "M2L5_H2_2",
+              "type": "fill-in",
+              "correctResponse": null,
+              "scored": false,
+              "bloom": "Create",
+              "result": "neutral"
+            },
+            {
+              "id": "M2L5_H2_3",
+              "type": "fill-in",
+              "correctResponse": null,
+              "scored": false,
+              "bloom": "Create",
+              "result": "neutral"
+            },
+            {
+              "id": "M2L5_H2_4",
+              "type": "fill-in",
+              "correctResponse": null,
+              "scored": false,
+              "bloom": "Create",
+              "result": "neutral"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "H3",
@@ -3340,6 +3668,10 @@
           {
             "label": "Memo: expected delta",
             "store": "memoDelta"
+          },
+          {
+            "label": "Memo: calibration",
+            "store": "memoCalib"
           }
         ]
       },
@@ -3392,8 +3724,98 @@
         "Home practice m2l5-homework-roi (the skeptical-CFO prompt, word for word; \"What you would change before the executive review\")",
         "L5 deck slide 12 (red team before the room; \"The room becomes execution, not improv.\")",
         "Slide 13 phase 3 (three weakest assumptions, two weakest claims)",
-        "Trainer guide front matter (the data rule on every AI Spot)"
-      ]
+        "Trainer guide front matter (the data rule on every AI Spot)",
+        "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content"
+      ],
+      "goal": "Red-team the learner's own case with the skeptical-CFO prompt",
+      "variants": {
+        "support": {
+          "hint": "Write one line for each assumption the AI attacks.",
+          "coach": {
+            "kind": "idea",
+            "tip": "Write one line for each assumption the AI attacks."
+          },
+          "fields": [
+            {
+              "label": "The three weakest assumptions",
+              "store": "redWeak",
+              "trackingId": "M2L5_H3_1",
+              "maxLength": 300,
+              "multiline": true,
+              "placeholder": "Assumption 1: ...  Assumption 2: ...  Assumption 3: ..."
+            },
+            {
+              "label": "What you will change",
+              "store": "redFix",
+              "trackingId": "M2L5_H3_2",
+              "maxLength": 300,
+              "multiline": true,
+              "placeholder": "Before the executive review"
+            }
+          ]
+        },
+        "stretch": {
+          "hint": "Then rotate the skeptic: CIO, legal counsel, CEO.",
+          "coach": {
+            "kind": "idea",
+            "tip": "Then rotate the skeptic: CIO, legal counsel, CEO."
+          },
+          "prompt": "You are a 30-year skeptical CFO reviewing this case. Identify the three weakest assumptions in the ROI model and the two weakest claims in the memo. Push back on each, hard. Then repeat as a skeptical CIO, legal counsel and CEO, and give the toughest pushback from each.",
+          "fields": [
+            {
+              "label": "The three weakest assumptions",
+              "store": "redWeak",
+              "trackingId": "M2L5_H3_1",
+              "maxLength": 300,
+              "multiline": true,
+              "placeholder": "What the AI attacked first"
+            },
+            {
+              "label": "What you will change",
+              "store": "redFix",
+              "trackingId": "M2L5_H3_2",
+              "maxLength": 300,
+              "multiline": true,
+              "placeholder": "Before the executive review"
+            },
+            {
+              "label": "The toughest pushback from another role",
+              "store": "redRole",
+              "trackingId": "M2L5_H3_3",
+              "maxLength": 200,
+              "multiline": true,
+              "placeholder": "Which role, and what it asked",
+              "side": "left"
+            }
+          ],
+          "tracking": [
+            {
+              "id": "M2L5_H3_1",
+              "type": "fill-in",
+              "correctResponse": null,
+              "scored": false,
+              "bloom": "Evaluate",
+              "result": "neutral"
+            },
+            {
+              "id": "M2L5_H3_2",
+              "type": "fill-in",
+              "correctResponse": null,
+              "scored": false,
+              "bloom": "Evaluate",
+              "result": "neutral"
+            },
+            {
+              "id": "M2L5_H3_3",
+              "type": "fill-in",
+              "correctResponse": null,
+              "scored": false,
+              "bloom": "Evaluate",
+              "result": "neutral"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "F3",
@@ -3436,7 +3858,6 @@
       "ground": {
         "kind": "darkblur"
       },
-      "photo": false,
       "tracking": [],
       "sources": [
         "Existing home practice page m2l5-homework-roi (models for the top three, the memo, the skeptical-CFO red team, Save as PDF, hand in on the LMS)",
@@ -3469,12 +3890,12 @@
       },
       "tracking": [],
       "photo": {
-        "src": "assets/img/f4-one-card.jpg",
-        "position": "50% 50%",
+        "src": "assets/img/f4-boardroom-ready.jpg",
+        "position": "60% 50%",
         "temp": false,
         "alt": "",
         "place": "left-middle",
-        "source": "Implementor course photo: EAI M2 L3 assets/img/ch9-one-card-opener.jpg (one glowing card on a dark desk, subject in the right half), reused for bringing your model and memo to the next lesson"
+        "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/f4-boardroom-ready.txt"
       },
       "sources": [
         "L5 deck slide 14 (\"The math is the credibility floor. The story is the credibility ceiling.\" and the bridge to L6)",

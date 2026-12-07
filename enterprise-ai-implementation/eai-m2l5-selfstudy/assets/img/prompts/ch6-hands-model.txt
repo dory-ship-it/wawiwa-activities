@@ -1,0 +1,7 @@
+FLUX.1 Krea-dev (Hugging Face space mcp-tools/FLUX.1-Krea-dev), 1344x768, guidance 4.5, 24 steps; scaled to 1600x914, JPG. The Implementor look (EAI M1 L4 v3 PHOTO-SET: navy and teal grade, subject in the right third, calm space on the left for the card).
+Seed 624669869.
+
+Editorial photograph at a bright desk by a large window, soft morning daylight, very low side angle, 85mm f/1.4. On the right third: a professional's hands typing on a laptop seen from the side, the screen turned away from camera so only its turquoise glow lights the hands and keyboard; a notebook and pen on warm wood. Left two thirds calm, soft out of focus window light. Cool navy and teal grade. No screen content visible, no text, no numbers, no logos.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: ch6 "Your ROI model": W6 opener (the learner builds the model) and the screens behind.

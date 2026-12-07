@@ -4,6 +4,7 @@
 import { shift, click, sleep, deck, go } from '../tools/state-helpers.mjs';
 const range = (p, id, v) => p.evaluate((s, x) => { const e = document.querySelector(s); e.value = String(x); e.dispatchEvent(new Event('input', { bubbles: true })); }, '#m-be-' + id, v);
 const typeIn = async (p, vals) => { for (const [id, v] of Object.entries(vals)) { await p.evaluate((s, x) => { const e = document.querySelector(s); e.value = String(x); e.dispatchEvent(new Event('input', { bubbles: true })); }, '#m-rb-' + id, v); } };
+const atLevel = async (p, lv, at) => { const u = new URL(p.url()); u.searchParams.set('debug', '1'); u.searchParams.set('level', lv); if (at) u.searchParams.set('screen', at); await p.goto(u.href, { waitUntil: 'load' }); await p.waitForFunction(() => window.__l4 && window.__l4.current); await sleep(500); };
 const baseline = async (p) => { await shift(p); await typeIn(p, { hours: 3, items: 800, rate: 80, rework: 11 }); await click(p, '[data-action="save"]:not([disabled])'); };
 
 export const STATES = [
@@ -70,6 +71,14 @@ export const STATES = [
   ['G2', 'filled', async (p) => { await go(p, 'G1'); await sleep(600); await baseline(p); await go(p, 'G2'); await sleep(800); await shift(p); await typeIn(p, { after: 0.5, build: 20000, lic: 60000, change: 40000, months: 1 }); await sleep(500); }],
   ['G2', 'no change budget', async (p) => { await go(p, 'G1'); await sleep(600); await baseline(p); await go(p, 'G2'); await sleep(800); await shift(p); await typeIn(p, { after: 0.5, build: 20000, lic: 60000, change: 0, months: 1 }); await sleep(500); }],
   ['G3', 'empty', shift],
+  /* personal path: each adaptive screen on its other two levels (?debug=1&level=, never seen by a learner) */
+  ...['support', 'stretch'].flatMap((lv) => [
+    ['G1', lv + ' filled', async (p) => { await atLevel(p, lv); await shift(p); await typeIn(p, { hours: 3, items: 800, rate: 80, rework: 11, ...(lv === 'stretch' ? { tools: 15000 } : {}) }); await sleep(400); }],
+    ['G2', lv + ' filled', async (p) => { await atLevel(p, lv, 'G1'); await baseline(p); await go(p, 'G2'); await sleep(800); await shift(p); await typeIn(p, { after: 0.5, build: 20000, lic: 60000, change: 40000, months: 1 }); await sleep(500); }],
+    ['G3', lv, async (p) => { await atLevel(p, lv); await shift(p); }],
+    ['H2', lv, async (p) => { await atLevel(p, lv); await shift(p); }],
+    ['H3', lv, async (p) => { await atLevel(p, lv); await shift(p); }],
+  ]),
   /* Your memo */
   ['W7', 'opener', async (p) => { await shift(p); await sleep(1500); }],
   ['F2', 'empty', shift],

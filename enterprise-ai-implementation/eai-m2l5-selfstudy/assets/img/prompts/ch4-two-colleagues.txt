@@ -1,0 +1,7 @@
+FLUX.1 Krea-dev (Hugging Face space mcp-tools/FLUX.1-Krea-dev), 1344x768, guidance 4.5, 24 steps; scaled to 1600x914, JPG. The Implementor look (EAI M1 L4 v3 PHOTO-SET: navy and teal grade, subject in the right third, calm space on the left for the card).
+Seed 1271952076.
+
+Editorial photograph in a bright modern office, soft window daylight, 50mm f/2. At the far right edge of the frame: a team lead in her forties listening warmly to a younger colleague, both seated at a small table by a window, coffee cups, a laptop glowing soft turquoise. The left two thirds are an empty calm open office, out of focus, plain wall. Cool navy and teal grade, skin as the only warm note. No readable text, no letters, no logos.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: ch4 "When value is not dollars": W4 opener (people and morale: the employee-experience story).

@@ -1,0 +1,7 @@
+FLUX.1 Krea-dev (Hugging Face space mcp-tools/FLUX.1-Krea-dev), 1344x768, guidance 4.5, 24 steps; scaled to 1600x914, JPG. The Implementor look (EAI M1 L4 v3 PHOTO-SET: navy and teal grade, subject in the right third, calm space on the left for the card).
+Seed 1165299062.
+
+Cinematic editorial photograph, a dim glass meeting room before a meeting, 85mm f/1.8. On the right third: a finance professional in his thirties standing at the end of a long table, leaning over an open laptop, focused, rehearsing; thin glowing turquoise network lines float faintly in the air around the screen. Left two thirds empty chairs and dark glass falling into shadow. Cool navy and teal grade. No readable text, no letters, no logos.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: ch5 "Before the room": W5 opener (rehearsing alone before the meeting) and the screens behind.

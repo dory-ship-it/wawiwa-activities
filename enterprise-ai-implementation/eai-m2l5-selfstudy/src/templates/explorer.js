@@ -3,10 +3,10 @@
 //   tiles   (S07)  NL2: on the Focus wash, a 4 x 2 grid of tiles that open in place; after all eight the
 //                  heading becomes the question and the tiles answer it (one question, two attempts).
 // Tracking: tiles = the field number of the first answer. Retries as retry events.
-import { h, fmt } from '../util.js?v=2ed3962c';
-import { glyph } from '../icons.js?v=2ed3962c';
-import { layout, arrowNav, paintAnswer } from './stage.js?v=2ed3962c';
-import { checkButton } from './decision.js?v=2ed3962c';
+import { h, fmt } from '../util.js?v=e77f5dd1';
+import { glyph } from '../icons.js?v=e77f5dd1';
+import { layout, arrowNav, paintAnswer } from './stage.js?v=e77f5dd1';
+import { checkButton } from './decision.js?v=e77f5dd1';
 
 export const explorer = {
   mount(ctx) {
