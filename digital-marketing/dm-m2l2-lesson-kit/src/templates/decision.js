@@ -37,12 +37,12 @@
 //                     steps: three takeaway cards (any one), then the homework line with Open homework
 //                     (new tab), Download my lesson record and Finish lesson.
 // State is never colour alone: a check or cross mark with a label, the verdict word in the strip.
-import { h, fmt, resolveLink } from '../util.js?v=c8b9411f';
-import { glyph, icon } from '../icons.js?v=c8b9411f';
-import { attachTip } from '../tooltip.js?v=c8b9411f';
-import { letter } from '../tracking/index.js?v=c8b9411f';
-import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=c8b9411f';
-import { targetSteps } from '../ghost.js?v=c8b9411f';
+import { h, fmt, resolveLink } from '../util.js?v=e8abbe9e';
+import { glyph, icon } from '../icons.js?v=e8abbe9e';
+import { attachTip } from '../tooltip.js?v=e8abbe9e';
+import { letter } from '../tracking/index.js?v=e8abbe9e';
+import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=e8abbe9e';
+import { targetSteps } from '../ghost.js?v=e8abbe9e';
 
 const isStage = (screen) => screen.variant === 'single' && screen.stage?.top?.kind === 'character';
 const isCase = (screen) => screen.variant === 'single' && screen.scene === 'stage' && !isStage(screen);
@@ -995,8 +995,8 @@ function lessonRecord(ctx) {
 const SVGNS = 'http://www.w3.org/2000/svg';
 const svgOf = (name, attrs = {}) => { const e = document.createElementNS(SVGNS, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); return e; };
 const isNeutral = (screen) => !!screen.neutral || screen.tracking?.[0]?.result === 'neutral';
-// four or more short answers (at most 24 characters each) beside a figure sit two by two (the panel keeps inside the region)
-export const shortAnswers = (list) => list.length >= 4 && list.every((o) => String(o.label || '').length <= 24);
+// (kit 0.3.2: shortAnswers, the two-by-two answers beside a figure, is gone: Noy, 8 Dec 2026, the answers stay stacked,
+// one a row, as in EAI M2 L5's approved guessFigure; base.css "kit 0.3.2" fits them by the figure's share and the heading)
 
 // the figure beside the panel (decision figure, warmup with a figure). Returns { el, reveal(animate) }
 export function figureCard(f) {
@@ -1090,8 +1090,7 @@ function panelScreen(ctx, name, { aside = null, body, tools = null }) {
 function figureVariant(ctx) {
   const { screen } = ctx;
   const fig = figureCard(screen.figure);
-  const { group, btns } = options(ctx, 'radio', { cols: 1 });
-  if (fig && shortAnswers(screen.options)) group.dataset.cols = '2';
+  const { group, btns } = options(ctx, 'radio', { cols: 1 }); // (kit 0.3.2: always stacked, never two by two)
   const chip = screen.panel?.chip ? h('span', { class: 'w-chip-guess' }, screen.panel.chip) : null;
   panelScreen(ctx, 'decision-figure', { aside: fig?.el, body: group, tools: chip });
   if (isNeutral(screen)) guessFlow(ctx, btns, { onPick: (i, animate) => fig?.reveal(animate) });

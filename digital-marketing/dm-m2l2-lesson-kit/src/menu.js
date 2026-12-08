@@ -1,7 +1,7 @@
 // The chapters menu (createMenu, below) and the in-page dialog used for Help, the Start over confirm
 // and the resume prompt (never window.confirm).
-import { h, trapTab, focusables } from './util.js?v=c8b9411f';
-import { glyph } from './icons.js?v=c8b9411f';
+import { h, trapTab, focusables } from './util.js?v=e8abbe9e';
+import { glyph } from './icons.js?v=e8abbe9e';
 
 // In-page modal dialog. actions: [{ id, label, primary, cancel, onClick(close) }].
 // body: optional extra node under the text. inert: elements made inert while open. Returns { close, root }.
@@ -40,7 +40,9 @@ export function openDialog(stage, { text, note = null, body = null, actions = []
 // role dialog, aria-modal, focus trapped, Escape closes, focus returns to the bar's menu button.
 // Panel: logo and close, the lesson title, the seven chapters with their status only (done = navy
 // disc and check, current = numbered turquoise ring on a white row, to come = numbered outline). No
-// resources, no times, no step lists. Help and Start over stay as two small links at the foot.
+// resources, no step lists. Kit 0.3.2: each chapter's time ("65 min") at the row's end, the only place a chapter's time
+// shows (the chapter's own minutes or the kit's estimate, src/estimate.js). Help and Start over stay as two small links at
+// the foot.
 export function createMenu(stage, content, { zones, getMenu, onChapter, onStartOver }) {
   const ui = content.ui;
   const m = ui.menu;
@@ -76,7 +78,9 @@ export function createMenu(stage, content, { zones, getMenu, onChapter, onStartO
         onclick: () => { if (c.clickable) { close(false); onChapter(c.n); } } },
       h('span', { class: 'w-menu-disc', 'aria-hidden': 'true' }, c.status === 'done' ? glyph('g-check', { size: 16.64 }) : String(c.no)),
       h('span', { class: 'w-chapter-text' }, h('span', { class: 'w-chapter-title' }, c.title),
-        c.here ? h('span', { class: 'w-chapter-here', 'aria-hidden': 'true' }, [ui.menu.here, c.now].filter(Boolean).join(' · ')) : null)))));
+        c.here ? h('span', { class: 'w-chapter-here', 'aria-hidden': 'true' }, [ui.menu.here, c.now].filter(Boolean).join(' · ')) : null),
+      // kit 0.3.2: the chapter's time, small and quiet at the row's end (the button's label says it for screen readers)
+      c.minutes ? h('span', { class: 'w-chapter-min', 'aria-hidden': 'true' }, c.minutes) : null))));
   }
 
   const inertShell = (on) => { zones.bar.inert = on; zones.main.inert = on; zones.footer.inert = on; };

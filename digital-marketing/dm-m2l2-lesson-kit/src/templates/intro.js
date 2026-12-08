@@ -24,12 +24,12 @@
 //                    term in bold, its line after it) with a check or a cross mark.
 // Title, module map, goals and key idea are presentation screens (screen.presentation): the engine
 // marks them done on arrival, so Next never locks. All text comes from the content.
-import { h } from '../util.js?v=c8b9411f';
-import { glyph, icon } from '../icons.js?v=c8b9411f';
-import { scaleOf } from '../ghost.js?v=c8b9411f';
-import { letter } from '../tracking/index.js?v=c8b9411f';
-import { layout, frame, sheet, glassKicker, arrowNav, splitFirst, buildUp } from './stage.js?v=c8b9411f';
-import { figureCard, guessFlow, shortAnswers } from './decision.js?v=c8b9411f';
+import { h } from '../util.js?v=e8abbe9e';
+import { glyph, icon } from '../icons.js?v=e8abbe9e';
+import { scaleOf } from '../ghost.js?v=e8abbe9e';
+import { letter } from '../tracking/index.js?v=e8abbe9e';
+import { layout, frame, sheet, glassKicker, arrowNav, splitFirst, buildUp } from './stage.js?v=e8abbe9e';
+import { figureCard, guessFlow } from './decision.js?v=e8abbe9e';
 
 /* ---------- title (O1) ---------- */
 export const title = {
@@ -213,7 +213,9 @@ export const goals = {
 // kit 0.3.1 (pilot R10, R12; KIT-FIX-PLAN A8): the decision's look, never two cards pinned to the top. One centred light
 // panel (the frame's panel): the tag (panel.title) as the context line, "Not scored" (panel.chip) in the head's right
 // slot, the question as the h1, the guesses stacked, the feedback card under them. screen.figure: the decision figure
-// variant (the picture of the fact beside the panel; it changes once a guess is in: figure.after). Any guess is fine,
+// variant (the picture of the fact beside the panel; it changes once a guess is in: figure.after). Kit 0.3.2 (Noy, 8 Dec
+// 2026: EAI M2 L5 O3 looked better before 0.3.1): the figure and the panel share the region, the same height, top and
+// bottom aligned, the question at question size (26 px), the guesses stacked, the answer card in the panel. Any guess is fine,
 // the guess can change, Next after a guess (decision.js guessFlow).
 export const warmup = {
   scene: () => 'stage',
@@ -225,8 +227,7 @@ export const warmup = {
       h('span', { class: 'w-guess-ring w-ans-mark', 'aria-hidden': 'true' }), h('span', { class: 'w-guess-label' }, o.label), h('span', { class: 'w-guess-tag w-sr-only' })));
     const group = h('div', { class: 'w-guesses w-ans-list', role: 'radiogroup', 'aria-labelledby': 'w-instruction', dataset: { interaction: '' } }, btns);
     arrowNav(group, { selector: '.w-guess' });
-    const fig = figureCard(screen.figure);
-    if (fig && shortAnswers(screen.options)) group.dataset.cols = '2';
+    const fig = figureCard(screen.figure); // (kit 0.3.2: beside a figure the guesses stay stacked, one a row)
     ctx.shell({ name: 'warmup', panel: 'light', aside: fig?.el || null,
       head: { context: p.title || null, tools: p.chip ? h('span', { class: 'w-chip-guess' }, p.chip) : null },
       body: [p.text ? h('p', { class: 'w-warmup-text' }, p.text) : null, group, p.foot ? h('p', { class: 'w-warmup-foot' }, p.foot) : null] });

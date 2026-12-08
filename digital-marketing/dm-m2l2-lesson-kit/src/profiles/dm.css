@@ -1027,7 +1027,16 @@
    words never run over each other) */
 .w-main[data-frame][data-layout="dm2-table"] > .w-body { gap: 10px; }
 .w-main[data-frame][data-layout="dm2-table"] .d2-rt { gap: 8px; }
-.w-main[data-frame][data-layout="dm2-table"] .d2-rt-row { padding: 8px 12px 8px 14px; row-gap: 4px; }
-.w-main[data-frame][data-layout="dm2-table"] .d2-rt-does { font-size: 15.5px; line-height: 1.32; }
+.w-main[data-frame][data-layout="dm2-table"] .d2-rt-row { padding: 6px 12px 6px 14px; row-gap: 8px; }
+.w-main[data-frame][data-layout="dm2-table"] .d2-rt-does { font-size: 15px; line-height: 1.3; }
 .w-main[data-frame][data-layout="dm2-table"] .d2-rt-ch { font-size: 17px; }
-.w-main[data-frame][data-layout="dm2-table"] .d2-rt-ch .d2-disc { width: 32px; height: 32px; }
+.w-main[data-frame][data-layout="dm2-table"] .d2-rt-ch .d2-disc { width: 32px; height: 32px; }/* twoCols placed (PL1) in the frame: the head and the body one column 640 wide on the photo's calm side, as before 0.3.0 */
+.w-stage:is([data-place^="left"], [data-place^="right"]) .w-main[data-frame][data-layout="dm2-cols"] > :is(.w-head, .w-body) { width: min(640px, 100%); }
+.w-stage[data-place^="left"] .w-main[data-frame][data-layout="dm2-cols"] > :is(.w-head, .w-body) { justify-self: start; }
+.w-stage[data-place^="right"] .w-main[data-frame][data-layout="dm2-cols"] > :is(.w-head, .w-body) { justify-self: end; }/* the checklist (S14) in the frame: the tiles take their words' height (they ran under the Done button when the rows
+   shared a shorter region) */
+.w-main[data-frame][data-layout="dm2-checklist"] > .w-body > .d2 { flex: none; }
+.w-main[data-frame][data-layout="dm2-checklist"] ul.d2-cl { height: auto; grid-auto-rows: auto; }/* the work plan (S17) in the frame: the table at its own height, the "Add the next column" button under it (it sat on
+   the table's last rows when the table filled a shorter region) */
+.w-main[data-frame][data-layout="dm2-builder"] > .w-body > .d2 { flex: none; }.w-main[data-frame][data-layout="dm2-checklist"] .d2-cl-row { padding-top: 10px; padding-bottom: 10px; }
+.w-main[data-frame][data-layout="dm2-checklist"] ul.d2-cl { gap: 10px; }

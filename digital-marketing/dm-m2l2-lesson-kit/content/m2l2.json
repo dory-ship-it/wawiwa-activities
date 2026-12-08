@@ -442,7 +442,7 @@
         "source": "Generated for this lesson (Z-Image Turbo, seed 361540); prompt, crop and QA in Self- Study/Digital Marketing/M2L2-images/manifest.md",
         "place": "left-middle"
       },
-      "minutes": 6,
+      "minutes": 8,
       "screens": [
         "O1",
         "O2",
@@ -462,7 +462,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch2-where-are-we.md"
       },
-      "minutes": 50,
+      "minutes": 65,
       "screens": [
         "W3",
         "CALL",
@@ -488,7 +488,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch3-our-goals.md"
       },
-      "minutes": 24,
+      "minutes": 30,
       "screens": [
         "W4",
         "S11",
@@ -510,7 +510,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch4-work-plan.md"
       },
-      "minutes": 42,
+      "minutes": 55,
       "screens": [
         "W5",
         "S14",
@@ -534,7 +534,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch5-simulations.md"
       },
-      "minutes": 25,
+      "minutes": 30,
       "screens": [
         "W6",
         "S20",
@@ -557,7 +557,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch6-funnel.md"
       },
-      "minutes": 22,
+      "minutes": 30,
       "screens": [
         "W7",
         "V2",
@@ -581,7 +581,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch7-wrap-up.md"
       },
-      "minutes": 15,
+      "minutes": 25,
       "screens": [
         "W8",
         "CHK",
@@ -710,43 +710,44 @@
         "tip": "Open your two files from Lesson 1 before you go on.",
         "tipDrafted": true
       },
-      "eyebrow": "What you bring to today",
-      "instruction": "Click each row to see what it becomes today",
+      "eyebrow": "Before you start",
+      "instruction": "This lesson builds on what you made in Lesson 1. Click each row to see how",
       "pilotCopy": [
         "instruction",
-        "hint"
+        "hint",
+        "eyebrow, instruction, head, rows (Nofar and Noy, 8 Dec 2026: correct English; what you made in Lesson 1 and what you use it for today; the third row is a lesson learned, set apart)"
       ],
       "hint": "Open your two files from Lesson 1 before you go on.",
       "ground": {
         "kind": "blur"
       },
       "head": [
-        "What you bring",
-        "What it becomes today"
+        "In Lesson 1 you made",
+        "Today you use it to"
       ],
       "rows": [
         {
           "id": "map",
           "bring": "The market map: competitors on two axes, with the empty space marked",
-          "becomes": "The evidence behind every channel choice in the work plan"
+          "becomes": "Back every channel choice in your work plan"
         },
         {
           "id": "sheet",
           "bring": "The keyword spreadsheet, organic and paid terms, sorted by monthly searches",
-          "becomes": "The budget figures in the work plan, priced off real bid data"
+          "becomes": "Set the budget in your work plan, from real bid data"
         },
         {
           "id": "agent",
-          "bring": "The one thing the AI agent got wrong",
-          "keyLine": "Demand a source URL for every fact."
+          "bring": "You also learned: the AI agent got a fact wrong",
+          "keyLine": "So today, ask for a source URL for every fact."
         }
       ],
       "ghost": {
         "type": "rows"
       },
       "words": {
-        "max": 72,
-        "why": "slide 3 table kept word for word (work order section 5, O3). Standard practice budget: 35"
+        "max": 75,
+        "why": "slide 3 table kept word for word (work order section 5, O3). Standard practice budget: 35; the heading says where the rows come from (Nofar and Noy, 8 Dec 2026)"
       },
       "tracking": [],
       "suspend": [
@@ -755,6 +756,9 @@
       "sources": [
         "s3",
         "L1 home practice step 5 and L1 s26 (the key line; it replaces the five minute conversation about why you check sources)"
+      ],
+      "styles": [
+        "bring-lesson"
       ]
     },
     {
