@@ -4,10 +4,10 @@
 // second lane (a lit box); its result changes, and the key line opens under the lanes. Next after the button.
 // Motion: the tool box drops into the lane once; none with reduced motion.
 // Content: label (the key pill), lanes [{ name, steps: [text], result, tone }], add { button, step, result }, keyLine.
-import { h, reducedMotion } from '../src/util.js?v=963a8c0a';
-import { glyph, icon } from '../src/icons.js?v=963a8c0a';
-import { art } from './art.js?v=963a8c0a';
-import { layout } from '../src/templates/stage.js?v=963a8c0a';
+import { h, reducedMotion } from '../src/util.js?v=9f7d5a22';
+import { glyph, icon } from '../src/icons.js?v=9f7d5a22';
+import { art } from './art.js?v=9f7d5a22';
+import { layout } from '../src/templates/stage.js?v=9f7d5a22';
 
 export const flowCompare = {
   scene: () => 'focus',

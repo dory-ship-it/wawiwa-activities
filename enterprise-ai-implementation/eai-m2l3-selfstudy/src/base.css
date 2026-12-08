@@ -310,6 +310,11 @@ em, i, cite, address, dfn, var { font-style: normal; } /* no italics anywhere */
 .w-map-kicker { font: 700 20.48px/normal var(--wl-font-ui); color: var(--wl-ink); }
 .w-map-tab[aria-selected="true"] .w-map-kicker { font-weight: 800; }
 .w-map-title { font: 400 17.28px/normal var(--wl-font-label); color: var(--wl-muted); }
+/* kit 0.3.1: a station's format (station.format, in the course's word: "Self-study"), a small tag under its title;
+   the stations' width and pitch come from their number (intro.js mapGeometry), so the labels may wrap */
+.w-map-format { justify-self: center; margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: var(--wl-keypill-bg); font: 700 14px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.w-map:has(.w-map-format) { height: 183.6px; }
+.w-map-tab .w-map-labels { max-width: 100%; }
 .w-map-panel { position: absolute; left: 50%; transform: translateX(-50%); width: min(1075.2px, calc(100% - 204.8px)); top: 435.2px; padding: 19.2px 25.6px;
   border: 1px solid var(--wl-line); border-radius: var(--wl-radius-panel); background: var(--wl-white); }
 .w-map-caret { position: absolute; top: -12.16px; width: 23.04px; height: 23.04px; background: var(--wl-white); border-left: 1px solid var(--wl-line); border-top: 1px solid var(--wl-line); transform: rotate(45deg); }
@@ -383,7 +388,7 @@ em, i, cite, address, dfn, var { font-style: normal; } /* no italics anywhere */
 .w-case-toggle { position: relative; width: 100%; margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7.68px; min-height: 44px; padding: 7.68px 15.36px;
   border: 1.92px solid var(--wl-navy); border-radius: var(--wl-radius-btn); background: var(--wl-white); font: 700 17.28px/normal var(--wl-font-ui); color: var(--wl-navy); cursor: pointer; white-space: nowrap; }
 .w-case-toggle:hover { background: var(--wl-keypill-bg); }
-.w-case-toggle[aria-pressed="true"] { border-width: 2.56px; box-shadow: 0 0 0 3.84px var(--wl-press-ring); }
+.w-case-toggle:is([aria-pressed="true"], [aria-expanded="true"]) { border-width: 2.56px; box-shadow: 0 0 0 3.84px var(--wl-press-ring); }
 
 /* ---------- NL3 K4 key idea, by analogy: K1's two figure cards side by side (no arrow), a list each ---------- */
 .w-figs-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25.6px; align-items: stretch; }
@@ -514,6 +519,10 @@ textarea.w-input { height: 115.2px; min-height: 115.2px; }
 .w-tline-time { display: block; font: 500 14.08px/normal var(--wl-font-label); color: var(--wl-teal-ink); }
 /* the stop panel: in the transcript's place, its foot level with the bar's, as high as its content
    (at most the column: heading, frame and bar) */
+/* kit 0.3.2 (Noy, 8 Dec 2026, DM M2 L2 V1 stop 1: "why does the question open so low? it should open at the transcript's
+   height"): the column is as high as the transcript (frame + bar) and the panel sits at its top, so a short question
+   starts level with the frame's top, as the transcript does; a tall one still grows upward, as before */
+.w-stop-view { min-height: calc(var(--v-w) * 9 / 16 + var(--v-ctrl)); display: flex; flex-direction: column; justify-content: flex-start; }
 .w-stop-view .w-stop-panel { position: relative; left: auto; right: auto; top: auto; width: 100%; max-height: calc(var(--v-head) + var(--v-w) * 9 / 16 + var(--v-ctrl)); transform: none;
   padding: 20.48px 25.6px 23.04px; }
 .w-stop-view .w-stop-panel .w-band { margin: 0 -25.6px -23.04px; }
@@ -1138,6 +1147,18 @@ a.w-btn { text-decoration: none; }
 .w-chapter-title { flex: 1 1 auto; font: 600 20.48px/normal var(--wl-font-ui); color: var(--wl-muted); }
 .w-chapter[data-status="done"] .w-chapter-title { color: var(--wl-ink); }
 .w-chapter[aria-current="step"] .w-chapter-title { font-weight: 800; color: var(--wl-ink); }
+/* kit 0.3.1 (Nofar's review, 7 Dec 2026): the chapter being viewed: a turquoise edge, its title bold, "You are here · Now: <step>" */
+.w-chapter-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.w-chapter[data-here="true"] { background: var(--wl-white); box-shadow: inset 5px 0 0 var(--wl-turquoise), 0 0 0 1px var(--wl-line); }
+.w-chapter[data-here="true"] .w-chapter-title { font-weight: 800; color: var(--wl-ink); }
+.w-chapter[data-here="true"]:not([data-status="done"]) .w-menu-disc { border: 0; background: var(--wl-white); box-shadow: 0 0 0 3.2px var(--wl-turquoise); font-weight: 800; color: var(--wl-teal-ink); }
+.w-chapter-here { font: 700 15px/1.3 var(--wl-font-ui); color: var(--wl-teal-ink); }
+/* kit 0.3.2 (Noy, 8 Dec 2026): the chapter's time at the row's end, small and quiet (the secondary text colour); the menu is
+   the only place a chapter's time shows (STANDARD CPY-06) */
+.w-chapter-min { flex: none; margin-left: -4px; font: 500 15px/1.3 var(--wl-font-ui); color: var(--wl-text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* (the time column can wrap a long title to two lines: the rows are 3 px shorter top and bottom, so seven chapters with two
+   wrapped titles still fit without scrolling, DM M2 L2) */
+.w-chapters .w-chapter { padding-top: 11px; padding-bottom: 11px; }
 .w-panel-foot { margin: auto -12px 0; padding-top: 6.4px; display: flex; gap: 4px; border-top: 1px solid var(--wl-line); }
 .w-panel-link { min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--wl-radius-btn); background: transparent; font: 500 15.36px/1 var(--wl-font-label); color: var(--wl-navy); cursor: pointer; white-space: nowrap; }
 .w-panel-link:hover { background: var(--wl-white); }
@@ -2059,13 +2080,19 @@ a.w-btn { text-decoration: none; }
 .w-stage[data-place^="right"] { --pl-dir: 270deg; }
 .w-stage[data-place$="upper"] { --pl-y: -30px; }
 .w-stage[data-place$="lower"] { --pl-y: 30px; }
-.w-stage[data-ground="darkblur"]:is([data-place^="left"], [data-place^="right"]) .w-g-blur { inset: -20px; filter: blur(2.5px) saturate(1.1); }
-.w-stage[data-ground="darkblur"]:is([data-place^="left"], [data-place^="right"]) .w-g-veil {
+/* kit 0.3.0 (KIT-FIX-PLAN A1): the placed gradient (a dark side, a bright almost sharp side) only on the opener, title
+   and end layouts. Every other darkblur screen keeps the uniform veil (.8) and the 6 px blur of the ground kit, whatever
+   its photo's place: a card or a film never sits on a bright half.
+   kit 0.3.1: also on a screen whose own content is placed to the side of the photo: main[data-photo-side], set by the template
+   (stage.js placedSide(); the DM profile's photo-aware layouts: the closing key line, twoCols, the quiz, the poll, the
+   soft one-panel case). A centred task screen always keeps the uniform veil, whatever its photo's place says. */
+.w-stage[data-ground="darkblur"]:is([data-place^="left"], [data-place^="right"]):has(.w-main:is([data-layout="opener"], [data-layout="title"], [data-layout="end"], [data-photo-side])) .w-g-blur { inset: -20px; filter: blur(2.5px) saturate(1.1); }
+.w-stage[data-ground="darkblur"]:is([data-place^="left"], [data-place^="right"]):has(.w-main:is([data-layout="opener"], [data-layout="title"], [data-layout="end"], [data-photo-side])) .w-g-veil {
   background: linear-gradient(var(--pl-dir), rgba(10, 26, 38, .9) 0%, rgba(10, 26, 38, .86) 40%, rgba(10, 26, 38, .62) 56%, rgba(10, 26, 38, .2) 70%, rgba(10, 26, 38, .06) 100%); }
-.w-stage[data-ground="darkblur"][data-tone="soft"]:is([data-place^="left"], [data-place^="right"]) .w-g-veil {
+.w-stage[data-ground="darkblur"][data-tone="soft"]:is([data-place^="left"], [data-place^="right"]):has(.w-main:is([data-layout="opener"], [data-layout="title"], [data-layout="end"], [data-photo-side])) .w-g-veil {
   background: linear-gradient(var(--pl-dir), rgba(8, 20, 30, .6) 0%, rgba(8, 20, 30, .45) 45%, rgba(8, 20, 30, .12) 72%, rgba(8, 20, 30, 0) 100%); }
-.w-stage[data-ground="blur"]:is([data-place^="left"], [data-place^="right"]) .w-wash-photo { inset: -20px; filter: blur(2.5px) saturate(1); }
-.w-stage[data-ground="blur"]:is([data-place^="left"], [data-place^="right"]) .w-wash-veil {
+.w-stage[data-ground="blur"]:is([data-place^="left"], [data-place^="right"]):has(.w-main:is([data-layout="opener"], [data-layout="title"], [data-layout="end"], [data-photo-side])) .w-wash-photo { inset: -20px; filter: blur(2.5px) saturate(1); }
+.w-stage[data-ground="blur"]:is([data-place^="left"], [data-place^="right"]):has(.w-main:is([data-layout="opener"], [data-layout="title"], [data-layout="end"], [data-photo-side])) .w-wash-veil {
   background: linear-gradient(var(--pl-dir), rgba(247, 245, 241, .7) 0%, rgba(247, 245, 241, .5) 45%, rgba(247, 245, 241, .14) 72%, rgba(247, 245, 241, 0) 100%); }
 .w-stage:is([data-place^="left"], [data-place^="right"]) .w-main[data-layout="opener"] .w-opener-card,
 .w-stage:is([data-place^="left"], [data-place^="right"]) .w-main[data-layout="opener"] .w-opener-card[data-kind="statement"] {
@@ -2107,7 +2134,9 @@ a.w-btn { text-decoration: none; }
 /* K6 the result screen's rows: one per chapter with misses, the chapter on the first line ("Chapter 3 · Our goals"), "2
    missed" under it, "Review Chapter 3" at the right; one column up to four rows, two from five; the list scrolls inside
    the panel past four rows a column (EAI M2 L3 has eleven chapters) */
-.w-missed[data-rows] { max-height: 252px; overflow-y: auto; padding-right: 2px; }
+/* (kit 0.3.1: no scroll inside: result.js shows at most eight rows, in two columns from five, then "and N more") */
+.w-missed-more { border-style: dashed; background: none; }
+.w-missed-more .w-missed-text { font: 600 16px/1.3 var(--wl-font-ui); color: var(--wl-text-2); }
 .w-missed-row { display: grid; min-width: 0; margin: 0; }
 .w-missed-chapter { min-width: 0; font: 600 16px/1.3 var(--wl-font-ui); color: var(--wl-ink); } /* (a long chapter name wraps: never cut off) */
 .w-missed-count { font: 400 15.36px/1.3 var(--wl-font-ui); color: var(--wl-text-2); }
@@ -2137,7 +2166,7 @@ a.w-btn { text-decoration: none; }
      the player bar   under the film; the caption under the panel (corner) or under the bar (big); all of it ends
                       above main y 570, clear of Previous / Next (main y 577) */
 .w-stage[data-ground="deep"] { background-color: var(--wl-ps-ground-lo); background-image: radial-gradient(120% 100% at 30% 20%, var(--wl-ps-ground-hi), var(--wl-ps-ground) 55%, var(--wl-ps-ground-lo)); }
-.w-ps { --ps-x: calc((var(--w-stage-w, 1280px) - 1184px) / 2); --ps-top: 87.36px; position: absolute; left: 0; right: 0; top: 0; height: 572px; color: var(--wl-ps-cream); } /* (ends above the nav row: main y 577) */
+.w-ps { --ps-x: calc((var(--w-stage-w, 1280px) - 1184px) / 2); --ps-top: 104px; /* kit 0.3.0: 32 px under a two-line heading (was 87.36) */ position: absolute; left: 0; right: 0; top: 0; height: 572px; color: var(--wl-ps-cream); } /* (ends above the nav row: main y 577) */
 .w-ps :focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 3px; }
 .w-ps .w-instruction:focus-visible { outline: none; } /* (the heading takes the focus on arrival for screen readers; it is not a control) */
 /* the heading: the film heading's block (base .w-video-head: "Watch:" bold, the topic regular, 26 px) */
@@ -2219,7 +2248,7 @@ a.w-btn { text-decoration: none; }
 
 /* the transcript (the Transcript button beside speed): beside the film, the line being said marked */
 .w-ps-tr { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; border: 1.5px solid var(--wl-ps-edge); border-radius: 18px; background: var(--wl-ps-card); }
-.w-ps[data-mode="corner"] .w-ps-tr { left: calc(var(--ps-x) + 836px); top: calc(var(--ps-top) + 297.75px); width: 348px; height: 180px; }
+.w-ps[data-mode="corner"] .w-ps-tr { left: calc(var(--ps-x) + 836px); top: calc(var(--ps-top) + 297.75px); width: 348px; height: 164px; } /* kit 0.3.0: 16 px shorter, the panel 16 px lower */
 .w-ps[data-mode="big"] .w-ps-tr { left: calc(var(--ps-x) + 719px); top: 123px; width: 465px; height: 445.19px; }
 .w-ps-tr-head { flex: none; margin: 0; padding: 10px 16px 4px; font: 700 15px/1.2 var(--wl-font-ps-head); color: var(--wl-ps-teal-text); }
 .w-ps-tr-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 8px 8px; }
@@ -2239,12 +2268,16 @@ a.w-btn { text-decoration: none; }
 .w-rg-inner { position: absolute; inset: 0; }
 .w-rg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: default; }
 .w-rg-game[data-grab="true"] .w-rg-canvas { cursor: grab; }
+.w-rg-game[data-reopen="true"] .w-rg-canvas { cursor: pointer; } /* kit 0.3.1 (INT-18): an opened item reopens its card */
 .w-rg-game[data-aiming="true"] .w-rg-canvas { cursor: grabbing; }
 .w-rg-hud { position: absolute; top: 18px; left: 22px; right: 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; pointer-events: none; }
 .w-rg-game[data-card="open"] .w-rg-hud { visibility: hidden; }
 .w-rg-task { background: var(--wl-rg-hud); border: 1px solid var(--wl-rg-edge); border-radius: 12px; padding: 10px 16px 11px; color: var(--wl-white); }
 .w-rg-task .w-instruction { margin: 0; font: 800 24px/1.15 var(--wl-font-ui); color: var(--wl-white); letter-spacing: -.2px; }
-.w-rg-hint { display: block; margin-top: 3px; font: 600 15px/1.3 var(--wl-font-ui); color: var(--wl-rg-aqua); }
+.w-rg-hint { display: block; margin-top: 8px; font: 600 15px/1.3 var(--wl-font-ui); color: var(--wl-rg-aqua); } /* kit 0.3.1: 8 px under the h1 (CPY-08; was 3) */
+/* kit 0.3.1: the game in the frame (no head row), at its approved 0.2.11 size */
+.w-main[data-frame][data-layout="reveal-game"] { padding: 12px 24px 76px; } /* (the 0.2.11 game size, the approved DM K1: the canvas's 1232 x 552 units at 1280) */
+.w-main[data-frame][data-layout="reveal-game"] > .w-body > .w-rg-game { flex: 1 1 auto; width: 100%; min-height: 0; }
 .w-rg-right { display: flex; gap: 10px; align-items: center; pointer-events: auto; }
 .w-rg-score { display: flex; align-items: center; gap: 9px; background: var(--wl-rg-hud); border: 1px solid var(--wl-rg-edge); border-radius: 999px; padding: 8px 14px 8px 10px; color: var(--wl-white); font: 700 15px/1 var(--wl-font-ui); }
 .w-rg-dots { display: flex; gap: 5px; }
@@ -2311,3 +2344,201 @@ a.w-btn { text-decoration: none; }
 .w-md-wave i { width: 6px; border-radius: 3px; background: var(--wl-turquoise); opacity: .55; }
 .w-md-wave[data-on="true"] i { opacity: 1; animation: w-md-wave 1s ease-in-out infinite; }
 @keyframes w-md-wave { 50% { transform: scaleY(.35); } }
+
+/* ==================== kit 0.3.0: one frame for every screen type (KIT-FIX-PLAN A1 to A3; STANDARD 1.3, 1.6) ====================
+   src/templates/stage.js frame() and head(); ctx.shell() for a lesson's own templates.
+   main[data-frame="focus"]  a CSS grid: the head (row 1), then the body region (row 2) 32 px under the head's real bottom
+                             (row-gap, never a fixed top), from the frame's top to 24 px above the nav row, at --d-edge on
+                             both sides. A body shorter than its region is centred in it (no empty lower band).
+   main[data-frame="panel"]  the body region holds one panel (light or dark, .w-sheet) and an optional aside, side by side,
+                             centred; the head is the panel's first block.
+   The head, in one order: eyebrow pill (optional), context line (a tag, never small print), h1, action line (optional);
+   its tools ("Show me how", a count) in its right slot. Two h1 sizes: --wl-h1-focus on the ground, --wl-h1-panel in a
+   panel or beside a photo. Elements placed on purpose (the Check dock, live regions) stay absolute children of main. */
+.w-main[data-frame] { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); row-gap: var(--wl-head-gap); box-sizing: border-box;
+  padding: var(--wl-frame-top) var(--d-edge) var(--wl-frame-bottom); }
+.w-main[data-frame] > .w-head { grid-row: 1; position: relative; left: auto; right: auto; top: auto; margin: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; min-width: 0; }
+.w-head-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.w-head .w-eyebrow, .w-head .w-key-label { margin: 0 0 10px; }
+.w-head .w-instruction { margin: 0; max-width: 100%; text-wrap: balance; }
+.w-main[data-frame] .w-head .w-instruction { font: 800 var(--wl-h1-focus)/1.04 var(--wl-font-ui); letter-spacing: -1.6px; }
+.w-main[data-frame="stage"] .w-head .w-instruction, .w-sheet .w-head .w-instruction, .w-main[data-frame] .w-sheet .w-head .w-instruction { font: 800 var(--wl-h1-panel)/1.08 var(--wl-font-ui); letter-spacing: -1.024px; }
+.w-head .w-head-action { margin: 8px 0 0; max-width: 920px; font: 400 19.2px/1.45 var(--wl-font-ui); color: var(--wl-text-2); }
+.w-head .w-head-action b { color: var(--wl-ink); }
+.w-head > .w-head-tools { flex: none; display: inline-flex; align-items: center; gap: 12.8px; padding-top: 4px; }
+.w-head > .w-head-tools:empty { display: none; }
+/* the context line: one style, a clear tag above the h1 (the EAI A5 / DM CX1 tag; the case-heading option keeps its own) */
+.w-stage:not([data-styles~="case-heading"]) .w-head .w-context { display: inline-block; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 0 8px; padding: 4px 12px; border-radius: 8px;
+  background: var(--wl-keypill-bg); font: 700 17px/1.3 var(--wl-font-ui); letter-spacing: .01em; color: var(--wl-teal-ink); }
+.w-stage:is([data-ground="darkblur"], [data-ground="full"], [data-ground="split"])[data-ground]:not([data-styles~="case-heading"]) .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-context { background: rgba(255, 255, 255, .1); color: var(--wl-aqua-text); }
+.w-stage[data-ground="darkblur"] .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head :is(.w-instruction) { color: var(--wl-white); }
+.w-stage[data-ground="darkblur"] .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-head-action { color: var(--wl-glass-text); }
+.w-stage[data-ground="darkblur"] .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-head-action b { color: var(--wl-white); }
+.w-stage .w-main[data-frame][data-phase="answer"] .w-head .w-instruction { color: var(--wl-teal-ink); }
+
+/* the body region */
+.w-main[data-frame] > .w-body { grid-row: 2; position: relative; min-height: 0; min-width: 0; display: flex; flex-direction: column; justify-content: safe center; gap: 20px; }
+.w-main[data-frame] > .w-body[data-aside] { flex-direction: row; align-items: center; gap: 32px; }
+.w-body[data-aside] > .w-body-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: safe center; gap: 20px; }
+.w-body[data-aside] > .w-body-aside { flex: 0 1 auto; min-width: 0; }
+/* a part of the body that an older layout placed by itself (a fixed top, left and right, a centring transform) joins the
+   flow of the region; its own inside is unchanged */
+.w-main[data-frame] > .w-body > *, .w-main[data-frame] > .w-body > :is(.w-body-main, .w-body-aside) > * { position: relative !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; transform: none !important; }
+.w-main[data-frame] > .w-body .w-sr-only { position: absolute !important; }
+.w-main[data-frame] > .w-body > .w-float { z-index: 2; }
+/* kit 0.3.1: a frame with no head row (stage.js frame head: false): the body region is the whole frame, no gap above it */
+.w-main[data-frame] > .w-body:first-child { grid-row: 1 / -1; }
+
+/* panel frame: the panel (and its aside) centred in the region */
+.w-main[data-frame="panel"] { grid-template-rows: minmax(0, 1fr); }
+.w-main[data-frame="panel"] > .w-body { grid-row: 1; flex-direction: row; align-items: safe center; justify-content: center; gap: 32px; }
+.w-main[data-frame="panel"] > .w-body > .w-sheet { flex: 0 1 auto; width: min(1075.2px, 100%); }
+.w-main[data-frame="panel"] > .w-body > .w-body-aside { flex: 0 1 auto; }
+.w-main[data-frame="panel"] > .w-body:has(> .w-body-aside) > .w-sheet { width: auto; flex: 1 1 0; }
+.w-sheet > .w-head { position: static; margin: 0 0 var(--wl-head-gap); display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.w-sheet > .w-panel-body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.w-sheet[data-tone="dark"] { background: var(--wl-o1-ground); box-shadow: 0 24px 60px rgba(0, 0, 0, .4), 0 0 0 1px rgba(90, 179, 170, .45), 0 0 48px -4px rgba(90, 179, 170, .45); color: var(--wl-white); }
+.w-sheet[data-tone="dark"] .w-head .w-instruction { color: var(--wl-white); }
+.w-sheet[data-tone="dark"] .w-head .w-head-action { color: var(--wl-glass-text); }
+.w-sheet[data-tone="dark"] .w-head .w-context { background: rgba(255, 255, 255, .1); color: var(--wl-aqua-text); }
+
+/* the panel types that keep their own sheet (decision, input, handoff, result, check): the space under the heading block
+   and the context tag for every profile (moved from profiles/eai.css A5) */
+.w-main .w-sheet > .w-head-row:not(:last-child) { margin-bottom: var(--wl-head-gap); }
+.w-main .w-sheet > .w-handoff-head { margin-bottom: var(--wl-head-gap); }
+.w-main .w-sheet > .w-instruction:not(:last-child) { margin-bottom: var(--wl-head-gap); }
+.w-main .w-sheet > .w-instruction + .w-kc-body { margin-top: 0; }
+.w-main .w-sheet > :is(.w-context, .w-label, .w-case-row) + .w-head-row { margin-top: 8px; }
+.w-stage:not([data-styles~="case-heading"]) .w-main .w-sheet > .w-context, .w-stage:not([data-styles~="case-heading"]) .w-main .w-case-row > .w-context { display: inline-block; flex: 0 1 auto; align-self: flex-start; width: fit-content;
+  max-width: 100%; box-sizing: border-box; margin: 0 0 8px; padding: 4px 12px; border-radius: 8px; background: var(--wl-keypill-bg); font: 700 17px/1.25 var(--wl-font-ui); letter-spacing: .01em; color: var(--wl-teal-ink); }
+.w-main .w-sheet .w-instruction { font-size: var(--wl-h1-panel); }
+/* the result: the score heading, its pass line and "Not passed" line are the head; the missed rows start 32 px under them */
+.w-result-body > .w-missed { margin-top: var(--wl-head-gap); }
+/* a heading never leaves one word alone on its last line (NOY-PRINCIPLES 3, "Order and balance") */
+.w-main .w-instruction { text-wrap: balance; }
+
+/* the top bar keeps a dark veil over a sharp photo (ground full, a chapter photo with no ground): its step labels keep 4.5:1 */
+.w-stage[data-bar="dark"]:not([data-scene="title"]):not([data-scene="end"]):is([data-ground="full"], :not([data-ground])) > .w-bar { background: var(--wl-bar-photo-bg); }
+
+/* ---- per type: the body's own parts in the region ---- */
+/* sortDeck: the deck under the head, the feedback card between, the piles on the region's floor (24 px over the nav row) */
+.w-main[data-frame][data-layout="sort-deck"] > .w-body { justify-content: flex-start; gap: 14px; }
+.w-main[data-frame][data-layout="sort-deck"] .w-body > .w-sdeck { align-self: center; width: var(--deck-w, 435.2px); }
+.w-main[data-frame][data-layout="sort-deck"] .w-sdeck:has(> .w-deck-stack[data-done="true"]) { display: none; }
+.w-main[data-frame][data-layout="sort-deck"] .w-body > .w-float-under { align-self: center; width: min(720px, 100%); margin: auto 0; }
+.w-main[data-frame][data-layout="sort-deck"] .w-body > .w-drops { margin-top: auto; }
+/* every card down (the deck left the flow): the feedback card and the piles centred in the region, no empty band above */
+.w-main[data-frame][data-layout="sort-deck"] > .w-body:has(> .w-sdeck > .w-deck-stack[data-done="true"]) { justify-content: safe center; }
+.w-main[data-frame][data-layout="sort-deck"] > .w-body:has(> .w-sdeck > .w-deck-stack[data-done="true"]) > :is(.w-float-under, .w-drops) { margin: 0; }
+.w-main[data-frame][data-layout="sort-deck"] .w-drop { min-height: 150px; }
+/* explorer: the tiles, the feedback card under them */
+.w-main[data-frame][data-layout="tiles"] .w-body > .w-float-tiles { align-self: center; width: min(819.2px, 100%); }
+.w-main[data-frame] .w-head .w-task-sub { margin: 10px 0 0; }
+.w-main[data-frame] .w-body > .w-frame-fb { align-self: center; width: min(820px, 100%); }
+/* flags: the pair (S13) over the board; the line's feedback under the clicked step keeps its room */
+.w-main[data-frame][data-layout="flags"] .w-body > .w-pair { margin-bottom: 0; }
+.w-main[data-frame][data-layout="flags"] .w-board-flags[data-variant="line"] { margin-bottom: 96px; }
+/* highlight: the notes and the card */
+.w-main[data-frame][data-layout="highlight"] .w-body > .w-hl { width: 100%; }
+/* module map and goals: the stations' "Today" chip and cue sit above the discs, inside the map's box */
+.w-main[data-frame][data-layout="map"] .w-body > .w-map { box-sizing: content-box; padding-top: 48px; margin-bottom: 20px; }
+.w-main[data-frame] .w-body > :is(.w-map-panel, .w-goal-panel) { align-self: center; width: min(1075.2px, 100%); box-sizing: border-box; }
+.w-main[data-frame] .w-body > .w-goal-panel { width: 100%; }
+.w-main[data-frame] .w-body > .w-goals { margin-top: 24px; }
+.w-main[data-frame] .w-body > .w-parts-wrap { width: 100%; }
+/* bpmn: the board's own columns keep their places */
+.w-main[data-frame] .w-body > :is(.w-board-key, .w-board-label) { width: 100%; }
+/* ==================== kit 0.3.1: decision figure, table, scene, and warmup in the decision's one panel (KIT-FIX-PLAN A4, A8) ====================
+   decision.js figureCard(), speakerCard(), tableVariant(); intro.js warmup. The standard light panel (frame kind
+   'panel'): the context tag, the h1, the answers stacked, Check in the band row, the feedback card under the answers.
+   The part beside it (aside): a dark glass figure, or a photo card with one speech line. */
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="decision-scene"], [data-layout="warmup"]) > .w-body > .w-body-aside { flex: 0 0 430px; align-self: stretch; display: flex; }
+.w-body-aside > :is(.w-dfig, .w-scene-card) { flex: 1 1 auto; margin: 0; }
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="decision-scene"], [data-layout="decision-table"], [data-layout="warmup"]) > .w-body > .w-sheet { align-self: center; }
+.w-chip-guess { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--wl-turquoise); font: 700 14px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
+.w-warmup-text { margin: 0; font: 400 19.2px/1.45 var(--wl-font-ui); color: var(--wl-text-2); }
+.w-warmup-foot { margin: 0; font: 400 16px/1.4 var(--wl-font-ui); color: var(--wl-muted); }
+/* the figure (dark glass): a kicker, its title, the picture (an image, a bar chart drawn from the data, or a grid of
+   people), a caption; once answered its title and caption say the fact (figure.after) */
+.w-dfig { position: relative; padding: 26px 30px; display: flex; flex-direction: column; justify-content: center; border: 1px solid rgba(90, 179, 170, .5); box-shadow: 0 0 34px -6px rgba(90, 179, 170, .35); }
+.w-dfig-kicker { margin: 0 0 4px; font: 700 16px/1.3 var(--wl-font-ui); color: var(--wl-aqua-text); }
+.w-dfig-title { margin: 0 0 18px; font: 800 28px/1.2 var(--wl-font-ui); color: var(--wl-ps-cream); text-wrap: balance; }
+.w-dfig-mark { background: none; color: var(--wl-ps-cream); box-shadow: inset 0 -3px 0 var(--wl-coral); }
+.w-dfig-img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: contain; border-radius: 12px; }
+.w-dfig-people, .w-dfig-bars { display: block; width: 100%; height: auto; }
+.w-dfig-p { fill: rgba(255, 248, 236, .2); }
+.w-dfig-p:is([data-kind="lit"], [data-kind="keep"]) { fill: var(--wl-turquoise); }
+.w-dfig[data-state="after"] .w-dfig-p[data-kind="lit"] { opacity: .25; }
+.w-dfig[data-state="after"] .w-dfig-p[data-kind="keep"] { fill: var(--wl-ps-cream); }
+.w-dfig-bar { fill: var(--wl-turquoise); }
+.w-dfig-bar[data-tone="navy"] { fill: var(--wl-aqua-text); }
+.w-dfig-bar[data-tone="muted"] { fill: rgba(255, 248, 236, .3); }
+.w-dfig[data-state="after"] .w-dfig-bar[data-mark="true"] { fill: var(--wl-ps-cream); }
+.w-dfig-bar-label { font: 600 15px/1 var(--wl-font-ui); fill: var(--wl-glass-text); }
+.w-dfig-bar-value { font: 700 15px/1 var(--wl-font-ui); fill: var(--wl-ps-cream); }
+@media (prefers-reduced-motion: no-preference) {
+  .w-dfig[data-motion="on"] :is(.w-dfig-p, .w-dfig-bar) { transition: opacity .5s ease var(--d), fill .5s ease var(--d); }
+}
+.w-dfig-caption { margin: 16px 0 0; font: 400 18px/1.4 var(--wl-font-ui); color: var(--wl-glass-text); }
+.w-dfig-key { display: inline-flex; align-items: center; gap: 8px; margin-right: 20px; }
+.w-dfig-key::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--wl-turquoise); }
+.w-dfig-key[data-kind="rest"]::before { background: rgba(255, 248, 236, .3); }
+/* the scene: the photo, the person's one line in a speech bubble on it, their name tag */
+.w-scene-card { position: relative; overflow: hidden; min-height: 380px; border-radius: var(--wl-radius-panel); background: var(--wl-o1-ground);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .4), 0 0 0 1px rgba(90, 179, 170, .45); }
+.w-scene-photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.w-scene-bubble { position: absolute; left: 20px; right: 20px; bottom: 66px; margin: 0; padding: 14px 18px; border-radius: 16px; background: var(--wl-white);
+  box-shadow: 0 16px 34px rgba(15, 42, 61, .28), 0 0 0 2px var(--wl-turquoise); }
+.w-scene-bubble p { margin: 0; font: 600 19px/1.38 var(--wl-font-ui); color: var(--wl-ink); }
+.w-scene-bubble::after { content: ""; position: absolute; left: 36px; bottom: -13px; border: 13px solid transparent; border-top-color: var(--wl-white); border-bottom: 0; }
+.w-scene-who { position: absolute; left: 20px; bottom: 20px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .92); font: 600 14px/1.2 var(--wl-font-ui); color: var(--wl-text-2); }
+.w-scene-who b { font-weight: 800; color: var(--wl-ink); }
+/* the table: its column names over the rows; each row is one answer card, its cells in the columns */
+/* (the header's cells start where a row's cells start: the card's padding, the radio and its gap; the state tag sits in a
+   reserved right margin, so the columns line up in every state) */
+.w-trow-head { display: grid; grid-template-columns: var(--t-cols); column-gap: 14px; padding: 0 140px 2px calc(19.2px + 29.44px + 16.64px); font: 700 15px/1.3 var(--wl-font-label); color: var(--wl-teal-ink); }
+.w-trow-mark-sp { display: none; }
+.w-trows { gap: 8px; }
+.w-ans.w-trow { padding-right: 140px; }
+.w-ans.w-trow .w-trow-cells { flex: 1 1 auto; display: grid; grid-template-columns: var(--t-cols); column-gap: 14px; text-align: left; }
+.w-ans.w-trow .w-ans-tag { position: absolute; right: 19.2px; top: 50%; transform: translateY(-50%); padding-left: 0; }
+/* kit 0.3.2 (Noy, 8 Dec 2026, on the 0.3.1 sheets: "EAI M2 L5 O3 looked better before"): the figure and the panel as in
+   the approved guessFigure, for warmup with a figure and decision figure. They share the region side by side, the same
+   height, top and bottom aligned (both stretch over the whole region; the panel centres its content in its height); the
+   figure takes half (so its picture is big); the question at question size (26 px, not the 38.4 px panel h1); the answers
+   stacked, one a row, never two by two; the feedback card attached in the panel under them (INT-19). If four stacked
+   answers and the card do not fit, the figure's share shrinks (--fig-share), then the heading, never 2 x 2. */
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body:has(> .w-body-aside) { align-items: stretch; gap: 28px; }
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body > .w-body-aside { flex: 0 0 calc((100% - 28px) * var(--fig-share, .5)); min-width: 0; align-self: stretch; }
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body:has(> .w-body-aside) > .w-sheet { flex: 1 1 0; width: auto; min-width: 0; align-self: stretch;
+  box-sizing: border-box; justify-content: center; padding: 22px 28px; }
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body:has(> .w-body-aside) > .w-sheet > .w-head .w-instruction { font-size: 26px; line-height: 1.2; letter-spacing: -.26px; }
+/* the chip ("Not scored") on the context tag's row, so the question takes the panel's whole width (two lines, as before) */
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body:has(> .w-body-aside) > .w-sheet > .w-head:has(.w-context) { position: relative; }
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body:has(> .w-body-aside) > .w-sheet > .w-head:has(.w-context) > .w-head-tools { position: absolute; top: 2px; right: 0; }
+/* the answers a little tighter (the stage decision's 10.24 px gap), so four of them and the answer card fit beside the figure */
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body:has(> .w-body-aside) .w-ans-list { gap: 10.24px; }
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body:has(> .w-body-aside) .w-ans { padding-top: 11px; padding-bottom: 11px; }
+/* five answers: the panel takes more of the row (the figure stays beside it, the same height) and the question is 23 px, so
+   the answers stay one a row (more than five beside a figure: use the plain decision, no figure) */
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body:has(.w-ans-list > .w-ans:nth-child(5)) { --fig-share: .44; }
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body:has(.w-ans-list > .w-ans:nth-child(5)) > .w-sheet > .w-head .w-instruction { font-size: 23px; }
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body:has(.w-ans-list > .w-ans:nth-child(5)) .w-ans-list { gap: 8px; }
+.w-main[data-frame="panel"]:is([data-layout="decision-figure"], [data-layout="warmup"]) > .w-body:has(.w-ans-list > .w-ans:nth-child(5)) .w-ans { padding-top: 8px; padding-bottom: 8px; }
+.w-trow-cell:first-child { font-weight: 700; }
+/* ==================== kit 0.3.1: small fixes (KIT-FIX-PLAN A7; PENDING.md) ==================== */
+/* explorer: the flip look by default (LIBRARY-DECISIONS: tiles look like flip cards; from EAI M2 L5 D1's lesson style
+   flip-tiles). A closed tile is its title on a soft card; it turns over when it opens (a quarter turn, then flat, so its
+   text is sharp) to a dark back with the definition; an opened tile keeps its check (INT-18: it reopens on a click, a
+   tap, Enter or Space). The option plain-tiles keeps the 0.3.0 look. */
+@media (prefers-reduced-motion: no-preference) {
+  .w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tile[data-open="true"] { animation: w-tile-turn .5s ease-out both; }
+}
+@keyframes w-tile-turn { 0% { transform: perspective(900px) rotateY(-90deg); } 100% { transform: none; } }
+.w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tile[data-open="true"] { background: var(--wl-o1-ground, var(--wl-navy)); border-color: var(--wl-turquoise); }
+.w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tile[data-open="true"] .w-tile-text { color: var(--wl-white); }
+.w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tile[data-open="true"] .w-tile-open-title { color: var(--wl-aqua-text); }
+.w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile:not([data-open="true"]) { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(160deg, var(--wl-white), var(--wl-keypill-bg)); }
+.w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile:not([data-open="true"]) .w-tile-icon-wrap { display: none; }
+.w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile:not([data-open="true"]) .w-tile-title { font-size: 22px; }
+.w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile:not([data-open="true"]) .w-tile-row { position: absolute; top: 10px; right: 10px; }
