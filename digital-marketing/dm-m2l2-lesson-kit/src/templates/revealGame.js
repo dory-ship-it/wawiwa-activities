@@ -14,11 +14,11 @@
 // Content (CATALOG.md): mechanic, items [{ id, n, name, icon, text, media, ...part keys }], parts, summary, backdrop,
 // slots | rail, labels, keyLine, hint. Strings: ui.revealGame (+ ui.revealGame.<mechanic>, ui.media), under
 // screen.labels. Look: base.css, the w-rg- block; colours: the --wl-rg-* tokens.
-import { h, fmt, nextId, reducedMotion } from '../util.js?v=e8abbe9e';
-import { icon } from '../icons.js?v=e8abbe9e';
-import { frame as frameOf } from './stage.js?v=e8abbe9e';
-import { renderMedia } from '../media.js?v=e8abbe9e';
-import { bottles } from '../reveal/bottles.js?v=e8abbe9e';
+import { h, fmt, nextId, reducedMotion } from '../util.js?v=e4002921';
+import { icon } from '../icons.js?v=e4002921';
+import { frame as frameOf } from './stage.js?v=e4002921';
+import { renderMedia } from '../media.js?v=e4002921';
+import { bottles } from '../reveal/bottles.js?v=e4002921';
 
 export const MECHANICS = { bottles };
 export const registerMechanic = (name, mechanic) => { MECHANICS[name] = mechanic; };

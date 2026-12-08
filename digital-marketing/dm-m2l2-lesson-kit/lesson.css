@@ -12,6 +12,6 @@
 .w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child { margin-top: 10px; }
 .w-stage[data-styles~="bring-lesson"] .d-bring-btn, .w-stage[data-styles~="bring-lesson"] .d-bring-out { min-height: 88px; } /* the two-line heading needs the room */
 .w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-bring-btn { background: var(--wl-keypill-bg); border-color: var(--wl-teal); }
-.w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-bring-n { background: var(--wl-teal); }
+.w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-bring-n { background: var(--wl-teal-ink); } /* white on teal-ink passes 4.5:1 */
 .w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child[data-open="true"] .d-bring-out { border-left-color: var(--wl-turquoise); }
 .w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-keyline p, .w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-bring-becomes { font-weight: 700; }

@@ -1234,7 +1234,7 @@
       },
       "media": {
         "$comment": "The V4 film (22 Nov 2026, Noy and Dor: more film in the lesson's first hour, and K1 is its most abstract screen). It walks dimension 01, Traffic volume, through the three columns; the learner then explores all eight on K1. No stops. duration comes from assets/video/v4.cues.json. Film sources and README: Self- Study/Digital Marketing/M2L2-V4-film.",
-        "src": "assets/video/v4.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1253585136/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=187f11d9f8bdc422f526e9fa276c9cca96530ee8fcd9a10150a752ba28cf3b30",
         "poster": "assets/video/v4-poster.jpg",
         "captions": [
           {
@@ -2044,7 +2044,7 @@
       },
       "media": {
         "$comment": "The real film, narration round 2 (22 Nov 2026: reworded into full spoken sentences and re-recorded; Noy approved the narration audio): 1920x1080, 1:40.5, with sound. Captions: the film's own file, 35 cues timed from the narration audio. duration and stops[].t come from assets/video/v1.cues.json (written by the film's build, never typed by hand): each stop sits 0.2 s after the last word before it, where the film dims and shows its \"?\" mark. Film sources and README: Self- Study/Digital Marketing/M2L2-V1-film.",
-        "src": "assets/video/v1.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1253585364/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=ae7bdada2a83c4bae7d7ac2f441622b4a345e4304d79cd4e91852fb39a136176",
         "poster": "assets/video/v1-poster.jpg",
         "captions": [
           {
@@ -2868,7 +2868,7 @@
       },
       "media": {
         "$comment": "The V3 film (22 Nov 2026, Noy: this screen was four stages opened one by one and a text box; it is now a film, with no stops). duration comes from assets/video/v3.cues.json, written by the film's build. Film sources and README: Self- Study/Digital Marketing/M2L2-V3-film.",
-        "src": "assets/video/v3.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1253585365/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=f3413e16a7679a48f71e470c00577130a7ba2bd9f45cdd8e8222740cfc29869a",
         "poster": "assets/video/v3-poster.jpg",
         "captions": [
           {
@@ -3698,7 +3698,7 @@
       "title": "A few broad observations: things worth arguing about",
       "media": {
         "$comment": "The podcast stage (kit 0.2.10, Noy approved 3 and 6 Dec 2026): the hosts-only film from Self- Study/Digital Marketing/M2L2-podcast-illustrated/out/s26-podcast-stage.*. The stage draws the seven points from the cue file's points and their drawings (s26-podcast-stage-icons, beside the cue file); the phases (big, corner, big) come from its modes. duration equals the cue file's.",
-        "src": "assets/video/s26-podcast-stage.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1253585367/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=fbcc059c4c4156bb789435c36aabc67df792f713aa45b353860ac1718e1a52e0",
         "poster": "assets/video/s26-podcast-stage-poster.jpg",
         "captions": [
           {
@@ -3862,7 +3862,7 @@
         "showMe": false
       },
       "media": {
-        "src": "assets/video/v2.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1253585366/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=86c65d9b74d51cb6e18dbfa3095f75cbc9f82dd39f0b158ca697381f35945a79",
         "poster": "assets/video/v2-poster.jpg",
         "captions": [
           {
