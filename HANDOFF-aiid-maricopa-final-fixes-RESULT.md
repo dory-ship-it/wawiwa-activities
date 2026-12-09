@@ -9,7 +9,8 @@ Handoff: `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/HANDOFF-done-20
 - מאמן: נוסף כלל לכל ששת המאמנים (4 עד 14). המאמן רואה רק את המסך הנוכחי; כשמשהו לא שם, הוא אומר שזה לא במסך הזה ומציין איפה זה מגיע, ולעולם לא אומר שהשיעור לא משתמש בזה. בנוסף, בסוף חומר הרקע יש עכשיו מפת שיעור במילים של טליה (כותרות משימות, שמות חלקים, כרטיסי Learn, שמות המשחקים). החבילה לטליה (md ו־docx) עודכנה ומוכנה לצירוף למייל.
 - מספרי יחידות: לא שיניתי, כי המפה של שמונה היחידות היא של טליה, מילה במילה מהשקף במצגת של שיעור 1 (וגם 2 ו־3). שימו לב: גם המצגות שלה לשיעורים 5, 7, 9 ממספרות אחרת (שיעור 5 Unit 2, שיעורים 7 ו־9 Unit 3). זו שאלה לטליה.
 - רשומת ההפעלה: נוספו שורות 144 עד 149 (ושורה 7 בעברית) לרפלקציות של שיעורים 1, 2, 3, 5, 7, 9, עם התאריך מ־git.
-- נשאר לדור: push אחד (פקודה בסוף). אחרי ה־push אני שואל את המאמן של שיעור 14 בכתובת החיה ומדביק כאן את התשובה.
+- בדיקה חיה (אחרי ה־push): המאמן של שיעור 14, במסך הפתיחה, עונה עכשיו שה־Escalate מגיע במשימה 10, במשחק "Release, Hold or Escalate", ולא אומר שהשיעור לא משתמש בו. התשובות המלאות בסעיף 2.
+- עלות מפת השיעור: 646 טוקנים לכל פנייה בשיעור 14, כולם נקראים מהמטמון. בשאר השיעורים לא נמדד.
 
 ## 1. Five films into L10, L12, L14
 
@@ -46,7 +47,7 @@ Handoff: `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/HANDOFF-done-20
 
 The new system prompt sentence adds 296 characters to every lesson.
 
-**Token cost per request:** @@TOKENS@@
+**Token cost per request:** measured on the live L14 coach, 6 Dec 2026, Start screen, the same question sent to the proxy with and without the lesson map. With the map: 3,935 to 3,943 input tokens per request (221 to 229 new, 3,714 read from cache), 51 to 59 out. Without the map: 3,068 read from cache, the rest the same. **The lesson map costs 646 tokens per request in L14, all of it read from cache** (its first request in a 5-minute window writes the cache instead; the proxy does not report that write). The map is 1,368 characters in L14; the other five lessons' maps (1,157 to 2,103 characters) were not measured in tokens. The 296-character prompt sentence was not measured on its own.
 
 **Shared template.** The system prompt comes from `Practice Studio/templates/chat-coach/coach_prompts.md`, but each pack keeps its own copy (it is copied when a pack is made). So the template now has the rule for every new pack, and no existing pack picks it up by a rebuild. Three other packs carry the same old sentence and could fail the same way: `dm-m2l2-coach` (Digital Marketing M2L2), `eai-m1l4-coach` (EAI M1L4), `nfp-coach` (Full-Stack Node Final Project). Not changed and not rebuilt (out of scope); each needs the sentence in its own `coach_prompts.md` and a rebuild.
 
@@ -54,7 +55,18 @@ The new system prompt sentence adds 296 characters to every lesson.
 
 **Rebuilt:** the six coach pages (`ai-in-data/ai-in-data-l04-coach/` to `-l14-coach/`, byte-identical to `Practice Studio/dist/*__coach-live/`), and the pack for Talia: `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities/ai-in-data/AIID-coach-pack-for-Talia.md` and `/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/Slide Decks/ENAIFORDATA/_LATEST FROM PRODUCTION/AI in Data Course/AIID-coach-pack-for-Talia.docx` (final; it now says what changed on 6 Dec and why).
 
-**The L14 question on the live address, after the push:** @@LIVE@@
+**The L14 question on the live address, after the push:** asked on 6 Dec 2026 at https://dory-ship-it.github.io/wawiwa-activities/ai-in-data/ai-in-data-l14-selfstudy-kit/ , Start screen, after the push. Replies, word for word:
+
+> **Q:** What is the difference between Hold and Escalate in this lesson?
+> **Coach:** Hold appears in M10: you hold when an open item could expose a person or act without approval. Escalate is named in the M10 game but not on this opener screen. Want to start the audit here?
+
+> **Q:** Where in the lesson does Escalate come?
+> **Coach:** Escalate shows up in M10, in the final game "Release, Hold or Escalate." It is not on this opener screen. Want to begin the audit here first?
+
+> **Q (asked again, for the token measurement):** What is the difference between Hold and Escalate in this lesson?
+> **Coach:** Those come from M10, not this opener screen. Hold means stop before release; the game "Release, Hold or Escalate" is where you work through the three. Shall we start the audit here first?
+
+Before the fix the same question got "Escalate is not a term used here". Now it names where the term comes (M10, her game) and does not say the lesson leaves it out. It gives no answer to the game.
 
 ## 3. Unit numbers in the L5, L7, L9 packs: not changed (her material)
 
@@ -143,7 +155,8 @@ All six codes are in `~/Downloads/Wawiwa - Practice Embed Codes.html` (`npm run 
 ## Not measured
 
 - The films inside Rise, on a phone, with a screen reader; whether Rise keeps the full-screen attribute.
-- The new coach rule in a real conversation, except the one live question below once it is asked.
+- The new coach rule in a real conversation beyond the three live questions on the L14 Start screen (section 2); the other five coaches were tested by test-coach and test-coach-live only.
+- The lesson map's token cost in L4, L6, L8, L10, L12 (measured in L14 only).
 - The other three chat packs with the old sentence (dm-m2l2, eai-m1l4, nfp): not tested.
 - Fonts on Windows (Segoe UI): measured on a Mac.
 
@@ -155,12 +168,18 @@ All six codes are in `~/Downloads/Wawiwa - Practice Embed Codes.html` (`npm run 
 
 ## Where it is saved
 
-- wawiwa-activities (main): one commit, the next after `9e9d5c1` (hash in the report to Dor): version A pages, the three kits with their films, six coach pages, `tools/aiid-lesson-map.py`, `tools/make-aiid-coach-pack.py`, the pack md, this file, the handoff renamed. Not pushed.
-- Practice Studio (main): `53ac0f7`, the six packs, their built pages, the template. Not pushed.
-- wawiwa-video (main): `6ddc7c6` (merge of `content/aiid-l10-l14-hope`, no conflict; it brings `f96240f` EAI M3 es-MX rows and `2ea02ec` Spanish with it) and `9b15024` (the new heights). Committed in a temporary worktree; the checkout stays on `content/aiid-l10-l14-hope`. Not pushed.
+- wawiwa-activities (main): `0c43d01`: version A pages, the three kits with their films, six coach pages, `tools/aiid-lesson-map.py`, `tools/make-aiid-coach-pack.py`, the pack md, this file, the handoff renamed. Pushed by Dor on 6 Dec.
+- Practice Studio (main): `53ac0f7`, the six packs, their built pages, the template. Pushed by Dor on 6 Dec.
+- wawiwa-video (main): `6ddc7c6` (merge of `content/aiid-l10-l14-hope`, no conflict; it brings `f96240f` EAI M3 es-MX rows and `2ea02ec` Spanish with it) and `9b15024` (the new heights). Committed in a temporary worktree; the checkout stays on `content/aiid-l10-l14-hope`. Pushed by Dor on 6 Dec.
+- wawiwa-activities (main), after the push: one more commit with this file only (the live replies and the token cost). Not pushed yet:
+
+```bash
+git -C /Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities push origin main
+```
+
 - Drive (not git): the Enablement Record rows; `AIID-coach-pack-for-Talia.docx`.
 
-Push (one command, Dor):
+Push of the main work (done by Dor on 6 Dec):
 
 ```bash
 git -C "/Volumes/WawiwaPRO-G40/Wawiwa/Practice Studio" push origin main && git -C "/Volumes/WawiwaPRO-G40/Wawiwa/Claude Wawiwa/Curriculum/wawiwa-video" push origin main content/aiid-l10-l14-hope && git -C /Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-activities push origin main
