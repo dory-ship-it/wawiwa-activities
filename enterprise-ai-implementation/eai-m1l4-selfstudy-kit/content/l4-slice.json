@@ -1181,7 +1181,7 @@
       },
       "media": {
         "$comment": "Round 12 (Noy approved, 23 Nov 2026: new voice, the fixed end card; EAI film upgrade/full/r12/lesson). Copied into this lesson's own assets/video, so the SCORM zip carries it. Duration and stops[].t from media.cues (each stop at least 0.2 s after the last word). Before: ../eai-m1l4-selfstudy-v2/assets/video, stops 85, 170.4.",
-        "src": "assets/video/v1.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1253586247/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=af2dfe56c436030b6c417ad8e5c035538c9ed6b7cc96c0d886b54350ee87edca",
         "poster": "assets/video/v1-poster.jpg",
         "captions": [
           {
@@ -2592,7 +2592,7 @@
       },
       "media": {
         "$comment": "Round 12 (Noy approved, 23 Nov 2026: new voice, the fixed end card; EAI film upgrade/v2/r12/lesson). Copied into this lesson's own assets/video, so the SCORM zip carries it. Duration and stops[].t from media.cues (each stop at least 0.2 s after the last word). Before: ../eai-m1l4-selfstudy-v2/assets/video, stops 77.754, 118.612, 171.906.",
-        "src": "assets/video/v2.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1253586249/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=282695fbb6e7249c5a7e67a3cee70b3552972c9b2e59671ecf06dfae27a8683f",
         "poster": "assets/video/v2-poster.jpg",
         "captions": [
           {
