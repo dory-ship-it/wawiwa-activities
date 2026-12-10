@@ -57,7 +57,8 @@ for (const d of ['fonts', 'logo']) for (const f of walk(join(KIT, 'assets', d)))
 // 4. the two pages, from the shell
 const content = JSON.parse(readFileSync(join(LESSON, kitJson.content), 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const frameSrc = kitJson.coach?.url ? new URL(kitJson.coach.url).origin : "'none'";
+// kit 0.3.1: frame-src 'self' always (a same-origin game iframe, EAI M2 L5's Godot export), plus the live coach's origin
+const frameSrc = "'self'" + (kitJson.coach?.url ? ' ' + new URL(kitJson.coach.url).origin : '');
 const fill = (tpl) => tpl
   .replace(/\{\{lang\}\}/g, esc(content.lesson.lang || 'en')).replace(/\{\{dir\}\}/g, esc(content.lesson.dir || 'ltr'))
   .replace(/\{\{title\}\}/g, esc(content.lesson.title)).replace(/\{\{code\}\}/g, esc(content.lesson.code || kitJson.code))

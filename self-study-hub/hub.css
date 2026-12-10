@@ -78,6 +78,8 @@ a.hb-card:hover { border-color: var(--turquoise); box-shadow: 0 0 0 1px var(--tu
 .hb-fold-hint { color: var(--muted); font-size: 15px; font-weight: 400; }
 .hb-fold[open] .hb-fold-head { border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; }
 .hb-fold .hb-profile { padding: 16px; }
+.hb-mapping { margin: 0; padding: 14px 16px 0; font-size: 15px; color: var(--muted); }
+.hb-mapping a { color: var(--teal-ink); font-weight: 600; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .hb-chev { transition: none; } }
 .hb-profile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 640px) { .hb-profile { grid-template-columns: 1fr; } }

@@ -1,5 +1,344 @@
 # Kit changelog
 
+## 0.3.3, 8 Dec 2026: the types EAI M1 L4 uses that no other lesson on the kit exercised
+
+EAI M1 L4 synced to 0.3.2 (from 0.2.10) went from 10 to 41 problem states in `check:overflow` and failed its walk twice.
+The earlier test copies (DM M2 L2, EAI M2 L3, M2 L5) never used these types. M1 L4 has no CSS or templates of its own, so
+every fix is in the kit, one rule per type, no screen id.
+
+1. **explorer, the flip look** (base.css): a closed tile's `linear-gradient` had no solid colour under it, so the walk's
+   contrast check read the ink labels against the stage ground (#16293A on #0F2A3D, 1.00:1). The tile now has
+   `background-color: var(--wl-keypill-bg)`, the gradient's own end. An open tile's title keeps 24 px clear of its check
+   badge in the corner ("Success metric: baseline an..." ran under it).
+2. **decision `cases`, in the frame** (base.css): since 0.3.0 the panel h1 (38.4 px) and the 32 px under every head made
+   the column 566 px high, centred on the stage, so with five answers and the feedback card its heading ran under the
+   bar. The column now spans the frame's body region (`top: --wl-frame-top`, `bottom: --wl-frame-bottom`), its rows
+   centred in it; the 32 px under the head is the only gap above the answers (no extra 14 px row gap), the answers sit
+   8 px apart (10) with 2.4 px less padding top and bottom (min-height 54). With five answers and the longest feedback
+   the column is 506 of the region's 523 px: a one-line heading. A two-line heading does not fit with five answers
+   (M1 L4's first wording, "Choose the mistake this case shows", wraps and puts the feedback card 27 px into the nav row);
+   keep the heading to one line (up to about 30 characters beside the case card).
+3. **bpmn** (bpmn.js, base.css): the lane rows and the role rule are now one ground layer of the drawing
+   (`.w-bpmn-lanes`), so a marker or a placed label sitting across a lane's line is a pin on the drawing, not one block on
+   another (LAY-04 had flagged 29 and 32 px). A `key` marker that lands on a step, a node's label or a branch label moves
+   up just clear of it, below it if there is no room above (S05a's "2" covered the branch label "Yes").
+4. **The gap under the head** (CPY-08):
+   - input with its heading over the panel (`.w-open`): 32 px from the head (heading, context tag, homework link) to the
+     fields' panel (20.48). On the soft tone the panel gives it back (padding 20 / 22, no top margin on the heading, the
+     action bar 14 px under the fields), so it stays 8 px or more under the bar (3 before).
+   - the result's "Passed" chip was read as the body (0 px under the heading): `tools/lib.mjs` `measureRules()` counted
+     the chip's check icon as a box that ends the head lines. An icon inside a chip is now part of the chip; the layout
+     did not change.
+5. **Text straight on a photo gets a solid chip** (ACC-01, LAY-26):
+   - sortDeck's counter ("1 of 6") on a small white chip under the deck (4.04:1 on a bright patch of the light wash);
+   - keyColumns' row captions on the dark blur ("Good fit", "Poor fit") on a chip of the dark ground (4.04:1);
+   - the head's key pill and context tag on a dark photo (darkblur, full): their 10 % white tint over the dark ground's
+     colour instead of over the photo (K4's "Key idea" read 4.28:1).
+6. **EAI option `stack`** (profiles/eai.css): the stack stays between the bar and the nav row, 8 px clear of each, safely
+   centred (a tall stack starts under the bar, never above it); with `stack-bridge` the panel's padding is 22 px top and
+   bottom and the two blocks 12 px apart (the closing panel ran 2 px into the bar once its heading became the panel h1).
+
+Numbers, EAI M1 L4 (a copy, kit 0.3.2, then 0.3.3):
+- `check:overflow`: 41 problem states, then 9 (630 states at three sizes). The 9 are S19B with placeholder text in
+  every note, as on 0.2.10; warnings 36, then 23 (LAY-03 empty bands, and S06 / S11 stretch 2 to 4 px from the bar, as
+  before). On the nine screens fixed: 32 problem states and 15 warnings, then 0 and 2.
+- `walk`: failed twice (S07 contrast 1.00:1), then passed. `check`: passed, then passed.
+- `check-rules --layout`: 0 fail, 19 warn (LAY-03 16, LAY-04 3: S06, S11 stretch, as above).
+- The copies of DM M2 L2, EAI M2 L3 and M2 L5 on 0.3.3: `check` and `walk` as on 0.3.2 (M2 L3 and M2 L5 keep their
+  content failures, CPY-27 and MED-15); `check:overflow` the same, line for line, on 0.3.2 and 0.3.3 (M2 L5 all 262
+  states: 18; M2 L3 and DM M2 L2 on their screens with a changed type or a dark photo ground: 29 and 0).
+
+Files: src/base.css, src/templates/bpmn.js, profiles/eai.css, tools/lib.mjs, package.json, CATALOG.md, CHANGELOG.md.
+
+**After `npm run kit:sync -- --to=0.3.3`, a lesson must:**
+- run `check`, `walk` and `check:overflow`; nothing to change in the content;
+- with decision `cases` and five answers: keep the heading to one line;
+- look at its sortDeck (the counter is a chip now), bpmn `key` (a marker may have moved off a label), explorer flip tiles,
+  keyColumns on the dark blur, and an input with its heading over the panel (32 px under the head).
+
+## 0.3.2, 8 Dec 2026: the figure panels as before, the red Start allowed, chapter minutes in the menu, Vimeo films
+
+Noy approved the 0.3.1 frame with two exceptions, asked for each chapter's time in the chapters menu, and decided to host
+the films on Vimeo.
+
+Late in 0.3.2 (Noy, 8 Dec): the chapters menu mark says only "You are here". The 0.3.1 "· Now: <step>" read as part of
+the chapter's minutes, so `engine.js menuModel()` no longer fills `now` (`ui.menu.now` stays in ui-defaults, unread).
+Also late: the voices panel (`profiles/eai.css .w-vc-panel`) counted the frame's foot twice (its parent `.w-vc` already
+ends at --wl-frame-bottom - 16 px) and rose about 60 px onto the people's faces (EAI M2 L5 D2). `bottom: 16px` puts it
+back at the frame's foot, as in 0.2.12.
+Also late: a film stop's question panel (`.w-stop-view`) sat at the column's foot, so a short question opened low beside
+the frame (Noy, DM M2 L2 V1 stop 1; also EAI M1 L4, M2 L3 B1). The column is now as high as the transcript (frame + bar)
+with the panel at its top: the question starts level with the frame's top, as the transcript does.
+
+1. **warmup with a figure and decision `figure` look as EAI M2 L5 O3 did before 0.3.1** (its own guessFigure, approved;
+   sheets: kit030\sheets032). Treated as a principle for both (base.css "kit 0.3.2", after the 0.3.1 decision block):
+   - the figure and the light panel side by side over the whole body region, the same height, top and bottom aligned
+     (both stretch; the panel centres its content), half each (`--fig-share` .5), so the figure is big;
+   - the question at question size, 26 px (it was the 38.4 px panel h1 in 0.3.1, three lines), so it takes two lines;
+     the "Not scored" chip sits on the context tag's row, so the question has the panel's whole width;
+   - the answers stacked, one a row, never two by two (`shortAnswers` and `data-cols="2"` are gone from decision.js and
+     intro.js, and the CSS); 10.24 px between them and 11 px inside, so four answers and the answer card fit;
+   - the feedback card attached in the panel under the answers (INT-19, unchanged);
+   - five answers: the figure 44 % of the row, the question 23 px, the answers 8 px apart (checked on a sample); more than
+     five beside a figure: use the plain decision.
+   EAI M2 L5 O3 and the sample's F1 to F4: aside and panel 562 x 523 at y 111 to 634, content inside the panel in every
+   state. decision `scene` and `table` are unchanged. Plain warmup (no figure) is unchanged: no lesson ever had a plain
+   warmup before 0.3.1 (DM M2 L2 has none), and its look already matches the decision panel and DM's poll.
+2. **LAY-12: the title's red "Start the lesson" is allowed** (Noy keeps it red). `tools/check.mjs` 5: `--wl-red` may
+   paint the logo and `.w-start` (and `.w-start:hover`); anything else red still fails. STANDARD LAY-12 says so;
+   PENDING's line is gone. CATALOG title notes it.
+3. **Chapter minutes in the chapters menu** (Noy, 8 Dec 2026): one number + "min" at each row's end ("65 min"), small,
+   in the secondary text colour (`.w-chapter-min`; `ui.menu.minutes` "{n} min", `ui.menu.minutesLabel` "about {n}
+   minutes" in the button's label for screen readers). The menu is the only place: never the screen chrome, the top bar
+   or a heading (STANDARD CPY-06 updated). The rows are 3 px shorter top and bottom, so DM's seven chapters (two titles
+   now on two lines) still fit without scrolling.
+   - A chapter's `minutes` (content.json) is shown when set; without it the kit estimates (`src/estimate.js`, shared
+     by the engine and `tools/estimate-time.mjs`, which prints a table per lesson, `--screens` per screen): frame screens
+     0.75, light choice screens 2 (a lesson's own template 3), heavy tasks 5, writing 7, caseFile 8, builder 10, rounds 2
+     each, the check 1 + 1.25 an item, revealGame 1.5 an item, a workbook part 17 (opening the workbook 3), bring 3,
+     homeStop 8, films and podcasts their length x 1.5 + 2 a stop; rounded to 5, at least 5.
+   - Calibrated on Nofar's measured ranges for DM M2 L2: 10, 65, 30, 50, 30, 30, 20 min (ranges 6-10, 55-80, 22-35, 42-65,
+     25-40, 22-35, 15-30: every chapter inside).
+   - `progress()` no longer divides by 0 when no chapter has `minutes` (it weighs by the screens' minutes then).
+   - The skill's stage 03 lists the estimated minutes per chapter on the board; a lesson sets `minutes` only where the
+     estimate is wrong.
+4. **Films on Vimeo, the kit's player unchanged** (Noy's decision; from the Vimeo session). Only a film's `media.src`
+   changes, to a Vimeo progressive link:
+   - the CSP in `shell/index.html` and `shell/review.html`: `media-src 'self' https://player.vimeo.com
+     https://*.vimeocdn.com` (frame-src 'self' as in 0.3.1, nothing else changed; `sync.mjs` fills the shell, so it
+     writes it; `package-scorm` unchanged: it still widens media-src with `https:` for the LMS);
+   - `tools/check.mjs`: expects that CSP; accepts a video or podcastStage `media.src` of the form
+     `https://player.vimeo.com/progressive_redirect/playback/...` with no local file, and then requires a local poster and
+     local captions (VTT);
+   - `tools/walk-lib.mjs` `fast()`: plays muted, waits for `readyState >= 1`, then sets 16x (a remote film's metadata
+     come later, and the player's applyRate on loadedmetadata set the speed back to 1x: EAI M2 L3 F4 failed "to its end
+     not reached").
+
+Files: src/base.css, src/estimate.js (new), src/engine.js, src/menu.js, src/ui-defaults.json, src/templates/decision.js,
+src/templates/intro.js, shell/index.html, shell/review.html, tools/check.mjs, tools/walk-lib.mjs, tools/estimate-time.mjs
+(new), package.json, CATALOG.md, README.md, PENDING.md, CHANGELOG.md.
+Outside the kit: Self-Study Standard\STANDARD.md (LAY-12, CPY-06), the skill's stages\03-lesson-board.md.
+
+**After `npm run kit:sync -- --to=0.3.2`, a lesson must:**
+- look at its warmup-with-figure and decision `figure` screens (shots): equal heights, the question 26 px, the answers
+  stacked; nothing to change in the content;
+- decide its chapter `minutes`: every lesson on the kit today carries planning `minutes` on each chapter (the progress
+  weights), and the menu shows them as they are. Run `node tools/estimate-time.mjs`; remove a chapter's `minutes` to show
+  the kit's estimate, or keep it where it is the better number (DM M2 L2's own numbers are under the estimate, and
+  ch2's 50 is under Nofar's 55-80);
+- run `check` (LAY-12 now passes on the red Start; the CSP now allows Vimeo media), `walk`, and `check:rules` on its figure screens;
+- Vimeo: nothing until its films move (the Vimeo session swaps `media.src` after Noy's OK; captions and poster stay local).
+
+## 0.3.1, 7 Dec 2026: the rest of the frame, the placed veil refined, three decision variants, PENDING cleared
+
+KIT-FIX-PLAN.md Phase A, items 2 (finished), 4, 5, 7 and 8, and every line of PENDING.md. Every change is in the kit.
+
+1. **The frame for the types 0.3.0 left out** (`frame()` now takes `head: false`: no head row, the body region is the
+   whole frame):
+   - **The DM types** (`dm.js` `dmFrame()`): bring, questionTiles, questionCards, dimensionMap, goalCards, closing
+     `questions`, checklist, revealTable, quiz, client, stages, builder, twoCols, podcast, funnelCalc, dataTable,
+     infographic and call take the frame's head (the eyebrow as the context tag, the DM h1 at 38 px, white on the dark
+     ground) and its body region, 32 px under the head and 24 px over the nav row; each type's inside is unchanged. Poll,
+     caseFile and homeStop keep their h1 in their own panel (`head: false`), 32 px over their answers. The closing key
+     line and quote keep their own centred column (a hero frame, like the opener), 32 px under the small h1.
+     Dense DM screens fit the region: S06's cards hug their words once marked (the "one at a time" line steps out),
+     the duel drops its icons once chosen, the client's answered turn leaves no empty slot, the case answer puts its
+     extra lines beside the answer, tighter rows on the infographic and the work plan.
+   - **voices**: the task panel's foot is the frame's (`--wl-frame-bottom`, 24 px over the nav row; it sat on it).
+   - **revealGame**: in the frame with no head row (its task line stays inside the game), at its approved 0.2.11 size
+     (12 px under the bar, 24 px from the sides, 14 px over the nav row; the DM session's note: a body-region fit at the
+     canvas's aspect made it smaller than the approved K1); 8 px between the h1 and its hint line (3 px before, CPY-08).
+   - **video** and **podcastStage**: unchanged by design (the 0.2.8 film place: heading at main y 40, the frame 699 x 393
+     at y 123; a one-line "Watch:" heading is 52 px over the frame).
+   - `zones.clearScreen()` now clears `main[data-frame]`: a 0.3.0 frame screen left its grid on the next screen.
+   - With no head row the body spans the whole frame (no 32 px gap above it). twoCols placed on a photo keeps its 640 px
+     column on the calm side; the checklist and the work plan take their own height, so Done and "Add the next column"
+     sit under them (they sat on the last rows; the layout checks did not catch a button over a table, a check gap).
+2. **The placed veil, refined** (base.css PL1): the sideways veil is for the opener, title and end, and for a screen
+   whose own content moves to the photo's calm side: `main[data-photo-side]`, set by the template
+   (`stage.js placedSide(ctx)`: the DM closing key line and quote, twoCols, quiz, the poll's one panel; dm.css for the
+   soft one-panel case). A centred task screen always keeps the uniform veil, whatever its photo's `place` says. DM's
+   S11B, S15B, K3, K5, S26B, K6, S38 look as before 0.3.0; EAI M2 L5 C1 and B2k stay fixed.
+3. **decision `figure`, `table`, `scene`** (KIT-FIX-PLAN A4): the standard panel (context tag, h1, the answers stacked,
+   Check in the band row, the feedback card attached under the answers) with a dark glass figure beside it (an image,
+   a bar chart drawn from the data, or a grid of people; it changes once answered), the rows of a table as the answers,
+   or a photo with one speech line. `neutral: true` makes any of them a guess (warmup's flow). Their ground: darkblur.
+   **warmup** is the decision's look: one centred panel, or the figure variant (EAI M2 L5's guessFigure moves into the
+   kit this way); never two cards pinned to the top.
+4. **moduleMap** (A5): the stations' pitch and width, the done and to-come lines and the caret are computed from the
+   number of stations and today's (`mapGeometry`); no fixed 5-station geometry, no six-stations lesson CSS.
+   `station.format`: a small tag in the course's own word ("Self-study").
+5. **PENDING.md, every line:**
+   - INT-18: revealGame: an opened item stays on the range as done and reopens its card on a click or tap on it, its
+     shards or its name tag (the mechanic's `openBox`), or its key (Enter, Space). Checked, already so: revealTable
+     (an opened row stays open), explorer, questionTiles, dimensionMap, goalCards (a done mark, reopen by click, tap or
+     keys), the podcast stage's lit tiles (a click seeks to the point).
+   - INT-19: no feedback floats at the bottom centre any more: the DM band is in the flow under the body; the poll's
+     card is in its panel, under the answers.
+   - The chapters menu marks the chapter being viewed (it marked the frontier chapter): a turquoise edge, "You are
+     here · Now: <step>" (`ui.menu.here`, `ui.menu.now`; aria-current "location").
+   - homeStop: the steps at 18 px (16.5 before), the panel's gaps tighter.
+   - `src/media.js`: `audio.play().catch(() => {})` (a card closed right after Listen threw an AbortError).
+   - flags: no counter; the locked Check says "Place every flag first" (`ui.flags.placeAll`).
+   - explorer: the flip look by default (option `plain-tiles` keeps the old one), no "3 of 8 opened" counter.
+   - No lone lock icon: the privacy line under input and handoff has no lock (it read as a locked control).
+   - result: the missed-chapter rows fit (one column to four, two to eight, then "and N more", `ui.result.andMore`);
+     no scroll inside.
+   - keyParts: the toggle's label says what a press does (`caseToggleOpen`, default `ui.keyParts.hide`); aria-expanded.
+   - `check` 20 (TST-15): every ui key a template on the lesson's screens reads exists in the lesson's ui over
+     `src/ui-defaults.json`.
+   - `test-review`: no crash on a lesson with no graded single decision (any graded one-answer decision, else the
+     answer checks are skipped).
+   - `walk-wrong`: handles DM's bring, fills and saves any free-text screen (a lesson's own too), and skips a screen
+     with no handler with a note instead of getting stuck.
+6. **CATALOG** takes CATALOG-ADDITIONS.md: a Crack and a Profiles line on every type, the per-type rules (with their
+   STANDARD ids), the library rules, the ground note (LAY-34), "Not in the kit yet", `taughtBy` in the fields
+   reference, the decision variants, the frame table for 0.3.1. README's stale "Rules the kit keeps" are gone.
+   Checks: `rules-content` LAY-33 (a type with no look on the lesson's profile, warn); K15 (LAY-34) and K20 (the word
+   counts' comment) checked; `check:rules` in package.json (and in the README's test table for lessons).
+7. **CSP**: `frame-src 'self'` in index.html (it was 'none' without a coach; with one, 'self' plus the coach's origin), for a
+   same-origin game iframe (EAI M2 L5 ships a Godot export under `assets/game/`). `tools/sync.mjs` writes it, `check` expects
+   it; review.html already had 'self'. The rest of the CSP is unchanged.
+8. Not changed, for the designer: check LAY-12 fails the title screen's red "Start the lesson" (`.w-start` on
+   `--wl-red`; STANDARD says red is the logo only; approved lessons have it red).
+
+Files: src/base.css, src/zones.js, src/engine.js, src/menu.js, src/media.js, src/ui-defaults.json, src/review/words.js,
+src/reveal/bottles.js, src/templates/stage.js, dm.js, dm2.js, decision.js, intro.js, explorer.js, flags.js, result.js,
+revealGame.js, profiles/dm.css, profiles/eai.css, tools/check.mjs, tools/rules-content.mjs, tools/test-review.mjs,
+tools/walk-wrong.mjs, tools/sync.mjs, CATALOG.md, README.md, PENDING.md, package.json.
+
+**After `npm run kit:sync -- --to=0.3.1`, a lesson must:**
+- remove its six-stations module-map CSS and the style (the kit computes the stations); a self-study station line
+  becomes `station.format`;
+- remove its own flip-tiles CSS (the default now) and any voices panel `bottom` (the frame places it);
+- move a guess-beside-a-picture template to `warmup` with `figure` (or decision `figure` with `neutral: true`);
+- check its DM screens (the head and body now come from the frame; dense screens: look at the done states);
+- add `"check:rules": "node tools/check-rules.mjs"` to its package.json scripts;
+- move its own templates onto `ctx.shell()` (the layout check lists those that still fail CPY-08 or LAY-04).
+
+## 0.3.0, 7 Dec 2026: one frame for every screen type, and the dark photo ground fixed
+
+KIT-FIX-PLAN.md Phase A, items 1 to 3 (Self-Study Standard). The screens audit of 7 Dec 2026 measured 0 to 18 px under
+headings, eight heading sizes, five context-line styles, empty lower bands and bright, almost sharp photo halves behind
+cards and films. Every change is in the kit, not in a lesson.
+
+1. **The darkblur ground.** A photo's `place` turned the darkblur veil into a sideways gradient (0.9 down to 0.06) with
+   2.5 px blur on every screen. Now the placed gradient is only for the opener, title and end layouts; every other
+   darkblur screen keeps the uniform veil (0.8) and 6 px blur, and the light `blur` ground its uniform wash (base.css
+   PL1). `place` belongs on the opener's photo only (STANDARD 1.9). The top bar keeps a dark veil of 0.8
+   (`--wl-bar-photo-bg`) over a sharp photo (ground `full`, a chapter photo with no ground), so its step labels keep 4.5:1.
+2. **One head and body for every type** (`src/templates/stage.js` `head()` and `frame()`; base.css "kit 0.3.0: one frame"):
+   - The head, in one order: eyebrow pill (optional), context line (one style: a tag above the h1, never small print),
+     h1, action line (optional, under the h1); tools ("Show me how", a count) in its right slot.
+   - Two h1 sizes (new tokens): `--wl-h1-focus` 56.32 px (the old focus head) for a presentation head on the ground,
+     `--wl-h1-panel` 38.4 px (the old panel size) for a task across the stage and a head in a panel or beside a photo.
+     A profile may set its own two (DM keeps HS1's 38 px on sort and panel headings). Every heading balances its lines
+     (`text-wrap: balance`: no word alone on the last line).
+   - One left edge, `--d-edge`, for every type: sortDeck, explorer, flags and the bpmn label task move from x = 52 to 64.
+   - The body region is a CSS grid row 32 px under the head's real bottom (`--wl-head-gap`, never a fixed top) down to
+     24 px above the nav row (`--wl-frame-bottom`); a shorter body is centred in it. The frame top is 30 px under the bar.
+   - In the frame: sortDeck, explorer, flags, highlight, gauge, spotCard, bpmn `label` (kind stage, h1 38); moduleMap,
+     goals, deliverable, concept, keyParts, keyColumns, bpmn `key` (kind focus, h1 56). The panel types (decision,
+     warmup, input, handoff, check, result) keep their sheets; the 32 px under the heading block and the context tag
+     (EAI's A5) move into the base for every profile, the hand-off's 18 px exception goes, and a panel heading is 38.4 px
+     (the result's score heading was 33.28). Not changed, by design: title, opener, end, video, podcastStage, revealGame,
+     voices and the DM types of dm.js / dm2.js (CATALOG.md "The frame every type shares").
+   - sortDeck: the deck under the head, the feedback card between, the piles on the region's floor, so after a Check
+     they grow upward and never into the nav row (dense, then tight, then the deck gives back its reserved height).
+     Once the deck is empty the feedback card and the piles are centred.
+   - highlight: "Show me how" moves into the head's right slot, as on sortDeck; the context's lead is the tag, its rest
+     the action line (it steps out with the markers after a last Check with two or more wrong fields).
+   - gauge and spotCard: the key pill, the h1 at 38 (gauge was 56, spotCard 42), the why / lead as the action line.
+   - result: the missed rows start 32 px under the score heading and its two lines. podcastStage keeps its own frame,
+     its panel 16 px lower (`--ps-top` 104: 32 px under a two-line heading), the corner transcript 16 px shorter.
+3. **`ctx.shell({ head, body, aside, panel, kind, feedback, extra })`** for a lesson's own templates (bound in
+   src/engine.js; `shell()` in stage.js): the shared head, the body region, an optional light or dark panel with an
+   aside, and the feedback slot. A lesson template reports its words with `words(screen, { opt, content })` on its
+   template object; `src/review/words.js` counts it (`registerWords`; registered by engine.js in the browser and by
+   `tools/kit.mjs` `lessonWords()` for `check` and `test-review`). `check` warns on a lesson template without it (it
+   counts 0 words).
+
+Files: src/tokens.css, src/base.css, src/templates/stage.js, sortdeck.js, explorer.js, flags.js, highlight.js, gauge.js,
+spotcard.js, intro.js, bpmn.js, src/engine.js, src/review/words.js, src/review/page.js, profiles/eai.css (A5 moved,
+the 42 px headings gone, the gauge in the region), tools/kit.mjs, tools/check.mjs (the word section), tools/test-review.mjs,
+CATALOG.md.
+
+**After `npm run kit:sync -- --to=0.3.0`, a lesson must:**
+- remove its lesson-level head and deck-top patches (`roomy-head` and its `styles` entry, a deck's `top`, a template's
+  heading size such as 40 or 42 px): the frame places the head and the body;
+- never override `.w-video-head` or `.w-frame` (or `--v-*`): remove those lines from lesson.css (the kit owns the film
+  heading and frame; `check` fails MED-14 on them);
+- check its darkblur screens whose photo has `place`: the photo no longer shows sharp on one side; move `place` to the
+  opener's photo only, and give a panel that sat at the side the centre (DM's placed poll, cols and closing screens);
+- move its own templates onto `ctx.shell()` when they are next touched, and add `words()` to each;
+- run `check`, `walk`, `check:overflow` and look at the shots: sortDeck, flags, explorer and highlight headings are now
+  38 px at the kit's edge, presentation heads 56 px, and every body sits 32 px or more under its head.
+
+## 0.2.12, 6 Dec 2026: highlight shows what each Check kept and changed
+
+Noy, on EAI M2 L3 I1: the marking works, but it is not clear which answers were kept. The two-Check rule is unchanged.
+- First Check: each right mark locks where it shows. It gets a check badge at the end of the words, a solid edge in the
+  marker's colour (on the notes and on the card), and its pen is shown used. Each wrong mark flashes red for 0.6 s,
+  then is wiped; its card row says "Mark again" with its marker lit. The feedback names what to redo: "2 right and
+  kept. Mark Pain and Opportunity again, then Check." (`ui.highlight.kept`, `again`).
+- Last Check: every field shows its right words. Where the last pick was wrong, the row shows it struck through
+  ("Your pick:" for screen readers) above the right words, the feedback gives each wrong field's why, and the right sentence
+  in the notes pulses once in its marker's colour. The markers row steps out (nothing is left to mark), so the notes
+  and the feedback move up: with four wrong fields the four whys still clear the nav row. (A why in each row ran the
+  card off the stage with four wrong fields.)
+- Coming back to the screen: the same final state, rebuilt from the sent answer, with no motion. Reduced motion: no
+  flash or pulse animation (the red still shows for 0.6 s).
+- New kit strings `ui.highlight` in `src/ui-defaults.json`. The lesson's `feedback.retry` is no longer read.
+- Files: `src/templates/highlight.js`, `profiles/eai.css` (the w-hl block), `src/ui-defaults.json`, CATALOG.md.
+- Lessons on highlight: eai-m2l3-selfstudy (I1) and eai-m2l5-selfstudy (D3) sync with `npm run kit:sync -- --to=0.2.12`.
+
+## 0.2.11, 6 Dec 2026: the reveal game (revealGame) and the card media registry
+
+Also in 0.2.11 (main session, from PENDING.md):
+- `profiles/dm.css`: the workbook stop card is wider, `min(1060px, calc(100% - 120px))`, so "Workbook time · Part N of 4" fits on one line. Noy: a heading never leaves one word alone on its second line. dm-m2l2-lesson-kit can drop its own lesson.css line after the sync.
+- `ui-defaults.json`: `ui.warmup.prompt` and `ui.warmup.guess`. A lesson without them crashed on the warmup screen (EAI M2 L5 pilot).
+
+Noy's rule (6 Dec 2026): a screen with a lot of text the learner meets for the first time gets a reveal game, not more
+reading and not a quiz. Play opens the next piece, each piece teaches with a different kind of media, the full summary
+comes at the end, the practice is on the next screen. DM M2 L2 K1's own `bottleRange` (approved, live) is now a kit
+type, **revealGame** (`src/templates/revealGame.js`, registered in `src/engine.js`; CATALOG.md: "a lot of new text
+met for the first time > revealGame"):
+
+- The shared part: the panel in the main zone with its task line and progress inside it, a key button per item (focus
+  ring, Enter), the card (a dialog, Escape closes it) with the item's name, its media and its `parts`, the summary
+  table after the last item, the footer's need line, `ctx.flags` for the opened ids (resume keeps them), completion,
+  reduced motion, the canvas at the device's pixel ratio. Any number of items (2 to 12); where they stand comes from
+  the content (`rail` or `slots`) or from the mechanic.
+- The mechanic (`mechanic`): the canvas drawing and the open moment, one module each. `src/reveal/bottles.js` is the
+  first: K1's bottles, pixel for pixel (the glass, labels, name tags, ball, aim, shards and flash, the glass sound, the
+  scattered shards a broken bottle leaves on the plank). A new one (claw, balloons, capsules, scratch cards) is a
+  module exporting `{ size, slots, keyBox, create }`, added to `MECHANICS`.
+- `src/media.js`: the card media registry, its own module so any type can reuse it (`renderMedia`, `registerMedia`,
+  `MEDIA_KINDS`): bars, searches, picture, map, feed, calendar, animation (a small replay arrow), narration (Listen,
+  Pause, Resume, Listen again; stopped when the card closes). No kind pill on the card (Noy, 6 Dec 2026: it looked like
+  a button); the kind is the card's `data-kind`.
+- Look: `src/base.css`, the `w-rg-` block (the reveal game) and the `w-md-` block (the media); tokens `--wl-rg-*` and
+  `--wl-md-*` in `src/tokens.css` (the hex values of K1's `--br-*` tokens), so a profile can recolour it for EAI.
+- Strings: `ui.revealGame` (+ `ui.revealGame.bottles`: hint, back, miss, open), `ui.media`, `footer.locked.revealGame`,
+  `footer.need.revealGame`, and `footer.needLeft` / `needLeft1` (until now only in the DM lesson's content) in
+  `src/ui-defaults.json`. A screen's `labels` win over them.
+- A fix on the way: with reduced motion the throw lasted 1 ms and a frame's time could fall before its start, so the
+  ball's index went far below 0 and the throw stopped (the keyboard did nothing more). The time is clamped at 0. The
+  live `bottleRange` has the same fault (its own check-overflow on K1 failed 4 states for it on 6 Dec 2026).
+- `src/review/words.js`: a presenting type (45): one view per card (number, name, parts with their labels); the
+  summary table repeats the cards' words and is not counted again. `tools/check.mjs`: 12d checks a reveal game's
+  items, media kinds, narration and backdrop files, slots and summary columns; its items are never tracking refs;
+  nine contrast pairs for the new tokens. `tools/state-helpers.mjs`: `reveal(p, k)` and `revealAll(p)`.
+  `tools/walk-wrong.mjs`: opens every item and closes its card.
+
+After `npm run kit:sync -- --to=0.2.11`: nothing to change in a lesson that does not use it. DM M2 L2 moves K1 with:
+`template: "revealGame"`, `mechanic: "bottles"`, `dimensions` > `items`, `parts` for question / values (chips) /
+insight (key), `range` > `backdrop` and `rail { y: 333, from: 248, to: 990 }`, `rangeUi` > `labels` (`throwAt` >
+`open`) and `summary { title, cols }`, `locked` dropped and `ui.footer.locked/need.bottleRange` renamed `revealGame`;
+`templates/bottleRange.js` and lesson.css's bottle-range block removed; its tests use `.w-rg-*`, `data-item`,
+`revealBack` / `revealDone` and the kit's `reveal()` helper. Proved on a test copy of DM M2 L2 (K1 at 1280 x 720:
+every state pixel-identical to the live lesson, reduced motion), not on the live lesson.
+
 ## 0.2.10, 3 Dec 2026: the podcast stage (podcastStage)
 
 Noy, 6 Dec 2026, on the shots: no marks on the seek line (the point ticks are gone), and the time as in the films,

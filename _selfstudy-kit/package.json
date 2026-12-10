@@ -1,9 +1,13 @@
 {
   "name": "wawiwa-selfstudy-kit",
-  "version": "0.2.10",
+  "version": "0.3.3",
   "private": true,
   "description": "The shared self-study kit: engine, shell, screen types, base CSS, course profiles and tools for Wawiwa's code-built self-study lessons. Lessons get it by a copy (npm run kit:sync in the lesson), never a live link.",
   "type": "module",
+  "scripts": {
+    "check:rules": "node tools/check-rules.mjs",
+    "$comment": "check:rules runs from a lesson folder (its kit.json); a lesson's package.json carries the same line (kit 0.3.1)"
+  },
   "devDependencies": {
     "puppeteer-core": "^24.0.0"
   }

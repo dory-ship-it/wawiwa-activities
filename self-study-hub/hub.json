@@ -8,6 +8,7 @@
       "short": "Implementor",
       "cover": "../enterprise-ai-implementation/eai-m1l4-selfstudy-kit/assets/img/l4/v2/ch1-o1-deck-slide1.jpg",
       "coverPosition": "70% 40%",
+      "mapping": { "label": "EAI Schedule Final Including Self-Study", "url": "https://docs.google.com/spreadsheets/d/1rU4MIiyka-hvqH35jfxggzEhA_mJC2a7/edit" },
       "profile": [
         { "label": "Content", "what": "Story-led: a case and the learner's own process", "how": [
           "The deck gives the facts; the lesson tells them through the case and the learner's own case from Homework 1",
@@ -80,7 +81,7 @@
             ["Detailed outline (whole module)", "file", "1T-5b0AiDH9T9mg3RzgkSvrVw3lPPKENS"],
             ["Module 2 folder", "folder", "1Vhv8YU02N2SEnc5Pv94cuh65Olxznngi"]
           ] },
-        { "id": "m3l1", "module": 3, "lesson": 1, "title": "Zero Trust AI Security Principles and Data Handling", "status": "planned",
+        { "id": "m3l1", "module": 3, "lesson": 1, "title": "Zero Trust AI Security Principles and Data Handling", "status": "ongoing",
           "materials": [
             ["Deck", "slides", "1fEydAL_AX_QzCGp_geMq_N9pu3QbiocQMogr0_3V4hY"],
             ["Source deck", "file", "1bYL9Y3DWDnBfcGF0JBFDOOuqZfAvXjqa"],
@@ -143,6 +144,7 @@
       "short": "Digital Marketing",
       "cover": "../digital-marketing/dm-m2l2-lesson-kit/assets/img/m2l2/o1-cover-deck-slide1.jpg",
       "coverPosition": "100% 30%",
+      "mapping": { "label": "Self-Study Mapping", "url": "https://docs.google.com/spreadsheets/d/1wdghjCQHwV_AXMALfWF-hfLHihzd8a-nHl8foA9uIHE/edit?gid=1620035467#gid=1620035467" },
       "profile": [
         { "label": "Content", "what": "Deck-led: each screen keeps its slide's structure", "how": [
           "Every word from the deck, its notes, the trainer guide or the practice files",
