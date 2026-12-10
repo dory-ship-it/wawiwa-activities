@@ -53,8 +53,13 @@ export const result = {
       if (!row) byChapter.push(row = { chapter: d.chapter, n: 0 });
       row.n += 1;
     }
+    // kit 0.3.1 (pilot G25): the rows fit, never a scroll inside: one column up to four, two columns up to eight; past eight,
+    // seven rows and "and N more" (ui.result.andMore)
+    const MAX = 8;
+    const shown = byChapter.length > MAX ? byChapter.slice(0, MAX - 1) : byChapter;
+    const rest = byChapter.length - shown.length;
     if (byChapter.length) {
-      parts.push(h('ul', { class: 'w-missed', dataset: { rows: String(byChapter.length) } }, byChapter.map((r) => {
+      parts.push(h('ul', { class: 'w-missed', dataset: { rows: String(byChapter.length) } }, shown.map((r) => {
         const ch = content.chapters.find((c) => c.id === r.chapter);
         const no = chapterNo(content, r.chapter);
         // the chapter's first screen in the lesson (its opener), so "Review Chapter N" opens the chapter
@@ -64,7 +69,7 @@ export const result = {
             h('span', { class: 'w-missed-count' }, h('span', { class: 'w-sr-only' }, ': '), fmt(t.missed, { n: r.n }))),
           to ? h('button', { class: 'w-link w-review-link', type: 'button', dataset: { action: 'review', screen: to }, onclick: () => ctx.reviewGo(to) },
             h('span', {}, fmt(screen.reviewLabel || t.review, { n: no })), glyph('g-arrow', { size: 19.2 })) : null);
-      })));
+      }), rest ? h('li', { class: 'w-missed-item w-missed-more' }, h('p', { class: 'w-missed-text' }, fmt(t.andMore || 'and {n} more', { n: rest }))) : null));
     }
     // one attempt only (Noy, 23 Nov 2026): "Retake now" only where the content still allows a retake
     if (!passed && ctx.canRetake()) parts.push(h('div', { class: 'w-actionbar w-result-actions' },

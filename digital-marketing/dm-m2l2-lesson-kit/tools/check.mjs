@@ -6,7 +6,8 @@
 //     no character of U+0590 to U+05FF in content/ or src/ (a code page 1255 write once broke it)
 //  4. every icon name used in content exists in src/icons.js
 //  5. the Next button's font token is at least 18.66px and bold; the unlocked Next is turquoise with an ink label and
-//     --wl-red paints the logo only (kit 0.3.0, rules audit LAY-12 / K14)
+//     --wl-red paints the logo and the title's "Start the lesson" (.w-start) only (kit 0.3.0, rules audit LAY-12 / K14;
+//     kit 0.3.2: Noy keeps the Start button red)
 //  6. contrast of every text/background pair in the token table (4.5:1 text, 3:1 large text and UI)
 //  7. no learner-facing sentences in src/*.js string literals (src/review/ is exempt: review-only UI
 //     for the team, never in the package); no italics in src/*.css
@@ -101,8 +102,9 @@ const used = new Set();
 const unknown = [...used].filter((n) => !ICON_NAMES.includes(n));
 unknown.length ? fail('icons used in content but missing in icons.js: ' + unknown.join(', ')) : ok(`all ${used.size} icon names used in content exist in icons.js`);
 
-/* 5. Next: turquoise with an ink label; red is the logo only (STANDARD 1.6 and section 5; rules audit LAY-12, K14:
-   until kit 0.3.0 this check enforced the old red Next and passed a red Start button) */
+/* 5. Next: turquoise with an ink label; red is the logo and the title's Start button only (STANDARD 1.6 and section 5;
+   rules audit LAY-12, K14: until kit 0.3.0 this check enforced the old red Next; kit 0.3.0 failed the red Start, kit 0.3.2
+   allows it, Noy's decision of 8 Dec 2026) */
 const tokensCss = read(join(ROOT, 'src', 'tokens.css'));
 const frameCss = read(join(ROOT, 'src', 'base.css'));
 // the profile and the lesson may add tokens in their own :root blocks (their only hex values)
@@ -128,11 +130,13 @@ const nextRule = (frameCss.match(/\.w-next\s*\{([^}]*)\}/) || [])[1] || '';
   const nextBg = bgOf('.w-next[data-locked="false"]'), nextInk = last('.w-next[data-locked="false"]', 'color');
   /--wl-turquoise/.test(nextBg) && /--wl-ink\b/.test(nextInk) ? ok('LAY-12 the unlocked Next is turquoise with an ink label')
     : fail(`LAY-12 the unlocked Next must be turquoise with an ink label (red is the logo only): background ${nextBg || '(none)'}, colour ${nextInk || '(none)'}`);
-  // red anywhere but the logo, unless a later rule for the same selector paints it another colour
-  const red = [...new Set(rules.filter(([s, b]) => /var\(--wl-red\)/.test(b) && !/logo/i.test(s)).map(([s]) => s))]
+  // red anywhere but the logo and the title's Start button (kit 0.3.2, Noy 8 Dec 2026: "Start the lesson" stays red, as in
+  // the approved lessons), unless a later rule for the same selector paints it another colour
+  const redAllowed = (s) => /logo/i.test(s) || /^\.w-start(?![\w-])/.test(s);
+  const red = [...new Set(rules.filter(([s, b]) => /var\(--wl-red\)/.test(b) && !redAllowed(s)).map(([s]) => s))]
     .filter((s) => rules.filter(([x]) => x === s).some(([, b]) => /var\(--wl-red\)/.test(decl(b, 'background') || decl(b, 'background-color') || decl(b, 'color') || decl(b, 'border-color') || ''))
       && /var\(--wl-red\)/.test(bgOf(s) || last(s, 'color') || last(s, 'border-color') || 'var(--wl-red)'));
-  red.length ? fail(`LAY-12 --wl-red is the logo only; it paints: ${red.join(', ')}`) : ok('LAY-12 --wl-red paints the logo only');
+  red.length ? fail(`LAY-12 --wl-red is the logo and the title's Start button only; it paints: ${red.join(', ')}`) : ok('LAY-12 --wl-red paints the logo and the title\'s Start button only');
 }
 
 /* 6. contrast */
@@ -414,14 +418,20 @@ for (const f of srcFiles.filter((p) => /\.(css|js)$/.test(p) && !p.endsWith('tok
 }
 if (!hexHits) ok(`every hex colour in src/ is an approved token (${ALLOWED.length} allowed)`);
 
-/* 12b. video media (R2): the files the player reads exist, stops sit in order inside the video */
+/* 12b. video media (R2): the files the player reads exist, stops sit in order inside the video. Kit 0.3.2 (Noy: films on
+   Vimeo, the kit's own player unchanged): media.src may be a Vimeo progressive link (VIMEO_SRC) with no local file; the
+   captions (VTT) and the poster must then be local files (the poster shows until the remote film's metadata arrive) */
+const VIMEO_SRC = /^https:\/\/player\.vimeo\.com\/progressive_redirect\/playback\/\S+$/;
+const localFiles = (m, ...more) => [VIMEO_SRC.test(m.src || '') ? null : m.src, ...more, ...(m.captions || []).map((c) => c.src)].filter((p, i) => p !== null || i > 0);
+const vimeoNeeds = (m) => (VIMEO_SRC.test(m.src || '') ? [!m.poster ? 'media.poster (a local picture) is required with a Vimeo src' : null, !m.captions?.length ? 'media.captions (a local VTT) is required with a Vimeo src' : null].filter(Boolean) : []);
 const videos = content.screens.filter((s) => s.template === 'video');
 const tempMedia = [];
 let mediaFails = 0;
 for (const s of videos) {
   const m = s.media || {};
-  const files = [m.src, ...(m.captions || []).map((c) => c.src)];
+  const files = localFiles(m, ...(VIMEO_SRC.test(m.src || '') && m.poster ? [m.poster] : []));
   files.filter((p) => !p || !existsSync(join(ROOT, p))).forEach((p) => { mediaFails++; fail(`${s.id}: media file missing ${p}`); });
+  vimeoNeeds(m).forEach((msg) => { mediaFails++; fail(`${s.id}: ${msg}`); });
   if (!(m.duration > 0) || !/^\d+:\d\d$/.test(m.length || '')) { mediaFails++; fail(`${s.id}: media.duration (seconds) and media.length (m:ss) are required`); }
   const ts = (s.stops || []).map((x) => x.t);
   if (ts.some((t, i) => !(t > 0) || t >= m.duration || (i && t <= ts[i - 1]))) { mediaFails++; fail(`${s.id}: stop times ${ts.join(', ')} must rise and sit inside ${m.duration}s`); }
@@ -448,7 +458,8 @@ if (draftCaps.length) {
 for (const s of content.screens.filter((x) => x.template === 'podcastStage')) {
   const m = s.media || {};
   const bad = (msg) => { mediaFails++; fail(`${s.id}: ${msg}`); };
-  [m.src, m.poster, m.cues, ...(m.captions || []).map((c) => c.src)].filter((p) => !p || !existsSync(join(ROOT, p))).forEach((p) => bad(`media file missing ${p}`));
+  localFiles(m, m.poster, m.cues).filter((p) => !p || !existsSync(join(ROOT, p))).forEach((p) => bad(`media file missing ${p}`)); // (kit 0.3.2: a Vimeo src has no local file)
+  vimeoNeeds(m).forEach(bad);
   if (!m.captions?.length) bad('media.captions (the film\'s VTT) is required');
   if (!m.cues || !existsSync(join(ROOT, m.cues))) continue;
   let cue;
@@ -573,7 +584,7 @@ google.length || missingFace.length || lacking.length
 }
 
 /* 16. the coach: no network code and no URL at all in src/coach (the live coach page is kit.json coach.url,
-   framed only, never fetched); the CSP frames that page's origin only ('none' without one); every slice
+   framed only, never fetched); the CSP frames the lesson itself and that page's origin ('self' alone without one; kit 0.3.1); every slice
    screen has its kind and one tip */
 {
   const coachFiles = srcFiles.filter((f) => relative(ROOT, f).startsWith(join('src', 'coach')) && f.endsWith('.js'));
@@ -587,10 +598,10 @@ google.length || missingFace.length || lacking.length
   net.length || urls.length || proxy.length || !urlOk || !coachFiles.some((f) => f.endsWith('transport.js'))
     ? fail(`coach: network code in ${net.map((f) => relative(ROOT, f)).join(', ') || '-'}; URLs ${urls.map(([f, u]) => f + ' ' + u).join(', ') || '-'}; proxy URL in ${proxy.map((f) => relative(ROOT, f)).join(', ') || '-'}${urlOk ? '' : '; kit.json coach.url is not a wawiwa-activities page: ' + COACH_URL}`)
     : ok(`coach: no network code and no URL in ${coachFiles.length} src/coach files (one transport, ask()); the live page ${COACH_URL || '(none: offline tips)'} from kit.json; no proxy URL in src, index.html or content`);
-  const frameSrc = COACH_URL ? new URL(COACH_URL).origin : "'none'";
-  const CSP = `default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src ${frameSrc}; object-src 'none'; base-uri 'self'; form-action 'none'`;
+  const frameSrc = "'self'" + (COACH_URL ? ' ' + new URL(COACH_URL).origin : ''); // (kit 0.3.1: 'self' for a same-origin game iframe)
+  const CSP = `default-src 'self'; img-src 'self' data:; media-src 'self' https://player.vimeo.com https://*.vimeocdn.com; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src ${frameSrc}; object-src 'none'; base-uri 'self'; form-action 'none'`;
   const csp = read(join(ROOT, 'index.html')).match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
-  csp === CSP ? ok(`CSP: frame-src ${frameSrc} (the live coach), the rest strict`) : fail(`CSP is ${csp}`);
+  csp === CSP ? ok(`CSP: media-src 'self' and Vimeo (kit 0.3.2), frame-src ${frameSrc} (the lesson itself${COACH_URL ? ' and the live coach' : ''}), the rest strict`) : fail(`CSP is ${csp}`);
   const lines = content.ui.coach?.lines || {};
   const slice = content.lesson.slice.map((id) => content.screens.find((s) => s.id === id));
   const bad = [];

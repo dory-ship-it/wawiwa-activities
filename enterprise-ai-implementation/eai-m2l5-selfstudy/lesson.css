@@ -1,4 +1,4 @@
-﻿/*
+/*
  * EAI M2 L3's own look, on top of the kit (src/base.css) and the Implementor profile (src/profiles/eai.css).
  * Never a screen id: the lesson's own screen types (templates/) and named options only.
  *
@@ -9,28 +9,7 @@
  *          chapter fills (Noy, 23 Nov 2026).
  */
 
-/* ---------- six-stations (moduleMap, O2): Module 2 has six lessons ----------
-   The kit's module map spaces its stations for five at most (src/templates/intro.js: PITCH 215.04, STATION_W 204.8),
-   so six ran edge to edge and the caret under station 6 left the stage. Until the kit computes the pitch from the
-   number of stations (noted in _selfstudy-kit/REPORT.md), this option lays six stations over the panel's width:
-   station 170 px, pitch 181.04 px (5 x 181.04 + 170 = 1075.2, the panel's width), and the caret under the open one. */
-.w-stage[data-styles~="six-stations"] .w-map-tabs { width: 1075.2px !important; }
-.w-stage[data-styles~="six-stations"] .w-map-tab { width: 170px; }
-.w-stage[data-styles~="six-stations"] .w-map-tab:nth-of-type(1) { left: 0 !important; }
-.w-stage[data-styles~="six-stations"] .w-map-tab:nth-of-type(2) { left: 181.04px !important; }
-.w-stage[data-styles~="six-stations"] .w-map-tab:nth-of-type(3) { left: 362.08px !important; }
-.w-stage[data-styles~="six-stations"] .w-map-tab:nth-of-type(4) { left: 543.12px !important; }
-.w-stage[data-styles~="six-stations"] .w-map-tab:nth-of-type(5) { left: 724.16px !important; }
-.w-stage[data-styles~="six-stations"] .w-map-tab:nth-of-type(6) { left: 905.2px !important; }
 /* the lines: done from station 1 to today (station 3), to come from today to station 6 */
-.w-stage[data-styles~="six-stations"] .w-map-line-done { left: 85px !important; width: 362.08px !important; }
-.w-stage[data-styles~="six-stations"] .w-map-line:not(.w-map-line-done) { left: 447.08px !important; width: 543.12px !important; }
-.w-stage[data-styles~="six-stations"] .w-main:has(.w-map-tab:nth-of-type(1)[aria-selected="true"]) .w-map-caret { left: 73.48px !important; }
-.w-stage[data-styles~="six-stations"] .w-main:has(.w-map-tab:nth-of-type(2)[aria-selected="true"]) .w-map-caret { left: 254.52px !important; }
-.w-stage[data-styles~="six-stations"] .w-main:has(.w-map-tab:nth-of-type(3)[aria-selected="true"]) .w-map-caret { left: 435.56px !important; }
-.w-stage[data-styles~="six-stations"] .w-main:has(.w-map-tab:nth-of-type(4)[aria-selected="true"]) .w-map-caret { left: 616.6px !important; }
-.w-stage[data-styles~="six-stations"] .w-main:has(.w-map-tab:nth-of-type(5)[aria-selected="true"]) .w-map-caret { left: 797.64px !important; }
-.w-stage[data-styles~="six-stations"] .w-main:has(.w-map-tab:nth-of-type(6)[aria-selected="true"]) .w-map-caret { left: 978.68px !important; }
 
 /* ---------- calm (any presentation screen that builds up): everything is there on arrival ----------
    Noy, 23 Nov 2026, on O2: too much moving at once at the start (the stations one by one, the line drawing, the
@@ -1021,7 +1000,6 @@
 .m-gate-idea { padding: 14px 18px 16px; gap: 8px; } .m-gate-draw { height: 86px; } .m-gate-svg { height: 86px; } .m-gate-idea p { font-size: 17px; }
 
 /* B1, F4: one heading, a little lower */
-.w-main[data-layout="video"] .w-video-head { margin-top: 14px; }
 
 /* the card's tab: a clear name in white on turquoise, not small grey */
 .m-oc-tab { height: 38px; top: -36px; padding: 0 20px; background: var(--wl-turquoise); color: var(--wl-o1-ground); font-size: 18px; }
@@ -1103,15 +1081,8 @@
 .m-prep-people .m-contact { padding: 7px 14px; }
 /* E1: the lesson's player, small; the build-up slower */
 @media (prefers-reduced-motion: no-preference) { .m-lib-in { animation-duration: .8s; } }
-.m-lib-player { --v-ctrl: 48px; width: 660px; border-radius: 15.36px; box-shadow: var(--wl-float-shadow); }
-.m-lib-player .w-frame { width: 660px; }
-.m-lib-player[data-phase="playing"] .w-bigplay { display: none; }
-.m-lib-player:fullscreen { display: flex; flex-direction: column; width: 100%; background: var(--wl-o1-ground); }
-.m-lib-player:fullscreen .w-frame { flex: 1 1 auto; width: 100%; min-height: 0; aspect-ratio: auto; border-radius: 0; }
-.m-lib-player:fullscreen .w-controls { flex: none; height: 64px; border-radius: 0; }
 .m-lib-right { top: 26px; }/* F4 (and B1, the same frame): a film with one heading: the heading sits lower in its own block, nearer the film
    (the block keeps its height, so the frame and the bar do not move) */
-.w-video-head > .w-instruction:only-child { margin-top: 28px; }
 /* F0: each column centred (drawing, number, name, line): the page reads centred, not pulled left; words on the drawings */
 .m-t3-col { justify-items: center; text-align: center; }
 .m-t3-draw2 .lb { fill: var(--wl-white); font: 700 14px var(--wl-font-ui); text-anchor: middle; }
@@ -1448,14 +1419,9 @@
 .m-wc { top: 204px; }
 /* fix (round 5): the one-heading film moves its heading with padding, not a margin (a margin collapsed through the head
    block and pushed the whole player down into Previous / Next); E3's parts start under its context line */
-.w-video-head > .w-instruction:only-child { margin-top: 0; }
-.w-video-head:has(> .w-instruction:only-child) { box-sizing: border-box; padding-top: 28px; }
 .m-parts-wrap { top: 200px; }
 /* ---------- round 6 (29 Nov 2026, Noy's notes from the review page) ---------- */
 /* films: "Watch:" bold, the rest regular, on one line, with room under it */
-.w-video-head .w-instruction { font-weight: 500; font-size: 26px; letter-spacing: -.2px; }
-.w-video-head .w-instruction b { font-weight: 800; }
-.w-video-head:has(> .w-instruction:only-child) { padding-top: 22px; }
 /* F3 and F5: the head's text a little higher in the head */
 .m-fish .m-fish-head, .w-stage[data-ground="dots"] .m-fish .m-fish-head { transform: translateY(-68%); }
 .m-fish-sort .m-fish .m-fish-head, .w-stage[data-ground="dots"] .m-fish-sort .m-fish .m-fish-head { transform: translateY(-63%); }
@@ -1535,7 +1501,6 @@
 .w-main[data-layout="ocard"] .m-oc-pain p { font-size: 20px; }
 /* tests (30 Nov 2026) */
 /* B1 at its stop: the film's bar stays above Previous / Next */
-.w-main[data-layout="video"] .w-video-head { margin-top: 0; }
 /* H1: a stamped document is a full 44px target */
 
 
@@ -1615,7 +1580,7 @@
 .m-lib-right { top: 72px; }
 /* E1, 2 Dec 2026: the kit's player bar is taller now, so "Open the library" reached the Previous / Next row; the film a
    little narrower keeps its top level with the heading and the button above the row */
-.m-lib-right, .m-lib-player, .m-lib-player .w-frame { width: 620px; }
+.m-lib-right { width: 620px; }
 /* E2: "Open the library" in the heading is a link */
 .m-inline-link { color: rgb(26, 95, 180); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .m-inline-link:hover { color: var(--wl-navy); } .m-inline-link:focus-visible { outline: 3px solid var(--wl-navy); outline-offset: 2px; }
@@ -1757,9 +1722,6 @@
  
 
 
-/* own-tags (EAI M2 L5 O2, Noy 6 Dec 2026: show that Lesson 3 was self-study too): the module map's station line under
-   the name (station.title, here 'On your own') in teal ink and bold, so the run of self-study lessons reads on the map */
-[data-styles~="own-tags"] .w-map-title:not(:empty) { color: var(--wl-teal-ink); font-weight: 700; background: var(--wl-keypill-bg); border-radius: 999px; padding: 2px 12px; margin-top: 6px; display: inline-block; }
 
 /* ---------- guessFigure (templates/guessFigure.js; EAI M2 L5 O3, Noy chose sketch A, 6 Dec 2026) ----------
    Two panels side by side, one height, centred on the stage: the fact as a picture on dark glass (left), the
@@ -1945,7 +1907,7 @@
 [data-styles~="flip-tiles"] .w-tile:not([data-open="true"]) .w-tile-row { position: absolute; top: 10px; right: 10px; }
 
 /* four-roles (EAI M2 L5 D2: four kinds of value instead of the two roles the voices screen was built for): the panel wider, the four answers in one row in every state, clear of the nav row */
-[data-styles~="four-roles"] .w-vc-panel { width: 1120px; margin-left: -560px; bottom: 82px; }
+[data-styles~="four-roles"] .w-vc-panel { width: 1120px; margin-left: -560px; }
 [data-styles~="four-roles"] .w-vc-roles, [data-styles~="four-roles"] .w-vc-panel[data-answered="true"] .w-vc-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 [data-styles~="four-roles"] .w-vc-role-btn, [data-styles~="four-roles"] .w-vc-panel[data-answered="true"] .w-vc-role-btn { min-width: 0; min-height: 46px; font-size: 17px; }
 
@@ -2160,3 +2122,180 @@
 .m-pr-text { font-size: 14px; line-height: 1.45; padding: 10px 14px; }
 .m-pr-side .w-input { height: 62px; }
 .m-pr-foot { padding: 4px 14px 8px; }
+/* roiBuilder round 4 (Noy, 7 Dec 2026: Save looked stuck): the reason Save is locked reads as a notice, with the way back when the baseline is missing */
+.m-rb-wait { padding: 8px 12px; border-radius: 10px; background: var(--wl-keypill-bg); color: var(--wl-teal-ink); font-weight: 700; }
+.m-rb-block { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; }
+.m-rb-back { flex: none; }
+
+/* ---------- valueCards (D1): eight photo cards that turn over, each back told its own way (LAY-27) ---------- */
+.w-main[data-layout="valueCards"] .m-vc-wrap { position: absolute; left: 64px; right: 64px; top: 236px; bottom: 92px; display: flex; flex-direction: column; gap: 10px; }
+.m-vc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.m-vc-count { margin: 0; font: 700 16px var(--wl-font-ui); color: var(--wl-aqua-text); }
+.m-vc-grid { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.m-vc-card { position: relative; perspective: 1200px; min-height: 0; }
+.m-vc-inner { position: absolute; inset: 0; transform-style: preserve-3d; }
+.m-vc-front, .m-vc-back { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.m-vc-front { border: 1px solid rgba(90, 179, 170, .45); background: rgba(10, 31, 44, .92); }
+.m-vc-photo { position: absolute; inset: 0; background-size: cover; }
+.m-vc-front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6, 20, 30, .92) 0%, rgba(6, 20, 30, .35) 45%, transparent 70%); }
+.m-vc-name { position: absolute; left: 14px; right: 40px; bottom: 12px; z-index: 1; font: 800 18px/1.2 var(--wl-font-ui); color: var(--wl-ps-cream); }
+.m-vc-turn { position: absolute; right: 12px; bottom: 12px; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--wl-turquoise); color: var(--wl-navy); }
+.m-vc-back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--wl-ivory); border: 2px solid var(--wl-turquoise); }
+.m-vc-back-name { font: 800 16px/1.2 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.m-vc-line { font: 600 15px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
+.m-vc-card[data-open="true"] .m-vc-inner { transform: rotateY(180deg); }
+.m-vc-grid[data-still="true"] .m-vc-back { transform: none; visibility: hidden; }
+.m-vc-grid[data-still="true"] .m-vc-card[data-open="true"] .m-vc-inner { transform: none; }
+.m-vc-grid[data-still="true"] .m-vc-card[data-open="true"] .m-vc-back { visibility: visible; }
+.m-vc-grid[data-still="true"] .m-vc-card[data-open="true"] .m-vc-front { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { .m-vc-inner { transition: transform .5s cubic-bezier(.2, .7, .2, 1); } }
+.m-vc-card[data-seen="true"]:not([data-open="true"]) .m-vc-turn { background: var(--wl-ps-cream); }
+.m-vc-flip { position: absolute; inset: 0; z-index: 2; border: 0; border-radius: 14px; background: transparent; cursor: pointer; }
+.m-vc-flip:focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 3px; }
+.m-vc-card[data-open="true"] .m-vc-flip { bottom: auto; height: 40px; }
+.m-vc-bars { display: grid; gap: 5px; margin-top: 2px; }
+.m-vc-bar { display: grid; grid-template-columns: 1fr; gap: 1px; font: 600 12.5px/1.2 var(--wl-font-ui); color: var(--wl-text-2); }
+.m-vc-bar-track { height: 10px; border-radius: 5px; background: var(--wl-line); overflow: hidden; }
+.m-vc-bar-track i { display: block; height: 100%; width: var(--w); border-radius: 5px; background: var(--wl-coral); }
+.m-vc-bar-track i[data-n="1"] { background: var(--wl-teal-ink); }
+.m-vc-bar b { font-size: 14px; color: var(--wl-ink); }
+.m-vc-draw { width: 100%; height: 70px; }
+.m-vc-axis { stroke: var(--wl-card-line); stroke-width: 1.5; }
+.m-vc-slow { fill: none; stroke: var(--wl-card-line); stroke-width: 3; stroke-dasharray: 5 5; }
+.m-vc-fast { fill: none; stroke: var(--wl-teal-ink); stroke-width: 3.5; stroke-linecap: round; }
+.m-vc-t-slow, .m-vc-t-fast { font: 700 14px var(--wl-font-ui); }
+.m-vc-t-slow { fill: var(--wl-text-2); }
+.m-vc-t-fast { fill: var(--wl-teal-ink); }
+.m-vc-voice { display: flex; gap: 8px; align-items: flex-start; margin-top: 2px; font: 600 13.5px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
+.m-vc-voice b { display: block; color: var(--wl-teal-ink); }
+.m-vc-play { position: relative; z-index: 3; flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--wl-navy); color: var(--wl-white); cursor: pointer; }
+.m-vc-key { margin: 0; font: 800 18px/1.3 var(--wl-font-ui); color: var(--wl-turquoise); }
+/* valueCards round 2: the open card grows over its neighbour (down on the top row, up on the bottom row), so a chart, a drawing or a voice line has room */
+.m-vc-card[data-open="true"] { z-index: 5; }
+.m-vc-card[data-open="true"]:nth-child(-n+4) .m-vc-inner { bottom: -62%; }
+.m-vc-card[data-open="true"]:nth-child(n+5) .m-vc-inner { top: -62%; }
+.m-vc-card[data-open="true"]:nth-child(n+5) .m-vc-flip { top: -62%; }
+.m-vc-back { box-shadow: 0 18px 40px rgba(0, 0, 0, .45); gap: 8px; padding: 14px 16px; }
+.m-vc-draw { height: 96px; }
+.m-vc-voice { font-size: 14px; }
+
+/* ---------- kpiTiles (G3) and memoPage (H2): Noy's sketches 1 and 2, 7 Dec 2026 ---------- */
+.m-kt-headrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.w-main[data-layout="kpiTiles"] .m-kt-wrap, .w-main[data-layout="memoPage"] .m-mp-wrap { position: absolute; left: 64px; right: 64px; top: 232px; bottom: 92px; display: flex; flex-direction: column; gap: 12px; }
+.m-kt-tiles { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.m-kt-tile { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 16px; border: 1px solid rgba(90, 179, 170, .45); background: rgba(10, 31, 44, .92); }
+.m-kt-tile[data-id="guardrail"] { border-color: var(--wl-coral); }
+.m-kt-kind { display: flex; justify-content: space-between; margin: 0; font: 600 15px var(--wl-font-ui); color: var(--wl-aqua-text); }
+.m-kt-kind b { font-weight: 800; color: var(--wl-turquoise); }
+.m-kt-tile[data-id="guardrail"] .m-kt-kind b { color: var(--wl-coral); }
+.m-kt-catches { margin: 0; font: 800 19px/1.25 var(--wl-font-ui); color: var(--wl-ps-cream); }
+.m-kt-label { margin-top: 4px; font: 700 14px var(--wl-font-ui); color: var(--wl-glass-text); }
+.m-kt-in { width: 100%; }
+.m-kt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.m-kt-chip { min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(90, 179, 170, .6); background: transparent; color: var(--wl-glass-text); font: 600 14px var(--wl-font-ui); cursor: pointer; }
+.m-kt-chip:hover { border-color: var(--wl-turquoise); color: var(--wl-ps-cream); }
+.m-kt-bar { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+.m-kt-band { flex: 1; min-width: 0; }
+.m-kt-band .w-band { position: static; width: auto; margin: 0; }
+.m-mp-page { flex: 1; align-self: center; width: min(100%, 1000px); display: flex; flex-direction: column; gap: 10px; padding: 18px 26px 20px; border-radius: 4px; background: var(--wl-white); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); border-top: 6px solid var(--wl-turquoise); }
+.m-mp-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--wl-card-line); }
+.m-mp-title { font: 800 20px var(--wl-font-ui); letter-spacing: .18em; color: var(--wl-ink); }
+.m-mp-tofrom { display: flex; gap: 10px; font: 600 15px var(--wl-font-ui); color: var(--wl-text-2); }
+.m-mp-tofrom i { font-style: normal; }
+.m-mp-rerow { display: flex; align-items: center; gap: 10px; }
+.m-mp-relabel { font: 800 16px var(--wl-font-ui); color: var(--wl-ink); }
+.m-mp-re { flex: 1; min-width: 0; padding: 6px 4px; border: 0; border-bottom: 2px solid var(--wl-card-line); background: transparent; font: 700 17px var(--wl-font-ui); color: var(--wl-ink); }
+.m-mp-re:focus { outline: none; border-bottom-color: var(--wl-teal-ink); }
+.m-mp-patterns { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.m-mp-plabel { font: 700 14px var(--wl-font-ui); color: var(--wl-text-2); }
+.m-mp-chip { min-height: 34px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--wl-card-line); background: var(--wl-white); color: var(--wl-ink); font: 600 15px var(--wl-font-ui); cursor: pointer; }
+.m-mp-chip[aria-checked="true"] { border: 2px solid var(--wl-teal-ink); background: var(--wl-keypill-bg); color: var(--wl-teal-ink); }
+.m-mp-lines { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.m-mp-page[data-n="4"] .m-mp-lines { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.m-mp-part { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.m-mp-label { font: 800 15px var(--wl-font-ui); color: var(--wl-teal-ink); }
+.m-mp-line { flex: 1; min-height: 80px; resize: none; padding: 8px 10px; border: 1px solid var(--wl-card-line); border-radius: 8px; background: var(--wl-ivory); font: 400 16px/1.45 var(--wl-font-ui); color: var(--wl-ink); }
+.m-mp-line:focus { outline: 2px solid var(--wl-teal-ink); outline-offset: 1px; }
+/* memoPage round 2: the page and Save sit clear of the footer */
+.w-main[data-layout="memoPage"] .m-mp-wrap { top: 214px; bottom: 108px; }
+.m-mp-line { min-height: 70px; }
+
+/* ---------- gameStage (C3, The Break-even Run, 7 Dec 2026): the engine game at 16:9 in the main zone, a poster and Play
+   first; under it the label, the task line and the feedback band ---------- */
+.w-main[data-layout="gameStage"] .m-gs-wrap { position: absolute; left: 24px; right: 24px; top: 12px; bottom: 70px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.m-gs-game { position: relative; flex: 1; min-height: 0; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 16px; overflow: hidden; background: var(--wl-navy);
+  box-shadow: 0 0 0 1px rgba(90, 179, 170, .45), 0 0 28px rgba(90, 179, 170, .25); }
+.m-gs-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.m-gs-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.m-gs-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9) brightness(.72); }
+.m-gs-play { position: relative; font-size: 22px; padding: 16px 30px; gap: 10px; }
+.m-gs-foot { width: 100%; display: flex; align-items: center; gap: 16px; min-height: 40px; }
+.m-gs-label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 700 15px/1 var(--wl-font-ui); color: var(--wl-turquoise); white-space: nowrap; }
+.m-gs-foot .w-instruction { margin: 0; font: 700 20px/1.2 var(--wl-font-ui); color: var(--wl-white); white-space: nowrap; }
+.m-gs-band { flex: 1; min-width: 0; }
+.m-gs-band .w-band { position: static; width: auto; margin: 0; }
+
+/* ---------- test:fit round (10 Dec 2026): every control at least 44 px, no text under 14 px, readable contrast ---------- */
+.m-wish-chip .m-wish-add { color: var(--wl-white); }
+.m-be-range { height: 44px; }
+.m-rt-row { min-height: 44px; }
+.m-vc-flip { min-height: 44px; }
+.m-vc-play, .m-cr-play { width: 44px; height: 44px; min-width: 44px; }
+.m-vc-bar, .m-vc-axis, .m-vc-draw text, .m-vc-draw span { font-size: 14px; }
+.m-pn-part { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; }
+.m-kt-chip, .m-mp-chip { min-height: 44px; display: inline-flex; align-items: center; }
+.m-mp-re { min-height: 44px; }
+.m-rb-help { font-size: 14px; }
+/* the chart's words are drawn in white (fill); the CSS colour says so too, so the contrast check reads them right */
+.m-rc-axis text, .m-rc-legend text, .m-rc-tag { color: var(--wl-white); }.m-vc-bar *, .m-vc-bar-label { font-size: 14px; }
+/* D1: a bottom-row card opens upward over the card above it; that card steps out of the way while it is covered */
+.m-vc-grid:has(> .m-vc-card:nth-child(5)[data-open="true"]) > .m-vc-card:nth-child(1),
+.m-vc-grid:has(> .m-vc-card:nth-child(6)[data-open="true"]) > .m-vc-card:nth-child(2),
+.m-vc-grid:has(> .m-vc-card:nth-child(7)[data-open="true"]) > .m-vc-card:nth-child(3),
+.m-vc-grid:has(> .m-vc-card:nth-child(8)[data-open="true"]) > .m-vc-card:nth-child(4) { visibility: hidden; }
+/* G2: with the help lines (support) or the change-budget notice the sheet ran under Previous / Next: tighter results */
+.m-rb-form[data-part="payback"] .m-rb-out { margin-top: 6px; gap: 4px; }
+.m-rb-form[data-part="payback"] .m-rb-row { padding: 4px 12px; }
+.m-rb-form[data-part="payback"] .m-rb-label { min-height: 32px; }/* spacing round (10 Dec 2026): nothing runs into the nav row or the top bar after the 44 px targets */
+.m-be-panel { gap: 6px; padding: 14px 20px; }
+.m-be-task { font-size: 18px; }
+.m-mp-line { min-height: 60px; }
+.m-mp-page { gap: 8px; padding: 14px 26px 16px; }
+.w-main[data-layout="cfoRoom"] .m-cr-wrap, .w-main[data-layout="cfoRoom"] > .m-cr-grid { bottom: 100px; }
+.m-cr-panel { gap: 8px; padding: 16px 22px; }.w-main[data-layout="breakEven"] .m-be-wrap { align-items: start; }
+.m-be-panel { align-self: start; }/* C1b: with 44 px sliders the done panel ran 18 px into Previous / Next: slider rows tighter (the hit area stays 44 px) */
+.m-be-slider { row-gap: 0; }
+.m-be-range { margin: -6px 0 -8px; }
+.m-be-panel .w-band { margin-top: -2px; }/* G2 (support) and H3 (stretch) reached the top bar: the sheet a little tighter at top and bottom, the body a little higher */
+.w-sheet:has(.m-pr-two), .w-sheet:has(.m-rb-form[data-part="payback"]) { padding-top: 18px; padding-bottom: 16px; }
+.m-pr-two { margin-top: -10px; }/* kit 0.3.x places the main region under the top bar (81 px lower than before): G3 and H2 take the room between the
+   heading and Previous / Next again, so the 44 px chips and the "Saved" card fit and never cover the buttons */
+.w-main[data-layout="kpiTiles"] .m-kt-wrap { top: 203px; bottom: 71px; }
+.w-main[data-layout="memoPage"] .m-mp-wrap { top: 190px; bottom: 71px; }
+.m-kt-bar { align-items: flex-end; }
+.m-kt-chips { gap: 6px; }
+.m-kt-chip { padding: 0 10px; font-size: 14px; }
+/* the saved card and the longer CFO-room answers: a little more room above Previous / Next */
+.w-main[data-layout="kpiTiles"] .m-kt-wrap, .w-main[data-layout="memoPage"] .m-mp-wrap { bottom: 82px; }
+.m-kt-band .w-strip, .m-mp-wrap .w-strip { padding-top: 6px; padding-bottom: 6px; }
+.w-main[data-layout="cfoRoom"] .m-cr-wrap { bottom: 106px; }
+/* H3 with four fields (stretch): shorter boxes, the prompt scrolls inside its card */
+.m-pr-side .w-input { min-height: 46px; height: 46px; }
+.m-pr-card { max-height: 300px; overflow: auto; }
+.m-cr-opt { min-height: 44px; padding: 6px 12px; font-size: 16px; line-height: 1.3; }
+.m-kt-tile { gap: 6px; padding: 12px 16px; }
+.m-kt-in { height: 46px; }
+.m-mp-line { min-height: 52px; }
+.m-mp-page { gap: 6px; }.m-mp-line { min-height: 46px; }
+.m-mp-head { padding-bottom: 4px; }
+.m-pr-card { max-height: 260px; }
+.w-sheet:has(.m-rb-form[data-part="payback"]) { padding-top: 12px; padding-bottom: 12px; }.m-pr-card { max-height: 220px; }
+.m-rb-form[data-part="payback"] .m-rb-fields { gap: 4px 12px; }
+.w-main[data-layout="memoPage"] .m-mp-wrap { bottom: 92px; }.m-pr-side { gap: 6px; }
+.m-pr-side .w-actionbar { margin-top: 0; }.w-main[data-layout="memoPage"] .m-mp-wrap { top: 166px; }.w-main[data-layout="memoPage"] .m-mp-wrap { top: 184px; }
+.m-mp-line { min-height: 40px; }
+.m-mp-page { padding-top: 10px; padding-bottom: 12px; }/* F3: four copy cards (the KPIs and the red team added) in one row, so the sheet stays under the top bar */
+.w-main .w-copy-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* H3: the line that says what Copy adds (the learner's rows are in the copied text, not on the card) */
+.m-pr-adds { margin: 0; padding: 6px 16px 10px; font: 600 14px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.m-pr-card { max-height: none; }

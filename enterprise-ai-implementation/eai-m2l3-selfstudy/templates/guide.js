@@ -8,10 +8,10 @@
 // player (the large Play disc on the picture, then the bar under it: play / pause, time, seek, speed, sound, full
 // screen), the same classes and speeds as the films (src/templates/video.js, src/speeds.js). No captions: it is silent.
 // Content: eyebrow, lead, steps [text], video { src, poster, label, alt, duration }, open { label, href }, delay (ms).
-import { h, fmt, reducedMotion } from '../src/util.js?v=963a8c0a';
-import { glyph, icon } from '../src/icons.js?v=963a8c0a';
-import { layout, focusHead } from '../src/templates/stage.js?v=963a8c0a';
-import { SPEEDS, readRate, keepRate } from '../src/speeds.js?v=963a8c0a';
+import { h, fmt, reducedMotion } from '../src/util.js?v=9f7d5a22';
+import { glyph, icon } from '../src/icons.js?v=9f7d5a22';
+import { layout, focusHead } from '../src/templates/stage.js?v=9f7d5a22';
+import { SPEEDS, readRate, keepRate } from '../src/speeds.js?v=9f7d5a22';
 
 const mmss = (t) => { const s = Math.max(0, Math.floor(t || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
@@ -51,7 +51,7 @@ function player(ctx, v) {
   applyRate();
   const muteBtn = h('button', { class: 'w-tool w-mute', type: 'button', 'aria-label': t.mute, 'aria-pressed': 'true' }, glyph('g-muted', { size: 24 }));
   muteBtn.addEventListener('click', () => { vid.muted = !vid.muted; muteBtn.setAttribute('aria-pressed', String(vid.muted)); muteBtn.replaceChildren(glyph(vid.muted ? 'g-muted' : 'g-volume', { size: 24 })); });
-  const col = h('div', { class: 'm-lib-player', dataset: { phase: 'ready' } });
+  const col = h('div', { class: 'm-lib-player w-player-col', dataset: { phase: 'ready' } });
   const fsBtn = document.fullscreenEnabled ? h('button', { class: 'w-tool w-fs', type: 'button', 'aria-label': t.fullscreen, 'aria-pressed': 'false' }, icon('maximize', { size: 24 })) : null;
   const onFull = () => { if (!fsBtn) return; const on = document.fullscreenElement === col; fsBtn.setAttribute('aria-pressed', String(on)); fsBtn.setAttribute('aria-label', on ? t.exitFullscreen : t.fullscreen); };
   if (fsBtn) { fsBtn.addEventListener('click', () => { if (document.fullscreenElement === col) document.exitFullscreen().catch(() => {}); else col.requestFullscreen().catch(() => {}); }); document.addEventListener('fullscreenchange', onFull); }

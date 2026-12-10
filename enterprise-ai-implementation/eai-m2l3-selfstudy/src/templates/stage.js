@@ -10,13 +10,79 @@
 //                multi-select), and paint() for their selected / correct / wrong states
 //   showMe       the "Show me" outline button with the hand
 // Each template builds its own layout inside zones.main from these parts; layout() names it.
-import { h, nextId } from '../util.js?v=963a8c0a';
-import { glyph } from '../icons.js?v=963a8c0a';
+import { h, nextId } from '../util.js?v=9f7d5a22';
+import { glyph } from '../icons.js?v=9f7d5a22';
 
 // layout(ctx, name, ...children): set main's layout and fill it
 export function layout(ctx, name, ...children) {
   ctx.zones.main.dataset.layout = name;
   ctx.zones.main.append(...children.flat().filter(Boolean));
+}
+
+/* ---------- kit 0.3.0: one frame for every screen type (KIT-FIX-PLAN A2, A3; base.css "kit 0.3.0") ---------- */
+const flat = (x) => [].concat(x ?? []).flat(Infinity).filter(Boolean);
+
+// head(ctx, { eyebrow, icon, context, action, tools, className }): the shared head, in one order: the eyebrow pill
+// (optional, with its icon), the context line (a tag above the h1, never small print), the h1 (zones.instruction), the
+// action line under it (optional). tools (a "Show me how" button, a count) go in its right slot; a template that makes
+// its tools later appends them to head.querySelector('.w-head-tools'). eyebrowClass 'w-key-label' keeps the key-idea pill.
+export function head(ctx, { eyebrow = null, icon = 'learn', eyebrowClass = 'w-eyebrow', context = null, action = null, tools = null, className = '' } = {}) {
+  const pill = eyebrow ? h('p', { class: eyebrowClass }, icon ? glyph(icon, { size: 23.04 }) : null, h('span', {}, eyebrow)) : null;
+  return h('header', { class: ('w-head w-focus-head ' + className).trim() },
+    h('div', { class: 'w-head-text' }, pill, context ? h('p', { class: 'w-context' }, context) : null, ctx.zones.instruction,
+      action ? h('p', { class: 'w-head-action' }, action) : null),
+    h('div', { class: 'w-head-tools' }, flat(tools)));
+}
+
+// frame(ctx, name, { kind, head, body, aside, feedback, panel, extra }): the screen in the one frame.
+//   kind 'focus' (default): a presentation head on the ground (an eyebrow or key pill and the idea: h1 --wl-h1-focus),
+//     the body region under it, 32 px under the head's real bottom (a grid row-gap), centred when it is shorter than the
+//     region; aside: a column beside the body.
+//   kind 'stage': the same frame for a task that works across the stage (sort, flags, tiles, highlight, gauge): h1
+//     --wl-h1-panel, so the work area keeps its room.
+//   kind 'panel': one panel (panel 'light' or 'dark') holding the head, the body and the feedback card, centred in the
+//     region (h1 --wl-h1-panel); aside: a block beside the panel (a figure, a photo card).
+//   head: an element from head(), or its options (an object); body: an element or a list; feedback: an element for the
+//     feedback card (focus; default none: the type places zones.band itself), or true in a panel (zones.band at its foot);
+//   extra: parts placed on purpose (the Check dock, live regions), appended to main outside the frame.
+// Returns { main, head, body, panel }.
+export function frame(ctx, name, { kind = 'focus', head: hd = {}, body = [], aside = null, feedback = null, panel = 'light', extra = [] } = {}) {
+  const main = ctx.zones.main;
+  main.dataset.layout = name;
+  main.dataset.frame = kind;
+  // (kit 0.3.1: head false = no head row: the screen's h1 is inside its own panel, which the body region centres)
+  const headEl = hd === false ? null : hd instanceof Node ? hd : head(ctx, hd || {});
+  if (kind === 'panel' && headEl) headEl.classList.remove('w-focus-head'); // (the focus head's colours are for a head on the ground)
+  const parts = flat(body);
+  const fb = feedback === true ? ctx.zones.band : feedback;
+  if (kind === 'panel') {
+    const inner = h('div', { class: 'w-panel-body' }, parts);
+    const sheetEl = h('section', { class: 'w-sheet w-frame-panel', dataset: { tone: panel || 'light' } }, headEl, inner, fb || null);
+    const bodyEl = h('div', { class: 'w-body' }, aside ? h('div', { class: 'w-body-aside' }, flat(aside)) : null, sheetEl);
+    main.append(bodyEl, ...flat(extra));
+    return { main, head: headEl, body: bodyEl, panel: sheetEl };
+  }
+  const bodyEl = aside
+    ? h('div', { class: 'w-body', dataset: { aside: 'true' } }, h('div', { class: 'w-body-main' }, parts, fb || null), h('div', { class: 'w-body-aside' }, flat(aside)))
+    : h('div', { class: 'w-body' }, parts, fb || null);
+  main.append(...flat([headEl, bodyEl]), ...flat(extra));
+  return { main, head: headEl, body: bodyEl, panel: null };
+}
+
+// kit 0.3.1: placedSide(ctx): this screen's own content follows the photo's place (it moves to the photo's calm side), so
+// the ground keeps the placed veil (dark on that side, the photo sharper on the other). Only a layout that really moves
+// to the side calls it (the DM closing key line, twoCols, quiz, poll); a centred screen never does, so its photo keeps the
+// uniform veil whatever its place says (base.css "PL1").
+export const placedSide = (ctx) => { ctx.zones.main.dataset.photoSide = 'true'; };
+
+// ctx.shell({ head, body, aside, panel, kind, feedback, extra, name }) for a lesson's own templates (bound in
+// src/engine.js): the shared head, the body region, an optional light or dark panel (panel: 'light' | 'dark'; none = the
+// frame on the ground, kind 'stage' for a task (default) or 'focus' for a presentation screen) and the feedback slot
+// (feedback: true = the standard feedback card under the body, in the panel or in the region).
+export function shell(ctx, { name = null, head: hd = {}, body = [], aside = null, panel = null, kind: k = 'stage', feedback = true, extra = [] } = {}) {
+  const kind = panel ? 'panel' : k;
+  const fb = feedback === true ? (panel ? true : h('div', { class: 'w-float w-frame-fb' }, ctx.zones.band)) : feedback;
+  return frame(ctx, name || ctx.screen.template, { kind, head: hd, body, aside, feedback: fb, panel, extra });
 }
 
 // sheet('right w-sheet-46', ...children) or sheet('focus', ...): the panel
@@ -85,9 +151,10 @@ export const ruleLabel = (text, className = '') => h('p', { class: ('w-label ' +
 
 // Privacy line (the frames' lock + text) with an id inputs point aria-describedby at; a part of kind
 // "note" (NL3 S17B) is the same line without the lock
+// kit 0.3.1 (KIT-FIX-PLAN A7): no lone lock icon: the line's words say it (a lock beside Save read as a locked control)
 export function privacyLine(part) {
   const id = nextId('w-privacy');
-  return { id, el: h('p', { class: 'w-privacy', id }, part.kind === 'note' ? null : glyph('g-lock', { size: 19.2 }), h('span', {}, part.text)) };
+  return { id, el: h('p', { class: 'w-privacy', id, dataset: { kind: part.kind || 'privacy' } }, h('span', {}, part.text)) };
 }
 
 // Progress dots (S04 cards, S08 rounds, S21 items): done = teal fill, current = teal ring, to come =

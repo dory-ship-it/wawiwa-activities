@@ -8,7 +8,7 @@ export const MAX_SCREEN_WORDS = 45, MAX_FEEDBACK_WORDS = 25;
 // 35 words, its answer options NOT counted (choice labels and their lines, cards to sort, labels and flags
 // to place, tiles, the check's options); presentation screens keep 45. Feedback lines: 20 at most.
 export const MAX_PRACTICE_WORDS = 35, MAX_FEEDBACK_FX4 = 20;
-const PRESENTING = ['title', 'moduleMap', 'goals', 'opener', 'deliverable', 'concept', 'keyParts', 'keyColumns', 'video', 'podcastStage', 'result', 'end', 'closing'];
+const PRESENTING = ['title', 'moduleMap', 'goals', 'opener', 'deliverable', 'concept', 'keyParts', 'keyColumns', 'video', 'podcastStage', 'revealGame', 'result', 'end', 'closing'];
 export const isPractice = (s) => !s.presentation && !PRESENTING.includes(s.template) && !(s.template === 'bpmn' && s.variant === 'key');
 // DM M2 L2: a screen whose slide text is kept word for word by the work order may state its own limit and the
 // reason (screen.words: { max, why }); tools/check.mjs lists every such screen as a WARNING for Noy
@@ -24,10 +24,23 @@ const fieldText = (fields = []) => fields.flatMap((f) => [f.label, f.placeholder
 // an explain band (NL3): its label and items, or its one term and definition
 const bandText = (b) => (!b ? [] : typeof b === 'string' ? [b] : b.items ? [b.label, ...b.items.flatMap((x) => (typeof x === 'object' ? [x.term, x.text] : [x]))] : [b.term, b.text]);
 
+// kit 0.3.0: a lesson's own template reports its words (the template object's words(screen, { opt, content })), so it
+// is counted like a kit type (before 0.3.0 it counted 0). It returns its views, [[name, [strings]], ...], or one flat
+// list of strings (one view, named by the screen id). The h1 and buttons are left out, as everywhere; answer options go
+// through opt(), so a practice screen does not count them. Registered by src/engine.js (lessonTemplates) in the browser
+// and by tools/kit.mjs (lessonWords) in Node.
+const LESSON_WORDS = {};
+export const registerWords = (template, fn) => { LESSON_WORDS[template] = fn; };
+export const hasWords = (template) => typeof LESSON_WORDS[template] === 'function';
+
 // One entry per view the learner sees at once on screen s: [name, strings on screen]
 export function screenViews(s, content, { options = true } = {}) {
   // opt(list): answer options, left out of a practice screen's count (FX4)
   const opt = (list) => (options ? list : []);
+  if (LESSON_WORDS[s.template]) {
+    const v = LESSON_WORDS[s.template](s, { opt, content }) || [];
+    return v.length && Array.isArray(v[0]) && typeof v[0][0] === 'string' && Array.isArray(v[0][1]) ? v : [[s.id, v.flat(Infinity)]];
+  }
   // DM M2 L2 templates (src/templates/dm.js). Buttons and the h1 are excluded, as everywhere; chips to choose
   // are answer options (opt); a learner's own answers are not counted.
   if (s.template === 'bring') return [[s.id + ' all rows open', [s.eyebrow, ...s.head, ...s.rows.flatMap((r) => [r.bring, r.becomes, r.keyLine])]]];
@@ -66,6 +79,14 @@ export function screenViews(s, content, { options = true } = {}) {
   // kit 0.2.10: the podcast stage's points, names and sentences are the film's own cards (its cue file, like its captions):
   // not counted; the screen itself adds its eyebrow only
   if (s.template === 'podcastStage') return [[s.id, [s.eyebrow]]];
+  // kit 0.2.11: the reveal game: the game (the items' names on it), then one view per open card (its number, name and
+  // parts with their labels; the media's own drawn words are not counted). The summary table after the last card
+  // repeats the cards' own words (a recap of what was just read): not counted again
+  if (s.template === 'revealGame') {
+    const parts = s.parts || [{ key: 'text' }];
+    return [[s.id, s.items.map((it) => it.name)],
+      ...s.items.map((it) => [`${s.id} card ${it.id}`, [it.n, it.name, ...parts.flatMap((p) => (it[p.key] == null ? [] : [p.label, ...[].concat(it[p.key])]))]])];
+  }
   // the call's lines are its captions (as a film's captions, they are not counted): the screen itself shows the caller only
   if (s.template === 'call') return [[s.id, [s.eyebrow, s.call.caller]]];
   if (s.template === 'poll') return [[s.id, [s.eyebrow, s.quote, ...(s.list || []), ...opt(s.options.map((o) => o.label))]],
@@ -130,7 +151,7 @@ export function screenViews(s, content, { options = true } = {}) {
   if (s.template === 'title') return [[s.id, [s.program, s.kicker, s.sub, s.quote]]];
   if (s.template === 'moduleMap') {
     // the open lesson's panel shows its own line only (its title already sits on the open tab)
-    const stations = s.stations.flatMap((x) => [x.kicker, x.title]);
+    const stations = s.stations.flatMap((x) => [x.kicker, x.title, x.format]); // (kit 0.3.1: the format tag)
     return s.stations.map((x) => [`${s.id} ${x.id} open`, [s.eyebrow, s.line, ...stations, content.ui.moduleMap.today, x.text]]);
   }
   if (s.template === 'goals') return [[s.id, [s.eyebrow, s.deliverable.label, s.deliverable.text, ...s.goals.map((g) => g.label)]]];

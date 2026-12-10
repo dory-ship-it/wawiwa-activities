@@ -48,7 +48,9 @@ export function roiChart({ months = 6, labels }) {
 
   // draw({ invest, monthly, build, worstMonthly, yMax }): returns the break-even month (or null)
   function draw({ invest, monthly, build, worstMonthly = null, yMax }) {
-    const top = yMax || Math.max(invest * 1.6, monthly * Math.max(0, months - build), 1);
+    // a round top value ($1M, not $908K: student-agent review, 10 Dec 2026)
+    const nice = (v) => { const p = 10 ** Math.floor(Math.log10(v)); return [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((k) => k * p).find((n) => n >= v); };
+    const top = nice(yMax || Math.max(invest * 1.6, monthly * Math.max(0, months - build), 1));
     const y = (v) => H - B - Math.min(1, Math.max(0, v / top)) * (H - B - T);
     yTop.textContent = money(top);
     const pts = (mon) => { const p = []; for (let m = 0; m <= months; m += 0.25) p.push(`${x(m).toFixed(1)},${y(Math.max(0, m - build) * mon).toFixed(1)}`); return p.join(' '); };

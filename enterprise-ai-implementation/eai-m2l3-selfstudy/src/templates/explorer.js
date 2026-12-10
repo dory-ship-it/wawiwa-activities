@@ -3,10 +3,10 @@
 //   tiles   (S07)  NL2: on the Focus wash, a 4 x 2 grid of tiles that open in place; after all eight the
 //                  heading becomes the question and the tiles answer it (one question, two attempts).
 // Tracking: tiles = the field number of the first answer. Retries as retry events.
-import { h, fmt } from '../util.js?v=963a8c0a';
-import { glyph } from '../icons.js?v=963a8c0a';
-import { layout, arrowNav, paintAnswer } from './stage.js?v=963a8c0a';
-import { checkButton } from './decision.js?v=963a8c0a';
+import { h, fmt } from '../util.js?v=9f7d5a22';
+import { glyph } from '../icons.js?v=9f7d5a22';
+import { frame, arrowNav, paintAnswer } from './stage.js?v=9f7d5a22';
+import { checkButton } from './decision.js?v=9f7d5a22';
 
 export const explorer = {
   mount(ctx) {
@@ -73,13 +73,14 @@ function tiles(ctx) {
     steps: () => (phase === 'answer' || !demo ? [] : [{ el: demo.btn, tap: () => { demoWas = list.find((x) => x.btn.dataset.open === 'true') || null; list.forEach((y) => flip(y, y === demo)); }, hold: 1100 }]),
     restore: () => { if (phase !== 'explore') return; list.forEach((y) => flip(y, y === demoWas)); demoWas = null; } }) : null;
 
-  layout(ctx, 'tiles', h('div', { class: 'w-task-head' }, h('div', {}, zones.instruction, sub), h('span', { class: 'w-head-tools' }, g ? g.button : null)),
-    grid, h('div', { class: 'w-float w-float-tiles' }, zones.band));
+  // kit 0.3.0: the one frame (stage.js frame): the shared head (the counter line under the h1, "Show me how" right), the
+  // tiles centred in the body region, the feedback card under them
+  const { head: headEl } = frame(ctx, 'tiles', { kind: 'stage', head: { context: screen.context || null, tools: g ? g.button : null }, body: [grid, h('div', { class: 'w-float w-float-tiles' }, zones.band)] });
+  void headEl; // (kit 0.3.1, KIT-FIX-PLAN A7: no "3 of 8 opened" counter under the h1: each opened tile keeps its check)
   zones.setHintVisible(false); // the frame shows no hint line: the hint stays for screen readers
   zones.setFeedback({ state: 'hint', text: screen.hint });
-  // FX4: "3 of 8 opened" under the heading, and beside the locked Next what is still missing
+  // FX4: beside the locked Next what is still missing (kit 0.3.1: the counter under the heading is gone)
   const count = () => {
-    sub.textContent = fmt(ui.progress.opened, { i: visited.size, n: list.length });
     const left = list.length - visited.size;
     if (left) ctx.need(left === list.length ? ui.footer.need.tiles : fmt(left === 1 ? ui.footer.needTiles1 : ui.footer.needTiles, { n: left }));
   };

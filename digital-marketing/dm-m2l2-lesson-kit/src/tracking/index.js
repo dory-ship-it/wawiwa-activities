@@ -18,9 +18,9 @@
 // attempt is an 'answer' again (one more cmi.interactions entry per item and attempt).
 // persist(): the encoded state to suspend_data and the screen to lesson_location (SCORM) on every
 // change. ?debug=1 logs every call to the console (calls keeps them for the tests).
-import { encode } from '../state.js?v=c8b9411f';
-import { findAPI, createScorm12 } from './scorm12.js?v=c8b9411f';
-import { createLocal } from './local.js?v=c8b9411f';
+import { encode } from '../state.js?v=e4002921';
+import { findAPI, createScorm12 } from './scorm12.js?v=e4002921';
+import { createLocal } from './local.js?v=e4002921';
 
 export function createTracking({ debug = false, force = null, off = false } = {}) {
   const events = [];

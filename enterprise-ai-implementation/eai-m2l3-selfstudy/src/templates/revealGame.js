@@ -14,11 +14,11 @@
 // Content (CATALOG.md): mechanic, items [{ id, n, name, icon, text, media, ...part keys }], parts, summary, backdrop,
 // slots | rail, labels, keyLine, hint. Strings: ui.revealGame (+ ui.revealGame.<mechanic>, ui.media), under
 // screen.labels. Look: base.css, the w-rg- block; colours: the --wl-rg-* tokens.
-import { h, fmt, nextId, reducedMotion } from '../util.js?v=963a8c0a';
-import { icon } from '../icons.js?v=963a8c0a';
-import { layout } from './stage.js?v=963a8c0a';
-import { renderMedia } from '../media.js?v=963a8c0a';
-import { bottles } from '../reveal/bottles.js?v=963a8c0a';
+import { h, fmt, nextId, reducedMotion } from '../util.js?v=9f7d5a22';
+import { icon } from '../icons.js?v=9f7d5a22';
+import { frame as frameOf } from './stage.js?v=9f7d5a22';
+import { renderMedia } from '../media.js?v=9f7d5a22';
+import { bottles } from '../reveal/bottles.js?v=9f7d5a22';
 
 export const MECHANICS = { bottles };
 export const registerMechanic = (name, mechanic) => { MECHANICS[name] = mechanic; };
@@ -76,7 +76,9 @@ export const revealGame = {
     const scrim = h('div', { class: 'w-rg-scrim', hidden: true }, card);
     // one block in the main zone: the layers of the game sit one level further in (canvas, task, keys, card)
     const root = h('div', { class: 'w-rg-game', dataset: { interaction: '', mechanic: mechName } }, h('div', { class: 'w-rg-inner' }, cv, hud, h('div', { class: 'w-rg-keys' }, keys), scrim));
-    layout(ctx, 'reveal-game', root);
+    // kit 0.3.1: in the frame with no head row (its task line stays inside the game); the game fills the region at its
+    // approved 0.2.11 size (base.css: 12 px under the bar, 24 px from the sides, 14 px over the nav row)
+    frameOf(ctx, 'reveal-game', { kind: 'stage', head: false, body: root });
     zones.setHintVisible?.(false);
 
     const bg = new Image();
@@ -125,8 +127,17 @@ export const revealGame = {
       raf = requestAnimationFrame(frame);
     }
     const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) * W) / r.width, y: ((e.clientY - r.top) * H) / r.height }; };
-    cv.addEventListener('pointerdown', (e) => { if (!scrim.hidden) return; if (game.down?.(pos(e))) cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', (e) => game.move?.(pos(e)));
+    // kit 0.3.1 (INT-18): an opened item stays on the range as done (its tag ticked) and reopens its card: a click or tap
+    // on it, its shards or its name tag (the mechanic's openBox, else its keyBox), or its key button (Enter, Space)
+    const openAt = (p) => items.find((it) => { if (!it.open) return false; const b = (mech.openBox || mech.keyBox)(it); return p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h; });
+    cv.addEventListener('pointerdown', (e) => {
+      if (!scrim.hidden) return;
+      const p = pos(e);
+      if (game.down?.(p)) { cv.setPointerCapture(e.pointerId); return; }
+      const it = openAt(p);
+      if (it) { e.preventDefault(); keys[it.k].focus({ preventScroll: true }); openCard(it); } // (focus returns to its key on close)
+    });
+    cv.addEventListener('pointermove', (e) => { const p = pos(e); root.dataset.reopen = String(!!openAt(p) && scrim.hidden); game.move?.(p); });
     cv.addEventListener('pointerup', (e) => game.up?.(pos(e)));
     cv.addEventListener('pointercancel', () => game.cancel?.());
 

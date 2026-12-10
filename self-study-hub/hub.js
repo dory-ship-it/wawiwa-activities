@@ -96,6 +96,9 @@ function viewCourse(c) {
     h('details', { class: 'hb-fold' },
       h('summary', { class: 'hb-fold-head' }, h('span', { class: 'hb-chev', 'aria-hidden': 'true' }), 'How this course is made',
         h('span', { class: 'hb-fold-hint' }, c.profile.map((p) => p.label).join(' · '))),
+      // (Noy, 10 Dec 2026) every course links its current self-study mapping, so each programme works from the latest one
+      c.mapping?.url ? h('p', { class: 'hb-mapping' }, 'The course mapping: ',
+        h('a', { href: c.mapping.url, target: '_blank', rel: 'noopener' }, c.mapping.label || 'Self-study mapping')) : null,
       profile),
     h('div', { class: 'hb-h2-row' }, h('h2', { class: 'hb-h2' }, 'Self-study lessons'), addBtn),
     ...groups);

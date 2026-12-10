@@ -4,13 +4,14 @@
 // Under each: id, template, word count (red over 45). A click opens the screen full size in review
 // mode in a new tab. Filters: All, one chapter, Over word limit, Paths (PP1). Review-only strings live here.
 import { h, chapterNo } from '../util.js?v=c6cd176a';
-import { reviewOrder, loadContent } from '../engine.js?v=c6cd176a';
+import { reviewOrder, loadContent, lessonTemplates } from '../engine.js?v=c6cd176a';
 import { cfg, localKey } from '../config.js?v=c6cd176a';
 import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=c6cd176a';
 import { JOURNEYS, variantOf } from '../adapt.js?v=c6cd176a';
 
 const root = document.getElementById('review');
 const content = await loadContent(new URL('../', import.meta.url).href); // kit.json, then the content, both asked fresh on every load (FX3: "{ch5}" -> 6, as in the lesson)
+await lessonTemplates().catch(() => {}); // kit 0.3.0: the lesson templates' own word counts (template.words)
 const K = cfg();
 const screens = Object.fromEntries(content.screens.map((s) => [s.id, s]));
 const order = reviewOrder(content);

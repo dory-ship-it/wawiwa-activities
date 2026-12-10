@@ -12,11 +12,11 @@
 // Content: part, label, context, instruction, show { label, store } (payback), inputs [{ id, label, store, prefix,
 // suffix, placeholder, demo }], fields [{ label, store, trackingId }], text { formula, savings, invest, month, worst,
 // changeZero, afterTooHigh, empty }, chart (labels), buffer, feedback { saved }.
-import { h } from '../src/util.js?v=e77f5dd1';
-import { glyph } from '../src/icons.js?v=e77f5dd1';
-import { layout, sheet } from '../src/templates/stage.js?v=e77f5dd1';
-import { scaleOf } from '../src/ghost.js?v=e77f5dd1';
-import { roiChart, money, breakEvenMonth } from './roiChart.js?v=e77f5dd1';
+import { h } from '../src/util.js?v=712094d7';
+import { glyph } from '../src/icons.js?v=712094d7';
+import { layout, sheet } from '../src/templates/stage.js?v=712094d7';
+import { scaleOf } from '../src/ghost.js?v=712094d7';
+import { roiChart, money, breakEvenMonth } from './roiChart.js?v=712094d7';
 
 const num = (s) => { const v = parseFloat(String(s ?? '').replace(/[$,%\s]/g, '')); return isFinite(v) ? v : NaN; };
 const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ''));
@@ -80,7 +80,13 @@ export const roiBuilder = {
       }
       const hrs = num(ctx.store.get('roiHours')), items = num(ctx.store.get('roiItems')), rate = num(ctx.store.get('roiRate'));
       const after = v('after'), build = v('build'), lic = v('lic'), change = v('change'), months = v('months');
-      if (!(base > 0 && hrs > 0)) { out.replaceChildren(h('p', { class: 'm-rb-wait' }, T.noBase)); return null; }
+      // (Noy, 7 Dec 2026: 'I typed numbers and cannot Save'): without the baseline from the screen before (a jump from the
+      // menu or the overview), say so plainly and offer the way back to it
+      if (!(base > 0 && hrs > 0)) {
+        const back = h('button', { class: 'w-btn w-btn-action m-rb-back', type: 'button', dataset: { action: 'backToBaseline' } }, T.backToBase);
+        back.addEventListener('click', () => ctx.goTo(screen.baseScreen));
+        out.replaceChildren(h('div', { class: 'm-rb-wait m-rb-block' }, h('span', {}, T.noBase), back)); return null;
+      }
       if ([after, build, lic, change, months].some((n) => !(n >= 0)) || !(months >= 1)) { out.replaceChildren(h('p', { class: 'm-rb-wait' }, T.empty)); chart.draw({ invest: 0, monthly: 0, build: 1 }); return null; }
       if (after >= hrs) { out.replaceChildren(h('p', { class: 'm-rb-wait' }, T.afterTooHigh)); return null; }
       const savings = base - after * items * 12 * rate, buffered = savings * (1 - screen.buffer), invest = build + lic + change;

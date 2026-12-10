@@ -82,5 +82,20 @@ export async function fields(p, cards) {
 export async function doCheck(p, ids, total = ids.length) {
   for (let i = 0; i < ids.length; i++) { await click(p, `.w-kc-opt[data-id="${ids[i]}"]`); await click(p, `[data-action="${i < total - 1 ? 'nextQuestion' : 'check'}"]:not([disabled])`); }
 }
+// kit 0.2.11, the reveal game: open item k (its key button plays the mechanic's open moment) and wait for its card
+export async function reveal(p, k, settle = 1300) {
+  const open = () => p.waitForFunction(() => { const s = document.querySelector('.w-rg-scrim'); return s && !s.hidden; }, { timeout: 4000 });
+  await p.waitForSelector('.w-rg-key');
+  await p.evaluate((i) => document.querySelectorAll('.w-rg-key')[i].click(), k);
+  // the open moment may still be playing from a page that was not ready yet: once more
+  await open().catch(async () => { await p.evaluate((i) => document.querySelectorAll('.w-rg-key')[i].click(), k); await open(); });
+  await sleep(settle);
+}
+// every item, in order, ending on the summary table (back: the card's button, which offers the summary after the last)
+export async function revealAll(p) {
+  const n = await p.evaluate(() => document.querySelectorAll('.w-rg-key').length);
+  for (let k = 0; k < n; k++) { await reveal(p, k); await click(p, '[data-action="revealBack"]'); }
+  await sleep(600);
+}
 export const go = async (p, id) => { await p.evaluate((x) => window.__l4.go(x), id); await p.waitForFunction((x) => window.__l4.current === x, {}, id); };
 // V2 (the placeholder): as V1

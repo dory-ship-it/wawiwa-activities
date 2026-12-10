@@ -14,11 +14,11 @@
 // Content (CATALOG.md): mechanic, items [{ id, n, name, icon, text, media, ...part keys }], parts, summary, backdrop,
 // slots | rail, labels, keyLine, hint. Strings: ui.revealGame (+ ui.revealGame.<mechanic>, ui.media), under
 // screen.labels. Look: base.css, the w-rg- block; colours: the --wl-rg-* tokens.
-import { h, fmt, nextId, reducedMotion } from '../util.js?v=c8b9411f';
-import { icon } from '../icons.js?v=c8b9411f';
-import { frame as frameOf } from './stage.js?v=c8b9411f';
-import { renderMedia } from '../media.js?v=c8b9411f';
-import { bottles } from '../reveal/bottles.js?v=c8b9411f';
+import { h, fmt, nextId, reducedMotion } from '../util.js?v=e4002921';
+import { icon } from '../icons.js?v=e4002921';
+import { frame as frameOf } from './stage.js?v=e4002921';
+import { renderMedia } from '../media.js?v=e4002921';
+import { bottles } from '../reveal/bottles.js?v=e4002921';
 
 export const MECHANICS = { bottles };
 export const registerMechanic = (name, mechanic) => { MECHANICS[name] = mechanic; };
@@ -76,9 +76,8 @@ export const revealGame = {
     const scrim = h('div', { class: 'w-rg-scrim', hidden: true }, card);
     // one block in the main zone: the layers of the game sit one level further in (canvas, task, keys, card)
     const root = h('div', { class: 'w-rg-game', dataset: { interaction: '', mechanic: mechName } }, h('div', { class: 'w-rg-inner' }, cv, hud, h('div', { class: 'w-rg-keys' }, keys), scrim));
-    // kit 0.3.1: the game panel is the frame's body region (30 px under the bar, 24 px over the nav row, at the edges),
-    // at the mechanic's own aspect (its canvas units), centred; its task line stays inside it (no head row)
-    root.style.aspectRatio = `${W} / ${H}`;
+    // kit 0.3.1: in the frame with no head row (its task line stays inside the game); the game fills the region at its
+    // approved 0.2.11 size (base.css: 12 px under the bar, 24 px from the sides, 14 px over the nav row)
     frameOf(ctx, 'reveal-game', { kind: 'stage', head: false, body: root });
     zones.setHintVisible?.(false);
 

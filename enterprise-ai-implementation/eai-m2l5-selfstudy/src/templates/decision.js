@@ -37,23 +37,26 @@
 //                     steps: three takeaway cards (any one), then the homework line with Open homework
 //                     (new tab), Download my lesson record and Finish lesson.
 // State is never colour alone: a check or cross mark with a label, the verdict word in the strip.
-import { h, fmt, resolveLink } from '../util.js?v=e77f5dd1';
-import { glyph, icon } from '../icons.js?v=e77f5dd1';
-import { attachTip } from '../tooltip.js?v=e77f5dd1';
-import { letter } from '../tracking/index.js?v=e77f5dd1';
-import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=e77f5dd1';
-import { targetSteps } from '../ghost.js?v=e77f5dd1';
+import { h, fmt, resolveLink } from '../util.js?v=712094d7';
+import { glyph, icon } from '../icons.js?v=712094d7';
+import { attachTip } from '../tooltip.js?v=712094d7';
+import { letter } from '../tracking/index.js?v=712094d7';
+import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=712094d7';
+import { targetSteps } from '../ghost.js?v=712094d7';
 
 const isStage = (screen) => screen.variant === 'single' && screen.stage?.top?.kind === 'character';
 const isCase = (screen) => screen.variant === 'single' && screen.scene === 'stage' && !isStage(screen);
+const PANEL_VARIANTS = new Set(['figure', 'table', 'scene']); // kit 0.3.1: the one standard panel with a part beside it
 
 export const decision = {
   // S01 (a character speaks), NL3's S14, S15 and NL4's S18 (a situation on a case card) and S22 (the
   // bridge line on the case card) are Stage screens; every other decision screen is Focus
-  scene: (screen) => (isStage(screen) || screen.scene === 'stage' ? 'stage' : 'focus'),
+  scene: (screen) => (isStage(screen) || screen.scene === 'stage' || PANEL_VARIANTS.has(screen.variant) ? 'stage' : 'focus'),
+  // kit 0.3.1: the figure, table and scene panels sit on the chapter photo, blurred and dark, unless the screen names its ground
+  ground: (screen) => (PANEL_VARIANTS.has(screen.variant) ? { kind: 'darkblur' } : null),
   mount(ctx) {
     const variant = ctx.screen.variant;
-    const run = { single, multi, pair, rounds, fill, metric, selfcheck, risk, cases, fields, close }[variant];
+    const run = { single, multi, pair, rounds, fill, metric, selfcheck, risk, cases, fields, close, figure: figureVariant, table: tableVariant, scene: sceneVariant }[variant];
     if (!run) throw new Error('decision: unknown variant ' + variant);
     return run(ctx) || { unmount() {} };
   },
@@ -971,4 +974,156 @@ function lessonRecord(ctx) {
     + `<h2>${esc(r.selfCheck)}</h2><table>${rows}<tr><td>${esc(r.risk)}</td><td>${val(chip && chip.label)}</td></tr></table>`
     + `<h2>${esc(r.takeaway)}</h2><p>${val(take && take.label)}</p>`
     + `<h2>${esc(r.score)}</h2><p>${esc(score)}</p>${items ? `<table>${items}</table>` : ''}</body></html>`;
+}
+
+/* ---------- kit 0.3.1 (KIT-FIX-PLAN A4): figure, table, scene, the decision's one standard panel with a part beside it ----------
+   All three keep the standard panel (stage.js frame kind 'panel', centred in the region): the context tag, the heading,
+   the answers stacked (radio), Check in the band row, the feedback card attached under the answers. One try (INT-01),
+   every wrong option its own feedback; tracking[0] is the choice. screen.neutral (or a tracking entry with result
+   "neutral"): a guess, not scored: any pick is fine, the pick can change, no Check, the feedback card says the answer
+   (screen.feedback { verdict, text }); this is warmup's look and flow (intro.js warmup with a figure uses it).
+     figure  a picture of the fact beside the panel: screen.figure { kind: 'image' | 'bars' | 'people', title, kicker,
+             caption, alt (the picture in words), src, position (image: a picture or an SVG drawing), bars [{ label,
+             value, tone: 'teal'|'navy'|'muted', mark }] + unit (a bar chart drawn from the data), total, lit, keep, cols
+             (people: a grid of small people, lit = the part the question gives, keep = the part the answer shows),
+             legend [lit, rest], after { title, mark, caption } (what the figure says once answered) }
+     table   the rows of a table are the answers: screen.table { head: [column names], label (screen readers) } and
+             each option's cells (options[].cells: [first column, ...]; options[].label is the row's name for the
+             review and the LMS); the rows stack in the panel, a radio in front of each
+     scene   a photo and one speech line beside the panel: screen.speaker { photo: { src, position, alt }, name, role,
+             line } (the line in a speech bubble on the photo's card; the person speaks, the learner decides) */
+const SVGNS = 'http://www.w3.org/2000/svg';
+const svgOf = (name, attrs = {}) => { const e = document.createElementNS(SVGNS, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); return e; };
+const isNeutral = (screen) => !!screen.neutral || screen.tracking?.[0]?.result === 'neutral';
+// (kit 0.3.2: shortAnswers, the two-by-two answers beside a figure, is gone: Noy, 8 Dec 2026, the answers stay stacked,
+// one a row, as in EAI M2 L5's approved guessFigure; base.css "kit 0.3.2" fits them by the figure's share and the heading)
+
+// the figure beside the panel (decision figure, warmup with a figure). Returns { el, reveal(animate) }
+export function figureCard(f) {
+  if (!f) return null;
+  const kind = f.kind || (f.bars ? 'bars' : f.total ? 'people' : 'image');
+  const title = f.title ? h('p', { class: 'w-dfig-title' }, f.title) : null;
+  const caption = f.caption || f.legend ? h('p', { class: 'w-dfig-caption' }, f.legend ? f.legend.map((t, i) => h('span', { class: 'w-dfig-key', dataset: { kind: i ? 'rest' : 'lit' } }, t)) : f.caption) : null;
+  let art = null;
+  if (kind === 'image' && f.src) {
+    art = h('img', { class: 'w-dfig-img', src: f.src, alt: '' });
+    if (f.position) art.style.objectPosition = f.position;
+  } else if (kind === 'bars' && Array.isArray(f.bars)) {
+    const max = Math.max(1e-9, ...f.bars.map((b) => b.value));
+    const W = 360, rowH = 44, H = f.bars.length * rowH;
+    art = svgOf('svg', { class: 'w-dfig-bars', viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
+    f.bars.forEach((b, i) => {
+      const y = i * rowH, w = Math.max(4, (b.value / max) * (W - 150));
+      const lab = svgOf('text', { class: 'w-dfig-bar-label', x: 0, y: y + 27 }); lab.textContent = b.label;
+      const bar = svgOf('rect', { class: 'w-dfig-bar', x: 110, y: y + 10, width: w, height: 24, rx: 6, 'data-tone': b.tone || 'teal', 'data-mark': b.mark ? 'true' : 'false' });
+      bar.style.setProperty('--d', i * 120 + 'ms');
+      const val = svgOf('text', { class: 'w-dfig-bar-value', x: 110 + w + 8, y: y + 27 }); val.textContent = String(b.value) + (f.unit || '');
+      art.append(lab, bar, val);
+    });
+  } else if (kind === 'people' && f.total) {
+    const cols = f.cols || 20, rows = Math.ceil(f.total / cols), dx = 24.6, dy = 42;
+    art = svgOf('svg', { class: 'w-dfig-people', viewBox: `0 0 ${cols * dx} ${rows * dy}`, 'aria-hidden': 'true' });
+    for (let i = 0; i < f.total; i++) {
+      const x = dx / 2 + (i % cols) * dx, y = 10 + Math.floor(i / cols) * dy;
+      const g = svgOf('g', { class: 'w-dfig-p', 'data-kind': i < (f.keep || 0) ? 'keep' : i < (f.lit || 0) ? 'lit' : 'rest' });
+      g.append(svgOf('circle', { cx: x, cy: y, r: 5.5 }), svgOf('path', { d: `M${x - 8} ${y + 24} v-5 a8 8 0 0 1 16 0 v5 z` }));
+      g.style.setProperty('--d', i * 9 + 'ms'); // (the dimming runs row by row, so the eye follows it to the few that stay)
+      art.append(g);
+    }
+  }
+  const el = h('figure', { class: 'w-glass w-dfig', role: 'img', 'aria-label': f.alt || f.label || f.title || '', dataset: { kind, state: 'before' } },
+    f.kicker ? h('p', { class: 'w-dfig-kicker' }, f.kicker) : null, title, art, caption);
+  const reveal = (animate) => {
+    if (el.dataset.state === 'after') return;
+    el.dataset.motion = animate ? 'on' : 'off';
+    el.dataset.state = 'after';
+    const a = f.after || {};
+    if (a.title && title) title.replaceChildren(...(a.mark && a.title.includes(a.mark) ? [a.title.replace(a.mark, '').trimEnd() + ' ', h('mark', { class: 'w-dfig-mark' }, a.mark)] : [a.title]));
+    if (a.caption && caption) caption.replaceChildren(a.caption);
+  };
+  return { el, reveal };
+}
+
+// the photo and the speech line beside the panel (decision scene)
+function speakerCard(sp) {
+  if (!sp) return null;
+  const img = sp.photo?.src ? h('img', { class: 'w-scene-photo-img', src: sp.photo.src, alt: sp.photo.alt || '' }) : null;
+  if (img && sp.photo.position) img.style.objectPosition = sp.photo.position;
+  return h('figure', { class: 'w-scene-card' }, img,
+    h('blockquote', { class: 'w-scene-bubble' }, h('p', {}, sp.line)),
+    h('figcaption', { class: 'w-scene-who' }, h('b', {}, sp.name), sp.role ? ' · ' + sp.role : ''));
+}
+
+// a guess (not scored): any pick, changeable, no Check; the feedback card says the answer. btns: the answer cards
+export function guessFlow(ctx, btns, { list = ctx.screen.options, onPick = () => {} } = {}) {
+  const { screen, ui, zones } = ctx;
+  const trackingId = screen.tracking[0].id;
+  btns.forEach((b) => { b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.removeAttribute('aria-pressed'); });
+  const show = (i, focus, animate) => {
+    btns.forEach((b, j) => { b.setAttribute('aria-checked', String(i === j)); b.setAttribute('aria-pressed', String(i === j)); });
+    const fb = screen.feedback || {};
+    zones.setFeedback({ state: 'guess', verdict: fb.verdict, text: list[i].feedback || fb.text });
+    onPick(i, animate);
+    ctx.unlockNext({ focus });
+  };
+  btns.forEach((b, i) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-checked') === 'true') return; // (the same guess again is not a new answer)
+    ctx.answer({ trackingId, response: letter(i), result: 'neutral' });
+    ctx.flags.set('p', list[i].id);
+    ctx.complete();
+    show(i, true, true);
+  }));
+  const was = list.findIndex((o) => o.id === ctx.flags.get('p'));
+  if (was >= 0) show(was, false, false);
+  else if (ctx.revisit) ctx.complete();
+  void ui;
+}
+
+// the shared panel: head (context tag, h1, a chip in the head's tools), the answers, the band at the panel's foot
+function panelScreen(ctx, name, { aside = null, body, tools = null }) {
+  const { screen, zones } = ctx;
+  ctx.shell({ name, panel: 'light', aside, head: { context: screen.context || screen.panel?.title || null, tools }, body });
+  zones.setHintVisible(false); // (the hint stays for screen readers; the panel shows no hint line)
+  zones.setFeedback({ state: 'hint', text: screen.hint });
+}
+
+function figureVariant(ctx) {
+  const { screen } = ctx;
+  const fig = figureCard(screen.figure);
+  const { group, btns } = options(ctx, 'radio', { cols: 1 }); // (kit 0.3.2: always stacked, never two by two)
+  const chip = screen.panel?.chip ? h('span', { class: 'w-chip-guess' }, screen.panel.chip) : null;
+  panelScreen(ctx, 'decision-figure', { aside: fig?.el, body: group, tools: chip });
+  if (isNeutral(screen)) guessFlow(ctx, btns, { onPick: (i, animate) => fig?.reveal(animate) });
+  else oneQuestion(ctx, btns, { onSolved: () => fig?.reveal(!ctx.revisit) });
+}
+
+function tableVariant(ctx) {
+  const { screen, ui, content } = ctx;
+  const t = screen.table || {};
+  const n = Math.max(t.head?.length || 0, ...screen.options.map((o) => (o.cells || [o.label]).length));
+  const cols = `repeat(${n}, minmax(0, 1fr))`;
+  const headRowEl = t.head ? h('div', { class: 'w-trow-head', 'aria-hidden': 'true' }, h('span', { class: 'w-trow-mark-sp' }), t.head.map((c) => h('span', {}, c))) : null;
+  const btns = screen.options.map((o, i) => {
+    const cells = o.cells || [o.label];
+    // (the row reads as one answer: its cells in order, with the column names for screen readers)
+    return h('button', { class: 'w-opt w-ans w-trow', type: 'button', dataset: { id: o.id, letter: letter(i) } },
+      h('span', { class: 'w-opt-mark w-ans-mark' }),
+      h('span', { class: 'w-opt-label w-trow-cells' }, cells.map((c, k) => h('span', { class: 'w-trow-cell' }, t.head?.[k] ? h('span', { class: 'w-sr-only' }, t.head[k] + ': ') : null, c))));
+  });
+  const group = h('div', { class: 'w-options w-ans-list w-ans-cols-1 w-trows', role: 'group', 'aria-labelledby': 'w-instruction', dataset: { interaction: '' } }, btns);
+  // (the columns as a custom property, set through the CSSOM: the strict CSP refuses style attributes)
+  [headRowEl, group].forEach((el) => el?.style.setProperty('--t-cols', cols));
+  arrowNav(group);
+  panelScreen(ctx, 'decision-table', { body: [headRowEl, group].filter(Boolean) });
+  void ui; void content;
+  if (isNeutral(screen)) guessFlow(ctx, btns);
+  else oneQuestion(ctx, btns);
+}
+
+function sceneVariant(ctx) {
+  const { screen } = ctx;
+  const { group, btns } = options(ctx, 'radio', { cols: 1 });
+  panelScreen(ctx, 'decision-scene', { aside: speakerCard(screen.speaker), body: group });
+  if (isNeutral(screen)) guessFlow(ctx, btns);
+  else oneQuestion(ctx, btns);
 }

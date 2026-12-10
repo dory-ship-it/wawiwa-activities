@@ -442,7 +442,7 @@
         "source": "Generated for this lesson (Z-Image Turbo, seed 361540); prompt, crop and QA in Self- Study/Digital Marketing/M2L2-images/manifest.md",
         "place": "left-middle"
       },
-      "minutes": 6,
+      "minutes": 8,
       "screens": [
         "O1",
         "O2",
@@ -462,7 +462,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch2-where-are-we.md"
       },
-      "minutes": 50,
+      "minutes": 65,
       "screens": [
         "W3",
         "CALL",
@@ -488,7 +488,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch3-our-goals.md"
       },
-      "minutes": 24,
+      "minutes": 30,
       "screens": [
         "W4",
         "S11",
@@ -510,7 +510,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch4-work-plan.md"
       },
-      "minutes": 42,
+      "minutes": 55,
       "screens": [
         "W5",
         "S14",
@@ -534,7 +534,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch5-simulations.md"
       },
-      "minutes": 25,
+      "minutes": 30,
       "screens": [
         "W6",
         "S20",
@@ -557,7 +557,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch6-funnel.md"
       },
-      "minutes": 22,
+      "minutes": 30,
       "screens": [
         "W7",
         "V2",
@@ -581,7 +581,7 @@
         "temp": false,
         "prompt": "assets/img/prompts/ch7-wrap-up.md"
       },
-      "minutes": 15,
+      "minutes": 25,
       "screens": [
         "W8",
         "CHK",
@@ -710,43 +710,44 @@
         "tip": "Open your two files from Lesson 1 before you go on.",
         "tipDrafted": true
       },
-      "eyebrow": "What you bring to today",
-      "instruction": "Click each row to see what it becomes today",
+      "eyebrow": "Before you start",
+      "instruction": "This lesson builds on what you made in Lesson 1. Click each row to see how",
       "pilotCopy": [
         "instruction",
-        "hint"
+        "hint",
+        "eyebrow, instruction, head, rows (Nofar and Noy, 8 Dec 2026: correct English; what you made in Lesson 1 and what you use it for today; the third row is a lesson learned, set apart)"
       ],
       "hint": "Open your two files from Lesson 1 before you go on.",
       "ground": {
         "kind": "blur"
       },
       "head": [
-        "What you bring",
-        "What it becomes today"
+        "In Lesson 1 you made",
+        "Today you use it to"
       ],
       "rows": [
         {
           "id": "map",
           "bring": "The market map: competitors on two axes, with the empty space marked",
-          "becomes": "The evidence behind every channel choice in the work plan"
+          "becomes": "Back every channel choice in your work plan"
         },
         {
           "id": "sheet",
           "bring": "The keyword spreadsheet, organic and paid terms, sorted by monthly searches",
-          "becomes": "The budget figures in the work plan, priced off real bid data"
+          "becomes": "Set the budget in your work plan, from real bid data"
         },
         {
           "id": "agent",
-          "bring": "The one thing the AI agent got wrong",
-          "keyLine": "Demand a source URL for every fact."
+          "bring": "You also learned: the AI agent got a fact wrong",
+          "keyLine": "So today, ask for a source URL for every fact."
         }
       ],
       "ghost": {
         "type": "rows"
       },
       "words": {
-        "max": 72,
-        "why": "slide 3 table kept word for word (work order section 5, O3). Standard practice budget: 35"
+        "max": 75,
+        "why": "slide 3 table kept word for word (work order section 5, O3). Standard practice budget: 35; the heading says where the rows come from (Nofar and Noy, 8 Dec 2026)"
       },
       "tracking": [],
       "suspend": [
@@ -755,6 +756,9 @@
       "sources": [
         "s3",
         "L1 home practice step 5 and L1 s26 (the key line; it replaces the five minute conversation about why you check sources)"
+      ],
+      "styles": [
+        "bring-lesson"
       ]
     },
     {
@@ -1230,7 +1234,7 @@
       },
       "media": {
         "$comment": "The V4 film (22 Nov 2026, Noy and Dor: more film in the lesson's first hour, and K1 is its most abstract screen). It walks dimension 01, Traffic volume, through the three columns; the learner then explores all eight on K1. No stops. duration comes from assets/video/v4.cues.json. Film sources and README: Self- Study/Digital Marketing/M2L2-V4-film.",
-        "src": "assets/video/v4.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1253585136/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=187f11d9f8bdc422f526e9fa276c9cca96530ee8fcd9a10150a752ba28cf3b30",
         "poster": "assets/video/v4-poster.jpg",
         "captions": [
           {
@@ -2040,7 +2044,7 @@
       },
       "media": {
         "$comment": "The real film, narration round 2 (22 Nov 2026: reworded into full spoken sentences and re-recorded; Noy approved the narration audio): 1920x1080, 1:40.5, with sound. Captions: the film's own file, 35 cues timed from the narration audio. duration and stops[].t come from assets/video/v1.cues.json (written by the film's build, never typed by hand): each stop sits 0.2 s after the last word before it, where the film dims and shows its \"?\" mark. Film sources and README: Self- Study/Digital Marketing/M2L2-V1-film.",
-        "src": "assets/video/v1.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1253585364/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=ae7bdada2a83c4bae7d7ac2f441622b4a345e4304d79cd4e91852fb39a136176",
         "poster": "assets/video/v1-poster.jpg",
         "captions": [
           {
@@ -2864,7 +2868,7 @@
       },
       "media": {
         "$comment": "The V3 film (22 Nov 2026, Noy: this screen was four stages opened one by one and a text box; it is now a film, with no stops). duration comes from assets/video/v3.cues.json, written by the film's build. Film sources and README: Self- Study/Digital Marketing/M2L2-V3-film.",
-        "src": "assets/video/v3.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1253585365/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=f3413e16a7679a48f71e470c00577130a7ba2bd9f45cdd8e8222740cfc29869a",
         "poster": "assets/video/v3-poster.jpg",
         "captions": [
           {
@@ -3681,7 +3685,7 @@
         "verb": "Watch",
         "icon": "watch"
       },
-      "minutes": 2,
+      "minutes": 3,
       "coach": {
         "kind": "idea",
         "tip": "Listen for the one you disagree with. The argument is the value.",
@@ -3693,18 +3697,18 @@
       ],
       "title": "A few broad observations: things worth arguing about",
       "media": {
-        "$comment": "The podcast stage (kit 0.2.10, Noy approved 3 and 6 Dec 2026): the hosts-only film from Self- Study/Digital Marketing/M2L2-podcast-illustrated/out/s26-podcast-stage.*. The stage draws the seven points from the cue file's points and their drawings (s26-podcast-stage-icons, beside the cue file); the phases (big, corner, big) come from its modes. duration equals the cue file's.",
-        "src": "assets/video/s26-podcast-stage.mp4",
-        "poster": "assets/video/s26-podcast-stage-poster.jpg",
+        "$comment": "The podcast stage. v4 (Noy approved 10 Dec 2026): the conversation rewritten after review feedback (Daniel, the guest, gives every point; Grace asks), one ElevenLabs v4 dialogue take, lips synced with Veed Lipsync; made in Self- Study/Digital Marketing/M2L2-podcast-illustrated (out/s26-podcast-stage-v4.*). The film is on Vimeo as Lesson_M2L2_Podcast_v2 (1254148629); captions, cues, icons and poster stay local. The earlier v3 (Vimeo 1253585367, s26-podcast-stage.* here) is no longer used. The stage draws the seven points from the cue file's points and drawings; the phases (big, corner, big) come from its modes. duration equals the cue file's.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1254148629/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=91ef6b0d514c97d8efbbcd33f582d874bf7ee7e6481f163971f435dbef5ee56a",
+        "poster": "assets/video/s26-podcast-stage-v4-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/s26-podcast-stage.en.vtt"
+            "src": "assets/video/s26-podcast-stage-v4.en.vtt"
           }
         ],
-        "cues": "assets/video/s26-podcast-stage.cues.json",
-        "duration": 129.47
+        "cues": "assets/video/s26-podcast-stage-v4.cues.json",
+        "duration": 191.64
       },
       "production": {
         "note": "Slide 26's seven observations as a conversation between two hosts, Grace and Daniel (made in another session, M2L2-podcast-illustrated). The film is big at the open and the close; during the talk it sits in the corner and each point grows on the stage as a card. Earlier versions (p1.mp3, s26-podcast.mp4) stay in assets, unused."
@@ -3858,7 +3862,7 @@
         "showMe": false
       },
       "media": {
-        "src": "assets/video/v2.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1253585366/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=86c65d9b74d51cb6e18dbfa3095f75cbc9f82dd39f0b158ca697381f35945a79",
         "poster": "assets/video/v2-poster.jpg",
         "captions": [
           {

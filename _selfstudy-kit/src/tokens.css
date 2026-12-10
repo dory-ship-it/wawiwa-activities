@@ -75,6 +75,15 @@
 
   /* FX1: the top bar of planning/design-reference/hybrid-cinematic/theme-kit13-topbar.html (Kit 13) */
   --wl-bar-stage-bg: rgba(12, 28, 40, .42);    /* the dark bar on every screen (FX3: Focus too): translucent over the photo (.smoke), blur 14px */
+  --wl-bar-photo-bg: rgba(12, 28, 40, .8);     /* kit 0.3.0: the bar over a sharp photo (ground full, a chapter photo): the step labels keep 4.5:1 over a bright photo */
+
+  /* kit 0.3.0: the one frame of every screen type (base.css "kit 0.3.0"). Two heading sizes: a head on the ground
+     (focus) and a head in a panel or beside a photo (panel, stage). A profile may set its own two values. */
+  --wl-h1-focus: 56.32px;
+  --wl-h1-panel: 38.4px;
+  --wl-frame-top: 30px;        /* from the bar to the head */
+  --wl-frame-bottom: 86px;     /* the body region ends 24 px above the nav row (main 639.36 high, the nav row's top at 577.4) */
+  --wl-head-gap: 32px;         /* the head's real bottom to the body region (STANDARD 1.3) */
   --wl-bar-on-dark-rule: rgba(255, 255, 255, .25);  /* divider */
   --wl-bar-on-dark-text: rgba(255, 255, 255, .82);  /* "Chapter N of 7", step labels */
   --wl-bar-on-dark-disc: rgba(255, 255, 255, .12);  /* a step to come: disc */
@@ -123,6 +132,41 @@
   --wl-font-ps-head: "Space Grotesk", "Assistant", Arial, sans-serif;
   --wl-font-ps-body: "Manrope", "Assistant", Arial, sans-serif;
   --wl-ps-ease: cubic-bezier(.16, 1, .3, 1); /* ease-out for the film (0.6 s) and the cards (0.45 s) */
+
+  /* kit 0.2.11: the reveal game (revealGame, from DM M2 L2 K1, the bottle range, 6 Dec 2026). The panel and card
+     (every mechanic), then the bottles mechanic's glass, labels, tags and ball (src/reveal/bottles.js reads them) */
+  --wl-rg-panel: #0C2233;         /* the card */
+  --wl-rg-slate: #2B3A48;         /* a card's tiles, the media frame, the table's cells */
+  --wl-rg-insight: #1F3A44;       /* the key tile (a part with tone "key"), the table's last column */
+  --wl-rg-aqua: #7FD1C8;          /* tile labels, the media pill, the hint line, the table head */
+  --wl-rg-muted: #C9D6DC;         /* the count at the card's foot */
+  --wl-rg-gold: #F4B41A;          /* a key button's focus ring; the bottles' hover glow and aim */
+  --wl-rg-btn: #255777;           /* the card's buttons */
+  --wl-rg-btn-hover: #2D6A8F;
+  --wl-rg-ground: #D9A56B;        /* the canvas while the backdrop loads */
+  --wl-rg-hud: rgba(11, 30, 42, .84);       /* the task line and the progress pill on the game */
+  --wl-rg-edge: rgba(90, 179, 170, .5);     /* the panel's, the card's and the pills' teal edge */
+  --wl-rg-glow: rgba(90, 179, 170, .22);    /* the panel's and the key tile's soft glow */
+  --wl-rg-scrim: rgba(6, 18, 26, .72);      /* over the game while a card is open */
+  --wl-rg-chip: rgba(255, 255, 255, .45);   /* a value chip's outline */
+  --wl-rg-dot: rgba(255, 255, 255, .22);    /* a progress dot not yet opened */
+  --wl-rg-vignette: rgba(20, 8, 0, .35);    /* the backdrop's dark edge */
+  --wl-rg-glass-1: #6B3A12; --wl-rg-glass-2: #3E4A1C; --wl-rg-glass-3: #8A4A16; --wl-rg-glass-4: #4A2810;
+  --wl-rg-glass-5: #7A4416; --wl-rg-glass-6: #2F3A18; --wl-rg-glass-7: #5C3010; --wl-rg-glass-8: #8F5420;
+  --wl-rg-paper-1: #F6EAD0; --wl-rg-paper-2: #FFF4DC; --wl-rg-paper-3: #F3E3C3; --wl-rg-paper-4: #FDF1D6;
+  --wl-rg-ink-1: #A8231A; --wl-rg-ink-2: #0C2233; --wl-rg-ink-3: #1D4F6E; --wl-rg-ink-4: #7A1F12; --wl-rg-ink-5: #5A2A0C;
+  --wl-rg-star-red: #EE3124; --wl-rg-star-blue: #255777; --wl-rg-star-teal: #5AB3AA;
+  --wl-rg-white: #FFFFFF;
+  --wl-rg-tag-a: #F7E7C6; --wl-rg-tag-b: #E1C38C; --wl-rg-tag-ink: #3D220A;            /* a bottle's paper name tag */
+  --wl-rg-tag-done-a: #E8E2D6; --wl-rg-tag-done-b: #D3CABB; --wl-rg-tag-done-ink: #8A7E6C; /* ... once opened (the tick says so) */
+  --wl-rg-tick: #2E6E76;
+  --wl-rg-ball-1: #FFB3A6; --wl-rg-ball-2: #F2503F; --wl-rg-ball-3: #B81F14; --wl-rg-ball-4: #6E120B;
+  --wl-rg-shard: #E9FBF8;
+
+  /* kit 0.2.11: the card media (src/media.js, any screen type): charts, picture, map, feed, calendar, animation */
+  --wl-md-aqua: #7FD1C8; --wl-md-gold: #F4B41A; --wl-md-teal: #5AB3AA; --wl-md-white: #FFFFFF; --wl-md-muted: #C9D6DC;
+  --wl-md-ink: #0B1E2A; --wl-md-slate: #33485A; --wl-md-mist: #F5F7F8; --wl-md-line-1: #C4D0D4; --wl-md-line-2: #DDE4E6;
+  --wl-md-coral: #EE7A6A; --wl-md-btn: #255777; --wl-md-btn-hover: #2D6A8F;
 
   /* (a course profile adds its own tokens in its own :root block: profiles/<id>.css) */
 

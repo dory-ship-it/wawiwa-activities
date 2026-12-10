@@ -17,10 +17,10 @@
 // targets [{ id, text, card }] (the sentences; card: the line on the card), card { title, sub, rows: [{ marker } or
 // { label, value }] }, model { link, title, sub, close, rows: [{ label, value }] }, feedback { correct }, hint.
 // (feedback.retry is no longer read since 0.2.12: the first Check's line is built from ui.highlight.)
-import { h, fmt, reducedMotion } from '../util.js?v=e77f5dd1';
-import { glyph } from '../icons.js?v=e77f5dd1';
-import { layout } from '../templates/stage.js?v=e77f5dd1';
-import { checkButton } from '../templates/decision.js?v=e77f5dd1';
+import { h, fmt, reducedMotion } from '../util.js?v=712094d7';
+import { glyph } from '../icons.js?v=712094d7';
+import { frame } from '../templates/stage.js?v=712094d7';
+import { checkButton } from '../templates/decision.js?v=712094d7';
 
 const NS = 'http://www.w3.org/2000/svg';
 // the highlighter, drawn: a coloured cap, the navy body with a coloured band, the chisel tip (colours from CSS)
@@ -82,14 +82,16 @@ export const highlight = {
       h('ul', { class: 'w-hl-rows' }, cardRows), model);
 
     const live = h('p', { class: 'w-sr-only', 'aria-live': 'polite' });
-    const head = h('div', { class: 'w-focus-head w-hl-head' }, zones.instruction,
-      h('p', { class: 'w-hl-context' }, h('b', {}, screen.context.lead), ' ', screen.context.rest));
     const check = !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.highlight) : null;
     const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
-    layout(ctx, 'highlight', head,
+    // kit 0.3.0: the one frame (stage.js frame): the context's lead as the tag above the h1, its rest as the action line,
+    // "Show me how" in the head's right slot (it was at the end of the marker row); the notes and the card in the body
+    const { head } = frame(ctx, 'highlight', { kind: 'stage',
+      head: { context: screen.context.lead, action: screen.context.rest || null, className: 'w-hl-head' },
       // the feedback card under the notes, where the marking happens (it has the room there)
-      h('div', { class: 'w-hl' }, h('div', { class: 'w-hl-left' }, tray, paper, h('div', { class: 'w-hl-act' }, zones.band)), h('div', { class: 'w-hl-right' }, card)),
-      checkRow, live);
+      body: h('div', { class: 'w-hl' }, h('div', { class: 'w-hl-left' }, tray, paper, h('div', { class: 'w-hl-act' }, zones.band)), h('div', { class: 'w-hl-right' }, card)),
+      extra: [checkRow, live],
+    });
     document.body.append(follower);
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
@@ -237,6 +239,9 @@ export const highlight = {
       follower.hidden = true;
       // nothing is left to mark: the markers step out, and the notes and the feedback (each wrong field's why) move up
       tray.hidden = true;
+      // (kit 0.3.0) and the head's action line ("mark ... in the notes") with them: the whys get its room in the frame
+      const act = head.querySelector('.w-head-action');
+      if (act && wrong.length > 1) act.hidden = true;
       if (checkRow) checkRow.hidden = true;
       sync();
       zones.setFeedback(wrong.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: wrong.map((m) => m.why).join(' ') } : { state: 'correct', text: screen.feedback.correct });
@@ -282,7 +287,7 @@ export const highlight = {
       return [{ point: () => ({ x: a.left + a.width / 2, y: a.top + a.height / 2 }), hold: 500 },
         { point: () => ({ x: r.left + 6, y: r.top + r.height / 2 }), hold: 200 }, { point: () => ({ x: r.right - 6, y: r.top + r.height / 2 }), hold: 700 }];
     } });
-    if (g) tray.append(h('span', { class: 'w-hl-tools' }, g.button)); // "Show me how" at the end of the marker row
+    if (g) head.querySelector('.w-head-tools').append(g.button); // kit 0.3.0: "Show me how" in the head's right slot, as on sortDeck
     return { unmount: cleanup };
   },
 };

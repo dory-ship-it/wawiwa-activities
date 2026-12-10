@@ -91,7 +91,9 @@
   },
   "menu": {
     "here": "You are here",
-    "now": "Now: {step}"
+    "now": "Now: {step}",
+    "minutes": "{n} min",
+    "minutesLabel": "about {n} minutes"
   },
   "flags": {
     "placeAll": "Place every flag first"

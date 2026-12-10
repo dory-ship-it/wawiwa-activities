@@ -1,4 +1,4 @@
-/*
+﻿/*
  * DM M2 L2's own look, on top of the kit (src/base.css) and the DM profile (src/profiles/dm.css).
  * Options this lesson's content chooses by name (screen.styles); never a screen id.
  *   cover-fade   (the title screen) the deck's cover photo is nearly square: it sits at the right, fading into
@@ -8,4 +8,10 @@
  * (6 Dec 2026, kit 0.2.11: K1's bottle range is the kit's revealGame, and the wider workbook card is in the DM profile;
  * their lines left this file.)
  */
-.w-stage[data-styles~="cover-fade"] .w-scene-photo { background-size: auto 122%; -webkit-mask-image: linear-gradient(90deg, transparent 33%, black 64%); mask-image: linear-gradient(90deg, transparent 33%, black 64%); }
+.w-stage[data-styles~="cover-fade"] .w-scene-photo { background-size: auto 122%; -webkit-mask-image: linear-gradient(90deg, transparent 33%, black 64%); mask-image: linear-gradient(90deg, transparent 33%, black 64%); }/* bring-lesson (O3, Noy 8 Dec 2026): the last row is not a file but a lesson learned: set apart, tinted, its rule in bold */
+.w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child { margin-top: 10px; }
+.w-stage[data-styles~="bring-lesson"] .d-bring-btn, .w-stage[data-styles~="bring-lesson"] .d-bring-out { min-height: 88px; } /* the two-line heading needs the room */
+.w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-bring-btn { background: var(--wl-keypill-bg); border-color: var(--wl-teal); }
+.w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-bring-n { background: var(--wl-teal-ink); } /* white on teal-ink passes 4.5:1 */
+.w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child[data-open="true"] .d-bring-out { border-left-color: var(--wl-turquoise); }
+.w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-keyline p, .w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-bring-becomes { font-weight: 700; }

@@ -21,12 +21,12 @@
 //   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=e77f5dd1';
-import { glyph, icon } from '../icons.js?v=e77f5dd1';
-import { letter } from '../tracking/index.js?v=e77f5dd1';
-import { layout, picture, arrowNav } from './stage.js?v=e77f5dd1';
-import { keyLine, boardEl, fill, headOf, floatBand, needLeft, beside } from './dm.js?v=e77f5dd1';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=e77f5dd1';
+import { h, fmt, resolveLink } from '../util.js?v=712094d7';
+import { glyph, icon } from '../icons.js?v=712094d7';
+import { letter } from '../tracking/index.js?v=712094d7';
+import { layout, picture, arrowNav, placedSide } from './stage.js?v=712094d7';
+import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=712094d7';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=712094d7';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -135,7 +135,7 @@ export const checklist = {
       finish(ctx, live);
     }
     doneBtn.addEventListener('click', () => { if (doneBtn.disabled) return; ctx.flags.set('d', 1); close(true); });
-    layout(ctx, 'dm2-checklist', headOf(ctx, screen.eyebrow), body('cl', h('ul', { class: 'd2-cl' }, rows)), doneBtn, closing, floatBand(ctx));
+    dmFrame(ctx, 'dm2-checklist', { eyebrow: screen.eyebrow, body: [body('cl', h('ul', { class: 'd2-cl' }, rows)), doneBtn, closing] });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     ready();
     if (ctx.revisit || ctx.flags.get('d')) close(false);
@@ -222,8 +222,8 @@ export const revealTable = {
     });
     const table = h('div', { class: 'd2-rt', role: 'group', 'aria-labelledby': 'w-instruction' },
       h('div', { class: 'd2-rt-head', 'aria-hidden': 'true' }, screen.head.map((t) => h('span', {}, t))), rows.map((x) => x.el));
-    layout(ctx, 'dm2-table', headOf(ctx, screen.eyebrow),
-      body('rtwrap', table), h('div', { class: 'd2-rt-foot' }, keyLine(screen.keyLine, 'd-keyline-s'), h('p', { class: 'd2-small' }, screen.small)), floatBand(ctx));
+    dmFrame(ctx, 'dm2-table', { eyebrow: screen.eyebrow,
+      body: [body('rtwrap', table), h('div', { class: 'd2-rt-foot' }, keyLine(screen.keyLine, 'd-keyline-s'), h('p', { class: 'd2-small' }, screen.small))] });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     if (!ctx.revisit && !opened.size) ctx.ghost({ type: screen.ghost?.type || 'rows', steps: () => [{ point: beside(rows[0].out, 0.1, 0.8), hold: 1100 }] });
     update(false);
@@ -276,7 +276,8 @@ export const quiz = {
       if (focus) q.focus({ preventScroll: true });
     }
     walk = roundsOf(ctx, R, show);
-    layout(ctx, 'dm2-quiz', headOf(ctx), body('center', h('section', { class: 'd2-panel d2-quiz' }, prog, q, slot, bandIn(ctx))));
+    dmFrame(ctx, 'dm2-quiz', { band: false, body: body('center', h('section', { class: 'd2-panel d2-quiz' }, prog, q, slot, bandIn(ctx))) });
+    placedSide(ctx); // (the panel goes to the photo's calm side: profiles/dm.css PL1)
     walk.start();
     return { unmount() {} };
   },
@@ -311,7 +312,7 @@ export const client = {
     }
     walk = roundsOf(ctx, R, show);
     const panel = h('section', { class: 'd2-panel d2-client' }, h('p', { class: 'd2-lead' }, screen.lead), prog, chat, slot, bandIn(ctx));
-    layout(ctx, 'dm2-client', headOf(ctx), body('center', panel));
+    dmFrame(ctx, 'dm2-client', { band: false, body: body('center', panel) });
     walk.start();
     return { unmount() {} };
   },
@@ -341,8 +342,8 @@ export const stages = {
       const b = screen.box;
       side = h('aside', { class: 'd2-box d2-stage-side' }, h('p', { class: 'd2-box-label' }, b.label), keyLine(b.keyLine), b.lines.map((t) => h('p', { class: 'd2-box-line' }, t)));
     }
-    layout(ctx, 'dm2-stages', headOf(ctx, screen.eyebrow),
-      body('stages' + (row ? ' d2-stages-row' : ''), h('div', { class: 'd2-stage-col' }, h('ol', { class: 'd2-stage-list', 'aria-live': 'polite' }, items), more), side), floatBand(ctx));
+    dmFrame(ctx, 'dm2-stages', { eyebrow: screen.eyebrow,
+      body: body('stages' + (row ? ' d2-stages-row' : ''), h('div', { class: 'd2-stage-col' }, h('ol', { class: 'd2-stage-list', 'aria-live': 'polite' }, items), more), side) });
     ctx.zones.setFeedback({ state: 'hint', text: '' });
     paint();
     return { unmount() { board?.stop(); } };
@@ -400,7 +401,7 @@ export const builder = {
       paint();
       if (n < last) heads[n + 1].b.focus({ preventScroll: true }); else zones.nextBtn.focus();
     }));
-    layout(ctx, 'dm2-builder', headOf(ctx, screen.eyebrow), body('builder', table), cta, floatBand(ctx));
+    dmFrame(ctx, 'dm2-builder', { eyebrow: screen.eyebrow, body: [body('builder', table), cta] });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     paint();
     if (!ctx.revisit && !n) ctx.ghost({ type: screen.ghost?.type || 'builder', steps: () => [{ point: beside(heads[1].b, 0.86, 0.9), hold: 1100 }] });
@@ -464,7 +465,7 @@ export const caseFile = {
     const g = graded(ctx, { options: screen.options, trackingId: screen.tracking[0].id, list, was,
       onAnswer: (i) => { ctx.flags.set('a', i); reveal(i); finish(ctx, true); } });
     fill(slot, list.el, g.foot);
-    layout(ctx, 'dm2-case', el);
+    dmFrame(ctx, 'dm2-case', { head: false, band: false, body: el });
     if (!g.settled) zones.setFeedback({ state: 'hint', text: screen.hint });
     else { reveal(was ?? screen.options.findIndex((o) => o.correct)); finish(ctx, false); }
     return { unmount() {} };
@@ -475,10 +476,11 @@ export const caseFile = {
 export const twoCols = {
   mount(ctx) {
     const { screen, zones } = ctx;
-    layout(ctx, 'dm2-cols', headOf(ctx), body('cols',
+    placedSide(ctx); // (the column goes to the photo's calm side: profiles/dm.css PL1)
+    dmFrame(ctx, 'dm2-cols', { body: body('cols',
       h('div', { class: 'd2-cols' }, screen.cols.map((c) => h('section', { class: 'd2-col', dataset: { col: c.id } },
         h('span', { class: 'd2-col-icon', 'aria-hidden': 'true' }, icon(c.icon, { size: 34 })), h('h2', {}, c.title), h('p', {}, c.text)))),
-      keyLine(screen.keyLine, 'd-keyline-xl')), floatBand(ctx));
+      keyLine(screen.keyLine, 'd-keyline-xl')) });
     zones.setFeedback({ state: 'hint', text: '' });
     return { unmount() {} };
   },
@@ -564,7 +566,7 @@ export const podcast = {
       side.hidden = !on; podBody.dataset.tr = on ? 'open' : 'closed';
       tick();
     });
-    layout(ctx, 'dm2-podcast', headOf(ctx, screen.eyebrow), podBody);
+    dmFrame(ctx, 'dm2-podcast', { eyebrow: screen.eyebrow, band: false, body: podBody });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     paintSpeed();
     if (heard) done(false);
@@ -599,14 +601,15 @@ export const poll = {
       finish(ctx, false);
     }
     btns.forEach((b, i) => b.addEventListener('click', () => { ctx.flags.set('p', O[i].id); show(i, true); }));
+    // kit 0.3.1 (INT-19): the feedback card is attached under the answers, in the panel (it floated at the bottom
+    // centre); the frame's region holds the panel, so the duel's "after" lines no longer push it under the bar
     const ask = h('div', { class: 'd2-poll-ask' }, screen.eyebrow ? h('p', { class: 'd-eyebrow' }, screen.eyebrow) : null,
-      screen.quote ? h('blockquote', { class: 'd2-quote' }, screen.quote) : null, zones.instruction, group, after);
+      screen.quote ? h('blockquote', { class: 'd2-quote' }, screen.quote) : null, zones.instruction, group, bandIn(ctx), after);
     const variant = screen.variant || 'plain';
-    // (kit 0.2.0: the poll keeps its band at the foot of the screen: in the panel it pushed the duel's panel, with its
-    // "after" lines, under the bar; a neutral line, never right or wrong. The K8 "later step" for this type is open.)
-    layout(ctx, 'dm2-poll', body('poll d2-poll-' + (duel ? 'duel' : variant),
+    dmFrame(ctx, 'dm2-poll', { head: false, band: false, body: body('poll d2-poll-' + (duel ? 'duel' : variant),
       duel ? null : slideList,
-      variant === 'list' && !duel ? ask : h('section', { class: 'd2-panel' }, ask)), floatBand(ctx));
+      variant === 'list' && !duel ? ask : h('section', { class: 'd2-panel' }, ask)) });
+    if (duel || variant !== 'list') placedSide(ctx); // (the one panel goes to the photo's calm side: profiles/dm.css PL1)
     zones.setFeedback({ state: 'hint', text: screen.hint });
     const was = O.findIndex((o) => o.id === ctx.flags.get('p'));
     if (was >= 0) show(was, false); else if (ctx.revisit) finish(ctx, false);
@@ -648,8 +651,8 @@ export const funnelCalc = {
       h('span', { class: 'd2-fn-rate' }, s.rate + '%'), counts[i])));
     const stepper = h('div', { class: 'd2-step' }, h('label', { class: 'd2-step-label', for: 'd2-step' }, st.label), h('div', { class: 'd2-step-row' }, less, input, more),
       h('p', { class: 'd2-small' }, screen.ratesLabel));
-    layout(ctx, 'dm2-funnel', headOf(ctx, screen.eyebrow),
-      body('funnel', h('div', { class: 'd2-fn-left' }, screen.lines.map((t) => h('p', { class: 'd2-fn-line' }, t)), stepper, keyLine(screen.keyLine, 'd-keyline-s')), funnel), floatBand(ctx));
+    dmFrame(ctx, 'dm2-funnel', { eyebrow: screen.eyebrow,
+      body: body('funnel', h('div', { class: 'd2-fn-left' }, screen.lines.map((t) => h('p', { class: 'd2-fn-line' }, t)), stepper, keyLine(screen.keyLine, 'd-keyline-s')), funnel) });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     paint();
     if (changed) finish(ctx, false);
@@ -716,8 +719,8 @@ export const dataTable = {
     }
     walk = roundsOf(ctx, R, show);
     const key = keyLine(screen.keyLine, 'd-keyline-s');
-    layout(ctx, 'dm2-data', headOf(ctx, screen.eyebrow), body('data', h('div', { class: 'd2-dt-wrap' }, table),
-      h('section', { class: 'd2-dt-side' }, prog, q, slot, bandIn(ctx), key, note)));
+    dmFrame(ctx, 'dm2-data', { eyebrow: screen.eyebrow, band: false, body: body('data', h('div', { class: 'd2-dt-wrap' }, table),
+      h('section', { class: 'd2-dt-side' }, prog, q, slot, bandIn(ctx), key, note)) });
     walk.start();
     key.hidden = !(ctx.revisit || R.every((r) => walk.saved[r.id] !== undefined));
     return { unmount() {} };
@@ -764,7 +767,7 @@ export const infographic = {
     const rightCol = h('div', { class: 'd2-ig-col' }, h('p', { class: 'd2-box-label' }, ui.dm.plan), h('div', { class: 'd2-ig-els', role: 'group', 'aria-label': ui.dm.plan }, right.map((x) => x.b)));
     const map = h('div', { class: 'd2-ig-map' }, leftCol, svg, rightCol);
     const strip = h('p', { class: 'd2-ig-strip' }, h('b', {}, screen.strip.label), screen.strip.items.map((t) => h('span', {}, t)));
-    layout(ctx, 'dm2-info', headOf(ctx, screen.eyebrow), body('info', strip, map, h('div', { class: 'd2-ig-side' }, cap, keyLine(screen.keyLine, 'd-keyline-s'))), floatBand(ctx));
+    dmFrame(ctx, 'dm2-info', { eyebrow: screen.eyebrow, body: body('info', strip, map, h('div', { class: 'd2-ig-side' }, cap, keyLine(screen.keyLine, 'd-keyline-s'))) });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     // the connector lines, drawn once the columns are laid out (stage px: offsets, not screen px)
     const draw = () => {
@@ -799,10 +802,11 @@ export const homeStop = {
     const open = h('a', { class: 'w-btn w-btn-primary d-wb-open', href: resolveLink(content, screen.handoff.href), target: '_blank', rel: screen.handoff.rel, dataset: { action: 'open' } },
       h('span', {}, ui.buttons.openHomework), icon('external-link', { size: 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')'));
     const steps = screen.steps.map((s, i) => h('li', {}, h('span', { class: 'd2-home-n', 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, s)));
-    layout(ctx, 'dm2-home', body('home', h('section', { class: 'd2-panel d2-home' },
+    dmFrame(ctx, 'dm2-home', { head: false, band: false, body: body('home', h('section', { class: 'd2-panel d2-home' },
       h('figure', { class: 'd2-home-shot' }, picture(screen.image, 'd-wb-img')),
       h('div', { class: 'd2-home-body' }, h('p', { class: 'd-eyebrow' }, screen.eyebrow), zones.instruction, h('ol', { class: 'd2-home-steps' }, steps), keyLine(screen.keyLine, 'd-keyline-s'),
-        h('div', { class: 'd2-home-foot' }, open, h('p', { class: 'd2-small' }, screen.line)), bandIn(ctx)))));
+        // (kit 0.3.1: the notice after Open sits in the foot row, in place of the line beside the button: the panel keeps its height)
+        h('div', { class: 'd2-home-foot' }, open, h('p', { class: 'd2-small' }, screen.line), bandIn(ctx))))) });
     zones.setFeedback({ state: 'hint', text: '' });
     const opened = (live) => { finish(ctx, false); if (live) zones.setFeedback({ state: 'notice', text: screen.openFeedback }); };
     open.addEventListener('click', () => { ctx.flags.set('o', 1); opened(true); });
@@ -862,7 +866,7 @@ export const call = {
     audio.addEventListener('ended', () => ended(true));
     ringEl.addEventListener('ended', () => { if (phone.dataset.state !== 'ringing' || rung >= RINGS) return still(); rung++; ring.play(); });
     fetch(m.cues).then((r) => r.json()).then((j) => { cues = j.items || []; }).catch(() => {});
-    layout(ctx, 'dm2-call', headOf(ctx, screen.eyebrow), body('call', audio, ringEl, phone, h('div', { class: 'd2-call-side' }, answer, said, again)), floatBand(ctx));
+    dmFrame(ctx, 'dm2-call', { eyebrow: screen.eyebrow, body: body('call', audio, ringEl, phone, h('div', { class: 'd2-call-side' }, answer, said, again)) });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     again.hidden = true;
     if (heard) ended(false);

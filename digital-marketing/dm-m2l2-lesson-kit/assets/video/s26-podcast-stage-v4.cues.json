@@ -1,0 +1,307 @@
+{
+  "id": "s26-podcast-stage-v4",
+  "duration": 191.64,
+  "title": "Seven observations worth arguing about",
+  "speakers": {
+    "A": "Grace · Host",
+    "B": "Daniel · Guest"
+  },
+  "modes": [
+    {
+      "t": 0,
+      "mode": "big"
+    },
+    {
+      "t": 43.65,
+      "mode": "corner"
+    },
+    {
+      "t": 177.69,
+      "mode": "big"
+    }
+  ],
+  "points": [
+    {
+      "n": 1,
+      "name": "Market education",
+      "text": "An expensive strategy. Where demand already exists, focus on meeting it.",
+      "icon": "s26-podcast-stage-v4-icons/obs-1.svg",
+      "t": 44.25,
+      "end": 64.53
+    },
+    {
+      "n": 2,
+      "name": "Long-tail SEO",
+      "text": "It takes a lot of time and a lot of new content. It is not a shortcut.",
+      "icon": "s26-podcast-stage-v4-icons/obs-2.svg",
+      "t": 70.42,
+      "end": 84.79
+    },
+    {
+      "n": 3,
+      "name": "Dominant players",
+      "text": "Competing against major players or monopolies is hard.",
+      "icon": "s26-podcast-stage-v4-icons/obs-3.svg",
+      "t": 88.64,
+      "end": 106.05
+    },
+    {
+      "n": 4,
+      "name": "Viral marketing",
+      "text": "Not a stable or predictable business model.",
+      "icon": "s26-podcast-stage-v4-icons/obs-4.svg",
+      "t": 111.47,
+      "end": 132.93
+    },
+    {
+      "n": 5,
+      "name": "Several channels",
+      "text": "Spread the investment across several marketing channels.",
+      "icon": "s26-podcast-stage-v4-icons/obs-5.svg",
+      "t": 132.93,
+      "end": 141.58
+    },
+    {
+      "n": 6,
+      "name": "Channel synergy",
+      "text": "Social sharing helps SEO. Organic optimisation helps paid conversion.",
+      "icon": "s26-podcast-stage-v4-icons/obs-6.svg",
+      "t": 141.58,
+      "end": 159.07
+    },
+    {
+      "n": 7,
+      "name": "A clear purpose",
+      "text": "Without a clear purpose, a website or online activity gets no results.",
+      "icon": "s26-podcast-stage-v4-icons/obs-7.svg",
+      "t": 163.6,
+      "end": 173.41
+    }
+  ],
+  "items": [
+    {
+      "t": 6.6,
+      "end": 21.22,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Hi everyone, and welcome back. I'm Grace, and today I'm really happy to have Daniel here with me. Daniel has spent the last ten years building marketing plans, and, maybe more importantly, fixing the ones that didn't work. Daniel, welcome!"
+    },
+    {
+      "t": 21.74,
+      "end": 25.58,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Thanks, Grace. It's great to be here. I've been looking forward to this one."
+    },
+    {
+      "t": 26,
+      "end": 34.62,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Me too. So before we started, I asked you about the mistakes you see over and over again, and you said there are a few you could talk about all day."
+    },
+    {
+      "t": 35.88,
+      "end": 39.92,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Easily. And most of them happen before anyone spends a single dollar."
+    },
+    {
+      "t": 40.66,
+      "end": 43.94,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Okay, so let's start there. Where does it usually go wrong?"
+    },
+    {
+      "t": 44.5,
+      "end": 57.98,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "With an expensive strategy, picked without realising it. Say nobody's looking for your product yet. Then you have to educate the market first: create the demand, and only then sell. That takes a lot of money.",
+      "obs": 1
+    },
+    {
+      "t": 58.34,
+      "end": 59.58,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "So what do you tell people?"
+    },
+    {
+      "t": 60.24,
+      "end": 64.48,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Find where the demand already exists, and meet it in a focused way."
+    },
+    {
+      "t": 64.78,
+      "end": 70.34,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Makes sense. Okay, but what about SEO? Everyone keeps telling me it's free traffic."
+    },
+    {
+      "t": 71.28,
+      "end": 79.56,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Free... eventually. Long-tail organic traffic takes a lot of time, and a lot of new content. It's not a shortcut.",
+      "obs": 2
+    },
+    {
+      "t": 80,
+      "end": 82.16,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "So if I need results next quarter..."
+    },
+    {
+      "t": 82.68,
+      "end": 84.62,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "...SEO alone won't get you there."
+    },
+    {
+      "t": 85.04,
+      "end": 88.56,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Good to know. And what if there's already a giant in your market?"
+    },
+    {
+      "t": 89.4,
+      "end": 101.14,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Then it's hard. Competing against major players, or a monopoly, is really hard. You need something they don't have: a partnership, a different business model, or a very big budget.",
+      "obs": 3
+    },
+    {
+      "t": 101.74,
+      "end": 103.88,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "And most of us don't have the big budget."
+    },
+    {
+      "t": 104.96,
+      "end": 105.96,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Most of us don't."
+    },
+    {
+      "t": 106.3,
+      "end": 111.06,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Okay, here's the one I was waiting for. Going viral. Isn't that the dream?"
+    },
+    {
+      "t": 111.72,
+      "end": 118.86,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "It's a nice surprise when it happens. But viral marketing and social networks aren't a stable or predictable business model.",
+      "obs": 4
+    },
+    {
+      "t": 119.48,
+      "end": 122.94,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Wait, really? Some brands were built on one viral video."
+    },
+    {
+      "t": 123.68,
+      "end": 129.18,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Some were. But could you plan next year's sales around it? What would you do if it never happens again?"
+    },
+    {
+      "t": 129.78,
+      "end": 132.68,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Okay, fair. I wouldn't bet the company on it."
+    },
+    {
+      "t": 133.18,
+      "end": 139.68,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Exactly. That's why you spread the investment across several marketing channels. And then you make them work together.",
+      "obs": 5
+    },
+    {
+      "t": 140.42,
+      "end": 141.36,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Work together how?"
+    },
+    {
+      "t": 141.83,
+      "end": 152.94,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "When people share your content on social media, it helps your SEO. And good organic optimisation makes your paid keywords convert better. Each channel feeds the next one.",
+      "obs": 6
+    },
+    {
+      "t": 153.42,
+      "end": 156.22,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "So it's less about finding the one perfect channel..."
+    },
+    {
+      "t": 156.74,
+      "end": 158.6,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "...and more about a system. Yes."
+    },
+    {
+      "t": 159.32,
+      "end": 163.52,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Okay, last question. If you could give our listeners one piece of advice?"
+    },
+    {
+      "t": 164.38,
+      "end": 172.96,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Know why your website exists. If the website, or anything you do online, has no clear purpose, it's very hard to get results.",
+      "obs": 7
+    },
+    {
+      "t": 173.66,
+      "end": 177.62,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Which is perfect timing, because that's exactly what we're building in the next module."
+    },
+    {
+      "t": 178.24,
+      "end": 181.16,
+      "voice": "B",
+      "speaker": "Daniel",
+      "text": "Then good luck with it. And Grace, thanks for having me."
+    },
+    {
+      "t": 181.52,
+      "end": 186.14,
+      "voice": "A",
+      "speaker": "Grace",
+      "text": "Thank you, Daniel, this was great. And thanks, everyone, for listening. See you next time!"
+    }
+  ]
+}

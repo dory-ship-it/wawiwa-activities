@@ -162,10 +162,10 @@ export const STATES = [
   ['S26', 'ready', async () => {}],
   ['S26', 'transcript open', async (p) => { await click(p, '.w-ps-trbtn'); }],
   ['S26', 'ended', async (p) => { await toEnd(p); }],
-  ['S26', 'corner, a card open', async (p) => { await toEnd(p); await psAt(p, 35); }],
-  ['S26', 'corner, between points', async (p) => { await toEnd(p); await psAt(p, 46); }],
-  ['S26', 'corner, transcript open', async (p) => { await toEnd(p); await psAt(p, 62); await click(p, '.w-ps-trbtn'); }],
-  ['S26B', 'question', async () => {}],
+  // (8 Dec 2026, v4 film: card 1 from 44 s, between cards 1 and 2 at 67 s, card 4 at 120 s)
+  ['S26', 'corner, a card open', async (p) => { await toEnd(p); await psAt(p, 50); }],
+  ['S26', 'corner, between points', async (p) => { await toEnd(p); await psAt(p, 67); }],
+  ['S26', 'corner, transcript open', async (p) => { await toEnd(p); await psAt(p, 120); await click(p, '.w-ps-trbtn'); }],  ['S26B', 'question', async () => {}],
   ['S26B', 'chosen', async (p) => click(p, '.d2-poll-opt[data-id="unsure"]')],
   /* The marketing funnel */
   ['W7', 'opener', async () => {}],

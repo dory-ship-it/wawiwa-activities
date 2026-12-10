@@ -1020,8 +1020,6 @@
   background: var(--wl-turquoise); color: var(--wl-o1-ground); font: 800 32px/1 var(--wl-font-ui); }
 .m-gate-idea { padding: 14px 18px 16px; gap: 8px; } .m-gate-draw { height: 86px; } .m-gate-svg { height: 86px; } .m-gate-idea p { font-size: 17px; }
 
-/* B1, F4: one heading, a little lower */
-.w-main[data-layout="video"] .w-video-head { margin-top: 14px; }
 
 /* the card's tab: a clear name in white on turquoise, not small grey */
 .m-oc-tab { height: 38px; top: -36px; padding: 0 20px; background: var(--wl-turquoise); color: var(--wl-o1-ground); font-size: 18px; }
@@ -1103,15 +1101,12 @@
 .m-prep-people .m-contact { padding: 7px 14px; }
 /* E1: the lesson's player, small; the build-up slower */
 @media (prefers-reduced-motion: no-preference) { .m-lib-in { animation-duration: .8s; } }
-.m-lib-player { --v-ctrl: 48px; width: 660px; border-radius: 15.36px; box-shadow: var(--wl-float-shadow); }
-.m-lib-player .w-frame { width: 660px; }
+.m-lib-player { width: 660px; border-radius: 15.36px; box-shadow: var(--wl-float-shadow); }
+.m-lib-player .w-controls { height: 48px; }
 .m-lib-player[data-phase="playing"] .w-bigplay { display: none; }
 .m-lib-player:fullscreen { display: flex; flex-direction: column; width: 100%; background: var(--wl-o1-ground); }
-.m-lib-player:fullscreen .w-frame { flex: 1 1 auto; width: 100%; min-height: 0; aspect-ratio: auto; border-radius: 0; }
-.m-lib-player:fullscreen .w-controls { flex: none; height: 64px; border-radius: 0; }
-.m-lib-right { top: 26px; }/* F4 (and B1, the same frame): a film with one heading: the heading sits lower in its own block, nearer the film
-   (the block keeps its height, so the frame and the bar do not move) */
-.w-video-head > .w-instruction:only-child { margin-top: 28px; }
+.m-lib-player:fullscreen .w-controls { height: 64px; }
+.m-lib-right { top: 26px; }
 /* F0: each column centred (drawing, number, name, line): the page reads centred, not pulled left; words on the drawings */
 .m-t3-col { justify-items: center; text-align: center; }
 .m-t3-draw2 .lb { fill: var(--wl-white); font: 700 14px var(--wl-font-ui); text-anchor: middle; }
@@ -1446,16 +1441,9 @@
 .m-br-folder .fb { fill: rgb(35, 85, 120); } .m-br-folder .ff { fill: rgb(52, 120, 160); }
 /* I1: a little tighter, so the feedback card never touches the table */
 .m-wc { top: 204px; }
-/* fix (round 5): the one-heading film moves its heading with padding, not a margin (a margin collapsed through the head
-   block and pushed the whole player down into Previous / Next); E3's parts start under its context line */
-.w-video-head > .w-instruction:only-child { margin-top: 0; }
-.w-video-head:has(> .w-instruction:only-child) { box-sizing: border-box; padding-top: 28px; }
+/* E3's parts start under its context line */
 .m-parts-wrap { top: 200px; }
 /* ---------- round 6 (29 Nov 2026, Noy's notes from the review page) ---------- */
-/* films: "Watch:" bold, the rest regular, on one line, with room under it */
-.w-video-head .w-instruction { font-weight: 500; font-size: 26px; letter-spacing: -.2px; }
-.w-video-head .w-instruction b { font-weight: 800; }
-.w-video-head:has(> .w-instruction:only-child) { padding-top: 22px; }
 /* F3 and F5: the head's text a little higher in the head */
 .m-fish .m-fish-head, .w-stage[data-ground="dots"] .m-fish .m-fish-head { transform: translateY(-68%); }
 .m-fish-sort .m-fish .m-fish-head, .w-stage[data-ground="dots"] .m-fish-sort .m-fish .m-fish-head { transform: translateY(-63%); }
@@ -1534,8 +1522,6 @@
 .w-main[data-layout="ocard"] .m-oc-pain { padding: 10px 16px; }
 .w-main[data-layout="ocard"] .m-oc-pain p { font-size: 20px; }
 /* tests (30 Nov 2026) */
-/* B1 at its stop: the film's bar stays above Previous / Next */
-.w-main[data-layout="video"] .w-video-head { margin-top: 0; }
 /* H1: a stamped document is a full 44px target */
 
 
@@ -1615,7 +1601,7 @@
 .m-lib-right { top: 72px; }
 /* E1, 2 Dec 2026: the kit's player bar is taller now, so "Open the library" reached the Previous / Next row; the film a
    little narrower keeps its top level with the heading and the button above the row */
-.m-lib-right, .m-lib-player, .m-lib-player .w-frame { width: 620px; }
+.m-lib-right, .m-lib-player { width: 620px; }
 /* E2: "Open the library" in the heading is a link */
 .m-inline-link { color: rgb(26, 95, 180); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .m-inline-link:hover { color: var(--wl-navy); } .m-inline-link:focus-visible { outline: 3px solid var(--wl-navy); outline-offset: 2px; }
@@ -1755,4 +1741,5 @@
 
 
  
+
 

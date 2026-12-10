@@ -109,9 +109,10 @@ export const STATES = [
   ['H3', 'ready', shift],
   ['H3', 'transcript open', async (p) => { await shift(p); await click(p, '.w-ps-trbtn'); }],
   ['H3', 'ended', async (p) => { await shift(p); await toEnd(p); }],
-  ['H3', 'corner, a card open', async (p) => { await shift(p); await toEnd(p); await psAt(p, 36); }],
-  ['H3', 'corner, between points', async (p) => { await shift(p); await toEnd(p); await psAt(p, 43); }],
-  ['H3', 'corner, transcript open', async (p) => { await shift(p); await toEnd(p); await psAt(p, 50); await click(p, '.w-ps-trbtn'); }],
+  // (10 Dec 2026, v2 film: corner 1 from 42 s, between corners 1 and 2 at 59.5 s, corner 3 at 90 s)
+  ['H3', 'corner, a card open', async (p) => { await shift(p); await toEnd(p); await psAt(p, 48); }],
+  ['H3', 'corner, between points', async (p) => { await shift(p); await toEnd(p); await psAt(p, 59.5); }],
+  ['H3', 'corner, transcript open', async (p) => { await shift(p); await toEnd(p); await psAt(p, 90); await click(p, '.w-ps-trbtn'); }],
   ['H4', 'no scores', shift],
   ['H5', 'empty row', async (p) => { await shift(p); await sleep(3000); }],
   ['H5', 'saved', fillCard([])],

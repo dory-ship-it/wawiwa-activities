@@ -5,15 +5,21 @@
 // click it, or Enter): the stroke follows the pointer and the sentence lands in its row of the card on the right. The
 // next unused marker comes into the hand. A marked sentence clicked with no marker (or with its own) is wiped. The
 // model link opens a finished model card over the learner's. A placement type (DECISIONS.md, kit 0.2.3): two Checks,
-// nothing judged while marking; the first wipes the wrong marks and locks the right ones, the second (or a first with
-// all right) sets every field from its sentence, the moved ones dashed, with the why. One graded matching
-// interaction, sent once ("pain.s3,root.s2,opp.s5,donot.s6"). Marker colours: data-tone 1 to 6 in the profile.
+// nothing judged while marking. Kit 0.2.12 (Noy, 6 Dec 2026: "it is not clear what it kept"): the first Check
+// locks every right mark where it shows (a check badge at the end of the words, a solid edge, its pen used) and
+// flashes each wrong one red for 0.6 s before wiping it; its row says "Mark again" with its marker lit, and the
+// feedback names what to redo ("2 right and kept. Mark Pain again, then Check."). The second Check (or a first with
+// all right) sets every field from its sentence; a wrong last pick shows struck through above the right words, the
+// feedback gives each wrong field's why, and the right sentence pulses once in its marker's colour. Coming back: the same final state
+// (from the sent answer), no motion. One graded matching interaction, sent once ("pain.s3,root.s2,opp.s5,donot.s6").
+// Marker colours: data-tone 1 to 6 in the profile. Strings: ui.highlight (src/ui-defaults.json).
 // Content: instruction, context { lead, rest }, notesLabel, penLabel, labels [{ id, name, answer, why }] (the markers),
 // targets [{ id, text, card }] (the sentences; card: the line on the card), card { title, sub, rows: [{ marker } or
-// { label, value }] }, model { link, title, sub, close, rows: [{ label, value }] }, feedback { correct, retry }, hint.
-import { h, reducedMotion } from '../util.js?v=00000000';
+// { label, value }] }, model { link, title, sub, close, rows: [{ label, value }] }, feedback { correct }, hint.
+// (feedback.retry is no longer read since 0.2.12: the first Check's line is built from ui.highlight.)
+import { h, fmt, reducedMotion } from '../util.js?v=00000000';
 import { glyph } from '../icons.js?v=00000000';
-import { layout } from '../templates/stage.js?v=00000000';
+import { frame } from '../templates/stage.js?v=00000000';
 import { checkButton } from '../templates/decision.js?v=00000000';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -37,6 +43,11 @@ export const highlight = {
     const T = Object.fromEntries(screen.targets.map((t) => [t.id, t]));
     const at = {};              // marker id -> sentence id
     const locked = new Set();   // marker ids right at the first Check
+    const again = new Set();    // marker ids wrong at the first Check (their pen lit, their row "Mark again")
+    const timers = new Set();
+    const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); };
+    const HL = ui.highlight || {};
+    const names = (ids) => { const n = ids.map((id) => L[id].name); return n.length < 2 ? n.join('') : `${n.slice(0, -1).join(', ')} ${HL.and} ${n[n.length - 1]}`; };
     let hand = null, checks = 0, finished = false;
 
     // the highlighters, one per open field
@@ -71,38 +82,62 @@ export const highlight = {
       h('ul', { class: 'w-hl-rows' }, cardRows), model);
 
     const live = h('p', { class: 'w-sr-only', 'aria-live': 'polite' });
-    const head = h('div', { class: 'w-focus-head w-hl-head' }, zones.instruction,
-      h('p', { class: 'w-hl-context' }, h('b', {}, screen.context.lead), ' ', screen.context.rest));
     const check = !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.highlight) : null;
     const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
-    layout(ctx, 'highlight', head,
+    // kit 0.3.0: the one frame (stage.js frame): the context's lead as the tag above the h1, its rest as the action line,
+    // "Show me how" in the head's right slot (it was at the end of the marker row); the notes and the card in the body
+    const { head } = frame(ctx, 'highlight', { kind: 'stage',
+      head: { context: screen.context.lead, action: screen.context.rest || null, className: 'w-hl-head' },
       // the feedback card under the notes, where the marking happens (it has the room there)
-      h('div', { class: 'w-hl' }, h('div', { class: 'w-hl-left' }, tray, paper, h('div', { class: 'w-hl-act' }, zones.band)), h('div', { class: 'w-hl-right' }, card)),
-      checkRow, live);
+      body: h('div', { class: 'w-hl' }, h('div', { class: 'w-hl-left' }, tray, paper, h('div', { class: 'w-hl-act' }, zones.band)), h('div', { class: 'w-hl-right' }, card)),
+      extra: [checkRow, live],
+    });
     document.body.append(follower);
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 
     // ---- state painters
     const spanOf = (sid) => spans.find((s) => s.dataset.id === sid);
+    // a kept mark (locked at the first Check, or every mark after the last) ends in a check badge and a solid edge
+    const badge = () => h('b', { class: 'w-hl-badge', 'aria-hidden': 'true' }, glyph('g-check-b', { size: 12 }));
     const paintSentence = (s) => {
-      const mk = Object.keys(at).find((k) => at[k] === s.dataset.id);
+      const sid = s.dataset.id;
+      const mk = Object.keys(at).find((k) => at[k] === sid);
+      delete s.dataset.flash;
       if (mk) { s.dataset.mark = mk; s.dataset.tone = TONE[mk]; } else { delete s.dataset.mark; delete s.dataset.tone; s.style.removeProperty('--p'); }
-      s.setAttribute('aria-label', mk ? `${s.textContent} (${L[mk].name})` : s.textContent);
+      const kept = !!mk && (locked.has(mk) || finished);
+      s.dataset.locked = String(kept);
+      s.querySelector('.w-hl-badge')?.remove();
+      if (kept) s.append(badge());
+      s.setAttribute('aria-label', mk ? `${T[sid].text} (${L[mk].name}${kept && HL.keptSr ? ', ' + HL.keptSr : ''})` : T[sid].text);
     };
-    const paintRow = (id, state = '') => {
+    // row states: '' (open or marked), correct (kept), again (wiped at the first Check: "Mark again"),
+    // fixed (after the last Check: the learner's pick struck through, the right words under it; the whys go to the
+    // feedback strip, which has the room: four fixed rows with a why each would run the card off the stage)
+    const paintRow = (id, state = '', was = null) => {
       const c = cells[id], sid = at[id];
+      rowOf(id).dataset.state = state;
+      c.mark.replaceChildren(state === 'correct' ? glyph('g-check-b', { size: 13 }) : '');
+      if (state === 'fixed') {
+        c.v.dataset.filled = 'fixed';
+        c.v.replaceChildren(
+          h('s', { class: 'w-hl-was' }, h('span', { class: 'w-sr-only' }, HL.was + ' '), was ? T[was].card : ''),
+          h('span', { class: 'w-hl-fixv' }, h('span', { class: 'w-sr-only' }, HL.right + ' '), T[sid].card));
+        return;
+      }
+      if (state === 'again' && !sid) { c.v.dataset.filled = 'again'; c.v.textContent = HL.markAgain; return; }
       c.v.textContent = sid ? T[sid].card : '';
       c.v.dataset.filled = String(!!sid);
-      rowOf(id).dataset.state = state;
-      c.mark.replaceChildren(state === 'correct' || state === 'moved' ? glyph('g-check-b', { size: 13 }) : '');
     };
     const paintPens = () => pens.forEach((p) => {
       const id = p.dataset.mk;
       p.setAttribute('aria-pressed', String(hand === id));
       p.querySelector('.w-hl-used').hidden = !at[id];
       p.disabled = finished || locked.has(id);
+      p.dataset.locked = String(locked.has(id));
+      p.dataset.again = String(!finished && again.has(id) && !at[id]);
     });
+    const rowState = (id) => (again.has(id) && !at[id] ? 'again' : '');
     const sync = () => {
       paintPens();
       paper.dataset.hand = hand || '';
@@ -120,11 +155,11 @@ export const highlight = {
       if (current && locked.has(current)) return;
       if (!hand || current === hand) { // wipe
         if (!current) return;
-        delete at[current]; paintSentence(s); paintRow(current); live.textContent = `${L[current].name}: ${screen.wiped}`;
+        delete at[current]; paintSentence(s); paintRow(current, rowState(current)); live.textContent = `${L[current].name}: ${screen.wiped}`;
         if (!hand) hand = current;
         sync(); return;
       }
-      if (current) { delete at[current]; paintRow(current); }
+      if (current) { delete at[current]; paintRow(current, rowState(current)); }
       const prev = at[hand];
       at[hand] = sid;
       if (prev && prev !== sid) paintSentence(spanOf(prev));
@@ -185,20 +220,31 @@ export const highlight = {
     window.addEventListener('pointerup', onUpMark);
 
     // ---- Check
-    const finish = (focus) => {
+    // the last Check (or a first with all right, or coming back): every field shows its right words; where the
+    // learner's pick was wrong, the row shows it struck through above the right one, the feedback its why, and the right
+    // sentence in the notes pulses once in its marker's colour (no motion on revisit or with reduced motion)
+    const finish = (focus, picks = { ...at }) => {
       finished = true; hand = null;
-      const response = screen.labels.map((m) => `${m.id}.${at[m.id] || ''}`).join(',');
-      const wrong = screen.labels.filter((m) => at[m.id] !== m.answer);
-      if (!ctx.revisit) ctx.answer({ trackingId: screen.tracking[0].id, response, result: wrong.length ? 'wrong' : 'correct' });
+      const wrong = screen.labels.filter((m) => picks[m.id] !== m.answer);
+      if (!ctx.revisit) {
+        const response = screen.labels.map((m) => `${m.id}.${picks[m.id] || ''}`).join(',');
+        ctx.answer({ trackingId: screen.tracking[0].id, response, result: wrong.length ? 'wrong' : 'correct' });
+      }
       screen.labels.forEach((m) => { at[m.id] = m.answer; });
       spans.forEach(paintSentence);
       spans.forEach((s) => s.style.setProperty('--p', '100%'));
-      screen.labels.forEach((m) => paintRow(m.id, wrong.includes(m) ? 'moved' : 'correct'));
+      screen.labels.forEach((m) => (wrong.includes(m) ? paintRow(m.id, 'fixed', picks[m.id]) : paintRow(m.id, 'correct')));
+      if (!still) wrong.forEach((m) => { const s = spanOf(m.answer); s.dataset.pulse = 'true'; later(() => delete s.dataset.pulse, 1900); });
       spans.forEach((s) => { s.removeAttribute('tabindex'); s.removeAttribute('role'); });
       follower.hidden = true;
+      // nothing is left to mark: the markers step out, and the notes and the feedback (each wrong field's why) move up
+      tray.hidden = true;
+      // (kit 0.3.0) and the head's action line ("mark ... in the notes") with them: the whys get its room in the frame
+      const act = head.querySelector('.w-head-action');
+      if (act && wrong.length > 1) act.hidden = true;
       if (checkRow) checkRow.hidden = true;
       sync();
-      zones.setFeedback(wrong.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: wrong[0].why } : { state: 'correct', text: screen.feedback.correct });
+      zones.setFeedback(wrong.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: wrong.map((m) => m.why).join(' ') } : { state: 'correct', text: screen.feedback.correct });
       ctx.complete();
       ctx.unlockNext({ focus });
     };
@@ -206,17 +252,32 @@ export const highlight = {
       checks += 1;
       const wrong = screen.labels.filter((m) => at[m.id] !== m.answer);
       if (!wrong.length || checks >= 2) { finish(true); return; }
-      // the right marks stay and lock; the wrong ones are wiped, nothing says where they belong
-      screen.labels.forEach((m) => { if (!wrong.includes(m)) { locked.add(m.id); paintRow(m.id, 'correct'); } });
-      wrong.forEach((m) => { const sid = at[m.id]; delete at[m.id]; paintSentence(spanOf(sid)); paintRow(m.id); });
+      // the right marks stay and lock, with a check badge; each wrong one flashes red (0.6 s), then is wiped and its
+      // row says "Mark again" with its marker lit. Nothing says where it belongs.
+      const right = screen.labels.filter((m) => !wrong.includes(m));
+      right.forEach((m) => { locked.add(m.id); paintSentence(spanOf(at[m.id])); paintRow(m.id, 'correct'); });
+      wrong.forEach((m) => {
+        const s = spanOf(at[m.id]);
+        delete at[m.id]; again.add(m.id); paintRow(m.id, 'again');
+        s.dataset.flash = 'wrong'; // still painted with its mark, in red, until the wipe
+        later(() => { if (s.dataset.flash) paintSentence(s); }, 600);
+      });
       hand = wrong[0].id;
-      zones.setFeedback({ state: 'wrong', text: screen.feedback.retry });
+      const redo = fmt(HL.again, { names: names(wrong.map((m) => m.id)) });
+      zones.setFeedback({ state: 'wrong', text: right.length ? `${fmt(HL.kept, { n: right.length })} ${redo}` : redo });
       sync();
       pens.find((p) => p.dataset.mk === hand)?.focus();
     }
 
-    const cleanup = () => { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUpMark); follower.remove(); };
-    if (ctx.revisit) { finish(false); return { unmount: cleanup }; }
+    const cleanup = () => { timers.forEach(clearTimeout); window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUpMark); follower.remove(); };
+    if (ctx.revisit) {
+      // the learner's sent picks ("pain.s3,root.s1,..."), so the final state shows the same struck-through rows
+      const sent = ctx.firstAnswer?.(screen.tracking[0].id)?.response || '';
+      const picks = Object.fromEntries(screen.labels.map((m) => [m.id, m.answer]));
+      sent.split(',').forEach((p) => { const [k, v] = p.split('.'); if (k in picks && v && T[v]) picks[k] = v; });
+      finish(false, picks);
+      return { unmount: cleanup };
+    }
     hand = screen.labels[0].id;
     sync();
     ctx.need(ui.footer.need.highlight);
@@ -226,7 +287,7 @@ export const highlight = {
       return [{ point: () => ({ x: a.left + a.width / 2, y: a.top + a.height / 2 }), hold: 500 },
         { point: () => ({ x: r.left + 6, y: r.top + r.height / 2 }), hold: 200 }, { point: () => ({ x: r.right - 6, y: r.top + r.height / 2 }), hold: 700 }];
     } });
-    if (g) tray.append(h('span', { class: 'w-hl-tools' }, g.button)); // "Show me how" at the end of the marker row
+    if (g) head.querySelector('.w-head-tools').append(g.button); // kit 0.3.0: "Show me how" in the head's right slot, as on sortDeck
     return { unmount: cleanup };
   },
 };

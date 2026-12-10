@@ -5,17 +5,20 @@
 //  3. no em dash (U+2014) or en dash (U+2013) in content or src (or index.html); 3b. no mojibake:
 //     no character of U+0590 to U+05FF in content/ or src/ (a code page 1255 write once broke it)
 //  4. every icon name used in content exists in src/icons.js
-//  5. the Next button (white on --wl-red) font token is at least 18.66px and bold
+//  5. the Next button's font token is at least 18.66px and bold; the unlocked Next is turquoise with an ink label and
+//     --wl-red paints the logo and the title's "Start the lesson" (.w-start) only (kit 0.3.0, rules audit LAY-12 / K14;
+//     kit 0.3.2: Noy keeps the Start button red)
 //  6. contrast of every text/background pair in the token table (4.5:1 text, 3:1 large text and UI)
 //  7. no learner-facing sentences in src/*.js string literals (src/review/ is exempt: review-only UI
 //     for the team, never in the package); no italics in src/*.css
 //  8. the boot fallback copy in index.html equals ui.boot in the content file
-//  9. word counts (storyboard rule): on-screen words per screen view at most 45, every hint,
-//     feedback line and pause marker at most 25; instruction line, buttons and the memo's
-//     header label excluded (the counting is src/review/words.js, shared with the review toolbar)
+//  9. word counts (CPY-10): on-screen words per screen view at most 35 on a practice screen and 45 on a presentation
+//     screen (answer options not counted), every hint, feedback line and pause marker at most 20; the h1, buttons and
+//     the memo's header label excluded (the counting is src/review/words.js, shared with the review toolbar; K20)
 // 10. every interaction has full tracking metadata, ids are unique, graded keys match the options
 // 11. no arrow glyph (U+2192) in ui strings or src: the font subset has none, use the arrow icon
 // 12. hex allowlist (NL1): every hex colour in src/ is one of the --wl-* tokens in src/tokens.css
+//     (12b films, 12c the podcast stage, 12d the reveal game: their files and fields)
 // 13. image slots: src file exists, alt set, prompt file exists; the scene photos (chapter.photo,
 //     screen.photo) exist; every screen of a chapter names its step (verb + a glyph icon); a WARNING
 //     lists every temp image (not a failure)
@@ -30,6 +33,12 @@
 // 18. the kit (kit:sync): every kit file is the kit's copy, unedited (kit.lock.json); src/ and tools/ hold kit
 //     files only; no stylesheet styles a screen by id; no kit code names one of this lesson's screen ids; every
 //     screen.styles option exists in a stylesheet the lesson loads; the score comes from scored questions
+// 19. kit 0.3.0, the designer's repeated rules in the content (tools/rules-content.mjs), each line with its rule id
+//     (Self-Study Standard rules audit): one-screen chapters, taughtBy, flat / choice / same-type runs, a film with
+//     no photo, the "Watch:" heading, context lines, lesson.css (the film frame, global kit rules, dead template
+//     CSS), Implementor screens without a ground, photo reuse and the interaction mix across the course (hub.json).
+//     The layout rules on rendered states are tools/check-rules.mjs and check:overflow.
+// 20. kit 0.3.1 (TST-15): every ui key a template on the lesson's screens reads exists (the lesson's ui over src/ui-defaults.json)
 // Kit tool: the lesson's paths and ids come from kit.json (tools/kit.mjs).
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
@@ -93,7 +102,9 @@ const used = new Set();
 const unknown = [...used].filter((n) => !ICON_NAMES.includes(n));
 unknown.length ? fail('icons used in content but missing in icons.js: ' + unknown.join(', ')) : ok(`all ${used.size} icon names used in content exist in icons.js`);
 
-/* 5. Next font token (the only white-on-red text) */
+/* 5. Next: turquoise with an ink label; red is the logo and the title's Start button only (STANDARD 1.6 and section 5;
+   rules audit LAY-12, K14: until kit 0.3.0 this check enforced the old red Next; kit 0.3.0 failed the red Start, kit 0.3.2
+   allows it, Noy's decision of 8 Dec 2026) */
 const tokensCss = read(join(ROOT, 'src', 'tokens.css'));
 const frameCss = read(join(ROOT, 'src', 'base.css'));
 // the profile and the lesson may add tokens in their own :root blocks (their only hex values)
@@ -105,14 +116,28 @@ const tok = (name) => (allTokens.match(new RegExp(`--${name}:\\s*([^;]+);`)) || 
 const ctaSize = parseFloat(tok('wl-fs-next'));
 const ctaWeight = parseInt(tok('wl-fw-next'), 10);
 const nextRule = (frameCss.match(/\.w-next\s*\{([^}]*)\}/) || [])[1] || '';
-const redRules = [...frameCss.matchAll(/([^{}]+)\{([^}]*var\(--wl-red\)[^}]*)\}/g)].map((m) => m[1].trim());
-// red: the unlocked Next, and on the title screen (O1, which has no footer) its "Start the lesson"
-// button, which is the screen's Next (approved board R4-O1)
-const nextOnly = redRules.length > 0 && redRules.every((sel) => /^\.w-next\[data-locked="false"\]$|^\.w-start$/.test(sel));
-const unlockedRule = (frameCss.match(/\.w-next\[data-locked="false"\]\s*\{([^}]*)\}/) || [])[1] || '';
-if (ctaSize >= 18.66 && ctaWeight >= 700 && /var\(--wl-fs-next\)/.test(nextRule) && !/font(-size)?\s*:/.test(unlockedRule)) ok(`Next font token ${ctaSize}px weight ${ctaWeight} (large text, white on red allowed)`);
-else fail(`Next font token too small or overridden: ${ctaSize}px weight ${ctaWeight}`);
-nextOnly ? ok('--wl-red is used by the unlocked Next button (and O1 Start) only') : fail('--wl-red used outside .w-next[data-locked="false"]: ' + redRules.join(', '));
+{
+  // every rule of the base, the profile and the lesson, in cascade order: [selector, declarations]
+  const noComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const rules = [frameCss, profileCss, lessonCss].flatMap((css) => [...noComments(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .flatMap((m) => m[1].split(',').map((sel) => [sel.trim(), m[2]])));
+  const decl = (body, prop) => (body.match(new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*([^;]+)`)) || [])[1]?.trim();
+  const last = (sel, prop) => rules.filter(([s, b]) => s === sel && decl(b, prop)).map(([, b]) => decl(b, prop)).pop() || '';
+  const bgOf = (sel) => last(sel, 'background') || last(sel, 'background-color');
+  const unlockedRule = rules.filter(([s]) => s === '.w-next[data-locked="false"]').map(([, b]) => b).join(';');
+  if (ctaSize >= 18.66 && ctaWeight >= 700 && /var\(--wl-fs-next\)/.test(nextRule) && !/font(-size)?\s*:/.test(unlockedRule)) ok(`Next font token ${ctaSize}px weight ${ctaWeight} (large text)`);
+  else fail(`Next font token too small or overridden: ${ctaSize}px weight ${ctaWeight}`);
+  const nextBg = bgOf('.w-next[data-locked="false"]'), nextInk = last('.w-next[data-locked="false"]', 'color');
+  /--wl-turquoise/.test(nextBg) && /--wl-ink\b/.test(nextInk) ? ok('LAY-12 the unlocked Next is turquoise with an ink label')
+    : fail(`LAY-12 the unlocked Next must be turquoise with an ink label (red is the logo only): background ${nextBg || '(none)'}, colour ${nextInk || '(none)'}`);
+  // red anywhere but the logo and the title's Start button (kit 0.3.2, Noy 8 Dec 2026: "Start the lesson" stays red, as in
+  // the approved lessons), unless a later rule for the same selector paints it another colour
+  const redAllowed = (s) => /logo/i.test(s) || /^\.w-start(?![\w-])/.test(s);
+  const red = [...new Set(rules.filter(([s, b]) => /var\(--wl-red\)/.test(b) && !redAllowed(s)).map(([s]) => s))]
+    .filter((s) => rules.filter(([x]) => x === s).some(([, b]) => /var\(--wl-red\)/.test(decl(b, 'background') || decl(b, 'background-color') || decl(b, 'color') || decl(b, 'border-color') || ''))
+      && /var\(--wl-red\)/.test(bgOf(s) || last(s, 'color') || last(s, 'border-color') || 'var(--wl-red)'));
+  red.length ? fail(`LAY-12 --wl-red is the logo and the title's Start button only; it paints: ${red.join(', ')}`) : ok('LAY-12 --wl-red paints the logo and the title\'s Start button only');
+}
 
 /* 6. contrast */
 const hex = (name) => { const v = tok(name); if (!/^#[0-9a-f]{6}$/i.test(v || '')) throw new Error('token ' + name + ' is not a hex colour'); return v; };
@@ -147,7 +172,7 @@ const PAIRS = [
   ['wl-o1-ground', 'wl-turquoise', 4.5, 'Not scored, length and CC chips on glass'],
   ['wl-white', 'wl-o1-ground', 4.5, 'text on dark glass (the darkest ground it sits on)'],
   ['wl-white', 'wl-wash-ground', 4.5, 'FX3: headings and lines straight on the dark Focus wash'],
-  ['wl-white', 'wl-red', 3, 'Next label (large text: 18.7px bold), O1 Start (23px bold)'],
+  ['wl-ink', 'wl-turquoise', 3, 'Next label (large text: 18.7px bold), O1 Start (23px bold): ink on turquoise (red is the logo only)'],
   ['wl-white', 'wl-navy', 3, 'check on navy (graphic)'],
   ['wl-white', 'wl-teal', 3, 'check on teal (graphic)'],
   ['wl-white', 'wl-error', 3, 'cross on red (graphic)'],
@@ -174,6 +199,16 @@ const PAIRS = [
   ['wl-ps-teal-text', 'wl-ps-ground-hi', 4.5, 'podcast stage: point names, the speaker pill, outline buttons'],
   ['wl-ps-cream', 'wl-ps-ground-hi', 4.5, 'podcast stage: the card sentence, captions, the time'],
   ['wl-ps-ground-lo', 'wl-turquoise', 4.5, 'podcast stage: the number on its teal chip, Play, a pressed button'],
+  // kit 0.2.11: the reveal game's card (its tiles, the key tile, the buttons) and the bottles' name tags
+  ['wl-white', 'wl-rg-panel', 4.5, 'reveal game: the card title, the key line'],
+  ['wl-white', 'wl-rg-slate', 4.5, 'reveal game: a tile\'s text, the chips, the table'],
+  ['wl-white', 'wl-rg-insight', 4.5, 'reveal game: the key tile\'s text'],
+  ['wl-rg-aqua', 'wl-rg-slate', 4.5, 'reveal game: tile labels'],
+  ['wl-rg-aqua', 'wl-rg-panel', 4.5, 'reveal game: the summary table\'s head on the card'],
+  ['wl-rg-muted', 'wl-rg-panel', 4.5, 'reveal game: the count at the card\'s foot'],
+  ['wl-white', 'wl-rg-btn', 4.5, 'reveal game and card media: the buttons'],
+  ['wl-rg-tag-ink', 'wl-rg-tag-b', 4.5, 'bottles: a name tag (the canvas; the key button names it for screen readers)'],
+  ['wl-md-muted', 'wl-rg-slate', 4.5, 'card media: the narration\'s note'],
   // the lesson's own pairs (its profile tokens, its screens): tests/check.mjs export pairs
   ...(LESSON?.pairs || []),
 ];
@@ -228,8 +263,18 @@ bootOk ? ok('index.html boot fallback equals ui.boot') : fail('index.html boot f
 /* 9. word counts (the counting lives in src/review/words.js, shared with the review mode) */
 // FX4: a practice screen at most 35 words with its answer options not counted, a presentation screen 45;
 // every hint and feedback line at most 20 (the rule and the counting in words.js)
-const { MAX_FEEDBACK_FX4: MAX_FEEDBACK_WORDS, words, screenViews: allViews, screenFeedback, isPractice, limitOf, standardLimit } = await import('../src/review/words.js');
+const { MAX_FEEDBACK_FX4: MAX_FEEDBACK_WORDS, words, screenViews: allViews, screenFeedback, isPractice, limitOf, standardLimit, hasWords } = await import('../src/review/words.js');
 const screenViews = (x, c) => allViews(x, c, { options: !isPractice(x) });
+// kit 0.3.0: the lesson's own templates count their words too (template.words); one that does not is a WARNING (it counts 0)
+{
+  const { lessonWords } = await import('./kit.mjs');
+  const { counted, failed, own: ownNames } = await lessonWords();
+  failed.forEach((f) => console.log(`  WARNING lesson template not loadable for the word count: ${f}`));
+  const used = new Set(content.screens.map((s) => s.template));
+  const silent = ownNames.filter((t) => used.has(t) && !hasWords(t));
+  if (counted.length) ok(`lesson templates counted by their own words(): ${counted.join(', ')}`);
+  if (silent.length) console.log(`  WARNING lesson templates with no words() (their screens count 0 words): ${silent.join(', ')}`);
+}
 // PP1: an adaptive screen counts once per level (core, then each variant merged over the screen, its
 // name marked [support] / [stretch]); a variant may carry its own wordLimit
 const { variantOf, LEVELS } = await import('../src/adapt.js');
@@ -328,7 +373,8 @@ const refs = content.screens.flatMap((s) => [
   ...(s.steps || []).flatMap((st) => [...(st.rows || []).map((r) => [s.id, r.trackingId]), ...(st.trackingId ? [[s.id, st.trackingId]] : [])]),
   ...(s.situations || []).map((x) => [s.id, x.trackingId]),
   ...(s.rounds || []).map((r) => [s.id, r.trackingId]),
-  ...(s.items || []).flatMap((it) => [[s.id, it.trackingId], ...(it.b ? [[s.id, it.b.trackingId]] : [])]),
+  // (kit 0.2.11: a reveal game's items are pieces to open, not questions: nothing tracked)
+  ...(s.template === 'revealGame' ? [] : s.items || []).flatMap((it) => [[s.id, it.trackingId], ...(it.b ? [[s.id, it.b.trackingId]] : [])]),
   ...(s.step2?.field ? [[s.id, s.step2.field.trackingId]] : []),
 ]);
 // The score (Noy, 23 Nov 2026; STANDARD 1.2, 1.5): every lesson gives one, from the scored questions spread along
@@ -372,14 +418,20 @@ for (const f of srcFiles.filter((p) => /\.(css|js)$/.test(p) && !p.endsWith('tok
 }
 if (!hexHits) ok(`every hex colour in src/ is an approved token (${ALLOWED.length} allowed)`);
 
-/* 12b. video media (R2): the files the player reads exist, stops sit in order inside the video */
+/* 12b. video media (R2): the files the player reads exist, stops sit in order inside the video. Kit 0.3.2 (Noy: films on
+   Vimeo, the kit's own player unchanged): media.src may be a Vimeo progressive link (VIMEO_SRC) with no local file; the
+   captions (VTT) and the poster must then be local files (the poster shows until the remote film's metadata arrive) */
+const VIMEO_SRC = /^https:\/\/player\.vimeo\.com\/progressive_redirect\/playback\/\S+$/;
+const localFiles = (m, ...more) => [VIMEO_SRC.test(m.src || '') ? null : m.src, ...more, ...(m.captions || []).map((c) => c.src)].filter((p, i) => p !== null || i > 0);
+const vimeoNeeds = (m) => (VIMEO_SRC.test(m.src || '') ? [!m.poster ? 'media.poster (a local picture) is required with a Vimeo src' : null, !m.captions?.length ? 'media.captions (a local VTT) is required with a Vimeo src' : null].filter(Boolean) : []);
 const videos = content.screens.filter((s) => s.template === 'video');
 const tempMedia = [];
 let mediaFails = 0;
 for (const s of videos) {
   const m = s.media || {};
-  const files = [m.src, ...(m.captions || []).map((c) => c.src)];
+  const files = localFiles(m, ...(VIMEO_SRC.test(m.src || '') && m.poster ? [m.poster] : []));
   files.filter((p) => !p || !existsSync(join(ROOT, p))).forEach((p) => { mediaFails++; fail(`${s.id}: media file missing ${p}`); });
+  vimeoNeeds(m).forEach((msg) => { mediaFails++; fail(`${s.id}: ${msg}`); });
   if (!(m.duration > 0) || !/^\d+:\d\d$/.test(m.length || '')) { mediaFails++; fail(`${s.id}: media.duration (seconds) and media.length (m:ss) are required`); }
   const ts = (s.stops || []).map((x) => x.t);
   if (ts.some((t, i) => !(t > 0) || t >= m.duration || (i && t <= ts[i - 1]))) { mediaFails++; fail(`${s.id}: stop times ${ts.join(', ')} must rise and sit inside ${m.duration}s`); }
@@ -406,7 +458,8 @@ if (draftCaps.length) {
 for (const s of content.screens.filter((x) => x.template === 'podcastStage')) {
   const m = s.media || {};
   const bad = (msg) => { mediaFails++; fail(`${s.id}: ${msg}`); };
-  [m.src, m.poster, m.cues, ...(m.captions || []).map((c) => c.src)].filter((p) => !p || !existsSync(join(ROOT, p))).forEach((p) => bad(`media file missing ${p}`));
+  localFiles(m, m.poster, m.cues).filter((p) => !p || !existsSync(join(ROOT, p))).forEach((p) => bad(`media file missing ${p}`)); // (kit 0.3.2: a Vimeo src has no local file)
+  vimeoNeeds(m).forEach(bad);
   if (!m.captions?.length) bad('media.captions (the film\'s VTT) is required');
   if (!m.cues || !existsSync(join(ROOT, m.cues))) continue;
   let cue;
@@ -420,6 +473,30 @@ for (const s of content.screens.filter((x) => x.template === 'podcastStage')) {
   if (items.some((x, i) => !(x.t < x.end) || !x.text || (i && x.t < items[i - 1].t))) bad(`${m.cues}: items need t < end and text, in order`);
   if (!mediaFails) ok(`${s.id}: podcast stage media exist; ${modes.length} modes, ${pts.length} points (drawings ${pts.filter((p) => p.icon).length}), ${items.length} lines, ${D}s as in the content`);
   if (m.temp) tempMedia.push(`${s.id}: ${m.src}`);
+}
+// 12d. kit 0.2.11: a reveal game: a mechanic the kit knows, 2 to 12 items with unique ids and names, every item's
+// media a known kind (a narration's audio file exists), the backdrop file, enough slots, the summary's columns
+{
+  const { MECHANICS } = await import('../src/templates/revealGame.js').catch(() => ({ MECHANICS: null }));
+  const { MEDIA_KINDS } = await import('../src/media.js');
+  for (const s of content.screens.filter((x) => x.template === 'revealGame')) {
+    const bad = []; const items = s.items || [];
+    const mech = s.mechanic || 'bottles';
+    // (a lesson may add its own mechanic from its own templates/ module with registerMechanic: a warning, not a failure)
+    if (MECHANICS && !MECHANICS[mech]) console.log(`  WARNING ${s.id}: mechanic "${mech}" is not one of the kit's (${Object.keys(MECHANICS).join(', ')}): a lesson module must register it`);
+    if (items.length < 2 || items.length > 12) bad.push(`${items.length} items (2 to 12)`);
+    if (new Set(items.map((i) => i.id)).size !== items.length || items.some((i) => !i.id || !i.name)) bad.push('every item needs a unique id and a name');
+    const parts = s.parts || [{ key: 'text' }];
+    items.filter((i) => !parts.some((p) => i[p.key] != null && i[p.key] !== '')).forEach((i) => bad.push(`item ${i.id} has none of the parts (${parts.map((p) => p.key).join(', ')})`));
+    items.filter((i) => i.media && !MEDIA_KINDS.includes(i.media.kind)).forEach((i) => bad.push(`item ${i.id}: media kind "${i.media.kind}" unknown (${MEDIA_KINDS.join(', ')})`));
+    items.filter((i) => i.media && i.media.kind !== 'narration' && !i.media.alt).forEach((i) => bad.push(`item ${i.id}: media needs alt`));
+    items.filter((i) => i.media?.kind === 'narration' && (!i.media.src || !existsSync(join(ROOT, i.media.src)))).forEach((i) => bad.push(`item ${i.id}: narration file missing ${i.media.src}`));
+    if (s.backdrop?.src && !existsSync(join(ROOT, s.backdrop.src))) bad.push(`backdrop missing ${s.backdrop.src}`);
+    if (s.slots && s.slots.length < items.length) bad.push(`${s.slots.length} slots for ${items.length} items`);
+    if (s.summary?.cols && s.summary.cols.some((c) => !c.key || !c.label)) bad.push('summary.cols need key and label');
+    if (bad.length) { mediaFails++; fail(`${s.id}: reveal game: ${bad.join('; ')}`); }
+    else ok(`${s.id}: reveal game (${mech}): ${items.length} items, media ${[...new Set(items.map((i) => i.media?.kind).filter(Boolean))].join(', ')}${s.backdrop?.src ? ', backdrop exists' : ''}`);
+  }
 }
 if (tempMedia.length) {
   console.log(`  WARNING ${tempMedia.length} temp video files in use (silent placeholders from tools/make-placeholder-video.mjs, replace with the films):`);
@@ -507,7 +584,7 @@ google.length || missingFace.length || lacking.length
 }
 
 /* 16. the coach: no network code and no URL at all in src/coach (the live coach page is kit.json coach.url,
-   framed only, never fetched); the CSP frames that page's origin only ('none' without one); every slice
+   framed only, never fetched); the CSP frames the lesson itself and that page's origin ('self' alone without one; kit 0.3.1); every slice
    screen has its kind and one tip */
 {
   const coachFiles = srcFiles.filter((f) => relative(ROOT, f).startsWith(join('src', 'coach')) && f.endsWith('.js'));
@@ -521,10 +598,10 @@ google.length || missingFace.length || lacking.length
   net.length || urls.length || proxy.length || !urlOk || !coachFiles.some((f) => f.endsWith('transport.js'))
     ? fail(`coach: network code in ${net.map((f) => relative(ROOT, f)).join(', ') || '-'}; URLs ${urls.map(([f, u]) => f + ' ' + u).join(', ') || '-'}; proxy URL in ${proxy.map((f) => relative(ROOT, f)).join(', ') || '-'}${urlOk ? '' : '; kit.json coach.url is not a wawiwa-activities page: ' + COACH_URL}`)
     : ok(`coach: no network code and no URL in ${coachFiles.length} src/coach files (one transport, ask()); the live page ${COACH_URL || '(none: offline tips)'} from kit.json; no proxy URL in src, index.html or content`);
-  const frameSrc = COACH_URL ? new URL(COACH_URL).origin : "'none'";
-  const CSP = `default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src ${frameSrc}; object-src 'none'; base-uri 'self'; form-action 'none'`;
+  const frameSrc = "'self'" + (COACH_URL ? ' ' + new URL(COACH_URL).origin : ''); // (kit 0.3.1: 'self' for a same-origin game iframe)
+  const CSP = `default-src 'self'; img-src 'self' data:; media-src 'self' https://player.vimeo.com https://*.vimeocdn.com; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src ${frameSrc}; object-src 'none'; base-uri 'self'; form-action 'none'`;
   const csp = read(join(ROOT, 'index.html')).match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
-  csp === CSP ? ok(`CSP: frame-src ${frameSrc} (the live coach), the rest strict`) : fail(`CSP is ${csp}`);
+  csp === CSP ? ok(`CSP: media-src 'self' and Vimeo (kit 0.3.2), frame-src ${frameSrc} (the lesson itself${COACH_URL ? ' and the live coach' : ''}), the rest strict`) : fail(`CSP is ${csp}`);
   const lines = content.ui.coach?.lines || {};
   const slice = content.lesson.slice.map((id) => content.screens.find((s) => s.id === id));
   const bad = [];
@@ -605,6 +682,53 @@ else ok('no lesson rules of its own (tests/check.mjs)');
       ? fail(`kit files: ${edited.length ? 'edited or missing in this lesson (fix it in _selfstudy-kit, then npm run kit:sync): ' + edited.join(', ') : ''}${extra.length ? '; not from the kit (a lesson file goes in templates/, tests/ or lesson.css): ' + extra.join(', ') : ''}${v ? '' : `; kit.json asks for ${KIT.kit} ${KIT.profile}, the copy is ${lock.kit} ${lock.profile}`}`)
       : ok(`kit ${lock.kit}, profile ${lock.profile}: all ${Object.keys(lock.files).length} kit files are the kit's own copy, nothing else in src/ and tools/`);
   }
+}
+
+/* 19. kit 0.3.0: the designer's repeated rules in the content (tools/rules-content.mjs); each line names its rule id */
+{
+  console.log('\n  the designer\'s rules (rule ids: Self-Study Standard rules audit; layout on screen: node tools/check-rules.mjs)');
+  const { lintContent, printFindings } = await import('./rules-content.mjs');
+  printFindings(lintContent({ ROOT, KIT, content }), { fail, ok, label: 'content rules' });
+}
+
+/* 20. kit 0.3.1 (TST-15; pilot G16: the missing warmup strings crashed a screen and check did not see it): every ui key
+   a template on this lesson's screens reads exists in the lesson's ui merged over src/ui-defaults.json. Read from each
+   template's own block (from "export const <name> =" to the next export) and from the lesson's own template files: a
+   ui.<group>.<key> or ui.<key> that is not optional (?.), a fallback (|| or ??) or a computed key ([...]) */
+{
+  const defaults = JSON.parse(read(join(ROOT, 'src', 'ui-defaults.json')));
+  const merge = (a, d) => { const o = { ...(a || {}) }; for (const [k, v] of Object.entries(d || {})) { if (k.startsWith('$')) continue; if (!(k in o)) o[k] = v; else if (v && typeof v === 'object' && !Array.isArray(v) && o[k] && typeof o[k] === 'object') o[k] = merge(o[k], v); } return o; };
+  const ui = merge(content.ui, defaults);
+  const used = new Set(content.screens.map((s) => s.template));
+  // the engine's template names and the kit file each comes from
+  const engine = read(join(ROOT, 'src', 'engine.js'));
+  const fileOf = {};
+  for (const m of engine.matchAll(/import\s*\{([^}]+)\}\s*from\s*'\.\/templates\/([\w-]+)\.js/g)) m[1].split(',').map((x) => x.trim().split(/\s+as\s+/).pop()).filter(Boolean).forEach((n) => { fileOf[n] = join(ROOT, 'src', 'templates', m[2] + '.js'); });
+  const blocks = [];
+  for (const name of used) {
+    if (!fileOf[name]) continue;
+    const src = read(fileOf[name]);
+    const at = src.search(new RegExp(`export const ${name}\\s*=`));
+    if (at < 0) continue;
+    const nx = src.slice(at + 10).search(/\nexport /);
+    blocks.push([name, nx < 0 ? src.slice(at) : src.slice(at, at + 10 + nx)]);
+  }
+  for (const p of KIT.templates || []) if (existsSync(join(ROOT, p))) blocks.push([p, read(join(ROOT, p))]);
+  const missing = new Set();
+  for (const [name, text] of blocks) {
+    // (a block that makes its own ui object, as revealGame's merged strings, is checked through ctx.ui only)
+    const own = /\b(?:const|let)\s+ui\s*=/.test(text);
+    for (const m of text.matchAll(/(ctx\.)?(?<![\w.])ui\.(\w+)(?:\.(\w+))?/g)) {
+      if (own && !m[1]) continue;
+      const after = text.slice(m.index + m[0].length, m.index + m[0].length + 40);
+      if (/^\s*(\?\.|\?\?|\|\||\[|\()/.test(after) || /^\?/.test(after)) continue;
+      const [, , g, k] = m;
+      const has = k ? ui[g] && typeof ui[g] === 'object' && k in ui[g] : g in ui;
+      if (!has) missing.add(`ui.${g}${k ? '.' + k : ''} (${name})`);
+    }
+  }
+  missing.size ? fail(`TST-15 ui keys a template reads are missing from the lesson's ui and src/ui-defaults.json: ${[...missing].join(', ')}`)
+    : ok(`TST-15 every ui key the lesson's ${blocks.length} templates read exists (the lesson's ui over the kit defaults)`);
 }
 
 finish();

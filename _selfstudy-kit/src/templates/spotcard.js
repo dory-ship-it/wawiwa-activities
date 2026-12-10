@@ -10,7 +10,7 @@
 // answered), tags { <flag>: name }, after (the line under the feedback), hint.
 import { h } from '../util.js?v=00000000';
 import { glyph } from '../icons.js?v=00000000';
-import { layout, paintAnswer } from '../templates/stage.js?v=00000000';
+import { frame, paintAnswer } from '../templates/stage.js?v=00000000';
 import { checkButton } from '../templates/decision.js?v=00000000';
 
 const letter = (i) => String.fromCharCode(97 + i);
@@ -35,9 +35,11 @@ export const spotCard = {
     });
     const group = h('div', { class: 'w-spot-cards', role: 'group', 'aria-labelledby': 'w-instruction', dataset: { interaction: '' } }, btns);
     const after = h('p', { class: 'w-spot-after', hidden: true }, glyph('g-arrow', { size: 19.2 }), h('span', {}, screen.after));
-    const head = h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('decide', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction,
-      h('p', { class: 'w-spot-lead' }, h('b', {}, screen.lead.bold), ' ', screen.lead.rest));
-    layout(ctx, 'spotcard', head, h('div', { class: 'w-spot' }, group, h('div', { class: 'w-spot-act' }, zones.band, after)));
+    // kit 0.3.0: the one frame (stage.js frame): the key pill, the h1, the lead as the action line; the cards in the body
+    frame(ctx, 'spotcard', { kind: 'stage',
+      head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'decide', action: [h('b', {}, screen.lead.bold), ' ', screen.lead.rest] },
+      body: h('div', { class: 'w-spot' }, group, h('div', { class: 'w-spot-act' }, zones.band, after)),
+    });
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 

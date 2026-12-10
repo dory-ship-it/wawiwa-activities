@@ -15,11 +15,11 @@
 // shuffled option reports the same letter as before. A revisit shows the review from the first item;
 // a reload in the middle of an attempt goes on from the first item not answered yet.
 // FX3: version b of every item on a retake (its own interaction ids, L4_S21_1b ...), a again after that.
-import { h, fmt } from '../util.js?v=963a8c0a';
-import { glyph } from '../icons.js?v=963a8c0a';
-import { checkButton } from './decision.js?v=963a8c0a';
-import { letter } from '../tracking/index.js?v=963a8c0a';
-import { layout, sheet, progressDots, arrowNav } from './stage.js?v=963a8c0a';
+import { h, fmt } from '../util.js?v=9f7d5a22';
+import { glyph } from '../icons.js?v=9f7d5a22';
+import { checkButton } from './decision.js?v=9f7d5a22';
+import { letter } from '../tracking/index.js?v=9f7d5a22';
+import { layout, sheet, progressDots, arrowNav } from './stage.js?v=9f7d5a22';
 
 export const check = {
   mount(ctx) {

@@ -7,10 +7,10 @@
 // fill-in each, and unlocks Next.
 // Content: label, context, instruction, promptLabel, prompt, include { label, rows [{ label, store }] }, foot, fields
 // [{ label, store, trackingId, maxLength, placeholder, multiline }], feedback { saved, empty }.
-import { h } from '../src/util.js?v=e77f5dd1';
-import { glyph } from '../src/icons.js?v=e77f5dd1';
-import { layout, sheet } from '../src/templates/stage.js?v=e77f5dd1';
-import { field } from '../src/templates/input.js?v=e77f5dd1';
+import { h } from '../src/util.js?v=712094d7';
+import { glyph } from '../src/icons.js?v=712094d7';
+import { layout, sheet } from '../src/templates/stage.js?v=712094d7';
+import { field } from '../src/templates/input.js?v=712094d7';
 
 export const promptRun = {
   scene: () => 'focus',
@@ -18,14 +18,17 @@ export const promptRun = {
     const { screen, ui, zones } = ctx;
     const rows = (screen.include?.rows || []).map((r) => ({ label: r.label, value: (ctx.store.get(r.store) || '').trim() })).filter((r) => r.value);
     const text = screen.prompt + (rows.length ? '\n\n' + screen.include.label + '\n' + rows.map((r) => `${r.label}: ${r.value}`).join('\n') : '');
-    const pre = h('pre', { class: 'm-pr-text', tabindex: '0' }, text);
+    // the card shows the prompt and one line naming what Copy adds (the learner's own rows went over the fields below
+    // once the KPIs joined them: student-agent round, 10 Dec 2026); the copied text carries every row
+    const pre = h('pre', { class: 'm-pr-text', tabindex: '0' }, screen.prompt);
+    const adds = rows.length && screen.include.note ? h('p', { class: 'm-pr-adds' }, screen.include.note.replace('{n}', String(rows.length))) : null;
     const btnText = h('span', {}, ui.buttons.copy);
     const copy = h('button', { class: 'w-btn w-btn-action m-pr-copy', type: 'button', dataset: { action: 'copy' } }, btnText);
     let timer = 0;
     const said = (t) => { btnText.textContent = t; clearTimeout(timer); timer = setTimeout(() => { btnText.textContent = ui.buttons.copy; }, 1600); };
     const fallback = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); zones.setFeedback({ state: 'notice', text: ui.copyFallback + '.' }); };
     copy.addEventListener('click', () => { const cb = navigator.clipboard; if (cb?.writeText) cb.writeText(text).then(() => said(ui.buttons.copied), fallback); else fallback(); });
-    const card = h('figure', { class: 'm-pr-card' }, h('figcaption', { class: 'm-pr-head' }, h('span', { class: 'm-pr-ai' }, 'AI'), h('span', {}, screen.promptLabel), copy), pre,
+    const card = h('figure', { class: 'm-pr-card' }, h('figcaption', { class: 'm-pr-head' }, h('span', { class: 'm-pr-ai' }, 'AI'), h('span', {}, screen.promptLabel), copy), pre, adds,
       screen.foot ? h('p', { class: 'm-pr-foot' }, screen.foot) : null);
 
     const announcer = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });
