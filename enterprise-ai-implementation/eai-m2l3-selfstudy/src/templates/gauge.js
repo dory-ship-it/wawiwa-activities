@@ -6,9 +6,9 @@
 // score drops. When every row has an answer, the feedback card says what the case gives and what it leaves open.
 // Not scored (a neutral fill-in of the row choices).// Content: label, instruction, oppLabel, opportunity, ask (the "Ask IT" label), rows [{ id, name, question, fact, expect }]
 // (expect: a number or "ask"), max, scoreLabel, openLine ({n}), timeLabel, ticks [from, to], keyLine, feedback { done, off }.
-import { h, fmt, reducedMotion } from '../util.js?v=9f7d5a22';
-import { glyph } from '../icons.js?v=9f7d5a22';
-import { frame } from '../templates/stage.js?v=9f7d5a22';
+import { h, fmt, reducedMotion } from '../util.js?v=69aa87aa';
+import { glyph } from '../icons.js?v=69aa87aa';
+import { frame } from '../templates/stage.js?v=69aa87aa';
 
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
@@ -78,7 +78,7 @@ export const gauge = {
 
     // kit 0.3.0: the one frame (stage.js frame): the key pill, the h1, the why line as the action line (round 11, Noy,
     // 30 Nov 2026: one short why line under the heading, screen.why); the rows and the gauge in the body region
-    frame(ctx, 'gauge', { kind: 'stage',
+    frame(ctx, 'gauge', { kind: 'stage', work: 'ground',
       head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'learn', action: screen.why || null },
       body: h('div', { class: 'w-ga' }, h('div', { class: 'w-ga-left' }, h('p', { class: 'w-ga-opp' }, h('span', {}, screen.oppLabel), screen.opportunity),
         h('ol', { class: 'w-ga-rows' }, rows.map((x) => x.el)),

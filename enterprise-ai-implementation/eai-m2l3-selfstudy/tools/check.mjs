@@ -527,6 +527,12 @@ for (const [where, img] of slots) {
   if (img.temp) temps.push(`${where}: ${img.src}`);
 }
 if (!imgFails) ok(`all ${slots.length} image slots have a file, alt text, and a prompt file (placeholders) or a source (deck pictures): ${slots.map(([w]) => w).join(', ')}`);
+// kit 0.3.4: an explorer tile's photo (tiles[i].photo: a path in the lesson's assets, or { src, position }) exists
+const tilePhotos = content.screens.filter((s) => s.template === 'explorer').flatMap((s) => (s.tiles || []).filter((t) => t.photo).map((t) => [`${s.id} tile ${t.n}`, typeof t.photo === 'string' ? t.photo : t.photo.src]));
+if (tilePhotos.length) {
+  const miss = tilePhotos.filter(([, p]) => !p || !existsSync(join(ROOT, p)));
+  miss.length ? miss.forEach(([w, p]) => fail(`${w}: tile photo file missing ${p}`)) : ok(`${tilePhotos.length} explorer tile photos exist (${[...new Set(tilePhotos.map(([, p]) => p.split('/').pop()))].length} files, none twice: ${new Set(tilePhotos.map(([, p]) => p)).size === tilePhotos.length})`);
+}
 // the scene photos: one per chapter with screens (Stage photo, Focus wash) and a screen's own; paths in the content
 const photos = [...content.chapters.filter((c) => c.screens.length).map((c) => [c.id, c.photo]), ...content.screens.filter((s) => s.photo).map((s) => [s.id, s.photo])];
 const badPhotos = photos.filter(([, p]) => !p || !p.src || !existsSync(join(ROOT, p.src)) || typeof p.temp !== 'boolean' || !promptOk(p));

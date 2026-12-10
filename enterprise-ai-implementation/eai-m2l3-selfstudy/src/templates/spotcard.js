@@ -8,10 +8,10 @@
 // Content: label, instruction, lead { bold, rest }, rowLabels { data, flag, run }, options [{ id, who, label, data, flag,
 // run, fix, correct, feedback }] (flag: a key of tags; fix: what it should carry, shown on the right card once
 // answered), tags { <flag>: name }, after (the line under the feedback), hint.
-import { h } from '../util.js?v=9f7d5a22';
-import { glyph } from '../icons.js?v=9f7d5a22';
-import { frame, paintAnswer } from '../templates/stage.js?v=9f7d5a22';
-import { checkButton } from '../templates/decision.js?v=9f7d5a22';
+import { h } from '../util.js?v=69aa87aa';
+import { glyph } from '../icons.js?v=69aa87aa';
+import { frame, paintAnswer } from '../templates/stage.js?v=69aa87aa';
+import { checkButton } from '../templates/decision.js?v=69aa87aa';
 
 const letter = (i) => String.fromCharCode(97 + i);
 
@@ -36,7 +36,7 @@ export const spotCard = {
     const group = h('div', { class: 'w-spot-cards', role: 'group', 'aria-labelledby': 'w-instruction', dataset: { interaction: '' } }, btns);
     const after = h('p', { class: 'w-spot-after', hidden: true }, glyph('g-arrow', { size: 19.2 }), h('span', {}, screen.after));
     // kit 0.3.0: the one frame (stage.js frame): the key pill, the h1, the lead as the action line; the cards in the body
-    frame(ctx, 'spotcard', { kind: 'stage',
+    frame(ctx, 'spotcard', { kind: 'stage', work: 'ground',
       head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'decide', action: [h('b', {}, screen.lead.bold), ' ', screen.lead.rest] },
       body: h('div', { class: 'w-spot' }, group, h('div', { class: 'w-spot-act' }, zones.band, after)),
     });
