@@ -3685,7 +3685,7 @@
         "verb": "Watch",
         "icon": "watch"
       },
-      "minutes": 2,
+      "minutes": 3,
       "coach": {
         "kind": "idea",
         "tip": "Listen for the one you disagree with. The argument is the value.",
@@ -3697,18 +3697,18 @@
       ],
       "title": "A few broad observations: things worth arguing about",
       "media": {
-        "$comment": "The podcast stage (kit 0.2.10, Noy approved 3 and 6 Dec 2026): the hosts-only film from Self- Study/Digital Marketing/M2L2-podcast-illustrated/out/s26-podcast-stage.*. The stage draws the seven points from the cue file's points and their drawings (s26-podcast-stage-icons, beside the cue file); the phases (big, corner, big) come from its modes. duration equals the cue file's.",
-        "src": "https://player.vimeo.com/progressive_redirect/playback/1253585367/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=fbcc059c4c4156bb789435c36aabc67df792f713aa45b353860ac1718e1a52e0",
-        "poster": "assets/video/s26-podcast-stage-poster.jpg",
+        "$comment": "The podcast stage. v4 (Noy approved 10 Dec 2026): the conversation rewritten after review feedback (Daniel, the guest, gives every point; Grace asks), one ElevenLabs v4 dialogue take, lips synced with Veed Lipsync; made in Self- Study/Digital Marketing/M2L2-podcast-illustrated (out/s26-podcast-stage-v4.*). The film is on Vimeo as Lesson_M2L2_Podcast_v2 (1254148629); captions, cues, icons and poster stay local. The earlier v3 (Vimeo 1253585367, s26-podcast-stage.* here) is no longer used. The stage draws the seven points from the cue file's points and drawings; the phases (big, corner, big) come from its modes. duration equals the cue file's.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1254148629/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=91ef6b0d514c97d8efbbcd33f582d874bf7ee7e6481f163971f435dbef5ee56a",
+        "poster": "assets/video/s26-podcast-stage-v4-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/s26-podcast-stage.en.vtt"
+            "src": "assets/video/s26-podcast-stage-v4.en.vtt"
           }
         ],
-        "cues": "assets/video/s26-podcast-stage.cues.json",
-        "duration": 129.47
+        "cues": "assets/video/s26-podcast-stage-v4.cues.json",
+        "duration": 191.64
       },
       "production": {
         "note": "Slide 26's seven observations as a conversation between two hosts, Grace and Daniel (made in another session, M2L2-podcast-illustrated). The film is big at the open and the close; during the talk it sits in the corner and each point grows on the stage as a card. Earlier versions (p1.mp3, s26-podcast.mp4) stay in assets, unused."

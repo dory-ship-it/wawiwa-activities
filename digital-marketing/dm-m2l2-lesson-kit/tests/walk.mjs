@@ -441,9 +441,9 @@ await arrive(page, 'S26');
   await fast(page, () => document.querySelector('.w-next').dataset.locked === 'false', 'S26 end');
   const end = await page.evaluate(() => ({ mode: document.querySelector('.w-ps').dataset.mode, lit: document.querySelectorAll('.w-ps-tile:not([aria-disabled])').length }));
   expect(end.mode === 'big' && end.lit === 7, `S26: the film ran to its end, the stage big again, all ${end.lit} tiles heard`);
-  // the stage follows the time backwards too: point 3's card at 62 s, in the corner
-  const back = await page.evaluate(async () => { const v = document.querySelector('.w-video'); v.pause(); v.currentTime = 62; await new Promise((r) => v.addEventListener('seeked', r, { once: true })); await new Promise((r) => requestAnimationFrame(r)); const c = [...document.querySelectorAll('.w-ps-card')].find((x) => x.dataset.on === 'true'); return { mode: document.querySelector('.w-ps').dataset.mode, card: c?.querySelector('.w-ps-name').textContent }; });
-  expect(back.mode === 'corner' && back.card === 'Dominant players', `S26: seeking back to 62 s: corner, the card "${back.card}"`);
+  // the stage follows the time backwards too: point 3's card at 95 s, in the corner (v4 film, 8 Dec 2026)
+  const back = await page.evaluate(async () => { const v = document.querySelector('.w-video'); v.pause(); v.currentTime = 95; await new Promise((r) => v.addEventListener('seeked', r, { once: true })); await new Promise((r) => requestAnimationFrame(r)); const c = [...document.querySelectorAll('.w-ps-card')].find((x) => x.dataset.on === 'true'); return { mode: document.querySelector('.w-ps').dataset.mode, card: c?.querySelector('.w-ps-name').textContent }; });
+  expect(back.mode === 'corner' && back.card === 'Dominant players', `S26: seeking back to 95 s: corner, the card "${back.card}"`);
   await act(page, '.w-ps-trbtn');
   const tr = await page.evaluate(() => ({ open: !document.querySelector('.w-ps-tr').hidden, now: document.querySelector('.w-ps-tline[aria-current="true"]')?.textContent }));
   expect(tr.open && /Then it's hard/.test(tr.now || ''), `S26: Transcript opens beside the film, the line said marked: "${(tr.now || '').slice(0, 40)}"`);
