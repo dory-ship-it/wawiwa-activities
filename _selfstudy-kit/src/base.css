@@ -2582,3 +2582,46 @@ a.w-btn { text-decoration: none; }
 .w-stage[data-ground="darkblur"] .w-kcol .w-fig-caption { width: fit-content; padding: 3px 10px; border-radius: 8px; background: var(--wl-o1-ground); }
 .w-stage:is([data-ground="darkblur"], [data-ground="full"]) .w-head .w-key-label { background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)), var(--wl-o1-ground); }
 .w-stage:is([data-ground="darkblur"], [data-ground="full"])[data-ground]:not([data-styles~="case-heading"]) .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-context { background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)), var(--wl-o1-ground); }
+
+/* ==================== kit 0.3.4: the task on the ground, as in 0.2.10 (Noy, 10 Dec 2026: "the before is better than the after") ====================
+   main[data-work="ground"] (stage.js frame work 'ground'): the task IS the ground, drawn on it with no panel around it
+   (sortDeck, explorer, flags, bpmn label, highlight, gauge, spotCard). Since 0.3.0 its heading was the panel h1 (38.4 px)
+   and its work area was centred in the body region (sortDeck's piles on the floor), so it read loud and spread out. Now:
+   - the heading at --wl-h1-stage (33.28 px / 800, the 0.2.10 task heading, measured on EAI M1 L4 at kit 0.2.10);
+   - the head row as high as its tools (48 px), so the work never moves up when "Show me how" leaves;
+   - the work area top-anchored 32 px under the head (never centred, never on the floor), the group one block;
+   - the feedback card attached to the work: sortDeck keeps its place under the deck (sortdeck.js stripMin, as 0.2.10),
+     and over the piles once the deck is empty; tiles, flags, bpmn and highlight keep theirs under or beside the work.
+   The left edge stays --d-edge (64 px; 51.2 in 0.2.10): the work is 25.6 px narrower than in 0.2.10, no less compact.
+   The panel and focus heads (--wl-h1-panel, --wl-h1-focus), the DM types (dm.js dmFrame: no work) and a profile's own
+   heading (DM's 38 px sort heading, profiles/dm.css HS1) do not change. */
+.w-main[data-work="ground"] > .w-head { min-height: 48px; }
+.w-main[data-work="ground"] > .w-head .w-instruction { font: 800 var(--wl-h1-stage)/1.2 var(--wl-font-ui); letter-spacing: -.64px; }
+.w-main[data-work="ground"] > .w-body { justify-content: flex-start; }
+.w-main[data-work="ground"] > .w-body[data-aside] { align-items: flex-start; }
+.w-main[data-work="ground"] > .w-body[data-aside] > .w-body-main { justify-content: flex-start; }
+/* sortDeck: the deck, the feedback card's kept place, the piles, 14 px apart, from the top; every card down: the feedback
+   card's place and the piles from the top (the deck left the flow); the piles at their 0.2.10 height (176) */
+.w-main[data-work="ground"][data-layout="sort-deck"] > .w-body,
+.w-main[data-work="ground"][data-layout="sort-deck"] > .w-body:has(> .w-sdeck > .w-deck-stack[data-done="true"]) { justify-content: flex-start; gap: 14px; }
+.w-main[data-work="ground"][data-layout="sort-deck"] .w-body > :is(.w-float-under, .w-drops) { margin: 0; }
+.w-main[data-work="ground"][data-layout="sort-deck"] .w-drop { min-height: 176px; }
+
+/* decision cases (its own column, not the frame): the same calm heading, the column from the frame's top (top-anchored,
+   as 0.2.10: the heading over the answers, the case card centred beside them), the feedback card under the answers */
+.w-stage .w-main > .w-sheet-cases.w-sheet-focus { align-content: start; }
+.w-stage .w-main .w-sheet-cases .w-instruction { font-size: var(--wl-h1-stage); line-height: 1.2; letter-spacing: -.64px; }
+
+/* explorer: an optional photo per tile (explorer.js, content tiles[i].photo). A closed tile: the photo is its upper part,
+   edge to edge under the tile's rounded top (the tile clips it), the title on the card under it; an open tile: the photo
+   as a strip over its title and text. No word sits on the photo (the done check is a solid disc). Both looks; with a
+   photo the plain look's round icon steps out (the photo is the tile's picture). */
+.w-main[data-layout="tiles"] .w-tile[data-photo] { padding-top: 0; overflow: hidden; }
+.w-tile-photo { display: block; flex: none; align-self: stretch; height: 92px; margin: 0 -20.48px; background: var(--wl-keypill-bg); }
+.w-tile-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.w-main[data-layout="tiles"] .w-tile[data-photo] .w-tile-icon-wrap { display: none; }
+.w-main[data-layout="tiles"] .w-tile[data-photo][data-open="true"] > .w-tile-photo,
+.w-main[data-phase="answer"] .w-tiles .w-tile[data-photo] > .w-tile-photo { height: 40px; }
+.w-main[data-layout="tiles"] .w-tile[data-photo][data-open="true"] .w-tile-open-title { padding-right: 0; }
+.w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile[data-photo]:not([data-open="true"]) { justify-content: flex-start; padding-top: 0; }
+.w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile[data-photo]:not([data-open="true"]) > .w-tile-title { margin: auto 0; padding: 0 6px; }

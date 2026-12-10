@@ -1,5 +1,51 @@
 # Kit changelog
 
+## 0.3.4 (candidate, 10 Dec 2026): the task on the ground as calm as in 0.2.10, photos on explorer tiles
+
+Noy, on the EAI M1 L4 sortDeck sheet (S04, S09): "the before is better than the after". On the screens where the task is
+drawn on the ground with no panel around it, the 0.3.0 frame made the heading loud (38.4 px), centred the work area or
+put sortDeck's piles on the floor (an empty middle on S09), and left the feedback card floating between them. Measured
+on the 0.2.10 copy of M1 L4: the task heading 33.28 px / 800 (letter-spacing -0.64), its top 111 px, the work 192 to
+206 px from the top (37 to 50 px under the head row), sortDeck's piles 120 px under the deck (a place kept for the
+feedback card), the feedback card under the deck or, once the deck is empty, right over the piles; the left edge 51.2 px.
+
+1. **A task on the ground** (`stage.js frame({ work: 'ground' })`, `main[data-work="ground"]`; also `ctx.shell({ work })`):
+   sortDeck, explorer, flags, bpmn `label`, highlight, gauge, spotCard. base.css "kit 0.3.4":
+   - the heading at the new token `--wl-h1-stage` (33.28 px, line-height 1.2); `--wl-h1-focus` and `--wl-h1-panel` stay;
+   - the head row at least 48 px (its tools' height), so the work never moves up when "Show me how" leaves;
+   - the work area top-anchored 32 px under the head (never centred, never on the floor); the left edge stays `--d-edge`
+     (64 px): the work is 25.6 px narrower than in 0.2.10, and reads as compact;
+   - the DM types (`dm.js` dmFrame) do not set `work`, and the DM profile's 38 px sort heading (HS1) still wins: DM's
+     approved 0.3.1 look does not change except its sortDeck's vertical place (S07, see below).
+2. **sortDeck as in 0.2.10** (sortdeck.js, base.css): the deck, then the feedback card's place (kept at the tallest
+   feedback card the screen can show: `stripMin`, 0.2.10's probe), then the piles at 176 px, 14 px apart; once every card
+   is down the deck leaves the flow and the place and the piles move up under the head (the feedback card at the body's
+   top, the piles 104 px under it: 0.2.10 had 108). Too tall: the kept place shrinks to the card shown, then dense, then
+   tight, then the deck's kept height (a cut-off word in a pile is worse than the piles moving up after a Check).
+3. **decision `cases`**: the same heading (`--wl-h1-stage`), the column top-anchored from the frame's top (the case card
+   centred beside the answers, the feedback card under them).
+4. **explorer tile photos** (explorer.js, base.css, `tools/check.mjs`): `tiles[i].photo` (a path, or `{ src, position }`).
+   A closed tile shows it as its upper part (92 px, edge to edge, cover, under the tile's rounded top) with the title on
+   the card under it; an open tile keeps it as a 40 px strip over its title and text (so does the question phase). No word
+   on the photo (ACC-01); aria-hidden. Both looks (flip; `plain-tiles` drops its round icon when a photo is there). `check`
+   fails a missing tile photo and lists them.
+
+Numbers, EAI M1 L4 (a copy, kit 0.3.3, then 0.3.4): the work 190.6 px from the top on every ground task (0.2.10: 192 to
+206); S09 piles at 407.8 (0.2.10: 408.5), S04 at 436.6 (437.2); done, the feedback card at 190.6 (192.5) and the piles at
+294.5 (300.4). `check` passed, then passed; `walk` passed, then passed; `check:overflow` 9 problem states, then the same 9
+(S19B placeholder notes), warnings 23, then 38 (LAY-03 empty bands under a top-anchored work area, 18 then 33);
+`check-rules --layout` 0 fail / 19 warn, then 0 fail / 25 warn (LAY-03 16, then 22). Shots: only the ground-task screens
+changed (and two film frames). DM M2 L2 (copy): only S07 changed in its shots.
+
+Files: src/tokens.css, src/base.css, src/zones.js, src/templates/stage.js, sortdeck.js, explorer.js, flags.js, bpmn.js,
+highlight.js, gauge.js, spotcard.js, tools/check.mjs, package.json, CATALOG.md, CHANGELOG.md.
+
+**After `npm run kit:sync -- --to=0.3.4`, a lesson must:**
+- run `check`, `walk`, `check:overflow`, `check:rules --layout`; nothing to change in the content;
+- look at its sort, tiles, flags, bpmn label, highlight, gauge, spotCard and cases screens (shots): the heading smaller,
+  the work right under it;
+- explorer: add `photo` to its tiles if it wants pictures (one family, none twice).
+
 ## 0.3.3, 8 Dec 2026: the types EAI M1 L4 uses that no other lesson on the kit exercised
 
 EAI M1 L4 synced to 0.3.2 (from 0.2.10) went from 10 to 41 problem states in `check:overflow` and failed its walk twice.

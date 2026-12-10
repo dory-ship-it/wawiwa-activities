@@ -18,17 +18,22 @@ import { execFileSync } from 'node:child_process';
 import { inflateRawSync } from 'node:zlib';
 import { startServer, ROOT } from './serve.mjs';
 import { chromePath } from './lib.mjs';
-import { KIT, readContent, importLesson, configureSrc } from './kit.mjs';
+import { KIT, readContent, importLesson, configureSrc, lessonWords } from './kit.mjs';
 await configureSrc();
 const { screenWords } = await import('../src/review/words.js');
+await lessonWords(); // kit 0.3.0: the lesson templates' own words, as the review toolbar counts them
 const { chapterNo } = await import('../src/util.js');
 
 const C = readContent();
 const R = (await importLesson('review.mjs'))?.default || {};
 // a screen with a real graded answer (a single choice: pick, then Check)
-const ANSWER = R.answerScreen || C.lesson.slice.find((id) => { const s = C.screens.find((x) => x.id === id); return s.template === 'decision' && s.variant === 'single' && s.tracking?.length; });
-const answerOn = R.answer || (async (p) => { await p.click('.w-opt[data-id="b"]'); await p.click('[data-action="check"]'); });
-const ANSWER_ID = C.screens.find((s) => s.id === ANSWER).tracking[0].id;
+// kit 0.3.1 (M2 L5 pilot: it crashed on a lesson with no graded single decision): any graded one-answer decision (single,
+// figure, table, scene); with none, the run's state comes from a step forward and the answer checks are skipped
+const ANSWER = R.answerScreen || C.lesson.slice.find((id) => { const s = C.screens.find((x) => x.id === id); return s?.template === 'decision' && ['single', 'figure', 'table', 'scene'].includes(s.variant) && s.tracking?.[0]?.result === 'graded'; }) || null;
+const answerOn = R.answer || (ANSWER ? async (p) => { await p.click('.w-opt[data-id="b"]'); await p.click('[data-action="check"]'); }
+  : async (p) => { await p.click((await p.$('[data-action="start"]')) ? '[data-action="start"]' : '.w-next'); });
+const ANSWER_ID = ANSWER ? C.screens.find((s) => s.id === ANSWER).tracking[0].id : null;
+if (!ANSWER) console.log('  note: no graded one-answer decision in this lesson (tests/review.mjs may name answerScreen): the state of the run comes from one step forward');
 const S = Object.fromEntries(C.screens.map((s) => [s.id, s]));
 const MOCK = readFileSync(join(ROOT, 'tools', 'scorm-mock.js'), 'utf8');
 const fails = [];
@@ -67,12 +72,12 @@ const bar = (p) => p.evaluate(() => {
 /* ---------- 1 and 2: a real run's state, then review mode walks everything and leaves it alone ---------- */
 console.log('\nreview mode: walk, toolbar, no writes');
 {
-  const p = await open(`/index.html?reset=1&live=0&screen=${ANSWER}`);
+  const p = await open(`/index.html?reset=1&live=0&screen=${ANSWER || C.lesson.slice[0]}`);
   await p.waitForFunction(() => window.__l4 && document.fonts.status === 'loaded');
   await answerOn(p); // a real answer (select, then Check): the normal run writes its state
   await wait(200);
   const before = await storage(p);
-  expect(before.includes(KIT.storageKey) && before.includes(ANSWER_ID), `normal run: the state with the ${ANSWER} answer is in localStorage (${KIT.storageKey})`);
+  expect(before.includes(KIT.storageKey) && (!ANSWER_ID || before.includes(ANSWER_ID)), `normal run: the state${ANSWER ? ` with the ${ANSWER} answer` : ''} is in localStorage (${KIT.storageKey})`);
 
   await p.goto(ORIGIN + '/index.html?review=1', { waitUntil: 'networkidle0' });
   await p.waitForFunction(() => window.__l4 && document.querySelector('.rv-bar') && document.fonts.status === 'loaded');
@@ -109,13 +114,13 @@ console.log('\nreview mode: walk, toolbar, no writes');
 
 /* ---------- no SCORM calls with an LMS present ---------- */
 {
-  const p = await open(`/index.html?review=1&screen=${ANSWER}`, { lms: {} });
+  const p = await open(`/index.html?review=1&screen=${ANSWER || C.lesson.slice[1] || C.lesson.slice[0]}`, { lms: {} });
   await p.waitForFunction(() => window.__l4 && document.querySelector('.rv-bar'));
   await answerOn(p); // (FX7: select, then Check)
   await p.click('.w-next');
   await wait(200);
   const r = await p.evaluate(() => ({ mode: window.__l4.tracking.mode, report: window.__scormMock.report(), events: window.__l4.tracking.events.length }));
-  expect(r.mode === 'off' && r.report.calls.length === 0 && !r.report.initialized && r.events > 0,
+  expect(r.mode === 'off' && r.report.calls.length === 0 && !r.report.initialized && (r.events > 0 || !ANSWER),
     `with a SCORM 1.2 API present, review mode makes ${r.report.calls.length} SCORM calls (events still on the bus: ${r.events})`);
   await p.close();
 }

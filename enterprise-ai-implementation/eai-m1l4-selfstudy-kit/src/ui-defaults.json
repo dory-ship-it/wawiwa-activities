@@ -1,14 +1,22 @@
 {
-  "$comment": "Kit 0.2.0: the kit's default learner strings. src/engine.js loadContent merges them UNDER the lesson's ui (content.ui): the lesson's own words always win; a key the lesson lacks comes from here. Kit file: edit it in _selfstudy-kit, never in a lesson.",
+  "$comment": "Kit 0.2.0: the kit's default learner strings. src/engine.js loadContent merges them UNDER the lesson's ui (content.ui): the lesson's own words always win; a key the lesson lacks comes from here. Kit file: edit it in _selfstudy-kit, never in a lesson. Kit 0.3.1: the strings check 20 (TST-15) found missing from lessons on flags, input and handoff (from EAI M1 L4).",
   "feedback": {
     "tryAgain": "Not quite. Try again.",
     "changeRed": "Move the red ones, then Check again.",
     "wrongBack": "The wrong ones went back. Place them again, then Check.",
     "wrongCleared": "The wrong ones were cleared. Choose again, then Check."
   },
+  "warmup": {
+    "prompt": "Pick one. Any answer is fine.",
+    "guess": "Your guess"
+  },
   "drag": {
     "placedHelp": "Press Enter to take it back, then place it again.",
-    "takenBack": "Taken back: {item}. Choose a place for it."
+    "takenBack": "Taken back: {item}. Choose a place for it.",
+    "pickedPlace": "Picked up: {item}. Choose a place, 1 to {n}, then press Enter, or click a place.",
+    "fieldName": "Field {n}, {title}",
+    "stepName": "Step {n}, {text}",
+    "flagName": "{item} {i} of {n}"
   },
   "checkWhy": {
     "one": "Choose one first",
@@ -23,14 +31,42 @@
       "spotCard": "Next, locked until you check your answer",
       "voices": "Next, locked until you answer every voice and the sentence",
       "gauge": "Next, locked until every row has an answer",
-      "podcastStage": "Next, locked until the podcast ends"
+      "podcastStage": "Next, locked until the podcast ends",
+      "revealGame": "Next, locked until you open every piece"
     },
     "need": {
       "highlight": "Mark every field, then Check.",
       "spotCard": "Click a card, then Check.",
       "voices": "Answer every voice, then the sentence.",
       "gauge": "Give every row a score, or ask.",
-      "podcastStage": "Watch to the end to continue."
+      "podcastStage": "Watch to the end to continue.",
+      "revealGame": "Open every piece to continue."
+    },
+    "needLeft": "{n} more to go.",
+    "needLeft1": "One more to go."
+  },
+  "media": {
+    "example": "example",
+    "listen": "Listen",
+    "pause": "Pause",
+    "resume": "Resume",
+    "again": "Listen again",
+    "replay": "Play again"
+  },
+  "revealGame": {
+    "count": "{i} of {n}",
+    "back": "Back to the game",
+    "seeAll": "See them all",
+    "done": "Done",
+    "summary": "All of them together",
+    "colName": "Name",
+    "colText": "What it is",
+    "open": "Open {name}",
+    "bottles": {
+      "hint": "Drag the ball, aim at a bottle, let go",
+      "back": "Back to the bottles",
+      "miss": "Missed. Drag the ball and try again",
+      "open": "Throw at {name}"
     }
   },
   "podcastStage": {
@@ -53,11 +89,39 @@
   "dm": {
     "chooseFirst": "Choose one first"
   },
+  "menu": {
+    "here": "You are here",
+    "now": "Now: {step}",
+    "minutes": "{n} min",
+    "minutesLabel": "about {n} minutes"
+  },
+  "flags": {
+    "placeAll": "Place every flag first"
+  },
+  "keyParts": {
+    "hide": "Hide the examples"
+  },
   "result": {
     "chapterRow": "Chapter {c} · {title}",
     "missed": "{n} missed",
     "review": "Review Chapter {n}",
     "notPassed": "Not passed",
-    "passed": "Passed"
-  }
+    "passed": "Passed",
+    "andMore": "and {n} more"
+  },
+  "highlight": {
+    "kept": "{n} right and kept.",
+    "again": "Mark {names} again, then Check.",
+    "and": "and",
+    "markAgain": "Mark again",
+    "keptSr": "kept",
+    "was": "Your pick:",
+    "right": "Right:"
+  },
+  "buttons": {
+    "openHomework1": "Open Homework 1"
+  },
+  "caseCard": "Your case",
+  "copyKeys": "Ctrl+C",
+  "copyFallback": "Press Ctrl+C (Cmd+C on Mac)"
 }

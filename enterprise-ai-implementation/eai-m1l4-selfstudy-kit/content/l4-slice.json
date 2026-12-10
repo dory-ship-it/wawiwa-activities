@@ -134,6 +134,7 @@
       "nextSituation": "Next situation",
       "nextQuestion": "Next question",
       "finishCheck": "Finish the check",
+      "retake": "Retake now",
       "nextAnswer": "Next answer",
       "nextCase": "Next case",
       "openHomework": "Open homework",
@@ -1162,7 +1163,7 @@
         "icon": "watch"
       },
       "minutes": 5,
-      "instruction": "Watch: what separates a change that works from one you fix later?",
+      "instruction": "Watch: what makes a change work",
       "title": "Two cases, same lesson",
       "showTitle": false,
       "photo": {
@@ -2171,48 +2172,56 @@
         {
           "n": 1,
           "title": "Process name",
+          "photo": "assets/img/l4/tiles/t1-process-name.jpg",
           "icon": "write",
           "back": "Name one process. Where it starts and ends is a decision, not a given."
         },
         {
           "n": 2,
           "title": "Trigger",
+          "photo": { "src": "assets/img/l4/tiles/t2-trigger.jpg", "position": "center 35%" },
           "icon": "start",
           "back": "What starts the process: a message, a form, a date."
         },
         {
           "n": 3,
           "title": "Steps and role owners",
+          "photo": "assets/img/l4/tiles/t3-steps.jpg",
           "icon": "overview",
           "back": "The path from trigger to result, and who exactly does each step."
         },
         {
           "n": 4,
           "title": "Handoffs",
+          "photo": "assets/img/l4/tiles/t4-handoffs.jpg",
           "icon": "sort",
           "back": "Each point where responsibility passes between roles: from whom, to whom, what passes."
         },
         {
           "n": 5,
           "title": "Knowledge/data sources, owners, sensitivity",
+          "photo": "assets/img/l4/tiles/t5-sources.jpg",
           "icon": "learn",
           "back": "Policies and data the process uses, who keeps each current, and a tag: public, internal, confidential or restricted."
         },
         {
           "n": 6,
           "title": "Existing controls",
+          "photo": "assets/img/l4/tiles/t6-controls.jpg",
           "icon": "explore",
           "back": "Checks already in place today. 'No formal control' is a valid answer."
         },
         {
           "n": 7,
           "title": "Gaps",
+          "photo": "assets/img/l4/tiles/t7-gaps.jpg",
           "icon": "decide",
           "back": "What is missing or unclear. Writing 'unclear' here is a result, not a weakness."
         },
         {
           "n": 8,
           "title": "Success metric: baseline and target",
+          "photo": "assets/img/l4/tiles/t8-metric.jpg",
           "icon": "goals",
           "back": "A number with a baseline and a target, not 'significant improvement'."
         }
@@ -2565,7 +2574,7 @@
         "icon": "watch"
       },
       "minutes": 5,
-      "instruction": "Watch: how do you turn about 90 messy requests a month into a map you can check later?",
+      "instruction": "Watch: about 90 messy requests a month, mapped",
       "title": "Mapping the HR case",
       "showTitle": false,
       "photo": {
@@ -2878,7 +2887,7 @@
           "n": 1,
           "text": "Vacation policy",
           "column": "a",
-          "tag": "A document HR answers from",
+          "tag": "HR answers from it",
           "feedback": {
             "correct": "Placed: the map now shows which document an HR answer depends on.",
             "wrong": "A policy is not a person or a label. What role does it play in the process?"
@@ -2967,7 +2976,7 @@
               "n": 1,
               "text": "Vacation policy",
               "column": "a",
-              "tag": "A document HR answers from",
+              "tag": "HR answers from it",
               "feedback": {
                 "correct": "Placed: a knowledge source, the document an HR answer depends on.",
                 "wrong": "Field 5 has three parts: source, owner, tag. A policy is a document. Which part is that?"
@@ -4948,7 +4957,7 @@
         "icon": "eye"
       },
       "minutes": 5,
-      "instruction": "Choose the mistake this case shows",
+      "instruction": "Choose the mistake",
       "photo": {
         "src": "assets/img/l4/v2/ch5-w4-map-handoff.jpg",
         "position": "60% 40%",

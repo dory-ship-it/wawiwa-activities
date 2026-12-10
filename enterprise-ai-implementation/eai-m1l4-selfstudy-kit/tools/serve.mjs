@@ -21,8 +21,8 @@ function send(stream, res) {
   stream.pipe(res);
 }
 
-// kit.json "siblings": folders next to the lesson whose files the content names as ../<folder>/... (EAI M1 L4:
-// the films stay in ../eai-m1l4-selfstudy-v2/, so a copy never duplicates them on GitHub Pages). Locally the
+// kit.json "siblings": folders next to the lesson whose files the content names as ../<folder>/... (the old EAI
+// M1 L4 v3 kept its films in ../eai-m1l4-selfstudy-v2/, archived 10 Dec 2026; films now play from Vimeo). Locally the
 // page's ../<folder>/ is /<folder>/ on this server, mapped to that sibling folder.
 let SIBLINGS = null;
 async function siblings() {

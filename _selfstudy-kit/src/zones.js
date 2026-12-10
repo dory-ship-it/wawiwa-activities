@@ -314,6 +314,7 @@ export function createZones(stage, content, { onMenu, onPrev, onNext, onWrong = 
     delete main.dataset.phase;
     delete main.dataset.composed;
     delete main.dataset.frame; // kit 0.3.1: the frame and the placed side are the screen's own (stage.js frame, placedSide)
+    delete main.dataset.work; // kit 0.3.4: so is the work on the ground (stage.js frame work)
     delete main.dataset.photoSide;
     delete band.dataset.hint;
     if (bTries.parentElement !== row) row.insertBefore(bTries, bTool); // back in the band row for the next screen

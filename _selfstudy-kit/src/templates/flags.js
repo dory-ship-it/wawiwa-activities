@@ -117,7 +117,7 @@ export const flags = {
     const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
     // kit 0.3.0: the one frame (stage.js frame): the shared head (context tag, h1, the lead as the action line; the count
     // and "Show me how" right), the pair (S13) and the board in the body region
-    frame(ctx, 'flags', { kind: 'stage',
+    frame(ctx, 'flags', { kind: 'stage', work: 'ground',
       head: { context: screen.context || null, action: screen.lead || null, tools: [count, g ? g.button : null] },
       body: [pair, h('div', { class: 'w-board w-board-flags', dataset: { interaction: '', variant: screen.variant } },
         card,

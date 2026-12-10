@@ -236,6 +236,290 @@ export function measureLayout() {
   return { overlaps, outside, underFooter, tallPanels, clipped, textOverlaps, textClipped, bandOverflow, bandWidth, contrast: Object.fromEntries(contrast), lowContrast, small, smallTargets, wide };
 }
 
+// Kit 0.3.0 (KIT-FIX-PLAN phase B): the designer's layout rules, measured in the page (page.evaluate(measureRules)),
+// all numbers in stage px. Unlike measureLayout it looks at every painted descendant of the screen, dark glass
+// included, not only light panels or the main's direct children. tools/layout-rules.mjs turns it into findings:
+//   head      CPY-08: the h1, the head block it sits in (eyebrow, context line, h1, action line), the gap from
+//             the h1 to the next line of the head, and from the head to the first painted body block below it
+//   quarters  LAY-03: the share painted in each quarter of the work area (bar to nav row), and the empty band
+//             above the nav row; null on a photo-led ground (full, title, end, stage), where the photo is the content
+//   clear     LAY-04: painted boxes under the top bar or in the nav row (overlap) or within 8 px of them
+//   siblings  LAY-04: sibling blocks that overlap, or stand closer than 8 px
+//   orphan    LAY-07: an h1 whose last line holds one word
+//   onGround  ACC-01: text blocks with no opaque layer between them and the ground (on the photo, on glass):
+//             their line boxes in viewport px, colour and size, for sampling the screenshot (tools/layout-rules.mjs)
+export function measureRules() {
+  const st = document.querySelector('.w-stage');
+  const S = st.getBoundingClientRect();
+  const k = S.height / 720;
+  const W = S.width / k;
+  const rel = (r) => ({ l: (r.left - S.left) / k, t: (r.top - S.top) / k, r: (r.right - S.left) / k, b: (r.bottom - S.top) / k });
+  const round = (v) => Math.round(v);
+  const main = st.querySelector('.w-main');
+  const out = { ground: st.dataset.ground || '', scene: st.dataset.scene || '', head: null, quarters: null, band: null, clear: [], siblings: [], orphan: null, onGround: [] };
+  if (!main) return out;
+  const SKIP = '.w-sr-only, [hidden], .w-ghost, .w-tip, .w-coach, .w-coach-panel, .w-coach-hint, .w-menu, .w-menu-overlay, dialog, .w-footer, .w-check-dock';
+  const opacity = new Map();
+  const effOpacity = (el) => {
+    if (!el || el === st) return 1;
+    if (opacity.has(el)) return opacity.get(el);
+    const v = parseFloat(getComputedStyle(el).opacity) * effOpacity(el.parentElement);
+    opacity.set(el, v); return v;
+  };
+  const vis = (el) => {
+    if (el.closest(SKIP)) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && effOpacity(el) > 0.05;
+  };
+  const scrolledAway = (el, r) => {
+    for (let e = el.parentElement; e && e !== main; e = e.parentElement) {
+      const oy = getComputedStyle(e).overflowY;
+      if (oy === 'auto' || oy === 'scroll') { const v = e.getBoundingClientRect(); return r.bottom <= v.top + 0.5 || r.top >= v.bottom - 0.5; }
+    }
+    return false;
+  };
+  // the box clipped by an ancestor with overflow hidden (inside main)
+  const clipped = (el, r) => {
+    let x0 = r.left, y0 = r.top, x1 = r.right, y1 = r.bottom;
+    for (let e = el.parentElement; e && e !== main; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') { const c = e.getBoundingClientRect(); x0 = Math.max(x0, c.left); y0 = Math.max(y0, c.top); x1 = Math.min(x1, c.right); y1 = Math.min(y1, c.bottom); }
+    }
+    return x1 - x0 > 0.5 && y1 - y0 > 0.5 ? DOMRect.fromRect({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }) : null;
+  };
+  const transparent = (c) => !c || c === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(c);
+  const ownText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim());
+  const boxed = (el, cs) => ['IMG', 'VIDEO', 'CANVAS', 'INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(el.tagName) || el.tagName.toLowerCase() === 'svg'
+    || !transparent(cs.backgroundColor) || cs.backgroundImage !== 'none'
+    || ['Top', 'Right', 'Bottom', 'Left'].some((sd) => parseFloat(cs['border' + sd + 'Width']) > 0.5 && !transparent(cs['border' + sd + 'Color']));
+  const nm = (el) => { const c = (el.getAttribute('class') || '').trim().split(/\s+/)[0]; return c || el.tagName.toLowerCase(); };
+  // every painted element of the screen: a box (background, border, picture, control) or a text holder
+  const painted = [];
+  for (const el of main.querySelectorAll('*')) {
+    if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
+    if (el.matches('.w-video, .w-scene')) continue; // the film as the screen's backdrop, like the ground photo
+    if (!vis(el)) continue;
+    const r0 = el.getBoundingClientRect();
+    if (r0.width < 2 || r0.height < 2 || scrolledAway(el, r0)) continue;
+    const cs = getComputedStyle(el);
+    const isBox = boxed(el, cs), isText = ownText(el);
+    if (!isBox && !isText) continue;
+    const r = clipped(el, r0);
+    if (!r) continue;
+    painted.push({ el, box: isBox, text: isText, ...rel(r) });
+  }
+  // a backdrop inside main (a full-bleed layer as wide as the stage and nearly as high as main) is ground, not a block
+  const M = rel(main.getBoundingClientRect());
+  const blocks = painted.filter((p) => !(p.r - p.l >= W * 0.95 && p.b - p.t >= (M.b - M.t) * 0.85));
+
+  const bar = st.querySelector('.w-bar');
+  const barB = bar && getComputedStyle(bar).display !== 'none' ? rel(bar.getBoundingClientRect()).b : M.t;
+  const navEls = [...st.querySelectorAll('.w-footer button, [data-action="next"], [data-action="prev"]')].filter((b) => { const cs = getComputedStyle(b); return cs.display !== 'none' && cs.visibility !== 'hidden' && b.getClientRects().length && !b.closest('[hidden]'); });
+  const nav = navEls.map((b) => rel(b.getBoundingClientRect())).filter((n) => n.r - n.l > 1);
+  const navTop = nav.length ? Math.min(...nav.map((n) => n.t)) : null;
+  const navBot = nav.length ? Math.max(...nav.map((n) => n.b)) : null;
+  const workB = navTop ?? M.b;
+
+  // a photo-led ground (an opener's full photo, the title and the end): the photo is the content, and the head stack is
+  // the frame's own design (title, subline, Start): no quarter, band or body-gap rule there
+  const photoLed = ['full'].includes(out.ground) || ['title', 'end', 'stage'].includes(out.scene);
+
+  /* CPY-08 the head and its gaps */
+  const h1 =[...main.querySelectorAll('#w-instruction, h1.w-instruction, h1')].find((e) => vis(e) && e.getClientRects().length);
+  if (h1) {
+    const H = rel(h1.getBoundingClientRect());
+    const paints = (el) => { const cs = getComputedStyle(el); return !transparent(cs.backgroundColor) || cs.backgroundImage !== 'none' || cs.boxShadow !== 'none'; };
+    let head = h1;
+    for (let e = h1.parentElement; e && e !== main; e = e.parentElement) {
+      const R = rel(e.getBoundingClientRect());
+      if (paints(e) || R.b - R.t > (H.b - H.t) + 150) break;
+      // a head holds lines and small controls, never a body block (a box over 70 px high, or a picture)
+      if (blocks.some((p) => e.contains(p.el) && p.el !== e && p.box && (p.b - p.t > 70 || ['IMG', 'VIDEO', 'CANVAS'].includes(p.el.tagName)))) break;
+      head = e;
+    }
+    const inHead = blocks.filter((p) => head.contains(p.el) && !h1.contains(p.el) && p.el !== h1);
+    let headB = Math.max(H.b, ...inHead.map((p) => p.b));
+    const xOver = (p) => p.r > H.l + 1 && p.l < H.r - 1;
+    // line rows right after the head in the same container (a subline, an opener's lead, the result's score line and its
+    // "Not passed" chip) are part of the head, wherever the template put them: up to three rows, each at most 60 px
+    // high and within 40 px of the one above, holding no box bigger than a chip. The body is the first block after them
+    const below = (p) => !head.contains(p.el) && !p.el.contains(h1) && p.t >= H.b - 1 && p.t < workB && xOver(p);
+    const chip = (p) => p.box && p.b - p.t <= 40 && p.el.textContent.trim() && p.el.tagName !== 'BUTTON' && !p.el.closest('button');
+    const headLines = new Set();
+    let after = false;
+    for (const c of head.parentElement ? [...head.parentElement.children] : []) {
+      if (c === head) { after = true; continue; }
+      if (!after || !vis(c) || !c.getClientRects().length) continue;
+      const R = rel(c.getBoundingClientRect());
+      if (R.b - R.t < 1) continue;
+      if (R.b - R.t > 60 || R.t < H.b - 1 || R.t - headB > 40 || !(R.r > H.l + 1 && R.l < H.r - 1)) break;
+      // (kit 0.3.3: an icon inside a chip is part of the chip: the result's "Passed" chip with its check icon is a head line)
+      if (blocks.some((p) => c.contains(p.el) && p.box && !chip(p) && !blocks.some((q) => q !== p && chip(q) && q.el.contains(p.el)))) break;
+      headLines.add(c); headB = Math.max(headB, R.b);
+      if (headLines.size >= 3) break;
+    }
+    const inLine = (p) => [...headLines].some((x) => x.contains(p.el));
+    const lineBelow = blocks.filter((p) => (inHead.includes(p) || inLine(p)) && p.t >= H.b - 1 && xOver(p)).sort((a, b) => a.t - b.t)[0];
+    const body = blocks.filter((p) => below(p) && !inLine(p)).sort((a, b) => a.t - b.t)[0];
+    const words = h1.textContent.trim().split(/\s+/).filter(Boolean).length;
+    out.head = { h1: round(H.b - H.t), h1Bottom: round(H.b), headBottom: round(headB), words, photoLed,
+      line: lineBelow ? { what: nm(lineBelow.el), gap: round(lineBelow.t - H.b), text: lineBelow.el.textContent.trim().slice(0, 30) } : null,
+      body: body ? { what: nm(body.el), gap: round(body.t - headB) } : null };
+
+    /* LAY-07 orphan: the words of the h1 by line (a Range per word) */
+    const wordsByLine = [];
+    const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      for (const m of n.nodeValue.matchAll(/\S+/g)) {
+        const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+        const rr = rg.getClientRects()[0];
+        if (rr && rr.width) wordsByLine.push({ w: m[0], top: rr.top, h: rr.height });
+      }
+    }
+    const lines = [];
+    for (const w of wordsByLine) { const ln = lines.find((x) => Math.abs(x.top - w.top) < w.h * 0.5); if (ln) ln.words.push(w.w); else lines.push({ top: w.top, words: [w.w] }); }
+    lines.sort((a, b) => a.top - b.top);
+    if (lines.length >= 2 && lines[lines.length - 1].words.length < 2) out.orphan = { lines: lines.length, last: lines[lines.length - 1].words.join(' ') };
+  }
+
+  /* LAY-03 quarters and the empty band above the nav row */
+  if (!photoLed) {
+    const cover = [...blocks];
+    // a half or split ground: the photo side is content
+    const side = st.dataset.side, size = st.dataset.size;
+    if (out.ground === 'half') { const w = W * (size === 'narrow' ? 0.3 : 0.44); cover.push(side === 'left' ? { l: 0, r: w, t: barB, b: workB } : { l: W - w, r: W, t: barB, b: workB }); }
+    if (out.ground === 'split') cover.push({ l: 0, r: W * 0.44, t: barB, b: workB });
+    const midX = W / 2, midY = (barB + workB) / 2;
+    const qs = [[0, barB, midX, midY], [midX, barB, W, midY], [0, midY, midX, workB], [midX, midY, W, workB]];
+    // (a placed photo, stage data-place: the text sits on the photo's calm side and its subject fills the other side by
+    // design, so the quarters are not counted; the band above the nav row still is)
+    if (!st.dataset.place) out.quarters = qs.map(([x0, y0, x1, y1]) => {
+      let n = 0, hit = 0;
+      for (let x = x0 + 8; x < x1; x += 16) for (let y = y0 + 8; y < y1; y += 16) { n++; if (cover.some((p) => x >= p.l && x <= p.r && y >= p.t && y <= p.b)) hit++; }
+      return n ? round((100 * hit) / n) : 100;
+    });
+    const low = Math.max(barB, ...cover.filter((p) => p.t < workB).map((p) => Math.min(p.b, workB)));
+    out.band = navTop === null ? null : round(workB - low);
+  }
+
+  /* LAY-04 clearance to the bar and the nav row */
+  const clear = [];
+  for (const p of blocks) {
+    if (p.t < barB + 8 - 0.5) clear.push({ el: p.el, what: nm(p.el), where: 'bar', gap: round(p.t - barB) });
+    // (the action button centred in the nav row is the check dock by design, kit 0.2.3: check-overflow keeps it clear of
+    // Previous and Next)
+    if (navTop !== null && p.t < navBot && !(p.el.closest('.w-btn-action') && p.t >= navTop - 4)) {
+      const g = navTop - p.b;
+      if (g < 8 - 0.5) clear.push({ el: p.el, what: nm(p.el), where: 'nav', gap: round(g), text: p.text && !p.box ? p.el.textContent.trim().slice(0, 24) : '' });
+    }
+  }
+  // one line per problem: a box inside a flagged box at the same place is the same problem (a room, its photo, its panel)
+  out.clear = clear.filter((c) => !clear.some((d) => d !== c && d.where === c.where && d.el.contains(c.el) && d.gap <= c.gap + 1)).map(({ el, ...c }) => c);
+  /* LAY-04 sibling blocks: boxes (not bare text, not inline runs that wrap over lines) of one parent, 24 x 24 and up.
+     Overlap fails. Closer than 8 px warns, except: siblings of one class (a list's rows, a toolbar's buttons, a pile's
+     cards: one block by design), and blocks stacked flush at the same width (a film and its control bar) */
+  // (table cells are one table; a cell touching the next is the table's grid)
+  const sib = blocks.filter((p) => p.box && p.r - p.l >= 24 && p.b - p.t >= 24 && getComputedStyle(p.el).display !== 'inline' && !['TD', 'TH', 'TR', 'THEAD', 'TBODY', 'LI'].includes(p.el.tagName));
+  const byParent = new Map();
+  for (const p of sib) { const k2 = p.el.parentElement; if (!byParent.has(k2)) byParent.set(k2, []); byParent.get(k2).push(p); }
+  // a decorative surface: no text and no picture or control inside (a deck's under-cards, a glow, a card's shadow layer)
+  const deco = (el) => !el.textContent.trim() && !['IMG', 'INPUT', 'BUTTON', 'CANVAS', 'VIDEO', 'TEXTAREA', 'SELECT'].includes(el.tagName) && el.tagName.toLowerCase() !== 'svg'
+    && !el.querySelector('img, svg, canvas, video, input, button, textarea, select');
+  const inside = (a, b) => a.l >= b.l - 1 && a.r <= b.r + 1 && a.t >= b.t - 1 && a.b <= b.b + 1;
+  for (const list of byParent.values()) {
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const a = list[i], b = list[j];
+      if (deco(a.el) || deco(b.el)) continue;
+      const ox = Math.min(a.r, b.r) - Math.max(a.l, b.l), oy = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+      // one block wholly inside the other is a layer by design (a label on its drawing, a screen on its phone, a replay
+      // button on its animation); edges that cross are the overlap
+      if (ox > 1 && oy > 1) { if (!inside(a, b) && !inside(b, a)) out.siblings.push({ a: nm(a.el), b: nm(b.el), gap: -round(Math.min(ox, oy)) }); continue; }
+      if (nm(a.el) === nm(b.el)) continue;
+      // stacked flush at the same width (a film and its control bar) or side by side at the same height (a card's tab)
+      const flush = (Math.abs(a.l - b.l) <= 1 && Math.abs(a.r - b.r) <= 1 && oy > -1.5) || (Math.abs(a.t - b.t) <= 1 && Math.abs(a.b - b.b) <= 1 && ox > -1.5);
+      if (flush) continue;
+      if (ox > 1 && oy > -8 + 0.5) out.siblings.push({ a: nm(a.el), b: nm(b.el), gap: round(-oy) });
+      else if (oy > 1 && ox > -8 + 0.5) out.siblings.push({ a: nm(a.el), b: nm(b.el), gap: round(-ox) });
+    }
+  }
+
+  /* ACC-01 text on the ground: no opaque layer (alpha 0.9 and up, no picture) between the text and the stage */
+  const solid = (el) => {
+    for (let e = el; e && e !== st; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      const m = cs.backgroundColor.match(/[\d.]+/g);
+      if (m && (m[3] === undefined ? 1 : +m[3]) >= 0.9 && cs.backgroundImage === 'none') return true;
+      if (['IMG', 'VIDEO', 'CANVAS'].includes(e.tagName)) return true;
+    }
+    return false;
+  };
+  const scope = [main, bar].filter(Boolean);
+  const seenEl = new Set();
+  for (const root of scope) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement;
+      if (!n.nodeValue.trim() || !el || seenEl.has(el) || !vis(el)) continue;
+      if (el.closest('svg, [aria-disabled="true"], :disabled, [data-locked="true"], .w-btn-action')) continue; // inactive controls (WCAG 1.4.3); SVG labels have their own ground
+      seenEl.add(el);
+      if (solid(el)) continue;
+      const cs = getComputedStyle(el);
+      const rects = [];
+      for (const t of [...el.childNodes].filter((c) => c.nodeType === 3 && c.nodeValue.trim())) {
+        const rg = document.createRange(); rg.selectNodeContents(t);
+        for (const r of rg.getClientRects()) { const c = clipped(el, r); if (c && c.width > 2 && c.height > 2 && !scrolledAway(el, c)) rects.push([c.left, c.top, c.width, c.height]); }
+      }
+      if (!rects.length) continue;
+      const size = parseFloat(cs.fontSize), weight = parseInt(cs.fontWeight, 10);
+      out.onGround.push({ what: nm(el), text: el.textContent.trim().slice(0, 30), color: cs.color, opacity: effOpacity(el), large: size >= 24 || (size >= 18.66 && weight >= 700), rects });
+    }
+  }
+  return out;
+}
+
+// Runs in the page: sample a screenshot (a PNG data URL taken with the text hidden) behind each text block and
+// measure its contrast. For light text the brightest 5% of the pixels behind it count (the 95th percentile of
+// luminance), for dark text the darkest 5%: a bright patch inside a dark blurred photo is what fails (pilot R16).
+export async function sampleContrast(dataUrl, blocks) {
+  const img = new Image();
+  img.src = dataUrl;
+  await img.decode();
+  const cv = document.createElement('canvas');
+  cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  cx.drawImage(img, 0, 0);
+  const sx = img.naturalWidth / innerWidth;
+  const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const L = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  const out = [];
+  for (const b of blocks) {
+    const m = b.color.match(/[\d.]+/g).map(Number);
+    const a = (m[3] === undefined ? 1 : m[3]) * (b.opacity ?? 1);
+    const lums = [], rgb = [];
+    for (const [x0, y0, w0, h0] of b.rects) {
+      // the glyphs, not the whole line box: a line box reaches 20% past the letters top and bottom (an icon above a
+      // label, the step circles over their names, would count otherwise)
+      const x = x0 + 1, y = y0 + h0 * 0.2, w = w0 - 2, h = h0 * 0.6;
+      const X = Math.max(0, Math.floor(x * sx)), Y = Math.max(0, Math.floor(y * sx)), Wd = Math.min(cv.width - X, Math.ceil(w * sx)), Hd = Math.min(cv.height - Y, Math.ceil(h * sx));
+      if (Wd < 1 || Hd < 1) continue;
+      const d = cx.getImageData(X, Y, Wd, Hd).data;
+      for (let i = 0; i < d.length; i += 8) { lums.push(L(d[i], d[i + 1], d[i + 2])); rgb.push([d[i], d[i + 1], d[i + 2]]); }
+    }
+    if (!lums.length) continue;
+    const sorted = [...lums].sort((p, q) => p - q);
+    const median = sorted[Math.floor(sorted.length / 2)];
+    // the text colour as painted: blended over the median of what is behind it when it is translucent
+    const mi = lums.indexOf(median);
+    const bgMid = rgb[mi];
+    const fg = a < 1 ? [0, 1, 2].map((i) => m[i] * a + bgMid[i] * (1 - a)) : m;
+    const fl = L(fg[0], fg[1], fg[2]);
+    const worst = fl > median ? sorted[Math.floor(sorted.length * 0.95)] : sorted[Math.floor(sorted.length * 0.05)];
+    const ratio = (Math.max(fl, worst) + 0.05) / (Math.min(fl, worst) + 0.05);
+    out.push({ what: b.what, text: b.text, ratio: Math.round(ratio * 100) / 100, need: b.large ? 3 : 4.5 });
+  }
+  return out;
+}
+
 // One line verdict for a measureLayout result: [ok, detail]
 export function layoutVerdict(m) {
   const bad = [];

@@ -4,9 +4,15 @@
 //  1. content that sticks out of the white panel it belongs to (a child box past the panel's edge),
 //  1b. two blocks of the screen over each other ("no object may sit on another"), or a block on the nav row,
 //  2. text past the stage edges, or under the top bar / into the Previous-Next row.
-// Usage: node tools/check-overflow.mjs [--only=S05,K1]
+//  3. kit 0.3.0: at 1280 x 720 the designer's layout rules (tools/layout-rules.mjs; each line names its rule id from
+//     the Self-Study Standard rules audit): CPY-08 heading gap, LAY-03 empty quarter and band, LAY-04 clearance to
+//     the bar, the nav row and sibling blocks (all painted descendants, dark glass included), LAY-07 orphan word,
+//     ACC-01 text on photos (sampled from the shot); then one pass with motion on (LAY-14). Failures count as
+//     problems; warnings are listed apart and never fail.
+// Usage: node tools/check-overflow.mjs [--only=S05,K1] [--no-motion]
 import puppeteer from 'puppeteer-core';
 import { chromePath } from './lib.mjs';
+import { layoutRules, settleAnimations } from './layout-rules.mjs';
 import { startServer } from './serve.mjs';
 import { readContent, mediaScreens } from './kit.mjs';
 const MEDIA = mediaScreens(readContent());
@@ -28,15 +34,17 @@ const measure = (page) => page.evaluate(() => {
   const out = [];
   const vis = (el) => { const c = getComputedStyle(el); return c.visibility !== 'hidden' && c.display !== 'none' && Number(c.opacity) > 0.05 && !el.closest('[hidden], .w-sr-only, .w-coach, .w-menu, dialog'); };
   const name = (el) => String((el.className?.baseVal ?? el.className) || el.tagName).split(' ')[0];
-  // 1. panels: an element with its own light background and a shadow or border, holding text
+  // 1. panels: an element with its own opaque background (light, or the Implementor's dark glass: kit 0.3.0, rules
+  // audit LAY-04; until then only light panels were tested) and a shadow, a border or a backdrop blur, holding text
   const main = st.querySelector('.w-main');
   if (!main) return out;
   const panels = [...main.querySelectorAll('*')].filter((el) => {
     const c = getComputedStyle(el);
     const bg = c.backgroundColor.match(/\d+(\.\d+)?/g)?.map(Number) || [];
-    const light = bg.length >= 3 && bg[0] > 200 && bg[1] > 200 && bg[2] > 200 && (bg[3] ?? 1) > 0.8;
+    const opaque = bg.length >= 3 && (bg[3] ?? 1) > 0.8;
+    const edge = c.boxShadow !== 'none' || parseFloat(c.borderTopWidth) > 0 || (c.backdropFilter && c.backdropFilter !== 'none');
     const r = el.getBoundingClientRect();
-    return light && c.boxShadow !== 'none' && r.width > 300 * k && r.height > 120 * k && vis(el) && c.overflow === 'visible';
+    return opaque && edge && r.width > 300 * k && r.height > 120 * k && vis(el) && c.overflow === 'visible';
   });
   for (const p of panels) {
     const P = p.getBoundingClientRect();
@@ -94,7 +102,8 @@ const measure = (page) => page.evaluate(() => {
   return [...new Set(out)].slice(0, 6);
 });
 
-const report = [];
+const report = [], warns = [];
+const still = new Map(); // the layout rules' failures per state at 1280 x 720, motion off
 let bad = 0, n = 0;
 for (const [W, H] of SIZES) {
   for (const [id, state, act] of STATES.filter(([sid]) => !only.length || only.includes(sid))) {
@@ -124,12 +133,46 @@ for (const [W, H] of SIZES) {
     await sleep(250);
     const m = await measure(page);
     n++;
-    if (m.length) { bad++; report.push(`${W}x${H} ${id} ${state}: ${m.join(' | ')}`); }
+    // kit 0.3.0: the designer's layout rules (tools/layout-rules.mjs) at 1280 x 720, each with its rule id: heading
+    // gap, empty quarter and band, clearance to the bar, the nav row and siblings, orphan word, text on photos
+    if (W === 1280) {
+      const { findings } = await layoutRules(page);
+      const f = findings.filter((x) => x.level === 'fail').map((x) => `${x.id} ${x.msg}`);
+      if (f.length) m.push(...f);
+      still.set(`${id} ${state}`, new Set(f));
+      findings.filter((x) => x.level === 'warn').forEach((x) => warns.push(`${W}x${H} ${id} ${state}: ${x.id} ${x.msg}`));
+    }
+    if (m.length) { bad++; report.push(`${W}x${H} ${id} ${state}: ${[...new Set(m)].join(' | ')}`); }
     await ctx.close();
+  }
+}
+// kit 0.3.0 (rules audit LAY-14): one pass with motion on, each screen's first state, once its animations have played;
+// a rule that fails only with motion is a problem (--no-motion skips the pass)
+if (!process.argv.includes('--no-motion')) {
+  const firsts = [...new Map(STATES.filter(([sid]) => !only.length || only.includes(sid)).reverse().map((s) => [s[0], s])).values()].reverse();
+  for (const [id, state, act] of firsts) {
+    const ctx = await browser.createBrowserContext();
+    const page = await ctx.newPage();
+    try {
+      await page.setBypassCSP(true);
+      await page.setViewport({ width: 1280, height: 720 });
+      await page.goto(`${base}?reset=1&live=0&screen=${id}`, { waitUntil: MEDIA.has(id) ? 'load' : 'networkidle0' });
+      await page.waitForFunction(() => window.__l4 && document.fonts.status === 'loaded', { timeout: 15000 });
+      await act(page);
+      await page.mouse.move(0, 0);
+      await settleAnimations(page);
+      const { findings } = await layoutRules(page, { contrast: false });
+      // only what the motion-off pass did not already report for this state
+      const f = findings.filter((x) => x.level === 'fail' && !still.get(`${id} ${state}`)?.has(`${x.id} ${x.msg}`));
+      if (f.length) { bad++; report.push(`1280x720 ${id} ${state} (motion on): ${f.map((x) => `LAY-14 ${x.id} ${x.msg}`).join(' | ')}`); }
+      n++;
+    } catch (e) { warns.push(`1280x720 ${id} ${state} (motion on): could not reach the state (${e.message.split('\n')[0]})`); }
+    await ctx.close().catch(() => {});
   }
 }
 await browser.close();
 server.close();
 console.log(report.join('\n') || 'no overflow');
+if (warns.length) { console.log(`\nWARNINGS (${warns.length}, never a failure):`); console.log(warns.join('\n')); }
 console.log(`check-overflow: ${n} screen states at ${SIZES.map((s) => s.join('x')).join(', ')}; ${bad} problem state(s)`);
 process.exit(bad ? 1 : 0);

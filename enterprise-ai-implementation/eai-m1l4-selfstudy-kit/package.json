@@ -12,6 +12,7 @@
     "test:fit": "node tools/test-fit.mjs",
     "walk": "node tools/walk.mjs",
     "check:overflow": "node tools/check-overflow.mjs",
+    "check:rules": "node tools/check-rules.mjs",
     "test:scorm": "node tools/walk.mjs --scorm",
     "test:review": "node tools/test-review.mjs",
     "test:coach": "node tools/test-coach.mjs",

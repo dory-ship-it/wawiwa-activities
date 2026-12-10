@@ -178,7 +178,7 @@ function labelTask(ctx) {
   const check = !instant && !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.place) : null;
 
   const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
-  frame(ctx, 'bpmn-label', { kind: 'stage', // kit 0.3.0: the one frame (stage.js frame)
+  frame(ctx, 'bpmn-label', { kind: 'stage', work: 'ground', // kit 0.3.0: the one frame (stage.js frame)
     head: { context: screen.context || null, tools: g ? g.button : null },
     body: h('div', { class: 'w-board w-board-label', dataset: { interaction: '' } },
       h('div', { class: 'w-bpmn-zoom' }, d.el), tray, h('span', { class: 'w-sr-only', id: helpId }, fmt(ui.drag.helpPlaces, { n: targets.length })),

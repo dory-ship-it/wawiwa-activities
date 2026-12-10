@@ -133,7 +133,12 @@ export async function workbookStop(p, id) {
 }
 // tests only: play the film muted and fast to the next stop or the end
 export async function fast(p, done, what) {
-  await p.evaluate(() => { const v = document.querySelector('.w-video'); v.muted = true; v.playbackRate = 16; v.play(); });
+  // kit 0.3.2: a remote film (Vimeo) gets its metadata later, and the player's applyRate on loadedmetadata resets the speed
+  // to 1x: wait for readyState >= 1 before setting 16x (EAI M2 L3 F4 failed "to its end not reached")
+  // (a film with preload none starts loading on play, so play muted first, then wait for the metadata, then 16x)
+  await p.evaluate(() => { const v = document.querySelector('.w-video'); v.muted = true; if (v.readyState < 1) v.play().catch(() => {}); });
+  await p.waitForFunction(() => (document.querySelector('.w-video')?.readyState || 0) >= 1, { timeout: 30000 }).catch(() => {});
+  await p.evaluate(() => { const v = document.querySelector('.w-video'); v.muted = true; v.playbackRate = 16; v.play().catch(() => {}); });
   let last = -1;
   for (let i = 0; i < 90; i++) {
     if (await p.evaluate(done)) return true;

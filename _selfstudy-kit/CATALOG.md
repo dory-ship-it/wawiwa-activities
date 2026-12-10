@@ -109,16 +109,19 @@ Every screen is one head and one body region (`src/templates/stage.js` `frame()`
 - **The head**, in one order: the eyebrow pill (optional; the key-idea pill on presentation types), the context line
   (a tag above the h1, one style: `context` on the types that have it), the h1, the action line under it (optional).
   Its tools ("Show me how", a count) sit in its right slot. One left edge for every type: `--d-edge` (64 px at 1280).
-- **Two h1 sizes**: `--wl-h1-focus` (56.32 px) for a presentation head on the ground; `--wl-h1-panel` (38.4 px) for a
-  task across the stage and for a head in a panel or beside a photo. A profile may set its own two values (the DM
-  profile keeps its HS1 38 px on sort and panel headings).
+- **Three h1 sizes**: `--wl-h1-focus` (56.32 px) for a presentation head on the ground; `--wl-h1-panel` (38.4 px) for
+  a head in a panel or beside a photo; kit 0.3.4: `--wl-h1-stage` (33.28 px, the 0.2.10 task heading) for a task drawn on
+  the ground with no panel around it (`frame({ work: 'ground' })`, and decision `cases`). A profile may set its own values
+  (the DM profile keeps its HS1 38 px on sort and panel headings).
 - **The body region** starts 32 px under the head's real bottom (a grid row-gap, `--wl-head-gap`; never a fixed top)
-  and ends 24 px above the nav row (`--wl-frame-bottom`). A body shorter than its region is centred in it.
+  and ends 24 px above the nav row (`--wl-frame-bottom`). A body shorter than its region is centred in it, except a task
+  on the ground (kit 0.3.4, `main[data-work="ground"]`): its work area is top-anchored 32 px under the head (the head row
+  at least 48 px, as high as its tools, so the work never moves), one block with its feedback card attached (INT-19).
 
 | Frame | Types |
 | --- | --- |
 | focus (h1 56) | moduleMap, goals, deliverable, concept, keyParts, keyColumns, bpmn `key` |
-| stage (h1 38) | sortDeck, explorer, flags, highlight, gauge, spotCard, bpmn `label` |
+| stage, task on the ground (kit 0.3.4: `work: 'ground'`, h1 33.28, top-anchored) | sortDeck, explorer, flags, highlight, gauge, spotCard, bpmn `label`; decision `cases` (its own column, the same heading, from the frame's top) |
 | panel (h1 38, the type's own sheet) | decision (its 0.3.0 variants), input, handoff, check, result: 32 px under the heading block and the context tag from the base, for every profile |
 | stage, DM (kit 0.3.1, `dm.js` dmFrame) | bring, questionTiles, questionCards, dimensionMap, goalCards, closing `questions`, checklist, revealTable, quiz, client, stages, builder, twoCols, podcast, funnelCalc, dataTable, infographic, call: the frame's head (the eyebrow as the context tag), the DM h1 at 38 px, each type's inside unchanged; the feedback card in the flow under the body (INT-19) |
 | stage, no head row (kit 0.3.1) | poll, caseFile, homeStop (their h1 inside their own panel, 32 px over the answers), revealGame (the game at its approved 0.2.11 size: 12 px under the bar, 24 px from the sides, 14 px over the nav row; its task line inside it, 8 px between the h1 and its hint line) |
@@ -472,11 +475,12 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   two-Check screen) is locked until every card is placed ("Place every card to continue"). The first Check (kit
   0.2.3): the right ones stay with their tag, the wrong cards go back to the deck ("1 of 2"; nothing says where they
   belong; `ui.feedback.wrongBack`); Check locks until they are placed again. The second Check moves every card to its
-  right pile (dashed, its why on click) and the feedback card says why. Kit 0.3.0, the stage frame: the deck sits
-  under the head, the feedback card between, the piles on the body region's floor (24 px over the nav row), so after
-  a Check they grow upward; when the three are taller than the region the piles go dense, then tight (no tags), then
-  the deck gives back the room it keeps for its tallest card. Once the deck is empty the feedback card and the piles
-  are centred in the region. Keyboard: after the first Check focus is on the deck's card; keys 1 to n and Enter place it.
+  right pile (dashed, its why on click) and the feedback card says why. Kit 0.3.4 (as 0.2.10): the deck right under the
+  head, then the feedback card's place (kept for the tallest feedback card the screen can show, so the piles stay still
+  when a Check fills it), then the piles (176 px high), 14 px apart, top-anchored; once the deck is empty the feedback
+  card's place and the piles move up under the head (the piles 104 px under it). When they are taller than the region the
+  feedback card's place shrinks to its card, then the piles go dense, then tight (no tags), then the deck gives back the
+  room it keeps for its tallest card. Keyboard: after the first Check focus is on the deck's card; keys 1 to n and Enter place it.
 - Crack: sort items into categories > sortDeck.
 - Profiles: eai, dm.
 - Fields: `columns`* `[{ id, label, sub, icon, kind, width }]` (`kind`: `good` or `poor` tints), `cards`*
@@ -545,12 +549,17 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   where the tiles are the answers (one try).
 - Crack: a slide's table or columns that open (tiles) > explorer.
 - Profiles: eai, dm.
-- Fields: `tiles`* `[{ n, icon, title, back, correct, feedback }]`, `question` (none: opening all tiles is the
+- Fields: `tiles`* `[{ n, icon, title, back, photo, correct, feedback }]`, `question` (none: opening all tiles is the
   task), `questionChip`, `questionHint`, `hint`, `ghost`, `tracking` (one entry, only with a question), `context`
-  (kit 0.3.0: the tag above the h1). Kit 0.3.0, the stage frame: the "n of 8 opened" line under the h1, "Show me how"
-  in the head's right slot, the tiles and their feedback card centred in the body region.
+  (kit 0.3.0: the tag above the h1). `photo` (kit 0.3.4, optional): a path in the lesson's assets, or `{ src, position }`
+  (`position`: the CSS object-position). A closed tile shows it as its upper part (92 px, edge to edge, cover, under the
+  tile's rounded top), its title on the card under it; an open tile keeps it as a 40 px strip over its title and text (so
+  does the question phase). No word sits on the photo (ACC-01; the done check is a solid disc); it is hidden from screen
+  readers (the title says it). Both looks (flip, `plain-tiles`: the round icon steps out). One photo family per screen,
+  none twice (`check` lists them); about 640 px wide is enough. Kit 0.3.4, a task on the ground: "Show me how" in the
+  head's right slot, the tiles from the top of the body region, their feedback card under them.
 - Kind: Graded `choice` with a question (the tile's number, `"8"`); Not tracked without. Words: 35.
-- Used: EAI S07.
+- Used: EAI S07 (with photos from kit 0.3.4), EAI M2 L5 D1.
 - Rules: explorer tiles, questionTiles and goalCards are merged into one tiles type; for new lessons it looks like flip cards
   (LIBRARY-DECISIONS; CRK-09). Kit 0.3.1: the flip look is the default (the option `plain-tiles` keeps the old one), no
   "3 of 8 opened" counter; an opened tile keeps its check and reopens on a click, a tap, Enter or Space (INT-18). Kit 0.3.3:

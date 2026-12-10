@@ -86,7 +86,7 @@ export const highlight = {
     const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
     // kit 0.3.0: the one frame (stage.js frame): the context's lead as the tag above the h1, its rest as the action line,
     // "Show me how" in the head's right slot (it was at the end of the marker row); the notes and the card in the body
-    const { head } = frame(ctx, 'highlight', { kind: 'stage',
+    const { head } = frame(ctx, 'highlight', { kind: 'stage', work: 'ground',
       head: { context: screen.context.lead, action: screen.context.rest || null, className: 'w-hl-head' },
       // the feedback card under the notes, where the marking happens (it has the room there)
       body: h('div', { class: 'w-hl' }, h('div', { class: 'w-hl-left' }, tray, paper, h('div', { class: 'w-hl-act' }, zones.band)), h('div', { class: 'w-hl-right' }, card)),

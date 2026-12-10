@@ -78,7 +78,7 @@ export const gauge = {
 
     // kit 0.3.0: the one frame (stage.js frame): the key pill, the h1, the why line as the action line (round 11, Noy,
     // 30 Nov 2026: one short why line under the heading, screen.why); the rows and the gauge in the body region
-    frame(ctx, 'gauge', { kind: 'stage',
+    frame(ctx, 'gauge', { kind: 'stage', work: 'ground',
       head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'learn', action: screen.why || null },
       body: h('div', { class: 'w-ga' }, h('div', { class: 'w-ga-left' }, h('p', { class: 'w-ga-opp' }, h('span', {}, screen.oppLabel), screen.opportunity),
         h('ol', { class: 'w-ga-rows' }, rows.map((x) => x.el)),
