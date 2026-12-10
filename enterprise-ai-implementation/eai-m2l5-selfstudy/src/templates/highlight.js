@@ -17,10 +17,10 @@
 // targets [{ id, text, card }] (the sentences; card: the line on the card), card { title, sub, rows: [{ marker } or
 // { label, value }] }, model { link, title, sub, close, rows: [{ label, value }] }, feedback { correct }, hint.
 // (feedback.retry is no longer read since 0.2.12: the first Check's line is built from ui.highlight.)
-import { h, fmt, reducedMotion } from '../util.js?v=712094d7';
-import { glyph } from '../icons.js?v=712094d7';
-import { frame } from '../templates/stage.js?v=712094d7';
-import { checkButton } from '../templates/decision.js?v=712094d7';
+import { h, fmt, reducedMotion } from '../util.js?v=0f35b106';
+import { glyph } from '../icons.js?v=0f35b106';
+import { frame } from '../templates/stage.js?v=0f35b106';
+import { checkButton } from '../templates/decision.js?v=0f35b106';
 
 const NS = 'http://www.w3.org/2000/svg';
 // the highlighter, drawn: a coloured cap, the navy body with a coloured band, the chisel tip (colours from CSS)
@@ -86,7 +86,7 @@ export const highlight = {
     const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
     // kit 0.3.0: the one frame (stage.js frame): the context's lead as the tag above the h1, its rest as the action line,
     // "Show me how" in the head's right slot (it was at the end of the marker row); the notes and the card in the body
-    const { head } = frame(ctx, 'highlight', { kind: 'stage',
+    const { head } = frame(ctx, 'highlight', { kind: 'stage', work: 'ground',
       head: { context: screen.context.lead, action: screen.context.rest || null, className: 'w-hl-head' },
       // the feedback card under the notes, where the marking happens (it has the room there)
       body: h('div', { class: 'w-hl' }, h('div', { class: 'w-hl-left' }, tray, paper, h('div', { class: 'w-hl-act' }, zones.band)), h('div', { class: 'w-hl-right' }, card)),

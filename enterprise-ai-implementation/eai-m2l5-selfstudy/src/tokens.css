@@ -81,6 +81,7 @@
      (focus) and a head in a panel or beside a photo (panel, stage). A profile may set its own two values. */
   --wl-h1-focus: 56.32px;
   --wl-h1-panel: 38.4px;
+  --wl-h1-stage: 33.28px;      /* kit 0.3.4: a task drawn on the ground (main[data-work="ground"], decision cases): the 0.2.10 task heading */
   --wl-frame-top: 30px;        /* from the bar to the head */
   --wl-frame-bottom: 86px;     /* the body region ends 24 px above the nav row (main 639.36 high, the nav row's top at 577.4) */
   --wl-head-gap: 32px;         /* the head's real bottom to the body region (STANDARD 1.3) */

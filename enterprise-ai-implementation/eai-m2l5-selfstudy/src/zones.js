@@ -11,8 +11,8 @@
 // every new screen) and the band: the hint row (hint text, the band's tool such as Check or Resume)
 // and the feedback strip (aria-live polite) flush to the bottom edges of the panel it sits in.
 // No learner-facing text here: every string arrives from the content JSON.
-import { h, fmt, reducedMotion } from './util.js?v=712094d7';
-import { glyph, icon } from './icons.js?v=712094d7';
+import { h, fmt, reducedMotion } from './util.js?v=0f35b106';
+import { glyph, icon } from './icons.js?v=0f35b106';
 
 const TONE = { correct: 'correct', neutral: 'neutral', wrong: 'wrong', notice: 'neutral', guess: 'neutral', partial: 'neutral', pause: 'neutral' };
 const LEAD = { correct: 'g-ok-disc', wrong: 'g-no-disc', neutral: 'guess' };
@@ -314,6 +314,7 @@ export function createZones(stage, content, { onMenu, onPrev, onNext, onWrong = 
     delete main.dataset.phase;
     delete main.dataset.composed;
     delete main.dataset.frame; // kit 0.3.1: the frame and the placed side are the screen's own (stage.js frame, placedSide)
+    delete main.dataset.work; // kit 0.3.4: so is the work on the ground (stage.js frame work)
     delete main.dataset.photoSide;
     delete band.dataset.hint;
     if (bTries.parentElement !== row) row.insertBefore(bTries, bTool); // back in the band row for the next screen

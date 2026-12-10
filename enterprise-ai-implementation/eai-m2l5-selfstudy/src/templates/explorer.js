@@ -3,10 +3,10 @@
 //   tiles   (S07)  NL2: on the Focus wash, a 4 x 2 grid of tiles that open in place; after all eight the
 //                  heading becomes the question and the tiles answer it (one question, two attempts).
 // Tracking: tiles = the field number of the first answer. Retries as retry events.
-import { h, fmt } from '../util.js?v=712094d7';
-import { glyph } from '../icons.js?v=712094d7';
-import { frame, arrowNav, paintAnswer } from './stage.js?v=712094d7';
-import { checkButton } from './decision.js?v=712094d7';
+import { h, fmt } from '../util.js?v=0f35b106';
+import { glyph } from '../icons.js?v=0f35b106';
+import { frame, arrowNav, paintAnswer } from './stage.js?v=0f35b106';
+import { checkButton } from './decision.js?v=0f35b106';
 
 export const explorer = {
   mount(ctx) {
@@ -42,8 +42,16 @@ function tiles(ctx) {
     const mark = h('span', { class: 'w-opt-mark w-tile-mark' });
     const title = h('b', { class: 'w-tile-title' }, t.title);
     const back = h('span', { class: 'w-tile-text' }, t.back);
-    const btn = h('button', { class: 'w-tile', type: 'button', 'aria-expanded': 'false', dataset: { n: String(t.n) } },
-      h('span', { class: 'w-tile-row' }, icon, openTitle, disc, mark), title, back);
+    // kit 0.3.4 (Noy, 10 Dec 2026): an optional realistic photo per tile (content tiles[i].photo: a path in the lesson's
+    // assets, or { src, position }): a closed tile shows it as its upper part, edge to edge, the title on the card under
+    // it; an open tile keeps it as a strip over its text. Words never sit on the photo (ACC-01); it says nothing the
+    // title does not, so it is hidden from screen readers. Both looks (flip, plain-tiles).
+    const ph = typeof t.photo === 'string' ? { src: t.photo } : t.photo?.src ? t.photo : null;
+    const img = ph ? h('img', { src: ph.src, alt: '', decoding: 'async' }) : null;
+    if (img && ph.position) img.style.objectPosition = ph.position;
+    const photo = img ? h('span', { class: 'w-tile-photo', 'aria-hidden': 'true' }, img) : null;
+    const btn = h('button', { class: 'w-tile', type: 'button', 'aria-expanded': 'false', dataset: { n: String(t.n), ...(photo ? { photo: 'true' } : {}) } },
+      photo, h('span', { class: 'w-tile-row' }, icon, openTitle, disc, mark), title, back);
     btn.addEventListener('animationend', () => btn.classList.remove('w-tile-flip'));
     return { t, btn, disc };
   });
@@ -75,7 +83,7 @@ function tiles(ctx) {
 
   // kit 0.3.0: the one frame (stage.js frame): the shared head (the counter line under the h1, "Show me how" right), the
   // tiles centred in the body region, the feedback card under them
-  const { head: headEl } = frame(ctx, 'tiles', { kind: 'stage', head: { context: screen.context || null, tools: g ? g.button : null }, body: [grid, h('div', { class: 'w-float w-float-tiles' }, zones.band)] });
+  const { head: headEl } = frame(ctx, 'tiles', { kind: 'stage', work: 'ground', head: { context: screen.context || null, tools: g ? g.button : null }, body: [grid, h('div', { class: 'w-float w-float-tiles' }, zones.band)] });
   void headEl; // (kit 0.3.1, KIT-FIX-PLAN A7: no "3 of 8 opened" counter under the h1: each opened tile keeps its check)
   zones.setHintVisible(false); // the frame shows no hint line: the hint stays for screen readers
   zones.setFeedback({ state: 'hint', text: screen.hint });

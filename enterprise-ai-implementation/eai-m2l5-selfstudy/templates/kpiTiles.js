@@ -5,10 +5,10 @@
 // filled: stores them, one neutral fill-in each, Next unlocks. "Show me how" fills the demo lines and points at Save.
 // Content: label, context, instruction, tiles [{ id, kind, cadence, catches, label, store, trackingId, maxLength,
 // placeholder, demo, chips [] }], feedback { saved, empty }, fields (the same stores and labels, for the copy card).
-import { h } from '../src/util.js?v=712094d7';
-import { glyph } from '../src/icons.js?v=712094d7';
-import { layout } from '../src/templates/stage.js?v=712094d7';
-import { scaleOf } from '../src/ghost.js?v=712094d7';
+import { h } from '../src/util.js?v=0f35b106';
+import { glyph } from '../src/icons.js?v=0f35b106';
+import { layout } from '../src/templates/stage.js?v=0f35b106';
+import { scaleOf } from '../src/ghost.js?v=0f35b106';
 
 export const kpiTiles = {
   scene: () => 'focus',

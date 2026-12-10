@@ -21,11 +21,11 @@
 //   matching (line)  the flag's one-character code and its step ("s.1,e.5"), SCORM 1.2 matching
 // screen.mode "instant" (0.1.0): every drop judged at once, a flag wrong twice moved to a right place; tracking
 // each flag's FIRST drop, one retry with the final places.
-import { h, fmt, reducedMotion } from '../util.js?v=712094d7';
-import { glyph, icon } from '../icons.js?v=712094d7';
-import { frame } from './stage.js?v=712094d7';
-import { dragDrop } from '../drag.js?v=712094d7';
-import { checkButton } from './decision.js?v=712094d7'; // (kit 0.2.0: Check is back, the two-check flow)
+import { h, fmt, reducedMotion } from '../util.js?v=0f35b106';
+import { glyph, icon } from '../icons.js?v=0f35b106';
+import { frame } from './stage.js?v=0f35b106';
+import { dragDrop } from '../drag.js?v=0f35b106';
+import { checkButton } from './decision.js?v=0f35b106'; // (kit 0.2.0: Check is back, the two-check flow)
 
 export const flags = {
   mount(ctx) {
@@ -117,7 +117,7 @@ export const flags = {
     const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
     // kit 0.3.0: the one frame (stage.js frame): the shared head (context tag, h1, the lead as the action line; the count
     // and "Show me how" right), the pair (S13) and the board in the body region
-    frame(ctx, 'flags', { kind: 'stage',
+    frame(ctx, 'flags', { kind: 'stage', work: 'ground',
       head: { context: screen.context || null, action: screen.lead || null, tools: [count, g ? g.button : null] },
       body: [pair, h('div', { class: 'w-board w-board-flags', dataset: { interaction: '', variant: screen.variant } },
         card,
