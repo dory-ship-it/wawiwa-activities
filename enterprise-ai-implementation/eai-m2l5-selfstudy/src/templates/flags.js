@@ -21,11 +21,11 @@
 //   matching (line)  the flag's one-character code and its step ("s.1,e.5"), SCORM 1.2 matching
 // screen.mode "instant" (0.1.0): every drop judged at once, a flag wrong twice moved to a right place; tracking
 // each flag's FIRST drop, one retry with the final places.
-import { h, fmt, reducedMotion } from '../util.js?v=e77f5dd1';
-import { glyph, icon } from '../icons.js?v=e77f5dd1';
-import { layout } from './stage.js?v=e77f5dd1';
-import { dragDrop } from '../drag.js?v=e77f5dd1';
-import { checkButton } from './decision.js?v=e77f5dd1'; // (kit 0.2.0: Check is back, the two-check flow)
+import { h, fmt, reducedMotion } from '../util.js?v=77705c8d';
+import { glyph, icon } from '../icons.js?v=77705c8d';
+import { frame } from './stage.js?v=77705c8d';
+import { dragDrop } from '../drag.js?v=77705c8d';
+import { checkButton } from './decision.js?v=77705c8d'; // (kit 0.2.0: Check is back, the two-check flow)
 
 export const flags = {
   mount(ctx) {
@@ -99,14 +99,10 @@ export const flags = {
         return [{ point: () => ({ x: r.left + 0.55 * r.width, y: r.top + 0.6 * r.height }), hold: 900 }];
       } }) : null;
 
-    // S12: the flags still to place, as discs, and the count in words
-    const dots = screen.flags.map(() => h('span', { class: 'w-flag-dot' }, glyph('start', { size: 20.48 })));
-    const countText = h('b', { class: 'w-flag-count-text' });
-    const count = map ? h('div', { class: 'w-flag-count', 'aria-hidden': 'true' }, h('span', { class: 'w-flag-dots' }, dots), countText) : null;
+    // kit 0.3.1 (KIT-FIX-PLAN A7): no flag counter in the head (S12's discs and "x of n flags" are gone): the tray shows what
+    // is left and the locked Check says "Place every flag first"
+    const count = null;
     const paintCount = () => {
-      const n = screen.flags.filter((x) => at[x.id] && tgState(x) !== 'wrong').length;
-      dots.forEach((d, i) => { d.dataset.on = String(i < n); });
-      countText.textContent = fmt(ui.flagCount || '{x} of {n} flags', { x: n, n: screen.flags.length });
       if (!map && screen.instructionEnd) zones.instruction.textContent = at[screen.flags[0].id] && tgState(screen.flags[0]) !== 'wrong' ? screen.instructionEnd : screen.instruction;
     };
 
@@ -115,16 +111,20 @@ export const flags = {
     // v2 (Noy: "the feedback under it looks odd"): on the process line the feedback sits right under the
     // step that was clicked, its notch pointing at it (aim())
     const float = h('div', { class: 'w-float w-float-side' }, zones.band);
-    const check = !instant && !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.place) : null;
+    const check = !instant && !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.flags?.placeAll || ui.checkWhy.place) : null;
     // (kit 0.2.3) Check at the bottom, centred between Previous and Next, in both variants (it was in the head, or
     // beside the map's feedback)
     const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
-    layout(ctx, 'flags',
-      h('div', { class: 'w-task-head' }, h('div', {}, pair, screen.context ? h('p', { class: 'w-context' }, screen.context) : null, zones.instruction, screen.lead ? h('p', { class: 'w-flag-lead' }, screen.lead) : null), h('span', { class: 'w-head-tools' }, count, g ? g.button : null)),
-      h('div', { class: 'w-board w-board-flags', dataset: { interaction: '', variant: screen.variant } },
+    // kit 0.3.0: the one frame (stage.js frame): the shared head (context tag, h1, the lead as the action line; the count
+    // and "Show me how" right), the pair (S13) and the board in the body region
+    frame(ctx, 'flags', { kind: 'stage',
+      head: { context: screen.context || null, action: screen.lead || null, tools: [count, g ? g.button : null] },
+      body: [pair, h('div', { class: 'w-board w-board-flags', dataset: { interaction: '', variant: screen.variant } },
         card,
         h('div', { class: 'w-flag-side' }, tray, map ? float : null),
-        h('span', { class: 'w-sr-only', id: helpId }, fmt(ui.drag[screen.dragHelp], { n: targets.length })), live), checkRow);
+        h('span', { class: 'w-sr-only', id: helpId }, fmt(ui.drag[screen.dragHelp], { n: targets.length })), live)],
+      extra: [checkRow],
+    });
     if (!map) card.append(float);
     const aim = (tid) => {
       if (map) return;

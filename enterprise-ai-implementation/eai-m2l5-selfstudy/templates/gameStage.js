@@ -1,0 +1,51 @@
+// gameStage: an engine game (Godot web export, made with the wawiwa-games skill) on one screen (EAI M2 L5 C3, "The
+// Break-even Run", Noy, 7 Dec 2026: game B approved; 8 Dec 2026: built on Dor's runner, only the content swapped). The game sits in the main zone at 16:9 with a
+// poster and a Play button first, so the 10 MB engine loads only when the learner chooses to play (and never in a
+// review thumbnail). The game's own intro card carries the learning goal and the game goal; nothing is scored. When a
+// run reaches the end the game posts { type: 'wawiwa-game', event: 'end', filled } to this page: the screen completes and
+// Next unlocks. Kit note: needs frame-src 'self' in index.html (asked of the kit session, 7 Dec 2026).
+// Content: label, instruction, hint, game { src, title, poster, files [] (every file of the export, for the SCORM
+// package) }, play (button text), store, feedback { done }.
+import { h } from '../src/util.js?v=77705c8d';
+import { glyph, icon } from '../src/icons.js?v=77705c8d';
+import { layout } from '../src/templates/stage.js?v=77705c8d';
+
+export const gameStage = {
+  scene: () => 'focus',
+  mount(ctx) {
+    const { screen, zones } = ctx;
+    const G = screen.game;
+    const thumb = window.self !== window.top && new URLSearchParams(location.search).has('review');
+    const box = h('div', { class: 'm-gs-game' });
+    const poster = h('img', { class: 'm-gs-poster', src: G.poster, alt: '' });
+    const play = h('button', { class: 'w-btn w-btn-primary m-gs-play', type: 'button' }, icon('play', { size: 22 }), h('span', {}, screen.play));
+    const cover = h('div', { class: 'm-gs-cover' }, poster, thumb ? null : play);
+    box.append(cover);
+    let frame = null;
+    play.addEventListener('click', () => {
+      frame = h('iframe', { class: 'm-gs-frame', src: G.src, title: G.title, allow: 'fullscreen; autoplay' });
+      box.append(frame);
+      cover.remove();
+      frame.addEventListener('load', () => { try { frame.focus(); } catch { /* cross-origin: the click inside focuses it */ } });
+    });
+    let ended = false;
+    const done = (focus) => { zones.setFeedback({ state: 'neutral', tone: 'correct', text: screen.feedback.done }); ctx.unlockNext({ focus }); };
+    const onMsg = (e) => {
+      if (!frame || e.source !== frame.contentWindow) return;
+      const d = e.data || {};
+      if (d.type !== 'wawiwa-game' || d.event !== 'end' || ended) return;
+      ended = true;
+      ctx.store.set(screen.store, String(d.filled ?? ''));
+      ctx.complete();
+      done(false);
+    };
+    window.addEventListener('message', onMsg);
+    layout(ctx, 'gameStage',
+      h('div', { class: 'm-gs-wrap' }, box,
+        h('div', { class: 'm-gs-foot' }, h('p', { class: 'm-gs-label' }, icon('flag', { size: 20 }), h('span', {}, screen.label)), zones.instruction, h('div', { class: 'm-gs-band' }, zones.band))));
+    zones.setHintVisible(false);
+    zones.setFeedback({ state: 'hint', text: screen.hint });
+    if (ctx.store.get(screen.store) != null && ctx.store.get(screen.store) !== '') { ended = true; done(false); }
+    return { unmount() { window.removeEventListener('message', onMsg); if (frame) frame.src = 'about:blank'; } };
+  },
+};

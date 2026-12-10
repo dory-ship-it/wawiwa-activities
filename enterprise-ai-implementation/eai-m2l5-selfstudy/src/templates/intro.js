@@ -24,11 +24,12 @@
 //                    term in bold, its line after it) with a check or a cross mark.
 // Title, module map, goals and key idea are presentation screens (screen.presentation): the engine
 // marks them done on arrival, so Next never locks. All text comes from the content.
-import { h } from '../util.js?v=e77f5dd1';
-import { glyph, icon } from '../icons.js?v=e77f5dd1';
-import { scaleOf } from '../ghost.js?v=e77f5dd1';
-import { letter } from '../tracking/index.js?v=e77f5dd1';
-import { layout, sheet, glassKicker, arrowNav, focusHead, splitFirst, buildUp } from './stage.js?v=e77f5dd1';
+import { h } from '../util.js?v=77705c8d';
+import { glyph, icon } from '../icons.js?v=77705c8d';
+import { scaleOf } from '../ghost.js?v=77705c8d';
+import { letter } from '../tracking/index.js?v=77705c8d';
+import { layout, frame, sheet, glassKicker, arrowNav, splitFirst, buildUp } from './stage.js?v=77705c8d';
+import { figureCard, guessFlow } from './decision.js?v=77705c8d';
 
 /* ---------- title (O1) ---------- */
 export const title = {
@@ -52,13 +53,22 @@ export const title = {
 };
 
 /* ---------- moduleMap (O2) ---------- */
-const PITCH = 215.04, STATION_W = 204.8; // 16.8cqw and 16cqw at 1280
+// kit 0.3.1 (KIT-FIX-PLAN A5): the stations' geometry is computed from their number: at most 215.04 apart and 204.8 wide
+// (five stations, 16.8cqw and 16cqw at 1280); more stations share the card's width (1075.2), 11.04 apart at their edges.
+const PITCH_MAX = 215.04, STATION_MAX = 204.8, CARD_W = 1075.2, STATION_GAP = 11.04;
+export const mapGeometry = (n) => {
+  const pitch = Math.min(PITCH_MAX, (CARD_W + STATION_GAP) / Math.max(1, n));
+  const station = Math.min(STATION_MAX, pitch - STATION_GAP);
+  const list = (n - 1) * pitch + station;
+  return { pitch, station, list, card: Math.min(CARD_W, list + 10.24) };
+};
 export const moduleMap = {
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const mm = ui.moduleMap;
     const stations = screen.stations;
     const today = Math.max(0, stations.findIndex((st) => st.status === 'today'));
+    const G = mapGeometry(stations.length), PITCH = G.pitch, STATION_W = G.station;
     const panelId = 'w-map-panel';
     const caret = h('i', { class: 'w-map-caret', 'aria-hidden': 'true' });
     const panelText = h('p', { class: 'w-map-panel-text' });
@@ -73,9 +83,12 @@ export const moduleMap = {
         dataset: { station: st.id, status: st.status } },
         isToday ? h('span', { class: 'w-map-today', 'aria-hidden': 'true' }, mm.today) : null,
         disc,
-        h('span', { class: 'w-map-labels' }, h('b', { class: 'w-map-kicker' }, st.kicker), h('span', { class: 'w-map-title' }, st.title)),
+        h('span', { class: 'w-map-labels' }, h('b', { class: 'w-map-kicker' }, st.kicker), st.title ? h('span', { class: 'w-map-title' }, st.title) : null,
+          // kit 0.3.1: the station's format in the course's own word ("Self-study", "With the trainer"), a small tag
+          st.format ? h('span', { class: 'w-map-format' }, st.format) : null),
         h('span', { class: 'w-sr-only' }, ', ' + mm.status[st.status]));
       tab.style.left = i * PITCH + 'px';
+      tab.style.width = STATION_W + 'px';
       return { st, tab, disc };
     });
     // the line: navy from the first station to today's, then the stone line to the last one
@@ -85,7 +98,9 @@ export const moduleMap = {
     Object.assign(lineDone.style, { left: centre(0) + 'px', width: centre(today) - centre(0) + 'px' });
     Object.assign(lineNext.style, { left: centre(today) + 'px', width: centre(stations.length - 1) - centre(today) + 'px' });
     const list = h('div', { class: 'w-map-tabs', role: 'tablist', 'aria-label': mm.label }, lineDone, lineNext, tabs.map((x) => x.tab));
-    list.style.width = (stations.length - 1) * PITCH + STATION_W + 'px';
+    list.style.width = G.list + 'px';
+    panel.style.width = G.card + 'px';
+    list.dataset.n = String(stations.length);
     const openIndex = () => tabs.findIndex((x) => x.tab.getAttribute('aria-selected') === 'true');
     function open(i, { focus = false } = {}) {
       tabs.forEach((x, j) => { x.tab.setAttribute('aria-selected', String(i === j)); x.tab.tabIndex = i === j ? 0 : -1; });
@@ -93,8 +108,8 @@ export const moduleMap = {
       panel.setAttribute('aria-labelledby', tabs[i].tab.id);
       panel.dataset.station = st.id;
       panelText.textContent = st.text;
-      // the caret sits under the open station (the card is 10.24 px wider than the line of stations)
-      caret.style.left = centre(i) + 5.12 - 11.52 + 'px';
+      // the caret sits under the open station (the card is up to 10.24 px wider than the line of stations, centred)
+      caret.style.left = centre(i) + (G.card - G.list) / 2 - 11.52 + 'px';
       if (focus) tabs[i].tab.focus();
     }
     // arrow keys move the focus (and the tab stop); Enter or Space opens (manual activation)
@@ -130,10 +145,12 @@ export const moduleMap = {
       restore: () => open(home),
     });
 
-    layout(ctx, 'map',
-      focusHead(screen.eyebrow, 'overview', zones.instruction, screen.line ? h('p', { class: 'w-concept-text' }, screen.line) : null),
-      h('div', { class: 'w-map' }, list),
-      panel);
+    // kit 0.3.0: the one frame (stage.js frame): the eyebrow, the h1, the line as the action line; the stations and the
+    // open lesson's card centred in the body region
+    frame(ctx, 'map', {
+      head: { eyebrow: screen.eyebrow, icon: 'overview', action: screen.line || null },
+      body: [h('div', { class: 'w-map' }, list), panel],
+    });
     // FX1 D1: the build-up, once: the line draws, the stations come in one by one, then the open card;
     // "Today" gets one soft pulse (no ghost hand on O2)
     if (!ctx.revisit) {
@@ -185,7 +202,7 @@ export const goals = {
       h('span', { class: 'w-deliverable-icon' }, glyph(d.icon || 'write', { size: 28.16 })),
       h('p', { class: 'w-deliverable-text' }, d.label ? h('span', { class: 'w-sr-only' }, d.label + ': ') : null,
         h('b', {}, lead), rest ? [' ', h('span', { class: 'w-deliverable-next' }, rest)] : null));
-    layout(ctx, 'goals', focusHead(screen.eyebrow, 'goals', zones.instruction), deliverable, list, panel);
+    frame(ctx, 'goals', { head: { eyebrow: screen.eyebrow, icon: 'goals' }, body: [deliverable, list, panel] }); // kit 0.3.0: the one frame
     open(0);
     if (!ctx.revisit) buildUp([deliverable, ...tiles, panel], { start: 100, step: 180 });
     return { unmount() {} };
@@ -193,43 +210,36 @@ export const goals = {
 };
 
 /* ---------- warmup (W1) ---------- */
+// kit 0.3.1 (pilot R10, R12; KIT-FIX-PLAN A8): the decision's look, never two cards pinned to the top. One centred light
+// panel (the frame's panel): the tag (panel.title) as the context line, "Not scored" (panel.chip) in the head's right
+// slot, the question as the h1, the guesses stacked, the feedback card under them. screen.figure: the decision figure
+// variant (the picture of the fact beside the panel; it changes once a guess is in: figure.after). Kit 0.3.2 (Noy, 8 Dec
+// 2026: EAI M2 L5 O3 looked better before 0.3.1): the figure and the panel share the region, the same height, top and
+// bottom aligned, the question at question size (26 px), the guesses stacked, the answer card in the panel. Any guess is fine,
+// the guess can change, Next after a guess (decision.js guessFlow).
 export const warmup = {
   scene: () => 'stage',
+  ground: () => ({ kind: 'darkblur' }),
   mount(ctx) {
     const { screen, ui, zones } = ctx;
-    const p = screen.panel;
-    const trackingId = screen.tracking[0].id;
-    const btns = screen.options.map((o) => h('button', { class: 'w-guess w-ans', type: 'button', role: 'radio', 'aria-checked': 'false', dataset: { id: o.id } },
+    const p = screen.panel || {};
+    const btns = screen.options.map((o) => h('button', { class: 'w-guess w-ans', type: 'button', dataset: { id: o.id } },
       h('span', { class: 'w-guess-ring w-ans-mark', 'aria-hidden': 'true' }), h('span', { class: 'w-guess-label' }, o.label), h('span', { class: 'w-guess-tag w-sr-only' })));
     const group = h('div', { class: 'w-guesses w-ans-list', role: 'radiogroup', 'aria-labelledby': 'w-instruction', dataset: { interaction: '' } }, btns);
     arrowNav(group, { selector: '.w-guess' });
-    layout(ctx, 'warmup',
-      h('section', { class: 'w-glass w-glass-top w-warmup-panel' }, glassKicker('guess', p.title, p.chip), zones.instruction),
-      sheet('right w-sheet-44', h('p', { class: 'w-sheet-title' }, ui.warmup.prompt), group, zones.band));
-    zones.setHintVisible(false); // the frame shows no hint line: the hint stays for screen readers
+    const fig = figureCard(screen.figure); // (kit 0.3.2: beside a figure the guesses stay stacked, one a row)
+    ctx.shell({ name: 'warmup', panel: 'light', aside: fig?.el || null,
+      head: { context: p.title || null, tools: p.chip ? h('span', { class: 'w-chip-guess' }, p.chip) : null },
+      body: [p.text ? h('p', { class: 'w-warmup-text' }, p.text) : null, group, p.foot ? h('p', { class: 'w-warmup-foot' }, p.foot) : null] });
+    zones.setHintVisible(false); // the panel shows no hint line: the hint stays for screen readers
     zones.setFeedback({ state: 'hint', text: screen.hint });
-
-    const show = (i, focus) => {
-      btns.forEach((b, j) => {
-        b.setAttribute('aria-checked', String(i === j));
-        b.querySelector('.w-guess-tag').textContent = i === j ? ui.warmup.guess : '';
-      });
-      zones.setFeedback({ state: 'guess', verdict: screen.feedback.verdict, text: screen.feedback.text });
-      ctx.unlockNext({ focus });
-    };
-    btns.forEach((b, i) => b.addEventListener('click', () => {
-      if (b.getAttribute('aria-checked') === 'true') return; // the same guess again is not a new answer
-      ctx.answer({ trackingId, response: letter(i), result: 'neutral' });
-      ctx.flags.set('p', screen.options[i].id);
-      ctx.complete();
-      show(i, true);
-    }));
-    const was = screen.options.findIndex((o) => o.id === ctx.flags.get('p'));
-    if (was >= 0) show(was, false);
+    guessFlow(ctx, btns, { onPick: (i, animate) => {
+      btns.forEach((b, j) => { b.querySelector('.w-guess-tag').textContent = i === j ? ui.warmup.guess : ''; });
+      fig?.reveal(animate);
+    } });
     return { unmount() {} };
   },
 };
-
 /* ---------- opener (v2: a chapter's first screen) ---------- */
 // v2 (Noy, 9 Nov 2026): the chapter's photo full-bleed (content ground "full"), and on a dark glass card
 // the h1, one line, and the chapter's stops (icon disc, name, short line), built up once. A presentation
@@ -271,13 +281,12 @@ export const deliverable = {
       h('span', { class: 'w-dlv-icon', 'aria-hidden': 'true' }, icon(p.icon, { size: 30 })),
       h('figcaption', { class: 'w-dlv-body' }, h('b', {}, p.title), h('span', {}, p.text))));
     const foot = screen.foot ? h('p', { class: 'w-dlv-foot' }, h('span', { class: 'w-dlv-foot-icon', 'aria-hidden': 'true' }, icon(screen.foot.icon || 'route', { size: 22 })), h('span', {}, screen.foot.text)) : null;
-    layout(ctx, 'deliverable',
-      h('div', { class: 'w-focus-head' },
-        h('p', { class: 'w-key-label' }, glyph('goals', { size: 23.04 }), h('span', {}, screen.label)),
-        zones.instruction,
-        screen.text ? h('p', { class: 'w-concept-text' }, screen.text) : null),
-      h('div', { class: 'w-dlv-pair' }, cards),
-      foot);
+    // kit 0.3.0: the one frame (stage.js frame): the key pill, the h1, the line as the action line; the pair and the foot
+    // line centred in the body region
+    frame(ctx, 'deliverable', {
+      head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'goals', action: screen.text || null },
+      body: [h('div', { class: 'w-dlv-pair' }, cards), foot],
+    });
     if (!ctx.revisit) buildUp([...cards, foot], { start: 150, step: 220 });
     return { unmount() {} };
   },
@@ -314,13 +323,10 @@ export const concept = {
         ev.items.map((it) => h('p', { class: 'w-ev-card' }, h('b', {}, it.source), h('span', {}, it.text))),
         ev.source ? h('span', { class: 'w-evidence-source' }, ev.source) : null)
       : h('p', { class: 'w-evidence' }, h('span', {}, evHead ? [h('b', {}, evHead), ' '] : null, evRest), h('span', { class: 'w-evidence-source' }, ev.source));
-    layout(ctx, 'concept',
-      h('div', { class: 'w-focus-head' },
-        h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)),
-        zones.instruction,
-        h('p', { class: 'w-concept-text' }, screen.text)),
-      h('div', { class: 'w-figs' }, figs[0], glyph('g-arrow-long', { size: 38.4, className: 'w-figs-arrow' }), figs.slice(1)),
-      evidence);
+    frame(ctx, 'concept', { // kit 0.3.0: the one frame
+      head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'learn', action: screen.text || null },
+      body: [h('div', { class: 'w-figs' }, figs[0], glyph('g-arrow-long', { size: 38.4, className: 'w-figs-arrow' }), figs.slice(1)), evidence],
+    });
     return { unmount() {} };
   },
 };
@@ -341,12 +347,10 @@ export const keyColumns = {
           : h('span', { class: 'w-kcol-mark', 'aria-hidden': 'true' }, glyph(c.kind === 'lean' ? 'g-check-b' : 'g-cross', { size: 14.08 })),
         it.icon ? h('span', { class: 'w-kcol-body' }, h('b', {}, it.term), it.text ? h('span', {}, it.text) : null)
           : h('span', {}, h('b', {}, it.term + (it.text ? ':' : '')), it.text ? ' ' + it.text : null))))));
-    layout(ctx, 'concept',
-      h('div', { class: 'w-focus-head' },
-        h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)),
-        zones.instruction,
-        h('p', { class: 'w-concept-text' }, screen.text)),
-      h('div', { class: 'w-figs w-figs-two' }, cols));
+    frame(ctx, 'concept', { // kit 0.3.0: the one frame
+      head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'learn', action: screen.text || null },
+      body: h('div', { class: 'w-figs w-figs-two' }, cols),
+    });
     return { unmount() {} };
   },
 };
@@ -364,23 +368,25 @@ export const keyParts = {
       h('span', { class: 'w-part-num', 'aria-hidden': 'true' }, String(i + 1)),
       h('div', { class: 'w-part-body' }, h('b', { class: 'w-part-title' }, p.title), h('span', { class: 'w-part-text' }, p.text)),
       cases[i]));
-    const toggle = h('button', { class: 'w-case-toggle', type: 'button', 'aria-pressed': 'false', 'aria-controls': cases.map((c) => c.id).join(' '), dataset: { action: 'caseToggle' } },
-      screen.caseToggle);
+    // kit 0.3.1 (KIT-FIX-PLAN A7): the label says what a press does: caseToggle while the cases are hidden, caseToggleOpen
+    // (default ui.keyParts.hide, "Hide the examples") while they show; a disclosure button (aria-expanded), as its label changes
+    const toggleText = h('span', {}, screen.caseToggle);
+    const toggle = h('button', { class: 'w-case-toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': cases.map((c) => c.id).join(' '), dataset: { action: 'caseToggle' } },
+      toggleText);
     toggle.addEventListener('click', () => {
-      const on = toggle.getAttribute('aria-pressed') !== 'true';
-      toggle.setAttribute('aria-pressed', String(on));
+      const on = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(on));
+      toggleText.textContent = on ? screen.caseToggleOpen || ctx.ui.keyParts?.hide || screen.caseToggle : screen.caseToggle;
       cases.forEach((c) => { c.hidden = !on; });
     });
     const row = [];
     cards.forEach((c, i) => row.push(i ? glyph('g-arrow-long', { size: 38.4, className: 'w-parts-arrow' }) : null, c));
     // FX1 E1: the toggle under the cards, full width (an outline button with a soft turquoise ring that
     // pulses twice, once, after the build-up: card, then arrow, one by one). Next stays unlocked.
-    layout(ctx, 'concept',
-      h('div', { class: 'w-focus-head' },
-        h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)),
-        zones.instruction,
-        h('p', { class: 'w-concept-text' }, screen.text)),
-      h('div', { class: 'w-parts-wrap' }, h('div', { class: 'w-parts' }, row), toggle));
+    frame(ctx, 'concept', { // kit 0.3.0: the one frame
+      head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'learn', action: screen.text || null },
+      body: h('div', { class: 'w-parts-wrap' }, h('div', { class: 'w-parts' }, row), toggle),
+    });
     if (!ctx.revisit) {
       const t = buildUp(row.filter(Boolean), { start: 150, step: 200 });
       toggle.classList.add('w-pulse-twice');

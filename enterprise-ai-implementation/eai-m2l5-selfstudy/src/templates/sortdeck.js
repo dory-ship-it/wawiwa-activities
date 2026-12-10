@@ -1,8 +1,9 @@
 // Sort deck (S04, S09, S16), FX5 (Noy, 8 Nov 2026: "look at Rise's sorting"): on the Focus wash, no panel.
-//   head     the instruction (h1) left; "Show me how" and Check right
-//   deck     ONE card at a time, centred, the cards still to come behind it, the count under it
-//   card     the feedback card, centred under the deck (its own card, apart from the deck)
-//   columns  the piles, lower, with space above them; they light up while a card is picked up
+// Kit 0.3.0: in the one frame (stage.js frame, kind focus): the shared head, then the body region.
+//   head     the instruction (h1) left; "Show me how" right (Check is in the dock)
+//   deck     ONE card at a time, centred under the head, the cards still to come behind it, the count under it
+//   card     the feedback card, centred between the deck and the piles (its own card, apart from the deck)
+//   columns  the piles, on the body region's floor (24 px over the nav row); they light up while a card is picked up
 // Drag and drop, click the card then a pile, or the keyboard (src/drag.js).
 //
 // Two checks (kit 0.2.0, Noy 29 Nov 2026: the default; scored or not). Nothing is judged while the cards go down:
@@ -21,14 +22,14 @@
 // screen.mode "instant" (0.1.0's behaviour, kept for older lessons; tools/check.mjs warns): every drop judged at once,
 // a wrong drop red for a moment and back to the deck with its line, a card wrong twice moved to its right pile;
 // tracking: each card's FIRST pile, one retry with the final piles when any first drop was wrong.
-import { h, fmt, reducedMotion } from '../util.js?v=e77f5dd1';
-import { glyph, icon } from '../icons.js?v=e77f5dd1';
-import { layout } from './stage.js?v=e77f5dd1';
-import { dragDrop } from '../drag.js?v=e77f5dd1';
-import { checkButton } from './decision.js?v=e77f5dd1';
+import { h, fmt, reducedMotion } from '../util.js?v=77705c8d';
+import { glyph, icon } from '../icons.js?v=77705c8d';
+import { frame } from './stage.js?v=77705c8d';
+import { dragDrop } from '../drag.js?v=77705c8d';
+import { checkButton } from './decision.js?v=77705c8d';
 
 const keyOf = (c) => String(c.id ?? c.n);
-const COLS_TOP = 304, GAP = 17.92, WRONG_MS = 750; // stage px in main
+const WRONG_MS = 750;
 
 export const sortDeck = {
   mount(ctx) {
@@ -95,50 +96,37 @@ export const sortDeck = {
     const check = !instant && !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.place) : null;
     const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
 
-    layout(ctx, 'sort-deck',
-      // DM S07: an explain line under the heading (screen.band, a plain string)
-      h('div', { class: 'w-task-head' + (screen.band ? ' d-task-head-band' : '') },
-        h('div', {}, zones.instruction, screen.band ? h('p', { class: 'd-band-line' }, screen.band) : null), h('span', { class: 'w-head-tools' }, g ? g.button : null)),
-      deck, float, colRow, checkRow, help, live);
+    // kit 0.3.0: the one frame (stage.js frame). The head: the h1, DM S07's explain line under it (screen.band, the action
+    // line), "Show me how" in its right slot. The body region: the deck under the head, the feedback card between, the
+    // piles on the region's floor, 24 px over the nav row: after a Check they grow upward, never into the nav row.
+    frame(ctx, 'sort-deck', { kind: 'stage',
+      head: { context: screen.context || null, action: screen.band || null, tools: g ? g.button : null },
+      body: [deck, float, colRow],
+      extra: [checkRow, help, live],
+    });
+    // (DM S07's explain line keeps its names: the DM profile's wider deck and the lesson's walk read them)
+    if (screen.band) { zones.main.querySelector('.w-head')?.classList.add('d-task-head-band'); zones.main.querySelector('.w-head-action')?.classList.add('d-band-line'); }
     zones.setFeedback({ state: 'hint', text: screen.hint });
 
-    /* ---- the feedback card's place and the piles' top, from the tallest card and line (fixed while sorting) ---- */
+    /* ---- the deck keeps the height of its tallest card while sorting (the feedback card and piles stay still) ---- */
+    let deckMin = '';
     function place() {
       const k = zones.main.getBoundingClientRect().height / zones.main.offsetHeight || 1;
-      const y = (el) => (el.getBoundingClientRect().bottom - zones.main.getBoundingClientRect().top) / k;
       const now = text.textContent;
+      deck.style.minHeight = '';
+      if (stack.dataset.done === 'true') { relayout(); return; }
       let cardH = 0;
       for (const c of cards) { text.textContent = c.text; cardH = Math.max(cardH, card.getBoundingClientRect().height / k); }
       text.textContent = now;
-      const deckBottom = y(counter) + (cardH - card.getBoundingClientRect().height / k);
-      const probe = zones.band.cloneNode(true);
-      probe.setAttribute('aria-hidden', 'true');
-      probe.querySelectorAll('[aria-live]').forEach((el) => el.removeAttribute('aria-live'));
-      Object.assign(probe.style, { position: 'absolute', left: '0', right: '0', top: '0', visibility: 'hidden' });
-      probe.dataset.strip = 'on';
-      probe.dataset.empty = 'false';
-      float.append(probe);
-      const lines = [...cards.flatMap((c) => Object.values(c.feedback).map((t) => [ui.feedback.revealedPlaces, t])), [ui.feedback.tryAgain, ui.feedback.wrongBack]];
-      let stripH = 0;
-      for (const [head, t] of lines) {
-        probe.querySelector('.w-band-verdict').textContent = (head || '') + ' ';
-        probe.querySelector('.w-band-text').textContent = t || '';
-        stripH = Math.max(stripH, probe.getBoundingClientRect().height / k);
-      }
-      probe.remove();
-      geo = { deckTop: (stack.getBoundingClientRect().top - zones.main.getBoundingClientRect().top) / k, deckBottom, stripH };
+      deckMin = (deck.getBoundingClientRect().height / k - card.getBoundingClientRect().height / k + cardH) + 'px';
       relayout();
     }
-    // the feedback card and the piles: under the deck while it holds cards; once every card is down (the deck is
-    // empty), they move up into the deck's place, so full piles stay clear of Previous / Next
-    let geo = null;
-    function relayout() {
-      if (!geo) return;
-      const top = stack.dataset.done === 'true' && !instant ? geo.deckTop : geo.deckBottom + 12.8;
-      float.style.top = top + 'px';
-      colRow.style.top = (stack.dataset.done === 'true' && !instant ? top + geo.stripH + GAP : Math.max(COLS_TOP, top + geo.stripH + GAP)) + 'px';
-      fitColumns();
-    }
+    // the deck leaves the flow once every card is down (base.css), so the feedback card and the piles get its room
+    function relayout() { fitColumns(); }
+    // the feedback card grows after a Check (its line is set after the piles change): fit the piles again then
+    let fitting = 0;
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { cancelAnimationFrame(fitting); fitting = requestAnimationFrame(() => fitColumns()); }) : null;
+    ro?.observe(float);
     place();
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (!over || ctx.revisit) place(); });
 
@@ -172,18 +160,20 @@ export const sortDeck = {
       fitColumns();
       return chips[key];
     }
-    // a pile's foot stays clear of Previous / Next and Check (72.32 = the footer's 17.92 + 44 + a 10.4 gap)
+    // kit 0.3.0: the body region ends 24 px over the nav row; when the deck, the feedback card and the piles together
+    // are taller than it, the piles go dense (one line a card), then tight (no tags) until the deck is empty again
     function fitColumns() {
-      const limit = zones.main.offsetHeight - 72.32;
-      const tooTall = (x) => colRow.offsetTop + x.el.offsetTop + x.placed.offsetTop + x.placed.offsetHeight + 12.8 > limit;
-      cols.forEach((x) => {
-        delete x.el.dataset.dense;
-        delete x.el.dataset.tight;
-        if (tooTall(x)) x.el.dataset.dense = 'true';
-        // (kit 0.2.3) still too tall (the deck filled again after the first Check, the piles back under it with their
-        // right cards): the cards drop their tags until the deck is empty again
-        if (tooTall(x)) x.el.dataset.tight = 'true';
-      });
+      const r = colRow.parentElement;
+      if (!r) return;
+      const over = () => r.scrollHeight > r.clientHeight + 1 || colRow.offsetTop + colRow.offsetHeight > r.clientHeight + 1;
+      cols.forEach((x) => { delete x.el.dataset.dense; delete x.el.dataset.tight; });
+      deck.style.minHeight = deckMin;
+      if (over()) cols.forEach((x) => { x.el.dataset.dense = 'true'; });
+      // (kit 0.2.3) still too tall (the deck filled again after the first Check, the piles with their right cards):
+      // the cards drop their tags until the deck is empty again
+      if (over()) cols.forEach((x) => { x.el.dataset.tight = 'true'; });
+      // (kit 0.3.0) still too tall: the deck gives back the room it keeps for its tallest card
+      if (over()) deck.style.minHeight = '';
     }
 
     function show() {
@@ -318,6 +308,6 @@ export const sortDeck = {
       zones.setFeedback({ state: 'correct', text: ui.feedback.allPlaced });
       ctx.unlockNext({ focus: false });
     }
-    return { unmount() { over = true; } };
+    return { unmount() { over = true; ro?.disconnect(); cancelAnimationFrame(fitting); } };
   },
 };

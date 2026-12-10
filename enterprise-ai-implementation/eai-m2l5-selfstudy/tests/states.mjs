@@ -41,11 +41,14 @@ export const STATES = [
   ['C1b', 'done', async (p) => { await shift(p); await range(p, 'share', 50); await sleep(200); await range(p, 'build', 2); await sleep(500); }],
   ['C2', 'round 1', shift],
   ['C2', 'round 1 wrong', async (p) => { await shift(p); await click(p, '.m-rt-row[data-id="b"]'); await click(p, '[data-action="check"]:not([disabled])'); await sleep(500); }],
+  ['C3', 'poster', shift],
   ['C2', 'all done', async (p) => { await shift(p); for (const [id, last] of [['e', false], ['f', false], ['b', true]]) { await click(p, '.m-rt-row[data-id="' + id + '"]'); await click(p, '[data-action="check"]:not([disabled])'); await sleep(300); if (!last) await click(p, '[data-action="nextRound"]'); } await sleep(600); }],
   /* When value is not dollars */
   ['W4', 'opener', async (p) => { await shift(p); await sleep(1500); }],
   ['D1', 'arrival', shift],
-  ['D1', 'two open', async (p) => { await shift(p); await click(p, '.w-tile[data-n="1"]'); await sleep(700); }],
+  ['D1', 'chart card open', async (p) => { await shift(p); await click(p, '.m-vc-card[data-id="risk"] .m-vc-flip'); await sleep(800); }],
+  ['D1', 'voice card open', async (p) => { await shift(p); await click(p, '.m-vc-card[data-id="experience"] .m-vc-flip'); await sleep(800); }],
+  ['D1', 'all turned, drawing open', async (p) => { await shift(p); for (const id of ['risk', 'experience', 'burnout', 'brand', 'optionality', 'innovation', 'error', 'learning']) { await click(p, '.m-vc-card[data-id="' + id + '"] .m-vc-flip'); await sleep(120); } await sleep(800); }],
   ['D2b', 'four parts', async (p) => { await shift(p); await sleep(1600); }],
   ['D2b', 'the risk example', async (p) => { await shift(p); await sleep(1600); await click(p, '[data-action="caseToggle"]'); }],
   ['D3', 'the sentence', shift],
@@ -71,6 +74,7 @@ export const STATES = [
   ['G2', 'filled', async (p) => { await go(p, 'G1'); await sleep(600); await baseline(p); await go(p, 'G2'); await sleep(800); await shift(p); await typeIn(p, { after: 0.5, build: 20000, lic: 60000, change: 40000, months: 1 }); await sleep(500); }],
   ['G2', 'no change budget', async (p) => { await go(p, 'G1'); await sleep(600); await baseline(p); await go(p, 'G2'); await sleep(800); await shift(p); await typeIn(p, { after: 0.5, build: 20000, lic: 60000, change: 0, months: 1 }); await sleep(500); }],
   ['G3', 'empty', shift],
+  ['G3', 'chips used', async (p) => { await shift(p); await p.evaluate(() => document.querySelectorAll('.m-kt-tile').forEach((t) => t.querySelector('.m-kt-chip').click())); await sleep(300); }],
   /* personal path: each adaptive screen on its other two levels (?debug=1&level=, never seen by a learner) */
   ...['support', 'stretch'].flatMap((lv) => [
     ['G1', lv + ' filled', async (p) => { await atLevel(p, lv); await shift(p); await typeIn(p, { hours: 3, items: 800, rate: 80, rework: 11, ...(lv === 'stretch' ? { tools: 15000 } : {}) }); await sleep(400); }],
@@ -81,8 +85,8 @@ export const STATES = [
   ]),
   /* Your memo */
   ['W7', 'opener', async (p) => { await shift(p); await sleep(1500); }],
-  ['F2', 'empty', shift],
   ['H2', 'empty', shift],
+  ['H2', 'filled', async (p) => { await shift(p); await p.evaluate(() => { const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }; set(document.querySelector('.m-mp-re'), 'Contract renewal reminders'); document.querySelectorAll('.m-mp-chip')[1].click(); ['22% turnover a year, $30K per replacement', 'The tool takes the routine renewals off the team', 'Turnover down 4 to 6 points in 18 months'].forEach((v, i) => set(document.querySelectorAll('.m-mp-line')[i], v)); }); await sleep(300); }],
   ['H3', 'empty', shift],
   ['F3', 'arrival', shift],
   ['F4', 'close', async (p) => { await shift(p); await sleep(1500); }],

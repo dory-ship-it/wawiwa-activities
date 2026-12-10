@@ -7,10 +7,10 @@
 // Content: label, context, instruction, invest, savingsYear, months, sliders { share { label, min, max, step, value },
 // build { label, min, max, value, unit, unitOne } }, readout, chart { save, invest, month, mark, alt }, tasks [{ text,
 // share, build, done }], taskLabel ("Try {i} of {n}"), keyLine.
-import { h } from '../src/util.js?v=e77f5dd1';
-import { glyph } from '../src/icons.js?v=e77f5dd1';
-import { layout } from '../src/templates/stage.js?v=e77f5dd1';
-import { roiChart, money } from './roiChart.js?v=e77f5dd1';
+import { h } from '../src/util.js?v=77705c8d';
+import { glyph } from '../src/icons.js?v=77705c8d';
+import { layout } from '../src/templates/stage.js?v=77705c8d';
+import { roiChart, money } from './roiChart.js?v=77705c8d';
 
 export const breakEven = {
   scene: () => 'focus',

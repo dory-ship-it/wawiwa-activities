@@ -1,0 +1,5 @@
+FLUX.1 Krea-dev (Hugging Face space mcp-tools/FLUX.1-Krea-dev), 1024x768, guidance 4.5, 24 steps, seed 1583945147; JPG. Implementor look: navy and teal grade, a turquoise glow.
+Scene: a smiling employee chatting with teammates in a bright office.
+
+Rule: no text in the image (no letters, digits, logos).
+Used on: D1, the front of its value card.

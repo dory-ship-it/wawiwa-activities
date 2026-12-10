@@ -19,18 +19,33 @@
 // Shared parts: keyLine() (one sentence of the trainer's, in the quote style: a turquoise rule and larger
 // type; at most one per screen) and boardEl() (the four components).
 // Nothing here is graded or sent to the LMS: answers live in the screen's flags (suspend data) only.
-import { h, fmt, resolveLink, reducedMotion } from '../util.js?v=e77f5dd1';
-import { glyph, icon } from '../icons.js?v=e77f5dd1';
-import { layout, sheet, picture, arrowNav } from './stage.js?v=e77f5dd1';
+import { h, fmt, resolveLink, reducedMotion } from '../util.js?v=77705c8d';
+import { glyph, icon } from '../icons.js?v=77705c8d';
+import { layout, sheet, picture, arrowNav, head, frame, placedSide } from './stage.js?v=77705c8d';
 
 /* ---------- shared parts ---------- */
 // fill(el, ...children): replaceChildren without the empty ones (replaceChildren(null) would print "null")
 export const fill = (el, ...children) => el.replaceChildren(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
 export const keyLine = (text, kind = '') => h('figure', { class: ('d-keyline ' + kind).trim() }, h('p', {}, text));
 
+// (0.1.0 to 0.3.0: the DM head, placed by itself at top 30; kept for a lesson template that still calls it)
 export const headOf = (ctx, eyebrow = null, ...more) => h('div', { class: 'd-head' }, eyebrow ? h('p', { class: 'd-eyebrow' }, eyebrow) : null, ctx.zones.instruction, more);
 // the band (the hint for screen readers; a feedback card when a screen has one), centred under the task
 export const floatBand = (ctx, kind = '') => h('div', { class: ('w-float d-float ' + kind).trim() }, ctx.zones.band);
+// kit 0.3.1: a DM screen in the kit's one frame (stage.js frame(), kind 'stage': the DM h1 is 38 px). The head is the
+// frame's head (eyebrow = its context tag, more = lines under the h1); body: the screen's own parts, unchanged inside;
+// band: the feedback card under the body, in the flow (INT-19: attached under the task, never at the bottom centre).
+// head: false: no head row (the h1 sits in the screen's own panel: poll, caseFile, homeStop), the panel centred in the
+// whole region.
+export function dmFrame(ctx, name, { eyebrow = null, more = null, body = [], band = true, head: withHead = true, tools = null, className = '' } = {}) {
+  let hd = false;
+  if (withHead) {
+    hd = head(ctx, { context: eyebrow, tools, className: ('d-head ' + className).trim() });
+    const extra = [].concat(more ?? []).filter(Boolean);
+    if (extra.length) hd.querySelector('.w-head-text').append(...extra);
+  }
+  return frame(ctx, name, { kind: 'stage', head: hd, body, feedback: band ? floatBand(ctx) : null });
+}
 // what is still missing, for the line a twice-pressed locked Next shows
 export const needLeft = (ctx, n) => ctx.need(n > 0 ? fmt(n === 1 ? ctx.ui.footer.needLeft1 : ctx.ui.footer.needLeft, { n }) : '');
 // the hand rests beside an element, never on its text (fx, fy: where in the element's box, 0 to 1)
@@ -97,7 +112,7 @@ export const bring = {
     const table = h('div', { class: 'd-bring', role: 'group', 'aria-labelledby': 'w-instruction', dataset: { interaction: '' } },
       h('div', { class: 'd-bring-head', 'aria-hidden': 'true' }, h('span', {}, screen.head[0]), h('span', {}, screen.head[1])),
       rows.map((x) => x.el));
-    layout(ctx, 'dm-bring', headOf(ctx, screen.eyebrow), table, floatBand(ctx));
+    dmFrame(ctx, 'dm-bring', { eyebrow: screen.eyebrow, body: table });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     if (!ctx.revisit && !opened.size) ctx.ghost({ type: screen.ghost?.type || 'rows', steps: () => [{ point: beside(rows[0].out, 0.12, 0.72), hold: 1100 }] });
     update(false);
@@ -245,7 +260,7 @@ export const questionTiles = {
     }
 
     grid.append(...tiles.map((x) => x.el));
-    layout(ctx, 'dm-tiles', headOf(ctx, screen.eyebrow), grid, closing, floatBand(ctx));
+    dmFrame(ctx, 'dm-tiles', { eyebrow: screen.eyebrow, body: [grid, closing] });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     if (!ctx.revisit && !Object.keys(saved).length) ctx.ghost({ type: screen.ghost?.type || 'tiles', steps: () => [{ point: beside(tiles[0].headBtn, 0.9, 0.78), hold: 1100 }] });
     update(false);
@@ -307,7 +322,7 @@ export const questionCards = {
       ctx.unlockNext({ focus });
     }
     const grid = h('div', { class: 'd-qcs', dataset: { interaction: '' } }, cards.map((x) => x.el));
-    layout(ctx, 'dm-cards', headOf(ctx, screen.eyebrow, screen.band ? h('p', { class: 'd-band-line' }, screen.band) : null), grid, closing, floatBand(ctx));
+    dmFrame(ctx, 'dm-cards', { eyebrow: screen.eyebrow, more: screen.band ? h('p', { class: 'd-band-line w-head-action' }, screen.band) : null, body: [grid, closing] });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     if (!ctx.revisit && !Object.keys(saved).length) ctx.ghost({ type: screen.ghost?.type || 'cards', steps: () => [{ point: beside(cards[0].el, -0.035, 0.78), hold: 1100 }] }); // in the left gutter, level with the first card's buttons
     update(false);
@@ -442,7 +457,8 @@ export const dimensionMap = {
     backBtn.addEventListener('click', toMap);
 
     backBtn.hidden = true;
-    layout(ctx, 'dm-dim', h('div', { class: 'd-head d-dim-head' }, backBtn, zones.instruction), mapView, detailView, floatBand(ctx));
+    dmFrame(ctx, 'dm-dim', { className: 'd-dim-head', body: [mapView, detailView] });
+    zones.main.querySelector('.w-head-text').prepend(backBtn);
     zones.main.dataset.view = 'map';
     zones.setFeedback({ state: 'hint', text: screen.hint });
     mark();
@@ -495,7 +511,7 @@ export const goalCards = {
     cards.forEach((x, i) => x.btn.addEventListener('click', () => open(i)));
     const row = h('div', { class: 'd-goals', role: 'group', 'aria-labelledby': 'w-instruction' }, cards.map((x) => x.btn));
     arrowNav(row, { selector: '.d-goal' });
-    layout(ctx, 'dm-goals', headOf(ctx, screen.eyebrow), h('div', { class: 'd-goalwrap', dataset: { interaction: '' } }, row, panel), floatBand(ctx));
+    dmFrame(ctx, 'dm-goals', { eyebrow: screen.eyebrow, body: h('div', { class: 'd-goalwrap', dataset: { interaction: '' } }, row, panel) });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     mark();
     update(false);
@@ -510,7 +526,10 @@ export const closing = {
   mount(ctx) {
     const { screen, zones } = ctx;
     // K6 (slide 34): the deck's closing quote alone, no board
+    // kit 0.3.1: the key line and the quote keep their own centred column (a hero frame, like the opener: the small h1
+    // over the big key line, the column on the photo's calm side, the placed veil); the questions are in the frame
     if (screen.variant === 'quote') {
+      placedSide(ctx);
       layout(ctx, 'dm-close', h('div', { class: 'd-close d-close-key d-close-quote' },
         h('div', { class: 'd-head' }, zones.instruction), keyLine(screen.keyLine, 'd-keyline-xl'),
         screen.line ? h('p', { class: 'd-close-line' }, screen.line) : null), floatBand(ctx, 'd-float-end'));
@@ -520,15 +539,15 @@ export const closing = {
     const board = boardEl(ctx, screen.board);
     const boardCard = h('div', { class: 'd-close-board' }, board.el);
     if (screen.variant === 'keyline') {
+      placedSide(ctx);
       layout(ctx, 'dm-close', h('div', { class: 'd-close d-close-key' },
         h('div', { class: 'd-head' }, zones.instruction), keyLine(screen.keyLine, 'd-keyline-xl'), boardCard,
         screen.line ? h('p', { class: 'd-close-line' }, screen.line) : null), floatBand(ctx, 'd-float-end'));
     } else {
-      layout(ctx, 'dm-close', h('div', { class: 'd-close d-close-q' },
-        h('div', { class: 'd-head' }, zones.instruction),
+      dmFrame(ctx, 'dm-close', { band: false, body: [h('div', { class: 'd-close d-close-q' },
         h('ol', { class: 'd-qlist' }, screen.questions.map((q, i) => h('li', {}, h('span', { class: 'd-qlist-n', 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, q)))),
         // (Noy, 15 Nov 2026) under the board: what to do with the five questions (move on, or go back)
-        h('div', { class: 'd-close-side' }, boardCard, screen.line ? h('p', { class: 'd-close-note' }, screen.line) : null)), floatBand(ctx, 'd-float-end'));
+        h('div', { class: 'd-close-side' }, boardCard, screen.line ? h('p', { class: 'd-close-note' }, screen.line) : null)), floatBand(ctx, 'd-float-end')] });
     }
     zones.setFeedback({ state: 'hint', text: '' });
     return { unmount() { board.stop(); } };

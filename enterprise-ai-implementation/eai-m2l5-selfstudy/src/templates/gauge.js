@@ -6,9 +6,9 @@
 // score drops. When every row has an answer, the feedback card says what the case gives and what it leaves open.
 // Not scored (a neutral fill-in of the row choices).// Content: label, instruction, oppLabel, opportunity, ask (the "Ask IT" label), rows [{ id, name, question, fact, expect }]
 // (expect: a number or "ask"), max, scoreLabel, openLine ({n}), timeLabel, ticks [from, to], keyLine, feedback { done, off }.
-import { h, fmt, reducedMotion } from '../util.js?v=e77f5dd1';
-import { glyph } from '../icons.js?v=e77f5dd1';
-import { layout } from '../templates/stage.js?v=e77f5dd1';
+import { h, fmt, reducedMotion } from '../util.js?v=77705c8d';
+import { glyph } from '../icons.js?v=77705c8d';
+import { frame } from '../templates/stage.js?v=77705c8d';
 
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
@@ -76,14 +76,15 @@ export const gauge = {
       }
     }
 
-    layout(ctx, 'gauge',
-      // round 11 (Noy, 30 Nov 2026): one short why line under the heading (screen.why)
-      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction,
-        screen.why ? h('p', { class: 'w-ga-why' }, screen.why) : null),
-      h('div', { class: 'w-ga' }, h('div', { class: 'w-ga-left' }, h('p', { class: 'w-ga-opp' }, h('span', {}, screen.oppLabel), screen.opportunity),
+    // kit 0.3.0: the one frame (stage.js frame): the key pill, the h1, the why line as the action line (round 11, Noy,
+    // 30 Nov 2026: one short why line under the heading, screen.why); the rows and the gauge in the body region
+    frame(ctx, 'gauge', { kind: 'stage',
+      head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'learn', action: screen.why || null },
+      body: h('div', { class: 'w-ga' }, h('div', { class: 'w-ga-left' }, h('p', { class: 'w-ga-opp' }, h('span', {}, screen.oppLabel), screen.opportunity),
         h('ol', { class: 'w-ga-rows' }, rows.map((x) => x.el)),
         // student review (30 Nov 2026): what 0, 1, 2 mean; alignment: the feedback in the flow, under the rows
-        screen.scale ? h('p', { class: 'w-ga-scale' }, screen.scale) : null), right));
+        screen.scale ? h('p', { class: 'w-ga-scale' }, screen.scale) : null), right),
+    });
     right.append(h('div', { class: 'w-ga-act' }, zones.band)); // the feedback under the gauge and the time bar
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
