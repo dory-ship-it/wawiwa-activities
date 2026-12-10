@@ -6,7 +6,7 @@
       "id": "eai",
       "title": "Enterprise AI Implementation Specialist",
       "short": "Implementor",
-      "cover": "../enterprise-ai-implementation/eai-m1l4-selfstudy-v3/assets/img/l4/v2/ch1-o1-deck-slide1.jpg",
+      "cover": "../enterprise-ai-implementation/eai-m1l4-selfstudy-kit/assets/img/l4/v2/ch1-o1-deck-slide1.jpg",
       "coverPosition": "70% 40%",
       "profile": [
         { "label": "Content", "what": "Story-led: a case and the learner's own process", "how": [
@@ -26,7 +26,7 @@
           "Each photo matches its screen (a podcast screen: two people at microphones)",
           "Hands and objects instead of strangers; the card never covers the photo's subject",
           "Title screen: the course cover",
-          "Prompts: eai-m1l4-selfstudy-v3, assets/img/prompts/v2/PHOTO-SET.md"
+          "Prompts: eai-m1l4-selfstudy-kit, assets/img/prompts/v2/PHOTO-SET.md"
         ] },
         { "label": "Films", "what": "Motion films with a recurring cast (the HR case)", "how": [
           "Heading \"Watch:\" and a short topic; the film frame has one fixed size and place",
@@ -52,7 +52,7 @@
       "lessons": [
         { "id": "m1l4", "module": 1, "lesson": 4, "title": "Process Modeling and Workflow Mapping", "status": "example",
           "note": "M1 L4. An example lesson, not part of the self-study mapping.",
-          "path": "../enterprise-ai-implementation/eai-m1l4-selfstudy-v3/", "content": "content/l4-slice.json",
+          "path": "../enterprise-ai-implementation/eai-m1l4-selfstudy-kit/", "content": "content/l4-slice.json",
           "materials": [
             ["Deck", "slides", "1m2P468CBrWAL93nfMmYr_85ik45YRINu9mfiV4HJ4_o"],
             ["Homework 1: case documentation", "file", "1Sv5DUwqsfEY5dbsxZHvvoXlEYUnIMMDA", "students"],
