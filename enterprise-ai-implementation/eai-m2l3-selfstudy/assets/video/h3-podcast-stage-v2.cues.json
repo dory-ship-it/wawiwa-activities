@@ -1,0 +1,224 @@
+{
+  "id": "h3-podcast-stage-v2",
+  "duration": 133.6,
+  "title": "Four corners of AI governance",
+  "speakers": {
+    "A": "Elena · Host",
+    "B": "Sam · Guest"
+  },
+  "modes": [
+    {
+      "t": 0,
+      "mode": "big"
+    },
+    {
+      "t": 41.31,
+      "mode": "corner"
+    },
+    {
+      "t": 120.55,
+      "mode": "big"
+    }
+  ],
+  "points": [
+    {
+      "n": 1,
+      "name": "Who may build AI tools?",
+      "text": "Anyone, only IT, or something in between: your card has to fit that rule.",
+      "icon": "h3-podcast-stage-v2-icons/obs-1.svg",
+      "t": 41.91,
+      "end": 58.13
+    },
+    {
+      "n": 2,
+      "name": "Which tools are approved?",
+      "text": "A tool not on the approved list adds the approval time to your plan.",
+      "icon": "h3-podcast-stage-v2-icons/obs-2.svg",
+      "t": 61.37,
+      "end": 79.34
+    },
+    {
+      "n": 3,
+      "name": "Who collects the requests?",
+      "text": "One place collects every AI request, or the same idea gets built three times.",
+      "icon": "h3-podcast-stage-v2-icons/obs-3.svg",
+      "t": 83.23,
+      "end": 97.47
+    },
+    {
+      "n": 4,
+      "name": "Who signs off?",
+      "text": "Name who approves a card before it ships. If nobody can, that is a finding too.",
+      "icon": "h3-podcast-stage-v2-icons/obs-4.svg",
+      "t": 100.33,
+      "end": 109.83
+    }
+  ],
+  "items": [
+    {
+      "t": 6.6,
+      "end": 17.94,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "Hi everyone, and welcome back. I'm Elena, and today I've got Sam with me. Sam helps companies roll out AI, and he's seen a lot of good ideas get stuck on the way. Sam, welcome!"
+    },
+    {
+      "t": 18.54,
+      "end": 20.36,
+      "voice": "B",
+      "speaker": "Sam",
+      "text": "Thanks, Elena. Great to be here."
+    },
+    {
+      "t": 20.84,
+      "end": 26.94,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "So, you've found a great place for AI, and you've written it up as an opportunity card. What stops it from happening?"
+    },
+    {
+      "t": 28.32,
+      "end": 39.76,
+      "voice": "B",
+      "speaker": "Sam",
+      "text": "Usually not the idea. It's the rules around it. Before a card goes anywhere, someone has to be allowed to build it. That's governance, and every company has four corners of it."
+    },
+    {
+      "t": 40.34,
+      "end": 41.64,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "Okay, so where do we start?"
+    },
+    {
+      "t": 42.16,
+      "end": 51.98,
+      "voice": "B",
+      "speaker": "Sam",
+      "text": "With who's allowed to build. In some companies, anyone can build an assistant over a weekend. In others, only IT may. Your card has to fit that rule.",
+      "obs": 1
+    },
+    {
+      "t": 52.54,
+      "end": 56.7,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "Huh. So the same card could be fine in one company and blocked in another."
+    },
+    {
+      "t": 57.3,
+      "end": 57.76,
+      "voice": "B",
+      "speaker": "Sam",
+      "text": "Exactly."
+    },
+    {
+      "t": 58.38,
+      "end": 61.06,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "And once you know who builds, what about the tool itself?"
+    },
+    {
+      "t": 61.62,
+      "end": 75.4,
+      "voice": "B",
+      "speaker": "Sam",
+      "text": "That's the next question: is it approved? If the tool on your card isn't on the approved list, add the approval time to your plan. At NorthRiver, for example, Lin's AI policy is still in legal review, so nothing is approved yet.",
+      "obs": 2
+    },
+    {
+      "t": 75.88,
+      "end": 77.66,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "So the tool question waits on legal."
+    },
+    {
+      "t": 78.3,
+      "end": 79.26,
+      "voice": "B",
+      "speaker": "Sam",
+      "text": "For now, yes."
+    },
+    {
+      "t": 80.22,
+      "end": 82.78,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "What happens when every team has its own ideas?"
+    },
+    {
+      "t": 83.48,
+      "end": 91.68,
+      "voice": "B",
+      "speaker": "Sam",
+      "text": "Then the same idea gets built three times. I've seen it. One place should collect every AI request, and your cards go there.",
+      "obs": 3
+    },
+    {
+      "t": 92.24,
+      "end": 94.98,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "That sounds obvious, but I bet it rarely happens."
+    },
+    {
+      "t": 95.7,
+      "end": 97.24,
+      "voice": "B",
+      "speaker": "Sam",
+      "text": "Rarely. That's why you ask."
+    },
+    {
+      "t": 97.72,
+      "end": 99.84,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "Okay. And before anything ships?"
+    },
+    {
+      "t": 100.58,
+      "end": 109.56,
+      "voice": "B",
+      "speaker": "Sam",
+      "text": "Someone has to sign off. Name who approves a card before it ships: security, legal, the sponsor. And if nobody can, that's a finding too.",
+      "obs": 4
+    },
+    {
+      "t": 110.08,
+      "end": 111.28,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "Is that the whole of governance?"
+    },
+    {
+      "t": 111.96,
+      "end": 120.48,
+      "voice": "B",
+      "speaker": "Sam",
+      "text": "Not even close. Modules 3 and 6 go much deeper. For now, check the four corners for every card, and write down what you don't know."
+    },
+    {
+      "t": 121.1,
+      "end": 123.74,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "Great advice. Sam, thank you so much."
+    },
+    {
+      "t": 124.14,
+      "end": 125.22,
+      "voice": "B",
+      "speaker": "Sam",
+      "text": "Thanks for having me, Elena."
+    },
+    {
+      "t": 125.7,
+      "end": 128.1,
+      "voice": "A",
+      "speaker": "Elena",
+      "text": "And thanks, everyone, for listening. See you next time!"
+    }
+  ]
+}

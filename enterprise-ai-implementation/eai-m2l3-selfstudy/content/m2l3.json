@@ -3263,18 +3263,18 @@
       "hint": "Press Play and watch to the end. Each corner opens on the screen while they talk about it.",
       "photo": false,
       "media": {
-        "$comment": "The podcast stage (kit podcastStage; Noy, 7 Dec 2026): the illustrated Elena and Sam film, hosts only, lips synced, made in Self- Study/EAI/M2L3-podcast-illustrated (the lesson's own H3 script and takes, plus a greeting and a thank-you close). The stage draws the four corners from the cue file's points and drawings (h3-podcast-stage-icons, beside the cue file); the phases (big, corner, big) come from its modes. duration equals the cue file's.",
-        "src": "https://player.vimeo.com/progressive_redirect/playback/1253586397/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=b11734cb67cd8a97cef0c43262fb09bef2bfc70ce6f15040198abb44d8a7df57",
-        "poster": "assets/video/h3-podcast-stage-poster.jpg",
+        "$comment": "The podcast stage. v2 (Noy kept it, 10 Dec 2026): the conversation rewritten like DM S26 v4 (Sam, the guest, gives the four corners; Elena asks), one ElevenLabs v4 dialogue take, lips synced with LatentSync (Veed's looked wrong to Noy), the listener held with a closed mouth and a slight sway; made in Self- Study/EAI/M2L3-podcast-illustrated (out/h3-podcast-stage-v2.*). Noy: still not perfect, kept for time. The film is on Vimeo as Lesson_M2L3_Podcast_v2 (1254169912); captions, cues, icons and poster stay local. The earlier v1 (Vimeo 1253586397, h3-podcast-stage.* here) is no longer used. The stage draws the four corners from the cue file's points and drawings; the phases (big, corner, big) come from its modes. duration equals the cue file's.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1254169912/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=d59e499b44f8106778811f9bd11e73d518bd5f4c1859572ac526e6b1391f6bc8",
+        "poster": "assets/video/h3-podcast-stage-v2-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/h3-podcast-stage.en.vtt"
+            "src": "assets/video/h3-podcast-stage-v2.en.vtt"
           }
         ],
-        "cues": "assets/video/h3-podcast-stage.cues.json",
-        "duration": 107.21
+        "cues": "assets/video/h3-podcast-stage-v2.cues.json",
+        "duration": 133.6
       },
       "tracking": [],
       "suspend": [
