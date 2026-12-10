@@ -1,6 +1,6 @@
 // DM Module 2 Lesson 2 templates (Phase 1: Opening, Where are we?, Our goals). Each screen starts from
 // its deck slide and only adds interaction; the look, the shell and the UX rules are the template's
-// (eai-m1l4-selfstudy-v3). Styles: src/dm.css. All text comes from content/m2l2.json.
+// (eai-m1l4-selfstudy-kit). Styles: src/dm.css. All text comes from content/m2l2.json.
 //   bring          (O3)  slide 3's table: "What you bring" | "What it becomes today". The right cell of each
 //                        row is hidden until the row is clicked; Next after all three.
 //   workbookStop   (WB0 to WB3) the same panel every time: the workbook picture, the heading, one line naming
@@ -19,9 +19,9 @@
 // Shared parts: keyLine() (one sentence of the trainer's, in the quote style: a turquoise rule and larger
 // type; at most one per screen) and boardEl() (the four components).
 // Nothing here is graded or sent to the LMS: answers live in the screen's flags (suspend data) only.
-import { h, fmt, resolveLink, reducedMotion } from '../util.js?v=77705c8d';
-import { glyph, icon } from '../icons.js?v=77705c8d';
-import { layout, sheet, picture, arrowNav, head, frame, placedSide } from './stage.js?v=77705c8d';
+import { h, fmt, resolveLink, reducedMotion } from '../util.js?v=712094d7';
+import { glyph, icon } from '../icons.js?v=712094d7';
+import { layout, sheet, picture, arrowNav, head, frame, placedSide } from './stage.js?v=712094d7';
 
 /* ---------- shared parts ---------- */
 // fill(el, ...children): replaceChildren without the empty ones (replaceChildren(null) would print "null")

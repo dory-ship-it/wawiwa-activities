@@ -19,6 +19,7 @@
       "W2",
       "A2",
       "B1",
+      "A3",
       "B2a",
       "B2k",
       "B2",
@@ -95,7 +96,7 @@
       "check": "Check",
       "hint": "Hint",
       "continue": "Continue",
-      "open": "Open the workbook",
+      "open": "Open the home practice",
       "play": "Play",
       "replay": "Replay segment",
       "close": "Close",
@@ -108,7 +109,7 @@
       "yes": "Yes",
       "startLesson": "Start the lesson",
       "showMe": "Show me how",
-      "openWorkbook": "Open the workbook",
+      "openWorkbook": "Open the home practice",
       "explore": "Explore",
       "done": "Done",
       "canAnswer": "I can answer",
@@ -528,11 +529,12 @@
         "place": "left-middle",
         "source": "Generated for this lesson: Z-Image Turbo, prompt and seed in assets/img/prompts/ch2-empty-training-room.txt"
       },
-      "minutes": 12,
+      "minutes": 14,
       "screens": [
         "W2",
         "A2",
         "B1",
+        "A3",
         "B2a",
         "B2k",
         "B2"
@@ -643,7 +645,7 @@
         "place": "left-middle",
         "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt and seed in assets/img/prompts/ch7-writing-memo.txt"
       },
-      "minutes": 18,
+      "minutes": 22,
       "screens": [
         "W7",
         "H2",
@@ -887,7 +889,7 @@
       ],
       "foot": {
         "icon": "folder",
-        "text": "One file, handed in with your home practice."
+        "text": "Both go into your home practice."
       },
       "ground": {
         "kind": "darkblur"
@@ -957,7 +959,7 @@
           }
         ]
       },
-      "haveTitle": "Keep these open while you work",
+      "haveTitle": "Keep these open on your computer",
       "have": [
         {
           "icon": "file-text",
@@ -1185,6 +1187,111 @@
       "context": "Vague ROI is the top reason AI projects die in procurement."
     },
     {
+      "id": "A3",
+      "chapter": "ch2",
+      "template": "sortDeck",
+      "step": {
+        "verb": "Recall",
+        "icon": "list"
+      },
+      "minutes": 2,
+      "hint": "Two of the five are about measuring value.",
+      "coach": {
+        "kind": "practice",
+        "tip": "Two of the five are about measuring value."
+      },
+      "instruction": "Drag each cause of a stalled pilot to what fixes it",
+      "band": "The five causes from the start of this chapter.",
+      "ground": {
+        "kind": "dots"
+      },
+      "layout": "sort-deck",
+      "columns": [
+        {
+          "id": "roi",
+          "label": "ROI work fixes it",
+          "sub": "This lesson",
+          "icon": "chart-line"
+        },
+        {
+          "id": "cm",
+          "label": "Needs change management",
+          "sub": "A later module",
+          "icon": "users"
+        }
+      ],
+      "cards": [
+        {
+          "n": 1,
+          "text": "Flawed process",
+          "column": "cm",
+          "tag": "Faster, not better",
+          "feedback": {
+            "correct": "Paving the cow path makes it faster, not better.",
+            "wrong": "It depends on change management, in a later module."
+          }
+        },
+        {
+          "n": 2,
+          "text": "No business owner",
+          "column": "cm",
+          "tag": "Far from the pain",
+          "feedback": {
+            "correct": "IT-led, far from the people who feel the pain.",
+            "wrong": "It depends on change management, in a later module."
+          }
+        },
+        {
+          "n": 3,
+          "text": "No change management",
+          "column": "cm",
+          "tag": "No support after launch",
+          "feedback": {
+            "correct": "The launch happens. The support does not.",
+            "wrong": "It depends on change management, in a later module."
+          }
+        },
+        {
+          "n": 4,
+          "text": "Weak governance",
+          "column": "roi",
+          "tag": "No shared standard",
+          "feedback": {
+            "correct": "Many pilots, no shared standard.",
+            "wrong": "ROI work addresses it: a shared case and the numbers to prove value."
+          }
+        },
+        {
+          "n": 5,
+          "text": "No KPIs",
+          "column": "roi",
+          "tag": "No proof of value",
+          "feedback": {
+            "correct": "No one can prove ROI, so no one funds more.",
+            "wrong": "ROI work addresses it: a shared case and the numbers to prove value."
+          }
+        }
+      ],
+      "tracking": [
+        {
+          "id": "M2L5_A3_1",
+          "type": "matching",
+          "correctResponse": "1.cm,2.cm,3.cm,4.roi,5.roi",
+          "scored": false,
+          "bloom": "Remember",
+          "result": "graded"
+        }
+      ],
+      "styles": [
+        "roomy-head"
+      ],
+      "goal": "Recall which two Pilot Purgatory causes ROI work addresses (module check Q18)",
+      "sources": [
+        "L5 deck slide 3 and its note (five causes; ROI work addresses 4 and 5; the other three depend on change management, Module 7)",
+        "Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes"
+      ]
+    },
+    {
       "id": "B2a",
       "chapter": "ch2",
       "template": "tools3",
@@ -1259,7 +1366,7 @@
       "hint": "Watch all three tiles. A good number can hide a bad one.",
       "label": "Try it",
       "context": "An AI tool now routes support tickets. Here are its three KPIs.",
-      "instruction": "Move week by week until something goes wrong",
+      "instruction": "Move through all six weeks, then answer",
       "weeks": 6,
       "weekLabel": "Week {n} of 6",
       "nextWeek": "Next week",
@@ -1415,7 +1522,7 @@
         },
         {
           "n": 6,
-          "text": "Customer complaints",
+          "text": "Vendor complaints about payments",
           "column": "guard",
           "tag": "Catches harm to the service.",
           "feedback": {
@@ -1438,7 +1545,8 @@
         "L5 deck slide 5 (the three columns and their examples) and its note (faster triage, lower CSAT)",
         "L5 deck slide 7 (the invoice case KPIs)",
         "Taught before on B2a (R8: learn before practice)",
-        "L5 deck slide 7 (the invoice case: 800 invoices a month) as the context line"
+        "L5 deck slide 7 (the invoice case: 800 invoices a month) as the context line",
+        "Card 6: slide 5 names complaints as a guardrail; for the invoice case the people harmed are the vendors. Student-agent review, 10 Dec 2026, second round (Noy: only fixes that are truly good and add no load)"
       ],
       "styles": [
         "roomy-head"
@@ -1700,7 +1808,8 @@
       "sources": [
         "L5 deck slide 7 (the invoice model), slide 6 (change management most often underestimated; lead with the payback month), slide 8 (worst case: the key assumption misses by half)",
         "FACTS.md decisions 2 to 4 (worst case at half: month 3)",
-        "Taught first in the film C1 (R8)"
+        "Taught first in the film C1 (R8)",
+        "Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes"
       ],
       "rounds": [
         {
@@ -1710,7 +1819,7 @@
           "column": 0,
           "trackingId": "M2L5_C2_1",
           "feedback": {
-            "correct": "Right. Change management is the most common error.",
+            "correct": "Change management is the most common error.",
             "wrong": "It is change management: teams underestimate it most often."
           }
         },
@@ -1721,18 +1830,18 @@
           "column": 0,
           "trackingId": "M2L5_C2_2",
           "feedback": {
-            "correct": "Right. The break-even month earns the budget.",
+            "correct": "The break-even month earns the budget.",
             "wrong": "Lead with the break-even month, not the lifetime value."
           }
         },
         {
           "id": "3",
-          "text": "The worst case: which line did you change?",
+          "text": "Which input does the worst case cut in half?",
           "correct": 1,
           "column": 2,
           "trackingId": "M2L5_C2_3",
           "feedback": {
-            "correct": "Right. Savings at half, and it still pays back in month 3.",
+            "correct": "Savings at half, and it still pays back in month 3.",
             "wrong": "The worst case halves the savings. It still pays back in month 3."
           }
         }
@@ -1773,7 +1882,8 @@
       },
       "store": "gameBreakEven",
       "feedback": {
-        "done": "You reached the door. Run again any time, or go on."
+        "done": "You reached the door. Run again any time, or go on.",
+        "started": "Next is open. Press Esc to leave the game."
       },
       "ground": {
         "kind": "darkblur"
@@ -1783,8 +1893,10 @@
       "sources": [
         "L5 deck slide 4 (the four boxes and \"you have a wish list\"), slide 6 (how to compute each part), the invoice case (3 h x 800 x $80, $120K, month 2); film V1",
         "Noy, 7 Dec 2026: game B approved (\"The Break-even Run\"), \"build it yourself\"; placed after C2 so every number is taught first (learn before practice)",
-        "Built on Dor's runner (wawiwa-games/godot-runner, The Implementer's Path) with only the content swapped: wawiwa-games/godot-breakeven (Noy, 8 Dec 2026: reuse what exists)"
-      ]
+        "Built on Dor's runner (wawiwa-games/godot-runner, The Implementer's Path) with only the content swapped: wawiwa-games/godot-breakeven (Noy, 8 Dec 2026: reuse what exists)",
+        "Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes: Next opens on Play, the game is not scored"
+      ],
+      "unlockOnPlay": true
     },
     {
       "id": "W4",
@@ -2159,12 +2271,12 @@
           {
             "id": "learn",
             "answer": "marcus",
-            "label": "Learning velocity"
+            "label": "Choose a person"
           },
           {
             "id": "risk",
             "answer": "lin",
-            "label": "Risk reduction"
+            "label": "Choose a person"
           }
         ],
         "feedback": {
@@ -2218,7 +2330,7 @@
       "hint": "Categories say what counts. A pattern gives you the executive sentence.",
       "label": "Key idea",
       "instruction": "Every executive sentence has four parts",
-      "text": "Same four parts in all three patterns.",
+      "text": "Three patterns: risk, employee experience, optionality.",
       "styles": [
         "four-parts"
       ],
@@ -2256,7 +2368,8 @@
       "tracking": [],
       "sources": [
         "L5 deck slide 10 (the three patterns) and its note (\"Each shows the structure: today-state, intervention, expected delta, calibrated framing\")",
-        "Booklet V4 memo structure"
+        "Booklet V4 memo structure",
+        "L5 deck slide 10 (the three patterns). Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes"
       ],
       "photo": false
     },
@@ -2592,17 +2705,17 @@
           "audio": "assets/audio/e0/e0-q1-ask.mp3",
           "options": [
             {
+              "id": "b",
+              "label": "Our base case is already conservative, so that worst case will not happen."
+            },
+            {
               "id": "a",
               "label": "We still pay back inside the year. Here is the worst-case line: month 3.",
               "correct": true
             },
             {
-              "id": "b",
-              "label": "Our base case is conservative, so that will not happen."
-            },
-            {
               "id": "c",
-              "label": "Over five years, the NPV is still strong."
+              "label": "Over five years the NPV stays strong, so one slow month does not matter."
             }
           ],
           "reply": {
@@ -2626,17 +2739,17 @@
           "audio": "assets/audio/e0/e0-q2-ask.mp3",
           "options": [
             {
-              "id": "a",
-              "label": "3 hours x 800 invoices x 12 months x $80, plus 11% rework.",
-              "correct": true
-            },
-            {
               "id": "b",
-              "label": "The AI calculated it from industry benchmarks."
+              "label": "The AI calculated it from industry benchmarks for teams like ours."
             },
             {
               "id": "c",
-              "label": "It is a typical figure for a team our size."
+              "label": "It is a typical figure for a finance team of our size and volume."
+            },
+            {
+              "id": "a",
+              "label": "3 hours x 800 invoices x 12 months x $80, plus 11% rework.",
+              "correct": true
             }
           ],
           "reply": {
@@ -2665,12 +2778,12 @@
               "correct": true
             },
             {
-              "id": "b",
-              "label": "Nothing. The team will pick it up."
+              "id": "c",
+              "label": "We will add a budget for it later if adoption turns out slow."
             },
             {
-              "id": "c",
-              "label": "We will add it later if adoption is slow."
+              "id": "b",
+              "label": "Nothing extra. The team will pick it up as they use the tool."
             }
           ],
           "reply": {
@@ -2740,7 +2853,8 @@
         "L6 deck (\"every ROI number against the source data\")",
         "Slide 13 note (\"the mock-CFO challenge is the most valuable part of the lesson\")",
         "Voice: Sarah, the M2 L3 cast voice (ElevenLabs EXAVITQu4vr4xnSDxMaL, stability 0.5)",
-        "Replaces the plain E0 question (R25)"
+        "Replaces the plain E0 question (R25)",
+        "Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes: the right answer is no longer always first and longest"
       ],
       "askPrefix": "Sarah:"
     },
@@ -2904,7 +3018,7 @@
       },
       "hint": "Ask the Pain Owner for time and volume. Use a loaded rate: about 1.5 times base pay.",
       "label": "Your model",
-      "context": "Start with what the work costs today.",
+      "context": "Start with what the work costs today. No data? Make a reasoned assumption and label it.",
       "instruction": "Write the cost baseline of your top opportunity",
       "inputs": [
         {
@@ -2976,7 +3090,8 @@
         "L5 deck slide 6 (baseline: hours x headcount x loaded labor + rework + tooling) and slide 7 (3 h x 800 x 12 x $80 + 11% rework)",
         "Booklet V4 Lesson 5 worksheet phase 1 (baseline lines)",
         "Slide 11 note ($80/hr loaded, about 1.5 times base)",
-        "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content"
+        "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content",
+        "Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes"
       ],
       "goal": "Write the cost baseline of the learner's top opportunity",
       "variants": {
@@ -3069,11 +3184,11 @@
         "label": "Your cost baseline is",
         "store": "roiBase"
       },
-      "buffer": 0.25,
+      "buffer": 0,
       "inputs": [
         {
           "id": "after",
-          "label": "Hours per item with the tool",
+          "label": "Hours per item with the tool, +25%",
           "store": "roiAfter",
           "placeholder": "0.5",
           "demo": 0.5,
@@ -3082,7 +3197,7 @@
         },
         {
           "id": "build",
-          "label": "Build",
+          "label": "Build, +30%",
           "store": "roiBuild",
           "placeholder": "20000",
           "demo": 30000,
@@ -3119,12 +3234,12 @@
       ],
       "fields": [
         {
-          "label": "Cost baseline",
+          "label": "Baseline",
           "store": "roiBase",
           "trackingId": "M2L5_G2_1"
         },
         {
-          "label": "Buffered savings",
+          "label": "Savings",
           "store": "roiSave",
           "trackingId": "M2L5_G2_2"
         },
@@ -3134,7 +3249,7 @@
           "trackingId": "M2L5_G2_3"
         },
         {
-          "label": "Break-even month",
+          "label": "Break-even",
           "store": "roiMonth",
           "trackingId": "M2L5_G2_4"
         }
@@ -3143,7 +3258,7 @@
         "savings": "{n} a year",
         "invest": "{n} year one",
         "month": "Month {n} (savings at half: month {w})",
-        "savingsLabel": "Savings after the 25% buffer",
+        "savingsLabel": "Savings a year",
         "investLabel": "Investment",
         "monthLabel": "Break-even",
         "empty": "Save opens when all five numbers are in.",
@@ -3161,7 +3276,7 @@
         "alt": "Your savings pass the investment in month {n}"
       },
       "feedback": {
-        "saved": "Saved. That is your ROI hypothesis, with its range."
+        "saved": "Saved. Lead with the base case; put the band in a footnote."
       },
       "ground": {
         "kind": "dots"
@@ -3210,7 +3325,9 @@
         "Slide 8 (worst = savings at half)",
         "Home practice m2l5-homework-roi (savings x 0.75, worst at 50%)",
         "FACTS.md decision 4 (savings start after the build)",
-        "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content"
+        "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content",
+        "L5 deck worked example (0.5 hours, \"estimate, with 25 percent buffer\", savings $2.18M) and slide 11 (\"30 percent buffer on build-cost estimates\"): one rule, the buffers sit in the estimates; G2 no longer takes 25% off again. Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes",
+        "L5 deck slide 8 (\"headline = base case, footnote = the band\"). Student-agent review, 10 Dec 2026, second round (Noy: only fixes that are truly good and add no load)"
       ],
       "goal": "Find the break-even month of the learner's own model, with its worst case",
       "variants": {
@@ -3223,23 +3340,23 @@
           "inputs": [
             {
               "id": "after",
-              "label": "Hours per item with the tool",
+              "label": "Hours per item with the tool, +25%",
               "store": "roiAfter",
               "placeholder": "0.5",
               "demo": 0.5,
               "prefix": "",
               "suffix": "h",
-              "help": "One item, with the tool"
+              "help": "With the tool, plus 25%"
             },
             {
               "id": "build",
-              "label": "Build",
+              "label": "Build, +30%",
               "store": "roiBuild",
               "placeholder": "20000",
               "demo": 30000,
               "prefix": "$",
               "suffix": "",
-              "help": "One-time cost"
+              "help": "One-time cost, plus 30%"
             },
             {
               "id": "lic",
@@ -3359,12 +3476,12 @@
       ],
       "fields": [
         {
-          "label": "Leading, weekly",
+          "label": "Leading",
           "store": "kpiLead",
           "trackingId": "M2L5_G3_1"
         },
         {
-          "label": "Lagging, quarterly",
+          "label": "Lagging",
           "store": "kpiLag",
           "trackingId": "M2L5_G3_2"
         },
@@ -3581,7 +3698,7 @@
           "placeholder": "e.g. 22% turnover a year, $30K per replacement"
         },
         {
-          "label": "The change",
+          "label": "Intervention",
           "store": "memoChange",
           "trackingId": "M2L5_H2_2",
           "maxLength": 160,
@@ -3614,12 +3731,12 @@
           "trackingId": "M2L5_H2_1"
         },
         {
-          "label": "The change",
+          "label": "Intervention",
           "store": "memoChange",
           "trackingId": "M2L5_H2_2"
         },
         {
-          "label": "Expected delta",
+          "label": "Delta",
           "store": "memoDelta",
           "trackingId": "M2L5_H2_3"
         }
@@ -3680,7 +3797,8 @@
         "Booklet phase 2 (today-state, intervention, expected delta)",
         "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content",
         "L5 deck slide 9 (\"memos earn time in the room; slides get skimmed\")",
-        "Noy, 7 Dec 2026: sketch 2 approved (F2 and H2 on one memo page)"
+        "Noy, 7 Dec 2026: sketch 2 approved (F2 and H2 on one memo page)",
+        "Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes"
       ],
       "variants": {
         "support": {
@@ -3699,7 +3817,7 @@
               "placeholder": "Today, ..."
             },
             {
-              "label": "The change",
+              "label": "Intervention",
               "store": "memoChange",
               "trackingId": "M2L5_H2_2",
               "maxLength": 160,
@@ -3732,7 +3850,7 @@
               "placeholder": "Where it stands today"
             },
             {
-              "label": "The change",
+              "label": "Intervention",
               "store": "memoChange",
               "trackingId": "M2L5_H2_2",
               "maxLength": 160,
@@ -3820,7 +3938,7 @@
             "store": "roiBase"
           },
           {
-            "label": "Savings after 25% buffer",
+            "label": "Savings a year",
             "store": "roiSave"
           },
           {
@@ -3830,6 +3948,18 @@
           {
             "label": "Break-even",
             "store": "roiMonth"
+          },
+          {
+            "label": "Leading KPI",
+            "store": "kpiLead"
+          },
+          {
+            "label": "Lagging KPI",
+            "store": "kpiLag"
+          },
+          {
+            "label": "Guardrail KPI",
+            "store": "kpiGuard"
           },
           {
             "label": "Memo: today",
@@ -3847,12 +3977,13 @@
             "label": "Memo: calibration",
             "store": "memoCalib"
           }
-        ]
+        ],
+        "note": "Copy adds your case: {n} lines from your model, KPIs and memo."
       },
       "foot": "Use an enterprise AI account, or anonymize: no confidential client data in a consumer account.",
       "fields": [
         {
-          "label": "The three weakest assumptions",
+          "label": "Weakest assumptions",
           "store": "redWeak",
           "trackingId": "M2L5_H3_1",
           "maxLength": 300,
@@ -3860,12 +3991,21 @@
           "placeholder": "What the AI attacked first"
         },
         {
-          "label": "What you will change",
+          "label": "Your fixes",
           "store": "redFix",
           "trackingId": "M2L5_H3_2",
           "maxLength": 300,
           "multiline": true,
           "placeholder": "Before the executive review"
+        },
+        {
+          "label": "Weakest memo claims",
+          "store": "redClaims",
+          "trackingId": "M2L5_H3_4",
+          "maxLength": 200,
+          "multiline": true,
+          "placeholder": "What the AI attacked",
+          "side": "left"
         }
       ],
       "feedback": {
@@ -3892,6 +4032,14 @@
           "scored": false,
           "bloom": "Evaluate",
           "result": "neutral"
+        },
+        {
+          "id": "M2L5_H3_4",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
         }
       ],
       "sources": [
@@ -3899,7 +4047,8 @@
         "L5 deck slide 12 (red team before the room; \"The room becomes execution, not improv.\")",
         "Slide 13 phase 3 (three weakest assumptions, two weakest claims)",
         "Trainer guide front matter (the data rule on every AI Spot)",
-        "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content"
+        "Personal path (Noy, 7 Dec 2026): support and stretch from the same deck slides (6, 7, 5, 10, 12 and 11), no new content",
+        "L5 deck slide 12 (the red-team prompt: three weakest assumptions and two weakest claims). Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes"
       ],
       "goal": "Red-team the learner's own case with the skeptical-CFO prompt",
       "variants": {
@@ -3911,7 +4060,7 @@
           },
           "fields": [
             {
-              "label": "The three weakest assumptions",
+              "label": "Weakest assumptions",
               "store": "redWeak",
               "trackingId": "M2L5_H3_1",
               "maxLength": 300,
@@ -3919,12 +4068,21 @@
               "placeholder": "Assumption 1: ...  Assumption 2: ...  Assumption 3: ..."
             },
             {
-              "label": "What you will change",
+              "label": "Your fixes",
               "store": "redFix",
               "trackingId": "M2L5_H3_2",
               "maxLength": 300,
               "multiline": true,
               "placeholder": "Before the executive review"
+            },
+            {
+              "label": "Weakest memo claims",
+              "store": "redClaims",
+              "trackingId": "M2L5_H3_4",
+              "maxLength": 200,
+              "multiline": true,
+              "placeholder": "What the AI attacked",
+              "side": "left"
             }
           ]
         },
@@ -3937,7 +4095,7 @@
           "prompt": "You are a 30-year skeptical CFO reviewing this case. Identify the three weakest assumptions in the ROI model and the two weakest claims in the memo. Push back on each, hard. Then repeat as a skeptical CIO, legal counsel and CEO, and give the toughest pushback from each.",
           "fields": [
             {
-              "label": "The three weakest assumptions",
+              "label": "Weakest assumptions",
               "store": "redWeak",
               "trackingId": "M2L5_H3_1",
               "maxLength": 300,
@@ -3945,7 +4103,7 @@
               "placeholder": "What the AI attacked first"
             },
             {
-              "label": "What you will change",
+              "label": "Your fixes",
               "store": "redFix",
               "trackingId": "M2L5_H3_2",
               "maxLength": 300,
@@ -3953,12 +4111,20 @@
               "placeholder": "Before the executive review"
             },
             {
-              "label": "The toughest pushback from another role",
+              "label": "Toughest other role",
               "store": "redRole",
               "trackingId": "M2L5_H3_3",
               "maxLength": 200,
               "multiline": true,
-              "placeholder": "Which role, and what it asked",
+              "placeholder": "Which role, and what it asked"
+            },
+            {
+              "label": "Weakest memo claims",
+              "store": "redClaims",
+              "trackingId": "M2L5_H3_4",
+              "maxLength": 200,
+              "multiline": true,
+              "placeholder": "What the AI attacked",
               "side": "left"
             }
           ],
@@ -3986,6 +4152,14 @@
               "scored": false,
               "bloom": "Evaluate",
               "result": "neutral"
+            },
+            {
+              "id": "M2L5_H3_4",
+              "type": "fill-in",
+              "correctResponse": null,
+              "scored": false,
+              "bloom": "Evaluate",
+              "result": "neutral"
             }
           ]
         }
@@ -4005,25 +4179,35 @@
         "tip": "Paste your numbers, finish the memo, run the red team, then save the PDF."
       },
       "hint": "Paste your numbers, finish the memo, run the red team, then save the PDF.",
-      "instruction": "Open your home practice and paste what you wrote",
+      "instruction": "Open your home practice and paste your work",
       "eyebrow": "Home practice",
-      "chip": "Before the next lesson",
+      "chip": "Before Lesson 6",
       "handoff": {
         "href": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/m2l5-homework-roi/",
         "rel": "noopener"
       },
       "copyCards": {
-        "label": "Copy into your home practice",
+        "label": "Copy into the home practice",
         "cards": [
           {
             "id": "model",
             "from": "G2",
-            "label": "Your ROI model"
+            "label": "ROI model"
           },
           {
             "id": "memo",
             "from": "H2",
-            "label": "Your memo"
+            "label": "Memo"
+          },
+          {
+            "id": "kpis",
+            "from": "G3",
+            "label": "KPIs"
+          },
+          {
+            "id": "red",
+            "from": "H3",
+            "label": "Red team"
           }
         ]
       },
@@ -4036,13 +4220,14 @@
       "sources": [
         "Existing home practice page m2l5-homework-roi (models for the top three, the memo, the skeptical-CFO red team, Save as PDF, hand in on the LMS)",
         "Trainer guide Lesson 5 home practice",
-        "L5 deck slide 14 (bring your top-three models and the memo)"
+        "L5 deck slide 14 (bring your top-three models and the memo)",
+        "Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes"
       ]
     },
     {
       "id": "F4",
       "chapter": "ch7",
-      "template": "opener",
+      "template": "closeOpener",
       "statement": true,
       "presentation": true,
       "step": {
@@ -4057,7 +4242,7 @@
       "hint": "Bring your three models and the memo. The next lesson turns them into ten slides.",
       "instruction": "The math is the credibility floor. The story is the ceiling",
       "label": "Next lesson",
-      "lead": "Bring your three models and your memo. The next lesson turns them into the ten slides that get budget approved.",
+      "lead": "Bring your model and your memo. The next lesson turns them into the ten slides that get budget approved.",
       "points": [],
       "ground": {
         "kind": "full"
@@ -4073,7 +4258,8 @@
       },
       "sources": [
         "L5 deck slide 14 (\"The math is the credibility floor. The story is the credibility ceiling.\" and the bridge to L6)",
-        "L6 deck slide 10 (the ten slides)"
+        "L6 deck slide 10 (the ten slides)",
+        "Walk, 10 Dec 2026: the lesson never finished (no final check); F4 now finishes it, as M2 L3's bridge does"
       ]
     },
     {

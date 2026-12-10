@@ -7,10 +7,10 @@
 // Content: label, context, instruction, invest, savingsYear, months, sliders { share { label, min, max, step, value },
 // build { label, min, max, value, unit, unitOne } }, readout, chart { save, invest, month, mark, alt }, tasks [{ text,
 // share, build, done }], taskLabel ("Try {i} of {n}"), keyLine.
-import { h } from '../src/util.js?v=77705c8d';
-import { glyph } from '../src/icons.js?v=77705c8d';
-import { layout } from '../src/templates/stage.js?v=77705c8d';
-import { roiChart, money } from './roiChart.js?v=77705c8d';
+import { h } from '../src/util.js?v=712094d7';
+import { glyph } from '../src/icons.js?v=712094d7';
+import { layout } from '../src/templates/stage.js?v=712094d7';
+import { roiChart, money } from './roiChart.js?v=712094d7';
 
 export const breakEven = {
   scene: () => 'focus',
@@ -66,7 +66,7 @@ export const breakEven = {
       if (task >= T.length) return;
       const t = T[task];
       if (p === t.share && b === t.build) {
-        zones.setFeedback({ state: 'correct', text: t.done });
+        zones.setFeedback({ state: 'neutral', tone: 'correct', text: t.done });
         task += 1;
         if (task >= T.length) finish(false);
         else setTimeout(() => showTask(false), 0);

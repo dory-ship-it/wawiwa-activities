@@ -14,11 +14,11 @@
 // 74 high from 16, node columns 97.5 apart from 145, step boxes 84 x 42, events r 14, gateway 22.
 // Tracking (label): one matching interaction, by each label's one-character code (SCORM 1.2 matching:
 // "s.a,g.b,e.c"): kit 0.2.0 the FINAL places (two checks); mode "instant" each label's FIRST target.
-import { h, fmt, reducedMotion } from '../util.js?v=77705c8d';
-import { glyph } from '../icons.js?v=77705c8d';
-import { frame } from './stage.js?v=77705c8d';
-import { dragDrop } from '../drag.js?v=77705c8d';
-import { checkButton } from './decision.js?v=77705c8d'; // (kit 0.2.0: Check is back, the two-check flow)
+import { h, fmt, reducedMotion } from '../util.js?v=712094d7';
+import { glyph } from '../icons.js?v=712094d7';
+import { frame } from './stage.js?v=712094d7';
+import { dragDrop } from '../drag.js?v=712094d7';
+import { checkButton } from './decision.js?v=712094d7'; // (kit 0.2.0: Check is back, the two-check flow)
 
 const U = 1.28; // stage px per diagram unit
 const G = { W: 600, H: 254, PAD: 16, LANE: 74, HEAD: 96, X0: 145, PITCH: 97.5, STEP_W: 84, STEP_H: 42, R: 14, GATE: 22 };
@@ -68,7 +68,10 @@ export function diagram(dg) {
     return [at(h('span', { class: 'w-bpmn-label' }, n.label), x + 8, y + G.GATE, 90)];
   });
   const branches = dg.edges.filter((e) => e.label).map((e) => at(h('span', { class: 'w-bpmn-branch' }, e.label), pos[e.from].x + e.labelAt[0], pos[e.from].y + e.labelAt[1]));
-  const box = h('div', { class: 'w-bpmn', role: 'img', 'aria-label': dg.alt }, lanes, rule, svg, labels, branches);
+  // kit 0.3.3: the lane rows and the role rule are the drawing's ground, one layer under everything drawn on it (a
+  // marker or a placed label may sit across a lane's line, as a pin on a chart does)
+  const ground = h('div', { class: 'w-bpmn-lanes' }, lanes, rule);
+  const box = h('div', { class: 'w-bpmn', role: 'img', 'aria-label': dg.alt }, ground, svg, labels, branches);
   return { el: box, box };
 }
 
@@ -82,10 +85,11 @@ export const bpmn = {
 function keyIdea(ctx) {
   const { screen, content, zones } = ctx;
   const d = diagram(content.diagrams[screen.diagram]);
-  screen.key.forEach((k, i) => {
+  const markers = screen.key.map((k, i) => {
     const m = h('span', { class: 'w-bpmn-marker', 'aria-hidden': 'true' }, String(k.n));
     Object.assign(m.style, { left: px(k.marker[0]), top: px(k.marker[1]), animationDelay: 300 + i * 450 + 'ms' });
     d.box.append(m);
+    return m;
   });
   const keyList = h('ol', { class: 'w-bpmn-key' }, screen.key.map((k) => {
     const c = k.text.indexOf(': ');
@@ -96,6 +100,20 @@ function keyIdea(ctx) {
     head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'learn', action: screen.text || null },
     body: h('div', { class: 'w-board w-board-key' }, d.el, keyList),
   });
+  // kit 0.3.3: a marker never covers the diagram's words (EAI M1 L4 S05a: "2" sat on the branch label "Yes"); once the
+  // fonts are in, a marker over a step, a node's label or a branch label moves up just clear of it (below it if there is
+  // no room above). Layout boxes (offset*), so the markers' entrance animation does not count.
+  const words = () => [...d.box.querySelectorAll('.w-bpmn-step, .w-bpmn-label, .w-bpmn-branch')];
+  const hit = (a, b) => a.offsetLeft < b.offsetLeft + b.offsetWidth && b.offsetLeft < a.offsetLeft + a.offsetWidth
+    && a.offsetTop < b.offsetTop + b.offsetHeight && b.offsetTop < a.offsetTop + a.offsetHeight;
+  const clearWords = () => markers.forEach((m) => {
+    for (const w of words()) {
+      if (!hit(m, w)) continue;
+      const up = w.offsetTop - m.offsetHeight - 4;
+      m.style.top = (up >= 0 ? up : w.offsetTop + w.offsetHeight + 4) + 'px';
+    }
+  });
+  document.fonts.ready.then(() => { if (d.box.isConnected) clearWords(); });
 }
 
 /* ---------- label (S05b) ---------- */

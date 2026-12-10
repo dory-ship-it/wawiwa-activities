@@ -7,10 +7,10 @@
 // placeholder, demo }, pattern { label, store, trackingId, options [] }, lines [{ label, store, trackingId, maxLength,
 // placeholder, demo }] (the memo's lines; the personal path's stretch adds a fourth), fields (every stored part with its
 // label, for the home-practice copy card), feedback { saved, empty }.
-import { h } from '../src/util.js?v=77705c8d';
-import { glyph } from '../src/icons.js?v=77705c8d';
-import { layout } from '../src/templates/stage.js?v=77705c8d';
-import { scaleOf } from '../src/ghost.js?v=77705c8d';
+import { h } from '../src/util.js?v=712094d7';
+import { glyph } from '../src/icons.js?v=712094d7';
+import { layout } from '../src/templates/stage.js?v=712094d7';
+import { scaleOf } from '../src/ghost.js?v=712094d7';
 
 export const memoPage = {
   scene: () => 'focus',

@@ -74,6 +74,7 @@ export const STATES = [
   ['G2', 'filled', async (p) => { await go(p, 'G1'); await sleep(600); await baseline(p); await go(p, 'G2'); await sleep(800); await shift(p); await typeIn(p, { after: 0.5, build: 20000, lic: 60000, change: 40000, months: 1 }); await sleep(500); }],
   ['G2', 'no change budget', async (p) => { await go(p, 'G1'); await sleep(600); await baseline(p); await go(p, 'G2'); await sleep(800); await shift(p); await typeIn(p, { after: 0.5, build: 20000, lic: 60000, change: 0, months: 1 }); await sleep(500); }],
   ['G3', 'empty', shift],
+  ['G3', 'saved', async (p) => { await shift(p); await p.evaluate(() => document.querySelectorAll('.m-kt-tile').forEach((t) => t.querySelector('.m-kt-chip').click())); await click(p, '[data-action="save"]:not([disabled])'); await sleep(900); }],
   ['G3', 'chips used', async (p) => { await shift(p); await p.evaluate(() => document.querySelectorAll('.m-kt-tile').forEach((t) => t.querySelector('.m-kt-chip').click())); await sleep(300); }],
   /* personal path: each adaptive screen on its other two levels (?debug=1&level=, never seen by a learner) */
   ...['support', 'stretch'].flatMap((lv) => [
@@ -87,6 +88,8 @@ export const STATES = [
   ['W7', 'opener', async (p) => { await shift(p); await sleep(1500); }],
   ['H2', 'empty', shift],
   ['H2', 'filled', async (p) => { await shift(p); await p.evaluate(() => { const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }; set(document.querySelector('.m-mp-re'), 'Contract renewal reminders'); document.querySelectorAll('.m-mp-chip')[1].click(); ['22% turnover a year, $30K per replacement', 'The tool takes the routine renewals off the team', 'Turnover down 4 to 6 points in 18 months'].forEach((v, i) => set(document.querySelectorAll('.m-mp-line')[i], v)); }); await sleep(300); }],
+  ['H2', 'saved', async (p) => { await shift(p); await p.evaluate(() => { const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }; set(document.querySelector('.m-mp-re'), 'Contract renewal reminders'); document.querySelectorAll('.m-mp-chip')[1].click(); document.querySelectorAll('.m-mp-line').forEach((el, i) => set(el, ['22% turnover a year', 'The tool takes the routine renewals', 'Turnover down 4 to 6 points', 'Within 10%'][i])); }); await click(p, '[data-action="save"]:not([disabled])'); await sleep(900); }],
+  ['A3', 'sorted', async (p) => { await shift(p); await deck(p, ['cm', 'cm', 'cm', 'roi', 'roi']); await click(p, '[data-action="check"]:not([disabled])'); await sleep(1200); }],
   ['H3', 'empty', shift],
   ['F3', 'arrival', shift],
   ['F4', 'close', async (p) => { await shift(p); await sleep(1500); }],

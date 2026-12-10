@@ -33,7 +33,7 @@ const ANSWER = R.answerScreen || C.lesson.slice.find((id) => { const s = C.scree
 const answerOn = R.answer || (ANSWER ? async (p) => { await p.click('.w-opt[data-id="b"]'); await p.click('[data-action="check"]'); }
   : async (p) => { await p.click((await p.$('[data-action="start"]')) ? '[data-action="start"]' : '.w-next'); });
 const ANSWER_ID = ANSWER ? C.screens.find((s) => s.id === ANSWER).tracking[0].id : null;
-if (!ANSWER) console.log('  note: no graded one-answer decision in this lesson (tests/review.mjs may name answerScreen): the run's state comes from one step forward');
+if (!ANSWER) console.log('  note: no graded one-answer decision in this lesson (tests/review.mjs may name answerScreen): the state of the run comes from one step forward');
 const S = Object.fromEntries(C.screens.map((s) => [s.id, s]));
 const MOCK = readFileSync(join(ROOT, 'tools', 'scorm-mock.js'), 'utf8');
 const fails = [];

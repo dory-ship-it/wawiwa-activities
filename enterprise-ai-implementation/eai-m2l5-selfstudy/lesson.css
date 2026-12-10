@@ -2158,12 +2158,12 @@
 .m-vc-bar-track { height: 10px; border-radius: 5px; background: var(--wl-line); overflow: hidden; }
 .m-vc-bar-track i { display: block; height: 100%; width: var(--w); border-radius: 5px; background: var(--wl-coral); }
 .m-vc-bar-track i[data-n="1"] { background: var(--wl-teal-ink); }
-.m-vc-bar b { font-size: 13px; color: var(--wl-ink); }
+.m-vc-bar b { font-size: 14px; color: var(--wl-ink); }
 .m-vc-draw { width: 100%; height: 70px; }
 .m-vc-axis { stroke: var(--wl-card-line); stroke-width: 1.5; }
 .m-vc-slow { fill: none; stroke: var(--wl-card-line); stroke-width: 3; stroke-dasharray: 5 5; }
 .m-vc-fast { fill: none; stroke: var(--wl-teal-ink); stroke-width: 3.5; stroke-linecap: round; }
-.m-vc-t-slow, .m-vc-t-fast { font: 700 13px var(--wl-font-ui); }
+.m-vc-t-slow, .m-vc-t-fast { font: 700 14px var(--wl-font-ui); }
 .m-vc-t-slow { fill: var(--wl-text-2); }
 .m-vc-t-fast { fill: var(--wl-teal-ink); }
 .m-vc-voice { display: flex; gap: 8px; align-items: flex-start; margin-top: 2px; font: 600 13.5px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
@@ -2234,3 +2234,68 @@
 .m-gs-foot .w-instruction { margin: 0; font: 700 20px/1.2 var(--wl-font-ui); color: var(--wl-white); white-space: nowrap; }
 .m-gs-band { flex: 1; min-width: 0; }
 .m-gs-band .w-band { position: static; width: auto; margin: 0; }
+
+/* ---------- test:fit round (10 Dec 2026): every control at least 44 px, no text under 14 px, readable contrast ---------- */
+.m-wish-chip .m-wish-add { color: var(--wl-white); }
+.m-be-range { height: 44px; }
+.m-rt-row { min-height: 44px; }
+.m-vc-flip { min-height: 44px; }
+.m-vc-play, .m-cr-play { width: 44px; height: 44px; min-width: 44px; }
+.m-vc-bar, .m-vc-axis, .m-vc-draw text, .m-vc-draw span { font-size: 14px; }
+.m-pn-part { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; }
+.m-kt-chip, .m-mp-chip { min-height: 44px; display: inline-flex; align-items: center; }
+.m-mp-re { min-height: 44px; }
+.m-rb-help { font-size: 14px; }
+/* the chart's words are drawn in white (fill); the CSS colour says so too, so the contrast check reads them right */
+.m-rc-axis text, .m-rc-legend text, .m-rc-tag { color: var(--wl-white); }.m-vc-bar *, .m-vc-bar-label { font-size: 14px; }
+/* D1: a bottom-row card opens upward over the card above it; that card steps out of the way while it is covered */
+.m-vc-grid:has(> .m-vc-card:nth-child(5)[data-open="true"]) > .m-vc-card:nth-child(1),
+.m-vc-grid:has(> .m-vc-card:nth-child(6)[data-open="true"]) > .m-vc-card:nth-child(2),
+.m-vc-grid:has(> .m-vc-card:nth-child(7)[data-open="true"]) > .m-vc-card:nth-child(3),
+.m-vc-grid:has(> .m-vc-card:nth-child(8)[data-open="true"]) > .m-vc-card:nth-child(4) { visibility: hidden; }
+/* G2: with the help lines (support) or the change-budget notice the sheet ran under Previous / Next: tighter results */
+.m-rb-form[data-part="payback"] .m-rb-out { margin-top: 6px; gap: 4px; }
+.m-rb-form[data-part="payback"] .m-rb-row { padding: 4px 12px; }
+.m-rb-form[data-part="payback"] .m-rb-label { min-height: 32px; }/* spacing round (10 Dec 2026): nothing runs into the nav row or the top bar after the 44 px targets */
+.m-be-panel { gap: 6px; padding: 14px 20px; }
+.m-be-task { font-size: 18px; }
+.m-mp-line { min-height: 60px; }
+.m-mp-page { gap: 8px; padding: 14px 26px 16px; }
+.w-main[data-layout="cfoRoom"] .m-cr-wrap, .w-main[data-layout="cfoRoom"] > .m-cr-grid { bottom: 100px; }
+.m-cr-panel { gap: 8px; padding: 16px 22px; }.w-main[data-layout="breakEven"] .m-be-wrap { align-items: start; }
+.m-be-panel { align-self: start; }/* C1b: with 44 px sliders the done panel ran 18 px into Previous / Next: slider rows tighter (the hit area stays 44 px) */
+.m-be-slider { row-gap: 0; }
+.m-be-range { margin: -6px 0 -8px; }
+.m-be-panel .w-band { margin-top: -2px; }/* G2 (support) and H3 (stretch) reached the top bar: the sheet a little tighter at top and bottom, the body a little higher */
+.w-sheet:has(.m-pr-two), .w-sheet:has(.m-rb-form[data-part="payback"]) { padding-top: 18px; padding-bottom: 16px; }
+.m-pr-two { margin-top: -10px; }/* kit 0.3.x places the main region under the top bar (81 px lower than before): G3 and H2 take the room between the
+   heading and Previous / Next again, so the 44 px chips and the "Saved" card fit and never cover the buttons */
+.w-main[data-layout="kpiTiles"] .m-kt-wrap { top: 203px; bottom: 71px; }
+.w-main[data-layout="memoPage"] .m-mp-wrap { top: 190px; bottom: 71px; }
+.m-kt-bar { align-items: flex-end; }
+.m-kt-chips { gap: 6px; }
+.m-kt-chip { padding: 0 10px; font-size: 14px; }
+/* the saved card and the longer CFO-room answers: a little more room above Previous / Next */
+.w-main[data-layout="kpiTiles"] .m-kt-wrap, .w-main[data-layout="memoPage"] .m-mp-wrap { bottom: 82px; }
+.m-kt-band .w-strip, .m-mp-wrap .w-strip { padding-top: 6px; padding-bottom: 6px; }
+.w-main[data-layout="cfoRoom"] .m-cr-wrap { bottom: 106px; }
+/* H3 with four fields (stretch): shorter boxes, the prompt scrolls inside its card */
+.m-pr-side .w-input { min-height: 46px; height: 46px; }
+.m-pr-card { max-height: 300px; overflow: auto; }
+.m-cr-opt { min-height: 44px; padding: 6px 12px; font-size: 16px; line-height: 1.3; }
+.m-kt-tile { gap: 6px; padding: 12px 16px; }
+.m-kt-in { height: 46px; }
+.m-mp-line { min-height: 52px; }
+.m-mp-page { gap: 6px; }.m-mp-line { min-height: 46px; }
+.m-mp-head { padding-bottom: 4px; }
+.m-pr-card { max-height: 260px; }
+.w-sheet:has(.m-rb-form[data-part="payback"]) { padding-top: 12px; padding-bottom: 12px; }.m-pr-card { max-height: 220px; }
+.m-rb-form[data-part="payback"] .m-rb-fields { gap: 4px 12px; }
+.w-main[data-layout="memoPage"] .m-mp-wrap { bottom: 92px; }.m-pr-side { gap: 6px; }
+.m-pr-side .w-actionbar { margin-top: 0; }.w-main[data-layout="memoPage"] .m-mp-wrap { top: 166px; }.w-main[data-layout="memoPage"] .m-mp-wrap { top: 184px; }
+.m-mp-line { min-height: 40px; }
+.m-mp-page { padding-top: 10px; padding-bottom: 12px; }/* F3: four copy cards (the KPIs and the red team added) in one row, so the sheet stays under the top bar */
+.w-main .w-copy-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* H3: the line that says what Copy adds (the learner's rows are in the copied text, not on the card) */
+.m-pr-adds { margin: 0; padding: 6px 16px 10px; font: 600 14px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.m-pr-card { max-height: none; }

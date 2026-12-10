@@ -353,7 +353,8 @@ export function measureRules() {
       const R = rel(c.getBoundingClientRect());
       if (R.b - R.t < 1) continue;
       if (R.b - R.t > 60 || R.t < H.b - 1 || R.t - headB > 40 || !(R.r > H.l + 1 && R.l < H.r - 1)) break;
-      if (blocks.some((p) => c.contains(p.el) && p.box && !chip(p))) break;
+      // (kit 0.3.3: an icon inside a chip is part of the chip: the result's "Passed" chip with its check icon is a head line)
+      if (blocks.some((p) => c.contains(p.el) && p.box && !chip(p) && !blocks.some((q) => q !== p && chip(q) && q.el.contains(p.el)))) break;
       headLines.add(c); headB = Math.max(headB, R.b);
       if (headLines.size >= 3) break;
     }

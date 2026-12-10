@@ -2538,7 +2538,47 @@ a.w-btn { text-decoration: none; }
 .w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tile[data-open="true"] { background: var(--wl-o1-ground, var(--wl-navy)); border-color: var(--wl-turquoise); }
 .w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tile[data-open="true"] .w-tile-text { color: var(--wl-white); }
 .w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tile[data-open="true"] .w-tile-open-title { color: var(--wl-aqua-text); }
-.w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile:not([data-open="true"]) { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(160deg, var(--wl-white), var(--wl-keypill-bg)); }
+.w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile:not([data-open="true"]) { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(160deg, var(--wl-white), var(--wl-keypill-bg)); background-color: var(--wl-keypill-bg); }
 .w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile:not([data-open="true"]) .w-tile-icon-wrap { display: none; }
 .w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile:not([data-open="true"]) .w-tile-title { font-size: 22px; }
 .w-stage:not([data-styles~="plain-tiles"]) .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile:not([data-open="true"]) .w-tile-row { position: absolute; top: 10px; right: 10px; }
+
+/* ==================== kit 0.3.3: the types EAI M1 L4 uses that no other lesson on the kit exercised ====================
+   Found by its overflow check and walk after the 0.3.2 sync (10 problem states became 41). One rule per type, no screen id. */
+/* explorer: a closed flip tile's gradient has a solid colour under it (its light end), so a contrast check reads the ink
+   label against the tile, not against the stage ground (above, background-color); an open tile's title keeps clear of its
+   check badge in the corner (25.6 px at 10.24 px from the edge: "Success metric: baseline an..." ran under it) */
+.w-tile[data-open="true"]:has(.w-tile-disc:not(:empty)) .w-tile-open-title { padding-right: 24px; }
+
+/* decision cases: in the frame. Since 0.3.0 the panel h1 (38.4 px) and the 32 px under the head made the column 566 px
+   high, centred on the stage, so with five answers and the feedback card its heading ran under the bar. The column now
+   spans the frame's body (30 px under the bar to 24 px over the nav row), its rows centred in it; the 32 px under the
+   head is the only gap above the answers (no extra row gap), the feedback card keeps its own 16 px, the answers sit 8 px
+   apart with 2.4 px less padding top and bottom. */
+.w-stage .w-main > .w-sheet-cases.w-sheet-focus { top: var(--wl-frame-top); bottom: var(--wl-frame-bottom); transform: none; row-gap: 0; align-content: safe center; }
+.w-stage .w-sheet-cases .w-options { gap: 8px; }
+.w-stage .w-sheet-cases .w-ans { min-height: 54px; padding-top: 4px; padding-bottom: 4px; }
+
+/* bpmn: the lane rows and the role rule are one ground layer of the drawing (bpmn.js .w-bpmn-lanes), under the steps,
+   labels, markers and places drawn on it */
+.w-bpmn-lanes { inset: 0; }
+.w-bpmn-lanes > * { position: absolute; }
+
+/* input with its heading over the panel (.w-open, the soft tone's one panel): 32 px from the head (heading, context tag,
+   the homework link) to the fields' panel, as under every head (CPY-08; it was 20.48). On the soft tone the panel gives
+   that back in its own padding, the heading's top margin and the action bar's, so it stays 8 px or more under the bar. */
+.w-main > .w-open { gap: var(--wl-head-gap); }
+.w-stage[data-tone="soft"] .w-main > .w-open { padding-top: 20px; padding-bottom: 22px; }
+.w-stage[data-tone="soft"] .w-open-head .w-head-q { margin-top: 0; }
+.w-stage[data-tone="soft"] .w-open .w-sheet-open .w-actionbar { margin-top: 14px; }
+
+/* text that sits straight on a photo ground gets a solid chip under it (ACC-01, LAY-26: measured against the brightest
+   part of the photo behind it):
+   - sortDeck's counter ("1 of 6") on a small white chip under the deck (4.04:1 on a bright patch of the light wash);
+   - keyColumns' row captions on the dark blur ("Good fit", "Poor fit") on a chip of the dark ground (4.04:1);
+   - the head's key pill and context tag on a dark photo: their 10 % white tint over the dark ground's own colour, not over
+     the photo (K4's "Key idea" read 4.28:1) */
+.w-stage .w-main .w-sdeck .w-deck-count { width: fit-content; margin: 12.8px auto 0; padding: 2px 10px; border-radius: 999px; background: var(--wl-white); color: var(--wl-text-2); }
+.w-stage[data-ground="darkblur"] .w-kcol .w-fig-caption { width: fit-content; padding: 3px 10px; border-radius: 8px; background: var(--wl-o1-ground); }
+.w-stage:is([data-ground="darkblur"], [data-ground="full"]) .w-head .w-key-label { background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)), var(--wl-o1-ground); }
+.w-stage:is([data-ground="darkblur"], [data-ground="full"])[data-ground]:not([data-styles~="case-heading"]) .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-context { background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)), var(--wl-o1-ground); }

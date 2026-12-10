@@ -5,10 +5,11 @@
 // run reaches the end the game posts { type: 'wawiwa-game', event: 'end', filled } to this page: the screen completes and
 // Next unlocks. Kit note: needs frame-src 'self' in index.html (asked of the kit session, 7 Dec 2026).
 // Content: label, instruction, hint, game { src, title, poster, files [] (every file of the export, for the SCORM
-// package) }, play (button text), store, feedback { done }.
-import { h } from '../src/util.js?v=77705c8d';
-import { glyph, icon } from '../src/icons.js?v=77705c8d';
-import { layout } from '../src/templates/stage.js?v=77705c8d';
+// package) }, play (button text), store, feedback { done, started }, unlockOnPlay (student-agent review, 10 Dec 2026,
+// Noy approved: the game is not scored, so Next opens when the learner presses Play; the end message still says so).
+import { h } from '../src/util.js?v=712094d7';
+import { glyph, icon } from '../src/icons.js?v=712094d7';
+import { layout } from '../src/templates/stage.js?v=712094d7';
 
 export const gameStage = {
   scene: () => 'focus',
@@ -26,7 +27,19 @@ export const gameStage = {
       frame = h('iframe', { class: 'm-gs-frame', src: G.src, title: G.title, allow: 'fullscreen; autoplay' });
       box.append(frame);
       cover.remove();
-      frame.addEventListener('load', () => { try { frame.focus(); } catch { /* cross-origin: the click inside focuses it */ } });
+      frame.addEventListener('load', () => {
+        try {
+          frame.focus();
+          // the game keeps the keyboard: Escape hands it back to the lesson (same origin, so the frame's window is ours)
+          frame.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); frame.blur(); (document.querySelector('.w-next:not([data-locked="true"])') || document.querySelector('.w-next'))?.focus(); } }, true);
+        } catch { /* cross-origin: the click inside focuses it */ }
+      });
+      if (screen.unlockOnPlay && !ended) {
+        ctx.store.set(screen.store + 'Played', '1');
+        ctx.complete();
+        zones.setFeedback({ state: 'neutral', tone: 'correct', text: screen.feedback.started || screen.feedback.done });
+        ctx.unlockNext({ focus: false });
+      }
     });
     let ended = false;
     const done = (focus) => { zones.setFeedback({ state: 'neutral', tone: 'correct', text: screen.feedback.done }); ctx.unlockNext({ focus }); };
@@ -46,6 +59,7 @@ export const gameStage = {
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
     if (ctx.store.get(screen.store) != null && ctx.store.get(screen.store) !== '') { ended = true; done(false); }
+    else if (screen.unlockOnPlay && ctx.store.get(screen.store + 'Played')) { ctx.unlockNext({ focus: false }); }
     return { unmount() { window.removeEventListener('message', onMsg); if (frame) frame.src = 'about:blank'; } };
   },
 };
