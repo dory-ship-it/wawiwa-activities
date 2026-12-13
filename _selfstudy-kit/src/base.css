@@ -2898,3 +2898,8 @@ a.w-btn { text-decoration: none; }
 .w-main[data-layout="tiles"] .w-tiles[data-few="true"] { grid-template-columns: repeat(var(--tiles-n, 3), minmax(0, 360px)); justify-content: center; }
 .w-main[data-layout="tiles"] .w-tiles[data-few="true"] .w-tile { min-height: 264px; }
 .w-main[data-layout="tiles"] > .w-body:has(> .w-tiles[data-few="true"]) { justify-content: center; }
+/* kit 0.3.13 (DM M4 L1 A1): few plain tiles, closed: the tile's icon over its title and a small cue line ("Click to open");
+   the icon sits in the flow above the title (the face is centred), both hidden once the tile is open */
+.w-tile-bigicon, .w-tile-cue { display: none; }
+.w-main[data-layout="tiles"] .w-tiles[data-few="true"]:not([data-phase="answer"]) .w-tile:not([data-open="true"]) .w-tile-bigicon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; margin-bottom: 14px; color: var(--wl-white); background: var(--wl-teal-ink); order: -1; }
+.w-main[data-layout="tiles"] .w-tiles[data-few="true"]:not([data-phase="answer"]) .w-tile:not([data-open="true"]) .w-tile-cue { display: block; margin-top: 10px; font: 600 15px/1.2 var(--wl-font-ui); color: var(--wl-teal-ink); }.w-tile-bigicon .w-tile-icon, .w-tile-bigicon svg { color: var(--wl-white); }

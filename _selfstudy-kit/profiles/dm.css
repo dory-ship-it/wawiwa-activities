@@ -1051,3 +1051,9 @@
 .d2-panel[data-compact="true"] .d2-opts { gap: 6px; }
 .d2-panel[data-compact="true"] .d2-opt { min-height: 42px; padding-top: 5px; padding-bottom: 5px; }
 .d2-panel[data-compact="true"] .d2-opt-mark { width: 26px; height: 26px; }
+/* kit 0.3.13 (DM M4 L1 B1): a quiz feedback past two lines puts "Next round" under its text (no lone first word), as dataTable */
+.d2-quiz[data-fb-stack="true"] .w-strip { flex-wrap: wrap; }
+.d2-quiz[data-fb-stack="true"] .w-strip-body { flex: 1 1 calc(100% - 60px); }
+.d2-quiz[data-fb-stack="true"] .w-band-actions { flex: 1 0 100%; padding-left: 46px; align-items: flex-start; }
+.d2-panel[data-compact="true"] > .d2-fb-in { margin-top: 12px; }
+.d2-panel[data-compact="true"] > .d2-fb-in .w-strip { margin-top: 0; }

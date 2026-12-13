@@ -1,5 +1,19 @@
 # Kit changelog
 
+## 0.3.13, 13 Dec 2026: two fresh-eyes notes from DM M4 L1 (explorer few tiles, quiz feedback)
+
+1. **explorer, two or three plain tiles, closed**: the face showed the title only (about 60 % empty, nothing said it
+   opens). Now the tile's `icon` stands over its title in a teal disc, and a small cue line under it
+   (`ui.explorer.cue`, "Click to open"); both leave when the tile opens. Tiles with photos and four or more tiles are
+   unchanged.
+2. **explorer icons**: a tile's `icon` may name a line icon of the set as well as a glyph (check accepts both); the tile
+   drew only glyphs, so `user` or `search` showed a "?". Both kinds draw now.
+3. **quiz feedback**: a feedback text that runs past two lines beside "Next round" (its first line held one word) puts the
+   button under the text, as dataTable; in a compact round the feedback sits 12 px under the answers.
+
+Tested: DM M4 L1 copy, all 105 states: 0 problems (one warning, B1 round 5: the panel 2 px from the nav row); EAI M1 L4
+S07, DM M2 L2 S15B, EAI M2 L5 D1, EAI M3 L1 A3 and B3: 0 problems.
+
 ## 0.3.12, 13 Dec 2026: four layout gaps from DM M4 L1 (nothing on the nav row)
 
 Reported by the DM M4 L1 session from check:overflow; each reproduced on a copy of that lesson, fixed here, then the
