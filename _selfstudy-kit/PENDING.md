@@ -3,6 +3,14 @@
 Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, then delete the line.
 (Kit 0.3.6, 13 Dec 2026, applied the seven gaps EAI M3 L1 reported: see CHANGELOG 0.3.6.)
 
+- From the sweep of Noy's notes in the lesson sessions (13 Dec 2026; full table in the manager's notes):
+  (1) the recurring case card (CRK-21: M2 L3's opportunity card, M3 L1's readiness card) is copied between lessons as
+  `templates/card.js`: make it a kit type, through the frame, so the heading gap and proportions are the kit's;
+  (2) a lesson template moved onto `frame()` changed its heading size (M2 L5 "88% of AI pilots", the CFO room):
+  check-rules warns when a lesson template's h1 is not one of the three frame sizes for its kind (focus 56.32, panel
+  38.4, stage 33.28);
+  (3) an invisible layer over a button (M3 L1 O2) passed every test: in lib.mjs, for every visible button of a state,
+  `elementFromPoint` at its centre must be the button or inside it (CRK-22).
 - Lesson items found through the kit (not kit code; the owner session fixes them at its next sync or pass):
   EAI M2 L3 `templates/card.js`: the tab sits 14 px under the heading (CPY-08: 32); its templates import kit modules
   with `?v=X` (aiFlags.js loads a second copy of util.js etc.): kit 0.3.6's stamp fixes that once M2 L3 syncs.

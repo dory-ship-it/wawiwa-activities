@@ -42,6 +42,8 @@ import { gauge } from './templates/gauge.js?v=c6cd176a';
 import { podcastStage } from './templates/podcastStage.js?v=c6cd176a';
 // kit 0.2.11: the reveal game (CATALOG.md: revealGame)
 import { revealGame } from './templates/revealGame.js?v=c6cd176a';
+// kit 0.3.7: the table that opens, new look (CATALOG.md: openTable)
+import { openTable } from './templates/openTable.js?v=c6cd176a';
 import { loadConfig, cfg } from './config.js?v=c6cd176a';
 import { shell } from './templates/stage.js?v=c6cd176a';
 import { registerWords } from './review/words.js?v=c6cd176a';
@@ -65,7 +67,9 @@ const TEMPLATES = { decision, input, sortDeck, bpmn, flags, explorer, video, han
   // kit 0.2.10 (Noy, 3 Dec 2026)
   podcastStage,
   // kit 0.2.11 (Noy, 6 Dec 2026)
-  revealGame };
+  revealGame,
+  // kit 0.3.7 (Noy, 13 Dec 2026, DM M4 L1)
+  openTable };
 
 // the content file named in kit.json, fetched fresh (cache: 'no-cache': the browser asks the server every
 // time whether it changed; tools/stamp.mjs stamps the code, not the content). Shared with src/review/page.js.
@@ -646,7 +650,7 @@ class Lesson {
   // appears it plays ~600 ms after the screen settles; once the type is seen it plays only after 8 s
   // without input. One letter per seen type is kept in state.h (suspend data). Returns { button, cancel }.
   ghostFor({ type, steps, restore = null, chip = null, delay = null }) {
-    const code = { tabs: 't', stop: 'v', pickTwo: 's', copy: 'y' }[type] || type.charAt(0); // NL4: S19's Copy (y)
+    const code = { tabs: 't', stop: 'v', pickTwo: 's', copy: 'y', pairs: 'P', columns: 'C' }[type] || type.charAt(0); // (kit 0.3.7: memory pairs, openTable) // NL4: S19's Copy (y)
     // kit 0.2.0 (Noy, 29 Nov 2026: "a demo hand on the first screen of each drag type"): the hand plays by itself
     // only on the FIRST screen of its interaction type in lesson order (the slice); every later screen of that type
     // shows "Show me how" from the start and plays it on demand. screen.ghost.auto (true / false) overrides.
@@ -666,7 +670,8 @@ class Lesson {
     if (s.template === 'video') return s.ghost && s.ghost.type !== 'stop' ? [s.ghost.type] : [];
     if (s.template === 'decision') return [...(s.choiceGhost ? [own || 'choice'] : []), ...(['multi', 'fields'].includes(s.variant) ? ['check'] : [])];
     if (s.template === 'moduleMap') return own ? [own] : [];
-    const d = { sortDeck: 'drag', flags: 'flag', explorer: 'open', bring: 'rows', revealTable: 'rows', questionTiles: 'tiles', questionCards: 'cards', dimensionMap: 'explore',
+    if (s.template === 'revealGame' && s.mechanic === 'memory') return [own || 'pairs'];
+    const d = { sortDeck: 'drag', flags: 'flag', explorer: 'open', bring: 'rows', revealTable: 'rows', openTable: 'columns', questionTiles: 'tiles', questionCards: 'cards', dimensionMap: 'explore',
       goalCards: 'goals', builder: 'builder', infographic: 'elements', call: 'call', input: 'input' }[s.template]
       || (s.template === 'bpmn' && s.variant === 'label' ? 'label' : s.template === 'handoff' && !s.variant ? 'copy' : null);
     return own || d ? [own || d] : [];

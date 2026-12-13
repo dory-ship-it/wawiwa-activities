@@ -161,6 +161,30 @@ async function act(st) {
       return 'placed';
     }, t);
   }
+  if (t === 'revealGame' && (await F(() => !!document.querySelector('.w-mp-grid')))) { // (kit 0.3.7: memory pairs)
+    return F(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const scrim = document.querySelector('.w-mp-scrim');
+      if (scrim && !scrim.hidden) { (document.querySelector('.w-mp-dialog [data-action="revealDone"]') || document.querySelector('.w-mp-x'))?.click(); return 'card closed'; }
+      const back = [...document.querySelectorAll('.w-mp-card[data-state="back"]')];
+      if (!back.length) return 'all found';
+      // a learner who misses first (two cards of different items), then finds the first pair
+      const a = back[0], b = back.find((x) => x.dataset.item !== a.dataset.item);
+      if (b && !a.dataset.tried) { a.dataset.tried = '1'; a.click(); await wait(200); b.click(); await wait(1500); return 'missed'; }
+      const mate = back.find((x) => x !== a && x.dataset.item === a.dataset.item);
+      a.click(); await wait(200); mate.click(); await wait(900);
+      return 'pair ' + a.dataset.item;
+    });
+  }
+  if (t === 'openTable') { // (kit 0.3.7: open the next closed column, then the next unseen mark)
+    return F(() => {
+      const c = document.querySelector('.w-ot-cell[data-open="false"] .w-ot-open');
+      if (c) { c.click(); return 'opened ' + c.dataset.col; }
+      const m = document.querySelector('.w-ot-mark[data-seen="false"]');
+      if (m) { m.click(); return 'mark ' + m.dataset.mark; }
+      return 'all open';
+    });
+  }
   if (t === 'revealGame') { // (kit 0.2.11: open the next closed item from its key button, then close its card)
     return F(async () => {
       const scrim = document.querySelector('.w-rg-scrim');

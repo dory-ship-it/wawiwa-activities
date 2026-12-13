@@ -32,7 +32,8 @@
       "voices": "Next, locked until you answer every voice and the sentence",
       "gauge": "Next, locked until every row has an answer",
       "podcastStage": "Next, locked until the podcast ends",
-      "revealGame": "Next, locked until you open every piece"
+      "revealGame": "Next, locked until you open every piece",
+      "openTable": "Next, locked until you open every column"
     },
     "need": {
       "highlight": "Mark every field, then Check.",
@@ -40,7 +41,8 @@
       "voices": "Answer every voice, then the sentence.",
       "gauge": "Give every row a score, or ask.",
       "podcastStage": "Watch to the end to continue.",
-      "revealGame": "Open every piece to continue."
+      "revealGame": "Open every piece to continue.",
+      "openTable": "Open every column and every mark to continue."
     },
     "needLeft": "{n} more to go.",
     "needLeft1": "One more to go."
@@ -67,7 +69,23 @@
       "back": "Back to the bottles",
       "miss": "Missed. Drag the ball and try again",
       "open": "Throw at {name}"
+    },
+    "memory": {
+      "found": "Pairs found",
+      "cardBack": "Card {i}, face down",
+      "cardFound": "{word}, found. Open its card",
+      "miss": "Not a pair. They turn back. Remember where they are.",
+      "pair": "A pair: {name}.",
+      "close": "Close",
+      "test": "The test",
+      "mistake": "Beginner's mistake:",
+      "seeAll": "See all the pairs",
+      "backToCards": "Back to the cards"
     }
+  },
+  "openTable": {
+    "count": "{n} things",
+    "mark": "Open the mark: {title}"
   },
   "podcastStage": {
     "controls": "Podcast controls",

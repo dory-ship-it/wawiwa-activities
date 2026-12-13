@@ -1,5 +1,41 @@
 # Kit changelog
 
+## 0.3.7, 13 Dec 2026: memory pairs, the table that opens (new look), the image media kind
+
+Built from the DM M4 L1 sketches Noy approved on 13 Dec 2026 (`digital-marketing/dm-m4l1-selfstudy/planning/sketches`,
+frames mp1 to mp3 and t1 to t3), through the lessons manager.
+
+1. **revealGame `mechanic: "memory"`** (`src/reveal/memory.js`): the first DOM mechanic. A mechanic with `mount(ctx,
+   base)` owns the whole screen (`revealGame.js` hands it over); bottles is unchanged. The frame's head (context tag, h1,
+   `lead`, "Show me how"), one panel: "Pairs found", the dots, "2 of 5", two cards per item (`faces`) in rows of five. A
+   pair: both found (dimmed, a check) and the item's dialog opens (number, name, the test, the two words side by side
+   with kicker, output and example, one media piece, the beginner's mistake). A miss: coral edges and the note, the
+   cards turn back after about a second, no cost. A found card reopens its dialog (INT-18). After the last pair the
+   dialog offers the summary: the h1 becomes `summary.heading`, one column per item (the test tinted on top, the words,
+   the line) and the keyLine; "Back to the cards" returns. The order is shuffled once and kept in the flags. Keyboard:
+   every card a button, arrows move, Escape closes. Reduced motion: no flip.
+2. **openTable** (`src/templates/openTable.js`), the merge CRK-09 asked for, for new lessons only (bring and revealTable
+   stay as built): `variant: "columns"` (column cards with chevrons; closed = a solid pale card, "+" disc, name and count,
+   never dashed; open = white, a header with its number, its lines; the newest open one has the teal top edge; `open:
+   true` opens a column on arrival) and `variant: "rows"` (the same family as rows: a worked map). `marks`: an amber "!"
+   on a column's header; its callout under the table, its pointer at the column, the title and two lines side by side.
+   `keyLine` once all are open. Next after every column and every mark. Light ground and the dark grounds.
+3. **media kind `image`** (`src/media.js`): a real picture from the lesson's assets (a capture, a drawing, an animated
+   SVG), `{ src, alt, caption?, fit?, position? }`; check fails on a missing file.
+4. **The frame's head on the `deep` ground** is light (h1, lead and context tag), as on darkblur (base.css); 0.3.6 let a
+   screen ask for `deep`, its head stayed ink and was not readable.
+5. **The reveal game's "See them all" pulses** until it is used (INT-17; Noy on EAI M3 L1: it was not noticed). Bottles
+   and memory.
+6. Tools: check (memory: two faces per item, at most 6 pairs; openTable: 2 to 4 columns or 2 to 9 rows, every mark on a
+   column with a title and two lines), words (memory board and cards; openTable all open and each mark), estimate
+   (openTable: 1 a column and a mark, at least 3), walk-wrong (memory: a miss, then the pairs; openTable), the ghost
+   types `pairs` and `columns`, ui strings `revealGame.memory` and `openTable`, tokens `--wl-mp-*` and `--wl-ot-*`.
+
+Tested on a scratch copy of DM M2 L2 synced to 0.3.7 with four test screens built from the sketches' content (memory,
+columns, columns with marks on the deep ground, seven rows): shots side by side with the sketch frames, no page errors,
+Next unlocks after the last pair, check passes the new types (the test content was over the word budget, as the
+sketch's own words are: see CATALOG).
+
 ## 0.3.6, 13 Dec 2026: gaps found by EAI M3 L1 (the first lesson built with the plus button on the kit)
 
 Reported by the EAI M3 L1 session to the lessons manager (now the only kit writer).

@@ -593,9 +593,31 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   the row's line.
 - Kind: Not tracked. Words: 35.
 - Used: DM S15 (with media on six rows, kit 0.2.5).
-- Rules: revealTable and bring are merged into one "table that opens": Noy likes the idea, not the look; it needs a new look for
-  new lessons (CRK-09). Rows with media follow LAY-27. An opened row stays open (INT-18).
+- Rules: revealTable and bring are merged into one "table that opens": Noy likes the idea, not the look; the new look for
+  new lessons is `openTable` (kit 0.3.7, CRK-09). Rows with media follow LAY-27. An opened row stays open (INT-18).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S15&review=1`
+
+#### openTable
+- For: "the table that opens", the new look (kit 0.3.7; DM M4 L1 O3, D4, F1; sketch t1 to t3 approved by Noy, 13 Dec
+  2026). The merge of bring and revealTable (CRK-09) for NEW lessons; the built lessons keep theirs.
+- Crack: a slide's table or columns that open (what you bring, what today adds, what it feeds; feed, decide, measure) >
+  openTable; a worked example in rows > openTable `rows`.
+- Profiles: dm, eai.
+- Fields: `variant` (`columns` default, `rows`), `columns`* (or `rows`*) `[{ id, n, name, count, lines, open }]` (`lines`:
+  strings or `{ lead, text }`, the lead bold; `count`: the closed card's line, default "{n} things"; `open: true`: open on
+  arrival), `marks` `[{ id, column, title, lines: [a, b] }]` (a line may be `{ text, lead }`: the lead bold after it),
+  `keyLine` (under the table once all are open), `instruction`*, `context`, `lead`, `hint`, `ghost`, `labels`, `ground`
+  (any: light, or `deep` / plain / darkblur).
+- Look: columns side by side with chevrons; closed: a solid pale card (never dashed, LAY-29), "+" disc, name, count; open:
+  white, the number and name in a header, its lines; the newest open column has the teal top edge. A mark: the amber "!"
+  on its column's header; its callout under the table from that column to the right edge, its pointer at the column.
+  Rows: the same family, one row per item (closed: "+", name, count; open: the name left, the lines in a row right).
+  2 to 4 columns, 2 to 9 rows. The columns fill the region and give room to the callout and key line, never below their
+  own lines. Look: base.css `w-ot-`, tokens `--wl-ot-*`; strings `ui.openTable`.
+- Kind: Not tracked; Next after every column (row) and every mark. Words: 35 (a table kept word for word from the slide
+  states its own `words` allowance, as the DM lessons do).
+- Used: DM M4 L1 O3, D4, F1 (being built).
+- See it: the test copy screens T37A, T37B, T37R (kit 0.3.7 CHANGELOG); DM M4 L1 once built.
 
 #### goalCards
 - For: coloured cards in a row; a click opens the card's line under the row. Next after all.
@@ -701,7 +723,7 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   card's tiles in order, each showing `item[key]`; `as: "chips"` shows a list as chips; `tone: "key"` is the lit tile;
   without `parts` the card shows the item's `text`), `summary` `{ title, icon, cols: [{ key, label }] }` (the table's
   columns, `name` or a part key, lists joined with commas; without it: name and the last part), `keyLine` (under the
-  table), `mechanic` (`"bottles"`, the default and the only one so far), `backdrop` `{ src, alt }` (the game's
+  table), `mechanic` (`"bottles"`, the default; `"memory"`, kit 0.3.7, below), `backdrop` `{ src, alt }` (the game's
   picture, drawn to the panel's height), `rail` `{ y, from, to }` or `slots` `[{ x, y }]` (where the items stand, in
   the mechanic's canvas units, 1232 x 552 for bottles: on the backdrop's plank; without them the mechanic spaces them
   itself), `labels` (this screen's strings over `ui.revealGame`, e.g. `back`, `seeAll`, `open`, `miss`), `hint`,
@@ -719,6 +741,16 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   (`ui.footer.locked.revealGame`), the classes `br-*` > `w-rg-*` (`w-md-*` for the media), `data-dim` > `data-item`,
   the actions `rangeBack` / `rangeDone` > `revealBack` / `revealDone`, the lesson's `--br-*` tokens > `--wl-rg-*` and
   `--wl-md-*`.
+- **Mechanic `memory`** (kit 0.3.7; DM M4 L1 B0, sketch approved 13 Dec 2026): memory pairs. For a few pairs of terms
+  that are confused with each other (2 to 6 pairs). Each item: `faces` `[word, word]`* (the two cards), `n`, `name`, `test`
+  (the question that tells them apart), `pair` `[{ kicker, word, output, example }, x2]` (the dialog's two columns),
+  `media` (one piece, any kind, `image` for a real picture), `mistake` (the beginner's mistake strip), `words` and `line`
+  (the summary column). Screen: `instruction`*, `context`, `lead`, `summary` `{ heading, title, top, head, text }` (item
+  keys; defaults test, words, line), `keyLine`, `labels` over `ui.revealGame.memory`. Words: the board counts the faces;
+  each dialog counts as a presentation view (45): keep the two examples to one line each. The ground is the chapter
+  photo dark and blurred (default). Look: base.css `w-mp-`, tokens `--wl-mp-*`.
+- A DOM mechanic: a module exporting `{ dom: true, mount(ctx, { ui, list, parts }) }` owns the whole screen (frame, cards,
+  dialog, summary, flags 'v' for the found ids, completion).
 - A new mechanic (claw, balloons, capsules, scratch cards): one module in `src/reveal/<name>.js` exporting `{ size,
   slots(n), keyBox(item), create(api) }` (`src/reveal/bottles.js` documents each), added to `MECHANICS` in
   `src/templates/revealGame.js` (or `registerMechanic` from a lesson's own template module). It draws the canvas and

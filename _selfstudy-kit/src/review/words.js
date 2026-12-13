@@ -82,6 +82,19 @@ export function screenViews(s, content, { options = true } = {}) {
   // kit 0.2.11: the reveal game: the game (the items' names on it), then one view per open card (its number, name and
   // parts with their labels; the media's own drawn words are not counted). The summary table after the last card
   // repeats the cards' own words (a recap of what was just read): not counted again
+  // kit 0.3.7: memory pairs: the board (the words on the cards), then one view per pair's card (the test, both words with
+  // their kicker, output and example, the mistake); the summary repeats them (not counted again)
+  if (s.template === 'revealGame' && s.mechanic === 'memory') {
+    return [[s.id, [s.context, s.lead, ...s.items.flatMap((it) => it.faces || [])]],
+      ...s.items.map((it) => [`${s.id} card ${it.id}`, [it.n, it.name, it.test, ...(it.pair || []).flatMap((p) => [p.kicker, p.word, p.output, p.example]), it.mistake]])];
+  }
+  // kit 0.3.7: the table that opens: every column (or row) and mark open
+  if (s.template === 'openTable') {
+    const list = (s.variant === 'rows' ? s.rows : s.columns) || [];
+    const line = (l) => (typeof l === 'string' ? l : [l.lead, l.text].filter(Boolean).join(' '));
+    return [[s.id + ' all open', [s.context, s.lead, ...list.flatMap((c) => [c.name, ...(c.lines || []).map(line)]), s.keyLine]],
+      ...(s.marks || []).map((m) => [`${s.id} mark ${m.id}`, [s.context, ...list.flatMap((c) => [c.name, ...(c.lines || []).map(line)]), m.title, ...(m.lines || []).map(line)]])];
+  }
   if (s.template === 'revealGame') {
     const parts = s.parts || [{ key: 'text' }];
     return [[s.id, s.items.map((it) => it.name)],
