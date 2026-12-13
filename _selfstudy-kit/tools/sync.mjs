@@ -53,6 +53,8 @@ for (const f of walk(join(KIT, 'src'))) put(f, 'src/' + relative(join(KIT, 'src'
 put(join(KIT, 'profiles', kitJson.profile + '.css'), `src/profiles/${kitJson.profile}.css`);
 for (const f of walk(join(KIT, 'tools')).filter((p) => !/^(eai|sync\.mjs)/.test(relative(join(KIT, 'tools'), p)))) put(f, 'tools/' + relative(join(KIT, 'tools'), f).replace(/\\/g, '/'));
 for (const d of ['fonts', 'logo']) for (const f of walk(join(KIT, 'assets', d))) put(f, `assets/${d}/` + relative(join(KIT, 'assets', d), f).replace(/\\/g, '/'));
+// kit 0.3.9 (BRD-02): the course's cover photo for the title screen, the lesson's own profile only
+if (existsSync(join(KIT, 'assets', 'covers', kitJson.profile + '.jpg'))) put(join(KIT, 'assets', 'covers', kitJson.profile + '.jpg'), `assets/covers/${kitJson.profile}.jpg`);
 
 // 4. the two pages, from the shell
 const content = JSON.parse(readFileSync(join(LESSON, kitJson.content), 'utf8'));

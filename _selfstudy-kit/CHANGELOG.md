@@ -1,5 +1,25 @@
 # Kit changelog
 
+## 0.3.9, 13 Dec 2026: the fixed opening (BRD-02): the course cover on the title, then "where you are"
+
+Noy, 13 Dec 2026, DM M4 L1: "the first screen should have the course photo... then where we stand today; the kit must
+remember these things" (that lesson had put a new photo on its title and a film before the module map).
+
+1. **The course covers are kit assets**: `assets/covers/eai.jpg` (the Implementor cover, as in EAI M1 L4, M2 L3, M2 L5,
+   M3 L1) and `assets/covers/dm.jpg` (the DM deck's slide 1, as in DM M2 L2 and M4 L1). `kit:sync` copies the lesson's
+   own profile's cover into `assets/covers/`.
+2. **The title stands on the cover by default** (engine.js): a title screen with no `photo` gets the course cover, framed
+   as the approved titles (DM `100% 30%`, EAI `70% 40%`); `photo: "cover"` asks for it on any screen.
+3. **`cover-fade` is in the DM profile** and is the default of every DM title (the cover at the right, fading into the
+   dark ground); it lived in DM M2 L2's `lesson.css` (and was copied into M4 L1's). The option name still works.
+4. **check, BRD-02**: the first screen in the learner's order is the title, its photo is the course cover (none, "cover",
+   or a file with the same picture), the second is `moduleMap`. Fails otherwise.
+5. **check: lesson.css not linked**: `index.html` links `lesson.css` only if it existed at `kit:sync`; a lesson that
+   adds it later now fails check with "run npm run kit:sync" (DM M4 L1).
+
+Tested: all six lessons (copies synced to 0.3.9) pass BRD-02 as they are; a DM title with its photo and option removed
+looks exactly as the approved M2 L2 title (cover at the right, faded), no page errors.
+
 ## 0.3.8, 13 Dec 2026: the reveal game's summary is seen before Next; the eyebrow on dark grounds
 
 1. **revealGame (bottles and memory): Next opens once the summary was seen once** (Noy, 13 Dec 2026, EAI M3 L1, via its

@@ -166,6 +166,9 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - For: the opening screen (O1). Dark, the photo under its veil, no footer: programme line, h1, the quote,
   and a Start button that goes to the next screen. The Start button is red (`.w-start` on `--wl-red`): with the logo, the
   one allowed red (LAY-12; kit 0.3.2, Noy 8 Dec 2026).
+- The photo (kit 0.3.9, BRD-02): the course's own cover, always: leave `photo` out (the kit's `assets/covers/<profile>.jpg`,
+  framed as the approved titles; DM fades it in from the right). Never a new photo. The next screen is `moduleMap`; the
+  lesson's own opening (a film, bring, goals) comes after it. `npm run check` fails otherwise.
 - Crack: the lesson opens: the course, the lesson, its one promise (a frame screen) > title.
 - Profiles: eai, dm.
 - Fields: `start`* (a key of `ui.buttons`), `program`, `kicker` (shown as "program · kicker"), `sub` (line

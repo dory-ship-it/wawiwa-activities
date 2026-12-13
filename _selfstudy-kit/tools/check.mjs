@@ -510,6 +510,28 @@ for (const s of content.screens.filter((x) => x.template === 'podcastStage')) {
     else ok(`${s.id}: reveal game (${mech}): ${items.length} items, media ${[...new Set(items.map((i) => i.media?.kind).filter(Boolean))].join(', ')}${s.backdrop?.src ? ', backdrop exists' : ''}`);
   }
 }
+// 12f. kit 0.3.9, BRD-02 (Noy, 13 Dec 2026, DM M4 L1: "the first screen should have the course photo... then where we
+// stand today; the kit must remember"): the opening is fixed: the first screen is the title on the course's own cover
+// (no photo = the kit's cover, assets/covers/<profile>.jpg; a named photo must be the same picture), the second is
+// moduleMap ("where you are")
+{
+  const { createHash } = await import('node:crypto');
+  const order = (content.lesson?.slice?.length ? content.lesson.slice : content.chapters.flatMap((c) => c.screens)).map((id) => content.screens.find((s) => s.id === id)).filter(Boolean);
+  const [first, second] = order;
+  const coverRel = `assets/covers/${KIT.profile}.jpg`;
+  const sha = (p) => createHash('sha1').update(readFileSync(p)).digest('hex');
+  const bad = [];
+  if (first?.template !== 'title') bad.push(`the first screen is ${first?.id} (${first?.template}), not the title`);
+  else if (existsSync(join(ROOT, coverRel))) {
+    const src = typeof first.photo === 'object' && first.photo ? first.photo.src : null;
+    if (first.photo === false) bad.push(`${first.id}: photo false (the title stands on the course cover)`);
+    else if (src && (!existsSync(join(ROOT, src)) || sha(join(ROOT, src)) !== sha(join(ROOT, coverRel)))) bad.push(`${first.id}: its photo ${src} is not the course cover (leave photo out, or "cover")`);
+  }
+  if (second?.template !== 'moduleMap') bad.push(`the second screen is ${second?.id} (${second?.template}), not moduleMap ("where you are")`);
+  bad.length ? fail(`BRD-02 the opening: ${bad.join('; ')}`) : ok(`BRD-02 the opening: ${first.id} title on the course cover, ${second.id} moduleMap`);
+}
+// kit 0.3.9 (DM M4 L1): index.html links lesson.css only if it existed at kit:sync; one added later is not loaded
+if (existsSync(join(ROOT, 'lesson.css')) && !read(join(ROOT, 'index.html')).includes('lesson.css')) fail('lesson.css exists but index.html does not link it: run npm run kit:sync (it writes the link)');
 // 12e. kit 0.3.7: the table that opens (openTable): 2 to 4 columns (rows: 2 to 9), unique ids, a name and lines each;
 // every mark names a column of the screen and has a title and two lines
 for (const s of content.screens.filter((x) => x.template === 'openTable')) {

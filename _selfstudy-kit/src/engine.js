@@ -51,6 +51,8 @@ import { createSfx } from './sfx.js?v=c6cd176a';
 import { chapterMinutes } from './estimate.js?v=c6cd176a';
 
 const STAGE_W = 1280, STAGE_H = 720;
+// kit 0.3.9: where each course's cover photo is framed on the title screen (the approved DM M2 L2 and EAI M2 L3 titles)
+const COVER_POSITION = { dm: '100% 30%', eai: '70% 40%' };
 const STAGE_W_MAX = 1600; // a wide window widens the stage up to this (about 2.2:1); wider still is letterboxed
 const NARROW_BELOW = 900; // window narrower than this: show the "best on a computer" note above the stage
 const NOTE_H = 40;
@@ -350,7 +352,12 @@ class Lesson {
     // (Noy, 17 Nov 2026: K1 with no photo at all) photo: false = no photo, not even the chapter's
     // (kit 0.2.0, K3) a template may name its default ground for a screen with none (video: the chapter photo,
     // blurred and dark, DECISIONS.md "Ground behind the film")
-    this.zones.setScene(mode, screen.photo === false ? null : screen.photo || chapter?.photo || null, screen.ground || (tpl.ground ? tpl.ground(screen) : null));
+    // kit 0.3.9 (BRD-02; Noy, 13 Dec 2026: "the first screen should have the course photo... the kit must remember"): the
+    // title screen stands on the course's own cover (assets/covers/<profile>.jpg, copied by kit:sync) unless it names one;
+    // photo: "cover" asks for it on any screen
+    const cover = { src: `assets/covers/${cfg().profile}.jpg`, position: COVER_POSITION[cfg().profile] || '70% 40%' };
+    const photo = screen.photo === 'cover' || (screen.template === 'title' && !screen.photo && screen.photo !== false) ? cover : screen.photo;
+    this.zones.setScene(mode, photo === false ? null : photo || chapter?.photo || null, screen.ground || (tpl.ground ? tpl.ground(screen) : null));
     // QA1: the next screen's photo loads now, so it is there when that screen opens (no dark gap)
     const after = this.screens[this.order[this.order.indexOf(id) + 1]];
     const afterPhoto = after && after.photo !== false && (after.photo ||this.chapters.find((c) => c.id === after.chapter)?.photo);
