@@ -1,5 +1,14 @@
 # Kit changelog
 
+## 0.3.11, 13 Dec 2026: walk-wrong on two-check flags
+
+`tools/walk-wrong.mjs` (the learner who answers wrong everywhere) clicked the last target that was not inert; on a flags
+screen in two-check mode a placed flag stays clickable so the learner can send it back, so the second click emptied
+that target, the tray never emptied and the walk reported STUCK although a learner is never stuck (EAI M3 L1 G2, found
+and checked as a learner by its session). The wrong path now takes the last EMPTY target. Checked: M3 L1 walks to its
+end (D4); EAI M1 L4 S12, S13 and to END; EAI M2 L5 now passes E2 (it stuck there before) and stops at G2, its own
+roiBuilder, which only its own walk drives. Tools only: no screen changes.
+
 ## 0.3.10, 13 Dec 2026: the case card is a kit type; the heading-size check (LAY-38)
 
 Noy, 13 Dec 2026: fix the recurring card and the heading sizes at the source, so no lesson repeats them.

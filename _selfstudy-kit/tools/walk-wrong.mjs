@@ -153,7 +153,9 @@ async function act(st) {
       const check = document.querySelector('[data-action="check"]');
       if (check && !check.disabled) { check.click(); return 'checked'; }
       const card = t === 'sortDeck' ? document.querySelector('.w-deck-card:not([inert])') : [...document.querySelectorAll('.w-label-card')].find((c) => !c.hidden);
-      const targets = [...document.querySelectorAll(t === 'sortDeck' ? '.w-drop' : '.w-target')].filter((x) => !x.inert);
+      // (kit 0.3.10, EAI M3 L1 G2: a placed flag stays clickable in two-check mode and a click sends it back to the tray,
+      // so the wrong path takes an EMPTY target; clicking the last non-inert one again emptied it and the walk stuck)
+      const targets = [...document.querySelectorAll(t === 'sortDeck' ? '.w-drop' : '.w-target')].filter((x) => !x.inert && (t === 'sortDeck' || !x.dataset.placed));
       if (!card || !targets.length) return 'nothing to place';
       card.click();
       // a wrong place when one can be told: the last free target (the deck: the column after the right one)
