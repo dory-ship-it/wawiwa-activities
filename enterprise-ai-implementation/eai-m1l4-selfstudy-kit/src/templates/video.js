@@ -19,13 +19,13 @@
 // media.duration, stops[].t. Swapping the real film in is a change of those paths and times only.
 // Seeking forward never passes the part already watched or the next unanswered stop (the slider
 // clamps, a polite note says why).
-import { h, fmt, nextId } from '../util.js?v=0602438f';
-import { glyph, icon } from '../icons.js?v=0602438f';
-import { letter } from '../tracking/index.js?v=0602438f';
-import { layout, sheet, glassKicker, arrowNav, paintAnswer } from './stage.js?v=0602438f';
-import { targetSteps } from '../ghost.js?v=0602438f';
-import { checkButton } from './decision.js?v=0602438f';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=0602438f';
+import { h, fmt, nextId } from '../util.js?v=b571468a';
+import { glyph, icon } from '../icons.js?v=b571468a';
+import { letter } from '../tracking/index.js?v=b571468a';
+import { layout, sheet, glassKicker, arrowNav, paintAnswer } from './stage.js?v=b571468a';
+import { targetSteps } from '../ghost.js?v=b571468a';
+import { checkButton } from './decision.js?v=b571468a';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=b571468a';
 
 const SEEK_STEP = 5, SEEK_PAGE = 15, AT_STOP = 0.05, AT_END = 0.3;
 // FX4 (Dor): playback speed in the player bar, kept for the session (src/speeds.js: 0.5 to 2, Noy 23 Nov
@@ -192,8 +192,13 @@ export const video = {
       });
       const playing = !vid.paused && !vid.ended;
       if (playing || t > 0) { vid.dataset.started = 'true'; player.dataset.phase = 'playing'; }
-      playBtn.setAttribute('aria-label', playing ? v.pause : v.play);
-      playBtn.replaceChildren(glyph(playing ? 'g-pause' : 'watch', { size: 28.16 }));
+      // kit 0.3.5: swap the glyph only when the state changes (rebuilt on every update, a click could land on a removed
+      // icon and be lost, as on podcastStage)
+      if (playBtn.dataset.playing !== String(playing)) {
+        playBtn.dataset.playing = String(playing);
+        playBtn.setAttribute('aria-label', playing ? v.pause : v.play);
+        playBtn.replaceChildren(glyph(playing ? 'g-pause' : 'watch', { size: 28.16 }));
+      }
     }
     fetch(media.captions[0].src).then((r) => (r.ok ? r.text() : '')).then((txt) => {
       cues = parseVTT(txt);

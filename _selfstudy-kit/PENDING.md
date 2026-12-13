@@ -27,6 +27,13 @@ CHANGELOG 0.3.1.)
   (e) flags map variant: the per-field `feedback` ("Sound: …") never shows (E2);
   (d) decision option order: check warns when the right answer has the same position, or is always the longest, in
   every round of a multi-round decision (E0).
+- sortDeck 0.3.4: right after the first Check, while a wrong card flies back to the deck, it still stands in its pile and
+  the column runs ~60 px past Next for about a second (DM S07: piles 476-718 against Next 657, settled 442-642). Keep the
+  pile's height while the card leaves (or remove it from the flow at once), and make the kit's walk/state helpers wait
+  until animations end and the piles hold still before measuring. (DM session, 10 Dec 2026)
+- walk clicks too fast: the podcast pause bug (0.3.5) passed walk because puppeteer's click has no delay. Make the kit's
+  walk/state helpers click with a human delay (`{ delay: 120 }`) and add a play, pause, play check on every video and
+  podcastStage screen (`scratchpad` prototype: pausetest.mjs, 13 Dec 2026).
 - shots with a remote (Vimeo) film sometimes catch the frame before the seek paints (DM V1 stop 1, one run in two). In
   `tools/shots.mjs` (or the states' video helpers), before `page.screenshot` wait until no `.w-video` is seeking and
   `readyState >= 2` (or await `seeked`), then the usual 450 ms. Not a learner issue. (Vimeo session, 8 Dec 2026)

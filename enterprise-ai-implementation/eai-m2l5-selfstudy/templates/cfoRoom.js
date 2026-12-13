@@ -10,10 +10,10 @@
 // meterLabel, progress ("Question {i} of {n}"), rounds [{ ask, audio, options [{ id, label, correct }], reply { correct
 // { text, audio }, wrong { text, audio } }, feedback { correct, wrong }, trackingId }], close { high, low } (her last line,
 // by score: high when at least two are right), nextQuestion.
-import { h, reducedMotion } from '../src/util.js?v=0f35b106';
-import { glyph } from '../src/icons.js?v=0f35b106';
-import { layout, arrowNav } from '../src/templates/stage.js?v=0f35b106';
-import { checkButton } from '../src/templates/decision.js?v=0f35b106';
+import { h, reducedMotion } from '../src/util.js?v=a53e6a63';
+import { glyph } from '../src/icons.js?v=a53e6a63';
+import { layout, arrowNav } from '../src/templates/stage.js?v=a53e6a63';
+import { checkButton } from '../src/templates/decision.js?v=a53e6a63';
 
 export const cfoRoom = {
   scene: () => 'focus',

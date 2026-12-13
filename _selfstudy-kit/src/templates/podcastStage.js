@@ -227,8 +227,14 @@ export const podcastStage = {
         if (on) { p.setAttribute('aria-current', 'true'); if (!transcript.hidden) trList.scrollTop = Math.max(0, p.offsetTop - trList.offsetTop - 40); } else p.removeAttribute('aria-current');
       });
       if (playing || t > 0) root.dataset.phase = 'playing';
-      playBtn.setAttribute('aria-label', playing ? u.pause : u.play);
-      playBtn.replaceChildren(glyph(playing ? 'g-pause' : 'watch', { size: 24 }));
+      // kit 0.3.5 (Noy, 13 Dec 2026: "the pause button does not stop the podcast"): the glyph was rebuilt on every
+      // animation frame, so the icon under the pointer was gone before the click landed and the click never fired.
+      // Swap it only when the state changes.
+      if (playBtn.dataset.playing !== String(playing)) {
+        playBtn.dataset.playing = String(playing);
+        playBtn.setAttribute('aria-label', playing ? u.pause : u.play);
+        playBtn.replaceChildren(glyph(playing ? 'g-pause' : 'watch', { size: 24 }));
+      }
       // the end: Next opens (the end card is the film's last seconds)
       if (!done && duration && (vid.ended || (playing && t >= duration - AT_END))) {
         done = true;

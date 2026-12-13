@@ -1,6 +1,6 @@
 {
  "$comment": "Written by npm run kit:sync. Every file below is a copy of _selfstudy-kit: never edit it here (npm run check fails).",
- "kit": "0.3.4",
+ "kit": "0.3.5",
  "profile": "eai",
  "files": {
   "assets/fonts/assistant-latin-400-normal.woff2": "3a631b56e5f7",
@@ -55,13 +55,13 @@
   "src/templates/highlight.js": "1d84684d0642",
   "src/templates/input.js": "4daf25aff176",
   "src/templates/intro.js": "e7eb2e8d6917",
-  "src/templates/podcastStage.js": "c34ef310d853",
+  "src/templates/podcastStage.js": "ad51b60a994d",
   "src/templates/result.js": "d22ea1a88dea",
   "src/templates/revealGame.js": "ac439be02923",
   "src/templates/sortdeck.js": "75aa00130b87",
   "src/templates/spotcard.js": "c3f5fc1dcfb7",
   "src/templates/stage.js": "9eeeb9056e15",
-  "src/templates/video.js": "6ad65073dbab",
+  "src/templates/video.js": "b83dc049b5e5",
   "src/templates/voices.js": "df62c04a8dbe",
   "src/tokens.css": "db4ed56bd406",
   "src/tooltip.js": "35c5685e48ca",

@@ -1,5 +1,13 @@
 # Kit changelog
 
+## 0.3.5, 13 Dec 2026: the podcast and film pause button works
+
+Noy: "the pause button does not stop the podcast" (both courses). podcastStage rebuilt its play/pause glyph on every
+animation frame, so at a human click speed the icon under the pointer was gone before mouseup and the click never fired
+(a fast scripted click passed, which is why walk missed it). podcastStage and video now swap the glyph only when the
+state changes (`playBtn.dataset.playing`). Checked with a real mouse click held 140 ms on EAI M2 L3 H3 and DM M2 L2 S26:
+failed before, passes after.
+
 ## 0.3.4 (candidate, 10 Dec 2026): the task on the ground as calm as in 0.2.10, photos on explorer tiles
 
 Noy, on the EAI M1 L4 sortDeck sheet (S04, S09): "the before is better than the after". On the screens where the task is

@@ -5,8 +5,8 @@
 // before any tool), an arrow, then the four tool categories, each with its photo, its name and one line. The cards come
 // in once, in reading order (the order of the decision: process first, then a tool); none with reduced motion.
 // Content: instruction, cards [{ id, name, line, photo: { src, position }, tag, first }].
-import { h, reducedMotion } from '../src/util.js?v=0f35b106';
-import { layout } from '../src/templates/stage.js?v=0f35b106';
+import { h, reducedMotion } from '../src/util.js?v=a53e6a63';
+import { layout } from '../src/templates/stage.js?v=a53e6a63';
 
 export const categories = {
   scene: () => 'focus',

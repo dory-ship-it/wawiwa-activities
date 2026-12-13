@@ -15,11 +15,11 @@
 // heard until the film was heard once. Next when the film ends. The film never plays by itself.
 // Motion: the film moves and scales in 0.6 s, a card in 0.45 s, ease-out (FLIP with the Web Animations API); with
 // prefers-reduced-motion a crossfade. Styles: base.css, the w-ps- block. Strings: ui.podcastStage (src/ui-defaults.json).
-import { h, fmt, nextId, reducedMotion } from '../util.js?v=69aa87aa';
-import { glyph } from '../icons.js?v=69aa87aa';
-import { layout, arrowNav } from './stage.js?v=69aa87aa';
-import { parseVTT } from './video.js?v=69aa87aa';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=69aa87aa';
+import { h, fmt, nextId, reducedMotion } from '../util.js?v=4773adbb';
+import { glyph } from '../icons.js?v=4773adbb';
+import { layout, arrowNav } from './stage.js?v=4773adbb';
+import { parseVTT } from './video.js?v=4773adbb';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=4773adbb';
 
 const SEEK_STEP = 5, SEEK_PAGE = 15, AT_END = 0.3, SLACK = 0.05;
 const FILM_MS = 600, CARD_MS = 450, FADE_MS = 220;
@@ -227,8 +227,14 @@ export const podcastStage = {
         if (on) { p.setAttribute('aria-current', 'true'); if (!transcript.hidden) trList.scrollTop = Math.max(0, p.offsetTop - trList.offsetTop - 40); } else p.removeAttribute('aria-current');
       });
       if (playing || t > 0) root.dataset.phase = 'playing';
-      playBtn.setAttribute('aria-label', playing ? u.pause : u.play);
-      playBtn.replaceChildren(glyph(playing ? 'g-pause' : 'watch', { size: 24 }));
+      // kit 0.3.5 (Noy, 13 Dec 2026: "the pause button does not stop the podcast"): the glyph was rebuilt on every
+      // animation frame, so the icon under the pointer was gone before the click landed and the click never fired.
+      // Swap it only when the state changes.
+      if (playBtn.dataset.playing !== String(playing)) {
+        playBtn.dataset.playing = String(playing);
+        playBtn.setAttribute('aria-label', playing ? u.pause : u.play);
+        playBtn.replaceChildren(glyph(playing ? 'g-pause' : 'watch', { size: 24 }));
+      }
       // the end: Next opens (the end card is the film's last seconds)
       if (!done && duration && (vid.ended || (playing && t >= duration - AT_END))) {
         done = true;

@@ -192,8 +192,13 @@ export const video = {
       });
       const playing = !vid.paused && !vid.ended;
       if (playing || t > 0) { vid.dataset.started = 'true'; player.dataset.phase = 'playing'; }
-      playBtn.setAttribute('aria-label', playing ? v.pause : v.play);
-      playBtn.replaceChildren(glyph(playing ? 'g-pause' : 'watch', { size: 28.16 }));
+      // kit 0.3.5: swap the glyph only when the state changes (rebuilt on every update, a click could land on a removed
+      // icon and be lost, as on podcastStage)
+      if (playBtn.dataset.playing !== String(playing)) {
+        playBtn.dataset.playing = String(playing);
+        playBtn.setAttribute('aria-label', playing ? v.pause : v.play);
+        playBtn.replaceChildren(glyph(playing ? 'g-pause' : 'watch', { size: 28.16 }));
+      }
     }
     fetch(media.captions[0].src).then((r) => (r.ok ? r.text() : '')).then((txt) => {
       cues = parseVTT(txt);
