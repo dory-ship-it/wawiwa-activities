@@ -93,6 +93,7 @@ export const revealGame = {
     const ro = new ResizeObserver(fit); ro.observe(cv); fit();
 
     const left = () => items.length - opened.size;
+    let seenSum = ctx.revisit || !!ctx.flags.get('s');
     const progress = () => {
       count.textContent = fmt(ui.count, { i: opened.size, n: items.length });
       dots.forEach((d, i) => (d.dataset.on = String(i < opened.size)));
@@ -100,7 +101,10 @@ export const revealGame = {
       sumBtn.hidden = left() > 0;
       // kit 0.3.7 (INT-17; Noy on EAI M3 L1: "See them all" was not noticed): the button pulses until it is used
       if (!left() && !ctx.revisit && !sumBtn.dataset.used) sumBtn.dataset.pulse = 'true';
-      if (!left()) { ctx.complete(); ctx.unlockNext({ focus: false }); } else ctx.need(fmt(left() === 1 ? ctx.ui.footer.needLeft1 : ctx.ui.footer.needLeft, { n: left() }));
+      // kit 0.3.8 (Noy, 13 Dec 2026, EAI M3 L1: the summary matters): Next opens once the summary was seen once
+      if (!left() && seenSum) { ctx.complete(); ctx.unlockNext({ focus: false }); }
+      else if (!left()) ctx.need(fmt(ui.needSummary, { label: ui.seeAll }));
+      else ctx.need(fmt(left() === 1 ? ctx.ui.footer.needLeft1 : ctx.ui.footer.needLeft, { n: left() }));
     };
 
     /* ---- the mechanic ---- */
@@ -176,6 +180,8 @@ export const revealGame = {
     }
     function openSummary() {
       lastKey = lastKey || document.activeElement;
+      sumBtn.dataset.used = 'true'; delete sumBtn.dataset.pulse;
+      if (!seenSum) { seenSum = true; if (!ctx.revisit) ctx.flags.set('s', 1); progress(); }
       const sum = screen.summary || {};
       const cols = sum.cols || [{ key: 'name', label: ui.colName }, { key: parts[parts.length - 1].key, label: ui.colText }];
       const cell = (it, c) => [].concat(it[c.key] ?? '').join(', ');

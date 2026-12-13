@@ -741,6 +741,8 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   (`ui.footer.locked.revealGame`), the classes `br-*` > `w-rg-*` (`w-md-*` for the media), `data-dim` > `data-item`,
   the actions `rangeBack` / `rangeDone` > `revealBack` / `revealDone`, the lesson's `--br-*` tokens > `--wl-rg-*` and
   `--wl-md-*`.
+- Next (kit 0.3.8): after every item is open AND the summary was seen once (the last card leads to it; the summary
+  button pulses until used; the line beside Next names it). INT-17.
 - **Mechanic `memory`** (kit 0.3.7; DM M4 L1 B0, sketch approved 13 Dec 2026): memory pairs. For a few pairs of terms
   that are confused with each other (2 to 6 pairs). Each item: `faces` `[word, word]`* (the two cards), `n`, `name`, `test`
   (the question that tells them apart), `pair` `[{ kicker, word, output, example }, x2]` (the dialog's two columns),

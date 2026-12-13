@@ -1,5 +1,21 @@
 # Kit changelog
 
+## 0.3.8, 13 Dec 2026: the reveal game's summary is seen before Next; the eyebrow on dark grounds
+
+1. **revealGame (bottles and memory): Next opens once the summary was seen once** (Noy, 13 Dec 2026, EAI M3 L1, via its
+   session: "See them all" was not noticed and the summary matters). After the last item the summary button pulses
+   (0.3.7) and the line beside the locked Next says `Open "See them all" to continue.` (`ui.revealGame.needSummary`,
+   `{label}` = the button's own words). The last item's card already leads to the summary ("See them all" / "See all the
+   pairs"), so a learner who follows the cards meets it anyway. Kept in the flags ('s'); a revisit is open. A lesson's
+   own walk that opens every item and presses Next must open the summary first.
+2. **The frame head's eyebrow on every dark ground** (darkblur, deep, the plain scene) is in the aqua text, as the
+   context tag (DM M4 L1 O4, goals on darkblur: teal ink measured 2.56:1; ACC-01, LAY-26).
+
+Tested on the DM M2 L2 scratch copy: the M4 L1 goals screen on darkblur (eyebrow rgb 159 211 205 on the dark ground),
+memory (Next locked after the last pair until "See all", then open), bottles K1 (open after the last card's "See them
+all"); no page errors. EAI M3 L1 copy at 0.3.8: check passes, walk-wrong reaches G2 as on 0.3.6 (G2 is the lesson's own,
+being built).
+
 ## 0.3.7, 13 Dec 2026: memory pairs, the table that opens (new look), the image media kind
 
 Built from the DM M4 L1 sketches Noy approved on 13 Dec 2026 (`digital-marketing/dm-m4l1-selfstudy/planning/sketches`,

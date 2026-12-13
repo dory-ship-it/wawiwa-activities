@@ -64,6 +64,7 @@
     "colName": "Name",
     "colText": "What it is",
     "open": "Open {name}",
+    "needSummary": "Open \"{label}\" to continue.",
     "bottles": {
       "hint": "Drag the ball, aim at a bottle, let go",
       "back": "Back to the bottles",

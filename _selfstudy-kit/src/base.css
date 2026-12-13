@@ -2774,3 +2774,6 @@ a.w-btn { text-decoration: none; }
 }
 :is(.w-rg-sumbtn, .w-mp-sumbtn)[data-pulse="true"] { border-color: var(--wl-turquoise); }
 @keyframes w-sum-pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--wl-rg-glow); } 50% { box-shadow: 0 0 0 8px var(--wl-rg-glow); } }
+/* kit 0.3.8 (DM M4 L1 O4, goals on darkblur: the eyebrow in teal ink measured 2.56:1): the frame head's eyebrow on every
+   dark ground in the aqua text, as the context tag (ACC-01, LAY-26) */
+.w-stage:is([data-ground="darkblur"]:not([data-tone="soft"]), [data-ground="deep"], [data-scene="plain"]) .w-main[data-frame] > .w-head .w-eyebrow { color: var(--wl-aqua-text); }

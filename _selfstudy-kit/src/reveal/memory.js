@@ -93,12 +93,14 @@ export const memory = {
     if (screen.hint) zones.setFeedback({ state: 'hint', text: screen.hint });
 
     const left = () => list.length - found.size;
+    let seenSum = ctx.revisit || !!ctx.flags.get('s');
     const progress = () => {
       count.textContent = fmt(ui.count, { i: found.size, n: list.length });
       dots.forEach((d, i) => (d.dataset.on = String(i < found.size)));
       sumBtn.hidden = left() > 0;
       if (!left() && !ctx.revisit && !sumBtn.dataset.used) sumBtn.dataset.pulse = 'true'; // (INT-17: noticed until used)
-      if (!left()) { ctx.complete(); ctx.unlockNext({ focus: false }); }
+      if (!left() && seenSum) { ctx.complete(); ctx.unlockNext({ focus: false }); } // (kit 0.3.8: after the summary was seen once)
+      else if (!left()) ctx.need(fmt(ui.needSummary, { label: ui.seeAll }));
       else ctx.need(fmt(left() === 1 ? ctx.ui.footer.needLeft1 : ctx.ui.footer.needLeft, { n: left() }));
     };
     const show = (c) => { c.paint('face'); };
@@ -176,6 +178,8 @@ export const memory = {
     const keys = { top: sum.top || 'test', head: sum.head || 'words', text: sum.text || 'line' };
     const h1Text = zones.instruction.textContent;
     function openSummary() {
+      sumBtn.dataset.used = 'true'; delete sumBtn.dataset.pulse;
+      if (!seenSum) { seenSum = true; if (!ctx.revisit) ctx.flags.set('s', 1); progress(); }
       const back = h('button', { class: 'w-mp-backbtn', type: 'button', dataset: { action: 'revealCards' } }, icon('chevron-left', { size: 16 }), h('span', {}, ui.backToCards));
       back.addEventListener('click', closeSummary);
       // (the column count through the CSSOM: a style attribute is blocked by the lesson's CSP)
