@@ -1,6 +1,11 @@
 # Kit changes waiting for the next kit pass
 
-Noted by the main self-study session while another writer held the kit. Apply them, then delete the line.
+Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, then delete the line.
+(Kit 0.3.6, 13 Dec 2026, applied the seven gaps EAI M3 L1 reported: see CHANGELOG 0.3.6.)
+
+- Lesson items found through the kit (not kit code; the owner session fixes them at its next sync or pass):
+  EAI M2 L3 `templates/card.js`: the tab sits 14 px under the heading (CPY-08: 32); its templates import kit modules
+  with `?v=X` (aiFlags.js loads a second copy of util.js etc.): kit 0.3.6's stamp fixes that once M2 L3 syncs.
 
 (Kit 0.3.1, 7 Dec 2026, applied every line that stood here: warmup as the decision's panel, the ui keys check, moduleMap
 format, the Crack lines, test-review, INT-18, INT-19, the chapters menu, homeStop, the media.js catch, walk-wrong. See
@@ -40,8 +45,3 @@ CHANGELOG 0.3.1.)
 - INT-04 (show what changed on the first Check: kept items badged, wrong ones flash, then "your pick / the right one") is
   built for highlight only; sortDeck, flags and decision `fields` still lack it. The student agent confirmed it on M2 L5
   B2 (sortDeck) and E2 (flags): the first Check gives no reason.
-- Uncommitted kit work as of 7 Dec 2026: 0.2.11 (revealGame, media registry, warmup strings, DM workbook width; main
-  session), 0.2.12 (highlight feedback; kit session), 0.3.0 (the one frame, the darkblur ground, ctx.shell, template
-  words; kit session), 0.3.1 (the rest of the frame, the placed veil, decision variants, PENDING; kit session) and 0.3.2
-  (the figure panels as before, the red Start allowed; kit session).
-  Commit them together with Noy's OK.

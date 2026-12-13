@@ -34,6 +34,9 @@ const measure = (page) => page.evaluate(() => {
   const out = [];
   const vis = (el) => { const c = getComputedStyle(el); return c.visibility !== 'hidden' && c.display !== 'none' && Number(c.opacity) > 0.05 && !el.closest('[hidden], .w-sr-only, .w-coach, .w-menu, dialog'); };
   const name = (el) => String((el.className?.baseVal ?? el.className) || el.tagName).split(' ')[0];
+  // kit 0.3.6 (EAI M3 L1 A2, the torch's light): pure decoration, hidden from assistive tech AND not clickable, is
+  // light or texture, not an object: it may lie over a block. Both marks are needed; aria-hidden alone is not enough
+  const deco = (el) => !!el.closest('[aria-hidden="true"]') && getComputedStyle(el).pointerEvents === 'none';
   // 1. panels: an element with its own opaque background (light, or the Implementor's dark glass: kit 0.3.0, rules
   // audit LAY-04; until then only light panels were tested) and a shadow, a border or a backdrop blur, holding text
   const main = st.querySelector('.w-main');
@@ -70,7 +73,7 @@ const measure = (page) => page.evaluate(() => {
   // between Previous and Next: it must not touch them, nor any block above it)
   const boxOf = (el) => (el.matches('.w-check-dock') && el.firstElementChild ? el.firstElementChild : el).getBoundingClientRect();
   const blocks = [...main.children, ...[...main.children].flatMap((c) => [...c.children])]
-    .filter((el) => vis(el) && el.getBoundingClientRect().width > 40 * k && el.getBoundingClientRect().height > 24 * k && getComputedStyle(el).position === 'absolute');
+    .filter((el) => vis(el) && !deco(el) && el.getBoundingClientRect().width > 40 * k && el.getBoundingClientRect().height > 24 * k && getComputedStyle(el).position === 'absolute');
   for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {
     const a = boxOf(blocks[i]), b = boxOf(blocks[j]);
     if (blocks[i].contains(blocks[j]) || blocks[j].contains(blocks[i])) continue;

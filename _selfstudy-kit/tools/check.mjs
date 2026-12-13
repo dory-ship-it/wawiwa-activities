@@ -478,7 +478,12 @@ for (const s of content.screens.filter((x) => x.template === 'podcastStage')) {
 // media a known kind (a narration's audio file exists), the backdrop file, enough slots, the summary's columns
 {
   const { MECHANICS } = await import('../src/templates/revealGame.js').catch(() => ({ MECHANICS: null }));
-  const { MEDIA_KINDS } = await import('../src/media.js');
+  const { MEDIA_KINDS: KIT_KINDS } = await import('../src/media.js');
+  // kit 0.3.6 (EAI M3 L1): a kind the lesson's own templates add with registerMedia('<kind>', ...) is known too
+  const lessonKinds = (KIT.templates || []).filter((p) => existsSync(join(ROOT, p)))
+    .flatMap((p) => [...read(join(ROOT, p)).matchAll(/registerMedia\(\s*['"]([\w-]+)['"]/g)].map((m) => m[1]));
+  const MEDIA_KINDS = [...new Set([...KIT_KINDS, ...lessonKinds])];
+  if (lessonKinds.length) ok(`media kinds added by the lesson's templates: ${[...new Set(lessonKinds)].join(', ')}`);
   for (const s of content.screens.filter((x) => x.template === 'revealGame')) {
     const bad = []; const items = s.items || [];
     const mech = s.mechanic || 'bottles';

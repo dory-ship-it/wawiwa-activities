@@ -385,6 +385,9 @@ export function measureRules() {
   /* LAY-03 quarters and the empty band above the nav row */
   if (!photoLed) {
     const cover = [...blocks];
+    // (kit 0.3.6, EAI M3 L1 B1) the reveal game's canvas is full-bleed ground for the other rules, but its floor, ball
+    // and items are drawn in it: for LAY-03 it is the work, so it covers its area
+    painted.filter((p) => p.el.matches('.w-rg-canvas')).forEach((p) => cover.push(p));
     // a half or split ground: the photo side is content
     const side = st.dataset.side, size = st.dataset.size;
     if (out.ground === 'half') { const w = W * (size === 'narrow' ? 0.3 : 0.44); cover.push(side === 'left' ? { l: 0, r: w, t: barB, b: workB } : { l: W - w, r: W, t: barB, b: workB }); }

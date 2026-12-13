@@ -154,10 +154,11 @@ function tiles(ctx) {
     list.forEach((y) => y.btn.setAttribute('aria-disabled', 'true'));
     if (right) zones.setFeedback({ state: 'correct', text: x.t.feedback });
     else {
-      // the last attempt: the right tile is marked (the chosen one keeps its cross) and explained
+      // the last attempt: the right tile is marked (the chosen one keeps its cross); the card says why the
+      // learner's own pick is not it (INT-01, as decision, spotcard and video do; kit 0.3.6, EAI M3 L1)
       const k = list.find((y) => y.t.correct);
       paintAnswer(k.btn, 'correct', ui);
-      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.revealed, text: k.t.feedback });
+      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.revealed, text: x.t.feedback || k.t.feedback });
     }
     ctx.complete();
     ctx.unlockNext({ focus: true });

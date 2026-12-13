@@ -559,7 +559,10 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   none twice (`check` lists them); about 640 px wide is enough. Kit 0.3.4, a task on the ground: "Show me how" in the
   head's right slot, the tiles from the top of the body region, their feedback card under them.
 - Kind: Graded `choice` with a question (the tile's number, `"8"`); Not tracked without. Words: 35.
-- Used: EAI S07 (with photos from kit 0.3.4), EAI M2 L5 D1.
+- Feedback (kit 0.3.6, INT-01): a wrong pick shows that tile's own `feedback` (why it is not the answer), also after the
+  last try under "Not quite. Here is the right answer." with the right tile marked; so every wrong tile needs a
+  `feedback` that says why it is not it, and the right tile's says why it is.
+- Used: EAI S07 (with photos from kit 0.3.4), EAI M2 L5 D1, EAI M3 L1 B3.
 - Rules: explorer tiles, questionTiles and goalCards are merged into one tiles type; for new lessons it looks like flip cards
   (LIBRARY-DECISIONS; CRK-09). Kit 0.3.1: the flip look is the default (the option `plain-tiles` keeps the old one), no
   "3 of 8 opened" counter; an opened tile keeps its check and reopens on a click, a tap, Enter or Space (INT-18). Kit 0.3.3:

@@ -1,5 +1,33 @@
 # Kit changelog
 
+## 0.3.6, 13 Dec 2026: gaps found by EAI M3 L1 (the first lesson built with the plus button on the kit)
+
+Reported by the EAI M3 L1 session to the lessons manager (now the only kit writer).
+
+1. **explorer, the last wrong try** (learner-facing, INT-01): the card under "Not quite. Here is the right answer." said
+   why the RIGHT tile is right, not why the learner's pick is not it. It now shows the picked tile's own `feedback` (the
+   right tile's only if the pick has none), as decision, spotCard and video already did. No live lesson uses an explorer
+   question (M3 L1 B3 is the first), so nothing live changes. CATALOG explorer: a "Feedback" line.
+2. **ground `deep` on a focus screen** (`zones.js`): a lesson template asking for `{ kind: 'deep' }` on a focus scene got
+   the light photo wash (LAY-34). `deep` now clears the scene layer, so the stage's own radial ground shows.
+3. **media kinds from a lesson's templates** (`check.mjs`): a kind a lesson adds with `registerMedia('<kind>', ...)` in
+   one of its kit.json `templates` is now known to check (it failed before, so M3 L1 B1 worked around it).
+4. **decoration is not an object** (`check-overflow.mjs`): an element that is `aria-hidden` AND `pointer-events: none`
+   (a torch's light, a glow) no longer counts as an overlapping block. Both marks are needed.
+5. **the reveal game's canvas is the work for LAY-03** (`lib.mjs`): `.w-rg-canvas` is full-bleed, so it was taken for
+   ground and its drawn floor and ball left an "empty band". It now covers its area for LAY-03 only; the other layout
+   rules still treat it as ground.
+6. **stamp replaces any `?v=` placeholder** (`stamp.mjs`): `./cardsPdf.js?v=X` (EAI M2 L3's templates, copied into
+   M3 L1) never matched the 8-hex pattern, so it was never stamped, and `../src/util.js?v=X` in M2 L3's aiFlags.js loads
+   a second copy of the kit module next to the stamped one. Any `?v=` value before the closing quote is now stamped,
+   and hashed as a stamp, so one stamp run is stable. M2 L3 gets it at its next sync.
+
+Tested on scratch copies synced to 0.3.6: EAI M3 L1 (check, stamp twice: 0 files the second time, check:overflow
+A2/B1/B3 at three sizes: 0 problems, check:rules B1: no LAY-03, walk-wrong to B3: no page errors) and DM M2 L2 (check
+passed, check:overflow and check:rules on K1, the bottles canvas: 0 fails). Every changed file passes `node --check`.
+Not a kit item: the card template's tab 14 px under its heading (CPY-08 asks 32) is EAI M2 L3's own `templates/card.js`;
+M3 L1 fixes its copy by moving it onto the kit frame.
+
 ## 0.3.5, 13 Dec 2026: the podcast and film pause button works
 
 Noy: "the pause button does not stop the podcast" (both courses). podcastStage rebuilt its play/pause glyph on every
