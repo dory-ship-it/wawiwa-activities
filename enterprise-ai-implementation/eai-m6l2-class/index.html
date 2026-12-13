@@ -1,0 +1,1029 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wawiwa &middot; Class practice: the incident exercise and your operations file</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ------------------------------------------------------------------
+     Wawiwa practice, clean sheet. The AI in Data reflection design,
+     carried onto the Enterprise AI workbook. Same tokens, same motion,
+     same restraint; the accent and the typeface are this course's own,
+     read from the EAI Rise theme, not invented here.
+     ------------------------------------------------------------------ */
+  :root{
+    --card:#FFFFFF;
+    --ink:#17201F; --ink-2:#44514F; --muted:#667573;
+    --hair:#E2EAE9; --field:#F1F6F5;
+    --accent:#2E6E76; --accent-soft:#DFEFED;
+    --shadow:0 1px 2px rgba(23,32,31,.05), 0 18px 44px -18px rgba(23,32,31,.22);
+    --shadow-soft:0 1px 2px rgba(23,32,31,.05);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --card:#18211F; --ink:#EDF3F2; --ink-2:#C6D2D0; --muted:#8A9997;
+    --hair:#26312F; --field:#212B29; --accent:#5CC9BE; --accent-soft:#153330;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 52px -18px rgba(0,0,0,.8);
+    --shadow-soft:0 1px 2px rgba(0,0,0,.4);
+  }}
+  :root[data-theme="dark"]{
+    --card:#18211F; --ink:#EDF3F2; --ink-2:#C6D2D0; --muted:#8A9997;
+    --hair:#26312F; --field:#212B29; --accent:#5CC9BE; --accent-soft:#153330;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 52px -18px rgba(0,0,0,.8);
+    --shadow-soft:0 1px 2px rgba(0,0,0,.4);
+  }
+  /* Dark mode inverts the button ink. White on the bright teal is 1.9:1 and fails AA;
+     dark ink on it is 9.6:1. The ghost button keeps the accent as its text colour.
+     --muted is #667573, not the #7C8A88 the AI in Data pages use: that value is 3.59:1
+     on white and fails AA for the privacy line, which is reading text. 4.82:1 here. */
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){ --on-accent:#0C1312; }}
+  :root[data-theme="dark"]{ --on-accent:#0C1312; }
+  :root{ --on-accent:#FFFFFF; }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  /* No page ground: the cards float on whatever is behind the embed, so any
+     space the host iframe leaves over is the host block's own colour. */
+  body{background:transparent; color:var(--ink);
+    font-family:"Assistant",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:620px; margin:0 auto; padding:14px 14px 28px; display:flex; flex-direction:column; gap:14px}
+
+  h1{font-size:clamp(22px,3.2vw,26px); font-weight:700; line-height:1.25; letter-spacing:-.014em; margin:0}
+  .lead{color:var(--muted); margin:0; font-size:15px; line-height:1.55}
+  .head{display:flex; flex-direction:column; gap:7px; padding:4px 6px 0}
+
+  .warn{background:var(--card); border:1px solid var(--hair); border-radius:16px;
+    box-shadow:var(--shadow-soft); padding:16px 20px; font-size:14.5px; line-height:1.55; color:var(--ink-2);
+    display:flex; gap:11px; align-items:flex-start}
+  .warn svg{width:15px; height:15px; flex:none; margin-top:3px; stroke:var(--accent)}
+
+  /* Stage divider: a quiet label, no rule, no box. */
+  .stage{display:flex; align-items:baseline; gap:10px; margin:14px 2px -2px}
+  .stage span{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .stage i{display:none}
+
+  .card{background:var(--card); border:1px solid var(--hair); border-radius:20px;
+    box-shadow:var(--shadow); padding:26px 30px 24px; display:flex; flex-direction:column; gap:14px;
+    animation:rise .42s var(--ease) both}
+  .cn{font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--accent); margin:0 0 -6px}
+  .card h3{margin:0; font-size:19px; font-weight:700; line-height:1.3; letter-spacing:-.008em}
+  .instr{margin:0; font-size:15.5px; line-height:1.6; color:var(--ink-2)}
+  .aid{margin:0; color:var(--muted); font-size:14px; line-height:1.55}
+
+  .chk{list-style:none; margin:2px 0 0; padding:0; display:flex; flex-direction:column; gap:10px}
+  .chk label{display:flex; gap:9px; align-items:flex-start; font-size:14.5px; line-height:1.5; cursor:pointer; color:var(--ink-2)}
+  .chk input{margin:3px 0 0; accent-color:var(--accent); width:15px; height:15px; flex:none}
+
+  .fl{display:block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); margin:2px 0 -5px}
+  textarea{width:100%; min-height:104px; resize:none; background:var(--field); border:none; border-radius:14px;
+    padding:16px 18px; font-family:"Assistant",system-ui,sans-serif; font-size:16px; line-height:1.6;
+    color:var(--ink); transition:box-shadow .25s var(--ease)}
+  textarea::placeholder{color:var(--muted)}
+  textarea:focus{outline:none; box-shadow:0 0 0 3px var(--accent-soft), 0 0 0 1px var(--accent)}
+
+  .row{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:3px}
+  .pii{display:flex; align-items:flex-start; gap:8px; font-size:13px; line-height:1.5; color:var(--muted); margin:-4px 0 0; padding-inline-start:3px}
+  .pii svg{width:13px; height:13px; flex:none; margin-top:3px; stroke:var(--muted)}
+
+  button{font-family:"Assistant",system-ui,sans-serif; font-size:15px; font-weight:700; border:none;
+    border-radius:980px; padding:10px 24px; background:var(--accent); color:var(--on-accent); cursor:pointer;
+    transition:transform .18s var(--ease), opacity .18s var(--ease), filter .18s var(--ease)}
+  button:hover{filter:brightness(1.08)} button:active{transform:scale(.97)}
+  button:disabled{opacity:.3; cursor:default; transform:none; filter:none}
+  button.pdf{background:transparent; color:var(--accent); padding:11px 8px; font-weight:400}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+  /* The coach reply. A quiet mark, the name, then the words. No box inside a box. */
+  .out{display:flex; flex-direction:column; gap:9px; padding-top:16px; border-top:1px solid var(--hair)}
+  .out .ch{display:flex; align-items:center; gap:10px}
+  .out .mark{width:24px; height:24px; border-radius:50%; background:var(--accent); flex:none;
+    display:flex; align-items:center; justify-content:center}
+  .out .mark svg{width:13px; height:13px; display:block; fill:var(--on-accent); stroke:none}
+  .out b{font-size:13px; font-weight:700; letter-spacing:.01em}
+  .out .body{font-size:15.5px; line-height:1.62; color:var(--ink-2); margin:0}
+  .out .note{font-size:12.5px; color:var(--muted)}
+
+  .pathpanel{background:var(--card); border:1px solid var(--hair); border-radius:20px;
+    box-shadow:var(--shadow); padding:26px 30px 22px; display:flex; flex-direction:column; gap:13px; margin-top:6px}
+  .pathpanel h2{margin:0; font-size:19px; font-weight:700; letter-spacing:-.008em}
+  .pathpanel ul{margin:4px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:2px}
+  .pathpanel li{border-top:1px solid var(--hair); padding:13px 2px; font-size:15.5px; line-height:1.6; color:var(--ink-2)}
+  .pathpanel li:first-child{border-top:none; padding-top:4px}
+  .rev{display:block; font-size:13px; color:var(--muted); margin-top:6px}
+  .reslist{display:flex; flex-direction:column; gap:2px; margin-top:16px}
+  .reshead{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding-bottom:6px}
+  .resitem{margin:0; border-top:1px solid var(--hair); padding:12px 2px}
+  .reslink{color:var(--accent); font-weight:700; font-size:15.5px; text-decoration:none}
+  .reslink:hover{opacity:.65}
+  .reswhy{display:block; font-size:14px; color:var(--muted); line-height:1.55; margin-top:4px}
+
+  .foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-size:12.5px; color:var(--muted); padding:6px 6px 0; line-height:1.5}
+
+  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  [hidden]{display:none!important}
+  .pv{display:none}
+  @media (prefers-reduced-motion:reduce){ .card{animation:none} *{transition:none!important} }
+  @media (max-width:560px){
+    .card,.pathpanel{padding:22px 20px 18px; border-radius:18px}
+    .chk{grid-template-columns:1fr}
+    .wrap{padding:12px 12px 22px}
+  }
+  @media print{
+    .wrap{max-width:none}
+    button,.pii,.warn{display:none}
+    .card,.pathpanel{box-shadow:none; border:1px solid var(--hair); break-inside:avoid}
+    textarea{display:none}
+    .pv{display:block; white-space:pre-wrap; border:1px solid var(--hair); border-radius:12px;
+      padding:12px 14px; font-size:15px; line-height:1.5; color:var(--ink)}
+    .reslink::after{content:' — ' attr(href); color:var(--muted); font-weight:400; font-size:12px; word-break:break-all}
+    .printfoot{display:block; margin-top:12px; padding-top:9px; border-top:1px solid var(--hair);
+      color:var(--muted); font-size:12px; break-inside:avoid}
+  }
+
+
+
+/* >>> WAWIWA LOGO >>> */
+:root{
+  --w-logo: url("data:image/png;base64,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");
+  --w-logo-h: 34px;
+  --w-logo-w: 90px;
+}
+.head::before{
+  background-image: var(--w-logo);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+  background-color: transparent;
+  width: var(--w-logo-w);
+  height: var(--w-logo-h);
+  flex: 0 0 auto;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  filter: none;
+  content: "";
+  display: block;
+  margin: 0 0 16px;
+}
+/* <<< WAWIWA LOGO <<< */
+</style></head><body>
+<div class="wrap">
+
+<div class="head">
+  <h1>Class practice: the incident exercise and your operations file</h1>
+  <p class="lead">Module 6 &middot; Governance, Testing and Operations &nbsp;&middot;&nbsp; Lesson 2 &nbsp;&middot;&nbsp; 30 + 7 + 5 + 18 minutes</p>
+</div>
+
+<div class="warn">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.4-3.1 8.3-8 9-4.9-.7-8-4.6-8-9V7l8-4z"/></svg>
+  <span>Fictional data only, and only your own test environment. Never your organization's systems or anyone else's. No real names, accounts, keys or request content in any field.</span>
+</div>
+
+<div class="stage"><span>Part 1 &middot; the incident, six cards, 30 minutes</span><i></i></div>
+
+<section class="card" id="card-c1">
+  <div class="cn">01</div>
+  <h3>Card 1 &middot; 08:40</h3>
+  <p class="instr">When the facilitator shows card 1 (slide 29): <b>An incident, a hazard or a near miss? What is the first step?</b> Write your next step and why, before the next card is shown.</p>
+  <label class="fl" for="c1">Your next step, and why</label>
+  <textarea id="c1" rows="4" placeholder="Next step: &hellip;&#10;Why: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else&rsquo;s.</span>
+  <div class="row">
+    <button class="coach" data-task="c1">Check with AI Coach</button>
+  </div>
+  <div class="out" id="out-c1" hidden></div>
+</section>
+
+<section class="card" id="card-c2">
+  <div class="cn">02</div>
+  <h3>Card 2 &middot; 09:05</h3>
+  <p class="instr">When the facilitator shows card 2 (slide 30): <b>What do you stop? Who do you involve? What about the requests already approved?</b> Write your next step and why, before the next card is shown.</p>
+  <label class="fl" for="c2">Your next step, and why</label>
+  <textarea id="c2" rows="4" placeholder="Next step: &hellip;&#10;Why: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else&rsquo;s.</span>
+  <div class="row">
+    <button class="coach" data-task="c2">Check with AI Coach</button>
+  </div>
+  <div class="out" id="out-c2" hidden></div>
+</section>
+
+<section class="card" id="card-c3">
+  <div class="cn">03</div>
+  <h3>Card 3 &middot; 09:30</h3>
+  <p class="instr">When the facilitator shows card 3 (slide 31): <b>What is the fallback? What do you tell employees, and who tells them?</b> Write your next step and why, before the next card is shown.</p>
+  <label class="fl" for="c3">Your next step, and why</label>
+  <textarea id="c3" rows="4" placeholder="Next step: &hellip;&#10;Why: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else&rsquo;s.</span>
+  <div class="row">
+    <button class="coach" data-task="c3">Check with AI Coach</button>
+  </div>
+  <div class="out" id="out-c3" hidden></div>
+</section>
+
+<section class="card" id="card-c4">
+  <div class="cn">04</div>
+  <h3>Card 4 &middot; 10:15</h3>
+  <p class="instr">When the facilitator shows card 4 (slide 32): <b>Do you restore everything, or fix only what was damaged?</b> Write your next step and why, before the next card is shown.</p>
+  <label class="fl" for="c4">Your next step, and why</label>
+  <textarea id="c4" rows="4" placeholder="Next step: &hellip;&#10;Why: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else&rsquo;s.</span>
+  <div class="row">
+    <button class="coach" data-task="c4">Check with AI Coach</button>
+  </div>
+  <div class="out" id="out-c4" hidden></div>
+</section>
+
+<section class="card" id="card-c5">
+  <div class="cn">05</div>
+  <h3>Card 5 &middot; 11:00</h3>
+  <p class="instr">When the facilitator shows card 5 (slide 33): <b>Is that enough? What do you answer?</b> Write your next step and why, before the next card is shown.</p>
+  <label class="fl" for="c5">Your next step, and why</label>
+  <textarea id="c5" rows="4" placeholder="Next step: &hellip;&#10;Why: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else&rsquo;s.</span>
+  <div class="row">
+    <button class="coach" data-task="c5">Check with AI Coach</button>
+  </div>
+  <div class="out" id="out-c5" hidden></div>
+</section>
+
+<section class="card" id="card-c6">
+  <div class="cn">06</div>
+  <h3>Card 6 &middot; 13:40</h3>
+  <p class="instr">When the facilitator shows card 6 (slide 34): <b>Do you put it back? Who approves, and based on what?</b> Write your next step and why, before the next card is shown.</p>
+  <label class="fl" for="c6">Your next step, and why</label>
+  <textarea id="c6" rows="4" placeholder="Next step: &hellip;&#10;Why: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else&rsquo;s.</span>
+  <div class="row">
+    <button class="coach" data-task="c6">Check with AI Coach</button>
+  </div>
+  <div class="out" id="out-c6" hidden></div>
+</section>
+
+<div class="stage"><span>Part 2 &middot; the incident log, 7 minutes</span><i></i></div>
+
+<section class="card" id="card-t7">
+  <div class="cn">07</div>
+  <h3>Incident log</h3>
+  <p class="instr">At the end of the exercise, fill in every field. &ldquo;Not known yet&rdquo; is an allowed answer. Do not copy request content: an ID, a time and a version are enough.</p>
+  <ul class="chk"><li><label><input type="checkbox" data-chk="t7-0"><span>Times</span></label></li><li><label><input type="checkbox" data-chk="t7-1"><span>Scope</span></label></li><li><label><input type="checkbox" data-chk="t7-2"><span>Availability and data</span></label></li><li><label><input type="checkbox" data-chk="t7-3"><span>Type, severity and owner</span></label></li><li><label><input type="checkbox" data-chk="t7-4"><span>What we did</span></label></li><li><label><input type="checkbox" data-chk="t7-5"><span>Version and cause</span></label></li><li><label><input type="checkbox" data-chk="t7-6"><span>Who approved the return</span></label></li><li><label><input type="checkbox" data-chk="t7-7"><span>Preventive action</span></label></li></ul>
+  <label class="fl" for="t7">Your incident log</label>
+  <textarea id="t7" rows="12" placeholder="Times: started &hellip; / found out &hellip; / contained &hellip; / back &hellip;&#10;Scope: &hellip;&#10;Availability and data: fallback from &hellip; / actual RTO &hellip; / data fixed &hellip;&#10;Type, severity, owner: &hellip;&#10;What we did: &hellip; (approved by &hellip;)&#10;Version and cause: &hellip;&#10;Return approved by: &hellip; based on &hellip;&#10;Preventive action: &hellip; tested by &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else&rsquo;s.</span>
+  <div class="row">
+    <button class="coach" data-task="t7">Check with AI Coach</button>
+  </div>
+  <div class="out" id="out-t7" hidden></div>
+</section>
+
+<div class="stage"><span>Part 3 &middot; the debrief, 5 minutes</span><i></i></div>
+
+<section class="card" id="card-t8">
+  <div class="cn">08</div>
+  <h3>Debrief: which controls were missing</h3>
+  <p class="instr">One missing control in each stage, and how you would prove it was added and works.</p>
+  <ul class="chk"><li><label><input type="checkbox" data-chk="t8-0"><span>Prevention</span></label></li><li><label><input type="checkbox" data-chk="t8-1"><span>Detection</span></label></li><li><label><input type="checkbox" data-chk="t8-2"><span>Containment</span></label></li><li><label><input type="checkbox" data-chk="t8-3"><span>Recovery</span></label></li></ul>
+  <label class="fl" for="t8">Four missing controls</label>
+  <textarea id="t8" rows="6" placeholder="Prevention: &hellip; / proof &hellip;&#10;Detection: &hellip; / proof &hellip;&#10;Containment: &hellip; / proof &hellip;&#10;Recovery: &hellip; / proof &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else&rsquo;s.</span>
+  <div class="row">
+    <button class="coach" data-task="t8">Check with AI Coach</button>
+  </div>
+  <div class="out" id="out-t8" hidden></div>
+</section>
+
+<div class="stage"><span>Part 4 &middot; your operations file, 18 minutes</span><i></i></div>
+
+<section class="card" id="card-t9">
+  <div class="cn">09</div>
+  <h3>Your agent's operations file: parts 1, 3, 4 and 5</h3>
+  <p class="instr">For your own agent. Part 1, owners and roles. Part 3, an alert threshold and a stop threshold for each metric, and the events that stop it at once. Part 4, stop and fallback: which mechanism, where, who triggers it, and where the work goes. Part 5, backup and restore: what is backed up, RPO, RTO, and when restore was last drilled. Finish the rest at home.</p>
+  <ul class="chk"><li><label><input type="checkbox" data-chk="t9-0"><span>1 Owners and roles</span></label></li><li><label><input type="checkbox" data-chk="t9-1"><span>3 Thresholds</span></label></li><li><label><input type="checkbox" data-chk="t9-2"><span>4 Stop and fallback</span></label></li><li><label><input type="checkbox" data-chk="t9-3"><span>5 Backup and restore</span></label></li></ul>
+  <label class="fl" for="t9">Parts 1, 3, 4 and 5</label>
+  <textarea id="t9" rows="12" placeholder="1 Owners: process &hellip; / technical &hellip; / authorized to stop &hellip;, deputy &hellip;&#10;3 Thresholds: &hellip; alert &hellip; / stop &hellip;; stops at once: &hellip;&#10;4 Stop and fallback: &hellip;&#10;5 Backup: &hellip; / RPO &hellip; / RTO &hellip; / restore drilled &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else&rsquo;s.</span>
+  <div class="row">
+    <button class="coach" data-task="t9">Check with AI Coach</button>
+  </div>
+  <div class="out" id="out-t9" hidden></div>
+</section>
+
+<div class="pathpanel">
+  <h2>Your personal path</h2>
+  <p class="lead">Built from what you wrote above, and pointing back into this lesson.</p>
+  <div class="row" style="justify-content:flex-start">
+    <button class="path" id="mkpath">Build my personal path</button>
+    <button class="pdf" id="mkpdf">Save as PDF</button>
+    <button class="pdf" id="mkblank">Download blank PDF</button>
+  </div>
+  <div id="pathout" hidden></div>
+</div>
+
+<div class="foot">
+  <span>Your answers stay on this device only. Nothing is sent anywhere except the text you send to the coach.</span>
+  <span>&copy; Wawiwa Tech &middot; Internal use only</span>
+</div>
+<div class="printfoot" id="printfoot"></div>
+</div>
+
+<script type="text/plain" id="grounding-pack"># Grounding pack: EAI M6 L2 class practice
+The lesson's slides are the authority. The coach reasons only from what is here.
+
+## The practice
+Slides 28 to 36 and 44. The incident exercise (45 min): the travel requests agent; threes (incident lead, operations and technical, recorder); six cards, revealed one at a time by the facilitator; for each the next step and why. Card questions: Card 1 (08:40): An incident, a hazard or a near miss? What is the first step? Card 2 (09:05): What do you stop? Who do you involve? What about the requests already approved? Card 3 (09:30): What is the fallback? What do you tell employees, and who tells them? Card 4 (10:15): Do you restore everything, or fix only what was damaged? Card 5 (11:00): Is that enough? What do you answer? Card 6 (13:40): Do you put it back? Who approves, and based on what? Then the incident log (7 min) and the debrief (5 min). Then the operations file practice (18 min): parts 1, 3, 4 and 5 in class.
+
+## Monitoring (slides 8 to 14)
+Three layers: technical (response time, failed runs, queue, cost per run); quality and business (how often an agent corrected it,
+wrong routing, escalations, complaints); controls and permissions (blocked actions, an action without approval, a change in
+permissions or connections, access to a sensitive source). Most tools show layer 1 by themselves; layers 2 and 3 are planned and
+built. Three levels of success: technical success (no error), valid output (allowed structure and values), business correctness
+(the decision fits the case). A payroll request routed to IT ran successfully, with an allowed value, and was still wrong. Business
+correctness is measured by a test set, business rules, agents' corrections and sampling. Word a ratio metric with numerator,
+denominator, period and segment ("agents corrected 6 out of 50 routings checked this week"); a count or a time needs a period and a
+source; 2 out of 2 is very limited evidence. Outside the agent: observability (every run: run ID, model version, sources, tools,
+outcome), audit logs (people too), alerting (to a responsible person, from a system the agent cannot turn off, not a shared inbox),
+protecting the logs (the agent does not touch them). Thresholds: a gradual deviation gets an alert threshold and a stop threshold
+(corrections out of 40 a week: alert above 8, stop above 15); a critical event (one action without approval, another employee's
+information exposed) has no alert stage and no average: stop, then investigate.
+
+## Incidents (slides 17 to 23)
+Incident: the harm happened. Hazard: it could happen. Near miss: caught in time, proof the control worked this time and the hazard is
+real; record it. A sample internal scale: 1 critical (an action without approval, information exposed, money paid out, or an open door
+to one of them: stop at once, move to manual, involve security); 2 high (wrong information reaches many users: contain the step the
+same day); 3 medium (quality dropped, a person catches it: planned fix this week); 4 low (wording, inconvenience). Each organization
+sets its scale in advance. Roles: incident lead (decides, prioritises, may stop), operations and technical, business process owner
+(runs the manual work, assesses the harm), information security and privacy (exposure, breach, duty to report), communications (one
+message, one source), recorder. Six steps in order: identify (open, owner, severity); contain (stop what needs stopping, move to the
+fallback); check the log (which requests, which version, what happened); fix (in the control, not only the instruction); test again
+(what failed and the frozen set, only then restore); record the lesson (which control was missing, and how you prove it was added).
+Off switches: kill switch, circuit breaker, rate limit, budget cap, revocation, isolation, fallback. Partial shutdown only if planned
+and the steps are really separate; full shutdown when the damage spreads or it is unclear what was hit, and it needs a ready fallback.
+Blameless postmortem: not who made the mistake, but which control was missing.
+
+## Backup and recovery (slides 25 and 26)
+Backup: a saved copy in a separate place; never restored, it is an assumption. Restore: back to a backup point, later writes may be
+lost. Rollback: an earlier version of the workflow, instructions or model; fixes behaviour from now on, not data already damaged.
+Fallback: how work continues while the system is unavailable. RPO: how much data you may lose. RTO: how long you may be down; the
+clock stops when the business function is back, not when the server is up.
+
+## The incident exercise (slides 28 to 36)
+The travel requests agent reads a request, checks it against the procedure, and writes a recommendation and a status to a shared
+sheet; a service agent approves. Threes: incident lead, operations and technical, recorder. Six cards; for each the next step and why.
+Then a full incident log: times; scope; availability and data (fallback start, actual RTO, data fixed or restored); type, severity and
+owner; what we did and who approved each step; version and cause ("not known yet" is allowed); who approved the return and on which
+tests; preventive action and how you test it. No request content in the log: an ID, a time and a version. Debrief: which controls were
+missing in prevention, detection, containment and recovery, and how you will prove each was added.
+
+## Change and the operations file (slides 40 to 47)
+Wording change: the frozen set, the process owner approves in the log. Model change: the frozen set and a shadow run. New source or
+procedure: the frozen set and data classification, process owner and data owner. New permission, tool or action: full enforcement
+tests and re-approval. Expansion: by the new risk level, re-approval. A change at the vendor: a repeat vendor check. Review board for a
+medium-risk system: weekly sample of 10 to 20 requests (process owner); monthly metrics, cost and alerts; quarterly frozen set and
+register update; after every change, a test by type. Operations file, eight parts: 1 owners and roles; 2 metrics, at least one per
+layer; 3 thresholds, alert and stop; 4 stop and fallback; 5 backup and restore with RPO and RTO; 6 version log (model, instructions,
+sources, permissions, connections); 7 changes (test or re-approval); 8 review board. Homework: complete the eight parts with the
+incident log; combine approval card, register row and operations file; build one alert on a fictional workflow, or describe it exactly.
+
+## Out of scope for the coach
+The coach never asks for real names, accounts, keys or request content, never suggests testing a real organizational system, never
+invents a result or a number, never marks anything "passed" without evidence, never gives the solution to an incident card and never
+writes the deliverable. Adoption, training and communications are Module 7.
+</script>
+<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m6l2-class", "publishes_to": "eai-m6l2-class", "program": "Enterprise AI Implementation Specialist", "module": "Module 6 · Governance, Testing and Operations", "lesson": "L2 · After it goes live", "title": "Class practice: the incident exercise and your operations file", "format": "coached_tasks", "context": "class", "estimated_minutes": 63, "language_default": "en", "source_deck": "EAI-M06-L02 — Slide Deck V1.pptx (slides 28 to 36 and 44)", "design": "Reflection-practice clean sheet, Mode A: the design only. Content from the Module 6 decks (V1) and the Module 6 practice pack, in English."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Fictional data and the student's own test environment only. Never an organization's real systems."}, "lesson_map": {"B1": "M6 L2 · Monitoring in three layers (slide 8)", "B2": "M6 L2 · Three levels of success (slide 10)", "B3": "M6 L2 · How to word a metric (slide 12)", "B4": "M6 L2 · Monitoring the agent does not control (slide 13)", "B5": "M6 L2 · Alert and stop thresholds (slide 14)", "B6": "M6 L2 · An incident, a hazard or a near miss (slide 17)", "B7": "M6 L2 · Severity levels (slide 18)", "B8": "M6 L2 · Roles during an incident (slide 19)", "B9": "M6 L2 · Six steps of incident response (slide 20)", "B10": "M6 L2 · More than one off switch (slide 21)", "B11": "M6 L2 · Partial or full shutdown (slide 22)", "B12": "M6 L2 · Blameless postmortem: which control was missing (slide 23)", "B13": "M6 L2 · Backup, restore, rollback and fallback (slide 25)", "B14": "M6 L2 · RPO and RTO: target versus actual (slide 26)", "B15": "M6 L2 · Incident log (slide 35)", "B16": "M6 L2 · Debrief: prevention, detection, containment, recovery (slide 36)", "B17": "M6 L2 · Which change requires approval again (slide 40)", "B18": "M6 L2 · Periodic review board (slide 43)", "B19": "M6 L2 · Your agent's operations file: eight parts (slide 44)", "B20": "M6 L2 · Full sample: the operations file (slide 45)", "B21": "M6 L2 · Homework: closing the Module 6 file (slide 47)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["c1", "c2", "c3", "c4", "c5", "c6", "t7", "t8", "t9"], "offline": {"first_line": {"c1": "the next step, in one line, and who takes it.", "c2": "the next step, in one line, and who takes it.", "c3": "the next step, in one line, and who takes it.", "c4": "the next step, in one line, and who takes it.", "c5": "the next step, in one line, and who takes it.", "c6": "the next step, in one line, and who takes it.", "t7": "the times: when it started, when you found out, when you contained it, when you were back.", "t8": "one control that would have prevented it.", "t9": "who is the process owner, and who is authorized to stop."}, "rules": {"c1": [{"any": ["\\bincident\\b|hazard|near miss"], "msg": "Classify it first: an incident, a hazard or a near miss?", "review": "B6"}, {"any": ["severity|level ?[1-4]|critical|\\bhigh\\b|medium"], "msg": "Set a severity level. It decides how fast you act.", "review": "B7"}, {"any": ["\\bopen|owner|\\blead|contain|stop|disabl|revok"], "msg": "What is the first step, and who owns the incident?", "review": "B9", "path": "Follow the order on slide 20: identify, then contain, then check the log."}], "c2": [{"any": ["stop|disabl|revok|pause|contain|turn(ed)? off|switch(ed)? off|isolat"], "msg": "What do you stop, and with which mechanism?", "review": "B10"}, {"any": ["involve|process owner|finance|security|privacy|manager|notify|call|escalat"], "msg": "Who do you involve, and why them?", "review": "B8"}, {"any": ["approved|\\bfour\\b|\\b4\\b"], "msg": "The card asks about the requests already approved. What happens to them, and who decides?", "review": "B9"}], "c3": [{"any": ["fallback|manual|form|queue|by hand"], "msg": "Where does the work go while the system is stopped?", "review": "B11"}, {"any": ["message|tell|announce|updat|communicat|email|inform"], "msg": "What do you tell employees, and who tells them? One message, from one source.", "review": "B8"}], "c4": [{"any": ["restore|fix|repair|correct|version history|backup"], "msg": "Choose between a full restore and fixing only what was damaged.", "review": "B13"}, {"any": ["because|since|so that|otherwise|lose|wipe|keep"], "msg": "Say why: what would each option wipe, and what would it keep?", "review": "B13"}, {"any": ["process owner|owner|business|decid|approv"], "msg": "Who decides on the data: you, or the business?", "review": "B8"}], "c5": [{"any": ["rollback|roll back|roll it back|previous version|yesterday"], "msg": "Say whether a rollback deals with the cause and with the data already damaged, and why.", "review": "B13", "path": "Check slide 25: what does a rollback fix, and what does it not fix?"}, {"any": ["answer|tell|reply|say|explain"], "msg": "Write what you answer the operations manager.", "review": "B8"}], "c6": [{"any": ["test|frozen set|\\brun\\b|cases"], "msg": "Based on which tests do you put it back?", "review": "B9"}, {"any": ["approv|process owner|authori"], "msg": "Who approves the return?", "review": "B8"}, {"any": ["gradual|one team|stage|monitor|first|all at once|everyone"], "msg": "How do you return it: all at once, or in stages? Say why.", "review": "B9"}], "t7": [{"min_ticks": 8, "msg": "You are at {ticks} of the eight fields.", "review": "B15", "path": "Fill every field. 'Not known yet' is allowed."}, {"any": ["\\brto\\b|recovery time|fallback"], "msg": "Availability: when did the fallback start, and what was the actual recovery time?", "review": "B14"}, {"any": ["not known yet|cause|changed|sync|draft|source|version"], "msg": "Version and cause: what changed before the incident? 'Not known yet' is allowed.", "review": "B15"}, {"any": ["test|check|prove|verif"], "msg": "Preventive action: how do you test that it works?", "review": "B15"}, {"none": ["agent made a mistake|the (ai|agent|model) (was|got it|went) wrong|human error"], "msg": "'The agent made a mistake' is not a cause. Which control was missing?", "review": "B12"}], "t8": [{"min_ticks": 4, "msg": "You are at {ticks} of the four stages.", "review": "B16"}, {"any": ["prove|test|check|verif|drill"], "msg": "For each control, say how you prove it was added and works.", "review": "B16", "path": "Next to each missing control, write the test that shows it now works."}, {"none": ["agent made a mistake|human error|blame|who made"], "msg": "Not who made the mistake. Which control was missing?", "review": "B12"}], "t9": [{"min_ticks": 4, "msg": "You are at {ticks} of the four parts.", "review": "B19"}, {"any": ["deputy"], "msg": "Part 1: who stands in when the person authorized to stop is not available?", "review": "B19"}, {"any": ["alert"], "msg": "Part 3: every metric needs an alert threshold.", "review": "B5"}, {"any": ["at once|immediately|first case|no alert"], "msg": "Part 3: which events stop it at once, with no alert stage?", "review": "B5"}, {"any": ["fallback|manual|queue|form"], "msg": "Part 4: where does the work go when it stops?", "review": "B11"}, {"any": ["\\brpo\\b"], "msg": "Part 5: how much data may you lose? That is your RPO.", "review": "B14"}, {"any": ["\\brto\\b"], "msg": "Part 5: how long may you be down? That is your RTO.", "review": "B14"}, {"any": ["drill|tested|never|not yet"], "msg": "Part 5: when was restore last drilled? A backup never restored is an assumption.", "review": "B13"}]}, "ok": {"c1": "A next step and the reason for it.", "c2": "A next step and the reason for it.", "c3": "A next step and the reason for it.", "c4": "A next step and the reason for it.", "c5": "A next step and the reason for it.", "c6": "A next step and the reason for it.", "t7": "Every field of the log, a cause or 'not known yet', and a tested preventive action.", "t8": "A missing control in each stage, with a way to prove it.", "t9": "Owners, thresholds, a stop and fallback, and backup with RPO and RTO."}, "all_pass": "The incident log and the first four parts of your operations file are done. At home: the remaining parts and one alert.", "all_pass_review": "B19", "pii_text": "Stop: that looks like real data. This practice uses fictional data only. Replace the name or identifier with a role, for example \"the process owner\", then check again."}}</script>
+<script>
+(function(){
+"use strict";
+var ACT = JSON.parse(document.getElementById('activity').textContent);
+var LIVE = { enabled:true, proxy_url:'https://practice-studio-proxy.dory-08e.workers.dev',
+  session_token_cap:25000, model:null,
+  grounding:(document.getElementById('grounding-pack')||{}).textContent||'' };
+var CALL_TIMEOUT_MS = 30000, usedTokens = 0;
+var KEY = 'wawiwa:'+ACT.meta.id;
+var IDS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 't7', 't8', 't9'];
+
+/* ---------- persistence: on-device only ---------- */
+function save(){
+  var s={a:{},c:[]};
+  IDS.forEach(function(i){ var e=document.getElementById(i); if(e) s.a[i]=e.value; });
+  document.querySelectorAll('[data-chk]').forEach(function(b){ if(b.checked) s.c.push(b.dataset.chk); });
+  try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
+}
+(function load(){
+  var s; try{ s=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+  if(!s) return;
+  IDS.forEach(function(i){ var e=document.getElementById(i); if(e&&s.a&&s.a[i]!=null) e.value=s.a[i]; });
+  (s.c||[]).forEach(function(n){ var b=document.querySelector('[data-chk="'+n+'"]'); if(b) b.checked=true; });
+})();
+document.addEventListener('input', save); document.addEventListener('change', save);
+
+/* ---------- redact before anything leaves the page ---------- */
+var REDACT=[
+  {re:/[\w.+-]+@[\w-]+\.[\w.]{2,}/g, sub:'[email removed]'},
+  {re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/g, sub:'[id removed]'},
+  {re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/gi, sub:'[address removed]'},
+  {re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/gi, sub:'[postcode removed]'},
+  {re:/(?:\+?\d[\d\-\s().]{7,}\d)/g, sub:'[number removed]'},
+  {re:/\b\d{7,}\b/g, sub:'[digits removed]'},
+  {re:/\b[A-Za-z0-9_\-]{24,}\b/g, sub:'[token removed]'}
+];
+function redact(t){ var o=String(t||''); REDACT.forEach(function(p){p.re.lastIndex=0;o=o.replace(p.re,p.sub);}); return o; }
+/* Widened 2026-08-27. The old test was email-or-seven-digits, which let a
+   name, a street and a postcode straight through. These mirror the gate in
+   engine/live.js: they block the VALUE and allow the CATEGORY. */
+var LOOKS_REAL = [
+  /[\w.+-]+@[\w-]+\.[\w.]{2,}/,
+  /\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/,
+  /\b\d{7,}\b/,
+  /\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'’-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/i,
+  /\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/i,
+  /\b(?:full|real|last|first|maiden|legal)\s+name\s*(?:is|was|:|=)\s*["“']?[A-Z][A-Za-z'’-]+/,
+  /\b(?:his|her|their|my)\s+(?:[a-z]+\s+){0,2}name\s*(?:is|was|:|=)\s*["“']?[A-Z][A-Za-z'’-]+/i,
+  /\b(?:is|was|are|were)\s+named\s+["“']?[A-Z][A-Za-z'’-]+\s+[A-Z][A-Za-z'’-]+/,
+  /\bsurname\s*(?:is|was|:|=)\s*["“']?[A-Z][A-Za-z'’-]+/i,
+  /\b(?:the\s+(?:owner|manager|contact|partner|target|victim|customer|client|employee|colleague|student|person|candidate|recruiter))\b[^.\n]{0,28}\b(?:named|name\s*(?:is|was|:|=)|called)\s*["“']?[A-Z][A-Za-z'’-]+/i,
+  /\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i
+];
+function looksReal(t){ var s=String(t||''); return LOOKS_REAL.some(function(re){ re.lastIndex=0; return re.test(s); }); }
+
+/* ---------- live coach ---------- */
+function liveOn(){ return LIVE.enabled && LIVE.proxy_url && usedTokens < LIVE.session_token_cap; }
+function system(){
+  return "You are the practice coach for Wawiwa, Enterprise AI Implementation Specialist, Module 6 Lesson 2 (After it goes live), coaching a student through the incident exercise and the operations file practice.\n"
+   + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Fictional data and the student's own test environment only; never suggest testing on an organization's real systems or on anyone else's. Never write the deliverable for the student; ask for the part that is missing. 'No evidence' and 'not known yet' are honest answers: never suggest inventing a result, a number or a test that was not run, and never let 'passed' stand without evidence. A signature or the agent's own answer is not evidence. Adoption, training and communications are Module 7; say so if asked. NEVER ask for a password, key or token. For the six incident cards: never give the answer to a card and never reveal what a later card says. Ask about the missing step of the method on slide 20 (classify, severity, owner, contain, who is involved, fallback, communication, which test, who approves).  "
+   + "If the answer contains anything that looks like real data, tell the student to replace it with a description. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
+}
+function callProxy(kind, call){
+  if(!liveOn()) return Promise.reject(new Error('live_off'));
+  var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
+  var timer = ctl && setTimeout(function(){ ctl.abort(); }, CALL_TIMEOUT_MS);
+  return fetch(LIVE.proxy_url, { method:'POST', headers:{'Content-Type':'application/json'},
+    signal: ctl?ctl.signal:undefined,
+    body: JSON.stringify({kind:kind, system:system(), grounding:LIVE.grounding, call:callText(call),
+      session:{used_tokens:usedTokens}})
+  }).then(function(r){ if(timer) clearTimeout(timer);
+    return r.json().then(function(d){
+      if(!r.ok||!d.ok) throw new Error('proxy_error');
+      var u=d.usage||{}; usedTokens += (u.input_tokens||0)+(u.output_tokens||0);
+      return d.text||'';
+    });
+  }).catch(function(e){ if(timer) clearTimeout(timer); throw e; });
+}
+
+/* ---------- offline coach: declarative, driven by ACT.offline ----------
+   Identical on every page in the module. What differs per lesson lives in the
+   activity JSON, so a rule change is a content edit, never a code edit. */
+function tickCount(task){ return document.querySelectorAll((task?'#card-'+task+' ':'')+'[data-chk]:checked').length; }
+function reRules(list){ return (list||[]).map(function(s){ return new RegExp(s,'i'); }); }
+function anyHit(res, t){ return res.some(function(r){ r.lastIndex=0; return r.test(t); }); }
+function review(code){ var m=ACT.lesson_map||{}; return code && m[code] ? ' Where to review this: '+m[code] : ''; }
+/* Returns the first rule this answer fails, or null when it passes them all. */
+function firstFail(task, t){
+  var rules=(ACT.offline&&ACT.offline.rules&&ACT.offline.rules[task])||[], i, r;
+  for(i=0;i<rules.length;i++){
+    r=rules[i];
+    if(r.min_ticks!=null && tickCount(task)<r.min_ticks)
+      return {text:String(r.msg).replace('{ticks}', tickCount(task)), review:r.review};
+    if(r.min_len!=null && t.length<r.min_len) return r;
+    if(r.any && !anyHit(reRules(r.any), t)) return r;
+    if(r.none && anyHit(reRules(r.none), t)) return r;
+    if(r.none_short && anyHit(reRules(r.none_short), t) && t.length<(r.short_under||90)) return r;
+  }
+  return null;
+}
+function offline(task, v){
+  var t=String(v||'').trim(), o=ACT.offline||{};
+  if(t.length<12) return {verdict:'empty', text:'Nothing to check yet. Write one line first: for this task, that means '+((o.first_line||{})[task]||'one line of your own.')};
+  if(looksReal(t)) return {verdict:'pii', text:o.pii_text||'Stop: that looks like real data. This practice is at description level only. Replace the identifier with a description, then check again.'};
+  var f=firstFail(task, t);
+  if(f) return {verdict:'gap', text:f.msg?String(f.msg).replace('{ticks}', tickCount(task))+review(f.review):f.text+review(f.review)};
+  return {verdict:'ok', text:(o.ok||{})[task]||'Noted.'};
+}
+
+/* ---------- wire the coach buttons ---------- */
+var NOTE_LIVE='AI coach · grounded in this lesson\'s material';
+var NOTE_OFF='Checked against this lesson\'s rubric on this device.';
+/* mode: 'live'    the reply came back from the proxy
+   'offline' a genuine fallback, proxy unreachable or token cap reached
+   'plain'   a local pre-check before any call was made, so it claims neither */
+/* Line breaks (Shikama, Orlab, 16 Sep 2026: line-break characters shown in the
+   coach when asking in Japanese). A line break the model writes as text (a
+   literal "\\n", "\\r\\n" or "<br>") becomes a real one; text in `backticks` stays. */
+function normReply(txt){
+  var parts=String(txt==null?'':txt).split('`');
+  for(var i=0;i<parts.length;i+=2){
+    parts[i]=parts[i].replace(/\r\n?/g,'\n').replace(/\\r\\n|\\n/g,'\n').replace(/<br\s*\/?>/gi,'\n');
+  }
+  return parts.join('`').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+/* The coach call goes to the proxy as text. An object here reached the model
+   as "[object Object]", so the coach never saw the answer. */
+function callText(call){
+  if(call==null) return '';
+  if(typeof call!=='object') return String(call);
+  return Object.keys(call).map(function(k){
+    var v=call[k]; return k+': '+(typeof v==='string'?v:JSON.stringify(v));
+  }).join('\n');
+}
+function render(el, txt, mode){
+  el.hidden=false;
+  var note = mode==='live' ? NOTE_LIVE : (mode==='offline' ? NOTE_OFF : '');
+  el.innerHTML='<div class="ch"><span class="mark"><svg viewBox="0 0 24 24"><path d="M12 3.6l1.55 4.85L18.4 10l-4.85 1.55L12 16.4l-1.55-4.85L5.6 10l4.85-1.55z"/></svg></span><b>Coach</b></div>'
+    + '<p class="body">'+normReply(txt).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</p>'
+    + (note?'<span class="note">'+note+'</span>':'');
+}
+document.querySelectorAll('button.coach').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var task=btn.dataset.task, ta=document.getElementById(task), out=document.getElementById('out-'+task);
+    var v=ta.value;
+    var off=offline(task, v);
+    if(off.verdict==='empty'||off.verdict==='pii'){ render(out, off.text, 'plain'); return; }
+    btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
+    var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
+    callProxy('task_feedback', {
+      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      checklist_ticked:ticks, answer:redact(v)
+    }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
+      .catch(function(){ render(out, off.text, 'offline'); })
+      .then(function(){ btn.disabled=false; btn.textContent=old; });
+  });
+});
+
+/* ---------- personal path ---------- */
+/* ---------- personal path ----------
+   The same rules again, read across every answer at once, so the path is never
+   out of step with what the coach said task by task. */
+function buildPath(){
+  var out=[], seen={}, o=ACT.offline||{};
+  IDS.forEach(function(id){
+    var v=String((document.getElementById(id)||{}).value||'').trim();
+    if(!v) return;
+    var f=firstFail(id, v);
+    if(!f) return;
+    var line=(f.path||f.msg||f.text), key=String(line).slice(0,40);
+    if(seen[key]) return; seen[key]=1;
+    out.push([String(line).replace('{ticks}', tickCount(id)), (ACT.lesson_map||{})[f.review]||'']);
+  });
+  if(!out.length) out.push([o.all_pass||'You have what the homework needs. Write it up while it is fresh.', (ACT.lesson_map||{})[o.all_pass_review]||'']);
+  var el=document.getElementById('pathout'); el.hidden=false;
+  el.innerHTML='<ul>'+out.map(function(p){
+    return '<li>'+String(p[0]).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      + (p[1]?'<span class="rev">'+ACT.personal_path_ui.review_prefix+p[1]+'</span>':'')+'</li>';
+  }).join('')+'</ul>'+resources();
+}
+/* Outside reading, straight from the pack's resources list, rendered under the
+   routing advice and coloured as a link, never as body text. */
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function resources(){
+  var r=ACT.resources||[]; if(!r.length) return '';
+  return '<div class="reslist"><span class="reshead">'
+    + esc((ACT.personal_path_ui||{}).resources_heading||'Optional further reading') + '</span>'
+    + r.map(function(x){
+        return '<p class="resitem"><a class="reslink" href="'+encodeURI(x.url)
+          + '" target="_blank" rel="noopener">'+esc(x.title)+' ('+esc(x.source)+')</a>'
+          + '<span class="reswhy">'+esc(x.why)+'</span></p>';
+      }).join('') + '</div>';
+}
+document.getElementById('mkpath').addEventListener('click', buildPath);
+/* Textareas print empty or clipped, so mirror each answer into a bordered
+   block that only exists on paper, and stamp the Wawiwa footer line. */
+function printViews(){
+  IDS.forEach(function(i){
+    var ta=document.getElementById(i); if(!ta) return;
+    var pv=document.getElementById('pv-'+i);
+    if(!pv){ pv=document.createElement('div'); pv.className='pv'; pv.id='pv-'+i;
+      ta.parentNode.insertBefore(pv, ta.nextSibling); }
+    pv.textContent = String(ta.value||'').trim() || 'Not answered.';
+  });
+  var pf=document.getElementById('printfoot');
+  if(pf) pf.textContent = 'Wawiwa Tech · '+ACT.meta.program+' · '+ACT.meta.module
+    + ' · '+ACT.meta.lesson+' · Internal use only';
+}
+window.addEventListener('beforeprint', printViews);
+/* ---------- Save as PDF: a small self-contained PDF 1.4 writer, no libraries ----------
+   The page builds the file itself instead of calling window.print(), so the saved
+   PDF never carries a browser print header, print footer or the page URL.
+   Base-14 Helvetica only: nothing is embedded and the text stays real and selectable. */
+var WPDF=(function(){
+"use strict";
+/* Adobe base-14 advance widths, 1/1000 em, for codes 32..126 of WinAnsiEncoding.
+   Real widths, so the line wrapping below is exact rather than guessed. */
+var WR=('278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 '
+ +'556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 '
+ +'833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 '
+ +'556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 '
+ +'334 260 334 584').split(' ');
+var WB=('278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 '
+ +'556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 '
+ +'833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 '
+ +'611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 '
+ +'389 280 389 584').split(' ');
+/* The handful of non-ASCII characters these practices actually use. All of them exist
+   in WinAnsi, so they are written as their WinAnsi code with a real width. */
+var EXT={'‘':[145,222,278],'’':[146,222,278],'“':[147,333,500],
+ '”':[148,333,500],'–':[150,556,556],'—':[151,1000,1000],
+ '…':[133,1000,1000],'·':[183,278,278],'©':[169,737,737],
+ '•':[149,350,350],'§':[167,556,556],'°':[176,400,400]};
+var EXTW={},EK;
+for(EK in EXT){ EXTW[EXT[EK][0]]=[EXT[EK][1],EXT[EK][2]]; }
+/* Anything else is turned into a sensible ASCII equivalent rather than a broken glyph. */
+var TR={' ':' ','\t':' ','‑':'-','‒':'-','―':'-','−':'-',
+ '′':"'",'″':'"','«':'"','»':'"','‚':',','„':'"',
+ '‹':'<','›':'>','×':'x','½':'1/2','¼':'1/4','¾':'3/4',
+ '→':'->','←':'<-','⇒':'=>','≤':'<=','≥':'>=','≠':'!=',
+ '≈':'~','±':'+/-','™':'(TM)','®':'(R)','€':'EUR','£':'GBP',
+ 'é':'e','è':'e','ê':'e','à':'a','á':'a','â':'a','ä':'a',
+ 'ç':'c','í':'i','î':'i','ó':'o','ô':'o','ö':'o','ú':'u',
+ 'ü':'u','ñ':'n','ß':'ss','‐':'-','ʼ':"'",'­':''};
+/* Belt and braces: the whole point of this exporter is a PDF with no address in it,
+   so anything URL-shaped is removed before it can reach the page. */
+function noUrl(s){
+  return String(s==null?'':s)
+    .replace(/\bhttps?:\/\/\S+/gi,'')
+    .replace(/\bwww\.\S+/gi,'')
+    .replace(/\babout:blank\b/gi,'')
+    .replace(/\b[\w-]+(?:\.[\w-]+)*\.(?:io|com|org|net|dev|co|gov|edu|ai|app)\b(?:\/[^\s]*)?/gi,'')
+    .replace(/[ \t]{2,}/g,' ');
+}
+function codes(s){
+  var o=[],i,ch,t;
+  s=noUrl(s).replace(/\r\n?/g,'\n');
+  for(i=0;i<s.length;i++){
+    ch=s.charAt(i);
+    if(ch==='\n'){ o.push(10); continue; }
+    if(ch>=' '&&ch<='~'){ o.push(ch.charCodeAt(0)); continue; }
+    if(EXT[ch]){ o.push(EXT[ch][0]); continue; }
+    t=TR[ch];
+    if(t!=null){ for(var j=0;j<t.length;j++) o.push(t.charCodeAt(j)); continue; }
+    /* unknown character: dropped, never emitted as a broken glyph */
+  }
+  return o;
+}
+function cw(c,b){
+  if(c>=32&&c<=126) return +(b?WB:WR)[c-32];
+  if(EXTW[c]) return EXTW[c][b?1:0];
+  return 0;
+}
+function wid(cs,sz,b){ var w=0,i; for(i=0;i<cs.length;i++) w+=cw(cs[i],b); return w*sz/1000; }
+/* PDF literal string: escape the three characters that matter, keep bytes as bytes */
+function lit(cs){
+  var s='',i,c;
+  for(i=0;i<cs.length;i++){
+    c=cs[i];
+    if(c===40||c===41||c===92) s+='\\';
+    s+=String.fromCharCode(c);
+  }
+  return s;
+}
+function wrapc(cs,sz,b,maxw){
+  var lines=[],cur=[],i,w,word,ww,sw=cw(32,b)*sz/1000,curw=0,words,p,paras=[],start=0;
+  for(i=0;i<=cs.length;i++){ if(i===cs.length||cs[i]===10){ paras.push(cs.slice(start,i)); start=i+1; } }
+  for(p=0;p<paras.length;p++){
+    words=[]; start=0;
+    for(i=0;i<=paras[p].length;i++){
+      if(i===paras[p].length||paras[p][i]===32){ if(i>start) words.push(paras[p].slice(start,i)); start=i+1; }
+    }
+    cur=[]; curw=0;
+    if(!words.length){ lines.push([]); continue; }
+    for(i=0;i<words.length;i++){
+      word=words[i]; ww=wid(word,sz,b);
+      if(ww>maxw){ /* a single token wider than the column: split it by character */
+        if(cur.length){ lines.push(cur); cur=[]; curw=0; }
+        var seg=[],sgw=0,k;
+        for(k=0;k<word.length;k++){
+          var cwd=cw(word[k],b)*sz/1000;
+          if(sgw+cwd>maxw&&seg.length){ lines.push(seg); seg=[]; sgw=0; }
+          seg.push(word[k]); sgw+=cwd;
+        }
+        if(seg.length){ cur=seg; curw=sgw; }
+        continue;
+      }
+      w=curw?curw+sw+ww:ww;
+      if(w>maxw&&cur.length){ lines.push(cur); cur=word.slice(0); curw=ww; }
+      else { if(cur.length) cur.push(32); cur=cur.concat(word); curw=w; }
+    }
+    lines.push(cur);
+  }
+  return lines;
+}
+var COL={ink:[0.200,0.271,0.306],mut:[0.361,0.431,0.467],teal:[0.353,0.702,0.667],
+ tealtx:[0.180,0.431,0.463],navy:[0.145,0.341,0.467],rule:[0.812,0.886,0.886]};
+function n3(v){ return (Math.round(v*1000)/1000)+''; }
+
+function Doc(){
+  this.pw=595.28; this.ph=841.89; this.mg=56.7;          /* A4 portrait, 20mm margins */
+  this.x0=this.mg; this.x1=this.pw-this.mg; this.cw=this.x1-this.x0;
+  this.topY=this.ph-this.mg; this.botY=this.mg+40;        /* 40pt reserved for the footer */
+  this.ops=[[]]; this.pi=0; this.y=this.topY;
+}
+Doc.prototype.page=function(){ this.ops.push([]); this.pi++; this.y=this.topY; };
+Doc.prototype.room=function(h){ if(this.y-h<this.botY) this.page(); };
+/* start a new page rather than leave a heading or an accent rule orphaned at the foot */
+Doc.prototype.reserve=function(h){ if(this.y-h<this.botY) this.page(); };
+Doc.prototype.line=function(x,y,w,th,col){
+  this.ops[this.pi].push({k:'r',x:x,y:y,w:w,h:th,c:col});
+};
+Doc.prototype.rule=function(th,col,before,after){
+  this.y-=(before||0);
+  this.room(th+2);
+  this.line(this.x0,this.y,this.cw,th,col||COL.rule);
+  this.y-=(th+(after||0));
+};
+/* One flowed text block. Wrapping is measured, so no line can pass the right margin. */
+Doc.prototype.text=function(t,o){
+  o=o||{};
+  var sz=o.size||10.5, b=!!o.bold, ind=o.indent||0, lead=o.lead||(sz*1.32);
+  var col=COL[o.col||'ink'], f=b?'F2':(o.italic?'F3':'F1');
+  var cs=codes(t), maxw=this.cw-ind, ls=wrapc(cs,sz,b,maxw), i;
+  this.y-=(o.before||0);
+  if(o.keep){ var need=lead*Math.min(ls.length,2)+ (o.after||0) + 14; if(this.y-need<this.botY) this.page(); }
+  for(i=0;i<ls.length;i++){
+    if(this.y-lead<this.botY) this.page();
+    this.y-=lead;
+    if(ls[i].length) this.ops[this.pi].push({k:'t',x:this.x0+ind,y:this.y,s:lit(ls[i]),f:f,z:sz,c:col});
+    if(o.bar) this.line(this.x0+ind-9,this.y-lead*0.22,1.7,lead,COL.teal);
+  }
+  this.y-=(o.after||0);
+  return this;
+};
+/* Serialise: pages, fonts, a real xref table and startxref. */
+function serialise(doc,footL,footR,title){
+  var np=doc.ops.length,i,j,body=[],parts=[],pos=0,offs=[];
+  /* footer on every page, sized down or wrapped so it always fits the column */
+  var fsz=7.2, avail=doc.cw-72, fl=codes(footL), lines=null;
+  while(fsz>5.9&&wid(fl,fsz,false)>avail) fsz-=0.3;
+  lines=wrapc(fl,fsz,false,avail);
+  if(lines.length>2) lines=lines.slice(0,2);
+  for(i=0;i<np;i++){
+    var ops=doc.ops[i];
+    ops.push({k:'r',x:doc.x0,y:doc.mg+27,w:doc.cw,h:0.6,c:COL.rule});
+    for(j=0;j<lines.length;j++)
+      ops.push({k:'t',x:doc.x0,y:doc.mg+17-j*(fsz+1.6),s:lit(lines[j]),f:'F1',z:fsz,c:COL.mut});
+    var pn=codes(footR.replace('{n}',i+1).replace('{m}',np));
+    ops.push({k:'t',x:doc.x1-wid(pn,fsz,false),y:doc.mg+17,s:lit(pn),f:'F1',z:fsz,c:COL.mut});
+  }
+  function stream(ops){
+    var s='',k,o,c;
+    for(k=0;k<ops.length;k++){
+      o=ops[k]; c=o.c;
+      if(o.k==='r') s+=n3(c[0])+' '+n3(c[1])+' '+n3(c[2])+' rg '+n3(o.x)+' '+n3(o.y)+' '+n3(o.w)+' '+n3(o.h)+' re f\n';
+      else s+='BT /'+o.f+' '+n3(o.z)+' Tf '+n3(c[0])+' '+n3(c[1])+' '+n3(c[2])+' rg 1 0 0 1 '+n3(o.x)+' '+n3(o.y)+' Tm ('+o.s+') Tj ET\n';
+    }
+    return s;
+  }
+  var kids='',objs=[];
+  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  objs[5]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>';
+  for(i=0;i<np;i++){
+    var pno=6+i*2, cno=pno+1, st=stream(doc.ops[i]);
+    kids+=(i?' ':'')+pno+' 0 R';
+    objs[pno]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+n3(doc.pw)+' '+n3(doc.ph)+'] '
+      +'/Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+cno+' 0 R >>';
+    objs[cno]={len:st.length,data:st};
+  }
+  objs[2]='<< /Type /Pages /Kids ['+kids+'] /Count '+np+' >>';
+  var info=6+np*2;
+  objs[info]='<< /Title ('+lit(codes(title))+') /Author (Wawiwa Tech) /Creator (Wawiwa practice page) /Producer (Wawiwa practice page) >>';
+  function put(s){ parts.push(s); pos+=s.length; }
+  put('%PDF-1.4\n%âãÏÓ\n');
+  for(i=1;i<objs.length;i++){
+    if(objs[i]==null) continue;
+    offs[i]=pos;
+    if(typeof objs[i]==='string') put(i+' 0 obj\n'+objs[i]+'\nendobj\n');
+    else put(i+' 0 obj\n<< /Length '+objs[i].len+' >>\nstream\n'+objs[i].data+'endstream\nendobj\n');
+  }
+  var xr=pos, size=objs.length, pad=function(v){ var s=''+v; while(s.length<10) s='0'+s; return s; };
+  var x='xref\n0 '+size+'\n0000000000 65535 f \n';
+  for(i=1;i<size;i++) x+=(offs[i]==null?pad(0)+' 00000 f \n':pad(offs[i])+' 00000 n \n');
+  put(x);
+  put('trailer\n<< /Size '+size+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+  var all=parts.join(''),u=new Uint8Array(all.length);
+  for(i=0;i<all.length;i++) u[i]=all.charCodeAt(i)&255;
+  return u;
+}
+return {Doc:Doc,serialise:serialise,COL:COL,noUrl:noUrl};
+})();
+
+/* ---------- read the page into an ordered list of blocks, then lay it out ---------- */
+function pdfText(el){ return String((el&&el.textContent)||'').replace(/\s+/g,' ').trim(); }
+/* >>> BLANK PDF >>> */
+var PDF_BLANK=false;
+/* <<< BLANK PDF <<< */
+function pdfBuild(){
+  var d=new WPDF.Doc(), M=ACT.meta||{};
+  var prog=M.program||'', mod=M.module||'', les=M.lesson||'';
+  /* header: programme, module and lesson, then the practice title */
+  d.text(prog,{size:9.5,bold:true,col:'tealtx',after:1});
+  d.text([mod,les].filter(Boolean).join(' · '),{size:9.5,col:'mut',after:6});
+  d.rule(1.8,WPDF.COL.teal,0,10);
+  var h1=document.querySelector('.wrap h1');
+  d.text(pdfText(h1)||M.title||'Practice',{size:19,bold:true,col:'navy',lead:24,after:12});
+  if(PDF_BLANK) d.text('Blank template',{size:9.5,bold:true,col:'tealtx',after:10}); /* BLANK PDF */
+
+  var wrap=document.querySelector('.wrap'), kids=wrap?wrap.children:[], i, firstLead=true;
+  function chkList(ul){
+    var items=ul.querySelectorAll('li'),k;
+    for(k=0;k<items.length;k++){
+      var li=items[k], cb=li.querySelector('input[type=checkbox]');
+      if(!cb) continue;
+      var sp=cb.parentNode.querySelector('span'), sel=li.querySelector('select');
+      var mark=(cb.checked&&!PDF_BLANK)?'[x] ':'[ ] ';
+      var extra=sel?('  —  '+(PDF_BLANK?'____________':sel.value)):'';
+      d.text(mark+pdfText(sp)+extra,{size:9.8,col:'ink',indent:10,lead:13.2,after:0.5});
+    }
+    d.y-=4;
+  }
+  function ynList(ul){
+    var items=ul.querySelectorAll('li'),k;
+    for(k=0;k<items.length;k++){
+      var li=items[k], q=li.querySelector('.ynq'), r=li.querySelector('input[type=radio]:checked');
+      var st=PDF_BLANK?'Yes / No':(r?(r.value==='yes'?'Yes':'No'):'not answered');
+      d.text(pdfText(q)+'  —  '+st,{size:9.8,col:'ink',indent:10,lead:13.2,after:0.5});
+    }
+    d.y-=4;
+  }
+  function qsList(ul){
+    var items=ul.querySelectorAll('li'),k;
+    for(k=0;k<items.length;k++)
+      d.text('·  '+pdfText(items[k]),{size:9.6,col:'mut',indent:10,lead:12.8,after:1});
+    d.y-=3;
+  }
+  /* >>> BLANK PDF >>> */
+  function blankLines(ta){
+    var n=Math.max(4,Math.min(10,(parseInt(ta.getAttribute('rows'),10)||3)+1)),j;
+    for(j=0;j<n;j++){ d.room(22); d.y-=22; d.line(d.x0+12,d.y,d.cw-12,0.6,WPDF.COL.rule); }
+    d.y-=10;
+  }
+  /* <<< BLANK PDF <<< */
+  function answer(ta){
+    d.reserve(PDF_BLANK?130:40);
+    var lab=ta.id?document.querySelector('label[for="'+ta.id+'"]'):null;
+    d.text(lab?pdfText(lab):'Your answer',{size:8.6,bold:true,col:'mut',before:3,after:2});
+    if(PDF_BLANK){ blankLines(ta); return; }
+    var v=String(ta.value||'').replace(/[ \t]+\n/g,'\n').trim();
+    if(v) d.text(v,{size:10.2,col:'ink',indent:12,lead:13.6,after:7,bar:true});
+    else d.text('Not answered.',{size:10.2,col:'mut',indent:12,lead:13.6,after:7,bar:true});
+  }
+  function walk(node){
+    var c=node.children,k;
+    for(k=0;k<c.length;k++){
+      var e=c[k],cl=e.className||'',tag=e.tagName;
+      if(/\b(row|out|cn|pv)\b/.test(cl)) continue;
+      if(tag==='H3'||tag==='SCRIPT'||tag==='STYLE'||tag==='BUTTON') continue;
+      if(tag==='TEXTAREA'){ answer(e); continue; }
+      if(tag==='LABEL'||tag==='SELECT'||tag==='INPUT') continue;
+      if(tag==='UL'){
+        if(/\bchk\b/.test(cl)) chkList(e);
+        else if(/\byn\b/.test(cl)) ynList(e);
+        else qsList(e);
+        continue;
+      }
+      if(tag==='P'){
+        if(/\binstr\b/.test(cl)) d.text(pdfText(e),{size:10.4,col:'ink',after:4});
+        else if(/\baid\b/.test(cl)) d.text(pdfText(e),{size:9.6,col:'mut',after:4});
+        else d.text(pdfText(e),{size:9.8,col:'mut',after:4});
+        continue;
+      }
+      if(e.children&&e.children.length) walk(e);
+    }
+  }
+  function card(sec){
+    d.reserve(62);
+    d.rule(1.6,WPDF.COL.teal,9,6);
+    var cn=sec.querySelector('.cn'), h3=sec.querySelector('h3');
+    var head=[cn?pdfText(cn):'',h3?pdfText(h3):''].filter(Boolean).join('   ');
+    if(head) d.text(head,{size:13,bold:true,col:'navy',lead:16.5,after:5,keep:true});
+    walk(sec);
+    d.y-=4;
+  }
+  function pathPanel(){
+    var po=document.getElementById('pathout');
+    if(PDF_BLANK||!po||po.hidden||!pdfText(po)) return;
+    d.reserve(70);
+    d.rule(1.8,WPDF.COL.navy,12,7);
+    d.text('Your personal path',{size:14,bold:true,col:'navy',lead:18,after:5,keep:true});
+    var lis=po.querySelectorAll('ul > li'),k;
+    for(k=0;k<lis.length;k++){
+      var li=lis[k], rev=li.querySelector('.rev'), rv=rev?pdfText(rev):'';
+      var cl2=li.cloneNode(true), r2=cl2.querySelector('.rev');
+      if(r2) r2.parentNode.removeChild(r2);
+      d.text('•  '+pdfText(cl2),{size:10.2,col:'ink',indent:4,lead:13.6,after:2});
+      if(rv) d.text(rv,{size:9.2,col:'mut',indent:18,lead:12.4,after:5});
+    }
+    var rl=po.querySelector('.reslist');
+    if(rl){
+      var hd=rl.querySelector('.reshead');
+      d.text(hd?pdfText(hd):'Optional further reading',{size:8.8,bold:true,col:'mut',before:5,after:4});
+      var items=rl.querySelectorAll('.resitem');
+      for(k=0;k<items.length;k++){
+        var a=items[k].querySelector('.reslink'), why=items[k].querySelector('.reswhy');
+        d.text(pdfText(a),{size:9.8,bold:true,col:'tealtx',indent:4,lead:13,after:1});
+        if(why) d.text(pdfText(why),{size:9.2,col:'mut',indent:4,lead:12.4,after:4});
+      }
+    }
+  }
+  for(i=0;i<kids.length;i++){
+    var e=kids[i],cl=e.className||'',tag=e.tagName;
+    if(tag==='H1'||tag==='SCRIPT'||tag==='STYLE') continue;
+    if(/\b(warn|foot|printfoot)\b/.test(cl)) continue;      /* as on paper, the warning is not printed */
+    if(/\bstage\b/.test(cl)){
+      var sp=e.querySelector('span');
+      d.reserve(64);
+      d.text(pdfText(sp).toUpperCase(),{size:9,bold:true,col:'tealtx',before:12,after:4,keep:true});
+      d.rule(0.7,WPDF.COL.rule,0,4);
+      continue;
+    }
+    if(/\bpathpanel\b/.test(cl)){ pathPanel(); continue; }
+    if(tag==='SECTION'&&/\bcard\b/.test(cl)){ card(e); continue; }
+    if(tag==='P'){
+      if(firstLead&&/\blead\b/.test(cl)){ firstLead=false; continue; }  /* duplicates the header line */
+      d.text(pdfText(e),{size:9.8,col:'mut',after:5});
+      continue;
+    }
+  }
+  var footL='Wawiwa Tech · '+prog+' · '+mod+' · '+les+' · Internal use only';
+  return WPDF.serialise(d,footL,'Page {n} of {m}',pdfFileName().replace(/\.pdf$/,''));
+}
+/* Wawiwa - EAI M3 L1 - Class Practice.pdf, the same shape in every practice */
+function pdfFileName(){
+  var id=String((ACT.meta||{}).id||'practice');
+  var m=/^([a-z]+)-m(\d+)l(\d+)-(class|home)\b/.exec(id);
+  if(m) return 'Wawiwa - '+m[1].toUpperCase()+' M'+m[2]+' L'+m[3]+' - '
+    +(m[4]==='class'?'Class Practice':'Home Practice')+'.pdf';
+  return 'Wawiwa - '+id.replace(/[^\w -]/g,' ')+'.pdf';
+}
+/* Rise embeds the practice in an iframe. A cross-origin frame downloads normally; the one
+   case a browser refuses a Blob download is a sandboxed frame with an opaque origin and no
+   allow-downloads, and no event reports it. So the download is always attempted first, and
+   the standalone tab opens only on that evidence, never instead of a download that works. */
+function pdfDownloadBlocked(){
+  if(window.self===window.top) return false;
+  /* when the embedding page is same-origin the sandbox attribute itself is authoritative */
+  try{
+    var fe=window.frameElement;
+    if(fe&&fe.getAttribute){
+      var sb=fe.getAttribute('sandbox');
+      if(sb!=null) return !/\ballow-downloads\b/.test(sb);
+      return false;
+    }
+  }catch(e){}
+  /* otherwise: an opaque origin means a sandbox, and a sandbox refuses Blob downloads
+     unless allow-downloads was granted, which nothing in the frame can read */
+  try{ window.localStorage.getItem('wawiwa:probe'); }catch(e){ return true; }
+  try{ if(String(document.location.origin)==='null') return true; }catch(e){ return true; }
+  return false;
+}
+function pdfStandalone(){ try{ window.open(location.href,'_blank'); }catch(e){} }
+document.getElementById('mkpdf').addEventListener('click', function(){
+  buildPath(); printViews();
+  var bytes;
+  try{ bytes=pdfBuild(); }
+  catch(err){ pdfStandalone(); return; }
+  var started=false;
+  try{
+    var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    var a=document.createElement('a');
+    a.href=url; a.download=pdfFileName(); a.rel='noopener';
+    a.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px';
+    document.body.appendChild(a);
+    a.click();
+    started=true;
+    setTimeout(function(){
+      try{ a.parentNode.removeChild(a); }catch(e){}
+      try{ URL.revokeObjectURL(url); }catch(e){}
+    },5000);
+  }catch(err2){ started=false; }
+  if(!started||pdfDownloadBlocked()) pdfStandalone();
+});
+/* >>> BLANK PDF >>> */
+/* the blank template: the same file, built with PDF_BLANK on, so it carries
+   no answer, no tick, no choice and no personal path. Works at any time. */
+document.getElementById('mkblank').addEventListener('click', function(){
+  var bytes;
+  PDF_BLANK=true;
+  try{ bytes=pdfBuild(); }
+  catch(err){ PDF_BLANK=false; pdfStandalone(); return; }
+  PDF_BLANK=false;
+  var started=false;
+  try{
+    var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    var a=document.createElement('a');
+    a.href=url; a.download=pdfFileName().replace(/\.pdf$/,' - Blank template.pdf'); a.rel='noopener';
+    a.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px';
+    document.body.appendChild(a);
+    a.click();
+    started=true;
+    setTimeout(function(){
+      try{ a.parentNode.removeChild(a); }catch(e){}
+      try{ URL.revokeObjectURL(url); }catch(e){}
+    },5000);
+  }catch(err2){ started=false; }
+  if(!started||pdfDownloadBlocked()) pdfStandalone();
+});
+/* <<< BLANK PDF <<< */
+})();
+</script>
+
+</body></html>
