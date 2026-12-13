@@ -2268,7 +2268,7 @@
 .m-be-range { margin: -6px 0 -8px; }
 .m-be-panel .w-band { margin-top: -2px; }/* G2 (support) and H3 (stretch) reached the top bar: the sheet a little tighter at top and bottom, the body a little higher */
 .w-sheet:has(.m-pr-two), .w-sheet:has(.m-rb-form[data-part="payback"]) { padding-top: 18px; padding-bottom: 16px; }
-.m-pr-two { margin-top: -10px; }/* kit 0.3.x places the main region under the top bar (81 px lower than before): G3 and H2 take the room between the
+/* kit 0.3.x places the main region under the top bar (81 px lower than before): G3 and H2 take the room between the
    heading and Previous / Next again, so the 44 px chips and the "Saved" card fit and never cover the buttons */
 .w-main[data-layout="kpiTiles"] .m-kt-wrap { top: 203px; bottom: 71px; }
 .w-main[data-layout="memoPage"] .m-mp-wrap { top: 190px; bottom: 71px; }
@@ -2299,3 +2299,24 @@
 /* H3: the line that says what Copy adds (the learner's rows are in the copied text, not on the card) */
 .m-pr-adds { margin: 0; padding: 6px 16px 10px; font: 600 14px/1.35 var(--wl-font-ui); color: var(--wl-teal-ink); }
 .m-pr-card { max-height: none; }
+
+/* kit 0.3.5 frame (13 Dec 2026): E0 keeps the room beside its panel (the frame's aside), as approved */
+.w-main[data-layout="cfoRoom"] > .w-body > .w-body-aside { flex: 0 0 47%; align-self: stretch; display: flex; }
+.w-main[data-layout="cfoRoom"] > .w-body > .w-body-aside > .m-cr-room { flex: 1 1 auto; min-height: 0; }
+.w-main[data-layout="cfoRoom"] .m-cr-panel { padding: 20px 26px; }
+.w-main[data-layout="cfoRoom"] .m-cr-panel > .w-head .w-instruction { font-size: 24px; line-height: 1.2; letter-spacing: -.24px; } /* the approved 0.3.4 size (Noy, 13 Dec 2026) */
+/* H3 (stretch) and G2 (support) under the frame: the panel at most 41cqw high (NL3) */
+.m-pr-side .w-field { position: relative; }
+.m-pr-side .w-field .w-counter { position: absolute; top: 2px; right: 0; margin: 0; }
+.m-pr-side .w-field-label { padding-right: 72px; }
+.m-pr-side .w-input { min-height: 44px; height: 44px; }
+.m-rb-form[data-part="payback"] .m-rb-help { margin: 0; line-height: 1.2; }
+.m-rb-form[data-part="payback"] .m-rb-label { min-height: 28px; }
+.m-rb-form[data-part="payback"] .m-rb-out { margin-top: 4px; }.m-rb-form[data-part="payback"] .m-rb-row { padding: 2px 12px; }
+.m-rb-form[data-part="payback"] .m-rb-fields { gap: 2px 12px; }
+.m-rb-form[data-part="payback"] .m-rb-out { gap: 3px; }/* H3 with the learner's case: the "Copy adds" line close under the prompt, the card's head slimmer */
+.m-pr-adds { padding: 0 14px 4px; }
+.m-pr-head { padding-top: 6px; padding-bottom: 6px; }
+.m-pr-text { padding-top: 8px; padding-bottom: 6px; }/* E0 (Noy, 13 Dec 2026): the room and the panel the same height, side by side, as before the frame */
+.w-main[data-layout="cfoRoom"] > .w-body { align-items: stretch; }
+.w-main[data-layout="cfoRoom"] > .w-body > .w-sheet { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }

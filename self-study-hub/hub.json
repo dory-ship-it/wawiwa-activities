@@ -70,7 +70,7 @@
             ["Detailed outline (whole module)", "file", "1T-5b0AiDH9T9mg3RzgkSvrVw3lPPKENS"],
             ["Module 2 folder", "folder", "1Vhv8YU02N2SEnc5Pv94cuh65Olxznngi"]
           ] },
-        { "id": "m2l5", "module": 2, "lesson": 5, "title": "ROI: Quantitative and Qualitative", "status": "ongoing",
+        { "id": "m2l5", "module": 2, "lesson": 5, "title": "ROI: Quantitative and Qualitative", "status": "done",
           "path": "../enterprise-ai-implementation/eai-m2l5-selfstudy/", "content": "content/m2l5.json",
           "materials": [
             ["Deck", "slides", "1oFW1pItIb2LOnnvz8RMQnoMwU_A_JvPZEcy46uN877c"],

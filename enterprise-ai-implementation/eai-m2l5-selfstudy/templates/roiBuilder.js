@@ -12,11 +12,11 @@
 // Content: part, label, context, instruction, show { label, store } (payback), inputs [{ id, label, store, prefix,
 // suffix, placeholder, demo }], fields [{ label, store, trackingId }], text { formula, savings, invest, month, worst,
 // changeZero, afterTooHigh, empty }, chart (labels), buffer, feedback { saved }.
-import { h } from '../src/util.js?v=a53e6a63';
-import { glyph } from '../src/icons.js?v=a53e6a63';
-import { layout, sheet } from '../src/templates/stage.js?v=a53e6a63';
-import { scaleOf } from '../src/ghost.js?v=a53e6a63';
-import { roiChart, money, breakEvenMonth } from './roiChart.js?v=a53e6a63';
+import { h } from '../src/util.js?v=aaadd457';
+import { glyph } from '../src/icons.js?v=aaadd457';
+import { layout, sheet } from '../src/templates/stage.js?v=aaadd457';
+import { scaleOf } from '../src/ghost.js?v=aaadd457';
+import { roiChart, money, breakEvenMonth } from './roiChart.js?v=aaadd457';
 
 const num = (s) => { const v = parseFloat(String(s ?? '').replace(/[$,%\s]/g, '')); return isFinite(v) ? v : NaN; };
 const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ''));
@@ -56,12 +56,15 @@ export const roiBuilder = {
       },
       restore: () => ins.forEach((x, i) => { if (before) { x.input.value = before[i]; x.input.dispatchEvent(new Event('input')); } }) }) : null;
 
-    const head = h('div', { class: 'w-head-row w-head-q' }, zones.instruction, h('span', { class: 'w-head-tools' }, g ? g.button : null));
     const form = h('div', { class: 'm-rb-form', dataset: { part: screen.part } }, h('div', { class: 'm-rb-fields' }, ins.map((x) => x.el)), example, out, warn,
       h('div', { class: 'w-actionbar' }, save));
     const body = pay ? h('div', { class: 'm-rb-two' }, form, h('figure', { class: 'm-rb-chart' }, chart.svg)) : form;
-    layout(ctx, 'focus', sheet('focus m-rb-sheet', screen.label ? h('p', { class: 'w-key-label m-rb-label-top' }, glyph('write', { size: 23.04 }), h('span', {}, screen.label)) : null,
-      screen.context ? h('p', { class: 'm-context-line' }, screen.context) : null, top, head, body, zones.band));
+    // kit 0.3.5 frame (13 Dec 2026): one light panel in the frame (the head with "Show me how", the form, the feedback card
+    // at its foot); the payback's baseline line is the head's context tag
+    const ctxLine = screen.context || (top ? top.textContent.replace(/(is)(\S)/, '$1 $2') : null);
+    const sh = ctx.shell({ name: 'roiBuilder', panel: 'light', feedback: true,
+      head: { eyebrow: screen.label || null, icon: 'write', context: ctxLine, tools: g ? [g.button] : null }, body });
+    sh.panel.classList.add('m-rb-sheet');
     zones.setHintVisible(false);
 
     // the math, live: returns the outputs (or null while a field is empty or wrong)

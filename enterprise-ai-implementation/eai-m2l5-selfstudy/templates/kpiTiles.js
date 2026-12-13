@@ -5,10 +5,10 @@
 // filled: stores them, one neutral fill-in each, Next unlocks. "Show me how" fills the demo lines and points at Save.
 // Content: label, context, instruction, tiles [{ id, kind, cadence, catches, label, store, trackingId, maxLength,
 // placeholder, demo, chips [] }], feedback { saved, empty }, fields (the same stores and labels, for the copy card).
-import { h } from '../src/util.js?v=a53e6a63';
-import { glyph } from '../src/icons.js?v=a53e6a63';
-import { layout } from '../src/templates/stage.js?v=a53e6a63';
-import { scaleOf } from '../src/ghost.js?v=a53e6a63';
+import { h } from '../src/util.js?v=aaadd457';
+import { glyph } from '../src/icons.js?v=aaadd457';
+import { layout } from '../src/templates/stage.js?v=aaadd457';
+import { scaleOf } from '../src/ghost.js?v=aaadd457';
 
 export const kpiTiles = {
   scene: () => 'focus',
@@ -36,12 +36,12 @@ export const kpiTiles = {
           { point: () => { const r = save.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sweep: true, hold: 1200 }];
       },
       restore: () => tiles.forEach((x, i) => { if (before) { x.input.value = before[i]; x.input.dispatchEvent(new Event('input')); } }) }) : null;
-    layout(ctx, 'kpiTiles',
-      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('label', { size: 23.04 }), h('span', {}, screen.label)),
-        screen.context ? h('p', { class: 'm-context-line m-context-dark' }, screen.context) : null,
-        h('div', { class: 'm-kt-headrow' }, zones.instruction, g ? g.button : null)),
-      h('div', { class: 'm-kt-wrap' }, h('div', { class: 'm-kt-tiles' }, tiles.map((x) => x.el)),
-        h('div', { class: 'm-kt-bar' }, h('div', { class: 'm-kt-band' }, zones.band), save)));
+    // kit 0.3.5 frame (13 Dec 2026): the tiles drawn on the ground (work 'ground'), "Show me how" in the head's tools, the
+    // feedback card attached to the tiles beside Save
+    ctx.shell({ name: 'kpiTiles', work: 'ground', feedback: false,
+      head: { eyebrow: screen.label, icon: 'label', eyebrowClass: 'w-key-label', context: screen.context || null, tools: g ? [g.button] : null },
+      body: h('div', { class: 'm-kt-wrap' }, h('div', { class: 'm-kt-tiles' }, tiles.map((x) => x.el)),
+        h('div', { class: 'm-kt-bar' }, h('div', { class: 'm-kt-band' }, zones.band), save)) });
     zones.setHintVisible(false);
     let saved = false;
     tiles.forEach((x) => x.input.addEventListener('input', () => { fill(); if (saved && x.input.value.trim() !== ctx.store.get(x.t.store)) { saved = false; zones.setFeedback({ state: 'hint', text: screen.hint }); } }));
