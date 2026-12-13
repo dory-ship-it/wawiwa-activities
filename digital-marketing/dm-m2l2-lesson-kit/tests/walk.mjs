@@ -225,8 +225,16 @@ await arrive(page, 'S07');
   expect(back.deck === c1.text && !back.inPile && back.red === 0 && back.locked, `S07: the wrong card back on the deck, no red card left, Check locked (${JSON.stringify(back)})`);
   expect(await isActive(page, '[data-action="card"]'), 'S07: focus on the card back on the deck');
   // (kit 0.2.3) the feedback card under the deck, over the piles; the piles end above the Check dock and Previous / Next
-  const fb = await page.evaluate(() => { const f = document.querySelector('.w-strip').getBoundingClientRect(), d = document.querySelector('.w-drops').getBoundingClientRect(); const n = document.querySelector('.w-next').getBoundingClientRect(); return { over: f.bottom <= d.top + 1, clear: d.bottom <= n.top }; });
-  expect(fb.over && fb.clear, 'S07: the feedback card sits under the deck, above the piles; the piles end above Previous / Next');
+  // kit 0.3.4: the card flies back to the deck and the piles move up; measure once that motion has ended
+  // (mid-flight the returning card still stands in its pile, which ran past Next)
+  // (settled = no running animation and the piles' box unchanged for 400 ms)
+  await page.waitForFunction(() => {
+    const b = document.querySelector('.w-drops').getBoundingClientRect(), key = `${b.top}|${b.bottom}`, now = performance.now(), w = window;
+    if (document.getAnimations().some((a) => a.playState === 'running') || w.__s07Key !== key) { w.__s07Key = key; w.__s07Since = now; return false; }
+    return now - w.__s07Since >= 400;
+  }, { polling: 50, timeout: 5000 }).catch(() => {});
+  const fb = await page.evaluate(() => { const r = (sel) => document.querySelector(sel).getBoundingClientRect(); const f = r('.w-strip'), d = r('.w-drops'), n = r('.w-next'); return { over: f.bottom <= d.top + 1, clear: d.bottom <= n.top, nums: `strip ${Math.round(f.top)}-${Math.round(f.bottom)}, piles ${Math.round(d.top)}-${Math.round(d.bottom)}, Next ${Math.round(n.top)}` }; });
+  expect(fb.over && fb.clear, `S07: the feedback card sits under the deck, above the piles; the piles end above Previous / Next (${fb.nums})`);
   await expectLayout(page, 'S07 first Check');
   // place it again (focus is on it), then Check again
   await press(page, String(cols.indexOf(c1.column) + 1)); await press(page, 'Enter');

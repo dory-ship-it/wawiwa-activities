@@ -10,8 +10,8 @@
 //                multi-select), and paint() for their selected / correct / wrong states
 //   showMe       the "Show me" outline button with the hand
 // Each template builds its own layout inside zones.main from these parts; layout() names it.
-import { h, nextId } from '../util.js?v=e4002921';
-import { glyph } from '../icons.js?v=e4002921';
+import { h, nextId } from '../util.js?v=ed70879e';
+import { glyph } from '../icons.js?v=ed70879e';
 
 // layout(ctx, name, ...children): set main's layout and fill it
 export function layout(ctx, name, ...children) {
@@ -45,11 +45,16 @@ export function head(ctx, { eyebrow = null, icon = 'learn', eyebrowClass = 'w-ey
 //   head: an element from head(), or its options (an object); body: an element or a list; feedback: an element for the
 //     feedback card (focus; default none: the type places zones.band itself), or true in a panel (zones.band at its foot);
 //   extra: parts placed on purpose (the Check dock, live regions), appended to main outside the frame.
+//   work 'ground' (kit 0.3.4, kind 'stage' only): the task IS the ground, drawn on it with no panel around it (sortDeck,
+//     explorer, flags, bpmn label, highlight, gauge, spotCard): the calm 0.2.10 task heading (--wl-h1-stage) and the
+//     work area top-anchored right under the head, its feedback card attached to it (base.css "kit 0.3.4"). The DM
+//     types' frame (dm.js dmFrame) does not set it: their approved 0.3.1 look stays.
 // Returns { main, head, body, panel }.
-export function frame(ctx, name, { kind = 'focus', head: hd = {}, body = [], aside = null, feedback = null, panel = 'light', extra = [] } = {}) {
+export function frame(ctx, name, { kind = 'focus', head: hd = {}, body = [], aside = null, feedback = null, panel = 'light', extra = [], work = null } = {}) {
   const main = ctx.zones.main;
   main.dataset.layout = name;
   main.dataset.frame = kind;
+  if (work && kind === 'stage') main.dataset.work = work; else delete main.dataset.work;
   // (kit 0.3.1: head false = no head row: the screen's h1 is inside its own panel, which the body region centres)
   const headEl = hd === false ? null : hd instanceof Node ? hd : head(ctx, hd || {});
   if (kind === 'panel' && headEl) headEl.classList.remove('w-focus-head'); // (the focus head's colours are for a head on the ground)
@@ -79,10 +84,11 @@ export const placedSide = (ctx) => { ctx.zones.main.dataset.photoSide = 'true'; 
 // src/engine.js): the shared head, the body region, an optional light or dark panel (panel: 'light' | 'dark'; none = the
 // frame on the ground, kind 'stage' for a task (default) or 'focus' for a presentation screen) and the feedback slot
 // (feedback: true = the standard feedback card under the body, in the panel or in the region).
-export function shell(ctx, { name = null, head: hd = {}, body = [], aside = null, panel = null, kind: k = 'stage', feedback = true, extra = [] } = {}) {
+// work: 'ground' (kit 0.3.4, kind 'stage'): the task drawn on the ground, as the kit's sort and tiles (see frame()).
+export function shell(ctx, { name = null, head: hd = {}, body = [], aside = null, panel = null, kind: k = 'stage', feedback = true, extra = [], work = null } = {}) {
   const kind = panel ? 'panel' : k;
   const fb = feedback === true ? (panel ? true : h('div', { class: 'w-float w-frame-fb' }, ctx.zones.band)) : feedback;
-  return frame(ctx, name || ctx.screen.template, { kind, head: hd, body, aside, feedback: fb, panel, extra });
+  return frame(ctx, name || ctx.screen.template, { kind, head: hd, body, aside, feedback: fb, panel, extra, work });
 }
 
 // sheet('right w-sheet-46', ...children) or sheet('focus', ...): the panel
