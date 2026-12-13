@@ -42,7 +42,9 @@
       "gauge": "Give every row a score, or ask.",
       "podcastStage": "Watch to the end to continue.",
       "revealGame": "Open every piece to continue.",
-      "openTable": "Open every column and every mark to continue."
+      "openTable": "Open every column and every mark to continue.",
+      "caseCard": "Fill in your card, then Save.",
+      "download": "Download your file to continue."
     },
     "needLeft": "{n} more to go.",
     "needLeft1": "One more to go."
@@ -138,7 +140,8 @@
     "right": "Right:"
   },
   "buttons": {
-    "openHomework1": "Open Homework 1"
+    "openHomework1": "Open Homework 1",
+    "save": "Save"
   },
   "caseCard": "Your case",
   "copyKeys": "Ctrl+C",

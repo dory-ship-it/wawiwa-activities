@@ -44,6 +44,8 @@ import { podcastStage } from './templates/podcastStage.js?v=c6cd176a';
 import { revealGame } from './templates/revealGame.js?v=c6cd176a';
 // kit 0.3.7: the table that opens, new look (CATALOG.md: openTable)
 import { openTable } from './templates/openTable.js?v=c6cd176a';
+// kit 0.3.10: the learner's case card (CATALOG.md: caseCard; CRK-21)
+import { caseCard } from './templates/caseCard.js?v=c6cd176a';
 import { loadConfig, cfg } from './config.js?v=c6cd176a';
 import { shell } from './templates/stage.js?v=c6cd176a';
 import { registerWords } from './review/words.js?v=c6cd176a';
@@ -71,7 +73,9 @@ const TEMPLATES = { decision, input, sortDeck, bpmn, flags, explorer, video, han
   // kit 0.2.11 (Noy, 6 Dec 2026)
   revealGame,
   // kit 0.3.7 (Noy, 13 Dec 2026, DM M4 L1)
-  openTable };
+  openTable,
+  // kit 0.3.10 (Noy, 13 Dec 2026: the card copied between lessons becomes the kit's)
+  caseCard };
 
 // the content file named in kit.json, fetched fresh (cache: 'no-cache': the browser asks the server every
 // time whether it changed; tools/stamp.mjs stamps the code, not the content). Shared with src/review/page.js.
@@ -96,6 +100,8 @@ export async function lessonTemplates() {
     const mod = await import(new URL('../' + p + v, import.meta.url).href);
     Object.assign(TEMPLATES, mod);
     for (const [name, t] of Object.entries(mod)) if (t && typeof t.words === 'function') registerWords(name, t.words);
+    // kit 0.3.10: the lesson's own screen types, for the tools (check-rules LAY-38: their heading sizes)
+    (window.__lessonTemplates ||= []).push(...Object.keys(mod).filter((n) => mod[n] && typeof mod[n].mount === 'function'));
   }
 }
 

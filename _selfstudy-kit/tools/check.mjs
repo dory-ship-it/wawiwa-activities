@@ -532,6 +532,20 @@ for (const s of content.screens.filter((x) => x.template === 'podcastStage')) {
 }
 // kit 0.3.9 (DM M4 L1): index.html links lesson.css only if it existed at kit:sync; one added later is not loaded
 if (existsSync(join(ROOT, 'lesson.css')) && !read(join(ROOT, 'index.html')).includes('lesson.css')) fail('lesson.css exists but index.html does not link it: run npm run kit:sync (it writes the link)');
+// 12g. kit 0.3.10: the case card (caseCard): content.card with steps and rows (each row a store key), every screen's
+// cardStep one of the steps and every fill row one of the rows
+for (const s of content.screens.filter((x) => x.template === 'caseCard')) {
+  const C = content.card; const bad = [];
+  if (!C || !C.steps?.length || !C.rows?.length || !C.title) bad.push('content.card needs title, steps and rows');
+  else {
+    if (!C.steps.some((x) => x.id === s.cardStep)) bad.push(`cardStep "${s.cardStep}" is not a step of content.card`);
+    (s.fill || []).forEach((f) => { if (!C.rows.some((r) => r.id === f.row)) bad.push(`fill row "${f.row}" is not a row of content.card`); });
+    C.rows.filter((r) => !r.store).forEach((r) => bad.push(`card row ${r.id} has no store key`));
+    if (s.finish?.button) bad.push('finish.button needs the lesson to register its file maker (registerCardFile): check by hand');
+  }
+  bad.length ? (bad.every((b) => b.includes('by hand')) ? console.log(`  WARNING ${s.id}: caseCard: ${bad.join('; ')}`) : fail(`${s.id}: caseCard: ${bad.join('; ')}`))
+    : ok(`${s.id}: caseCard step ${s.cardStep}, ${(s.fill || []).length} fields`);
+}
 // 12e. kit 0.3.7: the table that opens (openTable): 2 to 4 columns (rows: 2 to 9), unique ids, a name and lines each;
 // every mark names a column of the screen and has a title and two lines
 for (const s of content.screens.filter((x) => x.template === 'openTable')) {

@@ -1,5 +1,29 @@
 # Kit changelog
 
+## 0.3.10, 13 Dec 2026: the case card is a kit type; the heading-size check (LAY-38)
+
+Noy, 13 Dec 2026: fix the recurring card and the heading sizes at the source, so no lesson repeats them.
+
+1. **caseCard** (`src/templates/caseCard.js`, base.css `w-oc-`): the learner's own case card that runs through the
+   lesson (CRK-21), until now copied as `templates/card.js` from EAI M2 L3 (the Opportunity Card) into EAI M3 L1 (the
+   readiness card). Same content (`content.card`, a screen's `cardStep`, `fill`, `save`, `note`, `feedback`,
+   `finish`), same look and motion (the folder, the line in the centre, the card rising, the stamp, the done panel),
+   with three changes at the source: the head is in the flow and the card's tab stands 32 px under it whatever the
+   heading's length (CPY-08; it was a fixed top that M3 L1 had to move by hand, 41 px there); the step column carries
+   no block of its own (LAY-36); the file download is the lesson's (`registerCardFile(fn)`), so the kit holds no
+   course's handout. `cardDoc()` and `folder()` are exported for a lesson's own screens. check: the card's steps, rows
+   and store keys, every `cardStep` and `fill` row. Words: the line over the card, the fields' labels and the note
+   (the card's frame repeats on every step and is not counted again).
+2. **LAY-38, the heading size of a lesson's own screen type** (check-rules and check:overflow, a warning): the h1 is one
+   of the frame's sizes, within 1 px (focus 56.32, panel 38.4, stage 33.28, DM 38). Kit types keep their approved
+   sizes. (EAI M2 L5: a template moved onto the frame came out "big and out of proportion".) The engine now lists the
+   lesson's own types for the tools (`window.__lessonTemplates`). STANDARD LAY-38.
+
+Tested on a copy of EAI M3 L1 at 0.3.10 with B2 and D4 moved to caseCard: before and after shots side by side (the same
+card, the tab now 32 px under the heading), Save fills the card and opens Next, check passes, check:overflow and
+check-rules on B2 and D4: 0 problems; LAY-38 warned on a heading set to 48 px on purpose and stays quiet on the real
+lesson. DM M2 L2 copy: no change in check and overflow.
+
 ## 0.3.9, 13 Dec 2026: the fixed opening (BRD-02): the course cover on the title, then "where you are"
 
 Noy, 13 Dec 2026, DM M4 L1: "the first screen should have the course photo... then where we stand today; the kit must

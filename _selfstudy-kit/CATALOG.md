@@ -600,6 +600,26 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   new lessons is `openTable` (kit 0.3.7, CRK-09). Rows with media follow LAY-27. An opened row stays open (INT-18).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S15&review=1`
 
+#### caseCard
+- For: the learner's own case, built step by step through the lesson on one card (CRK-21): each step's screen opens the
+  card where it was left, adds that step's fields, Save; the last step files it (kit 0.3.10; from EAI M2 L3's Opportunity
+  Card, approved round 3, 25 Nov 2026, and EAI M3 L1's readiness card).
+- Crack: the learner applies each chapter to their own case, and the case must feel like one growing thing > caseCard.
+- Profiles: eai (dm: possible, not yet styled for its light grounds).
+- Fields: `content.card` `{ title, back, painLabel, painFallback, steps: [{ id, label, rows }], rows: [{ id, label, store
+  }], library: { label }, saveNote }` (shared by every card screen; the first step's first row is the case shown in the
+  box). A screen: `cardStep`* (a step id), `intro` (the line over the card; default `card.back`), `instruction`* (the h1),
+  `fill` `[{ row, kind: text | select, options, placeholder, maxLength, trackingId, library }]`, `save` (a `ui.buttons`
+  key), `note`, `feedback` `{ saved, empty }`, `hint`, `finish` `{ stamp: { small, big }, folder, title, line, button,
+  open, done, note }` (the last step; `button` only when the lesson registers its file maker: `registerCardFile(fn)` from
+  its own module). Style `card-return`: a card already started comes in where it stays.
+- Look: the head in the flow (the small line, the h1 with its turquoise rule), the card 32 px under it; the tab, the steps
+  column (no block of its own, LAY-36), the paper. base.css `w-oc-`. `cardDoc()`, `folder()` exported for a lesson's own
+  screen that shows the card (EAI M2 L3 tenCards).
+- Kind: Not scored; each field is tracked as its own interaction (`trackingId`, result neutral). Words: the line, the
+  fields' labels, the note (35).
+- Used: EAI M3 L1 B2, D4 (moving to it); EAI M2 L3 E4, G2, H5, I2 (its own `card.js` until its next pass).
+
 #### openTable
 - For: "the table that opens", the new look (kit 0.3.7; DM M4 L1 O3, D4, F1; sketch t1 to t3 approved by Noy, 13 Dec
   2026). The merge of bring and revealTable (CRK-09) for NEW lessons; the built lessons keep theirs.

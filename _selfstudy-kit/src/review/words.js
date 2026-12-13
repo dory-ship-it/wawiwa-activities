@@ -88,6 +88,13 @@ export function screenViews(s, content, { options = true } = {}) {
     return [[s.id, [s.context, s.lead, ...s.items.flatMap((it) => it.faces || [])]],
       ...s.items.map((it) => [`${s.id} card ${it.id}`, [it.n, it.name, it.test, ...(it.pair || []).flatMap((p) => [p.kicker, p.word, p.output, p.example]), it.mistake]])];
   }
+  // kit 0.3.10: the case card: what this step adds: the line over the card, the fields' labels, the note. The card's own
+  // frame (its tab, steps, case box and save note) is the same on every step, like the menu: not counted again
+  if (s.template === 'caseCard') {
+    const C = content.card || { rows: [] };
+    const R = Object.fromEntries((C.rows || []).map((r) => [r.id, r]));
+    return [[s.id, [s.intro || C.back, ...(s.fill || []).map((f) => R[f.row]?.label), s.note]]];
+  }
   // kit 0.3.7: the table that opens: every column (or row) and mark open
   if (s.template === 'openTable') {
     const list = (s.variant === 'rows' ? s.rows : s.columns) || [];
