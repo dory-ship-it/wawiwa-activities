@@ -285,7 +285,7 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Profiles: dm.
 - Fields: `stages`* (list of strings), `more`* (a key of `ui.buttons`), `box` `{ label, keyLine, lines }` or
   `board` `{ nodes, tick }` (one of the two is required), `flow: "row"` (a row of steps; the box comes after
-  the last one), `eyebrow`.
+  the last one; at most four stages: six wrap to two rows and push the box off the stage, use the list, kit 0.3.12, DM M4 L1 A3), `eyebrow`.
 - Kind: Presentation in use (S35 has `presentation: true`; the template never unlocks Next). Words: 35, or 45
   with `presentation: true`. DM profile option: `compact`. `variant: "summary"` on S35 is not read by the code.
 - Used: DM S35.

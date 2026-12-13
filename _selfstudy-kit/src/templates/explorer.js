@@ -64,6 +64,9 @@ function tiles(ctx) {
     paintDisc(x);
   };
   const grid = h('div', { class: 'w-tiles', role: 'group', 'aria-labelledby': 'w-instruction', dataset: { interaction: '' } }, list.map((x) => x.btn));
+  // kit 0.3.12 (DM M4 L1 A1: three tiles left a band of 212 to 290 px): two or three tiles with no photo are few: they
+  // share the width, stand taller and centre in the body region (base.css)
+  if (list.length <= 3 && !list.some((x) => x.t.photo)) { grid.dataset.few = 'true'; grid.style.setProperty('--tiles-n', String(list.length)); }
   arrowNav(grid, { selector: '.w-tile', cols: 4 });
   grid.addEventListener('keydown', (e) => { if (e.key === 'Escape' && list.some((x) => x.btn.dataset.open === 'true')) { e.stopPropagation(); list.forEach((x) => flip(x, false)); } });
 

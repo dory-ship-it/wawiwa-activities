@@ -1045,3 +1045,9 @@
    at the right, fading into the dark ground, so the title reads on the ground and not on the face. The default of every DM
    title; `cover-fade` stays as a named option (it lived in DM M2 L2's lesson.css until 0.3.9) */
 .w-stage:is([data-styles~="cover-fade"], [data-template="title"]) .w-scene-photo { background-size: auto 122%; -webkit-mask-image: linear-gradient(90deg, transparent 33%, black 64%); mask-image: linear-gradient(90deg, transparent 33%, black 64%); }
+/* kit 0.3.12 (DM M4 L1 B1, quiz): a round whose panel reaches the nav row gets compact answers (dm2.js quiz sets
+   data-compact): less air in the panel and the answer cards, the same type size */
+.d2-panel[data-compact="true"] { padding-top: 18px; padding-bottom: 16px; }
+.d2-panel[data-compact="true"] .d2-opts { gap: 6px; }
+.d2-panel[data-compact="true"] .d2-opt { min-height: 42px; padding-top: 5px; padding-bottom: 5px; }
+.d2-panel[data-compact="true"] .d2-opt-mark { width: 26px; height: 26px; }

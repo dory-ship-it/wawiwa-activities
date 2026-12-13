@@ -195,7 +195,7 @@ export const sortDeck = {
       const r = colRow.parentElement;
       if (!r) return;
       const over = () => r.scrollHeight > r.clientHeight + 1 || colRow.offsetTop + colRow.offsetHeight > r.clientHeight + 1;
-      cols.forEach((x) => { delete x.el.dataset.dense; delete x.el.dataset.tight; });
+      cols.forEach((x) => { delete x.el.dataset.dense; delete x.el.dataset.tight; delete x.el.dataset.packed; });
       deck.style.minHeight = deckMin;
       // (kit 0.3.4) the feedback card's kept place, also once the deck is empty (as 0.2.10: the piles do not move when
       // the last card goes down, nor when the Check fills the place)
@@ -209,6 +209,9 @@ export const sortDeck = {
       if (over()) cols.forEach((x) => { x.el.dataset.tight = 'true'; });
       // (kit 0.3.0) still too tall: the deck gives back the room it keeps for its tallest card
       if (over()) deck.style.minHeight = '';
+      // kit 0.3.12 (DM M4 L1 A2: ten cards, five in one pile, ran 36 to 68 px into the nav row): still too tall, the piles'
+      // heads get compact (base.css) so every card keeps its line
+      if (over()) cols.forEach((x) => { x.el.dataset.packed = 'true'; });
     }
 
     function show() {

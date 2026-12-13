@@ -310,7 +310,12 @@ export function measureRules() {
   }
   // a backdrop inside main (a full-bleed layer as wide as the stage and nearly as high as main) is ground, not a block
   const M = rel(main.getBoundingClientRect());
-  const blocks = painted.filter((p) => !(p.r - p.l >= W * 0.95 && p.b - p.t >= (M.b - M.t) * 0.85));
+  const blocks0 = painted.filter((p) => !(p.r - p.l >= W * 0.95 && p.b - p.t >= (M.b - M.t) * 0.85));
+  // kit 0.3.12 (DM M4 L1 B0, the memory dialog): while a modal dialog is open the page behind it is inert and dimmed by
+  // design: the rules measure the dialog only (its gaps, clearance, text on it); the head, quarters and band wait for the
+  // screen itself
+  const modal = [...main.querySelectorAll('[aria-modal="true"]')].find((d) => d.getClientRects().length && vis(d));
+  const blocks = modal ? blocks0.filter((p) => modal.contains(p.el)) : blocks0;
 
   const bar = st.querySelector('.w-bar');
   const barB = bar && getComputedStyle(bar).display !== 'none' ? rel(bar.getBoundingClientRect()).b : M.t;
@@ -322,10 +327,10 @@ export function measureRules() {
 
   // a photo-led ground (an opener's full photo, the title and the end): the photo is the content, and the head stack is
   // the frame's own design (title, subline, Start): no quarter, band or body-gap rule there
-  const photoLed = ['full'].includes(out.ground) || ['title', 'end', 'stage'].includes(out.scene);
+  const photoLed = !!modal || ['full'].includes(out.ground) || ['title', 'end', 'stage'].includes(out.scene);
 
   /* CPY-08 the head and its gaps */
-  const h1 =[...main.querySelectorAll('#w-instruction, h1.w-instruction, h1')].find((e) => vis(e) && e.getClientRects().length);
+  const h1 = modal ? null : [...main.querySelectorAll('#w-instruction, h1.w-instruction, h1')].find((e) => vis(e) && e.getClientRects().length);
   if (h1) {
     const H = rel(h1.getBoundingClientRect());
     const paints = (el) => { const cs = getComputedStyle(el); return !transparent(cs.backgroundColor) || cs.backgroundImage !== 'none' || cs.boxShadow !== 'none'; };
@@ -456,7 +461,7 @@ export function measureRules() {
     }
     return false;
   };
-  const scope = [main, bar].filter(Boolean);
+  const scope = modal ? [modal] : [main, bar].filter(Boolean); // (kit 0.3.12: an open modal: only its own text)
   const seenEl = new Set();
   for (const root of scope) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);

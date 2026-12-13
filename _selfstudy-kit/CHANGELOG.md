@@ -1,5 +1,26 @@
 # Kit changelog
 
+## 0.3.12, 13 Dec 2026: four layout gaps from DM M4 L1 (nothing on the nav row)
+
+Reported by the DM M4 L1 session from check:overflow; each reproduced on a copy of that lesson, fixed here, then the
+whole lesson passed (105 states, 0 problems).
+
+1. **memory dialog** (revealGame memory): the dim and the dialog stop 76 px over the stage foot (above Previous / Next, as
+   the reveal game's panel); the dialog is at most its region's height and scrolls; a picture in it is capped at 170 px.
+   The tools (lib.mjs) measure only the dialog while a modal dialog is open: the head, quarters and the text behind the
+   dim are not judged then (they reported a CPY-08 gap and ACC-01 on dimmed text by design).
+2. **sortDeck, a big pile** (ten cards, five in one pile, ran 36 to 68 px into the nav row): one more step after dense and
+   tight: `packed`, the piles' heads go compact (the icon small, beside the title; the sub line hidden; less padding) so
+   every card keeps one full line. (Two columns of cards were tried and cut the words: never.)
+3. **quiz** (DM): when a round's panel reaches within 8 px of the nav row (a two-line sentence and a two-line feedback),
+   its answers get compact for that round (less air, the same type size); each round starts at full size.
+4. **explorer, two or three tiles and no photos**: they share the width (up to 360 px each), stand 264 px tall and centre in
+   the body region; with photos nothing changes (the approved photo cards).
+5. CATALOG: stages `flow: "row"` holds at most four stages (six wrap and push the box off the stage: use the list).
+
+Tested: DM M4 L1 copy (all 105 states: 0 problems; three LAY-03/LAY-04 warnings); EAI M1 L4 S04, S07, S09, S12, DM M2 L2
+S07, S15B, K1, the memory test screen, EAI M2 L5 B2, D1, EAI M3 L1 A3, B3, B1: 0 problems.
+
 ## 0.3.11, 13 Dec 2026: walk-wrong on two-check flags
 
 `tools/walk-wrong.mjs` (the learner who answers wrong everywhere) clicked the last target that was not inert; on a flags

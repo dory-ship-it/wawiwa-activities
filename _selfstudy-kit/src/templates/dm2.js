@@ -269,6 +269,7 @@ export const quiz = {
       prog.textContent = fmt(ui.progress.round, { i: k + 1, n: R.length });
       q.textContent = r.text;
       zones.setFeedback({ state: 'hint', text: screen.hint });
+      if (panel) delete panel.dataset.compact; // (kit 0.3.12: each round starts at full size)
       const list = optionList(ctx, r.options, r.text);
       const g = graded(ctx, { options: r.options, trackingId: r.trackingId, list, was: walk.was(r), onAnswer: (i) => walk.record(k, i),
         next: walk.last(k) ? null : { label: ui.buttons.nextRound, go: () => show(k + 1, true) } });
@@ -276,10 +277,16 @@ export const quiz = {
       if (focus) q.focus({ preventScroll: true });
     }
     walk = roundsOf(ctx, R, show);
-    dmFrame(ctx, 'dm2-quiz', { band: false, body: body('center', h('section', { class: 'd2-panel d2-quiz' }, prog, q, slot, bandIn(ctx))) });
+    const panel = h('section', { class: 'd2-panel d2-quiz' }, prog, q, slot, bandIn(ctx));
+    dmFrame(ctx, 'dm2-quiz', { band: false, body: body('center', panel) });
+    // kit 0.3.12 (DM M4 L1 B1: a two-line sentence and a two-line feedback ran the panel 30 px into the nav row): when the
+    // panel reaches within 8 px of Previous / Next, its answers get compact for the rest of the round (dm.css)
+    const nav = () => ctx.zones.root?.querySelector?.('[data-action="next"]') || document.querySelector('[data-action="next"]');
+    const fitPanel = () => { const n = nav(); if (n && panel.getBoundingClientRect().bottom > n.getBoundingClientRect().top - 8) panel.dataset.compact = 'true'; };
+    const ro = new ResizeObserver(fitPanel); ro.observe(panel);
     placedSide(ctx); // (the panel goes to the photo's calm side: profiles/dm.css PL1)
     walk.start();
-    return { unmount() {} };
+    return { unmount() { ro.disconnect(); } };
   },
 };
 
