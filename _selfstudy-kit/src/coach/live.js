@@ -13,6 +13,7 @@
 // that run without the network).
 import { h, chapterNo } from '../util.js?v=c6cd176a';
 import { cfg } from '../config.js?v=c6cd176a';
+import { stepOf } from '../steps.js?v=c6cd176a';
 
 // The lesson's own coach page (kit.json coach.url, built in Practice Studio; empty = offline tips only).
 // It is framed only after the live-AI gate in wawiwa-policies is cleared for the program.
@@ -53,7 +54,7 @@ export function buildContext(content, screen, fields, labels) {
     screen: cut(screen.id, 'screen'),
     chapter: Math.min(content.chapters.length, Math.max(1, chapterNo(content, screen.chapter))),
     chapterTitle: cut(chapter?.title, 'chapterTitle'),
-    step: cut(screen.step?.verb, 'step'),
+    step: cut(stepOf(screen).verb, 'step'), // (kit 0.3.15: the action word the bar shows)
     screenType,
     note: '',
     tip: cut(screen.coach?.tip, 'tip'),

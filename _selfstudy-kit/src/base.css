@@ -2910,3 +2910,6 @@ a.w-btn { text-decoration: none; }
    pointer through; only the feedback card itself takes clicks */
 .w-float.w-float-under { pointer-events: none; }
 .w-float.w-float-under :is(.w-strip, .w-band-row, button, a, input, select) { pointer-events: auto; }
+/* kit 0.3.15: a done step keeps its action's icon; a small tick sits on its disc (no step shows a bare check or a "?") */
+.w-step-disc { position: relative; }
+.w-step-tick { position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--wl-teal-ink); color: var(--wl-white); box-shadow: 0 0 0 2px var(--wl-white); }

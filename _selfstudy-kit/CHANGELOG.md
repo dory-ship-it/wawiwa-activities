@@ -1,5 +1,20 @@
 # Kit changelog
 
+## 0.3.15, 14 Dec 2026: the top bar's steps are actions
+
+Noy, 14 Dec 2026: the bar should say clearly what you do at each stage (Read, Learn, Watch), not "Done?", a question mark
+or the name of a part; more action words are fine, never part-specific ones. The six lessons used 132 different step
+words. `src/steps.js`: one list of action words, each with one fixed icon (none is a question mark); every kit type has
+its action (title and the module map Start; opener, concept, goals Read; video Watch; podcast, voices, call Listen;
+explorer and the tables Explore; reveal game Play, memory Match; sortDeck Sort; flags and highlight Mark; decision and the
+quizzes Choose; warmup Guess; input, handoff, caseCard Write; workbookStop Workbook; homeStop Homework; check Check; result
+and end Finish; a lesson's own type: its `step.verb` if on the list, else Practice). A lesson's `step.verb` is used only
+when it is on the list; consecutive screens with the same action are one step. A done step keeps its icon with a small
+tick. The "up next" line and the live coach's context use the same word. check: the old rules (a verb and an icon on
+every screen, no two steps alike in a chapter: they pushed lessons to invent names) are gone; a warning lists the
+`step.verb` words not on the list (shown as their type's action) so the content can be cleaned. More action words: the
+lessons manager adds them to `src/steps.js`.
+
 ## 0.3.14, 14 Dec 2026: a mouse can drag and click the sort's card again; the covered-control check
 
 Noy on DM M4 L1 A2 (13 Dec): "I can't drag". Found by its session and the manager: since kit 0.3.4 the feedback card's

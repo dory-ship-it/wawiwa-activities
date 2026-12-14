@@ -51,6 +51,7 @@ import { shell } from './templates/stage.js?v=c6cd176a';
 import { registerWords } from './review/words.js?v=c6cd176a';
 import { createSfx } from './sfx.js?v=c6cd176a';
 import { chapterMinutes } from './estimate.js?v=c6cd176a';
+import { stepOf } from './steps.js?v=c6cd176a';
 
 const STAGE_W = 1280, STAGE_H = 720;
 // kit 0.3.9: where each course's cover photo is framed on the title screen (the approved DM M2 L2 and EAI M2 L3 titles)
@@ -463,7 +464,7 @@ class Lesson {
     const ids = this.chapters.find((c) => c.id === nx.chapter)?.screens || [];
     let k = ids.indexOf(nx.id);
     while (k > 0 && this.screens[ids[k]]?.step?.join) k -= 1;
-    const verb = this.screens[ids[k]]?.step?.verb;
+    const verb = this.screens[ids[k]] ? stepOf(this.screens[ids[k]]).verb : ''; // (kit 0.3.15: the action word)
     return verb ? fmt(f.upNext, { what: verb }) : '';
   }
 
@@ -797,10 +798,13 @@ class Lesson {
     const chapter = screen && this.chapters.find((c) => c.id === screen.chapter);
     if (!chapter) return;
     const groups = [];
+    // kit 0.3.15: every step is an action from one list with one icon (src/steps.js); consecutive screens with the same
+    // action, or a screen marked join, are one step
     chapter.screens.filter((sid) => this.screens[sid]).forEach((sid) => {
-      const st = this.screens[sid].step || {};
-      if (st.join && groups.length) groups[groups.length - 1].ids.push(sid);
-      else groups.push({ verb: st.verb || '', icon: st.icon || 'decide', ids: [sid] });
+      const st = stepOf(this.screens[sid]);
+      const last = groups[groups.length - 1];
+      if (last && (st.join || last.verb === st.verb)) last.ids.push(sid);
+      else groups.push({ verb: st.verb, icon: st.icon, ids: [sid] });
     });
     const done = this.doneSet();
     const ci = groups.findIndex((g) => g.ids.includes(this.current));
@@ -823,7 +827,7 @@ class Lesson {
     let step = '';
     if (screen) {
       const ids = (this.chapters.find((c) => c.id === hereId)?.screens || []).filter((sid) => this.screens[sid]);
-      for (let k = ids.indexOf(this.current); k >= 0; k--) { const st = this.screens[ids[k]].step; if (st?.verb && !st.join) { step = st.verb; break; } }
+      for (let k = ids.indexOf(this.current); k >= 0; k--) { const st = stepOf(this.screens[ids[k]]); if (!st.join) { step = st.verb; break; } }
     }
     return {
       chapters: p.chapters.map(({ c, status, clickable }) => {

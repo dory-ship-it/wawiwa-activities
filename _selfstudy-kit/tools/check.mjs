@@ -604,19 +604,16 @@ badPhotos.length ? badPhotos.forEach(([w]) => fail(`${w}: photo missing, its fil
 const prompts = [...new Set([...slots.map(([, i]) => i), ...photos.map(([, p]) => p)].filter((i) => i && !i.source).map((i) => i.prompt).filter(Boolean))];
 const noRule = prompts.filter((p) => existsSync(join(ROOT, p)) && !/no text/i.test(read(join(ROOT, p))));
 noRule.length ? fail('prompt files without the "no text in the image" rule: ' + noRule.join(', ')) : ok(`${prompts.length} prompt files, each with the "no text in the image" rule`);
-// every screen in a chapter names its step for the top bar: a verb and an icon from icons.js (FX3: any
-// icon of the set, not only the glyphs); within a chapter no two steps share a verb or an icon
-const noStep = content.chapters.flatMap((c) => c.screens).filter((id) => { const s = content.screens.find((x) => x.id === id); return s && !(s.step && (s.step.join || (s.step.verb && ICON_NAMES.includes(s.step.icon)))); });
-noStep.length ? fail('screens without a step (verb + icon): ' + noStep.join(', ')) : ok('every chapter screen names its step (verb + icon)');
-// (DM M2 L2: the workbook stops are one step by design, the same word and icon every time, so the learner
-// recognises it: they are left out of the comparison)
-const sameStep = content.chapters.flatMap((c) => {
-  const steps = c.screens.map((id) => content.screens.find((x) => x.id === id)).filter((s) => s && s.template !== 'workbookStop').map((s) => s.step).filter((st) => st && !st.join);
-  const dup = (k) => steps.map((st) => st[k]).filter((v, i, a) => a.indexOf(v) !== i);
-  return [...dup('verb'), ...dup('icon')].map((v) => `${c.title}: ${v}`);
-});
-sameStep.length ? fail('steps repeated within a chapter: ' + sameStep.join(', ')) : ok('the steps of each chapter all differ (verb and icon)');
-if (temps.length) {
+// kit 0.3.15 (Noy, 14 Dec 2026: the bar says what you do at each stage, in action words): every step is an action from
+// src/steps.js (each with its fixed icon). A screen with no step takes its type's action; a `step.verb` that is not on the
+// list (a name of the part: "Pairs", "Done?") is replaced by the type's action on screen, and listed here so the content
+// is cleaned. More action words: ask the lessons manager to add them to the list, never a part's name.
+{
+  const { isStepVerb, stepOf } = await import('../src/steps.js');
+  const off = content.screens.filter((s) => s.step?.verb && !s.step.join && !isStepVerb(s.step.verb)).map((s) => `${s.id} "${s.step.verb}" (shows ${stepOf({ ...s, step: null }).verb})`);
+  off.length ? console.log(`  WARNING step words not on the action list (src/steps.js), shown as their type's action: ${off.join(', ')}`)
+    : ok('every step is an action word of the list (src/steps.js)');
+}if (temps.length) {
   console.log(`  WARNING ${temps.length} temp images in use (board references, replace before release):`);
   temps.forEach((t) => console.log('          ' + t));
 }

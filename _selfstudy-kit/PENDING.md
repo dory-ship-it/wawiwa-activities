@@ -10,7 +10,7 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
 - voices: check:overflow reports an overlap on EAI M2 L5 D2 (the voices type), known and left at the lesson's release (13 Dec 2026): look at it with M2 L5's D2 state; fix in the type or add a by-design exception with its reason.
 - **NEXT PASS too: DM M4 L1 round-2 sketches Noy APPROVED, 14 Dec 2026** (dm-m4l1-selfstudy\planning\sketches\sketch2.html,
   shots b0a, b0b, b1a, o3n):
-  1. quiz, a centred stage look (b1a): the panel centred, about 900 px, high; a pip line ("Sentence 5 of 6") and an optional
+  1. FIRST (Noy repeated it on the live lesson, 14 Dec: "the main part is the questions and it still sits on the right") quiz, a centred stage look (b1a): the panel centred, about 900 px, high; a pip line ("Sentence 5 of 6") and an optional
      chip with the round's `test`; the sentence 32 px bold; three large option buttons in a row (radio disc 22 px), stacked
      when more than three or long; Check in the centred dock; the feedback card under the options in the panel; the ground
      the screen's photo blurred under a navy gradient veil.
@@ -46,10 +46,7 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
   6. more from DM M4 L1 ch 6-7 (14 Dec, low priority): decision selfcheck with 5 rows sits 0 px under the bar (compact rows
      above 3); openTable rows from 6 rows with a keyLine run into the nav row (compact rows); check-overflow "covered": skip a
      control scrolled out of its scroll container's view (E3 pageMarks).
-  4. dimensionMap `variant: "timeline"` (A3, sketch a3a, a3b approved): the card under the selected node has two columns
-     (`ui.dm.question` / `ui.dm.insight`, the insight bold), no Explore and no detail view; the keyLine only once every node
-     was visited, in place of the card, large and centred (CPY-16); visited nodes teal and the line filled to the furthest
-     visited. Content as is: dimensions [{ id, n, name, icon, question, insight }].
+  4. (dropped 14 Dec: Noy rejected the A3 timeline; the lesson re-sketches A3 one step at a time)
 - **NEXT PASS (0.3.15): Noy's review of EAI M3 L1, 14 Dec 2026** (through its session; general notes):
   1. revealGame: "See them all" visible at the top for the whole game (not only at the end); the summary opens by itself
      after the last card; drop the 0.3.8 lock-until-opened.

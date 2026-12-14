@@ -116,7 +116,9 @@ export function createZones(stage, content, { onMenu, onPrev, onNext, onWrong = 
       if (i) items.push(h('li', { class: 'w-step-link', 'aria-hidden': 'true', dataset: { state: s.state === 'next' ? 'next' : 'done' } }));
       // FX3: any icon of the set (a glyph or a Lucide icon), so the steps of a chapter can all differ
       // (FX4: the discs and their icons and checks about 1.5x)
-      const disc = h('span', { class: 'w-step-disc' }, s.state === 'done' ? glyph('g-check', { size: 27.84 }) : icon(s.icon, { size: s.state === 'current' ? 29.76 : 27.84 }));
+      // kit 0.3.15 (Noy: every step says what you do): a done step keeps its action's icon, with a small tick on it
+      const disc = h('span', { class: 'w-step-disc' }, icon(s.icon, { size: s.state === 'current' ? 29.76 : 27.84 }),
+        s.state === 'done' ? h('span', { class: 'w-step-tick', 'aria-hidden': 'true' }, glyph('g-check-b', { size: 11 })) : null);
       items.push(h('li', { class: 'w-step', dataset: { state: s.state }, 'aria-current': s.state === 'current' ? 'step' : null },
         disc, h('span', { class: 'w-step-label' }, s.verb), h('span', { class: 'w-sr-only' }, ', ' + ui.rail.stepStatus[s.state])));
     });
