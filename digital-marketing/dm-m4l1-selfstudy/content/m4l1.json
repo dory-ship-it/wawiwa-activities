@@ -2056,7 +2056,6 @@
           "id": "a",
           "label": "By hand",
           "correct": false,
-          "feedback": "Safe, but three hours. A tool takes minutes, once you remove the customers’ names.",
           "cells": [
             "By hand",
             "3 hours",
@@ -2068,7 +2067,6 @@
           "id": "b",
           "label": "General assistant",
           "correct": true,
-          "feedback": "Good choice: ten minutes, after you remove the customers’ names. Then read twenty reviews yourself to check it.",
           "cells": [
             "General assistant",
             "10 minutes",
@@ -2080,7 +2078,6 @@
           "id": "c",
           "label": "A notebook tool",
           "correct": false,
-          "feedback": "Also works: fifteen minutes, and it shows the review behind each point. Remove the names first.",
           "cells": [
             "A notebook tool",
             "15 minutes",
@@ -2090,7 +2087,7 @@
         }
       ],
       "pilotCopy": [
-        "the feedback lines (s28 and its notes: access decided it; read twenty reviews yourself)"
+        "feedback (s28 “choose this”, said plainly for any pick)"
       ],
       "ground": {
         "kind": "deep"
@@ -2110,7 +2107,11 @@
         "s28",
         "s28 notes"
       ],
-      "context": "Choose with five questions, in order: task, access, quality, cost, fix time"
+      "context": "Choose with five questions, in order: task, access, quality, cost, fix time",
+      "feedback": {
+        "verdict": "The best pick here: the general assistant.",
+        "text": "Access decided it: the reviews carry customers’ names, so remove them first. Then check it: read twenty reviews yourself."
+      }
     },
     {
       "id": "C3",
@@ -3554,8 +3555,7 @@
         "tip": "Read the page as a desk worker who clicked an early-morning ad. What do they not find?",
         "tipDrafted": true
       },
-      "context": "Clearview’s new page, built with AI.",
-      "instruction": "Mark the four places where the page breaks the ads’ promise",
+      "instruction": "Clearview’s AI-built page: mark the four places that break the ads’ promise",
       "page": {
         "src": "assets/img/m4l1/gallery/s62-page-marked.png",
         "width": 1280,

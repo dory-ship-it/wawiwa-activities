@@ -8,8 +8,8 @@
 // Content: page { src, width, height, url, tab, alt }, spots [{ id, label, box [x, y, w, h] (page px), correct, name }],
 // ads { kicker, lines [] }, pick, checkLabel, lockedLabel, countLabel, retry, feedbackCorrect, shownLabel, note.
 // Look: lesson.css, m4-pm.
-import { h, fmt } from '../src/util.js?v=7a6b9025';
-import { checkButton } from '../src/templates/decision.js?v=7a6b9025';
+import { h, fmt } from '../src/util.js?v=cd2c9013';
+import { checkButton } from '../src/templates/decision.js?v=cd2c9013';
 
 export const pageMarks = {
   mount(ctx) {
@@ -40,7 +40,9 @@ export const pageMarks = {
       h('div', { class: 'm4-pm-ads' }, h('span', { class: 'm4-pm-k' }, screen.ads.kicker), screen.ads.lines.map((l) => h('p', {}, l))),
       h('div', { class: 'm4-pm-act' }, count, check),
       screen.note ? h('p', { class: 'm4-pm-note' }, screen.note) : null);
-    ctx.shell({ name: 'pageMarks', head: { context: screen.context || null }, body: [h('div', { class: 'm4-pm-board' }, win, side)], extra: [live] });
+    // (Noy, 14 Dec 2026: "a longer scroll window, to see more of it") the feedback card sits in the side column
+    side.append(h('div', { class: 'm4-pm-fb' }, zones.band));
+    ctx.shell({ name: 'pageMarks', head: { context: screen.context || null }, body: [h('div', { class: 'm4-pm-board' }, win, side)], feedback: false, extra: [live] });
     zones.setHintVisible?.(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 

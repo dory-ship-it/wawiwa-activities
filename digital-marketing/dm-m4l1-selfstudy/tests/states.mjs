@@ -56,6 +56,7 @@ export const STATES = [
   ['C1', 'data tab', async (p) => { await shift(p); for (let n = 2; n <= 7; n++) await click(p, `.m4-tt-tab[data-n="${n}"]`); }],
   ['C2', 'arrival', shift],
   ['C2', 'picked by hand', async (p) => { await shift(p); await click(p, '.w-opt[data-id="a"]'); await sleep(300); }],
+  ['C2', 'picked notebook', async (p) => { await shift(p); await click(p, '.w-opt[data-id="c"]'); await sleep(300); }],
   ['C3', 'arrival', shift],
   ['C3', 'after first Check', async (p) => { await shift(p); await fields(p, { brisa: 1, luma: 3, clearview: 2, brightpath: 4, casaverde: 5 }); }],
   ['C3', 'all right', async (p) => { await shift(p); await fields(p, { brisa: 1, luma: 2, clearview: 3, brightpath: 4, casaverde: 5 }); }],

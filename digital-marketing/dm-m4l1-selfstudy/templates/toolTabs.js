@@ -4,8 +4,8 @@
 // tab keeps its check; Next when every tab was opened. Not tracked.
 // Content: tabs [{ n, tab (the short tab name), title, names, line, url, color, photo { src, position } }], instruction.
 // Keyboard: the tabs are a tablist (arrows, Home, End). Look: lesson.css, m4-tt.
-import { h } from '../src/util.js?v=7a6b9025';
-import { glyph } from '../src/icons.js?v=7a6b9025';
+import { h } from '../src/util.js?v=cd2c9013';
+import { glyph } from '../src/icons.js?v=cd2c9013';
 
 export const toolTabs = {
   mount(ctx) {
@@ -45,7 +45,9 @@ export const toolTabs = {
         h('div', { class: 'm4-tt-tabs', role: 'tablist', 'aria-labelledby': 'w-instruction' }, tabs)),
       h('div', { class: 'm4-tt-url', 'aria-hidden': 'true' }, url), panel);
     const cap = h('div', { class: 'm4-tt-cap', 'aria-live': 'polite' }, capT, capN, capL);
-    ctx.shell({ name: 'toolTabs', head: { context: screen.context || null }, body: [win, cap], feedback: false });
+    // (Noy, 14 Dec 2026: "the demo hand is needed here") the hand taps the second tab, then the first comes back
+    const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => [{ el: tabs[1], tap: () => open(1, false) }], restore: () => open(0, false) }) : null;
+    ctx.shell({ name: 'toolTabs', head: { context: screen.context || null, tools: [g ? g.button : null] }, body: [win, cap], feedback: false });
     ctx.zones.setHintVisible?.(false);
     open(0, true);
     if (ctx.revisit) { screen.tabs.forEach((t, i) => { seen.add(t.n); tabs[i].dataset.seen = 'true'; }); done = true; ctx.unlockNext({ focus: false }); }
