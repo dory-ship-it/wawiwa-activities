@@ -1,0 +1,210 @@
+// DM M4 L1's own screen type gallery (G1 to G4; sketch v3 g1c to g4c approved by Noy, 13 Dec 2026: "gorgeous, I loved it
+// very very much"). The class's role gallery as a light web game in a real museum room (LAY-37):
+//   room   three frames covered in velvet on the room's wall, a museum label under each, the room's name as wall lettering
+//          and an intro panel with the three questions. A click on a frame brings it up close: the challenge on the
+//          frame's mat (situation, the two tasks, one note) and, beside it, three wall labels (the questions) with the
+//          role's three answers to place (drag, click, or keys: the kit's dragDrop). Check (two checks, INT-02): the first
+//          sends the wrong answers back; the second (or a clean first) places every answer and uncovers the frame: the
+//          real capture from the reveal slide, THE LIMIT and YOU CHECK (word for word from the slide). Back in the room
+//          the frame stays uncovered with its check. Next when all three frames are uncovered.
+//          Tracking: one choice interaction per room when the third frame is done, the letters (in content order of
+//          screen.options, which mirror every frame's answers) of the answers that were on their right label at each
+//          frame's deciding Check; correct only if all nine were (the check reads the key from screen.options).
+//   exit   the room's far wall up close: three canvases (s70's columns) and the key line as wall lettering. Presentation.
+// Content: variant, room { title, sub, intro { kicker, text } }, questions [{ id, label }], frames [{ id, role, business,
+// challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
+// cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
+// openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
+import { h, fmt } from '../src/util.js?v=7a6b9025';
+import { glyph } from '../src/icons.js?v=7a6b9025';
+import { dragDrop } from '../src/drag.js?v=7a6b9025';
+import { checkButton } from '../src/templates/decision.js?v=7a6b9025';
+
+const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
+const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
+
+function exitWall(ctx) {
+  const { screen } = ctx;
+  const photo = h('div', { class: 'm4-gal-photo m4-gal-photo-trip', 'aria-hidden': 'true' });
+  photo.style.backgroundImage = `url(${ROOM})`;
+  const cols = screen.columns.map((c, i) => h('section', { class: 'm4-gal-canvas', dataset: { n: String(i), tone: c.tone || '' } },
+    h('h3', {}, c.title), h('ul', {}, c.lines.map((l) => h('li', {}, l)))));
+  const scene = h('div', { class: 'm4-gal', dataset: { view: 'exit' } }, photo, h('p', { class: 'm4-gal-keyline' }, screen.keyLine), cols);
+  ctx.shell({ name: 'gallery', head: false, body: [], feedback: false, extra: [scene] });
+  ctx.zones.setHintVisible?.(false);
+  ctx.complete();
+  ctx.unlockNext({ focus: false });
+}
+
+export const gallery = {
+  mount(ctx) {
+    const { screen, ui } = ctx;
+    if (screen.variant === 'exit') { exitWall(ctx); return { unmount() {} }; }
+    const live = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });
+    const say = (t) => { live.textContent = ''; live.textContent = t; };
+    const saved = (() => { try { return JSON.parse(ctx.flags.get('g') || '{}'); } catch { return {}; } })();
+    const done = new Set(saved.done || []);
+    const rightAt = { ...(saved.right || {}) }; // answer id -> true when it was on its label at the frame's deciding Check
+
+    /* ---- the room ---- */
+    const photo = h('div', { class: 'm4-gal-photo', 'aria-hidden': 'true' });
+    photo.style.backgroundImage = `url(${ROOM})`;
+    const blur = h('div', { class: 'm4-gal-photo m4-gal-photo-close', 'aria-hidden': 'true' });
+    blur.style.backgroundImage = `url(${ROOM})`;
+    const intro = h('div', { class: 'm4-gal-intro' }, h('span', { class: 'm4-gal-k' }, screen.room.intro.kicker),
+      h('p', {}, screen.room.intro.text), h('ol', {}, screen.questions.map((q) => h('li', {}, q.label))));
+    const title = h('div', { class: 'm4-gal-walltitle' }, h('h1', { id: 'w-instruction' }, screen.room.title), h('span', {}, screen.room.sub));
+    const frameBtns = screen.frames.map((f, i) => {
+      const drape = h('span', { class: 'm4-gal-drape', 'aria-hidden': 'true' }, h('span', { class: 'm4-gal-ring' }, glyph('g-hand', { size: 30 })), h('span', { class: 'm4-gal-open' }, screen.openLabel));
+      drape.style.backgroundImage = `url(${VELVET})`;
+      const thumb = h('span', { class: 'm4-gal-thumb', 'aria-hidden': 'true' });
+      const img = f.reveal.images?.[0]?.src || f.reveal.thumb;
+      if (img) thumb.style.backgroundImage = `url(${img})`;
+      const b = h('button', { class: 'm4-gal-frame', type: 'button', dataset: { n: String(i), id: f.id }, 'aria-label': `${f.role}, ${f.business}` },
+        thumb, drape, h('span', { class: 'm4-gal-seen', 'aria-hidden': 'true' }, glyph('g-check', { size: 15 })));
+      b.addEventListener('click', () => openFrame(i));
+      return b;
+    });
+    const labels = screen.frames.map((f, i) => h('div', { class: 'm4-gal-mlabel', dataset: { n: String(i) }, 'aria-hidden': 'true' }, h('b', {}, f.role), h('small', {}, f.business)));
+    const roomView = h('div', { class: 'm4-gal-room' }, title, intro, frameBtns, labels);
+
+    /* ---- up close ---- */
+    const mat = h('div', { class: 'm4-gal-mat' });
+    const bigFrame = h('div', { class: 'm4-gal-big' }, mat);
+    const backBtn = h('button', { class: 'm4-gal-back', type: 'button' }, glyph('g-arrow', { size: 16, className: 'm4-gal-backarrow' }), screen.backLabel);
+    backBtn.addEventListener('click', () => showRoom());
+    const side = h('div', { class: 'm4-gal-side' });
+    const closeView = h('div', { class: 'm4-gal-close' }, bigFrame, h('div', { class: 'm4-gal-col' }, backBtn, side));
+
+    const check = checkButton(ui, ui.buttons.check, () => doCheck(), screen.lockedLabel);
+    const dock = h('div', { class: 'w-check-dock m4-gal-dock', hidden: true }, check);
+    const scene = h('div', { class: 'm4-gal', dataset: { view: 'room' } }, photo, blur, roomView, closeView);
+    ctx.shell({ name: 'gallery', head: false, body: [], feedback: false, extra: [scene, dock, live] });
+    ctx.zones.setHintVisible?.(false);
+
+    let cur = -1, checks = 0, targets = [], chips = [], dd = null, at = {}, lastDrop = 0;
+    const frameOf = (i) => screen.frames[i];
+    function paintRoom() {
+      frameBtns.forEach((b, i) => { b.dataset.state = done.has(frameOf(i).id) ? 'done' : 'covered'; });
+      if (done.size === screen.frames.length) { ctx.complete(); ctx.unlockNext({ focus: false }); }
+      else ctx.need(screen.needLabel || ui.footer.need?.default);
+    }
+    function showRoom() {
+      scene.dataset.view = 'room'; dock.hidden = true; cur = -1;
+      paintRoom();
+      const next = frameBtns.find((b) => b.dataset.state !== 'done') || frameBtns[0];
+      next.focus({ preventScroll: true });
+    }
+    function challengeArt(f) {
+      const c = f.challenge;
+      return h('div', { class: 'm4-gal-art' }, h('span', { class: 'm4-gal-k' }, c.kicker),
+        h('h3', {}, `${f.role} at ${f.business}`), h('p', { class: 'm4-gal-sit' }, c.situation),
+        c.tasks.map((t, j) => h('div', { class: 'm4-gal-task' }, h('i', {}, String(j + 1)), h('span', {}, t))),
+        c.note ? h('p', { class: 'm4-gal-note' }, c.note) : null);
+    }
+    function revealArt(f) {
+      const r = f.reveal;
+      const imgs = (r.images || []).map((m) => h('img', { src: m.src, alt: m.alt || '' }));
+      const cards = (r.cards || []).map((c) => h('div', { class: 'm4-gal-rcard' }, h('b', {}, c.label), h('span', {}, c.text)));
+      return h('div', { class: 'm4-gal-art m4-gal-shot', dataset: { n: String(imgs.length || 0) } },
+        imgs.length ? h('div', { class: 'm4-gal-imgs' }, imgs) : null, cards.length ? h('div', { class: 'm4-gal-rcards' }, cards) : null,
+        r.caption ? h('p', { class: 'm4-gal-cap' }, r.caption) : null);
+    }
+    function openFrame(i) {
+      cur = i; checks = 0; at = {};
+      const f = frameOf(i);
+      scene.dataset.view = 'close';
+      if (done.has(f.id)) { showReveal(f, null); return; }
+      bigFrame.dataset.lit = 'false';
+      mat.replaceChildren(challengeArt(f));
+      targets = screen.questions.map((q, k) => {
+        const slot = h('div', { class: 'm4-gal-slot' }, h('span', { class: 'm4-gal-drop' }, screen.dropLabel));
+        const el = h('div', { class: 'm4-gal-wl', dataset: { q: q.id } }, h('div', { class: 'm4-gal-qq' }, h('i', {}, String(k + 1)), h('span', {}, q.label)), slot);
+        el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', q.label);
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+        return { id: q.id, el, slot, name: q.label };
+      });
+      chips = f.answers.map((a) => h('button', { class: 'm4-gal-chip', type: 'button', 'aria-pressed': 'false', dataset: { id: a.id } }, a.text));
+      const tray = h('div', { class: 'm4-gal-tray' }, h('span', { class: 'm4-gal-trayk' }, screen.answersLabel), chips);
+      const msg = h('p', { class: 'm4-gal-msg', hidden: true });
+      side.replaceChildren(h('div', { class: 'm4-gal-wls' }, targets.map((t) => t.el)), tray, msg);
+      dd = dragDrop({ ui, live, targets, nameOf: (c) => c.textContent, onDrop: (c, tid) => place(c, tid), picked: ui.drag.pickedPlace });
+      chips.forEach((c) => dd.add(c));
+      // a click on a label with no answer picked up places the first free answer there (as the kit's flags)
+      targets.forEach((t) => t.el.addEventListener('click', () => {
+        // (the module's own click has just dropped a picked answer here: this click is not a second one)
+        if (dd.picked() || cur < 0 || performance.now() - lastDrop < 150) return;
+        const taken = Object.entries(at).find(([, q]) => q === t.id);
+        if (taken) { unplace(taken[0]); sync(); return; }
+        const next = chips.find((c) => !c.hidden);
+        if (next) place(next, t.id);
+      }));
+      dock.hidden = false; sync();
+      chips[0].focus({ preventScroll: true });
+    }
+    const chipOf = (id) => chips.find((c) => c.dataset.id === id);
+    function place(c, qid) {
+      const id = c.dataset.id;
+      const there = Object.keys(at).find((k) => at[k] === qid);
+      if (there && there !== id) unplace(there);
+      if (at[id]) unplace(id);
+      const t = targets.find((x) => x.id === qid);
+      const tag = h('button', { class: 'm4-gal-chip m4-gal-placed', type: 'button', dataset: { id } }, c.textContent);
+      tag.addEventListener('click', (e) => { e.stopPropagation(); if (tag.dataset.locked) return; unplace(id); sync(); c.focus({ preventScroll: true }); });
+      t.slot.replaceChildren(tag);
+      c.hidden = true; at[id] = qid; lastDrop = performance.now();
+      sync();
+      const next = chips.find((x) => !x.hidden);
+      (next || check).focus({ preventScroll: true });
+      return 'placed';
+    }
+    function unplace(id) {
+      const t = targets.find((x) => x.id === at[id]);
+      if (t) t.slot.replaceChildren(h('span', { class: 'm4-gal-drop' }, screen.dropLabel));
+      const c = chipOf(id); if (c) c.hidden = false;
+      delete at[id];
+    }
+    function sync() { check.disabled = cur < 0 || chips.some((c) => !c.hidden); }
+    function doCheck() {
+      const f = frameOf(cur);
+      if (!f || chips.some((c) => !c.hidden)) return;
+      checks += 1;
+      const wrong = f.answers.filter((a) => at[a.id] !== a.q);
+      f.answers.filter((a) => !wrong.includes(a)).forEach((a) => { const tag = targets.find((t) => t.id === a.q).slot.firstChild; if (tag) { tag.dataset.locked = 'true'; tag.dataset.state = 'right'; } });
+      const msg = side.querySelector('.m4-gal-msg');
+      if (wrong.length && checks < 2) {
+        wrong.forEach((a) => unplace(a.id));
+        msg.hidden = false; msg.textContent = screen.retry; say(screen.retry);
+        sync(); chips.find((c) => !c.hidden)?.focus({ preventScroll: true });
+        return;
+      }
+      f.answers.forEach((a) => { rightAt[a.id] = !wrong.includes(a); });
+      showReveal(f, !wrong.length);
+    }
+    function showReveal(f, clean) {
+      done.add(f.id);
+      ctx.flags.set('g', JSON.stringify({ done: [...done], right: rightAt }));
+      dock.hidden = true;
+      bigFrame.dataset.lit = 'true';
+      mat.replaceChildren(revealArt(f));
+      const r = f.reveal;
+      const line = clean === null ? null : h('p', { class: 'm4-gal-ok', dataset: { clean: String(clean) } }, h('span', { class: 'm4-gal-okdisc', 'aria-hidden': 'true' }, glyph(clean ? 'g-check' : 'g-arrow', { size: 16 })), clean ? screen.matchLine : screen.shownLine);
+      const answers = clean === false ? h('ol', { class: 'm4-gal-keyans' }, screen.questions.map((q) => h('li', {}, h('b', {}, q.label + ' '), f.answers.find((a) => a.q === q.id).text))) : null;
+      side.replaceChildren(line || '', answers || '',
+        h('div', { class: 'm4-gal-card m4-gal-limit' }, h('span', { class: 'm4-gal-k' }, screen.limitLabel), h('p', {}, r.limit)),
+        h('div', { class: 'm4-gal-card m4-gal-check' }, h('span', { class: 'm4-gal-k' }, screen.checkLabel), h('p', {}, r.check)),
+        r.next ? h('p', { class: 'm4-gal-next' }, r.next) : '');
+      say([clean === null ? '' : clean ? screen.matchLine : screen.shownLine, r.limit].join(' '));
+      if (done.size === screen.frames.length && !saved.answered && !ctx.revisit) {
+        saved.answered = true;
+        const letters = screen.options.map((o, k) => (rightAt[o.id] ? String.fromCharCode(97 + k) : null)).filter(Boolean).join(',');
+        ctx.answer({ trackingId: screen.tracking[0].id, response: letters, result: letters.split(',').length === screen.options.length && letters ? 'correct' : 'wrong' });
+        ctx.flags.set('g', JSON.stringify({ done: [...done], right: rightAt, answered: true }));
+      }
+      backBtn.focus({ preventScroll: true });
+    }
+    if (ctx.revisit) screen.frames.forEach((f) => done.add(f.id));
+    paintRoom();
+    return { unmount() {} };
+  },
+};

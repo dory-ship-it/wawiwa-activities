@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" role="img" aria-label="Two paths. A fixed automation stops at a red stop sign: it fails visibly. An agent takes reasonable steps that drift to the wrong answer: it fails quietly.">
+<style>@media (prefers-reduced-motion: no-preference){ .dot1{animation:a1 4s ease-in-out infinite} .dot2{animation:a2 4s ease-in-out infinite} } @keyframes a1{0%{transform:translateX(0)}55%,100%{transform:translateX(330px)}} @keyframes a2{0%{transform:translate(0,0)}100%{transform:translate(400px,38px)}}</style>
+<rect width="600" height="190" rx="14" fill="#F3F6F7"/>
+<g font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#16293A">
+<text x="20" y="34">Fixed automation</text><text x="20" y="118">Agent</text>
+<text x="560" y="62" text-anchor="end" fill="#CC0000">Fails visibly</text><text x="560" y="182" text-anchor="end" fill="#8a5c10">Fails quietly</text>
+</g>
+<line x1="30" y1="54" x2="380" y2="54" stroke="#CFD9DD" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(392 54)"><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#CC0000"/><rect x="-8" y="-2" width="16" height="4" fill="#fff"/></g>
+<circle class="dot1" cx="40" cy="54" r="9" fill="#255777"/>
+<path d="M30 138 C140 138 260 146 440 176" stroke="#CFD9DD" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M30 138 L500 138" stroke="#3E868F" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<circle cx="500" cy="138" r="7" fill="none" stroke="#3E868F" stroke-width="2.5"/>
+<circle class="dot2" cx="40" cy="138" r="9" fill="#255777"/>
+</svg>

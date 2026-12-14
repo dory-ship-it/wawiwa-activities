@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img" aria-label="Illustration, not a real screen. A platform recommendation for Nordlicht Bikes: raise your budget by 40 percent, estimated about 96 more conversions a month.">
+<rect width="560" height="340" rx="18" fill="#F3F6F7"/>
+<text x="280" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#7A520E" letter-spacing="1">ILLUSTRATION · NOT A REAL SCREEN</text>
+<g font-family="Arial, sans-serif"><rect x="40" y="52" width="480" height="250" rx="16" fill="#fff" stroke="#CFD9DD" stroke-width="2"/>
+<circle cx="80" cy="96" r="18" fill="#E8F0FE"/><path d="M73 96l5 5 10-11" stroke="#1A73E8" stroke-width="3" fill="none"/>
+<text x="110" y="92" font-size="14" fill="#5F6368">Recommendation</text><text x="110" y="114" font-size="22" font-weight="700" fill="#202124">Raise your budget by 40%</text>
+<text x="66" y="172" font-size="15" fill="#4D5156">Estimated:</text>
+<text x="66" y="234" font-size="64" font-weight="700" fill="#1A73E8">+96</text><text x="214" y="232" font-size="20" fill="#202124">more conversions</text><text x="214" y="256" font-size="20" fill="#202124">a month (about)</text>
+<rect x="374" y="262" width="122" height="30" rx="15" fill="#1A73E8"/><text x="435" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Apply</text>
+</g>
+</svg>
