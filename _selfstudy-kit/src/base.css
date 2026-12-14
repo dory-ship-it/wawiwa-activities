@@ -2903,3 +2903,10 @@ a.w-btn { text-decoration: none; }
 .w-tile-bigicon, .w-tile-cue { display: none; }
 .w-main[data-layout="tiles"] .w-tiles[data-few="true"]:not([data-phase="answer"]) .w-tile:not([data-open="true"]) .w-tile-bigicon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; margin-bottom: 14px; color: var(--wl-white); background: var(--wl-teal-ink); order: -1; }
 .w-main[data-layout="tiles"] .w-tiles[data-few="true"]:not([data-phase="answer"]) .w-tile:not([data-open="true"]) .w-tile-cue { display: block; margin-top: 10px; font: 600 15px/1.2 var(--wl-font-ui); color: var(--wl-teal-ink); }.w-tile-bigicon .w-tile-icon, .w-tile-bigicon svg { color: var(--wl-white); }
+
+/* kit 0.3.14 (Noy on DM M4 L1 A2: "I can't drag"; the same in every sort since 0.3.4): the feedback card's kept place
+   (.w-float-under, absolute, z-index 2, its min-height kept empty until a Check) lay over the deck's card, so a mouse could
+   neither drag nor click it (the keyboard and scripted clicks still worked, so no test saw it). The empty place lets every
+   pointer through; only the feedback card itself takes clicks */
+.w-float.w-float-under { pointer-events: none; }
+.w-float.w-float-under :is(.w-strip, .w-band-row, button, a, input, select) { pointer-events: auto; }

@@ -8,6 +8,68 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
   (3) an invisible layer over a button (M3 L1 O2) passed every test: in lib.mjs, for every visible button of a state,
   `elementFromPoint` at its centre must be the button or inside it (CRK-22).
 - voices: check:overflow reports an overlap on EAI M2 L5 D2 (the voices type), known and left at the lesson's release (13 Dec 2026): look at it with M2 L5's D2 state; fix in the type or add a by-design exception with its reason.
+- **NEXT PASS too: DM M4 L1 round-2 sketches Noy APPROVED, 14 Dec 2026** (dm-m4l1-selfstudy\planning\sketches\sketch2.html,
+  shots b0a, b0b, b1a, o3n):
+  1. quiz, a centred stage look (b1a): the panel centred, about 900 px, high; a pip line ("Sentence 5 of 6") and an optional
+     chip with the round's `test`; the sentence 32 px bold; three large option buttons in a row (radio disc 22 px), stacked
+     when more than three or long; Check in the centred dock; the feedback card under the options in the panel; the ground
+     the screen's photo blurred under a navy gradient veil.
+  2. memory (b0a, b0b): (a) a strip of the items' `test` across the panel's top, each with two empty word slots; a found
+     pair's words fly into their slot and it lights; (b) the dialog: the test as the big heading (36 px, teal ink), a small
+     line under it (ui string "The question that tells the pair apart"), two big word cards (word 32 px, `output` 21 px), the
+     media large; `example` and `mistake` behind "+ An example, and the beginner's mistake"; (c) the matched pair stays
+     face up 1.2 to 1.5 s (the flight) before the dialog opens.
+  3. openTable `size: "large"` (o3n; "a little bigger, less crowded"): lines 21 px, the name 23 px, taller columns that
+     fill the region.
+  0. FIRST (Noy, 14 Dec, W2/W3: "the photo behind, you can't see it; we've talked about it a million times"): a placed
+     opener's photo is sharp (base.css ~2104 blurs .w-g-full 2.5px, brightness .9 when photo.place is set): blur 0, the
+     dark gradient only under the card's side. Then a check-rules warning: no blur on a chapter opener's photo.
+     Also fold into CATALOG the 14 Dec principles: LAY-41 (a platform screen rebuilt as a faithful capture; the example
+     mark a quiet line under it, never a banner on it; no mark on a scene of people: figureCard's banner), LAY-42 (more than
+     four examples: one at a time, big, in a known frame such as browser tabs; never a wall of tiles; photos on tiles never
+     move: explorer), CRK-20 (a mechanic already used never comes back in the same look). Later: explorer "browser tabs"
+     variant (DM M4 L1 C1, once its sketch is approved).
+  0b. EAI M3 L1 third round (Noy, 14 Dec): (1) the ground behind a film: not the chapter photo (a face, strong colour
+     confused her: "it's supposed to be in your standard"): default = the film's own poster blurred, or a plain dark ground;
+     MED-15 sharpened; (2) decision selfcheck: no feedback line on every Yes / Not yet, only the fix line once all rows are
+     answered; no "reopen the workbook" link when the lesson has no workbook link; (3) closing (quote / keyline) has no EAI
+     look: style it for EAI (M3 L1's keyNote: the key line beside a sharp photo card on a plain ground), and check warns
+     when a type is used on a profile that does not style it (LAY-33).
+  0c. check.mjs keyOf(): a hook for a graded lesson template (export key(screen, tracking)), so it need not repeat its rows
+     as `options` with letters (DM M4 L1 D2 searchTerms; low priority). Kit candidates later, if another lesson needs them:
+     DM M4 L1's own toolTabs (browser tabs, one example at a time: LAY-42), peopleGuess, searchTerms (all on the kit frame).
+  5. layout gaps from DM M4 L1 ch 4-5 (14 Dec): (a) explorer with 9 photo tiles (C1): 3 rows of 4 run 38 px (91 open)
+     into the nav row: from 7 tiles up, 5 columns or a slimmer photo strip (about 60 px) and open text; (b) decision `fields`
+     5 rows + bank of 5 (C3): the sheet runs under the bar and into the nav row after the first Check: a compact step as the
+     quiz's (0.3.12); (c) openTable with a mark open (D4, 6 lines in a column): the callout runs 29 px into the nav row: the
+     columns shrink to make room once a mark is open.
+  6. more from DM M4 L1 ch 6-7 (14 Dec, low priority): decision selfcheck with 5 rows sits 0 px under the bar (compact rows
+     above 3); openTable rows from 6 rows with a keyLine run into the nav row (compact rows); check-overflow "covered": skip a
+     control scrolled out of its scroll container's view (E3 pageMarks).
+  4. dimensionMap `variant: "timeline"` (A3, sketch a3a, a3b approved): the card under the selected node has two columns
+     (`ui.dm.question` / `ui.dm.insight`, the insight bold), no Explore and no detail view; the keyLine only once every node
+     was visited, in place of the card, large and centred (CPY-16); visited nodes teal and the line filled to the furthest
+     visited. Content as is: dimensions [{ id, n, name, icon, question, insight }].
+- **NEXT PASS (0.3.15): Noy's review of EAI M3 L1, 14 Dec 2026** (through its session; general notes):
+  1. revealGame: "See them all" visible at the top for the whole game (not only at the end); the summary opens by itself
+     after the last card; drop the 0.3.8 lock-until-opened.
+  2. explorer with a question: the last flip jumped straight to the question; the learner should decide when to move on;
+     the answer phase does not look like the kit's choice (headings, select motion, radio). New lessons: explorer without a
+     question, then a decision single (CATALOG + a check warning on `question`); the old mode stays for built lessons.
+  3. photo tiles, open side: the words low where the front's title was, the photo strip on top (grid rows auto 1fr auto,
+     the row at the end): kit default.
+  4. flags: a placed flag is a visual object (M3 L1's 'stamp': a red rubber stamp in the card's corner, lands with a thud,
+     the line tints) and a demo hand that places one stamp on a non-answer and takes it back.
+  5. keyColumns: the boxes come in one by one (M3 L1 'rows-in': a staggered rise per item): kit option.
+  6. text size: card body text at least 16 px on stage screens (Noy: "the text is very small, that's a problem"): a rule
+     with a check-rules warning.
+  7. canvas mechanics: labels drawn bold on a dark pill (thin light canvas text reads blurry): CATALOG note.
+  8. gameStage (M2 L5's, copied into M3 L1), if the kit takes it: head in the frame's head, the game as large as the
+     region, no feedback line after Play.
+  Tools: (a) walk-lib arrive() reads the locked-Next label from C.ui only, not ui-defaults (false "Next state wrong"); and
+  for template `check` it expects the h1 to be the instruction, but check shows the first item's stem as the h1 (read it);
+  (b) ui.footer.locked.tiles says "all four": use the real count; (c) test:fit reads SVG text contrast by CSS color, not
+  the shape behind it.
 - Lesson items found through the kit (not kit code; the owner session fixes them at its next sync or pass):
   EAI M2 L3 `templates/card.js`: the tab sits 14 px under the heading (CPY-08: 32); its templates import kit modules
   with `?v=X` (aiFlags.js loads a second copy of util.js etc.): kit 0.3.6's stamp fixes that once M2 L3 syncs.

@@ -1,5 +1,35 @@
 # Kit changelog
 
+## 0.3.14, 14 Dec 2026: a mouse can drag and click the sort's card again; the covered-control check
+
+Noy on DM M4 L1 A2 (13 Dec): "I can't drag". Found by its session and the manager: since kit 0.3.4 the feedback card's
+kept place under the deck (`.w-float-under`: absolute, z-index 2, its min-height kept while empty) lay over the deck's
+card, a second or two after arrival. A mouse could neither drag nor click the card; the keyboard and scripted clicks
+(walk, walk-wrong, the states) still worked, so no test saw it. It is in every sortDeck screen of the lessons on 0.3.4 and
+up, the live ones included (DM M2 L2 S07 measured on its live files: the card covered, no drag, no click).
+
+1. **base.css**: the empty kept place lets every pointer through (`pointer-events: none`); only the feedback card in it
+   (its strip, buttons, links) takes clicks.
+2. **drag.js**: a press on a card no longer starts a text selection or the browser's own drag of its text (the pile's title
+   got selected instead); focus stays on the card; `touch-action: none` (a finger drags, it does not scroll);
+   `user-select: none` on cards and targets; a fast flick (no move reported past the slop, the release on a target)
+   drops the card instead of counting as a click.
+3. **check-overflow, covered controls** (CRK-22): every visible control (button, link, field, deck card, focusable) must
+   answer a mouse at its centre: the element there is the control or inside it; otherwise `covered: <control> under
+   <element>`. Not judged under an open modal dialog. It reports the 0.3.5 S07 state and passes after the fix.
+
+   Not judged: a control that takes no pointer by design (the reveal game's keys over its canvas); an inline control that
+   wraps over lines is aimed at its first line's centre (highlight sentences).
+4. **An old cached page reloads itself** (``src/fresh.js``; DM M4 L1, Noy saw a new screen with no styles): index.html and
+   review.html are not stamped, and a server with no Cache-Control (the local Python server; Pages for 10 minutes) let the
+   browser keep the old page, which then loaded the old stamped code and lesson.css. On load the page fetches its own HTML
+   (no-cache) and compares the stamp of the module that started it; when the server's page is newer it reloads once to
+   ``?fresh=<stamp>`` (never a loop; no storage; nothing on file:// or in the SCORM zip, where the stamps always agree).
+   Tested with a cached page forced in: both pages reload once and boot; a normal load does not reload.
+
+Tested: DM M2 L2 (its live files synced to 0.3.14): S07 drag slow, flick, from the card's text, and click-then-pile all
+place the card, no text selected, overflow 0 problems; DM M4 L1 A2 the same.
+
 ## 0.3.13, 13 Dec 2026: two fresh-eyes notes from DM M4 L1 (explorer few tiles, quiz feedback)
 
 1. **explorer, two or three plain tiles, closed**: the face showed the title only (about 60 % empty, nothing said it

@@ -75,7 +75,8 @@ export const H1_SIZES = [56.32, 38.4, 38, 33.28];
 export async function headingSize(page) {
   const r = await page.evaluate(() => {
     const st = document.querySelector('.w-stage'), el = document.querySelector('.w-main .w-instruction');
-    const own = (window.__lessonTemplates || []).includes(st?.dataset.template);
+    // (the title and end screens carry a display headline by design: never judged, even when a lesson overrides them)
+    const own = (window.__lessonTemplates || []).includes(st?.dataset.template) && !['title', 'end', 'opener'].includes(st?.dataset.template);
     if (!own || !el || !el.getClientRects().length || !el.textContent.trim()) return null;
     const k = el.getBoundingClientRect().height / el.offsetHeight || 1;
     return { t: st.dataset.template, fs: Math.round(parseFloat(getComputedStyle(el).fontSize) * 100) / 100, text: el.textContent.trim().slice(0, 40), k };

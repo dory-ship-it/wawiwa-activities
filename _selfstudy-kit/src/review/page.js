@@ -8,6 +8,9 @@ import { reviewOrder, loadContent, lessonTemplates } from '../engine.js?v=c6cd17
 import { cfg, localKey } from '../config.js?v=c6cd176a';
 import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=c6cd176a';
 import { JOURNEYS, variantOf } from '../adapt.js?v=c6cd176a';
+import { freshPage } from '../fresh.js?v=c6cd176a';
+// kit 0.3.14: an old cached review page reloads once to the server's newer one
+await freshPage(import.meta.url, 'src/review/page.js');
 
 const root = document.getElementById('review');
 const content = await loadContent(new URL('../', import.meta.url).href); // kit.json, then the content, both asked fresh on every load (FX3: "{ch5}" -> 6, as in the lesson)
