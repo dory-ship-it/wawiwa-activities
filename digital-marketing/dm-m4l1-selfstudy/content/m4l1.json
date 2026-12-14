@@ -2609,7 +2609,7 @@
           "text": "Nordlicht Bikes, an e-bike shop in Hamburg, gets a recommendation."
         }
       },
-      "instruction": "Would you accept it as it stands?",
+      "instruction": "The platform recommends this. Would you accept it as it stands?",
       "figure": {
         "kind": "image",
         "src": "assets/img/m4l1/d/d3-recommendation.png",
@@ -2619,7 +2619,7 @@
           "mark": "not the same",
           "caption": "The extra sales are the end-of-season model, 25% off: −4% margin after discount. The Fjord 500 at full price: +18%."
         },
-        "caption": "Example screen, made for this lesson"
+        "caption": "The screen: an example made for this lesson"
       },
       "options": [
         {
@@ -2654,6 +2654,10 @@
       "sources": [
         "s39",
         "s39 notes"
+      ],
+      "context": "Nordlicht Bikes, an e-bike shop in Hamburg",
+      "styles": [
+        "shot-on-ground"
       ]
     },
     {
@@ -4669,7 +4673,10 @@
       "words": {
         "max": 60,
         "why": "s74 done conditions word for word"
-      }
+      },
+      "styles": [
+        "paper-map"
+      ]
     },
     {
       "id": "F3",
