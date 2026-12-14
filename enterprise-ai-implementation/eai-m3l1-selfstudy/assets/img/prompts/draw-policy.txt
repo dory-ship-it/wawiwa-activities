@@ -1,0 +1,1 @@
+Drawn in SVG for EAI M3 L1 D2 (no generator): the leave policy as a document, alone (policy-alone.svg) and joined to an employee's message bubble (policy-plus-question.svg). Course palette (navy ground, turquoise, one red alert dot). No text in the image.

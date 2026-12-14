@@ -1,0 +1,11 @@
+W5 chapter opener photo: the HR company's meeting room (the F3 room), empty, seen from the side; subject in the right third (the opener card sits on the left, PHO-05). Course B look.
+Generated 14 Dec 2026, media session.
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1536 x 864, steps 28, guidance 4.5, seed 1974168628
+File: assets/img/ch6-boardroom.jpg (JPEG q3 from the webp output; Noy approved 14 Dec 2026)
+
+Prompt:
+Side view photo of an empty bright modern meeting room. On the right third: the end of a long light oak table with black mesh chairs around it and one open laptop with a soft teal screen glow. Left two thirds: calm white wall with a thin teal line at shoulder height, soft daylight from a tall window, out of focus. No people. 50mm, shallow depth of field, natural daylight, soft cinematic grade
+
+Earlier try, not used: seed 1824250058 (table in the middle, chairs and window on the left, where the card sits).

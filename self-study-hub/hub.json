@@ -82,6 +82,7 @@
             ["Module 2 folder", "folder", "1Vhv8YU02N2SEnc5Pv94cuh65Olxznngi"]
           ] },
         { "id": "m3l1", "module": 3, "lesson": 1, "title": "Zero Trust AI Security Principles and Data Handling", "status": "ongoing",
+          "path": "../enterprise-ai-implementation/eai-m3l1-selfstudy/", "content": "content/m3l1.json",
           "materials": [
             ["Deck", "slides", "1fEydAL_AX_QzCGp_geMq_N9pu3QbiocQMogr0_3V4hY"],
             ["Source deck", "file", "1bYL9Y3DWDnBfcGF0JBFDOOuqZfAvXjqa"],

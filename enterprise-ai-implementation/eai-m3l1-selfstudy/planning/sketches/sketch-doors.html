@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>M3 L1 sketch: D1, four doors, who must sign</title>
+<style>
+@font-face { font-family: A; src: url(../../assets/fonts/assistant-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: A; src: url(../../assets/fonts/assistant-latin-700-normal.woff2); font-weight: 700; }
+@font-face { font-family: A; src: url(../../assets/fonts/assistant-latin-800-normal.woff2); font-weight: 800; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #000; font-family: A, sans-serif; }
+.stage { width: 1280px; height: 720px; position: relative; overflow: hidden; background: url(../shots16/01-D3-poster.png) 0 0 / 1280px 720px; }
+/* the real kit bar and nav row stay; the body region is covered with the lesson's dark ground */
+.ground { position: absolute; left: 0; right: 0; top: 81px; height: 556px; background: radial-gradient(900px 520px at 60% 40%, #143246 0%, #0F2A3D 55%, #0B1E2A 100%); }
+.pill { position: absolute; left: 64px; top: 104px; font: 700 15px A; color: #9FD3CD; background: rgba(90,179,170,.14); border: 1px solid rgba(90,179,170,.45); padding: 4px 12px; border-radius: 999px; }
+.h1 { position: absolute; left: 64px; top: 136px; font: 800 34px/1.2 A; color: #fff; }
+.sub { position: absolute; left: 64px; top: 182px; font: 600 17px A; color: #9FD3CD; }
+.row { position: absolute; left: 64px; right: 64px; top: 236px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.door { position: relative; height: 230px; border-radius: 14px 14px 4px 4px; background: linear-gradient(180deg, #1c3b50, #14303f); border: 2px solid rgba(143,224,214,.35); display: grid; place-items: center; }
+.door .name { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font: 800 20px A; color: #fff; }
+.door .bars { display: grid; gap: 10px; width: 70%; }
+.door .bars i { display: block; height: 10px; border-radius: 5px; background: rgba(143,224,214,.45); }
+.door .lock { position: absolute; right: 18px; top: 50%; width: 26px; height: 30px; border-radius: 6px; background: #5AB3AA; }
+.door .lock::before { content: ''; position: absolute; left: 5px; top: -12px; width: 16px; height: 16px; border: 4px solid #5AB3AA; border-bottom: 0; border-radius: 10px 10px 0 0; }
+.door[data-lvl="4"] { border-color: rgba(238,49,36,.7); }
+.door[data-lvl="4"] .lock { background: #EE3124; } .door[data-lvl="4"] .lock::before { border-color: #EE3124; }
+.knob { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font: 700 15px A; color: #8fe0d6; }
+.hand { position: absolute; left: 150px; top: 380px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.25); }
+.sigs { position: absolute; left: 64px; right: 64px; top: 486px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.sig { display: grid; gap: 6px; justify-items: center; }
+.sig b { font: 700 14px A; color: #fff; background: rgba(10,22,32,.7); border: 1px dashed rgba(159,211,205,.7); border-radius: 8px; padding: 5px 10px; text-align: center; }
+.sig em { font-style: normal; font: 600 14px A; color: #9FD3CD; }
+.open { height: 230px; border-radius: 14px 14px 4px 4px; background: #F7F5F1; color: #16293A; padding: 14px 16px; border: 2px solid #8fe0d6; box-shadow: 0 0 24px rgba(143,224,214,.35); }
+.open h3 { font: 800 20px A; margin-bottom: 4px; } .open p { font: 600 14px/1.35 A; color: #33414B; margin-bottom: 8px; }
+.open .k { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font: 700 14px/1.3 A; }
+.open .k span { color: #2F6A72; }
+.stop { position: absolute; right: 12px; top: 12px; font: 800 13px A; color: #fff; background: #EE3124; padding: 3px 8px; border-radius: 6px; }
+.note { position: absolute; left: 64px; right: 64px; top: 596px; font: 600 15px A; color: #ffd479; text-align: right; }
+</style></head>
+<body>
+<section class="stage" id="s1">
+  <div class="ground"></div>
+  <p class="pill">Most of the HR case sits behind door 2</p>
+  <p class="h1">Four levels: what does it take to pass?</p>
+  <p class="sub">Open each door. The heavier the door, the more people must sign.</p>
+  <div class="row">
+    <div class="door" data-lvl="1"><span class="name">Public</span><span class="bars"><i></i></span><span class="knob">Open</span></div>
+    <div class="door" data-lvl="2"><span class="name">Internal</span><span class="bars"><i></i><i></i></span><span class="lock"></span></div>
+    <div class="door" data-lvl="3"><span class="name">Confidential</span><span class="bars"><i></i><i></i><i></i></span><span class="lock"></span></div>
+    <div class="door" data-lvl="4"><span class="name">Restricted</span><span class="bars"><i></i><i></i><i></i><i></i></span><span class="lock"></span></div>
+  </div>
+  <span class="hand"></span>
+  <p class="note">sketch: on arrival the hand points at the first door</p>
+</section>
+<section class="stage" id="s2">
+  <div class="ground"></div>
+  <p class="pill">Most of the HR case sits behind door 2</p>
+  <p class="h1">Four levels: what does it take to pass?</p>
+  <p class="sub">Open each door. The heavier the door, the more people must sign.</p>
+  <div class="row">
+    <div class="open"><h3>Public</h3><p>Authorized for external release. The "About" page, a published vacation policy.</p><div class="k"><span>Public AI tool?</span>Yes, usually<span>Controls</span>Minimal</div></div>
+    <div class="open"><h3>Internal</h3><p>Internal use only. Full HR policies, an employee's question.</p><div class="k"><span>Public AI tool?</span>Depends, check first<span>Controls</span>Org-limited access</div></div>
+    <div class="open"><h3>Confidential</h3><p>A leak would cause harm. A CRM record, a contract, specific employee data.</p><div class="k"><span>Public AI tool?</span>No, not without approval<span>Controls</span>Access control, logging</div></div>
+    <div class="open" style="border-color:#EE3124"><span class="stop">STOP</span><h3>Restricted</h3><p>Critical damage. Credentials, security diagrams, board material.</p><div class="k"><span>Public AI tool?</span>No, never<span>Controls</span>Strict, full audit</div></div>
+  </div>
+  <div class="sigs">
+    <div class="sig"><em>Usually no signature</em></div>
+    <div class="sig"><b>Process owner / IT</b></div>
+    <div class="sig"><b>Data owner</b><b>InfoSec / DPO</b></div>
+    <div class="sig"><b>Senior management</b><b>InfoSec</b><em>escalate, do not go on alone</em></div>
+  </div>
+  <p class="note">sketch: all four open; next, the deck's summary table (slide 16) to keep</p>
+</section>
+</body></html>

@@ -1,0 +1,233 @@
+WEBVTT
+
+m3l1-demo-v2-1
+00:00:04.400 --> 00:00:07.110
+Before you run these
+steps on your own case,
+
+m3l1-demo-v2-2
+00:00:07.160 --> 00:00:12.520
+watch them once on a case you already
+know, the HR case from Module 1.
+
+m3l1-demo-v2-3
+00:00:12.570 --> 00:00:15.560
+Every run starts from
+what you already have.
+
+m3l1-demo-v2-4
+00:00:15.610 --> 00:00:19.020
+In a services company of
+about four hundred employees,
+
+m3l1-demo-v2-5
+00:00:19.070 --> 00:00:25.730
+HR loses time to the same questions, about
+leave, pension, expenses and overtime.
+
+m3l1-demo-v2-6
+00:00:25.780 --> 00:00:31.010
+In Module 1, you chose an HR assistant
+that answers from the company's documents,
+
+m3l1-demo-v2-7
+00:00:31.060 --> 00:00:36.450
+with a human escalation behind it,
+configured on an existing platform.
+
+m3l1-demo-v2-8
+00:00:36.500 --> 00:00:41.020
+In Module 2, you interviewed
+the HR manager and IT.
+
+m3l1-demo-v2-9
+00:00:41.370 --> 00:00:46.170
+Step one is to list every source
+of data the assistant will touch.
+
+m3l1-demo-v2-10
+00:00:46.370 --> 00:00:48.470
+Here there are five.
+
+m3l1-demo-v2-11
+00:00:48.770 --> 00:00:53.920
+The leave policy, the pension policy,
+the questions employees type in,
+
+m3l1-demo-v2-12
+00:00:53.970 --> 00:00:57.730
+specific employee records,
+and the published FAQ.
+
+m3l1-demo-v2-13
+00:00:58.080 --> 00:01:02.430
+Step two gives each source
+a level and a data owner.
+
+m3l1-demo-v2-14
+00:01:02.480 --> 00:01:04.250
+Both policies are Internal.
+
+m3l1-demo-v2-15
+00:01:04.300 --> 00:01:09.730
+The HR manager owns the leave policy,
+HR and Finance own the pension policy,
+
+m3l1-demo-v2-16
+00:01:09.780 --> 00:01:13.760
+and both need approval before
+they go into an AI tool.
+
+m3l1-demo-v2-17
+00:01:13.810 --> 00:01:17.740
+The published FAQ is Public,
+owned by Communications,
+
+m3l1-demo-v2-18
+00:01:17.790 --> 00:01:20.520
+and it may go into a public AI tool.
+
+m3l1-demo-v2-19
+00:01:20.570 --> 00:01:25.070
+A specific employee's record is
+Confidential, and it stays out.
+
+m3l1-demo-v2-20
+00:01:25.120 --> 00:01:27.590
+Now the questions employees type in.
+
+m3l1-demo-v2-21
+00:01:27.640 --> 00:01:31.980
+Take a general one, such as, how
+many vacation days do I have left?
+
+m3l1-demo-v2-22
+00:01:32.220 --> 00:01:33.520
+It looks harmless.
+
+m3l1-demo-v2-23
+00:01:33.620 --> 00:01:35.300
+Which level would you give it?
+
+m3l1-demo-v2-24
+00:01:37.650 --> 00:01:40.210
+It is Internal, with an identifier.
+
+m3l1-demo-v2-25
+00:01:40.450 --> 00:01:44.080
+A question about my vacation
+days is a question about me,
+
+m3l1-demo-v2-26
+00:01:44.130 --> 00:01:46.460
+so it carries who is asking.
+
+m3l1-demo-v2-27
+00:01:46.510 --> 00:01:51.030
+That is why it does not go into
+a public AI tool as it is.
+
+m3l1-demo-v2-28
+00:01:51.080 --> 00:01:53.160
+Combinations matter too.
+
+m3l1-demo-v2-29
+00:01:53.500 --> 00:01:56.560
+The leave policy alone is Internal.
+
+m3l1-demo-v2-30
+00:01:56.800 --> 00:02:01.450
+Add an employee's message, I'm pregnant
+and want to know about maternity leave,
+
+m3l1-demo-v2-31
+00:02:01.500 --> 00:02:05.220
+and together they are more
+sensitive than either one alone.
+
+m3l1-demo-v2-32
+00:02:05.570 --> 00:02:07.870
+Step three is the people.
+
+m3l1-demo-v2-33
+00:02:08.070 --> 00:02:12.180
+Your Module 2 list has
+the HR manager and IT.
+
+m3l1-demo-v2-34
+00:02:12.230 --> 00:02:15.960
+But talking to them is not
+approval to use this data.
+
+m3l1-demo-v2-35
+00:02:16.010 --> 00:02:17.630
+Who else joins the list?
+
+m3l1-demo-v2-36
+00:02:19.980 --> 00:02:24.150
+InfoSec, or the CISO,
+asks whether the AI tool,
+
+m3l1-demo-v2-37
+00:02:24.200 --> 00:02:27.840
+if it is external, meets
+our security requirements.
+
+m3l1-demo-v2-38
+00:02:28.060 --> 00:02:29.910
+Privacy, or the DPO,
+
+m3l1-demo-v2-39
+00:02:29.960 --> 00:02:36.040
+asks whether sensitive personal questions
+need a lawful basis, or a DPIA.
+
+m3l1-demo-v2-40
+00:02:36.320 --> 00:02:42.260
+Legal and Procurement ask whether the vendor's
+terms and storage location meet our requirements.
+
+m3l1-demo-v2-41
+00:02:42.610 --> 00:02:45.010
+Step four is the controls.
+
+m3l1-demo-v2-42
+00:02:45.110 --> 00:02:46.860
+Don't reinvent anything.
+
+m3l1-demo-v2-43
+00:02:46.910 --> 00:02:50.800
+The human escalation from
+Module 1 is already in place,
+
+m3l1-demo-v2-44
+00:02:50.850 --> 00:02:54.790
+and so are the classification
+and a named data owner.
+
+m3l1-demo-v2-45
+00:02:54.840 --> 00:02:57.790
+Then write down what is still open.
+
+m3l1-demo-v2-46
+00:02:57.840 --> 00:03:00.270
+Is the vendor approved for Internal data?
+
+m3l1-demo-v2-47
+00:03:00.320 --> 00:03:04.090
+How is each interaction logged,
+and who reads the logs?
+
+m3l1-demo-v2-48
+00:03:04.140 --> 00:03:07.280
+And how is the model's
+output stored and retained?
+
+m3l1-demo-v2-49
+00:03:07.630 --> 00:03:09.450
+That is the whole run.
+
+m3l1-demo-v2-50
+00:03:09.850 --> 00:03:12.810
+Now take the same four
+steps to your own case.

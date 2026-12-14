@@ -1,0 +1,33 @@
+{
+  "$comment": "EAI M3 L1 self-study (Zero Trust AI Security Principles and Data Handling) on the shared self-study kit (_selfstudy-kit, README.md there). Built with the wawiwa-self-study skill, 10 Dec 2026. Look copied from the course's reference lesson EAI M2 L3 (CRS-03).",
+  "kit": "0.3.12",
+  "profile": "eai",
+  "id": "eai-m3l1-selfstudy",
+  "scormId": "eai-m3l1-selfstudy",
+  "code": "M3L1",
+  "content": "content/m3l1.json",
+  "storageKey": "wawiwa.eai.m3l1.selfstudy",
+  "idPrefix": "M3L1_",
+  "port": 8161,
+  "hub": {
+    "course": "eai",
+    "lesson": "m3l1"
+  },
+  "coach": {
+    "url": "",
+    "caseKeys": [
+      "M3L1_CASE"
+    ]
+  },
+  "review": {
+    "coachScreen": "O5"
+  },
+  "siblings": [
+    "eai-m3l1-archive-game-v2"
+  ],
+  "templates": [
+    "templates/hoops.js",
+    "templates/m3l1.js",
+    "templates/gameStage.js"
+  ]
+}
