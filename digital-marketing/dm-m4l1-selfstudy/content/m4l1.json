@@ -3252,21 +3252,21 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "E2 v2 (restyled in the approved D1 editing, 14 Dec 2026), from Self- Study/Digital Marketing/M4L1-films/e2. Local file until it is on Vimeo. Stops from e2-v2.cues.json.",
-        "src": "assets/video/e2-v2.mp4",
-        "poster": "assets/video/e2-v2-poster.jpg",
+        "$comment": "E2 v3 (restyled; pin on the sofa, a large Not for us tag in the approved D1 editing, 14 Dec 2026), from Self- Study/Digital Marketing/M4L1-films/e2. Local file until it is on Vimeo. Stops from e2-v2.cues.json.",
+        "src": "assets/video/e2-v3.mp4",
+        "poster": "assets/video/e2-v3-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/e2-v2.en.vtt"
+            "src": "assets/video/e2-v3.en.vtt"
           }
         ],
         "duration": 113.467,
         "length": "1:53",
         "temp": false,
         "captionPlaces": [],
-        "cues": "assets/video/e2-v2.cues.json"
+        "cues": "assets/video/e2-v3.cues.json"
       },
       "stops": [
         {
