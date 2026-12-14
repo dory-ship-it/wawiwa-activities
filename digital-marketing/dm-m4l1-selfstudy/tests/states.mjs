@@ -1,7 +1,7 @@
 // DM M4 L1: the states of every screen (the kit's tools/test-fit.mjs, check-overflow.mjs and shots.mjs read this list
 // through tools/states.mjs). STATES: [screen id, state name, async (page) => {}], each from a fresh ?reset=1&screen=ID
 // load. The first state of a screen is its arrival. Helpers: tools/state-helpers.mjs. Chapters are added as they are built.
-import { shift, click, clickAll, toEnd, deck, pick2, nextRound, sleep, fields } from '../tools/state-helpers.mjs';
+import { shift, click, clickAll, toEnd, deck, pick2, nextRound, sleep, fields, toStop, stop } from '../tools/state-helpers.mjs';
 
 // A2: the right piles in card order (1 to 10); one wrong (card 4 to person) for the first-Check state
 const A2_RIGHT = ['person', 'assistant', 'system', 'system', 'person', 'person', 'system', 'person', 'system', 'person'];
@@ -83,6 +83,8 @@ export const STATES = [
   ['G1', 'frame revealed', async (p) => { await shift(p); await click(p, '.m4-gal-frame[data-n="0"]'); await gal(p, [['r1a', 'ai'], ['r1c', 'check'], ['r1k', 'keep']]); await check(p); await sleep(400); }],
   ['G1', 'room after one', async (p) => { await shift(p); await click(p, '.m4-gal-frame[data-n="0"]'); await gal(p, [['r1a', 'ai'], ['r1c', 'check'], ['r1k', 'keep']]); await check(p); await click(p, '.m4-gal-back'); await sleep(900); }],
   ['E2', 'before play', async () => {}],
+  ['E2', 'stop 1', async (p) => { await toStop(p); }],
+  ['E2', 'stop 1 answered', async (p) => { await stop(p, 'b'); await sleep(400); }],
   ['G2', 'two images revealed', async (p) => { await shift(p); await click(p, '.m4-gal-frame[data-n="0"]'); await gal(p, [['r4a', 'ai'], ['r4c', 'check'], ['r4k', 'keep']]); await check(p); await sleep(400); }],
   ['E3', 'arrival', shift],
   ['E3', 'after first Check', async (p) => { await shift(p); for (const id of ['headline', 'guarantee', 'intro', 'photo']) await click(p, `.m4-pm-spot[data-id="${id}"]`); await check(p); }],

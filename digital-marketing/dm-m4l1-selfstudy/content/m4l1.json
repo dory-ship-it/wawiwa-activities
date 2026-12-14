@@ -3248,22 +3248,92 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "PLACEHOLDER until the film is approved (media session dm-m4l1-films). Its two scored stops come with the film.",
-        "src": "assets/video/temp/E2-placeholder.mp4",
-        "poster": null,
+        "$comment": "E2 v2 (restyled in the approved D1 editing, 14 Dec 2026), from Self- Study/Digital Marketing/M4L1-films/e2. Local file until it is on Vimeo. Stops from e2-v2.cues.json.",
+        "src": "assets/video/e2-v2.mp4",
+        "poster": "assets/video/e2-v2-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/temp/E2-placeholder.en.vtt"
+            "src": "assets/video/e2-v2.en.vtt"
           }
         ],
-        "duration": 120,
-        "length": "2:00",
-        "temp": true,
-        "captionPlaces": []
+        "duration": 113.467,
+        "length": "1:53",
+        "temp": false,
+        "captionPlaces": [],
+        "cues": "assets/video/e2-v2.cues.json"
       },
-      "stops": [],
+      "stops": [
+        {
+          "id": "stop1",
+          "cueId": "stop1",
+          "t": 32.58,
+          "question": "What did the assistant do with the three blank volumes?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Filled them with its own estimates",
+              "correct": false,
+              "feedback": "No: it left them blank and said so."
+            },
+            {
+              "id": "b",
+              "label": "Refused to invent them",
+              "correct": true,
+              "feedback": "It would not make up numbers it did not have."
+            },
+            {
+              "id": "c",
+              "label": "Removed those three keywords",
+              "correct": false,
+              "feedback": "No: the three stayed in the table, with no volume."
+            }
+          ],
+          "tracking": {
+            "id": "M4L1_E2_1",
+            "type": "choice",
+            "correctResponse": "b",
+            "scored": true,
+            "bloom": "Remember",
+            "result": "graded"
+          }
+        },
+        {
+          "id": "stop2",
+          "cueId": "stop2",
+          "t": 80.08,
+          "question": "What shows that run 2 can be trusted?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The table looks tidy and complete",
+              "correct": false,
+              "feedback": "Tidy is not proof. The totals check is."
+            },
+            {
+              "id": "b",
+              "label": "It made six groups, including Not for us",
+              "correct": false,
+              "feedback": "The groups help, but they prove nothing about the numbers."
+            },
+            {
+              "id": "c",
+              "label": "The six totals add up to 188,040, and the three blanks stayed “no data”",
+              "correct": true,
+              "feedback": "The totals match the sheet, and nothing was invented."
+            }
+          ],
+          "tracking": {
+            "id": "M4L1_E2_2",
+            "type": "choice",
+            "correctResponse": "c",
+            "scored": true,
+            "bloom": "Evaluate",
+            "result": "graded"
+          }
+        }
+      ],
       "advance": "after-video-end",
       "production": {
         "note": "Board E2: run 1 (names only) and run 2 (a brief), then the totals check (s53, s54). Two stops, scored, come with the film.",
@@ -3279,6 +3349,16 @@
       "sources": [
         "s53",
         "s54"
+      ],
+      "ghost": {
+        "type": "stop",
+        "target": "options-sweep",
+        "showMe": false
+      },
+      "pilotCopy": [
+        "instruction",
+        "the two stop questions (from the films session, built from s53 and s54)",
+        "the stop feedback lines"
       ]
     },
     {
