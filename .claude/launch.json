@@ -40,6 +40,14 @@
                                "env":  {
                                            "PORT":  "8152"
                                        }
+                           },
+                           {
+                               "name":  "eai-m2l5",
+                               "runtimeExecutable":  "node",
+                               "runtimeArgs":  [
+                                                   "enterprise-ai-implementation/eai-m2l5-selfstudy/tools/serve.mjs"
+                                               ],
+                               "port":  8155
                            }
                        ]
 }

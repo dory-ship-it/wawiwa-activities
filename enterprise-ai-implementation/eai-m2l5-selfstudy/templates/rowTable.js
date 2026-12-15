@@ -7,11 +7,11 @@
 // row's letter), scored as the content says.
 // Content: label, instruction, head [names], rows [[name, ...cells]], rounds [{ id, text, column, trackingId,
 // correct (row index), feedback: { correct, wrong } }], keyLine, progress ("Question {i} of {n}").
-import { h, fmt } from '../src/util.js?v=a53e6a63';
-import { glyph } from '../src/icons.js?v=a53e6a63';
-import { letter } from '../src/tracking/index.js?v=a53e6a63';
-import { layout, arrowNav } from '../src/templates/stage.js?v=a53e6a63';
-import { checkButton } from '../src/templates/decision.js?v=a53e6a63';
+import { h, fmt } from '../src/util.js?v=aaadd457';
+import { glyph } from '../src/icons.js?v=aaadd457';
+import { letter } from '../src/tracking/index.js?v=aaadd457';
+import { layout, arrowNav } from '../src/templates/stage.js?v=aaadd457';
+import { checkButton } from '../src/templates/decision.js?v=aaadd457';
 
 export const rowTable = {
   scene: () => 'focus',

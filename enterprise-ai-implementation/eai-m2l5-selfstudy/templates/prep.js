@@ -8,11 +8,11 @@
 // Tracking: one neutral fill-in (the pain, trimmed), kept under screen.field.store for later screens and the coach.
 // Content: people { title, items: [{ initials, name, role }], link: { label, href } }, have [{ icon, label, from }],
 // field { label, store, trackingId, maxLength, placeholder }, save (a ui.buttons key), feedback { saved, empty }.
-import { h } from '../src/util.js?v=a53e6a63';
-import { glyph, icon } from '../src/icons.js?v=a53e6a63';
-import { art } from './art.js?v=a53e6a63';
-import { layout, focusHead } from '../src/templates/stage.js?v=a53e6a63';
-import { field } from '../src/templates/input.js?v=a53e6a63';
+import { h } from '../src/util.js?v=aaadd457';
+import { glyph, icon } from '../src/icons.js?v=aaadd457';
+import { art } from './art.js?v=aaadd457';
+import { layout, focusHead } from '../src/templates/stage.js?v=aaadd457';
+import { field } from '../src/templates/input.js?v=aaadd457';
 
 export const prep = {
   scene: () => 'focus',
@@ -52,7 +52,9 @@ export const prep = {
       h('div', { class: 'm-prep-thread' }, f.el, help),
       zones.band);
 
-    layout(ctx, 'prep', focusHead(screen.eyebrow, 'overview', zones.instruction), h('div', { class: 'm-prep' }, people, have), announcer);
+    // kit 0.3.5 frame (13 Dec 2026): the shared head, the two cards in the body region; the feedback card stays in its card
+    ctx.shell({ name: 'prep', feedback: false, head: { eyebrow: screen.eyebrow, icon: 'overview' },
+      body: h('div', { class: 'm-prep' }, people, have), extra: [announcer] });
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 

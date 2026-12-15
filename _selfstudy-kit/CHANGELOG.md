@@ -1,5 +1,203 @@
 # Kit changelog
 
+## 0.3.14, 14 Dec 2026: a mouse can drag and click the sort's card again; the covered-control check
+
+Noy on DM M4 L1 A2 (13 Dec): "I can't drag". Found by its session and the manager: since kit 0.3.4 the feedback card's
+kept place under the deck (`.w-float-under`: absolute, z-index 2, its min-height kept while empty) lay over the deck's
+card, a second or two after arrival. A mouse could neither drag nor click the card; the keyboard and scripted clicks
+(walk, walk-wrong, the states) still worked, so no test saw it. It is in every sortDeck screen of the lessons on 0.3.4 and
+up, the live ones included (DM M2 L2 S07 measured on its live files: the card covered, no drag, no click).
+
+1. **base.css**: the empty kept place lets every pointer through (`pointer-events: none`); only the feedback card in it
+   (its strip, buttons, links) takes clicks.
+2. **drag.js**: a press on a card no longer starts a text selection or the browser's own drag of its text (the pile's title
+   got selected instead); focus stays on the card; `touch-action: none` (a finger drags, it does not scroll);
+   `user-select: none` on cards and targets; a fast flick (no move reported past the slop, the release on a target)
+   drops the card instead of counting as a click.
+3. **check-overflow, covered controls** (CRK-22): every visible control (button, link, field, deck card, focusable) must
+   answer a mouse at its centre: the element there is the control or inside it; otherwise `covered: <control> under
+   <element>`. Not judged under an open modal dialog. It reports the 0.3.5 S07 state and passes after the fix.
+
+   Not judged: a control that takes no pointer by design (the reveal game's keys over its canvas); an inline control that
+   wraps over lines is aimed at its first line's centre (highlight sentences).
+4. **An old cached page reloads itself** (``src/fresh.js``; DM M4 L1, Noy saw a new screen with no styles): index.html and
+   review.html are not stamped, and a server with no Cache-Control (the local Python server; Pages for 10 minutes) let the
+   browser keep the old page, which then loaded the old stamped code and lesson.css. On load the page fetches its own HTML
+   (no-cache) and compares the stamp of the module that started it; when the server's page is newer it reloads once to
+   ``?fresh=<stamp>`` (never a loop; no storage; nothing on file:// or in the SCORM zip, where the stamps always agree).
+   Tested with a cached page forced in: both pages reload once and boot; a normal load does not reload.
+
+Tested: DM M2 L2 (its live files synced to 0.3.14): S07 drag slow, flick, from the card's text, and click-then-pile all
+place the card, no text selected, overflow 0 problems; DM M4 L1 A2 the same.
+
+## 0.3.13, 13 Dec 2026: two fresh-eyes notes from DM M4 L1 (explorer few tiles, quiz feedback)
+
+1. **explorer, two or three plain tiles, closed**: the face showed the title only (about 60 % empty, nothing said it
+   opens). Now the tile's `icon` stands over its title in a teal disc, and a small cue line under it
+   (`ui.explorer.cue`, "Click to open"); both leave when the tile opens. Tiles with photos and four or more tiles are
+   unchanged.
+2. **explorer icons**: a tile's `icon` may name a line icon of the set as well as a glyph (check accepts both); the tile
+   drew only glyphs, so `user` or `search` showed a "?". Both kinds draw now.
+3. **quiz feedback**: a feedback text that runs past two lines beside "Next round" (its first line held one word) puts the
+   button under the text, as dataTable; in a compact round the feedback sits 12 px under the answers.
+
+Tested: DM M4 L1 copy, all 105 states: 0 problems (one warning, B1 round 5: the panel 2 px from the nav row); EAI M1 L4
+S07, DM M2 L2 S15B, EAI M2 L5 D1, EAI M3 L1 A3 and B3: 0 problems.
+
+## 0.3.12, 13 Dec 2026: four layout gaps from DM M4 L1 (nothing on the nav row)
+
+Reported by the DM M4 L1 session from check:overflow; each reproduced on a copy of that lesson, fixed here, then the
+whole lesson passed (105 states, 0 problems).
+
+1. **memory dialog** (revealGame memory): the dim and the dialog stop 76 px over the stage foot (above Previous / Next, as
+   the reveal game's panel); the dialog is at most its region's height and scrolls; a picture in it is capped at 170 px.
+   The tools (lib.mjs) measure only the dialog while a modal dialog is open: the head, quarters and the text behind the
+   dim are not judged then (they reported a CPY-08 gap and ACC-01 on dimmed text by design).
+2. **sortDeck, a big pile** (ten cards, five in one pile, ran 36 to 68 px into the nav row): one more step after dense and
+   tight: `packed`, the piles' heads go compact (the icon small, beside the title; the sub line hidden; less padding) so
+   every card keeps one full line. (Two columns of cards were tried and cut the words: never.)
+3. **quiz** (DM): when a round's panel reaches within 8 px of the nav row (a two-line sentence and a two-line feedback),
+   its answers get compact for that round (less air, the same type size); each round starts at full size.
+4. **explorer, two or three tiles and no photos**: they share the width (up to 360 px each), stand 264 px tall and centre in
+   the body region; with photos nothing changes (the approved photo cards).
+5. CATALOG: stages `flow: "row"` holds at most four stages (six wrap and push the box off the stage: use the list).
+
+Tested: DM M4 L1 copy (all 105 states: 0 problems; three LAY-03/LAY-04 warnings); EAI M1 L4 S04, S07, S09, S12, DM M2 L2
+S07, S15B, K1, the memory test screen, EAI M2 L5 B2, D1, EAI M3 L1 A3, B3, B1: 0 problems.
+
+## 0.3.11, 13 Dec 2026: walk-wrong on two-check flags
+
+`tools/walk-wrong.mjs` (the learner who answers wrong everywhere) clicked the last target that was not inert; on a flags
+screen in two-check mode a placed flag stays clickable so the learner can send it back, so the second click emptied
+that target, the tray never emptied and the walk reported STUCK although a learner is never stuck (EAI M3 L1 G2, found
+and checked as a learner by its session). The wrong path now takes the last EMPTY target. Checked: M3 L1 walks to its
+end (D4); EAI M1 L4 S12, S13 and to END; EAI M2 L5 now passes E2 (it stuck there before) and stops at G2, its own
+roiBuilder, which only its own walk drives. Tools only: no screen changes.
+
+## 0.3.10, 13 Dec 2026: the case card is a kit type; the heading-size check (LAY-38)
+
+Noy, 13 Dec 2026: fix the recurring card and the heading sizes at the source, so no lesson repeats them.
+
+1. **caseCard** (`src/templates/caseCard.js`, base.css `w-oc-`): the learner's own case card that runs through the
+   lesson (CRK-21), until now copied as `templates/card.js` from EAI M2 L3 (the Opportunity Card) into EAI M3 L1 (the
+   readiness card). Same content (`content.card`, a screen's `cardStep`, `fill`, `save`, `note`, `feedback`,
+   `finish`), same look and motion (the folder, the line in the centre, the card rising, the stamp, the done panel),
+   with three changes at the source: the head is in the flow and the card's tab stands 32 px under it whatever the
+   heading's length (CPY-08; it was a fixed top that M3 L1 had to move by hand, 41 px there); the step column carries
+   no block of its own (LAY-36); the file download is the lesson's (`registerCardFile(fn)`), so the kit holds no
+   course's handout. `cardDoc()` and `folder()` are exported for a lesson's own screens. check: the card's steps, rows
+   and store keys, every `cardStep` and `fill` row. Words: the line over the card, the fields' labels and the note
+   (the card's frame repeats on every step and is not counted again).
+2. **LAY-38, the heading size of a lesson's own screen type** (check-rules and check:overflow, a warning): the h1 is one
+   of the frame's sizes, within 1 px (focus 56.32, panel 38.4, stage 33.28, DM 38). Kit types keep their approved
+   sizes. (EAI M2 L5: a template moved onto the frame came out "big and out of proportion".) The engine now lists the
+   lesson's own types for the tools (`window.__lessonTemplates`). STANDARD LAY-38.
+
+Tested on a copy of EAI M3 L1 at 0.3.10 with B2 and D4 moved to caseCard: before and after shots side by side (the same
+card, the tab now 32 px under the heading), Save fills the card and opens Next, check passes, check:overflow and
+check-rules on B2 and D4: 0 problems; LAY-38 warned on a heading set to 48 px on purpose and stays quiet on the real
+lesson. DM M2 L2 copy: no change in check and overflow.
+
+## 0.3.9, 13 Dec 2026: the fixed opening (BRD-02): the course cover on the title, then "where you are"
+
+Noy, 13 Dec 2026, DM M4 L1: "the first screen should have the course photo... then where we stand today; the kit must
+remember these things" (that lesson had put a new photo on its title and a film before the module map).
+
+1. **The course covers are kit assets**: `assets/covers/eai.jpg` (the Implementor cover, as in EAI M1 L4, M2 L3, M2 L5,
+   M3 L1) and `assets/covers/dm.jpg` (the DM deck's slide 1, as in DM M2 L2 and M4 L1). `kit:sync` copies the lesson's
+   own profile's cover into `assets/covers/`.
+2. **The title stands on the cover by default** (engine.js): a title screen with no `photo` gets the course cover, framed
+   as the approved titles (DM `100% 30%`, EAI `70% 40%`); `photo: "cover"` asks for it on any screen.
+3. **`cover-fade` is in the DM profile** and is the default of every DM title (the cover at the right, fading into the
+   dark ground); it lived in DM M2 L2's `lesson.css` (and was copied into M4 L1's). The option name still works.
+4. **check, BRD-02**: the first screen in the learner's order is the title, its photo is the course cover (none, "cover",
+   or a file with the same picture), the second is `moduleMap`. Fails otherwise.
+5. **check: lesson.css not linked**: `index.html` links `lesson.css` only if it existed at `kit:sync`; a lesson that
+   adds it later now fails check with "run npm run kit:sync" (DM M4 L1).
+
+Tested: all six lessons (copies synced to 0.3.9) pass BRD-02 as they are; a DM title with its photo and option removed
+looks exactly as the approved M2 L2 title (cover at the right, faded), no page errors.
+
+## 0.3.8, 13 Dec 2026: the reveal game's summary is seen before Next; the eyebrow on dark grounds
+
+1. **revealGame (bottles and memory): Next opens once the summary was seen once** (Noy, 13 Dec 2026, EAI M3 L1, via its
+   session: "See them all" was not noticed and the summary matters). After the last item the summary button pulses
+   (0.3.7) and the line beside the locked Next says `Open "See them all" to continue.` (`ui.revealGame.needSummary`,
+   `{label}` = the button's own words). The last item's card already leads to the summary ("See them all" / "See all the
+   pairs"), so a learner who follows the cards meets it anyway. Kept in the flags ('s'); a revisit is open. A lesson's
+   own walk that opens every item and presses Next must open the summary first.
+2. **The frame head's eyebrow on every dark ground** (darkblur, deep, the plain scene) is in the aqua text, as the
+   context tag (DM M4 L1 O4, goals on darkblur: teal ink measured 2.56:1; ACC-01, LAY-26).
+
+Tested on the DM M2 L2 scratch copy: the M4 L1 goals screen on darkblur (eyebrow rgb 159 211 205 on the dark ground),
+memory (Next locked after the last pair until "See all", then open), bottles K1 (open after the last card's "See them
+all"); no page errors. EAI M3 L1 copy at 0.3.8: check passes, walk-wrong reaches G2 as on 0.3.6 (G2 is the lesson's own,
+being built).
+
+## 0.3.7, 13 Dec 2026: memory pairs, the table that opens (new look), the image media kind
+
+Built from the DM M4 L1 sketches Noy approved on 13 Dec 2026 (`digital-marketing/dm-m4l1-selfstudy/planning/sketches`,
+frames mp1 to mp3 and t1 to t3), through the lessons manager.
+
+1. **revealGame `mechanic: "memory"`** (`src/reveal/memory.js`): the first DOM mechanic. A mechanic with `mount(ctx,
+   base)` owns the whole screen (`revealGame.js` hands it over); bottles is unchanged. The frame's head (context tag, h1,
+   `lead`, "Show me how"), one panel: "Pairs found", the dots, "2 of 5", two cards per item (`faces`) in rows of five. A
+   pair: both found (dimmed, a check) and the item's dialog opens (number, name, the test, the two words side by side
+   with kicker, output and example, one media piece, the beginner's mistake). A miss: coral edges and the note, the
+   cards turn back after about a second, no cost. A found card reopens its dialog (INT-18). After the last pair the
+   dialog offers the summary: the h1 becomes `summary.heading`, one column per item (the test tinted on top, the words,
+   the line) and the keyLine; "Back to the cards" returns. The order is shuffled once and kept in the flags. Keyboard:
+   every card a button, arrows move, Escape closes. Reduced motion: no flip.
+2. **openTable** (`src/templates/openTable.js`), the merge CRK-09 asked for, for new lessons only (bring and revealTable
+   stay as built): `variant: "columns"` (column cards with chevrons; closed = a solid pale card, "+" disc, name and count,
+   never dashed; open = white, a header with its number, its lines; the newest open one has the teal top edge; `open:
+   true` opens a column on arrival) and `variant: "rows"` (the same family as rows: a worked map). `marks`: an amber "!"
+   on a column's header; its callout under the table, its pointer at the column, the title and two lines side by side.
+   `keyLine` once all are open. Next after every column and every mark. Light ground and the dark grounds.
+3. **media kind `image`** (`src/media.js`): a real picture from the lesson's assets (a capture, a drawing, an animated
+   SVG), `{ src, alt, caption?, fit?, position? }`; check fails on a missing file.
+4. **The frame's head on the `deep` ground** is light (h1, lead and context tag), as on darkblur (base.css); 0.3.6 let a
+   screen ask for `deep`, its head stayed ink and was not readable.
+5. **The reveal game's "See them all" pulses** until it is used (INT-17; Noy on EAI M3 L1: it was not noticed). Bottles
+   and memory.
+6. Tools: check (memory: two faces per item, at most 6 pairs; openTable: 2 to 4 columns or 2 to 9 rows, every mark on a
+   column with a title and two lines), words (memory board and cards; openTable all open and each mark), estimate
+   (openTable: 1 a column and a mark, at least 3), walk-wrong (memory: a miss, then the pairs; openTable), the ghost
+   types `pairs` and `columns`, ui strings `revealGame.memory` and `openTable`, tokens `--wl-mp-*` and `--wl-ot-*`.
+
+Tested on a scratch copy of DM M2 L2 synced to 0.3.7 with four test screens built from the sketches' content (memory,
+columns, columns with marks on the deep ground, seven rows): shots side by side with the sketch frames, no page errors,
+Next unlocks after the last pair, check passes the new types (the test content was over the word budget, as the
+sketch's own words are: see CATALOG).
+
+## 0.3.6, 13 Dec 2026: gaps found by EAI M3 L1 (the first lesson built with the plus button on the kit)
+
+Reported by the EAI M3 L1 session to the lessons manager (now the only kit writer).
+
+1. **explorer, the last wrong try** (learner-facing, INT-01): the card under "Not quite. Here is the right answer." said
+   why the RIGHT tile is right, not why the learner's pick is not it. It now shows the picked tile's own `feedback` (the
+   right tile's only if the pick has none), as decision, spotCard and video already did. No live lesson uses an explorer
+   question (M3 L1 B3 is the first), so nothing live changes. CATALOG explorer: a "Feedback" line.
+2. **ground `deep` on a focus screen** (`zones.js`): a lesson template asking for `{ kind: 'deep' }` on a focus scene got
+   the light photo wash (LAY-34). `deep` now clears the scene layer, so the stage's own radial ground shows.
+3. **media kinds from a lesson's templates** (`check.mjs`): a kind a lesson adds with `registerMedia('<kind>', ...)` in
+   one of its kit.json `templates` is now known to check (it failed before, so M3 L1 B1 worked around it).
+4. **decoration is not an object** (`check-overflow.mjs`): an element that is `aria-hidden` AND `pointer-events: none`
+   (a torch's light, a glow) no longer counts as an overlapping block. Both marks are needed.
+5. **the reveal game's canvas is the work for LAY-03** (`lib.mjs`): `.w-rg-canvas` is full-bleed, so it was taken for
+   ground and its drawn floor and ball left an "empty band". It now covers its area for LAY-03 only; the other layout
+   rules still treat it as ground.
+6. **stamp replaces any `?v=` placeholder** (`stamp.mjs`): `./cardsPdf.js?v=X` (EAI M2 L3's templates, copied into
+   M3 L1) never matched the 8-hex pattern, so it was never stamped, and `../src/util.js?v=X` in M2 L3's aiFlags.js loads
+   a second copy of the kit module next to the stamped one. Any `?v=` value before the closing quote is now stamped,
+   and hashed as a stamp, so one stamp run is stable. M2 L3 gets it at its next sync.
+
+Tested on scratch copies synced to 0.3.6: EAI M3 L1 (check, stamp twice: 0 files the second time, check:overflow
+A2/B1/B3 at three sizes: 0 problems, check:rules B1: no LAY-03, walk-wrong to B3: no page errors) and DM M2 L2 (check
+passed, check:overflow and check:rules on K1, the bottles canvas: 0 fails). Every changed file passes `node --check`.
+Not a kit item: the card template's tab 14 px under its heading (CPY-08 asks 32) is EAI M2 L3's own `templates/card.js`;
+M3 L1 fixes its copy by moving it onto the kit frame.
+
 ## 0.3.5, 13 Dec 2026: the podcast and film pause button works
 
 Noy: "the pause button does not stop the podcast" (both courses). podcastStage rebuilt its play/pause glyph on every

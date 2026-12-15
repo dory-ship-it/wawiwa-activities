@@ -10,10 +10,10 @@
 // meterLabel, progress ("Question {i} of {n}"), rounds [{ ask, audio, options [{ id, label, correct }], reply { correct
 // { text, audio }, wrong { text, audio } }, feedback { correct, wrong }, trackingId }], close { high, low } (her last line,
 // by score: high when at least two are right), nextQuestion.
-import { h, reducedMotion } from '../src/util.js?v=a53e6a63';
-import { glyph } from '../src/icons.js?v=a53e6a63';
-import { layout, arrowNav } from '../src/templates/stage.js?v=a53e6a63';
-import { checkButton } from '../src/templates/decision.js?v=a53e6a63';
+import { h, reducedMotion } from '../src/util.js?v=aaadd457';
+import { glyph } from '../src/icons.js?v=aaadd457';
+import { layout, arrowNav } from '../src/templates/stage.js?v=aaadd457';
+import { checkButton } from '../src/templates/decision.js?v=aaadd457';
 
 export const cfoRoom = {
   scene: () => 'focus',
@@ -56,13 +56,13 @@ export const cfoRoom = {
     const opts = h('div', { class: 'm-cr-opts', role: 'radiogroup', 'aria-labelledby': 'w-instruction' });
     const nextQ = h('button', { class: 'm-rt-next m-cr-nextq', type: 'button', hidden: true, dataset: { action: 'nextRound' } }, screen.nextQuestion || ui.buttons.nextQuestion || 'Next question');
     const check = checkButton(ui, ui.buttons.check, () => commit(), ui.checkWhy?.one);
-    const panel = h('section', { class: 'm-cr-panel' }, h('div', { class: 'm-cr-top' }, prog, meter, meterSr), askLine, zones.instruction, opts,
-      h('div', { class: 'm-cr-actions' }, check, nextQ), zones.band);
-
-    layout(ctx, 'cfoRoom',
-      h('div', { class: 'm-cr-head' }, h('p', { class: 'w-key-label' }, glyph('decide', { size: 23.04 }), h('span', {}, screen.label)),
-        screen.context ? h('p', { class: 'm-context-line m-context-dark' }, screen.context) : null),
-      h('div', { class: 'm-cr-wrap' }, room, panel));
+    // kit 0.3.5 frame (13 Dec 2026): one light panel (the head, the answers, Check, the feedback card at its foot) with the
+    // room beside it as the aside; Sarah's question line sits above the h1 in the panel's head
+    const sh = ctx.shell({ name: 'cfoRoom', panel: 'light', aside: room, feedback: true,
+      head: { context: screen.context || null },
+      body: [h('div', { class: 'm-cr-top' }, prog, meter, meterSr), opts, h('div', { class: 'm-cr-actions' }, check, nextQ)] });
+    sh.head.querySelector('.w-head-text').insertBefore(askLine, zones.instruction);
+    sh.panel.classList.add('m-cr-panel');
     zones.setHintVisible(false);
 
     let btns = [];

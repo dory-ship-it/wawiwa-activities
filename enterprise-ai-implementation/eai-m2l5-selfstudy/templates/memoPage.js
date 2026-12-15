@@ -7,10 +7,10 @@
 // placeholder, demo }, pattern { label, store, trackingId, options [] }, lines [{ label, store, trackingId, maxLength,
 // placeholder, demo }] (the memo's lines; the personal path's stretch adds a fourth), fields (every stored part with its
 // label, for the home-practice copy card), feedback { saved, empty }.
-import { h } from '../src/util.js?v=a53e6a63';
-import { glyph } from '../src/icons.js?v=a53e6a63';
-import { layout } from '../src/templates/stage.js?v=a53e6a63';
-import { scaleOf } from '../src/ghost.js?v=a53e6a63';
+import { h } from '../src/util.js?v=aaadd457';
+import { glyph } from '../src/icons.js?v=aaadd457';
+import { layout } from '../src/templates/stage.js?v=aaadd457';
+import { scaleOf } from '../src/ghost.js?v=aaadd457';
 
 export const memoPage = {
   scene: () => 'focus',
@@ -43,11 +43,11 @@ export const memoPage = {
           { point: () => { const r = save.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sweep: true, hold: 1200 }];
       },
       restore: () => { if (before) { re.value = before[0]; lines.forEach((x, i) => { x.ta.value = before[i + 1]; }); changed(); } } }) : null;
-    layout(ctx, 'memoPage',
-      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('write', { size: 23.04 }), h('span', {}, screen.label)),
-        screen.context ? h('p', { class: 'm-context-line m-context-dark' }, screen.context) : null,
-        h('div', { class: 'm-kt-headrow' }, zones.instruction, g ? g.button : null)),
-      h('div', { class: 'm-mp-wrap' }, page, h('div', { class: 'm-kt-bar' }, h('div', { class: 'm-kt-band' }, zones.band), save)));
+    // kit 0.3.5 frame (13 Dec 2026): the memo page drawn on the ground (work 'ground'), "Show me how" in the head's tools,
+    // the feedback card attached to the page beside Save
+    ctx.shell({ name: 'memoPage', work: 'ground', feedback: false,
+      head: { eyebrow: screen.label, icon: 'write', eyebrowClass: 'w-key-label', context: screen.context || null, tools: g ? [g.button] : null },
+      body: h('div', { class: 'm-mp-wrap' }, page, h('div', { class: 'm-kt-bar' }, h('div', { class: 'm-kt-band' }, zones.band), save)) });
     zones.setHintVisible(false);
     let saved = false;
     const full = () => re.value.trim() && pattern && lines.every((x) => x.ta.value.trim());

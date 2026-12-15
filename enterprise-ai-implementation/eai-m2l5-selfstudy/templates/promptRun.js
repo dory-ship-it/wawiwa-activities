@@ -7,10 +7,10 @@
 // fill-in each, and unlocks Next.
 // Content: label, context, instruction, promptLabel, prompt, include { label, rows [{ label, store }] }, foot, fields
 // [{ label, store, trackingId, maxLength, placeholder, multiline }], feedback { saved, empty }.
-import { h } from '../src/util.js?v=a53e6a63';
-import { glyph } from '../src/icons.js?v=a53e6a63';
-import { layout, sheet } from '../src/templates/stage.js?v=a53e6a63';
-import { field } from '../src/templates/input.js?v=a53e6a63';
+import { h } from '../src/util.js?v=aaadd457';
+import { glyph } from '../src/icons.js?v=aaadd457';
+import { layout, sheet } from '../src/templates/stage.js?v=aaadd457';
+import { field } from '../src/templates/input.js?v=aaadd457';
 
 export const promptRun = {
   scene: () => 'focus',
@@ -40,8 +40,12 @@ export const promptRun = {
     const left = screen.fields.map((f, i) => (f.side === 'left' ? controls[i].el : null)).filter(Boolean);
     const right = h('div', { class: 'm-pr-side' }, screen.fields.map((f, i) => (f.side === 'left' ? null : controls[i].el)), announcer, h('div', { class: 'w-actionbar' }, save));
 
-    layout(ctx, 'focus', sheet('focus m-pr-sheet', h('p', { class: 'w-key-label m-rb-label-top' }, glyph('coach', { size: 23.04 }), h('span', {}, screen.label)),
-      screen.context ? h('p', { class: 'm-context-line' }, screen.context) : null, zones.instruction, h('div', { class: 'm-pr-two' }, left.length ? h('div', { class: 'm-pr-side' }, card, left) : card, right), zones.band));
+    // kit 0.3.5 frame (13 Dec 2026): one light panel in the frame (the head, the prompt card and the fields, the feedback
+    // card at its foot)
+    const sh = ctx.shell({ name: 'promptRun', panel: 'light', feedback: true,
+      head: { eyebrow: screen.label, icon: 'coach', context: screen.context || null },
+      body: h('div', { class: 'm-pr-two' }, left.length ? h('div', { class: 'm-pr-side' }, card, left) : card, right) });
+    sh.panel.classList.add('m-pr-sheet');
     zones.setHintVisible(false);
 
     save.addEventListener('click', () => {

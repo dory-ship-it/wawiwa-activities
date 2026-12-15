@@ -63,6 +63,9 @@ export function createZones(stage, content, { onMenu, onPrev, onNext, onWrong = 
     else if (kind === 'darkblur') scene.replaceChildren(layer('w-g-blur'), h('div', { class: 'w-g-veil' }));
     else if (kind === 'split') scene.replaceChildren(h('div', { class: 'w-g-split' }, layer('w-g-blur'), h('div', { class: 'w-g-veil' })));
     else if (kind === 'dots') scene.replaceChildren(h('div', { class: 'w-g-dots' }));
+    // kit 0.3.6 (EAI M3 L1): 'deep' is drawn by the stage itself (base.css [data-ground="deep"]); before, a focus
+    // screen asking for it fell through to the light photo wash below (LAY-34)
+    else if (kind === 'deep') scene.replaceChildren();
     else if (mode === 'focus' || kind === 'blur') scene.replaceChildren(layer('w-wash-photo'), h('div', { class: 'w-wash-veil' }));
     // FX7: the photo full-bleed in the left zone (under the panel's edge), the same photo blurred behind
     // the rest, so the translucent bar runs over one continuous picture

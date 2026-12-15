@@ -1,0 +1,302 @@
+/* EAI M3 L1: this lesson's own look, as named options and its own templates' classes (trimmed 13 Dec 2026 to what the lesson loads: card from EAI M2 L3, hoops, bringLeave, torch, the tile options). */
+/* ---------- calm (any presentation screen that builds up): everything is there on arrival ----------
+   Noy, 23 Nov 2026, on O2: too much moving at once at the start (the stations one by one, the line drawing, the
+   Today pulse, the hand). With calm the screen is still on arrival; only the hand's one tap moves. */
+.w-stage[data-styles~="calm"] :is(.w-build, .w-build-line, .w-pulse-once) { animation: none !important; opacity: 1 !important; }
+/* ---------- 2. O3: the NorthRiver building in cross-section ---------- */
+.m-bldg { position: relative; padding: 0 10px; }
+.m-bldg-roof { display: block; position: relative; height: 46px; margin: 0 -10px; }
+.m-bldg-roof::before { content: ""; position: absolute; inset: 0; background: var(--wl-ink); clip-path: polygon(6% 100%, 50% 0, 94% 100%); }
+.m-bldg-roof b { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 800 14px/1 var(--wl-font-label); letter-spacing: 0; color: var(--wl-white); }
+.m-bldg-floors { gap: 0 !important; border: 2px solid var(--wl-ink); border-top: 0; background: var(--wl-ivory); }
+.m-bldg-floor { display: grid !important; grid-template-columns: 44px 1fr 74px; align-items: center; gap: 12px; padding: 7px 12px; border-top: 1px solid var(--wl-line-strong); }
+.m-bldg-floor:first-child { border-top: 2px solid var(--wl-ink); }
+.m-bldg-floor .m-initials { width: 40px; height: 40px; background: var(--wl-white); }
+.m-bldg-windows { height: 22px; background: repeating-linear-gradient(90deg, var(--wl-keypill-bg) 0 14px, transparent 14px 20px); border-radius: 2px; }
+.m-bldg-ground { display: block; height: 6px; margin: 0 -18px; background: var(--wl-ink); border-radius: 2px; }
+/* fixes from the tests (pass 2) */
+.m-bldg-roof b { left: 50%; right: auto; transform: translateX(-50%); bottom: 4px; padding: 3px 8px; background: var(--wl-ink); border-radius: 3px; font-size: 14px; letter-spacing: 1.2px; }
+/* ---------- torch (templates/m3l1.js, A2): the drive in the dark, the light, the sentence ---------- */
+.m-torch-drive { position: absolute; left: 64px; right: 64px; top: 150px; bottom: 100px; border: 1px solid rgba(90, 179, 170, .25); border-radius: 16px; background: rgba(3, 10, 16, .94); overflow: hidden; cursor: crosshair; }
+.m-torch-drive:focus-visible { outline: 3px solid var(--wl-aqua-text); outline-offset: 3px; }
+.m-torch-beam { position: absolute; left: var(--bx, 8%); top: var(--by, 20%); width: 340px; height: 340px; margin: -170px 0 0 -170px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(143, 224, 214, .26) 0%, rgba(143, 224, 214, .1) 45%, rgba(143, 224, 214, 0) 70%); }
+.m-torch-file { position: absolute; left: var(--fx); top: var(--fy); transform: translate(-50%, -50%); width: 176px; min-height: 92px; display: grid; gap: 4px; align-content: start; justify-items: start; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, .06); border-radius: 10px; background: rgba(14, 26, 34, .9); color: rgba(255, 255, 255, .58); font: 700 16px/1.25 var(--wl-font-ui); text-align: left; cursor: pointer; transition: background .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease; }
+.m-torch-file .m-torch-tag { visibility: hidden; font: 700 14px var(--wl-font-ui); padding: 3px 9px; border-radius: 999px; }
+.m-torch-file[data-lit="true"] { background: var(--wl-warm-glass); border-color: var(--wl-aqua-text); color: var(--wl-white); box-shadow: 0 0 22px rgba(143, 224, 214, .3); }
+.m-torch-file[data-lit="true"] .m-torch-tag { visibility: visible; background: rgba(255, 212, 121, .16); color: var(--wl-glass-text); }
+.m-torch-file[data-lit="true"][data-ok="true"] .m-torch-tag { background: rgba(90, 179, 170, .25); color: var(--wl-aqua-text); }
+.m-torch-count { display: flex; gap: 10px; }
+.m-torch-c { display: grid; justify-items: center; min-width: 96px; padding: 8px 14px; border: 1px solid rgba(90, 179, 170, .45); border-radius: 12px; background: var(--wl-warm-glass); font: 700 14px var(--wl-font-ui); color: var(--wl-aqua-text); }
+.m-torch-c b { font: 800 34px/1.05 var(--wl-font-ui); color: var(--wl-white); }
+.m-torch-sentence { position: absolute; left: 120px; right: 120px; bottom: 118px; padding: 22px 32px; border: 1px solid var(--wl-aqua-text); border-radius: 18px; background: var(--wl-warm-glass); box-shadow: 0 0 30px rgba(143, 224, 214, .25); text-align: center; color: var(--wl-white); animation: m-torch-in .7s var(--wl-ease-enter) both; }
+.m-torch-sentence[hidden] { display: none; }
+.m-torch-sentence p { margin: 0; font: 800 28px/1.3 var(--wl-font-ui); }
+.m-torch-sentence small { display: block; margin-top: 8px; font: 700 18px var(--wl-font-ui); color: var(--wl-aqua-text); }
+@keyframes m-torch-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.m-torch-drive[data-still="true"] .m-torch-file, .w-main[data-layout="torch"] .m-torch-sentence { transition: none; }
+/* ---------- hoops (templates/hoops.js, B1): the card's architecture drawing; a bigger score (Noy, 13 Dec 2026) ---------- */
+/* arch (B1 card): see the end of this file (redrawn 14 Dec 2026) */
+.w-stage[data-styles~="big-score"] .w-rg-score { padding: 12px 20px 12px 16px; font-size: 20px; gap: 12px; }
+.w-stage[data-styles~="big-score"] .w-rg-dots i { width: 12px; height: 12px; }
+/* torch: the counter sits in the drive's top-right corner (13 Dec 2026) */
+.m-torch-drive .m-torch-count { position: absolute; right: 16px; top: 14px; z-index: 2; }
+/* torch: the sentence lower and a little smaller, so the second row of files stays in view (13 Dec 2026) */
+.m-torch-sentence { bottom: 106px; padding: 16px 28px; }
+.m-torch-sentence p { font-size: 26px; }
+/* torch: the drive under a 32 px gap; the light kept inside the drive; the sentence is part of the drive */
+.m-torch-drive { top: 166px; }
+.m-torch-beam { width: 260px; height: 260px; margin: -130px 0 0 -130px; left: clamp(130px, var(--bx, 50%), calc(100% - 130px)); top: clamp(130px, var(--by, 50%), calc(100% - 130px)); }
+.m-torch-drive[data-done="true"] .m-torch-beam { display: none; }
+.m-torch-drive .m-torch-sentence { left: 40px; right: 40px; bottom: 16px; }
+/* overflow, pass 2 (13 Dec 2026) */
+.m-torch-file { width: 200px; min-height: 0; }
+.m-torch-file .m-torch-tag { font-size: 14px; white-space: nowrap; }
+/* ---------- bringLeave (templates/m3l1.js, O3; 13 Dec 2026): bring / the gate / leave with, then slide 4's question ---------- */
+.m-bl { display: grid; gap: 22px; color: var(--wl-white); }
+.m-bl-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px 200px 44px minmax(0, 1fr); align-items: center; gap: 8px; }
+.m-bl-col { padding: 16px 22px 10px; border: 1px solid rgba(90, 179, 170, .45); border-radius: 16px; background: var(--wl-warm-glass); }
+.m-bl-title { margin: 0 0 6px; font: 800 20px/1.2 var(--wl-font-ui); color: var(--wl-aqua-text); }
+.m-bl-list { list-style: none; margin: 0; padding: 0; }
+.m-bl-item { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); font: 700 18px/1.25 var(--wl-font-ui); }
+.m-bl-item:last-child { border-bottom: 0; }
+.m-bl-item span { font: 600 14px var(--wl-font-ui); color: var(--wl-aqua-text); white-space: nowrap; }
+.m-bl-item[data-lit="true"] b { color: var(--wl-aqua-text); }
+.m-bl-item[data-dim="true"] { opacity: .6; }
+.m-bl-arrow { display: grid; place-items: center; color: var(--wl-turquoise); }
+.m-bl-gate { display: grid; justify-items: center; gap: 12px; }
+.m-bl-doors { display: flex; width: 150px; height: 170px; border: 3px solid var(--wl-aqua-text); border-bottom: 0; border-radius: 14px 14px 0 0; box-shadow: 0 0 30px rgba(143, 224, 214, .35); perspective: 420px; }
+.m-bl-door { flex: 1; background: rgba(143, 224, 214, .12); border-right: 3px solid rgba(143, 224, 214, .6); transform-origin: left center; transform: rotateY(62deg); }
+.m-bl-door[data-side="r"] { border-right: 0; transform-origin: right center; transform: rotateY(-62deg); }
+.m-bl-check { display: grid; justify-items: center; margin: 0; font: 800 19px/1.45 var(--wl-font-ui); }
+.m-bl-ok { font-style: normal; color: var(--wl-aqua-text); }
+.m-bl-q { color: var(--wl-glass-text); }
+.m-bl-ask { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid rgba(90, 179, 170, .45); border-radius: 14px; background: var(--wl-warm-glass); }
+.m-bl-ask p { flex: 1; margin: 0; font: 800 19px/1.3 var(--wl-font-ui); }
+.m-bl-opts { display: flex; gap: 10px; }
+.m-bl-opt { min-height: 44px; padding: 0 20px; border: 1px solid rgba(90, 179, 170, .6); border-radius: 9px; background: transparent; color: var(--wl-white); font: 700 17px var(--wl-font-ui); cursor: pointer; }
+.m-bl-opt[aria-checked="true"] { background: var(--wl-turquoise); color: var(--wl-ink); }
+/* the moment, on arrival: what you bring lights up, the gate opens, Part A comes out */
+@keyframes m-bl-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@keyframes m-bl-out { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@keyframes m-bl-door-l { from { transform: rotateY(0); } to { transform: rotateY(62deg); } }
+@keyframes m-bl-door-r { from { transform: rotateY(0); } to { transform: rotateY(-62deg); } }
+.m-bl[data-still="false"] [data-side="bring"] .m-bl-item { animation: m-bl-in .45s var(--wl-ease-enter) both; }
+.m-bl[data-still="false"] [data-side="bring"] .m-bl-item:nth-child(2) { animation-delay: .2s; }
+.m-bl[data-still="false"] [data-side="bring"] .m-bl-item:nth-child(3) { animation-delay: .4s; }
+.m-bl[data-still="false"] [data-side="bring"] .m-bl-item:nth-child(4) { animation-delay: .6s; }
+.m-bl[data-still="false"] .m-bl-door[data-side="l"] { animation: m-bl-door-l .9s ease-in-out 1s both; }
+.m-bl[data-still="false"] .m-bl-door[data-side="r"] { animation: m-bl-door-r .9s ease-in-out 1s both; }
+.m-bl[data-still="false"] [data-side="leave"] .m-bl-item { animation: m-bl-out .45s var(--wl-ease-enter) 1.7s both; }
+.m-bl[data-still="false"] [data-side="leave"] .m-bl-item:nth-child(2) { animation-delay: 1.95s; }
+.m-bl[data-still="false"] [data-side="leave"] .m-bl-item:nth-child(3) { animation-delay: 2.2s; }
+.m-bl[data-still="false"] [data-side="leave"] .m-bl-item:nth-child(4) { animation-delay: 2.45s; }
+@media (prefers-reduced-motion: reduce) {
+  .m-bl * { animation: none !important; }
+}
+/* torch in the kit frame: the drive is the body, in the flow */
+.w-main[data-layout="torch"] .m-torch-drive { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: 100%; height: 372px; }
+/* the card a little lower: 32 px between the heading and the card's tab (CPY-08; 13 Dec 2026) */
+
+/* ---------- Noy's notes, 13 Dec 2026 ---------- */
+/* wide-field (input, O5): the one field runs the width of its card, three lines high */
+.w-stage[data-styles~="wide-field"] .w-fields, .w-stage[data-styles~="wide-field"] .w-field { width: 100%; max-width: none; }
+.w-stage[data-styles~="wide-field"] .w-input { width: 100%; min-height: 104px; }
+
+/* wide-field, pass 2: the fields' grid is one column the width of the card */
+.w-stage[data-styles~="wide-field"] .w-form-task .w-fields { grid-template-columns: minmax(0, 1fr); }
+.w-stage[data-styles~="wide-field"] .w-form-task .w-fields .w-field, .w-stage[data-styles~="wide-field"] .w-form-task .w-fields .w-field .w-input { width: 100%; }
+
+/* ---------- gameStage (C3, The Break-even Run, 7 Dec 2026): the engine game at 16:9 in the main zone, a poster and Play
+   first; under it the label, the task line and the feedback band ---------- */
+.w-main[data-layout="gameStage"] .m-gs-wrap { position: absolute; left: 24px; right: 24px; top: 12px; bottom: 70px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.m-gs-game { position: relative; flex: 1; min-height: 0; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 16px; overflow: hidden; background: var(--wl-navy);
+  box-shadow: 0 0 0 1px rgba(90, 179, 170, .45), 0 0 28px rgba(90, 179, 170, .25); }
+.m-gs-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.m-gs-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.m-gs-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9) brightness(.72); }
+.m-gs-play { position: relative; font-size: 22px; padding: 16px 30px; gap: 10px; }
+.m-gs-foot { width: 100%; display: flex; align-items: center; gap: 16px; min-height: 40px; }
+.m-gs-label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 700 15px/1 var(--wl-font-ui); color: var(--wl-turquoise); white-space: nowrap; }
+.m-gs-foot .w-instruction { margin: 0; font: 700 20px/1.2 var(--wl-font-ui); color: var(--wl-white); white-space: nowrap; }
+.m-gs-band { flex: 1; min-width: 0; }
+.m-gs-band .w-band { position: static; width: auto; margin: 0; }
+/* gameStage in the kit frame (13 Dec 2026): the wrap sits in the frame's body region, so it takes a height of its own */
+.w-main[data-layout="gameStage"] .m-gs-wrap { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: 100%; height: 486px; }
+/* big-still (decision pair, D2): the situation's drawing large enough to read what joins what */
+.w-stage[data-styles~="big-still"] .w-sit-still { width: 212px; height: 119px; flex: none; border-radius: 10px; overflow: hidden; }
+.w-stage[data-styles~="big-still"] .w-sit-still img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- doors (D1, 14 Dec 2026): four real doors, heavier to the right; a click turns the handle, draws the bolts
+   and swings the door open while light spills out (Noy: bigger text, more visual, a more special animation) ---------- */
+.m-doors { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.m-door { position: relative; height: 376px; perspective: 1500px; min-width: 0; }
+/* the doorway's light: grows when the door swings */
+.m-door-light { position: absolute; inset: 4px -14px; border-radius: 22px; background: radial-gradient(closest-side, rgba(159, 211, 205, .55), rgba(159, 211, 205, 0)); opacity: 0; transform: scale(.7); pointer-events: none; }
+.m-door[data-lvl="4"] .m-door-light { background: radial-gradient(closest-side, rgba(242, 112, 95, .45), rgba(242, 112, 95, 0)); }
+/* the level behind the door */
+.m-door-card { position: absolute; inset: 0; border-radius: 16px 16px 6px 6px; background: var(--wl-stone); color: var(--wl-ink); padding: 18px 18px 16px; border: 3px solid var(--wl-aqua-text); display: flex; flex-direction: column; gap: 8px; outline: none; visibility: hidden; }
+.m-door-card h2 { margin: 0; font: 800 26px/1.1 var(--wl-font-ui); }
+.m-door-def { margin: 0; font: 700 17px/1.3 var(--wl-font-ui); color: var(--wl-text-2); }
+.m-door-ex { margin: 0; font: 400 16px/1.3 var(--wl-font-ui); color: var(--wl-grey-ink); }
+.m-door-card dl { margin: 2px 0 0; display: grid; grid-template-columns: 1fr; gap: 0; font: 700 16px/1.3 var(--wl-font-ui); }
+.m-door-card dt { color: var(--wl-teal-ink); font-size: 14px; letter-spacing: .02em; margin-top: 4px; }
+.m-door-card dd { margin: 0; }
+.m-door-sigs { margin-top: auto; display: grid; gap: 6px; padding-top: 10px; border-top: 1.5px dashed var(--wl-line-strong); }
+.m-door-sigs-label { font: 700 14px/1 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.m-door-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.m-door-chips b { font: 800 15px/1.2 var(--wl-font-ui); color: var(--wl-white); background: var(--wl-navy); border-radius: 8px; padding: 5px 10px; }
+.m-door-chips em { font: 700 15px/1.3 var(--wl-font-ui); font-style: normal; color: var(--wl-grey-ink); }
+.m-door[data-lvl="4"] .m-door-card { border-color: var(--wl-error); }
+.m-door[data-lvl="4"] .m-door-chips em { color: var(--wl-error-head); }
+.m-door-stop { position: absolute; right: 14px; top: 16px; font: 800 14px/1 var(--wl-font-ui); color: var(--wl-white); background: var(--wl-error); padding: 6px 9px; border-radius: 6px; letter-spacing: .06em; }
+/* the door */
+.m-door-btn { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 0 50%; transform-style: preserve-3d; border-radius: 16px 16px 6px 6px; }
+.m-door-btn:focus-visible { outline: 3px solid var(--wl-white); outline-offset: 4px; }
+.m-door-leaf { position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+  background: linear-gradient(100deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 40%), linear-gradient(180deg, var(--wl-ps-ground-hi), var(--wl-ps-ground) 60%, var(--wl-ps-ground-lo));
+  border: 3px solid rgba(143, 214, 207, .5); box-shadow: inset 0 0 0 6px rgba(6, 18, 26, .55), 0 14px 30px rgba(0, 0, 0, .45); }
+.m-door-btn:hover .m-door-leaf { border-color: var(--wl-ps-teal-text); box-shadow: inset 0 0 0 6px rgba(6, 18, 26, .55), 0 0 26px rgba(143, 214, 207, .35); }
+.m-door-plate { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); padding: 7px 16px; border-radius: 8px; background: var(--wl-rg-panel); border: 1.5px solid rgba(143, 214, 207, .6); font: 800 22px/1 var(--wl-font-ui); color: var(--wl-white); white-space: nowrap; }
+.m-door-panel { position: absolute; left: 22%; right: 22%; border-radius: 6px; border: 2px solid rgba(143, 214, 207, .22); box-shadow: inset 0 2px 8px rgba(0, 0, 0, .45); }
+.m-door-panel[data-p="top"] { top: 80px; height: 104px; }
+.m-door-panel[data-p="bottom"] { top: 200px; height: 104px; }
+.m-door-bolts { position: absolute; left: 12px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.m-door-bolts i { display: block; width: 22px; height: 12px; border-radius: 4px; background: linear-gradient(180deg, var(--wl-rg-muted), var(--wl-grey-line)); box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.m-door-handle { position: absolute; right: 16px; top: 168px; width: 14px; height: 40px; border-radius: 7px; background: linear-gradient(90deg, var(--wl-grey-line), var(--wl-rg-muted), var(--wl-grey-line)); transform-origin: 50% 12px; }
+.m-door-handle i { position: absolute; left: -16px; top: 4px; width: 22px; height: 10px; border-radius: 5px; background: var(--wl-rg-muted); }
+.m-door-keyhole { position: absolute; right: 19px; top: 220px; width: 9px; height: 16px; border-radius: 5px 5px 2px 2px; background: var(--wl-ps-ground-lo); box-shadow: 0 0 0 4px var(--wl-grey-line); }
+.m-door-hazard { position: absolute; left: 0; right: 0; bottom: 52px; height: 18px; background: repeating-linear-gradient(-45deg, var(--wl-error) 0 12px, var(--wl-ps-ground-lo) 12px 24px); opacity: .85; }
+.m-door[data-lvl="4"] .m-door-leaf { border-color: rgba(238, 80, 70, .8); }
+.m-door[data-lvl="4"] .m-door-plate { border-color: var(--wl-coral); }
+.m-door-cta { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; align-items: center; gap: 8px; font: 800 17px/1 var(--wl-font-ui); color: var(--wl-ps-teal-text); }
+/* opening: the handle turns, the bolts draw back, the door swings out on its hinge, the light spills, the level rises */
+.m-door[data-open="true"] .m-door-card { visibility: visible; }
+.m-door[data-open="true"] .m-door-btn { transform: rotateY(-104deg); opacity: 0; pointer-events: none; visibility: hidden; }
+.m-door[data-open="true"] .m-door-handle { transform: rotate(-60deg); }
+.m-door[data-open="true"] .m-door-bolts i { transform: translateX(-26px); }
+@media (prefers-reduced-motion: no-preference) {
+  .m-doors[data-still="false"] .m-door-handle { transition: transform .22s ease; }
+  .m-doors[data-still="false"] .m-door-bolts i { transition: transform .22s ease .12s; }
+  .m-doors[data-still="false"] .m-door-btn { transition: transform .85s cubic-bezier(.45, .05, .2, 1) .34s, opacity .4s ease .85s, visibility 0s linear 1.25s; }
+  .m-doors[data-still="false"] .m-door[data-open="true"] .m-door-light { animation: m-door-light 1.3s ease .34s both; }
+  .m-doors[data-still="false"] .m-door[data-open="true"] .m-door-card > * { animation: m-door-rise .45s cubic-bezier(.2, .7, .2, 1) both; animation-delay: .72s; }
+  .m-doors[data-still="false"] .m-door[data-open="true"] .m-door-card > .m-door-sigs { animation-delay: 1s; }
+}
+@keyframes m-door-light { 0% { opacity: 0; transform: scale(.7); } 40% { opacity: 1; transform: scale(1.04); } 100% { opacity: .35; transform: scale(1); } }
+@keyframes m-door-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.m-door[data-open="true"] .m-door-light { opacity: .35; transform: none; }
+/* ---------- arch (hoops.js, the B1 card's drawing), redrawn 14 Dec 2026: four stations, one flowing arrow ---------- */
+.m-arch-wrap { width: 100%; height: 100%; display: grid; place-items: center; background: radial-gradient(420px 220px at 50% 45%, var(--wl-ps-ground-hi), var(--wl-rg-panel)); border-radius: 10px; }
+.m-arch { display: block; width: 100%; height: auto; max-height: 100%; overflow: visible; }
+.m-arch-node circle { fill: var(--wl-rg-panel); stroke: var(--wl-grey-line); stroke-width: 2; }
+.m-arch-node foreignObject { color: var(--wl-rg-muted); }
+.m-arch-node text { font: 700 16px var(--wl-font-ui); fill: var(--wl-rg-muted); color: var(--wl-rg-muted); }
+.m-arch-node[data-on="true"] circle { fill: var(--wl-rg-insight); stroke: var(--wl-ps-teal-text); stroke-width: 3; filter: drop-shadow(0 0 10px rgba(143, 214, 207, .55)); }
+.m-arch-node[data-on="true"] foreignObject { color: var(--wl-ps-teal-text); }
+.m-arch-node[data-on="true"] text { font-weight: 800; fill: var(--wl-white); color: var(--wl-white); }
+.m-arch-arrow path { fill: none; stroke: var(--wl-grey-line); stroke-width: 2; stroke-dasharray: 5 6; opacity: .75; }
+.m-arch-arrow circle { fill: var(--wl-rg-slate); stroke: var(--wl-grey-line); stroke-width: 1.5; }
+.m-arch-arrow text { font: 800 13px var(--wl-font-ui); fill: var(--wl-rg-muted); color: var(--wl-rg-muted); }
+.m-arch-head { fill: var(--wl-grey-line); }
+.m-arch-arrow[data-lit="true"] .m-arch-glow { stroke: var(--wl-ps-teal-text); stroke-width: 16; stroke-dasharray: none; opacity: .18; }
+.m-arch-arrow[data-lit="true"] .m-arch-flow { stroke: var(--wl-ps-teal-text); stroke-width: 6; stroke-dasharray: 14 10; stroke-linecap: round; opacity: 1; }
+.m-arch-head-lit { fill: var(--wl-ps-teal-text); }
+.m-arch-arrow[data-lit="true"] circle { fill: var(--wl-ps-teal-text); stroke: var(--wl-white); stroke-width: 3; filter: drop-shadow(0 0 12px rgba(143, 214, 207, .7)); }
+.m-arch-arrow[data-lit="true"] text { font: 800 22px var(--wl-font-ui); fill: var(--wl-ps-ground-lo); color: var(--wl-ps-ground-lo); }
+@media (prefers-reduced-motion: no-preference) {
+  .m-arch-arrow[data-lit="true"] .m-arch-flow { animation: m-arch-flow 1s linear infinite; }
+  .m-arch-arrow[data-lit="true"] circle { animation: m-arch-pop .5s cubic-bezier(.3, 1.6, .5, 1) .3s both; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes m-arch-flow { to { stroke-dashoffset: -24; } }
+@keyframes m-arch-pop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+/* ---------- stamp (flags map, G2; Noy, 14 Dec 2026: "the Stop can be much nicer, a flag, a stamp, an object"):
+   a placed flag lands on its line as a red rubber stamp, with a thud; the line under it tints ---------- */
+.w-stage[data-styles~="stamp"] .w-target { position: relative; }
+.w-stage[data-styles~="stamp"] .w-target-placed { position: absolute; right: 12px; top: 12px; left: auto; margin: 0; transform: rotate(-7deg);
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 8px; background: rgba(255, 255, 255, .92);
+  border: 3px solid var(--wl-error); box-shadow: inset 0 0 0 2px var(--wl-white), inset 0 0 0 4px var(--wl-error); color: var(--wl-error-head);
+  font: 900 17px/1 var(--wl-font-ui); letter-spacing: .12em; text-transform: uppercase; pointer-events: none; z-index: 2; }
+.w-stage[data-styles~="stamp"] .w-target-placed .w-placed-disc { background: var(--wl-error); color: var(--wl-white); }
+.w-stage[data-styles~="stamp"] .w-target[data-placed] { box-shadow: inset 0 0 0 2px rgba(204, 0, 0, .35); background-image: linear-gradient(rgba(204, 0, 0, .06), rgba(204, 0, 0, .06)); }
+/* after Check: a right stamp keeps its red ink and gets the teal tick; a line the learner missed shows a dashed stamp */
+.w-stage[data-styles~="stamp"] .w-target-placed[data-state="right"] .w-placed-disc { background: var(--wl-teal); }
+.w-stage[data-styles~="stamp"] .w-target-placed[data-state="shown"] { border-style: dashed; box-shadow: none; opacity: .9; }
+@media (prefers-reduced-motion: no-preference) {
+  .w-stage[data-styles~="stamp"] .w-target-placed[data-state="pending"] { animation: m-stamp .32s cubic-bezier(.3, 1.4, .5, 1) both; }
+  .w-stage[data-styles~="stamp"] .w-target[data-placed="pending"] { animation: m-stamp-thud .32s ease both; }
+}
+@keyframes m-stamp { 0% { opacity: 0; transform: rotate(-16deg) scale(2.2); } 70% { opacity: 1; transform: rotate(-5deg) scale(.94); } 100% { transform: rotate(-7deg) scale(1); } }
+@keyframes m-stamp-thud { 0%, 60% { transform: none; } 75% { transform: translateY(2px); } 100% { transform: none; } }
+/* ---------- rows-in (keyColumns, G1; Noy, 14 Dec 2026: "the boxes one by one, nice to the eye"): each box rises in
+   turn, the first group, then the second ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .w-stage[data-styles~="rows-in"] .w-kcol-list > li { animation: m-row-in .5s cubic-bezier(.2, .7, .2, 1) both; }
+  .w-stage[data-styles~="rows-in"] .w-kcol:nth-of-type(1) .w-kcol-list > li:nth-child(1) { animation-delay: .25s; }
+  .w-stage[data-styles~="rows-in"] .w-kcol:nth-of-type(1) .w-kcol-list > li:nth-child(2) { animation-delay: .4s; }
+  .w-stage[data-styles~="rows-in"] .w-kcol:nth-of-type(1) .w-kcol-list > li:nth-child(3) { animation-delay: .55s; }
+  .w-stage[data-styles~="rows-in"] .w-kcol:nth-of-type(1) .w-kcol-list > li:nth-child(4) { animation-delay: .7s; }
+  .w-stage[data-styles~="rows-in"] .w-kcol:nth-of-type(1) .w-kcol-list > li:nth-child(5) { animation-delay: .85s; }
+  .w-stage[data-styles~="rows-in"] .w-kcol:nth-of-type(2) .w-kcol-list > li:nth-child(1) { animation-delay: 1.15s; }
+  .w-stage[data-styles~="rows-in"] .w-kcol:nth-of-type(2) .w-kcol-list > li:nth-child(2) { animation-delay: 1.3s; }
+  .w-stage[data-styles~="rows-in"] .w-kcol:nth-of-type(2) .w-kcol-list > li:nth-child(3) { animation-delay: 1.45s; }
+}
+@keyframes m-row-in { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
+/* ---------- photo-cards (explorer with photos, A3 and B3), 14 Dec 2026: the approved cards of EAI M1 L4 S07 in their own
+   proportions (275 wide: photo 92, a one-line title under it; open: a photo strip, the title in aqua, a few lines),
+   scaled to 340 wide (photo 116), three to a row, centred. Fronts carry a short one-line title; the back the whole idea
+   (Noy, 14 Dec 2026: "the proportion between the room for text and the photo does not work; learn how we usually do cards") */
+.w-stage[data-styles~="photo-cards"] .w-main[data-layout="tiles"] .w-tiles { grid-template-columns: repeat(3, 340px); justify-content: center; gap: 22px; }
+.w-stage[data-styles~="photo-cards"] .w-main[data-layout="tiles"] .w-tile[data-photo] { min-height: 182px; }
+.w-stage[data-styles~="photo-cards"] .w-main[data-layout="tiles"] .w-tile[data-photo] > .w-tile-photo { height: 116px; }
+.w-stage[data-styles~="photo-cards"] .w-main[data-layout="tiles"] .w-tiles:not([data-phase="answer"]) .w-tile[data-photo]:not([data-open="true"]) .w-tile-title { font-size: 21px; white-space: nowrap; }
+.w-stage[data-styles~="photo-cards"] .w-main[data-layout="tiles"] .w-tile[data-photo][data-open="true"] > .w-tile-photo { height: 44px; }
+.w-stage[data-styles~="photo-cards"] .w-main[data-layout="tiles"] .w-tile[data-photo][data-open="true"] .w-tile-open-title { font-size: 19px; }
+.w-stage[data-styles~="photo-cards"] .w-main[data-layout="tiles"] .w-tile[data-photo][data-open="true"] .w-tile-text { font-size: 17px; line-height: 1.38; }
+/* one row (A3): the row stands in the middle of the room under the heading; two rows (B3) start a little lower */
+.w-stage[data-styles~="photo-cards"][data-styles~="one-row"] .w-main[data-layout="tiles"] .w-tiles { margin-top: 118px; }
+.w-stage[data-styles~="photo-cards"]:not([data-styles~="one-row"]) .w-main[data-layout="tiles"] .w-tiles { margin-top: 24px; }
+/* gameStage playing (14 Dec 2026): after Play the head steps aside and the game takes the whole body region */
+.w-main[data-layout="gameStage"][data-playing="true"] > .w-head { display: none; }
+.w-main[data-layout="gameStage"][data-playing="true"] .m-gs-wrap { height: 552px; }
+/* G4, G4b (the ten controls as a self-check, 14 Dec 2026): this lesson has no workbook, so the self-check's "reopen
+   workbook" link has nowhere to go; the rows a little tighter so five rows, the fix line and the feedback fit */
+.w-stage[data-styles~="quiet-check"] .w-main .w-reopen { display: none; }
+.w-stage[data-styles~="quiet-check"] .w-selfcheck .w-check-row { padding-top: 4px; padding-bottom: 4px; min-height: 0; }
+.w-stage[data-styles~="quiet-check"] .w-selfcheck { gap: 6px; }
+/* long-title (O1, 14 Dec 2026; Noy: "the opening is a little crowded"): an eight-word title at the frame's smaller
+   heading size (56.32, LAY-38) over a wider column, so it holds two lines like the other lessons' titles; the rest of the screen as in every lesson (kicker, subtitle, quote, Start) */
+.w-stage[data-styles~="long-title"] .w-main[data-layout="title"] .w-instruction { font-size: 56.32px; letter-spacing: -1.6px; max-width: 760px; }
+/* ---------- keyNote (E3, 14 Dec 2026): one key line beside a sharp photo card, on a plain dark ground ---------- */
+.w-main[data-layout="keyNote"] .w-body[data-aside="true"] { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 48px; align-items: center; }
+.m-kn { display: grid; gap: 22px; }
+.m-kn-key { margin: 0; padding-left: 22px; border-left: 4px solid var(--wl-turquoise); font: 700 32px/1.3 var(--wl-font-ui); color: var(--wl-white); }
+.m-kn-line { margin: 0; padding-left: 26px; font: 600 18px/1.4 var(--wl-font-ui); color: var(--wl-aqua-text); }
+.m-kn-photo { margin: 0; height: 380px; border-radius: 16px; overflow: hidden; border: 1.5px solid rgba(143, 214, 207, .4); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.m-kn-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* quiet-check (G4, G4b; Noy, 14 Dec 2026: "feedback on every click, it keeps popping up"): the self-check answers
+   without a feedback line; the fix line under the rows says what to do with every Not yet */
+.w-stage[data-styles~="quiet-check"] .w-band { display: none; }
+/* ---------- approverMap (F1, 14 Dec 2026): "Your data" in the middle, eleven roles on two rings, a card beside ---------- */
+.m-am { width: 100%; display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 36px; align-items: center; }
+.m-am-hub { position: relative; width: 640px; height: 380px; }
+.m-am-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.m-am-ring { fill: none; stroke: rgba(143, 214, 207, .2); stroke-width: 1.5; }
+.m-am-ring-out { stroke: rgba(201, 214, 220, .2); stroke-dasharray: 4 6; }
+.m-am-spoke { stroke: rgba(143, 214, 207, .28); stroke-width: 2; transition: stroke .3s ease, stroke-width .3s ease; }
+.m-am-spoke[data-on="true"] { stroke: var(--wl-ps-teal-text); stroke-width: 4; }
+.m-am-core { position: absolute; left: 50%; top: 50%; width: 100px; height: 100px; margin: -50px 0 0 -50px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--wl-ps-teal-text); color: var(--wl-ps-ground-lo); font: 800 18px/1.1 var(--wl-font-ui); box-shadow: 0 0 30px rgba(143, 214, 207, .45); padding: 10px; }
+.m-am-node { position: absolute; width: 82px; height: 82px; margin: -41px 0 0 -41px; border-radius: 50%; border: 2px solid rgba(143, 214, 207, .6); background: var(--wl-rg-panel); color: var(--wl-white); display: grid; place-items: center; padding: 6px; cursor: pointer; font: 700 14px/1.15 var(--wl-font-ui); text-align: center; transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease; }
+.m-am-node[data-ring="situ"] { width: 76px; height: 76px; margin: -38px 0 0 -38px; border-style: dashed; border-color: rgba(201, 214, 220, .55); font-size: 14px; }
+.m-am-node:hover { transform: scale(1.06); border-color: var(--wl-ps-teal-text); }
+.m-am-node:focus-visible { outline: 3px solid var(--wl-white); outline-offset: 3px; }
+.m-am-node[data-seen="true"]::after { content: ''; position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--wl-teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.m-am-node[data-on="true"] { background: var(--wl-rg-insight); border: 3px solid var(--wl-ps-teal-text); box-shadow: 0 0 18px rgba(143, 214, 207, .6); transform: scale(1.08); }
+.m-am-side { min-height: 360px; display: grid; align-items: center; }
+.m-am-card { background: var(--wl-stone); color: var(--wl-ink); border-radius: 14px; padding: 18px 22px; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
+.m-am-card h2 { margin: 0 0 8px; font: 800 26px/1.15 var(--wl-font-ui); }
+.m-am-row { display: grid; grid-template-columns: 118px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--wl-line); font: 600 17px/1.35 var(--wl-font-ui); }
+.m-am-row b { color: var(--wl-teal-ink); font: 800 14px/1.6 var(--wl-font-ui); }
+.m-am-hr { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--wl-correct-bg); color: var(--wl-correct-head); font: 700 16px/1.35 var(--wl-font-ui); }
+.m-am-empty { margin: 0; font: 600 18px/1.4 var(--wl-font-ui); color: var(--wl-aqua-text); }
+.m-am-count { margin: 0; font: 800 15px/1 var(--wl-font-ui); color: var(--wl-white); background: rgba(6, 18, 26, .7); border: 1px solid rgba(143, 214, 207, .5); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .m-am-card:not([hidden]) { animation: m-row-in .35s cubic-bezier(.2, .7, .2, 1) both; } }

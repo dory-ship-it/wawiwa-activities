@@ -1,0 +1,1 @@
+TEMP placeholder: EAI M2 L5 d2-meeting.jpg. To be replaced by the HR company's own meeting photo (five people around a table: the HR manager, the DPO, the IT lead, Legal, the CISO; the course's B look), generated in a media session. Keep the five people in the same places so the tags and rings stay right, or update people[].tag/head.

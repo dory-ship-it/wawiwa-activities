@@ -1,0 +1,259 @@
+// EAI M3 L1's own screen types. Both draw through the kit's frame (frame(), kind 'stage'), like the kit's own types.
+//   bringLeave (O3)  the opening's one moment (Noy approved the simpler sketch 13 Dec 2026, planning/sketches/
+//                    sketch-opening.html; it replaces the road-and-gate screen): what you bring (left), the gate (middle),
+//                    what you leave with, Part A (right). On arrival, by itself: the items light up one by one, the gate
+//                    opens, Part A's three tools come out. One action under it: slide 4's question (neutral, optional).
+//   torch (A2)       the lesson's sentence as an experience (CRK-20): the HR company's drive in the dark; the learner
+//                    moves a light (the HR assistant's access) and every file it touches is reachable, tagged
+//                    "Permitted? Not asked yet"; when all are lit the sentence lands.
+//   doors (D1)       the four levels as four doors; opening each shows the level and who must sign (see below).
+// Words: every string is in the content (screen fields); motion stops with prefers-reduced-motion and on a revisit.
+import { h, reducedMotion } from '../src/util.js?v=fe48dcf3';
+import { icon } from '../src/icons.js?v=fe48dcf3';
+import { frame } from '../src/templates/stage.js?v=fe48dcf3';
+
+const still = (ctx) => reducedMotion() || ctx.revisit;
+
+/* ---------------------------------------------------------------- bringLeave -------------------------------------- */
+export const bringLeave = {
+  scene: () => 'focus',
+  ground: () => ({ kind: 'darkblur' }),
+  words: (screen, { opt }) => [screen.instruction, screen.bring.title, ...screen.bring.items.map((x) => x.label), screen.gate.reachable,
+    screen.gate.permitted, screen.leave.title, ...screen.leave.items.map((x) => x.label), screen.question.text,
+    ...opt(screen.question.options.map((o) => o.label))].filter(Boolean),
+  mount(ctx) {
+    const S = ctx.screen;
+    const col = (side, part) => h('section', { class: 'm-bl-col', dataset: { side } },
+      h('h2', { class: 'm-bl-title' }, part.title),
+      h('ul', { class: 'm-bl-list' }, part.items.map((x, i) => h('li', { class: 'm-bl-item', dataset: { lit: String(!!x.lit), dim: String(!!x.dim) } },
+        h('b', {}, x.label), h('span', {}, x.tag)))));
+    const bring = col('bring', S.bring), leave = col('leave', S.leave);
+    const gate = h('div', { class: 'm-bl-gate' },
+      h('div', { class: 'm-bl-doors', 'aria-hidden': 'true' }, h('span', { class: 'm-bl-door', dataset: { side: 'l' } }), h('span', { class: 'm-bl-door', dataset: { side: 'r' } })),
+      h('p', { class: 'm-bl-check' }, h('span', {}, S.gate.reachable, ' ', h('i', { class: 'm-bl-ok' }, '✓')), h('span', { class: 'm-bl-q' }, S.gate.permitted, ' ?')));
+    const arrow = () => h('span', { class: 'm-bl-arrow', 'aria-hidden': 'true' }, icon('arrow-right', { size: 30 }));
+    const picked = ctx.flags.get('pick');
+    const opts = S.question.options.map((o) => h('button', { class: 'm-bl-opt', type: 'button', role: 'radio', 'aria-checked': String(picked === o.id), dataset: { id: o.id } }, o.label));
+    opts.forEach((b) => b.addEventListener('click', () => {
+      opts.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      ctx.flags.set('pick', b.dataset.id);
+      ctx.answer({ trackingId: S.question.trackingId, response: b.dataset.id, result: 'neutral' });
+    }));
+    const ask = h('div', { class: 'm-bl-ask' }, h('p', { id: 'm-bl-q' }, S.question.text), h('div', { class: 'm-bl-opts', role: 'radiogroup', 'aria-labelledby': 'm-bl-q' }, opts));
+    const root = h('div', { class: 'm-bl', dataset: { still: String(still(ctx)) } }, h('div', { class: 'm-bl-row' }, bring, arrow(), gate, arrow(), leave), ask);
+    frame(ctx, 'bring', { kind: 'stage', head: {}, body: root });
+    // the moment plays by itself; Next opens when it has played (at once when still)
+    setTimeout(() => { ctx.complete(); ctx.unlockNext({ focus: false }); }, still(ctx) ? 0 : 2600);
+  },
+};
+
+/* ---------------------------------------------------------------- torch ------------------------------------------- */
+export const torch = {
+  scene: () => 'focus',
+  ground: () => ({ kind: 'darkblur' }),
+  // the files and their tags are the screen's targets (not counted, as a sort's cards)
+  words: (screen, { opt }) => [screen.instruction, screen.context, screen.labels.reachable, screen.labels.permitted, ...opt(screen.files.map((f) => f.name)),
+    ...opt([screen.labels.notAsked, screen.labels.published]), screen.sentence, screen.sub].filter(Boolean),
+  mount(ctx) {
+    const { screen: S } = ctx;
+    const R = S.radius || 150;
+    const lit = new Set(ctx.revisit ? S.files.map((f) => f.id) : ctx.flags.get('lit') || []);
+    const nR = h('b', {}, '0'), nP = h('b', {}, '0');
+    const counter = h('div', { class: 'm-torch-count', 'aria-live': 'polite' },
+      h('span', { class: 'm-torch-c' }, S.labels.reachable, nR), h('span', { class: 'm-torch-c', dataset: { kind: 'permitted' } }, S.labels.permitted, nP));
+    const drive = h('div', { class: 'm-torch-drive', tabindex: '0', role: 'group', 'aria-label': S.driveLabel });
+    const beam = h('div', { class: 'm-torch-beam', 'aria-hidden': 'true' });
+    const files = S.files.map((f) => {
+      const b = h('button', { class: 'm-torch-file', type: 'button', dataset: { id: f.id, lit: String(lit.has(f.id)), ok: String(!!f.permitted) } },
+        icon(f.icon || 'file-text', { size: 22 }), h('b', {}, f.name),
+        h('span', { class: 'm-torch-tag' }, f.permitted ? S.labels.published : S.labels.notAsked));
+      b.style.setProperty('--fx', f.x + '%'); b.style.setProperty('--fy', f.y + '%');
+      b.addEventListener('focus', () => lightAt(b));
+      b.addEventListener('click', () => lightAt(b));
+      return b;
+    });
+    const sentence = h('div', { class: 'm-torch-sentence', hidden: lit.size < S.files.length }, h('p', {}, S.sentence), h('small', {}, S.sub));
+    drive.append(beam, ...files);
+    drive.append(counter);
+    drive.append(sentence);
+    frame(ctx, 'torch', { kind: 'stage', head: { context: S.context }, body: drive });
+
+    let pos = { x: 0.5, y: 0.5 };
+    const place = () => { beam.style.setProperty('--bx', pos.x * 100 + '%'); beam.style.setProperty('--by', pos.y * 100 + '%'); };
+    const count = () => { nR.textContent = String(lit.size); nP.textContent = String(S.files.filter((f) => f.permitted && lit.has(f.id)).length); };
+    function test() {
+      const r = drive.getBoundingClientRect(); if (!r.width) return;
+      const s = r.width / drive.offsetWidth || 1; // the stage is scaled; work in its own pixels
+      const cx = pos.x * drive.offsetWidth, cy = pos.y * drive.offsetHeight;
+      let added = false;
+      files.forEach((b, i) => {
+        const f = S.files[i]; if (lit.has(f.id)) return;
+        const fx = b.offsetLeft + b.offsetWidth / 2, fy = b.offsetTop + b.offsetHeight / 2;
+        if (Math.hypot(fx - cx, fy - cy) < R) { lit.add(f.id); b.dataset.lit = 'true'; added = true; }
+      });
+      void s;
+      if (added) { if (!ctx.revisit) ctx.flags.set('lit', [...lit]); count(); if (lit.size === S.files.length) done(); }
+    }
+    function lightAt(b) { pos = { x: (b.offsetLeft + b.offsetWidth / 2) / drive.offsetWidth, y: (b.offsetTop + b.offsetHeight / 2) / drive.offsetHeight }; place(); test(); }
+    function done() {
+      setTimeout(() => { sentence.hidden = false; drive.dataset.done = 'true'; ctx.complete(); ctx.unlockNext({ focus: false }); }, still(ctx) ? 0 : 700);
+    }
+    drive.addEventListener('pointermove', (e) => { const r = drive.getBoundingClientRect(); pos = { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) }; place(); test(); });
+    drive.addEventListener('keydown', (e) => {
+      const d = { ArrowLeft: [-0.05, 0], ArrowRight: [0.05, 0], ArrowUp: [0, -0.08], ArrowDown: [0, 0.08] }[e.key];
+      if (!d || e.target !== drive) return; e.preventDefault();
+      pos = { x: Math.max(0, Math.min(1, pos.x + d[0])), y: Math.max(0, Math.min(1, pos.y + d[1])) }; place(); test();
+    });
+    place(); count();
+    drive.dataset.still = String(still(ctx));
+    if (lit.size === S.files.length) { sentence.hidden = false; drive.dataset.done = 'true'; ctx.complete(); ctx.unlockNext({ focus: false }); }
+    else ctx.need(S.need);
+  },
+};
+
+/* ---------------------------------------------------------------- doors ------------------------------------------- */
+// doors (D1, Noy approved the sketch 13 Dec 2026, planning/sketches/sketch-doors.html; made bigger and more visual
+// 14 Dec 2026, her note: "the text is very small; I prefer something more impressive and visual; the animation can be
+// more special"): four real doors in a row, heavier to the right: a name plate, panels, a handle, one bolt per level,
+// a keyhole from Internal on, a red hazard band on Restricted. A click turns the handle, slides the bolts back and
+// swings the door open on its hinge while light spills out; behind it the level (slides 12-15): definition, examples,
+// "Public AI tool?", controls, and who must sign (slide 16's approval column). All four open = slide 16's summary.
+// Next opens when every door was opened.
+export const doors = {
+  scene: () => 'focus',
+  ground: () => ({ kind: 'darkblur' }),
+  words: (screen, { opt }) => [screen.instruction, screen.context, screen.lead, ...screen.doors.map((d) => d.name),
+    ...opt(screen.doors.flatMap((d) => [d.def, d.ex, d.tool, d.controls, ...(d.sign || []), d.note])), screen.labels.tool, screen.labels.controls, screen.labels.sign].filter(Boolean),
+  mount(ctx) {
+    const S = ctx.screen;
+    const open = new Set(ctx.revisit ? S.doors.map((d) => d.id) : ctx.flags.get('open') || []);
+    const items = S.doors.map((d, i) => {
+      const lvl = i + 1;
+      const card = h('div', { class: 'm-door-card', id: `m-door-${d.id}` },
+        d.stop ? h('span', { class: 'm-door-stop' }, d.stop) : null,
+        h('h2', {}, d.name), h('p', { class: 'm-door-def' }, d.def), h('p', { class: 'm-door-ex' }, d.ex),
+        h('dl', {}, h('dt', {}, S.labels.tool), h('dd', {}, d.tool), h('dt', {}, S.labels.controls), h('dd', {}, d.controls)),
+        h('div', { class: 'm-door-sigs' }, h('span', { class: 'm-door-sigs-label' }, S.labels.sign),
+          h('span', { class: 'm-door-chips' }, (d.sign || []).map((s) => h('b', {}, s)), d.note ? h('em', {}, d.note) : null)));
+      const leaf = h('span', { class: 'm-door-leaf', 'aria-hidden': 'true' },
+        h('span', { class: 'm-door-plate' }, d.name),
+        h('span', { class: 'm-door-panel', dataset: { p: 'top' } }), h('span', { class: 'm-door-panel', dataset: { p: 'bottom' } }),
+        h('span', { class: 'm-door-bolts' }, Array.from({ length: lvl }, () => h('i'))),
+        h('span', { class: 'm-door-handle' }, h('i')),
+        lvl > 1 ? h('span', { class: 'm-door-keyhole' }) : null,
+        lvl === 4 ? h('span', { class: 'm-door-hazard' }) : null,
+        h('span', { class: 'm-door-cta' }, icon(lvl > 1 ? 'lock' : 'arrow-right', { size: 18 }), h('span', {}, S.labels.open)));
+      const btn = h('button', { class: 'm-door-btn', type: 'button', 'aria-expanded': String(open.has(d.id)), 'aria-controls': `m-door-${d.id}`, 'aria-label': `${S.labels.open}: ${d.name}` }, leaf);
+      const el = h('div', { class: 'm-door', dataset: { id: d.id, lvl: String(lvl), open: String(open.has(d.id)) } },
+        h('span', { class: 'm-door-light', 'aria-hidden': 'true' }), card, btn);
+      btn.addEventListener('click', () => {
+        if (open.has(d.id)) return;
+        open.add(d.id); el.dataset.open = 'true'; btn.setAttribute('aria-expanded', 'true');
+        if (!ctx.revisit) ctx.flags.set('open', [...open]);
+        // focus moves to the card so a keyboard learner reads what the door hid
+        card.setAttribute('tabindex', '-1'); setTimeout(() => card.focus({ preventScroll: true }), still(ctx) ? 0 : 1100);
+        check();
+      });
+      return { d, el, btn };
+    });
+    const row = h('div', { class: 'm-doors', dataset: { still: String(still(ctx)) } }, items.map((x) => x.el));
+    frame(ctx, 'doors', { kind: 'stage', head: { context: S.context, action: S.lead }, body: row });
+    if (!ctx.revisit && open.size === 0) ctx.ghost({ type: 'open', steps: () => [{ el: items[0].btn, tap: () => {}, hold: 900 }], restore: () => {} });
+    function check() {
+      if (open.size < S.doors.length) { ctx.need(S.need); return; }
+      setTimeout(() => { ctx.complete(); ctx.unlockNext({ focus: false }); }, still(ctx) ? 0 : 1400);
+    }
+    check();
+  },
+};
+/* ---------------------------------------------------------------- keyNote ----------------------------------------- */
+// keyNote (E3, 14 Dec 2026; Noy: "E3 does not stand out on its ground, I did not understand it; maybe the photo at the
+// side"): one idea, said once: the heading, one key line in the course's quote style, one small line under it, and a
+// sharp photo card beside it on a plain dark ground. A presentation screen.
+export const keyNote = {
+  scene: () => 'focus',
+  ground: () => ({ kind: 'deep' }),
+  words: (screen) => [screen.instruction, screen.keyLine, screen.line].filter(Boolean),
+  mount(ctx) {
+    const S = ctx.screen;
+    const fig = h('figure', { class: 'm-kn-photo' }, h('img', { src: S.figure.src, alt: S.figure.alt || '', style: null }));
+    fig.querySelector('img').style.objectPosition = S.figure.position || '50% 50%';
+    const body = h('div', { class: 'm-kn' }, h('p', { class: 'm-kn-key' }, S.keyLine), S.line ? h('p', { class: 'm-kn-line' }, S.line) : null);
+    frame(ctx, 'keyNote', { kind: 'focus', head: {}, body, aside: fig });
+    ctx.complete(); ctx.unlockNext({ focus: false });
+  },
+};
+
+/* ---------------------------------------------------------------- approverMap ------------------------------------- */
+// approverMap (F1, Noy approved the sketch 14 Dec 2026, planning/sketches/sketch-ch6.html): Practical tool 2 as a hub:
+// "Your data" in the middle, the seven core roles on the inner ring, the four situational ones on an outer dashed ring
+// (slides 22 to 28). A click on a role lights it and opens its card beside the hub: cares about, what to ask, what it
+// must not decide alone, the HR case. Next opens when every role was opened.
+export const approverMap = {
+  scene: () => 'focus',
+  ground: () => ({ kind: 'darkblur' }),
+  words: (screen, { opt }) => [screen.instruction, screen.context, screen.lead, screen.core, ...screen.roles.map((r) => r.name),
+    ...opt(screen.roles.flatMap((r) => [r.cares, r.ask, r.notAlone, r.hr])), ...opt(Object.values(screen.labels))].filter(Boolean),
+  mount(ctx) {
+    const S = ctx.screen;
+    const W = 640, H = 380, CX = 320, CY = 190, RI = 140, RX = 272, RY = 172;
+    const seen = new Set(ctx.revisit ? S.roles.map((r) => r.id) : ctx.flags.get('seen') || []);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'm-am-lines'); svg.setAttribute('aria-hidden', 'true');
+    const line = (x2, y2) => { const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); Object.entries({ x1: CX, y1: CY, x2, y2 }).forEach(([k, v]) => l.setAttribute(k, v)); return l; };
+    const ring = (rx, ry, cls) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse'); Object.entries({ cx: CX, cy: CY, rx, ry, class: cls }).forEach(([k, v]) => c.setAttribute(k, v)); return c; };
+    svg.append(ring(RX, RY, 'm-am-ring m-am-ring-out'), ring(RI, RI, 'm-am-ring'));
+    const core = S.roles.filter((r) => r.ring !== 'situ'), situ = S.roles.filter((r) => r.ring === 'situ');
+    // the core roles on the inner circle from the top; the situational ones at the outer oval's four diagonals, clear of them
+    const place = (list, rx, ry, angles) => list.map((r, i) => [r, CX + rx * Math.cos(angles[i]), CY + ry * Math.sin(angles[i])]);
+    const deg = (d) => (d * Math.PI) / 180;
+    const spots = [...place(core, RI, RI, core.map((_, i) => -Math.PI / 2 + (2 * Math.PI * i) / core.length)), ...place(situ, RX, RY, [-32, 32, 148, 212].map(deg))];
+    const count = h('p', { class: 'm-am-count', 'aria-live': 'polite' });
+    const card = h('div', { class: 'm-am-card', 'aria-live': 'polite', hidden: true });
+    const btns = spots.map(([r, x, y]) => {
+      const sp = line(x, y); sp.setAttribute('class', 'm-am-spoke'); svg.append(sp);
+      const b = h('button', { class: 'm-am-node', type: 'button', dataset: { id: r.id, ring: r.ring || 'core', seen: String(seen.has(r.id)) } },
+        h('span', {}, r.name));
+      b.style.left = (x / W) * 100 + '%'; b.style.top = (y / H) * 100 + '%';
+      b.addEventListener('click', () => open(r, b, sp));
+      return { r, b, sp };
+    });
+    const hub = h('div', { class: 'm-am-hub' }, svg, h('span', { class: 'm-am-core', 'aria-hidden': 'true' }, S.core), ...btns.map((x) => x.b));
+    const row = (label, text) => (text ? h('div', { class: 'm-am-row' }, h('b', {}, label), h('span', {}, text)) : null);
+    function open(r, b, sp) {
+      btns.forEach((x) => { x.b.dataset.on = String(x.b === b); x.sp.dataset.on = String(x.sp === sp); });
+      card.hidden = false;
+      card.replaceChildren(...[h('h2', {}, r.name), row(S.labels.cares, r.cares), row(S.labels.ask, r.ask), row(S.labels.notAlone, r.notAlone),
+        r.hr ? h('p', { class: 'm-am-hr' }, h('b', {}, S.labels.hr + ' '), r.hr) : null].filter(Boolean));
+      if (!seen.has(r.id)) { seen.add(r.id); b.dataset.seen = 'true'; if (!ctx.revisit) ctx.flags.set('seen', [...seen]); }
+      paint();
+    }
+    const paint = () => {
+      count.textContent = S.countLine.replace('{n}', seen.size).replace('{of}', S.roles.length);
+      if (seen.size === S.roles.length) { ctx.complete(); ctx.unlockNext({ focus: false }); } else ctx.need(S.need);
+    };
+    const body = h('div', { class: 'm-am', dataset: { still: String(still(ctx)) } }, hub, h('div', { class: 'm-am-side' }, card, h('p', { class: 'm-am-empty', hidden: false }, S.empty)));
+    frame(ctx, 'approverMap', { kind: 'stage', head: { context: S.context, action: S.lead, tools: [count] }, body });
+    const empty = body.querySelector('.m-am-empty');
+    new MutationObserver(() => { empty.hidden = !card.hidden; }).observe(card, { attributes: true, attributeFilter: ['hidden'] });
+    if (!ctx.revisit && seen.size === 0) ctx.ghost({ type: 'open', steps: () => [{ el: btns[0].b, tap: () => {}, hold: 900 }], restore: () => {} });
+    paint();
+  },
+};
+
+/* ---------------------------------------------------------------- the card as a file ------------------------------ */
+// The readiness card as one page (H2's "Open my card"): every row the learner filled, in the card's order, under the
+// homework's six parts (slide 39), so the file is the start of the Readiness Document, Part A. An HTML page the
+// learner opens in a new tab, prints or saves (no real identifying data: the note on the page says so).
+import { registerCardFile } from '../src/templates/caseCard.js?v=fe48dcf3';
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+registerCardFile((ctx) => {
+  const C = ctx.content.card, F = ctx.content.cardFile || {};
+  const val = (id) => ctx.store.get(C.rows.find((r) => r.id === id)?.store) || '';
+  const parts = (F.parts || []).map((p) => `<h2>${esc(p.title)}</h2>${p.rows.map((id) => { const r = C.rows.find((x) => x.id === id); return `<p><b>${esc(r.label)}:</b> ${esc(val(id)) || '<i>' + esc(F.empty) + '</i>'}</p>`; }).join('')}${p.add ? `<p class="add">${esc(p.add)}</p>` : ''}`).join('');
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(F.title)}</title><style>body{font:16px/1.5 Arial,sans-serif;color:#16293A;max-width:760px;margin:40px auto;padding:0 24px}h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;color:#2F6A72;margin:22px 0 6px;border-top:1px solid #E2DED6;padding-top:12px}.add{color:#55626C;font-style:italic}.note{background:#DCEEEC;padding:10px 12px;border-radius:8px}</style></head><body><h1>${esc(F.title)}</h1><p>${esc(F.sub)}</p><p class="note">${esc(F.note)}</p>${parts}</body></html>`;
+  const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  // the kit's button only shows the link: the page opens at once in a new tab (the click is the learner's)
+  window.open(url, '_blank');
+  return url;
+});

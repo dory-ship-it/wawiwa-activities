@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 170" role="img" aria-label="A workflow of five steps: research, brief, drafts, check, publish. You are at the brief and the check.">
+<rect width="600" height="170" rx="14" fill="#F3F6F7"/>
+<g font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+<g><rect x="14" y="44" width="96" height="58" rx="10" fill="#fff" stroke="#CFD9DD" stroke-width="2"/><text x="62" y="79" fill="#16293A">Research</text></g>
+<g><rect x="130" y="44" width="96" height="58" rx="10" fill="#E1EFEE" stroke="#3E868F" stroke-width="2.5"/><text x="178" y="79" fill="#16293A">Brief</text><circle cx="178" cy="128" r="14" fill="#255777"/><text x="178" y="133" fill="#fff" font-size="12">You</text></g>
+<g><rect x="246" y="44" width="96" height="58" rx="10" fill="#fff" stroke="#CFD9DD" stroke-width="2"/><text x="294" y="79" fill="#16293A">Drafts</text></g>
+<g><rect x="362" y="44" width="96" height="58" rx="10" fill="#E1EFEE" stroke="#3E868F" stroke-width="2.5"/><text x="410" y="79" fill="#16293A">Check</text><circle cx="410" cy="128" r="14" fill="#255777"/><text x="410" y="133" fill="#fff" font-size="12">You</text></g>
+<g><rect x="478" y="44" width="108" height="58" rx="10" fill="#fff" stroke="#CFD9DD" stroke-width="2"/><text x="532" y="79" fill="#16293A">Publish</text></g>
+</g>
+<g stroke="#3E868F" stroke-width="3" fill="none"><path d="M112 73h14M228 73h14M344 73h14M460 73h14"/></g>
+</svg>

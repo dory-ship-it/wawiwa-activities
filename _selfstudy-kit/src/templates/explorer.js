@@ -4,7 +4,9 @@
 //                  heading becomes the question and the tiles answer it (one question, two attempts).
 // Tracking: tiles = the field number of the first answer. Retries as retry events.
 import { h, fmt } from '../util.js?v=c6cd176a';
-import { glyph } from '../icons.js?v=c6cd176a';
+import { glyph, icon as lineIcon, isGlyph } from '../icons.js?v=c6cd176a';
+// kit 0.3.13: a tile's icon may name a glyph or a line icon of the set (check accepts both); glyph() alone drew a "?"
+const tileIcon = (name, size) => (isGlyph(name) ? glyph(name, { size, className: 'w-tile-icon' }) : lineIcon(name, { size, className: 'w-tile-icon' }));
 import { frame, arrowNav, paintAnswer } from './stage.js?v=c6cd176a';
 import { checkButton } from './decision.js?v=c6cd176a';
 
@@ -37,7 +39,7 @@ function tiles(ctx) {
   const sub = h('p', { class: 'w-task-sub', 'aria-live': 'polite' });
   const list = screen.tiles.map((t) => {
     const disc = h('span', { class: 'w-tile-disc', 'aria-hidden': 'true' });
-    const icon = h('span', { class: 'w-tile-icon-wrap', 'aria-hidden': 'true' }, glyph(t.icon, { size: 33.28, className: 'w-tile-icon' }));
+    const icon = h('span', { class: 'w-tile-icon-wrap', 'aria-hidden': 'true' }, tileIcon(t.icon, 33.28));
     const openTitle = h('b', { class: 'w-tile-open-title' }, t.title);
     const mark = h('span', { class: 'w-opt-mark w-tile-mark' });
     const title = h('b', { class: 'w-tile-title' }, t.title);
@@ -64,6 +66,15 @@ function tiles(ctx) {
     paintDisc(x);
   };
   const grid = h('div', { class: 'w-tiles', role: 'group', 'aria-labelledby': 'w-instruction', dataset: { interaction: '' } }, list.map((x) => x.btn));
+  // kit 0.3.12 (DM M4 L1 A1: three tiles left a band of 212 to 290 px): two or three tiles with no photo are few: they
+  // share the width, stand taller and centre in the body region (base.css)
+  if (list.length <= 3 && !list.some((x) => x.t.photo)) {
+    grid.dataset.few = 'true'; grid.style.setProperty('--tiles-n', String(list.length));
+    // (kit 0.3.13, DM M4 L1 A1 fresh-eyes: a big closed tile with its title only read empty and did not say it opens) the
+    // closed face shows the tile's icon over its title and a small cue line; both leave when it opens (base.css)
+    list.forEach((x) => x.btn.append(...[x.t.icon ? h('span', { class: 'w-tile-bigicon', 'aria-hidden': 'true' }, tileIcon(x.t.icon, 40)) : null,
+      h('span', { class: 'w-tile-cue', 'aria-hidden': 'true' }, ctx.ui.explorer?.cue)].filter(Boolean)));
+  }
   arrowNav(grid, { selector: '.w-tile', cols: 4 });
   grid.addEventListener('keydown', (e) => { if (e.key === 'Escape' && list.some((x) => x.btn.dataset.open === 'true')) { e.stopPropagation(); list.forEach((x) => flip(x, false)); } });
 
@@ -154,10 +165,11 @@ function tiles(ctx) {
     list.forEach((y) => y.btn.setAttribute('aria-disabled', 'true'));
     if (right) zones.setFeedback({ state: 'correct', text: x.t.feedback });
     else {
-      // the last attempt: the right tile is marked (the chosen one keeps its cross) and explained
+      // the last attempt: the right tile is marked (the chosen one keeps its cross); the card says why the
+      // learner's own pick is not it (INT-01, as decision, spotcard and video do; kit 0.3.6, EAI M3 L1)
       const k = list.find((y) => y.t.correct);
       paintAnswer(k.btn, 'correct', ui);
-      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.revealed, text: k.t.feedback });
+      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.revealed, text: x.t.feedback || k.t.feedback });
     }
     ctx.complete();
     ctx.unlockNext({ focus: true });

@@ -1,0 +1,4308 @@
+{
+ "$comment": "EAI M3 L1 self-study (Zero Trust AI Security Principles and Data Handling). Every word the learner sees. Build 1, 10 Dec 2026: the Opening and chapters 1 and 2 of planning/BOARD.md (approved 10 Dec 2026). The heavy screens O2 (the gate), A2 (the torch) and B1 (the hoop game) wait for their sketches (stage 4).",
+ "schemaVersion": 1,
+ "lesson": {
+  "id": "eai-m3l1-selfstudy",
+  "code": "M3L1",
+  "program": "Enterprise AI Implementation Specialist",
+  "module": "Module 3",
+  "title": "Zero Trust AI Security Principles and Data Handling",
+  "lang": "en",
+  "dir": "ltr",
+  "contentVersion": "Build 1, 10 Dec 2026: Opening and chapters 1 and 2 (without the sketch screens); kit 0.3.3",
+  "slice": [
+   "O1",
+   "O2",
+   "O3",
+   "O4",
+   "O5",
+   "W1",
+   "A1",
+   "A2",
+   "A3",
+   "W2",
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "W3",
+   "D1",
+   "D2",
+   "D3",
+   "G1",
+   "G2",
+   "D4",
+   "W4",
+   "E1",
+   "E2",
+   "E3",
+   "W5",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "W6",
+   "G3",
+   "G4",
+   "G4b",
+   "G5",
+   "W7",
+   "H1",
+   "H2",
+   "H3",
+   "H4",
+   "CHK",
+   "R1",
+   "END"
+  ],
+  "completion": {
+   "rule": "finish",
+   "passMark": 70,
+   "$comment": "Pass mark 70, one attempt, no retake (SCO-02)."
+  },
+  "lmsReport": {
+   "skip": []
+  }
+ },
+ "ui": {
+  "buttons": {
+   "check": "Check",
+   "hint": "Hint",
+   "continue": "Continue",
+   "open": "Open the home practice",
+   "play": "Play",
+   "replay": "Replay segment",
+   "close": "Close",
+   "resume": "Resume",
+   "startOver": "Start over",
+   "cancel": "Cancel",
+   "captionsOn": "Captions on",
+   "captionsOff": "Captions off",
+   "transcript": "Transcript",
+   "yes": "Yes",
+   "startLesson": "Start the lesson",
+   "showMe": "Show me how",
+   "openWorkbook": "Open the home practice",
+   "explore": "Explore",
+   "done": "Done",
+   "canAnswer": "I can answer",
+   "gap": "Gap",
+   "allDimensions": "All dimensions",
+   "nextItem": "Next: {name}",
+   "no": "No",
+   "nextQuestion": "Next question",
+   "finishCheck": "Finish the check",
+   "nextAnswer": "Next answer",
+   "retake": "Retake now",
+   "backToCheck": "Back to the check",
+   "openHomework": "Open the home practice",
+   "nextRound": "Next round",
+   "nextStage": "Show the next stage",
+   "nextSentence": "Show the next sentence",
+   "send": "Send",
+   "fillColumn": "Fill this column",
+   "why": "Why?",
+   "save": "Save",
+   "nextSituation": "Next situation",
+   "add": "Add an AI agent to the Northeast",
+   "part": "Next part",
+   "openLibrary": "Open the library",
+   "nextIdea": "Next idea",
+   "addAuto": "Add payment automation",
+   "nextCause": "Next cause",
+   "copy": "Copy",
+   "copied": "Copied",
+   "notYet": "Not yet",
+   "reopenWorkbook": "Open it again"
+  },
+  "attempts": {
+   "label": "Attempt {i} of {n}"
+  },
+  "ghost": {
+   "pickOne": "Pick one",
+   "pickTwo": "Pick two"
+  },
+  "header": "Module 3 · Lesson 1 · Zero Trust and Data Handling",
+  "moduleMap": {
+   "today": "Today",
+   "clickToOpen": "Click to open",
+   "label": "The two lessons of Module 3",
+   "status": {
+    "done": "done",
+    "today": "today, current",
+    "next": "to come"
+   }
+  },
+  "feedback": {
+   "correctPrefix": "Correct.",
+   "wrongPrefix": "Not quite.",
+   "oneOfTwo": "One of two.",
+   "revealed": "Not quite. Here is the right answer.",
+   "revealedPlaces": "Here are the right places.",
+   "allPlaced": "Every card is in its place.",
+   "allPlacedNow": "Every card is in its place now.",
+   "srCorrect": "Correct answer.",
+   "srWrong": "Incorrect answer.",
+   "srWrongFinal": "Incorrect answer.",
+   "srNeutral": "Answer recorded.",
+   "wrongBack": "The wrong ones went back. Place them again, then Check."
+  },
+  "footer": {
+   "previous": "Previous",
+   "next": "Next",
+   "locked": {
+    "single": "Next, locked until you check your answer",
+    "sortDeck": "Next, locked until every card is placed",
+    "video": "Next, locked until the video ends and every stop is answered",
+    "openWorkbook": "Next, locked until you open the workbook",
+    "bring": "Next, locked until you open all three rows",
+    "questionTiles": "Next, locked until you answer all four questions",
+    "questionCards": "Next, locked until you mark all six questions",
+    "dimensionMap": "Next, locked until you explore all eight dimensions",
+    "goalCards": "Next, locked until you open all five goal types",
+    "default": "Next, locked until you finish this screen",
+    "checklist": "Next, locked until you mark at least one challenge and press Done",
+    "revealTable": "Next, locked until you open all nine channels",
+    "quiz": "Next, locked until all three rounds are answered",
+    "builder": "Next, locked until all five columns are filled",
+    "client": "Next, locked until you answer the three questions of the client",
+    "caseFile": "Next, locked until you commit to an answer",
+    "podcast": "Next, locked until the audio ends",
+    "call": "Next, locked until the call ends",
+    "poll": "Next, locked until you choose",
+    "funnelCalc": "Next, locked until you change the number of sales once",
+    "dataTable": "Next, locked until all three rounds are answered",
+    "infographic": "Next, locked until you open four elements of the plan",
+    "fields": "Next, locked until every row has its card and is checked",
+    "check": "Next, locked until you finish the check",
+    "homeStop": "Next, locked until you open the home practice",
+    "last": "Next, locked: this is the last screen of the lesson",
+    "prep": "Next, locked until you save the pain you will follow",
+    "whys": "Next, locked until you reach the root cause",
+    "card": "Next, locked until you save your card",
+    "flowCompare": "Next, locked until you add the agent",
+    "reveal": "Next, locked until you open every part",
+    "whysPractice": "Next, locked until you reach the root",
+    "fishbone": "Next, locked until every cause is on its bone",
+    "pair": "Next, locked until you answer every situation",
+    "tiles": "Next, locked until you open all four categories",
+    "tenCards": "Next, locked until you turn your pains into cards",
+    "gate": "Next, locked until you see all three ideas",
+    "voices": "Next, locked until you answer every voice and the sentence",
+    "tiers": "Next, locked until you finish this screen",
+    "gauge": "Next, locked until every row has an answer",
+    "download": "Next, locked until you download your cards",
+    "aiFlags": "Next, locked until you flag every field that needs a fix",
+    "selfCheck": "Next, locked until every line has an answer",
+    "spotCard": "Next, locked until you check your answer",
+    "highlight": "Next, locked until you check your card"
+   },
+   "need": {
+    "single": "Choose an answer, then Check.",
+    "sortDeck": "Drag every card to continue.",
+    "video": "Watch to the end to continue.",
+    "stop": "Answer the question to go on.",
+    "openWorkbook": "Open the workbook to continue.",
+    "bring": "Open all three rows to continue.",
+    "questionTiles": "Answer all four questions to continue.",
+    "questionCards": "Mark all six questions to continue.",
+    "dimensionMap": "Explore all eight dimensions to continue.",
+    "goalCards": "Open all five goal types to continue.",
+    "default": "Finish this screen to continue.",
+    "checklist": "Mark at least one challenge, then press Done.",
+    "revealTable": "Open all nine channels to continue.",
+    "quiz": "Answer all three rounds to continue.",
+    "builder": "Fill all five columns to continue.",
+    "client": "Answer the three questions to continue.",
+    "caseFile": "Choose an answer, then Check.",
+    "podcast": "Listen to the end to continue.",
+    "call": "Answer the call and listen to the end to continue.",
+    "poll": "Choose one to continue.",
+    "funnelCalc": "Change the number of sales once to continue.",
+    "dataTable": "Answer all three rounds to continue.",
+    "infographic": "Open four elements to continue.",
+    "fields": "Choose a card for every row, then Check.",
+    "check": "Finish the check to continue.",
+    "homeStop": "Open the home practice to continue.",
+    "prep": "Write and save your pain for today.",
+    "whys": "Ask why until you reach the root cause.",
+    "card": "Fill the lit rows, then Save.",
+    "flowCompare": "Add the agent to see what happens.",
+    "reveal": "Open every part to continue.",
+    "whysPractice": "Pick the next why at every level.",
+    "fishbone": "Drag every cause onto its bone.",
+    "pair": "Answer every situation to continue.",
+    "tiles": "Open all four categories to continue.",
+    "tenCards": "Turn your pains into cards to continue.",
+    "gate": "Open the next idea to continue.",
+    "voices": "Answer every voice, then the sentence.",
+    "gauge": "Give every row a score, or Ask IT.",
+    "download": "Download your cards to continue.",
+    "aiFlags": "Flag every field that needs a fix.",
+    "selfCheck": "Answer every line to continue.",
+    "spotCard": "Click a card, then Check.",
+    "highlight": "Mark all four fields, then Check."
+   },
+   "needCards": "Place {n} more cards.",
+   "needCards1": "Place the last card.",
+   "upNext": "Up next: {what}",
+   "upNextChapter": "Up next: Chapter {n}, {title}",
+   "needLeft": "{n} more to go.",
+   "needLeft1": "One more to go.",
+   "needTiles": "{n} more to open.",
+   "needTiles1": "One more to open."
+  },
+  "marks": {
+   "yours": "Your answer",
+   "right": "Right answer"
+  },
+  "checkWhy": {
+   "pick": "Pick {n} first",
+   "one": "Choose one first",
+   "fields": "Fill every row first",
+   "reply": "Choose a reply first",
+   "row": "Click a row first",
+   "fishbone": "Drag every cause first",
+   "aiFlags": "Place every flag first",
+   "spotCard": "Click a card first",
+   "highlight": "Use all four markers first"
+  },
+  "progress": {
+   "card": "Card {i} of {n}",
+   "deck": "{i} of {n}",
+   "deckDone": "All {n} cards placed.",
+   "opened": "{i} of {n} opened",
+   "item": "{i} of {n}",
+   "question": "Question {i} of {n}",
+   "round": "Round {i} of {n}",
+   "turn": "Question {i} of {n}",
+   "situation": "Situation {i} of {n}"
+  },
+  "drag": {
+   "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+   "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+   "chosen": "{target} chosen. Press Enter to drop.",
+   "cancelled": "Cancelled."
+  },
+  "video": {
+   "kicker": "Video",
+   "stopKicker": "Stop {i} of {n}",
+   "ccChip": "CC",
+   "guiding": "Guiding question:",
+   "play": "Play",
+   "pause": "Pause",
+   "controls": "Video controls",
+   "seek": "Seek",
+   "seekText": "{t} of {d}",
+   "stopMarker": "Stop {i} at {t}",
+   "captions": "Captions",
+   "mute": "Mute",
+   "transcript": "Transcript",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen",
+   "stopLabel": "Stop {i} of {n} · {title}",
+   "pausedAt": "Paused at {t}",
+   "resume": "Resume video",
+   "resumeLocked": "Resume video, locked until the answer is correct",
+   "seekLimit": "Answer the stop first. The video continues after the right answer.",
+   "seekAhead": "You can move ahead only to the part you have already watched.",
+   "speed": "Playback speed {x} times. Press to change.",
+   "speedChip": "{x}×",
+   "speedMenu": "Playback speed",
+   "speedNormal": "Normal"
+  },
+  "rail": {
+   "label": "Chapters",
+   "openMenu": "Open chapters menu",
+   "steps": "Chapter steps",
+   "chapterOf": "Chapter {n} of {total}",
+   "stepStatus": {
+    "done": "done",
+    "current": "current step",
+    "next": "to come"
+   },
+   "dot": "{title}, {status}",
+   "status": {
+    "done": "complete",
+    "current": "in progress",
+    "locked": "not started",
+    "notInPilot": "coming in a later part"
+   },
+   "percent": "{p}%",
+   "done": "done",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen"
+  },
+  "saved": "Saved",
+  "notSaved": "Not saved",
+  "resumePrompt": "Welcome back. Pick up where you left off?",
+  "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+  "startOverLmsNote": "Answers already sent to your course record stay there.",
+  "videoResumeNote": "The video continues after the right answer.",
+  "sliceEnd": "End of the lesson.",
+  "newTabNote": "Opens in a new tab",
+  "smallScreenNote": "This lesson works best on a computer.",
+  "logoAlt": "Wawiwa",
+  "boot": {
+   "error": "The lesson could not load.",
+   "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+  },
+  "menu": {
+   "title": "Chapters",
+   "close": "Close chapters menu",
+   "kicker": "Module 2 · Lesson 3",
+   "complete": "{p}% complete",
+   "progressLabel": "Lesson progress",
+   "done": "Done",
+   "chapterLabel": "{title}, {status}",
+   "help": "Help",
+   "startOver": "Start over"
+  },
+  "coach": {
+   "open": "Open the coach",
+   "title": "Wawiwa AI Coach",
+   "close": "Close the coach",
+   "grip": "Move the coach. Arrow keys switch sides.",
+   "dockedLeft": "Coach on the left.",
+   "dockedRight": "Coach on the right.",
+   "lines": {
+    "idea": "Questions about this idea? Ask me.",
+    "practice": "Stuck? Ask me.",
+    "workbook": "Fill this part in the workbook, then come back here.",
+    "hello": "Hi, I'm here if you need me.",
+    "review": "Want to go over a question? Ask me.",
+    "locked": "No hints during the check.",
+    "own": "Working on your own card? Ask me."
+   },
+   "offlinePlaceholder": "Tips only for now",
+   "inputLabel": "Ask the coach",
+   "send": "Send",
+   "privacy": "Don't share personal info. The coach can make mistakes.",
+   "thinking": "The coach is thinking",
+   "cap": "That was your last live question for now.",
+   "hint": "Stuck? Ask me.",
+   "gotIt": "Got it",
+   "tipChip": "What do I do here?",
+   "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+   "demoOn": "O5",
+   "reviewQuestion": "Where do I start with this one?",
+   "locked": "No hints during the check. I'm back after you finish it.",
+   "openLocked": "Open the coach. Paused during the check."
+  },
+  "help": [
+   "Read the heading on each screen: it tells you what to do.",
+   "Feedback appears in a card under each task.",
+   "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+   "The videos and the audio stop for questions or have a transcript beside them.",
+   "Your place is saved. You can leave and come back."
+  ],
+  "dm": {
+   "$comment": "New UI copy for the DM lesson templates (pilotCopy, listed in planning/REPORT-P1.md).",
+   "rowClosed": "Click to see",
+   "rowOpen": "open",
+   "tileDone": "answered",
+   "tileLater": "In the workbook",
+   "chooseFirst": "Choose one first",
+   "boardLabel": "The four components",
+   "boardDone": "done",
+   "boardNow": "in progress",
+   "boardNext": "to come",
+   "visited": "explored",
+   "question": "The question",
+   "values": "Possible values",
+   "insight": "Required insight",
+   "dimensions": "Dimensions",
+   "mapHint": "Pick a dimension",
+   "opened": "opened",
+   "where": "Where the answer lives",
+   "newTab": "Opens in a new tab",
+   "seen": "I have seen this",
+   "example": "Example",
+   "youReply": "You",
+   "client": "Client",
+   "rightReply": "The right reply",
+   "caseFile": "Case file",
+   "yourAnswer": "Your answer",
+   "salesNeeded": "Sales you need",
+   "fewer": "One sale fewer",
+   "more": "One sale more",
+   "noCost": "no media cost",
+   "research": "Your research",
+   "plan": "The work plan",
+   "comesFrom": "Where it comes from",
+   "yourView": "Your view",
+   "filled": "filled",
+   "hiddenCell": "Click to see",
+   "showCase": "Show the case",
+   "backToAnswer": "Back to the answer",
+   "done": "done"
+  },
+  "chooseCard": "Choose a card",
+  "counter": "{n} / {max}",
+  "audio": {
+   "play": "Play",
+   "pause": "Pause",
+   "seek": "Seek",
+   "seekText": "{t} of {d}",
+   "speed": "Playback speed {x} times. Press to change.",
+   "speedChip": "{x}×",
+   "transcript": "Transcript",
+   "captions": "Captions",
+   "now": "Now",
+   "voiceA": "Voice one",
+   "voiceB": "Voice two",
+   "controls": "Audio controls",
+   "seekAhead": "You can move ahead only to the part you have already heard."
+  },
+  "warmup": {
+   "prompt": "Pick one. Any answer is fine.",
+   "guess": "Your guess"
+  },
+  "record": {
+   "empty": "Not written yet"
+  }
+ },
+ "links": {
+  "homework": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m3l1-home/"
+ },
+ "tooltips": {},
+ "characters": {},
+ "card": {
+  "title": "Your readiness card",
+  "back": "Back to your card",
+  "painLabel": "Your case",
+  "painFallback": "The case you described at the start",
+  "steps": [
+   {
+    "id": "pain",
+    "label": "Your case",
+    "rows": [
+     "pain"
+    ]
+   },
+   {
+    "id": "sources",
+    "label": "Sources",
+    "rows": [
+     "types",
+     "retrieves",
+     "answers",
+     "kept"
+    ]
+   },
+   {
+    "id": "levels",
+    "label": "Levels",
+    "rows": [
+     "levels"
+    ]
+   },
+   {
+    "id": "approvers",
+    "label": "Who approves",
+    "rows": [
+     "owners",
+     "approvers"
+    ]
+   },
+   {
+    "id": "controls",
+    "label": "Controls",
+    "rows": [
+     "controls",
+     "open"
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "id": "pain",
+    "label": "Case",
+    "store": "M3L1_CASE"
+   },
+   {
+    "id": "types",
+    "label": "What a user types",
+    "store": "M3L1_SRC_TYPES"
+   },
+   {
+    "id": "retrieves",
+    "label": "What it retrieves",
+    "store": "M3L1_SRC_RETRIEVES"
+   },
+   {
+    "id": "answers",
+    "label": "What it answers",
+    "store": "M3L1_SRC_ANSWERS"
+   },
+   {
+    "id": "kept",
+    "label": "Where it is kept",
+    "store": "M3L1_SRC_KEPT"
+   },
+   {
+    "id": "levels",
+    "label": "Level per source",
+    "store": "M3L1_LEVELS"
+   },
+   {
+    "id": "owners",
+    "label": "Data owners",
+    "store": "M3L1_OWNERS"
+   },
+   {
+    "id": "approvers",
+    "label": "Who approves",
+    "store": "M3L1_APPROVERS"
+   },
+   {
+    "id": "controls",
+    "label": "Controls",
+    "store": "M3L1_CONTROLS"
+   },
+   {
+    "id": "open",
+    "label": "Open questions",
+    "store": "M3L1_OPEN"
+   }
+  ],
+  "saveNote": "Your card is saved through the lesson. At the end you open it as one page, the start of your homework."
+ },
+ "cardFile": {
+  "title": "Readiness Document, Part A",
+  "sub": "From your readiness card, EAI Module 3, Lesson 1. Complete each part for your homework.",
+  "note": "Description level only: no real names, records, identifiers or files.",
+  "empty": "Not filled in yet",
+  "parts": [
+   {
+    "title": "1. Your case",
+    "rows": [
+     "pain"
+    ],
+    "add": "Add: the problem, the users, the architecture, Build vs Buy (3 to 4 sentences)."
+   },
+   {
+    "title": "2. Data-source inventory",
+    "rows": [
+     "types",
+     "retrieves",
+     "answers",
+     "kept"
+    ],
+    "add": "Add every source from your Module 1 architecture."
+   },
+   {
+    "title": "3. Classification table",
+    "rows": [
+     "levels"
+    ],
+    "add": "For each source: level, one sentence why, data owner, public AI tool yes / approval / no."
+   },
+   {
+    "title": "4. Stakeholder consultation map",
+    "rows": [
+     "owners",
+     "approvers"
+    ],
+    "add": "Check every role, even \"not relevant\"."
+   },
+   {
+    "title": "5. Minimum-controls checklist",
+    "rows": [
+     "controls"
+    ],
+    "add": "All ten controls: in place, in progress, or not yet checked."
+   },
+   {
+    "title": "6. Open questions",
+    "rows": [
+     "open"
+    ],
+    "add": "At least three."
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "id": "ch1",
+   "n": 0,
+   "title": "Opening",
+   "photo": {
+    "src": "assets/img/o1-course-cover.jpg",
+    "position": "70% 40%",
+    "temp": false,
+    "alt": "",
+    "source": "Implementor course cover, copied from EAI M2 L3 (its O1)"
+   },
+   "screens": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch2",
+   "n": 1,
+   "title": "Reachable, not allowed",
+   "photo": {
+    "src": "assets/img/ch1-shield.jpg",
+    "position": "40% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s18-hands-shield.jpg"
+   },
+   "screens": [
+    "W1",
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch3",
+   "n": 2,
+   "title": "Every arrow",
+   "photo": {
+    "src": "assets/img/ch2-typing-question.jpg",
+    "position": "62% 50%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch1-s02-typing-case.jpg"
+   },
+   "screens": [
+    "W2",
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch4",
+   "n": 3,
+   "title": "Four levels",
+   "photo": {
+    "src": "assets/img/ch3-levels.jpg",
+    "position": "40% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s18-people-shield.jpg"
+   },
+   "screens": [
+    "W3",
+    "D1",
+    "D2",
+    "D3",
+    "G1",
+    "G2",
+    "D4"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch5",
+   "n": 4,
+   "title": "Rules by region",
+   "photo": {
+    "src": "assets/img/ch5-world-map.jpg",
+    "position": "50% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "The W4 photo, blurred behind the panel"
+   },
+   "screens": [
+    "W4",
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch6",
+   "n": 5,
+   "title": "Who approves",
+   "photo": {
+    "src": "assets/img/ch6-hr-manager.jpg",
+    "position": "55% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch4-w3-people-phone.jpg (board F2)"
+   },
+   "screens": [
+    "W5",
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch7",
+   "n": 6,
+   "title": "The HR case",
+   "photo": {
+    "src": "assets/img/ch7-hr-demo.jpg",
+    "position": "55% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "The W6 photo, blurred behind the film and the panels"
+   },
+   "screens": [
+    "W6",
+    "G3",
+    "G4",
+    "G4b",
+    "G5"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch8",
+   "n": 7,
+   "title": "Hand it in",
+   "photo": {
+    "src": "assets/img/ch8-gate.jpg",
+    "position": "60% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "The W7 photo, blurred"
+   },
+   "screens": [
+    "W7",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "CHK",
+    "R1",
+    "END"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  }
+ ],
+ "screens": [
+  {
+   "id": "O1",
+   "chapter": "ch1",
+   "template": "title",
+   "styles": [
+    "long-title"
+   ],
+   "step": {
+    "verb": "Start",
+    "icon": "start"
+   },
+   "presentation": true,
+   "coach": {
+    "kind": "hello",
+    "tip": "Today you check your own case before anything gets built."
+   },
+   "hint": "Today you check your own case before anything gets built.",
+   "instruction": "Zero Trust AI Security Principles and Data Handling",
+   "kicker": "Module 3 · Lesson 1",
+   "sub": "Data readiness and security before the build",
+   "quote": "In enterprise AI, we never assume data is safe to use just because it is reachable.",
+   "start": "startLesson",
+   "photo": {
+    "src": "assets/img/o1-course-cover.jpg",
+    "position": "70% 40%",
+    "temp": false,
+    "alt": "",
+    "source": "Implementor course cover, copied from EAI M2 L3 (its O1)"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 1 (title, subtitle, quote)"
+   ]
+  },
+  {
+   "id": "O2",
+   "chapter": "ch1",
+   "template": "moduleMap",
+   "step": {
+    "verb": "Where you are",
+    "icon": "map"
+   },
+   "presentation": true,
+   "coach": {
+    "kind": "idea",
+    "tip": "Open the next lesson to see where this one leads."
+   },
+   "hint": "Open the next lesson to see where this one leads.",
+   "eyebrow": "Where you are",
+   "instruction": "The stop before the build",
+   "line": "Module 3 has two lessons, both self-study: a stop to check, before the build.",
+   "cue": false,
+   "ghost": {
+    "type": "tabs",
+    "target": "l2",
+    "delay": 1200
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "layout": "wide",
+   "styles": [
+    "calm"
+   ],
+   "stations": [
+    {
+     "id": "l1",
+     "n": "01",
+     "kicker": "Data and security",
+     "status": "today",
+     "open": true,
+     "format": "Self-study",
+     "text": "Today: is your case safe enough to build?"
+    },
+    {
+     "id": "l2",
+     "n": "02",
+     "kicker": "Prompt security",
+     "status": "next",
+     "format": "Self-study",
+     "text": "Next: prompt safety, injection and guardrails. Then the build, in Module 4."
+    }
+   ],
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 2 (course map: Module 1, Module 2, 3A.1 HERE, 3A.2, Build) and its note",
+    "Self-study mapping: M3 L1 and L2 self-study; the hub: M2 L5 the last self-study lesson before it (BRD-07)",
+    "Noy, 13 Dec 2026: the standard \"where are we today\" screen comes back (BRD-08)"
+   ]
+  },
+  {
+   "id": "O3",
+   "chapter": "ch1",
+   "template": "bringLeave",
+   "step": {
+    "verb": "Bring and leave",
+    "icon": "goals"
+   },
+   "presentation": true,
+   "coach": {
+    "kind": "idea",
+    "tip": "Watch what goes in and what comes out. Then answer the question below."
+   },
+   "hint": "Watch what goes in and what comes out. Then answer the question below.",
+   "instruction": "What you bring, what you leave with",
+   "bring": {
+    "title": "You bring",
+    "items": [
+     {
+      "label": "Your Canvas",
+      "tag": "Module 1"
+     },
+     {
+      "label": "Sources, owners, sensitivity",
+      "tag": "M1 L4",
+      "lit": true
+     },
+     {
+      "label": "AI architecture",
+      "tag": "M1 L5"
+     },
+     {
+      "label": "Stakeholders",
+      "tag": "Module 2"
+     }
+    ]
+   },
+   "gate": {
+    "reachable": "Reachable",
+    "permitted": "Permitted"
+   },
+   "leave": {
+    "title": "You leave with: Part A",
+    "items": [
+     {
+      "label": "Classification",
+      "tag": "Tool 1"
+     },
+     {
+      "label": "Who approves",
+      "tag": "Tool 2"
+     },
+     {
+      "label": "Controls",
+      "tag": "Tool 3"
+     },
+     {
+      "label": "Part B",
+      "tag": "next lesson",
+      "dim": true
+     }
+    ]
+   },
+   "question": {
+    "trackingId": "M3L1_O3_1",
+    "text": "Does your process touch more sensitive data than you thought?",
+    "options": [
+     {
+      "id": "a",
+      "label": "Yes"
+     },
+     {
+      "id": "b",
+      "label": "Not sure"
+     },
+     {
+      "id": "c",
+      "label": "No"
+     }
+    ]
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/hr-case-phone.jpg",
+    "position": "62% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch4-w3-people-phone.jpg (Noy, 10 Dec 2026: reuse the HR case pictures from M1 L4)"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_O3_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Remember",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slides 3 and 4 (Module 1 and 2 deliverables; slide 4 question to the room)",
+    "Slides 39, 41, 44 (Part A, the gate, the three tools), slide 42 (Part B next)",
+    "M1 L4 process frame fields 5 and 6 (sources, owners, sensitivity)",
+    "Noy approved the simpler sketch, 13 Dec 2026 (planning/sketches/sketch-opening.html)"
+   ]
+  },
+  {
+   "id": "O4",
+   "chapter": "ch1",
+   "template": "keyParts",
+   "step": {
+    "verb": "The HR case",
+    "icon": "learn"
+   },
+   "presentation": true,
+   "coach": {
+    "kind": "idea",
+    "tip": "The case you mapped in Module 1. Today it gets a security check."
+   },
+   "hint": "The case you mapped in Module 1. Today it gets a security check.",
+   "label": "The HR case",
+   "instruction": "The HR case from Module 1",
+   "parts": [
+    {
+     "id": "company",
+     "title": "The company",
+     "text": "About 400 employees.",
+     "case": "90 requests a month."
+    },
+    {
+     "id": "problem",
+     "title": "The problem",
+     "text": "HR answers the same questions.",
+     "case": "Leave, pension, expenses, overtime."
+    },
+    {
+     "id": "answer",
+     "title": "The answer",
+     "text": "An assistant answers from policy.",
+     "case": "Unusual cases go to a person."
+    }
+   ],
+   "caseToggle": "Show the details",
+   "caseLabel": "HR",
+   "photo": {
+    "src": "assets/img/hr-case-phone.jpg",
+    "position": "62% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch4-w3-people-phone.jpg (Noy, 10 Dec 2026: reuse the HR case pictures from M1 L4)"
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 32 (the HR case: ~400 employees, recurring questions on leave, pension, expense reimbursement, overtime; HR assistant, RAG + human escalation; configure/customize; Module 2 interviewed the HR manager and IT)",
+    "EAI M1 L4 V1 narration (\"HR gets about 90 requests a month\")",
+    "Lesson plan section 3 (the AS-IS: email, WhatsApp, in person)"
+   ]
+  },
+  {
+   "id": "O5",
+   "chapter": "ch1",
+   "template": "input",
+   "step": {
+    "verb": "Your case",
+    "icon": "write"
+   },
+   "styles": [
+    "wide-field"
+   ],
+   "coach": {
+    "kind": "own",
+    "tip": "One sentence is enough: the problem, and the AI solution you designed for it."
+   },
+   "hint": "One sentence is enough: the problem, and the AI solution you designed for it.",
+   "instruction": "Your own case, in one sentence",
+   "stage": {
+    "top": {
+     "kind": "line",
+     "text": "Open your Canvas, process frame, architecture and Module 2 interviews."
+    },
+    "bottom": {
+     "kind": "privacy",
+     "icon": "shield",
+     "text": "No names or identifying details.",
+     "action": "save"
+    }
+   },
+   "fields": [
+    {
+     "id": "case",
+     "label": "Your case",
+     "placeholder": "The problem, and the AI solution you designed",
+     "maxLength": 200,
+     "multiline": true,
+     "demo": "Sales reps lose time on call notes; an assistant drafts the summary",
+     "store": "M3L1_CASE",
+     "trackingId": "M3L1_O5_1"
+    }
+   ],
+   "saveWhenFilled": true,
+   "feedback": {
+    "saved": "Saved. Your readiness card starts here.",
+    "empty": "Write your case in a few words first."
+   },
+   "advance": "after-save",
+   "ground": {
+    "kind": "dots"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_O5_1",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 3 (\"Please take out your Canvas... You will use it throughout this lesson.\")",
+    "Slide 4 (Module 2 deliverables)",
+    "Slide 39 part 1 (case reminder)"
+   ]
+  },
+  {
+   "id": "W1",
+   "chapter": "ch2",
+   "template": "opener",
+   "presentation": true,
+   "step": {
+    "verb": "Overview",
+    "icon": "map"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Being able to open a file is one thing. Being allowed to use it is another."
+   },
+   "hint": "Being able to open a file is one thing. Being allowed to use it is another.",
+   "instruction": "Reachable, not allowed",
+   "label": "Zero Trust",
+   "number": "1",
+   "lead": "Being able to reach data is not the same as being allowed to use it.",
+   "points": [
+    {
+     "icon": "learn"
+    }
+   ],
+   "photo": {
+    "src": "assets/img/ch1-shield-opener.jpg",
+    "position": "92% 40%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s18-hands-shield.jpg, mirrored so the shield sits on the right (PHO-05, the opener card is on the left)"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 5 and its note (\"Reachable is not the same as permitted\")"
+   ]
+  },
+  {
+   "id": "A1",
+   "chapter": "ch2",
+   "template": "warmup",
+   "step": {
+    "verb": "Be honest",
+    "icon": "guess"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Any answer is fine. It is not scored."
+   },
+   "hint": "Any answer is fine. It is not scored.",
+   "instruction": "Have you ever pasted something from your case into a public AI tool without thinking twice?",
+   "panel": {
+    "title": "Be honest",
+    "chip": "Not scored"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "Yes, more than once"
+    },
+    {
+     "id": "b",
+     "label": "Once or twice"
+    },
+    {
+     "id": "c",
+     "label": "Never"
+    },
+    {
+     "id": "d",
+     "label": "I am not sure"
+    }
+   ],
+   "feedback": {
+    "verdict": "There is no right answer.",
+    "text": "This lesson is about the question to ask before you paste."
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch1-shield.jpg",
+    "position": "40% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s18-hands-shield.jpg"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_A1_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Remember",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "Lesson plan, slide 1 notes (the opening question to the room)"
+   ]
+  },
+  {
+   "id": "A2",
+   "chapter": "ch2",
+   "template": "torch",
+   "step": {
+    "verb": "Light it up",
+    "icon": "search"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Move the light over the drive. Everything it touches, the assistant can reach."
+   },
+   "hint": "Move the light over the drive. Everything it touches, the assistant can reach.",
+   "instruction": "What can the assistant reach?",
+   "context": "The HR case.",
+   "driveLabel": "The HR company's shared drive. Use the arrow keys, or Tab to each file.",
+   "radius": 150,
+   "labels": {
+    "reachable": "Reachable",
+    "permitted": "Permitted",
+    "notAsked": "Permitted? Not asked yet",
+    "published": "Published: yes"
+   },
+   "files": [
+    {
+     "id": "leave",
+     "name": "Leave policy",
+     "icon": "file-text",
+     "x": 12,
+     "y": 22
+    },
+    {
+     "id": "pension",
+     "name": "Pension policy",
+     "icon": "file-text",
+     "x": 35,
+     "y": 22
+    },
+    {
+     "id": "question",
+     "name": "An employee's question",
+     "icon": "speech",
+     "x": 58,
+     "y": 22
+    },
+    {
+     "id": "record",
+     "name": "Employee record",
+     "icon": "user",
+     "x": 80,
+     "y": 52
+    },
+    {
+     "id": "log",
+     "name": "Chat log",
+     "icon": "list",
+     "x": 52,
+     "y": 52
+    },
+    {
+     "id": "faq",
+     "name": "Published FAQ",
+     "icon": "world-www",
+     "x": 24,
+     "y": 52,
+     "permitted": true
+    }
+   ],
+   "sentence": "In enterprise AI, we never assume data is safe to use just because it is reachable.",
+   "sub": "Reachable is a fact. Permitted is a decision.",
+   "need": "Light up every file first",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch1-shield.jpg",
+    "position": "40% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s18-hands-shield.jpg"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 5 and its note (\"Reachable is not the same as permitted. Accessibility is a technical fact; permission is an organizational decision.\")",
+    "The files: the deck's own HR sources (slide 7: user input, internal documents, customer/employee data; slide 33: leave policy, pension policy, general employee question, specific employee record, published FAQ; lesson plan section 8: the chat log)",
+    "Published FAQ = Public (slide 33): the only one permitted"
+   ]
+  },
+  {
+   "id": "A3",
+   "chapter": "ch2",
+   "locked": "default",
+   "template": "explorer",
+   "variant": "tiles",
+   "layout": "tiles",
+   "styles": [
+    "photo-cards",
+    "one-row"
+   ],
+   "step": {
+    "verb": "Flip",
+    "icon": "explore"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Flip each card to see what Zero Trust does mean."
+   },
+   "hint": "Flip each card to see what Zero Trust does mean.",
+   "instruction": "Zero Trust is not distrust of people",
+   "context": "It means we make no assumptions about what is allowed to leak out.",
+   "ghost": {
+    "type": "open"
+   },
+   "advance": "after-all-opened",
+   "tiles": [
+    {
+     "n": 1,
+     "icon": "explore",
+     "title": "Paranoia toward employees?",
+     "back": "No. A structured, documented workflow.",
+     "photo": {
+      "src": "assets/img/tiles/myth-1-colleagues.jpg",
+      "position": "50% 40%"
+     }
+    },
+    {
+     "n": 2,
+     "icon": "explore",
+     "title": "Distrust of the team?",
+     "back": "No. No assumptions about permissions.",
+     "photo": {
+      "src": "assets/img/tiles/myth-2-team.jpg",
+      "position": "50% 35%"
+     }
+    },
+    {
+     "n": 3,
+     "icon": "explore",
+     "title": "Criticism of how you work?",
+     "back": "No. Verify and validate before use.",
+     "photo": {
+      "src": "assets/img/tiles/myth-3-tick.jpg",
+      "position": "60% 55%"
+     }
+    }
+   ],
+   "ground": {
+    "kind": "dots"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 6 (does NOT mean / DOES mean) and its note (pre-empt the defensive reaction)"
+   ]
+  },
+  {
+   "id": "W2",
+   "chapter": "ch3",
+   "template": "opener",
+   "presentation": true,
+   "step": {
+    "verb": "Overview",
+    "icon": "map"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "The question someone types and the answer the model gives are data too."
+   },
+   "hint": "The question someone types and the answer the model gives are data too.",
+   "instruction": "Every arrow",
+   "label": "Your architecture",
+   "number": "2",
+   "lead": "The question you type and the answer you get are data too.",
+   "points": [
+    {
+     "icon": "learn"
+    }
+   ],
+   "photo": {
+    "src": "assets/img/ch2-typing-question.jpg",
+    "position": "62% 50%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch1-s02-typing-case.jpg"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slides 7 and 8"
+   ]
+  },
+  {
+   "id": "B1",
+   "chapter": "ch3",
+   "template": "revealGame",
+   "mechanic": "hoops",
+   "styles": [
+    "big-score"
+   ],
+   "step": {
+    "verb": "Shoot",
+    "icon": "target"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Drag the ball to a hoop and let go"
+   },
+   "hint": "Drag the ball to a hoop and let go",
+   "instruction": "Every arrow is a security question",
+   "labels": {
+    "miss": "Missed. Drag the ball to a hoop and try again",
+    "open": "Throw at hoop {name}",
+    "back": "Back to the hoops"
+   },
+   "parts": [
+    {
+     "key": "data",
+     "label": "What travels here",
+     "icon": "file-text"
+    },
+    {
+     "key": "hr",
+     "label": "In the HR case",
+     "icon": "users"
+    },
+    {
+     "key": "question",
+     "label": "The security question",
+     "icon": "shield",
+     "tone": "key"
+    }
+   ],
+   "items": [
+    {
+     "id": "in",
+     "n": 1,
+     "name": "The question comes in",
+     "data": "What the user types: a question, sometimes with personal details.",
+     "hr": "An employee asks the assistant about leave.",
+     "question": "What is in it? Does it contain personal identifiers?",
+     "media": {
+      "kind": "arch",
+      "lit": 1,
+      "on": [
+       "employee",
+       "assistant"
+      ],
+      "names": {
+       "employee": "Employee",
+       "assistant": "HR assistant",
+       "source": "Policy documents",
+       "person": "HR, a person"
+      },
+      "alt": "The HR assistant: arrow 1, from the employee to the assistant."
+     }
+    },
+    {
+     "id": "read",
+     "n": 2,
+     "name": "It reads a source",
+     "data": "Internal documents and process data.",
+     "hr": "The assistant pulls the leave policy.",
+     "question": "Who authorized access to that source? What is its classification?",
+     "media": {
+      "kind": "arch",
+      "lit": 2,
+      "on": [
+       "assistant",
+       "source"
+      ],
+      "names": {
+       "employee": "Employee",
+       "assistant": "HR assistant",
+       "source": "Policy documents",
+       "person": "HR, a person"
+      },
+      "alt": "The HR assistant: arrow 2, from the assistant to the policy documents."
+     }
+    },
+    {
+     "id": "answer",
+     "n": 3,
+     "name": "It answers",
+     "data": "The model's output: the answer is data too.",
+     "hr": "The answer goes back to the employee.",
+     "question": "Where is it logged? Who can see it?",
+     "media": {
+      "kind": "arch",
+      "lit": 3,
+      "on": [
+       "assistant",
+       "employee"
+      ],
+      "names": {
+       "employee": "Employee",
+       "assistant": "HR assistant",
+       "source": "Policy documents",
+       "person": "HR, a person"
+      },
+      "alt": "The HR assistant: arrow 3, the answer back to the employee."
+     }
+    },
+    {
+     "id": "kept",
+     "n": 4,
+     "name": "It is kept or escalated",
+     "data": "The record, and the employee's details for the handover.",
+     "hr": "An unusual case goes to a person in HR.",
+     "question": "Who reviews it, and where does the record live?",
+     "media": {
+      "kind": "arch",
+      "lit": 4,
+      "on": [
+       "assistant",
+       "person"
+      ],
+      "names": {
+       "employee": "Employee",
+       "assistant": "HR assistant",
+       "source": "Policy documents",
+       "person": "HR, a person"
+      },
+      "alt": "The HR assistant: arrow 4, from the assistant to a person in HR."
+     }
+    }
+   ],
+   "summary": {
+    "title": "The four arrows, four questions",
+    "icon": "shield",
+    "cols": [
+     {
+      "key": "name",
+      "label": "Arrow"
+     },
+     {
+      "key": "question",
+      "label": "The security question"
+     }
+    ]
+   },
+   "keyLine": "Every arrow in your architecture is now a security question.",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch2-typing-question.jpg",
+    "position": "62% 50%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch1-s02-typing-case.jpg"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 8 (the four arrows and their questions) and its note (use the HR assistant: the retrieval step pulls HR policy docs; the answer step: where is it logged?)",
+    "Slide 7 (five data types: user input, internal documents, process data, customer/employee data, model output)",
+    "Noy approved the hoops sketch, 13 Dec 2026 (progress moved to the top right)"
+   ]
+  },
+  {
+   "id": "B2",
+   "chapter": "ch3",
+   "template": "caseCard",
+   "variant": "build",
+   "cardStep": "sources",
+   "step": {
+    "verb": "Your arrows",
+    "icon": "write"
+   },
+   "coach": {
+    "kind": "own",
+    "tip": "Follow one request through your own solution: what goes in, what it reads, what comes out, where it stays."
+   },
+   "hint": "Follow one request through your own solution: what goes in, what it reads, what comes out, where it stays.",
+   "instruction": "Walk the four arrows of your own solution",
+   "intro": "Now your case. These become the sources on your card.",
+   "fill": [
+    {
+     "row": "types",
+     "kind": "text",
+     "maxLength": 140,
+     "placeholder": "What a user types in",
+     "trackingId": "M3L1_B2_1"
+    },
+    {
+     "row": "retrieves",
+     "kind": "text",
+     "maxLength": 140,
+     "placeholder": "The documents or data it reads",
+     "trackingId": "M3L1_B2_2"
+    },
+    {
+     "row": "answers",
+     "kind": "text",
+     "maxLength": 140,
+     "placeholder": "What it gives back",
+     "trackingId": "M3L1_B2_3"
+    },
+    {
+     "row": "kept",
+     "kind": "text",
+     "maxLength": 140,
+     "placeholder": "Logs, records, who it goes to",
+     "trackingId": "M3L1_B2_4"
+    }
+   ],
+   "save": "save",
+   "feedback": {
+    "saved": "Saved on your card.",
+    "empty": "Fill the four lit rows first. A few words each is enough."
+   },
+   "ground": {
+    "kind": "deep"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_B2_1",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_B2_2",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_B2_3",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_B2_4",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 8 (the four arrows) and slide 37 step 01 (data-source inventory)",
+    "Class practice task 01"
+   ]
+  },
+  {
+   "id": "B3",
+   "chapter": "ch3",
+   "locked": "default",
+   "template": "explorer",
+   "variant": "tiles",
+   "layout": "tiles",
+   "styles": [
+    "photo-cards"
+   ],
+   "step": {
+    "verb": "Six principles",
+    "icon": "explore"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Open all six. Notice which ones are about the request, and which about the damage."
+   },
+   "hint": "Open all six. Notice which ones are about the request, and which about the damage.",
+   "instruction": "Six Zero Trust principles",
+   "context": "Never trust a request because it comes from inside. Verify identity, purpose and context every time.",
+   "ghost": {
+    "type": "open"
+   },
+   "tiles": [
+    {
+     "n": 1,
+     "icon": "explore",
+     "title": "Protect every resource",
+     "back": "Every resource is protected, wherever it lives: cloud, on-prem or a SaaS tool.",
+     "photo": {
+      "src": "assets/img/tiles/zt-1-cable.jpg",
+      "position": "60% 50%"
+     }
+    },
+    {
+     "n": 2,
+     "icon": "explore",
+     "title": "Authenticate every step",
+     "back": "Every communication is authenticated: not only at login, at every stage of the data flow.",
+     "photo": {
+      "src": "assets/img/tiles/zt-2-network.jpg",
+      "position": "70% 40%"
+     }
+    },
+    {
+     "n": 3,
+     "icon": "explore",
+     "title": "Judge each request",
+     "back": "Per-request access: each request is judged by identity and context, not by a general role.",
+     "photo": {
+      "src": "assets/img/tiles/zt-3-form.jpg",
+      "position": "40% 50%"
+     }
+    },
+    {
+     "n": 4,
+     "icon": "explore",
+     "title": "Least privilege",
+     "back": "Dynamic least privilege: give only what this task needs, and only for now.",
+     "photo": {
+      "src": "assets/img/tiles/zt-4-one-folder.jpg",
+      "position": "60% 50%"
+     }
+    },
+    {
+     "n": 5,
+     "icon": "explore",
+     "title": "Verify and log",
+     "back": "Continuous verification and logging: access is recorded and re-checked, not granted once.",
+     "photo": {
+      "src": "assets/img/tiles/zt-5-magnifier.jpg",
+      "position": "60% 45%"
+     }
+    },
+    {
+     "n": 6,
+     "icon": "explore",
+     "title": "Assume breach",
+     "back": "Design as if a breach will happen, and limit the blast radius.",
+     "photo": {
+      "src": "assets/img/tiles/zt-6-shield.jpg",
+      "position": "50% 45%"
+     }
+    }
+   ],
+   "advance": "after-all-opened",
+   "tracking": [],
+   "ground": {
+    "kind": "dots"
+   },
+   "sources": [
+    "M3 L1 deck slide 9 (the founding idea; NIST SP 800-207 as a mindset)",
+    "Slide 10 (six principles) and its note (anchor on #4 and #6)",
+    "FACTS: principle 6 follows the deck (\"Assume breach\"), not the plan"
+   ]
+  },
+  {
+   "id": "B4",
+   "chapter": "ch3",
+   "template": "decision",
+   "variant": "single",
+   "step": {
+    "verb": "Which one",
+    "icon": "decide"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "The sentence swaps one thing for another. What does it swap, and which principle does that?"
+   },
+   "hint": "The sentence swaps one thing for another. What does it swap, and which principle does that?",
+   "instruction": "Which principle is this?",
+   "layout": "stage-decision",
+   "stage": {
+    "top": {
+     "kind": "line",
+     "text": "Not \"he is from HR, so he is allowed\", but \"what does this task need?\"",
+     "highlight": "what does this task need?"
+    },
+    "bottom": {
+     "kind": "options",
+     "arrange": "stack"
+    }
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "Assume breach",
+     "correct": false,
+     "feedback": "Assume breach limits the damage when something goes wrong. The sentence is about what to give in the first place."
+    },
+    {
+     "id": "b",
+     "label": "Dynamic least privilege",
+     "correct": true,
+     "feedback": "It swaps a role for a task: give only what this task needs, and only for now."
+    },
+    {
+     "id": "c",
+     "label": "Protect every resource",
+     "correct": false,
+     "feedback": "That one is about where the data lives. The sentence is about how much access a request gets."
+    }
+   ],
+   "advance": "after-correct",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch2-typing-question.jpg",
+    "position": "62% 50%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch1-s02-typing-case.jpg"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_B4_1",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Understand",
+     "result": "graded"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 10 (six principles) and its note (anchor on #4: \"not 'he is from HR, so he is allowed', but 'what does this task need?'\")",
+    "Was B3's question (Noy, 14 Dec 2026: the question on the tiles did not look like the template; the last tile moved on before it could be read)"
+   ],
+   "taughtBy": "B3"
+  },
+  {
+   "id": "W3",
+   "chapter": "ch4",
+   "template": "opener",
+   "presentation": true,
+   "step": {
+    "verb": "Overview",
+    "icon": "map"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "One level for every source of your case, and one sentence of why."
+   },
+   "hint": "One level for every source of your case, and one sentence of why.",
+   "instruction": "Four levels",
+   "label": "Practical tool 1",
+   "number": "3",
+   "lead": "One level for every source, and one sentence of why.",
+   "points": [
+    {
+     "icon": "learn"
+    }
+   ],
+   "photo": {
+    "src": "assets/img/ch3-levels-opener.jpg",
+    "position": "70% 45%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s18-people-shield.jpg, mirrored so the subject sits on the right (PHO-05)"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 11 (data classification, Practical Tool #1) and its note"
+   ]
+  },
+  {
+   "id": "D1",
+   "chapter": "ch4",
+   "template": "doors",
+   "step": {
+    "verb": "Doors",
+    "icon": "lock"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Open each door. Watch the line under it: the heavier the door, the more people must sign."
+   },
+   "hint": "Open each door. Watch the line under it: the heavier the door, the more people must sign.",
+   "instruction": "Four levels: what does it take to pass?",
+   "context": "Most of the HR case sits behind door 2.",
+   "lead": "Open each door. Heavier doors need more signatures.",
+   "labels": {
+    "tool": "Public AI tool?",
+    "controls": "Controls",
+    "sign": "Who signs",
+    "open": "Open"
+   },
+   "need": "Open every door first",
+   "doors": [
+    {
+     "id": "public",
+     "name": "Public",
+     "def": "Authorized for external release.",
+     "ex": "The \"About\" page, a published vacation policy.",
+     "tool": "Yes, usually",
+     "controls": "Minimal",
+     "sign": [],
+     "note": "Usually no signature"
+    },
+    {
+     "id": "internal",
+     "name": "Internal",
+     "def": "Internal use only.",
+     "ex": "Full HR policies, an employee's question.",
+     "tool": "Depends: check first",
+     "controls": "Limited to the organization",
+     "sign": [
+      "Process owner / IT"
+     ]
+    },
+    {
+     "id": "confidential",
+     "name": "Confidential",
+     "def": "A leak would cause harm.",
+     "ex": "A CRM record, a contract, specific employee data.",
+     "tool": "No, not without approval",
+     "controls": "Access control, logging",
+     "sign": [
+      "Data owner",
+      "InfoSec / DPO"
+     ]
+    },
+    {
+     "id": "restricted",
+     "name": "Restricted",
+     "def": "Critical damage if exposed.",
+     "ex": "Credentials, security diagrams, board material.",
+     "tool": "No, never",
+     "controls": "Strict access, full audit",
+     "sign": [
+      "Senior management",
+      "InfoSec"
+     ],
+     "note": "Escalate. Do not go on alone.",
+     "stop": "STOP"
+    }
+   ],
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch3-levels.jpg",
+    "position": "40% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s18-people-shield.jpg"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slides 12-15 (one parameter table per level: definition, examples, public AI tool?, approval, controls) and slide 16 (the summary of the four levels, the slide \"you photograph\"; the most important columns: Public AI tool? and Approval needed)",
+    "Slide 13: \"This is where most of the HR case sits\" (Internal)",
+    "Slide 15: \"If your case needs it, that is itself an escalation signal\"",
+    "Noy approved the doors sketch, 13 Dec 2026 (planning/sketches/sketch-doors.html)"
+   ]
+  },
+  {
+   "id": "D2",
+   "chapter": "ch4",
+   "template": "decision",
+   "variant": "pair",
+   "styles": [
+    "big-still"
+   ],
+   "step": {
+    "verb": "Together",
+    "icon": "decide"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Look at what each one carries. Does the second one say anything about a person?"
+   },
+   "hint": "Look at what each one carries. Does the second one say anything about a person?",
+   "instruction": "Harmless alone, sensitive together",
+   "stage": {
+    "top": {
+     "text": "The HR case. Pick a level for each."
+    }
+   },
+   "layout": "wide",
+   "answerLabel": "Your answer",
+   "situations": [
+    {
+     "id": "s1",
+     "text": "The leave policy, alone. It was never published outside the company.",
+     "trackingId": "M3L1_D2_1",
+     "doneLabel": "Alone",
+     "image": {
+      "src": "assets/img/draw/policy-alone.svg",
+      "alt": "The leave policy document, alone.",
+      "prompt": "assets/img/prompts/draw-policy.txt",
+      "temp": false
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": "Internal",
+       "sub": "Internal use only",
+       "correct": true,
+       "feedback": "For use inside the company, never published: Internal."
+      },
+      {
+       "id": "b",
+       "label": "Public",
+       "sub": "Fine to leave the company",
+       "correct": false,
+       "feedback": "It looks harmless, but it was never formally published, so it is not Public: Internal."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "text": "The same policy, joined to an employee's message: \"I'm pregnant and want to know about maternity leave.\"",
+     "trackingId": "M3L1_D2_2",
+     "doneLabel": "Together",
+     "image": {
+      "src": "assets/img/draw/policy-plus-question.svg",
+      "alt": "The leave policy joined to an employee's personal message.",
+      "prompt": "assets/img/prompts/draw-policy.txt",
+      "temp": false
+     },
+     "options": [
+      {
+       "id": "a",
+       "label": "Internal",
+       "sub": "Like the policy alone",
+       "correct": false,
+       "feedback": "The policy alone is Internal, but the message adds sensitive personal information about one person."
+      },
+      {
+       "id": "b",
+       "label": "Confidential",
+       "sub": "A leak would harm someone",
+       "correct": true,
+       "feedback": "Together they are more sensitive than either one alone."
+      }
+     ]
+    }
+   ],
+   "advance": "after-correct",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch3-levels.jpg",
+    "position": "40% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s18-people-shield.jpg"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_D2_1",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": false,
+     "bloom": "Apply",
+     "result": "graded"
+    },
+    {
+     "id": "M3L1_D2_2",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slides 12 and 13 (Public: published; Internal: internal use only, not formally released) and slide 33 note",
+    "Lesson plan section 8 step 3 (the combination: \"I'm pregnant and want to know about maternity leave\" is more sensitive than either source alone) and section 10 (a question with sensitive content: Confidential)",
+    "Taught by D1 (the four levels)"
+   ],
+   "taughtBy": "D1"
+  },
+  {
+   "id": "D3",
+   "chapter": "ch4",
+   "template": "gameStage",
+   "step": {
+    "verb": "Play",
+    "icon": "flag"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Push each document onto the pad with its level. Ask who is allowed to see it."
+   },
+   "hint": "Push each document onto the pad with its level. Ask who is allowed to see it.",
+   "label": "Game",
+   "instruction": "The Archive: tag every document",
+   "play": "Play The Archive",
+   "game": {
+    "src": "../eai-m3l1-archive-game-v2/index.html",
+    "title": "The Archive, a game",
+    "poster": "assets/img/archive-v2-poster.jpg",
+    "files": []
+   },
+   "store": "gameArchive",
+   "unlockOnPlay": true,
+   "feedback": {
+    "done": "All tagged. Play again any time, or go on.",
+    "started": "Next is open. Press Esc to leave the game."
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": false,
+   "tracking": [],
+   "sources": [
+    "The Archive (eai-m3l1-archive-game, course game for this lesson, CRS-08): 8 documents onto the four levels of slide 16",
+    "Board C9, Noy approved placing it in the lesson (13 Dec 2026)"
+   ]
+  },
+  {
+   "id": "G1",
+   "chapter": "ch4",
+   "template": "keyColumns",
+   "step": {
+    "verb": "Never paste",
+    "icon": "shield"
+   },
+   "styles": [
+    "rows-in"
+   ],
+   "presentation": true,
+   "coach": {
+    "kind": "idea",
+    "tip": "If you cannot classify it with confidence, treat it as forbidden until someone approves."
+   },
+   "hint": "If you cannot classify it with confidence, treat it as forbidden until someone approves.",
+   "instruction": "Never paste these without approval",
+   "text": "",
+   "layout": "concept",
+   "columns": [
+    {
+     "id": "people",
+     "kind": "mess",
+     "title": "People and business",
+     "items": [
+      {
+       "term": "Personal identifiers",
+       "text": "",
+       "icon": "user"
+      },
+      {
+       "term": "Employee data",
+       "text": "",
+       "icon": "users"
+      },
+      {
+       "term": "Customer data",
+       "text": "",
+       "icon": "database"
+      },
+      {
+       "term": "Contracts, finance, legal",
+       "text": "",
+       "icon": "document"
+      },
+      {
+       "term": "Medical information",
+       "text": "",
+       "icon": "shield"
+      }
+     ]
+    },
+    {
+     "id": "systems",
+     "kind": "mess",
+     "title": "Systems and doubt",
+     "items": [
+      {
+       "term": "Passwords, API keys, tokens",
+       "text": "",
+       "icon": "key"
+      },
+      {
+       "term": "Source code",
+       "text": "",
+       "icon": "gear-broken"
+      },
+      {
+       "term": "Anything you cannot classify",
+       "text": "Treat it as forbidden",
+       "icon": "help-circle"
+      }
+     ]
+    }
+   ],
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch3-levels.jpg",
+    "position": "40% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s18-people-shield.jpg"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 30 (what must not be uploaded without explicit approval, ten items) and its note (\"if you cannot confidently classify it, treat it as forbidden until someone approves\"); confidential contracts, financial records and legal documents in one row"
+   ]
+  },
+  {
+   "id": "G2",
+   "chapter": "ch4",
+   "template": "flags",
+   "variant": "map",
+   "styles": [
+    "stamp"
+   ],
+   "step": {
+    "verb": "Stop it",
+    "icon": "label"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Read each line as if you were about to paste it. Which ones must not go in?"
+   },
+   "hint": "Read each line as if you were about to paste it. Which ones must not go in?",
+   "instruction": "Flag what must not go in",
+   "lead": "Someone in HR is about to paste this into a public AI tool. Four lines must not go in: click each one.",
+   "context": "In Module 2 an AI scanned your notes. Now you do the scanning.",
+   "layout": "flags",
+   "dragHelp": "helpFields",
+   "flagLabel": "Stop",
+   "flags": [
+    {
+     "id": "f1"
+    },
+    {
+     "id": "f2"
+    },
+    {
+     "id": "f3"
+    },
+    {
+     "id": "f4"
+    }
+   ],
+   "map": [
+    {
+     "n": 1,
+     "title": "Task",
+     "text": "Summarize this request and draft a reply",
+     "correct": false,
+     "feedback": "The task itself carries no data."
+    },
+    {
+     "n": 2,
+     "title": "Subject",
+     "text": "A question about my leave days",
+     "correct": false,
+     "feedback": "A general subject line names no one."
+    },
+    {
+     "n": 3,
+     "title": "From",
+     "text": "Anna Lee, employee no. 4471",
+     "correct": true,
+     "feedback": "A name and an employee number are personal identifiers."
+    },
+    {
+     "n": 4,
+     "title": "Contact",
+     "text": "anna.lee@company.example",
+     "correct": true,
+     "feedback": "An email address is a personal identifier."
+    },
+    {
+     "n": 5,
+     "title": "Message",
+     "text": "On sick leave since March, back surgery",
+     "correct": true,
+     "feedback": "Medical information of any kind stays out."
+    },
+    {
+     "n": 6,
+     "title": "Policy",
+     "text": "Published policy: 20 leave days a year",
+     "correct": false,
+     "feedback": "The published policy is Public: it may go in."
+    },
+    {
+     "n": 7,
+     "title": "System",
+     "text": "HR system API key: hr-live-93f…",
+     "correct": true,
+     "feedback": "Passwords, API keys and tokens never go into an AI tool."
+    },
+    {
+     "n": 8,
+     "title": "Tone",
+     "text": "Reply in a friendly, short tone",
+     "correct": false,
+     "feedback": "An instruction about tone carries no data."
+    }
+   ],
+   "feedbackCorrect": "The name, number, email, medical note and key stay out. The published policy may go in.",
+   "advance": "after-all-placed",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch3-paste.jpg",
+    "position": "55% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s18-tech-redact.jpg"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_G2_1",
+     "type": "choice",
+     "correctResponse": "3,4,5,7",
+     "multiple": true,
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 30 (the ten items); slide 12 (a published policy is Public)",
+    "Board C17: the paste scenario is an addition Noy approved (13 Dec 2026)"
+   ],
+   "taughtBy": "G1"
+  },
+  {
+   "id": "D4",
+   "chapter": "ch4",
+   "template": "caseCard",
+   "variant": "build",
+   "cardStep": "levels",
+   "step": {
+    "verb": "Your levels",
+    "icon": "write"
+   },
+   "coach": {
+    "kind": "own",
+    "tip": "Start from field 5 of your Module 1 process frame. One level per source, and one reason."
+   },
+   "hint": "Start from field 5 of your Module 1 process frame. One level per source, and one reason.",
+   "instruction": "Give each of your sources a level",
+   "intro": "Your sources from chapter 2, one level and one sentence each.",
+   "fill": [
+    {
+     "row": "levels",
+     "kind": "text",
+     "maxLength": 240,
+     "placeholder": "Source: level, because...",
+     "trackingId": "M3L1_D4_1"
+    }
+   ],
+   "save": "save",
+   "feedback": {
+    "saved": "Saved on your card.",
+    "empty": "Write at least one source with its level first."
+   },
+   "ground": {
+    "kind": "deep"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_D4_1",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 37 step 02 (a level and one sentence of reasoning per source); class practice task 02",
+    "M1 L4 process frame field 5 (sources, owner, sensitivity)"
+   ]
+  },
+  {
+   "id": "W4",
+   "chapter": "ch5",
+   "template": "opener",
+   "presentation": true,
+   "step": {
+    "verb": "Overview",
+    "icon": "map"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Awareness, not expertise: know that a rule may apply, and who to ask."
+   },
+   "hint": "Awareness, not expertise: know that a rule may apply, and who to ask.",
+   "instruction": "Rules by region",
+   "number": "4",
+   "lead": "Know that a rule may apply, and who to ask. Not the clause.",
+   "points": [
+    {
+     "icon": "learn"
+    }
+   ],
+   "photo": {
+    "src": "assets/img/ch5-world-map.jpg",
+    "position": "62% 50%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "Generated 14 Dec 2026 (FLUX.1 Krea, HF): a world map in turquoise lines on a dark glass wall, a woman at the right pointing; board W4 (A look)"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 17 (regulatory awareness: awareness, not expertise; know a rule may apply and escalate)",
+    "Lesson plan section 15 (no legal depth or clause citations)"
+   ]
+  },
+  {
+   "id": "E1",
+   "chapter": "ch5",
+   "template": "revealGame",
+   "mechanic": "memory",
+   "step": {
+    "verb": "Pairs",
+    "icon": "explore"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Turn two cards. When they match, read what the two mean together."
+   },
+   "hint": "Turn two cards. When they match, read what the two mean together.",
+   "context": "Five pairs: a law or idea, and what it means for you",
+   "instruction": "Turn two cards. Find the five pairs",
+   "lead": "Each pair you find opens: the two words, and what to do about them.",
+   "summary": {
+    "heading": "All five pairs",
+    "title": "Rules by region, in five pairs"
+   },
+   "keyLine": "Know that a rule may apply, and who to ask.",
+   "items": [
+    {
+     "id": "p1",
+     "n": 1,
+     "name": "Controller and Processor",
+     "faces": [
+      "Controller",
+      "Processor"
+     ],
+     "test": "Who decides, and who processes?",
+     "pair": [
+      {
+       "kicker": "Sets the purposes and means",
+       "word": "Controller",
+       "output": "Usually your organization.",
+       "example": ""
+      },
+      {
+       "kicker": "Processes on its behalf",
+       "word": "Processor",
+       "output": "Often the AI vendor.",
+       "example": ""
+      }
+     ],
+     "mistake": "Thinking the vendor answers for how you use the data.",
+     "words": "Controller · Processor",
+     "line": "The one distinction worth landing"
+    },
+    {
+     "id": "p2",
+     "n": 2,
+     "name": "GDPR and DPIA",
+     "faces": [
+      "GDPR",
+      "DPIA"
+     ],
+     "test": "When do you stop and ask?",
+     "pair": [
+      {
+       "kicker": "Europe's data law",
+       "word": "GDPR",
+       "output": "Fines up to 4% of global turnover or €20M, whichever is higher.",
+       "example": ""
+      },
+      {
+       "kicker": "An impact assessment",
+       "word": "DPIA",
+       "output": "When processing creates a high risk to people's rights.",
+       "example": ""
+      }
+     ],
+     "mistake": "Starting high-risk processing without the DPO.",
+     "words": "GDPR · DPIA",
+     "line": "A DPIA means: stop and involve the DPO"
+    },
+    {
+     "id": "p3",
+     "n": 3,
+     "name": "EU AI Act and high risk",
+     "faces": [
+      "EU AI Act",
+      "High risk"
+     ],
+     "test": "Does your AI touch a sensitive decision?",
+     "pair": [
+      {
+       "kicker": "Four risk tiers",
+       "word": "EU AI Act",
+       "output": "Unacceptable, high, limited, minimal.",
+       "example": ""
+      },
+      {
+       "kicker": "Employment, credit",
+       "word": "High risk",
+       "output": "Documentation, transparency and oversight duties.",
+       "example": ""
+      }
+     ],
+     "mistake": "Treating an HR decision tool like a chatbot.",
+     "words": "EU AI Act · high risk",
+     "line": "HR decisions can be high risk"
+    },
+    {
+     "id": "p4",
+     "n": 4,
+     "name": "USA and vendor contracts",
+     "faces": [
+      "USA",
+      "Contracts"
+     ],
+     "test": "Where is the data stored, and under what terms?",
+     "pair": [
+      {
+       "kicker": "No single federal law",
+       "word": "USA",
+       "output": "Sector laws (HIPAA, GLBA) and state laws (CCPA/CPRA).",
+       "example": ""
+      },
+      {
+       "kicker": "The main lever",
+       "word": "Contracts",
+       "output": "The vendor's terms decide where the data lives.",
+       "example": ""
+      }
+     ],
+     "mistake": "Assuming one rule covers every state.",
+     "words": "USA · contracts",
+     "line": "Read the vendor's terms"
+    },
+    {
+     "id": "p5",
+     "n": 5,
+     "name": "Asia-Pacific and the country",
+     "faces": [
+      "Asia-Pacific",
+      "The country"
+     ],
+     "test": "Which country, which rule?",
+     "pair": [
+      {
+       "kicker": "Varied",
+       "word": "Asia-Pacific",
+       "output": "PIPL, APPI, the PDPA family.",
+       "example": ""
+      },
+      {
+       "kicker": "Check it",
+       "word": "The country",
+       "output": "Localization and cross-border rules differ.",
+       "example": ""
+      }
+     ],
+     "mistake": "Moving data across a border without asking.",
+     "words": "Asia-Pacific · the country",
+     "line": "Check the country"
+    }
+   ],
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch5-world-map.jpg",
+    "position": "50% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "The W4 photo, blurred behind the panel"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 18 (Europe: GDPR, Controller and Processor, DPIA, the fine; the EU AI Act's four tiers, high-risk duties) and its note (Controller vs Processor is the one distinction worth landing; DPIA = stop and involve the DPO)",
+    "Slide 19 (USA: sectoral and state laws, vendor contracts the main lever; Asia-Pacific: PIPL, APPI, the PDPA family, check the country)",
+    "Noy approved the sketch (memory pairs in place of the board's bottles), 14 Dec 2026"
+   ]
+  },
+  {
+   "id": "E2",
+   "chapter": "ch5",
+   "template": "decision",
+   "variant": "single",
+   "step": {
+    "verb": "Who is who",
+    "icon": "decide"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Who sets the purpose of the processing, and who processes on its behalf?"
+   },
+   "hint": "Who sets the purpose of the processing, and who processes on its behalf?",
+   "instruction": "In GDPR terms, the vendor is...",
+   "layout": "stage-decision",
+   "stage": {
+    "top": {
+     "kind": "line",
+     "text": "The HR assistant runs on an external vendor's platform.",
+     "highlight": "external vendor"
+    },
+    "bottom": {
+     "kind": "options",
+     "arrange": "stack"
+    }
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "The Controller",
+     "correct": false,
+     "feedback": "The Controller sets the purposes and means of the processing: usually your organization, not the vendor."
+    },
+    {
+     "id": "b",
+     "label": "The Processor",
+     "correct": true,
+     "feedback": "It processes the data on your organization's behalf. Your organization stays the Controller."
+    },
+    {
+     "id": "c",
+     "label": "The data owner",
+     "correct": false,
+     "feedback": "The data owner is a person inside your organization who approves use of a source. The vendor only processes it."
+    }
+   ],
+   "advance": "after-correct",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch5-world-map.jpg",
+    "position": "50% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "The W4 photo, blurred behind the panel"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_E2_1",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 18 (Controller: sets purposes and means, usually the organization; Processor: processes on its behalf, often the AI vendor) and its note (Controller vs Processor is the one distinction worth landing)",
+    "Slide 23 (the data owner)"
+   ],
+   "taughtBy": "E1"
+  },
+  {
+   "id": "E3",
+   "chapter": "ch5",
+   "template": "keyNote",
+   "step": {
+    "verb": "Not legal advice",
+    "icon": "shield"
+   },
+   "presentation": true,
+   "coach": {
+    "kind": "idea",
+    "tip": "Your job is to recognize when, and to whom, a question goes. Not to answer it."
+   },
+   "hint": "Your job is to recognize when, and to whom, a question goes. Not to answer it.",
+   "instruction": "This lesson is not legal advice",
+   "keyLine": "You learn to recognize when, and to whom, a question must be escalated.",
+   "line": "Later in the course: the NIST AI RMF.",
+   "figure": {
+    "src": "assets/img/ch5-world-map.jpg",
+    "position": "62% 50%",
+    "alt": ""
+   },
+   "photo": false,
+   "ground": {
+    "kind": "deep"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 20 (the mandatory disclaimer: not legal advice; \"You are learning to recognize when, and to whom, a question must be escalated\")",
+    "Slide 21 (looking ahead: the NIST AI RMF, by name only)",
+    "Noy, 14 Dec 2026: E3 did not stand out on its ground and mixed two ideas; one key line, the photo beside it"
+   ]
+  },
+  {
+   "id": "W5",
+   "chapter": "ch6",
+   "template": "opener",
+   "presentation": true,
+   "step": {
+    "verb": "Overview",
+    "icon": "map"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Not \"is it worth it?\" but \"who must approve it?\"."
+   },
+   "hint": "Not \"is it worth it?\" but \"who must approve it?\".",
+   "instruction": "Who approves",
+   "label": "Practical tool 2",
+   "number": "5",
+   "lead": "Not \"is it worth it?\" but \"who must approve that this data is used at all?\"",
+   "points": [
+    {
+     "icon": "learn"
+    }
+   ],
+   "photo": {
+    "src": "assets/img/ch6-boardroom.jpg",
+    "position": "70% 50%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "Generated 14 Dec 2026 in the media session (FLUX.1 Krea, HF, seed 1974168628; prompt: assets/img/prompts/ch6-boardroom.txt): the HR company's meeting room, empty, from the side, a laptop with a teal glow on the right (board W5, B look); Noy approved it 14 Dec 2026; it replaced the EAI M2 L5 f4-boardroom-ready.jpg copy"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 22 (the stakeholder map, Practical Tool #2: not \"is this worthwhile?\" but \"who needs to approve that this data may be used at all?\")"
+   ]
+  },
+  {
+   "id": "F1",
+   "chapter": "ch6",
+   "template": "approverMap",
+   "step": {
+    "verb": "The map",
+    "icon": "users"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Open each role. Watch the line \"must not decide alone\": that is why you need more than one signature."
+   },
+   "hint": "Open each role. Watch the line \"must not decide alone\": that is why you need more than one signature.",
+   "instruction": "Who must approve your data?",
+   "context": "Practical tool 2",
+   "lead": "Click each role around your data.",
+   "core": "Your data",
+   "labels": {
+    "cares": "Cares about",
+    "ask": "Ask",
+    "notAlone": "Not alone",
+    "hr": "The HR case:"
+   },
+   "countLine": "{n} of {of} opened",
+   "need": "Open every role first",
+   "empty": "Click a role to see what it cares about, what to ask it, and what it must not decide alone.",
+   "roles": [
+    {
+     "id": "process",
+     "name": "Process owner",
+     "cares": "Time, service quality, efficiency.",
+     "ask": "Who actually holds this data?",
+     "notAlone": "Who may access the data.",
+     "hr": "The HR manager runs the process. That is not approval to use the data."
+    },
+    {
+     "id": "data",
+     "name": "Data owner",
+     "cares": "Formally accountable for a source.",
+     "ask": "May this source be used here, and how?",
+     "notAlone": "",
+     "hr": "Name one for every source of your case."
+    },
+    {
+     "id": "it",
+     "name": "IT / systems",
+     "cares": "Load, integration, access.",
+     "ask": "Where is this data stored today, and who already has access?",
+     "notAlone": "Connecting an external AI tool to an internal system.",
+     "hr": "IT confirms where the policy documents live."
+    },
+    {
+     "id": "ciso",
+     "name": "InfoSec / CISO",
+     "cares": "What happens if this leaks?",
+     "ask": "Does the tool meet our security requirements? How is access logged?",
+     "notAlone": "Approving a new AI tool for Internal data and above.",
+     "hr": "Is the vendor approved for Internal data?"
+    },
+    {
+     "id": "dpo",
+     "name": "Privacy / DPO",
+     "cares": "Do we have a lawful basis to process this data?",
+     "ask": "Do we need a DPIA? Any transfer or retention limits?",
+     "notAlone": "",
+     "hr": "Questions with sensitive personal content need a lawful basis."
+    },
+    {
+     "id": "legal",
+     "name": "Legal",
+     "cares": "Contracts, liability, terms.",
+     "ask": "Do the vendor's terms cover our requirements?",
+     "notAlone": "Signing a vendor engagement.",
+     "hr": ""
+    },
+    {
+     "id": "procurement",
+     "name": "Procurement",
+     "cares": "Reliability, terms, where data is stored.",
+     "ask": "Has the vendor passed a risk review before?",
+     "notAlone": "The final vendor approval.",
+     "hr": ""
+    },
+    {
+     "id": "hrteam",
+     "name": "HR",
+     "ring": "situ",
+     "cares": "Employee data.",
+     "ask": "Which employee data is included, and how is it protected?",
+     "notAlone": "",
+     "hr": ""
+    },
+    {
+     "id": "cs",
+     "name": "Customer service",
+     "ring": "situ",
+     "cares": "Customer data.",
+     "ask": "Which customer fields, and are they masked?",
+     "notAlone": "",
+     "hr": ""
+    },
+    {
+     "id": "finance",
+     "name": "Finance",
+     "ring": "situ",
+     "cares": "Financial data.",
+     "ask": "What is the sensitivity, and who signs off?",
+     "notAlone": "",
+     "hr": ""
+    },
+    {
+     "id": "senior",
+     "name": "Senior management",
+     "ring": "situ",
+     "cares": "The residual risk.",
+     "ask": "Who accepts the residual risk?",
+     "notAlone": "",
+     "hr": ""
+    }
+   ],
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch6-boardroom.jpg",
+    "position": "70% 50%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "Generated 14 Dec 2026 in the media session (FLUX.1 Krea, HF, seed 1974168628; prompt: assets/img/prompts/ch6-boardroom.txt): the HR company's meeting room, empty, from the side, a laptop with a teal glow on the right (board W5, B look); Noy approved it 14 Dec 2026; it replaced the EAI M2 L5 f4-boardroom-ready.jpg copy"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 22 (the stakeholder map around \"Your data\")",
+    "Slides 23 to 27 (process owner vs data owner; IT; InfoSec/CISO; Privacy/DPO; Legal; Procurement: cares about, ask, must not decide alone, the HR link)",
+    "Slide 28 (situational: HR, Customer Service, Finance, Senior management; \"this completes the eleven-role map\")",
+    "Noy approved the sketch, 14 Dec 2026"
+   ]
+  },
+  {
+   "id": "F2",
+   "chapter": "ch6",
+   "template": "decision",
+   "variant": "single",
+   "step": {
+    "verb": "Is it approval?",
+    "icon": "decide"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "She runs the process. Does she own the employee records?"
+   },
+   "hint": "She runs the process. Does she own the employee records?",
+   "instruction": "Is that approval to use the data?",
+   "layout": "stage-decision",
+   "stage": {
+    "top": {
+     "kind": "line",
+     "eyebrow": "The HR manager, the day after the interview",
+     "text": "\"I own this process. Go ahead and connect the employee records.\"",
+     "highlight": "connect the employee records"
+    },
+    "bottom": {
+     "kind": "options",
+     "arrange": "stack"
+    }
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "Yes. She owns the process, so she can approve.",
+     "correct": false,
+     "feedback": "Talking to the process owner is not approval to use the data. The records need their data owner."
+    },
+    {
+     "id": "b",
+     "label": "Not yet. Find the data owner of the employee records first.",
+     "correct": true,
+     "feedback": "Process owner and data owner are often different people."
+    },
+    {
+     "id": "c",
+     "label": "Yes, once IT confirms where the records are stored.",
+     "correct": false,
+     "feedback": "IT tells you where the data lives. It does not approve its use alone, and neither does the process owner."
+    }
+   ],
+   "advance": "after-correct",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch6-hr-manager.jpg",
+    "position": "55% 45%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch4-w3-people-phone.jpg (board F2)"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_F2_1",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 23 (business process owner vs data owner: \"talking to the process manager in Module 2 is NOT approval to use the data\"; the process owner must not decide alone who may access it) and its note (the most common homework mistake)",
+    "Slide 24 (IT must not decide alone)",
+    "Board C15: the HR manager's line is an addition Noy approved (12 Dec 2026)"
+   ],
+   "taughtBy": "W5"
+  },
+  {
+   "id": "F3",
+   "chapter": "ch6",
+   "template": "sortDeck",
+   "step": {
+    "verb": "The inbox",
+    "icon": "list"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Leaks and access go to security. A lawful basis, retention and transfer go to privacy."
+   },
+   "hint": "Leaks and access go to security. A lawful basis, retention and transfer go to privacy.",
+   "instruction": "Drag each question to the desk it belongs to",
+   "band": "Five questions reached you this week about the HR assistant.",
+   "layout": "sort-deck",
+   "columns": [
+    {
+     "id": "ciso",
+     "label": "InfoSec (CISO)",
+     "sub": "Leaks, access, the vendor's security",
+     "icon": "shield"
+    },
+    {
+     "id": "dpo",
+     "label": "Privacy (DPO)",
+     "sub": "Lawful basis, retention, transfer",
+     "icon": "person"
+    }
+   ],
+   "cards": [
+    {
+     "n": 1,
+     "text": "Does this vendor meet our security requirements?",
+     "column": "ciso",
+     "tag": "From the IT lead",
+     "feedback": {
+      "correct": "A vendor's security: the CISO.",
+      "wrong": "A vendor's security is the CISO's question."
+     }
+    },
+    {
+     "n": 2,
+     "text": "Is there a lawful basis for health details?",
+     "column": "dpo",
+     "tag": "From HR",
+     "feedback": {
+      "correct": "A lawful basis: the DPO.",
+      "wrong": "A lawful basis for personal data is privacy: the DPO."
+     }
+    },
+    {
+     "n": 3,
+     "text": "Do we need a DPIA before people use it?",
+     "column": "dpo",
+     "tag": "From Legal",
+     "feedback": {
+      "correct": "A DPIA means: involve the DPO.",
+      "wrong": "A DPIA is a privacy assessment: the DPO."
+     }
+    },
+    {
+     "n": 4,
+     "text": "How is access to the chat logs recorded?",
+     "column": "ciso",
+     "tag": "From the IT lead",
+     "feedback": {
+      "correct": "Access logging: the CISO.",
+      "wrong": "Who can read the logs, and how it is recorded: the CISO."
+     }
+    },
+    {
+     "n": 5,
+     "text": "How long do we keep the chats, and may they be stored abroad?",
+     "column": "dpo",
+     "tag": "From HR",
+     "feedback": {
+      "correct": "It sounds technical, but retention is privacy.",
+      "wrong": "It sounds technical, but retention and transfer are privacy: the DPO."
+     }
+    }
+   ],
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch6-boardroom.jpg",
+    "position": "70% 50%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "Generated 14 Dec 2026 in the media session (FLUX.1 Krea, HF, seed 1974168628; prompt: assets/img/prompts/ch6-boardroom.txt): the HR company's meeting room, empty, from the side, a laptop with a teal glow on the right (board W5, B look); Noy approved it 14 Dec 2026; it replaced the EAI M2 L5 f4-boardroom-ready.jpg copy"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_F3_1",
+     "type": "matching",
+     "correctResponse": "1.ciso,2.dpo,3.dpo,4.ciso,5.dpo",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 25 (InfoSec/CISO: what happens if this leaks; does the vendor/tool meet our security requirements; how is access logged)",
+    "Slide 26 (Privacy/DPO: lawful basis; DPIA; transfer or retention limits; CISO and DPO complementary but different)",
+    "Noy, 14 Dec 2026: the meeting-room scene repeats across lessons; the same five questions as an inbox to sort (the twist kept: retention sounds technical, it is privacy)"
+   ],
+   "taughtBy": "F1"
+  },
+  {
+   "id": "F4",
+   "chapter": "ch6",
+   "template": "caseCard",
+   "variant": "build",
+   "cardStep": "approvers",
+   "step": {
+    "verb": "Your approvers",
+    "icon": "write"
+   },
+   "coach": {
+    "kind": "own",
+    "tip": "Each source: its data owner, not the process owner, and who else to ask, with one question."
+   },
+   "hint": "Each source: its data owner, not the process owner, and who else to ask, with one question.",
+   "instruction": "Name who approves your data",
+   "intro": "Your sources, their owners, and the people you must ask.",
+   "fill": [
+    {
+     "row": "owners",
+     "kind": "text",
+     "maxLength": 200,
+     "placeholder": "Source: data owner",
+     "trackingId": "M3L1_F4_1"
+    },
+    {
+     "row": "approvers",
+     "kind": "text",
+     "maxLength": 240,
+     "placeholder": "Who to ask, and the question",
+     "trackingId": "M3L1_F4_2"
+    }
+   ],
+   "save": "save",
+   "feedback": {
+    "saved": "Saved on your card.",
+    "empty": "Fill both lit rows first. A few words each is enough."
+   },
+   "ground": {
+    "kind": "deep"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_F4_1",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_F4_2",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 37 step 03 (stakeholders: whom to consult and the concrete question); step 02 (a data owner, not just a process owner)"
+   ]
+  },
+  {
+   "id": "W6",
+   "chapter": "ch7",
+   "template": "opener",
+   "presentation": true,
+   "step": {
+    "verb": "Overview",
+    "icon": "map"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Watch the whole path once on the HR case, then take it to your own."
+   },
+   "hint": "Watch the whole path once on the HR case, then take it to your own.",
+   "instruction": "The HR case",
+   "number": "6",
+   "lead": "From the Canvas to data readiness, step by step.",
+   "points": [
+    {
+     "icon": "learn"
+    }
+   ],
+   "photo": {
+    "src": "assets/img/ch7-hr-demo.jpg",
+    "position": "70% 45%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "EAI M1 L4 photo l4/md1/ch4-hr-demo.jpg (board W6)"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 31 (the central demo: start point, map sources, classify and assign, set controls)"
+   ]
+  },
+  {
+   "id": "G3",
+   "chapter": "ch7",
+   "template": "video",
+   "step": {
+    "verb": "Watch",
+    "icon": "watch"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Watch for the row that looks harmless and is not."
+   },
+   "hint": "Watch for the row that looks harmless and is not.",
+   "instruction": "Watch: the HR case, step by step",
+   "title": "The HR case, step by step",
+   "guidingLabel": "Watch for:",
+   "guidingQuestion": "",
+   "showTitle": false,
+   "ghost": null,
+   "media": {
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1254919460/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=18a702cd97ec7bb3f503cb3a5f26380145bc84480ad6af4e6cf486170643c834",
+    "poster": "assets/video/m3l1-demo-v2-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/m3l1-demo-v2.en.vtt"
+     }
+    ],
+    "duration": 199.71,
+    "length": "3:20",
+    "temp": false,
+    "captionPlaces": []
+   },
+   "stops": [
+    {
+     "id": "stop1",
+     "cueId": "stop1",
+     "t": 95.1,
+     "question": "\"How many vacation days do I have left?\" Which row is right?",
+     "options": [
+      {
+       "id": "a",
+       "label": "Internal, with an identifier.",
+       "correct": true,
+       "feedback": "It is about one person, so it carries who is asking: not in a public AI tool as it is."
+      },
+      {
+       "id": "b",
+       "label": "Public. Anyone could ask it.",
+       "correct": false,
+       "feedback": "Public means officially published. This question carries who is asking."
+      },
+      {
+       "id": "c",
+       "label": "Internal, fine after HR or IT approval.",
+       "correct": false,
+       "feedback": "Unlike the policy, it carries who is asking."
+      },
+      {
+       "id": "d",
+       "label": "Restricted. Stop the project.",
+       "correct": false,
+       "feedback": "Restricted is for credentials or sensitive logs. This is Internal."
+      }
+     ],
+     "tracking": {
+      "id": "M3L1_G3_1",
+      "type": "choice",
+      "correctResponse": "a",
+      "scored": false,
+      "bloom": "Apply",
+      "result": "graded"
+     }
+    },
+    {
+     "id": "stop2",
+     "cueId": "stop2",
+     "t": 137.43,
+     "question": "Your Module 2 list has the HR manager and IT. Who joins it before this data is used?",
+     "options": [
+      {
+       "id": "a",
+       "label": "InfoSec (the CISO), Privacy (the DPO), and Legal with Procurement.",
+       "correct": true,
+       "feedback": "Each owns a question HR and IT cannot answer alone."
+      },
+      {
+       "id": "b",
+       "label": "No one. The HR manager already agreed in Module 2.",
+       "correct": false,
+       "feedback": "Talking to the process owner is not approval to use the data."
+      },
+      {
+       "id": "c",
+       "label": "Only IT again, to approve the vendor.",
+       "correct": false,
+       "feedback": "IT must not decide alone to connect an external AI tool."
+      }
+     ],
+     "tracking": {
+      "id": "M3L1_G3_2",
+      "type": "choice",
+      "correctResponse": "a",
+      "scored": false,
+      "bloom": "Apply",
+      "result": "graded"
+     }
+    }
+   ],
+   "advance": "after-video-end",
+   "production": {
+    "status": "final: m3l1-demo-v2 (film session local_14c0d8b3, approved by Noy 13 Dec 2026; Vimeo 1254919460)",
+    "length": "3:20"
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/video/m3l1-demo-v2-poster.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "The film's own poster (a dark office at night), blurred: a calm ground behind the film (MED-15; Noy, 14 Dec 2026: the busy photo behind the film confused)"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slides 31 to 35 (the central demo on the HR case) and the lesson plan section 8 (the combination line)",
+    "Stops: slide 33 row \"general employee question\"; slide 34 (who joins the Module 2 list)"
+   ]
+  },
+  {
+   "id": "G4",
+   "chapter": "ch7",
+   "template": "decision",
+   "variant": "selfcheck",
+   "styles": [
+    "quiet-check"
+   ],
+   "step": {
+    "verb": "Controls 1-5",
+    "icon": "check"
+   },
+   "coach": {
+    "kind": "own",
+    "tip": "Answer for your own case. Not yet is fine: it goes on your card as open."
+   },
+   "hint": "Answer for your own case. Not yet is fine: it goes on your card as open.",
+   "instruction": "Ten controls, part 1: the data",
+   "choices": [
+    "yes",
+    "notYet"
+   ],
+   "rows": [
+    {
+     "id": "c1",
+     "icon": "tag",
+     "text": "Every source classified?",
+     "trackingId": "M3L1_G4_1",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    },
+    {
+     "id": "c2",
+     "icon": "person",
+     "text": "A data owner for every source?",
+     "trackingId": "M3L1_G4_2",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    },
+    {
+     "id": "c3",
+     "icon": "users",
+     "text": "User roles identified?",
+     "trackingId": "M3L1_G4_3",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    },
+    {
+     "id": "c4",
+     "icon": "list",
+     "text": "Allowed and forbidden data defined?",
+     "trackingId": "M3L1_G4_4",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    },
+    {
+     "id": "c5",
+     "icon": "cloud",
+     "text": "Vendor or tool checked?",
+     "trackingId": "M3L1_G4_5",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    }
+   ],
+   "fixLine": "Each Not yet: an open item on your card.",
+   "advance": "after-all-answered",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch7-controls.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s20-tech-check.jpg (a check on a screen), blurred behind the ten controls"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_G4_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_G4_2",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_G4_3",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_G4_4",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_G4_5",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 29 (minimum controls before building, Practical Tool #3, ten items; here 1 to 5)",
+    "Board film check (13 Dec 2026): the film ends \"take the same four steps to your own case\", so the ten controls go on the learner's own case (CRK-15)"
+   ]
+  },
+  {
+   "id": "G4b",
+   "chapter": "ch7",
+   "template": "decision",
+   "variant": "selfcheck",
+   "styles": [
+    "quiet-check"
+   ],
+   "step": {
+    "verb": "Controls 6-10",
+    "icon": "shield"
+   },
+   "coach": {
+    "kind": "own",
+    "tip": "Answer for your own case. Not yet is fine: it goes on your card as open."
+   },
+   "hint": "Answer for your own case. Not yet is fine: it goes on your card as open.",
+   "instruction": "Ten controls, part 2: running",
+   "choices": [
+    "yes",
+    "notYet"
+   ],
+   "rows": [
+    {
+     "id": "c6",
+     "icon": "hand",
+     "text": "Human approval points defined?",
+     "trackingId": "M3L1_G4_6",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    },
+    {
+     "id": "c7",
+     "icon": "history",
+     "text": "Logging planned?",
+     "trackingId": "M3L1_G4_7",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    },
+    {
+     "id": "c8",
+     "icon": "document",
+     "text": "Model output handling defined?",
+     "trackingId": "M3L1_G4_8",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    },
+    {
+     "id": "c9",
+     "icon": "shield",
+     "text": "Escalation path to InfoSec or DPO?",
+     "trackingId": "M3L1_G4_9",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    },
+    {
+     "id": "c10",
+     "icon": "check",
+     "text": "Testing without real identifying data?",
+     "trackingId": "M3L1_G4_10",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    }
+   ],
+   "fixLine": "Each Not yet: an open item on your card.",
+   "advance": "after-all-answered",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch7-controls.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "EAI M1 L4 pilot photo l4/v2/ch6-s20-tech-check.jpg (a check on a screen), blurred behind the ten controls"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_G4_6",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_G4_7",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_G4_8",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_G4_9",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_G4_10",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 29 (minimum controls before building, Practical Tool #3, ten items; here 6 to 10)",
+    "Board film check (13 Dec 2026): the film ends \"take the same four steps to your own case\", so the ten controls go on the learner's own case (CRK-15)"
+   ]
+  },
+  {
+   "id": "G5",
+   "chapter": "ch7",
+   "template": "caseCard",
+   "variant": "build",
+   "cardStep": "controls",
+   "step": {
+    "verb": "Your controls",
+    "icon": "write"
+   },
+   "coach": {
+    "kind": "own",
+    "tip": "At least five controls, each in place or open, and who owns it."
+   },
+   "hint": "At least five controls, each in place or open, and who owns it.",
+   "instruction": "Write your controls",
+   "intro": "What is in place, what is open, and who owns it.",
+   "fill": [
+    {
+     "row": "controls",
+     "kind": "text",
+     "maxLength": 300,
+     "placeholder": "Control: in place or open, who owns it",
+     "trackingId": "M3L1_G5_1"
+    }
+   ],
+   "save": "save",
+   "feedback": {
+    "saved": "Saved on your card.",
+    "empty": "Write at least one control first."
+   },
+   "ground": {
+    "kind": "deep"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_G5_1",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 37 step 04 (at least five control items, in place vs open)",
+    "Slide 39 part 6 (at least three open questions)",
+    "Slide 35 (\"No need to reinvent: identify what already exists, and document it\")"
+   ]
+  },
+  {
+   "id": "W7",
+   "chapter": "ch8",
+   "template": "opener",
+   "presentation": true,
+   "step": {
+    "verb": "Overview",
+    "icon": "map"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Check your card, file it, and take it home."
+   },
+   "hint": "Check your card, file it, and take it home.",
+   "instruction": "Hand it in",
+   "number": "7",
+   "lead": "Three tools, one gate.",
+   "points": [
+    {
+     "icon": "learn"
+    }
+   ],
+   "photo": {
+    "src": "assets/img/ch8-gate.jpg",
+    "position": "72% 50%",
+    "temp": false,
+    "alt": "",
+    "place": "left-middle",
+    "source": "Generated 14 Dec 2026 (FLUX.1 Krea, HF): a half-open glass gate in a dark corridor, turquoise light beyond; board W7 (A look)"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 41 (the gate: Part A, then Part B, then the build) and slide 44 (three tools)"
+   ]
+  },
+  {
+   "id": "H1",
+   "chapter": "ch8",
+   "template": "decision",
+   "variant": "selfcheck",
+   "styles": [
+    "quiet-check"
+   ],
+   "step": {
+    "verb": "Three mistakes",
+    "icon": "decide"
+   },
+   "coach": {
+    "kind": "own",
+    "tip": "These are the three most common mistakes in this homework. Check your own card."
+   },
+   "hint": "These are the three most common mistakes in this homework. Check your own card.",
+   "instruction": "Check your card for three common mistakes",
+   "choices": [
+    "yes",
+    "notYet"
+   ],
+   "rows": [
+    {
+     "id": "m1",
+     "icon": "shield",
+     "text": "Every Internal source checked for hidden personal details?",
+     "trackingId": "M3L1_H1_1",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    },
+    {
+     "id": "m2",
+     "icon": "person",
+     "text": "A data owner, not only the process owner?",
+     "trackingId": "M3L1_H1_2",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    },
+    {
+     "id": "m3",
+     "icon": "document",
+     "text": "The model's answers in your sources too?",
+     "trackingId": "M3L1_H1_3",
+     "feedback": {
+      "yes": "",
+      "notYet": ""
+     }
+    }
+   ],
+   "fixLine": "Each Not yet: fix it in your file after this lesson.",
+   "advance": "after-all-answered",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch8-gate.jpg",
+    "position": "60% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "The W7 photo, blurred"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_H1_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_H1_2",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_H1_3",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 38 (three common mistakes: \"everything is internal\"; process owner = data owner; forgetting the model's output, which is data too and gets logged)"
+   ]
+  },
+  {
+   "id": "H2",
+   "chapter": "ch8",
+   "template": "caseCard",
+   "variant": "build",
+   "cardStep": "controls",
+   "step": {
+    "verb": "File it",
+    "icon": "write"
+   },
+   "coach": {
+    "kind": "own",
+    "tip": "At least three open questions. Then your card is filed, and you open it as one page."
+   },
+   "hint": "At least three open questions. Then your card is filed, and you open it as one page.",
+   "instruction": "Add your open questions, then file your card",
+   "intro": "The last row. Questions you cannot answer yet are part of the work.",
+   "fill": [
+    {
+     "row": "open",
+     "kind": "text",
+     "maxLength": 300,
+     "placeholder": "At least three open questions",
+     "trackingId": "M3L1_H2_1"
+    }
+   ],
+   "save": "save",
+   "feedback": {
+    "saved": "Saved on your card.",
+    "empty": "Write at least one open question first."
+   },
+   "finish": {
+    "stamp": {
+     "small": "Part A",
+     "big": "Ready"
+    },
+    "folder": "Readiness",
+    "title": "Your readiness card is filed",
+    "line": "Open it as one page: the start of your homework, Part A.",
+    "button": "Open my card",
+    "open": "Open the page again",
+    "done": "Opened. Save it or print it to PDF.",
+    "note": "Description only: no real names, records or identifiers."
+   },
+   "ground": {
+    "kind": "deep"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_H2_1",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 39 part 6 (at least three open questions)",
+    "Slide 40 (NO real identifying data, a graded item)",
+    "Slide 35 (open questions on the HR case)"
+   ]
+  },
+  {
+   "id": "H3",
+   "chapter": "ch8",
+   "template": "keyColumns",
+   "step": {
+    "verb": "Homework",
+    "icon": "workbook"
+   },
+   "presentation": true,
+   "coach": {
+    "kind": "idea",
+    "tip": "Your card already holds most of it. Turn it into the six parts."
+   },
+   "hint": "Your card already holds most of it. Turn it into the six parts.",
+   "instruction": "Homework: Readiness Document, Part A",
+   "text": "",
+   "layout": "concept",
+   "columns": [
+    {
+     "id": "parts",
+     "kind": "lean",
+     "title": "Six parts",
+     "items": [
+      {
+       "term": "Your case",
+       "text": "",
+       "icon": "document"
+      },
+      {
+       "term": "Every source",
+       "text": "",
+       "icon": "list"
+      },
+      {
+       "term": "Classification",
+       "text": "",
+       "icon": "tag"
+      },
+      {
+       "term": "Who to consult",
+       "text": "",
+       "icon": "users"
+      },
+      {
+       "term": "Minimum controls",
+       "text": "",
+       "icon": "shield"
+      },
+      {
+       "term": "Open questions",
+       "text": "",
+       "icon": "help-circle"
+      }
+     ]
+    },
+    {
+     "id": "before",
+     "kind": "lean",
+     "title": "Before you hand in",
+     "items": [
+      {
+       "term": "No real identifying data",
+       "text": "",
+       "icon": "x-square"
+      },
+      {
+       "term": "A data owner for each source",
+       "text": "",
+       "icon": "person"
+      },
+      {
+       "term": "Every stakeholder checked",
+       "text": "",
+       "icon": "check"
+      }
+     ]
+    }
+   ],
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch8-gate.jpg",
+    "position": "60% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "The W7 photo, blurred"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 39 (homework, Readiness Document Part A, six parts)",
+    "Slide 40 (the checklist before you submit; the no-real-data rule is a graded item)"
+   ]
+  },
+  {
+   "id": "H4",
+   "chapter": "ch8",
+   "template": "keyNote",
+   "step": {
+    "verb": "Next lesson",
+    "icon": "goals"
+   },
+   "presentation": true,
+   "coach": {
+    "kind": "hello",
+    "tip": "Today: what may enter the system at all. Next: how it is asked."
+   },
+   "hint": "Today: what may enter the system at all. Next: how it is asked.",
+   "instruction": "Next: Part B",
+   "keyLine": "Today: what may enter the system. Next lesson: prompt security, injection and the system prompt.",
+   "line": "Then the build, in Module 4.",
+   "figure": {
+    "src": "assets/img/ch8-gate.jpg",
+    "position": "60% 50%",
+    "alt": ""
+   },
+   "photo": false,
+   "ground": {
+    "kind": "deep"
+   },
+   "tracking": [],
+   "sources": [
+    "M3 L1 deck slide 42 (today: what may enter the system; next: prompt security, injection, the system prompt)",
+    "Slide 41 (the gate: Part A, Part B, then the build)"
+   ]
+  },
+  {
+   "id": "CHK",
+   "chapter": "ch8",
+   "template": "check",
+   "step": {
+    "verb": "Check",
+    "icon": "check"
+   },
+   "coach": {
+    "kind": "locked"
+   },
+   "instruction": "Choose one answer.",
+   "reviewInstruction": "Your answers, with feedback",
+   "layout": "wide",
+   "items": [
+    {
+     "id": "i1",
+     "icon": "speech",
+     "trackingId": "M3L1_CHK_1",
+     "stem": "An HR assistant gets read access to all of HR's folders \"to be safe\". Which principle does that break?",
+     "options": [
+      {
+       "id": "a",
+       "label": "Assume breach",
+       "correct": false,
+       "feedback": "Assume breach limits the damage. The problem here is how much access was given."
+      },
+      {
+       "id": "b",
+       "label": "Dynamic least privilege",
+       "correct": true,
+       "feedback": "Give only what this task needs, and only for now: not all of HR."
+      },
+      {
+       "id": "c",
+       "label": "Continuous verification",
+       "correct": false,
+       "feedback": "Checking again later does not fix access that was too wide from the start."
+      },
+      {
+       "id": "d",
+       "label": "Every resource is protected",
+       "correct": false,
+       "feedback": "The folders may be protected. The question is how much one tool may reach."
+      }
+     ]
+    },
+    {
+     "id": "i2",
+     "icon": "speech",
+     "trackingId": "M3L1_CHK_2",
+     "stem": "The full HR policy documents are Internal. Who approves using them in an AI tool?",
+     "options": [
+      {
+       "id": "a",
+       "label": "Nobody: they are internal anyway",
+       "correct": false,
+       "feedback": "Internal still needs a check before a public AI tool."
+      },
+      {
+       "id": "b",
+       "label": "The process owner or IT",
+       "correct": true,
+       "feedback": "Internal: approval by the process owner or IT, and access limited to the organization."
+      },
+      {
+       "id": "c",
+       "label": "Senior management with InfoSec",
+       "correct": false,
+       "feedback": "That is the approval for Restricted, not for Internal."
+      },
+      {
+       "id": "d",
+       "label": "The AI vendor",
+       "correct": false,
+       "feedback": "The vendor processes the data. It never approves its use."
+      }
+     ]
+    },
+    {
+     "id": "i3",
+     "icon": "speech",
+     "trackingId": "M3L1_CHK_3",
+     "stem": "A log file with passwords in it. May it go into a public AI tool?",
+     "options": [
+      {
+       "id": "a",
+       "label": "Yes, with the data owner's approval",
+       "correct": false,
+       "feedback": "Credentials are Restricted. Restricted never goes into a public AI tool."
+      },
+      {
+       "id": "b",
+       "label": "It depends on the tool",
+       "correct": false,
+       "feedback": "For Restricted it does not depend: the answer is no."
+      },
+      {
+       "id": "c",
+       "label": "No, never",
+       "correct": true,
+       "feedback": "Credentials are Restricted: never in a public AI tool. If your case needs it, escalate."
+      },
+      {
+       "id": "d",
+       "label": "Yes, after removing the names",
+       "correct": false,
+       "feedback": "The passwords stay in the file. Restricted never goes in."
+      }
+     ]
+    },
+    {
+     "id": "i4",
+     "icon": "speech",
+     "trackingId": "M3L1_CHK_4",
+     "stem": "In Module 2 you interviewed the HR manager, who runs the process. To use the employee records, what do you still need?",
+     "options": [
+      {
+       "id": "a",
+       "label": "Nothing more: she agreed",
+       "correct": false,
+       "feedback": "Talking to the process owner is not approval to use the data."
+      },
+      {
+       "id": "b",
+       "label": "The data owner's approval",
+       "correct": true,
+       "feedback": "The data owner approves whether and how a source is used."
+      },
+      {
+       "id": "c",
+       "label": "IT's approval alone",
+       "correct": false,
+       "feedback": "IT must not decide alone to connect an AI tool to an internal system."
+      },
+      {
+       "id": "d",
+       "label": "The vendor's terms",
+       "correct": false,
+       "feedback": "The terms matter to Legal and Procurement. They are not approval to use the data."
+      }
+     ]
+    },
+    {
+     "id": "i5",
+     "icon": "speech",
+     "trackingId": "M3L1_CHK_5",
+     "stem": "Which question goes to the DPO, not the CISO?",
+     "options": [
+      {
+       "id": "a",
+       "label": "Is access to the chat logs recorded?",
+       "correct": false,
+       "feedback": "Access logging is security: the CISO."
+      },
+      {
+       "id": "b",
+       "label": "Do we have a lawful basis for health details?",
+       "correct": true,
+       "feedback": "A lawful basis is privacy: the DPO."
+      },
+      {
+       "id": "c",
+       "label": "Does the vendor meet our security requirements?",
+       "correct": false,
+       "feedback": "A vendor's security is the CISO's question."
+      },
+      {
+       "id": "d",
+       "label": "What happens if this leaks?",
+       "correct": false,
+       "feedback": "Leaks are the CISO's first question."
+      }
+     ]
+    },
+    {
+     "id": "i6",
+     "icon": "speech",
+     "trackingId": "M3L1_CHK_6",
+     "stem": "Which one may go into a public AI tool without approval?",
+     "options": [
+      {
+       "id": "a",
+       "label": "An employee's email address",
+       "correct": false,
+       "feedback": "A personal identifier: never without approval."
+      },
+      {
+       "id": "b",
+       "label": "An API key",
+       "correct": false,
+       "feedback": "Passwords, API keys and tokens never go in."
+      },
+      {
+       "id": "c",
+       "label": "The published leave policy",
+       "correct": true,
+       "feedback": "Officially published: Public."
+      },
+      {
+       "id": "d",
+       "label": "A sick-leave note",
+       "correct": false,
+       "feedback": "Medical information of any kind stays out."
+      }
+     ]
+    }
+   ],
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch8-gate.jpg",
+    "position": "60% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "The W7 photo, blurred"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_CHK_1",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    },
+    {
+     "id": "M3L1_CHK_2",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    },
+    {
+     "id": "M3L1_CHK_3",
+     "type": "choice",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    },
+    {
+     "id": "M3L1_CHK_4",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    },
+    {
+     "id": "M3L1_CHK_5",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    },
+    {
+     "id": "M3L1_CHK_6",
+     "type": "choice",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "sources": [
+    "MAT-09: six items from the deck's own definitions: slide 10 (least privilege), slides 13 and 15 (Internal's approval; Restricted never), slide 23 (process owner is not the data owner), slides 25 and 26 (CISO vs DPO), slides 12 and 30 (what may not be uploaded)"
+   ]
+  },
+  {
+   "id": "R1",
+   "chapter": "ch8",
+   "template": "result",
+   "presentation": true,
+   "step": {
+    "verb": "Score",
+    "icon": "gauge"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Your score comes from the scored questions along the lesson. Review any chapter listed here."
+   },
+   "hint": "Your score comes from the scored questions along the lesson. Review any chapter listed here.",
+   "instruction": "You got {x} of {n} right",
+   "passNote": "Your score: {p} of 100. Pass mark: {pass}.",
+   "ringAlt": "Your score: {p} of 100",
+   "reviewLabel": "Review Chapter {n}",
+   "passed": {
+    "chip": "Passed",
+    "text": "You can tell what may go in, and who must approve it."
+   },
+   "notPassed": {
+    "chip": "Not passed",
+    "text": "Look again at what you missed before the next lesson."
+   },
+   "ground": {
+    "kind": "darkblur",
+    "tone": "soft"
+   },
+   "photo": {
+    "src": "assets/img/ch8-gate.jpg",
+    "position": "60% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "The W7 photo, blurred"
+   },
+   "tracking": [],
+   "sources": [
+    "SCO-02: pass mark 70, one attempt"
+   ]
+  },
+  {
+   "id": "END",
+   "chapter": "ch8",
+   "template": "end",
+   "step": {
+    "verb": "Finish",
+    "icon": "finish"
+   },
+   "presentation": true,
+   "coach": {
+    "kind": "hello",
+    "tip": "Take it home, and run it on your own case today."
+   },
+   "hint": "Take it home, and run it on your own case today.",
+   "instruction": "Lesson complete",
+   "accent": "complete",
+   "passed": {
+    "chip": "Passed"
+   },
+   "notPassed": {
+    "chip": "Not passed"
+   },
+   "advance": "none",
+   "tracking": [],
+   "next": "Your homework: the Readiness Document, Part A, from your card.",
+   "photo": {
+    "src": "assets/img/o1-course-cover.jpg",
+    "position": "70% 40%",
+    "temp": false,
+    "alt": "",
+    "source": "Implementor course cover, copied from EAI M2 L3 (its O1)"
+   },
+   "sources": [
+    "M3 L1 deck slide 43 (the quote again: \"Take it home, and run it on your own case today\")",
+    "Slide 39 (the homework)"
+   ]
+  }
+ ]
+}

@@ -3,8 +3,10 @@
 // Boot error strings come from content ui.boot; if the content file itself cannot load,
 // from the <template id="boot-fallback"> copy in index.html (kept equal by tools/check.mjs).
 import { boot } from './engine.js?v=c6cd176a';
+import { freshPage } from './fresh.js?v=c6cd176a';
 
-boot(document.getElementById('app')).catch((err) => {
+// kit 0.3.14: an old cached page reloads once to the server's newer one before anything starts
+freshPage(import.meta.url, 'src/main.js').then(() => boot(document.getElementById('app'))).catch((err) => {
   const strings = err.ui && err.ui.boot ? err.ui.boot : fallbackStrings();
   const box = document.getElementById('boot-error');
   const line1 = document.createElement('p');

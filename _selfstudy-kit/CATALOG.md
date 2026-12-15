@@ -166,6 +166,9 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - For: the opening screen (O1). Dark, the photo under its veil, no footer: programme line, h1, the quote,
   and a Start button that goes to the next screen. The Start button is red (`.w-start` on `--wl-red`): with the logo, the
   one allowed red (LAY-12; kit 0.3.2, Noy 8 Dec 2026).
+- The photo (kit 0.3.9, BRD-02): the course's own cover, always: leave `photo` out (the kit's `assets/covers/<profile>.jpg`,
+  framed as the approved titles; DM fades it in from the right). Never a new photo. The next screen is `moduleMap`; the
+  lesson's own opening (a film, bring, goals) comes after it. `npm run check` fails otherwise.
 - Crack: the lesson opens: the course, the lesson, its one promise (a frame screen) > title.
 - Profiles: eai, dm.
 - Fields: `start`* (a key of `ui.buttons`), `program`, `kicker` (shown as "program · kicker"), `sub` (line
@@ -282,7 +285,7 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Profiles: dm.
 - Fields: `stages`* (list of strings), `more`* (a key of `ui.buttons`), `box` `{ label, keyLine, lines }` or
   `board` `{ nodes, tick }` (one of the two is required), `flow: "row"` (a row of steps; the box comes after
-  the last one), `eyebrow`.
+  the last one; at most four stages: six wrap to two rows and push the box off the stage, use the list, kit 0.3.12, DM M4 L1 A3), `eyebrow`.
 - Kind: Presentation in use (S35 has `presentation: true`; the template never unlocks Next). Words: 35, or 45
   with `presentation: true`. DM profile option: `compact`. `variant: "summary"` on S35 is not read by the code.
 - Used: DM S35.
@@ -559,7 +562,10 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   none twice (`check` lists them); about 640 px wide is enough. Kit 0.3.4, a task on the ground: "Show me how" in the
   head's right slot, the tiles from the top of the body region, their feedback card under them.
 - Kind: Graded `choice` with a question (the tile's number, `"8"`); Not tracked without. Words: 35.
-- Used: EAI S07 (with photos from kit 0.3.4), EAI M2 L5 D1.
+- Feedback (kit 0.3.6, INT-01): a wrong pick shows that tile's own `feedback` (why it is not the answer), also after the
+  last try under "Not quite. Here is the right answer." with the right tile marked; so every wrong tile needs a
+  `feedback` that says why it is not it, and the right tile's says why it is.
+- Used: EAI S07 (with photos from kit 0.3.4), EAI M2 L5 D1, EAI M3 L1 B3.
 - Rules: explorer tiles, questionTiles and goalCards are merged into one tiles type; for new lessons it looks like flip cards
   (LIBRARY-DECISIONS; CRK-09). Kit 0.3.1: the flip look is the default (the option `plain-tiles` keeps the old one), no
   "3 of 8 opened" counter; an opened tile keeps its check and reopens on a click, a tap, Enter or Space (INT-18). Kit 0.3.3:
@@ -590,9 +596,51 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   the row's line.
 - Kind: Not tracked. Words: 35.
 - Used: DM S15 (with media on six rows, kit 0.2.5).
-- Rules: revealTable and bring are merged into one "table that opens": Noy likes the idea, not the look; it needs a new look for
-  new lessons (CRK-09). Rows with media follow LAY-27. An opened row stays open (INT-18).
+- Rules: revealTable and bring are merged into one "table that opens": Noy likes the idea, not the look; the new look for
+  new lessons is `openTable` (kit 0.3.7, CRK-09). Rows with media follow LAY-27. An opened row stays open (INT-18).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S15&review=1`
+
+#### caseCard
+- For: the learner's own case, built step by step through the lesson on one card (CRK-21): each step's screen opens the
+  card where it was left, adds that step's fields, Save; the last step files it (kit 0.3.10; from EAI M2 L3's Opportunity
+  Card, approved round 3, 25 Nov 2026, and EAI M3 L1's readiness card).
+- Crack: the learner applies each chapter to their own case, and the case must feel like one growing thing > caseCard.
+- Profiles: eai (dm: possible, not yet styled for its light grounds).
+- Fields: `content.card` `{ title, back, painLabel, painFallback, steps: [{ id, label, rows }], rows: [{ id, label, store
+  }], library: { label }, saveNote }` (shared by every card screen; the first step's first row is the case shown in the
+  box). A screen: `cardStep`* (a step id), `intro` (the line over the card; default `card.back`), `instruction`* (the h1),
+  `fill` `[{ row, kind: text | select, options, placeholder, maxLength, trackingId, library }]`, `save` (a `ui.buttons`
+  key), `note`, `feedback` `{ saved, empty }`, `hint`, `finish` `{ stamp: { small, big }, folder, title, line, button,
+  open, done, note }` (the last step; `button` only when the lesson registers its file maker: `registerCardFile(fn)` from
+  its own module). Style `card-return`: a card already started comes in where it stays.
+- Look: the head in the flow (the small line, the h1 with its turquoise rule), the card 32 px under it; the tab, the steps
+  column (no block of its own, LAY-36), the paper. base.css `w-oc-`. `cardDoc()`, `folder()` exported for a lesson's own
+  screen that shows the card (EAI M2 L3 tenCards).
+- Kind: Not scored; each field is tracked as its own interaction (`trackingId`, result neutral). Words: the line, the
+  fields' labels, the note (35).
+- Used: EAI M3 L1 B2, D4 (moving to it); EAI M2 L3 E4, G2, H5, I2 (its own `card.js` until its next pass).
+
+#### openTable
+- For: "the table that opens", the new look (kit 0.3.7; DM M4 L1 O3, D4, F1; sketch t1 to t3 approved by Noy, 13 Dec
+  2026). The merge of bring and revealTable (CRK-09) for NEW lessons; the built lessons keep theirs.
+- Crack: a slide's table or columns that open (what you bring, what today adds, what it feeds; feed, decide, measure) >
+  openTable; a worked example in rows > openTable `rows`.
+- Profiles: dm, eai.
+- Fields: `variant` (`columns` default, `rows`), `columns`* (or `rows`*) `[{ id, n, name, count, lines, open }]` (`lines`:
+  strings or `{ lead, text }`, the lead bold; `count`: the closed card's line, default "{n} things"; `open: true`: open on
+  arrival), `marks` `[{ id, column, title, lines: [a, b] }]` (a line may be `{ text, lead }`: the lead bold after it),
+  `keyLine` (under the table once all are open), `instruction`*, `context`, `lead`, `hint`, `ghost`, `labels`, `ground`
+  (any: light, or `deep` / plain / darkblur).
+- Look: columns side by side with chevrons; closed: a solid pale card (never dashed, LAY-29), "+" disc, name, count; open:
+  white, the number and name in a header, its lines; the newest open column has the teal top edge. A mark: the amber "!"
+  on its column's header; its callout under the table from that column to the right edge, its pointer at the column.
+  Rows: the same family, one row per item (closed: "+", name, count; open: the name left, the lines in a row right).
+  2 to 4 columns, 2 to 9 rows. The columns fill the region and give room to the callout and key line, never below their
+  own lines. Look: base.css `w-ot-`, tokens `--wl-ot-*`; strings `ui.openTable`.
+- Kind: Not tracked; Next after every column (row) and every mark. Words: 35 (a table kept word for word from the slide
+  states its own `words` allowance, as the DM lessons do).
+- Used: DM M4 L1 O3, D4, F1 (being built).
+- See it: the test copy screens T37A, T37B, T37R (kit 0.3.7 CHANGELOG); DM M4 L1 once built.
 
 #### goalCards
 - For: coloured cards in a row; a click opens the card's line under the row. Next after all.
@@ -698,7 +746,7 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   card's tiles in order, each showing `item[key]`; `as: "chips"` shows a list as chips; `tone: "key"` is the lit tile;
   without `parts` the card shows the item's `text`), `summary` `{ title, icon, cols: [{ key, label }] }` (the table's
   columns, `name` or a part key, lists joined with commas; without it: name and the last part), `keyLine` (under the
-  table), `mechanic` (`"bottles"`, the default and the only one so far), `backdrop` `{ src, alt }` (the game's
+  table), `mechanic` (`"bottles"`, the default; `"memory"`, kit 0.3.7, below), `backdrop` `{ src, alt }` (the game's
   picture, drawn to the panel's height), `rail` `{ y, from, to }` or `slots` `[{ x, y }]` (where the items stand, in
   the mechanic's canvas units, 1232 x 552 for bottles: on the backdrop's plank; without them the mechanic spaces them
   itself), `labels` (this screen's strings over `ui.revealGame`, e.g. `back`, `seeAll`, `open`, `miss`), `hint`,
@@ -716,6 +764,18 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   (`ui.footer.locked.revealGame`), the classes `br-*` > `w-rg-*` (`w-md-*` for the media), `data-dim` > `data-item`,
   the actions `rangeBack` / `rangeDone` > `revealBack` / `revealDone`, the lesson's `--br-*` tokens > `--wl-rg-*` and
   `--wl-md-*`.
+- Next (kit 0.3.8): after every item is open AND the summary was seen once (the last card leads to it; the summary
+  button pulses until used; the line beside Next names it). INT-17.
+- **Mechanic `memory`** (kit 0.3.7; DM M4 L1 B0, sketch approved 13 Dec 2026): memory pairs. For a few pairs of terms
+  that are confused with each other (2 to 6 pairs). Each item: `faces` `[word, word]`* (the two cards), `n`, `name`, `test`
+  (the question that tells them apart), `pair` `[{ kicker, word, output, example }, x2]` (the dialog's two columns),
+  `media` (one piece, any kind, `image` for a real picture), `mistake` (the beginner's mistake strip), `words` and `line`
+  (the summary column). Screen: `instruction`*, `context`, `lead`, `summary` `{ heading, title, top, head, text }` (item
+  keys; defaults test, words, line), `keyLine`, `labels` over `ui.revealGame.memory`. Words: the board counts the faces;
+  each dialog counts as a presentation view (45): keep the two examples to one line each. The ground is the chapter
+  photo dark and blurred (default). Look: base.css `w-mp-`, tokens `--wl-mp-*`.
+- A DOM mechanic: a module exporting `{ dom: true, mount(ctx, { ui, list, parts }) }` owns the whole screen (frame, cards,
+  dialog, summary, flags 'v' for the found ids, completion).
 - A new mechanic (claw, balloons, capsules, scratch cards): one module in `src/reveal/<name>.js` exporting `{ size,
   slots(n), keyBox(item), create(api) }` (`src/reveal/bottles.js` documents each), added to `MECHANICS` in
   `src/templates/revealGame.js` (or `registerMechanic` from a lesson's own template module). It draws the canvas and

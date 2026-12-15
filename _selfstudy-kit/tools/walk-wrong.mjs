@@ -153,13 +153,39 @@ async function act(st) {
       const check = document.querySelector('[data-action="check"]');
       if (check && !check.disabled) { check.click(); return 'checked'; }
       const card = t === 'sortDeck' ? document.querySelector('.w-deck-card:not([inert])') : [...document.querySelectorAll('.w-label-card')].find((c) => !c.hidden);
-      const targets = [...document.querySelectorAll(t === 'sortDeck' ? '.w-drop' : '.w-target')].filter((x) => !x.inert);
+      // (kit 0.3.10, EAI M3 L1 G2: a placed flag stays clickable in two-check mode and a click sends it back to the tray,
+      // so the wrong path takes an EMPTY target; clicking the last non-inert one again emptied it and the walk stuck)
+      const targets = [...document.querySelectorAll(t === 'sortDeck' ? '.w-drop' : '.w-target')].filter((x) => !x.inert && (t === 'sortDeck' || !x.dataset.placed));
       if (!card || !targets.length) return 'nothing to place';
       card.click();
       // a wrong place when one can be told: the last free target (the deck: the column after the right one)
       targets[targets.length - 1].click();
       return 'placed';
     }, t);
+  }
+  if (t === 'revealGame' && (await F(() => !!document.querySelector('.w-mp-grid')))) { // (kit 0.3.7: memory pairs)
+    return F(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const scrim = document.querySelector('.w-mp-scrim');
+      if (scrim && !scrim.hidden) { (document.querySelector('.w-mp-dialog [data-action="revealDone"]') || document.querySelector('.w-mp-x'))?.click(); return 'card closed'; }
+      const back = [...document.querySelectorAll('.w-mp-card[data-state="back"]')];
+      if (!back.length) return 'all found';
+      // a learner who misses first (two cards of different items), then finds the first pair
+      const a = back[0], b = back.find((x) => x.dataset.item !== a.dataset.item);
+      if (b && !a.dataset.tried) { a.dataset.tried = '1'; a.click(); await wait(200); b.click(); await wait(1500); return 'missed'; }
+      const mate = back.find((x) => x !== a && x.dataset.item === a.dataset.item);
+      a.click(); await wait(200); mate.click(); await wait(900);
+      return 'pair ' + a.dataset.item;
+    });
+  }
+  if (t === 'openTable') { // (kit 0.3.7: open the next closed column, then the next unseen mark)
+    return F(() => {
+      const c = document.querySelector('.w-ot-cell[data-open="false"] .w-ot-open');
+      if (c) { c.click(); return 'opened ' + c.dataset.col; }
+      const m = document.querySelector('.w-ot-mark[data-seen="false"]');
+      if (m) { m.click(); return 'mark ' + m.dataset.mark; }
+      return 'all open';
+    });
   }
   if (t === 'revealGame') { // (kit 0.2.11: open the next closed item from its key button, then close its card)
     return F(async () => {

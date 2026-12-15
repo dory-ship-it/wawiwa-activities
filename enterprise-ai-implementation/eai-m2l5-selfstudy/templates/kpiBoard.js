@@ -7,9 +7,9 @@
 // Content: label, context, instruction, weeks, weekLabel ("Week {n}"), nextWeek, ask, tiles [{ id, kind, cadence, metric,
 // trend [numbers per week] | pending, good: 'down'|'up', alertFrom, alert, status }], right (tile id), feedback { <id> },
 // keyLine. No numbers are shown: the trend values only shape the lines.
-import { h } from '../src/util.js?v=a53e6a63';
-import { glyph } from '../src/icons.js?v=a53e6a63';
-import { layout } from '../src/templates/stage.js?v=a53e6a63';
+import { h } from '../src/util.js?v=aaadd457';
+import { glyph } from '../src/icons.js?v=aaadd457';
+import { layout } from '../src/templates/stage.js?v=aaadd457';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (name, attrs = {}) => { const e = document.createElementNS(NS, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); return e; };
@@ -37,13 +37,14 @@ export const kpiBoard = {
     const ask = h('h2', { class: 'm-kb-ask', hidden: true, tabindex: '-1' }, screen.ask);
     const key = h('p', { class: 'm-kb-key', hidden: true }, screen.keyLine);
 
-    layout(ctx, 'kpiBoard',
-      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('explore', { size: 23.04 }), h('span', {}, screen.label)),
-        screen.context ? h('p', { class: 'm-context-line m-context-dark' }, screen.context) : null, zones.instruction),
-      h('div', { class: 'm-kb-wrap' },
+    // kit 0.3.5 frame (13 Dec 2026): the board is drawn on the ground (work 'ground'): the calm task heading, the work
+    // top-anchored under the head, the feedback card attached to the board
+    ctx.shell({ name: 'kpiBoard', work: 'ground', feedback: false,
+      head: { eyebrow: screen.label, icon: 'explore', eyebrowClass: 'w-key-label', context: screen.context || null },
+      body: h('div', { class: 'm-kb-wrap' },
         h('div', { class: 'm-kb-bar' }, weekNo, next, ask),
         h('div', { class: 'm-kb-tiles', role: 'group', 'aria-labelledby': 'w-instruction' }, tiles.map((x) => x.btn)),
-        h('div', { class: 'm-kb-band' }, zones.band), key));
+        h('div', { class: 'm-kb-band' }, zones.band), key) });
     zones.setHintVisible(false);
 
     function paint() {

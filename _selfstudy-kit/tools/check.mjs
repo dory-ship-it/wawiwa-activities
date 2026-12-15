@@ -478,7 +478,12 @@ for (const s of content.screens.filter((x) => x.template === 'podcastStage')) {
 // media a known kind (a narration's audio file exists), the backdrop file, enough slots, the summary's columns
 {
   const { MECHANICS } = await import('../src/templates/revealGame.js').catch(() => ({ MECHANICS: null }));
-  const { MEDIA_KINDS } = await import('../src/media.js');
+  const { MEDIA_KINDS: KIT_KINDS } = await import('../src/media.js');
+  // kit 0.3.6 (EAI M3 L1): a kind the lesson's own templates add with registerMedia('<kind>', ...) is known too
+  const lessonKinds = (KIT.templates || []).filter((p) => existsSync(join(ROOT, p)))
+    .flatMap((p) => [...read(join(ROOT, p)).matchAll(/registerMedia\(\s*['"]([\w-]+)['"]/g)].map((m) => m[1]));
+  const MEDIA_KINDS = [...new Set([...KIT_KINDS, ...lessonKinds])];
+  if (lessonKinds.length) ok(`media kinds added by the lesson's templates: ${[...new Set(lessonKinds)].join(', ')}`);
   for (const s of content.screens.filter((x) => x.template === 'revealGame')) {
     const bad = []; const items = s.items || [];
     const mech = s.mechanic || 'bottles';
@@ -487,16 +492,72 @@ for (const s of content.screens.filter((x) => x.template === 'podcastStage')) {
     if (items.length < 2 || items.length > 12) bad.push(`${items.length} items (2 to 12)`);
     if (new Set(items.map((i) => i.id)).size !== items.length || items.some((i) => !i.id || !i.name)) bad.push('every item needs a unique id and a name');
     const parts = s.parts || [{ key: 'text' }];
-    items.filter((i) => !parts.some((p) => i[p.key] != null && i[p.key] !== '')).forEach((i) => bad.push(`item ${i.id} has none of the parts (${parts.map((p) => p.key).join(', ')})`));
+    // (kit 0.3.7: a memory item's card shows its pair, test and mistake instead of the parts)
+    items.filter((i) => !(mech === 'memory' && (i.pair || i.test)) && !parts.some((p) => i[p.key] != null && i[p.key] !== '')).forEach((i) => bad.push(`item ${i.id} has none of the parts (${parts.map((p) => p.key).join(', ')})`));
     items.filter((i) => i.media && !MEDIA_KINDS.includes(i.media.kind)).forEach((i) => bad.push(`item ${i.id}: media kind "${i.media.kind}" unknown (${MEDIA_KINDS.join(', ')})`));
     items.filter((i) => i.media && i.media.kind !== 'narration' && !i.media.alt).forEach((i) => bad.push(`item ${i.id}: media needs alt`));
     items.filter((i) => i.media?.kind === 'narration' && (!i.media.src || !existsSync(join(ROOT, i.media.src)))).forEach((i) => bad.push(`item ${i.id}: narration file missing ${i.media.src}`));
+    // kit 0.3.7: an image's file exists; memory pairs: two words per item (faces), at most 6 pairs (12 cards, rows of five)
+    items.filter((i) => i.media?.kind === 'image' && (!i.media.src || !existsSync(join(ROOT, i.media.src)))).forEach((i) => bad.push(`item ${i.id}: image file missing ${i.media.src}`));
+    if (mech === 'memory') {
+      items.filter((i) => !Array.isArray(i.faces) || i.faces.length !== 2 || i.faces.some((f) => !f)).forEach((i) => bad.push(`item ${i.id}: memory needs faces: [word, word]`));
+      if (items.length > 6) bad.push(`${items.length} pairs (memory: at most 6)`);
+    }
     if (s.backdrop?.src && !existsSync(join(ROOT, s.backdrop.src))) bad.push(`backdrop missing ${s.backdrop.src}`);
     if (s.slots && s.slots.length < items.length) bad.push(`${s.slots.length} slots for ${items.length} items`);
     if (s.summary?.cols && s.summary.cols.some((c) => !c.key || !c.label)) bad.push('summary.cols need key and label');
     if (bad.length) { mediaFails++; fail(`${s.id}: reveal game: ${bad.join('; ')}`); }
     else ok(`${s.id}: reveal game (${mech}): ${items.length} items, media ${[...new Set(items.map((i) => i.media?.kind).filter(Boolean))].join(', ')}${s.backdrop?.src ? ', backdrop exists' : ''}`);
   }
+}
+// 12f. kit 0.3.9, BRD-02 (Noy, 13 Dec 2026, DM M4 L1: "the first screen should have the course photo... then where we
+// stand today; the kit must remember"): the opening is fixed: the first screen is the title on the course's own cover
+// (no photo = the kit's cover, assets/covers/<profile>.jpg; a named photo must be the same picture), the second is
+// moduleMap ("where you are")
+{
+  const { createHash } = await import('node:crypto');
+  const order = (content.lesson?.slice?.length ? content.lesson.slice : content.chapters.flatMap((c) => c.screens)).map((id) => content.screens.find((s) => s.id === id)).filter(Boolean);
+  const [first, second] = order;
+  const coverRel = `assets/covers/${KIT.profile}.jpg`;
+  const sha = (p) => createHash('sha1').update(readFileSync(p)).digest('hex');
+  const bad = [];
+  if (first?.template !== 'title') bad.push(`the first screen is ${first?.id} (${first?.template}), not the title`);
+  else if (existsSync(join(ROOT, coverRel))) {
+    const src = typeof first.photo === 'object' && first.photo ? first.photo.src : null;
+    if (first.photo === false) bad.push(`${first.id}: photo false (the title stands on the course cover)`);
+    else if (src && (!existsSync(join(ROOT, src)) || sha(join(ROOT, src)) !== sha(join(ROOT, coverRel)))) bad.push(`${first.id}: its photo ${src} is not the course cover (leave photo out, or "cover")`);
+  }
+  if (second?.template !== 'moduleMap') bad.push(`the second screen is ${second?.id} (${second?.template}), not moduleMap ("where you are")`);
+  bad.length ? fail(`BRD-02 the opening: ${bad.join('; ')}`) : ok(`BRD-02 the opening: ${first.id} title on the course cover, ${second.id} moduleMap`);
+}
+// kit 0.3.9 (DM M4 L1): index.html links lesson.css only if it existed at kit:sync; one added later is not loaded
+if (existsSync(join(ROOT, 'lesson.css')) && !read(join(ROOT, 'index.html')).includes('lesson.css')) fail('lesson.css exists but index.html does not link it: run npm run kit:sync (it writes the link)');
+// 12g. kit 0.3.10: the case card (caseCard): content.card with steps and rows (each row a store key), every screen's
+// cardStep one of the steps and every fill row one of the rows
+for (const s of content.screens.filter((x) => x.template === 'caseCard')) {
+  const C = content.card; const bad = [];
+  if (!C || !C.steps?.length || !C.rows?.length || !C.title) bad.push('content.card needs title, steps and rows');
+  else {
+    if (!C.steps.some((x) => x.id === s.cardStep)) bad.push(`cardStep "${s.cardStep}" is not a step of content.card`);
+    (s.fill || []).forEach((f) => { if (!C.rows.some((r) => r.id === f.row)) bad.push(`fill row "${f.row}" is not a row of content.card`); });
+    C.rows.filter((r) => !r.store).forEach((r) => bad.push(`card row ${r.id} has no store key`));
+    if (s.finish?.button) bad.push('finish.button needs the lesson to register its file maker (registerCardFile): check by hand');
+  }
+  bad.length ? (bad.every((b) => b.includes('by hand')) ? console.log(`  WARNING ${s.id}: caseCard: ${bad.join('; ')}`) : fail(`${s.id}: caseCard: ${bad.join('; ')}`))
+    : ok(`${s.id}: caseCard step ${s.cardStep}, ${(s.fill || []).length} fields`);
+}
+// 12e. kit 0.3.7: the table that opens (openTable): 2 to 4 columns (rows: 2 to 9), unique ids, a name and lines each;
+// every mark names a column of the screen and has a title and two lines
+for (const s of content.screens.filter((x) => x.template === 'openTable')) {
+  const bad = [];
+  const rowsV = s.variant === 'rows';
+  const list = (rowsV ? s.rows : s.columns) || [];
+  const [lo, hi] = rowsV ? [2, 9] : [2, 4];
+  if (list.length < lo || list.length > hi) bad.push(`${list.length} ${rowsV ? 'rows' : 'columns'} (${lo} to ${hi})`);
+  if (new Set(list.map((c) => c.id)).size !== list.length || list.some((c) => !c.id || !c.name || !(c.lines || []).length)) bad.push('every column needs a unique id, a name and lines');
+  (s.marks || []).forEach((m) => { if (!list.some((c) => c.id === m.column)) bad.push(`mark ${m.id}: no column "${m.column}"`); if (!m.title || (m.lines || []).length !== 2) bad.push(`mark ${m.id}: a title and two lines`); });
+  if (bad.length) fail(`${s.id}: openTable: ${bad.join('; ')}`);
+  else ok(`${s.id}: openTable (${rowsV ? 'rows' : 'columns'}): ${list.length}, marks ${(s.marks || []).length}`);
 }
 if (tempMedia.length) {
   console.log(`  WARNING ${tempMedia.length} temp video files in use (silent placeholders from tools/make-placeholder-video.mjs, replace with the films):`);

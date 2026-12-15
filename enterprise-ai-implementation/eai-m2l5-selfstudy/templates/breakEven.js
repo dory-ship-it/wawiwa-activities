@@ -7,10 +7,10 @@
 // Content: label, context, instruction, invest, savingsYear, months, sliders { share { label, min, max, step, value },
 // build { label, min, max, value, unit, unitOne } }, readout, chart { save, invest, month, mark, alt }, tasks [{ text,
 // share, build, done }], taskLabel ("Try {i} of {n}"), keyLine.
-import { h } from '../src/util.js?v=a53e6a63';
-import { glyph } from '../src/icons.js?v=a53e6a63';
-import { layout } from '../src/templates/stage.js?v=a53e6a63';
-import { roiChart, money } from './roiChart.js?v=a53e6a63';
+import { h } from '../src/util.js?v=aaadd457';
+import { glyph } from '../src/icons.js?v=aaadd457';
+import { layout } from '../src/templates/stage.js?v=aaadd457';
+import { roiChart, money } from './roiChart.js?v=aaadd457';
 
 export const breakEven = {
   scene: () => 'focus',
@@ -36,10 +36,11 @@ export const breakEven = {
     const key = h('p', { class: 'm-be-key', hidden: true }, screen.keyLine);
     const panel = h('section', { class: 'm-be-panel' }, taskNo, taskText, share.row, build.row, readout, zones.band, key);
 
-    layout(ctx, 'breakEven',
-      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('explore', { size: 23.04 }), h('span', {}, screen.label)),
-        screen.context ? h('p', { class: 'm-context-line m-context-dark' }, screen.context) : null, zones.instruction),
-      h('div', { class: 'm-be-wrap' }, h('figure', { class: 'w-glass m-be-chart' }, chart.svg), panel));
+    // kit 0.3.5 frame (13 Dec 2026): the chart and the panel in the body region under the shared head; the feedback card
+    // stays attached to its panel (INT-19)
+    ctx.shell({ name: 'breakEven', feedback: false,
+      head: { eyebrow: screen.label, icon: 'explore', eyebrowClass: 'w-key-label', context: screen.context || null },
+      body: h('div', { class: 'm-be-wrap' }, h('figure', { class: 'w-glass m-be-chart' }, chart.svg), panel) });
     zones.setHintVisible(false);
 
     const unit = (n) => n + ' ' + (n === 1 ? S.build.unitOne : S.build.unit);

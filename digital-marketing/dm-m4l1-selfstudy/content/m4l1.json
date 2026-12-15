@@ -1,0 +1,4765 @@
+{
+  "$comment": "DM M4 L1 self-study lesson: The World of AI and the New Marketer. ALL learner-facing text. Every word comes from the M4 L1 deck (slides and speaker notes), its trainer guide or the practice pages; new UI copy is listed in pilotCopy. Board: planning/BOARD.md (approved 13 Dec 2026).",
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "dm-m4l1-selfstudy",
+    "code": "M4L1",
+    "program": "Digital Marketing Specialist",
+    "module": "Module 4",
+    "title": "The World of AI and the New Marketer",
+    "lang": "en",
+    "dir": "ltr",
+    "contentVersion": "Chapters 1 to 7 build, 14 Dec 2026, kit 0.3.14",
+    "pilot": true,
+    "slice": [
+      "O1",
+      "O2",
+      "O1F",
+      "O3",
+      "O4",
+      "W1",
+      "A1",
+      "A2",
+      "A3",
+      "W2",
+      "B0",
+      "B1",
+      "W3",
+      "C1",
+      "C2",
+      "C3",
+      "W4",
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "W5",
+      "G1",
+      "E2",
+      "G2",
+      "E3",
+      "G3",
+      "E4",
+      "G4",
+      "W6",
+      "F0",
+      "F1",
+      "WB1",
+      "F2",
+      "F3",
+      "HS",
+      "R",
+      "END"
+    ],
+    "completion": {
+      "rule": "finish",
+      "passMark": 70
+    },
+    "lmsReport": {
+      "skip": []
+    }
+  },
+  "ui": {
+    "pilotCopy": true,
+    "buttons": {
+      "check": "Check",
+      "hint": "Hint",
+      "continue": "Continue",
+      "open": "Open the workbook",
+      "play": "Play video",
+      "replay": "Replay segment",
+      "close": "Close",
+      "resume": "Resume",
+      "startOver": "Start over",
+      "cancel": "Cancel",
+      "captionsOn": "Captions on",
+      "captionsOff": "Captions off",
+      "transcript": "Transcript",
+      "yes": "Yes",
+      "startLesson": "Start the lesson",
+      "showMe": "Show me how",
+      "openWorkbook": "Open the workbook",
+      "explore": "Explore",
+      "done": "Done",
+      "canAnswer": "I can answer",
+      "gap": "Gap",
+      "allDimensions": "All dimensions",
+      "nextItem": "Next: {name}",
+      "no": "No",
+      "nextQuestion": "Next question",
+      "finishCheck": "Finish the check",
+      "nextAnswer": "Next answer",
+      "retake": "Retake now",
+      "backToCheck": "Back to the check",
+      "openHomework": "Open the home practice",
+      "nextRound": "Next round",
+      "nextStage": "Show the next stage",
+      "nextSentence": "Show the next sentence",
+      "send": "Send",
+      "fillColumn": "Fill this column",
+      "notYet": "Not yet"
+    },
+    "attempts": {
+      "label": "Attempt {i} of {n}"
+    },
+    "ghost": {
+      "pickOne": "Pick one",
+      "pickTwo": "Pick two"
+    },
+    "header": "Lesson 1 · The World of AI and the New Marketer",
+    "moduleMap": {
+      "today": "Today",
+      "clickToOpen": "Click to open",
+      "label": "Module 4",
+      "status": {
+        "done": "done",
+        "today": "today, current",
+        "next": "to come"
+      }
+    },
+    "feedback": {
+      "correctPrefix": "Correct.",
+      "wrongPrefix": "Not quite.",
+      "oneOfTwo": "One of two.",
+      "revealed": "Not quite. Here is the right answer.",
+      "revealedPlaces": "Here are the right places.",
+      "allPlaced": "Every card is in its place.",
+      "allPlacedNow": "Every card is in its place now.",
+      "changeRed": "Change the red ones, then Check.",
+      "srCorrect": "Correct answer.",
+      "srWrong": "Incorrect answer.",
+      "srWrongFinal": "Incorrect answer.",
+      "srNeutral": "Answer recorded."
+    },
+    "footer": {
+      "previous": "Previous",
+      "next": "Next",
+      "locked": {
+        "single": "Next, locked until you check your answer",
+        "video": "Next, locked until the video ends and every stop is answered",
+        "openWorkbook": "Next, locked until you open the workbook",
+        "default": "Next, locked until you finish this screen",
+        "homeStop": "Next, locked until you open the home practice",
+        "last": "Next, locked: this is the last screen of the lesson",
+        "goals": "Next, locked until you open all five goals",
+        "openTable": "Next, locked until you open every column",
+        "explorer": "Next, locked until you open every card",
+        "sortDeck": "Next, locked until every card is placed",
+        "stages": "Next, locked until you see every step",
+        "revealGame": "Next, locked until you find every pair and see them all",
+        "quiz": "Next, locked until every sentence is answered",
+        "dimensionMap": "Next, locked until you open all six steps",
+        "adDeciders": "Next, locked until you open all three deciders",
+        "fields": "Next, locked until every row has its card and is checked",
+        "flags": "Next, locked until you place both flags and check"
+      },
+      "need": {
+        "single": "Choose an answer, then Check.",
+        "video": "Watch to the end to continue.",
+        "stop": "Answer the question to go on.",
+        "openWorkbook": "Open the workbook to continue.",
+        "default": "Finish this screen to continue.",
+        "homeStop": "Open the home practice to continue.",
+        "goals": "Open all five goals to continue.",
+        "openTable": "Open every column to continue.",
+        "explorer": "Open every card to continue.",
+        "sortDeck": "Place every card to continue.",
+        "stages": "Show every step to continue.",
+        "revealGame": "Find every pair, then see them all.",
+        "quiz": "Answer every sentence to continue.",
+        "dimensionMap": "Open all six steps to continue.",
+        "adDeciders": "Open all three deciders to continue.",
+        "fields": "Choose a card for every row, then Check.",
+        "flags": "Place both flags, then Check."
+      },
+      "needCards": "Place {n} more cards.",
+      "needCards1": "Place the last card.",
+      "upNext": "Up next: {what}",
+      "upNextChapter": "Up next: Chapter {n}, {title}",
+      "needLeft": "{n} more to go.",
+      "needLeft1": "One more to go.",
+      "needTiles": "Open {n} more cards.",
+      "needTiles1": "Open the last card.",
+      "needTabs": "Open every tab first"
+    },
+    "marks": {
+      "yours": "Your answer",
+      "right": "Right answer"
+    },
+    "checkWhy": {
+      "pick": "Pick {n} first",
+      "one": "Choose one first",
+      "fields": "Fill every row first",
+      "red": "Change the red ones first",
+      "reply": "Choose a reply first",
+      "row": "Click a row first"
+    },
+    "progress": {
+      "card": "Card {i} of {n}",
+      "deck": "{i} of {n}",
+      "deckDone": "All {n} cards placed.",
+      "opened": "{i} of {n} opened",
+      "item": "{i} of {n}",
+      "question": "Question {i} of {n}",
+      "round": "Round {i} of {n}",
+      "turn": "Question {i} of {n}"
+    },
+    "drag": {
+      "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+      "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+      "chosen": "{target} chosen. Press Enter to drop.",
+      "cancelled": "Cancelled."
+    },
+    "video": {
+      "kicker": "Video",
+      "stopKicker": "Stop {i} of {n}",
+      "ccChip": "CC",
+      "guiding": "Guiding question:",
+      "play": "Play",
+      "pause": "Pause",
+      "controls": "Video controls",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "stopMarker": "Stop {i} at {t}",
+      "captions": "Captions",
+      "mute": "Mute",
+      "transcript": "Transcript",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "stopLabel": "Stop {i} of {n} · {title}",
+      "pausedAt": "Paused at {t}",
+      "resume": "Resume video",
+      "resumeLocked": "Resume video, locked until the answer is correct",
+      "seekLimit": "Answer the stop first. The video continues after the right answer.",
+      "seekAhead": "You can move ahead only to the part you have already watched.",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "speedMenu": "Playback speed",
+      "speedNormal": "Normal"
+    },
+    "rail": {
+      "label": "Chapters",
+      "openMenu": "Open chapters menu",
+      "steps": "Chapter steps",
+      "chapterOf": "Chapter {n} of {total}",
+      "stepStatus": {
+        "done": "done",
+        "current": "current step",
+        "next": "to come"
+      },
+      "dot": "{title}, {status}",
+      "status": {
+        "done": "complete",
+        "current": "in progress",
+        "locked": "not started",
+        "notInPilot": "coming in a later part"
+      },
+      "percent": "{p}%",
+      "done": "done",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen"
+    },
+    "saved": "Saved",
+    "notSaved": "Not saved",
+    "resumePrompt": "Welcome back. Pick up where you left off?",
+    "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+    "startOverLmsNote": "Answers already sent to your course record stay there.",
+    "videoResumeNote": "The video continues after the right answer.",
+    "sliceEnd": "End of the lesson.",
+    "newTabNote": "Opens in a new tab",
+    "smallScreenNote": "This lesson works best on a computer.",
+    "logoAlt": "Wawiwa",
+    "boot": {
+      "error": "The lesson could not load.",
+      "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+    },
+    "menu": {
+      "title": "Chapters",
+      "close": "Close chapters menu",
+      "kicker": "Module 4 · Lesson 1",
+      "complete": "{p}% complete",
+      "progressLabel": "Lesson progress",
+      "done": "Done",
+      "chapterLabel": "{title}, {status}",
+      "help": "Help",
+      "startOver": "Start over"
+    },
+    "coach": {
+      "open": "Open the coach",
+      "title": "Wawiwa AI Coach",
+      "close": "Close the coach",
+      "grip": "Move the coach. Arrow keys switch sides.",
+      "dockedLeft": "Coach on the left.",
+      "dockedRight": "Coach on the right.",
+      "lines": {
+        "idea": "Questions about this idea? Ask me.",
+        "practice": "Stuck? Ask me.",
+        "workbook": "Fill this part in the workbook, then come back here.",
+        "hello": "Hi, I'm here if you need me.",
+        "review": "Want to go over a question? Ask me.",
+        "locked": "No hints during the check."
+      },
+      "offlinePlaceholder": "Tips only for now",
+      "inputLabel": "Ask the coach",
+      "send": "Send",
+      "privacy": "Don't share personal info. The coach can make mistakes.",
+      "thinking": "The coach is thinking",
+      "cap": "That was your last live question for now.",
+      "hint": "Stuck? Ask me.",
+      "gotIt": "Got it",
+      "tipChip": "What do I do here?",
+      "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+      "demoOn": "O2",
+      "reviewQuestion": "Where do I start with this one?",
+      "locked": "No hints during the check. I'm back after you finish it.",
+      "openLocked": "Open the coach. Paused during the check."
+    },
+    "help": [
+      "Read the heading on each screen: it tells you what to do.",
+      "Feedback appears in a card under each task.",
+      "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+      "The videos and the audio stop for questions or have a transcript beside them.",
+      "Your place is saved. You can leave and come back."
+    ],
+    "dm": {
+      "$comment": "New UI copy for the DM lesson templates (pilotCopy, listed in planning/REPORT-P1.md).",
+      "rowClosed": "Click to see",
+      "rowOpen": "open",
+      "tileDone": "answered",
+      "tileLater": "In the workbook",
+      "chooseFirst": "Choose one first",
+      "boardLabel": "The four components",
+      "boardDone": "done",
+      "boardNow": "in progress",
+      "boardNext": "to come",
+      "visited": "explored",
+      "question": "The machine",
+      "values": "Possible values",
+      "insight": "What it left for you",
+      "dimensions": "Steps",
+      "mapHint": "Pick a step",
+      "opened": "opened",
+      "where": "Where the answer lives",
+      "newTab": "Opens in a new tab",
+      "seen": "I have seen this",
+      "example": "Example",
+      "youReply": "You",
+      "client": "Client",
+      "rightReply": "The right reply",
+      "caseFile": "Case file",
+      "yourAnswer": "Your answer",
+      "salesNeeded": "Sales you need",
+      "fewer": "One sale fewer",
+      "more": "One sale more",
+      "noCost": "no media cost",
+      "research": "Your research",
+      "plan": "The work plan",
+      "comesFrom": "Where it comes from",
+      "yourView": "Your view",
+      "filled": "filled",
+      "hiddenCell": "Click to see",
+      "showCase": "Show the case",
+      "backToAnswer": "Back to the answer",
+      "done": "done"
+    },
+    "chooseCard": "Choose a card",
+    "audio": {
+      "play": "Play",
+      "pause": "Pause",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "transcript": "Transcript",
+      "captions": "Captions",
+      "now": "Now",
+      "voiceA": "Voice one",
+      "voiceB": "Voice two",
+      "controls": "Audio controls",
+      "seekAhead": "You can move ahead only to the part you have already heard."
+    },
+    "call": {
+      "answer": "Answer",
+      "ringing": "Incoming call",
+      "talking": "On the call",
+      "ended": "Call ended",
+      "again": "Listen again",
+      "transcript": "What the client says"
+    },
+    "sound": {
+      "mute": "Mute sounds",
+      "unmute": "Sound on",
+      "$comment": "pilotCopy (Noy, 26 Nov 2026): the bar's sound button on a screen with a sound effect (the CALL ring). Its name is \"mute\" with aria-pressed; the tooltip says what a click does now."
+    }
+  },
+  "links": {
+    "workbook": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m4l1-class/",
+    "homework": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m4l1-home/"
+  },
+  "tooltips": {},
+  "characters": {},
+  "chapters": [
+    {
+      "id": "ch1",
+      "n": 0,
+      "title": "Opening",
+      "photo": {
+        "src": "assets/covers/dm.jpg",
+        "position": "100% 30%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "The course cover (a kit asset since 0.3.9)"
+      },
+      "screens": [
+        "O1",
+        "O2",
+        "O1F",
+        "O3",
+        "O4"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch2",
+      "n": 1,
+      "title": "Who decides",
+      "photo": {
+        "src": "assets/img/m4l1/w1-who-decides.jpg",
+        "position": "85% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 760518); prompt and QA in planning/PHOTOS.md"
+      },
+      "screens": [
+        "W1",
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch3",
+      "n": 2,
+      "title": "The words",
+      "photo": {
+        "src": "assets/img/m4l1/w2-the-words.jpg",
+        "position": "85% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 643381); prompt and QA in planning/PHOTOS.md"
+      },
+      "screens": [
+        "W2",
+        "B0",
+        "B1"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch4",
+      "n": 3,
+      "title": "The tools",
+      "photo": {
+        "src": "assets/img/m4l1/w3-the-tools.jpg",
+        "position": "85% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 389000); prompt and QA in planning/PHOTOS.md"
+      },
+      "screens": [
+        "W3",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch5",
+      "n": 4,
+      "title": "AI inside",
+      "photo": {
+        "src": "assets/img/m4l1/o1-title.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 785058); prompt and QA in planning/PHOTOS.md"
+      },
+      "screens": [
+        "W4",
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch6",
+      "n": 5,
+      "title": "Role gallery",
+      "photo": {
+        "src": "assets/img/m4l1/w5-role-gallery.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 906069, subject moved right); prompt and QA in planning/PHOTOS.md"
+      },
+      "screens": [
+        "W5",
+        "G1",
+        "E2",
+        "G2",
+        "E3",
+        "G3",
+        "E4",
+        "G4"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch7",
+      "n": 6,
+      "title": "Your map",
+      "photo": {
+        "src": "assets/img/m4l1/w6-your-map.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 979396, subject moved right); prompt and QA in planning/PHOTOS.md"
+      },
+      "screens": [
+        "W6",
+        "F0",
+        "F1",
+        "WB1",
+        "F2",
+        "F3",
+        "HS",
+        "R",
+        "END"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    }
+  ],
+  "screens": [
+    {
+      "id": "O1",
+      "chapter": "ch1",
+      "template": "title",
+      "step": {
+        "verb": "Start",
+        "icon": "start"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "hello",
+        "tip": "This lesson is a map of AI in marketing. It ends with your own AI opportunity map.",
+        "tipDrafted": true
+      },
+      "instruction": "The World of AI and the New Marketer",
+      "kicker": "Module 4 · Lesson 1",
+      "sub": "Where AI already works in marketing, and where you come in",
+      "quote": "“You met AI long before you opened a chat window.”",
+      "start": "startLesson",
+      "layout": "title",
+      "tracking": [],
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "O2",
+      "chapter": "ch1",
+      "template": "moduleMap",
+      "step": {
+        "verb": "Where you are",
+        "icon": "map"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Today is the first lesson of the AI module. Lesson 2 starts from the map you make today.",
+        "tipDrafted": true
+      },
+      "eyebrow": "Where you are",
+      "instruction": "Module 4 starts with a self-study lesson",
+      "line": "Your last self-study lesson was Strategy and Research: Building the Plan, in Module 2.",
+      "pilotCopy": [
+        "instruction",
+        "line (BRD-07: the first screens name the last self-study lesson)",
+        "station texts (from s3 and s79)"
+      ],
+      "cue": false,
+      "ghost": {
+        "type": "tabs",
+        "target": "l2",
+        "delay": 2400
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "layout": "wide",
+      "stations": [
+        {
+          "id": "l1",
+          "n": "01",
+          "kicker": "Lesson 1",
+          "status": "today",
+          "open": true,
+          "format": "Self-study",
+          "text": "Today. Where AI already works, and your AI opportunity map."
+        },
+        {
+          "id": "l2",
+          "n": "02",
+          "kicker": "Lesson 2",
+          "status": "next",
+          "format": "With the trainer",
+          "text": "Working Well with AI Tools. It starts from your map."
+        },
+        {
+          "id": "l3",
+          "n": "03",
+          "kicker": "Lesson 3",
+          "status": "next",
+          "format": "With the trainer",
+          "text": "The ad platforms, connections and optimisation."
+        }
+      ],
+      "tracking": [],
+      "sources": [
+        "s3 (It feeds)",
+        "s79 (next session)",
+        "the course mapping (formats)"
+      ]
+    },
+    {
+      "id": "O1F",
+      "chapter": "ch1",
+      "template": "video",
+      "step": {
+        "verb": "Watch",
+        "icon": "watch"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Notice how many decisions in an ordinary day were made by a system, not a person.",
+        "tipDrafted": true
+      },
+      "instruction": "Watch: AI you already met",
+      "pilotCopy": [
+        "instruction (CPY-27: \"Watch:\" and a short topic)"
+      ],
+      "title": "AI you already met",
+      "showTitle": false,
+      "ground": {
+        "kind": "darkblur"
+      },
+      "media": {
+        "$comment": "PLACEHOLDER until the opening film is approved (media session dm-m4l1-films, script waiting for Noy). Silent placeholder from tools/make-placeholder-video.mjs; the real film replaces src, captions, poster and duration.",
+        "src": "assets/video/temp/O1F-placeholder.mp4",
+        "poster": null,
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/temp/O1F-placeholder.en.vtt"
+          }
+        ],
+        "duration": 45,
+        "length": "0:45",
+        "temp": true,
+        "captionPlaces": []
+      },
+      "stops": [],
+      "advance": "after-video-end",
+      "production": {
+        "note": "The opening film (board O1F, approved 13 Dec 2026): a search, an ad that appears, an email that arrives, each tagged \"AI decided this\"; then the learner's own files move into today's map. Narration from s1, s3 and s5 notes plus Noy's opening line.",
+        "segments": [
+          {
+            "from": "0:00",
+            "to": "0:45",
+            "narration": "You met AI long before you opened a chat window."
+          }
+        ]
+      },
+      "tracking": [],
+      "sources": [
+        "s1",
+        "s3 notes",
+        "s5 notes"
+      ]
+    },
+    {
+      "id": "O3",
+      "chapter": "ch1",
+      "template": "openTable",
+      "step": {
+        "verb": "Bring",
+        "icon": "folder"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "Open your market map and work plan now. The last chapter needs them.",
+        "tipDrafted": true
+      },
+      "context": "Where today sits",
+      "instruction": "What you bring, what today adds, what it feeds",
+      "lead": "Open your market map and work plan now. Click each column.",
+      "ground": {
+        "kind": "dots"
+      },
+      "columns": [
+        {
+          "id": "have",
+          "n": 1,
+          "name": "You already have",
+          "open": true,
+          "lines": [
+            {
+              "lead": "Module 1:",
+              "text": "the AI words, the prompting principles, the guardrails"
+            },
+            {
+              "lead": "Module 2:",
+              "text": "your market map, keyword sheet and costed work plan"
+            },
+            {
+              "lead": "Module 3:",
+              "text": "your live site and landing page"
+            }
+          ]
+        },
+        {
+          "id": "adds",
+          "n": 2,
+          "name": "Today adds",
+          "count": "6 things",
+          "lines": [
+            "What changed in your job",
+            "Five pairs of words",
+            "The tools, by task",
+            "The AI inside ads and search",
+            "Nine roles",
+            {
+              "lead": "Your AI opportunity map",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "id": "feeds",
+          "n": 3,
+          "name": "It feeds",
+          "count": "3 next steps",
+          "lines": [
+            {
+              "lead": "Lesson 2:",
+              "text": "working well with the tools"
+            },
+            {
+              "lead": "Lesson 3:",
+              "text": "the ad platforms"
+            },
+            {
+              "lead": "Modules 5 to 11:",
+              "text": "every channel"
+            }
+          ]
+        }
+      ],
+      "words": {
+        "max": 95,
+        "why": "slide 3's three columns, shortened (Noy, 14 Dec 2026: less text, the files still named in words)"
+      },
+      "pilotCopy": [
+        "lead (s3 notes)",
+        "the shortened lines of slide 3 (LAY-39)",
+        "count lines"
+      ],
+      "ghost": {
+        "auto": true
+      },
+      "tracking": [],
+      "suspend": [
+        "opened columns"
+      ],
+      "sources": [
+        "s3",
+        "s3 notes"
+      ]
+    },
+    {
+      "id": "O4",
+      "chapter": "ch1",
+      "template": "goals",
+      "step": {
+        "verb": "Goals",
+        "icon": "goals"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "The fifth goal is the one you are marked on: the AI opportunity map for your business.",
+        "tipDrafted": true
+      },
+      "eyebrow": "What you make today",
+      "instruction": "By the end of today you can",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "deliverable": {
+        "label": "Your deliverable",
+        "icon": "write",
+        "text": "Your AI opportunity map. Six real monthly tasks for your business, each with a real check."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "label": "Explain",
+          "text": "Explain in plain words what changed in AI, and why it changes marketing work."
+        },
+        {
+          "id": "g2",
+          "label": "Tell apart",
+          "text": "Tell a prediction from a generated answer, a sourced answer from memory, a workflow from an agent."
+        },
+        {
+          "id": "g3",
+          "label": "Choose",
+          "text": "Choose a tool for a task with five questions, and say what it cannot do."
+        },
+        {
+          "id": "g4",
+          "label": "AI inside",
+          "text": "Point to the AI already inside search, ads, email and measurement, and say what you still decide."
+        },
+        {
+          "id": "g5",
+          "label": "Your map",
+          "text": "Show two real uses of AI in each of nine marketing roles, and build an AI opportunity map for your business."
+        }
+      ],
+      "pilotCopy": [
+        "eyebrow",
+        "deliverable.text (s72 and s74: six real monthly tasks, a real check on every row)",
+        "goals[].label (short names of the five outcomes, from each outcome's first words)"
+      ],
+      "tracking": [],
+      "sources": [
+        "s4",
+        "s72",
+        "s74"
+      ]
+    },
+    {
+      "id": "W1",
+      "chapter": "ch2",
+      "template": "opener",
+      "step": {
+        "verb": "Overview",
+        "icon": "overview"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "One campaign, three deciders. Watch for the decisions nobody sees.",
+        "tipDrafted": true
+      },
+      "number": "1",
+      "instruction": "Who decides",
+      "lead": "One campaign, three deciders, and six steps that changed the marketer's job.",
+      "points": [
+        {
+          "icon": "user"
+        },
+        {
+          "icon": "sort"
+        },
+        {
+          "icon": "list"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/m4l1/w1-who-decides.jpg",
+        "position": "85% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 760518); prompt and QA in planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "A1",
+      "chapter": "ch2",
+      "template": "adDeciders",
+      "step": {
+        "verb": "Three deciders",
+        "icon": "user"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "One ad, three deciders. Click each one and watch which part of the ad lights up.",
+        "tipDrafted": true
+      },
+      "context": "Clearview Physio, a back-pain physio clinic in Leeds",
+      "instruction": "One ad, three deciders. Click each one",
+      "cue": "Click to see what it decided",
+      "photo": {
+        "src": "assets/img/m4l1/a1-laptop.jpg",
+        "temp": false,
+        "source": "Generated for this lesson (Z-Image Turbo, seed 12685); prompt and QA in planning/PHOTOS.md"
+      },
+      "ad": {
+        "label": "ILLUSTRATION",
+        "query": "back pain physio",
+        "logo": {
+          "src": "assets/img/m4l1/deck/s05-real-ad-serp.png",
+          "size": "1008px auto",
+          "position": "-13px -27px"
+        },
+        "tabs": [
+          "AI Mode",
+          "All",
+          "Maps",
+          "Images",
+          "Videos",
+          "Shopping"
+        ],
+        "tabOn": 1,
+        "sponsored": "Sponsored",
+        "site": "Clearview Physio",
+        "place": "Leeds",
+        "headline": "Clearview Back Pain Physio | Back Pain Physio From 08:00",
+        "description": "Morning Slots From 08:00. Try Our Desk Worker Pack. Book Back Pain Physio Online.",
+        "sitelinks": [
+          "Book Your Appointment Online",
+          "Personalised Treatment Plans"
+        ]
+      },
+      "deciders": [
+        {
+          "id": "marketer",
+          "name": "The marketer",
+          "icon": "user",
+          "side": "left",
+          "top": 270,
+          "kicker": "CHOSE",
+          "lines": [
+            "The offer: a first assessment",
+            "One headline",
+            "The budget",
+            "The landing page",
+            "What counts as a result"
+          ],
+          "lights": [
+            "sl"
+          ]
+        },
+        {
+          "id": "assistant",
+          "name": "The assistant",
+          "icon": "write",
+          "side": "right",
+          "top": 158,
+          "kicker": "DRAFTED",
+          "lines": [
+            "Ten headlines",
+            "Real output, all under 30 characters"
+          ],
+          "lights": [
+            "hl",
+            "ds"
+          ]
+        },
+        {
+          "id": "platform",
+          "name": "The platform",
+          "icon": "search",
+          "side": "right",
+          "top": 356,
+          "kicker": "CHOSE, PER SEARCH",
+          "lines": [
+            "Whether to enter this auction",
+            "The bid for it",
+            "Which headlines to show",
+            "Which searches count as a match"
+          ],
+          "lights": [
+            "spon",
+            "hl",
+            "ds"
+          ]
+        }
+      ],
+      "pilotCopy": [
+        "the ad: every word from the assistant's ten headlines (s5 capture D14.png); marked ILLUSTRATION",
+        "cue",
+        "kickers"
+      ],
+      "words": {
+        "max": 80,
+        "why": "slide 5's three panels kept word for word, one decider open at a time; the ad's own words are the deck's headlines"
+      },
+      "tracking": [],
+      "suspend": [
+        "opened deciders"
+      ],
+      "sources": [
+        "s5",
+        "s5 notes",
+        "M4 L1 deck slide 5, picture \"D14.png\" (the ten headlines)",
+        "M4 L1 deck slide 5, picture \"G-SERP-AIO-ADS.png\" (the search page look and its logo)"
+      ]
+    },
+    {
+      "id": "A2",
+      "chapter": "ch2",
+      "template": "sortDeck",
+      "step": {
+        "verb": "Sort",
+        "icon": "sort"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "For each card: did a person choose it, an assistant draft it, or the system decide it per search?",
+        "tipDrafted": true
+      },
+      "context": "The same Clearview campaign",
+      "instruction": "Drag each decision to whoever made it",
+      "band": "Ten decisions from one job. Four of them were never visible to the marketer who set it up.",
+      "pilotCopy": [
+        "instruction",
+        "band (s7 notes: none of the system's four was visible to the marketer)"
+      ],
+      "hint": "The budget caps spend. Who sets the bid in each auction?",
+      "ground": {
+        "kind": "dots"
+      },
+      "layout": "sort-deck",
+      "columns": [
+        {
+          "id": "person",
+          "label": "Person",
+          "icon": "user"
+        },
+        {
+          "id": "assistant",
+          "label": "Assistant",
+          "icon": "write"
+        },
+        {
+          "id": "system",
+          "label": "System",
+          "icon": "settings"
+        }
+      ],
+      "cards": [
+        {
+          "n": 1,
+          "text": "The offer: a first assessment",
+          "column": "person",
+          "tag": "The marketer chose the offer.",
+          "feedback": {
+            "correct": "The marketer chose the offer.",
+            "wrong": "The marketer chose the offer."
+          }
+        },
+        {
+          "n": 2,
+          "text": "Ten headline options under 30 characters",
+          "column": "assistant",
+          "tag": "An assistant drafted the ten headlines, a real output.",
+          "feedback": {
+            "correct": "An assistant drafted the ten headlines, a real output.",
+            "wrong": "An assistant drafted the ten headlines, a real output."
+          }
+        },
+        {
+          "n": 3,
+          "text": "Which two headlines a searcher saw at 21:40",
+          "column": "system",
+          "tag": "The system joined the headlines, for that person, at that moment.",
+          "feedback": {
+            "correct": "The system joined the headlines, for that person, at that moment.",
+            "wrong": "The system joined the headlines, for that person, at that moment."
+          }
+        },
+        {
+          "n": 4,
+          "text": "The bid for that one auction",
+          "column": "system",
+          "tag": "The budget caps spend. The bid in each auction is the system's, on automated bidding.",
+          "feedback": {
+            "correct": "The budget caps spend. The bid in each auction is the system's, on automated bidding.",
+            "wrong": "The budget caps spend. The bid in each auction is the system's, on automated bidding."
+          }
+        },
+        {
+          "n": 5,
+          "text": "The daily budget",
+          "column": "person",
+          "tag": "The marketer set the budget.",
+          "feedback": {
+            "correct": "The marketer set the budget.",
+            "wrong": "The marketer set the budget."
+          }
+        },
+        {
+          "n": 6,
+          "text": "What counts as a result: a booked assessment",
+          "column": "person",
+          "tag": "The marketer decided what counts as a result.",
+          "feedback": {
+            "correct": "The marketer decided what counts as a result.",
+            "wrong": "The marketer decided what counts as a result."
+          }
+        },
+        {
+          "n": 7,
+          "text": "That 'physio for neck pain' also showed the ad",
+          "column": "system",
+          "tag": "Only if you let it: matching goes wider than the words you typed.",
+          "feedback": {
+            "correct": "Only if you let it: matching goes wider than the words you typed.",
+            "wrong": "Only if you let it: matching goes wider than the words you typed."
+          }
+        },
+        {
+          "n": 8,
+          "text": "Dropping a headline that promised a result",
+          "column": "person",
+          "tag": "A person dropped the risky headline.",
+          "feedback": {
+            "correct": "A person dropped the risky headline.",
+            "wrong": "A person dropped the risky headline."
+          }
+        },
+        {
+          "n": 9,
+          "text": "Showing the ad more on phones after 18:00",
+          "column": "system",
+          "tag": "The system chose where and when, per search.",
+          "feedback": {
+            "correct": "The system chose where and when, per search.",
+            "wrong": "The system chose where and when, per search."
+          }
+        },
+        {
+          "n": 10,
+          "text": "Which page the ad sends people to",
+          "column": "person",
+          "tag": "Yours, only if the setting that lets the system pick another page from your site is off.",
+          "feedback": {
+            "correct": "Yours, only if the setting that lets the system pick another page from your site is off.",
+            "wrong": "Yours, only if the setting that lets the system pick another page from your site is off."
+          }
+        }
+      ],
+      "advance": "after-all-placed",
+      "ghost": {
+        "type": "drag",
+        "showMe": false
+      },
+      "tracking": [
+        {
+          "id": "M4L1_A2_1",
+          "type": "matching",
+          "correctResponse": "1.person,2.assistant,3.system,4.system,5.person,6.person,7.system,8.person,9.system,10.person",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "A1",
+      "sources": [
+        "s6",
+        "s7",
+        "s6 notes",
+        "s7 notes"
+      ]
+    },
+    {
+      "id": "A3",
+      "chapter": "ch2",
+      "template": "dimensionMap",
+      "step": {
+        "verb": "Six steps",
+        "icon": "list"
+      },
+      "presentation": false,
+      "coach": {
+        "kind": "idea",
+        "tip": "For each step, read the second line: what it left for the marketer.",
+        "tipDrafted": true
+      },
+      "eyebrow": "A short history",
+      "instruction": "Six steps, and what each did to your job",
+      "words": {
+        "max": 60,
+        "why": "slide 8: one step at a time, its grey and tinted lines word for word; slide 9's key line"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [],
+      "sources": [
+        "s8",
+        "s9",
+        "s8 notes"
+      ],
+      "lead": "Click each step on the line.",
+      "dimensions": [
+        {
+          "id": "rules",
+          "n": "01",
+          "name": "Rules",
+          "icon": "list",
+          "question": "Does exactly what you wrote: send email B if the cart is left",
+          "values": [],
+          "insight": "You write every rule"
+        },
+        {
+          "id": "prediction",
+          "n": "02",
+          "name": "Prediction",
+          "icon": "chart-line",
+          "question": "Learns from past data who will click or buy",
+          "values": [],
+          "insight": "You supply the data and the goal"
+        },
+        {
+          "id": "ranking",
+          "n": "03",
+          "name": "Ranking and auctions",
+          "icon": "chart",
+          "question": "Ranks feeds and results; an auction for every ad slot",
+          "values": [],
+          "insight": "You set budget and what a result is worth"
+        },
+        {
+          "id": "generation",
+          "n": "04",
+          "name": "Generation",
+          "icon": "write",
+          "question": "Writes, draws and speaks on request",
+          "values": [],
+          "insight": "You brief, edit and check"
+        },
+        {
+          "id": "assistants",
+          "n": "05",
+          "name": "Assistants that act",
+          "icon": "spark",
+          "question": "Searches, reads your files, works in several steps",
+          "values": [],
+          "insight": "You set up the material and review"
+        },
+        {
+          "id": "connected",
+          "n": "06",
+          "name": "Connected systems",
+          "icon": "diagram",
+          "question": "Reads and changes accounts it is allowed into",
+          "values": [],
+          "insight": "You decide what it may read and do"
+        }
+      ],
+      "keyLine": "The job moved: from pulling the levers to feeding the machine and checking it.",
+      "photo": {
+        "src": "assets/img/m4l1/o1-title.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 785058); prompt and QA in planning/PHOTOS.md"
+      },
+      "ghost": {
+        "auto": true
+      },
+      "suspend": [
+        "visited steps"
+      ]
+    },
+    {
+      "id": "W2",
+      "chapter": "ch3",
+      "template": "opener",
+      "step": {
+        "verb": "Overview",
+        "icon": "overview"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Five pairs of words. Each one changes a decision at work.",
+        "tipDrafted": true
+      },
+      "number": "2",
+      "instruction": "The words",
+      "lead": "Five pairs that stop the most common confusion, each with a marketing example and a beginner's mistake.",
+      "points": [
+        {
+          "icon": "help-circle"
+        },
+        {
+          "icon": "list"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/m4l1/w2-the-words-b.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 484285, subject moved right); prompt and QA in planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "id": "B0",
+      "chapter": "ch3",
+      "template": "revealGame",
+      "mechanic": "memory",
+      "step": {
+        "verb": "Pairs",
+        "icon": "explore"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Turn two cards. When they match, read the question that tells the two words apart.",
+        "tipDrafted": true
+      },
+      "context": "Five pairs of words",
+      "instruction": "Turn two cards. Find the five pairs",
+      "lead": "Each pair you find opens: what the two words mean, and the question that tells them apart.",
+      "summary": {
+        "heading": "All five pairs, and the question for each",
+        "title": "Five pairs that stop the most common confusion"
+      },
+      "keyLine": "Each pair changes a decision.",
+      "pilotCopy": [
+        "instruction",
+        "lead",
+        "summary.heading",
+        "keyLine (s11 notes: each pair changes a decision)",
+        "the media captions"
+      ],
+      "items": [
+        {
+          "id": "p1",
+          "n": 1,
+          "name": "Model, product, assistant",
+          "faces": [
+            "Model",
+            "Product"
+          ],
+          "test": "Who answered?",
+          "pair": [
+            {
+              "kicker": "The engine",
+              "word": "Model",
+              "output": "Predicts the next word or pixel from what it was trained on.",
+              "example": ""
+            },
+            {
+              "kicker": "The app around it",
+              "word": "Product",
+              "output": "Decides what it can see: web, files, email, memory.",
+              "example": "Two colleagues asked \"the same AI\". Different product, different answer."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "src": "assets/img/m4l1/deck/s12-claude-chat-cowork.png",
+            "alt": "One product box with two ways to work: Chat and Cowork.",
+            "caption": "One product, one box, two ways to work",
+            "label": "capture"
+          },
+          "mistake": "\"The AI said so.\" Ask which product, and what it could see.",
+          "words": "Model · product · assistant",
+          "line": "The engine, the app around it, and the app doing a task for you"
+        },
+        {
+          "id": "p2",
+          "n": 2,
+          "name": "Prediction and generation",
+          "faces": [
+            "Prediction",
+            "Generation"
+          ],
+          "test": "A number or a draft?",
+          "pair": [
+            {
+              "kicker": "The system computes",
+              "word": "Prediction",
+              "output": "Output: a number.",
+              "example": "This searcher is likely to book, so bid more for this slot."
+            },
+            {
+              "kicker": "The tool writes",
+              "word": "Generation",
+              "output": "Output: something new.",
+              "example": "Ten headlines for the physio."
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "src": "assets/img/m4l1/b0/number-vs-draft.svg",
+            "alt": "A gauge that shows a likelihood beside lines of a written draft.",
+            "label": "drawing"
+          },
+          "mistake": "Asking a chat assistant what click rate your ad will get, and believing the number.",
+          "words": "Prediction · generation",
+          "line": "A chance that someone buys, or new text and images"
+        },
+        {
+          "id": "p3",
+          "n": 3,
+          "name": "Sources and memory",
+          "faces": [
+            "Sources",
+            "Memory"
+          ],
+          "test": "Can you check it?",
+          "pair": [
+            {
+              "kicker": "An answer with links",
+              "word": "Sources",
+              "output": "Links make it checkable. They do not make it true.",
+              "example": ""
+            },
+            {
+              "kicker": "An answer from memory",
+              "word": "Memory",
+              "output": "What the model absorbed. Nothing you can open and check.",
+              "example": ""
+            }
+          ],
+          "media": {
+            "kind": "sourceDate",
+            "src": "assets/img/m4l1/deck/s14-research-sources.png",
+            "alt": "A research tool's real answer about e-bike subscriptions in Germany, with its sources on the right.",
+            "button": "Open source 1",
+            "hot": {
+              "left": 71.5,
+              "top": 8,
+              "width": 28,
+              "height": 31
+            },
+            "reveal": {
+              "lead": "Source 1 is a comparison dated two years ago.",
+              "text": "It supports a price range stated as current."
+            },
+            "caption": "In Module 2 an AI agent got a fact wrong. A source makes it checkable.",
+            "label": "capture you open"
+          },
+          "mistake": "Quoting a statistic the assistant \"knew\", with no link to open.",
+          "words": "Sources · memory",
+          "line": "An answer with links, or one from what the model absorbed"
+        },
+        {
+          "id": "p4",
+          "n": 4,
+          "name": "One tool or a workflow",
+          "faces": [
+            "One tool",
+            "Workflow"
+          ],
+          "test": "One step or a chain?",
+          "pair": [
+            {
+              "kicker": "One request",
+              "word": "One tool",
+              "output": "One box, one answer, and a lot of rewriting.",
+              "example": ""
+            },
+            {
+              "kicker": "A workflow",
+              "word": "Workflow",
+              "output": "A chain of steps, with you at two of them.",
+              "example": ""
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "src": "assets/img/m4l1/b0/workflow-chain.svg",
+            "alt": "Five steps: research, brief, drafts, check, publish. You are at the brief and the check.",
+            "label": "drawing"
+          },
+          "mistake": "Expecting one prompt to produce a campaign, with no check between steps.",
+          "words": "Tool · workflow",
+          "line": "One request, or research, brief, draft, check"
+        },
+        {
+          "id": "p5",
+          "n": 5,
+          "name": "Automation or agent",
+          "faces": [
+            "Automation",
+            "Agent"
+          ],
+          "test": "Who chose the steps?",
+          "pair": [
+            {
+              "kicker": "Same steps every time",
+              "word": "Fixed automation",
+              "output": "Fails visibly: it stops, or sends the wrong email.",
+              "example": ""
+            },
+            {
+              "kicker": "Steps it chooses",
+              "word": "Agent",
+              "output": "Fails quietly: a reasonable step toward the wrong answer.",
+              "example": ""
+            }
+          ],
+          "media": {
+            "kind": "image",
+            "src": "assets/img/m4l1/b0/fails-visibly-quietly.svg",
+            "alt": "A fixed automation stops at a red sign; an agent drifts quietly to the wrong answer.",
+            "label": "animation"
+          },
+          "mistake": "Calling every automation an agent, or giving an agent a goal with no limits.",
+          "words": "Automation · agent",
+          "line": "Fixed steps you set, or steps it picks toward a goal"
+        }
+      ],
+      "words": {
+        "max": 60,
+        "why": "each pair card keeps its slide's definitions, example and mistake (s12 to s16, CRS-10); one card at a time"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [],
+      "sources": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "M4 L1 deck slide 12, picture \"CLAUDE-CHAT-COWORK.png\" (a capture made for the lesson)",
+        "M4 L1 deck slide 14, picture \"PPLX-EBIKE-SOURCES.png\" (a capture made for the lesson)"
+      ]
+    },
+    {
+      "id": "B1",
+      "chapter": "ch3",
+      "template": "quiz",
+      "variant": "pair",
+      "step": {
+        "verb": "Name it",
+        "icon": "decide"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "Ask the pair's question: who answered, a number or a draft, can you check it, who chose the steps?",
+        "tipDrafted": true
+      },
+      "context": "Six sentences you will hear at work",
+      "instruction": "Name the concept behind each sentence",
+      "pilotCopy": [
+        "context",
+        "the wrong options' feedback (each uses the pair's test question, s11)"
+      ],
+      "hint": "Ask the pair's test question.",
+      "ground": {
+        "kind": "darkblur",
+        "tone": "soft"
+      },
+      "situations": [
+        {
+          "id": "r1",
+          "text": "“The free version couldn't read our price-list PDF. The paid one could.”",
+          "trackingId": "M4L1_B1_1",
+          "options": [
+            {
+              "id": "a",
+              "label": "Model",
+              "correct": false,
+              "feedback": "The model is the engine. What it could read was decided by the product around it."
+            },
+            {
+              "id": "b",
+              "label": "Product",
+              "correct": true,
+              "feedback": "Product, not model. The paid product could read files."
+            },
+            {
+              "id": "c",
+              "label": "Assistant",
+              "correct": false,
+              "feedback": "Who answered? The same engine; the product decided what it could see."
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "text": "“Meta estimates this audience will reach 42,000 to 49,000 people.”",
+          "trackingId": "M4L1_B1_2",
+          "options": [
+            {
+              "id": "a",
+              "label": "Prediction",
+              "correct": true,
+              "feedback": "Prediction. A number the system computed."
+            },
+            {
+              "id": "b",
+              "label": "Generation",
+              "correct": false,
+              "feedback": "A number or a draft? This is a number the system computed: a prediction."
+            },
+            {
+              "id": "c",
+              "label": "Memory",
+              "correct": false,
+              "feedback": "Not memory: the platform computed it from its own data. A prediction."
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "text": "“It gave me a statistic about local gyms, with no link.”",
+          "trackingId": "M4L1_B1_3",
+          "options": [
+            {
+              "id": "a",
+              "label": "Sources",
+              "correct": false,
+              "feedback": "Can you check it? With no link, there is nothing to open."
+            },
+            {
+              "id": "b",
+              "label": "Prediction",
+              "correct": false,
+              "feedback": "A statistic from a chat is not a computed prediction. It came from memory."
+            },
+            {
+              "id": "c",
+              "label": "Memory",
+              "correct": true,
+              "feedback": "Memory. Nothing you can open and check."
+            }
+          ]
+        },
+        {
+          "id": "r4",
+          "text": "“Every Monday at 08:00 the report is emailed to the client.”",
+          "trackingId": "M4L1_B1_4",
+          "options": [
+            {
+              "id": "a",
+              "label": "Agent",
+              "correct": false,
+              "feedback": "Who chose the steps? You did, once. It repeats them: a fixed automation."
+            },
+            {
+              "id": "b",
+              "label": "Workflow",
+              "correct": false,
+              "feedback": "One fixed step repeated on a schedule: a fixed automation."
+            },
+            {
+              "id": "c",
+              "label": "Fixed automation",
+              "correct": true,
+              "feedback": "Fixed automation. Same steps every Monday."
+            }
+          ]
+        },
+        {
+          "id": "r5",
+          "text": "“It looked at the report, decided to check the landing page, then wrote a summary.”",
+          "trackingId": "M4L1_B1_5",
+          "options": [
+            {
+              "id": "a",
+              "label": "Workflow",
+              "correct": false,
+              "feedback": "The test is who chose the steps. Here the tool chose to check the page, so it is an agent."
+            },
+            {
+              "id": "b",
+              "label": "Agent",
+              "correct": true,
+              "feedback": "Agent. It chose to check the page."
+            },
+            {
+              "id": "c",
+              "label": "Fixed automation",
+              "correct": false,
+              "feedback": "Nobody set these steps in advance. It chose them: an agent."
+            }
+          ]
+        },
+        {
+          "id": "r6",
+          "text": "“Research, then my brief, then drafts, then my check.”",
+          "trackingId": "M4L1_B1_6",
+          "options": [
+            {
+              "id": "a",
+              "label": "Workflow",
+              "correct": true,
+              "feedback": "Workflow. A chain with you at two steps."
+            },
+            {
+              "id": "b",
+              "label": "Agent",
+              "correct": false,
+              "feedback": "You chose the steps and you sit at two of them: a workflow."
+            },
+            {
+              "id": "c",
+              "label": "One tool",
+              "correct": false,
+              "feedback": "One step or a chain? Four steps: a workflow."
+            }
+          ]
+        }
+      ],
+      "tracking": [
+        {
+          "id": "M4L1_B1_1",
+          "type": "choice",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded"
+        },
+        {
+          "id": "M4L1_B1_2",
+          "type": "choice",
+          "correctResponse": "a",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded"
+        },
+        {
+          "id": "M4L1_B1_3",
+          "type": "choice",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded"
+        },
+        {
+          "id": "M4L1_B1_4",
+          "type": "choice",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded"
+        },
+        {
+          "id": "M4L1_B1_5",
+          "type": "choice",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded"
+        },
+        {
+          "id": "M4L1_B1_6",
+          "type": "choice",
+          "correctResponse": "a",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "B0",
+      "sources": [
+        "s17",
+        "s18",
+        "s17 notes",
+        "s18 notes"
+      ]
+    },
+    {
+      "id": "W3",
+      "chapter": "ch4",
+      "template": "opener",
+      "step": {
+        "verb": "Overview",
+        "icon": "overview"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Names change every few months. The categories and the five questions do not.",
+        "tipDrafted": true
+      },
+      "number": "3",
+      "instruction": "The tools",
+      "lead": "Nine kinds of tool, how to choose between them, and why there is no best one.",
+      "points": [
+        {
+          "icon": "explore"
+        },
+        {
+          "icon": "help-circle"
+        },
+        {
+          "icon": "decide"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/m4l1/w3-the-tools-b.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 643923, subject moved right); prompt and QA in planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "s19"
+      ]
+    },
+    {
+      "id": "C1",
+      "chapter": "ch4",
+      "template": "toolTabs",
+      "step": {
+        "verb": "Nine tools",
+        "icon": "explore"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Read the categories, not the brands. The last card matters most for this course.",
+        "tipDrafted": true
+      },
+      "context": "Read the categories, not the brands",
+      "instruction": "Nine kinds of tool. Open each tab",
+      "ground": {
+        "kind": "deep"
+      },
+      "words": {
+        "max": 60,
+        "why": "slide 20's nine categories and one habit from slides 21 to 26, one card open at a time"
+      },
+      "ghost": {
+        "auto": true
+      },
+      "tracking": [],
+      "suspend": [
+        "opened tiles"
+      ],
+      "sources": [
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "M4 L1 deck slide 21, picture \"OFF-GEMINI.png\"",
+        "M4 L1 deck slide 22, picture \"OFF-NOTEBOOK.png\"",
+        "M4 L1 deck slide 23, picture \"OFF-CANVA-AI.png\"",
+        "M4 L1 deck slide 24, picture \"OFF-RUNWAY.png\"",
+        "M4 L1 deck slide 25, picture \"OFF-WIX-AI.png\"",
+        "M4 L1 deck slide 25, picture \"D29.png\"",
+        "M4 L1 deck slide 25, picture \"OFF-ZAPIER.png\"",
+        "M4 L1 deck slide 26, picture \"OFF-ASSET-STUDIO.png\""
+      ],
+      "tabs": [
+        {
+          "n": 1,
+          "tab": "Assistants",
+          "title": "General assistants",
+          "names": "ChatGPT, Claude, Gemini",
+          "line": "Ask: what can it see, what can it do, where does your data go?",
+          "url": "gemini.google.com",
+          "color": "var(--m4-fav-1)",
+          "photo": {
+            "src": "assets/img/m4l1/deck/s21-gemini.png",
+            "position": "50% 0%",
+            "alt": "General assistants: a capture from the deck"
+          }
+        },
+        {
+          "n": 2,
+          "tab": "Research",
+          "title": "Research and search",
+          "names": "Perplexity, Google AI Mode, Gemini Notebook",
+          "line": "Open the source and check its date.",
+          "url": "notebooklm.google.com",
+          "color": "var(--m4-fav-2)",
+          "photo": {
+            "src": "assets/img/m4l1/deck/s22-notebook.png",
+            "position": "50% 0%",
+            "alt": "Research and search: a capture from the deck"
+          }
+        },
+        {
+          "n": 3,
+          "tab": "Writing",
+          "title": "Writing and content",
+          "names": "The assistants, Jasper, Grammarly",
+          "line": "The assistants also write: headlines, posts, emails.",
+          "url": "chatgpt.com",
+          "color": "var(--m4-fav-3)",
+          "photo": {
+            "src": "assets/img/m4l1/deck/s05-assistant-headlines.png",
+            "position": "50% 0%",
+            "alt": "Writing and content: a capture from the deck"
+          }
+        },
+        {
+          "n": 4,
+          "tab": "Image",
+          "title": "Image and design",
+          "names": "Canva, Adobe Firefly",
+          "line": "The generator makes the picture. The design tool adds the size, the logo and the real headline.",
+          "url": "canva.com",
+          "color": "var(--m4-fav-4)",
+          "photo": {
+            "src": "assets/img/m4l1/deck/s23-canva.png",
+            "position": "50% 0%",
+            "alt": "Image and design: a capture from the deck"
+          }
+        },
+        {
+          "n": 5,
+          "tab": "Video",
+          "title": "Video and voice",
+          "names": "Veo, Runway, HeyGen, ElevenLabs",
+          "line": "The script, the approval and the voice stay with you.",
+          "url": "runwayml.com",
+          "color": "var(--m4-fav-5)",
+          "photo": {
+            "src": "assets/img/m4l1/deck/s24-runway.png",
+            "position": "50% 0%",
+            "alt": "Video and voice: a capture from the deck"
+          }
+        },
+        {
+          "n": 6,
+          "tab": "Sites",
+          "title": "Sites and pages",
+          "names": "Wix, Framer, Lovable, Elementor AI",
+          "line": "A first page from a prompt.",
+          "url": "wix.com",
+          "color": "var(--m4-fav-6)",
+          "photo": {
+            "src": "assets/img/m4l1/deck/s25-wix.png",
+            "position": "50% 0%",
+            "alt": "Sites and pages: a capture from the deck"
+          }
+        },
+        {
+          "n": 7,
+          "tab": "Data",
+          "title": "Data and sheets",
+          "names": "Gemini in Sheets, Copilot in Excel",
+          "line": "Analysis of a leads file.",
+          "url": "docs.google.com/spreadsheets",
+          "color": "var(--m4-fav-7)",
+          "photo": {
+            "src": "assets/img/m4l1/deck/s25-leads-analysis.png",
+            "position": "50% 0%",
+            "alt": "Data and sheets: a capture from the deck"
+          }
+        },
+        {
+          "n": 8,
+          "tab": "Automation",
+          "title": "Automation",
+          "names": "Zapier, Make, n8n",
+          "line": "Automations between tools.",
+          "url": "zapier.com",
+          "color": "var(--m4-fav-8)",
+          "photo": {
+            "src": "assets/img/m4l1/deck/s25-zapier.png",
+            "position": "50% 0%",
+            "alt": "Automation: a capture from the deck"
+          }
+        },
+        {
+          "n": 9,
+          "tab": "Platform AI",
+          "title": "The platforms' own AI",
+          "names": "Google Ads, Meta Advantage+, TikTok Symphony",
+          "line": "You meet it every working day: the next chapter.",
+          "url": "ads.google.com",
+          "color": "var(--m4-fav-9)",
+          "photo": {
+            "src": "assets/img/m4l1/deck/s26-asset-studio.png",
+            "position": "50% 0%",
+            "alt": "The platforms' own AI: a capture from the deck"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "chapter": "ch4",
+      "template": "decision",
+      "variant": "table",
+      "neutral": true,
+      "step": {
+        "verb": "Five questions",
+        "icon": "help-circle"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Go through the five questions in order: task, access, quality, cost, fix time.",
+        "tipDrafted": true
+      },
+      "stage": {
+        "top": {
+          "text": "Clearview Physio has 60 Google reviews. Choose with five questions: task, access, quality, cost, fix time.",
+          "highlight": "task, access, quality, cost, fix time"
+        }
+      },
+      "instruction": "Sixty reviews, three ways to read them. Which would you choose?",
+      "table": {
+        "head": [
+          "Way",
+          "Time",
+          "Quality",
+          "Access"
+        ],
+        "label": "Three ways to read 60 reviews"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "By hand",
+          "correct": false,
+          "feedback": "Safe, but three hours. A tool takes minutes, once you remove the customers’ names.",
+          "cells": [
+            "By hand",
+            "3 hours",
+            "High",
+            "No issue"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "General assistant",
+          "correct": true,
+          "feedback": "Good choice: ten minutes, after you remove the customers’ names. Then read twenty reviews yourself to check it.",
+          "cells": [
+            "General assistant",
+            "10 minutes",
+            "Good, check it",
+            "Remove names first"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "A notebook tool",
+          "correct": false,
+          "feedback": "Also works: fifteen minutes, and it shows the review behind each point. Remove the names first.",
+          "cells": [
+            "A notebook tool",
+            "15 minutes",
+            "Good, cites reviews",
+            "Remove names first"
+          ]
+        }
+      ],
+      "pilotCopy": [
+        "the feedback lines (s28 and its notes: access decided it; read twenty reviews yourself)"
+      ],
+      "ground": {
+        "kind": "deep"
+      },
+      "tracking": [
+        {
+          "id": "M4L1_C2_1",
+          "type": "choice",
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral",
+          "correctResponse": null
+        }
+      ],
+      "sources": [
+        "s27",
+        "s28",
+        "s28 notes"
+      ],
+      "context": "Choose with five questions, in order: task, access, quality, cost, fix time"
+    },
+    {
+      "id": "C3",
+      "chapter": "ch4",
+      "template": "decision",
+      "variant": "fields",
+      "step": {
+        "verb": "Pick the tool",
+        "icon": "decide"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "Name the kind of tool, not a brand. Ask what each task must produce.",
+        "tipDrafted": true
+      },
+      "instruction": "Choose the kind of tool for each task",
+      "header": "Five real tasks, five businesses",
+      "join": "needs",
+      "choose": "Choose a kind of tool",
+      "bank": true,
+      "hint": "Ask what exactly must come out of each task.",
+      "layout": "focus",
+      "columns": [
+        {
+          "id": "brisa",
+          "label": "Brisa: one Spanish promo into English and Portuguese",
+          "n": 1
+        },
+        {
+          "id": "luma",
+          "label": "Luma Skincare: a 15-second video from six product photos",
+          "n": 2
+        },
+        {
+          "id": "clearview",
+          "label": "Clearview: what three nearby clinics charge, with links",
+          "n": 3
+        },
+        {
+          "id": "brightpath",
+          "label": "Brightpath: 900 leads with duplicates. Which source brings students?",
+          "n": 4
+        },
+        {
+          "id": "casaverde",
+          "label": "Casa Verde: a one-page site for a pop-up market",
+          "n": 5
+        }
+      ],
+      "cards": [
+        {
+          "n": 1,
+          "text": "General assistant",
+          "column": "brisa",
+          "feedback": {
+            "correct": "Check: a native speaker reads it. It cannot know what lands locally.",
+            "wrong": "Check: a native speaker reads it. It cannot know what lands locally."
+          }
+        },
+        {
+          "n": 2,
+          "text": "Video or design tool",
+          "column": "luma",
+          "feedback": {
+            "correct": "Check: the first second, the captions. It cannot choose the story.",
+            "wrong": "Check: the first second, the captions. It cannot choose the story."
+          }
+        },
+        {
+          "n": 3,
+          "text": "Research tool",
+          "column": "clearview",
+          "feedback": {
+            "correct": "Check: open each page, its date. It cannot confirm an unpublished price.",
+            "wrong": "Check: open each page, its date. It cannot confirm an unpublished price."
+          }
+        },
+        {
+          "n": 4,
+          "text": "Data analysis",
+          "column": "brightpath",
+          "feedback": {
+            "correct": "Check: duplicates, totals. It cannot see enrolments not in the file.",
+            "wrong": "Check: duplicates, totals. It cannot see enrolments not in the file."
+          }
+        },
+        {
+          "n": 5,
+          "text": "Site builder or WordPress",
+          "column": "casaverde",
+          "feedback": {
+            "correct": "Check: claims, the form. It cannot know the real opening hours.",
+            "wrong": "Check: claims, the form. It cannot know the real opening hours."
+          }
+        }
+      ],
+      "advance": "after-check",
+      "ground": {
+        "kind": "dots"
+      },
+      "tracking": [
+        {
+          "id": "M4L1_C3_1",
+          "type": "matching",
+          "correctResponse": "1.brisa,2.luma,3.clearview,4.brightpath,5.casaverde",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "C2",
+      "words": {
+        "max": 70,
+        "why": "slide 29's five tasks, shortened to fit (LAY-39)"
+      },
+      "sources": [
+        "s29",
+        "s30",
+        "s31"
+      ],
+      "stage": {
+        "top": {
+          "text": "Five real tasks from five businesses. Name the kind of tool, not a brand."
+        }
+      },
+      "pilotCopy": [
+        "the shortened task lines of slide 29"
+      ]
+    },
+    {
+      "id": "W4",
+      "chapter": "ch5",
+      "template": "opener",
+      "step": {
+        "verb": "Overview",
+        "icon": "overview"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "This chapter is about seeing the AI that already runs your campaigns, not managing it.",
+        "tipDrafted": true
+      },
+      "number": "4",
+      "instruction": "AI inside",
+      "lead": "Search, auctions, bidding, matching, creative, recommendations, email and measurement.",
+      "points": [
+        {
+          "icon": "search"
+        },
+        {
+          "icon": "coin"
+        },
+        {
+          "icon": "chart-line"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/m4l1/o1-title.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 785058); prompt and QA in planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "s32"
+      ]
+    },
+    {
+      "id": "D0",
+      "chapter": "ch5",
+      "template": "peopleGuess",
+      "step": {
+        "verb": "Guess",
+        "icon": "guess"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Look at the phone, the time, the distance and the history. Which person is likely to book?",
+        "tipDrafted": true
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Anna"
+        },
+        {
+          "id": "b",
+          "label": "Ben"
+        },
+        {
+          "id": "c",
+          "label": "The same"
+        }
+      ],
+      "feedback": {
+        "verdict": "The system bids higher for Anna.",
+        "text": "It predicts who is likely to book and bids for each auction, inside the budget and target you set."
+      },
+      "ground": {
+        "kind": "deep"
+      },
+      "tracking": [
+        {
+          "id": "M4L1_D0_1",
+          "type": "choice",
+          "scored": false,
+          "bloom": "Understand",
+          "result": "neutral",
+          "correctResponse": null
+        }
+      ],
+      "pilotCopy": [
+        "lead",
+        "question",
+        "the bid tags"
+      ],
+      "sources": [
+        "s36",
+        "s36 notes"
+      ],
+      "instruction": "Same search, two people",
+      "lead": "Both search near Clearview Physio. The system sets a bid for each, in the auction.",
+      "question": "Who does the system bid more for?",
+      "people": [
+        {
+          "name": "Anna",
+          "query": "back pain physio",
+          "facts": [
+            "Phone · 08:05",
+            "1 km from the clinic",
+            "Visited the site last week"
+          ],
+          "photo": {
+            "src": "assets/img/m4l1/d/d0-anna.jpg",
+            "position": "60% 30%",
+            "alt": "Anna at a bus stop at 08:05, searching on her phone"
+          },
+          "after": {
+            "kicker": "The system",
+            "text": "Bids higher",
+            "tone": "hi"
+          }
+        },
+        {
+          "name": "Ben",
+          "query": "back pain physio",
+          "facts": [
+            "Laptop · 23:40",
+            "40 km away",
+            "First visit"
+          ],
+          "photo": {
+            "src": "assets/img/m4l1/d/d0-ben.jpg",
+            "position": "60% 30%",
+            "alt": "Ben on his sofa at 23:40, searching on his laptop"
+          },
+          "after": {
+            "kicker": "The system",
+            "text": "Bids lower",
+            "tone": "lo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "chapter": "ch5",
+      "template": "video",
+      "step": {
+        "verb": "Watch",
+        "icon": "watch"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Count the kinds of AI on one results page, then follow one search through the auction.",
+        "tipDrafted": true
+      },
+      "instruction": "Watch: One search, inside the systems",
+      "title": "One search, inside the systems",
+      "showTitle": false,
+      "ground": {
+        "kind": "darkblur"
+      },
+      "media": {
+        "$comment": "PLACEHOLDER until the film is approved (media session dm-m4l1-films).",
+        "src": "assets/video/temp/D1-placeholder.mp4",
+        "poster": null,
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/temp/D1-placeholder.en.vtt"
+          }
+        ],
+        "duration": 120,
+        "length": "2:00",
+        "temp": true,
+        "captionPlaces": []
+      },
+      "stops": [],
+      "advance": "after-video-end",
+      "production": {
+        "note": "Film D1 (board): one search, from the results page to the auction to the ad built from parts; recap of the two kinds of AI (s33 to s38, s42).",
+        "segments": [
+          {
+            "from": "0:00",
+            "to": "2:00",
+            "narration": "Three kinds of AI on one results page."
+          }
+        ]
+      },
+      "tracking": [],
+      "sources": [
+        "s33",
+        "s34",
+        "s35",
+        "s37",
+        "s38",
+        "s42"
+      ]
+    },
+    {
+      "id": "D2",
+      "chapter": "ch5",
+      "template": "searchTerms",
+      "step": {
+        "verb": "Flag",
+        "icon": "flag"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "For each search ask: is this person buying a back-pain assessment?",
+        "tipDrafted": true
+      },
+      "instruction": "Tick the two searches you would stop paying for",
+      "hint": "Look at what each person is looking for.",
+      "feedbackCorrect": "Neither person is buying an assessment. Those two clicks were paid for nothing.",
+      "ground": {
+        "kind": "deep"
+      },
+      "tracking": [
+        {
+          "id": "M4L1_D2_1",
+          "type": "choice",
+          "multiple": true,
+          "correctResponse": "d,e",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "D1",
+      "pilotCopy": [
+        "retry",
+        "the report labels",
+        "costs and match types (example data)",
+        "feedbackCorrect (s37 notes)"
+      ],
+      "sources": [
+        "s37",
+        "s37 notes"
+      ],
+      "rows": [
+        {
+          "n": 1,
+          "term": "back pain physio near me",
+          "match": "Close variant",
+          "clicks": 41,
+          "booked": 6,
+          "cost": "£73.80",
+          "correct": false,
+          "feedback": "This person wants a physio nearby: exactly who the clinic wants."
+        },
+        {
+          "n": 2,
+          "term": "physio for desk neck pain",
+          "match": "Broad",
+          "clicks": 18,
+          "booked": 3,
+          "cost": "£30.60",
+          "correct": false,
+          "feedback": "A related pain the clinic treats: it booked."
+        },
+        {
+          "n": 3,
+          "term": "sports massage leeds",
+          "match": "Broad",
+          "clicks": 22,
+          "booked": 0,
+          "cost": "£35.20",
+          "correct": false,
+          "feedback": "No bookings yet, but a person looking for treatment in Leeds. Watch it, do not exclude it yet."
+        },
+        {
+          "n": 4,
+          "term": "physio jobs leeds",
+          "match": "Broad",
+          "clicks": 9,
+          "booked": 0,
+          "cost": "£14.40",
+          "correct": true,
+          "feedback": "A job seeker, not a patient. Not buying an assessment."
+        },
+        {
+          "n": 5,
+          "term": "free back exercises video",
+          "match": "Broad",
+          "clicks": 35,
+          "booked": 0,
+          "cost": "£52.50",
+          "correct": true,
+          "feedback": "Wants a free video, not a booked assessment."
+        }
+      ],
+      "pick": 2,
+      "report": {
+        "tab": "Search terms · Ads",
+        "crumb": "Clearview Physio › Campaign: Back pain, Leeds › Keyword: back pain physio",
+        "title": "Search terms",
+        "menu": [
+          "Overview",
+          "Recommendations",
+          "Campaigns",
+          "Ads",
+          "Keywords",
+          "Search terms",
+          "Audiences"
+        ],
+        "on": "Search terms",
+        "columns": [
+          "Search term",
+          "Match type",
+          "Clicks",
+          "Bookings",
+          "Cost"
+        ]
+      },
+      "checkLabel": "Add as negative keyword",
+      "lockedLabel": "Tick two searches",
+      "selected": "{n} selected",
+      "doneLabel": "Added as negative keywords",
+      "excludedLabel": "Negative keyword",
+      "retry": "One of them can still bring a patient. Choose again.",
+      "note": "Example data",
+      "options": [
+        {
+          "id": "a",
+          "label": "back pain physio near me",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "label": "physio for desk neck pain",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "label": "sports massage leeds",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "label": "physio jobs leeds",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "label": "free back exercises video",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "chapter": "ch5",
+      "template": "decision",
+      "variant": "figure",
+      "neutral": true,
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "The platform counts conversions. Ask what it cannot see.",
+        "tipDrafted": true
+      },
+      "stage": {
+        "top": {
+          "text": "Nordlicht Bikes, an e-bike shop in Hamburg, gets a recommendation."
+        }
+      },
+      "instruction": "Would you accept it as it stands?",
+      "figure": {
+        "kind": "image",
+        "src": "assets/img/m4l1/d/d3-recommendation.png",
+        "alt": "Example screen, made for this lesson: the ad platform recommends raising the budget by 40 percent, about 96 more conversions a month.",
+        "after": {
+          "title": "More conversions is not the same as more profit",
+          "mark": "not the same",
+          "caption": "The extra sales are the end-of-season model, 25% off: −4% margin after discount. The Fjord 500 at full price: +18%."
+        },
+        "caption": "Example screen, made for this lesson"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Yes, accept it",
+          "correct": false,
+          "feedback": "The extra sales are the discounted model, at −4% margin. The platform optimises what it can count."
+        },
+        {
+          "id": "b",
+          "label": "Not as it stands",
+          "correct": true,
+          "feedback": "Right: the extra sales are the discounted model, at −4% margin. Cap it, or test full price."
+        }
+      ],
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [
+        {
+          "id": "M4L1_D3_1",
+          "type": "choice",
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral",
+          "correctResponse": null
+        }
+      ],
+      "pilotCopy": [
+        "the options"
+      ],
+      "sources": [
+        "s39",
+        "s39 notes"
+      ]
+    },
+    {
+      "id": "D4",
+      "chapter": "ch5",
+      "template": "openTable",
+      "step": {
+        "verb": "The map",
+        "icon": "map"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Read the middle column as decisions you do not make, and the right column as how sure a number is.",
+        "tipDrafted": true
+      },
+      "context": "The campaign decision map",
+      "instruction": "What you feed, what it decides, what gets measured",
+      "lead": "Two marks show where two illusions live. Click each column, then each mark.",
+      "ground": {
+        "kind": "deep"
+      },
+      "columns": [
+        {
+          "id": "feed",
+          "n": 1,
+          "name": "You feed in",
+          "open": true,
+          "lines": [
+            "The goal and what counts as a result",
+            "What a result is worth",
+            "Budget",
+            "The offer and the assets",
+            "The landing page",
+            "Exclusions and limits"
+          ]
+        },
+        {
+          "id": "decides",
+          "n": 2,
+          "name": "The system decides",
+          "count": "5 things",
+          "lines": [
+            "Who sees it",
+            "Where and when",
+            "The bid, per auction",
+            "Which combination of assets",
+            "Which page, if you let it"
+          ]
+        },
+        {
+          "id": "measured",
+          "n": 3,
+          "name": "What is measured",
+          "count": "3 kinds",
+          "lines": [
+            {
+              "lead": "Counted:",
+              "text": "clicks, form sends, orders"
+            },
+            {
+              "lead": "Estimated:",
+              "text": "modeled conversions"
+            },
+            {
+              "lead": "Not measured:",
+              "text": "profit and lead quality, unless you send them"
+            }
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "id": "control",
+          "column": "decides",
+          "title": "Illusion of control",
+          "lines": [
+            {
+              "text": "“I chose women 25 to 34, so only they saw it.”",
+              "lead": "Settings can be suggestions."
+            },
+            {
+              "text": "“I wrote fifteen headlines, so it says what I want.”",
+              "lead": "It shows any combination."
+            }
+          ]
+        },
+        {
+          "id": "certainty",
+          "column": "measured",
+          "title": "Illusion of certainty",
+          "lines": [
+            {
+              "text": "“212 conversions means 212 customers.”",
+              "lead": "Counted how? Some are estimated."
+            },
+            {
+              "text": "“Optimisation score 94%, so we are healthy.”",
+              "lead": "It scores recommendations taken, not profit."
+            }
+          ]
+        }
+      ],
+      "words": {
+        "max": 110,
+        "why": "slides 43 and 44 word for word, one column or mark open at a time"
+      },
+      "tracking": [],
+      "suspend": [
+        "opened columns and marks"
+      ],
+      "sources": [
+        "s43",
+        "s44",
+        "s40",
+        "s41"
+      ]
+    },
+    {
+      "id": "D5",
+      "chapter": "ch5",
+      "template": "decision",
+      "variant": "rounds",
+      "step": {
+        "verb": "Illusion?",
+        "icon": "eye"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "Is it a setting read as an order, a number read as a fact, or something the data cannot know?",
+        "tipDrafted": true
+      },
+      "instruction": "Illusion or insight? Choose for each sentence",
+      "hint": "Look at where the sentence lives on the decision map.",
+      "layout": "wide",
+      "rules": {
+        "label": "Four sentences from a junior or a client:",
+        "items": [
+          "Illusion of control",
+          "Illusion of certainty",
+          "Needs context"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Illusion of control",
+          "icon": "settings",
+          "sub": "A setting that feels like an order"
+        },
+        {
+          "id": "b",
+          "label": "Illusion of certainty",
+          "icon": "chart",
+          "sub": "A number that looks like a fact"
+        },
+        {
+          "id": "c",
+          "label": "Needs context",
+          "icon": "help-circle",
+          "sub": "What happened in the business"
+        }
+      ],
+      "rounds": [
+        {
+          "id": "r1",
+          "badge": "Sentence 1",
+          "line": "We told Advantage+ women aged 30 to 45, so the audience is women 30 to 45.",
+          "correct": "a",
+          "trackingId": "M4L1_D5_1",
+          "feedback": {
+            "a": "Control. The age range is a suggestion. Check first: the audience breakdown in the report.",
+            "b": "Not a number here: a setting. Check the audience breakdown in the report.",
+            "c": "Nothing in the business is missing here. It is a setting read as an order."
+          }
+        },
+        {
+          "id": "r2",
+          "badge": "Sentence 2",
+          "line": "The platform reports 212 leads this month, so sales will make 212 calls.",
+          "correct": "b",
+          "trackingId": "M4L1_D5_2",
+          "feedback": {
+            "a": "No setting here: a number read as a fact. Check how a lead is counted.",
+            "b": "Certainty. Check first: how a lead is counted, and how many reach sales.",
+            "c": "The number itself is the trap. Check how a lead is counted."
+          }
+        },
+        {
+          "id": "r3",
+          "badge": "Sentence 3",
+          "line": "We accepted everything and the optimisation score went from 71% to 94%. Healthier account.",
+          "correct": "b",
+          "trackingId": "M4L1_D5_3",
+          "feedback": {
+            "a": "The score is a number taken as proof. Check cost per result and profit.",
+            "b": "Certainty. Check first: cost per result and profit, not the score.",
+            "c": "The score measures recommendations taken. Check cost per result and profit."
+          }
+        },
+        {
+          "id": "r4",
+          "badge": "Sentence 4",
+          "line": "Revenue per ad euro halved in week 37, so the ads got worse.",
+          "correct": "c",
+          "trackingId": "M4L1_D5_4",
+          "feedback": {
+            "a": "No setting here. The report cannot see stock: ask what happened in the business that week.",
+            "b": "The number is real. What explains it is outside the data: ask what happened that week.",
+            "c": "Needs context. Ask what happened in the business that week: the best-selling bike was out of stock."
+          }
+        }
+      ],
+      "advance": "after-all-rounds",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [
+        {
+          "id": "M4L1_D5_1",
+          "type": "choice",
+          "correctResponse": "a",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded"
+        },
+        {
+          "id": "M4L1_D5_2",
+          "type": "choice",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded"
+        },
+        {
+          "id": "M4L1_D5_3",
+          "type": "choice",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded"
+        },
+        {
+          "id": "M4L1_D5_4",
+          "type": "choice",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "D4",
+      "pilotCopy": [
+        "the option subs",
+        "the wrong options' feedback (from s46 and its notes)"
+      ],
+      "sources": [
+        "s45",
+        "s46",
+        "s45 notes",
+        "s46 notes"
+      ],
+      "stage": {
+        "top": {
+          "text": "Four sentences from a junior or a client. Use the decision map."
+        }
+      }
+    },
+    {
+      "id": "W5",
+      "chapter": "ch6",
+      "template": "opener",
+      "step": {
+        "verb": "Overview",
+        "icon": "overview"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Nine roles, the same three questions each time. Watch the check: it is never “read it”.",
+        "tipDrafted": true
+      },
+      "number": "5",
+      "instruction": "Role gallery",
+      "lead": "Nine roles, three rounds, one routine: what goes to AI, what you check, what stays with you.",
+      "points": [
+        {
+          "icon": "explore"
+        },
+        {
+          "icon": "watch"
+        },
+        {
+          "icon": "flag"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/m4l1/w5-role-gallery.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 906069, subject moved right); prompt and QA in planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "s48",
+        "s49"
+      ]
+    },
+    {
+      "id": "G1",
+      "chapter": "ch6",
+      "template": "gallery",
+      "variant": "room",
+      "step": {
+        "verb": "Attract",
+        "icon": "explore"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "For each role ask: which part is a first draft, and what only the business knows?",
+        "tipDrafted": true
+      },
+      "instruction": "Attract",
+      "context": "Round 1, Attract. Three roles. Place each answer on its question.",
+      "room": {
+        "title": "Attract",
+        "sub": "The role gallery, room one",
+        "intro": {
+          "kicker": "Three roles",
+          "text": "Unveil each frame. Answer its three questions."
+        }
+      },
+      "questions": [
+        {
+          "id": "ai",
+          "label": "Which part goes to AI?"
+        },
+        {
+          "id": "check",
+          "label": "What do you check?"
+        },
+        {
+          "id": "keep",
+          "label": "What stays with you?"
+        }
+      ],
+      "frames": [
+        {
+          "id": "r1",
+          "role": "Campaign manager",
+          "business": "Nordlicht Bikes",
+          "challenge": {
+            "kicker": "Role 1 · The challenge",
+            "situation": "Spring is the season. New Fjord 500 ads are due on Friday, and every launch someone forgets a step.",
+            "tasks": [
+              "Write five different ad angles for the Fjord 500 from one brief, not five rewrites of one ad.",
+              "Turn the way the team launches a campaign into a checklist anyone can follow."
+            ],
+            "note": "The brief says: must not say fastest, best, next-day delivery."
+          },
+          "answers": [
+            {
+              "id": "r1k",
+              "q": "keep",
+              "text": "Which two to test, and the brief itself"
+            },
+            {
+              "id": "r1a",
+              "q": "ai",
+              "text": "The draft angles from the brief, and the checklist from a talk-through"
+            },
+            {
+              "id": "r1c",
+              "q": "check",
+              "text": "Every claim against “must not say”, the limits, that the angles differ"
+            }
+          ],
+          "reveal": {
+            "images": [
+              {
+                "src": "assets/img/m4l1/gallery/s51-meta-angles.png",
+                "alt": "One real brand in the Meta Ad Library running three angles at once: a customer video, an offer, a question."
+              }
+            ],
+            "caption": "One real brand, three angles at once: a customer video, an offer, a question",
+            "limit": "It writes what ads usually say unless the brief says what it must not say.",
+            "check": "Every claim against the brief, the character limits, that the angles are really different."
+          }
+        },
+        {
+          "id": "r2",
+          "role": "SEO specialist",
+          "business": "Kinfolk Furniture",
+          "challenge": {
+            "kicker": "Role 2 · The challenge",
+            "situation": "New sofas and dining tables, one shop in Hamburg. 28 keywords from Keyword Planner, three with no volume.",
+            "tasks": [
+              "Group the 28 keywords by what the searcher wants, with the volumes, so each group gets a page.",
+              "Audit the category pages: which have no title, a duplicate title or no description."
+            ],
+            "note": "In the file: “second hand sofa bed”, “free sofa collection”, “sofa bed sale” (blank)."
+          },
+          "answers": [
+            {
+              "id": "r2c",
+              "q": "check",
+              "text": "No invented volumes, the business fit of each group, the totals"
+            },
+            {
+              "id": "r2k",
+              "q": "keep",
+              "text": "Which pages to build, and the real volumes from the export"
+            },
+            {
+              "id": "r2a",
+              "q": "ai",
+              "text": "The grouping and the audit list"
+            }
+          ],
+          "reveal": {
+            "images": [
+              {
+                "src": "assets/img/m4l1/gallery/s54-run2-table.png",
+                "alt": "Run 2 in Claude: the keywords in six groups with their volumes, including a Not for us group."
+              }
+            ],
+            "caption": "Run 2, with a brief: six groups, and a group called Not for us",
+            "limit": "Run 1 did not know the business: “second hand sofa bed” landed with the ready-to-buy terms.",
+            "check": "The six totals add up to the sheet’s 188,040, and the three blanks stayed “no data”.",
+            "next": "The film after this room shows both runs."
+          }
+        },
+        {
+          "id": "r3",
+          "role": "Content and social manager",
+          "business": "Casa Verde Plants",
+          "challenge": {
+            "kicker": "Role 3 · The challenge",
+            "situation": "A plant shop with a café. One workshop to announce, and 180 unread comments and messages.",
+            "tasks": [
+              "Turn one workshop announcement into an Instagram post, a Google Business Profile post and a newsletter paragraph.",
+              "Sort the 180 comments into questions, complaints and praise, and find the questions that should become FAQs."
+            ],
+            "note": "One of the 180: “My fig arrived with a snapped stem.”"
+          },
+          "answers": [
+            {
+              "id": "r3a",
+              "q": "ai",
+              "text": "The three versions and the sorting"
+            },
+            {
+              "id": "r3k",
+              "q": "keep",
+              "text": "The voice, and replies to complaints"
+            },
+            {
+              "id": "r3c",
+              "q": "check",
+              "text": "Date, time and places identical; twenty comments read against its groups"
+            }
+          ],
+          "reveal": {
+            "cards": [
+              {
+                "label": "Instagram",
+                "text": "Repot with us. Saturday 10:00, bring one plant, we bring the soil and the tea. Twelve places."
+              },
+              {
+                "label": "Business Profile",
+                "text": "Autumn repotting workshop, Saturday 10:00 to 11:30. Twelve places. Book at the counter or online."
+              },
+              {
+                "label": "Newsletter",
+                "text": "Your plants grew all summer. On Saturday morning we show you when to repot, which soil to use, and how not to drown them."
+              }
+            ],
+            "caption": "What good looks like: a model answer written for this lesson",
+            "limit": "Without real past posts it writes in a generic voice that is not Casa Verde’s.",
+            "check": "Date, time and places identical everywhere. Read twenty comments against its groups."
+          }
+        }
+      ],
+      "openLabel": "Click to unveil",
+      "backLabel": "Back to the room",
+      "answersLabel": "Answers",
+      "dropLabel": "Drag an answer here",
+      "lockedLabel": "Place every answer first",
+      "retry": "Not quite. The wrong ones went back: place them again, then Check.",
+      "matchLine": "Your three answers match",
+      "shownLine": "Here are the right places",
+      "limitLabel": "The limit",
+      "checkLabel": "You check",
+      "needLabel": "Unveil every frame first",
+      "options": [
+        {
+          "id": "r1k",
+          "label": "Which two to test, and the brief itself",
+          "correct": true
+        },
+        {
+          "id": "r1a",
+          "label": "The draft angles from the brief, and the checklist from a talk-through",
+          "correct": true
+        },
+        {
+          "id": "r1c",
+          "label": "Every claim against “must not say”, the limits, that the angles differ",
+          "correct": true
+        },
+        {
+          "id": "r2c",
+          "label": "No invented volumes, the business fit of each group, the totals",
+          "correct": true
+        },
+        {
+          "id": "r2k",
+          "label": "Which pages to build, and the real volumes from the export",
+          "correct": true
+        },
+        {
+          "id": "r2a",
+          "label": "The grouping and the audit list",
+          "correct": true
+        },
+        {
+          "id": "r3a",
+          "label": "The three versions and the sorting",
+          "correct": true
+        },
+        {
+          "id": "r3k",
+          "label": "The voice, and replies to complaints",
+          "correct": true
+        },
+        {
+          "id": "r3c",
+          "label": "Date, time and places identical; twenty comments read against its groups",
+          "correct": true
+        }
+      ],
+      "ground": {
+        "kind": "deep"
+      },
+      "tracking": [
+        {
+          "id": "M4L1_G1_1",
+          "type": "choice",
+          "multiple": true,
+          "correctResponse": "a,b,c,d,e,f,g,h,i",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "W5",
+      "pilotCopy": [
+        "the answers (from each challenge slide's GOOD ANSWER notes, shortened)",
+        "the frame notes"
+      ],
+      "sources": [
+        "s49",
+        "s50",
+        "s51",
+        "s52",
+        "s53",
+        "s54",
+        "s55",
+        "s56"
+      ]
+    },
+    {
+      "id": "E2",
+      "chapter": "ch6",
+      "template": "video",
+      "step": {
+        "verb": "SEO film",
+        "icon": "play"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Watch what the assistant refused to invent, then what the brief changed.",
+        "tipDrafted": true
+      },
+      "instruction": "Watch: Kinfolk’s keywords, two runs",
+      "title": "Kinfolk’s keywords, two runs",
+      "showTitle": false,
+      "ground": {
+        "kind": "darkblur"
+      },
+      "media": {
+        "$comment": "PLACEHOLDER until the film is approved (media session dm-m4l1-films). Its two scored stops come with the film.",
+        "src": "assets/video/temp/E2-placeholder.mp4",
+        "poster": null,
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/temp/E2-placeholder.en.vtt"
+          }
+        ],
+        "duration": 120,
+        "length": "2:00",
+        "temp": true,
+        "captionPlaces": []
+      },
+      "stops": [],
+      "advance": "after-video-end",
+      "production": {
+        "note": "Board E2: run 1 (names only) and run 2 (a brief), then the totals check (s53, s54). Two stops, scored, come with the film.",
+        "segments": [
+          {
+            "from": "0:00",
+            "to": "2:00",
+            "narration": "Run 1: honest about data, blind to the business. Run 2: a brief, and a product you can check."
+          }
+        ]
+      },
+      "tracking": [],
+      "sources": [
+        "s53",
+        "s54"
+      ]
+    },
+    {
+      "id": "G2",
+      "chapter": "ch6",
+      "template": "gallery",
+      "variant": "room",
+      "step": {
+        "verb": "Convert",
+        "icon": "sketch"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "For each role ask: which part is a first draft, and what only the business knows?",
+        "tipDrafted": true
+      },
+      "instruction": "Convert",
+      "context": "Round 2, Convert. Three roles. Place each answer on its question.",
+      "room": {
+        "title": "Convert",
+        "sub": "The role gallery, room two",
+        "intro": {
+          "kicker": "Three roles",
+          "text": "Unveil each frame. Answer its three questions."
+        }
+      },
+      "questions": [
+        {
+          "id": "ai",
+          "label": "Which part goes to AI?"
+        },
+        {
+          "id": "check",
+          "label": "What do you check?"
+        },
+        {
+          "id": "keep",
+          "label": "What stays with you?"
+        }
+      ],
+      "frames": [
+        {
+          "id": "r4",
+          "role": "Copywriter",
+          "business": "Luma Skincare",
+          "challenge": {
+            "kicker": "Role 4 · The challenge",
+            "situation": "A direct-to-consumer skincare brand. New product-page lines and ad versions are due, in the brand’s voice.",
+            "tasks": [
+              "Write product-page lines and ad versions in the customers’ own words.",
+              "Check every draft against Luma’s voice guide before it goes to the client."
+            ],
+            "note": "From 12 reviews: “Ordered for my daughter’s eczema-prone skin, she likes it.”"
+          },
+          "answers": [
+            {
+              "id": "r4c",
+              "q": "check",
+              "text": "Every quote is real, every claim can be proven"
+            },
+            {
+              "id": "r4a",
+              "q": "ai",
+              "text": "Needs and words from the reviews, the drafts, a first voice check"
+            },
+            {
+              "id": "r4k",
+              "q": "keep",
+              "text": "The final lines, and what may be claimed"
+            }
+          ],
+          "reveal": {
+            "images": [
+              {
+                "src": "assets/img/m4l1/gallery/s58-weak.png",
+                "alt": "Claude asked who the audience for skincare is: a textbook answer with famous brands."
+              },
+              {
+                "src": "assets/img/m4l1/gallery/s58-better.png",
+                "alt": "Claude given 12 reviews: needs, each in the customers’ own words."
+              }
+            ],
+            "caption": "Both in Claude. Top: a textbook. Below: needs, in the customers’ words.",
+            "limit": "“Eczema-prone skin, she likes it” cannot become “good for eczema”.",
+            "check": "Every quote is real. Every claim can be proven."
+          }
+        },
+        {
+          "id": "r5",
+          "role": "Designer or video creator",
+          "business": "Harbor & Co Coffee",
+          "challenge": {
+            "kicker": "Role 5 · The challenge",
+            "situation": "A coffee subscription selling gift subscriptions for Q4. The manager wants an image today.",
+            "tasks": [
+              "Create the image for the gift subscription ad.",
+              "Write a 15-second video script with the shots and the on-screen text."
+            ],
+            "note": "The manager asked: “Make an ad image for a coffee subscription that says Your morning, delivered, 20% off.”"
+          },
+          "answers": [
+            {
+              "id": "r5a",
+              "q": "ai",
+              "text": "A first image and a first script"
+            },
+            {
+              "id": "r5c",
+              "q": "check",
+              "text": "Brand, text, format, people, licence"
+            },
+            {
+              "id": "r5k",
+              "q": "keep",
+              "text": "The brief, the headline, and whether it can run"
+            }
+          ],
+          "reveal": {
+            "images": [
+              {
+                "src": "assets/img/m4l1/gallery/s60-sentence.png",
+                "alt": "An image generated from the manager’s sentence: an invented brand, baked-in text, landscape, a generated person."
+              },
+              {
+                "src": "assets/img/m4l1/gallery/s60-brief.png",
+                "alt": "An image generated from a brief: a plain bag, a cup, morning light, the left third empty, portrait."
+              }
+            ],
+            "caption": "Both generated in Gemini for this lesson. Top: the manager’s sentence. Below: a brief.",
+            "limit": "Looks finished is not the same as fit to run: an invented brand, an unapproved offer, text baked in.",
+            "check": "Brand, text, the 4:5 format, the people, and the tool’s terms for commercial use."
+          }
+        },
+        {
+          "id": "r6",
+          "role": "Landing page builder",
+          "business": "Clearview Physio",
+          "challenge": {
+            "kicker": "Role 6 · The challenge",
+            "situation": "The ads promise desk workers an early-morning slot. Bookings from the page are low.",
+            "tasks": [
+              "Check whether the page keeps the ads’ promise, and list the fixes in order.",
+              "Build a one-day page for a free open morning with an AI site builder."
+            ],
+            "note": "The ads say: early-morning slots, desk workers."
+          },
+          "answers": [
+            {
+              "id": "r6k",
+              "q": "keep",
+              "text": "What the clinic can promise"
+            },
+            {
+              "id": "r6c",
+              "q": "check",
+              "text": "Claims, form fields, opening hours"
+            },
+            {
+              "id": "r6a",
+              "q": "ai",
+              "text": "The review against the ads, headline options, a first draft page"
+            }
+          ],
+          "reveal": {
+            "images": [
+              {
+                "src": "assets/img/m4l1/gallery/s62-headlines.png",
+                "alt": "The end of Claude’s review: three headlines that keep the ads’ promise."
+              }
+            ],
+            "caption": "The end of Claude’s review: three headlines that keep the ads’ promise",
+            "limit": "“Pain-free in 14 days. Guaranteed.” Nobody can prove it. It goes.",
+            "check": "Every claim, the form fields, the real opening hours.",
+            "next": "Next: find what the review found, on the page itself."
+          }
+        }
+      ],
+      "openLabel": "Click to unveil",
+      "backLabel": "Back to the room",
+      "answersLabel": "Answers",
+      "dropLabel": "Drag an answer here",
+      "lockedLabel": "Place every answer first",
+      "retry": "Not quite. The wrong ones went back: place them again, then Check.",
+      "matchLine": "Your three answers match",
+      "shownLine": "Here are the right places",
+      "limitLabel": "The limit",
+      "checkLabel": "You check",
+      "needLabel": "Unveil every frame first",
+      "options": [
+        {
+          "id": "r4c",
+          "label": "Every quote is real, every claim can be proven",
+          "correct": true
+        },
+        {
+          "id": "r4a",
+          "label": "Needs and words from the reviews, the drafts, a first voice check",
+          "correct": true
+        },
+        {
+          "id": "r4k",
+          "label": "The final lines, and what may be claimed",
+          "correct": true
+        },
+        {
+          "id": "r5a",
+          "label": "A first image and a first script",
+          "correct": true
+        },
+        {
+          "id": "r5c",
+          "label": "Brand, text, format, people, licence",
+          "correct": true
+        },
+        {
+          "id": "r5k",
+          "label": "The brief, the headline, and whether it can run",
+          "correct": true
+        },
+        {
+          "id": "r6k",
+          "label": "What the clinic can promise",
+          "correct": true
+        },
+        {
+          "id": "r6c",
+          "label": "Claims, form fields, opening hours",
+          "correct": true
+        },
+        {
+          "id": "r6a",
+          "label": "The review against the ads, headline options, a first draft page",
+          "correct": true
+        }
+      ],
+      "ground": {
+        "kind": "deep"
+      },
+      "tracking": [
+        {
+          "id": "M4L1_G2_1",
+          "type": "choice",
+          "multiple": true,
+          "correctResponse": "a,b,c,d,e,f,g,h,i",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "G1",
+      "pilotCopy": [
+        "the answers (from each challenge slide's GOOD ANSWER notes, shortened)",
+        "the frame notes"
+      ],
+      "sources": [
+        "s57",
+        "s58",
+        "s59",
+        "s60",
+        "s61",
+        "s62"
+      ]
+    },
+    {
+      "id": "E3",
+      "chapter": "ch6",
+      "template": "pageMarks",
+      "step": {
+        "verb": "The page",
+        "icon": "flag"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "Read the page as a desk worker who clicked an early-morning ad. What do they not find?",
+        "tipDrafted": true
+      },
+      "context": "Clearview’s new page, built with AI.",
+      "instruction": "Mark the four places where the page breaks the ads’ promise",
+      "page": {
+        "src": "assets/img/m4l1/gallery/s62-page-marked.png",
+        "width": 1280,
+        "height": 1808,
+        "url": "clearviewphysio.co.uk/desk-worker-pack",
+        "tab": "Clearview Physio",
+        "alt": "Clearview Physio’s landing page for the Desk Worker Pack, built with AI."
+      },
+      "spots": [
+        {
+          "id": "headline",
+          "name": "The headline: Your Journey to Wellness Starts Here",
+          "box": [
+            40,
+            112,
+            580,
+            112
+          ],
+          "correct": true,
+          "n": "1",
+          "label": "A generic headline"
+        },
+        {
+          "id": "guarantee",
+          "name": "The line under it: Pain-free in 14 days. Guaranteed.",
+          "box": [
+            40,
+            230,
+            340,
+            40
+          ],
+          "correct": true,
+          "n": "2",
+          "label": "An unprovable guarantee"
+        },
+        {
+          "id": "intro",
+          "name": "The paragraph about the clinic",
+          "box": [
+            40,
+            284,
+            600,
+            88
+          ],
+          "correct": false
+        },
+        {
+          "id": "form",
+          "name": "The booking form",
+          "box": [
+            48,
+            385,
+            600,
+            562
+          ],
+          "correct": true,
+          "n": "3",
+          "label": "Seven form fields"
+        },
+        {
+          "id": "photo",
+          "name": "The photo area",
+          "box": [
+            687,
+            119,
+            546,
+            827
+          ],
+          "correct": false
+        },
+        {
+          "id": "why",
+          "name": "Why choose us: three cards",
+          "box": [
+            40,
+            1052,
+            1200,
+            188
+          ],
+          "correct": false
+        },
+        {
+          "id": "pack",
+          "name": "The Desk Worker Pack section",
+          "box": [
+            40,
+            1322,
+            1200,
+            104
+          ],
+          "correct": false
+        },
+        {
+          "id": "reviews",
+          "name": "What our patients say",
+          "box": [
+            40,
+            1522,
+            1200,
+            176
+          ],
+          "correct": false
+        },
+        {
+          "id": "footer",
+          "name": "The footer with the opening hours",
+          "box": [
+            0,
+            1741,
+            1280,
+            67
+          ],
+          "correct": true,
+          "n": "4",
+          "label": "Mornings only in the footer"
+        }
+      ],
+      "ads": {
+        "kicker": "The ads say",
+        "lines": [
+          "Early-morning slots",
+          "For desk workers"
+        ]
+      },
+      "pick": 4,
+      "checkLabel": "Send the fixes",
+      "lockedLabel": "Mark four places",
+      "countLabel": "{n} of {of} marked",
+      "fullLabel": "Four are marked. Click one to take it back.",
+      "retry": "Some of these are fine. Look again at what the ads promise.",
+      "doneLabel": "The review found the same four",
+      "feedbackCorrect": "It found the broken promise; you fix it. The guarantee goes first: nobody can prove it.",
+      "hint": "Scroll the page. Click a place to mark it.",
+      "note": "The deck’s capture of the practice page.",
+      "options": [
+        {
+          "id": "headline",
+          "label": "The headline: Your Journey to Wellness Starts Here",
+          "correct": true
+        },
+        {
+          "id": "guarantee",
+          "label": "The line under it: Pain-free in 14 days. Guaranteed.",
+          "correct": true
+        },
+        {
+          "id": "intro",
+          "label": "The paragraph about the clinic",
+          "correct": false
+        },
+        {
+          "id": "form",
+          "label": "The booking form",
+          "correct": true
+        },
+        {
+          "id": "photo",
+          "label": "The photo area",
+          "correct": false
+        },
+        {
+          "id": "why",
+          "label": "Why choose us: three cards",
+          "correct": false
+        },
+        {
+          "id": "pack",
+          "label": "The Desk Worker Pack section",
+          "correct": false
+        },
+        {
+          "id": "reviews",
+          "label": "What our patients say",
+          "correct": false
+        },
+        {
+          "id": "footer",
+          "label": "The footer with the opening hours",
+          "correct": true
+        }
+      ],
+      "ground": {
+        "kind": "deep"
+      },
+      "tracking": [
+        {
+          "id": "M4L1_E3_1",
+          "type": "choice",
+          "multiple": true,
+          "correctResponse": "a,b,d,i",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "G2",
+      "pilotCopy": [
+        "retry",
+        "the spot names",
+        "feedbackCorrect (s62 title and limit)"
+      ],
+      "sources": [
+        "s61",
+        "s62",
+        "s62 notes"
+      ]
+    },
+    {
+      "id": "G3",
+      "chapter": "ch6",
+      "template": "gallery",
+      "variant": "room",
+      "step": {
+        "verb": "Keep",
+        "icon": "chart-line"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "For each role ask: which part is a first draft, and what only the business knows?",
+        "tipDrafted": true
+      },
+      "instruction": "Keep and learn",
+      "context": "Round 3, Keep and learn. Three roles. Place each answer on its question.",
+      "room": {
+        "title": "Keep and learn",
+        "sub": "The role gallery, room three",
+        "intro": {
+          "kicker": "Three roles",
+          "text": "Unveil each frame. Answer its three questions."
+        }
+      },
+      "questions": [
+        {
+          "id": "ai",
+          "label": "Which part goes to AI?"
+        },
+        {
+          "id": "check",
+          "label": "What do you check?"
+        },
+        {
+          "id": "keep",
+          "label": "What stays with you?"
+        }
+      ],
+      "frames": [
+        {
+          "id": "r7",
+          "role": "Marketing analyst",
+          "business": "Nordlicht Bikes",
+          "challenge": {
+            "kicker": "Role 7 · The challenge",
+            "situation": "Week 37 went badly. The owner wants to know why, and what to do next week.",
+            "tasks": [
+              "Explain what happened in W37 and what to do in W39.",
+              "Turn the twelve-page monthly report into five lines the owner will read."
+            ],
+            "note": "W37: 271 orders and €319,780. The weeks around it: about 430 orders."
+          },
+          "answers": [
+            {
+              "id": "r7a",
+              "q": "ai",
+              "text": "The arithmetic, the drop, possible causes, the five-line summary"
+            },
+            {
+              "id": "r7c",
+              "q": "check",
+              "text": "The numbers against the table, the cause against the business"
+            },
+            {
+              "id": "r7k",
+              "q": "keep",
+              "text": "The business context and the decision"
+            }
+          ],
+          "reveal": {
+            "images": [
+              {
+                "src": "assets/img/m4l1/gallery/s65-run2.png",
+                "alt": "Run 2 in Claude, given the stock-out: the stock-out explains almost all of W37."
+              }
+            ],
+            "caption": "Run 2, the same chat, with one sentence of context",
+            "limit": "W37 was the Fjord 500 stock-out, not the site: about €230k of €255k.",
+            "check": "The numbers against the table, and the cause against what happened in the business.",
+            "next": "The film after this room shows both runs."
+          }
+        },
+        {
+          "id": "r8",
+          "role": "CRM and email specialist",
+          "business": "Brightpath Academy",
+          "challenge": {
+            "kicker": "Role 8 · The challenge",
+            "situation": "An online UX course. Many people downloaded the free guide and never booked a call.",
+            "tasks": [
+              "Write a three-email sequence for people who downloaded the guide but did not book a call.",
+              "Set up a monthly task: lead counts by source to the team on the first Monday."
+            ],
+            "note": "The real file in the CRM also holds names, emails and phone numbers."
+          },
+          "answers": [
+            {
+              "id": "r8k",
+              "q": "keep",
+              "text": "The list itself: never in a personal AI account"
+            },
+            {
+              "id": "r8a",
+              "q": "ai",
+              "text": "Drafts of the three emails, and the monthly routine"
+            },
+            {
+              "id": "r8c",
+              "q": "check",
+              "text": "Dates, prices, promises; nothing personal invented"
+            }
+          ],
+          "reveal": {
+            "cards": [
+              {
+                "label": "Email 1 · Day 1",
+                "text": "What the guide did not cover: one real student project"
+              },
+              {
+                "label": "Email 2 · Day 4",
+                "text": "The question people ask before a call, answered"
+              },
+              {
+                "label": "Email 3 · Day 9",
+                "text": "A call slot, one clear button"
+              }
+            ],
+            "caption": "Gave the assistant: the segment in words, counts, course facts. Not the list.",
+            "limit": "No customer list in a personal AI account. The company decides which tool may see it.",
+            "check": "Every date, price and promise. Nothing personal guessed."
+          }
+        },
+        {
+          "id": "r9",
+          "role": "Account manager",
+          "business": "Harbor & Co Coffee",
+          "challenge": {
+            "kicker": "Role 9 · The challenge",
+            "situation": "A 41-minute planning call just ended. The client expects a summary today and a Q4 plan next week.",
+            "tasks": [
+              "Turn the call into a summary, next steps with owners and dates, and a one-page brief.",
+              "Draft the Q4 plan presentation, with one slide on what competitors charge."
+            ],
+            "note": "02:47 Maya: “Six thousand pounds a month for October to December.”"
+          },
+          "answers": [
+            {
+              "id": "r9c",
+              "q": "check",
+              "text": "Owners and dates against the call; every source opened"
+            },
+            {
+              "id": "r9a",
+              "q": "ai",
+              "text": "The summary, next steps, the brief, research with sources"
+            },
+            {
+              "id": "r9k",
+              "q": "keep",
+              "text": "What goes to the client, and the relationship"
+            }
+          ],
+          "reveal": {
+            "images": [
+              {
+                "src": "assets/img/m4l1/gallery/s69-brief.png",
+                "alt": "Claude on the call transcript: next steps with owners and dates, and assumptions marked."
+              },
+              {
+                "src": "assets/img/m4l1/gallery/s69-sources.png",
+                "alt": "A cited answer on another market: the lead source is two years old."
+              }
+            ],
+            "caption": "Top: owners, dates, [ASSUMED]. Below: a cited answer; the lead source is two years old.",
+            "limit": "A source proves a claim only if it is current and actually says it.",
+            "check": "Owners and dates against the call. Open every source before it goes in a client deck."
+          }
+        }
+      ],
+      "openLabel": "Click to unveil",
+      "backLabel": "Back to the room",
+      "answersLabel": "Answers",
+      "dropLabel": "Drag an answer here",
+      "lockedLabel": "Place every answer first",
+      "retry": "Not quite. The wrong ones went back: place them again, then Check.",
+      "matchLine": "Your three answers match",
+      "shownLine": "Here are the right places",
+      "limitLabel": "The limit",
+      "checkLabel": "You check",
+      "needLabel": "Unveil every frame first",
+      "options": [
+        {
+          "id": "r7a",
+          "label": "The arithmetic, the drop, possible causes, the five-line summary",
+          "correct": true
+        },
+        {
+          "id": "r7c",
+          "label": "The numbers against the table, the cause against the business",
+          "correct": true
+        },
+        {
+          "id": "r7k",
+          "label": "The business context and the decision",
+          "correct": true
+        },
+        {
+          "id": "r8k",
+          "label": "The list itself: never in a personal AI account",
+          "correct": true
+        },
+        {
+          "id": "r8a",
+          "label": "Drafts of the three emails, and the monthly routine",
+          "correct": true
+        },
+        {
+          "id": "r8c",
+          "label": "Dates, prices, promises; nothing personal invented",
+          "correct": true
+        },
+        {
+          "id": "r9c",
+          "label": "Owners and dates against the call; every source opened",
+          "correct": true
+        },
+        {
+          "id": "r9a",
+          "label": "The summary, next steps, the brief, research with sources",
+          "correct": true
+        },
+        {
+          "id": "r9k",
+          "label": "What goes to the client, and the relationship",
+          "correct": true
+        }
+      ],
+      "ground": {
+        "kind": "deep"
+      },
+      "tracking": [
+        {
+          "id": "M4L1_G3_1",
+          "type": "choice",
+          "multiple": true,
+          "correctResponse": "a,b,c,d,e,f,g,h,i",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "G1",
+      "pilotCopy": [
+        "the answers (from each challenge slide's GOOD ANSWER notes, shortened)",
+        "the frame notes"
+      ],
+      "sources": [
+        "s63",
+        "s64",
+        "s65",
+        "s66",
+        "s67",
+        "s68",
+        "s69"
+      ],
+      "production": {
+        "note": "Maya’s call (board G3): the account manager’s frame plays Maya’s call first, voiced from the deck’s transcript, made in the media session dm-m4l1-films. Not wired yet."
+      }
+    },
+    {
+      "id": "E4",
+      "chapter": "ch6",
+      "template": "video",
+      "step": {
+        "verb": "Analyst film",
+        "icon": "watch"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Watch for what the data could not know.",
+        "tipDrafted": true
+      },
+      "instruction": "Watch: Nordlicht’s week 37",
+      "title": "Nordlicht’s week 37",
+      "showTitle": false,
+      "ground": {
+        "kind": "darkblur"
+      },
+      "media": {
+        "$comment": "PLACEHOLDER until the film is approved (media session dm-m4l1-films). Its two scored stops come with the film.",
+        "src": "assets/video/temp/E4-placeholder.mp4",
+        "poster": null,
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/temp/E4-placeholder.en.vtt"
+          }
+        ],
+        "duration": 120,
+        "length": "2:00",
+        "temp": true,
+        "captionPlaces": []
+      },
+      "stops": [],
+      "advance": "after-video-end",
+      "production": {
+        "note": "Board E4: the W34 to W38 report; run 1 right arithmetic, a guessed cause; run 2 with the Fjord 500 stock-out (s63 to s65). Two stops, scored, come with the film.",
+        "segments": [
+          {
+            "from": "0:00",
+            "to": "2:00",
+            "narration": "Right arithmetic, a guessed cause. Then the context the data never had."
+          }
+        ]
+      },
+      "tracking": [],
+      "sources": [
+        "s63",
+        "s64",
+        "s65"
+      ]
+    },
+    {
+      "id": "G4",
+      "chapter": "ch6",
+      "template": "gallery",
+      "variant": "exit",
+      "step": {
+        "verb": "Exit",
+        "icon": "check-circle"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Which of the four limits would hurt your own business most?",
+        "tipDrafted": true
+      },
+      "instruction": "What the nine share",
+      "keyLine": "AI took the first draft. The person took the decision.",
+      "columns": [
+        {
+          "title": "AI took",
+          "lines": [
+            "The first draft",
+            "The sorting and the counting",
+            "The arithmetic",
+            "Versions and adaptations"
+          ]
+        },
+        {
+          "title": "The person brought",
+          "lines": [
+            "What the business knows",
+            "The check",
+            "The decision",
+            "The voice"
+          ]
+        },
+        {
+          "title": "The limits that kept returning",
+          "tone": "limit",
+          "lines": [
+            "Context the data does not have",
+            "Claims nobody can prove",
+            "Data you may not upload",
+            "A voice that is not the brand’s"
+          ]
+        }
+      ],
+      "ground": {
+        "kind": "deep"
+      },
+      "tracking": [],
+      "pilotCopy": [
+        "s70 word for word"
+      ],
+      "sources": [
+        "s70",
+        "s70 notes"
+      ]
+    },
+    {
+      "id": "W6",
+      "chapter": "ch7",
+      "template": "opener",
+      "step": {
+        "verb": "Overview",
+        "icon": "overview"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Take every task from your own files: the market map, the work plan, the landing page.",
+        "tipDrafted": true
+      },
+      "number": "6",
+      "instruction": "Your map",
+      "lead": "Six real monthly tasks for your business, each with a check.",
+      "points": [
+        {
+          "icon": "document"
+        },
+        {
+          "icon": "workbook"
+        },
+        {
+          "icon": "check-circle"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/m4l1/w6-your-map.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 979396, subject moved right); prompt and QA in planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "s71",
+        "s72"
+      ]
+    },
+    {
+      "id": "F0",
+      "chapter": "ch7",
+      "template": "deliverable",
+      "step": {
+        "verb": "The brief",
+        "icon": "write"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Six good rows beat ten weak ones.",
+        "tipDrafted": true
+      },
+      "label": "Your deliverable",
+      "instruction": "Your AI opportunity map",
+      "text": "For the business you have carried since Module 2.",
+      "parts": [
+        {
+          "id": "p1",
+          "icon": "write",
+          "title": "Six real monthly tasks",
+          "text": "For each: role, tool category, what AI does, what you give it, how you check, time saved."
+        },
+        {
+          "id": "p2",
+          "icon": "flag",
+          "title": "Two rules",
+          "text": "At least one task uses the AI inside an ad platform. One task where AI is not worth it, and why."
+        }
+      ],
+      "foot": {
+        "icon": "document",
+        "text": "Open your market map, work plan and landing page."
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [],
+      "pilotCopy": [
+        "text"
+      ],
+      "sources": [
+        "s72",
+        "s72 notes"
+      ],
+      "words": {
+        "max": 65,
+        "why": "s72 brief word for word (the two cards)"
+      }
+    },
+    {
+      "id": "F1",
+      "chapter": "ch7",
+      "template": "openTable",
+      "variant": "rows",
+      "step": {
+        "verb": "Example",
+        "icon": "map"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Which row has the weakest check? A good check names what you compare the output with.",
+        "tipDrafted": true
+      },
+      "instruction": "Clearview Physio: six tasks and one not worth it",
+      "rows": [
+        {
+          "id": "t1",
+          "n": 1,
+          "name": "Themes from 60 reviews · Content",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "Assistant"
+            },
+            {
+              "lead": "You give it:",
+              "text": "Reviews, names removed"
+            },
+            {
+              "lead": "You check:",
+              "text": "Read 20 yourself"
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "n": 2,
+          "name": "Ad angles for mornings · Copywriter",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "Assistant"
+            },
+            {
+              "lead": "You give it:",
+              "text": "The brief, what not to say"
+            },
+            {
+              "lead": "You check:",
+              "text": "Every claim"
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "n": 3,
+          "name": "Bidding for bookings · Campaign manager",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "Google Ads"
+            },
+            {
+              "lead": "You give it:",
+              "text": "A tracked booking"
+            },
+            {
+              "lead": "You check:",
+              "text": "Conversion is a booking"
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "n": 4,
+          "name": "Weekly bookings summary · Analyst",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "Assistant, sheet"
+            },
+            {
+              "lead": "You give it:",
+              "text": "The export, the week’s events"
+            },
+            {
+              "lead": "You check:",
+              "text": "Totals match"
+            }
+          ]
+        },
+        {
+          "id": "t5",
+          "n": 5,
+          "name": "Page against the ads · Page builder",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "Assistant"
+            },
+            {
+              "lead": "You give it:",
+              "text": "The page, the ads’ words"
+            },
+            {
+              "lead": "You check:",
+              "text": "The claims"
+            }
+          ]
+        },
+        {
+          "id": "t6",
+          "n": 6,
+          "name": "Monthly numbers to owner · Account manager",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "Automation"
+            },
+            {
+              "lead": "You give it:",
+              "text": "The report"
+            },
+            {
+              "lead": "You check:",
+              "text": "First run by hand"
+            }
+          ]
+        },
+        {
+          "id": "t7",
+          "n": 7,
+          "name": "Replies to clinical reviews · Clinician",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "Not AI"
+            },
+            {
+              "lead": "Why:",
+              "text": "Clinical and public"
+            }
+          ]
+        }
+      ],
+      "ground": {
+        "kind": "deep"
+      },
+      "tracking": [],
+      "pilotCopy": [
+        "the role folded into each row name (seven rows fit the frame)"
+      ],
+      "sources": [
+        "s73",
+        "s73 notes",
+        "s74"
+      ],
+      "words": {
+        "max": 160,
+        "why": "s73 worked map, seven rows word for word, opened one by one"
+      }
+    },
+    {
+      "id": "WB1",
+      "chapter": "ch7",
+      "template": "workbookStop",
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 22,
+      "coach": {
+        "kind": "workbook",
+        "tip": "Name the check: compared with what? The coach in the practice page reviews your map.",
+        "tipDrafted": true
+      },
+      "instruction": "Build your map now",
+      "line": "About 22 minutes in the class practice page. Take every task from your own files; the coach marks the row it would trust least.",
+      "part": null,
+      "image": {
+        "src": "assets/img/m4l1/class-practice-page.png",
+        "alt": "The class practice page: your AI opportunity map.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m4l1-class (its first page), 14 Dec 2026",
+        "prompt": null
+      },
+      "ground": {
+        "kind": "darkblur",
+        "tone": "soft"
+      },
+      "photo": {
+        "src": "assets/img/m4l1/workbook-stop.jpg",
+        "position": "85% 50%",
+        "temp": false,
+        "source": "M2 L2’s workbook-stop photo (course photo, PHO-07)"
+      },
+      "handoff": {
+        "activity": "dm-m4l1-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The practice page is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "tracking": [],
+      "suspend": [
+        "opened"
+      ],
+      "pilotCopy": [
+        "line",
+        "openFeedback",
+        "again"
+      ],
+      "sources": [
+        "s75",
+        "s76 (the pair review moves to the coach, BOARD decision 4)"
+      ]
+    },
+    {
+      "id": "F2",
+      "chapter": "ch7",
+      "template": "decision",
+      "variant": "selfcheck",
+      "step": {
+        "verb": "Done?",
+        "icon": "check-circle"
+      },
+      "coach": {
+        "kind": "review",
+        "tip": "A “Not yet” is fine: fix that row before you hand the map in.",
+        "tipDrafted": true
+      },
+      "instruction": "Is your map done?",
+      "rows": [
+        {
+          "id": "d1",
+          "icon": "document",
+          "text": "Six tasks, all from your own files",
+          "trackingId": "M4L1_F2_1",
+          "feedback": {
+            "yes": "Good: every task comes from your own files.",
+            "notYet": "Open your work plan and take the tasks from it."
+          }
+        },
+        {
+          "id": "d2",
+          "icon": "user",
+          "text": "At least three roles",
+          "trackingId": "M4L1_F2_2",
+          "feedback": {
+            "yes": "Good: the map covers more than one job.",
+            "notYet": "Look at the nine roles: which does your business need?"
+          }
+        },
+        {
+          "id": "d3",
+          "icon": "settings",
+          "text": "At least one platform AI task",
+          "trackingId": "M4L1_F2_3",
+          "feedback": {
+            "yes": "Good: one task runs inside an ad platform.",
+            "notYet": "Chapter 5 has them: bidding, matching, creative assembly."
+          }
+        },
+        {
+          "id": "d4",
+          "icon": "flag",
+          "text": "One task AI is not worth, with the reason",
+          "trackingId": "M4L1_F2_4",
+          "feedback": {
+            "yes": "Good: the line says why AI is not worth it.",
+            "notYet": "Add one task AI is not worth, and the reason."
+          }
+        },
+        {
+          "id": "d5",
+          "icon": "check-circle",
+          "text": "A real check on every row",
+          "trackingId": "M4L1_F2_5",
+          "feedback": {
+            "yes": "Good: every check names what you compare with.",
+            "notYet": "Ask of each check: compared with what?"
+          }
+        }
+      ],
+      "choices": [
+        "yes",
+        "notYet"
+      ],
+      "link": "openWorkbook",
+      "fixLine": "Fix the rows marked Not yet in the practice page before you hand the map in.",
+      "hint": "Answer each line for your own map.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [
+        {
+          "id": "M4L1_F2_1",
+          "type": "choice",
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral",
+          "correctResponse": null
+        },
+        {
+          "id": "M4L1_F2_2",
+          "type": "choice",
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral",
+          "correctResponse": null
+        },
+        {
+          "id": "M4L1_F2_3",
+          "type": "choice",
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral",
+          "correctResponse": null
+        },
+        {
+          "id": "M4L1_F2_4",
+          "type": "choice",
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral",
+          "correctResponse": null
+        },
+        {
+          "id": "M4L1_F2_5",
+          "type": "choice",
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral",
+          "correctResponse": null
+        }
+      ],
+      "pilotCopy": [
+        "instruction",
+        "fixLine"
+      ],
+      "sources": [
+        "s74"
+      ],
+      "words": {
+        "max": 60,
+        "why": "s74 done conditions word for word"
+      }
+    },
+    {
+      "id": "F3",
+      "chapter": "ch7",
+      "template": "closing",
+      "variant": "quote",
+      "step": {
+        "verb": "Close",
+        "icon": "goals"
+      },
+      "presentation": true,
+      "endOfChapter": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Which of the four surprised you? Usually the first or the fourth.",
+        "tipDrafted": true
+      },
+      "instruction": "Four things to leave with",
+      "keyLine": "AI takes the first draft. You bring the context, the check and the decision.",
+      "line": "AI was in your campaigns before the chat window. Choose a tool by the task. Settings can be suggestions and numbers can be estimates: check both.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [],
+      "pilotCopy": [
+        "line (s77 points 1, 2 and 4, shortened)"
+      ],
+      "sources": [
+        "s77"
+      ]
+    },
+    {
+      "id": "HS",
+      "chapter": "ch7",
+      "template": "homeStop",
+      "locked": "homeStop",
+      "step": {
+        "verb": "Home practice",
+        "icon": "document"
+      },
+      "minutes": 2,
+      "coach": {
+        "kind": "workbook",
+        "tip": "Save the prompt and the output. The Lesson 2 lab needs both.",
+        "tipDrafted": true
+      },
+      "eyebrow": "Home practice · Before Lesson 2",
+      "instruction": "Open the home practice",
+      "steps": [
+        "Finish your map: six tasks, one platform task, one not worth it.",
+        "Pick one task and do it in a real tool.",
+        "Bring the prompt, the output, and how long the fixing took."
+      ],
+      "line": "Lesson 2 starts from it: bring your map and the task you tried.",
+      "image": {
+        "src": "assets/img/m4l1/home-practice-page.png",
+        "alt": "The home practice page.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m4l1-home (its first page), 14 Dec 2026",
+        "prompt": null
+      },
+      "handoff": {
+        "activity": "dm-m4l1-home",
+        "href": "@links.homework",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The home practice is open in a new tab. This lesson keeps your place.",
+      "ground": {
+        "kind": "darkblur",
+        "tone": "soft"
+      },
+      "photo": {
+        "src": "assets/img/m4l1/workbook-stop.jpg",
+        "position": "85% 50%",
+        "temp": false,
+        "source": "M2 L2’s workbook-stop photo (course photo, PHO-07)"
+      },
+      "tracking": [],
+      "pilotCopy": [
+        "line",
+        "openFeedback"
+      ],
+      "sources": [
+        "s78",
+        "s79"
+      ],
+      "words": {
+        "max": 55,
+        "why": "s78 three steps word for word"
+      }
+    },
+    {
+      "id": "R",
+      "chapter": "ch7",
+      "template": "result",
+      "presentation": true,
+      "step": {
+        "verb": "Score",
+        "icon": "gauge"
+      },
+      "coach": {
+        "kind": "review",
+        "tip": "Missed one? Open its chapter from the link and read why.",
+        "tipDrafted": true
+      },
+      "instruction": "You got {x} of {n} right",
+      "passNote": "Your score: {p} of 100. Pass mark: 70.",
+      "passed": {
+        "chip": "Passed",
+        "text": "You can say what AI takes, what you check and what stays with you."
+      },
+      "notPassed": {
+        "chip": "Not passed",
+        "text": "Review what you missed."
+      },
+      "reviewLabel": "Review Chapter {n}",
+      "ringAlt": "{p} of 100",
+      "photo": false,
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [],
+      "suspend": [
+        "attempt",
+        "lastScore",
+        "passed"
+      ],
+      "sources": [
+        "the template's result screen"
+      ]
+    },
+    {
+      "id": "END",
+      "chapter": "ch7",
+      "template": "end",
+      "step": {
+        "verb": "Finish",
+        "icon": "finish"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "hello",
+        "tip": "Keep your map. Lesson 2 starts from it.",
+        "tipDrafted": true
+      },
+      "instruction": "Lesson complete",
+      "accent": "complete",
+      "passed": {
+        "chip": "Passed"
+      },
+      "notPassed": {
+        "chip": "Not passed"
+      },
+      "homework": {
+        "href": "@links.homework"
+      },
+      "advance": "none",
+      "tracking": [],
+      "photo": {
+        "src": "assets/img/m4l1/o1-course-cover.jpg",
+        "position": "100% 30%",
+        "temp": false,
+        "source": "the course cover (as O1)"
+      },
+      "sources": [
+        "s81",
+        "the template's end screen"
+      ]
+    }
+  ]
+}
