@@ -215,7 +215,7 @@
   <div class="cn">03</div>
   <h3>La prueba de aceptación de las cinco líneas esenciales</h3>
   <p class="instr">Haz las cinco líneas esenciales de la prueba antes de mejorar cualquier cosa. Una línea que falla ahora es más fácil de corregir que después de dos rondas de cambios.</p>
-  <ul class="chk"><li><label><input type="checkbox" data-chk="0"><span>Se puede agregar un registro</span></label></li><li><label><input type="checkbox" data-chk="1"><span>De verdad se guarda en el área de datos</span></label></li><li><label><input type="checkbox" data-chk="2"><span>Aparece en la lista</span></label></li><li><label><input type="checkbox" data-chk="3"><span>El filtro funciona</span></label></li><li><label><input type="checkbox" data-chk="4"><span>El estado se actualiza</span></label></li></ul>
+  <ul class="chk"><li><label><input type="checkbox" data-chk="0"><span>Puedes agregar una solicitud.</span></label></li><li><label><input type="checkbox" data-chk="1"><span>Se guarda en la tabla de datos.</span></label></li><li><label><input type="checkbox" data-chk="2"><span>Aparece en la lista.</span></label></li><li><label><input type="checkbox" data-chk="3"><span>Los filtros devuelven las filas correctas.</span></label></li><li><label><input type="checkbox" data-chk="4"><span>Un cambio de estado sobrevive a una recarga.</span></label></li></ul>
   <label class="fl" for="t3">Lo que falló en el primer intento</label>
   <textarea id="t3" rows="5" placeholder="Qué líneas pasaron, cuáles fallaron y cómo se veía la falla."></textarea>
   <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
@@ -304,18 +304,18 @@ definiste, una pantalla que no pediste. Encontrar uno es parte obligatoria de la
 una falla de la plataforma; es el costo de un brief incompleto.
 
 ## Un comportamiento descrito a la vez
-Diapositiva 22. "Hazlo mejor" devuelve una respuesta distinta, no una corregida. "En la pantalla de inicio muestra
+Diapositiva 23. "Hazlo mejor" devuelve una respuesta distinta, no una corregida. "En la pantalla de inicio muestra
 primero las solicitudes atrasadas, y marca una solicitud atrasada en un rojo suave" devuelve el cambio que se
 pidió. Un cambio, luego la prueba, luego el siguiente.
 
 ## La prueba de aceptación
-Diapositiva 25, las cinco líneas esenciales: se puede agregar un registro; de verdad se guarda en el área de
+Diapositiva 24, las cinco líneas esenciales: se puede agregar un registro; de verdad se guarda en el área de
 datos; aparece en la lista; el filtro funciona; el estado se actualiza. Hazlas antes de mejorar cualquier cosa.
 Una falla que se encuentra ahora es una corrección pequeña; la misma falla encontrada después de dos rondas de
 cambios es una búsqueda a ciegas.
 
 ## Publicar
-Diapositiva 26. Publica con el acceso que de verdad quieres y luego abre el enlace tú mismo, de preferencia en una
+Diapositiva 25. Publica con el acceso que de verdad quieres y luego abre el enlace tú mismo, de preferencia en una
 segunda ventana o en una ventana privada. Es la única forma de ver lo que recibiría un colega. Guarda una captura
 de la primera versión y de la última.
 
@@ -324,7 +324,7 @@ El coach nunca nombra una plataforma de construcción, un precio ni un plan: la 
 construcción" en todo momento, y cada pantalla de producto de la presentación es un espacio reservado vacío con
 nombre. El coach nunca escribe el prompt ni el brief del estudiante por él.
 </script>
-<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m4l2-class-es", "publishes_to": "eai-m4l2-class-es", "program": "Enterprise AI Implementation Specialist", "module": "Módulo 4: Vibe Coding", "lesson": "Lección 2 · La primera aplicación: construirla en la práctica", "title": "Práctica en clase: construye el sistema de seguimiento de solicitudes", "format": "coached_tasks", "context": "class", "estimated_minutes": 45, "language_default": "es-MX", "source_deck": "EAI-M04-L02 — Slide Deck V1.pptx (slide 27)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content unchanged."}, "safety": {"pii_forbidden": true, "student_notice": "Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Solo datos ficticios, a nivel de descripción. La práctica nunca pide, y el coach nunca invita a compartir, datos reales de clientes o colaboradores, un contrato, información médica o financiera, ni ningún dato real que identifique a alguien."}, "lesson_map": {"C1": "M4 L2 · El brief antes del prompt (diapositivas 11 a 16)", "C2": "M4 L2 · Tres áreas de trabajo, y los datos detrás de las pantallas (diapositivas 17 a 21)", "C3": "M4 L2 · Mejora un comportamiento descrito a la vez (diapositiva 22)", "C4": "M4 L2 · Mejorar, verificar, publicar (diapositivas 22 a 26)", "C5": "M4 L2 · La prueba de aceptación antes de publicar (diapositiva 25)"}, "personal_path_ui": {"review_prefix": "Dónde repasarlo: ", "resource_prefix": "Recurso adicional opcional (lectura complementaria, no obligatoria): ", "resources_heading": "Lecturas adicionales opcionales (gratuitas, no obligatorias)"}, "resources": [], "task_ids": ["t1", "t2", "t3", "t4", "t5"], "offline": {"first_line": {"t1": "el brief, pegado tal como lo enviaste.", "t2": "una cosa que construyó la plataforma.", "t3": "una línea de la prueba y si pasó.", "t4": "la primera solicitud, con las palabras que usaste.", "t5": "el nivel de acceso con el que publicaste."}, "rules": {"t1": [{"min_len": 60, "msg": "Es demasiado corto para ser el brief. Pégalo completo, tal como lo enviaste, porque la comparación en el salón solo funciona si todos empezaron con la misma base.", "review": "C1", "path": "Pega el brief que de verdad enviaste. Sin él, después no podrás distinguir qué decisiones fueron tuyas y cuáles de la plataforma."}], "t2": [{"any": ["\\b(decided|added|assumed|chose|created|invented|extra|unasked|without asking|did not ask|never asked|by itself|on its own|automatically)\\b", "\\b(decidi|agreg[oó]|a[nñ]adi[oó]|asumi[oó]|supuso|eligi[oó]|escogi[oó]|creó|invent[oó]|extras?\\b|puso|por s[ií] sol[ao]|por su cuenta|autom[aá]tic|sin que (se lo )?ped|sin pedir|no (lo )?ped[ií]|nunca (lo )?ped[ií]|no (lo )?hab[ií]a pedido|no estaba en el brief|nunca estuvo en el brief|por defecto|predetermin)"], "msg": "Describiste lo que construyó, pero no lo que decidió por su cuenta. Encuentra una cosa que está ahí y que no estaba en el brief: un campo, un valor predeterminado, una pantalla, un color.", "review": "C2", "path": "Nombra una decisión que tomó la plataforma y que no estaba en el brief. Esa brecha entre lo que pediste y lo que te dieron es la lección."}], "t3": [{"min_ticks": 5, "msg": "Llevas {ticks} de las cinco líneas esenciales de la prueba. Haz las cinco antes de mejorar cualquier cosa: una falla que encuentras ahora es una corrección pequeña, y la misma falla encontrada después de dos rondas es una búsqueda a ciegas.", "review": "C5", "path": "Haz las cinco líneas de la prueba de aceptación antes de publicar. Son la diferencia entre un demo y algo que un colega puede usar."}], "t4": [{"none": ["\\b(make it better|improve it|nicer|prettier|cleaner|more professional|look good)\\b", "\\b(hazlo mejor|mej[oó]ralo|m[aá]s bonit|m[aá]s lind|m[aá]s limpi|m[aá]s profesional|que se vea bien|se vea mejor)"], "msg": "Eso es una sensación, no un comportamiento. Di qué debe hacer distinto la pantalla y la plataforma lo puede hacer; di “hazlo más bonito” y recibes otra pantalla que no pediste.", "review": "C3", "path": "Reescribe las dos solicitudes como comportamientos: qué debe hacer distinto la pantalla. Un comportamiento descrito se puede probar; una sensación no."}, {"any": ["\\b(then|after|tested|checked|result|it now|changed to|became|worked|failed)\\b", "\\b(luego|despu[eé]s|entonces|prob[eé]|lo prob|la prob|revis[eé]|resultado|ahora (ya )?(muestra|aparece|se ve|sale)|cambió|cambi[oó] a |qued[oó]|se volvi[oó]|funcion[oó]|funciona|fall[oó]|falla)"], "msg": "Tienes las solicitudes, pero no lo que pasó después de cada una. Prueba después de cada ronda, o no sabrás cuál de los dos cambios causó qué.", "review": "C4"}], "t5": [{"any": ["\\b(open|opened|link|window|private|incognito|logged out|second|colleague|myself)\\b", "\\b(abr[iíeo]|enlace|liga|link|ventana|privad|inc[oó]gnito|sin sesi[oó]n|cerr[eé] (la )?sesi|otro dispositivo|segund|colega|yo mism|t[uú] mism)"], "msg": "Publicar no es el último paso: abre tu propio enlace, de preferencia en una segunda ventana o en una ventana privada. Es la única forma de ver lo que de verdad recibiría un colega.", "review": "C4", "path": "Abre tú mismo el enlace publicado, en una segunda ventana. Publicar sin revisar el enlace es la forma más común en que una construcción que funciona le llega rota a un colega."}]}, "ok": {"t1": "El brief está tal como lo enviaste. Ahora lee lo que te devolvió antes de cambiar una sola cosa.", "t2": "Encontraste algo que la plataforma decidió por ti. Guárdalo: esa línea es la mitad de la tarea, y es el hábito que esta lección de verdad enseña.", "t3": "Hiciste las cinco líneas esenciales y nombraste las fallas. Corrígelas antes de gastar una ronda en algo cosmético.", "t4": "Dos comportamientos descritos, cada uno probado. Ese es el ciclo de trabajo, y es lo que hace legible un cambio después.", "t5": "Publicada y revisada desde fuera. Guarda las capturas de la primera y de la última versión para el registro."}, "all_pass": "Ya tienes el registro: el brief como lo enviaste, la primera captura, las dos solicitudes con tus propias palabras, la captura final y el enlace, la prueba de aceptación con lo que falló en el primer intento, y la cosa que la plataforma decidió sin que se lo pidieras.", "all_pass_review": "C4", "pii_text": "Alto: eso parece un dato real. Esta práctica es solo a nivel de descripción. Reemplaza el identificador con una descripción, por ejemplo “una solicitud de un cliente” en lugar de la solicitud en sí, y vuelve a revisar."}}</script>
+<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m4l2-class-es", "publishes_to": "eai-m4l2-class-es", "program": "Enterprise AI Implementation Specialist", "module": "Módulo 4: Vibe Coding", "lesson": "Lección 2 · La primera aplicación: construirla en la práctica", "title": "Práctica en clase: construye el sistema de seguimiento de solicitudes", "format": "coached_tasks", "context": "class", "estimated_minutes": 45, "language_default": "es-MX", "source_deck": "EAI-M04-L02 — Slide Deck V1.pptx (slide 27)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content unchanged."}, "safety": {"pii_forbidden": true, "student_notice": "Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Solo datos ficticios, a nivel de descripción. La práctica nunca pide, y el coach nunca invita a compartir, datos reales de clientes o colaboradores, un contrato, información médica o financiera, ni ningún dato real que identifique a alguien."}, "lesson_map": {"C1": "M4 L2 · El brief antes del prompt (diapositivas 11 a 16)", "C2": "M4 L2 · Tres áreas de trabajo, y los datos detrás de las pantallas (diapositivas 17 a 21)", "C3": "M4 L2 · Mejora un comportamiento descrito a la vez (diapositiva 23)", "C4": "M4 L2 · Mejorar, verificar, publicar (diapositivas 22 a 26)", "C5": "M4 L2 · La prueba de aceptación antes de publicar (diapositiva 24)"}, "personal_path_ui": {"review_prefix": "Dónde repasarlo: ", "resource_prefix": "Recurso adicional opcional (lectura complementaria, no obligatoria): ", "resources_heading": "Lecturas adicionales opcionales (gratuitas, no obligatorias)"}, "resources": [], "task_ids": ["t1", "t2", "t3", "t4", "t5"], "offline": {"first_line": {"t1": "el brief, pegado tal como lo enviaste.", "t2": "una cosa que construyó la plataforma.", "t3": "una línea de la prueba y si pasó.", "t4": "la primera solicitud, con las palabras que usaste.", "t5": "el nivel de acceso con el que publicaste."}, "rules": {"t1": [{"min_len": 60, "msg": "Es demasiado corto para ser el brief. Pégalo completo, tal como lo enviaste, porque la comparación en el salón solo funciona si todos empezaron con la misma base.", "review": "C1", "path": "Pega el brief que de verdad enviaste. Sin él, después no podrás distinguir qué decisiones fueron tuyas y cuáles de la plataforma."}], "t2": [{"any": ["\\b(decided|added|assumed|chose|created|invented|extra|unasked|without asking|did not ask|never asked|by itself|on its own|automatically)\\b", "\\b(decidi|agreg[oó]|a[nñ]adi[oó]|asumi[oó]|supuso|eligi[oó]|escogi[oó]|creó|invent[oó]|extras?\\b|puso|por s[ií] sol[ao]|por su cuenta|autom[aá]tic|sin que (se lo )?ped|sin pedir|no (lo )?ped[ií]|nunca (lo )?ped[ií]|no (lo )?hab[ií]a pedido|no estaba en el brief|nunca estuvo en el brief|por defecto|predetermin)"], "msg": "Describiste lo que construyó, pero no lo que decidió por su cuenta. Encuentra una cosa que está ahí y que no estaba en el brief: un campo, un valor predeterminado, una pantalla, un color.", "review": "C2", "path": "Nombra una decisión que tomó la plataforma y que no estaba en el brief. Esa brecha entre lo que pediste y lo que te dieron es la lección."}], "t3": [{"min_ticks": 5, "msg": "Llevas {ticks} de las cinco líneas esenciales de la prueba. Haz las cinco antes de mejorar cualquier cosa: una falla que encuentras ahora es una corrección pequeña, y la misma falla encontrada después de dos rondas es una búsqueda a ciegas.", "review": "C5", "path": "Haz las cinco líneas de la prueba de aceptación antes de publicar. Son la diferencia entre un demo y algo que un colega puede usar."}], "t4": [{"none": ["\\b(make it better|improve it|nicer|prettier|cleaner|more professional|look good)\\b", "\\b(hazlo mejor|mej[oó]ralo|m[aá]s bonit|m[aá]s lind|m[aá]s limpi|m[aá]s profesional|que se vea bien|se vea mejor)"], "msg": "Eso es una sensación, no un comportamiento. Di qué debe hacer distinto la pantalla y la plataforma lo puede hacer; di “hazlo más bonito” y recibes otra pantalla que no pediste.", "review": "C3", "path": "Reescribe las dos solicitudes como comportamientos: qué debe hacer distinto la pantalla. Un comportamiento descrito se puede probar; una sensación no."}, {"any": ["\\b(then|after|tested|checked|result|it now|changed to|became|worked|failed)\\b", "\\b(luego|despu[eé]s|entonces|prob[eé]|lo prob|la prob|revis[eé]|resultado|ahora (ya )?(muestra|aparece|se ve|sale)|cambió|cambi[oó] a |qued[oó]|se volvi[oó]|funcion[oó]|funciona|fall[oó]|falla)"], "msg": "Tienes las solicitudes, pero no lo que pasó después de cada una. Prueba después de cada ronda, o no sabrás cuál de los dos cambios causó qué.", "review": "C4"}], "t5": [{"any": ["\\b(open|opened|link|window|private|incognito|logged out|second|colleague|myself)\\b", "\\b(abr[iíeo]|enlace|liga|link|ventana|privad|inc[oó]gnito|sin sesi[oó]n|cerr[eé] (la )?sesi|otro dispositivo|segund|colega|yo mism|t[uú] mism)"], "msg": "Publicar no es el último paso: abre tu propio enlace, de preferencia en una segunda ventana o en una ventana privada. Es la única forma de ver lo que de verdad recibiría un colega.", "review": "C4", "path": "Abre tú mismo el enlace publicado, en una segunda ventana. Publicar sin revisar el enlace es la forma más común en que una construcción que funciona le llega rota a un colega."}]}, "ok": {"t1": "El brief está tal como lo enviaste. Ahora lee lo que te devolvió antes de cambiar una sola cosa.", "t2": "Encontraste algo que la plataforma decidió por ti. Guárdalo: esa línea es la mitad de la tarea, y es el hábito que esta lección de verdad enseña.", "t3": "Hiciste las cinco líneas esenciales y nombraste las fallas. Corrígelas antes de gastar una ronda en algo cosmético.", "t4": "Dos comportamientos descritos, cada uno probado. Ese es el ciclo de trabajo, y es lo que hace legible un cambio después.", "t5": "Publicada y revisada desde fuera. Guarda las capturas de la primera y de la última versión para el registro."}, "all_pass": "Ya tienes el registro: el brief como lo enviaste, la primera captura, las dos solicitudes con tus propias palabras, la captura final y el enlace, la prueba de aceptación con lo que falló en el primer intento, y la cosa que la plataforma decidió sin que se lo pidieras.", "all_pass_review": "C4", "pii_text": "Alto: eso parece un dato real. Esta práctica es solo a nivel de descripción. Reemplaza el identificador con una descripción, por ejemplo “una solicitud de un cliente” en lugar de la solicitud en sí, y vuelve a revisar."}}</script>
 <script>
 (function(){
 "use strict";
@@ -354,9 +354,21 @@ document.addEventListener('input', save); document.addEventListener('change', sa
 /* ---------- redact before anything leaves the page ---------- */
 var REDACT=[
   {re:/[\w.+-]+@[\w-]+\.[\w.]{2,}/g, sub:'[email removed]'},
+  {re:/\+\d{1,3}(?:[\s.()\-]*\d){7,}/g, sub:'[number removed]'},  /* a phone number with a country code: +52 55 1234 5678 */
   {re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/g, sub:'[id removed]'},
   {re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/gi, sub:'[address removed]'},
   {re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/gi, sub:'[postcode removed]'},
+  /* Spanish phrasing (16 Dec 2026): the same details the on-screen check blocks */
+  {re:/\bmi\s+(?:n[uú]mero\s+(?:de\s+)?)?(?:celular|cel|m[oó]vil|tel[eé]fono|tel|whats\s?app)\s*(?:es|:|=)?\s*[+(]?\d[\d\s().\-]*/gi, sub:'[number removed]'},
+  {re:/\bmi\s+(?:correo(?:\s+electr[oó]nico)?|e-?mail|mail)\s*(?:es|:|=)?\s*[\w.+-]+\s*(?:@|arroba(?![A-Za-z]))\s*[\w.-]*/gi, sub:'[email removed]'},
+  {re:/\b(?:calle|avenida|av\.?|avda\.?|bulevar|boulevard|blvd\.?|calzada|callej[oó]n|prolongaci[oó]n)\s+[A-ZÁÉÍÓÚÑ0-9][A-Za-z0-9ÁÉÍÓÚÑáéíóúñü.'’-]*(?:\s+[A-Za-zÁÉÍÓÚÑáéíóúñü.'’-]+){0,3}?\s*,?\s*(?:#|n[uú]m\.?|no\.?|n[°º]\.?)?\s*\d{1,5}\b/gi, sub:'[address removed]'},
+  {re:/\bcolonia\s+(?!(?:de|del|la|el|los|las|y)(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[address removed]'},
+  {re:/\b(?:c\.\s?p\.|c[oó]digo\s+postal)\s*(?:es|:|=)?\s*\d{4,5}\b/gi, sub:'[postcode removed]'},
+  {re:/\bme\s+llamo\s+["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:mi|su|tu)\s+(?:[a-záéíóúñ]+\s+){0,2}nombre\s*(?:completo\s*|real\s*)?(?:es|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:nombre\s+(?:completo|real|legal)|apellidos?)\s*(?:es|son|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:el|la)\s+(?:cliente|clienta|colega|colaborador(?:a)?|emplead[oa]|gerente|contacto|estudiante|candidat[oa]|persona|due[ñn][oa]|propietari[oa]|soci[oa]|v[ií]ctima|reclutador(?:a)?)\b[^.\n]{0,28}?\b(?:se\s+llama|llamad[oa]|de\s+nombre|cuyo\s+nombre\s+es)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:fecha\s+de\s+nacimiento|naci[oó]?\s+el|nacid[oa]\s+el)\s*(?:es|:|=)?\s*\d[\w\s\/.\-]{0,20}/gi, sub:'[date removed]'},
   {re:/(?:\+?\d[\d\-\s().]{7,}\d)/g, sub:'[number removed]'},
   {re:/\b\d{7,}\b/g, sub:'[digits removed]'},
   {re:/\b[A-Za-z0-9_\-]{24,}\b/g, sub:'[token removed]'}
@@ -376,7 +388,21 @@ var LOOKS_REAL = [
   /\b(?:is|was|are|were)\s+named\s+["“']?[A-Z][A-Za-z'’-]+\s+[A-Z][A-Za-z'’-]+/,
   /\bsurname\s*(?:is|was|:|=)\s*["“']?[A-Z][A-Za-z'’-]+/i,
   /\b(?:the\s+(?:owner|manager|contact|partner|target|victim|customer|client|employee|colleague|student|person|candidate|recruiter))\b[^.\n]{0,28}\b(?:named|name\s*(?:is|was|:|=)|called)\s*["“']?[A-Z][A-Za-z'’-]+/i,
-  /\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i
+  /\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i,
+  /* Added 16 Dec 2026: phone numbers written with a country code and spaces, the Mexican
+     local format, and the same personal details in Spanish phrasing. */
+  /\+\d{1,3}(?:[\s.()\-]*\d){7,}/,
+  /(?:\(\d{2,3}\)\s?|\b\d{2}[\s.\-])\d{4}[\s.\-]\d{4}\b/,
+  /\bme\s+llamo\s+["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:mi|su|tu)\s+(?:[a-záéíóúñ]+\s+){0,2}nombre\s*(?:completo\s*|real\s*)?(?:es|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:nombre\s+(?:completo|real|legal)|apellidos?)\s*(?:es|son|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:el|la)\s+(?:cliente|clienta|colega|colaborador(?:a)?|emplead[oa]|gerente|contacto|estudiante|candidat[oa]|persona|due[ñn][oa]|propietari[oa]|soci[oa]|v[ií]ctima|reclutador(?:a)?)\b[^.\n]{0,28}?\b(?:se\s+llama|llamad[oa]|de\s+nombre|cuyo\s+nombre\s+es)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:calle|avenida|av\.?|avda\.?|bulevar|boulevard|blvd\.?|calzada|callej[oó]n|prolongaci[oó]n)\s+[A-ZÁÉÍÓÚÑ0-9][A-Za-z0-9ÁÉÍÓÚÑáéíóúñü.'’-]*(?:\s+[A-Za-zÁÉÍÓÚÑáéíóúñü.'’-]+){0,3}?\s*,?\s*(?:#|n[uú]m\.?|no\.?|n[°º]\.?)?\s*\d{1,5}\b/i,
+  /\bcolonia\s+(?!(?:de|del|la|el|los|las|y)(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:c\.\s?p\.|c[oó]digo\s+postal)\s*(?:es|:|=)?\s*\d{4,5}\b/i,
+  /\bmi\s+(?:n[uú]mero\s+(?:de\s+)?)?(?:celular|cel|m[oó]vil|tel[eé]fono|tel|whats\s?app)\s*(?:es|:|=)?\s*[+(]?\d/i,
+  /\bmi\s+(?:correo(?:\s+electr[oó]nico)?|e-?mail|mail)\s*(?:es|:|=)?\s*[\w.+-]+\s*(?:@|arroba(?![A-Za-z]))/i,
+  /\b(?:fecha\s+de\s+nacimiento|naci[oó]?\s+el|nacid[oa]\s+el)\s*(?:es|:|=)?\s*\d/i
 ];
 function looksReal(t){ var s=String(t||''); return LOOKS_REAL.some(function(re){ re.lastIndex=0; return re.test(s); }); }
 
@@ -417,8 +443,9 @@ function firstFail(task, t){
   var rules=(ACT.offline&&ACT.offline.rules&&ACT.offline.rules[task])||[], i, r;
   for(i=0;i<rules.length;i++){
     r=rules[i];
+    if(r.pass_any && anyHit(reRules(r.pass_any), t)) return {pass:true, ok:r.ok};
     if(r.min_ticks!=null && tickCount()<r.min_ticks)
-      return {text:String(r.msg).replace('{ticks}', tickCount()), review:r.review};
+      return {text:String(r.msg).replace('{ticks}', tickCount()), review:r.review, path:r.path};
     if(r.min_len!=null && t.length<r.min_len) return r;
     if(r.any && !anyHit(reRules(r.any), t)) return r;
     if(r.none && anyHit(reRules(r.none), t)) return r;
@@ -431,8 +458,29 @@ function offline(task, v){
   if(t.length<12) return {verdict:'empty', text:'Todavía no hay nada que revisar. Primero escribe una línea: en esta tarea, eso significa '+((o.first_line||{})[task]||'una línea con tus propias palabras.')};
   if(looksReal(t)) return {verdict:'pii', text:o.pii_text||'Alto: eso parece un dato real. Esta práctica es solo a nivel de descripción. Reemplaza el identificador con una descripción y vuelve a revisar.'};
   var f=firstFail(task, t);
+  if(f&&f.pass) return {verdict:'ok', text:f.ok||(o.ok||{})[task]||'Anotado.'};
   if(f) return {verdict:'gap', text:f.msg?String(f.msg).replace('{ticks}', tickCount())+review(f.review):f.text+review(f.review)};
   return {verdict:'ok', text:(o.ok||{})[task]||'Anotado.'};
+}
+
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'Rúbrica de {task}, revisada en orden; la primera regla que no se cumple es lo que falta nombrar:',
+  min_ticks:'Al menos {n} casillas marcadas (ahora {ticks}). Si no:', min_len:'Al menos {n} caracteres. Si no:',
+  any:'Debe estar presente. Si falta:', none:'No debe aparecer. Si aparece:',
+  none_short:'No debe aparecer en una respuesta corta (menos de {n} caracteres). Si aparece:',
+  pass_any:'Si aparece, la tarea está completa:', review:'repasar', ok:'Cuando se cumplen todas las reglas:'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+(r.review?' ('+U.review+' '+r.review+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
 }
 
 /* ---------- wire the coach buttons ---------- */
@@ -476,7 +524,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Revisando…';
     var ticks=[].map.call(document.querySelectorAll('[data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task_id:task, rubric:rubricFor(task), lesson_map:ACT.lesson_map,
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })
@@ -488,17 +536,25 @@ document.querySelectorAll('button.coach').forEach(function(btn){
 /* ---------- personal path ----------
    The same rules again, read across every answer at once, so the path is never
    out of step with what the coach said task by task. */
+/* An empty answer is not a pass (16 Dec 2026): unanswered tasks are named by their card
+   number, and the all-pass line only appears when every task is answered and passes. */
+function cardNo(id){ var c=document.querySelector('#card-'+id+' .cn'); return c?String(c.textContent).trim():id; }
+function notAnswered(list){
+  var l=list.length>1?list.slice(0,-1).join(', ')+' y '+list[list.length-1]:list[0];
+  return 'Todavía sin responder: '+l+'. '+(list.length>1?'Escribe esas respuestas':'Escribe esa respuesta')+' y vuelve a crear tu ruta.';
+}
 function buildPath(){
-  var out=[], seen={}, o=ACT.offline||{};
+  var out=[], seen={}, o=ACT.offline||{}, empty=[];
   IDS.forEach(function(id){
     var v=String((document.getElementById(id)||{}).value||'').trim();
-    if(!v) return;
+    if(!v){ empty.push(cardNo(id)); return; }
     var f=firstFail(id, v);
-    if(!f) return;
+    if(!f||f.pass) return;
     var line=(f.path||f.msg||f.text), key=String(line).slice(0,40);
     if(seen[key]) return; seen[key]=1;
     out.push([String(line).replace('{ticks}', tickCount()), (ACT.lesson_map||{})[f.review]||'']);
   });
+  if(empty.length) out.unshift([notAnswered(empty), '']);
   if(!out.length) out.push([o.all_pass||'Tienes lo que necesita la tarea. Escríbela ahora que lo tienes fresco.', (ACT.lesson_map||{})[o.all_pass_review]||'']);
   var el=document.getElementById('pathout'); el.hidden=false;
   el.innerHTML='<ul>'+out.map(function(p){

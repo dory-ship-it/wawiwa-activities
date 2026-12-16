@@ -215,7 +215,7 @@
   <div class="cn">03</div>
   <h3>The acceptance check on the core five</h3>
   <p class="instr">Run the five core checks before you improve anything. A check that fails now is easier to fix than after two rounds of changes.</p>
-  <ul class="chk"><li><label><input type="checkbox" data-chk="0"><span>A record can be added</span></label></li><li><label><input type="checkbox" data-chk="1"><span>It is really saved in the data area</span></label></li><li><label><input type="checkbox" data-chk="2"><span>The list shows it</span></label></li><li><label><input type="checkbox" data-chk="3"><span>The filter works</span></label></li><li><label><input type="checkbox" data-chk="4"><span>The status updates</span></label></li></ul>
+  <ul class="chk"><li><label><input type="checkbox" data-chk="0"><span>You can add a request.</span></label></li><li><label><input type="checkbox" data-chk="1"><span>It is stored in the data table.</span></label></li><li><label><input type="checkbox" data-chk="2"><span>It appears in the list.</span></label></li><li><label><input type="checkbox" data-chk="3"><span>The filters return the right rows.</span></label></li><li><label><input type="checkbox" data-chk="4"><span>A status change survives a reload.</span></label></li></ul>
   <label class="fl" for="t3">What failed on the first pass</label>
   <textarea id="t3" rows="5" placeholder="Which checks passed, which failed, and what the failure looked like."></textarea>
   <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else&rsquo;s.</span>
@@ -303,17 +303,17 @@ did not set, a screen you did not ask for. Finding one is a required part of the
 the homework. It is not a fault in the platform; it is the cost of an incomplete brief.
 
 ## One described behaviour at a time
-Slide 22. "Make it better" returns a different answer, not a fixed one. "On the home screen show
+Slide 23. "Make it better" returns a different answer, not a fixed one. "On the home screen show
 overdue items first, and mark an overdue item in a soft red" returns the change asked for. One
 change, then test, then the next.
 
 ## The acceptance check
-Slide 25, the core five: a record can be added; it is really saved in the data area; the list shows
+Slide 24, the core five: a record can be added; it is really saved in the data area; the list shows
 it; the filter works; the status updates. Run these before improving anything. A failure found now
 is a small fix; the same failure found after two rounds of changes is a hunt.
 
 ## Publishing
-Slide 26. Publish with the access you actually intend, then open the link yourself, ideally in a
+Slide 25. Publish with the access you actually intend, then open the link yourself, ideally in a
 second or private window. That is the only way to see what a colleague would get. Keep a capture of
 the first version and of the last.
 
@@ -322,7 +322,7 @@ The coach never names a build platform, a price or a plan: the lesson is written
 platform" throughout and every product screen in the deck is an empty named placeholder. The coach
 never writes the student's prompt or brief for them.
 </script>
-<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m4l2-class", "publishes_to": "eai-m4l2-class", "program": "Enterprise AI Implementation Specialist", "module": "Module 4 — Vibe Coding", "lesson": "L2 — The First App: Building It in Practice", "title": "Class practice: build the request tracker", "format": "coached_tasks", "context": "class", "estimated_minutes": 45, "language_default": "en", "source_deck": "EAI-M04-L02 — Slide Deck V1.pptx (slide 27)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content unchanged."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Dummy data only, description level. The practice never asks for, and the coach never invites, real customer or employee data, a contract, medical or financial information, or any real identifying detail."}, "lesson_map": {"C1": "M4 L2 · The brief before the prompt (slides 11 to 16)", "C2": "M4 L2 · Three work areas, and the data behind the screens (slides 17 to 21)", "C3": "M4 L2 · Improve one described behaviour at a time (slide 22)", "C4": "M4 L2 · Improve, verify, publish (slides 22 to 26)", "C5": "M4 L2 · The acceptance check before you publish (slide 25)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["t1", "t2", "t3", "t4", "t5"], "offline": {"first_line": {"t1": "the brief, pasted as you sent it.", "t2": "one thing the platform built.", "t3": "one check and whether it passed.", "t4": "the first request, in the words you used.", "t5": "the access level you published with."}, "rules": {"t1": [{"min_len": 60, "msg": "That is too short to be the brief. Paste the whole thing as you sent it, because the comparison in the room only works if everyone started from the same base.", "review": "C1", "path": "Paste the brief you actually sent. Without it you cannot tell later which decisions were yours and which were the platform&rsquo;s."}], "t2": [{"any": ["\\b(decided|added|assumed|chose|created|invented|extra|unasked|without asking|did not ask|never asked|by itself|on its own|automatically)\\b"], "msg": "You have described what it built but not what it decided on its own. Find one thing that is there and was not in the brief: a field, a default, a screen, a colour.", "review": "C2", "path": "Name one decision the platform took that was not in the brief. That gap between what you asked for and what you got is the lesson."}], "t3": [{"min_ticks": 5, "msg": "You are at {ticks} of the five core checks. Run all five before you improve anything &mdash; a failure found now is a small fix, and the same failure found after two rounds is a hunt.", "review": "C5", "path": "Run all five acceptance checks before publishing. They are the difference between a demo and something a colleague can use."}], "t4": [{"none": ["\\b(make it better|improve it|nicer|prettier|cleaner|more professional|look good)\\b"], "msg": "That is a feeling, not a behaviour. Say what the screen should do differently and the platform can do it; say &ldquo;make it nicer&rdquo; and you get a different screen you did not ask for.", "review": "C3", "path": "Rewrite both requests as behaviours: what should the screen do differently. A described behaviour can be tested; a feeling cannot."}, {"any": ["\\b(then|after|tested|checked|result|it now|changed to|became|worked|failed)\\b"], "msg": "You have the requests but not what happened after each. Test after every round, or you will not know which of the two changes caused what.", "review": "C4"}], "t5": [{"any": ["\\b(open|opened|link|window|private|incognito|logged out|second|colleague|myself)\\b"], "msg": "Publishing is not the last step: open your own link, ideally in a second or private window. That is the only way to see what a colleague would actually get.", "review": "C4", "path": "Open your published link yourself, in a second window. Publishing without checking the link is the most common way a working build reaches a colleague broken."}]}, "ok": {"t1": "The brief is in as sent. Now read what came back before you change a single thing.", "t2": "You have found something the platform decided for you. Keep it: that line is half the homework, and it is the habit this lesson is really teaching.", "t3": "The core five are run and the failures are named. Fix those before you spend a round on anything cosmetic.", "t4": "Two described behaviours, each tested. That is the working loop, and it is what makes a change readable later.", "t5": "Published and checked from the outside. Keep the captures of the first and the last version for the record."}, "all_pass": "You have the record already: the brief as sent, the first capture, both requests in your own words, the final capture and link, the acceptance check with what failed first time, and the one thing the platform decided unasked.", "all_pass_review": "C4", "pii_text": "Stop: that looks like real data. This practice is at description level only. Replace the identifier with a description, for example \"a customer request\" instead of the request itself, then check again."}}</script>
+<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m4l2-class", "publishes_to": "eai-m4l2-class", "program": "Enterprise AI Implementation Specialist", "module": "Module 4 — Vibe Coding", "lesson": "L2 — The First App: Building It in Practice", "title": "Class practice: build the request tracker", "format": "coached_tasks", "context": "class", "estimated_minutes": 45, "language_default": "en", "source_deck": "EAI-M04-L02 — Slide Deck V1.pptx (slide 27)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content unchanged."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Dummy data only, description level. The practice never asks for, and the coach never invites, real customer or employee data, a contract, medical or financial information, or any real identifying detail."}, "lesson_map": {"C1": "M4 L2 · The brief before the prompt (slides 11 to 16)", "C2": "M4 L2 · Three work areas, and the data behind the screens (slides 17 to 21)", "C3": "M4 L2 · Improve one described behaviour at a time (slide 23)", "C4": "M4 L2 · Improve, verify, publish (slides 22 to 26)", "C5": "M4 L2 · The acceptance check before you publish (slide 24)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["t1", "t2", "t3", "t4", "t5"], "offline": {"first_line": {"t1": "the brief, pasted as you sent it.", "t2": "one thing the platform built.", "t3": "one check and whether it passed.", "t4": "the first request, in the words you used.", "t5": "the access level you published with."}, "rules": {"t1": [{"min_len": 60, "msg": "That is too short to be the brief. Paste the whole thing as you sent it, because the comparison in the room only works if everyone started from the same base.", "review": "C1", "path": "Paste the brief you actually sent. Without it you cannot tell later which decisions were yours and which were the platform’s."}], "t2": [{"any": ["\\b(decided|added|assumed|chose|created|invented|extra|unasked|without asking|did not ask|never asked|by itself|on its own|automatically)\\b"], "msg": "You have described what it built but not what it decided on its own. Find one thing that is there and was not in the brief: a field, a default, a screen, a colour.", "review": "C2", "path": "Name one decision the platform took that was not in the brief. That gap between what you asked for and what you got is the lesson."}], "t3": [{"min_ticks": 5, "msg": "You are at {ticks} of the five core checks. Run all five before you improve anything: a failure found now is a small fix, and the same failure found after two rounds is a hunt.", "review": "C5", "path": "Run all five acceptance checks before publishing. They are the difference between a demo and something a colleague can use."}], "t4": [{"none": ["\\b(make it better|improve it|nicer|prettier|cleaner|more professional|look good)\\b"], "msg": "That is a feeling, not a behaviour. Say what the screen should do differently and the platform can do it; say “make it nicer” and you get a different screen you did not ask for.", "review": "C3", "path": "Rewrite both requests as behaviours: what should the screen do differently. A described behaviour can be tested; a feeling cannot."}, {"any": ["\\b(then|after|tested|checked|result|it now|changed to|became|worked|failed)\\b"], "msg": "You have the requests but not what happened after each. Test after every round, or you will not know which of the two changes caused what.", "review": "C4"}], "t5": [{"any": ["\\b(open|opened|link|window|private|incognito|logged out|second|colleague|myself)\\b"], "msg": "Publishing is not the last step: open your own link, ideally in a second or private window. That is the only way to see what a colleague would actually get.", "review": "C4", "path": "Open your published link yourself, in a second window. Publishing without checking the link is the most common way a working build reaches a colleague broken."}]}, "ok": {"t1": "The brief is in as sent. Now read what came back before you change a single thing.", "t2": "You have found something the platform decided for you. Keep it: that line is half the homework, and it is the habit this lesson is really teaching.", "t3": "The core five are run and the failures are named. Fix those before you spend a round on anything cosmetic.", "t4": "Two described behaviours, each tested. That is the working loop, and it is what makes a change readable later.", "t5": "Published and checked from the outside. Keep the captures of the first and the last version for the record."}, "all_pass": "You have the record already: the brief as sent, the first capture, both requests in your own words, the final capture and link, the acceptance check with what failed first time, and the one thing the platform decided unasked.", "all_pass_review": "C4", "pii_text": "Stop: that looks like real data. This practice is at description level only. Replace the identifier with a description, for example \"a customer request\" instead of the request itself, then check again."}}</script>
 <script>
 (function(){
 "use strict";
@@ -352,9 +352,21 @@ document.addEventListener('input', save); document.addEventListener('change', sa
 /* ---------- redact before anything leaves the page ---------- */
 var REDACT=[
   {re:/[\w.+-]+@[\w-]+\.[\w.]{2,}/g, sub:'[email removed]'},
+  {re:/\+\d{1,3}(?:[\s.()\-]*\d){7,}/g, sub:'[number removed]'},  /* a phone number with a country code: +52 55 1234 5678 */
   {re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/g, sub:'[id removed]'},
   {re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/gi, sub:'[address removed]'},
   {re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/gi, sub:'[postcode removed]'},
+  /* Spanish phrasing (16 Dec 2026): the same details the on-screen check blocks */
+  {re:/\bmi\s+(?:n[uú]mero\s+(?:de\s+)?)?(?:celular|cel|m[oó]vil|tel[eé]fono|tel|whats\s?app)\s*(?:es|:|=)?\s*[+(]?\d[\d\s().\-]*/gi, sub:'[number removed]'},
+  {re:/\bmi\s+(?:correo(?:\s+electr[oó]nico)?|e-?mail|mail)\s*(?:es|:|=)?\s*[\w.+-]+\s*(?:@|arroba(?![A-Za-z]))\s*[\w.-]*/gi, sub:'[email removed]'},
+  {re:/\b(?:calle|avenida|av\.?|avda\.?|bulevar|boulevard|blvd\.?|calzada|callej[oó]n|prolongaci[oó]n)\s+[A-ZÁÉÍÓÚÑ0-9][A-Za-z0-9ÁÉÍÓÚÑáéíóúñü.'’-]*(?:\s+[A-Za-zÁÉÍÓÚÑáéíóúñü.'’-]+){0,3}?\s*,?\s*(?:#|n[uú]m\.?|no\.?|n[°º]\.?)?\s*\d{1,5}\b/gi, sub:'[address removed]'},
+  {re:/\bcolonia\s+(?!(?:de|del|la|el|los|las|y)(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[address removed]'},
+  {re:/\b(?:c\.\s?p\.|c[oó]digo\s+postal)\s*(?:es|:|=)?\s*\d{4,5}\b/gi, sub:'[postcode removed]'},
+  {re:/\bme\s+llamo\s+["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:mi|su|tu)\s+(?:[a-záéíóúñ]+\s+){0,2}nombre\s*(?:completo\s*|real\s*)?(?:es|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:nombre\s+(?:completo|real|legal)|apellidos?)\s*(?:es|son|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:el|la)\s+(?:cliente|clienta|colega|colaborador(?:a)?|emplead[oa]|gerente|contacto|estudiante|candidat[oa]|persona|due[ñn][oa]|propietari[oa]|soci[oa]|v[ií]ctima|reclutador(?:a)?)\b[^.\n]{0,28}?\b(?:se\s+llama|llamad[oa]|de\s+nombre|cuyo\s+nombre\s+es)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:fecha\s+de\s+nacimiento|naci[oó]?\s+el|nacid[oa]\s+el)\s*(?:es|:|=)?\s*\d[\w\s\/.\-]{0,20}/gi, sub:'[date removed]'},
   {re:/(?:\+?\d[\d\-\s().]{7,}\d)/g, sub:'[number removed]'},
   {re:/\b\d{7,}\b/g, sub:'[digits removed]'},
   {re:/\b[A-Za-z0-9_\-]{24,}\b/g, sub:'[token removed]'}
@@ -374,7 +386,21 @@ var LOOKS_REAL = [
   /\b(?:is|was|are|were)\s+named\s+["“']?[A-Z][A-Za-z'’-]+\s+[A-Z][A-Za-z'’-]+/,
   /\bsurname\s*(?:is|was|:|=)\s*["“']?[A-Z][A-Za-z'’-]+/i,
   /\b(?:the\s+(?:owner|manager|contact|partner|target|victim|customer|client|employee|colleague|student|person|candidate|recruiter))\b[^.\n]{0,28}\b(?:named|name\s*(?:is|was|:|=)|called)\s*["“']?[A-Z][A-Za-z'’-]+/i,
-  /\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i
+  /\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i,
+  /* Added 16 Dec 2026: phone numbers written with a country code and spaces, the Mexican
+     local format, and the same personal details in Spanish phrasing. */
+  /\+\d{1,3}(?:[\s.()\-]*\d){7,}/,
+  /(?:\(\d{2,3}\)\s?|\b\d{2}[\s.\-])\d{4}[\s.\-]\d{4}\b/,
+  /\bme\s+llamo\s+["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:mi|su|tu)\s+(?:[a-záéíóúñ]+\s+){0,2}nombre\s*(?:completo\s*|real\s*)?(?:es|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:nombre\s+(?:completo|real|legal)|apellidos?)\s*(?:es|son|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:el|la)\s+(?:cliente|clienta|colega|colaborador(?:a)?|emplead[oa]|gerente|contacto|estudiante|candidat[oa]|persona|due[ñn][oa]|propietari[oa]|soci[oa]|v[ií]ctima|reclutador(?:a)?)\b[^.\n]{0,28}?\b(?:se\s+llama|llamad[oa]|de\s+nombre|cuyo\s+nombre\s+es)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:calle|avenida|av\.?|avda\.?|bulevar|boulevard|blvd\.?|calzada|callej[oó]n|prolongaci[oó]n)\s+[A-ZÁÉÍÓÚÑ0-9][A-Za-z0-9ÁÉÍÓÚÑáéíóúñü.'’-]*(?:\s+[A-Za-zÁÉÍÓÚÑáéíóúñü.'’-]+){0,3}?\s*,?\s*(?:#|n[uú]m\.?|no\.?|n[°º]\.?)?\s*\d{1,5}\b/i,
+  /\bcolonia\s+(?!(?:de|del|la|el|los|las|y)(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:c\.\s?p\.|c[oó]digo\s+postal)\s*(?:es|:|=)?\s*\d{4,5}\b/i,
+  /\bmi\s+(?:n[uú]mero\s+(?:de\s+)?)?(?:celular|cel|m[oó]vil|tel[eé]fono|tel|whats\s?app)\s*(?:es|:|=)?\s*[+(]?\d/i,
+  /\bmi\s+(?:correo(?:\s+electr[oó]nico)?|e-?mail|mail)\s*(?:es|:|=)?\s*[\w.+-]+\s*(?:@|arroba(?![A-Za-z]))/i,
+  /\b(?:fecha\s+de\s+nacimiento|naci[oó]?\s+el|nacid[oa]\s+el)\s*(?:es|:|=)?\s*\d/i
 ];
 function looksReal(t){ var s=String(t||''); return LOOKS_REAL.some(function(re){ re.lastIndex=0; return re.test(s); }); }
 
@@ -414,8 +440,9 @@ function firstFail(task, t){
   var rules=(ACT.offline&&ACT.offline.rules&&ACT.offline.rules[task])||[], i, r;
   for(i=0;i<rules.length;i++){
     r=rules[i];
+    if(r.pass_any && anyHit(reRules(r.pass_any), t)) return {pass:true, ok:r.ok};
     if(r.min_ticks!=null && tickCount()<r.min_ticks)
-      return {text:String(r.msg).replace('{ticks}', tickCount()), review:r.review};
+      return {text:String(r.msg).replace('{ticks}', tickCount()), review:r.review, path:r.path};
     if(r.min_len!=null && t.length<r.min_len) return r;
     if(r.any && !anyHit(reRules(r.any), t)) return r;
     if(r.none && anyHit(reRules(r.none), t)) return r;
@@ -428,8 +455,29 @@ function offline(task, v){
   if(t.length<12) return {verdict:'empty', text:'Nothing to check yet. Write one line first: for this task, that means '+((o.first_line||{})[task]||'one line of your own.')};
   if(looksReal(t)) return {verdict:'pii', text:o.pii_text||'Stop: that looks like real data. This practice is at description level only. Replace the identifier with a description, then check again.'};
   var f=firstFail(task, t);
+  if(f&&f.pass) return {verdict:'ok', text:f.ok||(o.ok||{})[task]||'Noted.'};
   if(f) return {verdict:'gap', text:f.msg?String(f.msg).replace('{ticks}', tickCount())+review(f.review):f.text+review(f.review)};
   return {verdict:'ok', text:(o.ok||{})[task]||'Noted.'};
+}
+
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed is the gap to name:',
+  min_ticks:'At least {n} boxes ticked (now {ticks}). If not:', min_len:'At least {n} characters. If not:',
+  any:'Must be present. If missing:', none:'Must be absent. If present:',
+  none_short:'Must be absent from a short answer (under {n} characters). If present:',
+  pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+(r.review?' ('+U.review+' '+r.review+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
 }
 
 /* ---------- wire the coach buttons ---------- */
@@ -473,7 +521,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('[data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task_id:task, rubric:rubricFor(task), lesson_map:ACT.lesson_map,
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })
@@ -485,17 +533,25 @@ document.querySelectorAll('button.coach').forEach(function(btn){
 /* ---------- personal path ----------
    The same rules again, read across every answer at once, so the path is never
    out of step with what the coach said task by task. */
+/* An empty answer is not a pass (16 Dec 2026): unanswered tasks are named by their card
+   number, and the all-pass line only appears when every task is answered and passes. */
+function cardNo(id){ var c=document.querySelector('#card-'+id+' .cn'); return c?String(c.textContent).trim():id; }
+function notAnswered(list){
+  var l=list.length>1?list.slice(0,-1).join(', ')+' and '+list[list.length-1]:list[0];
+  return 'Not answered yet: '+l+'. '+(list.length>1?'Write those answers':'Write that answer')+', then build your path again.';
+}
 function buildPath(){
-  var out=[], seen={}, o=ACT.offline||{};
+  var out=[], seen={}, o=ACT.offline||{}, empty=[];
   IDS.forEach(function(id){
     var v=String((document.getElementById(id)||{}).value||'').trim();
-    if(!v) return;
+    if(!v){ empty.push(cardNo(id)); return; }
     var f=firstFail(id, v);
-    if(!f) return;
+    if(!f||f.pass) return;
     var line=(f.path||f.msg||f.text), key=String(line).slice(0,40);
     if(seen[key]) return; seen[key]=1;
     out.push([String(line).replace('{ticks}', tickCount()), (ACT.lesson_map||{})[f.review]||'']);
   });
+  if(empty.length) out.unshift([notAnswered(empty), '']);
   if(!out.length) out.push([o.all_pass||'You have what the homework needs. Write it up while it is fresh.', (ACT.lesson_map||{})[o.all_pass_review]||'']);
   var el=document.getElementById('pathout'); el.hidden=false;
   el.innerHTML='<ul>'+out.map(function(p){
