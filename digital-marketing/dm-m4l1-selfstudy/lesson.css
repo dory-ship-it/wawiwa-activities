@@ -382,3 +382,15 @@
 .m4-dp-dl { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; border-radius: 10px; background: var(--wl-navy); color: var(--m4-w-white); font: 800 17px var(--wl-font-ui); text-decoration: none; }
 .m4-dp-dl:focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 3px; }
 .m4-gal .m4-gal-wallword h1, .m4-gal .m4-gal-wallword span { width: fit-content; margin-left: auto; margin-right: auto; }
+
+/* Maya's call in the account manager's frame (G3): heard only on Play, its line as text */
+.m4-gal-call { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 10px; background: var(--m4-w-sel); }
+.m4-gal-callrow { display: flex; align-items: center; gap: 12px; }
+.m4-gal-callbtn { all: unset; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; background: var(--wl-navy); color: var(--m4-w-white); font: 800 15.5px var(--wl-font-ui); cursor: pointer; flex: none; }
+.m4-gal-callbtn:focus-visible, .m4-gal-callmore:focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 2px; }
+.m4-gal-callbar { flex: 1; height: 6px; border-radius: 3px; background: var(--m4-g-line); overflow: hidden; } .m4-gal-callbar i { display: block; height: 100%; width: 0; background: var(--wl-teal-ink); }
+.m4-gal-callline { margin: 0; min-height: 40px; font: 600 15.5px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
+.m4-gal-callmore { all: unset; align-self: flex-start; font: 700 14px var(--wl-font-ui); color: var(--wl-navy); text-decoration: underline; cursor: pointer; }
+.m4-gal-calltext { margin: 0; padding: 4px 0 0 18px; max-height: 120px; overflow: auto; font: 500 14px/1.35 var(--wl-font-ui); color: var(--wl-text-2); }
+.m4-gal-art[data-reading="true"] .m4-gal-task, .m4-gal-art[data-reading="true"] .m4-gal-sit { display: none; }
+.m4-gal-art[data-reading="true"] .m4-gal-calltext { max-height: 230px; }

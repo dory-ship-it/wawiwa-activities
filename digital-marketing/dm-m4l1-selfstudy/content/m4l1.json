@@ -668,21 +668,21 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "O1F v1: Noy likes it; the music gets more pulse next (made in this session). Local file until it is on Vimeo.",
-        "src": "assets/video/o1f-v1.mp4",
-        "poster": "assets/video/o1f-v1-poster.jpg",
+        "$comment": "O1F v2 (20 Dec 2026): the same film, the music of the approved One search film for more pulse (the music service had no permission for a new score). Local file until it is on Vimeo.",
+        "src": "assets/video/o1f-v2.mp4",
+        "poster": "assets/video/o1f-v2-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/o1f-v1.en.vtt"
+            "src": "assets/video/o1f-v2.en.vtt"
           }
         ],
         "duration": 47.833,
         "length": "0:48",
         "temp": false,
         "captionPlaces": [],
-        "cues": "assets/video/o1f-v1.cues.json"
+        "cues": "assets/video/o1f-v2.cues.json"
       },
       "stops": [],
       "advance": "after-video-end",
@@ -4093,6 +4093,15 @@
           "art": {
             "src": "assets/img/m4l1/gallery/art-r9.jpg",
             "alt": "An account manager on a client call, taking notes"
+          },
+          "call": {
+            "src": "assets/audio/maya-call-v1.mp3",
+            "captions": "assets/audio/maya-call-v1.en.vtt",
+            "prompt": "Listen to the call first: Maya, the client, with Dana and Tom.",
+            "play": "Play the call (1:24)",
+            "pause": "Pause",
+            "again": "Play again",
+            "read": "Read the call"
           }
         }
       ],
@@ -4182,9 +4191,6 @@
         "s68",
         "s69"
       ],
-      "production": {
-        "note": "Maya’s call (board G3): the account manager’s frame plays Maya’s call first, voiced from the deck’s transcript, made in the media session dm-m4l1-films. Not wired yet."
-      },
       "routeLabel": "Your route"
     },
     {

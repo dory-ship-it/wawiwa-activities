@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=ccfaaa5a';
-import { glyph } from '../src/icons.js?v=ccfaaa5a';
-import { dragDrop } from '../src/drag.js?v=ccfaaa5a';
-import { checkButton } from '../src/templates/decision.js?v=ccfaaa5a';
+import { h, fmt } from '../src/util.js?v=be9b6dc9';
+import { glyph, icon } from '../src/icons.js?v=be9b6dc9';
+import { dragDrop } from '../src/drag.js?v=be9b6dc9';
+import { checkButton } from '../src/templates/decision.js?v=be9b6dc9';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -116,17 +116,55 @@ export const gallery = {
       else ctx.need(screen.needLabel || ui.footer.need?.default);
     }
     function showRoom() {
+      stopCall();
       scene.dataset.view = 'room'; dock.hidden = true; cur = -1;
       paintRoom();
       const next = frameBtns.find((b) => b.dataset.state !== 'done') || frameBtns[0];
       next.focus({ preventScroll: true });
+    }
+    let callAudio = null;
+    const stopCall = () => { if (callAudio) { callAudio.pause(); } };
+    function callPlayer(cl) {
+      const audio = new Audio(cl.src); audio.preload = 'none'; callAudio = audio;
+      let cues = null;
+      const line = h('p', { class: 'm4-gal-callline', 'aria-live': 'polite' }, cl.prompt);
+      const fill = h('i');
+      const bar = h('span', { class: 'm4-gal-callbar', 'aria-hidden': 'true' }, fill);
+      const label = h('span', {}, cl.play);
+      const btn = h('button', { class: 'm4-gal-callbtn', type: 'button', 'aria-pressed': 'false' }, icon('play', { size: 18 }), label);
+      const all = h('ol', { class: 'm4-gal-calltext', hidden: true });
+      const more = h('button', { class: 'm4-gal-callmore', type: 'button', 'aria-expanded': 'false' }, cl.read);
+      const loadCues = async () => {
+        if (cues) return cues;
+        const txt = await (await fetch(cl.captions)).text();
+        cues = txt.split(/\r?\n\r?\n/).map((b) => { const m = /(\d\d):(\d\d):(\d\d\.\d+) --> (\d\d):(\d\d):(\d\d\.\d+)\s*\n([\s\S]+)/.exec(b); if (!m) return null;
+          const s = (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]), e = (+m[4]) * 3600 + (+m[5]) * 60 + (+m[6]);
+          const who = (/<v ([^>]+)>/.exec(m[7]) || [])[1]; let text = m[7].replace(/<[^>]+>/g, '').trim(); if (who && !text.startsWith(who + ':')) text = who + ': ' + text;
+          return { s, e, text }; }).filter(Boolean);
+        all.replaceChildren(...cues.map((c) => h('li', {}, c.text)));
+        return cues;
+      };
+      btn.addEventListener('click', async () => {
+        await loadCues();
+        if (audio.paused) { audio.play(); } else { audio.pause(); }
+      });
+      audio.addEventListener('play', () => { btn.setAttribute('aria-pressed', 'true'); label.textContent = cl.pause; });
+      audio.addEventListener('pause', () => { btn.setAttribute('aria-pressed', 'false'); label.textContent = audio.ended ? cl.again : cl.play; });
+      audio.addEventListener('timeupdate', () => {
+        fill.style.width = (audio.duration ? (100 * audio.currentTime) / audio.duration : 0) + '%';
+        const c = cues && cues.find((x) => audio.currentTime >= x.s && audio.currentTime < x.e + 0.4);
+        if (c && line.textContent !== c.text) line.textContent = c.text;
+      });
+      // (the whole call opens in place of the tasks, so the frame never overflows)
+      more.addEventListener('click', async () => { await loadCues(); const open = all.hidden; all.hidden = !open; more.setAttribute('aria-expanded', String(open)); const art = more.closest('.m4-gal-art'); if (art) art.dataset.reading = String(open); });
+      return h('div', { class: 'm4-gal-call' }, h('div', { class: 'm4-gal-callrow' }, btn, bar), line, more, all);
     }
     function challengeArt(f) {
       const c = f.challenge;
       return h('div', { class: 'm4-gal-art' }, h('span', { class: 'm4-gal-k' }, c.kicker),
         h('h3', {}, `${f.role} at ${f.business}`), h('p', { class: 'm4-gal-sit' }, c.situation),
         c.tasks.map((t, j) => h('div', { class: 'm4-gal-task' }, h('i', {}, String(j + 1)), h('span', {}, t))),
-        c.note ? h('p', { class: 'm4-gal-note' }, c.note) : null);
+        f.call ? callPlayer(f.call) : c.note ? h('p', { class: 'm4-gal-note' }, c.note) : null);
     }
     function revealArt(f) {
       const r = f.reveal;
@@ -208,6 +246,7 @@ export const gallery = {
       showReveal(f, !wrong.length);
     }
     function showReveal(f, clean) {
+      stopCall();
       done.add(f.id);
       ctx.flags.set('g', JSON.stringify({ done: [...done], right: rightAt }));
       dock.hidden = true;
@@ -231,6 +270,6 @@ export const gallery = {
     }
     if (ctx.revisit) screen.frames.forEach((f) => done.add(f.id));
     paintRoom();
-    return { unmount() {} };
+    return { unmount() { stopCall(); } };
   },
 };

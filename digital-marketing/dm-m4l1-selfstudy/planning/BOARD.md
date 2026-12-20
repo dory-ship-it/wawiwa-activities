@@ -147,3 +147,9 @@ Films: O1F, D1, E2, E4, in one media session (PRC-30), scripts to Noy first. Sce
 - Ch6 built: W5, the gallery game G1 to G3 (lesson template gallery.js, sketch v3), E2 and E4 as placeholders (their scored stops come with the films), E3 marks on the real page (pageMarks, in place of flags), G4 the exit wall. Maya's call not wired yet (media session).
 - Ch7 built: W6, F0, F1 (rows; the role folded into the row name, the done line lives in F2), WB1 (class practice page), F2 (selfcheck, five rows), F3 (closing quote: s77 point 3 as the key line), HS, R, END.
 - Scored now: A2, B1, C3, D2, D5, G1, G2, E3, G3 (E2, E4 wait for their films).
+
+## Build notes, 20 Dec 2026 (Noy's live review, rounds 4 and 5)
+- A3 is a stepper (one step at a time, track, lever meter); D3 the capture on the ground; G0 the gallery's entrance (the routine once); rooms lettered on the wall, a route map, each room its own light, each unveiled frame its business photo (art-r1..r9); G4 lettering on the canvases; E3 a taller page view; F0 two cards with the Excel map template (assets/files); F2 the map on paper.
+- Films in: O1F v2 (the approved D1 music; the music service had no permission for a new score), D1 d1-fresh-v1 (approved), E2 v4 and E4 v3 with two scored stops each. Maya's call in G3's account-manager frame (Play, line by line, the whole text on demand).
+- Step words from the kit's action list (kit 0.3.15). Waiting on the kit: B1's centred quiz stage.
+- Open: films to Vimeo before the LMS (local files now, the SCORM zip is 58 MB); hub status stays ongoing until Noy's general notes.
