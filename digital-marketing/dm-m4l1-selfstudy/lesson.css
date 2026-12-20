@@ -186,7 +186,7 @@
 .m4-gal-frame { all: unset; box-sizing: border-box; position: absolute; top: 230px; height: 215px; overflow: hidden; cursor: pointer; }
 .m4-gal-frame[data-n="0"] { left: 277px; width: 151px; } .m4-gal-frame[data-n="1"] { left: 482px; width: 149px; } .m4-gal-frame[data-n="2"] { left: 685px; width: 149px; }
 .m4-gal-frame:focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 4px; }
-.m4-gal-thumb { position: absolute; inset: 0; background: var(--m4-gal-paper) 50% 0 / cover no-repeat; }
+.m4-gal-thumb { position: absolute; inset: 0; background: var(--m4-gal-paper) 50% 50% / cover no-repeat; box-shadow: inset 0 0 18px rgba(0, 0, 0, .35); }
 .m4-gal-drape { position: absolute; inset: 0; background: center top / cover no-repeat; box-shadow: inset 0 8px 14px rgba(0, 0, 0, .55); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .m4-gal-frame:hover .m4-gal-drape { filter: brightness(1.12); }
 .m4-gal-ring { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .85); box-shadow: 0 0 0 8px rgba(255, 255, 255, .14); display: grid; place-items: center; color: var(--m4-w-white); }

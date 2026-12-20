@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=3e19fd9c';
-import { glyph } from '../src/icons.js?v=3e19fd9c';
-import { dragDrop } from '../src/drag.js?v=3e19fd9c';
-import { checkButton } from '../src/templates/decision.js?v=3e19fd9c';
+import { h, fmt } from '../src/util.js?v=4e0e9fbd';
+import { glyph } from '../src/icons.js?v=4e0e9fbd';
+import { dragDrop } from '../src/drag.js?v=4e0e9fbd';
+import { checkButton } from '../src/templates/decision.js?v=4e0e9fbd';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -58,7 +58,9 @@ export const gallery = {
       const drape = h('span', { class: 'm4-gal-drape', 'aria-hidden': 'true' }, h('span', { class: 'm4-gal-ring' }, glyph('g-hand', { size: 30 })), h('span', { class: 'm4-gal-open' }, screen.openLabel));
       drape.style.backgroundImage = `url(${VELVET})`;
       const thumb = h('span', { class: 'm4-gal-thumb', 'aria-hidden': 'true' });
-      const img = f.reveal.images?.[0]?.src || f.reveal.thumb;
+      // (Noy, 20 Dec 2026: "the pictures are white, strange and not related") an unveiled frame shows the role's own
+      // photo (f.art: the business at work), never a shrunken capture; the capture stays in the reveal up close
+      const img = f.art?.src || f.reveal.images?.[0]?.src || f.reveal.thumb;
       if (img) thumb.style.backgroundImage = `url(${img})`;
       const b = h('button', { class: 'm4-gal-frame', type: 'button', dataset: { n: String(i), id: f.id }, 'aria-label': `${f.role}, ${f.business}` },
         thumb, drape, h('span', { class: 'm4-gal-seen', 'aria-hidden': 'true' }, glyph('g-check', { size: 15 })));

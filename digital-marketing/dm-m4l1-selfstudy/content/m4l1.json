@@ -3023,6 +3023,10 @@
             "caption": "One real brand, three angles at once: a customer video, an offer, a question",
             "limit": "It writes what ads usually say unless the brief says what it must not say.",
             "check": "Every claim against the brief, the character limits, that the angles are really different."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r1.jpg",
+            "alt": "A commuter on an e-bike by a Hamburg canal"
           }
         },
         {
@@ -3066,6 +3070,10 @@
             "limit": "Run 1 did not know the business: “second hand sofa bed” landed with the ready-to-buy terms.",
             "check": "The six totals add up to the sheet’s 188,040, and the three blanks stayed “no data”.",
             "next": "The film after this room shows both runs."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r2.jpg",
+            "alt": "A furniture showroom with a sofa bed and an oak dining table"
           }
         },
         {
@@ -3116,6 +3124,10 @@
             "caption": "What good looks like: a model answer written for this lesson",
             "limit": "Without real past posts it writes in a generic voice that is not Casa Verde’s.",
             "check": "Date, time and places identical everywhere. Read twenty comments against its groups."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r3.jpg",
+            "alt": "A repotting workshop in a plant shop with a café"
           }
         }
       ],
@@ -3422,6 +3434,10 @@
             "caption": "Both in Claude. Top: a textbook. Below: needs, in the customers’ words.",
             "limit": "“Eczema-prone skin, she likes it” cannot become “good for eczema”.",
             "check": "Every quote is real. Every claim can be proven."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r4.jpg",
+            "alt": "Three skincare bottles on pale stone in morning light"
           }
         },
         {
@@ -3468,6 +3484,10 @@
             "caption": "Both generated in Gemini for this lesson. Top: the manager’s sentence. Below: a brief.",
             "limit": "Looks finished is not the same as fit to run: an invented brand, an unapproved offer, text baked in.",
             "check": "Brand, text, the 4:5 format, the people, and the tool’s terms for commercial use."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r5.jpg",
+            "alt": "A coffee bag, a cup and a gift box on a wooden table"
           }
         },
         {
@@ -3511,6 +3531,10 @@
             "limit": "“Pain-free in 14 days. Guaranteed.” Nobody can prove it. It goes.",
             "check": "Every claim, the form fields, the real opening hours.",
             "next": "Next: find what the review found, on the page itself."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r6.jpg",
+            "alt": "A physiotherapist guiding a back stretch at sunrise"
           }
         }
       ],
@@ -3899,6 +3923,10 @@
             "limit": "W37 was the Fjord 500 stock-out, not the site: about €230k of €255k.",
             "check": "The numbers against the table, and the cause against what happened in the business.",
             "next": "The film after this room shows both runs."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r7.jpg",
+            "alt": "An analyst in a bike shop looking at a weekly chart that dips"
           }
         },
         {
@@ -3949,6 +3977,10 @@
             "caption": "Gave the assistant: the segment in words, counts, course facts. Not the list.",
             "limit": "No customer list in a personal AI account. The company decides which tool may see it.",
             "check": "Every date, price and promise. Nothing personal guessed."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r8.jpg",
+            "alt": "A student sketching app screens at an evening desk"
           }
         },
         {
@@ -3995,6 +4027,10 @@
             "caption": "Top: owners, dates, [ASSUMED]. Below: a cited answer; the lead source is two years old.",
             "limit": "A source proves a claim only if it is current and actually says it.",
             "check": "Owners and dates against the call. Open every source before it goes in a client deck."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r9.jpg",
+            "alt": "An account manager on a client call, taking notes"
           }
         }
       ],

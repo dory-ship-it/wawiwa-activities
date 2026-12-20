@@ -4,9 +4,9 @@
 // guessFlow, its feedback in the kit's band). No "Illustration" mark: a scene of people is not a screen (LAY-41).
 // Content: people [{ name, photo { src, position, alt }, query, facts [], after { kicker, text, tone 'hi'|'lo' } }],
 // options [{ id, label }], question, instruction (h1), lead, feedback { verdict, text }. Look: lesson.css, m4-pg.
-import { h } from '../src/util.js?v=3e19fd9c';
-import { icon } from '../src/icons.js?v=3e19fd9c';
-import { guessFlow } from '../src/templates/decision.js?v=3e19fd9c';
+import { h } from '../src/util.js?v=4e0e9fbd';
+import { icon } from '../src/icons.js?v=4e0e9fbd';
+import { guessFlow } from '../src/templates/decision.js?v=4e0e9fbd';
 
 export const peopleGuess = {
   mount(ctx) {

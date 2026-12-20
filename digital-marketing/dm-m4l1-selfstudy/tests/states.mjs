@@ -82,6 +82,7 @@ export const STATES = [
   ['G1', 'after first Check', async (p) => { await shift(p); await click(p, '.m4-gal-frame[data-n="0"]'); await gal(p, [['r1a', 'check'], ['r1c', 'ai'], ['r1k', 'keep']]); await check(p); }],
   ['G1', 'frame revealed', async (p) => { await shift(p); await click(p, '.m4-gal-frame[data-n="0"]'); await gal(p, [['r1a', 'ai'], ['r1c', 'check'], ['r1k', 'keep']]); await check(p); await sleep(400); }],
   ['G1', 'room after one', async (p) => { await shift(p); await click(p, '.m4-gal-frame[data-n="0"]'); await gal(p, [['r1a', 'ai'], ['r1c', 'check'], ['r1k', 'keep']]); await check(p); await click(p, '.m4-gal-back'); await sleep(900); }],
+  ['G1', 'room all three', async (p) => { await shift(p); for (const [n, ids] of [[0, ['r1a', 'r1c', 'r1k']], [1, ['r2a', 'r2c', 'r2k']], [2, ['r3a', 'r3c', 'r3k']]]) { await click(p, `.m4-gal-frame[data-n="${n}"]`); await gal(p, [[ids[0], 'ai'], [ids[1], 'check'], [ids[2], 'keep']]); await check(p); await click(p, '.m4-gal-back'); await sleep(700); } }],
   ['E2', 'before play', async () => {}],
   ['E2', 'stop 1', async (p) => { await toStop(p); }],
   ['E2', 'stop 1 answered', async (p) => { await stop(p, 'b'); await sleep(400); }],

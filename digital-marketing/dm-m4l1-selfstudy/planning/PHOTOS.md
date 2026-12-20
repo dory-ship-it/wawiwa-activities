@@ -28,3 +28,7 @@ Model: Hugging Face Space `mcp-tools/Z-Image-Turbo`, tool `gr6_z_image_turbo_gen
 - d/d0-anna.jpg seed 12399, d/d0-ben.jpg seed 304070 (D0, two people in their moment).
 - Earlier, not recorded: w1 760518, w2 643381 (replaced by -b), laptop 12685, w3 389000 (replaced by -b).
 - gallery/: the deck's captures (s51, s54, s58, s60, s61, s62, s65, s69) and the approved sketch's museum-room.jpg (817343) and velvet.jpg (524991).
+
+## Gallery frame photos, 20 Dec 2026 (Noy: "the pictures are white, strange and not related")
+- gallery/art-r1..r9.jpg: one photo per role's business (seeds r1 302902, r2 306047, r3 816920, r4 418610, r5 344928, r6 667322, r7 680409, r8 12991, r9 492842), shown in the unveiled frame.
+
