@@ -66,6 +66,7 @@ export const STATES = [
 /* Rules by region */
   ['W4', 'opener', async (p) => { await shift(p); await sleep(1500); }],
   ['E1', 'arrival', shift],
+  ['E1', 'two turned', async (p) => { await shift(p); await sleep(600); await p.evaluate(async () => { const c = [...document.querySelectorAll('.w-mp-card')]; c.find((x) => x.textContent.includes('Controller')).click(); await new Promise((r) => setTimeout(r, 250)); c.find((x) => x.textContent.includes('Your organization')).click(); }); await sleep(500); }],
   ['E1', 'pair open', async (p) => { await shift(p); await sleep(600); await p.evaluate(async () => { const w = (ms) => new Promise((r) => setTimeout(r, ms)); const cards = [...document.querySelectorAll('.w-mp-card')]; const a = cards[0]; const m = cards.find((x) => x !== a && x.dataset.item === a.dataset.item); a.click(); await w(250); m.click(); }); await sleep(1800); }],
   ['E2', 'arrival', shift],
   ['E2', 'answered wrong', async (p) => { await shift(p); await click(p, '.w-opt[data-id="a"]'); await click(p, '[data-action="check"]:not([disabled])'); await sleep(700); }],
@@ -99,7 +100,7 @@ export const STATES = [
   ['H1', 'answered', async (p) => { await shift(p); for (const [r, c] of [['m1', 'notYet'], ['m2', 'yes'], ['m3', 'notYet']]) await click(p, `.w-check-row[data-row="${r}"] .w-toggle[data-choice="${c}"]`); await sleep(500); }],
   ['H2', 'empty row', async (p) => { await shift(p); await sleep(3000); }],
   ['H2', 'filed', async (p) => { await shift(p); await sleep(2800); await p.evaluate(() => { const el = document.querySelector('.w-oc-input'); el.value = 'Is the vendor approved for Internal data? Who reads the logs? How long are answers kept?'; el.dispatchEvent(new Event('input')); }); await click(p, '[data-action="save"]'); await sleep(3600); }],
-  ['H3', 'homework', async (p) => { await shift(p); await sleep(2000); }],
+  ['H3', 'homework', async (p) => { await shift(p); await sleep(800); }],
   ['H4', 'next lesson', shift],
   ['CHK', 'item 1 picked', async (p) => { await shift(p); await click(p, '.w-kc-opt[data-id="b"]'); }],
   ['R1', 'score', shift],

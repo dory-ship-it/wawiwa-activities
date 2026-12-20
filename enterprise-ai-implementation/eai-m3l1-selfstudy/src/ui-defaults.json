@@ -86,6 +86,9 @@
       "backToCards": "Back to the cards"
     }
   },
+  "explorer": {
+    "cue": "Click to open"
+  },
   "openTable": {
     "count": "{n} things",
     "mark": "Open the mark: {title}"

@@ -47,8 +47,8 @@
    "G4b",
    "G5",
    "W7",
-   "H1",
    "H2",
+   "H1",
    "H3",
    "H4",
    "CHK",
@@ -569,17 +569,22 @@
   "saveNote": "Your card is saved through the lesson. At the end you open it as one page, the start of your homework."
  },
  "cardFile": {
+  "fileName": "readiness-document-part-a.doc",
   "title": "Readiness Document, Part A",
-  "sub": "From your readiness card, EAI Module 3, Lesson 1. Complete each part for your homework.",
+  "sub": "Information security and privacy readiness. EAI Module 3, Lesson 1. Your answers from the lesson are already in; complete each part, then hand it in.",
   "note": "Description level only: no real names, records, identifiers or files.",
+  "fromLesson": "From the lesson",
+  "toAdd": "To complete:",
+  "yourAnswer": "Your answer",
   "empty": "Not filled in yet",
+  "checkTitle": "Before you hand it in",
   "parts": [
    {
     "title": "1. Your case",
     "rows": [
      "pain"
     ],
-    "add": "Add: the problem, the users, the architecture, Build vs Buy (3 to 4 sentences)."
+    "add": "The problem, the users, the AI architecture, and Build vs Buy, in 3 to 4 sentences."
    },
    {
     "title": "2. Data-source inventory",
@@ -589,14 +594,14 @@
      "answers",
      "kept"
     ],
-    "add": "Add every source from your Module 1 architecture."
+    "add": "Every source your solution touches, from your Module 1 architecture. The model's answers count too."
    },
    {
     "title": "3. Classification table",
     "rows": [
      "levels"
     ],
-    "add": "For each source: level, one sentence why, data owner, public AI tool yes / approval / no."
+    "add": "For each source: its level, one sentence of why, its data owner, and the public AI tool decision (yes, with approval, or no)."
    },
    {
     "title": "4. Stakeholder consultation map",
@@ -604,22 +609,30 @@
      "owners",
      "approvers"
     ],
-    "add": "Check every role, even \"not relevant\"."
+    "add": "All eleven roles. For each: relevant or not, and the question you would ask."
    },
    {
     "title": "5. Minimum-controls checklist",
     "rows": [
      "controls"
     ],
-    "add": "All ten controls: in place, in progress, or not yet checked."
+    "add": "All ten controls: in place, in progress, or not yet checked. Flag the open ones."
    },
    {
     "title": "6. Open questions",
     "rows": [
      "open"
     ],
-    "add": "At least three."
+    "add": "At least three, each with who can answer it."
    }
+  ],
+  "checklist": [
+   "Every source from your Module 1 architecture is in the inventory.",
+   "Each source has a level and a written explanation.",
+   "A data owner is named for each source.",
+   "Every stakeholder role is checked, even \"not relevant\".",
+   "At least three open questions.",
+   "No real identifying data anywhere."
   ]
  },
  "chapters": [
@@ -784,8 +797,8 @@
    },
    "screens": [
     "W7",
-    "H1",
     "H2",
+    "H1",
     "H3",
     "H4",
     "CHK",
@@ -836,7 +849,7 @@
    "chapter": "ch1",
    "template": "moduleMap",
    "step": {
-    "verb": "Where you are",
+    "verb": "Map",
     "icon": "map"
    },
    "presentation": true,
@@ -892,8 +905,8 @@
    "chapter": "ch1",
    "template": "bringLeave",
    "step": {
-    "verb": "Bring and leave",
-    "icon": "goals"
+    "verb": "Read",
+    "icon": "learn"
    },
    "presentation": true,
    "coach": {
@@ -1000,7 +1013,7 @@
    "chapter": "ch1",
    "template": "keyParts",
    "step": {
-    "verb": "The HR case",
+    "verb": "Learn",
     "icon": "learn"
    },
    "presentation": true,
@@ -1055,7 +1068,7 @@
    "chapter": "ch1",
    "template": "input",
    "step": {
-    "verb": "Your case",
+    "verb": "Write",
     "icon": "write"
    },
    "styles": [
@@ -1093,7 +1106,7 @@
    ],
    "saveWhenFilled": true,
    "feedback": {
-    "saved": "Saved. Your readiness card starts here.",
+    "saved": "Saved. Your readiness card starts here: it grows along the lesson, and you download it at the end.",
     "empty": "Write your case in a few words first."
    },
    "advance": "after-save",
@@ -1122,8 +1135,8 @@
    "template": "opener",
    "presentation": true,
    "step": {
-    "verb": "Overview",
-    "icon": "map"
+    "verb": "Read",
+    "icon": "learn"
    },
    "coach": {
     "kind": "idea",
@@ -1160,7 +1173,7 @@
    "chapter": "ch2",
    "template": "warmup",
    "step": {
-    "verb": "Be honest",
+    "verb": "Guess",
     "icon": "guess"
    },
    "coach": {
@@ -1224,8 +1237,8 @@
    "chapter": "ch2",
    "template": "torch",
    "step": {
-    "verb": "Light it up",
-    "icon": "search"
+    "verb": "Try",
+    "icon": "hand"
    },
    "coach": {
     "kind": "idea",
@@ -1319,7 +1332,7 @@
     "one-row"
    ],
    "step": {
-    "verb": "Flip",
+    "verb": "Explore",
     "icon": "explore"
    },
    "coach": {
@@ -1379,8 +1392,8 @@
    "template": "opener",
    "presentation": true,
    "step": {
-    "verb": "Overview",
-    "icon": "map"
+    "verb": "Read",
+    "icon": "learn"
    },
    "coach": {
     "kind": "idea",
@@ -1421,8 +1434,8 @@
     "big-score"
    ],
    "step": {
-    "verb": "Shoot",
-    "icon": "target"
+    "verb": "Play",
+    "icon": "lightning"
    },
    "coach": {
     "kind": "idea",
@@ -1587,7 +1600,7 @@
    "variant": "build",
    "cardStep": "sources",
    "step": {
-    "verb": "Your arrows",
+    "verb": "Write",
     "icon": "write"
    },
    "coach": {
@@ -1685,7 +1698,7 @@
     "photo-cards"
    ],
    "step": {
-    "verb": "Six principles",
+    "verb": "Explore",
     "icon": "explore"
    },
    "coach": {
@@ -1777,8 +1790,8 @@
    "template": "decision",
    "variant": "single",
    "step": {
-    "verb": "Which one",
-    "icon": "decide"
+    "verb": "Choose",
+    "icon": "pointer"
    },
    "coach": {
     "kind": "practice",
@@ -1852,8 +1865,8 @@
    "template": "opener",
    "presentation": true,
    "step": {
-    "verb": "Overview",
-    "icon": "map"
+    "verb": "Read",
+    "icon": "learn"
    },
    "coach": {
     "kind": "idea",
@@ -1890,8 +1903,8 @@
    "chapter": "ch4",
    "template": "doors",
    "step": {
-    "verb": "Doors",
-    "icon": "lock"
+    "verb": "Explore",
+    "icon": "explore"
    },
    "coach": {
     "kind": "idea",
@@ -1984,8 +1997,8 @@
     "big-still"
    ],
    "step": {
-    "verb": "Together",
-    "icon": "decide"
+    "verb": "Choose",
+    "icon": "pointer"
    },
    "coach": {
     "kind": "practice",
@@ -2100,7 +2113,7 @@
    "template": "gameStage",
    "step": {
     "verb": "Play",
-    "icon": "flag"
+    "icon": "lightning"
    },
    "coach": {
     "kind": "practice",
@@ -2137,8 +2150,8 @@
    "chapter": "ch4",
    "template": "keyColumns",
    "step": {
-    "verb": "Never paste",
-    "icon": "shield"
+    "verb": "Learn",
+    "icon": "learn"
    },
    "styles": [
     "rows-in"
@@ -2232,8 +2245,8 @@
     "stamp"
    ],
    "step": {
-    "verb": "Stop it",
-    "icon": "label"
+    "verb": "Mark",
+    "icon": "flag"
    },
    "coach": {
     "kind": "practice",
@@ -2354,7 +2367,7 @@
    "variant": "build",
    "cardStep": "levels",
    "step": {
-    "verb": "Your levels",
+    "verb": "Write",
     "icon": "write"
    },
    "coach": {
@@ -2402,8 +2415,8 @@
    "template": "opener",
    "presentation": true,
    "step": {
-    "verb": "Overview",
-    "icon": "map"
+    "verb": "Read",
+    "icon": "learn"
    },
    "coach": {
     "kind": "idea",
@@ -2441,157 +2454,156 @@
    "template": "revealGame",
    "mechanic": "memory",
    "step": {
-    "verb": "Pairs",
-    "icon": "explore"
+    "verb": "Match",
+    "icon": "lanes"
    },
    "coach": {
     "kind": "idea",
-    "tip": "Turn two cards. When they match, read what the two mean together."
+    "tip": "Every word has one card that says what it means. Read the cards you turn."
    },
-   "hint": "Turn two cards. When they match, read what the two mean together.",
-   "context": "Five pairs: a law or idea, and what it means for you",
-   "instruction": "Turn two cards. Find the five pairs",
-   "lead": "Each pair you find opens: the two words, and what to do about them.",
+   "hint": "Every word has one card that says what it means. Read the cards you turn.",
+   "instruction": "Match each word to what it means",
+   "lead": "A word and its meaning make a pair.",
    "summary": {
-    "heading": "All five pairs",
-    "title": "Rules by region, in five pairs"
+    "heading": "All five words",
+    "title": "Rules by region, in five words"
    },
    "keyLine": "Know that a rule may apply, and who to ask.",
    "items": [
     {
      "id": "p1",
      "n": 1,
-     "name": "Controller and Processor",
+     "name": "Controller",
      "faces": [
       "Controller",
-      "Processor"
+      "Your organization decides"
      ],
-     "test": "Who decides, and who processes?",
+     "test": "Who decides why and how data is used?",
      "pair": [
       {
-       "kicker": "Sets the purposes and means",
+       "kicker": "The word",
        "word": "Controller",
-       "output": "Usually your organization.",
+       "output": "Sets the purposes and means of the processing.",
        "example": ""
       },
       {
-       "kicker": "Processes on its behalf",
-       "word": "Processor",
-       "output": "Often the AI vendor.",
+       "kicker": "In your case",
+       "word": "Your organization",
+       "output": "It stays responsible for how the data is used.",
        "example": ""
       }
      ],
      "mistake": "Thinking the vendor answers for how you use the data.",
-     "words": "Controller · Processor",
-     "line": "The one distinction worth landing"
+     "words": "Controller",
+     "line": "Usually your organization"
     },
     {
      "id": "p2",
      "n": 2,
-     "name": "GDPR and DPIA",
+     "name": "Processor",
      "faces": [
-      "GDPR",
-      "DPIA"
+      "Processor",
+      "The vendor processes"
      ],
-     "test": "When do you stop and ask?",
+     "test": "Who only processes, on your behalf?",
      "pair": [
       {
-       "kicker": "Europe's data law",
-       "word": "GDPR",
-       "output": "Fines up to 4% of global turnover or €20M, whichever is higher.",
+       "kicker": "The word",
+       "word": "Processor",
+       "output": "Processes the data on the Controller's behalf.",
        "example": ""
       },
       {
-       "kicker": "An impact assessment",
-       "word": "DPIA",
-       "output": "When processing creates a high risk to people's rights.",
+       "kicker": "In your case",
+       "word": "The AI vendor",
+       "output": "It runs the platform, under your terms.",
        "example": ""
       }
      ],
-     "mistake": "Starting high-risk processing without the DPO.",
-     "words": "GDPR · DPIA",
-     "line": "A DPIA means: stop and involve the DPO"
+     "mistake": "Letting the vendor decide what the data is used for.",
+     "words": "Processor",
+     "line": "Often the AI vendor"
     },
     {
      "id": "p3",
      "n": 3,
-     "name": "EU AI Act and high risk",
+     "name": "DPIA",
+     "faces": [
+      "DPIA",
+      "High risk: ask the DPO"
+     ],
+     "test": "When do you stop and ask?",
+     "pair": [
+      {
+       "kicker": "Under GDPR",
+       "word": "DPIA",
+       "output": "An impact assessment when processing risks people's rights.",
+       "example": ""
+      },
+      {
+       "kicker": "What you do",
+       "word": "Stop and involve the DPO",
+       "output": "GDPR fines reach 4% of global turnover or €20M.",
+       "example": ""
+      }
+     ],
+     "mistake": "Starting high-risk processing without the DPO.",
+     "words": "DPIA",
+     "line": "Stop and involve the DPO"
+    },
+    {
+     "id": "p4",
+     "n": 4,
+     "name": "EU AI Act",
      "faces": [
       "EU AI Act",
-      "High risk"
+      "Four risk tiers"
      ],
      "test": "Does your AI touch a sensitive decision?",
      "pair": [
       {
-       "kicker": "Four risk tiers",
+       "kicker": "Europe",
        "word": "EU AI Act",
        "output": "Unacceptable, high, limited, minimal.",
        "example": ""
       },
       {
-       "kicker": "Employment, credit",
-       "word": "High risk",
+       "kicker": "High risk",
+       "word": "Employment, credit",
        "output": "Documentation, transparency and oversight duties.",
        "example": ""
       }
      ],
      "mistake": "Treating an HR decision tool like a chatbot.",
-     "words": "EU AI Act · high risk",
+     "words": "EU AI Act",
      "line": "HR decisions can be high risk"
-    },
-    {
-     "id": "p4",
-     "n": 4,
-     "name": "USA and vendor contracts",
-     "faces": [
-      "USA",
-      "Contracts"
-     ],
-     "test": "Where is the data stored, and under what terms?",
-     "pair": [
-      {
-       "kicker": "No single federal law",
-       "word": "USA",
-       "output": "Sector laws (HIPAA, GLBA) and state laws (CCPA/CPRA).",
-       "example": ""
-      },
-      {
-       "kicker": "The main lever",
-       "word": "Contracts",
-       "output": "The vendor's terms decide where the data lives.",
-       "example": ""
-      }
-     ],
-     "mistake": "Assuming one rule covers every state.",
-     "words": "USA · contracts",
-     "line": "Read the vendor's terms"
     },
     {
      "id": "p5",
      "n": 5,
-     "name": "Asia-Pacific and the country",
+     "name": "Outside Europe",
      "faces": [
-      "Asia-Pacific",
-      "The country"
+      "USA, Asia-Pacific",
+      "Laws vary by country"
      ],
-     "test": "Which country, which rule?",
+     "test": "Where is the data stored, and under what terms?",
      "pair": [
       {
-       "kicker": "Varied",
-       "word": "Asia-Pacific",
-       "output": "PIPL, APPI, the PDPA family.",
+       "kicker": "USA",
+       "word": "Sector and state laws",
+       "output": "HIPAA, GLBA, CCPA/CPRA. The contract is the lever.",
        "example": ""
       },
       {
-       "kicker": "Check it",
-       "word": "The country",
-       "output": "Localization and cross-border rules differ.",
+       "kicker": "Asia-Pacific",
+       "word": "Check the country",
+       "output": "PIPL, APPI, PDPA: rules differ.",
        "example": ""
       }
      ],
-     "mistake": "Moving data across a border without asking.",
-     "words": "Asia-Pacific · the country",
-     "line": "Check the country"
+     "mistake": "Assuming one rule covers every country.",
+     "words": "USA · Asia-Pacific",
+     "line": "Check the country and the contract"
     }
    ],
    "ground": {
@@ -2617,8 +2629,8 @@
    "template": "decision",
    "variant": "single",
    "step": {
-    "verb": "Who is who",
-    "icon": "decide"
+    "verb": "Choose",
+    "icon": "pointer"
    },
    "coach": {
     "kind": "practice",
@@ -2690,8 +2702,8 @@
    "chapter": "ch5",
    "template": "keyNote",
    "step": {
-    "verb": "Not legal advice",
-    "icon": "shield"
+    "verb": "Learn",
+    "icon": "learn"
    },
    "presentation": true,
    "coach": {
@@ -2699,6 +2711,7 @@
     "tip": "Your job is to recognize when, and to whom, a question goes. Not to answer it."
    },
    "hint": "Your job is to recognize when, and to whom, a question goes. Not to answer it.",
+   "label": "Key idea",
    "instruction": "This lesson is not legal advice",
    "keyLine": "You learn to recognize when, and to whom, a question must be escalated.",
    "line": "Later in the course: the NIST AI RMF.",
@@ -2724,8 +2737,8 @@
    "template": "opener",
    "presentation": true,
    "step": {
-    "verb": "Overview",
-    "icon": "map"
+    "verb": "Read",
+    "icon": "learn"
    },
    "coach": {
     "kind": "idea",
@@ -2762,8 +2775,8 @@
    "chapter": "ch6",
    "template": "approverMap",
    "step": {
-    "verb": "The map",
-    "icon": "users"
+    "verb": "Map",
+    "icon": "map"
    },
    "coach": {
     "kind": "idea",
@@ -2902,8 +2915,8 @@
    "template": "decision",
    "variant": "single",
    "step": {
-    "verb": "Is it approval?",
-    "icon": "decide"
+    "verb": "Choose",
+    "icon": "pointer"
    },
    "coach": {
     "kind": "practice",
@@ -2977,8 +2990,8 @@
    "chapter": "ch6",
    "template": "sortDeck",
    "step": {
-    "verb": "The inbox",
-    "icon": "list"
+    "verb": "Sort",
+    "icon": "sort"
    },
    "coach": {
     "kind": "practice",
@@ -3089,7 +3102,7 @@
    "variant": "build",
    "cardStep": "approvers",
    "step": {
-    "verb": "Your approvers",
+    "verb": "Write",
     "icon": "write"
    },
    "coach": {
@@ -3151,8 +3164,8 @@
    "template": "opener",
    "presentation": true,
    "step": {
-    "verb": "Overview",
-    "icon": "map"
+    "verb": "Read",
+    "icon": "learn"
    },
    "coach": {
     "kind": "idea",
@@ -3323,8 +3336,8 @@
     "quiet-check"
    ],
    "step": {
-    "verb": "Controls 1-5",
-    "icon": "check"
+    "verb": "Review",
+    "icon": "list"
    },
    "coach": {
     "kind": "own",
@@ -3456,8 +3469,8 @@
     "quiet-check"
    ],
    "step": {
-    "verb": "Controls 6-10",
-    "icon": "shield"
+    "verb": "Review",
+    "icon": "list"
    },
    "coach": {
     "kind": "own",
@@ -3587,7 +3600,7 @@
    "variant": "build",
    "cardStep": "controls",
    "step": {
-    "verb": "Your controls",
+    "verb": "Write",
     "icon": "write"
    },
    "coach": {
@@ -3636,8 +3649,8 @@
    "template": "opener",
    "presentation": true,
    "step": {
-    "verb": "Overview",
-    "icon": "map"
+    "verb": "Read",
+    "icon": "learn"
    },
    "coach": {
     "kind": "idea",
@@ -3669,6 +3682,72 @@
    ]
   },
   {
+   "id": "H2",
+   "chapter": "ch8",
+   "template": "caseCard",
+   "variant": "build",
+   "cardStep": "controls",
+   "styles": [
+    "big-download"
+   ],
+   "step": {
+    "verb": "Write",
+    "icon": "write"
+   },
+   "coach": {
+    "kind": "own",
+    "tip": "At least three open questions. Then your card is filed, and you open it as one page."
+   },
+   "hint": "At least three open questions. Then your card is filed, and you open it as one page.",
+   "instruction": "Add your open questions, then file your card",
+   "intro": "The last row. Questions you cannot answer yet are part of the work.",
+   "fill": [
+    {
+     "row": "open",
+     "kind": "text",
+     "maxLength": 300,
+     "placeholder": "At least three open questions",
+     "trackingId": "M3L1_H2_1"
+    }
+   ],
+   "save": "save",
+   "feedback": {
+    "saved": "Saved on your card.",
+    "empty": "Write at least one open question first."
+   },
+   "finish": {
+    "stamp": {
+     "small": "Part A",
+     "big": "Ready"
+    },
+    "folder": "Readiness",
+    "title": "Your readiness card is ready",
+    "line": "Download it: your homework continues in this Word file.",
+    "button": "Download my card",
+    "open": "Download again",
+    "done": "Downloaded. Find it in your downloads folder.",
+    "note": "A Word file. No real names, records or identifiers."
+   },
+   "ground": {
+    "kind": "deep"
+   },
+   "tracking": [
+    {
+     "id": "M3L1_H2_1",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    }
+   ],
+   "sources": [
+    "M3 L1 deck slide 39 part 6 (at least three open questions)",
+    "Slide 40 (NO real identifying data, a graded item)",
+    "Slide 35 (open questions on the HR case)"
+   ]
+  },
+  {
    "id": "H1",
    "chapter": "ch8",
    "template": "decision",
@@ -3677,14 +3756,14 @@
     "quiet-check"
    ],
    "step": {
-    "verb": "Three mistakes",
-    "icon": "decide"
+    "verb": "Review",
+    "icon": "list"
    },
    "coach": {
     "kind": "own",
-    "tip": "These are the three most common mistakes in this homework. Check your own card."
+    "tip": "Look at the page of your card while you answer. These are the three most common mistakes."
    },
-   "hint": "These are the three most common mistakes in this homework. Check your own card.",
+   "hint": "Look at the page of your card while you answer. These are the three most common mistakes.",
    "instruction": "Check your card for three common mistakes",
    "choices": [
     "yes",
@@ -3722,7 +3801,7 @@
      }
     }
    ],
-   "fixLine": "Each Not yet: fix it in your file after this lesson.",
+   "fixLine": "Each Not yet: fix it on the page you opened.",
    "advance": "after-all-answered",
    "ground": {
     "kind": "darkblur"
@@ -3765,146 +3844,44 @@
    ]
   },
   {
-   "id": "H2",
-   "chapter": "ch8",
-   "template": "caseCard",
-   "variant": "build",
-   "cardStep": "controls",
-   "step": {
-    "verb": "File it",
-    "icon": "write"
-   },
-   "coach": {
-    "kind": "own",
-    "tip": "At least three open questions. Then your card is filed, and you open it as one page."
-   },
-   "hint": "At least three open questions. Then your card is filed, and you open it as one page.",
-   "instruction": "Add your open questions, then file your card",
-   "intro": "The last row. Questions you cannot answer yet are part of the work.",
-   "fill": [
-    {
-     "row": "open",
-     "kind": "text",
-     "maxLength": 300,
-     "placeholder": "At least three open questions",
-     "trackingId": "M3L1_H2_1"
-    }
-   ],
-   "save": "save",
-   "feedback": {
-    "saved": "Saved on your card.",
-    "empty": "Write at least one open question first."
-   },
-   "finish": {
-    "stamp": {
-     "small": "Part A",
-     "big": "Ready"
-    },
-    "folder": "Readiness",
-    "title": "Your readiness card is filed",
-    "line": "Open it as one page: the start of your homework, Part A.",
-    "button": "Open my card",
-    "open": "Open the page again",
-    "done": "Opened. Save it or print it to PDF.",
-    "note": "Description only: no real names, records or identifiers."
-   },
-   "ground": {
-    "kind": "deep"
-   },
-   "tracking": [
-    {
-     "id": "M3L1_H2_1",
-     "type": "fill-in",
-     "correctResponse": null,
-     "scored": false,
-     "bloom": "Apply",
-     "result": "neutral"
-    }
-   ],
-   "sources": [
-    "M3 L1 deck slide 39 part 6 (at least three open questions)",
-    "Slide 40 (NO real identifying data, a graded item)",
-    "Slide 35 (open questions on the HR case)"
-   ]
-  },
-  {
    "id": "H3",
    "chapter": "ch8",
-   "template": "keyColumns",
+   "template": "homeworkFile",
    "step": {
     "verb": "Homework",
-    "icon": "workbook"
+    "icon": "file-check"
    },
    "presentation": true,
    "coach": {
     "kind": "idea",
-    "tip": "Your card already holds most of it. Turn it into the six parts."
+    "tip": "Your answers from the lesson are already in the file."
    },
-   "hint": "Your card already holds most of it. Turn it into the six parts.",
-   "instruction": "Homework: Readiness Document, Part A",
-   "text": "",
-   "layout": "concept",
-   "columns": [
+   "hint": "Your answers from the lesson are already in the file.",
+   "eyebrow": "Homework",
+   "instruction": "Finish your Readiness Document",
+   "steps": [
     {
-     "id": "parts",
-     "kind": "lean",
-     "title": "Six parts",
-     "items": [
-      {
-       "term": "Your case",
-       "text": "",
-       "icon": "document"
-      },
-      {
-       "term": "Every source",
-       "text": "",
-       "icon": "list"
-      },
-      {
-       "term": "Classification",
-       "text": "",
-       "icon": "tag"
-      },
-      {
-       "term": "Who to consult",
-       "text": "",
-       "icon": "users"
-      },
-      {
-       "term": "Minimum controls",
-       "text": "",
-       "icon": "shield"
-      },
-      {
-       "term": "Open questions",
-       "text": "",
-       "icon": "help-circle"
-      }
-     ]
+     "text": "Download your card."
     },
     {
-     "id": "before",
-     "kind": "lean",
-     "title": "Before you hand in",
-     "items": [
-      {
-       "term": "No real identifying data",
-       "text": "",
-       "icon": "x-square"
-      },
-      {
-       "term": "A data owner for each source",
-       "text": "",
-       "icon": "person"
-      },
-      {
-       "term": "Every stakeholder checked",
-       "text": "",
-       "icon": "check"
-      }
-     ]
+     "text": "Complete the six parts."
+    },
+    {
+     "text": "Go over the checklist at the end."
+    },
+    {
+     "text": "Hand it in."
     }
    ],
+   "button": "Download my card",
+   "done": "Downloaded. Find it in your downloads folder.",
+   "image": {
+    "src": "assets/img/h3-word-file.png",
+    "prompt": "assets/img/prompts/h3-word-file.txt",
+    "source": "Screenshot of the lesson's own Word file with a generic HR-case sample",
+    "temp": false,
+    "alt": "The Word file: the six parts with your answers, what to add, and a box to write in."
+   },
    "ground": {
     "kind": "darkblur"
    },
@@ -3917,8 +3894,8 @@
    },
    "tracking": [],
    "sources": [
-    "M3 L1 deck slide 39 (homework, Readiness Document Part A, six parts)",
-    "Slide 40 (the checklist before you submit; the no-real-data rule is a graded item)"
+    "M3 L1 deck slide 39 (homework, Readiness Document Part A, six parts) and slide 40 (the checklist before submitting; no real identifying data is graded)",
+    "Noy, 14 Dec 2026: the homework is the card's Word file, answered and handed in (no copy and paste)"
    ]
   },
   {
@@ -3926,8 +3903,8 @@
    "chapter": "ch8",
    "template": "keyNote",
    "step": {
-    "verb": "Next lesson",
-    "icon": "goals"
+    "verb": "Read",
+    "icon": "learn"
    },
    "presentation": true,
    "coach": {
@@ -3935,6 +3912,7 @@
     "tip": "Today: what may enter the system at all. Next: how it is asked."
    },
    "hint": "Today: what may enter the system at all. Next: how it is asked.",
+   "label": "Looking ahead",
    "instruction": "Next: Part B",
    "keyLine": "Today: what may enter the system. Next lesson: prompt security, injection and the system prompt.",
    "line": "Then the build, in Module 4.",
@@ -4231,8 +4209,8 @@
    "template": "result",
    "presentation": true,
    "step": {
-    "verb": "Score",
-    "icon": "gauge"
+    "verb": "Finish",
+    "icon": "finish"
    },
    "coach": {
     "kind": "idea",

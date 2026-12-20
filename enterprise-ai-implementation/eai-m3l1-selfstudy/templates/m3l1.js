@@ -8,9 +8,9 @@
 //                    "Permitted? Not asked yet"; when all are lit the sentence lands.
 //   doors (D1)       the four levels as four doors; opening each shows the level and who must sign (see below).
 // Words: every string is in the content (screen fields); motion stops with prefers-reduced-motion and on a revisit.
-import { h, reducedMotion } from '../src/util.js?v=fe48dcf3';
-import { icon } from '../src/icons.js?v=fe48dcf3';
-import { frame } from '../src/templates/stage.js?v=fe48dcf3';
+import { h, reducedMotion } from '../src/util.js?v=303a19f9';
+import { icon } from '../src/icons.js?v=303a19f9';
+import { frame } from '../src/templates/stage.js?v=303a19f9';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 
@@ -179,7 +179,7 @@ export const keyNote = {
     const fig = h('figure', { class: 'm-kn-photo' }, h('img', { src: S.figure.src, alt: S.figure.alt || '', style: null }));
     fig.querySelector('img').style.objectPosition = S.figure.position || '50% 50%';
     const body = h('div', { class: 'm-kn' }, h('p', { class: 'm-kn-key' }, S.keyLine), S.line ? h('p', { class: 'm-kn-line' }, S.line) : null);
-    frame(ctx, 'keyNote', { kind: 'focus', head: {}, body, aside: fig });
+    frame(ctx, 'keyNote', { kind: 'focus', head: { eyebrow: S.label || null }, body, aside: fig });
     ctx.complete(); ctx.unlockNext({ focus: false });
   },
 };
@@ -242,18 +242,51 @@ export const approverMap = {
 };
 
 /* ---------------------------------------------------------------- the card as a file ------------------------------ */
-// The readiness card as one page (H2's "Open my card"): every row the learner filled, in the card's order, under the
-// homework's six parts (slide 39), so the file is the start of the Readiness Document, Part A. An HTML page the
-// learner opens in a new tab, prints or saves (no real identifying data: the note on the page says so).
-import { registerCardFile } from '../src/templates/caseCard.js?v=fe48dcf3';
+// The readiness card as the homework's Word file (Noy, 14 Dec 2026: "a Word file, so I can keep answering the parts,
+// and hand it in after"): the Readiness Document, Part A (slide 39), each of the six parts with what the learner wrote in
+// the lesson, what is still to add, and a box to write in; then the checklist before submitting (slide 40). Word opens
+// this HTML as a document in Print Layout; the learner edits it, saves it, and hands it in (or saves it as a PDF).
+// downloadCard(ctx) is used by H2 (the card's "Download my card", through the kit's registerCardFile) and by H3.
+import { registerCardFile } from '../src/templates/caseCard.js?v=303a19f9';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-registerCardFile((ctx) => {
+export function downloadCard(ctx) {
   const C = ctx.content.card, F = ctx.content.cardFile || {};
   const val = (id) => ctx.store.get(C.rows.find((r) => r.id === id)?.store) || '';
-  const parts = (F.parts || []).map((p) => `<h2>${esc(p.title)}</h2>${p.rows.map((id) => { const r = C.rows.find((x) => x.id === id); return `<p><b>${esc(r.label)}:</b> ${esc(val(id)) || '<i>' + esc(F.empty) + '</i>'}</p>`; }).join('')}${p.add ? `<p class="add">${esc(p.add)}</p>` : ''}`).join('');
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(F.title)}</title><style>body{font:16px/1.5 Arial,sans-serif;color:#16293A;max-width:760px;margin:40px auto;padding:0 24px}h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;color:#2F6A72;margin:22px 0 6px;border-top:1px solid #E2DED6;padding-top:12px}.add{color:#55626C;font-style:italic}.note{background:#DCEEEC;padding:10px 12px;border-radius:8px}</style></head><body><h1>${esc(F.title)}</h1><p>${esc(F.sub)}</p><p class="note">${esc(F.note)}</p>${parts}</body></html>`;
-  const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-  // the kit's button only shows the link: the page opens at once in a new tab (the click is the learner's)
-  window.open(url, '_blank');
+  const box = '<table class="box" width="100%" cellpadding="8"><tr><td>&nbsp;<br>&nbsp;<br>&nbsp;</td></tr></table>';
+  const parts = (F.parts || []).map((p) => `<h2>${esc(p.title)}</h2>`
+    + `<p class="label">${esc(F.fromLesson)}</p>`
+    + p.rows.map((id) => { const r = C.rows.find((x) => x.id === id); return `<p><b>${esc(r.label)}:</b> ${esc(val(id)) || '<i>' + esc(F.empty) + '</i>'}</p>`; }).join('')
+    + (p.add ? `<p class="add"><b>${esc(F.toAdd)}</b> ${esc(p.add)}</p>` : '')
+    + `<p class="label">${esc(F.yourAnswer)}</p>${box}`).join('');
+  const checklist = (F.checklist || []).map((c) => `<p class="check">☐ ${esc(c)}</p>`).join('');
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(F.title)}</title>`
+    + '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->'
+    + '<style>body{font-family:Arial,sans-serif;font-size:11pt;color:#16293A}h1{font-size:20pt;margin:0 0 4pt}h2{font-size:14pt;color:#2F6A72;margin:18pt 0 4pt;border-bottom:1px solid #CFC8BB;padding-bottom:2pt}p{margin:3pt 0}.note{background:#DCEEEC;padding:6pt}.label{color:#55626C;font-size:9pt;text-transform:uppercase;letter-spacing:.5pt;margin-top:8pt}.add{color:#33414B}.box td{border:1px solid #CFC8BB}.check{font-size:12pt}</style></head><body>'
+    + `<h1>${esc(F.title)}</h1><p>${esc(F.sub)}</p><p class="note">${esc(F.note)}</p>${parts}<h2>${esc(F.checkTitle)}</h2>${checklist}</body></html>`;
+  const url = URL.createObjectURL(new Blob(['<!doctype html>' + html], { type: 'application/msword' }));
+  const a = document.createElement('a'); a.href = url; a.download = F.fileName || 'readiness-card.doc';
+  document.body.append(a); a.click(); a.remove();
   return url;
-});
+}
+registerCardFile(downloadCard);
+
+/* ---------------------------------------------------------------- homeworkFile ------------------------------------- */
+// homeworkFile (H3, 14 Dec 2026; Noy: "why copy and paste? Let them download the document with their answers"): the
+// homework is the Word file of the card: four steps on the left with a big "Download my card" (again, for whoever did not
+// on H2), a picture of the file on the right. A presentation screen (Next open).
+export const homeworkFile = {
+  scene: () => 'focus',
+  ground: () => ({ kind: 'darkblur' }),
+  words: (screen) => [screen.instruction, screen.eyebrow, ...screen.steps.map((s) => s.text), screen.button, screen.done, screen.note].filter(Boolean),
+  mount(ctx) {
+    const S = ctx.screen;
+    const steps = h('ol', { class: 'm-hw-steps' }, S.steps.map((s, i) => h('li', {}, h('b', { 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, s.text))));
+    const got = h('p', { class: 'm-hw-got', 'aria-live': 'polite' }, ctx.flags.get('dl') ? S.done : '');
+    const btn = h('button', { class: 'm-hw-download', type: 'button', dataset: { action: 'download' } }, icon('file-check', { size: 22 }), h('span', {}, S.button));
+    btn.addEventListener('click', () => { downloadCard(ctx); got.textContent = S.done; if (!ctx.revisit) ctx.flags.set('dl', 1); });
+    const fig = h('figure', { class: 'm-hw-shot' }, h('img', { src: S.image.src, alt: S.image.alt || '' }));
+    const body = h('div', { class: 'm-hw' }, h('div', { class: 'm-hw-left' }, steps, h('div', { class: 'm-hw-row' }, btn), got, S.note ? h('p', { class: 'm-hw-note' }, S.note) : null), fig);
+    frame(ctx, 'homeworkFile', { kind: 'panel', panel: 'light', head: { eyebrow: S.eyebrow || null }, body });
+    ctx.complete(); ctx.unlockNext({ focus: false });
+  },
+};

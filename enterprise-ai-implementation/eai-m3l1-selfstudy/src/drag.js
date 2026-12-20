@@ -13,7 +13,7 @@
 //   target[data-over]    under the pointer  target[data-chosen]  chosen by key
 // onDrop(card, target) -> 'placed' (the template has moved the card), 'returned' (slide back, put
 // down) or 'kept' (slide back, still picked up).
-import { fmt, reducedMotion } from './util.js?v=fe48dcf3';
+import { fmt, reducedMotion } from './util.js?v=303a19f9';
 
 const SLOP = 4; // window px before a press becomes a drag
 const BACK_MS = 300;
@@ -58,8 +58,15 @@ export function dragDrop({ ui, live, targets, nameOf, onDrop, picked: pickedLine
     card.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || card.inert || card.getAttribute('aria-disabled') === 'true') return;
       drag = { card, x: e.clientX, y: e.clientY, k: stageScale(card), moved: false, id: e.pointerId };
+      // kit 0.3.14 (Noy on DM M4 L1 A2: "I can't drag"): the press must not start a text selection or the browser's own
+      // drag of the card's text, which took the gesture (the pile's title got selected and the card never moved). The
+      // press keeps focus on the card by hand, since the default that would move it is stopped
+      if (e.pointerType !== 'touch') { e.preventDefault(); card.focus({ preventScroll: true }); }
       card.setPointerCapture(e.pointerId);
     });
+    card.addEventListener('dragstart', (e) => e.preventDefault());
+    card.style.touchAction = 'none'; // (a finger drags the card, it does not scroll the page)
+    card.style.userSelect = 'none'; card.style.webkitUserSelect = 'none';
     card.addEventListener('pointermove', (e) => {
       if (!drag || drag.card !== card) return;
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
@@ -72,6 +79,12 @@ export function dragDrop({ ui, live, targets, nameOf, onDrop, picked: pickedLine
       if (!drag || drag.card !== card) return;
       const d = drag;
       drag = null;
+      // (kit 0.3.14) a fast flick: no move past SLOP was reported, but the release lands on a target away from the press:
+      // that is a drop, not a click
+      if (!d.moved && !cancelled && Math.hypot(e.clientX - d.x, e.clientY - d.y) >= SLOP) {
+        const t0 = hitAt(e.clientX, e.clientY);
+        if (t0) { card.dataset.dragged = 'true'; pick(card); drop(card, t0); return; }
+      }
       if (!d.moved) return; // a click: handled below
       const t = cancelled ? null : hitAt(e.clientX, e.clientY);
       card.dataset.dragged = 'true'; // the click that follows a drag is not a pick
@@ -108,6 +121,7 @@ export function dragDrop({ ui, live, targets, nameOf, onDrop, picked: pickedLine
     });
   }
   targets.forEach((t) => {
+    t.el.style.userSelect = 'none'; t.el.style.webkitUserSelect = 'none'; // (kit 0.3.14: a drag never selects a pile's title)
     const onClick = () => { if (picked && !t.el.inert) drop(picked, t); };
     t.el.addEventListener('click', onClick);
     // a chip outside the target element takes the click as well (inside it, the click reaches the target anyway)

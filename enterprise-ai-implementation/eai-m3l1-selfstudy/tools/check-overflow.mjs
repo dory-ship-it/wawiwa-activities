@@ -85,6 +85,28 @@ const measure = (page) => page.evaluate(() => {
     const a = boxOf(el);
     if (nav.some((b) => a.right > b.left + 4 && a.left < b.right - 4 && a.bottom > b.top + 4 && a.top < b.bottom - 4)) out.push(`on nav row: ${name(el)}`);
   }
+  // 1c. kit 0.3.14 (CRK-22; DM M4 L1 A2 "I can't drag": the empty feedback place lay over the sort's card; EAI M3 L1 O2 had
+  // a hidden layer over its gate): every visible control of the screen answers a mouse at its centre: the element there is
+  // the control or inside it. A control under an open modal dialog is not judged (the dialog covers it by design)
+  const modalOpen = [...main.querySelectorAll('[aria-modal="true"]')].some((d) => vis(d) && d.getClientRects().length);
+  if (!modalOpen) {
+    const controls = [...main.querySelectorAll('button, a[href], input, select, textarea, [role="button"], .w-deck-card, [tabindex="0"]')]
+      .filter((el) => vis(el) && !el.disabled && !el.inert && !el.closest('[inert], .w-sr-only') && el.getAttribute('aria-hidden') !== 'true'
+        // (a control that takes no pointer by design is the keyboard's way in: the reveal game's keys, over its canvas)
+        && getComputedStyle(el).pointerEvents !== 'none');
+    for (const el of controls) {
+      // (an inline control that wraps over lines, a highlight sentence: its box's centre can lie on another line; take its
+      // first line's centre)
+      const r = el.getClientRects()[0] || el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) continue;
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      if (x < S.left || x > S.right || y < S.top || y > S.bottom) continue;
+      const top = document.elementFromPoint(x, y);
+      if (!top || el.contains(top) || top.contains(el)) continue;
+      if (top.closest('.w-ghost, .w-tip, [class*="hand"], .w-coach, .w-menu')) continue;
+      out.push(`covered: ${name(el)} "${(el.textContent || el.value || '').trim().slice(0, 24)}" under ${name(top)}`);
+    }
+  }
   // 2. text past the stage, under the bar, or into the nav row
   const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {

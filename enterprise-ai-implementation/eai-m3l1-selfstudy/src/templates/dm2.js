@@ -21,12 +21,12 @@
 //   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=fe48dcf3';
-import { glyph, icon } from '../icons.js?v=fe48dcf3';
-import { letter } from '../tracking/index.js?v=fe48dcf3';
-import { layout, picture, arrowNav, placedSide } from './stage.js?v=fe48dcf3';
-import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=fe48dcf3';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=fe48dcf3';
+import { h, fmt, resolveLink } from '../util.js?v=303a19f9';
+import { glyph, icon } from '../icons.js?v=303a19f9';
+import { letter } from '../tracking/index.js?v=303a19f9';
+import { layout, picture, arrowNav, placedSide } from './stage.js?v=303a19f9';
+import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=303a19f9';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=303a19f9';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -269,7 +269,7 @@ export const quiz = {
       prog.textContent = fmt(ui.progress.round, { i: k + 1, n: R.length });
       q.textContent = r.text;
       zones.setFeedback({ state: 'hint', text: screen.hint });
-      if (panel) delete panel.dataset.compact; // (kit 0.3.12: each round starts at full size)
+      if (panel) { delete panel.dataset.compact; delete panel.dataset.fbStack; } // (kit 0.3.12: each round starts at full size)
       const list = optionList(ctx, r.options, r.text);
       const g = graded(ctx, { options: r.options, trackingId: r.trackingId, list, was: walk.was(r), onAnswer: (i) => walk.record(k, i),
         next: walk.last(k) ? null : { label: ui.buttons.nextRound, go: () => show(k + 1, true) } });
@@ -282,7 +282,13 @@ export const quiz = {
     // kit 0.3.12 (DM M4 L1 B1: a two-line sentence and a two-line feedback ran the panel 30 px into the nav row): when the
     // panel reaches within 8 px of Previous / Next, its answers get compact for the rest of the round (dm.css)
     const nav = () => ctx.zones.root?.querySelector?.('[data-action="next"]') || document.querySelector('[data-action="next"]');
-    const fitPanel = () => { const n = nav(); if (n && panel.getBoundingClientRect().bottom > n.getBoundingClientRect().top - 8) panel.dataset.compact = 'true'; };
+    const fitPanel = () => {
+      // (kit 0.3.13, DM M4 L1 B1 fresh-eyes: a feedback of three lines beside "Next round" left one word alone on its first
+      // line) a feedback text past two lines puts its button under it, as dataTable does (dm.css)
+      const tx = panel.querySelector('.w-band-text');
+      if (tx && !panel.dataset.fbStack) { if (tx.getClientRects().length > 2) panel.dataset.fbStack = 'true'; }
+      const n = nav(); if (n && panel.getBoundingClientRect().bottom > n.getBoundingClientRect().top - 8) panel.dataset.compact = 'true';
+    };
     const ro = new ResizeObserver(fitPanel); ro.observe(panel);
     placedSide(ctx); // (the panel goes to the photo's calm side: profiles/dm.css PL1)
     walk.start();

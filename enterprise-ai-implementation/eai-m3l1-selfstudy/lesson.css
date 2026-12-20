@@ -300,3 +300,44 @@
 .m-am-empty { margin: 0; font: 600 18px/1.4 var(--wl-font-ui); color: var(--wl-aqua-text); }
 .m-am-count { margin: 0; font: 800 15px/1 var(--wl-font-ui); color: var(--wl-white); background: rgba(6, 18, 26, .7); border: 1px solid rgba(143, 214, 207, .5); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) { .m-am-card:not([hidden]) { animation: m-row-in .35s cubic-bezier(.2, .7, .2, 1) both; } }
+/* big-download (H2, 14 Dec 2026; Noy: "the card's download must be prominent"; then: "the screen looks odd: not in the
+   middle, the colours, the small font, accessibility"): the done panel as one centred light card under a small folder,
+   large dark text, the download button big and navy, a gentle pulse until it is used */
+.w-stage[data-styles~="big-download"] .w-oc-end { position: absolute; left: 0; right: 0; top: 92px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.w-stage[data-styles~="big-download"] .w-oc-endfolder { width: 150px; height: 118px; }
+.w-stage[data-styles~="big-download"] .w-oc-endfolder .f-tab { width: 64px; height: 26px; }
+.w-stage[data-styles~="big-download"] .w-oc-endfolder .f-back { inset: 16px 0 0; }
+.w-stage[data-styles~="big-download"] .w-oc-endfolder .f-front { inset: 46px -4px 0; }
+.w-stage[data-styles~="big-download"] .w-oc-endfolder b { bottom: 22px; font-size: 16px; }
+.w-stage[data-styles~="big-download"] .w-oc-donepanel { width: 680px; max-width: calc(100% - 96px); justify-items: center; text-align: center; gap: 14px; padding: 26px 40px 24px; border-radius: 18px; background: var(--wl-stone); box-shadow: 0 18px 40px rgba(0, 0, 0, .4); }
+.w-stage[data-styles~="big-download"] .w-oc-donepanel h2 { font-size: 34px; color: var(--wl-ink); }
+.w-stage[data-styles~="big-download"] .w-oc-donepain { background: var(--wl-keypill-bg); border-left-color: var(--wl-teal); color: var(--wl-ink); font-size: 20px; text-align: left; }
+.w-stage[data-styles~="big-download"] .w-oc-doneline { font: 600 19px/1.45 var(--wl-font-ui); color: var(--wl-text-2); }
+.w-stage[data-styles~="big-download"] .w-oc-donerow { justify-content: center; }
+.w-stage[data-styles~="big-download"] .w-oc-download { min-height: 60px; padding: 0 34px; font-size: 21px; gap: 12px; background: var(--wl-navy); color: var(--wl-white); }
+.w-stage[data-styles~="big-download"] .w-oc-openfile { color: var(--wl-navy); font-size: 17px; }
+.w-stage[data-styles~="big-download"] .w-oc-got { color: var(--wl-teal-ink); font-size: 17px; }
+.w-stage[data-styles~="big-download"] .w-oc-donenote { color: var(--wl-grey-ink); font-size: 16px; }
+@media (prefers-reduced-motion: no-preference) {
+  .w-stage[data-styles~="big-download"] .w-oc-donepanel:not(:has(.w-oc-got:not(:empty))) .w-oc-download { animation: m-dl-pulse 1.8s ease-in-out 1s infinite; }
+}
+@keyframes m-dl-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(37, 87, 119, .5); } 50% { box-shadow: 0 0 0 12px rgba(37, 87, 119, 0); } }/* no-chip (H3, 14 Dec 2026): the copy cards carry their part's number in the title, so the empty field chip goes */
+.w-stage[data-styles~="no-chip"] .w-copy-card .w-field-chip:empty { display: none; }
+/* H3: no feedback line after Open (the new tab says it; Noy dislikes lines that pop up), and the copy cards tighter */
+.w-stage[data-styles~="no-chip"] .w-band { display: none; }
+.w-stage[data-styles~="no-chip"] .w-copy-card .w-copy-head { margin-top: -30px; }
+.w-stage[data-styles~="no-chip"] .w-copy-card .w-copy-title { padding-right: 84px; }
+/* ---------- homeworkFile (H3, 14 Dec 2026): four steps and a big download on the left, the Word file on the right ---------- */
+.w-main[data-layout="homeworkFile"] .w-panel-body { display: grid; }
+.m-hw { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 40px; align-items: center; }
+.m-hw-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.m-hw-steps li { display: flex; align-items: center; gap: 14px; font: 700 19px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
+.m-hw-steps b { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--wl-navy); color: var(--wl-white); font: 800 17px/1 var(--wl-font-ui); }
+.m-hw-row { margin-top: 22px; }
+.m-hw-download { display: inline-flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 30px; border: 0; border-radius: 12px; background: var(--wl-navy); color: var(--wl-white); font: 800 20px/1 var(--wl-font-ui); cursor: pointer; }
+.m-hw-download:hover { filter: brightness(1.1); }
+.m-hw-download:focus-visible { outline: var(--wl-focus); outline-offset: 3px; }
+.m-hw-got { margin: 10px 0 0; min-height: 22px; font: 700 17px/1.3 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.m-hw-note { margin: 4px 0 0; font: 600 16px/1.35 var(--wl-font-ui); color: var(--wl-grey-ink); }
+.m-hw-shot { margin: 0; height: 340px; border-radius: 12px; overflow: hidden; border: 1px solid var(--wl-line); box-shadow: 0 12px 28px rgba(0, 0, 0, .18); background: var(--wl-white); }
+.m-hw-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }

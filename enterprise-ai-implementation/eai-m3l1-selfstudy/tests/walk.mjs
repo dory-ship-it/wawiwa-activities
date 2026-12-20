@@ -180,10 +180,6 @@ await fillCard('G5', ['Human escalation: in place (HR). Logging: open, IT.'], 't
 
 /* Hand it in */
 await present('W7', 1500);
-await arrive(page, 'H1');
-for (const r of ['m1', 'm2', 'm3']) await click(page, `.w-check-row[data-row="${r}"] .w-toggle[data-choice="yes"]`);
-await unlockedBy('H1', 'the three mistakes checked');
-await goNext(page);
 await arrive(page, 'H2');
 await sleep(2800);
 await page.evaluate(() => { const el = document.querySelector('.w-oc-input'); el.value = 'Is the vendor approved for Internal data? Who reads the logs? How long are answers kept?'; el.dispatchEvent(new Event('input')); });
@@ -192,7 +188,11 @@ await sleep(3600);
 await click(page, '[data-action="download"]');
 await unlockedBy('H2', 'the card filed and opened');
 await goNext(page);
-await present('H3', 1500);
+await arrive(page, 'H1');
+for (const r of ['m1', 'm2', 'm3']) await click(page, `.w-check-row[data-row="${r}"] .w-toggle[data-choice="yes"]`);
+await unlockedBy('H1', 'the three mistakes checked');
+await goNext(page);
+await present('H3', 600);
 await present('H4', 600);
 await arrive(page, 'CHK');
 for (const [k, it] of S.CHK.items.entries()) { await click(page, `.w-kc-opt[data-id="${it.options.find((o) => o.correct).id}"]`); await click(page, k < S.CHK.items.length - 1 ? '[data-action="nextQuestion"]' : '[data-action="check"]'); await sleep(300); }
