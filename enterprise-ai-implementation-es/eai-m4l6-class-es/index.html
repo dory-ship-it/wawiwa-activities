@@ -1,0 +1,1042 @@
+<!DOCTYPE html><html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wawiwa &middot; Práctica en clase: conecta tu propio proyecto con el mundo</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ------------------------------------------------------------------
+     Wawiwa practice, clean sheet. The AI in Data reflection design,
+     carried onto the Enterprise AI workbook. Same tokens, same motion,
+     same restraint; the accent and the typeface are this course's own,
+     read from the EAI Rise theme, not invented here.
+     ------------------------------------------------------------------ */
+  :root{
+    --card:#FFFFFF;
+    --ink:#17201F; --ink-2:#44514F; --muted:#667573;
+    --hair:#E2EAE9; --field:#F1F6F5;
+    --accent:#2E6E76; --accent-soft:#DFEFED;
+    --shadow:0 1px 2px rgba(23,32,31,.05), 0 18px 44px -18px rgba(23,32,31,.22);
+    --shadow-soft:0 1px 2px rgba(23,32,31,.05);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --card:#18211F; --ink:#EDF3F2; --ink-2:#C6D2D0; --muted:#8A9997;
+    --hair:#26312F; --field:#212B29; --accent:#5CC9BE; --accent-soft:#153330;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 52px -18px rgba(0,0,0,.8);
+    --shadow-soft:0 1px 2px rgba(0,0,0,.4);
+  }}
+  :root[data-theme="dark"]{
+    --card:#18211F; --ink:#EDF3F2; --ink-2:#C6D2D0; --muted:#8A9997;
+    --hair:#26312F; --field:#212B29; --accent:#5CC9BE; --accent-soft:#153330;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 52px -18px rgba(0,0,0,.8);
+    --shadow-soft:0 1px 2px rgba(0,0,0,.4);
+  }
+  /* Dark mode inverts the button ink. White on the bright teal is 1.9:1 and fails AA;
+     dark ink on it is 9.6:1. The ghost button keeps the accent as its text colour.
+     --muted is #667573, not the #7C8A88 the AI in Data pages use: that value is 3.59:1
+     on white and fails AA for the privacy line, which is reading text. 4.82:1 here. */
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){ --on-accent:#0C1312; }}
+  :root[data-theme="dark"]{ --on-accent:#0C1312; }
+  :root{ --on-accent:#FFFFFF; }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  /* No page ground: the cards float on whatever is behind the embed, so any
+     space the host iframe leaves over is the host block's own colour. */
+  body{background:transparent; color:var(--ink);
+    font-family:"Assistant",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:620px; margin:0 auto; padding:14px 14px 28px; display:flex; flex-direction:column; gap:14px}
+
+  h1{font-size:clamp(22px,3.2vw,26px); font-weight:700; line-height:1.25; letter-spacing:-.014em; margin:0}
+  .lead{color:var(--muted); margin:0; font-size:15px; line-height:1.55}
+  .head{display:flex; flex-direction:column; gap:7px; padding:4px 6px 0}
+
+  .warn{background:var(--card); border:1px solid var(--hair); border-radius:16px;
+    box-shadow:var(--shadow-soft); padding:16px 20px; font-size:14.5px; line-height:1.55; color:var(--ink-2);
+    display:flex; gap:11px; align-items:flex-start}
+  .warn svg{width:15px; height:15px; flex:none; margin-top:3px; stroke:var(--accent)}
+
+  /* Stage divider: a quiet label, no rule, no box. */
+  .stage{display:flex; align-items:baseline; gap:10px; margin:14px 2px -2px}
+  .stage span{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .stage i{display:none}
+
+  .card{background:var(--card); border:1px solid var(--hair); border-radius:20px;
+    box-shadow:var(--shadow); padding:26px 30px 24px; display:flex; flex-direction:column; gap:14px;
+    animation:rise .42s var(--ease) both}
+  .cn{font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--accent); margin:0 0 -6px}
+  .card h3{margin:0; font-size:19px; font-weight:700; line-height:1.3; letter-spacing:-.008em}
+  .instr{margin:0; font-size:15.5px; line-height:1.6; color:var(--ink-2)}
+  .aid{margin:0; color:var(--muted); font-size:14px; line-height:1.55}
+
+  .chk{list-style:none; margin:2px 0 0; padding:0; display:flex; flex-direction:column; gap:10px}
+  .chk label{display:flex; gap:9px; align-items:flex-start; font-size:14.5px; line-height:1.5; cursor:pointer; color:var(--ink-2)}
+  .chk input{margin:3px 0 0; accent-color:var(--accent); width:15px; height:15px; flex:none}
+
+  .fl{display:block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); margin:2px 0 -5px}
+  textarea{width:100%; min-height:104px; resize:none; background:var(--field); border:none; border-radius:14px;
+    padding:16px 18px; font-family:"Assistant",system-ui,sans-serif; font-size:16px; line-height:1.6;
+    color:var(--ink); transition:box-shadow .25s var(--ease)}
+  textarea::placeholder{color:var(--muted)}
+  textarea:focus{outline:none; box-shadow:0 0 0 3px var(--accent-soft), 0 0 0 1px var(--accent)}
+
+  .row{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:3px}
+  .pii{display:flex; align-items:flex-start; gap:8px; font-size:13px; line-height:1.5; color:var(--muted); margin:-4px 0 0; padding-inline-start:3px}
+  .pii svg{width:13px; height:13px; flex:none; margin-top:3px; stroke:var(--muted)}
+
+  button{font-family:"Assistant",system-ui,sans-serif; font-size:15px; font-weight:700; border:none;
+    border-radius:980px; padding:10px 24px; background:var(--accent); color:var(--on-accent); cursor:pointer;
+    transition:transform .18s var(--ease), opacity .18s var(--ease), filter .18s var(--ease)}
+  button:hover{filter:brightness(1.08)} button:active{transform:scale(.97)}
+  button:disabled{opacity:.3; cursor:default; transform:none; filter:none}
+  button.pdf{background:transparent; color:var(--accent); padding:11px 8px; font-weight:400}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+  /* The coach reply. A quiet mark, the name, then the words. No box inside a box. */
+  .out{display:flex; flex-direction:column; gap:9px; padding-top:16px; border-top:1px solid var(--hair)}
+  .out .ch{display:flex; align-items:center; gap:10px}
+  .out .mark{width:24px; height:24px; border-radius:50%; background:var(--accent); flex:none;
+    display:flex; align-items:center; justify-content:center}
+  .out .mark svg{width:13px; height:13px; display:block; fill:var(--on-accent); stroke:none}
+  .out b{font-size:13px; font-weight:700; letter-spacing:.01em}
+  .out .body{font-size:15.5px; line-height:1.62; color:var(--ink-2); margin:0}
+  .out .note{font-size:12.5px; color:var(--muted)}
+
+  .pathpanel{background:var(--card); border:1px solid var(--hair); border-radius:20px;
+    box-shadow:var(--shadow); padding:26px 30px 22px; display:flex; flex-direction:column; gap:13px; margin-top:6px}
+  .pathpanel h2{margin:0; font-size:19px; font-weight:700; letter-spacing:-.008em}
+  .pathpanel ul{margin:4px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:2px}
+  .pathpanel li{border-top:1px solid var(--hair); padding:13px 2px; font-size:15.5px; line-height:1.6; color:var(--ink-2)}
+  .pathpanel li:first-child{border-top:none; padding-top:4px}
+  .rev{display:block; font-size:13px; color:var(--muted); margin-top:6px}
+  .reslist{display:flex; flex-direction:column; gap:2px; margin-top:16px}
+  .reshead{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding-bottom:6px}
+  .resitem{margin:0; border-top:1px solid var(--hair); padding:12px 2px}
+  .reslink{color:var(--accent); font-weight:700; font-size:15.5px; text-decoration:none}
+  .reslink:hover{opacity:.65}
+  .reswhy{display:block; font-size:14px; color:var(--muted); line-height:1.55; margin-top:4px}
+
+  .foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-size:12.5px; color:var(--muted); padding:6px 6px 0; line-height:1.5}
+
+  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  [hidden]{display:none!important}
+  .pv{display:none}
+  @media (prefers-reduced-motion:reduce){ .card{animation:none} *{transition:none!important} }
+  @media (max-width:560px){
+    .card,.pathpanel{padding:22px 20px 18px; border-radius:18px}
+    .chk{grid-template-columns:1fr}
+    .wrap{padding:12px 12px 22px}
+  }
+  @media print{
+    .wrap{max-width:none}
+    button,.pii,.warn{display:none}
+    .card,.pathpanel{box-shadow:none; border:1px solid var(--hair); break-inside:avoid}
+    textarea{display:none}
+    .pv{display:block; white-space:pre-wrap; border:1px solid var(--hair); border-radius:12px;
+      padding:12px 14px; font-size:15px; line-height:1.5; color:var(--ink)}
+    .reslink::after{content:': ' attr(href); color:var(--muted); font-weight:400; font-size:12px; word-break:break-all}
+    .printfoot{display:block; margin-top:12px; padding-top:9px; border-top:1px solid var(--hair);
+      color:var(--muted); font-size:12px; break-inside:avoid}
+  }
+
+
+
+/* >>> WAWIWA LOGO >>> */
+:root{
+  --w-logo: url("data:image/png;base64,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");
+  --w-logo-h: 34px;
+  --w-logo-w: 90px;
+}
+.head::before{
+  background-image: var(--w-logo);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+  background-color: transparent;
+  width: var(--w-logo-w);
+  height: var(--w-logo-h);
+  flex: 0 0 auto;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  filter: none;
+  content: "";
+  display: block;
+  margin: 0 0 16px;
+}
+/* <<< WAWIWA LOGO <<< */
+</style></head><body>
+<div class="wrap">
+
+<div class="head">
+  <h1>Práctica en clase: conecta tu propio proyecto con el mundo</h1>
+  <p class="lead">Módulo 4 &middot; Vibe Coding &nbsp;&middot;&nbsp; Lección 6 &nbsp;&middot;&nbsp; Etapa A 10 min, Etapa B 35 min</p>
+</div>
+
+<div class="warn">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.4-3.1 8.3-8 9-4.9-.7-8-4.6-8-9V7l8-4z"/></svg>
+  <span>Con tu pareja de proyecto. 45 minutos. Solo datos ficticios y claves de prueba, nunca una clave de un sistema real. Lee cada pantalla de permisos antes de aprobarla. La meta es que, al final, una cosa funcione de verdad.</span>
+</div>
+
+<div class="stage"><span>Etapa A: decidir, 10 minutos</span><i></i></div>
+
+<section class="card" id="card-t1">
+  <div class="cn">01</div>
+  <h3>Lo que tu proyecto debería alcanzar fuera de sí mismo</h3>
+  <p class="instr">¿Qué información o capacidad externa de verdad mejoraría tu proyecto, y de qué servicio vendría?</p>
+  <p class="aid">Empieza por la necesidad, no por el servicio. &ldquo;Estaría bien conectar algo&rdquo; no es una necesidad.</p>
+  <label class="fl" for="t1">La necesidad y el servicio</label>
+  <textarea id="t1" rows="5" placeholder="Lo que mi proyecto no puede saber ni hacer por sí solo, y el tipo de servicio que sí podría"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
+  <div class="row">
+    <button class="coach" data-task="t1">Revisar con el coach de IA</button>
+  </div>
+  <div class="out" id="out-t1" hidden></div>
+</section>
+
+<section class="card" id="card-t2">
+  <div class="cn">02</div>
+  <h3>¿Conexión ya hecha o directa?</h3>
+  <p class="instr">Revisa si tu plataforma ofrece una conexión ya hecha para eso. Esa revisión va antes que cualquier otra cosa.</p>
+  <p class="aid">Una pareja que se salta esta revisión pasa la mitad de la práctica construyendo algo que ya existía.</p>
+  <label class="fl" for="t2">Lo que encontraste y qué ruta vas a tomar</label>
+  <textarea id="t2" rows="5" placeholder="Conexión ya hecha: sí o no. Así que voy por &hellip;, porque &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
+  <div class="row">
+    <button class="coach" data-task="t2">Revisar con el coach de IA</button>
+  </div>
+  <div class="out" id="out-t2" hidden></div>
+</section>
+
+<section class="card" id="card-t3">
+  <div class="cn">03</div>
+  <h3>¿Qué debería pasar por sí solo? ¿Necesita una clave?</h3>
+  <p class="instr">Nombra el disparador y la acción que quieres. Luego responde la pregunta de la clave: ¿este servicio necesita saber quién pregunta?</p>
+  <ul class="chk"><li><label><input type="checkbox" data-chk="0"><span>Nombré un disparador</span></label></li><li><label><input type="checkbox" data-chk="1"><span>Nombré al menos una acción</span></label></li><li><label><input type="checkbox" data-chk="2"><span>Revisé si se necesita una clave</span></label></li><li><label><input type="checkbox" data-chk="3"><span>Si se necesita una clave, sé dónde va</span></label></li><li><label><input type="checkbox" data-chk="4"><span>Leí la pantalla de permisos antes de aprobarla</span></label></li></ul>
+  <label class="fl" for="t3">El disparador, las acciones y la respuesta sobre la clave</label>
+  <textarea id="t3" rows="6" placeholder="Cuando pase esto &hellip; el sistema debería &hellip;&#10;¿Se necesita una clave? Sí o no, y dónde va a vivir"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
+  <div class="row">
+    <button class="coach" data-task="t3">Revisar con el coach de IA</button>
+  </div>
+  <div class="out" id="out-t3" hidden></div>
+</section>
+
+<div class="stage"><span>Etapa B: construir, 35 minutos</span><i></i></div>
+
+<section class="card" id="card-t4">
+  <div class="cn">04</div>
+  <h3>Constrúyelo y velo funcionar</h3>
+  <p class="instr">Una integración o una automatización, funcionando en tu propio proyecto. Luego pruébala. Una conexión que no viste funcionar no está terminada.</p>
+  <p class="aid">Describe el comportamiento que quieres, un cambio a la vez, igual que en la Lección 2.</p>
+  <label class="fl" for="t4">Lo que pediste y lo que pasó</label>
+  <textarea id="t4" rows="7" placeholder="Lo que le pedí a la plataforma, con mis palabras; lo que construyó; lo que pasó cuando lo probé"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
+  <div class="row">
+    <button class="coach" data-task="t4">Revisar con el coach de IA</button>
+  </div>
+  <div class="out" id="out-t4" hidden></div>
+</section>
+
+<section class="card" id="card-t5">
+  <div class="cn">05</div>
+  <h3>Lo que decidió la plataforma y lo que falló</h3>
+  <p class="instr">Una cosa que decidió la plataforma y que no habías pedido. Y una cosa que falló, con lo que decía de verdad el mensaje.</p>
+  <p class="aid">Una falla con un mensaje que puedes citar demuestra más comprensión que un éxito a la primera.</p>
+  <label class="fl" for="t5">La decisión y la falla</label>
+  <textarea id="t5" rows="6" placeholder="Decidió sin que se lo pidiera: &hellip;&#10;Falló, y el mensaje decía: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
+  <div class="row">
+    <button class="coach" data-task="t5">Revisar con el coach de IA</button>
+  </div>
+  <div class="out" id="out-t5" hidden></div>
+</section>
+
+<div class="pathpanel">
+  <h2>Tu ruta personal</h2>
+  <p class="lead">Se arma a partir de lo que escribiste arriba y te remite a esta lección.</p>
+  <div class="row" style="justify-content:flex-start">
+    <button class="path" id="mkpath">Crear mi ruta personal</button>
+    <button class="pdf" id="mkpdf">Guardar como PDF</button>
+    <button class="pdf" id="mkblank">Descargar PDF en blanco</button>
+  </div>
+  <div id="pathout" hidden></div>
+</div>
+
+<div class="foot">
+  <span>Tus respuestas se quedan solo en este dispositivo. No se envía nada a ningún lado, salvo el texto que le mandas al coach.</span>
+  <span>&copy; Wawiwa Tech &middot; Solo para uso interno</span>
+</div>
+<div class="printfoot" id="printfoot"></div>
+</div>
+
+<script type="text/plain" id="grounding-pack"># Material de referencia (grounding pack): EAI M4 L6, práctica en clase
+Las diapositivas de la lección son la autoridad. El coach razona solo a partir de lo que está aquí.
+
+## La práctica
+Diapositiva 28. En las parejas de su proyecto, 45 minutos: diez minutos para decidir en papel y treinta y
+cinco para construir. La meta es al menos UNA integración o UNA automatización que funcione de verdad en el
+propio proyecto del estudiante al final de la sesión. Solo datos ficticios y claves de prueba, nunca una clave
+de un sistema real. Una clave de prueba es una clave de una cuenta gratuita creada para este ejercicio,
+guardada en el almacén de secretos y revocada al final. Lee cada pantalla de permisos antes de aprobarla.
+
+## Las cuatro palabras, y qué pregunta responde cada una
+- **Integración** es una conexión ya hecha con un servicio en particular. Alguien ya hizo el trabajo
+  técnico, lo probó y lo empaquetó. Tú la activas y das el permiso.
+- **Automatización** es lo que pasa sin que nadie presione nada: un disparador y una o más acciones.
+  Viene después de que existe una conexión, no en lugar de ella.
+- **API** es la forma acordada en que un sistema le pide algo a otro y recibe una respuesta. Está debajo
+  de cada conexión ya hecha. Importa cuando no existe una conexión ya hecha.
+- **Secreto** es la forma en que tu sistema demuestra quién es ante un servicio que quiere saberlo.
+
+Integración responde “con quién estamos conectados”. Automatización responde “qué pasa por sí solo”. Son
+secuenciales y se confunden todo el tiempo; esa confusión es el error más común aquí.
+
+## La primera pregunta, antes que cualquier otra cosa
+¿Ya existe una conexión ya hecha para este servicio? Si sí, actívala, da el permiso y pide a la construcción
+que la use; normalmente no se necesita una clave propia. Si no, conéctate directamente al servicio, y a
+veces SÍ se necesita una clave.
+
+Una pareja que empieza a construir sin hacer esta pregunta pasa la mitad de la práctica construyendo algo
+que la plataforma ya tenía.
+
+## Disparador y acción
+Toda automatización es un disparador y una o más acciones. El disparador es un evento dentro del sistema
+(se creó un registro, cambió un estado) o una hora (todas las mañanas a las 08:00, una vez a la semana). Las
+acciones siguen en orden, normalmente a través de una conexión que ya existe. Un disparador por
+automatización; si necesitas dos, construye dos. Una automatización que falla en silencio es peor que no
+tener automatización, porque todos suponen que se ejecutó.
+
+## Cuándo se necesita una clave y cuándo no
+- **No se necesita** para una conexión ya hecha: el permiso se dio con un clic y la plataforma lo guarda.
+- **Se necesita** para un servicio de pago o sensible: un servicio de IA, pagos, un sistema de la empresa.
+  Quiere saber quién pregunta y a qué cuenta cobrar.
+- **No se necesita** para información pública abierta: un tipo de cambio, una temperatura, un reloj mundial.
+
+## Dónde va un secreto y dónde nunca va
+Un solo hogar: el área de secretos o de variables de entorno de la plataforma (el almacén de secretos),
+guardada del lado del servidor. Nunca en un prompt, nunca en el código del front-end, nunca en texto plano,
+nunca en una captura de pantalla, nunca en un chat grupal. En un prompt nombras el secreto, nunca su valor.
+
+**Un secreto que quedó expuesto es un secreto robado.** Borrar el mensaje no deshace el envío. Revoca la
+clave con el proveedor y emite una nueva.
+
+## Describe el comportamiento y luego pruébalo
+La disciplina de la Lección 2 aplica aquí sin cambios. “Hazlo mejor” devuelve algo distinto, no algo
+corregido. Describe qué debe hacer el sistema, un cambio a la vez, y prueba después de cada uno. Una conexión
+o una automatización que el estudiante no vio funcionar no está terminada.
+
+## La mitad de la falla
+Sale una solicitud y regresa una respuesta, y una negativa también es una respuesta: no encontrado, no
+válido, no autorizado. Lo que ve el usuario cuando un servicio es lento, se niega o está caído es una
+decisión que alguien tiene que tomar de antemano. “Nada” es una respuesta real, y normalmente es la
+equivocada.
+
+## Fuera del alcance del coach
+El coach nunca nombra una plataforma de construcción, un servicio, un precio ni un plan. NUNCA pide una
+clave, un token ni ninguna credencial. Si en una respuesta aparece algo que se parezca a una, la única
+respuesta correcta es decirle al estudiante que la quite, que la revoque con el proveedor y que emita una
+nueva, antes de hablar de cualquier otra cosa.
+</script>
+<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m4l6-class-es", "publishes_to": "eai-m4l6-class-es", "program": "Enterprise AI Implementation Specialist", "module": "Módulo 4: Vibe Coding", "lesson": "Lección 6: El sistema se conecta con el mundo", "title": "Práctica en clase: conecta tu propio proyecto con el mundo", "format": "coached_tasks", "context": "class", "estimated_minutes": 45, "language_default": "es-MX", "source_deck": "EAI-M04-L06 — Slide Deck V1.pptx (slide 28)", "design": "Hoja limpia de práctica de reflexión, Modo A: solo el diseño. Estructura y contenido sin cambios."}, "safety": {"pii_forbidden": true, "student_notice": "Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Solo datos ficticios, a nivel de descripción. La práctica nunca pide, y el coach nunca invita a compartir, datos reales de clientes o colaboradores, un contrato, información médica o financiera, ni ningún dato real que identifique a alguien."}, "lesson_map": {"C1": "M4 L6 · La primera pregunta: antes de cualquier conexión, ¿ya existe una? (diapositiva 8)", "C2": "M4 L6 · Tres palabras que no son sinónimos (diapositiva 9)", "C3": "M4 L6 · Disparador y acción (diapositiva 13)", "C4": "M4 L6 · Cuándo necesitas una clave y cuándo no (diapositiva 24)", "C5": "M4 L6 · Un secreto nunca va en un mensaje de chat (diapositiva 25)", "C6": "M4 L6 · Solicitud y respuesta, y la mitad de la falla (diapositiva 18)", "C7": "M4 L2 · Una buena mejora cambia una cosa clara (Lección 2, diapositiva 23)", "C8": "M4 L2 · Lo que dejes fuera, la plataforma lo decide por ti (Lección 2, diapositivas 11 y 12)", "C9": "M4 L6 · Tarea: termina la conexión y escribe el registro breve (diapositiva 29)"}, "personal_path_ui": {"review_prefix": "Dónde repasarlo: ", "resource_prefix": "Recurso adicional opcional (lectura complementaria, no obligatoria): ", "resources_heading": "Lecturas adicionales opcionales (gratuitas, no obligatorias)"}, "resources": [], "task_ids": ["t1", "t2", "t3", "t4", "t5"], "offline": {"first_line": {"t1": "una cosa que tu proyecto no puede saber por sí solo.", "t2": "si existe una conexión ya hecha para eso.", "t3": "el disparador, en una oración.", "t4": "lo que le pediste a la plataforma.", "t5": "una cosa que la plataforma decidió por su cuenta."}, "rules": {"t1": [{"any": ["\\b(weather|rates?|currency|currencies|calendars?|emails?|mails?|messages?|payments?|crm|customers?|ai|stocks?|inventory|inventories|data|records?|systems?|services?|apis?)\\b|\\b(summar|classif|schedul|remind|notif)", "\\b(clima|temperaturas?|tipo de cambio|tarifas?|divisas?|monedas?|calendarios?|agendas?|correos?|e-?mails?|mensajes?|whatsapp|sms|pagos?|clientes?|ia|inventarios?|existencias|datos?|registros?|sistemas?|servicios?|horarios?|citas?|recordatorios?|alertas?|avisos?)(?![a-záéíóúñü])", "\\b(resum|clasific|notific|cobr|agend|recordat|programad)"], "msg": "Esto sigue siendo abstracto. Nombra la información o la capacidad concreta, y el tipo de servicio del que viene. “Conectar algo” no se puede construir.", "review": "C1", "path": "Nombra la información o la capacidad específica que tu proyecto necesita de afuera, y el tipo de servicio que la ofrece."}], "t2": [{"any": ["\\b(yes|no|ready-made|ready made|built-in|built in|direct|directly|integration|connector|list|found|exists|there is|there was)\\b", "\\b(s[ií]|ya hechas?|directo|directa|directamente|integraci[oó]n|integraciones|conector|conectores|lista|existe|existen|exist[ií]a|hay|hab[ií]a)(?![a-záéíóúñü])", "\\b(encontr|integrad)"], "msg": "Todavía no respondes la primera pregunta. Busca una conexión ya hecha ANTES de construir cualquier cosa: es la revisión más barata de esta lección y es la que las parejas se saltan.", "review": "C1", "path": "Revisa si la plataforma tiene una conexión ya hecha antes de construir. Es la revisión más barata de la lección."}], "t3": [{"min_ticks": 5, "msg": "Llevas {ticks} de los cinco. La pregunta de la clave es la que la gente deja para cuando se topa con ella, y para entonces el valor normalmente ya se escribió en algún lugar donde no debía.", "review": "C4", "path": "Responde los cinco antes de construir, incluidas la pregunta de la clave y la pantalla de permisos. Decidir dónde vive una clave cuando ya la tienes es justo como termina en un mensaje de chat."}, {"any": ["\\b(when|after|every|each|once|if|on |at \\d|daily|morning|weekly)\\b", "\\b(cuando|despu[eé]s|cada|si|al|diario|diaria|diariamente|semanal|semanalmente|mañanas?|en cuanto|apenas|todos los d[ií]as|una vez)(?![a-záéíóúñü])", "\\ba las \\d"], "msg": "El disparador no está planteado como disparador. Di qué lo inicia: un evento dentro del sistema o una hora.", "review": "C3"}], "t4": [{"none": ["\\b(make it better|improve it|nicer|just connect it|do the thing)\\b", "\\b(hazlo mejor|haz que (se vea|quede) mejor|mej[oó]ralo|m[aá]s bonit[oa]|solo con[eé]ctalo|con[eé]ctalo y ya|haz lo tuyo|haz la cosa)(?![a-záéíóúñü])"], "msg": "Eso es un deseo, no un comportamiento descrito. Di qué debe hacer el sistema, un cambio a la vez, y prueba después de cada uno.", "review": "C7", "path": "Describe el comportamiento que quieres, no la sensación. Un comportamiento se puede probar; un deseo, no."}, {"any": ["\\b(tested|test|worked|failed|checked|watched|ran|fired|it did|it now|result)\\b", "\\b(prueba|pruebas|probamos|probado|probada|probarlo|probarla|funciona|funcionan|funcionaba|resultado|resultados|vimos|lo vi|la vi|ya lo hace|ahora lo hace)(?![a-záéíóúñü])", "\\b(prob[eéó]|funcion[oó]|fall|revis|verific|verifiqu|ejecut[oóé]|se ejecut|dispar[oó]|se dispar|se activ)"], "msg": "Construiste algo, pero no lo viste funcionar. Pruébalo ahora: dispara la automatización o abre la pantalla que usa la conexión. Suponer no es probar.", "review": "C3", "path": "Prueba lo que construiste. Una conexión o una automatización que no viste funcionar no está terminada."}], "t5": [{"any": ["\\b(decided|added|assumed|chose|created|invented|default|extra|automatically|by itself|without asking|did not ask)\\b", "\\b(extras?|por defecto|predeterminad[oa]s?|sin preguntar|sin pedirlo|sin pedir|por su cuenta)(?![a-záéíóúñü])", "\\b(decid|agreg|añad|asum|supus|elig|escog|invent|predetermin|autom[aá]tic|creó|no (se )?lo ped|no ped|sin que (se )?lo ped|por s[ií] sol)"], "msg": "Nombra una decisión que tomó la plataforma y que no habías pedido. Siempre hay una, y encontrarla es el hábito que este módulo viene construyendo desde la Lección 2.", "review": "C8", "path": "Nombra una cosa que decidió la plataforma y que nunca pediste. Siempre hay una."}, {"any": ["\\b(fail\\w*|error|message|said|refused|denied|not found|timeout|unavailable|nothing happened|did not)\\b", "\\b(error|errores|mensajes?|dec[ií]a|dijo|timeout)(?![a-záéíóúñü])", "\\b(fall|rechaz|neg[oó]|deneg|no encontr|no se encontr|tiempo de espera|no disponible|no est[aá] disponible|no pas|no hizo|no funcion|no respond|no carg|no se |no lo |no apareci|no guard)"], "msg": "Todavía no hay nada sobre una falla. Algo se negó, agotó el tiempo de espera o no hizo nada: cita lo que decía de verdad. La mitad de la falla es la mitad que van a encontrar tus usuarios.", "review": "C6", "path": "Registra una falla y cita el mensaje. La mitad de la falla de una respuesta es la mitad que los usuarios realmente encuentran."}]}, "ok": {"t1": "Una necesidad concreta y un tipo de servicio. Con eso basta para revisarlo contra la lista de conexiones ya hechas.", "t2": "Revisaste primero. Ese es el hábito; la mayoría de las parejas primero construyen y después descubren.", "t3": "Un disparador, una acción y la pregunta de la clave respondida antes de empezar. Ahora constrúyelo.", "t4": "Construido y visto funcionando. Esa es la diferencia entre terminado y supuesto.", "t5": "Una decisión que no pediste y una falla real con su mensaje. Las dos van en el registro."}, "all_pass": "Ya tienes el registro: qué conectaste y por qué, la ruta que tomaste, el disparador y las acciones, lo que pediste, la decisión que no pediste y una falla con su mensaje.", "all_pass_review": "C9", "pii_text": "Alto: eso parece un dato real. Esta práctica es solo a nivel de descripción. Reemplaza el identificador con una descripción, por ejemplo “una solicitud de un cliente” en lugar de la solicitud en sí, y vuelve a revisar."}}</script>
+<script>
+(function(){
+"use strict";
+var ACT = JSON.parse(document.getElementById('activity').textContent);
+var LIVE = { enabled:true, proxy_url:'https://practice-studio-proxy.dory-08e.workers.dev',
+  session_token_cap:25000, model:null,
+  grounding:(document.getElementById('grounding-pack')||{}).textContent||'' };
+var CALL_TIMEOUT_MS = 30000, usedTokens = 0;
+var KEY = 'wawiwa:'+ACT.meta.id;
+var IDS = ['t1', 't2', 't3', 't4', 't5'];
+
+/* ---------- persistence: on-device only ---------- */
+function save(){
+  var s={a:{},c:[]};
+  IDS.forEach(function(i){ var e=document.getElementById(i); if(e) s.a[i]=e.value; });
+  document.querySelectorAll('[data-chk]').forEach(function(b){ if(b.checked) s.c.push(b.dataset.chk); });
+  try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
+}
+(function load(){
+  var s; try{ s=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+  if(!s) return;
+  IDS.forEach(function(i){ var e=document.getElementById(i); if(e&&s.a&&s.a[i]!=null) e.value=s.a[i]; });
+  (s.c||[]).forEach(function(n){ var b=document.querySelector('[data-chk="'+n+'"]'); if(b) b.checked=true; });
+})();
+document.addEventListener('input', save); document.addEventListener('change', save);
+
+/* ---------- redact before anything leaves the page ---------- */
+var REDACT=[
+  {re:/[\w.+-]+@[\w-]+\.[\w.]{2,}/g, sub:'[email removed]'},
+  {re:/\+\d{1,3}(?:[\s.()\-]*\d){7,}/g, sub:'[number removed]'},  /* a phone number with a country code: +52 55 1234 5678 */
+  {re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/g, sub:'[id removed]'},
+  {re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/gi, sub:'[address removed]'},
+  {re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/gi, sub:'[postcode removed]'},
+  /* Spanish phrasing (16 Dec 2026): the same details the on-screen check blocks */
+  {re:/\bmi\s+(?:n[uú]mero\s+(?:de\s+)?)?(?:celular|cel|m[oó]vil|tel[eé]fono|tel|whats\s?app)\s*(?:es|:|=)?\s*[+(]?\d[\d\s().\-]*/gi, sub:'[number removed]'},
+  {re:/\bmi\s+(?:correo(?:\s+electr[oó]nico)?|e-?mail|mail)\s*(?:es|:|=)?\s*[\w.+-]+\s*(?:@|arroba(?![A-Za-z]))\s*[\w.-]*/gi, sub:'[email removed]'},
+  {re:/\b(?:calle|avenida|av\.?|avda\.?|bulevar|boulevard|blvd\.?|calzada|callej[oó]n|prolongaci[oó]n)\s+[A-ZÁÉÍÓÚÑ0-9][A-Za-z0-9ÁÉÍÓÚÑáéíóúñü.'’-]*(?:\s+[A-Za-zÁÉÍÓÚÑáéíóúñü.'’-]+){0,3}?\s*,?\s*(?:#|n[uú]m\.?|no\.?|n[°º]\.?)?\s*\d{1,5}\b/gi, sub:'[address removed]'},
+  {re:/\bcolonia\s+(?!(?:de|del|la|el|los|las|y)(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[address removed]'},
+  {re:/\b(?:c\.\s?p\.|c[oó]digo\s+postal)\s*(?:es|:|=)?\s*\d{4,5}\b/gi, sub:'[postcode removed]'},
+  {re:/\bme\s+llamo\s+["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:mi|su|tu)\s+(?:[a-záéíóúñ]+\s+){0,2}nombre\s*(?:completo\s*|real\s*)?(?:es|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:nombre\s+(?:completo|real|legal)|apellidos?)\s*(?:es|son|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:el|la)\s+(?:cliente|clienta|colega|colaborador(?:a)?|emplead[oa]|gerente|contacto|estudiante|candidat[oa]|persona|due[ñn][oa]|propietari[oa]|soci[oa]|v[ií]ctima|reclutador(?:a)?)\b[^.\n]{0,28}?\b(?:se\s+llama|llamad[oa]|de\s+nombre|cuyo\s+nombre\s+es)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:fecha\s+de\s+nacimiento|naci[oó]?\s+el|nacid[oa]\s+el)\s*(?:es|:|=)?\s*\d[\w\s\/.\-]{0,20}/gi, sub:'[date removed]'},
+  {re:/(?:\+?\d[\d\-\s().]{7,}\d)/g, sub:'[number removed]'},
+  {re:/\b\d{7,}\b/g, sub:'[digits removed]'},
+  {re:/\b[A-Za-z0-9_\-]{24,}\b/g, sub:'[token removed]'}
+];
+function redact(t){ var o=String(t||''); REDACT.forEach(function(p){p.re.lastIndex=0;o=o.replace(p.re,p.sub);}); return o; }
+/* Widened 2026-08-27. The old test was email-or-seven-digits, which let a
+   name, a street and a postcode straight through. These mirror the gate in
+   engine/live.js: they block the VALUE and allow the CATEGORY. */
+var LOOKS_REAL = [
+  /[\w.+-]+@[\w-]+\.[\w.]{2,}/,
+  /\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/,
+  /\b\d{7,}\b/,
+  /\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'’-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/i,
+  /\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/i,
+  /\b(?:full|real|last|first|maiden|legal)\s+name\s*(?:is|was|:|=)\s*["“']?[A-Z][A-Za-z'’-]+/,
+  /\b(?:his|her|their|my)\s+(?:[a-z]+\s+){0,2}name\s*(?:is|was|:|=)\s*["“']?[A-Z][A-Za-z'’-]+/i,
+  /\b(?:is|was|are|were)\s+named\s+["“']?[A-Z][A-Za-z'’-]+\s+[A-Z][A-Za-z'’-]+/,
+  /\bsurname\s*(?:is|was|:|=)\s*["“']?[A-Z][A-Za-z'’-]+/i,
+  /\b(?:the\s+(?:owner|manager|contact|partner|target|victim|customer|client|employee|colleague|student|person|candidate|recruiter))\b[^.\n]{0,28}\b(?:named|name\s*(?:is|was|:|=)|called)\s*["“']?[A-Z][A-Za-z'’-]+/i,
+  /\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i,
+  /* Added 16 Dec 2026: phone numbers written with a country code and spaces, the Mexican
+     local format, and the same personal details in Spanish phrasing. */
+  /\+\d{1,3}(?:[\s.()\-]*\d){7,}/,
+  /(?:\(\d{2,3}\)\s?|\b\d{2}[\s.\-])\d{4}[\s.\-]\d{4}\b/,
+  /\bme\s+llamo\s+["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:mi|su|tu)\s+(?:[a-záéíóúñ]+\s+){0,2}nombre\s*(?:completo\s*|real\s*)?(?:es|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:nombre\s+(?:completo|real|legal)|apellidos?)\s*(?:es|son|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:el|la)\s+(?:cliente|clienta|colega|colaborador(?:a)?|emplead[oa]|gerente|contacto|estudiante|candidat[oa]|persona|due[ñn][oa]|propietari[oa]|soci[oa]|v[ií]ctima|reclutador(?:a)?)\b[^.\n]{0,28}?\b(?:se\s+llama|llamad[oa]|de\s+nombre|cuyo\s+nombre\s+es)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:calle|avenida|av\.?|avda\.?|bulevar|boulevard|blvd\.?|calzada|callej[oó]n|prolongaci[oó]n)\s+[A-ZÁÉÍÓÚÑ0-9][A-Za-z0-9ÁÉÍÓÚÑáéíóúñü.'’-]*(?:\s+[A-Za-zÁÉÍÓÚÑáéíóúñü.'’-]+){0,3}?\s*,?\s*(?:#|n[uú]m\.?|no\.?|n[°º]\.?)?\s*\d{1,5}\b/i,
+  /\bcolonia\s+(?!(?:de|del|la|el|los|las|y)(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:c\.\s?p\.|c[oó]digo\s+postal)\s*(?:es|:|=)?\s*\d{4,5}\b/i,
+  /\bmi\s+(?:n[uú]mero\s+(?:de\s+)?)?(?:celular|cel|m[oó]vil|tel[eé]fono|tel|whats\s?app)\s*(?:es|:|=)?\s*[+(]?\d/i,
+  /\bmi\s+(?:correo(?:\s+electr[oó]nico)?|e-?mail|mail)\s*(?:es|:|=)?\s*[\w.+-]+\s*(?:@|arroba(?![A-Za-z]))/i,
+  /\b(?:fecha\s+de\s+nacimiento|naci[oó]?\s+el|nacid[oa]\s+el)\s*(?:es|:|=)?\s*\d/i
+];
+function looksReal(t){ var s=String(t||''); return LOOKS_REAL.some(function(re){ re.lastIndex=0; return re.test(s); }); }
+
+/* ---------- live coach ---------- */
+function liveOn(){ return LIVE.enabled && LIVE.proxy_url && usedTokens < LIVE.session_token_cap; }
+function system(){
+  return "Responde siempre al estudiante en español de México y tutéalo.\n"
+   + "Eres el coach de práctica de Wawiwa, Enterprise AI Implementation Specialist, Módulo 4, Lección 6 (El sistema se conecta con el mundo), y acompañas a una pareja que conecta su propio proyecto con un servicio externo durante la lección.\n"
+   + "Razona SOLO a partir del material de referencia (grounding pack) de abajo; si una pregunta queda fuera de él, dilo. Nunca nombres una plataforma de construcción, un servicio, un precio ni un plan. NUNCA le pidas al estudiante una clave, un token ni ninguna credencial, y si en una respuesta aparece algo que se parezca a una, dile que la quite, que la revoque con el proveedor y que emita una nueva. Insiste en que revisen si hay una conexión ya hecha antes de construir, y en que prueben lo que construyeron en lugar de suponer que funciona. "
+   + "Si la respuesta contiene algo que parece un dato real, dile al estudiante que lo reemplace con una descripción. Da retroalimentación con base en las reglas de la configuración de la actividad: di qué está presente, nombra la única cosa que falta y que más le ayudaría, e indica la diapositiva que debe repasar. Tres o cuatro oraciones. Sin elogios ni preámbulos. Si el estudiante no escribió nada, di qué contendría una primera línea y detente.";
+}
+function callProxy(kind, call){
+  if(!liveOn()) return Promise.reject(new Error('live_off'));
+  var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
+  var timer = ctl && setTimeout(function(){ ctl.abort(); }, CALL_TIMEOUT_MS);
+  return fetch(LIVE.proxy_url, { method:'POST', headers:{'Content-Type':'application/json'},
+    signal: ctl?ctl.signal:undefined,
+    body: JSON.stringify({kind:kind, system:system(), grounding:LIVE.grounding, call:callText(call),
+      session:{used_tokens:usedTokens}})
+  }).then(function(r){ if(timer) clearTimeout(timer);
+    return r.json().then(function(d){
+      if(!r.ok||!d.ok) throw new Error('proxy_error');
+      var u=d.usage||{}; usedTokens += (u.input_tokens||0)+(u.output_tokens||0);
+      return d.text||'';
+    });
+  }).catch(function(e){ if(timer) clearTimeout(timer); throw e; });
+}
+
+/* ---------- offline coach: declarative, driven by ACT.offline ----------
+   Identical on every page in the module. What differs per lesson lives in the
+   activity JSON, so a rule change is a content edit, never a code edit. */
+function tickCount(){ return document.querySelectorAll('[data-chk]:checked').length; }
+function reRules(list){ return (list||[]).map(function(s){ return new RegExp(s,'i'); }); }
+function anyHit(res, t){ return res.some(function(r){ r.lastIndex=0; return r.test(t); }); }
+function review(code){ var m=ACT.lesson_map||{}; return code && m[code] ? ' Dónde repasarlo: '+m[code] : ''; }
+/* Returns the first rule this answer fails, or null when it passes them all. */
+function firstFail(task, t){
+  var rules=(ACT.offline&&ACT.offline.rules&&ACT.offline.rules[task])||[], i, r;
+  for(i=0;i<rules.length;i++){
+    r=rules[i];
+    if(r.pass_any && anyHit(reRules(r.pass_any), t)) return {pass:true, ok:r.ok};
+    if(r.min_ticks!=null && tickCount()<r.min_ticks)
+      return {text:String(r.msg).replace('{ticks}', tickCount()), review:r.review, path:r.path};
+    if(r.min_len!=null && t.length<r.min_len) return r;
+    if(r.any && !anyHit(reRules(r.any), t)) return r;
+    if(r.none && anyHit(reRules(r.none), t)) return r;
+    if(r.none_short && anyHit(reRules(r.none_short), t) && t.length<(r.short_under||90)) return r;
+  }
+  return null;
+}
+function offline(task, v){
+  var t=String(v||'').trim(), o=ACT.offline||{};
+  if(t.length<12) return {verdict:'empty', text:'Todavía no hay nada que revisar. Primero escribe una línea: en esta tarea, eso significa '+((o.first_line||{})[task]||'una línea con tus propias palabras.')};
+  if(looksReal(t)) return {verdict:'pii', text:o.pii_text||'Alto: eso parece un dato real. Esta práctica es solo a nivel de descripción. Reemplaza el identificador con una descripción y vuelve a revisar.'};
+  var f=firstFail(task, t);
+  if(f&&f.pass) return {verdict:'ok', text:f.ok||(o.ok||{})[task]||'Anotado.'};
+  if(f) return {verdict:'gap', text:f.msg?String(f.msg).replace('{ticks}', tickCount())+review(f.review):f.text+review(f.review)};
+  return {verdict:'ok', text:(o.ok||{})[task]||'Anotado.'};
+}
+
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'Rúbrica de {task}, revisada en orden; la primera regla que no se cumple es lo que falta nombrar:',
+  min_ticks:'Al menos {n} casillas marcadas (ahora {ticks}). Si no:', min_len:'Al menos {n} caracteres. Si no:',
+  any:'Debe estar presente. Si falta:', none:'No debe aparecer. Si aparece:',
+  none_short:'No debe aparecer en una respuesta corta (menos de {n} caracteres). Si aparece:',
+  pass_any:'Si aparece, la tarea está completa:', review:'repasar', ok:'Cuando se cumplen todas las reglas:'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+(r.review?' ('+U.review+' '+r.review+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
+}
+
+/* ---------- wire the coach buttons ---------- */
+var NOTE_LIVE='Coach de IA · basado en el material de esta lección';
+var NOTE_OFF='Revisado en este dispositivo con la rúbrica de esta lección.';
+/* mode: 'live'    the reply came back from the proxy
+   'offline' a genuine fallback, proxy unreachable or token cap reached
+   'plain'   a local pre-check before any call was made, so it claims neither */
+/* Line breaks (Shikama, Orlab, 16 Sep 2026: line-break characters shown in the
+   coach when asking in Japanese). A line break the model writes as text (a
+   literal "\\n", "\\r\\n" or "<br>") becomes a real one; text in `backticks` stays. */
+function normReply(txt){
+  var parts=String(txt==null?'':txt).split('`');
+  for(var i=0;i<parts.length;i+=2){
+    parts[i]=parts[i].replace(/\r\n?/g,'\n').replace(/\\r\\n|\\n/g,'\n').replace(/<br\s*\/?>/gi,'\n');
+  }
+  return parts.join('`').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+/* The coach call goes to the proxy as text. An object here reached the model
+   as "[object Object]", so the coach never saw the answer. */
+function callText(call){
+  if(call==null) return '';
+  if(typeof call!=='object') return String(call);
+  return Object.keys(call).map(function(k){
+    var v=call[k]; return k+': '+(typeof v==='string'?v:JSON.stringify(v));
+  }).join('\n');
+}
+function render(el, txt, mode){
+  el.hidden=false;
+  var note = mode==='live' ? NOTE_LIVE : (mode==='offline' ? NOTE_OFF : '');
+  el.innerHTML='<div class="ch"><span class="mark"><svg viewBox="0 0 24 24"><path d="M12 3.6l1.55 4.85L18.4 10l-4.85 1.55L12 16.4l-1.55-4.85L5.6 10l4.85-1.55z"/></svg></span><b>Coach</b></div>'
+    + '<p class="body">'+normReply(txt).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</p>'
+    + (note?'<span class="note">'+note+'</span>':'');
+}
+document.querySelectorAll('button.coach').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var task=btn.dataset.task, ta=document.getElementById(task), out=document.getElementById('out-'+task);
+    var v=ta.value;
+    var off=offline(task, v);
+    if(off.verdict==='empty'||off.verdict==='pii'){ render(out, off.text, 'plain'); return; }
+    btn.disabled=true; var old=btn.textContent; btn.textContent='Revisando…';
+    var ticks=[].map.call(document.querySelectorAll('[data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
+    callProxy('task_feedback', {
+      task_id:task, rubric:rubricFor(task), lesson_map:ACT.lesson_map,
+      checklist_ticked:ticks, answer:redact(v)
+    }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
+      .catch(function(){ render(out, off.text, 'offline'); })
+      .then(function(){ btn.disabled=false; btn.textContent=old; });
+  });
+});
+
+/* ---------- personal path ---------- */
+/* ---------- personal path ----------
+   The same rules again, read across every answer at once, so the path is never
+   out of step with what the coach said task by task. */
+/* An empty answer is not a pass (16 Dec 2026): unanswered tasks are named by their card
+   number, and the all-pass line only appears when every task is answered and passes. */
+function cardNo(id){ var c=document.querySelector('#card-'+id+' .cn'); return c?String(c.textContent).trim():id; }
+function notAnswered(list){
+  var l=list.length>1?list.slice(0,-1).join(', ')+' y '+list[list.length-1]:list[0];
+  return 'Todavía sin responder: '+l+'. '+(list.length>1?'Escribe esas respuestas':'Escribe esa respuesta')+' y vuelve a crear tu ruta.';
+}
+function buildPath(){
+  var out=[], seen={}, o=ACT.offline||{}, empty=[];
+  IDS.forEach(function(id){
+    var v=String((document.getElementById(id)||{}).value||'').trim();
+    if(!v){ empty.push(cardNo(id)); return; }
+    var f=firstFail(id, v);
+    if(!f||f.pass) return;
+    var line=(f.path||f.msg||f.text), key=String(line).slice(0,40);
+    if(seen[key]) return; seen[key]=1;
+    out.push([String(line).replace('{ticks}', tickCount()), (ACT.lesson_map||{})[f.review]||'']);
+  });
+  if(empty.length) out.unshift([notAnswered(empty), '']);
+  if(!out.length) out.push([o.all_pass||'Tienes lo que necesita la tarea. Escríbela mientras lo tienes fresco.', (ACT.lesson_map||{})[o.all_pass_review]||'']);
+  var el=document.getElementById('pathout'); el.hidden=false;
+  el.innerHTML='<ul>'+out.map(function(p){
+    return '<li>'+String(p[0]).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      + (p[1]?'<span class="rev">'+ACT.personal_path_ui.review_prefix+p[1]+'</span>':'')+'</li>';
+  }).join('')+'</ul>'+resources();
+}
+/* Outside reading, straight from the pack's resources list, rendered under the
+   routing advice and coloured as a link, never as body text. */
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function resources(){
+  var r=ACT.resources||[]; if(!r.length) return '';
+  return '<div class="reslist"><span class="reshead">'
+    + esc((ACT.personal_path_ui||{}).resources_heading||'Lecturas adicionales opcionales') + '</span>'
+    + r.map(function(x){
+        return '<p class="resitem"><a class="reslink" href="'+encodeURI(x.url)
+          + '" target="_blank" rel="noopener">'+esc(x.title)+' ('+esc(x.source)+')</a>'
+          + '<span class="reswhy">'+esc(x.why)+'</span></p>';
+      }).join('') + '</div>';
+}
+document.getElementById('mkpath').addEventListener('click', buildPath);
+/* Textareas print empty or clipped, so mirror each answer into a bordered
+   block that only exists on paper, and stamp the Wawiwa footer line. */
+function printViews(){
+  IDS.forEach(function(i){
+    var ta=document.getElementById(i); if(!ta) return;
+    var pv=document.getElementById('pv-'+i);
+    if(!pv){ pv=document.createElement('div'); pv.className='pv'; pv.id='pv-'+i;
+      ta.parentNode.insertBefore(pv, ta.nextSibling); }
+    pv.textContent = String(ta.value||'').trim() || 'Sin responder.';
+  });
+  var pf=document.getElementById('printfoot');
+  if(pf) pf.textContent = 'Wawiwa Tech · '+ACT.meta.program+' · '+ACT.meta.module
+    + ' · '+ACT.meta.lesson+' · Solo para uso interno';
+}
+window.addEventListener('beforeprint', printViews);
+/* ---------- Save as PDF: a small self-contained PDF 1.4 writer, no libraries ----------
+   The page builds the file itself instead of calling window.print(), so the saved
+   PDF never carries a browser print header, print footer or the page URL.
+   Base-14 Helvetica only: nothing is embedded and the text stays real and selectable. */
+var WPDF=(function(){
+"use strict";
+/* Adobe base-14 advance widths, 1/1000 em, for codes 32..126 of WinAnsiEncoding.
+   Real widths, so the line wrapping below is exact rather than guessed. */
+var WR=('278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 '
+ +'556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 '
+ +'833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 '
+ +'556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 '
+ +'334 260 334 584').split(' ');
+var WB=('278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 '
+ +'556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 '
+ +'833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 '
+ +'611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 '
+ +'389 280 389 584').split(' ');
+/* The handful of non-ASCII characters these practices actually use. All of them exist
+   in WinAnsi, so they are written as their WinAnsi code with a real width. */
+var EXT={'‘':[145,222,278],'’':[146,222,278],'“':[147,333,500],
+ '”':[148,333,500],'–':[150,556,556],'—':[151,1000,1000],
+ '…':[133,1000,1000],'·':[183,278,278],'©':[169,737,737],
+ '•':[149,350,350],'§':[167,556,556],'°':[176,400,400],
+ /* es-MX copy: Spanish letters, WinAnsi code, Helvetica width, Helvetica-Bold width */
+ 'á':[225,556,556],'é':[233,556,556],'í':[237,278,278],'ó':[243,556,611],'ú':[250,556,611],
+ 'ñ':[241,556,611],'ü':[252,556,611],'Á':[193,667,722],'É':[201,667,667],'Í':[205,278,278],
+ 'Ó':[211,778,778],'Ú':[218,722,722],'Ñ':[209,722,722],'Ü':[220,722,722],'¿':[191,611,611],
+ '¡':[161,333,333],'«':[171,556,556],'»':[187,556,556],'º':[186,365,365],'ª':[170,370,370]};
+var EXTW={},EK;
+for(EK in EXT){ EXTW[EXT[EK][0]]=[EXT[EK][1],EXT[EK][2]]; }
+/* Anything else is turned into a sensible ASCII equivalent rather than a broken glyph. */
+var TR={' ':' ','\t':' ','‑':'-','‒':'-','―':'-','−':'-',
+ '′':"'",'″':'"','«':'"','»':'"','‚':',','„':'"',
+ '‹':'<','›':'>','×':'x','½':'1/2','¼':'1/4','¾':'3/4',
+ '→':'->','←':'<-','⇒':'=>','≤':'<=','≥':'>=','≠':'!=',
+ '≈':'~','±':'+/-','™':'(TM)','®':'(R)','€':'EUR','£':'GBP',
+ 'é':'e','è':'e','ê':'e','à':'a','á':'a','â':'a','ä':'a',
+ 'ç':'c','í':'i','î':'i','ó':'o','ô':'o','ö':'o','ú':'u',
+ 'ü':'u','ñ':'n','ß':'ss','‐':'-','ʼ':"'",'­':''};
+/* Belt and braces: the whole point of this exporter is a PDF with no address in it,
+   so anything URL-shaped is removed before it can reach the page. */
+function noUrl(s){
+  return String(s==null?'':s)
+    .replace(/\bhttps?:\/\/\S+/gi,'')
+    .replace(/\bwww\.\S+/gi,'')
+    .replace(/\babout:blank\b/gi,'')
+    .replace(/\b[\w-]+(?:\.[\w-]+)*\.(?:io|com|org|net|dev|co|gov|edu|ai|app)\b(?:\/[^\s]*)?/gi,'')
+    .replace(/[ \t]{2,}/g,' ');
+}
+function codes(s){
+  var o=[],i,ch,t;
+  s=noUrl(s).replace(/\r\n?/g,'\n');
+  for(i=0;i<s.length;i++){
+    ch=s.charAt(i);
+    if(ch==='\n'){ o.push(10); continue; }
+    if(ch>=' '&&ch<='~'){ o.push(ch.charCodeAt(0)); continue; }
+    if(EXT[ch]){ o.push(EXT[ch][0]); continue; }
+    t=TR[ch];
+    if(t!=null){ for(var j=0;j<t.length;j++) o.push(t.charCodeAt(j)); continue; }
+    /* unknown character: dropped, never emitted as a broken glyph */
+  }
+  return o;
+}
+function cw(c,b){
+  if(c>=32&&c<=126) return +(b?WB:WR)[c-32];
+  if(EXTW[c]) return EXTW[c][b?1:0];
+  return 0;
+}
+function wid(cs,sz,b){ var w=0,i; for(i=0;i<cs.length;i++) w+=cw(cs[i],b); return w*sz/1000; }
+/* PDF literal string: escape the three characters that matter, keep bytes as bytes */
+function lit(cs){
+  var s='',i,c;
+  for(i=0;i<cs.length;i++){
+    c=cs[i];
+    if(c===40||c===41||c===92) s+='\\';
+    s+=String.fromCharCode(c);
+  }
+  return s;
+}
+function wrapc(cs,sz,b,maxw){
+  var lines=[],cur=[],i,w,word,ww,sw=cw(32,b)*sz/1000,curw=0,words,p,paras=[],start=0;
+  for(i=0;i<=cs.length;i++){ if(i===cs.length||cs[i]===10){ paras.push(cs.slice(start,i)); start=i+1; } }
+  for(p=0;p<paras.length;p++){
+    words=[]; start=0;
+    for(i=0;i<=paras[p].length;i++){
+      if(i===paras[p].length||paras[p][i]===32){ if(i>start) words.push(paras[p].slice(start,i)); start=i+1; }
+    }
+    cur=[]; curw=0;
+    if(!words.length){ lines.push([]); continue; }
+    for(i=0;i<words.length;i++){
+      word=words[i]; ww=wid(word,sz,b);
+      if(ww>maxw){ /* a single token wider than the column: split it by character */
+        if(cur.length){ lines.push(cur); cur=[]; curw=0; }
+        var seg=[],sgw=0,k;
+        for(k=0;k<word.length;k++){
+          var cwd=cw(word[k],b)*sz/1000;
+          if(sgw+cwd>maxw&&seg.length){ lines.push(seg); seg=[]; sgw=0; }
+          seg.push(word[k]); sgw+=cwd;
+        }
+        if(seg.length){ cur=seg; curw=sgw; }
+        continue;
+      }
+      w=curw?curw+sw+ww:ww;
+      if(w>maxw&&cur.length){ lines.push(cur); cur=word.slice(0); curw=ww; }
+      else { if(cur.length) cur.push(32); cur=cur.concat(word); curw=w; }
+    }
+    lines.push(cur);
+  }
+  return lines;
+}
+var COL={ink:[0.200,0.271,0.306],mut:[0.361,0.431,0.467],teal:[0.353,0.702,0.667],
+ tealtx:[0.180,0.431,0.463],navy:[0.145,0.341,0.467],rule:[0.812,0.886,0.886]};
+function n3(v){ return (Math.round(v*1000)/1000)+''; }
+
+function Doc(){
+  this.pw=595.28; this.ph=841.89; this.mg=56.7;          /* A4 portrait, 20mm margins */
+  this.x0=this.mg; this.x1=this.pw-this.mg; this.cw=this.x1-this.x0;
+  this.topY=this.ph-this.mg; this.botY=this.mg+40;        /* 40pt reserved for the footer */
+  this.ops=[[]]; this.pi=0; this.y=this.topY;
+}
+Doc.prototype.page=function(){ this.ops.push([]); this.pi++; this.y=this.topY; };
+Doc.prototype.room=function(h){ if(this.y-h<this.botY) this.page(); };
+/* start a new page rather than leave a heading or an accent rule orphaned at the foot */
+Doc.prototype.reserve=function(h){ if(this.y-h<this.botY) this.page(); };
+Doc.prototype.line=function(x,y,w,th,col){
+  this.ops[this.pi].push({k:'r',x:x,y:y,w:w,h:th,c:col});
+};
+Doc.prototype.rule=function(th,col,before,after){
+  this.y-=(before||0);
+  this.room(th+2);
+  this.line(this.x0,this.y,this.cw,th,col||COL.rule);
+  this.y-=(th+(after||0));
+};
+/* One flowed text block. Wrapping is measured, so no line can pass the right margin. */
+Doc.prototype.text=function(t,o){
+  o=o||{};
+  var sz=o.size||10.5, b=!!o.bold, ind=o.indent||0, lead=o.lead||(sz*1.32);
+  var col=COL[o.col||'ink'], f=b?'F2':(o.italic?'F3':'F1');
+  var cs=codes(t), maxw=this.cw-ind, ls=wrapc(cs,sz,b,maxw), i;
+  this.y-=(o.before||0);
+  if(o.keep){ var need=lead*Math.min(ls.length,2)+ (o.after||0) + 14; if(this.y-need<this.botY) this.page(); }
+  for(i=0;i<ls.length;i++){
+    if(this.y-lead<this.botY) this.page();
+    this.y-=lead;
+    if(ls[i].length) this.ops[this.pi].push({k:'t',x:this.x0+ind,y:this.y,s:lit(ls[i]),f:f,z:sz,c:col});
+    if(o.bar) this.line(this.x0+ind-9,this.y-lead*0.22,1.7,lead,COL.teal);
+  }
+  this.y-=(o.after||0);
+  return this;
+};
+/* Serialise: pages, fonts, a real xref table and startxref. */
+function serialise(doc,footL,footR,title){
+  var np=doc.ops.length,i,j,body=[],parts=[],pos=0,offs=[];
+  /* footer on every page, sized down or wrapped so it always fits the column */
+  var fsz=7.2, avail=doc.cw-72, fl=codes(footL), lines=null;
+  while(fsz>5.9&&wid(fl,fsz,false)>avail) fsz-=0.3;
+  lines=wrapc(fl,fsz,false,avail);
+  if(lines.length>2) lines=lines.slice(0,2);
+  for(i=0;i<np;i++){
+    var ops=doc.ops[i];
+    ops.push({k:'r',x:doc.x0,y:doc.mg+27,w:doc.cw,h:0.6,c:COL.rule});
+    for(j=0;j<lines.length;j++)
+      ops.push({k:'t',x:doc.x0,y:doc.mg+17-j*(fsz+1.6),s:lit(lines[j]),f:'F1',z:fsz,c:COL.mut});
+    var pn=codes(footR.replace('{n}',i+1).replace('{m}',np));
+    ops.push({k:'t',x:doc.x1-wid(pn,fsz,false),y:doc.mg+17,s:lit(pn),f:'F1',z:fsz,c:COL.mut});
+  }
+  function stream(ops){
+    var s='',k,o,c;
+    for(k=0;k<ops.length;k++){
+      o=ops[k]; c=o.c;
+      if(o.k==='r') s+=n3(c[0])+' '+n3(c[1])+' '+n3(c[2])+' rg '+n3(o.x)+' '+n3(o.y)+' '+n3(o.w)+' '+n3(o.h)+' re f\n';
+      else s+='BT /'+o.f+' '+n3(o.z)+' Tf '+n3(c[0])+' '+n3(c[1])+' '+n3(c[2])+' rg 1 0 0 1 '+n3(o.x)+' '+n3(o.y)+' Tm ('+o.s+') Tj ET\n';
+    }
+    return s;
+  }
+  var kids='',objs=[];
+  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  objs[5]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>';
+  for(i=0;i<np;i++){
+    var pno=6+i*2, cno=pno+1, st=stream(doc.ops[i]);
+    kids+=(i?' ':'')+pno+' 0 R';
+    objs[pno]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+n3(doc.pw)+' '+n3(doc.ph)+'] '
+      +'/Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+cno+' 0 R >>';
+    objs[cno]={len:st.length,data:st};
+  }
+  objs[2]='<< /Type /Pages /Kids ['+kids+'] /Count '+np+' >>';
+  var info=6+np*2;
+  objs[info]='<< /Title ('+lit(codes(title))+') /Author (Wawiwa Tech) /Creator (Wawiwa practice page) /Producer (Wawiwa practice page) >>';
+  function put(s){ parts.push(s); pos+=s.length; }
+  put('%PDF-1.4\n%âãÏÓ\n');
+  for(i=1;i<objs.length;i++){
+    if(objs[i]==null) continue;
+    offs[i]=pos;
+    if(typeof objs[i]==='string') put(i+' 0 obj\n'+objs[i]+'\nendobj\n');
+    else put(i+' 0 obj\n<< /Length '+objs[i].len+' >>\nstream\n'+objs[i].data+'endstream\nendobj\n');
+  }
+  var xr=pos, size=objs.length, pad=function(v){ var s=''+v; while(s.length<10) s='0'+s; return s; };
+  var x='xref\n0 '+size+'\n0000000000 65535 f \n';
+  for(i=1;i<size;i++) x+=(offs[i]==null?pad(0)+' 00000 f \n':pad(offs[i])+' 00000 n \n');
+  put(x);
+  put('trailer\n<< /Size '+size+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+  var all=parts.join(''),u=new Uint8Array(all.length);
+  for(i=0;i<all.length;i++) u[i]=all.charCodeAt(i)&255;
+  return u;
+}
+return {Doc:Doc,serialise:serialise,COL:COL,noUrl:noUrl};
+})();
+
+/* ---------- read the page into an ordered list of blocks, then lay it out ---------- */
+function pdfText(el){ return String((el&&el.textContent)||'').replace(/\s+/g,' ').trim(); }
+/* >>> BLANK PDF >>> */
+var PDF_BLANK=false;
+/* <<< BLANK PDF <<< */
+function pdfBuild(){
+  var d=new WPDF.Doc(), M=ACT.meta||{};
+  var prog=M.program||'', mod=M.module||'', les=M.lesson||'';
+  /* header: programme, module and lesson, then the practice title */
+  d.text(prog,{size:9.5,bold:true,col:'tealtx',after:1});
+  d.text([mod,les].filter(Boolean).join(' · '),{size:9.5,col:'mut',after:6});
+  d.rule(1.8,WPDF.COL.teal,0,10);
+  var h1=document.querySelector('.wrap h1');
+  d.text(pdfText(h1)||M.title||'Práctica',{size:19,bold:true,col:'navy',lead:24,after:12});
+  if(PDF_BLANK) d.text('Plantilla en blanco',{size:9.5,bold:true,col:'tealtx',after:10}); /* BLANK PDF */
+
+  var wrap=document.querySelector('.wrap'), kids=wrap?wrap.children:[], i, firstLead=true;
+  function chkList(ul){
+    var items=ul.querySelectorAll('li'),k;
+    for(k=0;k<items.length;k++){
+      var li=items[k], cb=li.querySelector('input[type=checkbox]');
+      if(!cb) continue;
+      var sp=cb.parentNode.querySelector('span'), sel=li.querySelector('select');
+      var mark=(cb.checked&&!PDF_BLANK)?'[x] ':'[ ] ';
+      var extra=sel?(':  '+(PDF_BLANK?'____________':sel.value)):'';
+      d.text(mark+pdfText(sp)+extra,{size:9.8,col:'ink',indent:10,lead:13.2,after:0.5});
+    }
+    d.y-=4;
+  }
+  function ynList(ul){
+    var items=ul.querySelectorAll('li'),k;
+    for(k=0;k<items.length;k++){
+      var li=items[k], q=li.querySelector('.ynq'), r=li.querySelector('input[type=radio]:checked');
+      var st=PDF_BLANK?'Sí / No':(r?(r.value==='yes'?'Sí':'No'):'sin responder');
+      d.text(pdfText(q)+':  '+st,{size:9.8,col:'ink',indent:10,lead:13.2,after:0.5});
+    }
+    d.y-=4;
+  }
+  function qsList(ul){
+    var items=ul.querySelectorAll('li'),k;
+    for(k=0;k<items.length;k++)
+      d.text('·  '+pdfText(items[k]),{size:9.6,col:'mut',indent:10,lead:12.8,after:1});
+    d.y-=3;
+  }
+  /* >>> BLANK PDF >>> */
+  function blankLines(ta){
+    var n=Math.max(4,Math.min(10,(parseInt(ta.getAttribute('rows'),10)||3)+1)),j;
+    for(j=0;j<n;j++){ d.room(22); d.y-=22; d.line(d.x0+12,d.y,d.cw-12,0.6,WPDF.COL.rule); }
+    d.y-=10;
+  }
+  /* <<< BLANK PDF <<< */
+  function answer(ta){
+    d.reserve(PDF_BLANK?130:40);
+    var lab=ta.id?document.querySelector('label[for="'+ta.id+'"]'):null;
+    d.text(lab?pdfText(lab):'Tu respuesta',{size:8.6,bold:true,col:'mut',before:3,after:2});
+    if(PDF_BLANK){ blankLines(ta); return; }
+    var v=String(ta.value||'').replace(/[ \t]+\n/g,'\n').trim();
+    if(v) d.text(v,{size:10.2,col:'ink',indent:12,lead:13.6,after:7,bar:true});
+    else d.text('Sin responder.',{size:10.2,col:'mut',indent:12,lead:13.6,after:7,bar:true});
+  }
+  function walk(node){
+    var c=node.children,k;
+    for(k=0;k<c.length;k++){
+      var e=c[k],cl=e.className||'',tag=e.tagName;
+      if(/\b(row|out|cn|pv)\b/.test(cl)) continue;
+      if(tag==='H3'||tag==='SCRIPT'||tag==='STYLE'||tag==='BUTTON') continue;
+      if(tag==='TEXTAREA'){ answer(e); continue; }
+      if(tag==='LABEL'||tag==='SELECT'||tag==='INPUT') continue;
+      if(tag==='UL'){
+        if(/\bchk\b/.test(cl)) chkList(e);
+        else if(/\byn\b/.test(cl)) ynList(e);
+        else qsList(e);
+        continue;
+      }
+      if(tag==='P'){
+        if(/\binstr\b/.test(cl)) d.text(pdfText(e),{size:10.4,col:'ink',after:4});
+        else if(/\baid\b/.test(cl)) d.text(pdfText(e),{size:9.6,col:'mut',after:4});
+        else d.text(pdfText(e),{size:9.8,col:'mut',after:4});
+        continue;
+      }
+      if(e.children&&e.children.length) walk(e);
+    }
+  }
+  function card(sec){
+    d.reserve(62);
+    d.rule(1.6,WPDF.COL.teal,9,6);
+    var cn=sec.querySelector('.cn'), h3=sec.querySelector('h3');
+    var head=[cn?pdfText(cn):'',h3?pdfText(h3):''].filter(Boolean).join('   ');
+    if(head) d.text(head,{size:13,bold:true,col:'navy',lead:16.5,after:5,keep:true});
+    walk(sec);
+    d.y-=4;
+  }
+  function pathPanel(){
+    var po=document.getElementById('pathout');
+    if(PDF_BLANK||!po||po.hidden||!pdfText(po)) return;
+    d.reserve(70);
+    d.rule(1.8,WPDF.COL.navy,12,7);
+    d.text('Tu ruta personal',{size:14,bold:true,col:'navy',lead:18,after:5,keep:true});
+    var lis=po.querySelectorAll('ul > li'),k;
+    for(k=0;k<lis.length;k++){
+      var li=lis[k], rev=li.querySelector('.rev'), rv=rev?pdfText(rev):'';
+      var cl2=li.cloneNode(true), r2=cl2.querySelector('.rev');
+      if(r2) r2.parentNode.removeChild(r2);
+      d.text('•  '+pdfText(cl2),{size:10.2,col:'ink',indent:4,lead:13.6,after:2});
+      if(rv) d.text(rv,{size:9.2,col:'mut',indent:18,lead:12.4,after:5});
+    }
+    var rl=po.querySelector('.reslist');
+    if(rl){
+      var hd=rl.querySelector('.reshead');
+      d.text(hd?pdfText(hd):'Lecturas adicionales opcionales',{size:8.8,bold:true,col:'mut',before:5,after:4});
+      var items=rl.querySelectorAll('.resitem');
+      for(k=0;k<items.length;k++){
+        var a=items[k].querySelector('.reslink'), why=items[k].querySelector('.reswhy');
+        d.text(pdfText(a),{size:9.8,bold:true,col:'tealtx',indent:4,lead:13,after:1});
+        if(why) d.text(pdfText(why),{size:9.2,col:'mut',indent:4,lead:12.4,after:4});
+      }
+    }
+  }
+  for(i=0;i<kids.length;i++){
+    var e=kids[i],cl=e.className||'',tag=e.tagName;
+    if(tag==='H1'||tag==='SCRIPT'||tag==='STYLE') continue;
+    if(/\b(warn|foot|printfoot)\b/.test(cl)) continue;      /* as on paper, the warning is not printed */
+    if(/\bstage\b/.test(cl)){
+      var sp=e.querySelector('span');
+      d.reserve(64);
+      d.text(pdfText(sp).toUpperCase(),{size:9,bold:true,col:'tealtx',before:12,after:4,keep:true});
+      d.rule(0.7,WPDF.COL.rule,0,4);
+      continue;
+    }
+    if(/\bpathpanel\b/.test(cl)){ pathPanel(); continue; }
+    if(tag==='SECTION'&&/\bcard\b/.test(cl)){ card(e); continue; }
+    if(tag==='P'){
+      if(firstLead&&/\blead\b/.test(cl)){ firstLead=false; continue; }  /* duplicates the header line */
+      d.text(pdfText(e),{size:9.8,col:'mut',after:5});
+      continue;
+    }
+  }
+  var footL='Wawiwa Tech · '+prog+' · '+mod+' · '+les+' · Solo para uso interno';
+  return WPDF.serialise(d,footL,'Página {n} de {m}',pdfFileName().replace(/\.pdf$/,''));
+}
+/* Wawiwa - EAI M3 L1 - Class Practice.pdf, the same shape in every practice */
+function pdfFileName(){
+  var id=String((ACT.meta||{}).id||'practice');
+  var m=/^([a-z]+)-m(\d+)l(\d+)-(class|home)\b/.exec(id);
+  if(m) return 'Wawiwa - '+m[1].toUpperCase()+' M'+m[2]+' L'+m[3]+' - '
+    +(m[4]==='class'?'Práctica en clase':'Práctica en casa')+'.pdf';
+  return 'Wawiwa - '+id.replace(/[^\w -]/g,' ')+'.pdf';
+}
+/* Rise embeds the practice in an iframe. A cross-origin frame downloads normally; the one
+   case a browser refuses a Blob download is a sandboxed frame with an opaque origin and no
+   allow-downloads, and no event reports it. So the download is always attempted first, and
+   the standalone tab opens only on that evidence, never instead of a download that works. */
+function pdfDownloadBlocked(){
+  if(window.self===window.top) return false;
+  /* when the embedding page is same-origin the sandbox attribute itself is authoritative */
+  try{
+    var fe=window.frameElement;
+    if(fe&&fe.getAttribute){
+      var sb=fe.getAttribute('sandbox');
+      if(sb!=null) return !/\ballow-downloads\b/.test(sb);
+      return false;
+    }
+  }catch(e){}
+  /* otherwise: an opaque origin means a sandbox, and a sandbox refuses Blob downloads
+     unless allow-downloads was granted, which nothing in the frame can read */
+  try{ window.localStorage.getItem('wawiwa:probe'); }catch(e){ return true; }
+  try{ if(String(document.location.origin)==='null') return true; }catch(e){ return true; }
+  return false;
+}
+function pdfStandalone(){ try{ window.open(location.href,'_blank'); }catch(e){} }
+document.getElementById('mkpdf').addEventListener('click', function(){
+  buildPath(); printViews();
+  var bytes;
+  try{ bytes=pdfBuild(); }
+  catch(err){ pdfStandalone(); return; }
+  var started=false;
+  try{
+    var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    var a=document.createElement('a');
+    a.href=url; a.download=pdfFileName(); a.rel='noopener';
+    a.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px';
+    document.body.appendChild(a);
+    a.click();
+    started=true;
+    setTimeout(function(){
+      try{ a.parentNode.removeChild(a); }catch(e){}
+      try{ URL.revokeObjectURL(url); }catch(e){}
+    },5000);
+  }catch(err2){ started=false; }
+  if(!started||pdfDownloadBlocked()) pdfStandalone();
+});
+/* >>> BLANK PDF >>> */
+/* the blank template: the same file, built with PDF_BLANK on, so it carries
+   no answer, no tick, no choice and no personal path. Works at any time. */
+document.getElementById('mkblank').addEventListener('click', function(){
+  var bytes;
+  PDF_BLANK=true;
+  try{ bytes=pdfBuild(); }
+  catch(err){ PDF_BLANK=false; pdfStandalone(); return; }
+  PDF_BLANK=false;
+  var started=false;
+  try{
+    var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    var a=document.createElement('a');
+    a.href=url; a.download=pdfFileName().replace(/\.pdf$/,' - Plantilla en blanco.pdf'); a.rel='noopener';
+    a.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px';
+    document.body.appendChild(a);
+    a.click();
+    started=true;
+    setTimeout(function(){
+      try{ a.parentNode.removeChild(a); }catch(e){}
+      try{ URL.revokeObjectURL(url); }catch(e){}
+    },5000);
+  }catch(err2){ started=false; }
+  if(!started||pdfDownloadBlocked()) pdfStandalone();
+});
+/* <<< BLANK PDF <<< */
+})();
+</script>
+
+</body></html>
