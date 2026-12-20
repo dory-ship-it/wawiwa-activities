@@ -668,8 +668,8 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "O1F v2 (20 Dec 2026): the same film, the music of the approved One search film for more pulse (the music service had no permission for a new score). Local file until it is on Vimeo.",
-        "src": "assets/video/o1f-v2.mp4",
+        "$comment": "O1F v2 (20 Dec 2026): the same film, the music of the approved One search film for more pulse (the music service had no permission for a new score). On Vimeo 1256818613 (Embed only, 20 Dec 2026); src is its HD 1080p file link. Poster, captions and cues stay local.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1256818613/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=334eeef5b95cece18de971415473c01ed8fd89e4edd2caa584c4624f8f62fbf9",
         "poster": "assets/video/o1f-v2-poster.jpg",
         "captions": [
           {
@@ -682,7 +682,8 @@
         "length": "0:48",
         "temp": false,
         "captionPlaces": [],
-        "cues": "assets/video/o1f-v2.cues.json"
+        "cues": "assets/video/o1f-v2.cues.json",
+        "vimeo": 1256818613
       },
       "stops": [],
       "advance": "after-video-end",
@@ -2392,8 +2393,8 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "D1 \"One search\", approved by Noy 14 Dec 2026 (d1-fresh v1, the model for the course's next films). Local file until it is on Vimeo.",
-        "src": "assets/video/d1-fresh-v1.mp4",
+        "$comment": "D1 \"One search\", approved by Noy 14 Dec 2026 (d1-fresh v1, the model for the course's next films). On Vimeo 1256818612 (Embed only, 20 Dec 2026); src is its HD 1080p file link. Poster, captions and cues stay local.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1256818612/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=8bb02704243526336558eb6268cd54a375dc09fd009dfbbec0d606f58710e7c1",
         "poster": "assets/video/d1-fresh-v1-poster.jpg",
         "captions": [
           {
@@ -2406,7 +2407,8 @@
         "length": "2:25",
         "temp": false,
         "captionPlaces": [],
-        "cues": "assets/video/d1-fresh-v1.cues.json"
+        "cues": "assets/video/d1-fresh-v1.cues.json",
+        "vimeo": 1256818612
       },
       "stops": [],
       "advance": "after-video-end",
@@ -3295,8 +3297,8 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "e2-v4 (Noy, 20 Dec 2026: the long text comes in at the start of its part and stays up, marked as it is said). Local file until it is on Vimeo.",
-        "src": "assets/video/e2-v4.mp4",
+        "$comment": "e2-v4 (Noy, 20 Dec 2026: the long text comes in at the start of its part and stays up, marked as it is said). On Vimeo 1256818615 (Embed only, 20 Dec 2026); src is its HD 1080p file link. Poster, captions and cues stay local.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1256818615/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=eb2b99dbe9c89cfef21a547dfd7bb04a14a3caed7107c54f68af4af8e17715c0",
         "poster": "assets/video/e2-v4-poster.jpg",
         "captions": [
           {
@@ -3309,7 +3311,8 @@
         "length": "1:53",
         "temp": false,
         "captionPlaces": [],
-        "cues": "assets/video/e2-v4.cues.json"
+        "cues": "assets/video/e2-v4.cues.json",
+        "vimeo": 1256818615
       },
       "stops": [
         {
@@ -4212,8 +4215,8 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "e4-v3 (Noy, 20 Dec 2026: the long text comes in at the start of its part and stays up, marked as it is said). Local file until it is on Vimeo.",
-        "src": "assets/video/e4-v3.mp4",
+        "$comment": "e4-v3 (Noy, 20 Dec 2026: the long text comes in at the start of its part and stays up, marked as it is said). On Vimeo 1256818614 (Embed only, 20 Dec 2026); src is its HD 1080p file link. Poster, captions and cues stay local.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1256818614/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=f81405c923e10e6039c002220d2c8b2cfab53adf9cf2b28b1372cfee4c27cd20",
         "poster": "assets/video/e4-v3-poster.jpg",
         "captions": [
           {
@@ -4226,7 +4229,8 @@
         "length": "2:12",
         "temp": false,
         "captionPlaces": [],
-        "cues": "assets/video/e4-v3.cues.json"
+        "cues": "assets/video/e4-v3.cues.json",
+        "vimeo": 1256818614
       },
       "stops": [
         {
