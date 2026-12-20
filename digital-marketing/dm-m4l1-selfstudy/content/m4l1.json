@@ -666,20 +666,21 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "PLACEHOLDER until the opening film is approved (media session dm-m4l1-films, script waiting for Noy). Silent placeholder from tools/make-placeholder-video.mjs; the real film replaces src, captions, poster and duration.",
-        "src": "assets/video/temp/O1F-placeholder.mp4",
-        "poster": null,
+        "$comment": "O1F v1: Noy likes it; the music gets more pulse next (made in this session). Local file until it is on Vimeo.",
+        "src": "assets/video/o1f-v1.mp4",
+        "poster": "assets/video/o1f-v1-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/temp/O1F-placeholder.en.vtt"
+            "src": "assets/video/o1f-v1.en.vtt"
           }
         ],
-        "duration": 45,
-        "length": "0:45",
-        "temp": true,
-        "captionPlaces": []
+        "duration": 47.833,
+        "length": "0:48",
+        "temp": false,
+        "captionPlaces": [],
+        "cues": "assets/video/o1f-v1.cues.json"
       },
       "stops": [],
       "advance": "after-video-end",
@@ -2382,20 +2383,21 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "PLACEHOLDER until the film is approved (media session dm-m4l1-films).",
-        "src": "assets/video/temp/D1-placeholder.mp4",
-        "poster": null,
+        "$comment": "D1 \"One search\", approved by Noy 14 Dec 2026 (d1-fresh v1, the model for the course's next films). Local file until it is on Vimeo.",
+        "src": "assets/video/d1-fresh-v1.mp4",
+        "poster": "assets/video/d1-fresh-v1-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/temp/D1-placeholder.en.vtt"
+            "src": "assets/video/d1-fresh-v1.en.vtt"
           }
         ],
-        "duration": 120,
-        "length": "2:00",
-        "temp": true,
-        "captionPlaces": []
+        "duration": 144.8,
+        "length": "2:25",
+        "temp": false,
+        "captionPlaces": [],
+        "cues": "assets/video/d1-fresh-v1.cues.json"
       },
       "stops": [],
       "advance": "after-video-end",
