@@ -12,6 +12,8 @@
    number card"; she prefers the opener photo soft, as it is): a warning when an opener's photo has no `place` (left-* /
    right-*), so the kit puts the card on the photo's calm side and the subject stays in view. (A sharper opener photo was
    tried on 20 Dec and dropped at her word.)
+3. **Fix, the same day**: the quiz change also reached `dataTable`'s round line (a name it does not have), so a data-table
+   screen with rounds stopped (DM M2 L2 S30: the walk caught it). The table's round line is as it was.
 
 ## 0.3.15, 14 Dec 2026: the top bar's steps are actions
 

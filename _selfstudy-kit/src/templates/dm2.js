@@ -736,11 +736,7 @@ export const dataTable = {
     let walk = null;
     function show(k, focus) {
       const r = R[k];
-      if (stageLook) {
-        progText.textContent = fmt(ui.progress.round, { i: k + 1, n: R.length });
-        [...pips.children].forEach((p, j) => { p.dataset.state = j < k ? 'done' : j === k ? 'now' : 'next'; });
-        chip.textContent = r.test || ''; chip.hidden = !r.test;
-      } else prog.textContent = fmt(ui.progress.round, { i: k + 1, n: R.length });
+      prog.textContent = fmt(ui.progress.round, { i: k + 1, n: R.length });
       q.textContent = r.text;
       table.dataset.col = String(r.column);
       zones.setFeedback({ state: 'hint', text: screen.hint });
