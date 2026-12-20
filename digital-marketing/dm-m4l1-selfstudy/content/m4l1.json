@@ -3295,21 +3295,21 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "E2 v3 (restyled; pin on the sofa, a large Not for us tag in the approved D1 editing, 14 Dec 2026), from Self- Study/Digital Marketing/M4L1-films/e2. Local file until it is on Vimeo. Stops from e2-v2.cues.json.",
-        "src": "assets/video/e2-v3.mp4",
-        "poster": "assets/video/e2-v3-poster.jpg",
+        "$comment": "e2-v4 (Noy, 20 Dec 2026: the long text comes in at the start of its part and stays up, marked as it is said). Local file until it is on Vimeo.",
+        "src": "assets/video/e2-v4.mp4",
+        "poster": "assets/video/e2-v4-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/e2-v3.en.vtt"
+            "src": "assets/video/e2-v4.en.vtt"
           }
         ],
         "duration": 113.467,
         "length": "1:53",
         "temp": false,
         "captionPlaces": [],
-        "cues": "assets/video/e2-v3.cues.json"
+        "cues": "assets/video/e2-v4.cues.json"
       },
       "stops": [
         {
@@ -4206,21 +4206,21 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "E4 v2 (restyled in the approved D1 editing), from Self- Study/Digital Marketing/M4L1-films/e4. Local file until it is on Vimeo. Stops from e4-v2.cues.json.",
-        "src": "assets/video/e4-v2.mp4",
-        "poster": "assets/video/e4-v2-poster.jpg",
+        "$comment": "e4-v3 (Noy, 20 Dec 2026: the long text comes in at the start of its part and stays up, marked as it is said). Local file until it is on Vimeo.",
+        "src": "assets/video/e4-v3.mp4",
+        "poster": "assets/video/e4-v3-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/e4-v2.en.vtt"
+            "src": "assets/video/e4-v3.en.vtt"
           }
         ],
         "duration": 132.7,
         "length": "2:12",
         "temp": false,
         "captionPlaces": [],
-        "cues": "assets/video/e4-v2.cues.json"
+        "cues": "assets/video/e4-v3.cues.json"
       },
       "stops": [
         {
