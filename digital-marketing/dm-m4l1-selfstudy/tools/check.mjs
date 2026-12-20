@@ -546,6 +546,17 @@ for (const s of content.screens.filter((x) => x.template === 'caseCard')) {
   bad.length ? (bad.every((b) => b.includes('by hand')) ? console.log(`  WARNING ${s.id}: caseCard: ${bad.join('; ')}`) : fail(`${s.id}: caseCard: ${bad.join('; ')}`))
     : ok(`${s.id}: caseCard step ${s.cardStep}, ${(s.fill || []).length} fields`);
 }
+// kit 0.3.16 (Noy, 20 Dec 2026, repeated: "what matters is that the photo is not hidden by the big number card"): a chapter
+// opener's photo names its `place` (left-* / right-*: where the photo is calm), so the kit puts the card on that side and
+// the photo's subject stays in view (PHO-05). The photo stays soft behind the card, as approved.
+{
+  const noPlace = content.screens.filter((s) => s.template === 'opener').filter((s) => {
+    const ph = s.photo || content.chapters.find((c) => c.id === s.chapter)?.photo;
+    return ph && ph !== false && !/^(left|right)/.test(String(ph.place || ''));
+  }).map((s) => s.id);
+  noPlace.length ? console.log(`  WARNING PHO-05 chapter openers whose photo has no place (left or right): the card may cover the photo's subject: ${noPlace.join(', ')}`)
+    : ok('every chapter opener photo names its calm side (PHO-05)');
+}
 // 12e. kit 0.3.7: the table that opens (openTable): 2 to 4 columns (rows: 2 to 9), unique ids, a name and lines each;
 // every mark names a column of the screen and has a title and two lines
 for (const s of content.screens.filter((x) => x.template === 'openTable')) {
