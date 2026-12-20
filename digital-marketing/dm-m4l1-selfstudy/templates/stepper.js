@@ -6,9 +6,9 @@
 // key line. Not tracked.
 // Content: nodes [{ id, n, name, short, icon, question (what the machine does), insight (what it left for you) }], instruction,
 // keyLine, labels { left, you, machine, next }. Look: lesson.css, m4-sp.
-import { h } from '../src/util.js?v=09bcce85';
-import { icon } from '../src/icons.js?v=09bcce85';
-import { glyph } from '../src/icons.js?v=09bcce85';
+import { h } from '../src/util.js?v=bf2f7103';
+import { icon } from '../src/icons.js?v=bf2f7103';
+import { glyph } from '../src/icons.js?v=bf2f7103';
 
 export const stepper = {
   mount(ctx) {
@@ -35,7 +35,7 @@ export const stepper = {
       cur = i; reached = Math.max(reached, i);
       const nd = nodes[i];
       segs.forEach((s, k) => { s.dataset.state = k === i ? 'now' : k <= reached ? 'done' : 'next'; s.disabled = k > reached; if (k === i) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
-      ring.replaceChildren(icon(nd.icon, { size: 72 }));
+      ring.replaceChildren(icon(nd.icon, { size: 52 }));
       num.textContent = (L.step || '{n}').replace('{n}', nd.n); name.textContent = nd.name; does.textContent = nd.question; left.textContent = nd.insight;
       const p = nodes.length > 1 ? 8 + (84 * i) / (nodes.length - 1) : 50;
       meter.style.setProperty('--p', p + '%');
@@ -46,7 +46,10 @@ export const stepper = {
         ctx.complete(); ctx.unlockNext({ focus: false });
       } else if (!done) ctx.need(screen.needLabel || ui.footer.need?.default);
     }
-    ctx.shell({ name: 'stepper', head: { context: screen.context || null }, body: [h('div', { class: 'm4-sp' }, h('nav', { class: 'm4-sp-track', 'aria-label': screen.instruction }, segs), card, meter, h('div', { class: 'm4-sp-foot' }, key, nextBtn))], feedback: false });
+    // (Noy, 20 Dec 2026: one place for the eye) the step, the meter and Next step in one card; the track small above it;
+    // the key line under the card once the last step is open
+    const panel = h('div', { class: 'm4-sp-panel' }, card, h('div', { class: 'm4-sp-low' }, meter, nextBtn));
+    ctx.shell({ name: 'stepper', head: { context: screen.context || null }, body: [h('div', { class: 'm4-sp' }, h('nav', { class: 'm4-sp-track', 'aria-label': screen.instruction }, segs), panel, key)], feedback: false });
     ctx.zones.setHintVisible?.(false);
     if (ctx.revisit) { reached = nodes.length - 1; done = true; if (key) key.hidden = false; ctx.unlockNext({ focus: false }); }
     show(0);

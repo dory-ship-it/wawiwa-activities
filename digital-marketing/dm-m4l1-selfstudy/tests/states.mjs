@@ -60,6 +60,7 @@ export const STATES = [
   ['C3', 'arrival', shift],
   ['C3', 'after first Check', async (p) => { await shift(p); await fields(p, { brisa: 1, luma: 3, clearview: 2, brightpath: 4, casaverde: 5 }); }],
   ['C3', 'all right', async (p) => { await shift(p); await fields(p, { brisa: 1, luma: 2, clearview: 3, brightpath: 4, casaverde: 5 }); }],
+  ['C4', 'all open', async (p) => { await shift(p); await clickAll(p, '.w-ot-open'); await sleep(400); }],
   /* Inside the systems */
   ['W4', 'opener', async () => {}],
   ['D0', 'arrival', shift],

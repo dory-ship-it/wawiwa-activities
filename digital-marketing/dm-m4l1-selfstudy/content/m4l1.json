@@ -28,6 +28,7 @@
       "C1",
       "C2",
       "C3",
+      "C4",
       "W4",
       "D0",
       "D1",
@@ -477,7 +478,8 @@
         "W3",
         "C1",
         "C2",
-        "C3"
+        "C3",
+        "C4"
       ],
       "inSlice": true,
       "pauseMarker": null
@@ -619,7 +621,6 @@
           "kicker": "Lesson 1",
           "status": "today",
           "open": true,
-          "format": "Self-study",
           "text": "Today. Where AI already works, and your AI opportunity map."
         },
         {
@@ -627,7 +628,6 @@
           "n": "02",
           "kicker": "Lesson 2",
           "status": "next",
-          "format": "With the trainer",
           "text": "Working Well with AI Tools. It starts from your map."
         },
         {
@@ -635,7 +635,6 @@
           "n": "03",
           "kicker": "Lesson 3",
           "status": "next",
-          "format": "With the trainer",
           "text": "The ad platforms, connections and optimisation."
         }
       ],
@@ -717,7 +716,7 @@
         "tipDrafted": true
       },
       "context": "Where today sits",
-      "instruction": "What you bring, what today adds, what it feeds",
+      "instruction": "Where this lesson fits in your course",
       "lead": "Open your market map and work plan now. Click each column.",
       "ground": {
         "kind": "dots"
@@ -746,7 +745,7 @@
         {
           "id": "adds",
           "n": 2,
-          "name": "Today adds",
+          "name": "Today you add",
           "count": "6 things",
           "lines": [
             "What changed in your job",
@@ -763,7 +762,7 @@
         {
           "id": "feeds",
           "n": 3,
-          "name": "It feeds",
+          "name": "Where it goes",
           "count": "3 next steps",
           "lines": [
             {
@@ -776,14 +775,14 @@
             },
             {
               "lead": "Modules 5 to 11:",
-              "text": "every channel"
+              "text": "analytics, Google Ads, social media, email"
             }
           ]
         }
       ],
       "words": {
-        "max": 95,
-        "why": "slide 3's three columns, shortened (Noy, 14 Dec 2026: less text, the files still named in words)"
+        "max": 100,
+        "why": "slide 3's three columns, shortened (Noy, 14 Dec 2026: less text, the files still named in words); 20 Dec 2026: the modules line spelled out (Noy: what is every channel?)"
       },
       "pilotCopy": [
         "lead (s3 notes)",
@@ -877,7 +876,7 @@
         "tip": "One campaign, three deciders. Watch for the decisions nobody sees.",
         "tipDrafted": true
       },
-      "number": "1",
+      "number": "2",
       "instruction": "Who decides",
       "lead": "One campaign, three deciders, and six steps that changed the marketer's job.",
       "points": [
@@ -927,7 +926,6 @@
         "source": "Generated for this lesson (Z-Image Turbo, seed 12685); prompt and QA in planning/PHOTOS.md"
       },
       "ad": {
-        "label": "ILLUSTRATION",
         "query": "back pain physio",
         "logo": {
           "src": "assets/img/m4l1/deck/s05-real-ad-serp.png",
@@ -1026,6 +1024,9 @@
         "s5 notes",
         "M4 L1 deck slide 5, picture \"D14.png\" (the ten headlines)",
         "M4 L1 deck slide 5, picture \"G-SERP-AIO-ADS.png\" (the search page look and its logo)"
+      ],
+      "styles": [
+        "ad-scene"
       ]
     },
     {
@@ -1314,7 +1315,7 @@
         "tip": "Five pairs of words. Each one changes a decision at work.",
         "tipDrafted": true
       },
-      "number": "2",
+      "number": "3",
       "instruction": "The words",
       "lead": "Five pairs that stop the most common confusion, each with a marketing example and a beginner's mistake.",
       "points": [
@@ -1354,8 +1355,8 @@
         "tipDrafted": true
       },
       "context": "Five pairs of words",
-      "instruction": "Turn two cards. Find the five pairs",
-      "lead": "Each pair you find opens: what the two words mean, and the question that tells them apart.",
+      "instruction": "Find the five pairs of words",
+      "lead": "Each card hides an AI word. Its pair is the word people mix it up with: turn two that belong together.",
       "summary": {
         "heading": "All five pairs, and the question for each",
         "title": "Five pairs that stop the most common confusion"
@@ -1814,7 +1815,7 @@
         "tip": "Names change every few months. The categories and the five questions do not.",
         "tipDrafted": true
       },
-      "number": "3",
+      "number": "4",
       "instruction": "The tools",
       "lead": "Nine kinds of tool, how to choose between them, and why there is no best one.",
       "points": [
@@ -1900,7 +1901,8 @@
           "photo": {
             "src": "assets/img/m4l1/deck/s21-gemini.png",
             "position": "50% 0%",
-            "alt": "General assistants: a capture from the deck"
+            "alt": "General assistants: a capture from the deck",
+            "fit": "bar"
           }
         },
         {
@@ -2057,7 +2059,8 @@
             "3 hours",
             "High",
             "No issue"
-          ]
+          ],
+          "feedback": "Three hours for sixty reviews. The assistant does it in ten minutes; access decides the rest: remove the names first."
         },
         {
           "id": "b",
@@ -2068,7 +2071,8 @@
             "10 minutes",
             "Good, check it",
             "Remove names first"
-          ]
+          ],
+          "feedback": "Access decided it: the reviews carry customers’ names, so remove them first. Then check it: read twenty reviews yourself."
         },
         {
           "id": "c",
@@ -2079,7 +2083,8 @@
             "15 minutes",
             "Good, cites reviews",
             "Remove names first"
-          ]
+          ],
+          "feedback": "Also fine: it cites each review. Access decides here too: remove the names first, then read twenty reviews yourself."
         }
       ],
       "pilotCopy": [
@@ -2237,6 +2242,133 @@
       ]
     },
     {
+      "id": "C4",
+      "chapter": "ch4",
+      "template": "openTable",
+      "variant": "rows",
+      "step": {
+        "verb": "Learn"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Every tool has a check and a limit. The limit is what stays with you.",
+        "tipDrafted": true
+      },
+      "context": "The five tasks, answered",
+      "instruction": "What you check, and what each tool cannot do",
+      "lead": "Open each task.",
+      "rows": [
+        {
+          "id": "brisa",
+          "n": 1,
+          "name": "Brisa",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "General assistant"
+            },
+            {
+              "lead": "You check:",
+              "text": "a native speaker reads it"
+            },
+            {
+              "lead": "It cannot:",
+              "text": "know what lands locally"
+            }
+          ]
+        },
+        {
+          "id": "luma",
+          "n": 2,
+          "name": "Luma Skincare",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "Video or design tool"
+            },
+            {
+              "lead": "You check:",
+              "text": "the first second, the captions"
+            },
+            {
+              "lead": "It cannot:",
+              "text": "choose the story"
+            }
+          ]
+        },
+        {
+          "id": "clearview",
+          "n": 3,
+          "name": "Clearview",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "Research tool"
+            },
+            {
+              "lead": "You check:",
+              "text": "open each page, its date"
+            },
+            {
+              "lead": "It cannot:",
+              "text": "confirm an unpublished price"
+            }
+          ]
+        },
+        {
+          "id": "brightpath",
+          "n": 4,
+          "name": "Brightpath",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "Data analysis"
+            },
+            {
+              "lead": "You check:",
+              "text": "duplicates, totals"
+            },
+            {
+              "lead": "It cannot:",
+              "text": "see enrolments not in the file"
+            }
+          ]
+        },
+        {
+          "id": "casaverde",
+          "n": 5,
+          "name": "Casa Verde",
+          "lines": [
+            {
+              "lead": "Tool:",
+              "text": "Site builder or WordPress"
+            },
+            {
+              "lead": "You check:",
+              "text": "claims, the form"
+            },
+            {
+              "lead": "It cannot:",
+              "text": "know the real opening hours"
+            }
+          ]
+        }
+      ],
+      "keyLine": "There is no best tool: a right tool for this task, data and budget.",
+      "words": {
+        "max": 110,
+        "why": "s30 checks and limits word for word, opened one by one"
+      },
+      "ground": {
+        "kind": "deep"
+      },
+      "tracking": [],
+      "sources": [
+        "s30",
+        "s31"
+      ]
+    },
+    {
       "id": "W4",
       "chapter": "ch5",
       "template": "opener",
@@ -2249,7 +2381,7 @@
         "tip": "This chapter is about seeing the AI that already runs your campaigns, not managing it.",
         "tipDrafted": true
       },
-      "number": "4",
+      "number": "5",
       "instruction": "AI inside",
       "lead": "Search, auctions, bidding, matching, creative, recommendations, email and measurement.",
       "points": [
@@ -2665,7 +2797,7 @@
         "tipDrafted": true
       },
       "context": "The campaign decision map",
-      "instruction": "What you feed, what it decides, what gets measured",
+      "instruction": "Who decides what in an ad campaign",
       "lead": "Two marks show where two illusions live. Click each column, then each mark.",
       "ground": {
         "kind": "deep"
@@ -2689,13 +2821,14 @@
           "id": "decides",
           "n": 2,
           "name": "The system decides",
-          "count": "5 things",
+          "count": "6 things",
           "lines": [
             "Who sees it",
             "Where and when",
             "The bid, per auction",
             "Which combination of assets",
-            "Which page, if you let it"
+            "Which page, if you let it",
+            "Who may cancel next (email); you decide the offer"
           ]
         },
         {
@@ -2752,8 +2885,8 @@
         }
       ],
       "words": {
-        "max": 110,
-        "why": "slides 43 and 44 word for word, one column or mark open at a time"
+        "max": 120,
+        "why": "slides 43 and 44 word for word, one column or mark open at a time; s40 email line added (student review)"
       },
       "tracking": [],
       "suspend": [
@@ -2856,7 +2989,7 @@
           "feedback": {
             "a": "No setting here. The report cannot see stock: ask what happened in the business that week.",
             "b": "The number is real. What explains it is outside the data: ask what happened that week.",
-            "c": "Needs context. Ask what happened in the business that week: the best-selling bike was out of stock."
+            "c": "Needs context. Ask what happened in the business that week before you blame the ads."
           }
         }
       ],
@@ -2928,7 +3061,7 @@
         "tip": "Nine roles, the same three questions each time. Watch the check: it is never “read it”.",
         "tipDrafted": true
       },
-      "number": "5",
+      "number": "6",
       "instruction": "Role gallery",
       "lead": "Nine roles, three rounds, one routine: what goes to AI, what you check, what stays with you.",
       "points": [
@@ -3126,7 +3259,7 @@
             ],
             "caption": "Run 2, with a brief: six groups, and a group called Not for us",
             "limit": "Run 1 did not know the business: “second hand sofa bed” landed with the ready-to-buy terms.",
-            "check": "The six totals add up to the sheet’s 188,040, and the three blanks stayed “no data”.",
+            "check": "How the second run was checked: watch the film after this room.",
             "next": "The film after this room shows both runs."
           },
           "art": {
@@ -3357,19 +3490,19 @@
           "options": [
             {
               "id": "a",
-              "label": "The table looks tidy and complete",
+              "label": "The table looks tidy and every group is filled",
               "correct": false,
               "feedback": "Tidy is not proof. The totals check is."
             },
             {
               "id": "b",
-              "label": "It made six groups, including Not for us",
+              "label": "It made six groups, including one called Not for us",
               "correct": false,
               "feedback": "The groups help, but they prove nothing about the numbers."
             },
             {
               "id": "c",
-              "label": "The six totals add up to 188,040, and the three blanks stayed “no data”",
+              "label": "The totals match the sheet, and the blanks stayed blank",
               "correct": true,
               "feedback": "The totals match the sheet, and nothing was invented."
             }
@@ -3590,8 +3723,8 @@
               }
             ],
             "caption": "The end of Claude’s review: three headlines that keep the ads’ promise",
-            "limit": "“Pain-free in 14 days. Guaranteed.” Nobody can prove it. It goes.",
-            "check": "Every claim, the form fields, the real opening hours.",
+            "limit": "It can review the page against the ads. It cannot know what the clinic can promise.",
+            "check": "Every claim against what the clinic can really deliver.",
             "next": "Next: find what the review found, on the page itself."
           },
           "art": {
@@ -3825,7 +3958,7 @@
         ]
       },
       "pick": 4,
-      "checkLabel": "Send the fixes",
+      "checkLabel": "Check",
       "lockedLabel": "Mark four places",
       "countLabel": "{n} of {of} marked",
       "fullLabel": "Four are marked. Click one to take it back.",
@@ -3833,7 +3966,7 @@
       "doneLabel": "The review found the same four",
       "feedbackCorrect": "It found the broken promise; you fix it. The guarantee goes first: nobody can prove it.",
       "hint": "Scroll the page. Click a place to mark it.",
-      "note": "The deck’s capture of the practice page.",
+      "note": "A capture of Clearview’s page.",
       "options": [
         {
           "id": "headline",
@@ -3978,16 +4111,21 @@
             }
           ],
           "reveal": {
-            "images": [
-              {
-                "src": "assets/img/m4l1/gallery/s65-run2.png",
-                "alt": "Run 2 in Claude, given the stock-out: the stock-out explains almost all of W37."
-              }
-            ],
-            "caption": "Run 2, the same chat, with one sentence of context",
-            "limit": "W37 was the Fjord 500 stock-out, not the site: about €230k of €255k.",
+            "images": [],
+            "caption": "Run 1, from the deck: right arithmetic, a guessed cause",
+            "limit": "It worked only with the numbers it had.",
             "check": "The numbers against the table, and the cause against what happened in the business.",
-            "next": "The film after this room shows both runs."
+            "next": "The film after this room shows both runs.",
+            "cards": [
+              {
+                "label": "Run 1 · right",
+                "text": "The drop, the lost revenue, and that the ads were not the cause."
+              },
+              {
+                "label": "Run 1 · guessed",
+                "text": "The cause. So it recommends cart emails and a checkout probe."
+              }
+            ]
           },
           "art": {
             "src": "assets/img/m4l1/gallery/art-r7.jpg",
@@ -4275,19 +4413,19 @@
           "options": [
             {
               "id": "a",
-              "label": "More weeks of numbers",
+              "label": "More weeks of sales numbers from the shop",
               "correct": false,
               "feedback": "No: the numbers were the same."
             },
             {
               "id": "b",
-              "label": "The Fjord 500, about 40% of revenue, was out of stock for all of W37",
+              "label": "The Fjord 500 was out of stock all of week 37",
               "correct": true,
               "feedback": "One sentence of business context explained about €230k of €255k."
             },
             {
               "id": "c",
-              "label": "The ad spend for each channel",
+              "label": "The ad spend for each channel that week",
               "correct": false,
               "feedback": "No: the spend was already in the table."
             }
@@ -4402,7 +4540,7 @@
         "tip": "Take every task from your own files: the market map, the work plan, the landing page.",
         "tipDrafted": true
       },
-      "number": "6",
+      "number": "7",
       "instruction": "Your map",
       "lead": "Six real monthly tasks for your business, each with a check.",
       "points": [
@@ -4464,7 +4602,7 @@
       },
       "lead": "Six real monthly tasks, one platform task, one task AI is not worth.",
       "files": {
-        "title": "1 · Open your Module 2 files",
+        "title": "1 · Open your files from Modules 2 and 3",
         "text": "The tasks come from them, not from your head.",
         "items": [
           "Market map",
@@ -4672,11 +4810,11 @@
         "tipDrafted": true
       },
       "instruction": "Build your map now",
-      "line": "About 22 minutes in the class practice page. Take every task from your own files; the coach marks the row it would trust least.",
+      "line": "About 22 minutes in the practice page. Take every task from your own files; the coach marks the row it would trust least.",
       "part": null,
       "image": {
         "src": "assets/img/m4l1/class-practice-page.png",
-        "alt": "The class practice page: your AI opportunity map.",
+        "alt": "The practice page: your AI opportunity map.",
         "temp": false,
         "position": "0% 0%",
         "source": "screenshot of dm-m4l1-class (its first page), 14 Dec 2026",
@@ -4895,9 +5033,9 @@
       "steps": [
         "Finish your map: six tasks, one platform task, one not worth it.",
         "Pick one task and do it in a real tool.",
-        "Bring the prompt, the output, and how long the fixing took."
+        "Keep the prompt, the output, and how long the fixing took."
       ],
-      "line": "Lesson 2 starts from it: bring your map and the task you tried.",
+      "line": "The map is marked.",
       "image": {
         "src": "assets/img/m4l1/home-practice-page.png",
         "alt": "The home practice page.",
@@ -4935,7 +5073,8 @@
       "words": {
         "max": 55,
         "why": "s78 three steps word for word"
-      }
+      },
+      "keyLine": "Upload your map (the Excel) to the course before Lesson 2."
     },
     {
       "id": "R",
@@ -4958,7 +5097,7 @@
       },
       "notPassed": {
         "chip": "Not passed",
-        "text": "Review what you missed."
+        "text": "Review what you missed. Your module mark comes from your map."
       },
       "reviewLabel": "Review Chapter {n}",
       "ringAlt": "{p} of 100",
