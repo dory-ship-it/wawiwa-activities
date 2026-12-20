@@ -1,5 +1,18 @@
 # Kit changelog
 
+## 0.3.16, 20 Dec 2026: the quiz is the stage; an opener photo names its calm side
+
+1. **quiz, the centred stage** (Noy, DM M4 L1 B1: sketch b1a approved 13 Dec, repeated on the live lesson 14 Dec: "the main
+   part is the questions, and it still sits on the right"; approved 20 Dec). The default look: the h1 centred over a panel
+   about 900 px wide, high on the stage; a pip line with the round's own `test` chip; the sentence 32 px; up to three short
+   answers (26 characters) in one row, else stacked; the feedback card under the answers in the panel; the ground the
+   screen's photo blurred under the soft veil (`darkblur`, tone `soft`), centred whatever the photo's place.
+   `look: "side"` keeps the old placed panel. Compact answers stay 44 px high (the target size; 42 failed a walk).
+2. **check, PHO-05 on chapter openers** (Noy, 20 Dec 2026, repeated: "what matters is that the photo is not hidden by the big
+   number card"; she prefers the opener photo soft, as it is): a warning when an opener's photo has no `place` (left-* /
+   right-*), so the kit puts the card on the photo's calm side and the subject stays in view. (A sharper opener photo was
+   tried on 20 Dec and dropped at her word.)
+
 ## 0.3.15, 14 Dec 2026: the top bar's steps are actions
 
 Noy, 14 Dec 2026: the bar should say clearly what you do at each stage (Read, Learn, Watch), not "Done?", a question mark
