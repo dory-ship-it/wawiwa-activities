@@ -4143,22 +4143,92 @@
         "kind": "darkblur"
       },
       "media": {
-        "$comment": "PLACEHOLDER until the film is approved (media session dm-m4l1-films). Its two scored stops come with the film.",
-        "src": "assets/video/temp/E4-placeholder.mp4",
-        "poster": null,
+        "$comment": "E4 v2 (restyled in the approved D1 editing), from Self- Study/Digital Marketing/M4L1-films/e4. Local file until it is on Vimeo. Stops from e4-v2.cues.json.",
+        "src": "assets/video/e4-v2.mp4",
+        "poster": "assets/video/e4-v2-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/temp/E4-placeholder.en.vtt"
+            "src": "assets/video/e4-v2.en.vtt"
           }
         ],
-        "duration": 120,
-        "length": "2:00",
-        "temp": true,
-        "captionPlaces": []
+        "duration": 132.7,
+        "length": "2:12",
+        "temp": false,
+        "captionPlaces": [],
+        "cues": "assets/video/e4-v2.cues.json"
       },
-      "stops": [],
+      "stops": [
+        {
+          "id": "stop1",
+          "cueId": "stop1",
+          "t": 43.14,
+          "question": "What did run 1 get wrong?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The arithmetic",
+              "correct": false,
+              "feedback": "No: the drop and the lost revenue were right."
+            },
+            {
+              "id": "b",
+              "label": "That the ads were not the problem",
+              "correct": false,
+              "feedback": "That part was right: the traffic was normal."
+            },
+            {
+              "id": "c",
+              "label": "The cause: it guessed it",
+              "correct": true,
+              "feedback": "It had only the numbers, so it guessed from a list."
+            }
+          ],
+          "tracking": {
+            "id": "M4L1_E4_1",
+            "type": "choice",
+            "correctResponse": "c",
+            "scored": true,
+            "bloom": "Analyze",
+            "result": "graded"
+          }
+        },
+        {
+          "id": "stop2",
+          "cueId": "stop2",
+          "t": 65.42,
+          "question": "What did run 2 have that the data did not?",
+          "options": [
+            {
+              "id": "a",
+              "label": "More weeks of numbers",
+              "correct": false,
+              "feedback": "No: the numbers were the same."
+            },
+            {
+              "id": "b",
+              "label": "The Fjord 500, about 40% of revenue, was out of stock for all of W37",
+              "correct": true,
+              "feedback": "One sentence of business context explained about €230k of €255k."
+            },
+            {
+              "id": "c",
+              "label": "The ad spend for each channel",
+              "correct": false,
+              "feedback": "No: the spend was already in the table."
+            }
+          ],
+          "tracking": {
+            "id": "M4L1_E4_2",
+            "type": "choice",
+            "correctResponse": "b",
+            "scored": true,
+            "bloom": "Analyze",
+            "result": "graded"
+          }
+        }
+      ],
       "advance": "after-video-end",
       "production": {
         "note": "Board E4: the W34 to W38 report; run 1 right arithmetic, a guessed cause; run 2 with the Fjord 500 stock-out (s63 to s65). Two stops, scored, come with the film.",
@@ -4175,6 +4245,17 @@
         "s63",
         "s64",
         "s65"
+      ],
+      "ghost": {
+        "type": "stop",
+        "target": "options-sweep",
+        "showMe": false
+      },
+      "taughtBy": "G3",
+      "pilotCopy": [
+        "instruction",
+        "the two stop questions (from the films session, built from s64 and s65)",
+        "the stop feedback lines"
       ]
     },
     {

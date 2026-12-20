@@ -92,6 +92,7 @@ export const STATES = [
   ['E3', 'all right', async (p) => { await shift(p); for (const id of ['headline', 'guarantee', 'form', 'footer']) await click(p, `.m4-pm-spot[data-id="${id}"]`); await check(p); }],
   ['G3', 'cards revealed', async (p) => { await shift(p); await click(p, '.m4-gal-frame[data-n="1"]'); await gal(p, [['r8a', 'ai'], ['r8c', 'check'], ['r8k', 'keep']]); await check(p); await sleep(400); }],
   ['E4', 'before play', async () => {}],
+  ['E4', 'stop 1 answered', async (p) => { await stop(p, 'c'); await sleep(400); }],
   ['G4', 'exit wall', async () => {}],
   /* Your map */
   ['W6', 'opener', async () => {}],
