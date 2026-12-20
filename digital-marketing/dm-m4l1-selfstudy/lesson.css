@@ -419,5 +419,5 @@
 .w-stage[data-styles~="paper-map"] .w-sheet { background-color: var(--m4-paper); background-image: linear-gradient(90deg, transparent 0 22px, var(--m4-note-margin) 22px 24px, transparent 24px), repeating-linear-gradient(transparent 0 57px, var(--m4-note-line) 57px 58px); }
 .w-stage[data-styles~="paper-map"] .w-check-row { border-bottom-color: transparent; }
 /* the context label on dark grounds: white on the glass chip (Noy: "Five pairs of words is in a colour that is not readable") */
-html .w-stage:is([data-ground="darkblur"], [data-ground="deep"], [data-ground="full"], [data-ground="split"])[data-ground] .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-context,
+html .w-stage.w-stage.w-stage:is([data-ground="darkblur"], [data-ground="deep"], [data-ground="full"], [data-ground="split"])[data-ground] .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-context,
 html .w-sheet[data-tone="dark"] .w-head .w-context { color: var(--m4-w-white); }
