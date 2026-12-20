@@ -15,13 +15,32 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=4e0e9fbd';
-import { glyph } from '../src/icons.js?v=4e0e9fbd';
-import { dragDrop } from '../src/drag.js?v=4e0e9fbd';
-import { checkButton } from '../src/templates/decision.js?v=4e0e9fbd';
+import { h, fmt } from '../src/util.js?v=ccfaaa5a';
+import { glyph } from '../src/icons.js?v=ccfaaa5a';
+import { dragDrop } from '../src/drag.js?v=ccfaaa5a';
+import { checkButton } from '../src/templates/decision.js?v=ccfaaa5a';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
+
+const extOf = (pos) => { const e = h('div', { class: 'm4-gal-ext', 'aria-hidden': 'true' }); e.style.backgroundImage = `url(${ROOM})`; if (pos) e.style.backgroundPosition = pos; return e; };
+
+// entry (round 5, approved 20 Dec 2026): the gallery's entrance says the routine once, before the first room (CRK-23):
+// the title lettered on the wall, the three moves on the room's three canvases, the three rooms as small wall signs
+function entryWall(ctx) {
+  const { screen } = ctx;
+  const photo = h('div', { class: 'm4-gal-photo', 'aria-hidden': 'true' });
+  photo.style.backgroundImage = `url(${ROOM})`;
+  const moves = screen.moves.map((m, i) => h('section', { class: 'm4-gal-move', dataset: { n: String(i) } },
+    h('span', { class: 'm4-gal-movenum', 'aria-hidden': 'true' }, String(i + 1)), h('b', {}, m.title), h('span', {}, m.text)));
+  const signs = h('ul', { class: 'm4-gal-signs' }, screen.rooms.map((r) => h('li', {}, r)));
+  const scene = h('div', { class: 'm4-gal', dataset: { view: 'entry' } }, extOf(), photo,
+    h('div', { class: 'm4-gal-wash', 'aria-hidden': 'true' }), h('div', { class: 'm4-gal-wallword' }, h('h1', { id: 'w-instruction' }, screen.instruction), h('span', {}, screen.lead)), moves, signs);
+  ctx.shell({ name: 'gallery', head: false, body: [], feedback: false, extra: [scene] });
+  ctx.zones.setHintVisible?.(false);
+  ctx.complete();
+  ctx.unlockNext({ focus: false });
+}
 
 function exitWall(ctx) {
   const { screen } = ctx;
@@ -29,7 +48,7 @@ function exitWall(ctx) {
   photo.style.backgroundImage = `url(${ROOM})`;
   const cols = screen.columns.map((c, i) => h('section', { class: 'm4-gal-canvas', dataset: { n: String(i), tone: c.tone || '' } },
     h('h3', {}, c.title), h('ul', {}, c.lines.map((l) => h('li', {}, l)))));
-  const scene = h('div', { class: 'm4-gal', dataset: { view: 'exit' } }, photo, h('p', { class: 'm4-gal-keyline' }, screen.keyLine), cols);
+  const scene = h('div', { class: 'm4-gal', dataset: { view: 'exit' } }, extOf('-248px -202px'), photo, h('p', { class: 'm4-gal-keyline' }, screen.keyLine), cols);
   ctx.shell({ name: 'gallery', head: false, body: [], feedback: false, extra: [scene] });
   ctx.zones.setHintVisible?.(false);
   ctx.complete();
@@ -40,6 +59,7 @@ export const gallery = {
   mount(ctx) {
     const { screen, ui } = ctx;
     if (screen.variant === 'exit') { exitWall(ctx); return { unmount() {} }; }
+    if (screen.variant === 'entry') { entryWall(ctx); return { unmount() {} }; }
     const live = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });
     const say = (t) => { live.textContent = ''; live.textContent = t; };
     const saved = (() => { try { return JSON.parse(ctx.flags.get('g') || '{}'); } catch { return {}; } })();
@@ -53,7 +73,11 @@ export const gallery = {
     blur.style.backgroundImage = `url(${ROOM})`;
     const intro = h('div', { class: 'm4-gal-intro' }, h('span', { class: 'm4-gal-k' }, screen.room.intro.kicker),
       h('p', {}, screen.room.intro.text), h('ol', {}, screen.questions.map((q) => h('li', {}, q.label))));
-    const title = h('div', { class: 'm4-gal-walltitle' }, h('h1', { id: 'w-instruction' }, screen.room.title), h('span', {}, screen.room.sub));
+    const title = h('div', { class: 'm4-gal-wallword' }, h('h1', { id: 'w-instruction' }, screen.room.title), h('span', {}, screen.room.sub));
+    const n = screen.room.n || 1;
+    const plan = h('div', { class: 'm4-gal-plan' }, h('span', { class: 'm4-gal-k' }, screen.routeLabel || 'Your route'),
+      h('div', { class: 'm4-gal-rooms', 'aria-hidden': 'true' }, [1, 2, 3].map((k) => h('span', { dataset: { state: k < n ? 'done' : k === n ? 'now' : 'next' } }, k < n ? glyph('g-check', { size: 14 }) : String(k)))),
+      h('p', {}, screen.room.route || ''));
     const frameBtns = screen.frames.map((f, i) => {
       const drape = h('span', { class: 'm4-gal-drape', 'aria-hidden': 'true' }, h('span', { class: 'm4-gal-ring' }, glyph('g-hand', { size: 30 })), h('span', { class: 'm4-gal-open' }, screen.openLabel));
       drape.style.backgroundImage = `url(${VELVET})`;
@@ -68,7 +92,7 @@ export const gallery = {
       return b;
     });
     const labels = screen.frames.map((f, i) => h('div', { class: 'm4-gal-mlabel', dataset: { n: String(i) }, 'aria-hidden': 'true' }, h('b', {}, f.role), h('small', {}, f.business)));
-    const roomView = h('div', { class: 'm4-gal-room' }, title, intro, frameBtns, labels);
+    const roomView = h('div', { class: 'm4-gal-room' }, h('div', { class: 'm4-gal-wash', 'aria-hidden': 'true' }), title, intro, plan, frameBtns, labels);
 
     /* ---- up close ---- */
     const mat = h('div', { class: 'm4-gal-mat' });
@@ -80,7 +104,7 @@ export const gallery = {
 
     const check = checkButton(ui, ui.buttons.check, () => doCheck(), screen.lockedLabel);
     const dock = h('div', { class: 'w-check-dock m4-gal-dock', hidden: true }, check);
-    const scene = h('div', { class: 'm4-gal', dataset: { view: 'room' } }, photo, blur, roomView, closeView);
+    const scene = h('div', { class: 'm4-gal', dataset: { view: 'room', room: String(n) } }, extOf(), photo, blur, roomView, closeView);
     ctx.shell({ name: 'gallery', head: false, body: [], feedback: false, extra: [scene, dock, live] });
     ctx.zones.setHintVisible?.(false);
 

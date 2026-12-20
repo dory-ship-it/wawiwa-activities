@@ -35,8 +35,8 @@ export const STATES = [
   ['A2', 'final', async (p) => { await shift(p); await deck(p, A2_ONE_WRONG); await check(p); await deck(p, ['system']); await check(p); }],
   ['A2', 'all right', async (p) => { await shift(p); await deck(p, A2_RIGHT); await check(p); }],
   ['A3', 'arrival', shift],
-  ['A3', 'step 3 open', async (p) => { await shift(p); await p.evaluate(() => document.querySelectorAll('.d-dim-node')[2].click()); await sleep(400); }],
-  ['A3', 'all steps', async (p) => { await shift(p); for (let i = 0; i < 6; i++) { await p.evaluate((k) => document.querySelectorAll('.d-dim-node')[k].click(), i); await sleep(300); } }],
+  ['A3', 'step 2', async (p) => { await shift(p); await click(p, '.m4-sp-next'); await sleep(500); }],
+  ['A3', 'last step', async (p) => { await shift(p); for (let i = 0; i < 5; i++) { await click(p, '.m4-sp-next'); await sleep(250); } await sleep(400); }],
   /* The words */
   ['W2', 'opener', async () => {}],
   ['B0', 'arrival', shift],
@@ -76,6 +76,7 @@ export const STATES = [
   ['D5', 'round 4 wrong', async (p) => { await shift(p); for (const id of ['a', 'b', 'b']) { await round(p, id); await nextRound(p); } await round(p, 'a'); }],
 /* Role gallery */
   ['W5', 'opener', async () => {}],
+  ['G0', 'entrance', async () => {}],
   ['G1', 'arrival', shift],
   ['G1', 'frame up close', async (p) => { await shift(p); await click(p, '.m4-gal-frame[data-n="0"]'); await sleep(300); }],
   ['G1', 'one placed', async (p) => { await shift(p); await click(p, '.m4-gal-frame[data-n="0"]'); await gal(p, [['r1a', 'ai']]); }],

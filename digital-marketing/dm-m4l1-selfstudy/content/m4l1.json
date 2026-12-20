@@ -36,6 +36,7 @@
       "D4",
       "D5",
       "W5",
+      "G0",
       "G1",
       "E2",
       "G2",
@@ -517,6 +518,7 @@
       },
       "screens": [
         "W5",
+        "G0",
         "G1",
         "E2",
         "G2",
@@ -1194,7 +1196,7 @@
     {
       "id": "A3",
       "chapter": "ch2",
-      "template": "dimensionMap",
+      "template": "stepper",
       "step": {
         "verb": "Learn"
       },
@@ -1220,62 +1222,6 @@
         "s8 notes"
       ],
       "lead": "Click each step on the line.",
-      "dimensions": [
-        {
-          "id": "rules",
-          "n": "01",
-          "name": "Rules",
-          "icon": "list",
-          "question": "Does exactly what you wrote: send email B if the cart is left",
-          "values": [],
-          "insight": "You write every rule"
-        },
-        {
-          "id": "prediction",
-          "n": "02",
-          "name": "Prediction",
-          "icon": "chart-line",
-          "question": "Learns from past data who will click or buy",
-          "values": [],
-          "insight": "You supply the data and the goal"
-        },
-        {
-          "id": "ranking",
-          "n": "03",
-          "name": "Ranking and auctions",
-          "icon": "chart",
-          "question": "Ranks feeds and results; an auction for every ad slot",
-          "values": [],
-          "insight": "You set budget and what a result is worth"
-        },
-        {
-          "id": "generation",
-          "n": "04",
-          "name": "Generation",
-          "icon": "write",
-          "question": "Writes, draws and speaks on request",
-          "values": [],
-          "insight": "You brief, edit and check"
-        },
-        {
-          "id": "assistants",
-          "n": "05",
-          "name": "Assistants that act",
-          "icon": "spark",
-          "question": "Searches, reads your files, works in several steps",
-          "values": [],
-          "insight": "You set up the material and review"
-        },
-        {
-          "id": "connected",
-          "n": "06",
-          "name": "Connected systems",
-          "icon": "diagram",
-          "question": "Reads and changes accounts it is allowed into",
-          "values": [],
-          "insight": "You decide what it may read and do"
-        }
-      ],
       "keyLine": "The job moved: from pulling the levers to feeding the machine and checking it.",
       "photo": {
         "src": "assets/img/m4l1/o1-title.jpg",
@@ -1289,7 +1235,70 @@
       },
       "suspend": [
         "visited steps"
-      ]
+      ],
+      "nodes": [
+        {
+          "id": "rules",
+          "n": "01",
+          "name": "Rules",
+          "short": "Rules",
+          "icon": "list",
+          "question": "Does exactly what you wrote: send email B if the cart is left.",
+          "insight": "You write every rule."
+        },
+        {
+          "id": "prediction",
+          "n": "02",
+          "name": "Prediction",
+          "short": "Prediction",
+          "icon": "chart-line",
+          "question": "Learns from past data who will click or buy.",
+          "insight": "You supply the data and the goal."
+        },
+        {
+          "id": "ranking",
+          "n": "03",
+          "name": "Ranking and auctions",
+          "short": "Ranking",
+          "icon": "chart",
+          "question": "Ranks feeds and results; an auction for every ad slot.",
+          "insight": "You set budget and what a result is worth."
+        },
+        {
+          "id": "generation",
+          "n": "04",
+          "name": "Generation",
+          "short": "Generation",
+          "icon": "write",
+          "question": "Writes, draws and speaks on request.",
+          "insight": "You brief, edit and check."
+        },
+        {
+          "id": "assistants",
+          "n": "05",
+          "name": "Assistants that act",
+          "short": "Assistants",
+          "icon": "spark",
+          "question": "Searches, reads your files, works in several steps.",
+          "insight": "You set up the material and review."
+        },
+        {
+          "id": "connected",
+          "n": "06",
+          "name": "Connected systems",
+          "short": "Connected",
+          "icon": "diagram",
+          "question": "Reads and changes accounts it is allowed into.",
+          "insight": "You decide what it may read and do."
+        }
+      ],
+      "labels": {
+        "step": "Step {n}",
+        "left": "Left for you",
+        "you": "Who pulls the levers: you",
+        "machine": "the machine",
+        "next": "Next step"
+      }
     },
     {
       "id": "W2",
@@ -2948,6 +2957,49 @@
       ]
     },
     {
+      "id": "G0",
+      "chapter": "ch6",
+      "template": "gallery",
+      "variant": "entry",
+      "step": {
+        "verb": "Explore"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "The same three moves in every frame. Watch which part is always yours.",
+        "tipDrafted": true
+      },
+      "instruction": "The role gallery",
+      "lead": "Nine roles, three rooms. In every frame, the same three moves.",
+      "moves": [
+        {
+          "title": "Unveil",
+          "text": "A role, its situation, two real tasks"
+        },
+        {
+          "title": "Answer",
+          "text": "What goes to AI, what you check, what stays with you"
+        },
+        {
+          "title": "See",
+          "text": "The real output, and where it failed"
+        }
+      ],
+      "rooms": [
+        "Room 1 · Attract",
+        "Room 2 · Convert",
+        "Room 3 · Keep and learn"
+      ],
+      "ground": {
+        "kind": "deep"
+      },
+      "tracking": [],
+      "sources": [
+        "s49"
+      ]
+    },
+    {
       "id": "G1",
       "chapter": "ch6",
       "template": "gallery",
@@ -2964,11 +3016,13 @@
       "context": "Round 1, Attract. Three roles. Place each answer on its question.",
       "room": {
         "title": "Attract",
-        "sub": "The role gallery, room one",
+        "sub": "Room 1 · getting found",
         "intro": {
           "kicker": "Three roles",
           "text": "Unveil each frame. Answer its three questions."
-        }
+        },
+        "n": 1,
+        "route": "Attract, then Convert, then Keep and learn."
       },
       "questions": [
         {
@@ -3219,7 +3273,8 @@
         "s54",
         "s55",
         "s56"
-      ]
+      ],
+      "routeLabel": "Your route"
     },
     {
       "id": "E2",
@@ -3371,11 +3426,13 @@
       "context": "Round 2, Convert. Three roles. Place each answer on its question.",
       "room": {
         "title": "Convert",
-        "sub": "The role gallery, room two",
+        "sub": "Room 2 · turning visits into sales",
         "intro": {
           "kicker": "Three roles",
           "text": "Unveil each frame. Answer its three questions."
-        }
+        },
+        "n": 2,
+        "route": "Room 1 done. Now Convert."
       },
       "questions": [
         {
@@ -3624,7 +3681,8 @@
         "s60",
         "s61",
         "s62"
-      ]
+      ],
+      "routeLabel": "Your route"
     },
     {
       "id": "E3",
@@ -3863,11 +3921,13 @@
       "context": "Round 3, Keep and learn. Three roles. Place each answer on its question.",
       "room": {
         "title": "Keep and learn",
-        "sub": "The role gallery, room three",
+        "sub": "Room 3 · keeping customers, learning",
         "intro": {
           "kicker": "Three roles",
           "text": "Unveil each frame. Answer its three questions."
-        }
+        },
+        "n": 3,
+        "route": "The last room."
       },
       "questions": [
         {
@@ -4124,7 +4184,8 @@
       ],
       "production": {
         "note": "Maya’s call (board G3): the account manager’s frame plays Maya’s call first, voiced from the deck’s transcript, made in the media session dm-m4l1-films. Not wired yet."
-      }
+      },
+      "routeLabel": "Your route"
     },
     {
       "id": "E4",
@@ -4364,7 +4425,7 @@
     {
       "id": "F0",
       "chapter": "ch7",
-      "template": "deliverable",
+      "template": "deliverPack",
       "step": {
         "verb": "Plan"
       },
@@ -4376,25 +4437,6 @@
       },
       "label": "Your deliverable",
       "instruction": "Your AI opportunity map",
-      "text": "For the business you have carried since Module 2.",
-      "parts": [
-        {
-          "id": "p1",
-          "icon": "write",
-          "title": "Six real monthly tasks",
-          "text": "For each: role, tool category, what AI does, what you give it, how you check, time saved."
-        },
-        {
-          "id": "p2",
-          "icon": "flag",
-          "title": "Two rules",
-          "text": "At least one task uses the AI inside an ad platform. One task where AI is not worth it, and why."
-        }
-      ],
-      "foot": {
-        "icon": "document",
-        "text": "Open your market map, work plan and landing page."
-      },
       "ground": {
         "kind": "darkblur"
       },
@@ -4409,6 +4451,39 @@
       "words": {
         "max": 65,
         "why": "s72 brief word for word (the two cards)"
+      },
+      "lead": "Six real monthly tasks, one platform task, one task AI is not worth.",
+      "files": {
+        "title": "1 · Open your Module 2 files",
+        "text": "The tasks come from them, not from your head.",
+        "items": [
+          "Market map",
+          "Work plan",
+          "Landing page"
+        ]
+      },
+      "sheet": {
+        "title": "2 · Download the map template",
+        "head": [
+          "Task",
+          "Role",
+          "Tool",
+          "You give it",
+          "You check",
+          "Time saved"
+        ],
+        "example": [
+          "Themes from 60 reviews",
+          "Content",
+          "Assistant",
+          "Reviews, names removed",
+          "Read 20 yourself",
+          "2 h"
+        ],
+        "blank": "Your task 1",
+        "href": "assets/files/ai-opportunity-map-template.xlsx",
+        "download": "ai-opportunity-map-template.xlsx",
+        "button": "Download the template (Excel)"
       }
     },
     {

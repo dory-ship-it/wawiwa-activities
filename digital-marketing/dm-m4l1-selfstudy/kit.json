@@ -27,6 +27,8 @@
     "templates/peopleGuess.js",
     "templates/searchTerms.js",
     "templates/gallery.js",
-    "templates/pageMarks.js"
+    "templates/pageMarks.js",
+    "templates/stepper.js",
+    "templates/deliverPack.js"
   ]
 }
