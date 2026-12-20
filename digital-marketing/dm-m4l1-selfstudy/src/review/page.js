@@ -3,11 +3,14 @@
 // index.html?screen=ID&review=1 at 1280 x 720, scaled to 25%), loaded only when it nears the viewport.
 // Under each: id, template, word count (red over 45). A click opens the screen full size in review
 // mode in a new tab. Filters: All, one chapter, Over word limit, Paths (PP1). Review-only strings live here.
-import { h, chapterNo } from '../util.js?v=c2c6d73a';
-import { reviewOrder, loadContent, lessonTemplates } from '../engine.js?v=c2c6d73a';
-import { cfg, localKey } from '../config.js?v=c2c6d73a';
-import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=c2c6d73a';
-import { JOURNEYS, variantOf } from '../adapt.js?v=c2c6d73a';
+import { h, chapterNo } from '../util.js?v=3e19fd9c';
+import { reviewOrder, loadContent, lessonTemplates } from '../engine.js?v=3e19fd9c';
+import { cfg, localKey } from '../config.js?v=3e19fd9c';
+import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=3e19fd9c';
+import { JOURNEYS, variantOf } from '../adapt.js?v=3e19fd9c';
+import { freshPage } from '../fresh.js?v=3e19fd9c';
+// kit 0.3.14: an old cached review page reloads once to the server's newer one
+await freshPage(import.meta.url, 'src/review/page.js');
 
 const root = document.getElementById('review');
 const content = await loadContent(new URL('../', import.meta.url).href); // kit.json, then the content, both asked fresh on every load (FX3: "{ch5}" -> 6, as in the lesson)

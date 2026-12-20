@@ -9,48 +9,49 @@
 // screen of every chapter in order, nothing is tracked or saved (no SCORM calls, no localStorage
 // writes; the state lives in memory and starts empty), and a slim review toolbar (src/review/) shows
 // the screen's id, template, chapter and word count. Works with ?screen=ID.
-import { h, fmt, chapterNo, resolveChapterRefs, mergeDefaults } from './util.js?v=c2c6d73a';
-import { createZones } from './zones.js?v=c2c6d73a';
-import { createMenu, openDialog } from './menu.js?v=c2c6d73a';
-import { initTooltips, applyTerms } from './tooltip.js?v=c2c6d73a';
-import { loadState, saveState, clearState, emptyState, decode } from './state.js?v=c2c6d73a';
-import { decision } from './templates/decision.js?v=c2c6d73a';
-import { input } from './templates/input.js?v=c2c6d73a';
-import { sortDeck } from './templates/sortdeck.js?v=c2c6d73a';
-import { bpmn } from './templates/bpmn.js?v=c2c6d73a';
-import { flags } from './templates/flags.js?v=c2c6d73a';
-import { explorer } from './templates/explorer.js?v=c2c6d73a';
-import { video } from './templates/video.js?v=c2c6d73a';
-import { handoff } from './templates/handoff.js?v=c2c6d73a';
-import { check } from './templates/check.js?v=c2c6d73a';
-import { result } from './templates/result.js?v=c2c6d73a';
-import { end } from './templates/end.js?v=c2c6d73a';
-import { title, moduleMap, goals, warmup, opener, deliverable, concept, keyParts, keyColumns } from './templates/intro.js?v=c2c6d73a';
-import { createGhost, stopGhost } from './ghost.js?v=c2c6d73a';
-import { createTracking } from './tracking/index.js?v=c2c6d73a';
-import { describe } from './tracking/describe.js?v=c2c6d73a';
-import { createCoach } from './coach/coach.js?v=c2c6d73a';
-import { LEVELS, JOURNEYS, tally, levelAt, variantOf } from './adapt.js?v=c2c6d73a';
-import { bring, workbookStop, questionTiles, questionCards, dimensionMap, goalCards, closing } from './templates/dm.js?v=c2c6d73a';
-import { checklist, revealTable, quiz, client, stages, builder, caseFile, twoCols, podcast, poll, funnelCalc, dataTable, infographic, homeStop, call } from './templates/dm2.js?v=c2c6d73a';
+import { h, fmt, chapterNo, resolveChapterRefs, mergeDefaults } from './util.js?v=3e19fd9c';
+import { createZones } from './zones.js?v=3e19fd9c';
+import { createMenu, openDialog } from './menu.js?v=3e19fd9c';
+import { initTooltips, applyTerms } from './tooltip.js?v=3e19fd9c';
+import { loadState, saveState, clearState, emptyState, decode } from './state.js?v=3e19fd9c';
+import { decision } from './templates/decision.js?v=3e19fd9c';
+import { input } from './templates/input.js?v=3e19fd9c';
+import { sortDeck } from './templates/sortdeck.js?v=3e19fd9c';
+import { bpmn } from './templates/bpmn.js?v=3e19fd9c';
+import { flags } from './templates/flags.js?v=3e19fd9c';
+import { explorer } from './templates/explorer.js?v=3e19fd9c';
+import { video } from './templates/video.js?v=3e19fd9c';
+import { handoff } from './templates/handoff.js?v=3e19fd9c';
+import { check } from './templates/check.js?v=3e19fd9c';
+import { result } from './templates/result.js?v=3e19fd9c';
+import { end } from './templates/end.js?v=3e19fd9c';
+import { title, moduleMap, goals, warmup, opener, deliverable, concept, keyParts, keyColumns } from './templates/intro.js?v=3e19fd9c';
+import { createGhost, stopGhost } from './ghost.js?v=3e19fd9c';
+import { createTracking } from './tracking/index.js?v=3e19fd9c';
+import { describe } from './tracking/describe.js?v=3e19fd9c';
+import { createCoach } from './coach/coach.js?v=3e19fd9c';
+import { LEVELS, JOURNEYS, tally, levelAt, variantOf } from './adapt.js?v=3e19fd9c';
+import { bring, workbookStop, questionTiles, questionCards, dimensionMap, goalCards, closing } from './templates/dm.js?v=3e19fd9c';
+import { checklist, revealTable, quiz, client, stages, builder, caseFile, twoCols, podcast, poll, funnelCalc, dataTable, infographic, homeStop, call } from './templates/dm2.js?v=3e19fd9c';
 // kit 0.2.9: four types first built for EAI M2 L3 (CATALOG.md: highlight, spotCard, voices, gauge)
-import { highlight } from './templates/highlight.js?v=c2c6d73a';
-import { spotCard } from './templates/spotcard.js?v=c2c6d73a';
-import { voices } from './templates/voices.js?v=c2c6d73a';
-import { gauge } from './templates/gauge.js?v=c2c6d73a';
+import { highlight } from './templates/highlight.js?v=3e19fd9c';
+import { spotCard } from './templates/spotcard.js?v=3e19fd9c';
+import { voices } from './templates/voices.js?v=3e19fd9c';
+import { gauge } from './templates/gauge.js?v=3e19fd9c';
 // kit 0.2.10: the podcast stage (CATALOG.md: podcastStage)
-import { podcastStage } from './templates/podcastStage.js?v=c2c6d73a';
+import { podcastStage } from './templates/podcastStage.js?v=3e19fd9c';
 // kit 0.2.11: the reveal game (CATALOG.md: revealGame)
-import { revealGame } from './templates/revealGame.js?v=c2c6d73a';
+import { revealGame } from './templates/revealGame.js?v=3e19fd9c';
 // kit 0.3.7: the table that opens, new look (CATALOG.md: openTable)
-import { openTable } from './templates/openTable.js?v=c2c6d73a';
+import { openTable } from './templates/openTable.js?v=3e19fd9c';
 // kit 0.3.10: the learner's case card (CATALOG.md: caseCard; CRK-21)
-import { caseCard } from './templates/caseCard.js?v=c2c6d73a';
-import { loadConfig, cfg } from './config.js?v=c2c6d73a';
-import { shell } from './templates/stage.js?v=c2c6d73a';
-import { registerWords } from './review/words.js?v=c2c6d73a';
-import { createSfx } from './sfx.js?v=c2c6d73a';
-import { chapterMinutes } from './estimate.js?v=c2c6d73a';
+import { caseCard } from './templates/caseCard.js?v=3e19fd9c';
+import { loadConfig, cfg } from './config.js?v=3e19fd9c';
+import { shell } from './templates/stage.js?v=3e19fd9c';
+import { registerWords } from './review/words.js?v=3e19fd9c';
+import { createSfx } from './sfx.js?v=3e19fd9c';
+import { chapterMinutes } from './estimate.js?v=3e19fd9c';
+import { stepOf } from './steps.js?v=3e19fd9c';
 
 const STAGE_W = 1280, STAGE_H = 720;
 // kit 0.3.9: where each course's cover photo is framed on the title screen (the approved DM M2 L2 and EAI M2 L3 titles)
@@ -294,7 +295,7 @@ class Lesson {
       // The toolbar is a dynamic import: src/review/ stays out of the SCORM package (no toolbar there).
       const jump = q.get('screen');
       this.go(jump && this.screens[jump] ? jump : this.order[0]);
-      import('./review/toolbar.js?v=c2c6d73a').then((m) => { this.toolbar = m.createToolbar(this); this.toolbar.show(this.current); }).catch(() => {});
+      import('./review/toolbar.js?v=3e19fd9c').then((m) => { this.toolbar = m.createToolbar(this); this.toolbar.show(this.current); }).catch(() => {});
       return;
     }
     if (q.get('reset') === '1') { clearState(); this.state = emptyState(); }
@@ -463,7 +464,7 @@ class Lesson {
     const ids = this.chapters.find((c) => c.id === nx.chapter)?.screens || [];
     let k = ids.indexOf(nx.id);
     while (k > 0 && this.screens[ids[k]]?.step?.join) k -= 1;
-    const verb = this.screens[ids[k]]?.step?.verb;
+    const verb = this.screens[ids[k]] ? stepOf(this.screens[ids[k]]).verb : ''; // (kit 0.3.15: the action word)
     return verb ? fmt(f.upNext, { what: verb }) : '';
   }
 
@@ -797,10 +798,13 @@ class Lesson {
     const chapter = screen && this.chapters.find((c) => c.id === screen.chapter);
     if (!chapter) return;
     const groups = [];
+    // kit 0.3.15: every step is an action from one list with one icon (src/steps.js); consecutive screens with the same
+    // action, or a screen marked join, are one step
     chapter.screens.filter((sid) => this.screens[sid]).forEach((sid) => {
-      const st = this.screens[sid].step || {};
-      if (st.join && groups.length) groups[groups.length - 1].ids.push(sid);
-      else groups.push({ verb: st.verb || '', icon: st.icon || 'decide', ids: [sid] });
+      const st = stepOf(this.screens[sid]);
+      const last = groups[groups.length - 1];
+      if (last && (st.join || last.verb === st.verb)) last.ids.push(sid);
+      else groups.push({ verb: st.verb, icon: st.icon, ids: [sid] });
     });
     const done = this.doneSet();
     const ci = groups.findIndex((g) => g.ids.includes(this.current));
@@ -823,7 +827,7 @@ class Lesson {
     let step = '';
     if (screen) {
       const ids = (this.chapters.find((c) => c.id === hereId)?.screens || []).filter((sid) => this.screens[sid]);
-      for (let k = ids.indexOf(this.current); k >= 0; k--) { const st = this.screens[ids[k]].step; if (st?.verb && !st.join) { step = st.verb; break; } }
+      for (let k = ids.indexOf(this.current); k >= 0; k--) { const st = stepOf(this.screens[ids[k]]); if (!st.join) { step = st.verb; break; } }
     }
     return {
       chapters: p.chapters.map(({ c, status, clickable }) => {

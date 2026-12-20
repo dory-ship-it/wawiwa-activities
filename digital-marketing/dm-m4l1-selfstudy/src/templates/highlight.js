@@ -17,10 +17,10 @@
 // targets [{ id, text, card }] (the sentences; card: the line on the card), card { title, sub, rows: [{ marker } or
 // { label, value }] }, model { link, title, sub, close, rows: [{ label, value }] }, feedback { correct }, hint.
 // (feedback.retry is no longer read since 0.2.12: the first Check's line is built from ui.highlight.)
-import { h, fmt, reducedMotion } from '../util.js?v=c2c6d73a';
-import { glyph } from '../icons.js?v=c2c6d73a';
-import { frame } from '../templates/stage.js?v=c2c6d73a';
-import { checkButton } from '../templates/decision.js?v=c2c6d73a';
+import { h, fmt, reducedMotion } from '../util.js?v=3e19fd9c';
+import { glyph } from '../icons.js?v=3e19fd9c';
+import { frame } from '../templates/stage.js?v=3e19fd9c';
+import { checkButton } from '../templates/decision.js?v=3e19fd9c';
 
 const NS = 'http://www.w3.org/2000/svg';
 // the highlighter, drawn: a coloured cap, the navy body with a coloured band, the chisel tip (colours from CSS)

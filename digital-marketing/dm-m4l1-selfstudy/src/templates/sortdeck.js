@@ -22,11 +22,11 @@
 // screen.mode "instant" (0.1.0's behaviour, kept for older lessons; tools/check.mjs warns): every drop judged at once,
 // a wrong drop red for a moment and back to the deck with its line, a card wrong twice moved to its right pile;
 // tracking: each card's FIRST pile, one retry with the final piles when any first drop was wrong.
-import { h, fmt, reducedMotion } from '../util.js?v=c2c6d73a';
-import { glyph, icon } from '../icons.js?v=c2c6d73a';
-import { frame } from './stage.js?v=c2c6d73a';
-import { dragDrop } from '../drag.js?v=c2c6d73a';
-import { checkButton } from './decision.js?v=c2c6d73a';
+import { h, fmt, reducedMotion } from '../util.js?v=3e19fd9c';
+import { glyph, icon } from '../icons.js?v=3e19fd9c';
+import { frame } from './stage.js?v=3e19fd9c';
+import { dragDrop } from '../drag.js?v=3e19fd9c';
+import { checkButton } from './decision.js?v=3e19fd9c';
 
 const keyOf = (c) => String(c.id ?? c.n);
 const WRONG_MS = 750;

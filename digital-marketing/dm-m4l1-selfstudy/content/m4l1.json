@@ -560,8 +560,7 @@
       "chapter": "ch1",
       "template": "title",
       "step": {
-        "verb": "Start",
-        "icon": "start"
+        "verb": "Start"
       },
       "presentation": true,
       "coach": {
@@ -585,8 +584,7 @@
       "chapter": "ch1",
       "template": "moduleMap",
       "step": {
-        "verb": "Where you are",
-        "icon": "map"
+        "verb": "Start"
       },
       "presentation": true,
       "coach": {
@@ -651,8 +649,7 @@
       "chapter": "ch1",
       "template": "video",
       "step": {
-        "verb": "Watch",
-        "icon": "watch"
+        "verb": "Watch"
       },
       "coach": {
         "kind": "idea",
@@ -708,8 +705,7 @@
       "chapter": "ch1",
       "template": "openTable",
       "step": {
-        "verb": "Bring",
-        "icon": "folder"
+        "verb": "Explore"
       },
       "coach": {
         "kind": "practice",
@@ -807,8 +803,7 @@
       "chapter": "ch1",
       "template": "goals",
       "step": {
-        "verb": "Goals",
-        "icon": "goals"
+        "verb": "Read"
       },
       "presentation": true,
       "coach": {
@@ -870,8 +865,7 @@
       "chapter": "ch2",
       "template": "opener",
       "step": {
-        "verb": "Overview",
-        "icon": "overview"
+        "verb": "Read"
       },
       "presentation": true,
       "coach": {
@@ -913,8 +907,7 @@
       "chapter": "ch2",
       "template": "adDeciders",
       "step": {
-        "verb": "Three deciders",
-        "icon": "user"
+        "verb": "Explore"
       },
       "coach": {
         "kind": "idea",
@@ -1036,8 +1029,7 @@
       "chapter": "ch2",
       "template": "sortDeck",
       "step": {
-        "verb": "Sort",
-        "icon": "sort"
+        "verb": "Sort"
       },
       "coach": {
         "kind": "practice",
@@ -1203,8 +1195,7 @@
       "chapter": "ch2",
       "template": "dimensionMap",
       "step": {
-        "verb": "Six steps",
-        "icon": "list"
+        "verb": "Learn"
       },
       "presentation": false,
       "coach": {
@@ -1304,8 +1295,7 @@
       "chapter": "ch3",
       "template": "opener",
       "step": {
-        "verb": "Overview",
-        "icon": "overview"
+        "verb": "Read"
       },
       "presentation": true,
       "coach": {
@@ -1345,8 +1335,7 @@
       "template": "revealGame",
       "mechanic": "memory",
       "step": {
-        "verb": "Pairs",
-        "icon": "explore"
+        "verb": "Match"
       },
       "coach": {
         "kind": "idea",
@@ -1573,8 +1562,7 @@
       "template": "quiz",
       "variant": "pair",
       "step": {
-        "verb": "Name it",
-        "icon": "decide"
+        "verb": "Choose"
       },
       "coach": {
         "kind": "practice",
@@ -1807,8 +1795,7 @@
       "chapter": "ch4",
       "template": "opener",
       "step": {
-        "verb": "Overview",
-        "icon": "overview"
+        "verb": "Read"
       },
       "presentation": true,
       "coach": {
@@ -1850,8 +1837,7 @@
       "chapter": "ch4",
       "template": "toolTabs",
       "step": {
-        "verb": "Nine tools",
-        "icon": "explore"
+        "verb": "Explore"
       },
       "coach": {
         "kind": "idea",
@@ -2027,8 +2013,7 @@
       "variant": "table",
       "neutral": true,
       "step": {
-        "verb": "Five questions",
-        "icon": "help-circle"
+        "verb": "Compare"
       },
       "coach": {
         "kind": "idea",
@@ -2119,8 +2104,7 @@
       "template": "decision",
       "variant": "fields",
       "step": {
-        "verb": "Pick the tool",
-        "icon": "decide"
+        "verb": "Choose"
       },
       "coach": {
         "kind": "practice",
@@ -2246,8 +2230,7 @@
       "chapter": "ch5",
       "template": "opener",
       "step": {
-        "verb": "Overview",
-        "icon": "overview"
+        "verb": "Read"
       },
       "presentation": true,
       "coach": {
@@ -2289,8 +2272,7 @@
       "chapter": "ch5",
       "template": "peopleGuess",
       "step": {
-        "verb": "Guess",
-        "icon": "guess"
+        "verb": "Guess"
       },
       "coach": {
         "kind": "idea",
@@ -2386,8 +2368,7 @@
       "chapter": "ch5",
       "template": "video",
       "step": {
-        "verb": "Watch",
-        "icon": "watch"
+        "verb": "Watch"
       },
       "coach": {
         "kind": "idea",
@@ -2443,8 +2424,7 @@
       "chapter": "ch5",
       "template": "searchTerms",
       "step": {
-        "verb": "Flag",
-        "icon": "flag"
+        "verb": "Mark"
       },
       "coach": {
         "kind": "practice",
@@ -2596,8 +2576,7 @@
       "variant": "figure",
       "neutral": true,
       "step": {
-        "verb": "Decide",
-        "icon": "decide"
+        "verb": "Decide"
       },
       "coach": {
         "kind": "idea",
@@ -2665,8 +2644,7 @@
       "chapter": "ch5",
       "template": "openTable",
       "step": {
-        "verb": "The map",
-        "icon": "map"
+        "verb": "Map"
       },
       "coach": {
         "kind": "idea",
@@ -2781,8 +2759,7 @@
       "template": "decision",
       "variant": "rounds",
       "step": {
-        "verb": "Illusion?",
-        "icon": "eye"
+        "verb": "Spot"
       },
       "coach": {
         "kind": "practice",
@@ -2930,8 +2907,7 @@
       "chapter": "ch6",
       "template": "opener",
       "step": {
-        "verb": "Overview",
-        "icon": "overview"
+        "verb": "Read"
       },
       "presentation": true,
       "coach": {
@@ -2975,8 +2951,7 @@
       "template": "gallery",
       "variant": "room",
       "step": {
-        "verb": "Attract",
-        "icon": "explore"
+        "verb": "Play"
       },
       "coach": {
         "kind": "practice",
@@ -3237,8 +3212,7 @@
       "chapter": "ch6",
       "template": "video",
       "step": {
-        "verb": "SEO film",
-        "icon": "play"
+        "verb": "Watch"
       },
       "coach": {
         "kind": "idea",
@@ -3363,7 +3337,8 @@
         "instruction",
         "the two stop questions (from the films session, built from s53 and s54)",
         "the stop feedback lines"
-      ]
+      ],
+      "taughtBy": "G1"
     },
     {
       "id": "G2",
@@ -3371,8 +3346,7 @@
       "template": "gallery",
       "variant": "room",
       "step": {
-        "verb": "Convert",
-        "icon": "sketch"
+        "verb": "Play"
       },
       "coach": {
         "kind": "practice",
@@ -3631,8 +3605,7 @@
       "chapter": "ch6",
       "template": "pageMarks",
       "step": {
-        "verb": "The page",
-        "icon": "flag"
+        "verb": "Mark"
       },
       "coach": {
         "kind": "practice",
@@ -3853,8 +3826,7 @@
       "template": "gallery",
       "variant": "room",
       "step": {
-        "verb": "Keep",
-        "icon": "chart-line"
+        "verb": "Play"
       },
       "coach": {
         "kind": "practice",
@@ -4121,8 +4093,7 @@
       "chapter": "ch6",
       "template": "video",
       "step": {
-        "verb": "Analyst film",
-        "icon": "watch"
+        "verb": "Watch"
       },
       "coach": {
         "kind": "idea",
@@ -4176,8 +4147,7 @@
       "template": "gallery",
       "variant": "exit",
       "step": {
-        "verb": "Exit",
-        "icon": "check-circle"
+        "verb": "Reflect"
       },
       "presentation": true,
       "coach": {
@@ -4234,8 +4204,7 @@
       "chapter": "ch7",
       "template": "opener",
       "step": {
-        "verb": "Overview",
-        "icon": "overview"
+        "verb": "Read"
       },
       "presentation": true,
       "coach": {
@@ -4278,8 +4247,7 @@
       "chapter": "ch7",
       "template": "deliverable",
       "step": {
-        "verb": "The brief",
-        "icon": "write"
+        "verb": "Plan"
       },
       "presentation": true,
       "coach": {
@@ -4330,8 +4298,7 @@
       "template": "openTable",
       "variant": "rows",
       "step": {
-        "verb": "Example",
-        "icon": "map"
+        "verb": "Learn"
       },
       "coach": {
         "kind": "idea",
@@ -4492,8 +4459,7 @@
       "chapter": "ch7",
       "template": "workbookStop",
       "step": {
-        "verb": "Workbook",
-        "icon": "workbook"
+        "verb": "Workbook"
       },
       "minutes": 22,
       "coach": {
@@ -4550,8 +4516,7 @@
       "template": "decision",
       "variant": "selfcheck",
       "step": {
-        "verb": "Done?",
-        "icon": "check-circle"
+        "verb": "Review"
       },
       "coach": {
         "kind": "review",
@@ -4684,8 +4649,7 @@
       "template": "closing",
       "variant": "quote",
       "step": {
-        "verb": "Close",
-        "icon": "goals"
+        "verb": "Read"
       },
       "presentation": true,
       "endOfChapter": true,
@@ -4714,8 +4678,7 @@
       "template": "homeStop",
       "locked": "homeStop",
       "step": {
-        "verb": "Home practice",
-        "icon": "document"
+        "verb": "Homework"
       },
       "minutes": 2,
       "coach": {
@@ -4776,8 +4739,7 @@
       "template": "result",
       "presentation": true,
       "step": {
-        "verb": "Score",
-        "icon": "gauge"
+        "verb": "Finish"
       },
       "coach": {
         "kind": "review",
@@ -4815,8 +4777,7 @@
       "chapter": "ch7",
       "template": "end",
       "step": {
-        "verb": "Finish",
-        "icon": "finish"
+        "verb": "Finish"
       },
       "presentation": true,
       "coach": {

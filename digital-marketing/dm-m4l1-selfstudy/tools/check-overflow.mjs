@@ -95,7 +95,9 @@ const measure = (page) => page.evaluate(() => {
         // (a control that takes no pointer by design is the keyboard's way in: the reveal game's keys, over its canvas)
         && getComputedStyle(el).pointerEvents !== 'none');
     for (const el of controls) {
-      const r = el.getBoundingClientRect();
+      // (an inline control that wraps over lines, a highlight sentence: its box's centre can lie on another line; take its
+      // first line's centre)
+      const r = el.getClientRects()[0] || el.getBoundingClientRect();
       if (r.width < 8 || r.height < 8) continue;
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
       if (x < S.left || x > S.right || y < S.top || y > S.bottom) continue;
