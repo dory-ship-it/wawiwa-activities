@@ -1893,10 +1893,10 @@
           "url": "gemini.google.com",
           "color": "var(--m4-fav-1)",
           "photo": {
-            "src": "assets/img/m4l1/deck/s21-gemini.png",
-            "position": "50% 0%",
-            "alt": "General assistants: a capture from the deck",
-            "fit": "bar"
+            "src": "assets/img/m4l1/deck/gemini-home.png",
+            "position": "50% 50%",
+            "alt": "Gemini’s start page: Hi, I’m Gemini. Where should we start?",
+            "source": "screen capture of gemini.google.com (signed out, English), 21 Dec 2026"
           }
         },
         {
@@ -3648,7 +3648,7 @@
               "Turn the call into a summary, next steps with owners and dates, and a one-page brief.",
               "Draft the Q4 plan presentation, with one slide on what competitors charge."
             ],
-            "note": "02:47 Maya: “Six thousand pounds a month for October to December.”",
+            "note": "From the call, Maya (the client), at 02:47: “Six thousand pounds a month for October to December.”",
             "headline": "A 41-minute call just ended.",
             "line": "The client expects a summary today and a Q4 plan next week.",
             "short": [
@@ -3693,20 +3693,22 @@
             "alt": "An account manager on a client call, taking notes",
             "position": "50% 22%"
           },
-          "call": {
+          "pin": {
+            "x": 1192,
+            "y": 379
+          },
+          "short": "Accounts",
+          "callOff": {
             "src": "assets/audio/maya-call-v1.mp3",
             "captions": "assets/audio/maya-call-v1.en.vtt",
             "prompt": "Listen to the call first: Maya, the client, with Dana and Tom.",
             "play": "Play the call (1:24)",
             "pause": "Pause",
             "again": "Play again",
-            "read": "Read the call"
-          },
-          "pin": {
-            "x": 1192,
-            "y": 379
-          },
-          "short": "Accounts"
+            "read": "Read the call",
+            "title": "The planning call",
+            "$comment": "Taken off the desk 21 Dec 2026: Noy asked if the calls are needed; not needed to answer, it crowded the desk. The quote stays as the note. Rename back to call to restore."
+          }
         }
       ],
       "backLabel": "Back to the floor",
@@ -3807,7 +3809,10 @@
         "s69"
       ],
       "tasksLabel": "Your two tasks",
-      "sortLabel": "Who does each part?"
+      "sortLabel": "Who does each part?",
+      "zoomLabel": "Enlarge",
+      "closeLabel": "Close",
+      "callBackLabel": "Back to the tasks"
     },
     {
       "id": "E2",

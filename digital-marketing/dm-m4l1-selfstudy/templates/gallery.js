@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=7d65f981';
-import { glyph, icon } from '../src/icons.js?v=7d65f981';
-import { dragDrop } from '../src/drag.js?v=7d65f981';
-import { checkButton } from '../src/templates/decision.js?v=7d65f981';
+import { h, fmt } from '../src/util.js?v=e8cf8aa4';
+import { glyph, icon } from '../src/icons.js?v=e8cf8aa4';
+import { dragDrop } from '../src/drag.js?v=e8cf8aa4';
+import { checkButton } from '../src/templates/decision.js?v=e8cf8aa4';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -175,13 +175,13 @@ export const gallery = {
       else ctx.need(screen.needLabel || ui.footer.need?.default);
     }
     function showRoom() {
-      stopCall();
+      stopCall(); callSheet?.remove(); callSheet = null;
       scene.dataset.view = 'room'; dock.hidden = true; cur = -1;
       paintRoom();
       const next = frameBtns.find((b) => b.dataset.state !== 'done') || frameBtns[0];
       next.focus({ preventScroll: true });
     }
-    let callAudio = null;
+    let callAudio = null, callSheet = null;
     const stopCall = () => { if (callAudio) { callAudio.pause(); } };
     function callPlayer(cl) {
       const audio = new Audio(cl.src); audio.preload = 'none'; callAudio = audio;
@@ -215,6 +215,17 @@ export const gallery = {
         if (c && line.textContent !== c.text) line.textContent = c.text;
       });
       // (the whole call opens in place of the tasks, so the frame never overflows)
+      if (floor) {
+        // (Noy, 21 Dec 2026: "you can hardly see the calls, the script is almost transparent") on the floor the call's text
+        // opens as a white page over the work panel, the lines in reading size; "Back to the tasks" closes it
+        const back = h('button', { class: 'm4-dk-callback', type: 'button' }, screen.callBackLabel);
+        all.hidden = false;
+        const page = h('div', { class: 'm4-dk-callsheet', hidden: true, role: 'region', 'aria-label': cl.read }, h('div', { class: 'm4-dk-callhead' }, h('b', {}, cl.title || cl.read), back), all);
+        callSheet?.remove(); callSheet = page; closeView.append(page);
+        more.addEventListener('click', async () => { await loadCues(); page.hidden = false; more.setAttribute('aria-expanded', 'true'); back.focus({ preventScroll: true }); });
+        back.addEventListener('click', () => { page.hidden = true; more.setAttribute('aria-expanded', 'false'); more.focus({ preventScroll: true }); });
+        return h('div', { class: 'm4-gal-call m4-dk-call' }, h('div', { class: 'm4-gal-callrow' }, btn, bar), line, more);
+      }
       more.addEventListener('click', async () => { await loadCues(); const open = all.hidden; all.hidden = !open; more.setAttribute('aria-expanded', String(open)); const art = more.closest('.m4-gal-art'); if (art) art.dataset.reading = String(open); });
       return h('div', { class: 'm4-gal-call' }, h('div', { class: 'm4-gal-callrow' }, btn, bar), line, more, all);
     }
@@ -337,13 +348,23 @@ export const gallery = {
     function deskReveal(f, clean) {
       const r = f.reveal;
       bigFrame.dataset.lit = 'false';
-      mat.replaceChildren(deskPic(f));
+      // (Noy, 21 Dec 2026: "the picture is really small, the caption runs over it") after the deciding Check the limit and the
+      // check sit on the photo card; the capture takes the whole panel, and a click opens it full size
+      const pic = h('div', { class: 'm4-dk-pic' });
+      pic.style.backgroundImage = `url(${f.art.src})`; if (f.art.position) pic.style.backgroundPosition = f.art.position;
+      pic.append(h('div', { class: 'm4-dk-in m4-dk-in-rev' }, h('span', { class: 'm4-dk-k' }, `${f.role} · ${f.business}`),
+        h('div', { class: 'm4-gal-card m4-gal-limit' }, h('span', { class: 'm4-gal-k' }, screen.limitLabel), h('p', {}, r.limit)),
+        h('div', { class: 'm4-gal-card m4-gal-check' }, h('span', { class: 'm4-gal-k' }, screen.checkLabel), h('p', {}, r.check))));
+      mat.replaceChildren(pic);
       const line = clean === null ? null : h('p', { class: 'm4-gal-ok m4-dk-ok', dataset: { clean: String(clean) } }, h('span', { class: 'm4-gal-okdisc', 'aria-hidden': 'true' }, glyph(clean ? 'g-check' : 'g-arrow', { size: 16 })), clean ? screen.matchLine : screen.shownLine);
       const answers = clean === false ? h('ol', { class: 'm4-dk-keyans' }, screen.questions.map((q) => h('li', {}, h('b', {}, (q.short || q.label) + ': '), f.answers.find((a) => a.q === q.id).text))) : null;
-      side.replaceChildren(h('div', { class: 'm4-dk-pan m4-dk-rev' }, line, answers, revealArt(f),
-        h('div', { class: 'm4-dk-two' },
-          h('div', { class: 'm4-gal-card m4-gal-limit' }, h('span', { class: 'm4-gal-k' }, screen.limitLabel), h('p', {}, r.limit)),
-          h('div', { class: 'm4-gal-card m4-gal-check' }, h('span', { class: 'm4-gal-k' }, screen.checkLabel), h('p', {}, r.check)))));
+      const art = revealArt(f);
+      art.querySelectorAll('img').forEach((img) => {
+        const b = h('button', { class: 'm4-dk-zoomable', type: 'button', 'aria-label': screen.zoomLabel + ': ' + img.alt });
+        img.replaceWith(b); b.append(img, h('span', { class: 'm4-dk-zoomhint', 'aria-hidden': 'true' }, screen.zoomLabel));
+        b.addEventListener('click', () => zoom(img));
+      });
+      side.replaceChildren(h('div', { class: 'm4-dk-pan m4-dk-rev' }, line, answers, art));
       say([clean === null ? '' : clean ? screen.matchLine : screen.shownLine, r.limit].join(' '));
       if (done.size === screen.frames.length && !saved.answered && !ctx.revisit) {
         saved.answered = true;
@@ -353,6 +374,16 @@ export const gallery = {
         ctx.flags.set('g', JSON.stringify({ done: [...done], right: rightAt, answered: true }));
       }
       backBtn.focus({ preventScroll: true });
+    }
+    // a capture full size over the scene; a click or Esc closes it
+    function zoom(img) {
+      const big = h('img', { src: img.src, alt: img.alt });
+      const close = h('button', { class: 'm4-dk-zclose', type: 'button' }, screen.closeLabel);
+      const layer = h('div', { class: 'm4-dk-zoom', role: 'dialog', 'aria-modal': 'true', 'aria-label': img.alt }, big, close);
+      const shut = () => { layer.remove(); document.removeEventListener('keydown', esc); };
+      const esc = (e) => { if (e.key === 'Escape') shut(); };
+      layer.addEventListener('click', shut); document.addEventListener('keydown', esc);
+      scene.append(layer); close.focus({ preventScroll: true });
     }
     function deskCheck() {
       const f = frameOf(cur);

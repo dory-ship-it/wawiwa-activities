@@ -52,7 +52,7 @@
   /* the gallery (G1 to G4) */
   --m4-gal-dark: #222222; --m4-gal-ink: #2B3138; --m4-gal-ink2: #3D444B; --m4-gal-paper: #FBFAF7; --m4-gal-frame: #141414;
   --m4-gal-dash: #B9B2A5; --m4-gal-on-dark: #E8EEF1; --m4-gal-amber: #B07A1E; --m4-gal-cream: #FFF8EA;  /* round 4 (Noy's live notes): the paper map (F2) */
-  --m4-pen: #E8604C; --m4-xl-green: #107C41; --m4-xl-head: #1E3A52; --m4-mf-gap: #FFF4C2; --m4-mf-gapline: #E0B400; --m4-mf-ok: #E6F4EA; --m4-mf-okink: #137333; --m4-paper: #FFF6C7; --m4-note-line: #B9CFE3; --m4-note-margin: #E39A92; --m4-sticky: #FFE98A; --m4-sticky-ink: #3B3214; --m4-box: #9AA4AA; --m4-dash: #D8D0BF;
+  --m4-pen: #E8604C; --m4-dk-strip: #0E2231; --m4-xl-green: #107C41; --m4-xl-head: #1E3A52; --m4-mf-gap: #FFF4C2; --m4-mf-gapline: #E0B400; --m4-mf-ok: #E6F4EA; --m4-mf-okink: #137333; --m4-paper: #FFF6C7; --m4-note-line: #B9CFE3; --m4-note-margin: #E39A92; --m4-sticky: #FFE98A; --m4-sticky-ink: #3B3214; --m4-box: #9AA4AA; --m4-dash: #D8D0BF;
   --m4-fav-6: #0C6EFC; --m4-fav-7: #188038; --m4-fav-8: #FF4F00; --m4-fav-9: #FBBC04;  --m4-dec-on: #0F2433;
 }
 /* m4-ad: the adDeciders screen (templates/adDeciders.js): one 1280 x 720 scene under the head */
@@ -493,17 +493,13 @@ html .w-sheet[data-tone="dark"] .w-head .w-context { color: var(--m4-w-white); }
 .m4-gal[data-kind="floor"] .m4-gal-col { left: 508px; top: 146px; width: 708px; }
 .m4-gal[data-kind="floor"] .m4-gal-back { position: absolute; left: -444px; top: -46px; }
 .m4-dk-pic { position: relative; width: 100%; height: 100%; background: center / cover no-repeat; }
-.m4-dk-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(8, 22, 33, 0) 30%, rgba(8, 22, 33, .93) 76%); pointer-events: none; }
-.m4-dk-in { position: absolute; left: 24px; right: 24px; bottom: 22px; z-index: 1; height: auto; gap: 8px; padding: 0; color: var(--m4-w-white); }
-.m4-gal[data-kind="floor"] .m4-dk-in { padding: 0; }
-.m4-dk-k { font: 800 14px var(--wl-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--wl-aqua-text); }
+.m4-dk-pic::after { content: none; }
+.m4-dk-in { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: auto; gap: 8px; padding: 18px 24px 20px; background: var(--m4-dk-strip); color: var(--m4-w-white); }
+.m4-gal[data-kind="floor"] .m4-dk-in { padding: 18px 24px 20px; }
+.m4-dk-k { font: 800 14px var(--wl-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--m4-w-white); }
 .m4-dk-in h2 { margin: 0; font: 800 30px/1.1 var(--wl-font-ui); color: var(--m4-w-white); }
 .m4-dk-in > p { margin: 0; font: 400 18px/1.4 var(--wl-font-ui); color: var(--m4-w-white); }
-.m4-dk-in .m4-gal-call { background: none; padding: 0; margin-top: 6px; }
-.m4-dk-in .m4-gal-callline { color: var(--m4-w-white); }
-.m4-dk-in .m4-gal-callmore { color: var(--m4-w-white); }
 .m4-dk-in[data-reading="true"] h2, .m4-dk-in[data-reading="true"] > p { display: none; }
-.m4-dk-in .m4-gal-calltext { max-height: 300px; overflow-y: auto; color: var(--m4-w-white); }
 .m4-dk-pan { box-sizing: border-box; height: 466px; padding: 24px 28px; border-radius: 16px; background: var(--m4-w-white); box-shadow: 0 26px 60px rgba(0, 0, 0, .45); display: flex; flex-direction: column; gap: 10px; }
 .m4-dk-k2 { font: 800 14px var(--wl-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--wl-teal-ink); }
 .m4-dk-who { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--m4-g-line); }
@@ -519,21 +515,39 @@ html .w-sheet[data-tone="dark"] .w-head .w-context { color: var(--m4-w-white); }
 .m4-dk-row[data-state="right"] .m4-dk-opt[aria-pressed="true"] { background: var(--wl-teal-ink); }
 .m4-dk-opt:disabled { cursor: default; }
 .m4-gal[data-kind="floor"] .m4-gal-side { gap: 10px; }
-/* the desk after Check: the capture wide in the panel, the limit and the check side by side */
+/* the desk after Check (Noy, 21 Dec 2026): the limit and the check on the photo card; the capture fills the panel, a click
+   opens it full size; nothing overlaps (the images live in a flex row of the panel's own height) */
+.m4-dk-in-rev { gap: 10px; }
+.m4-dk-in-rev .m4-gal-card { margin: 0; box-shadow: none; border-radius: 10px; padding: 10px 14px; }
+.m4-dk-in-rev .m4-gal-card p, .m4-dk-in-rev .m4-gal-limit p { margin-top: 4px; font: 600 16px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
 .m4-dk-rev { gap: 12px; }
 .m4-dk-ok { color: var(--wl-ink); font-size: 19px; }
 .m4-dk-keyans { margin: 0; padding: 0 0 0 20px; font: 400 15px/1.35 var(--wl-font-ui); color: var(--wl-text-2); } .m4-dk-keyans b { color: var(--wl-ink); }
-.m4-dk-rev .m4-gal-art { flex: 1; min-height: 0; height: auto; padding: 0; gap: 6px; }
-.m4-dk-rev .m4-gal-imgs { grid-auto-flow: column; grid-auto-columns: 1fr; }
-.m4-dk-rev .m4-gal-imgs img { max-height: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; }
-.m4-dk-rev .m4-gal-shot[data-n="2"] .m4-gal-imgs img { max-height: 100%; }
-.m4-dk-rev .m4-gal-cap { font-size: 14px; }
-.m4-dk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: none; }
-.m4-dk-two .m4-gal-card { box-shadow: none; padding: 10px 14px; border-radius: 10px; }
-.m4-dk-two .m4-gal-card p, .m4-dk-two .m4-gal-limit p { margin-top: 4px; font: 600 15.5px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
-.m4-dk-rev .m4-gal-rcards { display: flex; flex-direction: column; gap: 6px; }
-.m4-dk-rev .m4-gal-rcard { padding: 7px 14px; }
-.m4-dk-rev .m4-gal-rcard b { font-size: 13px; } .m4-dk-rev .m4-gal-rcard span { font-size: 16px; }
+.m4-dk-rev .m4-gal-art { flex: 1; min-height: 0; height: auto; padding: 0; gap: 8px; display: flex; flex-direction: column; }
+.m4-dk-rev .m4-gal-imgs { flex: 1; min-height: 0; display: flex; gap: 12px; align-items: stretch; }
+.m4-dk-zoomable { all: unset; flex: 1 1 0; min-width: 0; position: relative; cursor: zoom-in; border: 1px solid var(--m4-g-line); border-radius: 6px; overflow: hidden; background: var(--m4-w-page); }
+.m4-dk-zoomable img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; object-position: 50% 50%; border: 0; background: transparent; }
+.m4-dk-zoomable:focus-visible { outline: 3px solid var(--wl-navy); outline-offset: 2px; }
+.m4-dk-zoomhint { position: absolute; right: 8px; bottom: 8px; padding: 3px 10px; border-radius: 7px; background: rgba(8, 22, 33, .86); color: var(--m4-w-white); font: 700 13.5px var(--wl-font-ui); }
+.m4-dk-rev .m4-gal-rcards { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.m4-dk-rev .m4-gal-rcard { padding: 9px 14px; }
+.m4-dk-rev .m4-gal-rcard b { font-size: 13.5px; } .m4-dk-rev .m4-gal-rcard span { font-size: 17px; }
+.m4-dk-rev .m4-gal-cap { flex: none; margin: 0; font: 600 15px/1.35 var(--wl-font-ui); color: var(--wl-text-2); }
+.m4-dk-zoom { position: absolute; left: 0; top: 57px; width: 1280px; height: 663px; z-index: 20; background: rgba(8, 22, 33, .92); display: flex; align-items: center; justify-content: center; padding: 24px 64px 76px; box-sizing: border-box; cursor: zoom-out; }
+.m4-dk-zoom img { max-width: 100%; max-height: 100%; object-fit: contain; background: var(--m4-w-white); border-radius: 6px; box-shadow: 0 26px 60px rgba(0, 0, 0, .5); }
+.m4-dk-zclose { all: unset; position: absolute; right: 64px; top: 20px; padding: 6px 14px; border-radius: 8px; background: var(--m4-w-white); color: var(--wl-ink); font: 700 16px var(--wl-font-ui); cursor: pointer; }
+.m4-dk-zclose:focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 2px; }
+/* the call on the photo: a white player that reads at a glance; its text opens as a white page over the panel */
+.m4-dk-in .m4-dk-call { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding: 12px 14px; border-radius: 12px; background: var(--m4-w-white); }
+.m4-dk-call .m4-gal-callline { margin: 0; font: 600 15.5px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
+.m4-dk-call .m4-gal-callmore { align-self: flex-start; color: var(--wl-navy); font: 700 15.5px var(--wl-font-ui); text-decoration: underline; }
+.m4-dk-callsheet { position: absolute; left: 508px; top: 146px; width: 708px; height: 466px; box-sizing: border-box; z-index: 6; padding: 20px 26px; border-radius: 16px; background: var(--m4-w-white); box-shadow: 0 26px 60px rgba(0, 0, 0, .45); display: flex; flex-direction: column; gap: 10px; }
+.m4-dk-callsheet[hidden] { display: none; }
+.m4-dk-callhead { display: flex; align-items: center; justify-content: space-between; }
+.m4-dk-callhead b { font: 800 22px var(--wl-font-ui); color: var(--wl-ink); }
+.m4-dk-callback { all: unset; padding: 6px 14px; border-radius: 8px; background: var(--wl-navy); color: var(--m4-w-white); font: 700 15px var(--wl-font-ui); cursor: pointer; }
+.m4-dk-callback:focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 2px; }
+.m4-dk-callsheet .m4-gal-calltext { flex: 1; min-height: 0; max-height: none; overflow-y: auto; margin: 0; padding: 0 0 0 22px; display: flex; flex-direction: column; gap: 8px; font: 400 17px/1.45 var(--wl-font-ui); color: var(--wl-ink); }
 
 /* ===== mapFill (F1): Clearview's map in the Excel look, one cell per row to complete (Noy, 21 Dec 2026, option 1) ===== */
 .m4-mf-lead { margin: -26px 0 12px; font: 400 19px/1.4 var(--wl-font-ui); color: var(--m4-w-white); }
@@ -567,3 +581,9 @@ html .w-sheet[data-tone="dark"] .w-head .w-context { color: var(--m4-w-white); }
 .m4-mf-key { margin: 10px 0 0; padding: 3px 0 3px 16px; border-left: 5px solid var(--wl-turquoise); font: 800 21px/1.3 var(--wl-font-ui); color: var(--m4-w-white); }
 .m4-mf-key[hidden] { display: none; }
 .m4-mf-key:not([hidden]) ~ .m4-mf-note, .m4-mf-note:has(~ .m4-mf-key:not([hidden])) { display: none; }
+/* F2 (Noy, 21 Dec 2026): the sticky note at the foot of the page; the feedback and the note wait until every row has its
+   answer, not a line after each click */
+.w-stage[data-styles~="paper-map"] .w-sheet > .w-band { order: 2; }
+.w-stage[data-styles~="paper-map"] .w-sheet > .w-fix-line { order: 3; margin-top: 4px; padding-block: 6px; }
+.w-stage[data-styles~="paper-map"] .w-sheet > .w-band .w-strip { padding-block: 8px; }
+.w-stage[data-styles~="paper-map"] .w-sheet:has(.w-check-row:is(:not([data-answer]), [data-answer=""])) > :is(.w-band, .w-fix-line) { display: none; }
