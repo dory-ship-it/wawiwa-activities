@@ -89,7 +89,7 @@
             ["Lesson plan (Hebrew)", "file", "1PGw33srPNkjMxuZ0DzoNVQ-4K5VUsaSK"],
             ["Module 3 folder", "folder", "1b7ihIoH3bylsonIDNfg8BSCuLz--1UkM"]
           ] },
-        { "id": "m3l2", "module": 3, "lesson": 2, "title": "Prompt Safety, Injection Awareness and Guardrails", "status": "planned",
+        { "id": "m3l2", "module": 3, "lesson": 2, "title": "Prompt Safety, Injection Awareness and Guardrails", "status": "ongoing",
           "materials": [
             ["Deck", "slides", "1xzRdImsms3Z4FieMY_b026tDgz2KYl3eZWjBP3Hm6Is"],
             ["Source deck", "file", "1ZMYSRNOGRNCX8YHHSv4_lx4VuYkyc4nt"],

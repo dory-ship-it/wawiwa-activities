@@ -201,6 +201,7 @@ function buildPrompt(c, f) {
     ``,
     `Work in this one session, films and media too, by the course's film recipe; do not open other sessions. Kit gaps go to the lessons manager.`,
     `Start where the lesson stands: stage 1 for a new lesson (the skill reads its planning folder first).`,
+    `First of all, set this lesson's hub status to "ongoing", commit that hub.json change alone, and tell Noy she can Push (PRC-29). Never set "done" yourself: when the fix rounds feel finished, propose it to Noy.`,
   ];
   return out.join('\n');
 }
