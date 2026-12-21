@@ -588,3 +588,17 @@ html .w-sheet[data-tone="dark"] .w-head .w-context { color: var(--m4-w-white); }
 .w-stage[data-styles~="paper-map"] .w-sheet > .w-fix-line { order: 3; margin-top: 4px; }
 .w-stage[data-styles~="paper-map"] .w-sheet > .w-band .w-strip { padding-block: 8px; }
 .w-stage[data-styles~="paper-map"] .w-sheet:has(.w-check-row:is(:not([data-answer]), [data-answer=""])) > :is(.w-band, .w-fix-line) { display: none; }
+/* the call (back on the desk, 21 Dec 2026): one line in the panel, then a clean page with the player and the whole text */
+.m4-dk-callline { display: flex; align-items: center; gap: 14px; }
+.m4-dk-callline > span { font: 600 15.5px/1.35 var(--wl-font-ui); color: var(--wl-text-2); }
+.m4-dk-callopen { all: unset; flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 9px; background: var(--wl-navy); color: var(--m4-w-white); font: 700 16px var(--wl-font-ui); cursor: pointer; }
+.m4-dk-callopen:focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 2px; }
+.m4-dk-callhead > div { display: flex; flex-direction: column; gap: 2px; }
+.m4-dk-callhead > div > span { font: 600 15px var(--wl-font-ui); color: var(--wl-text-2); }
+.m4-dk-callrow { display: flex; align-items: center; gap: 14px; padding: 10px 0 12px; border-bottom: 1px solid var(--m4-g-line); }
+.m4-dk-callrow .m4-gal-callbar { flex: 1; }
+.m4-dk-calltime { font: 700 15px var(--wl-font-ui); color: var(--wl-text-2); }
+.m4-dk-calllist { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 4px 6px 0 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.m4-dk-calllist li { padding: 6px 12px; border-left: 4px solid transparent; border-radius: 4px; font: 400 17px/1.45 var(--wl-font-ui); color: var(--wl-ink); }
+.m4-dk-calllist li b { font-weight: 800; }
+.m4-dk-calllist li[data-on="true"] { border-left-color: var(--wl-navy); background: var(--m4-w-sel); }

@@ -3747,21 +3747,22 @@
             "y": 379
           },
           "short": "Accounts",
-          "callOff": {
-            "src": "assets/audio/maya-call-v1.mp3",
-            "captions": "assets/audio/maya-call-v1.en.vtt",
-            "prompt": "Listen to the call first: Maya, the client, with Dana and Tom.",
-            "play": "Play the call (1:24)",
-            "pause": "Pause",
-            "again": "Play again",
-            "read": "Read the call",
-            "title": "The planning call",
-            "$comment": "Taken off the desk 21 Dec 2026: Noy asked if the calls are needed; not needed to answer, it crowded the desk. The quote stays as the note. Rename back to call to restore."
-          },
           "businessArt": {
             "src": "assets/img/m4l1/gallery/art-r9.jpg",
             "alt": "An account manager on a client call, taking notes",
             "position": "50% 22%"
+          },
+          "call": {
+            "src": "assets/audio/maya-call-v1.mp3",
+            "captions": "assets/audio/maya-call-v1.en.vtt",
+            "title": "The planning call",
+            "prompt": "A 1:24 excerpt. Maya is the client.",
+            "open": "Listen to the call",
+            "length": "1:24",
+            "play": "Play",
+            "pause": "Pause",
+            "again": "Play again",
+            "$comment": "Back on the desk 21 Dec 2026 (Noy: only if it adds and is clean): one line in the panel opens the call page over the panel."
           }
         }
       ],

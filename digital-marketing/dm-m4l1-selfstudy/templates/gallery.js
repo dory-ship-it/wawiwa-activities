@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=27daf366';
-import { glyph, icon } from '../src/icons.js?v=27daf366';
-import { dragDrop } from '../src/drag.js?v=27daf366';
-import { checkButton } from '../src/templates/decision.js?v=27daf366';
+import { h, fmt } from '../src/util.js?v=c08bebed';
+import { glyph, icon } from '../src/icons.js?v=c08bebed';
+import { dragDrop } from '../src/drag.js?v=c08bebed';
+import { checkButton } from '../src/templates/decision.js?v=c08bebed';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -314,8 +314,49 @@ export const gallery = {
       ph.style.backgroundImage = `url(${f.art.src})`; if (f.art.position) ph.style.backgroundPosition = f.art.position;
       const pic = h('div', { class: 'm4-dk-pic' }, ph);
       pic.append(h('div', { class: 'm4-gal-art m4-dk-in' }, h('span', { class: 'm4-dk-k' }, `${f.role} · ${f.business}`),
-        h('h2', {}, c.headline || c.situation), c.line ? h('p', {}, c.line) : null, f.call ? callPlayer(f.call) : null));
+        h('h2', {}, c.headline || c.situation), c.line ? h('p', {}, c.line) : null));
       return pic;
+    }
+    // (Noy, 21 Dec 2026: "only if the call adds and it is clean, accessible and good") the call as one line in the work panel:
+    // a button that opens the call's page over the panel: the player (play, progress, time) and the whole text, the line
+    // being said highlighted and kept in view, each line with its speaker. "Back to the tasks" closes it and stops the call.
+    function floorCall(cl) {
+      const audio = new Audio(cl.src); audio.preload = 'none'; callAudio = audio;
+      const fill = h('i');
+      const bar = h('span', { class: 'm4-gal-callbar', 'aria-hidden': 'true' }, fill);
+      const time = h('span', { class: 'm4-dk-calltime', 'aria-hidden': 'true' }, cl.length || '');
+      const label = h('span', {}, cl.play);
+      const play = h('button', { class: 'm4-gal-callbtn', type: 'button', 'aria-pressed': 'false' }, icon('play', { size: 18 }), label);
+      const list = h('ol', { class: 'm4-dk-calllist' });
+      const back = h('button', { class: 'm4-dk-callback', type: 'button' }, screen.callBackLabel);
+      const page = h('div', { class: 'm4-dk-callsheet', hidden: true, role: 'region', 'aria-label': cl.title },
+        h('div', { class: 'm4-dk-callhead' }, h('div', {}, h('b', {}, cl.title), h('span', {}, cl.prompt)), back),
+        h('div', { class: 'm4-gal-callrow m4-dk-callrow' }, play, bar, time), list);
+      callSheet?.remove(); callSheet = page; closeView.append(page);
+      let cues = null, items = [];
+      const loadCues = async () => {
+        if (cues) return cues;
+        const txt = await (await fetch(cl.captions)).text();
+        cues = txt.split(/\r?\n\r?\n/).map((b) => { const m = /(\d\d):(\d\d):(\d\d\.\d+) --> (\d\d):(\d\d):(\d\d\.\d+)\s*\n([\s\S]+)/.exec(b); if (!m) return null;
+          const s = (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]), e = (+m[4]) * 3600 + (+m[5]) * 60 + (+m[6]);
+          const who = (/<v ([^>]+)>/.exec(m[7]) || [])[1]; const text = m[7].replace(/<[^>]+>/g, '').trim().replace(new RegExp('^' + (who || '\\u0000') + ':\\s*'), '');
+          return { s, e, who, text }; }).filter(Boolean);
+        items = cues.map((c) => h('li', {}, c.who ? h('b', {}, c.who + ': ') : null, c.text));
+        list.replaceChildren(...items);
+        return cues;
+      };
+      const open = h('button', { class: 'm4-dk-callopen', type: 'button', 'aria-expanded': 'false' }, icon('play', { size: 18 }), h('span', {}, cl.open));
+      open.addEventListener('click', async () => { await loadCues(); page.hidden = false; open.setAttribute('aria-expanded', 'true'); play.focus({ preventScroll: true }); });
+      back.addEventListener('click', () => { audio.pause(); page.hidden = true; open.setAttribute('aria-expanded', 'false'); open.focus({ preventScroll: true }); });
+      play.addEventListener('click', async () => { await loadCues(); if (audio.paused) audio.play(); else audio.pause(); });
+      audio.addEventListener('play', () => { play.setAttribute('aria-pressed', 'true'); label.textContent = cl.pause; });
+      audio.addEventListener('pause', () => { play.setAttribute('aria-pressed', 'false'); label.textContent = audio.ended ? cl.again : cl.play; });
+      audio.addEventListener('timeupdate', () => {
+        fill.style.width = (audio.duration ? (100 * audio.currentTime) / audio.duration : 0) + '%';
+        const k = cues ? cues.findIndex((x) => audio.currentTime >= x.s && audio.currentTime < x.e + 0.4) : -1;
+        items.forEach((li, j) => { if ((j === k) !== (li.dataset.on === 'true')) { li.dataset.on = String(j === k); if (j === k) li.scrollIntoView({ block: 'nearest' }); } });
+      });
+      return h('div', { class: 'm4-dk-callline' }, open, h('span', {}, cl.prompt));
     }
     function openDesk(f) {
       const c = f.challenge;
@@ -333,7 +374,7 @@ export const gallery = {
       const msg = h('p', { class: 'm4-gal-msg', hidden: true });
       side.replaceChildren(h('div', { class: 'm4-dk-pan' }, h('span', { class: 'm4-dk-k2' }, screen.tasksLabel),
         (c.short || c.tasks).map((t, j) => h('div', { class: 'm4-gal-task' }, h('i', {}, String(j + 1)), h('span', {}, t))),
-        !f.call && c.note ? h('p', { class: 'm4-dk-note' }, c.note) : null,
+        f.call ? floorCall(f.call) : c.note ? h('p', { class: 'm4-dk-note' }, c.note) : null,
         h('span', { class: 'm4-dk-k2 m4-dk-who' }, screen.sortLabel), rows.map((r) => r.row), msg));
       dock.hidden = false; sync(); paintRows();
       rows[0].seg[0].focus({ preventScroll: true });

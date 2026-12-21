@@ -103,6 +103,8 @@ export const STATES = [
   ['G1', 'reveal 8', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="7"]'); await desk(p, [['r8a', 'ai'], ['r8c', 'check'], ['r8k', 'keep']]); await check(p); await sleep(400); }],
   ['G1', 'desk 9', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="8"]'); await sleep(250); }],
   ['G1', 'reveal 9', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="8"]'); await desk(p, [['r9a', 'ai'], ['r9c', 'check'], ['r9k', 'keep']]); await check(p); await sleep(400); }],
+  ['G1', 'call page open', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="8"]'); await click(p, '.m4-dk-callopen'); await sleep(700); }],
+  ['G1', 'call page line on', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="8"]'); await click(p, '.m4-dk-callopen'); await sleep(500); await p.evaluate(() => { const li = document.querySelectorAll('.m4-dk-calllist li')[4]; if (li) li.dataset.on = 'true'; }); await sleep(200); }],
   ['G1', 'capture enlarged', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="5"]'); await desk(p, [['r6a', 'ai'], ['r6c', 'check'], ['r6k', 'keep']]); await check(p); await sleep(300); await click(p, '.m4-dk-zoomable'); await sleep(300); }],
   ['G1', 'floor all nine', async (p) => { await shift(p); for (let n = 0; n < 9; n++) { const r = 'r' + (n + 1); await click(p, `.m4-fl-pin[data-n="${n}"]`); await desk(p, [[r + 'a', 'ai'], [r + 'c', 'check'], [r + 'k', 'keep']]); await check(p); await sleep(300); await click(p, '.m4-gal-back'); await sleep(400); } }],
   ['G4', 'arrival', async () => {}],
