@@ -34,7 +34,7 @@ const NO_PHOTO_GROUND = new Set(['dots', 'deep']);
 const OWN_SCENE = new Set(['title', 'end', 'opener', 'video', 'podcastStage', 'warmup', 'revealGame']);
 // kit 0.3.1 (LAY-33, CATALOG "Profiles:"): the types styled by one profile only; every other type is styled by the base
 export const PROFILE_ONLY = {
-  eai: ['highlight', 'spotCard', 'voices', 'gauge'],
+  eai: ['voices', 'gauge'], // (kit 0.3.19: highlight and spotCard have a dm look too)
   dm: ['bring', 'workbookStop', 'questionTiles', 'questionCards', 'dimensionMap', 'goalCards', 'closing', 'checklist', 'revealTable', 'quiz',
     'client', 'stages', 'builder', 'caseFile', 'twoCols', 'podcast', 'poll', 'funnelCalc', 'dataTable', 'infographic', 'homeStop', 'call'],
 };

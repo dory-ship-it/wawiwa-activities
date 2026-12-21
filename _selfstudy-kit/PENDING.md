@@ -133,7 +133,6 @@ CHANGELOG 0.3.1.)
   EAI M2 L3 CPY-08 on its own types (gap under the heading 3 to 31 px), EAI M2 L5 D1 (its flip card's front button under
   the open back), EAI M1 L4 S19B "every note full" (text off stage at the maximum length).
 
-## From DM M5 L3 (board approved 21 Dec 2026), needed before its build (stage 5)
-- highlight: a `dm` look (light, dots ground) and a `neutral` not-scored mode (B1: a web page beside its empty JSON-LD block; each marked fact lands in its code line).
-- spotCard: a `dm` look; rows that can be code blocks (monospace) (B3: three JSON-LD blocks, one with addressCountry US).
-- Lesson-own for now (come here if a second lesson needs them): revealGame mechanic "lens"; "Link the pages" line-matching game; stages with a Fix button and a before/after picture; quiz with a growing people figure.- Noy's notes on these two dm looks (21 Dec 2026): highlight keeps the drawn felt-tip markers and strokes exactly as in EAI M2 L3 I1, with only the course colours changed (no flat chips). spotCard on a short task: the cards centred between heading and nav row, the feedback place reserved under them, the fix shown inside the chosen card (wrong value struck through, right one beside it). Sketches: digital-marketing\dm-m5l3-selfstudy\planning\sketches\shots2\r2-01 to r2-04.png.
+## From DM M5 L3
+- DONE in 0.3.19: highlight and spotCard dm looks (CHANGELOG 0.3.19).
+- Lesson-own for now (come here if a second lesson needs them): revealGame mechanic "lens"; "Link the pages" line-matching game; stages with a Fix button and a before/after picture; quiz with a growing people figure.

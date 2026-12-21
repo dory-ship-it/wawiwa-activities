@@ -1,5 +1,21 @@
 # Kit changelog
 
+## 0.3.19, 21 Dec 2026: highlight and spotCard get a Digital Marketing look (DM M5 L3 B1, B3)
+
+1. **highlight, dm look** (Noy: the drawn felt-tip markers and strokes exactly as EAI M2 L3 I1, only the course colours):
+   eai.css's shapes in dm.css, the markers in teal, amber, purple, navy, green, stone. New options for both profiles:
+   `mode: "neutral"` (not scored, no Check, no tracking: a marker lands only on its own sentence, another one flashes red
+   with ui.highlight.notThis; once every marker is used the card's sub becomes `card.done`, `after` shows, Next opens),
+   `card.code` (keys and values in monospace), a row's `note` (a tag under the value), `card.foot { text, note }`;
+   `model` is optional. ui: `highlight.notThis`, `footer.need.highlightNeutral`. Token `--wl-font-code` (system monospace).
+2. **spotCard, dm look**: the cards centred between the heading and the nav row, the feedback's place kept under them,
+   Check centred there. An option may carry `code` (a string or lines) instead of rows: the letter, `who`, a monospace
+   block; `fix: { find, with }` strikes the wrong value in the right card and sets the fix beside it. `lead.bold` and
+   `after` are optional. LAY-33: highlight and spotCard are no longer eai-only.
+
+Tested on copies: DM M5 L3 with two sample screens (B1T neutral, B3T code: shots, no console errors); EAI M2 L3 H1, I1 and
+EAI M2 L5 D3 shots the same as on 0.3.18; walk and test-review on both EAI copies.
+
 ## 0.3.18, 21 Dec 2026: Noy's DM M4 L1 notes and the EAI M3 L1 student agent
 
 1. **sortDeck: the feedback card under the piles** on every sort (Noy: "the feedback under the categories, not above them;
