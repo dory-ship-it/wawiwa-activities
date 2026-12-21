@@ -17,8 +17,8 @@
 // Strings: ui.media (src/ui-defaults.json): example, listen, pause, resume, again, replay. A screen type may pass
 // its own merged over them. Colours: the --wl-md-* tokens (src/tokens.css; a profile may change them).
 // Look: base.css, the w-md- block. A new kind: registerMedia('kind', (m, strings, C) => element).
-import { h, reducedMotion } from './util.js?v=d12a3091';
-import { icon } from './icons.js?v=d12a3091';
+import { h, reducedMotion } from './util.js?v=efc968bd';
+import { icon } from './icons.js?v=efc968bd';
 
 const TOKENS = { aqua: '--wl-md-aqua', gold: '--wl-md-gold', tq: '--wl-md-teal', white: '--wl-md-white', muted: '--wl-md-muted', ground: '--wl-md-ink',
   slate2: '--wl-md-slate', mist: '--wl-md-mist', line1: '--wl-md-line-1', line2: '--wl-md-line-2', coral: '--wl-md-coral' };

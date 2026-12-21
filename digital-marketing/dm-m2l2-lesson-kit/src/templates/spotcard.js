@@ -8,10 +8,14 @@
 // Content: label, instruction, lead { bold, rest }, rowLabels { data, flag, run }, options [{ id, who, label, data, flag,
 // run, fix, correct, feedback }] (flag: a key of tags; fix: what it should carry, shown on the right card once
 // answered), tags { <flag>: name }, after (the line under the feedback), hint.
-import { h } from '../util.js?v=9edb88e9';
-import { glyph } from '../icons.js?v=9edb88e9';
-import { frame, paintAnswer } from '../templates/stage.js?v=9edb88e9';
-import { checkButton } from '../templates/decision.js?v=9edb88e9';
+// Kit 0.3.19 (DM M5 L3 B3, Noy's board 21 Dec 2026: three JSON-LD blocks from three generators): an option may carry
+// `code` (a string with \n, or a list of lines) instead of the rows: a monospace block under the card's letter and
+// `who`. Its `fix` may then be { find, with }: once answered, the first `find` in the right card's code is struck
+// through and `with` stands beside it (the fix shown inside the card). rowLabels and tags are needed only by row cards.
+import { h } from '../util.js?v=c72db834';
+import { glyph } from '../icons.js?v=c72db834';
+import { frame, paintAnswer } from '../templates/stage.js?v=c72db834';
+import { checkButton } from '../templates/decision.js?v=c72db834';
 
 const letter = (i) => String.fromCharCode(97 + i);
 
@@ -20,8 +24,26 @@ export const spotCard = {
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const row = (k, v, cls = '') => h('div', { class: 'w-spot-row ' + cls }, h('span', { class: 'w-spot-k' }, k), h('span', { class: 'w-spot-v' }, v));
-    const fixes = [];
-    const btns = screen.options.map((o) => {
+    const fixes = [], strikes = [];
+    // (kit 0.3.19) a code card: the letter, who, and the code block; a { find, with } fix struck through and set beside
+    const codeCard = (o, i) => {
+      const text = Array.isArray(o.code) ? o.code.join('\n') : String(o.code);
+      const f = o.fix && typeof o.fix === 'object' ? o.fix : null;
+      const at = f ? text.indexOf(f.find) : -1;
+      let body = [text];
+      if (at >= 0) {
+        const was = h('span', { class: 'w-spot-was' }, f.find), fixv = h('b', { class: 'w-spot-fixv', hidden: true }, ' ', f.with);
+        fixes.push(fixv); strikes.push(was);
+        body = [text.slice(0, at), was, fixv, text.slice(at + f.find.length)];
+      }
+      return h('button', { class: 'w-opt w-ans w-spot-card w-spot-codecard', type: 'button', 'aria-pressed': 'false', dataset: { id: o.id } },
+        h('span', { class: 'w-opt-mark w-ans-mark w-spot-mark' }),
+        h('span', { class: 'w-spot-head' }, h('span', { class: 'w-spot-letter', 'aria-hidden': 'true' }, letter(i).toUpperCase()), h('span', { class: 'w-spot-who' }, o.who)),
+        o.label ? h('span', { class: 'w-spot-title' }, o.label) : null,
+        h('pre', { class: 'w-spot-code' }, h('code', {}, body)));
+    };
+    const btns = screen.options.map((o, i) => {
+      if (o.code != null) return codeCard(o, i);
       const fix = o.fix ? h('span', { class: 'w-spot-fix', hidden: true }, o.fix) : null;
       if (fix) fixes.push(fix);
       // the kit's answer card (w-opt w-ans): the same picked, right and wrong states as every choice screen
@@ -34,10 +56,10 @@ export const spotCard = {
         row(screen.rowLabels.run, o.run));
     });
     const group = h('div', { class: 'w-spot-cards', role: 'group', 'aria-labelledby': 'w-instruction', dataset: { interaction: '' } }, btns);
-    const after = h('p', { class: 'w-spot-after', hidden: true }, glyph('g-arrow', { size: 19.2 }), h('span', {}, screen.after));
+    const after = screen.after ? h('p', { class: 'w-spot-after', hidden: true }, glyph('g-arrow', { size: 19.2 }), h('span', {}, screen.after)) : null; // (0.3.19: none without a line)
     // kit 0.3.0: the one frame (stage.js frame): the key pill, the h1, the lead as the action line; the cards in the body
     frame(ctx, 'spotcard', { kind: 'stage', work: 'ground',
-      head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'decide', action: [h('b', {}, screen.lead.bold), ' ', screen.lead.rest] },
+      head: { eyebrow: screen.label, eyebrowClass: 'w-key-label', icon: 'decide', action: [screen.lead.bold ? h('b', {}, screen.lead.bold) : null, screen.lead.bold ? ' ' : null, screen.lead.rest] },
       body: h('div', { class: 'w-spot' }, group, h('div', { class: 'w-spot-act' }, zones.band, after)),
     });
     zones.setHintVisible(false);
@@ -64,10 +86,11 @@ export const spotCard = {
         b.dataset.after = j === k || j === i ? 'marked' : 'other'; // the third card steps back
       });
       fixes.forEach((f) => { f.hidden = false; });
+      strikes.forEach((s) => { s.dataset.fixed = 'true'; }); // (0.3.19) the wrong value struck through, the fix beside it
       zones.setTool();
       zones.setFeedback(right ? { state: 'correct', text: screen.options[k].feedback }
         : { state: 'wrong', verdict: ui.feedback.revealed, text: screen.options[i].feedback });
-      after.hidden = false;
+      if (after) after.hidden = false;
       ctx.complete();
       ctx.unlockNext({ focus: live });
     }

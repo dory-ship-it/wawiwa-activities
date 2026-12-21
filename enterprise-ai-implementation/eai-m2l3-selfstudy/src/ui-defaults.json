@@ -37,6 +37,7 @@
     },
     "need": {
       "highlight": "Mark every field, then Check.",
+      "highlightNeutral": "Use every marker to continue.",
       "spotCard": "Click a card, then Check.",
       "voices": "Answer every voice, then the sentence.",
       "gauge": "Give every row a score, or ask.",
@@ -140,7 +141,8 @@
     "markAgain": "Mark again",
     "keptSr": "kept",
     "was": "Your pick:",
-    "right": "Right:"
+    "right": "Right:",
+    "notThis": "Not this one. Find the {name} on the page."
   },
   "buttons": {
     "openHomework1": "Open Homework 1",

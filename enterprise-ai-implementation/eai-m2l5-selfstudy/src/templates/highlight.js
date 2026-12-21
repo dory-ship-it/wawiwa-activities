@@ -14,13 +14,21 @@
 // (from the sent answer), no motion. One graded matching interaction, sent once ("pain.s3,root.s2,opp.s5,donot.s6").
 // Marker colours: data-tone 1 to 6 in the profile. Strings: ui.highlight (src/ui-defaults.json).
 // Content: instruction, context { lead, rest }, notesLabel, penLabel, labels [{ id, name, answer, why }] (the markers),
-// targets [{ id, text, card }] (the sentences; card: the line on the card), card { title, sub, rows: [{ marker } or
-// { label, value }] }, model { link, title, sub, close, rows: [{ label, value }] }, feedback { correct }, hint.
+// targets [{ id, text, card }] (the sentences; card: the line on the card), card { title, sub, done, code, rows:
+// [{ marker, note } or { label, value, note }], foot { text, note } }, model { link, title, sub, close, rows: [{ label,
+// value }] } (optional), feedback { correct }, after, hint.
 // (feedback.retry is no longer read since 0.2.12: the first Check's line is built from ui.highlight.)
-import { h, fmt, reducedMotion } from '../util.js?v=d63bdf16';
-import { glyph } from '../icons.js?v=d63bdf16';
-import { frame } from '../templates/stage.js?v=d63bdf16';
-import { checkButton } from '../templates/decision.js?v=d63bdf16';
+// Kit 0.3.19 (DM M5 L3 B1, Noy's board 21 Dec 2026: a web page beside its empty JSON-LD block):
+//   mode "neutral": not scored, no Check, no tracking. A marker lands only on its own sentence (labels[].answer); on
+//     another one the stroke flashes red and goes (ui.highlight.notThis names the marker), the marker stays in the hand.
+//     A landed mark is kept at once (badge, solid edge, its row ticked). Once every marker is used: the card's sub
+//     becomes card.done, `after` shows under the notes, Next opens.
+//   card.code: true: the card's keys and values in monospace (a code block: the values carry their own quotes);
+//   a row's note: a small tag under its value; card.foot: a monospace line under the rows, with its own note.
+import { h, fmt, reducedMotion } from '../util.js?v=1c3f119d';
+import { glyph } from '../icons.js?v=1c3f119d';
+import { frame } from '../templates/stage.js?v=1c3f119d';
+import { checkButton } from '../templates/decision.js?v=1c3f119d';
 
 const NS = 'http://www.w3.org/2000/svg';
 // the highlighter, drawn: a coloured cap, the navy body with a coloured band, the chisel tip (colours from CSS)
@@ -37,6 +45,7 @@ export const highlight = {
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const still = reducedMotion() || ctx.revisit;
+    const neutral = screen.mode === 'neutral';
     const L = Object.fromEntries(screen.labels.map((m) => [m.id, m]));
     // each marker's colour goes by its place in the list (data-tone 1 to 6, the profile's marker tints), never by its id
     const TONE = Object.fromEntries(screen.labels.map((m, i) => [m.id, String(i + 1)]));
@@ -62,34 +71,41 @@ export const highlight = {
 
     // the card being filled
     const cells = {};
+    // (kit 0.3.19) a row's note: a small tag under its value (the value and the note in one cell)
+    const noted = (v, note) => (note ? h('span', { class: 'w-hl-cell' }, v, h('span', { class: 'w-hl-note' }, note)) : v);
     const cardRows = screen.card.rows.map((r) => {
-      if (!r.marker) return h('li', { class: 'w-hl-row w-hl-given' }, h('span', { class: 'w-hl-k' }, r.label), h('span', { class: 'w-hl-v' }, r.value));
+      if (!r.marker) return h('li', { class: 'w-hl-row w-hl-given' }, h('span', { class: 'w-hl-k' }, r.label), noted(h('span', { class: 'w-hl-v' }, r.value), r.note));
       const v = h('span', { class: 'w-hl-v' }), mark = h('span', { class: 'w-hl-tick', 'aria-hidden': 'true' });
       cells[r.marker] = { v, mark };
-      return h('li', { class: 'w-hl-row', dataset: { mk: r.marker, tone: TONE[r.marker] } }, h('span', { class: 'w-hl-k' }, h('i', { class: 'w-hl-dot', 'aria-hidden': 'true' }), L[r.marker].name), v, mark);
+      return h('li', { class: 'w-hl-row', dataset: { mk: r.marker, tone: TONE[r.marker] } }, h('span', { class: 'w-hl-k' }, h('i', { class: 'w-hl-dot', 'aria-hidden': 'true' }), L[r.marker].name), noted(v, r.note), mark);
     });
     const rowOf = (id) => cardRows.find((r) => r.dataset.mk === id);
-    const model = h('div', { class: 'w-hl-model', role: 'region', 'aria-label': screen.model.title, hidden: true },
-      h('p', { class: 'w-hl-model-h' }, h('b', {}, screen.model.title), ' ', h('span', {}, screen.model.sub),
-        h('button', { class: 'w-hl-close', type: 'button', 'aria-label': screen.model.close, onclick: () => toggleModel(false) }, glyph('g-close', { size: 16 }))),
-      h('ul', {}, screen.model.rows.map((r) => h('li', { class: 'w-hl-row w-hl-given' }, h('span', { class: 'w-hl-k' }, r.label), h('span', { class: 'w-hl-v' }, r.value)))));
-    const modelBtn = h('button', { class: 'w-hl-modelbtn', type: 'button', 'aria-expanded': 'false', onclick: () => toggleModel(model.hidden) }, screen.model.link);
-    // the model card lies over the learner's; its rows step out of view (and out of reach) while it is open
+    // the model card (optional since 0.3.19): it lies over the learner's; its rows step out of view (and out of reach) while open
+    const M = screen.model;
+    const model = M ? h('div', { class: 'w-hl-model', role: 'region', 'aria-label': M.title, hidden: true },
+      h('p', { class: 'w-hl-model-h' }, h('b', {}, M.title), ' ', h('span', {}, M.sub),
+        h('button', { class: 'w-hl-close', type: 'button', 'aria-label': M.close, onclick: () => toggleModel(false) }, glyph('g-close', { size: 16 }))),
+      h('ul', {}, M.rows.map((r) => h('li', { class: 'w-hl-row w-hl-given' }, h('span', { class: 'w-hl-k' }, r.label), h('span', { class: 'w-hl-v' }, r.value))))) : null;
+    const modelBtn = M ? h('button', { class: 'w-hl-modelbtn', type: 'button', 'aria-expanded': 'false', onclick: () => toggleModel(model.hidden) }, M.link) : null;
     const toggleModel = (open) => { model.hidden = !open; model.parentElement.dataset.model = open ? 'open' : ''; modelBtn.setAttribute('aria-expanded', String(open)); (open ? model.querySelector('.w-hl-close') : modelBtn).focus(); };
-    model.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleModel(false); });
-    const card = h('section', { class: 'w-hl-card', 'aria-label': screen.card.title },
-      h('div', { class: 'w-hl-card-h' }, h('p', {}, h('b', {}, screen.card.title), ' ', h('span', {}, screen.card.sub)), modelBtn),
-      h('ul', { class: 'w-hl-rows' }, cardRows), model);
+    model?.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleModel(false); });
+    const sub = h('span', {}, screen.card.sub);
+    const F = screen.card.foot;
+    const foot = F ? h('p', { class: 'w-hl-foot' }, h('code', {}, F.text), F.note ? h('span', { class: 'w-hl-note' }, F.note) : null) : null;
+    const card = h('section', { class: 'w-hl-card', 'aria-label': screen.card.title, dataset: { code: String(!!screen.card.code) } },
+      h('div', { class: 'w-hl-card-h' }, h('p', {}, h('b', {}, screen.card.title), ' ', sub), modelBtn),
+      h('ul', { class: 'w-hl-rows' }, cardRows), foot, model);
+    const after = screen.after ? h('p', { class: 'w-hl-after', hidden: true }, screen.after) : null;
 
     const live = h('p', { class: 'w-sr-only', 'aria-live': 'polite' });
-    const check = !ctx.revisit ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.highlight) : null;
+    const check = !ctx.revisit && !neutral ? checkButton(ui, ui.buttons.check, () => doCheck(), ui.checkWhy.highlight) : null;
     const checkRow = check ? h('div', { class: 'w-check-dock' }, check) : null;
     // kit 0.3.0: the one frame (stage.js frame): the context's lead as the tag above the h1, its rest as the action line,
     // "Show me how" in the head's right slot (it was at the end of the marker row); the notes and the card in the body
     const { head } = frame(ctx, 'highlight', { kind: 'stage', work: 'ground',
       head: { context: screen.context.lead, action: screen.context.rest || null, className: 'w-hl-head' },
       // the feedback card under the notes, where the marking happens (it has the room there)
-      body: h('div', { class: 'w-hl' }, h('div', { class: 'w-hl-left' }, tray, paper, h('div', { class: 'w-hl-act' }, zones.band)), h('div', { class: 'w-hl-right' }, card)),
+      body: h('div', { class: 'w-hl', dataset: { mode: neutral ? 'neutral' : 'graded' } }, h('div', { class: 'w-hl-left' }, tray, paper, h('div', { class: 'w-hl-act' }, zones.band, after)), h('div', { class: 'w-hl-right' }, card)),
       extra: [checkRow, live],
     });
     document.body.append(follower);
@@ -159,19 +175,45 @@ export const highlight = {
         if (!hand) hand = current;
         sync(); return;
       }
+      // (kit 0.3.19) neutral: a marker lands only on its own sentence; on another the stroke flashes red and goes
+      if (neutral && L[hand].answer !== sid) {
+        s.dataset.drawing = hand; s.dataset.tone = TONE[hand]; s.style.setProperty('--p', '100%'); s.dataset.flash = 'wrong';
+        live.textContent = fmt(HL.notThis, { name: L[hand].name });
+        zones.setFeedback({ state: 'neutral', text: fmt(HL.notThis, { name: L[hand].name }) });
+        later(() => { delete s.dataset.drawing; delete s.dataset.flash; paintSentence(s); }, still ? 0 : 600);
+        return;
+      }
       if (current) { delete at[current]; paintRow(current, rowState(current)); }
       const prev = at[hand];
       at[hand] = sid;
+      if (neutral) { locked.add(hand); zones.setFeedback({ state: 'hint', text: screen.hint }); } // (0.3.19) kept at once
       if (prev && prev !== sid) paintSentence(spanOf(prev));
       paintSentence(s);
       if (!still) { s.style.transition = 'none'; s.style.setProperty('--p', Math.round(from * 100) + '%'); void s.offsetWidth; s.style.transition = ''; }
       s.style.setProperty('--p', '100%');
-      paintRow(hand);
+      paintRow(hand, neutral ? 'correct' : '');
       live.textContent = `${L[hand].name}: ${T[sid].card}`;
       // the next unused marker comes into the hand; with none left, the hand is empty and Check is next
       hand = screen.labels.map((m) => m.id).find((id) => !at[id] && !locked.has(id)) || null;
       sync();
+      if (!hand && neutral) { complete(true); return; }
       if (!hand) check?.focus();
+    }
+
+    // (kit 0.3.19) neutral: every marker used (or coming back): the card is complete, `after` shows, Next opens
+    function complete(focus) {
+      finished = true; hand = null;
+      screen.labels.forEach((m) => { at[m.id] = m.answer; locked.add(m.id); });
+      spans.forEach(paintSentence);
+      spans.forEach((s) => { s.style.setProperty('--p', '100%'); s.removeAttribute('tabindex'); s.removeAttribute('role'); });
+      screen.labels.forEach((m) => paintRow(m.id, 'correct'));
+      if (screen.card.done) sub.textContent = screen.card.done;
+      if (after) after.hidden = false;
+      follower.hidden = true;
+      sync();
+      zones.setFeedback(screen.feedback?.correct ? { state: 'correct', text: screen.feedback.correct } : { state: 'hint', text: screen.hint });
+      ctx.complete();
+      ctx.unlockNext({ focus });
     }
 
     // dragging the marker over a sentence: the stroke follows the pointer along the sentence's lines
@@ -270,6 +312,7 @@ export const highlight = {
     }
 
     const cleanup = () => { timers.forEach(clearTimeout); window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUpMark); follower.remove(); };
+    if (ctx.revisit && neutral) { complete(false); return { unmount: cleanup }; }
     if (ctx.revisit) {
       // the learner's sent picks ("pain.s3,root.s1,..."), so the final state shows the same struck-through rows
       const sent = ctx.firstAnswer?.(screen.tracking[0].id)?.response || '';
@@ -280,7 +323,7 @@ export const highlight = {
     }
     hand = screen.labels[0].id;
     sync();
-    ctx.need(ui.footer.need.highlight);
+    ctx.need(neutral ? ui.footer.need.highlightNeutral || ui.footer.need.highlight : ui.footer.need.highlight);
     // the hand, on arrival: it shows the gesture (take a marker, sweep over the notes' first line); it marks nothing
     const g = ctx.ghost({ type: 'drag', steps: () => {
       const a = pens[0].getBoundingClientRect(), r = spans[0].getClientRects()[0];
