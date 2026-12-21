@@ -125,6 +125,15 @@ CHANGELOG 0.3.1.)
 - DONE in dev for 0.3.18: walk's text-cut-off check exempts the case card's one-line answers and two-line case line (by design, full text on hover).
 - DONE in dev for 0.3.18: explorer takes `lead`, the line under the heading (EAI M3 L1 A3 looked empty with three cards under a lone heading).
 
+## From EAI M3 L2 building (21 Dec 2026), next batch
+- decision `pair` (M3 L2 A3, four situations): with 2-3 done chips the card narrows and `.w-ans-tag` prints over the
+  option title (tag on its own line in narrow cards); a done chip shows a tick even when answered wrong (a cross);
+  `stage.top.text` not shown on pair. Lesson workaround: style `no-tags`.
+- `deliverable` card on a photo ground is see-through glass (rgba white .07), against LAY-25: solid by default (the
+  lesson's `solid-parts` uses var(--wl-rg-panel)).
+- Kit candidates (second lesson using them): EAI M3 L1's `bringLeave` (with an optional question), `keyNote`,
+  `homeworkFile` + `downloadCard` (copied into eai-m3l2-selfstudy/templates/m3l2.js).
+
 ## From EAI M3 L2 (21 Dec 2026, Noy: every lesson ships with the live coach, COA-03)
 - coach: screen.coach.note copied into the live context's note (live.js sends ''), per personal-path level too.
 - decision selfcheck: a coach-review mode ("Review my card with the coach" opens the panel, screenType review, case notes); offline it falls back to the rows.

@@ -1,5 +1,17 @@
 # Kit changelog
 
+## 0.3.21, 21 Dec 2026: lean reading for lesson sessions
+
+Noy (21 Dec 2026): a new plus-button session filled very fast; it should know the current lesson and the one before it
+without taking so much room. Two tools, no change to any screen:
+1. **tools/lesson-card.mjs**: run in a lesson folder (`node <kit>/tools/lesson-card.mjs`), it writes
+   `planning/LESSON-CARD.md`: chapters with their photo, every screen (id, type, h1, scored), films, characters, the mix,
+   and keeps a hand-written `## Story and terms` part. 3 to 5 KB against 115 to 209 KB of content JSON. Written for the six
+   done lessons; the next lesson's session reads the previous lesson's card (skill LRD-01, stage 3).
+2. **tools/catalog-index.mjs** writes **CATALOG-INDEX.md**: one line per type (10 KB against CATALOG's 91 KB). Sessions read
+   the index and the full entry only of the types they consider. Run it after every CATALOG change.
+The skill's stage load lists now read the index, the card and only the STANDARD / NOY-PRINCIPLES sections each stage needs.
+
 ## 0.3.20, 21 Dec 2026: the demo hand acts again by default
 
 Noy (21 Dec 2026, through the side chat): point-only is NOT the kit default, only on the DM M4 L1 screen where she gave
