@@ -347,3 +347,14 @@
 .w-main[data-layout="case-card"] .w-oc-pain p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .w-main[data-layout="case-card"] .w-oc-dones { max-height: 124px; overflow-y: auto; }
 .w-main[data-layout="case-card"] .w-oc-dones .w-oc-done { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* round 5 (Noy, 21 Dec 2026) */
+/* G2: the stamp's mark is an X (was the drag dots) while it is placed; a teal tick only once checked right */
+.w-stage[data-styles~="stamp"] .w-target-placed[data-state="pending"] .w-placed-disc svg { display: none; }
+.w-stage[data-styles~="stamp"] .w-target-placed[data-state="pending"] .w-placed-disc { position: relative; }
+.w-stage[data-styles~="stamp"] .w-target-placed[data-state="pending"] .w-placed-disc::before,
+.w-stage[data-styles~="stamp"] .w-target-placed[data-state="pending"] .w-placed-disc::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 2.5px; margin: -1.25px 0 0 -5.5px; border-radius: 2px; background: var(--wl-white); transform: rotate(45deg); }
+.w-stage[data-styles~="stamp"] .w-target-placed[data-state="pending"] .w-placed-disc::after { transform: rotate(-45deg); }
+/* G1: solid cards (no photo through them), for contrast */
+.w-stage[data-styles~="solid-cards"][data-ground="darkblur"] .w-kcol-list li[data-icon] { background: var(--wl-rg-panel); border: 1.5px solid rgba(242, 112, 95, .45); box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }
+/* F1: the outer ring's roles fit their circle */
+.m-am-node[data-ring="situ"] { width: 88px; height: 88px; margin: -44px 0 0 -44px; font-size: 14px; line-height: 1.1; padding: 3px; letter-spacing: -.2px; }

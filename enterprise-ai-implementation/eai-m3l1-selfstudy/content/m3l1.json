@@ -1206,24 +1206,31 @@
    "options": [
     {
      "id": "a",
-     "label": "Yes, more than once"
+     "label": "Yes, more than once",
+     "feedback": "You are not alone. This lesson gives you one question to ask before the next paste."
     },
     {
      "id": "b",
-     "label": "Once or twice"
+     "label": "Once or twice",
+     "feedback": "Then you know that moment. This lesson is about the question to ask in it."
     },
     {
      "id": "c",
-     "label": "Never"
+     "label": "Never",
+     "feedback": "A good habit. By the end you can explain why, to your own team."
     },
     {
      "id": "d",
-     "label": "I am not sure"
+     "label": "I am not sure",
+     "feedback": "That is the point: by the end you will know what to check first."
     }
    ],
-   "feedback": {
-    "verdict": "There is no right answer.",
-    "text": "This lesson is about the question to ask before you paste."
+   "feedback": {},
+   "figure": {
+    "kind": "image",
+    "src": "assets/img/ch2-typing-question.jpg",
+    "position": "55% 50%",
+    "alt": ""
    },
    "ground": {
     "kind": "darkblur"
@@ -1358,7 +1365,6 @@
    },
    "hint": "Flip each card to see what Zero Trust does mean.",
    "instruction": "Zero Trust is not distrust of people",
-   "context": "It means we make no assumptions about what is allowed to leak out.",
    "ghost": {
     "type": "open"
    },
@@ -2142,6 +2148,11 @@
    "play": "Play The Archive",
    "game": {
     "src": "../eai-m3l1-archive-game-v2/index.html",
+    "prefetch": [
+     "index.wasm",
+     "index.pck",
+     "index.js"
+    ],
     "title": "The Archive, a game",
     "poster": "assets/img/archive-v2-poster.jpg",
     "files": []
@@ -2171,7 +2182,8 @@
     "icon": "learn"
    },
    "styles": [
-    "rows-in"
+    "rows-in",
+    "solid-cards"
    ],
    "presentation": true,
    "coach": {
@@ -2494,8 +2506,8 @@
     "tip": "Every word has one card that says what it means. Read the cards you turn."
    },
    "hint": "Every word has one card that says what it means. Read the cards you turn.",
-   "instruction": "Match each word to what it means",
-   "lead": "A word and its meaning make a pair.",
+   "instruction": "Find five pairs: a word and its meaning",
+   "lead": "Turn a word, then the card you think explains it. A right pair stays open.",
    "summary": {
     "heading": "All five words",
     "title": "Rules by region, in five words"
@@ -3376,7 +3388,12 @@
     "tip": "Answer for your own case. Not yet is fine: it goes on your card as open."
    },
    "hint": "Answer for your own case. Not yet is fine: it goes on your card as open.",
-   "instruction": "Ten controls, part 1: the data",
+   "instruction": "Ten controls, part 1",
+   "stage": {
+    "top": {
+     "text": "Think of your own case."
+    }
+   },
    "choices": [
     "yes",
     "notYet"
@@ -3509,7 +3526,12 @@
     "tip": "Answer for your own case. Not yet is fine: it goes on your card as open."
    },
    "hint": "Answer for your own case. Not yet is fine: it goes on your card as open.",
-   "instruction": "Ten controls, part 2: running",
+   "instruction": "Ten controls, part 2",
+   "stage": {
+    "top": {
+     "text": "Still your own case."
+    }
+   },
    "choices": [
     "yes",
     "notYet"
@@ -3945,9 +3967,9 @@
    },
    "hint": "Today: what may enter the system at all. Next: how it is asked.",
    "label": "Looking ahead",
-   "instruction": "Next: Part B",
-   "keyLine": "Today: what may enter the system. Next lesson: prompt security, injection and the system prompt.",
-   "line": "Then the build, in Module 4.",
+   "instruction": "Next lesson: prompt security",
+   "keyLine": "Today, Part A: what may enter the system. Next, Part B: how it is asked.",
+   "line": "Prompt security, injection and the system prompt. Then the build, in Module 4.",
    "figure": {
     "src": "assets/img/ch8-gate.jpg",
     "position": "60% 50%",

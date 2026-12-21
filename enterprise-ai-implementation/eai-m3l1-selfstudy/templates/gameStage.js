@@ -7,9 +7,9 @@
 // Content: label, instruction, hint, game { src, title, poster, files [] (every file of the export, for the SCORM
 // package) }, play (button text), store, feedback { done, started }, unlockOnPlay (student-agent review, 10 Dec 2026,
 // Noy approved: the game is not scored, so Next opens when the learner presses Play; the end message still says so).
-import { h } from '../src/util.js?v=9b7fb532';
-import { glyph, icon } from '../src/icons.js?v=9b7fb532';
-import { frame as frameOf } from '../src/templates/stage.js?v=9b7fb532';
+import { h } from '../src/util.js?v=ef7cb39c';
+import { glyph, icon } from '../src/icons.js?v=ef7cb39c';
+import { frame as frameOf } from '../src/templates/stage.js?v=ef7cb39c';
 
 export const gameStage = {
   scene: () => 'focus',
@@ -22,6 +22,8 @@ export const gameStage = {
     const play = h('button', { class: 'w-btn w-btn-primary m-gs-play', type: 'button' }, icon('play', { size: 22 }), h('span', {}, screen.play));
     const cover = h('div', { class: 'm-gs-cover' }, poster, thumb ? null : play);
     box.append(cover);
+    // (Noy, 21 Dec 2026: "the game takes time to load"): the engine files start downloading on arrival, so Play opens from the cache
+    if (!thumb && G.prefetch) G.prefetch.forEach((u) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = new URL(u, new URL(G.src, location.href)).href; document.head.append(l); });
     let frame = null;
     play.addEventListener('click', () => {
       frame = h('iframe', { class: 'm-gs-frame', src: G.src, title: G.title, allow: 'fullscreen; autoplay' });

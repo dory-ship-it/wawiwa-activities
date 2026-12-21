@@ -5,10 +5,10 @@
 // keyboard, a hoop's key button throws at it. Registered with registerMechanic, so no kit file changes (PRC-22).
 // Also registers the card media kind "arch": the HR assistant's architecture, small, with the card's arrow lit
 // (kit 0.3.6: check knows the media kinds a lesson's templates register).
-import { h } from '../src/util.js?v=9b7fb532';
-import { registerMechanic } from '../src/templates/revealGame.js?v=9b7fb532';
-import { icon } from '../src/icons.js?v=9b7fb532';
-import { registerMedia } from '../src/media.js?v=9b7fb532';
+import { h } from '../src/util.js?v=ef7cb39c';
+import { registerMechanic } from '../src/templates/revealGame.js?v=ef7cb39c';
+import { icon } from '../src/icons.js?v=ef7cb39c';
+import { registerMedia } from '../src/media.js?v=ef7cb39c';
 
 const W = 1232, H = 552;
 const REST = { x: 616, y: 482, r: 40 };
@@ -23,7 +23,8 @@ const TOKENS = { tq: '--wl-turquoise', teal: '--wl-teal', aqua: '--wl-aqua-text'
 export const hoops = {
   size: { w: W, h: H },
   slots(n) {
-    const step = n > 1 ? Math.min(310, (W - 2 * 150) / (n - 1)) : 0, from = W / 2 - (step * (n - 1)) / 2;
+    const step = n > 1 ? Math.min(240, (W - 2 * 150) / (n - 1)) : 0,  // (Noy, 21 Dec 2026: 310 looked smeared to the sides)
+      from = W / 2 - (step * (n - 1)) / 2;
     return Array.from({ length: n }, (_, k) => ({ x: from + k * step, y: RIM.y }));
   },
   keyBox: (it) => ({ x: it.x - BOARD.w / 2, y: BOARD.top, w: BOARD.w, h: RIM.y + NET + 44 - BOARD.top }),

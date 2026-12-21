@@ -58,6 +58,7 @@ export const STATES = [
   ['D3', 'playing', async (p) => { await shift(p); await click(p, '.m-gs-play'); await sleep(1500); }],
   ['G1', 'key idea', async (p) => { await shift(p); await sleep(1200); }],
   ['G2', 'start', shift],
+  ['G2', 'two placed', async (p) => { await shift(p); for (const n of [3, 4]) { await click(p, `.w-target[data-target="${n}"]`); await sleep(300); } await sleep(500); }],
   ['G2', 'checked, wrong flag back', async (p) => { await shift(p); for (const n of [3, 4, 6, 7]) { await click(p, `.w-target[data-target="${n}"]`); await sleep(200); } await click(p, '[data-action="check"]'); await sleep(900); }],
   ['G2', 'wrong twice, shown', async (p) => { await shift(p); for (const n of [3, 4, 6, 7]) { await click(p, `.w-target[data-target="${n}"]`); await sleep(200); } await click(p, '[data-action="check"]'); await sleep(900); await sleep(600); await click(p, '.w-target[data-target="8"]'); await sleep(400); await click(p, '[data-action="check"]'); await sleep(900); }],
   ['G2', 'all right', async (p) => { await shift(p); for (const n of [3, 4, 5, 7]) { await click(p, `.w-target[data-target="${n}"]`); await sleep(200); } await click(p, '[data-action="check"]'); await sleep(900); }],
