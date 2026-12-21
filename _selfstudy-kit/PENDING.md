@@ -121,3 +121,19 @@ CHANGELOG 0.3.1.)
 ## From DM M4 L1 (Noy's notes and its student agent, 20 Dec 2026)
 - DONE in dev for 0.3.18: sortDeck feedback card UNDER the piles on every sort (Noy: "for all our sort screens"); homeStop with no keyLine draws no stray turquoise rule.
 - decision `fields`: the final Check shows only "Correct. Every card is in its place." and never the rows' own feedback lines. Open each row's line on the final Check (DM M4 L1 C3 worked around it with a C4 openTable screen).- DONE in dev for 0.3.18: the demo hand points and holds by default, with no press and no screen change (Noy: "only show where to click, not really click"); a typing demo still types; `act: true` opts a step back in; restore runs only after a real action. The context chip on dark grounds is white text (Noy read the aqua as not readable).
+- sortDeck (EAI M3 L1 F3, student agent): the cards' own lines {correct, wrong} never reach the learner; the final Check shows only the verdict. Same fix as decision fields above: after the final Check, open the line of each card that was wrong (or every card's line). One change for both types.
+- DONE in dev for 0.3.18: walk's text-cut-off check exempts the case card's one-line answers and two-line case line (by design, full text on hover).
+- DONE in dev for 0.3.18: explorer takes `lead`, the line under the heading (EAI M3 L1 A3 looked empty with three cards under a lone heading).
+
+## From the 0.3.18 shots (new manager, 21 Dec 2026)
+- sortDeck demo hand: while the carried card goes back up to the deck, the tree's branch lines draw over its words for about
+  half a second (EAI M1 L4 S03, frame at 1.9 s). Keep the carried card above the branch lines (z-index) while it moves.
+- check-overflow "covered": skip controls under an open speed menu, as under an open card (DM M2 L2 V1 "speed menu open":
+  the big Play under the menu's items, by design). Known lesson-own items found at the same pass, for their next pass:
+  EAI M2 L3 CPY-08 on its own types (gap under the heading 3 to 31 px), EAI M2 L5 D1 (its flip card's front button under
+  the open back), EAI M1 L4 S19B "every note full" (text off stage at the maximum length).
+
+## From DM M5 L3 (board approved 21 Dec 2026), needed before its build (stage 5)
+- highlight: a `dm` look (light, dots ground) and a `neutral` not-scored mode (B1: a web page beside its empty JSON-LD block; each marked fact lands in its code line).
+- spotCard: a `dm` look; rows that can be code blocks (monospace) (B3: three JSON-LD blocks, one with addressCountry US).
+- Lesson-own for now (come here if a second lesson needs them): revealGame mechanic "lens"; "Link the pages" line-matching game; stages with a Fix button and a before/after picture; quiz with a growing people figure.- Noy's notes on these two dm looks (21 Dec 2026): highlight keeps the drawn felt-tip markers and strokes exactly as in EAI M2 L3 I1, with only the course colours changed (no flat chips). spotCard on a short task: the cards centred between heading and nav row, the feedback place reserved under them, the fix shown inside the chosen card (wrong value struck through, right one beside it). Sketches: digital-marketing\dm-m5l3-selfstudy\planning\sketches\shots2\r2-01 to r2-04.png.

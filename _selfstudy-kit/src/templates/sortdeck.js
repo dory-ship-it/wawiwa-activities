@@ -101,7 +101,9 @@ export const sortDeck = {
     // piles on the region's floor, 24 px over the nav row: after a Check they grow upward, never into the nav row.
     frame(ctx, 'sort-deck', { kind: 'stage', work: 'ground',
       head: { context: screen.context || null, action: screen.band || null, tools: g ? g.button : null },
-      body: [deck, float, colRow],
+      // kit 0.3.18 (Noy, DM M4 L1, 20 Dec 2026: "the feedback under the categories, not above them; for all our sort screens"):
+      // the deck, the piles, then the feedback card under them
+      body: [deck, colRow, float],
       extra: [checkRow, help, live],
     });
     // (DM S07's explain line keeps its names: the DM profile's wider deck and the lesson's walk read them)

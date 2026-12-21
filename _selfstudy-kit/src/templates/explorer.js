@@ -87,14 +87,17 @@ function tiles(ctx) {
     return [{ point: () => ({ x: r.left + r.width / 2, y: r.top - 14 * k }), from: 'above', sweep: true, hold: 60 },
       { point: () => ({ x: r.left + r.width / 2, y: r.bottom + 12 * k }), sweep: true, slow: true, hold: 1100 }];
   };
+  let demoed = false;
   const g = !ctx.revisit ? ctx.ghost({ type: screen.ghost?.type || 'open', chip: () => (phase === 'answer' ? ui.ghost.pickOne : null),
     // (FX4: never over the answers: with the question on, the hand does not play)
-    steps: () => (phase === 'answer' || !demo ? [] : [{ el: demo.btn, tap: () => { demoWas = list.find((x) => x.btn.dataset.open === 'true') || null; list.forEach((y) => flip(y, y === demo)); }, hold: 1100 }]),
-    restore: () => { if (phase !== 'explore') return; list.forEach((y) => flip(y, y === demoWas)); demoWas = null; } }) : null;
+    steps: () => (phase === 'answer' || !demo ? [] : [{ el: demo.btn, tap: () => { demoed = true; demoWas = list.find((x) => x.btn.dataset.open === 'true') || null; list.forEach((y) => flip(y, y === demo)); }, hold: 1100 }]),
+    // (kit 0.3.18: the hand only points by default, so nothing to put back unless its tap ran)
+    restore: () => { if (phase !== 'explore' || !demoed) return; demoed = false; list.forEach((y) => flip(y, y === demoWas)); demoWas = null; } }) : null;
 
+  // (kit 0.3.18, EAI M3 L1 A3: `lead`, a line under the heading, as flags and doors have)
   // kit 0.3.0: the one frame (stage.js frame): the shared head (the counter line under the h1, "Show me how" right), the
   // tiles centred in the body region, the feedback card under them
-  const { head: headEl } = frame(ctx, 'tiles', { kind: 'stage', work: 'ground', head: { context: screen.context || null, tools: g ? g.button : null }, body: [grid, h('div', { class: 'w-float w-float-tiles' }, zones.band)] });
+  const { head: headEl } = frame(ctx, 'tiles', { kind: 'stage', work: 'ground', head: { context: screen.context || null, action: screen.lead || null, tools: g ? g.button : null }, body: [grid, h('div', { class: 'w-float w-float-tiles' }, zones.band)] });
   void headEl; // (kit 0.3.1, KIT-FIX-PLAN A7: no "3 of 8 opened" counter under the h1: each opened tile keeps its check)
   zones.setHintVisible(false); // the frame shows no hint line: the hint stays for screen readers
   zones.setFeedback({ state: 'hint', text: screen.hint });

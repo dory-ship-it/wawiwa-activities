@@ -1,5 +1,27 @@
 # Kit changelog
 
+## 0.3.18, 21 Dec 2026: Noy's DM M4 L1 notes and the EAI M3 L1 student agent
+
+1. **sortDeck: the feedback card under the piles** on every sort (Noy: "the feedback under the categories, not above them;
+   for all our sort screens"). The free room goes above the piles; the body's gap 14 to 10 px so the card clears the nav row.
+2. **The demo hand only points** (Noy: "the hand only needs to show where to click, not really click; it makes an unclear
+   jump"): no press and no screen change by default; a typing demo still types; `act: true` opts a step back in; a type's
+   restore() runs only after a real action.
+3. **caseCard, a learner blocker fixed** (EAI M3 L1 student agent: on a late step the summary of earlier answers pushed Save
+   under the stage, and the stage does not scroll): the case line keeps two lines, each earlier answer one line (the full
+   text on hover), the summary scrolls inside itself past 124 px. A step with one field takes the full width; field kind
+   `long` is a three-line box. walk's text-cut-off check exempts these by design.
+4. **The context chip on dark grounds in white** (Noy read the aqua as "not readable").
+5. **homeStop with no keyLine** draws no stray turquoise rule (Noy: "a turquoise dot in the middle of the screen").
+6. **explorer takes `lead`**, a line under the heading, as flags and doors have (EAI M3 L1 A3 looked empty).
+
+Synced into EAI M1 L4, EAI M2 L3, EAI M2 L5 and DM M2 L2 (new manager, 21 Dec 2026): check, walk, walk --scorm, test-review and
+check-overflow on each. DM M2 L2's own walk expected the old order (the card above the piles): its S07 test now expects the
+card under the piles. Its test-review fails only on the known Vimeo ERR_CONNECTION_CLOSED. Every check-overflow problem is
+also there on the lessons' 0.3.17 copies (M1 L4 S19B every note full, M2 L3 CPY-08 on its own types, M2 L5 D1 its own flip
+card, DM M2 L2 V1 the open speed menu over the big Play): none comes from 0.3.18. Shots of all eight sort screens: the
+feedback card under the piles and clear of the nav row; the demo hand on S03 carries the card down and back, places nothing.
+
 ## 0.3.17, 20 Dec 2026: Noy's EAI M3 L1 notes (third round): the film ground, a quiet self-check, profile-only types
 
 1. **The ground behind a film** (MED-15 sharpened; Noy, EAI M3 L1 G3: the busy chapter photo behind the film, a face and
