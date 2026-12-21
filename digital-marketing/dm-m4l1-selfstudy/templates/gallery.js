@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=c08bebed';
-import { glyph, icon } from '../src/icons.js?v=c08bebed';
-import { dragDrop } from '../src/drag.js?v=c08bebed';
-import { checkButton } from '../src/templates/decision.js?v=c08bebed';
+import { h, fmt } from '../src/util.js?v=c8c67d38';
+import { glyph, icon } from '../src/icons.js?v=c8c67d38';
+import { dragDrop } from '../src/drag.js?v=c8c67d38';
+import { checkButton } from '../src/templates/decision.js?v=c8c67d38';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -175,7 +175,7 @@ export const gallery = {
       else ctx.need(screen.needLabel || ui.footer.need?.default);
     }
     function showRoom() {
-      stopCall(); callSheet?.remove(); callSheet = null;
+      stopCall(); callSheet?.remove(); callSheet = null; delete closeView.dataset.calling;
       scene.dataset.view = 'room'; dock.hidden = true; cur = -1;
       paintRoom();
       const next = frameBtns.find((b) => b.dataset.state !== 'done') || frameBtns[0];
@@ -346,8 +346,8 @@ export const gallery = {
         return cues;
       };
       const open = h('button', { class: 'm4-dk-callopen', type: 'button', 'aria-expanded': 'false' }, icon('play', { size: 18 }), h('span', {}, cl.open));
-      open.addEventListener('click', async () => { await loadCues(); page.hidden = false; open.setAttribute('aria-expanded', 'true'); play.focus({ preventScroll: true }); });
-      back.addEventListener('click', () => { audio.pause(); page.hidden = true; open.setAttribute('aria-expanded', 'false'); open.focus({ preventScroll: true }); });
+      open.addEventListener('click', async () => { await loadCues(); page.hidden = false; closeView.dataset.calling = 'true'; open.setAttribute('aria-expanded', 'true'); play.focus({ preventScroll: true }); });
+      back.addEventListener('click', () => { audio.pause(); page.hidden = true; delete closeView.dataset.calling; open.setAttribute('aria-expanded', 'false'); open.focus({ preventScroll: true }); });
       play.addEventListener('click', async () => { await loadCues(); if (audio.paused) audio.play(); else audio.pause(); });
       audio.addEventListener('play', () => { play.setAttribute('aria-pressed', 'true'); label.textContent = cl.pause; });
       audio.addEventListener('pause', () => { play.setAttribute('aria-pressed', 'false'); label.textContent = audio.ended ? cl.again : cl.play; });
@@ -391,6 +391,7 @@ export const gallery = {
     // each other under it (a capture too small to read is not shown: LAY-41)
     function deskReveal(f, clean) {
       const r = f.reveal;
+      if (callSheet) callSheet.hidden = true; delete closeView.dataset.calling; // (Check pressed while the call page is open)
       bigFrame.dataset.lit = 'false';
       // (Noy, 21 Dec 2026: "the picture is really small, the caption runs over it") after the deciding Check the limit and the
       // check sit on the photo card; the capture takes the whole panel, and a click opens it full size

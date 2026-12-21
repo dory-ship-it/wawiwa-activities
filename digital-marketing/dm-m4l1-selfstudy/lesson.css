@@ -602,3 +602,4 @@ html .w-sheet[data-tone="dark"] .w-head .w-context { color: var(--m4-w-white); }
 .m4-dk-calllist li { padding: 6px 12px; border-left: 4px solid transparent; border-radius: 4px; font: 400 17px/1.45 var(--wl-font-ui); color: var(--wl-ink); }
 .m4-dk-calllist li b { font-weight: 800; }
 .m4-dk-calllist li[data-on="true"] { border-left-color: var(--wl-navy); background: var(--m4-w-sel); }
+.m4-gal-close[data-calling="true"] .m4-gal-side { visibility: hidden; } /* the call page takes the panel's place; nothing sits under it */

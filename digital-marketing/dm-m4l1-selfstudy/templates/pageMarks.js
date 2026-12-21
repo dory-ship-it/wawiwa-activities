@@ -8,8 +8,8 @@
 // Content: page { src, width, height, url, tab, alt }, spots [{ id, label, box [x, y, w, h] (page px), correct, name }],
 // ads { kicker, lines [] }, pick, checkLabel, lockedLabel, countLabel, retry, feedbackCorrect, shownLabel, note.
 // Look: lesson.css, m4-pm.
-import { h, fmt } from '../src/util.js?v=c08bebed';
-import { checkButton } from '../src/templates/decision.js?v=c08bebed';
+import { h, fmt } from '../src/util.js?v=c8c67d38';
+import { checkButton } from '../src/templates/decision.js?v=c8c67d38';
 
 export const pageMarks = {
   mount(ctx) {
