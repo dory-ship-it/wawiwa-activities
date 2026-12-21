@@ -79,15 +79,15 @@ export const STATES = [
   ['W5', 'opener', async () => {}],
   ['G1', 'arrival', shift],
   ['G1', 'desk open', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="0"]'); await sleep(300); }],
-  ['G1', 'one placed', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="0"]'); await gal(p, [['r1a', 'ai']]); }],
-  ['G1', 'after first Check', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="0"]'); await gal(p, [['r1a', 'check'], ['r1c', 'ai'], ['r1k', 'keep']]); await check(p); }],
-  ['G1', 'desk revealed', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="0"]'); await gal(p, [['r1a', 'ai'], ['r1c', 'check'], ['r1k', 'keep']]); await check(p); await sleep(400); }],
-  ['G1', 'floor after one', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="0"]'); await gal(p, [['r1a', 'ai'], ['r1c', 'check'], ['r1k', 'keep']]); await check(p); await click(p, '.m4-gal-back'); await sleep(900); }],
-  ['G1', 'two images revealed', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="3"]'); await gal(p, [['r4a', 'ai'], ['r4c', 'check'], ['r4k', 'keep']]); await check(p); await sleep(400); }],
-  ['G1', 'cards revealed', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="7"]'); await gal(p, [['r8a', 'ai'], ['r8c', 'check'], ['r8k', 'keep']]); await check(p); await sleep(400); }],
+  ['G1', 'one placed', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="0"]'); await desk(p, [['r1a', 'ai']]); }],
+  ['G1', 'after first Check', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="0"]'); await desk(p, [['r1a', 'check'], ['r1c', 'ai'], ['r1k', 'keep']]); await check(p); }],
+  ['G1', 'desk revealed', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="0"]'); await desk(p, [['r1a', 'ai'], ['r1c', 'check'], ['r1k', 'keep']]); await check(p); await sleep(400); }],
+  ['G1', 'floor after one', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="0"]'); await desk(p, [['r1a', 'ai'], ['r1c', 'check'], ['r1k', 'keep']]); await check(p); await click(p, '.m4-gal-back'); await sleep(900); }],
+  ['G1', 'two images revealed', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="3"]'); await desk(p, [['r4a', 'ai'], ['r4c', 'check'], ['r4k', 'keep']]); await check(p); await sleep(400); }],
+  ['G1', 'cards revealed', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="7"]'); await desk(p, [['r8a', 'ai'], ['r8c', 'check'], ['r8k', 'keep']]); await check(p); await sleep(400); }],
   ['G1', 'call desk', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="8"]'); await sleep(300); }],
   ['G1', 'call open', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="8"]'); await click(p, '.m4-gal-callmore'); await sleep(600); }],
-  ['G1', 'floor all nine', async (p) => { await shift(p); for (let n = 0; n < 9; n++) { const r = 'r' + (n + 1); await click(p, `.m4-fl-pin[data-n="${n}"]`); await gal(p, [[r + 'a', 'ai'], [r + 'c', 'check'], [r + 'k', 'keep']]); await check(p); await sleep(300); await click(p, '.m4-gal-back'); await sleep(400); } }],
+  ['G1', 'floor all nine', async (p) => { await shift(p); for (let n = 0; n < 9; n++) { const r = 'r' + (n + 1); await click(p, `.m4-fl-pin[data-n="${n}"]`); await desk(p, [[r + 'a', 'ai'], [r + 'c', 'check'], [r + 'k', 'keep']]); await check(p); await sleep(300); await click(p, '.m4-gal-back'); await sleep(400); } }],
   ['G4', 'arrival', async () => {}],
   ['G4', 'limit picked', async (p) => { await shift(p); await click(p, '.m4-g4-pick:nth-child(2)'); await sleep(300); }],
   /* Your map */
@@ -102,5 +102,6 @@ export const STATES = [
   ['R', 'arrival', async () => {}],
   ['END', 'arrival', async () => {}],
 ];
+async function desk(p, pairs) { for (const [id, q] of pairs) { await click(p, `.m4-dk-row[data-id="${id}"] .m4-dk-opt[data-q="${q}"]`); await sleep(80); } }
 async function gal(p, pairs) { for (const [id, q] of pairs) { await click(p, `.m4-gal-tray .m4-gal-chip[data-id="${id}"]`); await click(p, `.m4-gal-wl[data-q="${q}"]`); await sleep(120); } }
 async function round(p, id) { await click(p, `.w-opt[data-id="${id}"]`); await p.evaluate(() => document.querySelector('[data-action="check"]:not([disabled])')?.click()); await sleep(250); }

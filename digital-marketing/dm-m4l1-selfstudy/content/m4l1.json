@@ -3125,15 +3125,18 @@
       "questions": [
         {
           "id": "ai",
-          "label": "Which part goes to AI?"
+          "label": "Which part goes to AI?",
+          "short": "AI"
         },
         {
           "id": "check",
-          "label": "What do you check?"
+          "label": "What do you check?",
+          "short": "You check"
         },
         {
           "id": "keep",
-          "label": "What stays with you?"
+          "label": "What stays with you?",
+          "short": "You keep"
         }
       ],
       "frames": [
@@ -3148,7 +3151,13 @@
               "Write five different ad angles for the Fjord 500 from one brief, not five rewrites of one ad.",
               "Turn the way the team launches a campaign into a checklist anyone can follow."
             ],
-            "note": "The brief says: must not say fastest, best, next-day delivery."
+            "note": "The brief says: must not say fastest, best, next-day delivery.",
+            "headline": "New Fjord 500 ads are due Friday.",
+            "line": "Every launch, someone forgets a step.",
+            "short": [
+              "Five different ad angles from one brief, not five rewrites",
+              "A launch checklist anyone can follow"
+            ]
           },
           "answers": [
             {
@@ -3200,7 +3209,13 @@
               "Group the 28 keywords by what the searcher wants, with the volumes, so each group gets a page.",
               "Audit the category pages: which have no title, a duplicate title or no description."
             ],
-            "note": "In the file: “second hand sofa bed”, “free sofa collection”, “sofa bed sale” (blank)."
+            "note": "In the file: “second hand sofa bed”, “free sofa collection”, “sofa bed sale” (blank).",
+            "headline": "28 keywords, three with no volume.",
+            "line": "Kinfolk sells sofas and dining tables from one shop in Hamburg.",
+            "short": [
+              "Group the keywords by what the searcher wants, one page per group",
+              "Audit the category pages: missing or duplicate titles and descriptions"
+            ]
           },
           "answers": [
             {
@@ -3253,7 +3268,13 @@
               "Turn one workshop announcement into an Instagram post, a Google Business Profile post and a newsletter paragraph.",
               "Sort the 180 comments into questions, complaints and praise, and find the questions that should become FAQs."
             ],
-            "note": "One of the 180: “My fig arrived with a snapped stem.”"
+            "note": "One of the 180: “My fig arrived with a snapped stem.”",
+            "headline": "One workshop, 180 unread comments.",
+            "line": "A plant shop with a café.",
+            "short": [
+              "One announcement as an Instagram post, a Google post and a newsletter paragraph",
+              "Sort the 180 comments; find the questions worth an FAQ"
+            ]
           },
           "answers": [
             {
@@ -3313,7 +3334,13 @@
               "Write product-page lines and ad versions in the customers’ own words.",
               "Check every draft against Luma’s voice guide before it goes to the client."
             ],
-            "note": "From 12 reviews: “Ordered for my daughter’s eczema-prone skin, she likes it.”"
+            "note": "From 12 reviews: “Ordered for my daughter’s eczema-prone skin, she likes it.”",
+            "headline": "New lines are due, in the brand’s voice.",
+            "line": "A direct-to-consumer skincare brand.",
+            "short": [
+              "Product-page lines and ad versions in the customers’ own words",
+              "Every draft checked against the voice guide"
+            ]
           },
           "answers": [
             {
@@ -3369,7 +3396,13 @@
               "Create the image for the gift subscription ad.",
               "Write a 15-second video script with the shots and the on-screen text."
             ],
-            "note": "The manager asked: “Make an ad image for a coffee subscription that says Your morning, delivered, 20% off.”"
+            "note": "The manager asked: “Make an ad image for a coffee subscription that says Your morning, delivered, 20% off.”",
+            "headline": "The manager wants an image today.",
+            "line": "Gift coffee subscriptions for Q4.",
+            "short": [
+              "The image for the gift subscription ad",
+              "A 15-second video script with the shots and on-screen text"
+            ]
           },
           "answers": [
             {
@@ -3425,7 +3458,13 @@
               "Check whether the page keeps the ads’ promise, and list the fixes in order.",
               "Build a one-day page for a free open morning with an AI site builder."
             ],
-            "note": "The ads say: early-morning slots, desk workers."
+            "note": "The ads say: early-morning slots, desk workers.",
+            "headline": "Bookings from the page are low.",
+            "line": "The ads promise desk workers an early-morning slot.",
+            "short": [
+              "Does the page keep the ads’ promise? The fixes, in order",
+              "A one-day page for a free open morning, with an AI site builder"
+            ]
           },
           "answers": [
             {
@@ -3479,7 +3518,13 @@
               "Explain what happened in W37 and what to do in W39.",
               "Turn the twelve-page monthly report into five lines the owner will read."
             ],
-            "note": "W37: 271 orders and €319,780. The weeks around it: about 430 orders."
+            "note": "W37: 271 orders and €319,780. The weeks around it: about 430 orders.",
+            "headline": "Week 37 went badly.",
+            "line": "The owner wants to know why, and what to do next.",
+            "short": [
+              "Explain W37, and what to do in W39",
+              "The twelve-page monthly report in five lines"
+            ]
           },
           "answers": [
             {
@@ -3537,7 +3582,13 @@
               "Write a three-email sequence for people who downloaded the guide but did not book a call.",
               "Set up a monthly task: lead counts by source to the team on the first Monday."
             ],
-            "note": "The real file in the CRM also holds names, emails and phone numbers."
+            "note": "The real file in the CRM also holds names, emails and phone numbers.",
+            "headline": "Many downloaded the guide. Few booked a call.",
+            "line": "An online UX course.",
+            "short": [
+              "Three emails for people who downloaded but did not book",
+              "A monthly lead count by source, to the team every first Monday"
+            ]
           },
           "answers": [
             {
@@ -3597,7 +3648,13 @@
               "Turn the call into a summary, next steps with owners and dates, and a one-page brief.",
               "Draft the Q4 plan presentation, with one slide on what competitors charge."
             ],
-            "note": "02:47 Maya: “Six thousand pounds a month for October to December.”"
+            "note": "02:47 Maya: “Six thousand pounds a month for October to December.”",
+            "headline": "A 41-minute call just ended.",
+            "line": "The client expects a summary today and a Q4 plan next week.",
+            "short": [
+              "The summary, next steps with owners and dates, a one-page brief",
+              "The Q4 plan, with one slide on what competitors charge"
+            ]
           },
           "answers": [
             {
@@ -3656,8 +3713,8 @@
       "openLabel": "Click to unveil",
       "answersLabel": "Answers",
       "dropLabel": "Drag an answer here",
-      "lockedLabel": "Place every answer first",
-      "retry": "Not quite. The wrong ones went back: place them again, then Check.",
+      "lockedLabel": "Choose for each part first",
+      "retry": "Not quite. The wrong ones were cleared: choose again, then Check.",
       "matchLine": "Your three answers match",
       "shownLine": "Here are the right places",
       "limitLabel": "The limit",
@@ -3748,7 +3805,9 @@
         "s67",
         "s68",
         "s69"
-      ]
+      ],
+      "tasksLabel": "Your two tasks",
+      "sortLabel": "Who does each part?"
     },
     {
       "id": "E2",
@@ -4315,7 +4374,8 @@
         "temp": false,
         "source": "the floor of G1, blurred"
       },
-      "needLabel": "Pick one limit first"
+      "needLabel": "Pick one limit first",
+      "eyebrow": "What the nine roles share"
     },
     {
       "id": "W6",

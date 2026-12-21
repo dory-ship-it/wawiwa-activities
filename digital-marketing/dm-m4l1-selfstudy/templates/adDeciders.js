@@ -5,8 +5,8 @@
 // size, position }, tabs [], sponsored, site, place, headline, description, sitelinks [], label }, deciders [{ id, name,
 // icon, kicker, lines [], lights ['hl','ds','sl','spon'], side: 'left'|'right', top }], context, instruction.
 // Drawn through the kit frame (ctx.shell); the scene is one 1280 x 720 layer under the head. Look: lesson.css, m4-ad.
-import { h } from '../src/util.js?v=b43c7d80';
-import { glyph, icon as lineIcon, isGlyph } from '../src/icons.js?v=b43c7d80';
+import { h } from '../src/util.js?v=0be1c0c5';
+import { glyph, icon as lineIcon, isGlyph } from '../src/icons.js?v=0be1c0c5';
 
 const ic = (name, size) => (isGlyph(name) ? glyph(name, { size }) : lineIcon(name, { size }));
 

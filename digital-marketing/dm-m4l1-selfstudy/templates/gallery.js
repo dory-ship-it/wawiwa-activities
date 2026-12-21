@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=b43c7d80';
-import { glyph, icon } from '../src/icons.js?v=b43c7d80';
-import { dragDrop } from '../src/drag.js?v=b43c7d80';
-import { checkButton } from '../src/templates/decision.js?v=b43c7d80';
+import { h, fmt } from '../src/util.js?v=0be1c0c5';
+import { glyph, icon } from '../src/icons.js?v=0be1c0c5';
+import { dragDrop } from '../src/drag.js?v=0be1c0c5';
+import { checkButton } from '../src/templates/decision.js?v=0be1c0c5';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -81,7 +81,7 @@ function exitCards(ctx) {
     } else body = [h('ul', {}, c.lines.map((l) => h('li', {}, l)))];
     return h('section', { class: 'm4-g4-card' }, ph, h('div', { class: 'm4-g4-bd' }, h('h2', {}, c.title), body));
   });
-  const scene = h('div', { class: 'm4-g4', dataset: { interaction: '' } }, bg, h('h1', { class: 'm4-g4-key', id: 'w-instruction' }, screen.keyLine), h('div', { class: 'm4-g4-cards' }, cards));
+  const scene = h('div', { class: 'm4-g4', dataset: { interaction: '' } }, bg, h('div', { class: 'm4-g4-head' }, screen.eyebrow ? h('p', { class: 'm4-g4-eye' }, screen.eyebrow) : null, h('h1', { class: 'm4-g4-key', id: 'w-instruction' }, screen.keyLine)), h('div', { class: 'm4-g4-cards' }, cards));
   ctx.shell({ name: 'gallery', head: false, body: [], feedback: false, extra: [scene] });
   ctx.zones.setHintVisible?.(false);
   if (picked != null || ctx.revisit) { const c = screen.columns.find((x) => x.ask); if (picked != null && c) note.textContent = c.after || ''; ctx.complete(); ctx.unlockNext({ focus: false }); }
@@ -242,6 +242,7 @@ export const gallery = {
       scene.dataset.view = 'close';
       if (done.has(f.id)) { showReveal(f, null); return; }
       bigFrame.dataset.lit = 'false';
+      if (floor) { openDesk(f); return; }
       mat.replaceChildren(challengeArt(f));
       targets = screen.questions.map((q, k) => {
         const slot = h('div', { class: 'm4-gal-slot' }, h('span', { class: 'm4-gal-drop' }, screen.dropLabel));
@@ -290,8 +291,63 @@ export const gallery = {
       const c = chipOf(id); if (c) c.hidden = false;
       delete at[id];
     }
-    function sync() { check.disabled = cur < 0 || chips.some((c) => !c.hidden); }
+    /* ---- the desk (floor; sketch desk v2 approved by Noy 21 Dec 2026: "it looks very cluttered"): the photo tells who and
+       what happened (role and business, a headline, one line, the call), the white panel holds the work: the two tasks and,
+       for each of the three parts, one choice of AI, You check, You keep. No drag, no tray, no drop slots. ---- */
+    let rows = [];
+    function openDesk(f) {
+      const c = f.challenge;
+      const pic = h('div', { class: 'm4-dk-pic' });
+      pic.style.backgroundImage = `url(${f.art.src})`; if (f.art.position) pic.style.backgroundPosition = f.art.position;
+      pic.append(h('div', { class: 'm4-gal-art m4-dk-in' }, h('span', { class: 'm4-dk-k' }, `${f.role} · ${f.business}`),
+        h('h2', {}, c.headline || c.situation), c.line ? h('p', {}, c.line) : null, f.call ? callPlayer(f.call) : null));
+      mat.replaceChildren(pic);
+      chips = []; targets = [];
+      rows = f.answers.map((a) => {
+        const seg = screen.questions.map((q) => {
+          const b = h('button', { class: 'm4-dk-opt', type: 'button', 'aria-pressed': 'false', dataset: { q: q.id } }, q.short || q.label);
+          b.addEventListener('click', () => pick(a.id, q.id));
+          return b;
+        });
+        const row = h('div', { class: 'm4-dk-row', dataset: { id: a.id } }, h('p', {}, a.text), h('div', { class: 'm4-dk-seg', role: 'group', 'aria-label': a.text }, seg));
+        return { a, row, seg };
+      });
+      const msg = h('p', { class: 'm4-gal-msg', hidden: true });
+      side.replaceChildren(h('div', { class: 'm4-dk-pan' }, h('span', { class: 'm4-dk-k2' }, screen.tasksLabel),
+        (c.short || c.tasks).map((t, j) => h('div', { class: 'm4-gal-task' }, h('i', {}, String(j + 1)), h('span', {}, t))),
+        !f.call && c.note ? h('p', { class: 'm4-dk-note' }, c.note) : null,
+        h('span', { class: 'm4-dk-k2 m4-dk-who' }, screen.sortLabel), rows.map((r) => r.row), msg));
+      dock.hidden = false; sync(); paintRows();
+      rows[0].seg[0].focus({ preventScroll: true });
+    }
+    function pick(id, q) {
+      const r = rows.find((x) => x.a.id === id);
+      if (!r || r.row.dataset.state === 'right') return;
+      // (each part once: a choice taken by another open row moves here)
+      rows.forEach((x) => { if (x !== r && at[x.a.id] === q && x.row.dataset.state !== 'right') delete at[x.a.id]; });
+      at[id] = q; paintRows(); sync();
+    }
+    function paintRows() { rows.forEach((r) => r.seg.forEach((b) => b.setAttribute('aria-pressed', String(at[r.a.id] === b.dataset.q)))); }
+    function deskCheck() {
+      const f = frameOf(cur);
+      if (!f || Object.keys(at).length < f.answers.length) return;
+      checks += 1;
+      const wrong = f.answers.filter((a) => at[a.id] !== a.q);
+      rows.forEach((r) => { if (!wrong.includes(r.a)) { r.row.dataset.state = 'right'; r.seg.forEach((b) => { b.disabled = true; }); } });
+      const msg = side.querySelector('.m4-gal-msg');
+      if (wrong.length && checks < 2) {
+        wrong.forEach((a) => delete at[a.id]);
+        paintRows(); sync();
+        msg.hidden = false; msg.textContent = screen.retry; say(screen.retry);
+        rows.find((r) => wrong.includes(r.a))?.seg[0].focus({ preventScroll: true });
+        return;
+      }
+      f.answers.forEach((a) => { rightAt[a.id] = !wrong.includes(a); });
+      showReveal(f, !wrong.length);
+    }
+    function sync() { check.disabled = cur < 0 || (floor ? Object.keys(at).length < (frameOf(cur)?.answers.length || 3) : chips.some((c) => !c.hidden)); }
     function doCheck() {
+      if (floor) { deskCheck(); return; }
       const f = frameOf(cur);
       if (!f || chips.some((c) => !c.hidden)) return;
       checks += 1;
