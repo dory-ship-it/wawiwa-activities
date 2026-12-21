@@ -182,9 +182,10 @@
       "lessons": [
         { "id": "m2l2", "module": 2, "lesson": 2, "title": "Strategy and Research: Building the Plan", "status": "done",
           "path": "../digital-marketing/dm-m2l2-lesson-kit/", "content": "content/m2l2.json", "materials": "dm" },
-        { "id": "m4l1", "module": 4, "lesson": 1, "title": "The World of AI and the New Marketer", "status": "ongoing",
+        { "id": "m4l1", "module": 4, "lesson": 1, "title": "The World of AI and the New Marketer", "status": "done",
           "path": "../digital-marketing/dm-m4l1-selfstudy/", "content": "content/m4l1.json", "materials": "dm" },
-        { "id": "m5l3", "module": 5, "lesson": 3, "title": "Advanced Optimisation", "status": "ongoing", "materials": "dm" },
+        { "id": "m5l3", "module": 5, "lesson": 3, "title": "Advanced Optimisation", "status": "ongoing",
+          "path": "../digital-marketing/dm-m5l3-selfstudy/", "content": "content/m5l3.json", "materials": "dm" },
         { "id": "m6l2", "module": 6, "lesson": 2, "title": "Keywords and Structure", "status": "planned", "materials": "dm" },
         { "id": "m7l3", "module": 7, "lesson": 3, "title": "Instagram", "status": "planned", "materials": "dm" }
       ]
