@@ -1353,7 +1353,8 @@
    "layout": "tiles",
    "styles": [
     "photo-cards",
-    "one-row"
+    "one-row",
+    "big-cards"
    ],
    "step": {
     "verb": "Explore",

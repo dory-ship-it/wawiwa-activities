@@ -5,25 +5,25 @@
 // keyboard, a hoop's key button throws at it. Registered with registerMechanic, so no kit file changes (PRC-22).
 // Also registers the card media kind "arch": the HR assistant's architecture, small, with the card's arrow lit
 // (kit 0.3.6: check knows the media kinds a lesson's templates register).
-import { h } from '../src/util.js?v=ef7cb39c';
-import { registerMechanic } from '../src/templates/revealGame.js?v=ef7cb39c';
-import { icon } from '../src/icons.js?v=ef7cb39c';
-import { registerMedia } from '../src/media.js?v=ef7cb39c';
+import { h } from '../src/util.js?v=9cbbd77d';
+import { registerMechanic } from '../src/templates/revealGame.js?v=9cbbd77d';
+import { icon } from '../src/icons.js?v=9cbbd77d';
+import { registerMedia } from '../src/media.js?v=9cbbd77d';
 
 const W = 1232, H = 552;
 const REST = { x: 616, y: 482, r: 40 };
-const BOARD = { w: 168, h: 104, top: 118 };         // the backboard, its top edge at y 100 (clear of the task box)
-const RIM = { y: 244, rx: 52, ry: 10 };             // the rim under the board
+const BOARD = { w: 204, h: 126, top: 118 };      // (Noy, 21 Dec 2026: "still stretched to the sides": bigger hoops, closer)         // the backboard, its top edge at y 100 (clear of the task box)
+const RIM = { y: 268, rx: 64, ry: 12 };             // the rim under the board
 // a real basketball's orange (Noy, 13 Dec 2026), light to shadow
 const BALL = ['rgb(255,178,94)', 'rgb(240,128,30)', 'rgb(212,98,14)', 'rgb(128,54,6)'];
-const NET = 46;                                       // the net's depth under the rim
+const NET = 58;                                       // the net's depth under the rim
 const TOKENS = { tq: '--wl-turquoise', teal: '--wl-teal', aqua: '--wl-aqua-text', white: '--wl-white', glass: '--wl-glass-text',
   ground: '--wl-o1-ground', stage: '--wl-stage-ground', ball1: '--wl-rg-ball-1', ball2: '--wl-rg-ball-2', ball3: '--wl-rg-ball-3', ball4: '--wl-rg-ball-4' };
 
 export const hoops = {
   size: { w: W, h: H },
   slots(n) {
-    const step = n > 1 ? Math.min(240, (W - 2 * 150) / (n - 1)) : 0,  // (Noy, 21 Dec 2026: 310 looked smeared to the sides)
+    const step = n > 1 ? Math.min(262, (W - 2 * 150) / (n - 1)) : 0,  // (Noy, 21 Dec 2026: 310 looked smeared to the sides)
       from = W / 2 - (step * (n - 1)) / 2;
     return Array.from({ length: n }, (_, k) => ({ x: from + k * step, y: RIM.y }));
   },
@@ -53,9 +53,9 @@ export const hoops = {
       cx.shadowColor = 'transparent';
       cx.strokeStyle = it.open ? C.aqua : 'rgba(143,224,214,.55)'; cx.lineWidth = it.open ? 3 : 2; cx.stroke();
       // the inner square over the rim, as on a real backboard
-      cx.strokeStyle = 'rgba(143,224,214,.35)'; cx.lineWidth = 2; cx.strokeRect(it.x - 34, y + BOARD.h - 46, 68, 38);
-      cx.fillStyle = it.open ? C.aqua : C.white; cx.font = '800 46px Assistant, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      cx.fillText(String(it.n ?? it.k + 1), it.x, y + 42);
+      cx.strokeStyle = 'rgba(143,224,214,.35)'; cx.lineWidth = 2; cx.strokeRect(it.x - 42, y + BOARD.h - 56, 84, 46);
+      cx.fillStyle = it.open ? C.aqua : C.white; cx.font = '800 56px Assistant, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.fillText(String(it.n ?? it.k + 1), it.x, y + 48);
       if (it.open) { // a tick in the board's corner
         const tx = x + BOARD.w - 18, ty = y + 18;
         cx.fillStyle = C.teal; cx.beginPath(); cx.arc(tx, ty, 12, 0, 7); cx.fill();
@@ -81,8 +81,8 @@ export const hoops = {
     }
     // the hoop's name on a dark pill, bold and white, so it reads sharp on the wall (Noy, 14 Dec 2026: "blurry")
     function label(it) {
-      cx.font = '800 19px Assistant, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      const w = cx.measureText(it.name).width + 28, y = RIM.y + NET + 30;
+      cx.font = '800 20px Assistant, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      const w = cx.measureText(it.name).width + 30, y = RIM.y + NET + 32;
       cx.fillStyle = it.open ? 'rgba(62,134,143,.9)' : 'rgba(6,18,26,.88)'; cx.beginPath(); cx.roundRect(it.x - w / 2, y - 16, w, 32, 16); cx.fill();
       cx.strokeStyle = it.open ? C.aqua : 'rgba(143,224,214,.45)'; cx.lineWidth = 1.5; cx.stroke();
       cx.fillStyle = C.white; cx.fillText(it.name, it.x, y + 1);

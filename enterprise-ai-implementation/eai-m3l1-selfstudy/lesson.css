@@ -358,3 +358,9 @@
 .w-stage[data-styles~="solid-cards"][data-ground="darkblur"] .w-kcol-list li[data-icon] { background: var(--wl-rg-panel); border: 1.5px solid rgba(242, 112, 95, .45); box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }
 /* F1: the outer ring's roles fit their circle */
 .m-am-node[data-ring="situ"] { width: 88px; height: 88px; margin: -44px 0 0 -44px; font-size: 14px; line-height: 1.1; padding: 3px; letter-spacing: -.2px; }
+/* A3 (Noy, 21 Dec 2026: "the screen looks empty"): one line under the heading, and the three cards larger and higher */
+.w-stage[data-styles~="big-cards"] .w-main[data-layout="tiles"] .w-tiles { grid-template-columns: repeat(3, 360px); gap: 26px; margin-top: 78px !important; }
+.w-stage[data-styles~="big-cards"] .w-main[data-layout="tiles"] .w-tile[data-photo] { min-height: 300px; }
+.w-stage[data-styles~="big-cards"] .w-main[data-layout="tiles"] .w-tile[data-photo] > .w-tile-photo { height: 210px; }
+.w-stage[data-styles~="big-cards"] .w-main[data-layout="tiles"] .w-tile[data-photo][data-open="true"] > .w-tile-photo { height: 120px; }
+.w-stage[data-styles~="big-cards"] .w-main[data-layout="tiles"] .w-tile[data-photo][data-open="true"] .w-tile-text { font-size: 19px; }

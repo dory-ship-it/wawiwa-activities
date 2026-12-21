@@ -168,7 +168,7 @@ const screens = [
     sources: ['M3 L1 deck slide 5 and its note ("Reachable is not the same as permitted. Accessibility is a technical fact; permission is an organizational decision.")', 'The files: the deck\'s own HR sources (slide 7: user input, internal documents, customer/employee data; slide 33: leave policy, pension policy, general employee question, specific employee record, published FAQ; lesson plan section 8: the chat log)', 'Published FAQ = Public (slide 33): the only one permitted'],
   },
   {
-    id: 'A3', chapter: 'ch2', locked: 'default', template: 'explorer', variant: 'tiles', layout: 'tiles', styles: ['photo-cards', 'one-row'], step: { verb: 'Explore', icon: 'explore' },
+    id: 'A3', chapter: 'ch2', locked: 'default', template: 'explorer', variant: 'tiles', layout: 'tiles', styles: ['photo-cards', 'one-row', 'big-cards'], step: { verb: 'Explore', icon: 'explore' },
     coach: { kind: 'idea', tip: 'Flip each card to see what Zero Trust does mean.' },
     hint: 'Flip each card to see what Zero Trust does mean.',
     instruction: 'Zero Trust is not distrust of people',
