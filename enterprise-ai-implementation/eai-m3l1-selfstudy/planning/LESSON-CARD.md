@@ -1,6 +1,6 @@
 # Lesson card: M3L1 "Zero Trust AI Security Principles and Data Handling"
 
-Enterprise AI Implementation Specialist, Module 3. Kit 0.3.20, profile eai. Content content/m3l1.json.
+Enterprise AI Implementation Specialist, Module 3. Kit 0.3.23, profile eai. Content content/m3l1.json.
 Written by tools/lesson-card.mjs (2026-12-21); the next lesson reads this card instead of the content.
 
 ## Chapters and screens

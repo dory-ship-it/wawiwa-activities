@@ -387,7 +387,8 @@
    "demoOn": "O5",
    "reviewQuestion": "Where do I start with this one?",
    "locked": "No hints during the check. I'm back after you finish it.",
-   "openLocked": "Open the coach. Paused during the check."
+   "openLocked": "Open the coach. Paused during the check.",
+   "frameTitle": "Wawiwa AI Coach chat"
   },
   "help": [
    "Read the heading on each screen: it tells you what to do.",

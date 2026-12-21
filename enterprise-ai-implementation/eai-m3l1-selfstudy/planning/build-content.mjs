@@ -7,6 +7,7 @@ const m25 = JSON.parse(readFileSync(`${L}/../eai-m2l5-selfstudy/content/m2l5.jso
 
 const ui = structuredClone(m25.ui);
 ui.coach.demoOn = 'O5';
+ui.coach.frameTitle = 'Wawiwa AI Coach chat'; // the live coach's frame (kit default; test-coach-live reads the lesson's ui)
 ui.header = 'Module 3 · Lesson 1 · Zero Trust and Data Handling';
 ui.moduleMap = { ...ui.moduleMap, label: 'The two lessons of Module 3' };
 
