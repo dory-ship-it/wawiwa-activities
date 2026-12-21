@@ -81,7 +81,7 @@
             ["Detailed outline (whole module)", "file", "1T-5b0AiDH9T9mg3RzgkSvrVw3lPPKENS"],
             ["Module 2 folder", "folder", "1Vhv8YU02N2SEnc5Pv94cuh65Olxznngi"]
           ] },
-        { "id": "m3l1", "module": 3, "lesson": 1, "title": "Zero Trust AI Security Principles and Data Handling", "status": "ongoing",
+        { "id": "m3l1", "module": 3, "lesson": 1, "title": "Zero Trust AI Security Principles and Data Handling", "status": "done",
           "path": "../enterprise-ai-implementation/eai-m3l1-selfstudy/", "content": "content/m3l1.json",
           "materials": [
             ["Deck", "slides", "1fEydAL_AX_QzCGp_geMq_N9pu3QbiocQMogr0_3V4hY"],
@@ -184,7 +184,7 @@
           "path": "../digital-marketing/dm-m2l2-lesson-kit/", "content": "content/m2l2.json", "materials": "dm" },
         { "id": "m4l1", "module": 4, "lesson": 1, "title": "The World of AI and the New Marketer", "status": "ongoing",
           "path": "../digital-marketing/dm-m4l1-selfstudy/", "content": "content/m4l1.json", "materials": "dm" },
-        { "id": "m5l3", "module": 5, "lesson": 3, "title": "Advanced Optimisation", "status": "planned", "materials": "dm" },
+        { "id": "m5l3", "module": 5, "lesson": 3, "title": "Advanced Optimisation", "status": "ongoing", "materials": "dm" },
         { "id": "m6l2", "module": 6, "lesson": 2, "title": "Keywords and Structure", "status": "planned", "materials": "dm" },
         { "id": "m7l3", "module": 7, "lesson": 3, "title": "Instagram", "status": "planned", "materials": "dm" }
       ]
