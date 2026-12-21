@@ -153,3 +153,9 @@ Films: O1F, D1, E2, E4, in one media session (PRC-30), scripts to Noy first. Sce
 - Films in: O1F v2 (the approved D1 music; the music service had no permission for a new score), D1 d1-fresh-v1 (approved), E2 v4 and E4 v3 with two scored stops each. Maya's call in G3's account-manager frame (Play, line by line, the whole text on demand).
 - Step words from the kit's action list (kit 0.3.15). Waiting on the kit: B1's centred quiz stage.
 - Open: films to Vimeo before the LMS (local files now, the SCORM zip is 58 MB); hub status stays ongoing until Noy's general notes.
+
+## 21 Dec 2026: the role gallery becomes the agency floor (direction A, chosen by Noy)
+- G0 (entrance), G2 and G3 removed; G1 is one office photo (seed 168281) with the nine people pinned, three team signs (Attract, Convert, Keep and learn). A pin opens that person's desk: the business photo, the challenge, the three labels and Check, then the reveal (same content as the rooms).
+- Scoring: one item (M4L1_G1_1), one option per person, right when all three answers were placed right (was three room items).
+- G4 written on the office whiteboard (seed 947768), LAY-44.
+- Chapter 6: W5 G1 E2 E3 E4 G4.

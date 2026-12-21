@@ -37,12 +37,9 @@
       "D4",
       "D5",
       "W5",
-      "G0",
       "G1",
       "E2",
-      "G2",
       "E3",
-      "G3",
       "E4",
       "G4",
       "W6",
@@ -520,12 +517,9 @@
       },
       "screens": [
         "W5",
-        "G0",
         "G1",
         "E2",
-        "G2",
         "E3",
-        "G3",
         "E4",
         "G4"
       ],
@@ -3092,53 +3086,10 @@
       ]
     },
     {
-      "id": "G0",
-      "chapter": "ch6",
-      "template": "gallery",
-      "variant": "entry",
-      "step": {
-        "verb": "Explore"
-      },
-      "presentation": true,
-      "coach": {
-        "kind": "idea",
-        "tip": "The same three moves in every frame. Watch which part is always yours.",
-        "tipDrafted": true
-      },
-      "instruction": "The role gallery",
-      "lead": "Nine roles, three rooms. In every frame, the same three moves.",
-      "moves": [
-        {
-          "title": "Unveil",
-          "text": "A role, its situation, two real tasks"
-        },
-        {
-          "title": "Answer",
-          "text": "What goes to AI, what you check, what stays with you"
-        },
-        {
-          "title": "See",
-          "text": "The real output, and where it failed"
-        }
-      ],
-      "rooms": [
-        "Room 1 · Attract",
-        "Room 2 · Convert",
-        "Room 3 · Keep and learn"
-      ],
-      "ground": {
-        "kind": "deep"
-      },
-      "tracking": [],
-      "sources": [
-        "s49"
-      ]
-    },
-    {
       "id": "G1",
       "chapter": "ch6",
       "template": "gallery",
-      "variant": "room",
+      "variant": "floor",
       "step": {
         "verb": "Play"
       },
@@ -3147,18 +3098,30 @@
         "tip": "For each role ask: which part is a first draft, and what only the business knows?",
         "tipDrafted": true
       },
-      "instruction": "Attract",
-      "context": "Round 1, Attract. Three roles. Place each answer on its question.",
-      "room": {
-        "title": "Attract",
-        "sub": "Room 1 · getting found",
-        "intro": {
-          "kicker": "Three roles",
-          "text": "Unveil each frame. Answer its three questions."
-        },
-        "n": 1,
-        "route": "Attract, then Convert, then Keep and learn."
+      "instruction": "Nine roles, one agency floor. Click each person",
+      "lead": "Each one shows you a task from their week: what goes to AI, what they check, what stays theirs.",
+      "photo": {
+        "src": "assets/img/m4l1/gallery/office-floor.jpg",
+        "temp": false,
+        "source": "Generated for this lesson (Z-Image Turbo, seed 168281), 21 Dec 2026; direction A chosen by Noy"
       },
+      "teams": [
+        {
+          "name": "Attract",
+          "x": 64,
+          "y": 262
+        },
+        {
+          "name": "Convert",
+          "x": 560,
+          "y": 262
+        },
+        {
+          "name": "Keep and learn",
+          "x": 960,
+          "y": 262
+        }
+      ],
       "questions": [
         {
           "id": "ai",
@@ -3217,8 +3180,14 @@
           },
           "art": {
             "src": "assets/img/m4l1/gallery/art-r1.jpg",
-            "alt": "A commuter on an e-bike by a Hamburg canal"
-          }
+            "alt": "A commuter on an e-bike by a Hamburg canal",
+            "position": "50% 40%"
+          },
+          "pin": {
+            "x": 71,
+            "y": 371
+          },
+          "short": "Campaigns"
         },
         {
           "id": "r2",
@@ -3264,8 +3233,14 @@
           },
           "art": {
             "src": "assets/img/m4l1/gallery/art-r2.jpg",
-            "alt": "A furniture showroom with a sofa bed and an oak dining table"
-          }
+            "alt": "A furniture showroom with a sofa bed and an oak dining table",
+            "position": "50% 55%"
+          },
+          "pin": {
+            "x": 254,
+            "y": 371
+          },
+          "short": "SEO"
         },
         {
           "id": "r3",
@@ -3318,12 +3293,367 @@
           },
           "art": {
             "src": "assets/img/m4l1/gallery/art-r3.jpg",
-            "alt": "A repotting workshop in a plant shop with a café"
-          }
+            "alt": "A repotting workshop in a plant shop with a café",
+            "position": "50% 40%"
+          },
+          "pin": {
+            "x": 433,
+            "y": 467
+          },
+          "short": "Content & social"
+        },
+        {
+          "id": "r4",
+          "role": "Copywriter",
+          "business": "Luma Skincare",
+          "challenge": {
+            "kicker": "Role 4 · The challenge",
+            "situation": "A direct-to-consumer skincare brand. New product-page lines and ad versions are due, in the brand’s voice.",
+            "tasks": [
+              "Write product-page lines and ad versions in the customers’ own words.",
+              "Check every draft against Luma’s voice guide before it goes to the client."
+            ],
+            "note": "From 12 reviews: “Ordered for my daughter’s eczema-prone skin, she likes it.”"
+          },
+          "answers": [
+            {
+              "id": "r4c",
+              "q": "check",
+              "text": "Every quote is real, every claim can be proven"
+            },
+            {
+              "id": "r4a",
+              "q": "ai",
+              "text": "Needs and words from the reviews, the drafts, a first voice check"
+            },
+            {
+              "id": "r4k",
+              "q": "keep",
+              "text": "The final lines, and what may be claimed"
+            }
+          ],
+          "reveal": {
+            "images": [
+              {
+                "src": "assets/img/m4l1/gallery/s58-weak.png",
+                "alt": "Claude asked who the audience for skincare is: a textbook answer with famous brands."
+              },
+              {
+                "src": "assets/img/m4l1/gallery/s58-better.png",
+                "alt": "Claude given 12 reviews: needs, each in the customers’ own words."
+              }
+            ],
+            "caption": "Both in Claude. Top: a textbook. Below: needs, in the customers’ words.",
+            "limit": "“Eczema-prone skin, she likes it” cannot become “good for eczema”.",
+            "check": "Every quote is real. Every claim can be proven."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r4.jpg",
+            "alt": "Three skincare bottles on pale stone in morning light",
+            "position": "50% 62%"
+          },
+          "pin": {
+            "x": 573,
+            "y": 333
+          },
+          "short": "Copy"
+        },
+        {
+          "id": "r5",
+          "role": "Designer or video creator",
+          "business": "Harbor & Co Coffee",
+          "challenge": {
+            "kicker": "Role 5 · The challenge",
+            "situation": "A coffee subscription selling gift subscriptions for Q4. The manager wants an image today.",
+            "tasks": [
+              "Create the image for the gift subscription ad.",
+              "Write a 15-second video script with the shots and the on-screen text."
+            ],
+            "note": "The manager asked: “Make an ad image for a coffee subscription that says Your morning, delivered, 20% off.”"
+          },
+          "answers": [
+            {
+              "id": "r5a",
+              "q": "ai",
+              "text": "A first image and a first script"
+            },
+            {
+              "id": "r5c",
+              "q": "check",
+              "text": "Brand, text, format, people, licence"
+            },
+            {
+              "id": "r5k",
+              "q": "keep",
+              "text": "The brief, the headline, and whether it can run"
+            }
+          ],
+          "reveal": {
+            "images": [
+              {
+                "src": "assets/img/m4l1/gallery/s60-sentence.png",
+                "alt": "An image generated from the manager’s sentence: an invented brand, baked-in text, landscape, a generated person."
+              },
+              {
+                "src": "assets/img/m4l1/gallery/s60-brief.png",
+                "alt": "An image generated from a brief: a plain bag, a cup, morning light, the left third empty, portrait."
+              }
+            ],
+            "caption": "Both generated in Gemini for this lesson. Top: the manager’s sentence. Below: a brief.",
+            "limit": "Looks finished is not the same as fit to run: an invented brand, an unapproved offer, text baked in.",
+            "check": "Brand, text, the 4:5 format, the people, and the tool’s terms for commercial use."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r5.jpg",
+            "alt": "A coffee bag, a cup and a gift box on a wooden table",
+            "position": "50% 55%"
+          },
+          "pin": {
+            "x": 717,
+            "y": 358
+          },
+          "short": "Design & video"
+        },
+        {
+          "id": "r6",
+          "role": "Landing page builder",
+          "business": "Clearview Physio",
+          "challenge": {
+            "kicker": "Role 6 · The challenge",
+            "situation": "The ads promise desk workers an early-morning slot. Bookings from the page are low.",
+            "tasks": [
+              "Check whether the page keeps the ads’ promise, and list the fixes in order.",
+              "Build a one-day page for a free open morning with an AI site builder."
+            ],
+            "note": "The ads say: early-morning slots, desk workers."
+          },
+          "answers": [
+            {
+              "id": "r6k",
+              "q": "keep",
+              "text": "What the clinic can promise"
+            },
+            {
+              "id": "r6c",
+              "q": "check",
+              "text": "Claims, form fields, opening hours"
+            },
+            {
+              "id": "r6a",
+              "q": "ai",
+              "text": "The review against the ads, headline options, a first draft page"
+            }
+          ],
+          "reveal": {
+            "images": [
+              {
+                "src": "assets/img/m4l1/gallery/s62-headlines.png",
+                "alt": "The end of Claude’s review: three headlines that keep the ads’ promise."
+              }
+            ],
+            "caption": "The end of Claude’s review: three headlines that keep the ads’ promise",
+            "limit": "It can review the page against the ads. It cannot know what the clinic can promise.",
+            "check": "Every claim against what the clinic can really deliver.",
+            "next": "Next: find what the review found, on the page itself."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r6.jpg",
+            "alt": "A physiotherapist guiding a back stretch at sunrise",
+            "position": "50% 45%"
+          },
+          "pin": {
+            "x": 803,
+            "y": 340,
+            "tag": "up"
+          },
+          "short": "Landing pages"
+        },
+        {
+          "id": "r7",
+          "role": "Marketing analyst",
+          "business": "Nordlicht Bikes",
+          "challenge": {
+            "kicker": "Role 7 · The challenge",
+            "situation": "Week 37 went badly. The owner wants to know why, and what to do next week.",
+            "tasks": [
+              "Explain what happened in W37 and what to do in W39.",
+              "Turn the twelve-page monthly report into five lines the owner will read."
+            ],
+            "note": "W37: 271 orders and €319,780. The weeks around it: about 430 orders."
+          },
+          "answers": [
+            {
+              "id": "r7a",
+              "q": "ai",
+              "text": "The arithmetic, the drop, possible causes, the five-line summary"
+            },
+            {
+              "id": "r7c",
+              "q": "check",
+              "text": "The numbers against the table, the cause against the business"
+            },
+            {
+              "id": "r7k",
+              "q": "keep",
+              "text": "The business context and the decision"
+            }
+          ],
+          "reveal": {
+            "images": [],
+            "caption": "Run 1, from the deck: right arithmetic, a guessed cause",
+            "limit": "It worked only with the numbers it had.",
+            "check": "The numbers against the table, and the cause against what happened in the business.",
+            "next": "The film after this room shows both runs.",
+            "cards": [
+              {
+                "label": "Run 1 · right",
+                "text": "The drop, the lost revenue, and that the ads were not the cause."
+              },
+              {
+                "label": "Run 1 · guessed",
+                "text": "The cause. So it recommends cart emails and a checkout probe."
+              }
+            ]
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r7.jpg",
+            "alt": "An analyst in a bike shop looking at a weekly chart that dips",
+            "position": "50% 30%"
+          },
+          "pin": {
+            "x": 835,
+            "y": 398
+          },
+          "short": "Analytics"
+        },
+        {
+          "id": "r8",
+          "role": "CRM and email specialist",
+          "business": "Brightpath Academy",
+          "challenge": {
+            "kicker": "Role 8 · The challenge",
+            "situation": "An online UX course. Many people downloaded the free guide and never booked a call.",
+            "tasks": [
+              "Write a three-email sequence for people who downloaded the guide but did not book a call.",
+              "Set up a monthly task: lead counts by source to the team on the first Monday."
+            ],
+            "note": "The real file in the CRM also holds names, emails and phone numbers."
+          },
+          "answers": [
+            {
+              "id": "r8k",
+              "q": "keep",
+              "text": "The list itself: never in a personal AI account"
+            },
+            {
+              "id": "r8a",
+              "q": "ai",
+              "text": "Drafts of the three emails, and the monthly routine"
+            },
+            {
+              "id": "r8c",
+              "q": "check",
+              "text": "Dates, prices, promises; nothing personal invented"
+            }
+          ],
+          "reveal": {
+            "cards": [
+              {
+                "label": "Email 1 · Day 1",
+                "text": "What the guide did not cover: one real student project"
+              },
+              {
+                "label": "Email 2 · Day 4",
+                "text": "The question people ask before a call, answered"
+              },
+              {
+                "label": "Email 3 · Day 9",
+                "text": "A call slot, one clear button"
+              }
+            ],
+            "caption": "Gave the assistant: the segment in words, counts, course facts. Not the list.",
+            "limit": "No customer list in a personal AI account. The company decides which tool may see it.",
+            "check": "Every date, price and promise. Nothing personal guessed."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r8.jpg",
+            "alt": "A student sketching app screens at an evening desk",
+            "position": "50% 30%"
+          },
+          "pin": {
+            "x": 958,
+            "y": 392
+          },
+          "short": "CRM & email"
+        },
+        {
+          "id": "r9",
+          "role": "Account manager",
+          "business": "Harbor & Co Coffee",
+          "challenge": {
+            "kicker": "Role 9 · The challenge",
+            "situation": "A 41-minute planning call just ended. The client expects a summary today and a Q4 plan next week.",
+            "tasks": [
+              "Turn the call into a summary, next steps with owners and dates, and a one-page brief.",
+              "Draft the Q4 plan presentation, with one slide on what competitors charge."
+            ],
+            "note": "02:47 Maya: “Six thousand pounds a month for October to December.”"
+          },
+          "answers": [
+            {
+              "id": "r9c",
+              "q": "check",
+              "text": "Owners and dates against the call; every source opened"
+            },
+            {
+              "id": "r9a",
+              "q": "ai",
+              "text": "The summary, next steps, the brief, research with sources"
+            },
+            {
+              "id": "r9k",
+              "q": "keep",
+              "text": "What goes to the client, and the relationship"
+            }
+          ],
+          "reveal": {
+            "images": [
+              {
+                "src": "assets/img/m4l1/gallery/s69-brief.png",
+                "alt": "Claude on the call transcript: next steps with owners and dates, and assumptions marked."
+              },
+              {
+                "src": "assets/img/m4l1/gallery/s69-sources.png",
+                "alt": "A cited answer on another market: the lead source is two years old."
+              }
+            ],
+            "caption": "Top: owners, dates, [ASSUMED]. Below: a cited answer; the lead source is two years old.",
+            "limit": "A source proves a claim only if it is current and actually says it.",
+            "check": "Owners and dates against the call. Open every source before it goes in a client deck."
+          },
+          "art": {
+            "src": "assets/img/m4l1/gallery/art-r9.jpg",
+            "alt": "An account manager on a client call, taking notes",
+            "position": "50% 22%"
+          },
+          "call": {
+            "src": "assets/audio/maya-call-v1.mp3",
+            "captions": "assets/audio/maya-call-v1.en.vtt",
+            "prompt": "Listen to the call first: Maya, the client, with Dana and Tom.",
+            "play": "Play the call (1:24)",
+            "pause": "Pause",
+            "again": "Play again",
+            "read": "Read the call"
+          },
+          "pin": {
+            "x": 1192,
+            "y": 379
+          },
+          "short": "Accounts"
         }
       ],
+      "backLabel": "Back to the floor",
       "openLabel": "Click to unveil",
-      "backLabel": "Back to the room",
       "answersLabel": "Answers",
       "dropLabel": "Drag an answer here",
       "lockedLabel": "Place every answer first",
@@ -3332,51 +3662,51 @@
       "shownLine": "Here are the right places",
       "limitLabel": "The limit",
       "checkLabel": "You check",
-      "needLabel": "Unveil every frame first",
+      "needLabel": "Visit every person first",
       "options": [
         {
-          "id": "r1k",
-          "label": "Which two to test, and the brief itself",
+          "id": "r1",
+          "label": "Campaign manager",
           "correct": true
         },
         {
-          "id": "r1a",
-          "label": "The draft angles from the brief, and the checklist from a talk-through",
+          "id": "r2",
+          "label": "SEO specialist",
           "correct": true
         },
         {
-          "id": "r1c",
-          "label": "Every claim against “must not say”, the limits, that the angles differ",
+          "id": "r3",
+          "label": "Content and social manager",
           "correct": true
         },
         {
-          "id": "r2c",
-          "label": "No invented volumes, the business fit of each group, the totals",
+          "id": "r4",
+          "label": "Copywriter",
           "correct": true
         },
         {
-          "id": "r2k",
-          "label": "Which pages to build, and the real volumes from the export",
+          "id": "r5",
+          "label": "Designer or video creator",
           "correct": true
         },
         {
-          "id": "r2a",
-          "label": "The grouping and the audit list",
+          "id": "r6",
+          "label": "Landing page builder",
           "correct": true
         },
         {
-          "id": "r3a",
-          "label": "The three versions and the sorting",
+          "id": "r7",
+          "label": "Marketing analyst",
           "correct": true
         },
         {
-          "id": "r3k",
-          "label": "The voice, and replies to complaints",
+          "id": "r8",
+          "label": "CRM and email specialist",
           "correct": true
         },
         {
-          "id": "r3c",
-          "label": "Date, time and places identical; twenty comments read against its groups",
+          "id": "r9",
+          "label": "Account manager",
           "correct": true
         }
       ],
@@ -3391,14 +3721,11 @@
           "correctResponse": "a,b,c,d,e,f,g,h,i",
           "scored": true,
           "bloom": "Apply",
-          "result": "graded"
+          "result": "graded",
+          "$comment": "One option per person: right when all three of their answers were on their labels at the deciding Check (was three rooms, G1 to G3, 21 Dec 2026)"
         }
       ],
       "taughtBy": "W5",
-      "pilotCopy": [
-        "the answers (from each challenge slide's GOOD ANSWER notes, shortened)",
-        "the frame notes"
-      ],
       "sources": [
         "s49",
         "s50",
@@ -3407,9 +3734,21 @@
         "s53",
         "s54",
         "s55",
-        "s56"
-      ],
-      "routeLabel": "Your route"
+        "s56",
+        "s57",
+        "s58",
+        "s59",
+        "s60",
+        "s61",
+        "s62",
+        "s63",
+        "s64",
+        "s65",
+        "s66",
+        "s67",
+        "s68",
+        "s69"
+      ]
     },
     {
       "id": "E2",
@@ -3544,281 +3883,6 @@
         "the stop feedback lines"
       ],
       "taughtBy": "G1"
-    },
-    {
-      "id": "G2",
-      "chapter": "ch6",
-      "template": "gallery",
-      "variant": "room",
-      "step": {
-        "verb": "Play"
-      },
-      "coach": {
-        "kind": "practice",
-        "tip": "For each role ask: which part is a first draft, and what only the business knows?",
-        "tipDrafted": true
-      },
-      "instruction": "Convert",
-      "context": "Round 2, Convert. Three roles. Place each answer on its question.",
-      "room": {
-        "title": "Convert",
-        "sub": "Room 2 · turning visits into sales",
-        "intro": {
-          "kicker": "Three roles",
-          "text": "Unveil each frame. Answer its three questions."
-        },
-        "n": 2,
-        "route": "Room 1 done. Now Convert."
-      },
-      "questions": [
-        {
-          "id": "ai",
-          "label": "Which part goes to AI?"
-        },
-        {
-          "id": "check",
-          "label": "What do you check?"
-        },
-        {
-          "id": "keep",
-          "label": "What stays with you?"
-        }
-      ],
-      "frames": [
-        {
-          "id": "r4",
-          "role": "Copywriter",
-          "business": "Luma Skincare",
-          "challenge": {
-            "kicker": "Role 4 · The challenge",
-            "situation": "A direct-to-consumer skincare brand. New product-page lines and ad versions are due, in the brand’s voice.",
-            "tasks": [
-              "Write product-page lines and ad versions in the customers’ own words.",
-              "Check every draft against Luma’s voice guide before it goes to the client."
-            ],
-            "note": "From 12 reviews: “Ordered for my daughter’s eczema-prone skin, she likes it.”"
-          },
-          "answers": [
-            {
-              "id": "r4c",
-              "q": "check",
-              "text": "Every quote is real, every claim can be proven"
-            },
-            {
-              "id": "r4a",
-              "q": "ai",
-              "text": "Needs and words from the reviews, the drafts, a first voice check"
-            },
-            {
-              "id": "r4k",
-              "q": "keep",
-              "text": "The final lines, and what may be claimed"
-            }
-          ],
-          "reveal": {
-            "images": [
-              {
-                "src": "assets/img/m4l1/gallery/s58-weak.png",
-                "alt": "Claude asked who the audience for skincare is: a textbook answer with famous brands."
-              },
-              {
-                "src": "assets/img/m4l1/gallery/s58-better.png",
-                "alt": "Claude given 12 reviews: needs, each in the customers’ own words."
-              }
-            ],
-            "caption": "Both in Claude. Top: a textbook. Below: needs, in the customers’ words.",
-            "limit": "“Eczema-prone skin, she likes it” cannot become “good for eczema”.",
-            "check": "Every quote is real. Every claim can be proven."
-          },
-          "art": {
-            "src": "assets/img/m4l1/gallery/art-r4.jpg",
-            "alt": "Three skincare bottles on pale stone in morning light"
-          }
-        },
-        {
-          "id": "r5",
-          "role": "Designer or video creator",
-          "business": "Harbor & Co Coffee",
-          "challenge": {
-            "kicker": "Role 5 · The challenge",
-            "situation": "A coffee subscription selling gift subscriptions for Q4. The manager wants an image today.",
-            "tasks": [
-              "Create the image for the gift subscription ad.",
-              "Write a 15-second video script with the shots and the on-screen text."
-            ],
-            "note": "The manager asked: “Make an ad image for a coffee subscription that says Your morning, delivered, 20% off.”"
-          },
-          "answers": [
-            {
-              "id": "r5a",
-              "q": "ai",
-              "text": "A first image and a first script"
-            },
-            {
-              "id": "r5c",
-              "q": "check",
-              "text": "Brand, text, format, people, licence"
-            },
-            {
-              "id": "r5k",
-              "q": "keep",
-              "text": "The brief, the headline, and whether it can run"
-            }
-          ],
-          "reveal": {
-            "images": [
-              {
-                "src": "assets/img/m4l1/gallery/s60-sentence.png",
-                "alt": "An image generated from the manager’s sentence: an invented brand, baked-in text, landscape, a generated person."
-              },
-              {
-                "src": "assets/img/m4l1/gallery/s60-brief.png",
-                "alt": "An image generated from a brief: a plain bag, a cup, morning light, the left third empty, portrait."
-              }
-            ],
-            "caption": "Both generated in Gemini for this lesson. Top: the manager’s sentence. Below: a brief.",
-            "limit": "Looks finished is not the same as fit to run: an invented brand, an unapproved offer, text baked in.",
-            "check": "Brand, text, the 4:5 format, the people, and the tool’s terms for commercial use."
-          },
-          "art": {
-            "src": "assets/img/m4l1/gallery/art-r5.jpg",
-            "alt": "A coffee bag, a cup and a gift box on a wooden table"
-          }
-        },
-        {
-          "id": "r6",
-          "role": "Landing page builder",
-          "business": "Clearview Physio",
-          "challenge": {
-            "kicker": "Role 6 · The challenge",
-            "situation": "The ads promise desk workers an early-morning slot. Bookings from the page are low.",
-            "tasks": [
-              "Check whether the page keeps the ads’ promise, and list the fixes in order.",
-              "Build a one-day page for a free open morning with an AI site builder."
-            ],
-            "note": "The ads say: early-morning slots, desk workers."
-          },
-          "answers": [
-            {
-              "id": "r6k",
-              "q": "keep",
-              "text": "What the clinic can promise"
-            },
-            {
-              "id": "r6c",
-              "q": "check",
-              "text": "Claims, form fields, opening hours"
-            },
-            {
-              "id": "r6a",
-              "q": "ai",
-              "text": "The review against the ads, headline options, a first draft page"
-            }
-          ],
-          "reveal": {
-            "images": [
-              {
-                "src": "assets/img/m4l1/gallery/s62-headlines.png",
-                "alt": "The end of Claude’s review: three headlines that keep the ads’ promise."
-              }
-            ],
-            "caption": "The end of Claude’s review: three headlines that keep the ads’ promise",
-            "limit": "It can review the page against the ads. It cannot know what the clinic can promise.",
-            "check": "Every claim against what the clinic can really deliver.",
-            "next": "Next: find what the review found, on the page itself."
-          },
-          "art": {
-            "src": "assets/img/m4l1/gallery/art-r6.jpg",
-            "alt": "A physiotherapist guiding a back stretch at sunrise"
-          }
-        }
-      ],
-      "openLabel": "Click to unveil",
-      "backLabel": "Back to the room",
-      "answersLabel": "Answers",
-      "dropLabel": "Drag an answer here",
-      "lockedLabel": "Place every answer first",
-      "retry": "Not quite. The wrong ones went back: place them again, then Check.",
-      "matchLine": "Your three answers match",
-      "shownLine": "Here are the right places",
-      "limitLabel": "The limit",
-      "checkLabel": "You check",
-      "needLabel": "Unveil every frame first",
-      "options": [
-        {
-          "id": "r4c",
-          "label": "Every quote is real, every claim can be proven",
-          "correct": true
-        },
-        {
-          "id": "r4a",
-          "label": "Needs and words from the reviews, the drafts, a first voice check",
-          "correct": true
-        },
-        {
-          "id": "r4k",
-          "label": "The final lines, and what may be claimed",
-          "correct": true
-        },
-        {
-          "id": "r5a",
-          "label": "A first image and a first script",
-          "correct": true
-        },
-        {
-          "id": "r5c",
-          "label": "Brand, text, format, people, licence",
-          "correct": true
-        },
-        {
-          "id": "r5k",
-          "label": "The brief, the headline, and whether it can run",
-          "correct": true
-        },
-        {
-          "id": "r6k",
-          "label": "What the clinic can promise",
-          "correct": true
-        },
-        {
-          "id": "r6c",
-          "label": "Claims, form fields, opening hours",
-          "correct": true
-        },
-        {
-          "id": "r6a",
-          "label": "The review against the ads, headline options, a first draft page",
-          "correct": true
-        }
-      ],
-      "ground": {
-        "kind": "deep"
-      },
-      "tracking": [
-        {
-          "id": "M4L1_G2_1",
-          "type": "choice",
-          "multiple": true,
-          "correctResponse": "a,b,c,d,e,f,g,h,i",
-          "scored": true,
-          "bloom": "Apply",
-          "result": "graded"
-        }
-      ],
-      "taughtBy": "G1",
-      "pilotCopy": [
-        "the answers (from each challenge slide's GOOD ANSWER notes, shortened)",
-        "the frame notes"
-      ],
-      "sources": [
-        "s57",
-        "s58",
-        "s59",
-        "s60",
-        "s61",
-        "s62"
-      ],
-      "routeLabel": "Your route"
     },
     {
       "id": "E3",
@@ -4028,7 +4092,7 @@
           "result": "graded"
         }
       ],
-      "taughtBy": "G2",
+      "taughtBy": "G1",
       "pilotCopy": [
         "retry",
         "the spot names",
@@ -4039,300 +4103,6 @@
         "s62",
         "s62 notes"
       ]
-    },
-    {
-      "id": "G3",
-      "chapter": "ch6",
-      "template": "gallery",
-      "variant": "room",
-      "step": {
-        "verb": "Play"
-      },
-      "coach": {
-        "kind": "practice",
-        "tip": "For each role ask: which part is a first draft, and what only the business knows?",
-        "tipDrafted": true
-      },
-      "instruction": "Keep and learn",
-      "context": "Round 3, Keep and learn. Three roles. Place each answer on its question.",
-      "room": {
-        "title": "Keep and learn",
-        "sub": "Room 3 · keeping customers, learning",
-        "intro": {
-          "kicker": "Three roles",
-          "text": "Unveil each frame. Answer its three questions."
-        },
-        "n": 3,
-        "route": "The last room."
-      },
-      "questions": [
-        {
-          "id": "ai",
-          "label": "Which part goes to AI?"
-        },
-        {
-          "id": "check",
-          "label": "What do you check?"
-        },
-        {
-          "id": "keep",
-          "label": "What stays with you?"
-        }
-      ],
-      "frames": [
-        {
-          "id": "r7",
-          "role": "Marketing analyst",
-          "business": "Nordlicht Bikes",
-          "challenge": {
-            "kicker": "Role 7 · The challenge",
-            "situation": "Week 37 went badly. The owner wants to know why, and what to do next week.",
-            "tasks": [
-              "Explain what happened in W37 and what to do in W39.",
-              "Turn the twelve-page monthly report into five lines the owner will read."
-            ],
-            "note": "W37: 271 orders and €319,780. The weeks around it: about 430 orders."
-          },
-          "answers": [
-            {
-              "id": "r7a",
-              "q": "ai",
-              "text": "The arithmetic, the drop, possible causes, the five-line summary"
-            },
-            {
-              "id": "r7c",
-              "q": "check",
-              "text": "The numbers against the table, the cause against the business"
-            },
-            {
-              "id": "r7k",
-              "q": "keep",
-              "text": "The business context and the decision"
-            }
-          ],
-          "reveal": {
-            "images": [],
-            "caption": "Run 1, from the deck: right arithmetic, a guessed cause",
-            "limit": "It worked only with the numbers it had.",
-            "check": "The numbers against the table, and the cause against what happened in the business.",
-            "next": "The film after this room shows both runs.",
-            "cards": [
-              {
-                "label": "Run 1 · right",
-                "text": "The drop, the lost revenue, and that the ads were not the cause."
-              },
-              {
-                "label": "Run 1 · guessed",
-                "text": "The cause. So it recommends cart emails and a checkout probe."
-              }
-            ]
-          },
-          "art": {
-            "src": "assets/img/m4l1/gallery/art-r7.jpg",
-            "alt": "An analyst in a bike shop looking at a weekly chart that dips"
-          }
-        },
-        {
-          "id": "r8",
-          "role": "CRM and email specialist",
-          "business": "Brightpath Academy",
-          "challenge": {
-            "kicker": "Role 8 · The challenge",
-            "situation": "An online UX course. Many people downloaded the free guide and never booked a call.",
-            "tasks": [
-              "Write a three-email sequence for people who downloaded the guide but did not book a call.",
-              "Set up a monthly task: lead counts by source to the team on the first Monday."
-            ],
-            "note": "The real file in the CRM also holds names, emails and phone numbers."
-          },
-          "answers": [
-            {
-              "id": "r8k",
-              "q": "keep",
-              "text": "The list itself: never in a personal AI account"
-            },
-            {
-              "id": "r8a",
-              "q": "ai",
-              "text": "Drafts of the three emails, and the monthly routine"
-            },
-            {
-              "id": "r8c",
-              "q": "check",
-              "text": "Dates, prices, promises; nothing personal invented"
-            }
-          ],
-          "reveal": {
-            "cards": [
-              {
-                "label": "Email 1 · Day 1",
-                "text": "What the guide did not cover: one real student project"
-              },
-              {
-                "label": "Email 2 · Day 4",
-                "text": "The question people ask before a call, answered"
-              },
-              {
-                "label": "Email 3 · Day 9",
-                "text": "A call slot, one clear button"
-              }
-            ],
-            "caption": "Gave the assistant: the segment in words, counts, course facts. Not the list.",
-            "limit": "No customer list in a personal AI account. The company decides which tool may see it.",
-            "check": "Every date, price and promise. Nothing personal guessed."
-          },
-          "art": {
-            "src": "assets/img/m4l1/gallery/art-r8.jpg",
-            "alt": "A student sketching app screens at an evening desk"
-          }
-        },
-        {
-          "id": "r9",
-          "role": "Account manager",
-          "business": "Harbor & Co Coffee",
-          "challenge": {
-            "kicker": "Role 9 · The challenge",
-            "situation": "A 41-minute planning call just ended. The client expects a summary today and a Q4 plan next week.",
-            "tasks": [
-              "Turn the call into a summary, next steps with owners and dates, and a one-page brief.",
-              "Draft the Q4 plan presentation, with one slide on what competitors charge."
-            ],
-            "note": "02:47 Maya: “Six thousand pounds a month for October to December.”"
-          },
-          "answers": [
-            {
-              "id": "r9c",
-              "q": "check",
-              "text": "Owners and dates against the call; every source opened"
-            },
-            {
-              "id": "r9a",
-              "q": "ai",
-              "text": "The summary, next steps, the brief, research with sources"
-            },
-            {
-              "id": "r9k",
-              "q": "keep",
-              "text": "What goes to the client, and the relationship"
-            }
-          ],
-          "reveal": {
-            "images": [
-              {
-                "src": "assets/img/m4l1/gallery/s69-brief.png",
-                "alt": "Claude on the call transcript: next steps with owners and dates, and assumptions marked."
-              },
-              {
-                "src": "assets/img/m4l1/gallery/s69-sources.png",
-                "alt": "A cited answer on another market: the lead source is two years old."
-              }
-            ],
-            "caption": "Top: owners, dates, [ASSUMED]. Below: a cited answer; the lead source is two years old.",
-            "limit": "A source proves a claim only if it is current and actually says it.",
-            "check": "Owners and dates against the call. Open every source before it goes in a client deck."
-          },
-          "art": {
-            "src": "assets/img/m4l1/gallery/art-r9.jpg",
-            "alt": "An account manager on a client call, taking notes"
-          },
-          "call": {
-            "src": "assets/audio/maya-call-v1.mp3",
-            "captions": "assets/audio/maya-call-v1.en.vtt",
-            "prompt": "Listen to the call first: Maya, the client, with Dana and Tom.",
-            "play": "Play the call (1:24)",
-            "pause": "Pause",
-            "again": "Play again",
-            "read": "Read the call"
-          }
-        }
-      ],
-      "openLabel": "Click to unveil",
-      "backLabel": "Back to the room",
-      "answersLabel": "Answers",
-      "dropLabel": "Drag an answer here",
-      "lockedLabel": "Place every answer first",
-      "retry": "Not quite. The wrong ones went back: place them again, then Check.",
-      "matchLine": "Your three answers match",
-      "shownLine": "Here are the right places",
-      "limitLabel": "The limit",
-      "checkLabel": "You check",
-      "needLabel": "Unveil every frame first",
-      "options": [
-        {
-          "id": "r7a",
-          "label": "The arithmetic, the drop, possible causes, the five-line summary",
-          "correct": true
-        },
-        {
-          "id": "r7c",
-          "label": "The numbers against the table, the cause against the business",
-          "correct": true
-        },
-        {
-          "id": "r7k",
-          "label": "The business context and the decision",
-          "correct": true
-        },
-        {
-          "id": "r8k",
-          "label": "The list itself: never in a personal AI account",
-          "correct": true
-        },
-        {
-          "id": "r8a",
-          "label": "Drafts of the three emails, and the monthly routine",
-          "correct": true
-        },
-        {
-          "id": "r8c",
-          "label": "Dates, prices, promises; nothing personal invented",
-          "correct": true
-        },
-        {
-          "id": "r9c",
-          "label": "Owners and dates against the call; every source opened",
-          "correct": true
-        },
-        {
-          "id": "r9a",
-          "label": "The summary, next steps, the brief, research with sources",
-          "correct": true
-        },
-        {
-          "id": "r9k",
-          "label": "What goes to the client, and the relationship",
-          "correct": true
-        }
-      ],
-      "ground": {
-        "kind": "deep"
-      },
-      "tracking": [
-        {
-          "id": "M4L1_G3_1",
-          "type": "choice",
-          "multiple": true,
-          "correctResponse": "a,b,c,d,e,f,g,h,i",
-          "scored": true,
-          "bloom": "Apply",
-          "result": "graded"
-        }
-      ],
-      "taughtBy": "G1",
-      "pilotCopy": [
-        "the answers (from each challenge slide's GOOD ANSWER notes, shortened)",
-        "the frame notes"
-      ],
-      "sources": [
-        "s63",
-        "s64",
-        "s65",
-        "s66",
-        "s67",
-        "s68",
-        "s69"
-      ],
-      "routeLabel": "Your route"
     },
     {
       "id": "E4",
@@ -4462,7 +4232,7 @@
         "target": "options-sweep",
         "showMe": false
       },
-      "taughtBy": "G3",
+      "taughtBy": "G1",
       "pilotCopy": [
         "instruction",
         "the two stop questions (from the films session, built from s64 and s65)",
@@ -4525,7 +4295,12 @@
       "sources": [
         "s70",
         "s70 notes"
-      ]
+      ],
+      "photo": {
+        "src": "assets/img/m4l1/gallery/office-board.jpg",
+        "temp": false,
+        "source": "Generated for this lesson (Z-Image Turbo, seed 947768), 21 Dec 2026"
+      }
     },
     {
       "id": "W6",

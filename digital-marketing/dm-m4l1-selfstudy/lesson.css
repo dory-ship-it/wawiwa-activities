@@ -421,3 +421,46 @@
 /* the context label on dark grounds: white on the glass chip (Noy: "Five pairs of words is in a colour that is not readable") */
 html .w-stage.w-stage.w-stage:is([data-ground="darkblur"], [data-ground="deep"], [data-ground="full"], [data-ground="split"])[data-ground] .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-context,
 html .w-sheet[data-tone="dark"] .w-head .w-context { color: var(--m4-w-white); }
+
+/* ===== the role gallery as the agency floor (direction A, Noy 21 Dec 2026): one office photo, nine people, a pin on each ===== */
+.m4-gal[data-kind="floor"] .m4-gal-photo:not(.m4-gal-photo-close) { background-size: 1280px 720px; background-position: 0 0; }
+.m4-gal[data-kind="floor"] .m4-gal-photo-close { background-size: 1280px 720px; background-position: 0 0; filter: blur(9px) brightness(.42); }
+.m4-gal[data-kind="floor"] .m4-gal-ext, .m4-gal[data-kind="board"] .m4-gal-ext { filter: blur(22px) brightness(.8); }
+.m4-gal[data-kind="floor"][data-view="close"] .m4-gal-ext { filter: blur(22px) brightness(.4); }
+.m4-fl-room { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+.m4-fl-veil { position: absolute; inset: 0; background: linear-gradient(rgba(8, 22, 33, .86), rgba(8, 22, 33, .5) 30%, rgba(8, 22, 33, 0) 50%); pointer-events: none; }
+.m4-fl-head { position: absolute; left: 64px; top: 102px; width: 900px; }
+.m4-fl-head h1 { margin: 0; font: 800 34px/1.1 var(--wl-font-ui); color: var(--m4-w-white); letter-spacing: -.4px; }
+.m4-fl-head p { margin: 8px 0 0; font: 400 19px/1.4 var(--wl-font-ui); color: var(--m4-w-white); }
+.m4-fl-count { position: absolute; right: 64px; top: 112px; display: flex; gap: 6px; }
+.m4-fl-count i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--m4-w-white); }
+.m4-fl-count i[data-on="true"] { background: var(--wl-turquoise); border-color: var(--wl-turquoise); }
+.m4-fl-zone { position: absolute; padding: 5px 14px; border-radius: 16px; background: rgba(255, 255, 255, .94); font: 800 13.5px var(--wl-font-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--wl-navy); box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
+.m4-fl-pin { all: unset; position: absolute; width: 0; height: 0; cursor: pointer; z-index: 2; }
+.m4-fl-num { position: absolute; left: -21px; top: -21px; width: 42px; height: 42px; box-sizing: border-box; border-radius: 50%; background: var(--m4-w-white); border: 3px solid var(--wl-turquoise); display: grid; place-items: center; font: 800 18px var(--wl-font-ui); color: var(--wl-navy); box-shadow: 0 0 0 7px rgba(90, 179, 170, .38), 0 6px 16px rgba(0, 0, 0, .35); transition: transform .15s; }
+.m4-fl-pin:hover .m4-fl-num { transform: scale(1.1); }
+.m4-fl-pin:focus-visible .m4-fl-num { outline: 3px solid var(--m4-w-white); outline-offset: 6px; }
+.m4-fl-tag { position: absolute; left: 0; top: 28px; translate: -50% 0; white-space: nowrap; padding: 3px 9px; border-radius: 7px; background: rgba(8, 22, 33, .86); color: var(--m4-w-white); font: 700 13.5px/1.25 var(--wl-font-ui); }
+.m4-fl-pin[data-tag="up"] .m4-fl-tag { top: auto; bottom: 28px; }
+.m4-fl-pin[data-state="done"] .m4-fl-num { background: var(--wl-turquoise); color: var(--wl-ink); border-color: var(--m4-w-white); }
+.m4-fl-pin .m4-gal-seen { position: absolute; left: 10px; top: -30px; width: 20px; height: 20px; border-radius: 50%; background: var(--m4-w-white); color: var(--wl-teal-ink); display: none; place-items: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.m4-fl-pin[data-state="done"] .m4-gal-seen { display: grid; }
+@media (prefers-reduced-motion: no-preference) { .m4-fl-pin[data-state="covered"] .m4-fl-num { animation: m4-fl-pulse 2.4s ease-in-out infinite; } }
+@keyframes m4-fl-pulse { 0%, 100% { box-shadow: 0 0 0 7px rgba(90, 179, 170, .38), 0 6px 16px rgba(0, 0, 0, .35); } 50% { box-shadow: 0 0 0 12px rgba(90, 179, 170, .18), 0 6px 16px rgba(0, 0, 0, .35); } }
+/* the desk up close: the business's photo on top of a white card, the labels as white cards */
+.m4-gal[data-kind="floor"] .m4-gal-big { background: var(--m4-w-white); padding: 0; border-radius: 14px; overflow: hidden; }
+.m4-gal[data-kind="floor"] .m4-gal-mat { background: var(--m4-w-white); box-shadow: none; padding: 0; }
+.m4-gal[data-kind="floor"] .m4-gal-art { padding: 0 24px 18px; gap: 10px; }
+.m4-gal[data-kind="floor"] .m4-gal-shot { padding-top: 20px; }
+.m4-gal[data-kind="floor"] .m4-gal-art > .m4-gal-k { font: 800 15px var(--wl-font-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--wl-teal-ink); }
+.m4-fl-pic { flex: none; margin: 0 -24px 4px; height: 168px; background: center / cover no-repeat; position: relative; }
+.m4-fl-pic b { position: absolute; left: 14px; bottom: 12px; padding: 3px 10px; border-radius: 6px; background: rgba(255, 255, 255, .94); font: 700 14px var(--wl-font-ui); color: var(--wl-ink); }
+.m4-gal[data-kind="floor"] .m4-gal-wl, .m4-gal[data-kind="floor"] .m4-gal-card { border-radius: 10px; }
+.m4-gal[data-kind="floor"] .m4-gal-art[data-reading="true"] .m4-fl-pic { display: none; }
+/* What the nine share, written on the office whiteboard (LAY-44) */
+.m4-gal[data-kind="board"] .m4-gal-photo-trip { background-position: 0 30px; background-size: 1280px 720px; }
+.m4-gal[data-kind="board"] .m4-gal-keyline { left: 150px; width: 820px; top: 150px; text-align: left; font: 800 34px/1.2 var(--wl-font-ui); color: var(--wl-navy); }
+.m4-gal[data-kind="board"] .m4-gal-canvas { top: 262px; height: 400px; mix-blend-mode: normal; }
+.m4-gal[data-kind="board"] .m4-gal-canvas[data-n="0"] { left: 150px; width: 296px; } .m4-gal[data-kind="board"] .m4-gal-canvas[data-n="1"] { left: 492px; width: 296px; } .m4-gal[data-kind="board"] .m4-gal-canvas[data-n="2"] { left: 834px; width: 296px; }
+.m4-gal[data-kind="board"] .m4-gal-canvas h3 { font: 800 26px/1.15 var(--wl-font-ui); color: var(--wl-navy); border-color: var(--wl-navy); }
+.m4-gal[data-kind="board"] .m4-gal-canvas li { font: 600 21px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
