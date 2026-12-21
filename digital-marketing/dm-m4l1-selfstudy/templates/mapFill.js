@@ -5,8 +5,8 @@
 // something an earlier screen taught (CRK-05). Next when every row is complete; then the key line. Not tracked.
 // Content: file, sheetName, head [], rows [{ n, cells [], blank (index), options [3], why }], instruction, lead, keyLine,
 // countLabel ('{i} of {n}'). Look: lesson.css, m4-mf.
-import { h, fmt } from '../src/util.js?v=c71d9795';
-import { glyph } from '../src/icons.js?v=c71d9795';
+import { h, fmt } from '../src/util.js?v=798d7930';
+import { glyph } from '../src/icons.js?v=798d7930';
 
 export const mapFill = {
   mount(ctx) {
