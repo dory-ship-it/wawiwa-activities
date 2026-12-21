@@ -37,12 +37,12 @@
 //                     steps: three takeaway cards (any one), then the homework line with Open homework
 //                     (new tab), Download my lesson record and Finish lesson.
 // State is never colour alone: a check or cross mark with a label, the verdict word in the strip.
-import { h, fmt, resolveLink } from '../util.js?v=bdf73dd7';
-import { glyph, icon } from '../icons.js?v=bdf73dd7';
-import { attachTip } from '../tooltip.js?v=bdf73dd7';
-import { letter } from '../tracking/index.js?v=bdf73dd7';
-import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=bdf73dd7';
-import { targetSteps } from '../ghost.js?v=bdf73dd7';
+import { h, fmt, resolveLink } from '../util.js?v=798d7930';
+import { glyph, icon } from '../icons.js?v=798d7930';
+import { attachTip } from '../tooltip.js?v=798d7930';
+import { letter } from '../tracking/index.js?v=798d7930';
+import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=798d7930';
+import { targetSteps } from '../ghost.js?v=798d7930';
 
 const isStage = (screen) => screen.variant === 'single' && screen.stage?.top?.kind === 'character';
 const isCase = (screen) => screen.variant === 'single' && screen.scene === 'stage' && !isStage(screen);
@@ -577,7 +577,10 @@ function selfcheck(ctx) {
   const { screen, ui, zones, content } = ctx;
   const ans = { ...(ctx.flags.get('ans') || {}) };
   const keep = () => ctx.flags.set('ans', { ...ans });
-  const reopen = newTabLink(ctx, resolveLink(content, '@links.workbook'), ui.buttons[screen.link], 'reopen', 'w-link w-reopen');
+  // kit 0.3.17 (Noy, EAI M3 L1, 14 Dec 2026): no "reopen the workbook" link when the lesson has no workbook link (it drew an
+  // arrow to nowhere)
+  const wbLink = resolveLink(content, '@links.workbook');
+  const reopen = wbLink && screen.link ? newTabLink(ctx, wbLink, ui.buttons[screen.link], 'reopen', 'w-link w-reopen') : null;
 
   const rows = screen.rows.map((r) => {
     const qid = 'w-sc-' + r.id;
@@ -602,7 +605,9 @@ function selfcheck(ctx) {
   const showFix = () => { fix.hidden = !(allAnswered() && screen.rows.some((r) => ans[r.id] === 'notYet')); };
   rows.forEach((x) => x.toggles.forEach((t, i) => t.addEventListener('click', () => {
     const c = screen.choices[i];
-    zones.setFeedback({ state: 'neutral', text: x.r.feedback[c] });
+    // (kit 0.3.17, Noy: "it keeps popping up feedback") no line on every click: a row's own line only when the screen asks
+    // for it (`perClick: true`); otherwise only the fix line once all rows are answered
+    if (screen.perClick) zones.setFeedback({ state: 'neutral', text: x.r.feedback[c] });
     ctx.answer({ trackingId: x.r.trackingId, response: letter(i), result: 'neutral' });
     const was = allAnswered();
     ans[x.r.id] = c;

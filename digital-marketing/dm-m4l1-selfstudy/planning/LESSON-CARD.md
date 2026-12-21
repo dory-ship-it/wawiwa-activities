@@ -66,4 +66,19 @@ opener 6, video 4, openTable 2, title 1, moduleMap 1, goals 1, adDeciders 1, sor
 Scored items: 19; pass mark 70.
 
 ## Story and terms
-(the lesson's session writes 5 to 10 lines here at release: the case and its people, the running example, the key terms as taught, what the learner hands in, what the next lesson should not repeat)
+- Running case: Clearview Physio, a back-pain physio clinic in Leeds, advertising early-morning slots to desk workers. Its ad, its page and its 60 reviews run through chapters 2, 4, 6 and 7.
+- The other businesses are short cases that come back across the chapters: Nordlicht Bikes (Hamburg e-bikes, Fjord 500, week 37 stock-out), Kinfolk Furniture (28 keywords), Casa Verde Plants, Luma Skincare, Harbor & Co Coffee (Maya, the client, on the planning call), Brightpath Academy and Brisa. D0 uses Anna and Ben to show two people getting the same search.
+- Key terms, as taught in B0/B1:
+  - model / product / assistant;
+  - prediction vs generation;
+  - sources vs memory;
+  - workflow vs agent;
+  - fixed automation vs agent.
+- Choosing a tool:
+  - the five questions, in order: task, access, quality, cost, fix time ("the fifth nobody counts");
+  - the nine kinds of tool (C1);
+  - the key line "There is no best tool".
+- AI inside the platforms: what you feed vs what the system decides vs what gets measured (D4), and "illusion or insight" (D5).
+- Nine roles on one agency floor (G1). Each role has three parts: what goes to AI, what you check, what stays with you. The roles share "AI took the first draft, the person took the decision" (G4).
+- The learner hands in the AI opportunity map: six real tasks from their own files, one platform AI task and one task not worth AI, each with a real check. They fill the practice page and upload the Excel before Lesson 2.
+- Lesson 2 should not repeat the five pairs, the nine tool kinds or the nine roles. It starts from the learner's map and teaches working well with the tools (prompting).

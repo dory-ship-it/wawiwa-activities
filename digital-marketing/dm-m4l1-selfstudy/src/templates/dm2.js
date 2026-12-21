@@ -21,12 +21,12 @@
 //   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=bdf73dd7';
-import { glyph, icon } from '../icons.js?v=bdf73dd7';
-import { letter } from '../tracking/index.js?v=bdf73dd7';
-import { layout, picture, arrowNav, placedSide } from './stage.js?v=bdf73dd7';
-import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=bdf73dd7';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=bdf73dd7';
+import { h, fmt, resolveLink } from '../util.js?v=798d7930';
+import { glyph, icon } from '../icons.js?v=798d7930';
+import { letter } from '../tracking/index.js?v=798d7930';
+import { layout, picture, arrowNav, placedSide } from './stage.js?v=798d7930';
+import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=798d7930';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=798d7930';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -833,7 +833,7 @@ export const homeStop = {
     const steps = screen.steps.map((s, i) => h('li', {}, h('span', { class: 'd2-home-n', 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, s)));
     dmFrame(ctx, 'dm2-home', { head: false, band: false, body: body('home', h('section', { class: 'd2-panel d2-home' },
       h('figure', { class: 'd2-home-shot' }, picture(screen.image, 'd-wb-img')),
-      h('div', { class: 'd2-home-body' }, h('p', { class: 'd-eyebrow' }, screen.eyebrow), zones.instruction, h('ol', { class: 'd2-home-steps' }, steps), keyLine(screen.keyLine, 'd-keyline-s'),
+      h('div', { class: 'd2-home-body' }, h('p', { class: 'd-eyebrow' }, screen.eyebrow), zones.instruction, h('ol', { class: 'd2-home-steps' }, steps), screen.keyLine ? keyLine(screen.keyLine, 'd-keyline-s') : null, // (kit 0.3.18: no key line, no stray turquoise rule; Noy, DM M4 L1 HS)
         // (kit 0.3.1: the notice after Open sits in the foot row, in place of the line beside the button: the panel keeps its height)
         h('div', { class: 'd2-home-foot' }, open, h('p', { class: 'd2-small' }, screen.line), bandIn(ctx))))) });
     zones.setFeedback({ state: 'hint', text: '' });

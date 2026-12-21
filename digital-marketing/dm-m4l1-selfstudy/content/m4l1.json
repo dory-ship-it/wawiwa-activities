@@ -1860,7 +1860,8 @@
         "why": "slide 20's nine categories and one habit from slides 21 to 26, one card open at a time"
       },
       "ghost": {
-        "auto": true
+        "auto": true,
+        "act": false
       },
       "tracking": [],
       "suspend": [
@@ -2131,27 +2132,27 @@
       "columns": [
         {
           "id": "brisa",
-          "label": "Brisa: one Spanish promo into English and Portuguese",
+          "label": "Brisa: one promo into English and Portuguese",
           "n": 1
         },
         {
           "id": "luma",
-          "label": "Luma Skincare: a 15-second video from six product photos",
+          "label": "Luma Skincare: a 15-second video from six photos",
           "n": 2
         },
         {
           "id": "clearview",
-          "label": "Clearview: what three nearby clinics charge, with links",
+          "label": "Clearview: what three clinics charge, with links",
           "n": 3
         },
         {
           "id": "brightpath",
-          "label": "Brightpath: 900 leads with duplicates. Which source brings students?",
+          "label": "Brightpath: 900 leads. Which source brings students?",
           "n": 4
         },
         {
           "id": "casaverde",
-          "label": "Casa Verde: a one-page site for a pop-up market",
+          "label": "Casa Verde: a one-page site for a pop-up",
           "n": 5
         }
       ],
