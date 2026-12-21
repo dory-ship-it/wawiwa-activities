@@ -557,6 +557,16 @@ for (const s of content.screens.filter((x) => x.template === 'caseCard')) {
   noPlace.length ? console.log(`  WARNING PHO-05 chapter openers whose photo has no place (left or right): the card may cover the photo's subject: ${noPlace.join(', ')}`)
     : ok('every chapter opener photo names its calm side (PHO-05)');
 }
+// kit 0.3.17, LAY-33 (Noy, EAI M3 L1, 14 Dec 2026: `closing` rendered as bare text over the photo in the EAI profile): the
+// types first built for DM M2 L2 (src/templates/dm.js, dm2.js) are styled in profiles/dm.css only; on another profile
+// they show unstyled. Warn, with the screens, until the type gets that profile's look.
+{
+  const DM_ONLY = ['bring', 'workbookStop', 'questionTiles', 'questionCards', 'dimensionMap', 'goalCards', 'closing', 'checklist', 'revealTable', 'quiz', 'client', 'stages', 'builder', 'caseFile', 'twoCols', 'podcast', 'poll', 'funnelCalc', 'dataTable', 'infographic', 'homeStop', 'call'];
+  const own = new Set((KIT.templates || []).flatMap((p) => existsSync(join(ROOT, p)) ? [...read(join(ROOT, p)).matchAll(/export const (\w+)\s*=/g)].map((m) => m[1]) : []));
+  const off = KIT.profile === 'dm' ? [] : content.screens.filter((s) => DM_ONLY.includes(s.template) && !own.has(s.template)).map((s) => `${s.id} (${s.template})`);
+  off.length ? console.log(`  WARNING LAY-33 types styled only for Digital Marketing, used on the ${KIT.profile} profile (they show unstyled): ${off.join(', ')}`)
+    : ok(`LAY-33 every type used is styled for the ${KIT.profile} profile`);
+}
 // 12e. kit 0.3.7: the table that opens (openTable): 2 to 4 columns (rows: 2 to 9), unique ids, a name and lines each;
 // every mark names a column of the screen and has a title and two lines
 for (const s of content.screens.filter((x) => x.template === 'openTable')) {

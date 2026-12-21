@@ -50,6 +50,11 @@ export const video = {
   // kit 0.2.0 (K3, DECISIONS.md "Ground behind the film"): with no screen.ground, the chapter photo blurred under the
   // dark veil (photo: false still removes the photo: the dark ground alone)
   ground: () => ({ kind: 'darkblur' }),
+  // kit 0.3.17 (MED-15 sharpened; Noy, EAI M3 L1 G3, 14 Dec 2026: the busy chapter photo behind the film, a face and strong
+  // colour, confused her: "in these cases it's better to clean it"): the ground behind a film is
+  // the plain dark ground (a poster blown up behind the film showed its own title as a blurred ghost, 20 Dec 2026). A
+  // screen's own photo still wins.
+  photo: () => false,
 
   mount(ctx) {
     const { screen, ui, zones } = ctx;

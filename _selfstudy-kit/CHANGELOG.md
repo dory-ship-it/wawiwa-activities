@@ -1,5 +1,28 @@
 # Kit changelog
 
+## 0.3.17, 20 Dec 2026: Noy's EAI M3 L1 notes (third round): the film ground, a quiet self-check, profile-only types
+
+1. **The ground behind a film** (MED-15 sharpened; Noy, EAI M3 L1 G3: the busy chapter photo behind the film, a face and
+   strong colour, confused her): a video screen with no photo of its own stands on the plain dark ground (its poster, blown up
+   behind the film, showed the film's title as a blurred ghost). A type may now name its default photo (`tpl.photo(screen)`; false = none); a
+   screen's own `photo` still wins.
+2. **decision `selfcheck` is quiet** ("it keeps popping up feedback"): no feedback line on every Yes / Not yet; only the
+   fix line once every row is answered (`perClick: true` brings the per-click line back). No "reopen the workbook" link
+   when the lesson has no workbook link (it drew an arrow to nowhere).
+3. **check, LAY-33**: a warning when a type styled only for Digital Marketing (dm.js, dm2.js) is used on another profile
+   (EAI M3 L1: `closing` rendered as bare text over the photo). A lesson's own type of the same name is not flagged.
+
+4. **The step words on the dark top bar in full white**, and a done step's tick 4 px higher (ACC-01: after 0.3.15 the words
+   measured 4.07 to 4.33:1 over a bright photo, and the tick's white ring touched a long word, "Compare" 2.33:1; DM M4 L1 and
+   EAI M2 L3 overflow). check-overflow also skips controls covered by an open card or dialog by design (the podcast's point card).
+
+5. **review.html: Clear notes**, beside Copy notes (Noy, 21 Dec 2026: once she has copied her notes). Two clicks within 4 s, so a slip
+   clears nothing; it clears this lesson's notes in this browser only.
+
+Tested on copies: EAI M1 L4 (S20 self-check: no line per click, the workbook link kept; V1 keeps its own photo; check
+passes, LAY-33 ok) and DM M4 L1 (O1F, a film with no photo and no poster: the plain dark ground instead of the blurred title
+face).
+
 ## 0.3.16, 20 Dec 2026: the quiz is the stage; an opener photo names its calm side
 
 1. **quiz, the centred stage** (Noy, DM M4 L1 B1: sketch b1a approved 13 Dec, repeated on the live lesson 14 Dec: "the main

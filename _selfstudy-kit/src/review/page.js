@@ -54,6 +54,22 @@ const copyBtn = h('button', { class: 'rv-filter rv-copy', type: 'button', onclic
   try { await navigator.clipboard.writeText(text); copyBtn.textContent = 'Copied'; } catch { prompt('Copy the notes:', text); }
   setTimeout(() => { copyBtn.textContent = 'Copy notes'; }, 1500);
 } }, 'Copy notes');
+// kit 0.3.17 (Noy, 21 Dec 2026: "a button to clear the notes, beside Copy notes", once she has copied them): two clicks,
+// so a slip clears nothing; the second within 4 s clears every note on this page in this browser
+let clearArmed = null;
+const clearBtn = h('button', { class: 'rv-filter rv-clear', type: 'button', onclick: () => {
+  const n = Object.keys(notes).length;
+  if (!n) { clearBtn.textContent = 'No notes to clear'; setTimeout(() => { clearBtn.textContent = 'Clear notes'; }, 1500); return; }
+  if (!clearArmed) {
+    clearBtn.textContent = `Clear ${n} note${n === 1 ? '' : 's'}? Click again`; clearBtn.dataset.armed = 'true';
+    clearArmed = setTimeout(() => { clearArmed = null; delete clearBtn.dataset.armed; clearBtn.textContent = 'Clear notes'; }, 4000);
+    return;
+  }
+  clearTimeout(clearArmed); clearArmed = null; delete clearBtn.dataset.armed;
+  notes = {}; saveNotes();
+  document.querySelectorAll('.rv-note').forEach((t) => { t.value = ''; });
+  clearBtn.textContent = 'Cleared'; setTimeout(() => { clearBtn.textContent = 'Clear notes'; }, 1500);
+} }, 'Clear notes');
 
 const cards = new Map();
 const card = (id) => {
@@ -195,7 +211,7 @@ root.append(
     h('p', { class: 'rv-summary' }, `${order.length} screens · ${groups.length} rows · `, h('b', { dataset: { over: String(overCount > 0) } }, `${overCount} over the word budget (35 practice, 45 presentation)`),
       ` · content ${content.lesson.contentVersion}`),
     h('div', { class: 'rv-filters', role: 'group', 'aria-label': 'Filter screens' }, buttons),
-    h('div', { class: 'rv-notes-bar' }, noteCount, copyBtn)),
+    h('div', { class: 'rv-notes-bar' }, noteCount, copyBtn, clearBtn)),
   h('main', { class: 'rv-main' }, sections, coachRow, pathsSection, empty));
 
 // review.html#S04 (the toolbar's Overview link): load and show that screen's card

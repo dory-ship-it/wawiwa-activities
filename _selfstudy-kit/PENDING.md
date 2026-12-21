@@ -109,3 +109,15 @@ CHANGELOG 0.3.1.)
 - INT-04 (show what changed on the first Check: kept items badged, wrong ones flash, then "your pick / the right one") is
   built for highlight only; sortDeck, flags and decision `fields` still lack it. The student agent confirmed it on M2 L5
   B2 (sortDeck) and E2 (flags): the first Check gives no reason.
+
+## From the EAI M3 L1 student agent (20 Dec 2026, report in Self-Study Standard\student-reviews\eai-m3l1-2026-12-20.md)
+- DONE in dev for 0.3.18: caseCard summary no longer pushes Save under the stage (BLOCKER); kind `long` (textarea); one field = full width. Then tell M3 L1 to drop its lesson.css rules.
+- video stops: the feedback card runs past the stop panel's bottom edge (G3 stop 2).
+- coach: the demo opens on arrival and covers the task heading (O5).
+- revealGame memory: the card dialog's close button is 40x40 (needs 44).
+- chapter numbers: the header counts the Opening ("Chapter 3 of 8") while openers carry their own number; derive the opener's number from the chapter index.
+- check: nothing before the check says scored items have one try each and the pass mark is 70.
+- walk-lib false FAILs (B1/E1 revealGame lock label, CHK heading); test:fit SVG contrast alarm (already listed).
+## From DM M4 L1 (Noy's notes and its student agent, 20 Dec 2026)
+- DONE in dev for 0.3.18: sortDeck feedback card UNDER the piles on every sort (Noy: "for all our sort screens"); homeStop with no keyLine draws no stray turquoise rule.
+- decision `fields`: the final Check shows only "Correct. Every card is in its place." and never the rows' own feedback lines. Open each row's line on the final Check (DM M4 L1 C3 worked around it with a C4 openTable screen).- DONE in dev for 0.3.18: the demo hand points and holds by default, with no press and no screen change (Noy: "only show where to click, not really click"); a typing demo still types; `act: true` opts a step back in; restore runs only after a real action. The context chip on dark grounds is white text (Noy read the aqua as not readable).

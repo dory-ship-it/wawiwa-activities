@@ -199,7 +199,8 @@ function buildPrompt(c, f) {
     ...(done.length ? [`- Built lessons in this course to keep the same family: ${done.join(', ')}`] : []),
     ...((f.notes || '').trim() ? ['- Notes from Noy:',...f.notes.trim().split(/\n+/).map((s) => `  ${s.trim()}`)] : []),
     ``,
-    `Start at stage 1 (read the materials).`,
+    `Work in this one session, films and media too, by the course's film recipe; do not open other sessions. Kit gaps go to the lessons manager.`,
+    `Start where the lesson stands: stage 1 for a new lesson (the skill reads its planning folder first).`,
   ];
   return out.join('\n');
 }

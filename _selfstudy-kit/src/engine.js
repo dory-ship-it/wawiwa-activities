@@ -363,7 +363,9 @@ class Lesson {
     // title screen stands on the course's own cover (assets/covers/<profile>.jpg, copied by kit:sync) unless it names one;
     // photo: "cover" asks for it on any screen
     const cover = { src: `assets/covers/${cfg().profile}.jpg`, position: COVER_POSITION[cfg().profile] || '70% 40%' };
-    const photo = screen.photo === 'cover' || (screen.template === 'title' && !screen.photo && screen.photo !== false) ? cover : screen.photo;
+    const photo = screen.photo === 'cover' || (screen.template === 'title' && !screen.photo && screen.photo !== false) ? cover
+      // kit 0.3.17: a type may name its own default photo (a film: its poster, never a busy chapter photo; false = none)
+      : screen.photo !== undefined ? screen.photo : tpl.photo ? tpl.photo(screen) : undefined;
     this.zones.setScene(mode, photo === false ? null : photo || chapter?.photo || null, screen.ground || (tpl.ground ? tpl.ground(screen) : null));
     // QA1: the next screen's photo loads now, so it is there when that screen opens (no dark gap)
     const after = this.screens[this.order[this.order.indexOf(id) + 1]];
