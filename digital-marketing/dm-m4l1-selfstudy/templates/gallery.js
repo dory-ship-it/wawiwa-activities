@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=e8cf8aa4';
-import { glyph, icon } from '../src/icons.js?v=e8cf8aa4';
-import { dragDrop } from '../src/drag.js?v=e8cf8aa4';
-import { checkButton } from '../src/templates/decision.js?v=e8cf8aa4';
+import { h, fmt } from '../src/util.js?v=21f1d822';
+import { glyph, icon } from '../src/icons.js?v=21f1d822';
+import { dragDrop } from '../src/drag.js?v=21f1d822';
+import { checkButton } from '../src/templates/decision.js?v=21f1d822';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -308,8 +308,11 @@ export const gallery = {
     let rows = [];
     function deskPic(f) {
       const c = f.challenge;
-      const pic = h('div', { class: 'm4-dk-pic' });
-      pic.style.backgroundImage = `url(${f.art.src})`; if (f.art.position) pic.style.backgroundPosition = f.art.position;
+      // (Noy, 21 Dec 2026: the text over the photo hid their screen) the photo on top, uncovered and framed on the screen; the
+      // words in their own strip under it
+      const ph = h('div', { class: 'm4-dk-photo', 'aria-hidden': 'true' });
+      ph.style.backgroundImage = `url(${f.art.src})`; if (f.art.position) ph.style.backgroundPosition = f.art.position;
+      const pic = h('div', { class: 'm4-dk-pic' }, ph);
       pic.append(h('div', { class: 'm4-gal-art m4-dk-in' }, h('span', { class: 'm4-dk-k' }, `${f.role} · ${f.business}`),
         h('h2', {}, c.headline || c.situation), c.line ? h('p', {}, c.line) : null, f.call ? callPlayer(f.call) : null));
       return pic;
@@ -350,8 +353,11 @@ export const gallery = {
       bigFrame.dataset.lit = 'false';
       // (Noy, 21 Dec 2026: "the picture is really small, the caption runs over it") after the deciding Check the limit and the
       // check sit on the photo card; the capture takes the whole panel, and a click opens it full size
-      const pic = h('div', { class: 'm4-dk-pic' });
-      pic.style.backgroundImage = `url(${f.art.src})`; if (f.art.position) pic.style.backgroundPosition = f.art.position;
+      // (Noy, 21 Dec 2026: the text over the photo hid their screen) the photo on top, uncovered and framed on the screen; the
+      // words in their own strip under it
+      const ph = h('div', { class: 'm4-dk-photo', 'aria-hidden': 'true' });
+      ph.style.backgroundImage = `url(${f.art.src})`; if (f.art.position) ph.style.backgroundPosition = f.art.position;
+      const pic = h('div', { class: 'm4-dk-pic' }, ph);
       pic.append(h('div', { class: 'm4-dk-in m4-dk-in-rev' }, h('span', { class: 'm4-dk-k' }, `${f.role} · ${f.business}`),
         h('div', { class: 'm4-gal-card m4-gal-limit' }, h('span', { class: 'm4-gal-k' }, screen.limitLabel), h('p', {}, r.limit)),
         h('div', { class: 'm4-gal-card m4-gal-check' }, h('span', { class: 'm4-gal-k' }, screen.checkLabel), h('p', {}, r.check))));

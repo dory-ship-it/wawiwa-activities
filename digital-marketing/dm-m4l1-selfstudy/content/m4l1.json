@@ -3188,15 +3188,21 @@
             "check": "Every claim against the brief, the character limits, that the angles are really different."
           },
           "art": {
-            "src": "assets/img/m4l1/gallery/art-r1.jpg",
-            "alt": "A commuter on an e-bike by a Hamburg canal",
-            "position": "50% 40%"
+            "src": "assets/img/m4l1/gallery/person-r1.jpg",
+            "position": "50% 20%",
+            "alt": "The campaign manager at the desk",
+            "source": "Generated for this lesson (Z-Image Turbo, seed 880964), 21 Dec 2026: the person from the floor at the desk (Noy: a click on a person opens that person, not a product)"
           },
           "pin": {
             "x": 71,
             "y": 371
           },
-          "short": "Campaigns"
+          "short": "Campaigns",
+          "businessArt": {
+            "src": "assets/img/m4l1/gallery/art-r1.jpg",
+            "alt": "A commuter on an e-bike by a Hamburg canal",
+            "position": "50% 40%"
+          }
         },
         {
           "id": "r2",
@@ -3247,15 +3253,21 @@
             "next": "The film after this room shows both runs."
           },
           "art": {
-            "src": "assets/img/m4l1/gallery/art-r2.jpg",
-            "alt": "A furniture showroom with a sofa bed and an oak dining table",
-            "position": "50% 55%"
+            "src": "assets/img/m4l1/gallery/person-r2.jpg",
+            "position": "50% 25%",
+            "alt": "The seo specialist at the desk",
+            "source": "Generated for this lesson (Z-Image Turbo, seed 321078), 21 Dec 2026: the person from the floor at the desk (Noy: a click on a person opens that person, not a product)"
           },
           "pin": {
             "x": 254,
             "y": 371
           },
-          "short": "SEO"
+          "short": "SEO",
+          "businessArt": {
+            "src": "assets/img/m4l1/gallery/art-r2.jpg",
+            "alt": "A furniture showroom with a sofa bed and an oak dining table",
+            "position": "50% 55%"
+          }
         },
         {
           "id": "r3",
@@ -3313,15 +3325,21 @@
             "check": "Date, time and places identical everywhere. Read twenty comments against its groups."
           },
           "art": {
-            "src": "assets/img/m4l1/gallery/art-r3.jpg",
-            "alt": "A repotting workshop in a plant shop with a café",
-            "position": "50% 40%"
+            "src": "assets/img/m4l1/gallery/person-r3.jpg",
+            "position": "50% 20%",
+            "alt": "The content and social manager at the desk",
+            "source": "Generated for this lesson (Z-Image Turbo, seed 31692), 21 Dec 2026: the person from the floor at the desk (Noy: a click on a person opens that person, not a product)"
           },
           "pin": {
             "x": 433,
             "y": 467
           },
-          "short": "Content & social"
+          "short": "Content & social",
+          "businessArt": {
+            "src": "assets/img/m4l1/gallery/art-r3.jpg",
+            "alt": "A repotting workshop in a plant shop with a café",
+            "position": "50% 40%"
+          }
         },
         {
           "id": "r4",
@@ -3375,15 +3393,21 @@
             "check": "Every quote is real. Every claim can be proven."
           },
           "art": {
-            "src": "assets/img/m4l1/gallery/art-r4.jpg",
-            "alt": "Three skincare bottles on pale stone in morning light",
-            "position": "50% 62%"
+            "src": "assets/img/m4l1/gallery/person-r4.jpg",
+            "position": "50% 25%",
+            "alt": "The copywriter at the desk",
+            "source": "Generated for this lesson (Z-Image Turbo, seed 944957), 21 Dec 2026: the person from the floor at the desk (Noy: a click on a person opens that person, not a product)"
           },
           "pin": {
             "x": 573,
             "y": 333
           },
-          "short": "Copy"
+          "short": "Copy",
+          "businessArt": {
+            "src": "assets/img/m4l1/gallery/art-r4.jpg",
+            "alt": "Three skincare bottles on pale stone in morning light",
+            "position": "50% 62%"
+          }
         },
         {
           "id": "r5",
@@ -3437,15 +3461,21 @@
             "check": "Brand, text, the 4:5 format, the people, and the tool’s terms for commercial use."
           },
           "art": {
-            "src": "assets/img/m4l1/gallery/art-r5.jpg",
-            "alt": "A coffee bag, a cup and a gift box on a wooden table",
-            "position": "50% 55%"
+            "src": "assets/img/m4l1/gallery/person-r5.jpg",
+            "position": "50% 25%",
+            "alt": "The designer or video creator at the desk",
+            "source": "Generated for this lesson (Z-Image Turbo, seed 486262), 21 Dec 2026: the person from the floor at the desk (Noy: a click on a person opens that person, not a product)"
           },
           "pin": {
             "x": 717,
             "y": 358
           },
-          "short": "Design & video"
+          "short": "Design & video",
+          "businessArt": {
+            "src": "assets/img/m4l1/gallery/art-r5.jpg",
+            "alt": "A coffee bag, a cup and a gift box on a wooden table",
+            "position": "50% 55%"
+          }
         },
         {
           "id": "r6",
@@ -3496,16 +3526,22 @@
             "next": "Next: find what the review found, on the page itself."
           },
           "art": {
-            "src": "assets/img/m4l1/gallery/art-r6.jpg",
-            "alt": "A physiotherapist guiding a back stretch at sunrise",
-            "position": "50% 45%"
+            "src": "assets/img/m4l1/gallery/person-r6.jpg",
+            "position": "50% 22%",
+            "alt": "The landing page builder at the desk",
+            "source": "Generated for this lesson (Z-Image Turbo, seed 275198), 21 Dec 2026: the person from the floor at the desk (Noy: a click on a person opens that person, not a product)"
           },
           "pin": {
             "x": 803,
             "y": 340,
             "tag": "up"
           },
-          "short": "Landing pages"
+          "short": "Landing pages",
+          "businessArt": {
+            "src": "assets/img/m4l1/gallery/art-r6.jpg",
+            "alt": "A physiotherapist guiding a back stretch at sunrise",
+            "position": "50% 45%"
+          }
         },
         {
           "id": "r7",
@@ -3561,15 +3597,21 @@
             ]
           },
           "art": {
-            "src": "assets/img/m4l1/gallery/art-r7.jpg",
-            "alt": "An analyst in a bike shop looking at a weekly chart that dips",
-            "position": "50% 30%"
+            "src": "assets/img/m4l1/gallery/person-r7.jpg",
+            "position": "50% 25%",
+            "alt": "The marketing analyst at the desk",
+            "source": "Generated for this lesson (Z-Image Turbo, seed 645953), 21 Dec 2026: the person from the floor at the desk (Noy: a click on a person opens that person, not a product)"
           },
           "pin": {
             "x": 835,
             "y": 398
           },
-          "short": "Analytics"
+          "short": "Analytics",
+          "businessArt": {
+            "src": "assets/img/m4l1/gallery/art-r7.jpg",
+            "alt": "An analyst in a bike shop looking at a weekly chart that dips",
+            "position": "50% 30%"
+          }
         },
         {
           "id": "r8",
@@ -3627,15 +3669,21 @@
             "check": "Every date, price and promise. Nothing personal guessed."
           },
           "art": {
-            "src": "assets/img/m4l1/gallery/art-r8.jpg",
-            "alt": "A student sketching app screens at an evening desk",
-            "position": "50% 30%"
+            "src": "assets/img/m4l1/gallery/person-r8.jpg",
+            "position": "50% 25%",
+            "alt": "The crm and email specialist at the desk",
+            "source": "Generated for this lesson (Z-Image Turbo, seed 398628), 21 Dec 2026: the person from the floor at the desk (Noy: a click on a person opens that person, not a product)"
           },
           "pin": {
             "x": 958,
             "y": 392
           },
-          "short": "CRM & email"
+          "short": "CRM & email",
+          "businessArt": {
+            "src": "assets/img/m4l1/gallery/art-r8.jpg",
+            "alt": "A student sketching app screens at an evening desk",
+            "position": "50% 30%"
+          }
         },
         {
           "id": "r9",
@@ -3689,9 +3737,10 @@
             "check": "Owners and dates against the call. Open every source before it goes in a client deck."
           },
           "art": {
-            "src": "assets/img/m4l1/gallery/art-r9.jpg",
-            "alt": "An account manager on a client call, taking notes",
-            "position": "50% 22%"
+            "src": "assets/img/m4l1/gallery/person-r9.jpg",
+            "position": "50% 22%",
+            "alt": "The account manager at the desk",
+            "source": "Generated for this lesson (Z-Image Turbo, seed 464589), 21 Dec 2026: the person from the floor at the desk (Noy: a click on a person opens that person, not a product)"
           },
           "pin": {
             "x": 1192,
@@ -3708,6 +3757,11 @@
             "read": "Read the call",
             "title": "The planning call",
             "$comment": "Taken off the desk 21 Dec 2026: Noy asked if the calls are needed; not needed to answer, it crowded the desk. The quote stays as the note. Rename back to call to restore."
+          },
+          "businessArt": {
+            "src": "assets/img/m4l1/gallery/art-r9.jpg",
+            "alt": "An account manager on a client call, taking notes",
+            "position": "50% 22%"
           }
         }
       ],

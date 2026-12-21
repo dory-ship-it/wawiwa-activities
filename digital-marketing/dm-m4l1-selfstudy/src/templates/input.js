@@ -12,11 +12,11 @@
 //                              a field marked optional may stay empty (S12B Date)
 //   all filled              -> values stored under each field's store key, one fill-in answer per
 //                              field on the tracking bus, feedback.saved, Next unlocks
-import { h, fmt, nextId, resolveLink } from '../util.js?v=e8cf8aa4';
-import { glyph, icon } from '../icons.js?v=e8cf8aa4';
-import { attachTip } from '../tooltip.js?v=e8cf8aa4';
-import { layout, sheet, contextLine, privacyLine, showMe, splitFirst } from './stage.js?v=e8cf8aa4';
-import { scaleOf } from '../ghost.js?v=e8cf8aa4';
+import { h, fmt, nextId, resolveLink } from '../util.js?v=21f1d822';
+import { glyph, icon } from '../icons.js?v=21f1d822';
+import { attachTip } from '../tooltip.js?v=21f1d822';
+import { layout, sheet, contextLine, privacyLine, showMe, splitFirst } from './stage.js?v=21f1d822';
+import { scaleOf } from '../ghost.js?v=21f1d822';
 
 const COUNTER_ANNOUNCE_AT = 230;
 

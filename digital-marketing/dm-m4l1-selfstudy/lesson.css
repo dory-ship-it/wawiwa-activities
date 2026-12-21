@@ -52,7 +52,7 @@
   /* the gallery (G1 to G4) */
   --m4-gal-dark: #222222; --m4-gal-ink: #2B3138; --m4-gal-ink2: #3D444B; --m4-gal-paper: #FBFAF7; --m4-gal-frame: #141414;
   --m4-gal-dash: #B9B2A5; --m4-gal-on-dark: #E8EEF1; --m4-gal-amber: #B07A1E; --m4-gal-cream: #FFF8EA;  /* round 4 (Noy's live notes): the paper map (F2) */
-  --m4-pen: #E8604C; --m4-dk-strip: #0E2231; --m4-xl-green: #107C41; --m4-xl-head: #1E3A52; --m4-mf-gap: #FFF4C2; --m4-mf-gapline: #E0B400; --m4-mf-ok: #E6F4EA; --m4-mf-okink: #137333; --m4-paper: #FFF6C7; --m4-note-line: #B9CFE3; --m4-note-margin: #E39A92; --m4-sticky: #FFE98A; --m4-sticky-ink: #3B3214; --m4-box: #9AA4AA; --m4-dash: #D8D0BF;
+  --m4-pen: #E8604C; --m4-pen-ink: #A3261B; --m4-dk-strip: #0E2231; --m4-xl-green: #107C41; --m4-xl-head: #1E3A52; --m4-mf-gap: #FFF4C2; --m4-mf-gapline: #E0B400; --m4-mf-ok: #E6F4EA; --m4-mf-okink: #137333; --m4-paper: #FFF6C7; --m4-note-line: #B9CFE3; --m4-note-margin: #E39A92; --m4-sticky: #FFE98A; --m4-sticky-ink: #3B3214; --m4-box: #9AA4AA; --m4-dash: #D8D0BF;
   --m4-fav-6: #0C6EFC; --m4-fav-7: #188038; --m4-fav-8: #FF4F00; --m4-fav-9: #FBBC04;  --m4-dec-on: #0F2433;
 }
 /* m4-ad: the adDeciders screen (templates/adDeciders.js): one 1280 x 720 scene under the head */
@@ -308,7 +308,7 @@
 .w-stage[data-styles~="paper-map"] .w-check-mark { width: 36px; height: 36px; border-radius: 4px; background: transparent; border: 2px solid var(--m4-box); color: var(--m4-box); }
 .w-stage[data-styles~="paper-map"] .w-check-row[data-answer="yes"] .w-check-mark { color: var(--m4-pen); border-color: var(--m4-box); }
 .w-stage[data-styles~="paper-map"] .w-check-row[data-answer="yes"] .w-check-mark svg { width: 30px; height: 30px; stroke-width: 3; }
-.w-stage[data-styles~="paper-map"] .w-fix-line { align-self: flex-start; margin: 4px 0 0; padding: 8px 14px; background: var(--m4-sticky); color: var(--m4-sticky-ink); rotate: 2deg; box-shadow: 0 10px 20px rgba(0, 0, 0, .3); font-weight: 700; }
+.w-stage[data-styles~="paper-map"] .w-fix-line { align-self: flex-start; margin: 4px 0 0; padding: 4px 0; background: none; color: var(--m4-pen-ink); rotate: none; box-shadow: none; font-weight: 700; font-size: 18px; } /* (Noy, 21 Dec 2026: a yellow note on a yellow page looks pasted on) written on the page in red pen */
 .w-stage[data-styles~="paper-map"] .w-sheet { position: relative; overflow: visible; }
 .w-stage[data-styles~="paper-map"] .w-check-row { padding-top: 6px; padding-bottom: 6px; min-height: 0; }
 .w-stage[data-styles~="paper-map"] .w-toggle { min-height: 36px; height: 36px; padding-top: 0; padding-bottom: 0; }
@@ -584,6 +584,6 @@ html .w-sheet[data-tone="dark"] .w-head .w-context { color: var(--m4-w-white); }
 /* F2 (Noy, 21 Dec 2026): the sticky note at the foot of the page; the feedback and the note wait until every row has its
    answer, not a line after each click */
 .w-stage[data-styles~="paper-map"] .w-sheet > .w-band { order: 2; }
-.w-stage[data-styles~="paper-map"] .w-sheet > .w-fix-line { order: 3; margin-top: 4px; padding-block: 6px; }
+.w-stage[data-styles~="paper-map"] .w-sheet > .w-fix-line { order: 3; margin-top: 4px; }
 .w-stage[data-styles~="paper-map"] .w-sheet > .w-band .w-strip { padding-block: 8px; }
 .w-stage[data-styles~="paper-map"] .w-sheet:has(.w-check-row:is(:not([data-answer]), [data-answer=""])) > :is(.w-band, .w-fix-line) { display: none; }
