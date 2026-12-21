@@ -11,8 +11,8 @@
 // every new screen) and the band: the hint row (hint text, the band's tool such as Check or Resume)
 // and the feedback strip (aria-live polite) flush to the bottom edges of the panel it sits in.
 // No learner-facing text here: every string arrives from the content JSON.
-import { h, fmt, reducedMotion } from './util.js?v=4773adbb';
-import { glyph, icon } from './icons.js?v=4773adbb';
+import { h, fmt, reducedMotion } from './util.js?v=6cb0fae5';
+import { glyph, icon } from './icons.js?v=6cb0fae5';
 
 const TONE = { correct: 'correct', neutral: 'neutral', wrong: 'wrong', notice: 'neutral', guess: 'neutral', partial: 'neutral', pause: 'neutral' };
 const LEAD = { correct: 'g-ok-disc', wrong: 'g-no-disc', neutral: 'guess' };
@@ -63,6 +63,9 @@ export function createZones(stage, content, { onMenu, onPrev, onNext, onWrong = 
     else if (kind === 'darkblur') scene.replaceChildren(layer('w-g-blur'), h('div', { class: 'w-g-veil' }));
     else if (kind === 'split') scene.replaceChildren(h('div', { class: 'w-g-split' }, layer('w-g-blur'), h('div', { class: 'w-g-veil' })));
     else if (kind === 'dots') scene.replaceChildren(h('div', { class: 'w-g-dots' }));
+    // kit 0.3.6 (EAI M3 L1): 'deep' is drawn by the stage itself (base.css [data-ground="deep"]); before, a focus
+    // screen asking for it fell through to the light photo wash below (LAY-34)
+    else if (kind === 'deep') scene.replaceChildren();
     else if (mode === 'focus' || kind === 'blur') scene.replaceChildren(layer('w-wash-photo'), h('div', { class: 'w-wash-veil' }));
     // FX7: the photo full-bleed in the left zone (under the panel's edge), the same photo blurred behind
     // the rest, so the translucent bar runs over one continuous picture
@@ -113,7 +116,9 @@ export function createZones(stage, content, { onMenu, onPrev, onNext, onWrong = 
       if (i) items.push(h('li', { class: 'w-step-link', 'aria-hidden': 'true', dataset: { state: s.state === 'next' ? 'next' : 'done' } }));
       // FX3: any icon of the set (a glyph or a Lucide icon), so the steps of a chapter can all differ
       // (FX4: the discs and their icons and checks about 1.5x)
-      const disc = h('span', { class: 'w-step-disc' }, s.state === 'done' ? glyph('g-check', { size: 27.84 }) : icon(s.icon, { size: s.state === 'current' ? 29.76 : 27.84 }));
+      // kit 0.3.15 (Noy: every step says what you do): a done step keeps its action's icon, with a small tick on it
+      const disc = h('span', { class: 'w-step-disc' }, icon(s.icon, { size: s.state === 'current' ? 29.76 : 27.84 }),
+        s.state === 'done' ? h('span', { class: 'w-step-tick', 'aria-hidden': 'true' }, glyph('g-check-b', { size: 11 })) : null);
       items.push(h('li', { class: 'w-step', dataset: { state: s.state }, 'aria-current': s.state === 'current' ? 'step' : null },
         disc, h('span', { class: 'w-step-label' }, s.verb), h('span', { class: 'w-sr-only' }, ', ' + ui.rail.stepStatus[s.state])));
     });

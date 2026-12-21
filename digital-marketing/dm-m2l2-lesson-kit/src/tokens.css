@@ -169,6 +169,27 @@
   --wl-md-ink: #0B1E2A; --wl-md-slate: #33485A; --wl-md-mist: #F5F7F8; --wl-md-line-1: #C4D0D4; --wl-md-line-2: #DDE4E6;
   --wl-md-coral: #EE7A6A; --wl-md-btn: #255777; --wl-md-btn-hover: #2D6A8F;
 
+  /* kit 0.3.7: memory pairs (src/reveal/memory.js; DM M4 L1 sketch mp1 to mp3) */
+  --wl-mp-panel: rgba(8, 24, 34, .62);      /* the cards' panel on the dark ground */
+  --wl-mp-edge: rgba(127, 209, 200, .28);   /* its edge */
+  --wl-mp-back: #2F6F74;                    /* a card face down */
+  --wl-mp-back-line: rgba(127, 209, 200, .55);
+  --wl-mp-stripe: rgba(255, 255, 255, .06);
+  --wl-mp-found: #7D8A92;                   /* a found card (its word stays readable: ink on it, about 4.7:1) */
+  --wl-mp-found-ink: #0E1B25;
+  --wl-mp-test: #DFECEB;                    /* the test strip, the summary's tinted top */
+  --wl-mp-mistake: #FDF0EE;                 /* the beginner's mistake strip */
+  --wl-mp-mistake-ink: #A8231A;
+  --wl-mp-media: #F1F4F4;
+
+  /* kit 0.3.7: the table that opens, new look (src/templates/openTable.js; DM M4 L1 sketch t1 to t3) */
+  --wl-ot-closed: #FBFAF7;                  /* a closed column: solid, never dashed (LAY-29) */
+  --wl-ot-mark: #B07A16;                    /* the "!" mark and the callout's edge */
+  --wl-ot-mark-ring: rgba(176, 122, 22, .22);
+  --wl-ot-mark-ink: #7A5108;                /* the callout's title (5.9:1 on white) */
+  --wl-ot-arrow: #C0B9AD;                   /* the chevrons on a light ground */
+  --wl-ot-arrow-dark: #5D7584;              /* ... on a dark ground */
+
   /* (a course profile adds its own tokens in its own :root block: profiles/<id>.css) */
 
   /* type: no text under 14px; Next is white on red, so 18.66px bold or more (large text) */

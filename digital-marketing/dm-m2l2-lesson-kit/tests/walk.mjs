@@ -173,7 +173,8 @@ await arrive(page, 'K1');
     expect(c.title === `${d.n} · ${d.name}` && c.q === d.question && c.chips.join('|') === d.values.join('|') && c.insight === d.insight && c.key === 'key' && c.kind === d.media.kind && !c.pill && c.media && c.focus === 'revealBack' && c.dialog,
       `K1 bottle ${d.n}: the card "${c.title}" (${c.kind}) with the slide's question, values and insight, focus on its button`);
     const n = await nextState(page);
-    expect(n.locked === (i < dims.length - 1), `K1: Next ${i < dims.length - 1 ? 'still locked' : 'unlocked'} after ${i + 1} of 8`);
+    // (kit 0.3.8: Next opens once the summary was seen; the eighth card's button leads to it)
+    expect(n.locked, `K1: Next still locked after ${i + 1} of 8 (the summary is still to come)`);
     if (i === 0) await expectLayout(page, 'K1 card 01');
     if (d.media.kind === 'narration') {
       await act(page, '.w-md-listen');
@@ -200,6 +201,7 @@ await arrive(page, 'K1');
   const table = await page.evaluate(() => ({ rows: document.querySelectorAll('.w-rg-table tbody tr').length, key: document.querySelector('.w-rg-key-line')?.textContent }));
   expect(table.rows === 8 && table.key === S.K1.keyLine, `K1: after the eighth, the table of the slides (${table.rows} rows) and the key line`);
   await expectLayout(page, 'K1 table');
+  expect(!(await nextState(page)).locked, 'K1: Next unlocked once the summary table was seen');
   await act(page, '[data-action="revealDone"]');
   await goNext(page);
 }

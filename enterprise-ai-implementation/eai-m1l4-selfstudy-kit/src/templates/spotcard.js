@@ -8,10 +8,10 @@
 // Content: label, instruction, lead { bold, rest }, rowLabels { data, flag, run }, options [{ id, who, label, data, flag,
 // run, fix, correct, feedback }] (flag: a key of tags; fix: what it should carry, shown on the right card once
 // answered), tags { <flag>: name }, after (the line under the feedback), hint.
-import { h } from '../util.js?v=b571468a';
-import { glyph } from '../icons.js?v=b571468a';
-import { frame, paintAnswer } from '../templates/stage.js?v=b571468a';
-import { checkButton } from '../templates/decision.js?v=b571468a';
+import { h } from '../util.js?v=4bb7b12a';
+import { glyph } from '../icons.js?v=4bb7b12a';
+import { frame, paintAnswer } from '../templates/stage.js?v=4bb7b12a';
+import { checkButton } from '../templates/decision.js?v=4bb7b12a';
 
 const letter = (i) => String.fromCharCode(97 + i);
 

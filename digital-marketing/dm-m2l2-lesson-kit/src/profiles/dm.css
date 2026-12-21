@@ -1040,3 +1040,39 @@
    the table's last rows when the table filled a shorter region) */
 .w-main[data-frame][data-layout="dm2-builder"] > .w-body > .d2 { flex: none; }.w-main[data-frame][data-layout="dm2-checklist"] .d2-cl-row { padding-top: 10px; padding-bottom: 10px; }
 .w-main[data-frame][data-layout="dm2-checklist"] ul.d2-cl { gap: 10px; }
+
+/* kit 0.3.9 (BRD-02; Noy, 13 Dec 2026): the DM title stands on the course cover (the deck's slide 1, nearly square): it sits
+   at the right, fading into the dark ground, so the title reads on the ground and not on the face. The default of every DM
+   title; `cover-fade` stays as a named option (it lived in DM M2 L2's lesson.css until 0.3.9) */
+.w-stage:is([data-styles~="cover-fade"], [data-template="title"]) .w-scene-photo { background-size: auto 122%; -webkit-mask-image: linear-gradient(90deg, transparent 33%, black 64%); mask-image: linear-gradient(90deg, transparent 33%, black 64%); }
+/* kit 0.3.12 (DM M4 L1 B1, quiz): a round whose panel reaches the nav row gets compact answers (dm2.js quiz sets
+   data-compact): less air in the panel and the answer cards, the same type size */
+.d2-panel[data-compact="true"] { padding-top: 18px; padding-bottom: 16px; }
+.d2-panel[data-compact="true"] .d2-opts { gap: 6px; }
+.d2-panel[data-compact="true"] .d2-opt { min-height: 44px; padding-top: 5px; padding-bottom: 5px; } /* (kit 0.3.16: 44 px, the target size; 42 failed the walk) */
+.d2-panel[data-compact="true"] .d2-opt-mark { width: 26px; height: 26px; }
+/* kit 0.3.13 (DM M4 L1 B1): a quiz feedback past two lines puts "Next round" under its text (no lone first word), as dataTable */
+.d2-quiz[data-fb-stack="true"] .w-strip { flex-wrap: wrap; }
+.d2-quiz[data-fb-stack="true"] .w-strip-body { flex: 1 1 calc(100% - 60px); }
+.d2-quiz[data-fb-stack="true"] .w-band-actions { flex: 1 0 100%; padding-left: 46px; align-items: flex-start; }
+.d2-panel[data-compact="true"] > .d2-fb-in { margin-top: 12px; }
+.d2-panel[data-compact="true"] > .d2-fb-in .w-strip { margin-top: 0; }
+
+/* ---------- kit 0.3.16: quiz, the centred stage (Noy, DM M4 L1 B1, sketch b1a approved 13 Dec; repeated 14 Dec on the live
+   lesson). The h1 centred over the panel; the panel about 900 px, high; a pip line with the round's test chip; the sentence
+   32 px; up to three short answers in one row; the feedback card under the answers in the panel. `look: "side"` keeps
+   the old placed panel. ---------- */
+.w-main[data-layout="dm2-quiz"][data-look="stage"] > .w-head { justify-content: center; text-align: center; }
+.w-main[data-layout="dm2-quiz"][data-look="stage"] > .w-head .w-head-text { align-items: center; margin: 0 auto; }
+.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2 { justify-items: center; align-content: start; }
+.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-quiz { width: min(900px, 100%); padding: 26px 34px 28px; gap: 18px; }
+.d2-prog-line { display: flex; align-items: center; gap: 12px; }
+.d2-pips { display: inline-flex; gap: 6px; }
+.d2-pips i { width: 26px; height: 5px; border-radius: 3px; background: var(--wl-line); }
+.d2-pips i[data-state="done"], .d2-pips i[data-state="now"] { background: var(--wl-teal); }
+.d2-test-chip { margin-left: auto; padding: 5px 12px; border-radius: 999px; background: var(--wl-keypill-bg); font: 700 14.5px/1.2 var(--wl-font-ui); color: var(--wl-teal-ink); }
+.d2-test-chip[hidden] { display: none; }
+.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-quiz .d2-q { font-size: 32px; line-height: 1.22; }
+.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-opts-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-opt { min-height: 64px; font-size: 20px; font-weight: 700; }
+.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-opt-mark { width: 22px; height: 22px; border-width: 2px; }.w-stage .w-main[data-layout="dm2-quiz"][data-look="stage"] .d2:not(.d2-poll-list) { justify-items: center; } /* (over the placed-photo rule: the stage is centred whatever the photo's place) */

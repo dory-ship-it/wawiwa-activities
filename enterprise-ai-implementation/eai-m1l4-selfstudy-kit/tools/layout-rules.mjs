@@ -68,9 +68,27 @@ export async function groundContrast(page, m) {
 }
 
 // all the layout rules on the page as it stands. opts.contrast: sample the ground (default true)
+// kit 0.3.10, LAY-38 (Noy, 13 Dec 2026, EAI M2 L5: a lesson template moved onto the frame came out with a heading "big
+// and out of proportion"): the h1 of a lesson's OWN screen type is one of the frame's sizes (focus 56.32, panel 38.4,
+// stage 33.28; the DM profile's 38), within 1 px. Kit types keep their approved sizes and are not measured here.
+export const H1_SIZES = [56.32, 38.4, 38, 33.28];
+export async function headingSize(page) {
+  const r = await page.evaluate(() => {
+    const st = document.querySelector('.w-stage'), el = document.querySelector('.w-main .w-instruction');
+    // (the title and end screens carry a display headline by design: never judged, even when a lesson overrides them)
+    const own = (window.__lessonTemplates || []).includes(st?.dataset.template) && !['title', 'end', 'opener'].includes(st?.dataset.template);
+    if (!own || !el || !el.getClientRects().length || !el.textContent.trim()) return null;
+    const k = el.getBoundingClientRect().height / el.offsetHeight || 1;
+    return { t: st.dataset.template, fs: Math.round(parseFloat(getComputedStyle(el).fontSize) * 100) / 100, text: el.textContent.trim().slice(0, 40), k };
+  });
+  if (!r || H1_SIZES.some((s) => Math.abs(s - r.fs) <= 1)) return [];
+  return [{ level: 'warn', id: 'LAY-38', msg: `the h1 of this lesson's own type ${r.t} is ${r.fs} px ("${r.text}"): use one of the frame's sizes (${H1_SIZES.join(', ')}), the one of its kind (ctx.shell kind / work)` }];
+}
+
 export async function layoutRules(page, { contrast = true } = {}) {
   const m = await page.evaluate(measureRules);
   const out = rulesFindings(m);
+  out.push(...await headingSize(page));
   if (contrast) out.push(...await groundContrast(page, m));
   return { m, findings: out };
 }

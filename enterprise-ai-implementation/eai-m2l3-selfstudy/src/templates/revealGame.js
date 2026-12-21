@@ -14,13 +14,16 @@
 // Content (CATALOG.md): mechanic, items [{ id, n, name, icon, text, media, ...part keys }], parts, summary, backdrop,
 // slots | rail, labels, keyLine, hint. Strings: ui.revealGame (+ ui.revealGame.<mechanic>, ui.media), under
 // screen.labels. Look: base.css, the w-rg- block; colours: the --wl-rg-* tokens.
-import { h, fmt, nextId, reducedMotion } from '../util.js?v=4773adbb';
-import { icon } from '../icons.js?v=4773adbb';
-import { frame as frameOf } from './stage.js?v=4773adbb';
-import { renderMedia } from '../media.js?v=4773adbb';
-import { bottles } from '../reveal/bottles.js?v=4773adbb';
+import { h, fmt, nextId, reducedMotion } from '../util.js?v=6cb0fae5';
+import { icon } from '../icons.js?v=6cb0fae5';
+import { frame as frameOf } from './stage.js?v=6cb0fae5';
+import { renderMedia } from '../media.js?v=6cb0fae5';
+import { bottles } from '../reveal/bottles.js?v=6cb0fae5';
+import { memory } from '../reveal/memory.js?v=6cb0fae5';
 
-export const MECHANICS = { bottles };
+// kit 0.3.7: a mechanic with mount(ctx, base) is a DOM mechanic that owns the whole screen (memory: the cards are buttons,
+// the head row is the frame's); the canvas mechanics (bottles) keep the shared canvas, keys, card and summary below
+export const MECHANICS = { bottles, memory };
 export const registerMechanic = (name, mechanic) => { MECHANICS[name] = mechanic; };
 const readTokens = (map) => { const cs = getComputedStyle(document.documentElement); return Object.fromEntries(Object.entries(map).map(([k, v]) => [k, cs.getPropertyValue(v).trim()])); };
 
@@ -45,6 +48,7 @@ export const revealGame = {
     const ui = { ...(ctx.ui.media || {}), ...rg, ...(rg[mechName] || {}), ...(screen.labels || {}) };
     const list = screen.items || [];
     const parts = screen.parts || [{ key: 'text' }];
+    if (mech.mount) return mech.mount(ctx, { ui, list, parts });
     const reduce = reducedMotion();
     const opened = new Set(ctx.revisit ? list.map((d) => d.id) : ctx.flags.get('v') || []);
     const W = mech.size.w, H = mech.size.h;
@@ -89,12 +93,18 @@ export const revealGame = {
     const ro = new ResizeObserver(fit); ro.observe(cv); fit();
 
     const left = () => items.length - opened.size;
+    let seenSum = ctx.revisit || !!ctx.flags.get('s');
     const progress = () => {
       count.textContent = fmt(ui.count, { i: opened.size, n: items.length });
       dots.forEach((d, i) => (d.dataset.on = String(i < opened.size)));
       keys.forEach((k, i) => (k.dataset.open = String(items[i].open)));
       sumBtn.hidden = left() > 0;
-      if (!left()) { ctx.complete(); ctx.unlockNext({ focus: false }); } else ctx.need(fmt(left() === 1 ? ctx.ui.footer.needLeft1 : ctx.ui.footer.needLeft, { n: left() }));
+      // kit 0.3.7 (INT-17; Noy on EAI M3 L1: "See them all" was not noticed): the button pulses until it is used
+      if (!left() && !ctx.revisit && !sumBtn.dataset.used) sumBtn.dataset.pulse = 'true';
+      // kit 0.3.8 (Noy, 13 Dec 2026, EAI M3 L1: the summary matters): Next opens once the summary was seen once
+      if (!left() && seenSum) { ctx.complete(); ctx.unlockNext({ focus: false }); }
+      else if (!left()) ctx.need(fmt(ui.needSummary, { label: ui.seeAll }));
+      else ctx.need(fmt(left() === 1 ? ctx.ui.footer.needLeft1 : ctx.ui.footer.needLeft, { n: left() }));
     };
 
     /* ---- the mechanic ---- */
@@ -170,6 +180,8 @@ export const revealGame = {
     }
     function openSummary() {
       lastKey = lastKey || document.activeElement;
+      sumBtn.dataset.used = 'true'; delete sumBtn.dataset.pulse;
+      if (!seenSum) { seenSum = true; if (!ctx.revisit) ctx.flags.set('s', 1); progress(); }
       const sum = screen.summary || {};
       const cols = sum.cols || [{ key: 'name', label: ui.colName }, { key: parts[parts.length - 1].key, label: ui.colText }];
       const cell = (it, c) => [].concat(it[c.key] ?? '').join(', ');
@@ -182,7 +194,7 @@ export const revealGame = {
       done.focus({ preventScroll: true });
     }
     function close() { current?.stop?.(); current = null; scrim.hidden = true; delete root.dataset.card; (lastKey && document.contains(lastKey) ? lastKey : keys.find((k) => k.dataset.open === 'false') || keys[0]).focus({ preventScroll: true }); lastKey = null; }
-    sumBtn.addEventListener('click', openSummary);
+    sumBtn.addEventListener('click', () => { sumBtn.dataset.used = 'true'; delete sumBtn.dataset.pulse; openSummary(); });
     const onKey = (e) => { if (e.key === 'Escape' && !scrim.hidden) { e.preventDefault(); close(); } };
     document.addEventListener('keydown', onKey);
 

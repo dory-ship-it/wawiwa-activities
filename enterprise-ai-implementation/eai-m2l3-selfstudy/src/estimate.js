@@ -32,6 +32,8 @@ export function screenMinutes(s) {
   }
   if (t === 'workbookStop') return s.part != null ? 17 : 3;
   if (t === 'bring') return 3;
+  // kit 0.3.7: the table that opens: 1 a column or row, 1 a mark, at least 3
+  if (t === 'openTable') return Math.max(3, n(s.variant === 'rows' ? 'rows' : 'columns') + n('marks'));
   if (t === 'homeStop') return 8;
   if (t === 'check') return 1 + 1.25 * Math.max(1, n('items'));
   if (t === 'revealGame') return Math.max(5, 1.5 * n('items'));

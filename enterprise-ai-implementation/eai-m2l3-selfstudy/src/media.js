@@ -12,12 +12,13 @@
 //   calendar   { title, them, you }                                two months of content side by side
 //   animation  { words: [4 words], end }                           four words gather into one ring; a replay arrow
 //   narration  { src, length, note }                               a real voice: Listen, Pause, Resume, Listen again
+//   image      { src, caption?, fit?: contain | cover, position? } a real picture from the lesson's assets (kit 0.3.7)
 // The charts say "(example)" after their title (strings.example): the figures are illustrations.
 // Strings: ui.media (src/ui-defaults.json): example, listen, pause, resume, again, replay. A screen type may pass
 // its own merged over them. Colours: the --wl-md-* tokens (src/tokens.css; a profile may change them).
 // Look: base.css, the w-md- block. A new kind: registerMedia('kind', (m, strings, C) => element).
-import { h, reducedMotion } from './util.js?v=4773adbb';
-import { icon } from './icons.js?v=4773adbb';
+import { h, reducedMotion } from './util.js?v=6cb0fae5';
+import { icon } from './icons.js?v=6cb0fae5';
 
 const TOKENS = { aqua: '--wl-md-aqua', gold: '--wl-md-gold', tq: '--wl-md-teal', white: '--wl-md-white', muted: '--wl-md-muted', ground: '--wl-md-ink',
   slate2: '--wl-md-slate', mist: '--wl-md-mist', line1: '--wl-md-line-1', line2: '--wl-md-line-2', coral: '--wl-md-coral' };
@@ -68,6 +69,13 @@ const KINDS = {
     wrap.start = () => setTimeout(run, reducedMotion() ? 0 : 350);
     return wrap;
   },
+  // kit 0.3.7 (DM M4 L1): a real picture from the lesson's assets (a capture, a drawing, an animated SVG), with an optional
+  // caption under it; alt is required (check)
+  image(m) {
+    const img = h('img', { src: m.src, alt: m.alt || '', loading: 'eager', decoding: 'async' });
+    if (m.position) img.style.objectPosition = m.position;
+    return h('figure', { class: 'w-md-image', dataset: { fit: m.fit || 'contain' } }, img, m.caption ? h('figcaption', {}, m.caption) : null);
+  },
   // a real voice, short, with Pause / Resume / Listen again; stopped when the card closes
   narration(m, ui) {
     const audio = h('audio', { src: m.src, preload: 'auto' });
@@ -87,7 +95,7 @@ const KINDS = {
 };
 
 // the kinds a content file may name (tools/check.mjs reads this list)
-export const MEDIA_KINDS = ['bars', 'searches', 'picture', 'map', 'feed', 'calendar', 'animation', 'narration'];
+export const MEDIA_KINDS = ['bars', 'searches', 'picture', 'map', 'feed', 'calendar', 'animation', 'narration', 'image'];
 export function registerMedia(kind, make) { KINDS[kind] = make; if (!MEDIA_KINDS.includes(kind)) MEDIA_KINDS.push(kind); }
 // one media element for m ({ kind, ... }); strings: ui.media merged with the caller's own
 export function renderMedia(m, strings = {}) {

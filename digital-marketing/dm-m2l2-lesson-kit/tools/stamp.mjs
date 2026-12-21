@@ -16,12 +16,16 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { ROOT } from './serve.mjs';
 
-const STAMP = /\?v=[0-9a-f]{8}/g;
+// (kit 0.3.6: any ?v= value right before the link's closing quote, so a placeholder hashes like a stamp and one stamp
+// run is stable)
+const STAMP = /\?v=[0-9A-Za-z]*(?=['"])/g;
 // a relative module path in an import or a dynamic import(), a stylesheet / script link, a content fetch
+// (kit 0.3.6, EAI M3 L1: a hand-written placeholder such as './cardsPdf.js?v=X' was never matched, so it was never
+// stamped; any ?v= value is now replaced)
 const PATTERNS = [
-  /((?:\bfrom\s*|\bimport\s*\(\s*)['"])(\.{1,2}\/[^'"?]+\.(?:js|json|css))(\?v=[0-9a-f]{8})?(['"])/g,
-  /((?:href|src)=")((?:src\/[^"?]+|lesson)\.(?:css|js))(\?v=[0-9a-f]{8})?(")/g,
-  /(new URL\(\s*['"])(\.{1,2}\/[^'"?]+\.css)(\?v=[0-9a-f]{8})?(['"])/g,
+  /((?:\bfrom\s*|\bimport\s*\(\s*)['"])(\.{1,2}\/[^'"?]+\.(?:js|json|css))(\?v=[0-9A-Za-z]*)?(['"])/g,
+  /((?:href|src)=")((?:src\/[^"?]+|lesson)\.(?:css|js))(\?v=[0-9A-Za-z]*)?(")/g,
+  /(new URL\(\s*['"])(\.{1,2}\/[^'"?]+\.css)(\?v=[0-9A-Za-z]*)?(['"])/g,
 ];
 // a content fetch: no stamp, it is revalidated on every load instead (tools/check.mjs checks the option)
 const JSON_STAMP = /(new URL\(\s*['"]\.{1,2}\/[^'"?]+\.json)\?v=[0-9a-f]{8}(['"])/g;

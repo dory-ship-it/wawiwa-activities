@@ -118,3 +118,5 @@
 .rv-note:not(:placeholder-shown) { border-color: var(--wl-navy); background: var(--wl-keypill-bg); }
 .rv-notes-bar { display: flex; align-items: center; gap: 10px; }
 .rv-note-count { font: 600 15px/1.2 var(--wl-font-ui); color: var(--wl-text-2); }
+/* kit 0.3.17: Clear notes, beside Copy notes; red while it waits for the second click */
+.rv-clear[data-armed="true"] { border-color: var(--wl-error); color: var(--wl-error-head); }

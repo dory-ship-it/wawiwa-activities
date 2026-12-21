@@ -21,12 +21,12 @@
 //   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=b571468a';
-import { glyph, icon } from '../icons.js?v=b571468a';
-import { letter } from '../tracking/index.js?v=b571468a';
-import { layout, picture, arrowNav, placedSide } from './stage.js?v=b571468a';
-import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=b571468a';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=b571468a';
+import { h, fmt, resolveLink } from '../util.js?v=4bb7b12a';
+import { glyph, icon } from '../icons.js?v=4bb7b12a';
+import { letter } from '../tracking/index.js?v=4bb7b12a';
+import { layout, picture, arrowNav, placedSide } from './stage.js?v=4bb7b12a';
+import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=4bb7b12a';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=4bb7b12a';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -257,29 +257,58 @@ function roundsOf(ctx, rounds, show) {
 }
 
 export const quiz = {
+  // kit 0.3.16 (Noy, DM M4 L1 B1, sketch b1a approved 13 Dec; repeated on the live lesson 14 Dec: "the main part is the
+  // questions, and it still sits on the right"): the quiz is the stage: the panel centred, wide and high, the h1 centred
+  // over it, a pip line with the round's own test chip, the sentence large, the answers in a row; on the screen's photo,
+  // blurred under a soft navy veil. `look: "side"` keeps the old panel on the photo's calm side.
+  ground: (s) => (s.look === 'side' ? null : { kind: 'darkblur', tone: 'soft' }),
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const R = screen.situations;
-    const prog = h('p', { class: 'd2-prog' });
+    const stageLook = screen.look !== 'side';
+    const pips = h('span', { class: 'd2-pips', 'aria-hidden': 'true' }, R.map(() => h('i')));
+    const chip = h('span', { class: 'd2-test-chip', hidden: true });
+    const progText = h('span', {});
+    const prog = stageLook ? h('p', { class: 'd2-prog d2-prog-line' }, progText, pips, chip) : h('p', { class: 'd2-prog' });
     const q = h('h2', { class: 'd2-q', tabindex: '-1' });
     const slot = h('div', { class: 'd2-slot' });
     let walk = null;
     function show(k, focus) {
       const r = R[k];
-      prog.textContent = fmt(ui.progress.round, { i: k + 1, n: R.length });
+      if (stageLook) {
+        progText.textContent = fmt(ui.progress.round, { i: k + 1, n: R.length });
+        [...pips.children].forEach((p, j) => { p.dataset.state = j < k ? 'done' : j === k ? 'now' : 'next'; });
+        chip.textContent = r.test || ''; chip.hidden = !r.test;
+      } else prog.textContent = fmt(ui.progress.round, { i: k + 1, n: R.length });
       q.textContent = r.text;
       zones.setFeedback({ state: 'hint', text: screen.hint });
+      if (panel) { delete panel.dataset.compact; delete panel.dataset.fbStack; } // (kit 0.3.12: each round starts at full size)
       const list = optionList(ctx, r.options, r.text);
       const g = graded(ctx, { options: r.options, trackingId: r.trackingId, list, was: walk.was(r), onAnswer: (i) => walk.record(k, i),
         next: walk.last(k) ? null : { label: ui.buttons.nextRound, go: () => show(k + 1, true) } });
+      // (stage look) up to three short answers stand in one row; more, or a long one, stack
+      if (stageLook && r.options.length <= 3 && r.options.every((o) => String(o.label).length <= 26)) list.el.classList.add('d2-opts-row');
       fill(slot, list.el, g.foot);
       if (focus) q.focus({ preventScroll: true });
     }
     walk = roundsOf(ctx, R, show);
-    dmFrame(ctx, 'dm2-quiz', { band: false, body: body('center', h('section', { class: 'd2-panel d2-quiz' }, prog, q, slot, bandIn(ctx))) });
-    placedSide(ctx); // (the panel goes to the photo's calm side: profiles/dm.css PL1)
+    const panel = h('section', { class: 'd2-panel d2-quiz' }, prog, q, slot, bandIn(ctx));
+    dmFrame(ctx, 'dm2-quiz', { band: false, body: body('center', panel) });
+    if (stageLook) zones.main.dataset.look = 'stage'; else delete zones.main.dataset.look;
+    // kit 0.3.12 (DM M4 L1 B1: a two-line sentence and a two-line feedback ran the panel 30 px into the nav row): when the
+    // panel reaches within 8 px of Previous / Next, its answers get compact for the rest of the round (dm.css)
+    const nav = () => ctx.zones.root?.querySelector?.('[data-action="next"]') || document.querySelector('[data-action="next"]');
+    const fitPanel = () => {
+      // (kit 0.3.13, DM M4 L1 B1 fresh-eyes: a feedback of three lines beside "Next round" left one word alone on its first
+      // line) a feedback text past two lines puts its button under it, as dataTable does (dm.css)
+      const tx = panel.querySelector('.w-band-text');
+      if (tx && !panel.dataset.fbStack) { if (tx.getClientRects().length > 2) panel.dataset.fbStack = 'true'; }
+      const n = nav(); if (n && panel.getBoundingClientRect().bottom > n.getBoundingClientRect().top - 8) panel.dataset.compact = 'true';
+    };
+    const ro = new ResizeObserver(fitPanel); ro.observe(panel);
+    if (!stageLook) placedSide(ctx); // (look side: the panel goes to the photo's calm side: profiles/dm.css PL1)
     walk.start();
-    return { unmount() {} };
+    return { unmount() { ro.disconnect(); delete zones.main.dataset.look; } };
   },
 };
 
