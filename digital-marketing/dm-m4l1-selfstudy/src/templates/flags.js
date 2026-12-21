@@ -21,11 +21,11 @@
 //   matching (line)  the flag's one-character code and its step ("s.1,e.5"), SCORM 1.2 matching
 // screen.mode "instant" (0.1.0): every drop judged at once, a flag wrong twice moved to a right place; tracking
 // each flag's FIRST drop, one retry with the final places.
-import { h, fmt, reducedMotion } from '../util.js?v=c8c67d38';
-import { glyph, icon } from '../icons.js?v=c8c67d38';
-import { frame } from './stage.js?v=c8c67d38';
-import { dragDrop } from '../drag.js?v=c8c67d38';
-import { checkButton } from './decision.js?v=c8c67d38'; // (kit 0.2.0: Check is back, the two-check flow)
+import { h, fmt, reducedMotion } from '../util.js?v=bdf73dd7';
+import { glyph, icon } from '../icons.js?v=bdf73dd7';
+import { frame } from './stage.js?v=bdf73dd7';
+import { dragDrop } from '../drag.js?v=bdf73dd7';
+import { checkButton } from './decision.js?v=bdf73dd7'; // (kit 0.2.0: Check is back, the two-check flow)
 
 export const flags = {
   mount(ctx) {

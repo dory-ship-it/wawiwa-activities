@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=c8c67d38';
-import { glyph, icon } from '../src/icons.js?v=c8c67d38';
-import { dragDrop } from '../src/drag.js?v=c8c67d38';
-import { checkButton } from '../src/templates/decision.js?v=c8c67d38';
+import { h, fmt } from '../src/util.js?v=bdf73dd7';
+import { glyph, icon } from '../src/icons.js?v=bdf73dd7';
+import { dragDrop } from '../src/drag.js?v=bdf73dd7';
+import { checkButton } from '../src/templates/decision.js?v=bdf73dd7';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -330,7 +330,7 @@ export const gallery = {
       const list = h('ol', { class: 'm4-dk-calllist' });
       const back = h('button', { class: 'm4-dk-callback', type: 'button' }, screen.callBackLabel);
       const page = h('div', { class: 'm4-dk-callsheet', hidden: true, role: 'region', 'aria-label': cl.title },
-        h('div', { class: 'm4-dk-callhead' }, h('div', {}, h('b', {}, cl.title), h('span', {}, cl.prompt)), back),
+        h('div', { class: 'm4-dk-callhead' }, h('div', {}, h('b', {}, cl.title), cl.prompt ? h('span', {}, cl.prompt) : null), back),
         h('div', { class: 'm4-gal-callrow m4-dk-callrow' }, play, bar, time), list);
       callSheet?.remove(); callSheet = page; closeView.append(page);
       let cues = null, items = [];
@@ -356,7 +356,7 @@ export const gallery = {
         const k = cues ? cues.findIndex((x) => audio.currentTime >= x.s && audio.currentTime < x.e + 0.4) : -1;
         items.forEach((li, j) => { if ((j === k) !== (li.dataset.on === 'true')) { li.dataset.on = String(j === k); if (j === k) li.scrollIntoView({ block: 'nearest' }); } });
       });
-      return h('div', { class: 'm4-dk-callline' }, open, h('span', {}, cl.prompt));
+      return h('div', { class: 'm4-dk-callline' }, open, cl.prompt ? h('span', {}, cl.prompt) : null);
     }
     function openDesk(f) {
       const c = f.challenge;

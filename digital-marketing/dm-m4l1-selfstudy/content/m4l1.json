@@ -3756,7 +3756,6 @@
             "src": "assets/audio/maya-call-v1.mp3",
             "captions": "assets/audio/maya-call-v1.en.vtt",
             "title": "The planning call",
-            "prompt": "A 1:24 excerpt. Maya is the client.",
             "open": "Listen to the call",
             "length": "1:24",
             "play": "Play",

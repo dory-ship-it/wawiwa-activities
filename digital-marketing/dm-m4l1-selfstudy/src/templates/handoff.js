@@ -16,10 +16,10 @@
 // Copy: navigator.clipboard first; when it is blocked (an LMS iframe without clipboard permission) the
 // card's text is selected and the button says "Press Ctrl+C" (the selection copies with the keys).
 // The ghost hand shows the first Copy once (it points beside it and taps nothing). Nothing is tracked.
-import { h, resolveLink } from '../util.js?v=c8c67d38';
-import { glyph, icon } from '../icons.js?v=c8c67d38';
-import { layout, sheet, privacyLine, ruleLabel, picture } from './stage.js?v=c8c67d38';
-import { scaleOf } from '../ghost.js?v=c8c67d38';
+import { h, resolveLink } from '../util.js?v=bdf73dd7';
+import { glyph, icon } from '../icons.js?v=bdf73dd7';
+import { layout, sheet, privacyLine, ruleLabel, picture } from './stage.js?v=bdf73dd7';
+import { scaleOf } from '../ghost.js?v=bdf73dd7';
 
 const COPIED_MS = 2000;
 
