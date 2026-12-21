@@ -4487,164 +4487,164 @@
     {
       "id": "F1",
       "chapter": "ch7",
-      "template": "openTable",
-      "variant": "rows",
+      "template": "mapFill",
       "step": {
-        "verb": "Learn"
+        "verb": "Practice"
       },
       "coach": {
         "kind": "idea",
         "tip": "Which row has the weakest check? A good check names what you compare the output with.",
         "tipDrafted": true
       },
-      "instruction": "Clearview Physio: six tasks and one not worth it",
+      "instruction": "Complete Clearview’s map",
+      "lead": "Click each yellow cell and pick what belongs there.",
+      "file": "ai-opportunity-map-template.xlsx",
+      "sheetName": "Clearview Physio",
+      "head": [
+        "Task",
+        "Role",
+        "Tool",
+        "You give it",
+        "You check"
+      ],
       "rows": [
         {
-          "id": "t1",
           "n": 1,
-          "name": "Themes from 60 reviews · Content",
-          "lines": [
-            {
-              "lead": "Tool:",
-              "text": "Assistant"
-            },
-            {
-              "lead": "You give it:",
-              "text": "Reviews, names removed"
-            },
-            {
-              "lead": "You check:",
-              "text": "Read 20 yourself"
-            }
-          ]
+          "cells": [
+            "Themes from 60 reviews",
+            "Content",
+            "Assistant",
+            "Reviews, names removed",
+            "Read 20 yourself"
+          ],
+          "blank": 4,
+          "options": [
+            "Nothing: it cites the reviews",
+            "Read 20 yourself",
+            "The prompt wording"
+          ],
+          "why": "Not quite. Chapter 4, the sixty reviews: read twenty yourself."
         },
         {
-          "id": "t2",
           "n": 2,
-          "name": "Ad angles for mornings · Copywriter",
-          "lines": [
-            {
-              "lead": "Tool:",
-              "text": "Assistant"
-            },
-            {
-              "lead": "You give it:",
-              "text": "The brief, what not to say"
-            },
-            {
-              "lead": "You check:",
-              "text": "Every claim"
-            }
-          ]
+          "cells": [
+            "Ad angles for mornings",
+            "Copywriter",
+            "Assistant",
+            "The brief, what not to say",
+            "Every claim"
+          ],
+          "blank": 2,
+          "options": [
+            "Google Ads",
+            "Automation",
+            "Assistant"
+          ],
+          "why": "Not quite. Angles from a brief are a draft: the assistant writes it, as at the campaign manager’s desk."
         },
         {
-          "id": "t3",
           "n": 3,
-          "name": "Bidding for bookings · Campaign manager",
-          "lines": [
-            {
-              "lead": "Tool:",
-              "text": "Google Ads"
-            },
-            {
-              "lead": "You give it:",
-              "text": "A tracked booking"
-            },
-            {
-              "lead": "You check:",
-              "text": "Conversion is a booking"
-            }
-          ]
+          "cells": [
+            "Bidding for bookings",
+            "Campaign manager",
+            "Google Ads",
+            "A tracked booking",
+            "Conversion is a booking"
+          ],
+          "blank": 3,
+          "options": [
+            "The brief, what not to say",
+            "A tracked booking",
+            "The page, the ads’ words"
+          ],
+          "why": "Not quite. Bidding chases what counts as a result. Chapter 2: you decide it is a booking, and it is tracked."
         },
         {
-          "id": "t4",
           "n": 4,
-          "name": "Weekly bookings summary · Analyst",
-          "lines": [
-            {
-              "lead": "Tool:",
-              "text": "Assistant, sheet"
-            },
-            {
-              "lead": "You give it:",
-              "text": "The export, the week’s events"
-            },
-            {
-              "lead": "You check:",
-              "text": "Totals match"
-            }
-          ]
+          "cells": [
+            "Weekly bookings summary",
+            "Analyst",
+            "Assistant, sheet",
+            "The export, the week’s events",
+            "Totals match"
+          ],
+          "blank": 4,
+          "options": [
+            "Every claim",
+            "First run by hand",
+            "Totals match"
+          ],
+          "why": "Not quite. A summary of numbers is checked against the numbers: the totals, as at the analyst’s desk."
         },
         {
-          "id": "t5",
           "n": 5,
-          "name": "Page against the ads · Page builder",
-          "lines": [
-            {
-              "lead": "Tool:",
-              "text": "Assistant"
-            },
-            {
-              "lead": "You give it:",
-              "text": "The page, the ads’ words"
-            },
-            {
-              "lead": "You check:",
-              "text": "The claims"
-            }
-          ]
+          "cells": [
+            "Page against the ads",
+            "Page builder",
+            "Assistant",
+            "The page, the ads’ words",
+            "The claims"
+          ],
+          "blank": 2,
+          "options": [
+            "Assistant",
+            "Automation",
+            "Not AI"
+          ],
+          "why": "Not quite. Reviewing a page against the ads is a first review: an assistant, as at the landing page builder’s desk."
         },
         {
-          "id": "t6",
           "n": 6,
-          "name": "Monthly numbers to owner · Account manager",
-          "lines": [
-            {
-              "lead": "Tool:",
-              "text": "Automation"
-            },
-            {
-              "lead": "You give it:",
-              "text": "The report"
-            },
-            {
-              "lead": "You check:",
-              "text": "First run by hand"
-            }
-          ]
+          "cells": [
+            "Monthly numbers to owner",
+            "Account manager",
+            "Automation",
+            "The report",
+            "First run by hand"
+          ],
+          "blank": 2,
+          "options": [
+            "Assistant",
+            "Automation",
+            "Google Ads"
+          ],
+          "why": "Not quite. The same report every month, the same steps: a fixed automation (Chapter 3, automation or agent)."
         },
         {
-          "id": "t7",
           "n": 7,
-          "name": "Replies to clinical reviews · Clinician",
-          "lines": [
-            {
-              "lead": "Tool:",
-              "text": "Not AI"
-            },
-            {
-              "lead": "Why:",
-              "text": "Clinical and public"
-            }
-          ]
+          "cells": [
+            "Replies to clinical reviews",
+            "Clinician",
+            "Not AI",
+            "Why: clinical and public",
+            ""
+          ],
+          "blank": 2,
+          "options": [
+            "Assistant",
+            "Automation",
+            "Not AI"
+          ],
+          "why": "Not quite. Clinical and public: this is the task AI is not worth. Your map needs one row like it."
         }
       ],
+      "countLabel": "{i} of {n}",
+      "needLabel": "Complete every row first",
+      "keyLine": "Your map has the same columns. Next, you fill it with your own tasks.",
       "ground": {
         "kind": "deep"
       },
       "tracking": [],
-      "pilotCopy": [
-        "the role folded into each row name (seven rows fit the frame)"
-      ],
       "sources": [
         "s73",
         "s73 notes",
         "s74"
       ],
       "words": {
-        "max": 160,
-        "why": "s73 worked map, seven rows word for word, opened one by one"
-      }
+        "max": 170,
+        "why": "s73 worked map in the Excel look, seven rows; one cell per row to complete (Noy, 21 Dec 2026, option 1)"
+      },
+      "forLabel": "Row {n}, {col}:"
     },
     {
       "id": "WB1",

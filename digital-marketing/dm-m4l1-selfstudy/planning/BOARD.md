@@ -159,3 +159,8 @@ Films: O1F, D1, E2, E4, in one media session (PRC-30), scripts to Noy first. Sce
 - Scoring: one item (M4L1_G1_1), one option per person, right when all three answers were placed right (was three room items).
 - G4 written on the office whiteboard (seed 947768), LAY-44.
 - Chapter 6: W5 G1 E2 E3 E4 G4.
+
+## 21 Dec 2026: F1 as Clearview's map to complete (option 1, chosen by Noy)
+- New lesson type mapFill: the map in the Excel look, one yellow cell per row; the three choices open in a strip under the sheet; a wrong pick says where the lesson taught it. Blanks only where an earlier screen taught the answer (row 6 asks the tool, not 'first run by hand', which no screen teaches).
+- G4: three photo cards, equal height, 'What the nine roles share' above the key line; one reflection pick.
+- G1 desk v2: the photo tells who (role, headline, one line, the call); the panel holds the two tasks and one choice per part.

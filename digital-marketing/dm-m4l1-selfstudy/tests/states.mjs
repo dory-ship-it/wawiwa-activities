@@ -93,9 +93,11 @@ export const STATES = [
   /* Your map */
   ['W6', 'opener', async () => {}],
   ['F0', 'brief', async () => {}],
-  ['F1', 'arrival', shift],
-  ['F1', 'all open', async (p) => { await shift(p); await clickAll(p, '.w-ot-open'); await sleep(300); }],
   ['WB1', 'arrival', async () => {}],
+  ['F1', 'arrival', shift],
+  ['F1', 'menu open', async (p) => { await shift(p); await click(p, '.m4-mf-gap'); await sleep(200); }],
+  ['F1', 'wrong pick', async (p) => { await shift(p); await click(p, '.m4-mf-gap'); await click(p, '.m4-mf-opt:nth-child(2)'); await sleep(300); }],
+  ['F1', 'all done', async (p) => { await shift(p); for (const want of ['Read 20 yourself', 'Assistant', 'A tracked booking', 'Totals match', 'Assistant', 'Automation', 'Not AI']) { await click(p, '.m4-mf-gap'); await sleep(80); await p.evaluate((w) => [...document.querySelectorAll('.m4-mf-opt')].find((b) => b.textContent === w).click(), want); await sleep(120); } await sleep(300); }],
   ['F2', 'one not yet', async (p) => { await shift(p); await clickAll(p, '.w-toggle[data-choice="yes"]'); await click(p, '.w-check-row[data-row="d5"] .w-toggle[data-choice="notYet"]'); await sleep(300); }],
   ['F3', 'close', async () => {}],
   ['HS', 'arrival', async () => {}],

@@ -29,6 +29,7 @@
     "templates/gallery.js",
     "templates/pageMarks.js",
     "templates/stepper.js",
-    "templates/deliverPack.js"
+    "templates/deliverPack.js",
+    "templates/mapFill.js"
   ]
 }
