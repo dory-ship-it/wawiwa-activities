@@ -235,8 +235,9 @@ await arrive(page, 'S07');
     if (document.getAnimations().some((a) => a.playState === 'running') || w.__s07Key !== key) { w.__s07Key = key; w.__s07Since = now; return false; }
     return now - w.__s07Since >= 400;
   }, { polling: 50, timeout: 5000 }).catch(() => {});
-  const fb = await page.evaluate(() => { const r = (sel) => document.querySelector(sel).getBoundingClientRect(); const f = r('.w-strip'), d = r('.w-drops'), n = r('.w-next'); return { over: f.bottom <= d.top + 1, clear: d.bottom <= n.top, nums: `strip ${Math.round(f.top)}-${Math.round(f.bottom)}, piles ${Math.round(d.top)}-${Math.round(d.bottom)}, Next ${Math.round(n.top)}` }; });
-  expect(fb.over && fb.clear, `S07: the feedback card sits under the deck, above the piles; the piles end above Previous / Next (${fb.nums})`);
+  // kit 0.3.18 (Noy, 20 Dec 2026: "the feedback under the categories, for all our sort screens"): the card UNDER the piles
+  const fb = await page.evaluate(() => { const r = (sel) => document.querySelector(sel).getBoundingClientRect(); const f = r('.w-strip'), d = r('.w-drops'), n = r('.w-next'); return { under: d.bottom <= f.top + 1, clear: f.bottom <= n.top, nums: `strip ${Math.round(f.top)}-${Math.round(f.bottom)}, piles ${Math.round(d.top)}-${Math.round(d.bottom)}, Next ${Math.round(n.top)}` }; });
+  expect(fb.under && fb.clear, `S07: the feedback card sits under the piles and ends above Previous / Next (${fb.nums})`);
   await expectLayout(page, 'S07 first Check');
   // place it again (focus is on it), then Check again
   await press(page, String(cols.indexOf(c1.column) + 1)); await press(page, 'Enter');

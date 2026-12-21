@@ -16,9 +16,9 @@
 // registerCardFile(fn: ctx -> object URL)). cardDoc() and folder() are exported for a lesson's own screens (EAI M2 L3's
 // tenCards). Look: base.css, the w-oc- block (kit 0.3.10): the head in the flow and the card 32 px under it (CPY-08),
 // whatever the heading's length; the step column carries no block of its own (LAY-36, Noy 13 Dec 2026).
-import { h, reducedMotion } from '../util.js?v=6954cf2d';
-import { glyph, icon } from '../icons.js?v=6954cf2d';
-import { layout } from './stage.js?v=6954cf2d';
+import { h, reducedMotion } from '../util.js?v=d63bdf16';
+import { glyph, icon } from '../icons.js?v=d63bdf16';
+import { layout } from './stage.js?v=d63bdf16';
 
 let cardFile = null;
 // a lesson's own module hands the kit its file maker (EAI M2 L3: templates/cardsPdf.js downloadCards)
@@ -40,7 +40,7 @@ export function cardDoc(ctx, { current = null, head = null, body = [] } = {}) {
   const pain = (first && val(first)) || C.painFallback;
   // the steps already done (not the first, which has its own box): one short line each
   const doneLines = (current ? C.steps.slice(1, ci) : []).flatMap((s) => s.rows.filter((r) => val(r))
-    .map((r) => h('p', { class: 'w-oc-done' }, h('b', {}, R[r].label + ':'), ' ', val(r))));
+    .map((r) => h('p', { class: 'w-oc-done', title: R[r].label + ': ' + val(r) }, h('b', {}, R[r].label + ':'), ' ', val(r)))); // (one line each, the full answer on hover: kit 0.3.18)
   const paper = h('div', { class: 'w-oc-paper' },
     h('div', { class: 'w-oc-pain' }, h('span', {}, C.painLabel), h('p', {}, pain)),
     doneLines.length ? h('div', { class: 'w-oc-dones' }, doneLines) : null,
@@ -67,7 +67,9 @@ export const caseCard = {
       const id = 'w-oc-in-' + f.row;
       const input = f.kind === 'select'
         ? h('select', { class: 'w-oc-input', id }, h('option', { value: '' }, f.placeholder || ''), f.options.map((o) => h('option', { value: o }, o)))
-        : h('input', { class: 'w-oc-input', id, type: 'text', maxlength: String(f.maxLength || 140), placeholder: f.placeholder || '', autocomplete: 'off' });
+        // kit 0.3.18 (EAI M3 L1 student agent): kind `long` is a three-line box for an answer of a sentence or more
+      : f.kind === 'long' ? h('textarea', { class: 'w-oc-input w-oc-long', id, rows: '3', maxlength: String(f.maxLength || 400), placeholder: f.placeholder || '', autocomplete: 'off' })
+      : h('input', { class: 'w-oc-input', id, type: 'text', maxlength: String(f.maxLength || 140), placeholder: f.placeholder || '', autocomplete: 'off' });
       input.value = ctx.store.get(R[f.row].store) || '';
       controls.push({ r: R[f.row], f, input });
       const lib = f.library && C.library ? h('a', { class: 'w-oc-lib', href: ctx.content.links?.library || 'library/', target: '_blank', rel: 'noopener' },

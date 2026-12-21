@@ -182,6 +182,7 @@ export function measureLayout() {
     ['.w-sketch-row dd, .w-shown span', 'S17B / S19: the learner\'s own text, one or two lines by design; the full text is in the copy and for screen readers (FX3: the S19 card names and the workbook field names are never cut)'],
     ['.w-case-slim span', 'the "Your case" card: the learner\'s own case title on one line (60 characters allowed), the full title in the field above it'],
     ['.w-drop[data-dense="true"] .w-placed-text', 'the sort deck: a column that would reach Previous / Next shows one line per card, the full text for screen readers'],
+    ['.w-oc-dones .w-oc-done, .w-oc-pain p', 'the case card (kit 0.3.18): each earlier answer on one line and the case line in two, by design, so Save stays on the stage; the full text on hover (title) and in the earlier step'],
   ];
   const ownText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim());
   const textClipped = [...(overlay || stage).querySelectorAll('*')].filter((el) => {

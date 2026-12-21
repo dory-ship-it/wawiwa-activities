@@ -29,8 +29,8 @@
 // Timing: in ~150 ms, then per step a 450 ms move, a tap with a ripple, a short hold; out by 3 s.
 // Any pointer or key input stops it at once. prefers-reduced-motion: no motion, a static hand and
 // arrow at the first target for 3 s.
-import { h, reducedMotion } from './util.js?v=293f64da';
-import { glyph } from './icons.js?v=293f64da';
+import { h, reducedMotion } from './util.js?v=9edb88e9';
+import { glyph } from './icons.js?v=9edb88e9';
 
 const SETTLE = 600, IDLE = 8000, STATIC = 3000;
 const MOVE = 450, TAP = 140, HOLD = 260, IN = 150, OUT = 200;
@@ -168,6 +168,7 @@ async function typeInto(el, text, stopped) {
 
 // One run of the demo. Returns { stop }.
 function run(stage, list, restore, chipOf) {
+  let acted = false;
   const chip = typeof chipOf === 'function' ? chipOf() : chipOf; // (a function: the chip of the moment, S07)
   const targets = list.filter((s) => (s.el && s.el.isConnected) || (s.point && s.point()));
   const ripple = h('span', { class: 'w-ghost-ripple' });
@@ -185,7 +186,7 @@ function run(stage, list, restore, chipOf) {
     hand.remove();
     document.removeEventListener('pointerdown', stop, true);
     document.removeEventListener('keydown', stop, true);
-    if (restore) restore();
+    if (restore && acted) restore(); // (kit 0.3.18: only when a step really acted; a hand that only pointed changed nothing)
     if (active && active.stop === stop) active = null;
   };
   const me = { stop };
@@ -233,13 +234,18 @@ function run(stage, list, restore, chipOf) {
       if (carried) anim(carried.el, [{ transform: shift(from) }, { transform: shift(to) }], { duration: move, easing });
       await anim(hand, [{ opacity: 1, transform: place(from) }, { opacity: 1, transform: place(to) }], { duration: move, easing: step.slow ? 'ease-in-out' : easing });
       if (done) return;
-      if (!step.sweep) {
+      // kit 0.3.18 (Noy, DM M4 L1, 20 Dec 2026: "the hand only needs to show where to click, not really click; it makes an
+      // unclear jump"): by default the hand points and holds; it neither presses nor changes the screen. A step that types a
+      // demo text still does (type), and a lesson may opt a step back in with `act: true`.
+      const acts = step.act === true || !!step.type;
+      if (!step.sweep && acts) {
         anim(ripple, [{ opacity: 0.55, transform: 'scale(.4)' }, { opacity: 0, transform: 'scale(1.6)' }], { duration: 420, easing: 'ease-out' });
         await anim(hand, [{ transform: place(to) + ' scale(1)' }, { transform: place(to) + ' scale(.88)' }, { transform: place(to) + ' scale(1)' }], { duration: TAP });
       }
       if (done) return;
       if (chipEl && step === targets[targets.length - 1]) anim(chipEl, [{ opacity: 0 }, { opacity: 1 }], { duration: 150 });
-      if (step.tap) step.tap();
+      if (acts) acted = true;
+      if (step.tap && acts) step.tap();
       if (step.type) await typeInto(step.type.el, step.type.text, () => done);
       if (step.carry) carried = { el: step.carry, origin: to };
       await wait(step.hold ?? HOLD);

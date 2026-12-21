@@ -2516,7 +2516,7 @@ a.w-btn { text-decoration: none; }
 /* the context line: one style, a clear tag above the h1 (the EAI A5 / DM CX1 tag; the case-heading option keeps its own) */
 .w-stage:not([data-styles~="case-heading"]) .w-head .w-context { display: inline-block; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 0 8px; padding: 4px 12px; border-radius: 8px;
   background: var(--wl-keypill-bg); font: 700 17px/1.3 var(--wl-font-ui); letter-spacing: .01em; color: var(--wl-teal-ink); }
-.w-stage:is([data-ground="darkblur"], [data-ground="deep"], [data-ground="full"], [data-ground="split"])[data-ground]:not([data-styles~="case-heading"]) .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-context { background: rgba(255, 255, 255, .1); color: var(--wl-aqua-text); }
+.w-stage:is([data-ground="darkblur"], [data-ground="deep"], [data-ground="full"], [data-ground="split"])[data-ground]:not([data-styles~="case-heading"]) .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-context { background: rgba(255, 255, 255, .1); color: var(--wl-white); } /* kit 0.3.18 (Noy, DM M4 L1 B0: the aqua on the dark glass chip read as "not readable"; white) */
 .w-stage:is([data-ground="darkblur"], [data-ground="deep"]) .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head :is(.w-instruction) { color: var(--wl-white); }
 .w-stage:is([data-ground="darkblur"], [data-ground="deep"]) .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-head-action { color: var(--wl-glass-text); }
 .w-stage:is([data-ground="darkblur"], [data-ground="deep"]) .w-main:is([data-frame="focus"], [data-frame="stage"]) > .w-head .w-head-action b { color: var(--wl-white); }
@@ -2917,3 +2917,19 @@ a.w-btn { text-decoration: none; }
 /* kit 0.3.17: the step words on the dark bar in full white (at .82 a word over a bright photo measured 4.07 to 4.33:1, ACC-01) */
 .w-stage[data-bar="dark"] .w-step-label { color: var(--wl-white); }
 .w-stage[data-bar="dark"] .w-step[data-state="next"] .w-step-label { color: var(--wl-white); opacity: 1; }
+
+/* kit 0.3.18 (EAI M3 L1 student agent, a BLOCKER: on a late step the summary of earlier answers grew with long answers until
+   Save fell under the stage; the stage does not scroll, so a mouse learner was stuck): the case line keeps two lines, each
+   earlier answer one line (the full text on hover), and the summary scrolls inside itself past 124 px */
+.w-oc-pain p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.w-oc-dones { max-height: 124px; overflow-y: auto; }
+.w-oc-dones .w-oc-done { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* one field on a step takes the paper's full width; a long answer gets a three-line box */
+.w-oc-fields[data-n="1"] { grid-template-columns: minmax(0, 1fr); }
+.w-oc-long { resize: none; min-height: 84px; line-height: 1.4; }
+/* kit 0.3.18 (Noy, DM M4 L1, 20 Dec 2026): the feedback card UNDER the piles on every sort. The free room goes above the piles;
+   the card's place under them is kept (its min-height, as before), 12 px under the piles and 16 px over the nav row */
+.w-main[data-frame][data-layout="sort-deck"] > .w-body > .w-drops { margin-top: auto; }
+.w-main[data-frame][data-layout="sort-deck"] > .w-body > .w-float-under { margin: 0; }
+.w-main[data-frame][data-layout="sort-deck"] > .w-body { gap: 10px; }
+.w-main[data-frame][data-layout="sort-deck"] > .w-body:has(> .w-sdeck > .w-deck-stack[data-done="true"]) > .w-drops { margin-top: 0; }
