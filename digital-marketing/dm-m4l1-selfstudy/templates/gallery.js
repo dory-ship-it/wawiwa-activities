@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=798d7930';
-import { glyph, icon } from '../src/icons.js?v=798d7930';
-import { dragDrop } from '../src/drag.js?v=798d7930';
-import { checkButton } from '../src/templates/decision.js?v=798d7930';
+import { h, fmt } from '../src/util.js?v=c71d9795';
+import { glyph, icon } from '../src/icons.js?v=c71d9795';
+import { dragDrop } from '../src/drag.js?v=c71d9795';
+import { checkButton } from '../src/templates/decision.js?v=c71d9795';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';

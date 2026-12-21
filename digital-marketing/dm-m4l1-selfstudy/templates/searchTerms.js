@@ -7,8 +7,8 @@
 // rows for the check's key), correct only if they are exactly the right rows.
 // Content: report { tab, crumb, title, menu [], on, columns [] }, rows [{ n, term, match, clicks, booked, cost, correct,
 // feedback }], pick, checkLabel, lockedLabel, retry, feedbackCorrect, excludedLabel, note. Look: lesson.css, m4-st.
-import { h, fmt } from '../src/util.js?v=798d7930';
-import { checkButton } from '../src/templates/decision.js?v=798d7930';
+import { h, fmt } from '../src/util.js?v=c71d9795';
+import { checkButton } from '../src/templates/decision.js?v=c71d9795';
 
 export const searchTerms = {
   mount(ctx) {
