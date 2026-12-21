@@ -150,5 +150,8 @@
   },
   "caseCard": "Your case",
   "copyKeys": "Ctrl+C",
-  "copyFallback": "Press Ctrl+C (Cmd+C on Mac)"
+  "copyFallback": "Press Ctrl+C (Cmd+C on Mac)",
+  "coach": {
+    "frameTitle": "Wawiwa AI Coach chat"
+  }
 }
