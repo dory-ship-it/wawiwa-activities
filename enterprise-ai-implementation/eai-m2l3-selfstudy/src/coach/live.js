@@ -11,9 +11,9 @@
 // No SCORM call, nothing stored: the learner's own-case fields go to the page as they are (raw: the page
 // gates and redacts them), only on own-case screens. Never in review mode or with ?live=0 (the tests
 // that run without the network).
-import { h, chapterNo } from '../util.js?v=70eff52e';
-import { cfg } from '../config.js?v=70eff52e';
-import { stepOf } from '../steps.js?v=70eff52e';
+import { h, chapterNo } from '../util.js?v=8d2b1580';
+import { cfg } from '../config.js?v=8d2b1580';
+import { stepOf } from '../steps.js?v=8d2b1580';
 
 // The lesson's own coach page (kit.json coach.url, built in Practice Studio; empty = offline tips only).
 // It is framed only after the live-AI gate in wawiwa-policies is cleared for the program.
@@ -37,7 +37,7 @@ export function caseLabels(content) {
     if (!o || typeof o !== 'object') return;
     if (caseKeys().includes(o.store) && typeof o.label === 'string' && !out[o.store]) out[o.store] = o.label;
     Object.values(o).forEach(walk);
-  })(content.screens);
+  })([content.card, content.screens]); // (kit 0.3.22: the case card's rows first, their short labels win; EAI M2 L3, M3 L1)
   return out;
 }
 
@@ -56,7 +56,7 @@ export function buildContext(content, screen, fields, labels) {
     chapterTitle: cut(chapter?.title, 'chapterTitle'),
     step: cut(stepOf(screen).verb, 'step'), // (kit 0.3.15: the action word the bar shows)
     screenType,
-    note: '',
+    note: cut(screen.coach?.note, 'note'), // (kit 0.3.22: a screen's instruction to the live coach, EAI M3 L1, M3 L2)
     tip: cut(screen.coach?.tip, 'tip'),
     caseNotes: cut(caseNotes, 'caseNotes'),
   };

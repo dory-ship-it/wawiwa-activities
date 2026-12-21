@@ -25,10 +25,10 @@
 //     becomes card.done, `after` shows under the notes, Next opens.
 //   card.code: true: the card's keys and values in monospace (a code block: the values carry their own quotes);
 //   a row's note: a small tag under its value; card.foot: a monospace line under the rows, with its own note.
-import { h, fmt, reducedMotion } from '../util.js?v=70eff52e';
-import { glyph } from '../icons.js?v=70eff52e';
-import { frame } from '../templates/stage.js?v=70eff52e';
-import { checkButton } from '../templates/decision.js?v=70eff52e';
+import { h, fmt, reducedMotion } from '../util.js?v=8d2b1580';
+import { glyph } from '../icons.js?v=8d2b1580';
+import { frame } from '../templates/stage.js?v=8d2b1580';
+import { checkButton } from '../templates/decision.js?v=8d2b1580';
 
 const NS = 'http://www.w3.org/2000/svg';
 // the highlighter, drawn: a coloured cap, the navy body with a coloured band, the chisel tip (colours from CSS)

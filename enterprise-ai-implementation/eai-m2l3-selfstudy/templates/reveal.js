@@ -3,10 +3,10 @@
 // dark ground. Each part is a row: its label, then its line. "Next part" sits where the next row will open; after the
 // last one the key line shows and Next unlocks. Not tracked.
 // Content: label (the key pill), parts [{ label, text }], button (a ui.buttons key), keyLine.
-import { h, reducedMotion } from '../src/util.js?v=70eff52e';
-import { glyph } from '../src/icons.js?v=70eff52e';
-import { art } from './art.js?v=70eff52e';
-import { layout } from '../src/templates/stage.js?v=70eff52e';
+import { h, reducedMotion } from '../src/util.js?v=8d2b1580';
+import { glyph } from '../src/icons.js?v=8d2b1580';
+import { art } from './art.js?v=8d2b1580';
+import { layout } from '../src/templates/stage.js?v=8d2b1580';
 
 export const reveal = {
   scene: () => 'focus',

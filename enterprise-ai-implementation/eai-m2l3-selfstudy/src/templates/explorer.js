@@ -3,12 +3,12 @@
 //   tiles   (S07)  NL2: on the Focus wash, a 4 x 2 grid of tiles that open in place; after all eight the
 //                  heading becomes the question and the tiles answer it (one question, two attempts).
 // Tracking: tiles = the field number of the first answer. Retries as retry events.
-import { h, fmt } from '../util.js?v=70eff52e';
-import { glyph, icon as lineIcon, isGlyph } from '../icons.js?v=70eff52e';
+import { h, fmt } from '../util.js?v=8d2b1580';
+import { glyph, icon as lineIcon, isGlyph } from '../icons.js?v=8d2b1580';
 // kit 0.3.13: a tile's icon may name a glyph or a line icon of the set (check accepts both); glyph() alone drew a "?"
 const tileIcon = (name, size) => (isGlyph(name) ? glyph(name, { size, className: 'w-tile-icon' }) : lineIcon(name, { size, className: 'w-tile-icon' }));
-import { frame, arrowNav, paintAnswer } from './stage.js?v=70eff52e';
-import { checkButton } from './decision.js?v=70eff52e';
+import { frame, arrowNav, paintAnswer } from './stage.js?v=8d2b1580';
+import { checkButton } from './decision.js?v=8d2b1580';
 
 export const explorer = {
   mount(ctx) {
