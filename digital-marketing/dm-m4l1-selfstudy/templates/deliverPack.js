@@ -4,8 +4,8 @@
 // A presentation screen (Next at once). Not tracked.
 // Content: label, instruction, lead, files { title, text, items [] }, sheet { title, head [], example [], blank, href,
 // download, button }. Look: lesson.css, m4-dp.
-import { h } from '../src/util.js?v=49c08969';
-import { icon } from '../src/icons.js?v=49c08969';
+import { h } from '../src/util.js?v=b43c7d80';
+import { icon } from '../src/icons.js?v=b43c7d80';
 
 export const deliverPack = {
   mount(ctx) {

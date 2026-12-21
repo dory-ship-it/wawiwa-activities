@@ -88,7 +88,8 @@ export const STATES = [
   ['G1', 'call desk', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="8"]'); await sleep(300); }],
   ['G1', 'call open', async (p) => { await shift(p); await click(p, '.m4-fl-pin[data-n="8"]'); await click(p, '.m4-gal-callmore'); await sleep(600); }],
   ['G1', 'floor all nine', async (p) => { await shift(p); for (let n = 0; n < 9; n++) { const r = 'r' + (n + 1); await click(p, `.m4-fl-pin[data-n="${n}"]`); await gal(p, [[r + 'a', 'ai'], [r + 'c', 'check'], [r + 'k', 'keep']]); await check(p); await sleep(300); await click(p, '.m4-gal-back'); await sleep(400); } }],
-  ['G4', 'exit wall', async () => {}],
+  ['G4', 'arrival', async () => {}],
+  ['G4', 'limit picked', async (p) => { await shift(p); await click(p, '.m4-g4-pick:nth-child(2)'); await sleep(300); }],
   /* Your map */
   ['W6', 'opener', async () => {}],
   ['F0', 'brief', async () => {}],

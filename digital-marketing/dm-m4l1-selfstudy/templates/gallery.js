@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=49c08969';
-import { glyph, icon } from '../src/icons.js?v=49c08969';
-import { dragDrop } from '../src/drag.js?v=49c08969';
-import { checkButton } from '../src/templates/decision.js?v=49c08969';
+import { h, fmt } from '../src/util.js?v=b43c7d80';
+import { glyph, icon } from '../src/icons.js?v=b43c7d80';
+import { dragDrop } from '../src/drag.js?v=b43c7d80';
+import { checkButton } from '../src/templates/decision.js?v=b43c7d80';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -60,9 +60,38 @@ function exitWall(ctx) {
   ctx.unlockNext({ focus: false });
 }
 
+// cards (sketch g4 round 6, approved by Noy 21 Dec 2026, in place of the whiteboard: "small, not accessible, not fitting"):
+// the floor blurred and dark, the key line, three white cards each with its photo; the third card asks which limit would
+// hurt the learner's business (one pick, no right answer, not tracked: it fills the Reflect step). Next after the pick.
+function exitCards(ctx) {
+  const { screen, ui } = ctx;
+  const bg = h('div', { class: 'm4-g4-bg', 'aria-hidden': 'true' }); bg.style.backgroundImage = `url(${screen.photo.src})`;
+  const picked = ctx.flags.get('p');
+  const note = h('p', { class: 'm4-g4-note', 'aria-live': 'polite' }, '');
+  const cards = screen.columns.map((c) => {
+    const ph = h('div', { class: 'm4-g4-ph', 'aria-hidden': 'true' }); ph.style.backgroundImage = `url(${c.photo.src})`; if (c.photo.position) ph.style.backgroundPosition = c.photo.position;
+    let body;
+    if (c.ask) {
+      const btns = c.lines.map((l, k) => {
+        const b = h('button', { class: 'm4-g4-pick', type: 'button', 'aria-pressed': String(picked === String(k)) }, l);
+        b.addEventListener('click', () => { btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); ctx.flags.set('p', String(k)); note.textContent = c.after || ''; ctx.complete(); ctx.unlockNext({ focus: false }); });
+        return b;
+      });
+      body = [h('p', { class: 'm4-g4-ask', id: 'm4-g4-ask' }, c.ask), h('div', { class: 'm4-g4-picks', role: 'group', 'aria-labelledby': 'm4-g4-ask' }, btns), note];
+    } else body = [h('ul', {}, c.lines.map((l) => h('li', {}, l)))];
+    return h('section', { class: 'm4-g4-card' }, ph, h('div', { class: 'm4-g4-bd' }, h('h2', {}, c.title), body));
+  });
+  const scene = h('div', { class: 'm4-g4', dataset: { interaction: '' } }, bg, h('h1', { class: 'm4-g4-key', id: 'w-instruction' }, screen.keyLine), h('div', { class: 'm4-g4-cards' }, cards));
+  ctx.shell({ name: 'gallery', head: false, body: [], feedback: false, extra: [scene] });
+  ctx.zones.setHintVisible?.(false);
+  if (picked != null || ctx.revisit) { const c = screen.columns.find((x) => x.ask); if (picked != null && c) note.textContent = c.after || ''; ctx.complete(); ctx.unlockNext({ focus: false }); }
+  else ctx.need(screen.needLabel || ui.footer.need?.default);
+}
+
 export const gallery = {
   mount(ctx) {
     const { screen, ui } = ctx;
+    if (screen.variant === 'exit' && screen.columns.some((c) => c.photo)) { exitCards(ctx); return { unmount() {} }; }
     if (screen.variant === 'exit') { exitWall(ctx); return { unmount() {} }; }
     if (screen.variant === 'entry') { entryWall(ctx); return { unmount() {} }; }
     const live = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });

@@ -4263,7 +4263,11 @@
             "The sorting and the counting",
             "The arithmetic",
             "Versions and adaptations"
-          ]
+          ],
+          "photo": {
+            "src": "assets/img/m4l1/gallery/art-r8.jpg",
+            "position": "50% 55%"
+          }
         },
         {
           "title": "The person brought",
@@ -4272,7 +4276,11 @@
             "The check",
             "The decision",
             "The voice"
-          ]
+          ],
+          "photo": {
+            "src": "assets/img/m4l1/gallery/art-r9.jpg",
+            "position": "50% 22%"
+          }
         },
         {
           "title": "The limits that kept returning",
@@ -4282,7 +4290,13 @@
             "Claims nobody can prove",
             "Data you may not upload",
             "A voice that is not the brand’s"
-          ]
+          ],
+          "photo": {
+            "src": "assets/img/m4l1/gallery/art-r7.jpg",
+            "position": "50% 35%"
+          },
+          "ask": "Which one would hurt your business most?",
+          "after": "Mark it on your map: that row gets the strictest check."
         }
       ],
       "ground": {
@@ -4297,10 +4311,11 @@
         "s70 notes"
       ],
       "photo": {
-        "src": "assets/img/m4l1/gallery/office-board.jpg",
+        "src": "assets/img/m4l1/gallery/office-floor.jpg",
         "temp": false,
-        "source": "Generated for this lesson (Z-Image Turbo, seed 947768), 21 Dec 2026"
-      }
+        "source": "the floor of G1, blurred"
+      },
+      "needLabel": "Pick one limit first"
     },
     {
       "id": "W6",

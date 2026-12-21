@@ -4,8 +4,8 @@
 // tab keeps its check; Next when every tab was opened. Not tracked.
 // Content: tabs [{ n, tab (the short tab name), title, names, line, url, color, photo { src, position } }], instruction.
 // Keyboard: the tabs are a tablist (arrows, Home, End). Look: lesson.css, m4-tt.
-import { h } from '../src/util.js?v=49c08969';
-import { glyph } from '../src/icons.js?v=49c08969';
+import { h } from '../src/util.js?v=b43c7d80';
+import { glyph } from '../src/icons.js?v=b43c7d80';
 
 export const toolTabs = {
   mount(ctx) {
