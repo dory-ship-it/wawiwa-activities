@@ -674,7 +674,8 @@ class Lesson {
     const screen = this.screens[this.current];
     const auto = typeof screen?.ghost?.auto === 'boolean' ? screen.ghost.auto : this.firstOfGhostType(type, this.current);
     (this.ghostSeen ||= {})[type] ??= this.current;
-    const g = createGhost(this.stage, { ui: this.ui, steps, restore, auto, chip, delay,
+    // kit 0.3.20: screen.ghost.act false = the hand only points on this screen (Noy's DM M4 L1 note); elsewhere it acts
+    const g = createGhost(this.stage, { ui: this.ui, steps, restore, auto, chip, delay, pointOnly: screen?.ghost?.act === false,
       onPlay: () => { if (!(this.state.h || '').includes(code)) { this.state.h = (this.state.h || '') + code; this.persist(); } } });
     this.ghosts.push(g);
     return g;

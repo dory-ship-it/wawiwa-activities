@@ -125,6 +125,13 @@ CHANGELOG 0.3.1.)
 - DONE in dev for 0.3.18: walk's text-cut-off check exempts the case card's one-line answers and two-line case line (by design, full text on hover).
 - DONE in dev for 0.3.18: explorer takes `lead`, the line under the heading (EAI M3 L1 A3 looked empty with three cards under a lone heading).
 
+## From EAI M3 L2 (21 Dec 2026, Noy: every lesson ships with the live coach, COA-03)
+- coach: screen.coach.note copied into the live context's note (live.js sends ''), per personal-path level too.
+- decision selfcheck: a coach-review mode ("Review my card with the coach" opens the panel, screenType review, case notes); offline it falls back to the rows.
+- caseCard rows (content.card.rows[].store) as coach.caseKeys: caseLabels walks only content.screens.
+- package/check: fail when kit.json coach.url is empty (no release without the live coach).
+- Catch-up (each lesson's own session): coach page, pack, caseKeys, go-live record for dm-m4l1, dm-m5l3, eai-m2l3, eai-m2l5, eai-m3l1.
+
 ## From the 0.3.18 shots (new manager, 21 Dec 2026)
 - sortDeck demo hand: while the carried card goes back up to the deck, the tree's branch lines draw over its words for about
   half a second (EAI M1 L4 S03, frame at 1.9 s). Keep the carried card above the branch lines (z-index) while it moves.
@@ -134,5 +141,8 @@ CHANGELOG 0.3.1.)
   the open back), EAI M1 L4 S19B "every note full" (text off stage at the maximum length).
 
 ## From DM M5 L3
+- quiz stage look (dm2.js): three one-line answers stacked plus a one-line feedback card run the panel 10-16 px into the
+  nav row at 1280x720 (M5 L3 A4, "review 1 wrong/right"; LAY-04, does not cover the buttons). The 0.3.12 compaction
+  misses it. Next batch.
 - DONE in 0.3.19: highlight and spotCard dm looks (CHANGELOG 0.3.19).
 - Lesson-own for now (come here if a second lesson needs them): revealGame mechanic "lens"; "Link the pages" line-matching game; stages with a Fix button and a before/after picture; quiz with a growing people figure.

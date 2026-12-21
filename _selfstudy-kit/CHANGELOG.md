@@ -1,5 +1,13 @@
 # Kit changelog
 
+## 0.3.20, 21 Dec 2026: the demo hand acts again by default
+
+Noy (21 Dec 2026, through the side chat): point-only is NOT the kit default, only on the DM M4 L1 screen where she gave
+the note. The hand presses and acts as before 0.3.18 everywhere; `screen.ghost.act: false` makes it point and hold on that
+screen (no press, no screen change; a typing step still types); a step's `act: false` does the same for one step. The
+restore after a demo still runs only when a step acted. So for the done lessons the real change of 0.3.18 is the sort
+feedback under the piles (and DM's homeStop stray rule). Tested on a copy of EAI M2 L3: check, walk, the D2 hand.
+
 ## 0.3.19, 21 Dec 2026: highlight and spotCard get a Digital Marketing look (DM M5 L3 B1, B3)
 
 1. **highlight, dm look** (Noy: the drawn felt-tip markers and strokes exactly as EAI M2 L3 I1, only the course colours):
