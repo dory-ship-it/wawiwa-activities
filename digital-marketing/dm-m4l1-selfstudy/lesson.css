@@ -519,3 +519,18 @@ html .w-sheet[data-tone="dark"] .w-head .w-context { color: var(--m4-w-white); }
 .m4-dk-row[data-state="right"] .m4-dk-opt[aria-pressed="true"] { background: var(--wl-teal-ink); }
 .m4-dk-opt:disabled { cursor: default; }
 .m4-gal[data-kind="floor"] .m4-gal-side { gap: 10px; }
+/* the desk after Check: the capture wide in the panel, the limit and the check side by side */
+.m4-dk-rev { gap: 12px; }
+.m4-dk-ok { color: var(--wl-ink); font-size: 19px; }
+.m4-dk-keyans { margin: 0; padding: 0 0 0 20px; font: 400 15px/1.35 var(--wl-font-ui); color: var(--wl-text-2); } .m4-dk-keyans b { color: var(--wl-ink); }
+.m4-dk-rev .m4-gal-art { flex: 1; min-height: 0; height: auto; padding: 0; gap: 6px; }
+.m4-dk-rev .m4-gal-imgs { grid-auto-flow: column; grid-auto-columns: 1fr; }
+.m4-dk-rev .m4-gal-imgs img { max-height: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; }
+.m4-dk-rev .m4-gal-shot[data-n="2"] .m4-gal-imgs img { max-height: 100%; }
+.m4-dk-rev .m4-gal-cap { font-size: 14px; }
+.m4-dk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: none; }
+.m4-dk-two .m4-gal-card { box-shadow: none; padding: 10px 14px; border-radius: 10px; }
+.m4-dk-two .m4-gal-card p, .m4-dk-two .m4-gal-limit p { margin-top: 4px; font: 600 15.5px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
+.m4-dk-rev .m4-gal-rcards { display: flex; flex-direction: column; gap: 6px; }
+.m4-dk-rev .m4-gal-rcard { padding: 7px 14px; }
+.m4-dk-rev .m4-gal-rcard b { font-size: 13px; } .m4-dk-rev .m4-gal-rcard span { font-size: 16px; }

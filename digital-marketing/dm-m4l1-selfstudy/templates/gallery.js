@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=0be1c0c5';
-import { glyph, icon } from '../src/icons.js?v=0be1c0c5';
-import { dragDrop } from '../src/drag.js?v=0be1c0c5';
-import { checkButton } from '../src/templates/decision.js?v=0be1c0c5';
+import { h, fmt } from '../src/util.js?v=2bcbc8e6';
+import { glyph, icon } from '../src/icons.js?v=2bcbc8e6';
+import { dragDrop } from '../src/drag.js?v=2bcbc8e6';
+import { checkButton } from '../src/templates/decision.js?v=2bcbc8e6';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -295,13 +295,17 @@ export const gallery = {
        what happened (role and business, a headline, one line, the call), the white panel holds the work: the two tasks and,
        for each of the three parts, one choice of AI, You check, You keep. No drag, no tray, no drop slots. ---- */
     let rows = [];
-    function openDesk(f) {
+    function deskPic(f) {
       const c = f.challenge;
       const pic = h('div', { class: 'm4-dk-pic' });
       pic.style.backgroundImage = `url(${f.art.src})`; if (f.art.position) pic.style.backgroundPosition = f.art.position;
       pic.append(h('div', { class: 'm4-gal-art m4-dk-in' }, h('span', { class: 'm4-dk-k' }, `${f.role} · ${f.business}`),
         h('h2', {}, c.headline || c.situation), c.line ? h('p', {}, c.line) : null, f.call ? callPlayer(f.call) : null));
-      mat.replaceChildren(pic);
+      return pic;
+    }
+    function openDesk(f) {
+      const c = f.challenge;
+      mat.replaceChildren(deskPic(f));
       chips = []; targets = [];
       rows = f.answers.map((a) => {
         const seg = screen.questions.map((q) => {
@@ -328,6 +332,28 @@ export const gallery = {
       at[id] = q; paintRows(); sync();
     }
     function paintRows() { rows.forEach((r) => r.seg.forEach((b) => b.setAttribute('aria-pressed', String(at[r.a.id] === b.dataset.q)))); }
+    // (floor) after the deciding Check the photo stays; the capture opens wide in the panel, the limit and the check beside
+    // each other under it (a capture too small to read is not shown: LAY-41)
+    function deskReveal(f, clean) {
+      const r = f.reveal;
+      bigFrame.dataset.lit = 'false';
+      mat.replaceChildren(deskPic(f));
+      const line = clean === null ? null : h('p', { class: 'm4-gal-ok m4-dk-ok', dataset: { clean: String(clean) } }, h('span', { class: 'm4-gal-okdisc', 'aria-hidden': 'true' }, glyph(clean ? 'g-check' : 'g-arrow', { size: 16 })), clean ? screen.matchLine : screen.shownLine);
+      const answers = clean === false ? h('ol', { class: 'm4-dk-keyans' }, screen.questions.map((q) => h('li', {}, h('b', {}, (q.short || q.label) + ': '), f.answers.find((a) => a.q === q.id).text))) : null;
+      side.replaceChildren(h('div', { class: 'm4-dk-pan m4-dk-rev' }, line, answers, revealArt(f),
+        h('div', { class: 'm4-dk-two' },
+          h('div', { class: 'm4-gal-card m4-gal-limit' }, h('span', { class: 'm4-gal-k' }, screen.limitLabel), h('p', {}, r.limit)),
+          h('div', { class: 'm4-gal-card m4-gal-check' }, h('span', { class: 'm4-gal-k' }, screen.checkLabel), h('p', {}, r.check)))));
+      say([clean === null ? '' : clean ? screen.matchLine : screen.shownLine, r.limit].join(' '));
+      if (done.size === screen.frames.length && !saved.answered && !ctx.revisit) {
+        saved.answered = true;
+        const isRight = (o) => frameOf(screen.frames.findIndex((x) => x.id === o.id)).answers.every((a) => rightAt[a.id]);
+        const letters = screen.options.map((o, k) => (isRight(o) ? String.fromCharCode(97 + k) : null)).filter(Boolean).join(',');
+        ctx.answer({ trackingId: screen.tracking[0].id, response: letters, result: letters.split(',').length === screen.options.length && letters ? 'correct' : 'wrong' });
+        ctx.flags.set('g', JSON.stringify({ done: [...done], right: rightAt, answered: true }));
+      }
+      backBtn.focus({ preventScroll: true });
+    }
     function deskCheck() {
       const f = frameOf(cur);
       if (!f || Object.keys(at).length < f.answers.length) return;
@@ -369,6 +395,7 @@ export const gallery = {
       ctx.flags.set('g', JSON.stringify({ done: [...done], right: rightAt }));
       dock.hidden = true;
       bigFrame.dataset.lit = 'true';
+      if (floor) { deskReveal(f, clean); return; }
       mat.replaceChildren(revealArt(f));
       const r = f.reveal;
       const line = clean === null ? null : h('p', { class: 'm4-gal-ok', dataset: { clean: String(clean) } }, h('span', { class: 'm4-gal-okdisc', 'aria-hidden': 'true' }, glyph(clean ? 'g-check' : 'g-arrow', { size: 16 })), clean ? screen.matchLine : screen.shownLine);
