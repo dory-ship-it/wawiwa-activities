@@ -3,12 +3,12 @@
 //   tiles   (S07)  NL2: on the Focus wash, a 4 x 2 grid of tiles that open in place; after all eight the
 //                  heading becomes the question and the tiles answer it (one question, two attempts).
 // Tracking: tiles = the field number of the first answer. Retries as retry events.
-import { h, fmt } from '../util.js?v=9cbbd77d';
-import { glyph, icon as lineIcon, isGlyph } from '../icons.js?v=9cbbd77d';
+import { h, fmt } from '../util.js?v=cce5ebf2';
+import { glyph, icon as lineIcon, isGlyph } from '../icons.js?v=cce5ebf2';
 // kit 0.3.13: a tile's icon may name a glyph or a line icon of the set (check accepts both); glyph() alone drew a "?"
 const tileIcon = (name, size) => (isGlyph(name) ? glyph(name, { size, className: 'w-tile-icon' }) : lineIcon(name, { size, className: 'w-tile-icon' }));
-import { frame, arrowNav, paintAnswer } from './stage.js?v=9cbbd77d';
-import { checkButton } from './decision.js?v=9cbbd77d';
+import { frame, arrowNav, paintAnswer } from './stage.js?v=cce5ebf2';
+import { checkButton } from './decision.js?v=cce5ebf2';
 
 export const explorer = {
   mount(ctx) {
@@ -87,14 +87,17 @@ function tiles(ctx) {
     return [{ point: () => ({ x: r.left + r.width / 2, y: r.top - 14 * k }), from: 'above', sweep: true, hold: 60 },
       { point: () => ({ x: r.left + r.width / 2, y: r.bottom + 12 * k }), sweep: true, slow: true, hold: 1100 }];
   };
+  let demoed = false;
   const g = !ctx.revisit ? ctx.ghost({ type: screen.ghost?.type || 'open', chip: () => (phase === 'answer' ? ui.ghost.pickOne : null),
     // (FX4: never over the answers: with the question on, the hand does not play)
-    steps: () => (phase === 'answer' || !demo ? [] : [{ el: demo.btn, tap: () => { demoWas = list.find((x) => x.btn.dataset.open === 'true') || null; list.forEach((y) => flip(y, y === demo)); }, hold: 1100 }]),
-    restore: () => { if (phase !== 'explore') return; list.forEach((y) => flip(y, y === demoWas)); demoWas = null; } }) : null;
+    steps: () => (phase === 'answer' || !demo ? [] : [{ el: demo.btn, tap: () => { demoed = true; demoWas = list.find((x) => x.btn.dataset.open === 'true') || null; list.forEach((y) => flip(y, y === demo)); }, hold: 1100 }]),
+    // (kit 0.3.18: the hand only points by default, so nothing to put back unless its tap ran)
+    restore: () => { if (phase !== 'explore' || !demoed) return; demoed = false; list.forEach((y) => flip(y, y === demoWas)); demoWas = null; } }) : null;
 
+  // (kit 0.3.18, EAI M3 L1 A3: `lead`, a line under the heading, as flags and doors have)
   // kit 0.3.0: the one frame (stage.js frame): the shared head (the counter line under the h1, "Show me how" right), the
   // tiles centred in the body region, the feedback card under them
-  const { head: headEl } = frame(ctx, 'tiles', { kind: 'stage', work: 'ground', head: { context: screen.context || null, tools: g ? g.button : null }, body: [grid, h('div', { class: 'w-float w-float-tiles' }, zones.band)] });
+  const { head: headEl } = frame(ctx, 'tiles', { kind: 'stage', work: 'ground', head: { context: screen.context || null, action: screen.lead || null, tools: g ? g.button : null }, body: [grid, h('div', { class: 'w-float w-float-tiles' }, zones.band)] });
   void headEl; // (kit 0.3.1, KIT-FIX-PLAN A7: no "3 of 8 opened" counter under the h1: each opened tile keeps its check)
   zones.setHintVisible(false); // the frame shows no hint line: the hint stays for screen readers
   zones.setFeedback({ state: 'hint', text: screen.hint });

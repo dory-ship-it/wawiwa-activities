@@ -5,10 +5,10 @@
 // keyboard, a hoop's key button throws at it. Registered with registerMechanic, so no kit file changes (PRC-22).
 // Also registers the card media kind "arch": the HR assistant's architecture, small, with the card's arrow lit
 // (kit 0.3.6: check knows the media kinds a lesson's templates register).
-import { h } from '../src/util.js?v=9cbbd77d';
-import { registerMechanic } from '../src/templates/revealGame.js?v=9cbbd77d';
-import { icon } from '../src/icons.js?v=9cbbd77d';
-import { registerMedia } from '../src/media.js?v=9cbbd77d';
+import { h } from '../src/util.js?v=cce5ebf2';
+import { registerMechanic } from '../src/templates/revealGame.js?v=cce5ebf2';
+import { icon } from '../src/icons.js?v=cce5ebf2';
+import { registerMedia } from '../src/media.js?v=cce5ebf2';
 
 const W = 1232, H = 552;
 const REST = { x: 616, y: 482, r: 40 };

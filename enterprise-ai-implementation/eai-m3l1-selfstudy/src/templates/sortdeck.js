@@ -22,11 +22,11 @@
 // screen.mode "instant" (0.1.0's behaviour, kept for older lessons; tools/check.mjs warns): every drop judged at once,
 // a wrong drop red for a moment and back to the deck with its line, a card wrong twice moved to its right pile;
 // tracking: each card's FIRST pile, one retry with the final piles when any first drop was wrong.
-import { h, fmt, reducedMotion } from '../util.js?v=9cbbd77d';
-import { glyph, icon } from '../icons.js?v=9cbbd77d';
-import { frame } from './stage.js?v=9cbbd77d';
-import { dragDrop } from '../drag.js?v=9cbbd77d';
-import { checkButton } from './decision.js?v=9cbbd77d';
+import { h, fmt, reducedMotion } from '../util.js?v=cce5ebf2';
+import { glyph, icon } from '../icons.js?v=cce5ebf2';
+import { frame } from './stage.js?v=cce5ebf2';
+import { dragDrop } from '../drag.js?v=cce5ebf2';
+import { checkButton } from './decision.js?v=cce5ebf2';
 
 const keyOf = (c) => String(c.id ?? c.n);
 const WRONG_MS = 750;
@@ -101,7 +101,9 @@ export const sortDeck = {
     // piles on the region's floor, 24 px over the nav row: after a Check they grow upward, never into the nav row.
     frame(ctx, 'sort-deck', { kind: 'stage', work: 'ground',
       head: { context: screen.context || null, action: screen.band || null, tools: g ? g.button : null },
-      body: [deck, float, colRow],
+      // kit 0.3.18 (Noy, DM M4 L1, 20 Dec 2026: "the feedback under the categories, not above them; for all our sort screens"):
+      // the deck, the piles, then the feedback card under them
+      body: [deck, colRow, float],
       extra: [checkRow, help, live],
     });
     // (DM S07's explain line keeps its names: the DM profile's wider deck and the lesson's walk read them)

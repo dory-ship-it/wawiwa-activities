@@ -1366,6 +1366,7 @@
    },
    "hint": "Flip each card to see what Zero Trust does mean.",
    "instruction": "Zero Trust is not distrust of people",
+   "lead": "Three things it sounds like. Flip each card to see what it really means.",
    "ghost": {
     "type": "open"
    },
@@ -2410,14 +2411,14 @@
    "fill": [
     {
      "row": "levels",
-     "kind": "text",
+     "kind": "long",
      "maxLength": 240,
      "placeholder": "Source: level, because...",
      "trackingId": "M3L1_D4_1"
     },
     {
      "row": "tool",
-     "kind": "text",
+     "kind": "long",
      "maxLength": 240,
      "placeholder": "Source: yes / with approval / no",
      "trackingId": "M3L1_D4_2"
@@ -3160,14 +3161,14 @@
    "fill": [
     {
      "row": "owners",
-     "kind": "text",
+     "kind": "long",
      "maxLength": 200,
      "placeholder": "Source: data owner",
      "trackingId": "M3L1_F4_1"
     },
     {
      "row": "approvers",
-     "kind": "text",
+     "kind": "long",
      "maxLength": 240,
      "placeholder": "Who to ask, and the question",
      "trackingId": "M3L1_F4_2"
@@ -3668,7 +3669,7 @@
    "fill": [
     {
      "row": "controls",
-     "kind": "text",
+     "kind": "long",
      "maxLength": 300,
      "placeholder": "At least five: in place or open, who owns it",
      "trackingId": "M3L1_G5_1"
@@ -3759,7 +3760,7 @@
    "fill": [
     {
      "row": "open",
-     "kind": "text",
+     "kind": "long",
      "maxLength": 300,
      "placeholder": "At least three open questions",
      "trackingId": "M3L1_H2_1"
