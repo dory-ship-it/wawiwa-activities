@@ -68,4 +68,31 @@ opener 7, caseCard.build 5, decision.single 3, decision.selfcheck 3, explorer.ti
 Scored items: 12; pass mark 70.
 
 ## Story and terms
-(the lesson's session writes 5 to 10 lines here at release: the case and its people, the running example, the key terms as taught, what the learner hands in, what the next lesson should not repeat)
+- **The case:** the course's HR case from Module 1. A fictional services company with about 400 employees gets about 90 repeated HR requests a month (leave, pension, expenses, overtime). The solution is an HR assistant with RAG and human escalation, built on an existing platform. People are named by role only (the HR manager, IT, an employee), never by name. G2's fictional "Anna Lee, employee no. 4471" is the one exception, a line in an example request.
+- **The running example:** the HR assistant's four arrows:
+  1. the question comes in;
+  2. it reads a source;
+  3. it answers;
+  4. it is kept or escalated.
+  The HR sources are the leave policy (Internal), the pension policy (Internal), an employee's question, an employee record (Confidential), the chat log, and the published FAQ (Public). The trap is the combination: the policy joined to a maternity-leave message is Confidential.
+- **Key terms, as taught:**
+  - "Reachable is not permitted."
+  - Zero Trust is not distrust of people.
+  - The six principles, anchored on 4 (dynamic least privilege: "what does this task need?") and 6 (assume breach).
+  - Four levels (Public, Internal, Confidential, Restricted), each decided by two things: may it go into a public AI tool, and who approves.
+  - GDPR Controller vs Processor (the vendor is the Processor), DPIA, and the EU AI Act, all at awareness level, with "not legal advice".
+  - Eleven roles. The process owner is not the data owner, and the CISO (security) is not the DPO (privacy).
+  - Ten minimum controls, each in place or open.
+  - "Never paste without approval": a list of ten.
+- **Three practical tools:**
+  1. Classification.
+  2. Who approves.
+  3. Minimum controls.
+- **The learner hands in:** a readiness card filled along the lesson in six parts (case, sources from the four arrows, level plus public-AI-tool decision, owners and approvers, controls, at least three open questions). They download it as a Word file and complete it as the homework, the Information Security & Privacy Readiness Document, **Part A**, handed in on the course site. No real identifying data anywhere.
+- **The game:** The Archive (v2), where documents go onto the four level pads.
+- **The next lesson (M3 L2) should not repeat:**
+  - the four levels;
+  - the eleven roles;
+  - the ten controls;
+  - the HR source classification.
+  It builds on them: Zero Trust moves from "access is not trusted because it is internal" to "text is not trusted because its source looks legitimate". Its homework is Part B, on prompt security, injection and the system prompt.
