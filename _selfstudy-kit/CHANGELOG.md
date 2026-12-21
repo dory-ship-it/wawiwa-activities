@@ -1,5 +1,10 @@
 # Kit changelog
 
+## 0.3.23, 21 Dec 2026: a default title for the live coach's frame
+
+`ui.coach.frameTitle` ("Wawiwa AI Coach chat") in src/ui-defaults.json: a lesson whose own ui.coach lacks it framed the live coach
+with no title (EAI M2 L5: test:coach-live failed until it added the key).
+
 ## 0.3.22, 21 Dec 2026: the live coach gets the case card's labels and a screen's note
 
 Needed now by EAI M2 L3 and M3 L1 (their live coaches, Noy: every lesson ships with one):
