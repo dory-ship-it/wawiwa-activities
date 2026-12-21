@@ -494,7 +494,8 @@
     "id": "levels",
     "label": "Levels",
     "rows": [
-     "levels"
+     "levels",
+     "tool"
     ]
    },
    {
@@ -546,6 +547,11 @@
     "store": "M3L1_LEVELS"
    },
    {
+    "id": "tool",
+    "label": "Public AI tool",
+    "store": "M3L1_TOOL"
+   },
+   {
     "id": "owners",
     "label": "Data owners",
     "store": "M3L1_OWNERS"
@@ -578,6 +584,11 @@
   "yourAnswer": "Your answer",
   "empty": "Not filled in yet",
   "checkTitle": "Before you hand it in",
+  "rolesLabel": "The eleven roles to check",
+  "controlsLabel": "The ten controls, as you answered them",
+  "yes": "In place",
+  "notYet": "Not yet: open",
+  "notAnswered": "Not answered",
   "parts": [
    {
     "title": "1. Your case",
@@ -599,7 +610,8 @@
    {
     "title": "3. Classification table",
     "rows": [
-     "levels"
+     "levels",
+     "tool"
     ],
     "add": "For each source: its level, one sentence of why, its data owner, and the public AI tool decision (yes, with approval, or no)."
    },
@@ -609,12 +621,17 @@
      "owners",
      "approvers"
     ],
+    "roles": "F1",
     "add": "All eleven roles. For each: relevant or not, and the question you would ask."
    },
    {
     "title": "5. Minimum-controls checklist",
     "rows": [
      "controls"
+    ],
+    "controls": [
+     "G4",
+     "G4b"
     ],
     "add": "All ten controls: in place, in progress, or not yet checked. Flag the open ones."
    },
@@ -1145,7 +1162,7 @@
    "hint": "Being able to open a file is one thing. Being allowed to use it is another.",
    "instruction": "Reachable, not allowed",
    "label": "Zero Trust",
-   "number": "1",
+   "number": "2",
    "lead": "Being able to reach data is not the same as being allowed to use it.",
    "points": [
     {
@@ -1402,7 +1419,7 @@
    "hint": "The question someone types and the answer the model gives are data too.",
    "instruction": "Every arrow",
    "label": "Your architecture",
-   "number": "2",
+   "number": "3",
    "lead": "The question you type and the answer you get are data too.",
    "points": [
     {
@@ -1875,7 +1892,7 @@
    "hint": "One level for every source of your case, and one sentence of why.",
    "instruction": "Four levels",
    "label": "Practical tool 1",
-   "number": "3",
+   "number": "4",
    "lead": "One level for every source, and one sentence of why.",
    "points": [
     {
@@ -2376,7 +2393,7 @@
    },
    "hint": "Start from field 5 of your Module 1 process frame. One level per source, and one reason.",
    "instruction": "Give each of your sources a level",
-   "intro": "Your sources from chapter 2, one level and one sentence each.",
+   "intro": "Your sources from Every arrow: a level, why, and may it go into a public AI tool?",
    "fill": [
     {
      "row": "levels",
@@ -2384,6 +2401,13 @@
      "maxLength": 240,
      "placeholder": "Source: level, because...",
      "trackingId": "M3L1_D4_1"
+    },
+    {
+     "row": "tool",
+     "kind": "text",
+     "maxLength": 240,
+     "placeholder": "Source: yes / with approval / no",
+     "trackingId": "M3L1_D4_2"
     }
    ],
    "save": "save",
@@ -2397,6 +2421,14 @@
    "tracking": [
     {
      "id": "M3L1_D4_1",
+     "type": "fill-in",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Apply",
+     "result": "neutral"
+    },
+    {
+     "id": "M3L1_D4_2",
      "type": "fill-in",
      "correctResponse": null,
      "scored": false,
@@ -2424,7 +2456,7 @@
    },
    "hint": "Awareness, not expertise: know that a rule may apply, and who to ask.",
    "instruction": "Rules by region",
-   "number": "4",
+   "number": "5",
    "lead": "Know that a rule may apply, and who to ask. Not the clause.",
    "points": [
     {
@@ -2714,7 +2746,7 @@
    "label": "Key idea",
    "instruction": "This lesson is not legal advice",
    "keyLine": "You learn to recognize when, and to whom, a question must be escalated.",
-   "line": "Later in the course: the NIST AI RMF.",
+   "line": "Decisions are approved with your organization's stakeholders. Later: the NIST AI RMF.",
    "figure": {
     "src": "assets/img/ch5-world-map.jpg",
     "position": "62% 50%",
@@ -2747,7 +2779,7 @@
    "hint": "Not \"is it worth it?\" but \"who must approve it?\".",
    "instruction": "Who approves",
    "label": "Practical tool 2",
-   "number": "5",
+   "number": "6",
    "lead": "Not \"is it worth it?\" but \"who must approve that this data is used at all?\"",
    "points": [
     {
@@ -3005,13 +3037,13 @@
     {
      "id": "ciso",
      "label": "InfoSec (CISO)",
-     "sub": "Leaks, access, the vendor's security",
+     "sub": "Information security",
      "icon": "shield"
     },
     {
      "id": "dpo",
      "label": "Privacy (DPO)",
-     "sub": "Lawful basis, retention, transfer",
+     "sub": "Privacy and data protection",
      "icon": "person"
     }
    ],
@@ -3173,7 +3205,7 @@
    },
    "hint": "Watch the whole path once on the HR case, then take it to your own.",
    "instruction": "The HR case",
-   "number": "6",
+   "number": "7",
    "lead": "From the Canvas to data readiness, step by step.",
    "points": [
     {
@@ -3615,7 +3647,7 @@
      "row": "controls",
      "kind": "text",
      "maxLength": 300,
-     "placeholder": "Control: in place or open, who owns it",
+     "placeholder": "At least five: in place or open, who owns it",
      "trackingId": "M3L1_G5_1"
     }
    ],
@@ -3658,7 +3690,7 @@
    },
    "hint": "Check your card, file it, and take it home.",
    "instruction": "Hand it in",
-   "number": "7",
+   "number": "8",
    "lead": "Three tools, one gate.",
    "points": [
     {
@@ -3761,9 +3793,9 @@
    },
    "coach": {
     "kind": "own",
-    "tip": "Look at the page of your card while you answer. These are the three most common mistakes."
+    "tip": "Look at your Word file while you answer. These are the three most common mistakes."
    },
-   "hint": "Look at the page of your card while you answer. These are the three most common mistakes.",
+   "hint": "Look at your Word file while you answer. These are the three most common mistakes.",
    "instruction": "Check your card for three common mistakes",
    "choices": [
     "yes",
@@ -3801,7 +3833,7 @@
      }
     }
    ],
-   "fixLine": "Each Not yet: fix it on the page you opened.",
+   "fixLine": "Each Not yet: fix it in your Word file.",
    "advance": "after-all-answered",
    "ground": {
     "kind": "darkblur"
@@ -3870,7 +3902,7 @@
      "text": "Go over the checklist at the end."
     },
     {
-     "text": "Hand it in."
+     "text": "Hand it in on the course site."
     }
    ],
    "button": "Download my card",
@@ -4261,6 +4293,7 @@
    "hint": "Take it home, and run it on your own case today.",
    "instruction": "Lesson complete",
    "accent": "complete",
+   "sub": "Three tools: classify, map who approves, set controls. Take them home, and run them on your own case today.",
    "passed": {
     "chip": "Passed"
    },

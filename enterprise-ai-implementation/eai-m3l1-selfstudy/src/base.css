@@ -2912,4 +2912,8 @@ a.w-btn { text-decoration: none; }
 .w-float.w-float-under :is(.w-strip, .w-band-row, button, a, input, select) { pointer-events: auto; }
 /* kit 0.3.15: a done step keeps its action's icon; a small tick sits on its disc (no step shows a bare check or a "?") */
 .w-step-disc { position: relative; }
-.w-step-tick { position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--wl-teal-ink); color: var(--wl-white); box-shadow: 0 0 0 2px var(--wl-white); }
+/* kit 0.3.17: the tick 4 px higher, so its white ring no longer touches a long step word under it ("Compare" measured 2.33:1) */
+.w-step-tick { position: absolute; right: -5px; bottom: 0; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--wl-teal-ink); color: var(--wl-white); box-shadow: 0 0 0 2px var(--wl-white); }
+/* kit 0.3.17: the step words on the dark bar in full white (at .82 a word over a bright photo measured 4.07 to 4.33:1, ACC-01) */
+.w-stage[data-bar="dark"] .w-step-label { color: var(--wl-white); }
+.w-stage[data-bar="dark"] .w-step[data-state="next"] .w-step-label { color: var(--wl-white); opacity: 1; }

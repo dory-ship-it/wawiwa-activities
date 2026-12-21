@@ -341,3 +341,9 @@
 .m-hw-note { margin: 4px 0 0; font: 600 16px/1.35 var(--wl-font-ui); color: var(--wl-grey-ink); }
 .m-hw-shot { margin: 0; height: 340px; border-radius: 12px; overflow: hidden; border: 1px solid var(--wl-line); box-shadow: 0 12px 28px rgba(0, 0, 0, .18); background: var(--wl-white); }
 .m-hw-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+/* student agent, 20 Dec 2026 (BLOCKER, KIT gap sent to the lessons manager): with long answers the card's summary of
+   earlier steps grew until Save fell below the stage with no scroll. Until the kit fixes it: the case holds two lines,
+   each earlier answer one line (the full text stays in the Word file), and the summary scrolls if it is still long */
+.w-main[data-layout="case-card"] .w-oc-pain p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.w-main[data-layout="case-card"] .w-oc-dones { max-height: 124px; overflow-y: auto; }
+.w-main[data-layout="case-card"] .w-oc-dones .w-oc-done { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

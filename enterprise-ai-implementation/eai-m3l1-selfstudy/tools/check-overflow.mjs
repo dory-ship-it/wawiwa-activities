@@ -103,7 +103,8 @@ const measure = (page) => page.evaluate(() => {
       if (x < S.left || x > S.right || y < S.top || y > S.bottom) continue;
       const top = document.elementFromPoint(x, y);
       if (!top || el.contains(top) || top.contains(el)) continue;
-      if (top.closest('.w-ghost, .w-tip, [class*="hand"], .w-coach, .w-menu')) continue;
+      // (an open card or panel that covers the controls under it by design: the podcast's point card, a dialog)
+      if (top.closest('.w-ghost, .w-tip, [class*="hand"], .w-coach, .w-menu, .w-ps-card, [role="dialog"]')) continue;
       out.push(`covered: ${name(el)} "${(el.textContent || el.value || '').trim().slice(0, 24)}" under ${name(top)}`);
     }
   }

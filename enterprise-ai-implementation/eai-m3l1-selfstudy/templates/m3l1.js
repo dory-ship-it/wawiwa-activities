@@ -8,9 +8,9 @@
 //                    "Permitted? Not asked yet"; when all are lit the sentence lands.
 //   doors (D1)       the four levels as four doors; opening each shows the level and who must sign (see below).
 // Words: every string is in the content (screen fields); motion stops with prefers-reduced-motion and on a revisit.
-import { h, reducedMotion } from '../src/util.js?v=303a19f9';
-import { icon } from '../src/icons.js?v=303a19f9';
-import { frame } from '../src/templates/stage.js?v=303a19f9';
+import { h, reducedMotion } from '../src/util.js?v=9b7fb532';
+import { icon } from '../src/icons.js?v=9b7fb532';
+import { frame } from '../src/templates/stage.js?v=9b7fb532';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 
@@ -247,7 +247,7 @@ export const approverMap = {
 // the lesson, what is still to add, and a box to write in; then the checklist before submitting (slide 40). Word opens
 // this HTML as a document in Print Layout; the learner edits it, saves it, and hands it in (or saves it as a PDF).
 // downloadCard(ctx) is used by H2 (the card's "Download my card", through the kit's registerCardFile) and by H3.
-import { registerCardFile } from '../src/templates/caseCard.js?v=303a19f9';
+import { registerCardFile } from '../src/templates/caseCard.js?v=9b7fb532';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function downloadCard(ctx) {
   const C = ctx.content.card, F = ctx.content.cardFile || {};
@@ -256,6 +256,11 @@ export function downloadCard(ctx) {
   const parts = (F.parts || []).map((p) => `<h2>${esc(p.title)}</h2>`
     + `<p class="label">${esc(F.fromLesson)}</p>`
     + p.rows.map((id) => { const r = C.rows.find((x) => x.id === id); return `<p><b>${esc(r.label)}:</b> ${esc(val(id)) || '<i>' + esc(F.empty) + '</i>'}</p>`; }).join('')
+    + (p.roles ? `<p class="label">${esc(F.rolesLabel)}</p><p>${(ctx.content.screens.find((s) => s.id === p.roles)?.roles || []).map((r) => esc(r.name)).join(' · ')}</p>` : '')
+    + (p.controls ? `<p class="label">${esc(F.controlsLabel)}</p>` + p.controls.flatMap((sid) => {
+        const sc = ctx.content.screens.find((s) => s.id === sid); const ans = (ctx.flagsOf ? ctx.flagsOf(sid).ans : null) || {};
+        return (sc?.rows || []).map((r) => `<p>${ans[r.id] === 'yes' ? '\u2713' : '\u25CB'} ${esc(r.text)} <i>(${esc(ans[r.id] === 'yes' ? F.yes : ans[r.id] === 'notYet' ? F.notYet : F.notAnswered)})</i></p>`);
+      }).join('') : '')
     + (p.add ? `<p class="add"><b>${esc(F.toAdd)}</b> ${esc(p.add)}</p>` : '')
     + `<p class="label">${esc(F.yourAnswer)}</p>${box}`).join('');
   const checklist = (F.checklist || []).map((c) => `<p class="check">☐ ${esc(c)}</p>`).join('');

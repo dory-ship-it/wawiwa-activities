@@ -29,3 +29,5 @@ Not changed: the eight documents, the four levels and their definitions, every l
 `poster.jpg` (1280 x 720): the play field with one crate resting on each pad, no intro card, no counter. Made with `godot --path godot-warehouse --resolution 1280x720 -- --poster` (saves `captures/godot/poster.png`).
 
 **Do not use it as the cover before play.** It shows a crate on each pad, so it gives away 4 of the 8 answers (Press release PUBLIC, Team wiki INTERNAL, Pricing deck CONFIDENTIAL, Customer IDs RESTRICTED). The EAI M3 L1 lesson (screen D3, 14 Dec 2026) uses its own frame from the start of play instead: crates scattered, nothing on the pads. Use `poster.jpg` only after play or where the answers are already taught.
+
+21 Dec 2026: the Restricted crate 'Customer IDs' is now 'Security diagram' (the lesson and the deck put customer data under Confidential; student-agent review). Source main.gd DOCS; re-exported.

@@ -131,3 +131,7 @@ Estimated time: about 2 hours 15 minutes (chapters 10, 15, 25, 10, 20, 20, 30, p
 - Chapter titles: "Rules by region", "Who approves", "The HR case" (CPY-29).
 - Waiting for Noy's sketch approval: E1 (proposed: memory pairs, not bottles; the hoops already throw a ball), F1 (hub and spokes, a lesson template: the kit's dimensionMap draws a line), F3 (the room raises five questions; the learner sends each to InfoSec or the DPO; real voices and a new meeting photo from a media session).
 - Photos: W4 generated (ch5-world-map.jpg), W5 M2 L5 f4-boardroom-ready, F2 M1 L4 people-phone, W6 M1 L4 md1 ch4-hr-demo.
+
+## Student-agent fixes (21 Dec 2026)
+- G1's pocket-card download is dropped on purpose: the forbidden list is in the homework's Word file and on G1/G2 (Noy approved fixing the student-agent list).
+- The Archive: the Restricted crate 'Customer IDs' became 'Security diagram' (customer data is Confidential in the deck).
