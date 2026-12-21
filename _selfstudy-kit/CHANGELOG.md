@@ -1,5 +1,14 @@
 # Kit changelog
 
+## 0.3.22, 21 Dec 2026: the live coach gets the case card's labels and a screen's note
+
+Needed now by EAI M2 L3 and M3 L1 (their live coaches, Noy: every lesson ships with one):
+1. **caseLabels** reads `content.card.rows` first (their short labels win), then the screens' fields: the learner's case
+   notes reach the coach as `Root Cause: ...`, not as `ownRoot: ...`.
+2. **buildContext** sends `screen.coach.note` (up to 1500 characters) as the context's `note`: a lesson keeps the coach's
+   instruction for a screen next to the screen (it was always empty).
+Tested: test:coach on an EAI M2 L3 copy; nothing changes for a lesson without a card or notes.
+
 ## 0.3.21, 21 Dec 2026: lean reading for lesson sessions
 
 Noy (21 Dec 2026): a new plus-button session filled very fast; it should know the current lesson and the one before it

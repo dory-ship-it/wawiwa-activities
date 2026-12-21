@@ -135,9 +135,9 @@ CHANGELOG 0.3.1.)
   `homeworkFile` + `downloadCard` (copied into eai-m3l2-selfstudy/templates/m3l2.js).
 
 ## From EAI M3 L2 (21 Dec 2026, Noy: every lesson ships with the live coach, COA-03)
-- coach: screen.coach.note copied into the live context's note (live.js sends ''), per personal-path level too.
+- coach: DONE in 0.3.22: screen.coach.note sent. Open: per personal-path level (variants merging coach.note).
 - decision selfcheck: a coach-review mode ("Review my card with the coach" opens the panel, screenType review, case notes); offline it falls back to the rows.
-- caseCard rows (content.card.rows[].store) as coach.caseKeys: caseLabels walks only content.screens.
+- DONE in 0.3.22: caseLabels reads content.card.rows first.
 - package/check: fail when kit.json coach.url is empty (no release without the live coach).
 - Catch-up (each lesson's own session): coach page, pack, caseKeys, go-live record for dm-m4l1, dm-m5l3, eai-m2l3, eai-m2l5, eai-m3l1.
 
