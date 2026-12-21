@@ -14,8 +14,38 @@
     "lesson": "m2l5"
   },
   "coach": {
-    "url": "",
-    "caseKeys": []
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m2l5-coach/",
+    "caseKeys": [
+      "opp1",
+      "roiBase",
+      "roiSave",
+      "roiInv",
+      "roiMonth",
+      "kpiLead",
+      "kpiLag",
+      "kpiGuard",
+      "memoOpp",
+      "memoPattern",
+      "memoToday",
+      "memoChange",
+      "memoDelta",
+      "memoCalib",
+      "redWeak",
+      "redClaims",
+      "redFix",
+      "redRole",
+      "roiHours",
+      "roiItems",
+      "roiRate",
+      "roiRework",
+      "roiTools",
+      "roiAfter",
+      "roiBuild",
+      "roiLic",
+      "roiChange",
+      "roiMonths"
+    ],
+    "pack": "planning/COACH-PACK.md (approved by Noy, 21 Dec 2026); Practice Studio activities/eai-m2l5-coach"
   },
   "review": {
     "coachScreen": "O2"

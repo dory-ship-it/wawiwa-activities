@@ -7,10 +7,10 @@
 // fill-in each, and unlocks Next.
 // Content: label, context, instruction, promptLabel, prompt, include { label, rows [{ label, store }] }, foot, fields
 // [{ label, store, trackingId, maxLength, placeholder, multiline }], feedback { saved, empty }.
-import { h } from '../src/util.js?v=1c3f119d';
-import { glyph } from '../src/icons.js?v=1c3f119d';
-import { layout, sheet } from '../src/templates/stage.js?v=1c3f119d';
-import { field } from '../src/templates/input.js?v=1c3f119d';
+import { h } from '../src/util.js?v=cd4219cf';
+import { glyph } from '../src/icons.js?v=cd4219cf';
+import { layout, sheet } from '../src/templates/stage.js?v=cd4219cf';
+import { field } from '../src/templates/input.js?v=cd4219cf';
 
 export const promptRun = {
   scene: () => 'focus',

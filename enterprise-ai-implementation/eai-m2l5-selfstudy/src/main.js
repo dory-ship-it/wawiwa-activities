@@ -2,8 +2,8 @@
 // Kept in a file: the page's CSP allows only same-origin scripts, no inline code.
 // Boot error strings come from content ui.boot; if the content file itself cannot load,
 // from the <template id="boot-fallback"> copy in index.html (kept equal by tools/check.mjs).
-import { boot } from './engine.js?v=1c3f119d';
-import { freshPage } from './fresh.js?v=1c3f119d';
+import { boot } from './engine.js?v=cd4219cf';
+import { freshPage } from './fresh.js?v=cd4219cf';
 
 // kit 0.3.14: an old cached page reloads once to the server's newer one before anything starts
 freshPage(import.meta.url, 'src/main.js').then(() => boot(document.getElementById('app'))).catch((err) => {

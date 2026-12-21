@@ -414,7 +414,8 @@
       "demoOn": "O2",
       "reviewQuestion": "Where do I start with this one?",
       "locked": "No hints during the check. I'm back after you finish it.",
-      "openLocked": "Open the coach. Paused during the check."
+      "openLocked": "Open the coach. Paused during the check.",
+      "frameTitle": "Wawiwa AI Coach chat"
     },
     "help": [
       "Read the heading on each screen: it tells you what to do.",
@@ -3921,7 +3922,7 @@
       },
       "minutes": 6,
       "coach": {
-        "kind": "idea",
+        "kind": "own",
         "tip": "Let the AI attack your case first. Fix what it finds before the room."
       },
       "hint": "Let the AI attack your case first. Fix what it finds before the room.",
@@ -4055,7 +4056,7 @@
         "support": {
           "hint": "Write one line for each assumption the AI attacks.",
           "coach": {
-            "kind": "idea",
+            "kind": "own",
             "tip": "Write one line for each assumption the AI attacks."
           },
           "fields": [
@@ -4089,7 +4090,7 @@
         "stretch": {
           "hint": "Then rotate the skeptic: CIO, legal counsel, CEO.",
           "coach": {
-            "kind": "idea",
+            "kind": "own",
             "tip": "Then rotate the skeptic: CIO, legal counsel, CEO."
           },
           "prompt": "You are a 30-year skeptical CFO reviewing this case. Identify the three weakest assumptions in the ROI model and the two weakest claims in the memo. Push back on each, hard. Then repeat as a skeptical CIO, legal counsel and CEO, and give the toughest pushback from each.",
@@ -4237,9 +4238,9 @@
       "minutes": 1,
       "coach": {
         "kind": "hello",
-        "tip": "Bring your three models and the memo. The next lesson turns them into ten slides."
+        "tip": "Bring your model and the memo. The next lesson turns them into ten slides."
       },
-      "hint": "Bring your three models and the memo. The next lesson turns them into ten slides.",
+      "hint": "Bring your model and the memo. The next lesson turns them into ten slides.",
       "instruction": "The math is the credibility floor. The story is the ceiling",
       "label": "Next lesson",
       "lead": "Bring your model and your memo. The next lesson turns them into the ten slides that get budget approved.",

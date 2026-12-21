@@ -64,4 +64,14 @@ opener 6, sortDeck 2, video 2, roiBuilder 2, title 1, moduleMap 1, warmup 1, del
 Scored items: 10; pass mark 70.
 
 ## Story and terms
-(the lesson's session writes 5 to 10 lines here at release: the case and its people, the running example, the key terms as taught, what the learner hands in, what the next lesson should not repeat)
+- The case: NorthRiver Holdings (real estate) from Lesson 1. On screen: Sarah Chen, CFO (the CFO room, E0: three questions, her voice), and the team meeting in D2 (Sarah, Diana from leasing, Henrik from finance, Marcus from property ops with Anita's know-how, Lin from IT; four of them speak).
+- The running example: vendor invoice processing (deck slide 7). The baseline is 3 h x 800 x 12 x $80 + 11% rework = $2.56M a year. Savings are about $2.18M (the 0.5 h estimate has the 25% buffer inside). The investment is $120K ($20K build, $60K licenses, $40K training and change management). Break-even falls in month 2. Its KPIs: invoices per person each week, dollars saved, approval errors under 2%. B2k's KPI board uses a support-ticket routing tool.
+- Key terms as taught:
+  - the Last Mile (81 trained / 8 adopt); Pilot Purgatory (88%, five causes, ROI fixes governance and KPIs);
+  - the ROI hypothesis (cost baseline, savings or uplift, investment, break-even month: "or you have a wish list");
+  - leading / lagging / guardrail KPIs; best / base / worst ("headline = base case, footnote = the band"); one buffer rule: inside the estimates (25% on hours with the tool, 30% on build);
+  - eight qualitative categories; three patterns (risk reduction, employee experience, optionality); the executive sentence's four parts (today-state, intervention, expected delta, calibration);
+  - Copilot in Excel model prompt; skeptical-CFO red team.
+- The learner hands in: their own top opportunity's model (G1 baseline, G2 break-even, G3 three KPIs), a one-page memo started for a different opportunity (H2), and red-team notes (H3). All go into the home practice m2l5-homework-roi (PDF to Blossom), which adds two more models.
+- The next lesson (L6, roadmap and pitch) should not re-teach the four ROI parts, the KPIs, the range or the red team. It uses them: "pain in dollars, opportunity in months, action with a name", and the one-sentence ROI per opportunity and the break-even month on the investment slide.
+- Also in the lesson: a game (C3 "The Break-even Run", Godot on Dor's runner) and the live AI coach (eai-m2l5-coach).

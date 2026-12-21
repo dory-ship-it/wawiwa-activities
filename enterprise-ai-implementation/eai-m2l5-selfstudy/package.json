@@ -15,7 +15,10 @@
     "test:scorm": "node tools/walk.mjs --scorm",
     "test:review": "node tools/test-review.mjs",
     "shots": "node tools/shots.mjs",
-    "package": "node tools/package-scorm.mjs"
+    "package": "node tools/package-scorm.mjs",
+    "test:coach": "node tools/test-coach.mjs",
+    "test:coach-live": "node tools/test-coach-live.mjs",
+    "check:rules": "node tools/check-rules.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^24.0.0"
