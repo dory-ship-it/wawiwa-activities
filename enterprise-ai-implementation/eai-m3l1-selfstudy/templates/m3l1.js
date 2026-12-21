@@ -8,9 +8,9 @@
 //                    "Permitted? Not asked yet"; when all are lit the sentence lands.
 //   doors (D1)       the four levels as four doors; opening each shows the level and who must sign (see below).
 // Words: every string is in the content (screen fields); motion stops with prefers-reduced-motion and on a revisit.
-import { h, reducedMotion } from '../src/util.js?v=bc7c145d';
-import { icon } from '../src/icons.js?v=bc7c145d';
-import { frame } from '../src/templates/stage.js?v=bc7c145d';
+import { h, reducedMotion } from '../src/util.js?v=68e51466';
+import { icon } from '../src/icons.js?v=68e51466';
+import { frame } from '../src/templates/stage.js?v=68e51466';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 
@@ -247,7 +247,7 @@ export const approverMap = {
 // the lesson, what is still to add, and a box to write in; then the checklist before submitting (slide 40). Word opens
 // this HTML as a document in Print Layout; the learner edits it, saves it, and hands it in (or saves it as a PDF).
 // downloadCard(ctx) is used by H2 (the card's "Download my card", through the kit's registerCardFile) and by H3.
-import { registerCardFile } from '../src/templates/caseCard.js?v=bc7c145d';
+import { registerCardFile } from '../src/templates/caseCard.js?v=68e51466';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function downloadCard(ctx) {
   const C = ctx.content.card, F = ctx.content.cardFile || {};

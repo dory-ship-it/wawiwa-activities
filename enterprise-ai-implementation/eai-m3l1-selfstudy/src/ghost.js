@@ -29,8 +29,8 @@
 // Timing: in ~150 ms, then per step a 450 ms move, a tap with a ripple, a short hold; out by 3 s.
 // Any pointer or key input stops it at once. prefers-reduced-motion: no motion, a static hand and
 // arrow at the first target for 3 s.
-import { h, reducedMotion } from './util.js?v=bc7c145d';
-import { glyph } from './icons.js?v=bc7c145d';
+import { h, reducedMotion } from './util.js?v=68e51466';
+import { glyph } from './icons.js?v=68e51466';
 
 const SETTLE = 600, IDLE = 8000, STATIC = 3000;
 const MOVE = 450, TAP = 140, HOLD = 260, IN = 150, OUT = 200;
@@ -112,7 +112,7 @@ export function targetSteps(scope, target) {
 // delay: ms before the first play on arrival (FX6: O2 waits for its build-up)
 // kit 0.2.0: auto false (from the engine: not the first screen of its type in the lesson) = no play on arrival and
 // no idle timer; "Show me how" is shown from the start and plays the demo on demand.
-export function createGhost(stage, { ui, steps, restore = null, seen = false, auto = true, chip = null, onPlay = () => {}, delay = null }) {
+export function createGhost(stage, { ui, steps, restore = null, seen = false, auto = true, chip = null, onPlay = () => {}, delay = null, pointOnly = false }) {
   let timer = null, played = false, cancelled = false;
   const button = h('button', { class: 'w-showme', type: 'button', hidden: auto, dataset: { action: 'showMe' } }, glyph('g-hand', { size: 24.32 }), h('span', {}, ui.buttons.showMe));
   const reveal = () => { if (!cancelled) button.hidden = false; };
@@ -130,7 +130,7 @@ export function createGhost(stage, { ui, steps, restore = null, seen = false, au
     document.removeEventListener('keydown', idleReset, true);
     onPlay();
     stopGhost();
-    active = run(stage, steps(), restore, chip);
+    active = run(stage, steps(), restore, chip, pointOnly);
   }
   if (!auto) {
     // kit 0.2.0: not the first screen of its type: "Show me how" only, on demand (no play on arrival, no idle timer)
@@ -167,7 +167,7 @@ async function typeInto(el, text, stopped) {
 }
 
 // One run of the demo. Returns { stop }.
-function run(stage, list, restore, chipOf) {
+function run(stage, list, restore, chipOf, pointOnly = false) {
   let acted = false;
   const chip = typeof chipOf === 'function' ? chipOf() : chipOf; // (a function: the chip of the moment, S07)
   const targets = list.filter((s) => (s.el && s.el.isConnected) || (s.point && s.point()));
@@ -234,10 +234,9 @@ function run(stage, list, restore, chipOf) {
       if (carried) anim(carried.el, [{ transform: shift(from) }, { transform: shift(to) }], { duration: move, easing });
       await anim(hand, [{ opacity: 1, transform: place(from) }, { opacity: 1, transform: place(to) }], { duration: move, easing: step.slow ? 'ease-in-out' : easing });
       if (done) return;
-      // kit 0.3.18 (Noy, DM M4 L1, 20 Dec 2026: "the hand only needs to show where to click, not really click; it makes an
-      // unclear jump"): by default the hand points and holds; it neither presses nor changes the screen. A step that types a
-      // demo text still does (type), and a lesson may opt a step back in with `act: true`.
-      const acts = step.act === true || !!step.type;
+      // kit 0.3.20 (Noy, 21 Dec 2026: point-only is NOT the default, only where she asked): the hand presses and acts as before;
+      // screen.ghost.act false (pointOnly) or a step's act false: it points and holds, no press, no screen change. A typing step still types.
+      const acts = !!step.type || (!pointOnly && step.act !== false);
       if (!step.sweep && acts) {
         anim(ripple, [{ opacity: 0.55, transform: 'scale(.4)' }, { opacity: 0, transform: 'scale(1.6)' }], { duration: 420, easing: 'ease-out' });
         await anim(hand, [{ transform: place(to) + ' scale(1)' }, { transform: place(to) + ' scale(.88)' }, { transform: place(to) + ' scale(1)' }], { duration: TAP });
