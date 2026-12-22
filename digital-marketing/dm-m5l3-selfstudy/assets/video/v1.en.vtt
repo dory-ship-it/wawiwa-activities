@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:03.580
+This is the code behind
+the example clinic's page.
+
+2
+00:00:04.540 --> 00:00:08.420
+Two tools test it, and each
+one asks a different question.
+
+3
+00:00:13.420 --> 00:00:16.820
+The first tool is validator.schema.org.
+
+4
+00:00:17.260 --> 00:00:20.420
+It checks the markup against
+the Schema.org vocabulary.
+
+5
+00:00:21.300 --> 00:00:24.260
+You paste a web address or
+the code, and run the test.
+
+6
+00:00:25.160 --> 00:00:30.580
+The clinic's code holds two items,
+a Physiotherapy business and an FAQ page.
+
+7
+00:00:30.920 --> 00:00:33.520
+Zero errors, and zero warnings.
+
+8
+00:00:34.320 --> 00:00:38.060
+Open one item to see every
+property the validator read.
+
+9
+00:00:39.760 --> 00:00:41.340
+Now the same code with one mistake.
+
+10
+00:00:42.000 --> 00:00:43.660
+The word phone replaces telephone.
+
+11
+00:00:44.720 --> 00:00:45.720
+Run the test again.
+
+12
+00:00:46.620 --> 00:00:48.140
+The validator marks the line.
+
+13
+00:00:48.620 --> 00:00:51.820
+The property phone is not
+recognised by the schema.
+
+14
+00:00:54.320 --> 00:00:56.420
+A search engine would ignore that line.
+
+15
+00:00:57.000 --> 00:00:58.800
+This is the most common kind of error,
+
+16
+00:00:59.300 --> 00:01:02.200
+a property name that does
+not exist in the vocabulary.
+
+17
+00:01:03.100 --> 00:01:04.280
+To find the right name,
+
+18
+00:01:04.520 --> 00:01:09.740
+look it up on the type's page at
+schema.org, here, LocalBusiness.
+
+19
+00:01:12.940 --> 00:01:17.200
+Google's own test, the Rich Results
+Test, answers a different question.
+
+20
+00:01:17.840 --> 00:01:20.780
+Which Google search
+features can this page get?
+
+21
+00:01:21.520 --> 00:01:23.740
+Paste the same code, and test it.
+
+22
+00:01:24.640 --> 00:01:28.560
+It finds two valid items,
+Local business and Organization.
+
+23
+00:01:31.060 --> 00:01:31.940
+Notice what is missing.
+
+24
+00:01:32.920 --> 00:01:38.180
+The validator accepted the FAQ page,
+but Google's test no longer lists it,
+
+25
+00:01:38.180 --> 00:01:43.500
+because Google stopped showing
+FAQ rich results in May 2026.
+
+26
+00:01:45.200 --> 00:01:46.760
+Two tests, two questions.
+
+27
+00:01:47.500 --> 00:01:50.600
+The validator asks whether the
+code follows the vocabulary.
+
+28
+00:01:51.480 --> 00:01:55.000
+Google's test asks which
+features the page can get.

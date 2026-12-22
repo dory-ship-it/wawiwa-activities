@@ -1,0 +1,4530 @@
+{
+  "$comment": "DM Module 5 Lesson 3 self-study lesson (Advanced Optimisation). ALL learner-facing text. Board approved by Noy 21 Dec 2026 (planning/BOARD.md); sketches approved the same day. Built chapter by chapter.",
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "dm-m5l3-selfstudy",
+    "code": "M5L3",
+    "program": "Digital Marketing Specialist",
+    "module": "Module 5",
+    "title": "Advanced Optimisation",
+    "lang": "en",
+    "dir": "ltr",
+    "contentVersion": "Chapters 1 to 7 build, 21 Dec 2026, kit 0.3.20",
+    "pilot": true,
+    "slice": [
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5",
+      "W1",
+      "P1",
+      "P2",
+      "A1",
+      "A2",
+      "WB1",
+      "A4",
+      "W2",
+      "B1",
+      "B2",
+      "B2P",
+      "B3a",
+      "B3",
+      "V1",
+      "B4",
+      "B5",
+      "WB2",
+      "W3",
+      "C1",
+      "V2",
+      "C3",
+      "C4",
+      "G1",
+      "W4",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "W5",
+      "E1a",
+      "E1",
+      "E2",
+      "WB3",
+      "W6",
+      "F1",
+      "F2",
+      "WB4",
+      "F3",
+      "F4",
+      "HS",
+      "R",
+      "END"
+    ],
+    "completion": {
+      "rule": "finish",
+      "passMark": 70
+    },
+    "lmsReport": {
+      "skip": []
+    }
+  },
+  "ui": {
+    "pilotCopy": true,
+    "buttons": {
+      "check": "Check",
+      "hint": "Hint",
+      "continue": "Continue",
+      "open": "Open the workbook",
+      "play": "Play video",
+      "replay": "Replay segment",
+      "close": "Close",
+      "resume": "Resume",
+      "startOver": "Start over",
+      "cancel": "Cancel",
+      "captionsOn": "Captions on",
+      "captionsOff": "Captions off",
+      "transcript": "Transcript",
+      "yes": "Yes",
+      "startLesson": "Start the lesson",
+      "showMe": "Show me how",
+      "openWorkbook": "Open the workbook",
+      "explore": "Explore",
+      "done": "Done",
+      "canAnswer": "Done",
+      "gap": "Not yet",
+      "allDimensions": "All dimensions",
+      "nextItem": "Next: {name}",
+      "no": "No",
+      "nextQuestion": "Next question",
+      "finishCheck": "Finish the check",
+      "nextAnswer": "Next answer",
+      "retake": "Retake now",
+      "backToCheck": "Back to the check",
+      "openHomework": "Open the home practice",
+      "nextRound": "Next round",
+      "nextStage": "Show the next stage",
+      "nextSentence": "Show the next sentence",
+      "send": "Send",
+      "fillColumn": "Fill this column",
+      "notYet": "Not yet"
+    },
+    "attempts": {
+      "label": "Attempt {i} of {n}"
+    },
+    "ghost": {
+      "pickOne": "Pick one",
+      "pickTwo": "Pick two"
+    },
+    "header": "Lesson 1 · The World of AI and the New Marketer",
+    "moduleMap": {
+      "today": "Today",
+      "clickToOpen": "Click to open",
+      "label": "Module 5",
+      "status": {
+        "done": "done",
+        "today": "today, current",
+        "next": "to come"
+      }
+    },
+    "feedback": {
+      "correctPrefix": "Correct.",
+      "wrongPrefix": "Not quite.",
+      "oneOfTwo": "One of two.",
+      "revealed": "Not quite. Here is the right answer.",
+      "revealedPlaces": "Here are the right places.",
+      "allPlaced": "Every card is in its place.",
+      "allPlacedNow": "Every card is in its place now.",
+      "changeRed": "Change the red ones, then Check.",
+      "srCorrect": "Correct answer.",
+      "srWrong": "Incorrect answer.",
+      "srWrongFinal": "Incorrect answer.",
+      "srNeutral": "Answer recorded."
+    },
+    "footer": {
+      "previous": "Previous",
+      "next": "Next",
+      "locked": {
+        "single": "Next, locked until you check your answer",
+        "video": "Next, locked until the video ends and every stop is answered",
+        "openWorkbook": "Next, locked until you open the workbook",
+        "default": "Next, locked until you finish this screen",
+        "homeStop": "Next, locked until you open the home practice",
+        "last": "Next, locked: this is the last screen of the lesson",
+        "goals": "Next, locked until you open all five goals",
+        "openTable": "Next, locked until you open every column",
+        "explorer": "Next, locked until you open every card",
+        "sortDeck": "Next, locked until every card is placed",
+        "stages": "Next, locked until you see every step",
+        "revealGame": "Next, locked until you find every pair and see them all",
+        "quiz": "Next, locked until every sentence is answered",
+        "dimensionMap": "Next, locked until you open all six steps",
+        "adDeciders": "Next, locked until you open all three deciders",
+        "fields": "Next, locked until every row has its card and is checked",
+        "flags": "Next, locked until you place both flags and check"
+      },
+      "need": {
+        "single": "Choose an answer, then Check.",
+        "video": "Watch to the end to continue.",
+        "stop": "Answer the question to go on.",
+        "openWorkbook": "Open the workbook to continue.",
+        "default": "Finish this screen to continue.",
+        "homeStop": "Open the home practice to continue.",
+        "goals": "Open all five goals to continue.",
+        "openTable": "Open every column to continue.",
+        "explorer": "Open every card to continue.",
+        "sortDeck": "Place every card to continue.",
+        "stages": "Show every step to continue.",
+        "revealGame": "Find every pair, then see them all.",
+        "quiz": "Answer every sentence to continue.",
+        "dimensionMap": "Open all six steps to continue.",
+        "adDeciders": "Open all three deciders to continue.",
+        "fields": "Choose a card for every row, then Check.",
+        "flags": "Place both flags, then Check."
+      },
+      "needCards": "Place {n} more cards.",
+      "needCards1": "Place the last card.",
+      "upNext": "Up next: {what}",
+      "upNextChapter": "Up next: Chapter {n}, {title}",
+      "needLeft": "{n} more to go.",
+      "needLeft1": "One more to go.",
+      "needTiles": "Open {n} more cards.",
+      "needTiles1": "Open the last card.",
+      "needTabs": "Open every tab first"
+    },
+    "marks": {
+      "yours": "Your answer",
+      "right": "Right answer"
+    },
+    "checkWhy": {
+      "pick": "Pick {n} first",
+      "one": "Choose one first",
+      "fields": "Fill every row first",
+      "red": "Change the red ones first",
+      "reply": "Choose a reply first",
+      "row": "Click a row first"
+    },
+    "progress": {
+      "card": "Card {i} of {n}",
+      "deck": "{i} of {n}",
+      "deckDone": "All {n} cards placed.",
+      "opened": "{i} of {n} opened",
+      "item": "{i} of {n}",
+      "question": "Question {i} of {n}",
+      "round": "Round {i} of {n}",
+      "turn": "Question {i} of {n}"
+    },
+    "drag": {
+      "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+      "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+      "chosen": "{target} chosen. Press Enter to drop.",
+      "cancelled": "Cancelled."
+    },
+    "video": {
+      "kicker": "Video",
+      "stopKicker": "Stop {i} of {n}",
+      "ccChip": "CC",
+      "guiding": "Guiding question:",
+      "play": "Play",
+      "pause": "Pause",
+      "controls": "Video controls",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "stopMarker": "Stop {i} at {t}",
+      "captions": "Captions",
+      "mute": "Mute",
+      "transcript": "Transcript",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "stopLabel": "Stop {i} of {n} · {title}",
+      "pausedAt": "Paused at {t}",
+      "resume": "Resume video",
+      "resumeLocked": "Resume video, locked until the answer is correct",
+      "seekLimit": "Answer the stop first. The video continues after the right answer.",
+      "seekAhead": "You can move ahead only to the part you have already watched.",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "speedMenu": "Playback speed",
+      "speedNormal": "Normal"
+    },
+    "rail": {
+      "label": "Chapters",
+      "openMenu": "Open chapters menu",
+      "steps": "Chapter steps",
+      "chapterOf": "Chapter {n} of {total}",
+      "stepStatus": {
+        "done": "done",
+        "current": "current step",
+        "next": "to come"
+      },
+      "dot": "{title}, {status}",
+      "status": {
+        "done": "complete",
+        "current": "in progress",
+        "locked": "not started",
+        "notInPilot": "coming in a later part"
+      },
+      "percent": "{p}%",
+      "done": "done",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen"
+    },
+    "saved": "Saved",
+    "notSaved": "Not saved",
+    "resumePrompt": "Welcome back. Pick up where you left off?",
+    "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+    "startOverLmsNote": "Answers already sent to your course record stay there.",
+    "videoResumeNote": "The video continues after the right answer.",
+    "sliceEnd": "End of the lesson.",
+    "newTabNote": "Opens in a new tab",
+    "smallScreenNote": "This lesson works best on a computer.",
+    "logoAlt": "Wawiwa",
+    "boot": {
+      "error": "The lesson could not load.",
+      "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+    },
+    "menu": {
+      "title": "Chapters",
+      "close": "Close chapters menu",
+      "kicker": "Module 4 · Lesson 1",
+      "complete": "{p}% complete",
+      "progressLabel": "Lesson progress",
+      "done": "Done",
+      "chapterLabel": "{title}, {status}",
+      "help": "Help",
+      "startOver": "Start over"
+    },
+    "coach": {
+      "open": "Open the coach",
+      "title": "Wawiwa AI Coach",
+      "close": "Close the coach",
+      "grip": "Move the coach. Arrow keys switch sides.",
+      "dockedLeft": "Coach on the left.",
+      "dockedRight": "Coach on the right.",
+      "lines": {
+        "idea": "Questions about this idea? Ask me.",
+        "practice": "Stuck? Ask me.",
+        "workbook": "Fill this part in the workbook, then come back here.",
+        "hello": "Hi, I'm here if you need me.",
+        "review": "Want to go over a question? Ask me.",
+        "locked": "No hints during the check."
+      },
+      "offlinePlaceholder": "Tips only for now",
+      "inputLabel": "Ask the coach",
+      "send": "Send",
+      "privacy": "Don't share personal info. The coach can make mistakes.",
+      "thinking": "The coach is thinking",
+      "cap": "That was your last live question for now.",
+      "hint": "Stuck? Ask me.",
+      "gotIt": "Got it",
+      "tipChip": "What do I do here?",
+      "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+      "demoOn": "O2",
+      "reviewQuestion": "Where do I start with this one?",
+      "locked": "No hints during the check. I'm back after you finish it.",
+      "openLocked": "Open the coach. Paused during the check.",
+      "frameTitle": "Wawiwa AI Coach chat"
+    },
+    "help": [
+      "Read the heading on each screen: it tells you what to do.",
+      "Feedback appears in a card under each task.",
+      "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+      "The videos and the audio stop for questions or have a transcript beside them.",
+      "Your place is saved. You can leave and come back."
+    ],
+    "dm": {
+      "$comment": "New UI copy for the DM lesson templates (pilotCopy, listed in planning/REPORT-P1.md).",
+      "rowClosed": "Click to see",
+      "rowOpen": "open",
+      "tileDone": "answered",
+      "tileLater": "In the workbook",
+      "chooseFirst": "Choose one first",
+      "boardLabel": "The four components",
+      "boardDone": "done",
+      "boardNow": "in progress",
+      "boardNext": "to come",
+      "visited": "explored",
+      "question": "The machine",
+      "values": "Possible values",
+      "insight": "What it left for you",
+      "dimensions": "Steps",
+      "mapHint": "Pick a step",
+      "opened": "opened",
+      "where": "Where the answer lives",
+      "newTab": "Opens in a new tab",
+      "seen": "I have seen this",
+      "example": "Example",
+      "youReply": "You",
+      "client": "Client",
+      "rightReply": "The right reply",
+      "caseFile": "Case file",
+      "yourAnswer": "Your answer",
+      "salesNeeded": "Sales you need",
+      "fewer": "One sale fewer",
+      "more": "One sale more",
+      "noCost": "no media cost",
+      "research": "Your research",
+      "plan": "The work plan",
+      "comesFrom": "Where it comes from",
+      "yourView": "Your view",
+      "filled": "filled",
+      "hiddenCell": "Click to see",
+      "showCase": "Show the case",
+      "backToAnswer": "Back to the answer",
+      "done": "done"
+    },
+    "chooseCard": "Choose a card",
+    "audio": {
+      "play": "Play",
+      "pause": "Pause",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "transcript": "Transcript",
+      "captions": "Captions",
+      "now": "Now",
+      "voiceA": "Voice one",
+      "voiceB": "Voice two",
+      "controls": "Audio controls",
+      "seekAhead": "You can move ahead only to the part you have already heard."
+    },
+    "call": {
+      "answer": "Answer",
+      "ringing": "Incoming call",
+      "talking": "On the call",
+      "ended": "Call ended",
+      "again": "Listen again",
+      "transcript": "What the client says"
+    },
+    "sound": {
+      "mute": "Mute sounds",
+      "unmute": "Sound on",
+      "$comment": "pilotCopy (Noy, 26 Nov 2026): the bar's sound button on a screen with a sound effect (the CALL ring). Its name is \"mute\" with aria-pressed; the tooltip says what a click does now."
+    }
+  },
+  "links": {
+    "workbook": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m5l3-class/",
+    "homework": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m5l3-home/"
+  },
+  "tooltips": {},
+  "characters": {},
+  "chapters": [
+    {
+      "id": "ch1",
+      "n": 0,
+      "title": "Opening",
+      "photo": {
+        "src": "assets/covers/dm.jpg",
+        "position": "100% 30%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "The course cover (a kit asset since 0.3.9)"
+      },
+      "screens": [
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch2",
+      "n": 1,
+      "title": "Business profile",
+      "photo": {
+        "src": "assets/img/m5l3/w1-business-profile.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 356101); prompt and QA in planning/PHOTOS.md"
+      },
+      "screens": [
+        "W1",
+        "P1",
+        "P2",
+        "A1",
+        "A2",
+        "WB1",
+        "A4"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch3",
+      "n": 2,
+      "title": "Structured data",
+      "screens": [
+        "W2",
+        "B1",
+        "B2",
+        "B2P",
+        "B3a",
+        "B3",
+        "V1",
+        "B4",
+        "B5",
+        "WB2"
+      ],
+      "inSlice": true,
+      "pauseMarker": null,
+      "photo": {
+        "src": "assets/img/m5l3/w2-structured-data.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 709944); planning/PHOTOS.md (the wall extended upward to 16:9)"
+      }
+    },
+    {
+      "id": "ch4",
+      "n": 3,
+      "title": "One original",
+      "screens": [
+        "W3",
+        "C1",
+        "V2",
+        "C3",
+        "C4",
+        "G1"
+      ],
+      "inSlice": true,
+      "pauseMarker": null,
+      "photo": {
+        "src": "assets/img/m5l3/w3-one-original.jpg",
+        "position": "100% 100%",
+        "temp": false,
+        "place": "left-upper",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 984346); the plain table stretched left and up to 16:9; planning/PHOTOS.md"
+      }
+    },
+    {
+      "id": "ch5",
+      "n": 4,
+      "title": "Test first",
+      "screens": [
+        "W4",
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "inSlice": true,
+      "pauseMarker": null,
+      "photo": {
+        "src": "assets/img/m5l3/w4-test-first.jpg",
+        "position": "100% 100%",
+        "temp": false,
+        "place": "left-upper",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 205756); the planner blurred (no writing), the wall stretched left and up; planning/PHOTOS.md"
+      }
+    },
+    {
+      "id": "ch6",
+      "n": 5,
+      "title": "AI, checked",
+      "screens": [
+        "W5",
+        "E1a",
+        "E1",
+        "E2",
+        "WB3"
+      ],
+      "inSlice": true,
+      "pauseMarker": null,
+      "photo": {
+        "src": "assets/img/m5l3/w5-ai-checked.jpg",
+        "position": "100% 100%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 816890, 16:9); the wall stretched left and up; planning/PHOTOS.md"
+      }
+    },
+    {
+      "id": "ch7",
+      "n": 6,
+      "title": "Your site",
+      "screens": [
+        "W6",
+        "F1",
+        "F2",
+        "WB4",
+        "F3",
+        "F4",
+        "HS",
+        "R",
+        "END"
+      ],
+      "inSlice": true,
+      "pauseMarker": null,
+      "photo": {
+        "src": "assets/img/m5l3/w6-checklist.jpg",
+        "position": "100% 100%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 317285, 16:9, scaled to 1920x1080); hands ticking a printed checklist, the left half a calm wall; planning/PHOTOS.md"
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "O1",
+      "chapter": "ch1",
+      "template": "title",
+      "step": {
+        "verb": "Start"
+      },
+      "presentation": true,
+      "instruction": "Advanced Optimisation",
+      "kicker": "Module 5 · Lesson 3",
+      "sub": "Advanced optimisation and ongoing SEO",
+      "quote": "“Get to the advanced stage only after all the basic, technical SEO is done.”",
+      "start": "startLesson",
+      "layout": "title",
+      "sources": [
+        "deck s1"
+      ],
+      "coach": {
+        "kind": "hello",
+        "tip": "Today is for when the basics are done. Have your site and your Lesson 2 report open.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "O2",
+      "chapter": "ch1",
+      "template": "moduleMap",
+      "step": {
+        "verb": "Start"
+      },
+      "presentation": true,
+      "eyebrow": "Where you are",
+      "instruction": "Lesson 3 of Module 5 is a self-study lesson",
+      "cue": false,
+      "layout": "wide",
+      "stations": [
+        {
+          "id": "l1",
+          "n": "01",
+          "kicker": "Lesson 1",
+          "status": "done",
+          "format": "With the trainer",
+          "text": "How Search Works. A connected site, tagged pages."
+        },
+        {
+          "id": "l2",
+          "n": "02",
+          "kicker": "Lesson 2",
+          "status": "done",
+          "format": "With the trainer",
+          "text": "Keywords and the Console. Your keyword plan and your first monthly report."
+        },
+        {
+          "id": "l3",
+          "n": "03",
+          "kicker": "Lesson 3",
+          "status": "today",
+          "open": true,
+          "format": "Self-study",
+          "text": "Today. The business profile, structured data, duplicates, a PPC test, AI for SEO."
+        },
+        {
+          "id": "l4",
+          "n": "04",
+          "kicker": "Lesson 4",
+          "status": "next",
+          "format": "With the trainer",
+          "text": "Inside the Answer. It opens the structured data you validate today."
+        }
+      ],
+      "sources": [
+        "deck s3",
+        "M5 L2 deck s3",
+        "M5 L4 deck s3"
+      ],
+      "coach": {
+        "kind": "hello",
+        "tip": "Lessons 1 and 2 built the basics. Lesson 4 picks up what you validate today.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      }
+    },
+    {
+      "id": "O3",
+      "chapter": "ch1",
+      "template": "checkSheet",
+      "step": {
+        "verb": "Check",
+        "icon": "help-circle"
+      },
+      "minutes": 3,
+      "context": "The basics come first",
+      "instruction": "Are the basics done on your site?",
+      "lead": "Check each row on your own site, the way the sheet says. Then set its status.",
+      "sheet": {
+        "file": "M5 SEO checklist.xlsx",
+        "tab": "the basics",
+        "cols": [
+          "Item",
+          "What to check",
+          "Status"
+        ]
+      },
+      "rows": [
+        {
+          "n": 1,
+          "item": "Analytics tag",
+          "how": "Analytics, Realtime: you see your own visit."
+        },
+        {
+          "n": 2,
+          "item": "Search Console, sitemap",
+          "how": "Sitemaps: status success, pages discovered."
+        },
+        {
+          "n": 3,
+          "item": "SEO plugin",
+          "how": "Yoast, Rank Math or All in One SEO: configured?"
+        },
+        {
+          "n": 4,
+          "item": "Titles and descriptions",
+          "how": "Every main page: titles about 65 characters, descriptions about 120."
+        },
+        {
+          "n": 5,
+          "item": "Headings and alt text",
+          "how": "One H1 per page; every image described."
+        }
+      ],
+      "statuses": {
+        "done": "Done",
+        "gap": "Not yet"
+      },
+      "closing": {
+        "keyLine": "Get to the advanced stage only after all the basic, technical SEO is done.",
+        "ifGap": "Row {rows}: finish it from Lesson 2. Today’s examples work on the example clinic.",
+        "ifGapMany": "Rows {rows}: finish them from Lesson 2. Today’s examples work on the example clinic."
+      },
+      "needLabel": "Set a status on every row first",
+      "pilotCopy": [
+        "lead",
+        "closing.ifGap",
+        "needLabel",
+        "closing.ifGapMany"
+      ],
+      "sources": [
+        "deck s1, s55",
+        "student file: M5 SEO checklist rows 2-27 (Item, What to check, Status)"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Mark each item honestly. A gap tells you what to finish from Lesson 2.",
+        "tipDrafted": true
+      },
+      "tracking": [],
+      "words": {
+        "max": 110,
+        "why": "The course’s own SEO checklist rows with their “what to check” lines (student file)"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "ghost": {
+        "act": false
+      },
+      "photo": {
+        "src": "assets/img/m5l3/o3-site-check.jpg",
+        "position": "50% 50%",
+        "temp": false,
+        "place": "center",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 519231); planning/PHOTOS.md"
+      },
+      "styles": [
+        "white-close"
+      ]
+    },
+    {
+      "id": "O4",
+      "chapter": "ch1",
+      "template": "openTable",
+      "step": {
+        "verb": "Explore"
+      },
+      "context": "Where today sits",
+      "instruction": "Where this lesson fits in your course",
+      "lead": "Click each column to see where today fits.",
+      "columns": [
+        {
+          "id": "have",
+          "n": 1,
+          "name": "You bring",
+          "open": true,
+          "lines": [
+            {
+              "lead": "Lesson 1:",
+              "text": "a connected, tagged site"
+            },
+            {
+              "lead": "Lesson 2:",
+              "text": "a keyword plan for every page"
+            },
+            {
+              "lead": "Lesson 2:",
+              "text": "your first monthly report"
+            }
+          ]
+        },
+        {
+          "id": "adds",
+          "n": 2,
+          "name": "Today you add",
+          "count": "5 things",
+          "lines": [
+            "A complete business profile",
+            "Structured data, tested in the real validators",
+            "Duplicate content and multilingual sites",
+            "PPC to test keywords, and a strategy",
+            "AI for SEO, checked"
+          ]
+        },
+        {
+          "id": "feeds",
+          "n": 3,
+          "name": "Where it goes",
+          "count": "2 next steps",
+          "lines": [
+            {
+              "lead": "Lesson 4:",
+              "text": "being cited in AI answers. It opens your validated markup."
+            },
+            {
+              "lead": "Module 6:",
+              "text": "Google Ads. It asks for your test phrase."
+            }
+          ]
+        }
+      ],
+      "words": {
+        "max": 100,
+        "why": "Slide 3 kept word for word (CRS-10), its heading changed (CPY-30)"
+      },
+      "sources": [
+        "deck s3, s57",
+        "M5 L4 deck s57"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Open your site, its Search Console and your Lesson 2 report now. The workbook stops use them.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "blur"
+      },
+      "photo": false,
+      "styles": [
+        "tinted-heads"
+      ]
+    },
+    {
+      "id": "O5",
+      "chapter": "ch1",
+      "template": "goals",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "eyebrow": "What you leave with",
+      "instruction": "By the end of today you can",
+      "deliverable": {
+        "label": "You leave with",
+        "icon": "write",
+        "text": "A site that machines read correctly. A complete profile, structured data that passes both tests, one phrase to test, three findings on your site."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "label": "Profile",
+          "text": "Complete and check a Google Business Profile."
+        },
+        {
+          "id": "g2",
+          "label": "Schema",
+          "text": "Explain Schema.org structured data in JSON-LD, and test it in two validators."
+        },
+        {
+          "id": "g3",
+          "label": "Duplicates",
+          "text": "Handle duplicate content with a canonical tag, and multilingual pages with hreflang."
+        },
+        {
+          "id": "g4",
+          "label": "Test, then choose",
+          "text": "Use a small PPC budget to test a keyword before a long SEO effort. Choose between a long-tail and a focused keyword strategy."
+        },
+        {
+          "id": "g5",
+          "label": "AI, checked",
+          "text": "Use AI for keyword research and drafts, and check what it says."
+        }
+      ],
+      "sources": [
+        "deck s4, s5"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Six goals, in the order clients ask about them.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/m5l3/o5-office.jpg",
+        "position": "50% 50%",
+        "place": "left-middle",
+        "temp": false,
+        "source": "Generated for this lesson (Z-Image Turbo), round 1 proposals; planning/PHOTOS.md"
+      }
+    },
+    {
+      "id": "W1",
+      "chapter": "ch2",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "2",
+      "instruction": "Business profile",
+      "lead": "Your business on Search and Maps, and the four habits that keep it right.",
+      "points": [
+        {
+          "icon": "search"
+        },
+        {
+          "icon": "speech"
+        },
+        {
+          "icon": "check"
+        }
+      ],
+      "sources": [
+        "deck s2"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "A free listing on Search and Maps, and four habits that keep it right.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "P1",
+      "chapter": "ch2",
+      "template": "pictureSteps",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "eyebrow": "How this lesson works",
+      "instruction": "First an example, then yours",
+      "more": "nextStage",
+      "steps": [
+        {
+          "n": 1,
+          "text": "See each step on an example business.",
+          "image": {
+            "src": "assets/img/m5l3/p1-listing.png",
+            "alt": "The example clinic’s listing on Google.",
+            "position": "50% 0%",
+            "size": "cover"
+          }
+        },
+        {
+          "n": 2,
+          "text": "Do it on your own business, in the workbook.",
+          "image": {
+            "src": "assets/img/m5l3/class-practice-page.png",
+            "alt": "The practice page of this lesson.",
+            "position": "8% 12%",
+            "size": "150%"
+          }
+        },
+        {
+          "n": 3,
+          "text": "Check it in the real tool.",
+          "image": {
+            "src": "assets/img/m5l3/p1-validator.png",
+            "alt": "The Schema Markup Validator with the example clinic’s code.",
+            "position": "0% 0%",
+            "size": "160%"
+          }
+        }
+      ],
+      "keyLine": "An example can show the mistakes, and its code can be broken safely.",
+      "ground": {
+        "kind": "deep"
+      },
+      "pilotCopy": [
+        "steps",
+        "keyLine"
+      ],
+      "sources": [
+        "trainer guide, Screenshot status",
+        "student file: Clearview Physio structured data"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Every step comes first on the example clinic, then on your own business.",
+        "tipDrafted": true
+      },
+      "tracking": []
+    },
+    {
+      "id": "P2",
+      "chapter": "ch2",
+      "template": "factCard",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "pill": "Now, the example",
+      "instruction": "Clearview Physio",
+      "note": "A practice clinic made for this course: not a real business.",
+      "facts": [
+        {
+          "icon": "map-pin",
+          "text": "14 Harbour Street, London E1 6AN"
+        },
+        {
+          "icon": "phone",
+          "text": "+44 20 7946 0123"
+        },
+        {
+          "icon": "clock",
+          "text": "Mon to Fri, 08:00 to 19:00"
+        }
+      ],
+      "keyLine": "Its profile, its reviews and its code come next.",
+      "ground": {
+        "kind": "full"
+      },
+      "photo": {
+        "src": "assets/img/m5l3/p2-clinic-knee.jpg",
+        "position": "0% 50%",
+        "place": "left-middle",
+        "temp": false,
+        "source": "Generated for this lesson (Z-Image Turbo, seed 824285); planning/PHOTOS.md"
+      },
+      "pilotCopy": [
+        "note",
+        "keyLine"
+      ],
+      "sources": [
+        "student file: Clearview Physio structured data",
+        "M5 L4 deck s29"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Clearview Physio is made up for practice. Its four facts come back as code later.",
+        "tipDrafted": true
+      },
+      "tracking": []
+    },
+    {
+      "id": "A1",
+      "chapter": "ch2",
+      "template": "captureSpots",
+      "step": {
+        "verb": "Explore"
+      },
+      "context": "A real local search, 28 September 2026",
+      "instruction": "Why every local business needs one",
+      "intro": "Click each number on the search.",
+      "capture": {
+        "src": "assets/img/m5l3/a1-places-pack.png",
+        "alt": "A Google search for a sports physiotherapy clinic in London: sponsored places, the places pack with stars, buttons and a map.",
+        "url": "google.com/search?q=sports+physiotherapy+clinic+london",
+        "ratio": "898 / 594"
+      },
+      "spots": [
+        {
+          "n": 1,
+          "x": 85,
+          "y": 92,
+          "title": "Visibility in local searches",
+          "text": "It shows to people searching for businesses like yours, on Search and on Maps.",
+          "crop": {
+            "src": "assets/img/m5l3/a1-visibility.png",
+            "alt": "The map with the clinics’ pins."
+          }
+        },
+        {
+          "n": 2,
+          "x": 24,
+          "y": 31,
+          "title": "A higher click rate",
+          "text": "The listing can sit above the organic results: searchers see it first.",
+          "crop": {
+            "src": "assets/img/m5l3/a1-above.png",
+            "alt": "Sponsored places at the top of the results."
+          }
+        },
+        {
+          "n": 3,
+          "x": 30,
+          "y": 88,
+          "title": "Reviews that build trust",
+          "text": "The stars and the reviews sit on the listing, for every searcher to read.",
+          "crop": {
+            "src": "assets/img/m5l3/a1-reviews.png",
+            "alt": "The stars and the number of reviews."
+          }
+        },
+        {
+          "n": 4,
+          "x": 52,
+          "y": 86,
+          "title": "Insights",
+          "text": "How people found the listing and what they did: calls, directions, website visits.",
+          "crop": {
+            "src": "assets/img/m5l3/a1-insights.png",
+            "alt": "The Website and Directions buttons."
+          }
+        }
+      ],
+      "needLabel": "Open all four numbers first",
+      "pilotCopy": [
+        "intro",
+        "needLabel"
+      ],
+      "sources": [
+        "deck s6 (real capture, 28 Sep 2026), s7 and notes"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Click each number and read the reason beside the search.",
+        "tipDrafted": true
+      },
+      "tracking": [],
+      "ground": {
+        "kind": "deep"
+      },
+      "ghost": {
+        "act": false
+      }
+    },
+    {
+      "id": "A2",
+      "chapter": "ch2",
+      "template": "habitFix",
+      "step": {
+        "verb": "Practice"
+      },
+      "context": "The example clinic",
+      "instruction": "Fix the four habits",
+      "lead": "Press the button on each habit. Watch what searchers see.",
+      "habits": [
+        {
+          "n": 1,
+          "short": "Name",
+          "part": "name",
+          "title": "The real name, exactly as on the site.",
+          "text": "No keywords in the name: Google can suspend the profile.",
+          "button": "Fix the name",
+          "field": {
+            "label": "Business name, in the profile",
+            "keep": "Clearview Physio",
+            "strike": "Best London Physiotherapist",
+            "after": "Clearview Physio"
+          }
+        },
+        {
+          "n": 2,
+          "short": "Details",
+          "part": "details",
+          "title": "As much information as possible.",
+          "text": "Categories, hours, services, the website.",
+          "button": "Add the details",
+          "field": {
+            "label": "Category and hours",
+            "strike": "No category · Hours not set",
+            "after": "Physiotherapist · Mon to Fri, 08:00 to 19:00"
+          }
+        },
+        {
+          "n": 3,
+          "short": "Photos",
+          "part": "photos",
+          "title": "High-quality photos and videos.",
+          "text": "Real ones: the place, the team at work, the room.",
+          "button": "Add real photos",
+          "field": {
+            "label": "Photos",
+            "strike": "2 photos, dark and blurred",
+            "after": "9 real photos of the clinic"
+          }
+        },
+        {
+          "n": 4,
+          "short": "Reviews",
+          "part": "reviews",
+          "title": "Reply to every review, promptly.",
+          "text": "Good: thank them by name. Bad: thank, acknowledge, offer to talk offline.",
+          "button": "Reply to every review",
+          "field": {
+            "label": "Reviews",
+            "strike": "3 waiting for a reply",
+            "after": "Every review has a reply"
+          }
+        }
+      ],
+      "listing": {
+        "label": "Google Maps · what searchers see",
+        "rating": "4.6",
+        "count": "(38)",
+        "address": "14 Harbour Street, London E1 6AN",
+        "buttons": [
+          "Website",
+          "Directions",
+          "Call"
+        ],
+        "hoursBefore": "Hours not listed",
+        "hoursAfter": "Open · Closes 19:00",
+        "reviewsAfter": "Response from the owner on every review",
+        "photos": [
+          "assets/img/m5l3/a2-photo-knee.jpg",
+          "assets/img/m5l3/a2-photo-2.jpg",
+          "assets/img/m5l3/a2-photo-shelf.jpg"
+        ],
+        "category": "Physiotherapist",
+        "reviewsBefore": "3 reviews waiting for a reply",
+        "photosBefore": [
+          "assets/img/m5l3/a2-photo-2.jpg",
+          "assets/img/m5l3/a2-photo-knee.jpg"
+        ]
+      },
+      "labels": {
+        "habit": "Habit {n} of {total}",
+        "address": "Address",
+        "hours": "Hours",
+        "reviews": "Reviews",
+        "mark": "Example screen, made for this lesson"
+      },
+      "doneTitle": "All four habits, fixed",
+      "keyLine": "The real name, every detail, real photos, a reply to every review.",
+      "needLabel": "Fix all four first",
+      "pilotCopy": [
+        "lead",
+        "habits.*.field",
+        "habits.*.button",
+        "listing",
+        "doneTitle",
+        "keyLine"
+      ],
+      "sources": [
+        "deck s8, s9 and notes, s10"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Read the habit, press its button, and watch the listing on the right change.",
+        "tipDrafted": true
+      },
+      "tracking": [],
+      "ground": {
+        "kind": "dots"
+      },
+      "ghost": {
+        "act": false
+      }
+    },
+    {
+      "id": "WB1",
+      "chapter": "ch2",
+      "template": "workbookStop",
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 15,
+      "instruction": "Workbook time · Part 1 of 4",
+      "line": "Real business: create or claim your profile at google.com/business. Fictional business: never create one; audit a real local competitor. Write three things to add or fix.",
+      "part": 1,
+      "handoff": {
+        "activity": "dm-m5l3-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 45,
+        "why": "Slide 9’s fork for a fictional business must be said (Google suspends it)"
+      },
+      "sources": [
+        "deck s9 and notes",
+        "class page section 1"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "Fictional business? Never create a profile for it. Audit a real competitor instead.",
+        "tipDrafted": true
+      },
+      "image": {
+        "src": "assets/img/m5l3/class-practice-page.png",
+        "alt": "The class practice page: profile, schema, and a site analysis.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m5l3-class (its first page), 21 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m5l3/wb-notebook.jpg",
+        "position": "50% 50%",
+        "place": "left-middle",
+        "temp": false,
+        "source": "Generated for this lesson (Z-Image Turbo), round 1 proposals; planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      }
+    },
+    {
+      "id": "A4",
+      "chapter": "ch2",
+      "template": "quiz",
+      "variant": "pair",
+      "locked": "quiz",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 3,
+      "hint": "Thank them by name and say what they liked. Never argue, never share the visit.",
+      "instruction": "Reply as if the next customer is reading",
+      "situations": [
+        {
+          "id": "bad",
+          "trackingId": "M5L3_A4_1",
+          "text": "Ben, one star: “Waited 25 minutes, nobody apologised.”",
+          "options": [
+            {
+              "id": "a",
+              "label": "Sorry you feel that way, but Mondays are busy and we were short of staff.",
+              "correct": false,
+              "feedback": "Not this one: it argues in public."
+            },
+            {
+              "id": "b",
+              "label": "Thank you for telling us, and sorry for the wait. Please call us so we can put this right.",
+              "correct": true,
+              "feedback": "Right: thanks, sorry, and an offer to talk."
+            },
+            {
+              "id": "c",
+              "label": "Sorry, Ben: your Tuesday 9 o’clock back assessment ran late.",
+              "correct": false,
+              "feedback": "Not this one: it shares private details."
+            }
+          ],
+          "test": "The example clinic’s profile"
+        },
+        {
+          "id": "good",
+          "trackingId": "M5L3_A4_2",
+          "text": "Anna, five stars: “My back is so much better. Thank you!”",
+          "options": [
+            {
+              "id": "a",
+              "label": "Thanks! Book online today and get 10% off.",
+              "correct": false,
+              "feedback": "Not this one: no name, and an advert."
+            },
+            {
+              "id": "b",
+              "label": "Thank you.",
+              "correct": false,
+              "feedback": "Not this one: no name, nothing she liked."
+            },
+            {
+              "id": "c",
+              "label": "Thank you, Anna! We are so glad your back is better.",
+              "correct": true,
+              "feedback": "Right: her name and what she liked."
+            }
+          ],
+          "test": "The example clinic’s profile"
+        }
+      ],
+      "taughtBy": "A2",
+      "pilotCopy": [
+        "situations"
+      ],
+      "sources": [
+        "deck s10 and notes (the bad review and its good answer)"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Read the review as the next customer would. Which reply would make you book?",
+        "tipDrafted": true
+      },
+      "tracking": [
+        {
+          "id": "M5L3_A4_1",
+          "type": "choice",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        },
+        {
+          "id": "M5L3_A4_2",
+          "type": "choice",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "chapter": "ch3",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "3",
+      "instruction": "Structured data",
+      "lead": "The same facts, written for machines, and the two tools that test them.",
+      "points": [
+        {
+          "icon": "document"
+        },
+        {
+          "icon": "tag"
+        },
+        {
+          "icon": "shield-check"
+        }
+      ],
+      "sources": [
+        "deck s11"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Your page already says what it is in words. This chapter writes it for machines.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "B1",
+      "chapter": "ch3",
+      "template": "highlight",
+      "mode": "neutral",
+      "step": {
+        "verb": "Mark",
+        "icon": "write"
+      },
+      "context": {
+        "lead": "The example clinic again",
+        "rest": "Mark each fact on its page, and watch it become code."
+      },
+      "instruction": "The same facts, written for machines",
+      "notesLabel": "clearview-physio.example · the home page",
+      "penLabel": "The markers",
+      "labels": [
+        {
+          "id": "name",
+          "name": "name",
+          "answer": "s1"
+        },
+        {
+          "id": "address",
+          "name": "address",
+          "answer": "s3"
+        },
+        {
+          "id": "telephone",
+          "name": "telephone",
+          "answer": "s5"
+        },
+        {
+          "id": "hours",
+          "name": "openingHours",
+          "answer": "s7"
+        }
+      ],
+      "targets": [
+        {
+          "id": "s1",
+          "text": "Clearview Physio",
+          "card": "\"Clearview Physio\""
+        },
+        {
+          "id": "s2",
+          "text": "is physiotherapy for desk workers, at",
+          "card": ""
+        },
+        {
+          "id": "s3",
+          "text": "14 Harbour Street, London E1 6AN.",
+          "card": "\"14 Harbour Street\", \"London\", \"E1 6AN\""
+        },
+        {
+          "id": "s4",
+          "text": "Book online, or call us on",
+          "card": ""
+        },
+        {
+          "id": "s5",
+          "text": "+44 20 7946 0123.",
+          "card": "\"+44 20 7946 0123\""
+        },
+        {
+          "id": "s6",
+          "text": "We are open",
+          "card": ""
+        },
+        {
+          "id": "s7",
+          "text": "Mon to Fri, 08:00 to 19:00,",
+          "card": "\"Mo-Fr 08:00-19:00\""
+        },
+        {
+          "id": "s8",
+          "text": "and first assessments take 45 minutes.",
+          "card": ""
+        }
+      ],
+      "card": {
+        "title": "Clearview Physio’s code",
+        "sub": "You finish it",
+        "done": "Complete",
+        "code": true,
+        "rows": [
+          {
+            "label": "@context",
+            "value": "\"https://schema.org\"",
+            "note": "the vocabulary: Schema.org"
+          },
+          {
+            "label": "@type",
+            "value": "\"Physiotherapy\""
+          },
+          {
+            "marker": "name"
+          },
+          {
+            "marker": "address"
+          },
+          {
+            "marker": "telephone"
+          },
+          {
+            "marker": "hours"
+          }
+        ],
+        "foot": {
+          "text": "<script type=\"application/ld+json\"> … </script>",
+          "note": "the format: JSON-LD"
+        }
+      },
+      "after": "Searching? The words are JSON-LD and Schema.org, not “JSON Schema”.",
+      "hint": "Take a marker, then mark its fact on the page.",
+      "pilotCopy": [
+        "targets (the clinic page, from the student file)",
+        "card.sub",
+        "hint"
+      ],
+      "sources": [
+        "deck s12 and notes",
+        "student file: Clearview Physio structured data"
+      ],
+      "tracking": [],
+      "coach": {
+        "kind": "practice",
+        "tip": "Each marker is one property. Find the words on the page that say the same fact.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      }
+    },
+    {
+      "id": "B2",
+      "chapter": "ch3",
+      "template": "revealGame",
+      "mechanic": "lens",
+      "step": {
+        "verb": "Explore"
+      },
+      "context": "Google's lens",
+      "instruction": "Drag the lens over each page to see what a machine reads there",
+      "ghost": {
+        "type": "lens",
+        "act": false
+      },
+      "parts": [
+        {
+          "key": "props"
+        }
+      ],
+      "items": [
+        {
+          "id": "product",
+          "n": "01",
+          "name": "Product",
+          "type": "@type: Product",
+          "page": {
+            "url": "runner-shop.example/runner-x",
+            "rows": [
+              {
+                "as": "art",
+                "art": "shoe",
+                "prop": "image"
+              },
+              {
+                "as": "title",
+                "text": "Runner X trail shoe",
+                "prop": "name"
+              },
+              {
+                "as": "price",
+                "text": "£89.00",
+                "prop": "offers: price"
+              },
+              {
+                "as": "stock",
+                "text": "In stock",
+                "prop": "offers: availability"
+              },
+              {
+                "as": "stars",
+                "rating": 4.4,
+                "text": "4.4 stars",
+                "prop": "aggregateRating"
+              },
+              {
+                "as": "btn",
+                "text": "Add to basket"
+              }
+            ]
+          },
+          "props": [
+            [
+              "@type",
+              "Product"
+            ],
+            [
+              "name, image, description",
+              "What it is"
+            ],
+            [
+              "brand",
+              "Who makes it"
+            ],
+            [
+              "offers: price, availability",
+              "What it costs, in stock or not"
+            ],
+            [
+              "review, aggregateRating",
+              "What buyers said"
+            ]
+          ],
+          "code": {
+            "label": "The shoe page's structured data, in JSON-LD",
+            "caption": "The shoe page's code · illustration",
+            "lines": [
+              "{",
+              "  \"@context\": \"https://schema.org\",",
+              "  \"@type\": \"Product\",",
+              "  \"name\": \"Runner X trail shoe\",",
+              "  \"image\": \"https://runner-shop.example/runner-x.jpg\",",
+              "  \"brand\": { \"@type\": \"Brand\", \"name\": \"Runner\" },",
+              "  \"offers\": {",
+              "    \"@type\": \"Offer\",",
+              "    \"price\": \"89.00\",",
+              "    \"priceCurrency\": \"GBP\",",
+              "    \"availability\": \"https://schema.org/InStock\"",
+              "  },",
+              "  \"aggregateRating\": {",
+              "    \"@type\": \"AggregateRating\",",
+              "    \"ratingValue\": \"4.4\"",
+              "  }",
+              "}"
+            ]
+          }
+        },
+        {
+          "id": "event",
+          "n": "02",
+          "name": "Event",
+          "type": "@type: Event",
+          "page": {
+            "url": "riverside-hall.example/live",
+            "rows": [
+              {
+                "as": "art",
+                "art": "stage"
+              },
+              {
+                "as": "title",
+                "text": "Spring Strings, live",
+                "prop": "name"
+              },
+              {
+                "as": "text",
+                "text": "Sat 14 March, 19:30",
+                "prop": "startDate"
+              },
+              {
+                "as": "text",
+                "text": "Riverside Hall, London",
+                "prop": "location"
+              },
+              {
+                "as": "btn",
+                "text": "Tickets"
+              }
+            ]
+          },
+          "shot": {
+            "src": "assets/img/m5l3/b2-event.png",
+            "alt": "Google results for \"concert in london\": under one result, three events, each with its dates and its name.",
+            "caption": "Events under a result · from the 2024 lesson"
+          },
+          "props": [
+            [
+              "@type",
+              "Event"
+            ],
+            [
+              "name, description",
+              "What is on"
+            ],
+            [
+              "startDate, endDate",
+              "When it starts and ends"
+            ],
+            [
+              "location",
+              "Where it takes place"
+            ],
+            [
+              "image",
+              "A picture of it"
+            ]
+          ]
+        },
+        {
+          "id": "local",
+          "n": "03",
+          "name": "LocalBusiness",
+          "type": "@type: LocalBusiness",
+          "page": {
+            "url": "clearview-physio.example",
+            "rows": [
+              {
+                "as": "art",
+                "src": "assets/img/m5l3/p2-example-clinic.jpg",
+                "alt": "The clinic's reception desk."
+              },
+              {
+                "as": "title",
+                "text": "Clearview Physio",
+                "prop": "name"
+              },
+              {
+                "as": "text",
+                "text": "14 Harbour Street, London E1 6AN",
+                "prop": "address"
+              },
+              {
+                "as": "text",
+                "text": "+44 20 7946 0123",
+                "prop": "telephone"
+              },
+              {
+                "as": "text",
+                "text": "Mon to Fri, 08:00 to 19:00",
+                "prop": "openingHours"
+              }
+            ]
+          },
+          "code": {
+            "label": "The example clinic's structured data, in JSON-LD",
+            "caption": "The example clinic's code · student file",
+            "lines": [
+              "{",
+              "  \"@context\": \"https://schema.org\",",
+              "  \"@type\": \"Physiotherapy\",",
+              "  \"name\": \"Clearview Physio\",",
+              "  \"url\": \"https://clearview-physio.example/\",",
+              "  \"telephone\": \"+44 20 7946 0123\",",
+              "  \"priceRange\": \"££\",",
+              "  \"address\": {",
+              "    \"@type\": \"PostalAddress\",",
+              "    \"streetAddress\": \"14 Harbour Street\",",
+              "    \"addressLocality\": \"London\",",
+              "    \"postalCode\": \"E1 6AN\",",
+              "    \"addressCountry\": \"GB\"",
+              "  },",
+              "  \"openingHours\": \"Mo-Fr 08:00-19:00\"",
+              "}"
+            ]
+          },
+          "props": [
+            [
+              "@type",
+              "A local business; this code names its narrower type, Physiotherapy"
+            ],
+            [
+              "name",
+              "The business's name"
+            ],
+            [
+              "address",
+              "Street, town, postcode, country"
+            ],
+            [
+              "telephone",
+              "The number to call"
+            ],
+            [
+              "openingHours",
+              "The days and hours it is open"
+            ]
+          ]
+        },
+        {
+          "id": "faq",
+          "n": "04",
+          "name": "FAQPage",
+          "type": "@type: FAQPage",
+          "page": {
+            "url": "clearview-physio.example/faq",
+            "rows": [
+              {
+                "as": "title",
+                "text": "Questions and answers"
+              },
+              {
+                "as": "q",
+                "text": "How long is a first assessment?",
+                "prop": "mainEntity: Question"
+              },
+              {
+                "as": "a",
+                "text": "45 minutes, with a written plan.",
+                "prop": "acceptedAnswer"
+              },
+              {
+                "as": "q",
+                "text": "Do I need a GP referral?",
+                "prop": "mainEntity: Question"
+              },
+              {
+                "as": "a",
+                "text": "No. You can book directly.",
+                "prop": "acceptedAnswer"
+              }
+            ]
+          },
+          "code": {
+            "label": "The FAQ page's structured data, in JSON-LD",
+            "caption": "The clinic's FAQ code · student file",
+            "lines": [
+              "{",
+              "  \"@context\": \"https://schema.org\",",
+              "  \"@type\": \"FAQPage\",",
+              "  \"mainEntity\": [{",
+              "    \"@type\": \"Question\",",
+              "    \"name\": \"How long is a first assessment?\",",
+              "    \"acceptedAnswer\": {",
+              "      \"@type\": \"Answer\",",
+              "      \"text\": \"45 minutes, with a written plan.\" }",
+              "  }, {",
+              "    \"@type\": \"Question\",",
+              "    \"name\": \"Do I need a GP referral?\",",
+              "    \"acceptedAnswer\": {",
+              "      \"@type\": \"Answer\",",
+              "      \"text\": \"No. You can book directly.\" }",
+              "  }]",
+              "}"
+            ]
+          },
+          "props": [
+            [
+              "@type",
+              "FAQPage"
+            ],
+            [
+              "mainEntity",
+              "The questions on the page"
+            ],
+            [
+              "Question: name",
+              "One question, as written"
+            ],
+            [
+              "acceptedAnswer: text",
+              "Its answer"
+            ]
+          ]
+        }
+      ],
+      "summary": {
+        "heading": "The types on schema.org",
+        "types": [
+          "Product",
+          "Event",
+          "LocalBusiness",
+          "Organization",
+          "Person",
+          "FAQPage",
+          "Review",
+          "Article"
+        ],
+        "note": "The full list is on schema.org, one page per type.",
+        "shot": {
+          "src": "assets/img/m5l3/b2-types.png",
+          "alt": "The schema.org page for the type Product: what it is for, and the table of its properties.",
+          "caption": "schema.org/Product · September 2026"
+        }
+      },
+      "keyLine": "One vocabulary, many types.",
+      "labels": {
+        "back": "Back to the desk",
+        "backToDesk": "Back to the desk",
+        "seeAll": "See all the types",
+        "type": "Type",
+        "page": "Page {i}: {url}. Read it through the lens",
+        "pageRead": "Page {i}: {name}, read. Open its card again",
+        "desk": "Four web pages on a desk"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Move the lens slowly down each page: the top label names the kind of page, the others its parts.",
+        "tipDrafted": true
+      },
+      "tracking": [],
+      "ground": {
+        "kind": "deep"
+      },
+      "sources": [
+        "deck s13, s14, s15 and notes",
+        "student file: Clearview Physio structured data"
+      ]
+    },
+    {
+      "id": "B2P",
+      "chapter": "ch3",
+      "template": "decision",
+      "variant": "cases",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 3,
+      "instruction": "Which type describes each page?",
+      "hint": "Ask what the page is about: a thing to buy, a date, a place, or questions.",
+      "stage": {
+        "top": {
+          "text": "Four more pages. Pick the type a machine should read for each."
+        }
+      },
+      "options": [
+        {
+          "id": "product",
+          "label": "Product",
+          "icon": "tag",
+          "sub": "something to buy"
+        },
+        {
+          "id": "event",
+          "label": "Event",
+          "icon": "calendar",
+          "sub": "a date and a place"
+        },
+        {
+          "id": "local",
+          "label": "LocalBusiness",
+          "icon": "map-pin",
+          "sub": "a place you can visit"
+        },
+        {
+          "id": "faq",
+          "label": "FAQPage",
+          "icon": "help-circle",
+          "sub": "questions with answers"
+        }
+      ],
+      "cards": [
+        {
+          "id": "1",
+          "text": "A page for wireless headphones: the price, “in stock”, 4.4 stars from 96 reviews.",
+          "column": "product",
+          "feedback": {
+            "correct": "A thing to buy, with price, availability and rating: Product.",
+            "wrong": "Price, stock and stars describe a thing to buy: Product."
+          }
+        },
+        {
+          "id": "2",
+          "text": "A cookery workshop on Saturday 9 May at 10:00, in a community hall in Manchester.",
+          "column": "event",
+          "feedback": {
+            "correct": "A date, a time and a venue: Event.",
+            "wrong": "It happens on a date at a venue: Event."
+          }
+        },
+        {
+          "id": "3",
+          "text": "A bakery’s page: its address, phone number and opening hours.",
+          "column": "local",
+          "feedback": {
+            "correct": "Address, phone and hours of a place: LocalBusiness.",
+            "wrong": "Address, phone and hours describe a place to visit: LocalBusiness."
+          }
+        },
+        {
+          "id": "4",
+          "text": "A page of customers’ questions about delivery, each with its answer.",
+          "column": "faq",
+          "feedback": {
+            "correct": "Questions, each with an answer: FAQPage.",
+            "wrong": "Questions with their answers: FAQPage."
+          }
+        }
+      ],
+      "taughtBy": "B2",
+      "tracking": [
+        {
+          "id": "M5L3_B2P_1",
+          "type": "matching",
+          "description": "Which Schema.org type describes each page?",
+          "correctResponse": "1.product,2.event,3.local,4.faq",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "objective": "Choose the Schema.org type for a page"
+        }
+      ],
+      "pilotCopy": [
+        "cards (NEW ITEM from slide 13’s types)",
+        "stage.top.text",
+        "hint",
+        "options.sub"
+      ],
+      "sources": [
+        "deck s13, s14, s15"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Ask what the page is mainly about before you pick a type.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "context": "Four more pages. Pick the type a machine should read for each.",
+      "styles": [
+        "light-head"
+      ]
+    },
+    {
+      "id": "B3a",
+      "chapter": "ch3",
+      "template": "pictureSteps",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "eyebrow": "Three ways to add it",
+      "instruction": "Hard, OK, best",
+      "more": "nextStage",
+      "steps": [
+        {
+          "n": 1,
+          "text": "By hand: slow and error-prone, with full control.",
+          "image": {
+            "src": "assets/img/m5l3/b3a-by-hand.png",
+            "alt": "The clinic’s code typed by hand in an editor.",
+            "position": "0% 0%",
+            "size": "cover"
+          }
+        },
+        {
+          "n": 2,
+          "text": "A generator: fast. Check every default it fills in.",
+          "image": {
+            "src": "assets/img/m5l3/b3a-generator.png",
+            "alt": "A structured data generator with the clinic’s details, September 2026.",
+            "position": "0% 0%",
+            "size": "130%"
+          }
+        },
+        {
+          "n": 3,
+          "text": "Your content system: best. WooCommerce and Yoast write it.",
+          "image": {
+            "src": "assets/img/m5l3/b3a-yoast.png",
+            "alt": "Yoast SEO’s Schema tab, September 2026.",
+            "position": "0% 0%",
+            "size": "120%"
+          }
+        }
+      ],
+      "keyLine": "Check what your plugins already write before you add more.",
+      "ground": {
+        "kind": "deep"
+      },
+      "sources": [
+        "deck s16, s17, s18 (captures September 2026)"
+      ],
+      "tracking": [],
+      "coach": {
+        "kind": "idea",
+        "tip": "Before you add code, check what your plugins already write.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "B3",
+      "chapter": "ch3",
+      "template": "spotCard",
+      "step": {
+        "verb": "Spot",
+        "icon": "eye"
+      },
+      "minutes": 2,
+      "label": "The example clinic’s code, from three generators",
+      "instruction": "Which one left a default in?",
+      "lead": {
+        "rest": "The clinic is in London. Choose the block that would tell Google otherwise."
+      },
+      "options": [
+        {
+          "id": "g1",
+          "who": "Generator 1",
+          "code": [
+            "\"address\": {",
+            "  \"streetAddress\": \"14 Harbour Street\",",
+            "  \"addressLocality\": \"London\",",
+            "  \"postalCode\": \"E1 6AN\",",
+            "  \"addressCountry\": \"GB\"",
+            "}"
+          ],
+          "feedback": "Not this one: every line matches the clinic, GB included."
+        },
+        {
+          "id": "g2",
+          "who": "Generator 2",
+          "correct": true,
+          "fix": {
+            "find": "\"US\"",
+            "with": "\"GB\""
+          },
+          "code": [
+            "\"address\": {",
+            "  \"streetAddress\": \"14 Harbour Street\",",
+            "  \"addressLocality\": \"London\",",
+            "  \"postalCode\": \"E1 6AN\",",
+            "  \"addressCountry\": \"US\"",
+            "}"
+          ],
+          "feedback": "The generator’s default country, United States, stayed in. Check every default before the code goes live."
+        },
+        {
+          "id": "g3",
+          "who": "Generator 3",
+          "code": [
+            "\"address\": {",
+            "  \"addressCountry\": \"GB\",",
+            "  \"addressLocality\": \"London\",",
+            "  \"postalCode\": \"E1 6AN\",",
+            "  \"streetAddress\": \"14 Harbour Street\"",
+            "}"
+          ],
+          "feedback": "Not this one: the same lines in another order. Order does not matter in JSON."
+        }
+      ],
+      "hint": "Read each block against the clinic: London, GB.",
+      "taughtBy": "B3a",
+      "tracking": [
+        {
+          "id": "M5L3_B3_1",
+          "type": "choice",
+          "description": "Which generator left a default country in?",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "objective": "Check a generator’s defaults"
+        }
+      ],
+      "pilotCopy": [
+        "options (NEW ITEM from slide 17’s watch-for)",
+        "lead",
+        "hint"
+      ],
+      "sources": [
+        "deck s17 and its watch-for",
+        "student file: Clearview Physio structured data"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Compare each line with the clinic’s real facts. One value came from the generator, not from you.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      }
+    },
+    {
+      "id": "V1",
+      "chapter": "ch3",
+      "template": "video",
+      "step": {
+        "verb": "Watch"
+      },
+      "instruction": "Watch: Two tests, two questions",
+      "title": "Two tests, two questions",
+      "showTitle": false,
+      "media": {
+        "$comment": "Approved by Noy 21 Dec 2026. On Vimeo 1257065271 (Lesson_M5L3_Two_Tests, Private, Self Study / Digital Marketing); src is its HD 1080p file link. Poster, captions and cues stay local.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1257065271/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=54fbeb99ae19e13613821e989fba71ddd957eb2a4265f1fec2978c3fbb81cd00",
+        "poster": "assets/video/v1-poster.jpg",
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/v1.en.vtt"
+          }
+        ],
+        "duration": 123.4,
+        "length": "2:03",
+        "temp": false,
+        "captionPlaces": [],
+        "cues": "assets/video/v1.cues.json",
+        "vimeo": 1257065271
+      },
+      "stops": [
+        {
+          "id": "stop1",
+          "t": 52.02,
+          "question": "Which line will a search engine ignore, and why?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The whole Physiotherapy item, because it has an error",
+              "correct": false,
+              "feedback": "Not this one: only the phone line is ignored. The validator still read the name, address and hours."
+            },
+            {
+              "id": "b",
+              "label": "The FAQPage, because the error is in the questions",
+              "correct": false,
+              "feedback": "Not this one: the FAQPage shows zero errors. The error is the phone line in the Physiotherapy item."
+            },
+            {
+              "id": "c",
+              "label": "The phone line: phone is not a Schema.org property; the right name is telephone",
+              "correct": true,
+              "feedback": "a name the vocabulary does not know is ignored; the rest of the item is still read."
+            }
+          ],
+          "cueId": "stop1",
+          "tracking": {
+            "id": "M5L3_V1_1",
+            "type": "choice",
+            "correctResponse": "c",
+            "scored": true,
+            "bloom": "Analyze",
+            "result": "graded"
+          }
+        },
+        {
+          "id": "stop2",
+          "t": 88.76,
+          "question": "The validator found an FAQPage. Why is it missing from Google's test?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The FAQPage code has an error",
+              "correct": false,
+              "feedback": "Not this one: the validator found zero errors. Google stopped showing FAQ rich results in May 2026."
+            },
+            {
+              "id": "b",
+              "label": "Google stopped showing FAQ rich results in May 2026",
+              "correct": true,
+              "feedback": "the code is valid, but Google no longer shows FAQ rich results, so its test does not list them."
+            },
+            {
+              "id": "c",
+              "label": "FAQ markup now harms a page, so Google rejects it",
+              "correct": false,
+              "feedback": "Not this one: the markup does no harm. Google stopped showing FAQ rich results in May 2026."
+            }
+          ],
+          "cueId": "stop2",
+          "tracking": {
+            "id": "M5L3_V1_2",
+            "type": "choice",
+            "correctResponse": "b",
+            "scored": true,
+            "bloom": "Understand",
+            "result": "graded"
+          }
+        }
+      ],
+      "advance": "after-video-end",
+      "taughtBy": "B1",
+      "pilotCopy": [
+        "stops (provisional, from slides 20 and 21 notes)"
+      ],
+      "sources": [
+        "deck s19 to s22 and notes",
+        "student file: “Try this: change telephone to phone”"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Watch what each tool asks. They are not the same question.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "B4",
+      "chapter": "ch3",
+      "template": "openTable",
+      "step": {
+        "verb": "Explore"
+      },
+      "context": "What changed in 2026",
+      "instruction": "Rich results come and go",
+      "lead": "Open both columns.",
+      "columns": [
+        {
+          "id": "retired",
+          "n": 1,
+          "name": "Retired",
+          "count": "8 types",
+          "lines": [
+            {
+              "lead": "May 2026:",
+              "text": "FAQ rich results"
+            },
+            {
+              "lead": "2025:",
+              "text": "Course Info, Claim Review, Estimated Salary, Learning Video, Special Announcement, Vehicle Listing, Book Actions"
+            }
+          ]
+        },
+        {
+          "id": "shown",
+          "n": 2,
+          "name": "Still shown, among others",
+          "count": "7 types",
+          "lines": [
+            "Product, with price and reviews",
+            "Event",
+            "Local business",
+            "Recipe",
+            "Article",
+            "Video",
+            "Breadcrumb"
+          ]
+        }
+      ],
+      "keyLine": "Check Google’s search gallery before you promise one.",
+      "words": {
+        "max": 60,
+        "why": "Slide 22 kept whole (CRS-10): both lists are the source"
+      },
+      "sources": [
+        "deck s22 and notes"
+      ],
+      "tracking": [],
+      "coach": {
+        "kind": "idea",
+        "tip": "Valid markup is not a promise. Google decides which rich results it still shows.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      }
+    },
+    {
+      "id": "B5",
+      "chapter": "ch3",
+      "template": "decision",
+      "variant": "scene",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 2,
+      "stage": {
+        "top": {
+          "text": "A client asks you for something Google stopped."
+        }
+      },
+      "instruction": "What do you tell her?",
+      "speaker": {
+        "photo": {
+          "src": "assets/img/m5l3/b5-client-bakery.jpg",
+          "position": "50% 30%",
+          "alt": "A bakery owner behind her counter, explaining."
+        },
+        "name": "A client",
+        "role": "Owns a bakery",
+        "line": "Add FAQ markup so we get those drop-downs on Google."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "I’ll add it today; the drop-downs will show within a week.",
+          "correct": false,
+          "feedback": "Not this one: Google stopped FAQ rich results in May 2026. Never promise one."
+        },
+        {
+          "id": "b",
+          "label": "The markup is harmless, but Google stopped those drop-downs in May 2026. Let’s check the search gallery.",
+          "correct": true,
+          "feedback": "Google decides whether to show a rich result. It never guarantees one."
+        },
+        {
+          "id": "c",
+          "label": "Markup is risky; Google penalises sites that use it.",
+          "correct": false,
+          "feedback": "Not this one: valid markup is harmless. The drop-downs are simply gone."
+        }
+      ],
+      "hint": "Valid markup and a rich result are not the same thing.",
+      "taughtBy": "V1",
+      "tracking": [
+        {
+          "id": "M5L3_B5_1",
+          "type": "choice",
+          "description": "A client asks for FAQ drop-downs: what do you tell her?",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "objective": "Set honest expectations about rich results"
+        }
+      ],
+      "pilotCopy": [
+        "speaker.line (ADDITION approved on the board)",
+        "options",
+        "instruction"
+      ],
+      "sources": [
+        "deck s22, s23 and notes"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "What did Google change in 2026, and what can you honestly promise?",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "context": "A client asks you for something Google stopped."
+    },
+    {
+      "id": "WB2",
+      "chapter": "ch3",
+      "template": "workbookStop",
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 15,
+      "instruction": "Workbook time · Part 2 of 4",
+      "line": "Run your homepage in both tools, list its types, add one that is missing, then check its defaults and validate it.",
+      "part": 2,
+      "handoff": {
+        "activity": "dm-m5l3-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 45,
+        "why": "Slide 24’s five steps in one line"
+      },
+      "sources": [
+        "deck s24 and notes",
+        "class page section 2"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "Watch for two plugins writing the same type, and a default left in.",
+        "tipDrafted": true
+      },
+      "image": {
+        "src": "assets/img/m5l3/class-practice-page.png",
+        "alt": "The class practice page: profile, schema, and a site analysis.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m5l3-class (its first page), 21 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m5l3/w2-structured-data.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 709944); planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      }
+    },
+    {
+      "id": "W3",
+      "chapter": "ch4",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "4",
+      "instruction": "One original",
+      "lead": "Duplicate content, the canonical tag, and pages in several languages.",
+      "points": [
+        {
+          "icon": "document"
+        },
+        {
+          "icon": "arrow-right"
+        },
+        {
+          "icon": "world-www"
+        }
+      ],
+      "sources": [
+        "deck s26"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "When the same content lives in two places, Google keeps one. You decide which.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "C1",
+      "chapter": "ch4",
+      "template": "warmup",
+      "step": {
+        "verb": "Guess",
+        "icon": "guess"
+      },
+      "panel": {
+        "title": "Three things that happen to every business",
+        "chip": "Not scored",
+        "text": "1 · A product under two categories, each with its own address.\n2 · Your article, already published by media sites.\n3 · The same article on your Facebook page."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Only number 2: someone else published it"
+        },
+        {
+          "id": "b",
+          "label": "Numbers 2 and 3: the article appears twice"
+        },
+        {
+          "id": "c",
+          "label": "All three"
+        }
+      ],
+      "feedback": {
+        "verdict": "All three are duplicates, each in its own way.",
+        "text": "1 needs a canonical tag, 2 a link to the original, 3 your site first. The next screens show each."
+      },
+      "hint": "A guess: any answer is fine.",
+      "tracking": [
+        {
+          "id": "M5L3_C1_1",
+          "type": "choice",
+          "description": "Which of three cases are duplicate content? (a guess)",
+          "scored": false,
+          "bloom": "Remember",
+          "result": "neutral",
+          "correctResponse": null
+        }
+      ],
+      "words": {
+        "max": 45,
+        "why": "Slide 27’s three cases are the question"
+      },
+      "pilotCopy": [
+        "options",
+        "feedback.text"
+      ],
+      "sources": [
+        "deck s27 and notes"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Think about where Google meets the same words twice.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "instruction": "Which of these are duplicate content?",
+      "context": "Three things that happen to every business.",
+      "styles": [
+        "line-breaks"
+      ]
+    },
+    {
+      "id": "V2",
+      "chapter": "ch4",
+      "template": "video",
+      "step": {
+        "verb": "Watch"
+      },
+      "instruction": "Watch: Declare the original",
+      "title": "Declare the original",
+      "showTitle": false,
+      "media": {
+        "$comment": "Approved by Noy 21 Dec 2026. On Vimeo 1257065467 (Lesson_M5L3_Declare_Original, Private, Self Study / Digital Marketing); src is its HD 1080p file link. Poster, captions and cues stay local.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1257065467/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=f315b97f79dade3d53b687a63852849054a32931d4dc0670f291109656a93373",
+        "poster": "assets/video/v2-r2-poster.jpg",
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/v2-r2.en.vtt"
+          }
+        ],
+        "duration": 132.067,
+        "length": "2:12",
+        "temp": false,
+        "captionPlaces": [],
+        "cues": "assets/video/v2-r2.cues.json",
+        "vimeo": 1257065467
+      },
+      "stops": [
+        {
+          "id": "stop1",
+          "t": 53.8,
+          "question": "Your page source shows your canonical. Where do you check which version Google chose?",
+          "options": [
+            {
+              "id": "a",
+              "label": "In the page source: Google uses the canonical you wrote",
+              "correct": false,
+              "feedback": "Not this one: the tag is a strong hint, not an order. Google can choose another version."
+            },
+            {
+              "id": "b",
+              "label": "In URL Inspection, in Search Console",
+              "correct": true,
+              "feedback": "the tag is a strong hint, not an order; URL Inspection shows the canonical Google chose."
+            },
+            {
+              "id": "c",
+              "label": "In Yoast's Advanced section",
+              "correct": false,
+              "feedback": "Not this one: Yoast shows what you set, not what Google chose. That is in URL Inspection."
+            }
+          ],
+          "cueId": "stop1",
+          "tracking": {
+            "id": "M5L3_V2_1",
+            "type": "choice",
+            "correctResponse": "b",
+            "scored": true,
+            "bloom": "Apply",
+            "result": "graded"
+          }
+        },
+        {
+          "id": "stop2",
+          "t": 89.36,
+          "question": "What comes first: the post on the network or the page on your site?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The page on your site; then the post, with a link to it",
+              "correct": true,
+              "feedback": "Google gives authority to the first place it discovers the content."
+            },
+            {
+              "id": "b",
+              "label": "The post on the network, so people see it sooner",
+              "correct": false,
+              "feedback": "Not this one: Google gives authority to the first place it discovers the content. Your site first."
+            },
+            {
+              "id": "c",
+              "label": "Both at the same time",
+              "correct": false,
+              "feedback": "Not this one: first the page, Request indexing and a site: check. Then the post, with a link."
+            }
+          ],
+          "cueId": "stop2",
+          "tracking": {
+            "id": "M5L3_V2_2",
+            "type": "choice",
+            "correctResponse": "a",
+            "scored": true,
+            "bloom": "Apply",
+            "result": "graded"
+          }
+        }
+      ],
+      "advance": "after-video-end",
+      "taughtBy": "C1",
+      "pilotCopy": [
+        "stops (provisional, from slides 29 and 31 notes)"
+      ],
+      "sources": [
+        "deck s28 to s31 and notes"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Watch for two things: how you name the original, and how you check Google agreed.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "C3",
+      "chapter": "ch4",
+      "template": "quiz",
+      "variant": "pair",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 2,
+      "instruction": "Your new article, step by step",
+      "hint": "Google gives authority to the first place it discovers the content.",
+      "situations": [
+        {
+          "id": "first",
+          "trackingId": "M5L3_C3_1",
+          "text": "You wrote a new article. Where does it go first?",
+          "options": [
+            {
+              "id": "a",
+              "label": "On your own site",
+              "correct": true,
+              "feedback": "Google gives authority to the first place it discovers the content."
+            },
+            {
+              "id": "b",
+              "label": "On LinkedIn, where your clients are",
+              "correct": false,
+              "feedback": "Not this one: the network would be found first and get the authority."
+            },
+            {
+              "id": "c",
+              "label": "On a media site with more readers",
+              "correct": false,
+              "feedback": "Not this one: then your own page is the copy."
+            }
+          ]
+        },
+        {
+          "id": "then",
+          "trackingId": "M5L3_C3_2",
+          "text": "It is live on your site. What do you do before you share it?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Share it at once on every network",
+              "correct": false,
+              "feedback": "Not this one: first make sure Google has found your page."
+            },
+            {
+              "id": "b",
+              "label": "Request indexing in Search Console, then check with a site: search",
+              "correct": true,
+              "feedback": "Publish, request, verify, then share with a link."
+            },
+            {
+              "id": "c",
+              "label": "Wait a month for Google to find it",
+              "correct": false,
+              "feedback": "Not this one: request indexing and check; there is no need to wait."
+            }
+          ]
+        }
+      ],
+      "taughtBy": "V2",
+      "tracking": [
+        {
+          "id": "M5L3_C3_1",
+          "type": "choice",
+          "description": "A new article: where does it go first?",
+          "correctResponse": "a",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        },
+        {
+          "id": "M5L3_C3_2",
+          "type": "choice",
+          "description": "Before you share it: what do you do?",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "pilotCopy": [
+        "situations (NEW ITEM from slide 31’s four steps)"
+      ],
+      "sources": [
+        "deck s31 and notes"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Think about which place Google should discover first.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      }
+    },
+    {
+      "id": "C4",
+      "chapter": "ch4",
+      "template": "openTable",
+      "variant": "rows",
+      "step": {
+        "verb": "Explore"
+      },
+      "context": "One page, several languages",
+      "instruction": "Each version for its own audience",
+      "lead": "Open each code: language first, then country.",
+      "rows": [
+        {
+          "id": "en",
+          "n": 1,
+          "name": "en",
+          "count": "English",
+          "lines": [
+            "English, any country"
+          ]
+        },
+        {
+          "id": "es-ES",
+          "n": 2,
+          "name": "es-ES",
+          "count": "Spanish",
+          "lines": [
+            "Spanish, for Spain"
+          ]
+        },
+        {
+          "id": "es-MX",
+          "n": 3,
+          "name": "es-MX",
+          "count": "Spanish",
+          "lines": [
+            "Spanish, for Mexico"
+          ]
+        },
+        {
+          "id": "x-default",
+          "n": 4,
+          "name": "x-default",
+          "count": "Everyone else",
+          "lines": [
+            "Everyone else, when no version fits"
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "id": "pairs",
+          "column": "en",
+          "title": "Always in pairs",
+          "lines": [
+            "Each version names the other, and back.",
+            "No return tag: Google ignores the pair."
+          ]
+        }
+      ],
+      "keyLine": "Each version ranks for its own audience; no version competes.",
+      "sources": [
+        "deck s32, s33, s34 and notes"
+      ],
+      "tracking": [],
+      "coach": {
+        "kind": "idea",
+        "tip": "Language first, then country. And every version names the others, and itself.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "deep"
+      },
+      "words": {
+        "max": 50,
+        "why": "Slide 33’s code table kept whole, with slide 34’s pair rule (CRS-10)"
+      },
+      "styles": [
+        "pair-block"
+      ]
+    },
+    {
+      "id": "G1",
+      "chapter": "ch4",
+      "template": "linkPages",
+      "variant": "cases",
+      "step": {
+        "verb": "Play",
+        "icon": "route"
+      },
+      "context": "Pages arrive in pairs.",
+      "instruction": "Link the pages",
+      "lead": "Five rounds. Drag from one page to the other, then choose the link.",
+      "rounds": [
+        {
+          "n": 1,
+          "trackingId": "M5L3_G1_1",
+          "text": "The same running shoe at two addresses. The shop page came first.",
+          "pages": [
+            {
+              "id": "shoes",
+              "host": "shop.example",
+              "path": "/shoes/running-x",
+              "title": "Running X",
+              "lines": [
+                "Road running shoe",
+                "£89 · In stock"
+              ],
+              "tag": "Shoes",
+              "art": "shoe"
+            },
+            {
+              "id": "sale",
+              "host": "shop.example",
+              "path": "/sale/running-x",
+              "title": "Running X",
+              "lines": [
+                "Road running shoe",
+                "£89 · In stock"
+              ],
+              "tag": "Sale",
+              "art": "shoe"
+            }
+          ],
+          "kind": "canonical",
+          "from": "sale",
+          "to": "shoes",
+          "chips": [
+            "en-GB",
+            "en-US",
+            "en",
+            "x-default"
+          ],
+          "feedback": {
+            "right": "One product at two addresses: the sale copy points one way to the original shop page.",
+            "r": "The arrow points to the original. The shop page came first, so the sale page points to it.",
+            "h": "hreflang joins language versions. This is one product at two addresses: one way, to the original."
+          }
+        },
+        {
+          "n": 2,
+          "trackingId": "M5L3_G1_1",
+          "text": "One About page, for shoppers in the United Kingdom and the United States.",
+          "pages": [
+            {
+              "id": "uk",
+              "host": "shop.example",
+              "path": "/uk/about",
+              "title": "About us",
+              "lines": [
+                "We have fitted running shoes in our London shop since 2012.",
+                "Free returns across the UK."
+              ],
+              "tag": "English · United Kingdom"
+            },
+            {
+              "id": "us",
+              "host": "shop.example",
+              "path": "/us/about",
+              "title": "About us",
+              "lines": [
+                "We have fitted running shoes since 2012.",
+                "Free returns across the US."
+              ],
+              "tag": "English · United States"
+            }
+          ],
+          "kind": "hreflang",
+          "codes": {
+            "uk": "en-GB",
+            "us": "en-US"
+          },
+          "chips": [
+            "en-UK",
+            "en-GB",
+            "en",
+            "en-US"
+          ],
+          "feedback": {
+            "right": "Almost the same English for two countries: en-GB and en-US, each page naming the other.",
+            "c": "A canonical would hide one country's page. Two audiences need hreflang, each page naming the other.",
+            "w": "Language first, then country: en-GB for the United Kingdom, en-US for the United States."
+          }
+        },
+        {
+          "n": 3,
+          "trackingId": "M5L3_G1_1",
+          "text": "Your About page, once in Spanish and once in English.",
+          "pages": [
+            {
+              "id": "es",
+              "host": "shop.example",
+              "path": "/es/sobre-nosotros",
+              "title": "Sobre nosotros",
+              "lines": [
+                "Zapatillas de running desde 2012.",
+                "Devoluciones gratis."
+              ],
+              "tag": "Español"
+            },
+            {
+              "id": "en",
+              "host": "shop.example",
+              "path": "/en/about",
+              "title": "About us",
+              "lines": [
+                "Running shoes since 2012.",
+                "Free returns."
+              ],
+              "tag": "English"
+            }
+          ],
+          "kind": "hreflang",
+          "codes": {
+            "es": "es",
+            "en": "en"
+          },
+          "chips": [
+            "sp",
+            "es",
+            "en",
+            "es-EN"
+          ],
+          "feedback": {
+            "right": "Two languages, two versions: es and en, each naming the other.",
+            "c": "A canonical would drop one language from search. Two languages need hreflang, both ways.",
+            "w": "Here the codes are languages only: es for Spanish, en for English."
+          }
+        },
+        {
+          "n": 4,
+          "trackingId": "M5L3_G1_1",
+          "text": "A printer-friendly copy of an article, and the article itself.",
+          "pages": [
+            {
+              "id": "article",
+              "host": "shop.example",
+              "path": "/blog/trail-shoes",
+              "title": "How to choose trail shoes",
+              "lines": [
+                "5 min read · 12 March",
+                "Grip, fit and weight: what to check."
+              ],
+              "tag": "Blog",
+              "art": "photo"
+            },
+            {
+              "id": "print",
+              "host": "shop.example",
+              "path": "/blog/trail-shoes/print",
+              "title": "How to choose trail shoes",
+              "lines": [
+                "Printer-friendly version",
+                "Grip, fit and weight: what to check."
+              ],
+              "tag": "Print"
+            }
+          ],
+          "kind": "canonical",
+          "from": "print",
+          "to": "article",
+          "chips": [
+            "en",
+            "en-GB",
+            "en-US",
+            "x-default"
+          ],
+          "feedback": {
+            "right": "The printer copy repeats the article, so it points one way to the article, the original.",
+            "r": "The arrow points to the original: from the printer copy to the article, not back.",
+            "h": "Same language, same readers: no language version here. The copy points one way to the article."
+          }
+        },
+        {
+          "n": 5,
+          "trackingId": "M5L3_G1_1",
+          "text": "One shoe sits under two categories. The main category is Men.",
+          "pages": [
+            {
+              "id": "men",
+              "host": "shop.example",
+              "path": "/men/shoes/runner-x",
+              "title": "Runner X",
+              "lines": [
+                "Men › Shoes",
+                "£95 · In stock"
+              ],
+              "tag": "Men",
+              "art": "shoe"
+            },
+            {
+              "id": "sport",
+              "host": "shop.example",
+              "path": "/sport/runner-x",
+              "title": "Runner X",
+              "lines": [
+                "Sport › Running",
+                "£95 · In stock"
+              ],
+              "tag": "Sport",
+              "art": "shoe"
+            }
+          ],
+          "kind": "canonical",
+          "from": "sport",
+          "to": "men",
+          "chips": [
+            "en",
+            "en-GB",
+            "en-US",
+            "x-default"
+          ],
+          "feedback": {
+            "right": "One product, two addresses: the sport page points one way to the main category page.",
+            "r": "The arrow points to the main version. Men is the main category, so the sport page points there.",
+            "h": "Both pages are in English for the same readers. One way, to the main category page."
+          }
+        }
+      ],
+      "keyLine": "One way to the original; both ways between language versions.",
+      "strings": {
+        "screen": "Two web pages on a computer screen",
+        "page": "Page {i}: {url}",
+        "fromSet": "The link starts at {url}. Now choose the other page.",
+        "choose": "Which link is it?",
+        "canonical": "One-way: canonical",
+        "hreflang": "Both ways: hreflang",
+        "codes": "Pick the two codes",
+        "redo": "Draw again",
+        "relCanonical": "rel=\"canonical\"",
+        "relHreflang": "hreflang=\"{code}\"",
+        "result": "{x} of {n} pairs linked right.",
+        "need": "Link all five pairs to continue."
+      },
+      "cards": [
+        {
+          "id": "1",
+          "text": "Round 1: /sale/running-x and /shoes/running-x",
+          "column": "c"
+        },
+        {
+          "id": "2",
+          "text": "Round 2: /uk/about and /us/about",
+          "column": "h"
+        },
+        {
+          "id": "3",
+          "text": "Round 3: /es/sobre-nosotros and /en/about",
+          "column": "h"
+        },
+        {
+          "id": "4",
+          "text": "Round 4: /blog/trail-shoes/print and /blog/trail-shoes",
+          "column": "c"
+        },
+        {
+          "id": "5",
+          "text": "Round 5: /sport/runner-x and /men/shoes/runner-x",
+          "column": "c"
+        }
+      ],
+      "columns": [
+        {
+          "id": "c",
+          "label": "One-way: canonical (from the copy to the original)"
+        },
+        {
+          "id": "r",
+          "label": "One-way: canonical, pointing the wrong way"
+        },
+        {
+          "id": "h",
+          "label": "Both ways: hreflang (with the right codes)"
+        },
+        {
+          "id": "w",
+          "label": "Both ways: hreflang, wrong codes"
+        }
+      ],
+      "ghost": {
+        "type": "join",
+        "act": false
+      },
+      "tracking": [
+        {
+          "id": "M5L3_G1_1",
+          "type": "matching",
+          "description": "Link five pairs of pages: canonical or hreflang",
+          "correctResponse": "1.c,2.h,3.h,4.c,5.c",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "objective": "Choose canonical or hreflang for a pair of pages"
+        }
+      ],
+      "taughtBy": "C4",
+      "coach": {
+        "kind": "practice",
+        "tip": "Ask first: are these versions for different readers, or one page at two addresses?",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "deep"
+      },
+      "sources": [
+        "deck s35 and notes",
+        "deck s27"
+      ],
+      "pilotCopy": [
+        "rounds (NEW ITEMS: five pairs written for this game from deck s35 and notes, s27)",
+        "lead",
+        "strings",
+        "keyLine",
+        "coach.tip"
+      ]
+    },
+    {
+      "id": "W4",
+      "chapter": "ch5",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "5",
+      "instruction": "Test first",
+      "lead": "Buy a few clicks before months of SEO, and choose long tail or focused.",
+      "points": [
+        {
+          "icon": "hourglass"
+        },
+        {
+          "icon": "coin"
+        },
+        {
+          "icon": "target"
+        }
+      ],
+      "sources": [
+        "deck s36"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "SEO takes months. A small paid test tells you in days whether a phrase is worth it.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "D1",
+      "chapter": "ch5",
+      "template": "twoCols",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "eyebrow": "Months or days",
+      "instruction": "Why not test the keyword first?",
+      "cols": [
+        {
+          "id": "problem",
+          "icon": "hourglass",
+          "title": "SEO, on its own",
+          "text": "Months of work and money, and it may never rank. Hard to A/B test."
+        },
+        {
+          "id": "idea",
+          "icon": "lightning",
+          "title": "A PPC test first",
+          "text": "Data in a day or two, on a capped 100 dollars. Easy A/B tests; Analytics shows quality."
+        }
+      ],
+      "keyLine": "Low-quality visits from PPC? The page will not do well in SEO either.",
+      "words": {
+        "max": 60,
+        "why": "Slides 37 and 38 kept (CRS-10): the four challenges and the five lines"
+      },
+      "sources": [
+        "deck s37, s38 and notes"
+      ],
+      "tracking": [],
+      "ground": {
+        "kind": "deep"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Module 6 builds the campaign. Here you only decide what a test can tell you.",
+        "tipDrafted": true
+      },
+      "photo": {
+        "src": "assets/img/m5l3/w4-test-first.jpg",
+        "position": "100% 100%",
+        "temp": false,
+        "place": "center",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 205756); the planner blurred (no writing), the wall stretched left and up; planning/PHOTOS.md"
+      },
+      "styles": [
+        "white-key"
+      ]
+    },
+    {
+      "id": "D2",
+      "chapter": "ch5",
+      "template": "quizFigure",
+      "variant": "pair",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 3,
+      "context": "Your 100-dollar test, worked out.",
+      "instruction": "What can 100 dollars tell you?",
+      "reminder": "You met the funnel in Module 2.",
+      "card": {
+        "budget": {
+          "label": "Budget",
+          "value": "$100"
+        },
+        "cpc": {
+          "label": "Cost per click",
+          "value": "$10"
+        },
+        "conversion": {
+          "label": "Conversion rate",
+          "value": "3%"
+        }
+      },
+      "labels": {
+        "progress": "Question {i} of {n}"
+      },
+      "needLabel": "Answer the four questions.",
+      "hint": "Clicks are the budget divided by the cost per click.",
+      "situations": [
+        {
+          "id": "clicks",
+          "trackingId": "M5L3_D2_1",
+          "text": "How many clicks does 100 dollars buy?",
+          "options": [
+            {
+              "id": "a",
+              "label": "3 clicks",
+              "correct": false,
+              "feedback": "Not this one: 3% is the conversion rate. Clicks are the budget divided by the cost per click."
+            },
+            {
+              "id": "b",
+              "label": "10 clicks",
+              "correct": true,
+              "feedback": "100 dollars at 10 dollars a click buys 10 clicks."
+            },
+            {
+              "id": "c",
+              "label": "100 clicks",
+              "correct": false,
+              "feedback": "Not this one: each click costs 10 dollars, so 100 dollars buys 10 clicks."
+            }
+          ]
+        },
+        {
+          "id": "conversions",
+          "trackingId": "M5L3_D2_2",
+          "text": "How many conversions should you expect?",
+          "options": [
+            {
+              "id": "a",
+              "label": "3",
+              "correct": false,
+              "feedback": "Not this one: 3 is the rate in percent. 3% of 10 clicks is 0.3."
+            },
+            {
+              "id": "b",
+              "label": "1",
+              "correct": false,
+              "feedback": "Not this one: 3% of 10 clicks is 0.3, less than one conversion."
+            },
+            {
+              "id": "c",
+              "label": "0.3",
+              "correct": true,
+              "feedback": "3% of 10 clicks is 0.3 of a conversion: less than one."
+            }
+          ]
+        },
+        {
+          "id": "scale",
+          "trackingId": "M5L3_D2_3",
+          "text": "How many clicks for about 10 conversions, at what cost?",
+          "options": [
+            {
+              "id": "a",
+              "label": "About 333 clicks, about $3,300",
+              "correct": true,
+              "feedback": "10 conversions at 3% need about 333 clicks: about 3,300 dollars at 10 dollars a click."
+            },
+            {
+              "id": "b",
+              "label": "100 clicks, $1,000",
+              "correct": false,
+              "feedback": "Not this one: 100 clicks at 3% give 3 conversions, not 10."
+            },
+            {
+              "id": "c",
+              "label": "30 clicks, $300",
+              "correct": false,
+              "feedback": "Not this one: 30 clicks at 3% give about one conversion."
+            }
+          ]
+        },
+        {
+          "id": "prove",
+          "trackingId": "M5L3_D2_4",
+          "text": "So what can the 100-dollar test prove?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Whether the keyword sells",
+              "correct": false,
+              "feedback": "Not this one: 0.3 conversions cannot show sales. About 10 would cost about 3,300 dollars."
+            },
+            {
+              "id": "b",
+              "label": "Nothing worth the money",
+              "correct": false,
+              "feedback": "Not this one: it shows the clicks and how visitors behave on the page."
+            },
+            {
+              "id": "c",
+              "label": "The clicks, and how visitors behave on the page",
+              "correct": true,
+              "feedback": "So 100 dollars fits cheaper keywords, or it measures engagement, not sales."
+            }
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "start",
+          "kicker": "Your 100 dollars",
+          "title": "Each answer is drawn here.",
+          "alt": "Each answer is drawn here."
+        },
+        {
+          "id": "clicks",
+          "total": 10,
+          "keep": 10,
+          "cols": 10,
+          "kicker": "Your 100 dollars",
+          "title": "10 clicks",
+          "mark": "10 clicks",
+          "caption": "One person for each click.",
+          "alt": "Ten people: the 10 clicks that 100 dollars buys."
+        },
+        {
+          "id": "conversions",
+          "total": 10,
+          "lit": 10,
+          "cols": 10,
+          "part": 0.3,
+          "kicker": "Your 10 clicks",
+          "title": "0.3 conversions",
+          "mark": "0.3 conversions",
+          "caption": "Ten people click. A third of one person converts.",
+          "alt": "Ten people, and only a third of one person lit: 0.3 conversions."
+        },
+        {
+          "id": "scale",
+          "total": 333,
+          "lit": 333,
+          "keep": 10,
+          "cols": 37,
+          "spread": true,
+          "kicker": "For about 10 conversions",
+          "title": "About 333 clicks",
+          "mark": "333 clicks",
+          "cost": "About 3,300 dollars",
+          "costNote": "at 10 dollars a click",
+          "caption": "10 of them convert.",
+          "alt": "A crowd of 333 people with 10 of them lit: about 3,300 dollars at 10 dollars a click."
+        },
+        {
+          "id": "prove",
+          "total": 10,
+          "lit": 10,
+          "cols": 10,
+          "kicker": "What the test shows",
+          "title": "Clicks and behaviour",
+          "mark": "Clicks and behaviour",
+          "caption": "Ten visits to watch on the page. Not yet sales.",
+          "alt": "Ten people: the 10 visits whose behaviour the test shows, not sales."
+        }
+      ],
+      "taughtBy": "D1",
+      "tracking": [
+        {
+          "id": "M5L3_D2_1",
+          "type": "choice",
+          "description": "100 dollars at 10 dollars a click: how many clicks?",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        },
+        {
+          "id": "M5L3_D2_2",
+          "type": "choice",
+          "description": "10 clicks at 3% conversion: how many conversions?",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        },
+        {
+          "id": "M5L3_D2_3",
+          "type": "choice",
+          "description": "About 10 conversions: how many clicks, at what cost?",
+          "correctResponse": "a",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        },
+        {
+          "id": "M5L3_D2_4",
+          "type": "choice",
+          "description": "What can a 100-dollar test prove?",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Start from the card: what the budget buys, then what share of those clicks converts.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "sources": [
+        "deck s39 and notes"
+      ],
+      "pilotCopy": [
+        "situations (NEW ITEM: the four questions of slide 39 and their options, from the notes' key)",
+        "figures (ADDITION approved on the board: the people figure, card D2)",
+        "reminder",
+        "labels.progress",
+        "needLabel",
+        "hint"
+      ]
+    },
+    {
+      "id": "D3",
+      "chapter": "ch5",
+      "template": "twoCols",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "eyebrow": "Long tail or focused",
+      "instruction": "Two kinds of keyword",
+      "cols": [
+        {
+          "id": "long",
+          "icon": "search",
+          "title": "Long tail",
+          "text": "“physio for lower back pain from sitting all day”. Less competition, clear intent. But low volume."
+        },
+        {
+          "id": "focused",
+          "icon": "target",
+          "title": "Focused",
+          "text": "“physiotherapy london”. High volume. But more competition, vague intent."
+        }
+      ],
+      "keyLine": "Test with PPC before you invest in focused keywords.",
+      "words": {
+        "max": 55,
+        "why": "Slides 40 and 41 kept (CRS-10), with slide 42’s last rule"
+      },
+      "sources": [
+        "deck s40, s41, s42"
+      ],
+      "tracking": [],
+      "ground": {
+        "kind": "darkblur"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "One product: a few focused phrases. Many services: a longer list.",
+        "tipDrafted": true
+      },
+      "photo": {
+        "src": "assets/img/m5l3/w4-test-first.jpg",
+        "position": "100% 100%",
+        "temp": false,
+        "place": "center",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 205756); the planner blurred (no writing), the wall stretched left and up; planning/PHOTOS.md"
+      }
+    },
+    {
+      "id": "D4",
+      "chapter": "ch5",
+      "template": "poll",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "eyebrow": "Your business, no right answer",
+      "instruction": "Long tail or focused, for your business?",
+      "options": [
+        {
+          "id": "long",
+          "label": "Long tail",
+          "icon": "search",
+          "feedback": "Long tail fits a service business with many needs: less competition, clearer intent. Test any focused phrase first."
+        },
+        {
+          "id": "focused",
+          "label": "Focused",
+          "icon": "target",
+          "feedback": "Focused fits one product or a strong local brand. Test the phrase with 100 dollars before months of SEO."
+        }
+      ],
+      "keyLine": "Write your test phrase at the top of your keyword list. Module 6 starts there.",
+      "hint": "There is no right answer: it depends on your business.",
+      "tracking": [],
+      "pilotCopy": [
+        "options.feedback (from slide 43 notes)"
+      ],
+      "sources": [
+        "deck s43 and notes",
+        "M5 L4 deck: Next session"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Which one phrase would you test with 100 dollars, and why that one?",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "deep"
+      },
+      "duel": true,
+      "photo": {
+        "src": "assets/img/m5l3/w4-test-first.jpg",
+        "position": "100% 100%",
+        "temp": false,
+        "place": "center",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 205756); the planner blurred (no writing), the wall stretched left and up; planning/PHOTOS.md"
+      }
+    },
+    {
+      "id": "W5",
+      "chapter": "ch6",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "6",
+      "instruction": "AI, checked",
+      "lead": "Use AI for SEO, then check what it tells you.",
+      "points": [
+        {
+          "icon": "speech"
+        },
+        {
+          "icon": "search"
+        },
+        {
+          "icon": "shield-check"
+        }
+      ],
+      "sources": [
+        "deck s44, s45"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Use AI for ideas and drafts. The evidence still comes from the tools.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "E1a",
+      "chapter": "ch6",
+      "template": "pictureSteps",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "eyebrow": "Keywords with AI",
+      "instruction": "One question, two assistants",
+      "more": "nextStage",
+      "steps": [
+        {
+          "n": 1,
+          "text": "A test from class: one question about Garmin watches in the UK.",
+          "chat": {
+            "app": "Gemini",
+            "ask": "What are the best keywords to focus on when selling Garmin watches online in the UK?"
+          }
+        },
+        {
+          "n": 2,
+          "text": "Gemini: phrases grouped by intent, in seconds. No real volumes.",
+          "chat": {
+            "app": "Gemini",
+            "ask": "What are the best keywords to focus on when selling Garmin watches online in the UK?",
+            "lead": "To capture online shoppers buying Garmin watches in the UK, your keyword strategy needs to span the entire sales funnel.",
+            "head": "1. High-intent commercial and transactional keywords",
+            "chips": [
+              "buy garmin watch uk",
+              "cheap garmin watches uk",
+              "garmin watch deals uk",
+              "garmin watch sale uk",
+              "refurbished garmin watch uk"
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "text": "Another assistant: four other groups. Product, model, feature, comparison.",
+          "chat": {
+            "app": "Another assistant",
+            "ask": "What are the best keywords to focus on when selling Garmin watches online in the UK?",
+            "groups": [
+              "Product: 'buy garmin watches'",
+              "Model: 'garmin forerunner [model]'",
+              "Feature: 'waterproof garmin watch'",
+              "Comparison: 'garmin vs apple watch'"
+            ]
+          }
+        }
+      ],
+      "keyLine": "Two assistants, two lists. Neither is the market.",
+      "ground": {
+        "kind": "deep"
+      },
+      "sources": [
+        "deck s46 (capture 28 Sep 2026), s47",
+        "M4 L1 E2 (reminder in the coach tip)",
+        "deck s46 (Gemini capture, its words typed out)",
+        "deck s47 (the four groups)"
+      ],
+      "tracking": [],
+      "coach": {
+        "kind": "idea",
+        "tip": "In Module 4 an assistant left blank the volumes it did not have. Here two assistants disagree.",
+        "tipDrafted": true
+      },
+      "layout": "chat",
+      "mark": "Illustration · the class test, Gemini, 28 September 2026"
+    },
+    {
+      "id": "E1",
+      "chapter": "ch6",
+      "template": "sortDeck",
+      "step": {
+        "verb": "Sort",
+        "icon": "sort"
+      },
+      "minutes": 3,
+      "context": "You have the assistant’s list and the Keyword Planner open.",
+      "instruction": "Where does each claim come from?",
+      "band": "Drag each card to its source.",
+      "columns": [
+        {
+          "id": "ideas",
+          "label": "Ideas",
+          "sub": "from the assistant",
+          "icon": "speech"
+        },
+        {
+          "id": "evidence",
+          "label": "Evidence",
+          "sub": "from the Keyword Planner",
+          "icon": "chart"
+        }
+      ],
+      "cards": [
+        {
+          "id": "1",
+          "text": "Phrases grouped by intent",
+          "column": "ideas",
+          "tag": "What an assistant does well",
+          "feedback": {
+            "correct": "Grouping by intent is the assistant’s strength.",
+            "wrong": "Grouping phrases by intent is what the assistant gives you."
+          }
+        },
+        {
+          "id": "2",
+          "text": "A list in minutes, not hours",
+          "column": "ideas",
+          "tag": "Fast, not proven",
+          "feedback": {
+            "correct": "Speed is the assistant’s gift, not proof.",
+            "wrong": "Speed comes from the assistant; the planner gives proof."
+          }
+        },
+        {
+          "id": "3",
+          "text": "A monthly volume of 12,000, from a chat",
+          "column": "ideas",
+          "tag": "A guess, said with confidence",
+          "feedback": {
+            "correct": "A chat can invent a volume. AI sometimes lies.",
+            "wrong": "A number from a chat is still a guess. Volumes come from the planner."
+          }
+        },
+        {
+          "id": "4",
+          "text": "Real ranges of monthly searches",
+          "column": "evidence",
+          "tag": "Google’s own data",
+          "feedback": {
+            "correct": "Real search ranges come from the Keyword Planner.",
+            "wrong": "Only the planner has real search ranges."
+          }
+        },
+        {
+          "id": "5",
+          "text": "Competition and bid ranges",
+          "column": "evidence",
+          "tag": "From the ads system",
+          "feedback": {
+            "correct": "Competition and bids come from the planner.",
+            "wrong": "Competition and bids are planner data."
+          }
+        },
+        {
+          "id": "6",
+          "text": "The list you keep",
+          "column": "evidence",
+          "tag": "Checked in the planner",
+          "feedback": {
+            "correct": "You keep what the evidence supports.",
+            "wrong": "The list you keep is the one the planner confirmed."
+          }
+        }
+      ],
+      "hint": "Ask: did a tool measure it, or did a chat suggest it?",
+      "taughtBy": "E1a",
+      "tracking": [
+        {
+          "id": "M5L3_E1_1",
+          "type": "matching",
+          "description": "Sort six claims: ideas from the assistant or evidence from the Keyword Planner",
+          "correctResponse": "1.ideas,2.ideas,3.ideas,4.evidence,5.evidence,6.evidence",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "objective": "Tell AI ideas from planner evidence"
+        }
+      ],
+      "pilotCopy": [
+        "card 3 (NEW ITEM from slide 48 notes)",
+        "tags",
+        "band",
+        "hint"
+      ],
+      "sources": [
+        "deck s48 and notes"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "For each card ask whether anything measured it.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      }
+    },
+    {
+      "id": "E2",
+      "chapter": "ch6",
+      "template": "questionTiles",
+      "step": {
+        "verb": "Explore"
+      },
+      "eyebrow": "Content with AI",
+      "instruction": "Is the AI's article ready to publish?",
+      "hint": "Pick your answer first, then read the deck’s.",
+      "tiles": [
+        {
+          "n": 1,
+          "question": "Language level?",
+          "kind": "chips",
+          "icon": "speech",
+          "options": [
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "low",
+              "label": "Low"
+            }
+          ],
+          "text": "High: an AI article is fluent at once."
+        },
+        {
+          "n": 2,
+          "question": "High quality?",
+          "kind": "chips",
+          "icon": "eye",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "text": "Not sure. Fluent is not the same as good."
+        },
+        {
+          "n": 3,
+          "question": "All true?",
+          "kind": "chips",
+          "icon": "shield-check",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "text": "Not sure either. Check every fact."
+        },
+        {
+          "n": 4,
+          "question": "Could others get the same?",
+          "kind": "chips",
+          "icon": "users",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Definitely"
+            },
+            {
+              "id": "no",
+              "label": "Unlikely"
+            }
+          ],
+          "text": "Definitely. Pages made at scale only to rank are scaled content abuse."
+        },
+        {
+          "n": 5,
+          "question": "A good solution?",
+          "kind": "chips",
+          "icon": "lightbulb",
+          "image": {
+            "src": "assets/img/m5l3/e2-yoast-keyphrase.png",
+            "alt": "Yoast SEO’s keyphrase box, September 2026.",
+            "prompt": null,
+            "temp": false,
+            "source": "deck s50 (capture September 2026), cropped"
+          },
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "draft",
+              "label": "Perhaps"
+            }
+          ],
+          "text": "Perhaps, as a draft. The tools already suggest: you still check."
+        }
+      ],
+      "closing": {
+        "keyLine": "Draft with AI. Add what only you know. Check every fact."
+      },
+      "words": {
+        "max": 45,
+        "why": "Slide 49’s five questions with their answers (CRS-10)"
+      },
+      "sources": [
+        "deck s49 (2024 picture), s50 (capture September 2026) and notes"
+      ],
+      "tracking": [],
+      "coach": {
+        "kind": "idea",
+        "tip": "Fluent is not the same as true. What would you add that only you know?",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "figure": {
+        "src": "assets/img/m5l3/e2-ai-article.png",
+        "alt": "An AI-written article about Garmin watches, from the 2024 lesson.",
+        "temp": false,
+        "source": "deck s49 (2024 picture), cropped"
+      }
+    },
+    {
+      "id": "WB3",
+      "chapter": "ch6",
+      "template": "workbookStop",
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 10,
+      "instruction": "Workbook time · Part 3 of 4",
+      "line": "Ask an assistant for an article and for your market’s keywords. Is it good, true, publishable? Compare with your Lesson 2 list. Never paste client data into a personal account.",
+      "part": 3,
+      "handoff": {
+        "activity": "dm-m5l3-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 45,
+        "why": "Slide 51’s task and its privacy line must both be said"
+      },
+      "sources": [
+        "deck s51 and notes",
+        "class page section 3"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "Nobody publishes it as it came. Find at least one claim you cannot check.",
+        "tipDrafted": true
+      },
+      "image": {
+        "src": "assets/img/m5l3/class-practice-page.png",
+        "alt": "The class practice page: profile, schema, and a site analysis.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m5l3-class (its first page), 21 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m5l3/w5-ai-checked.jpg",
+        "position": "100% 100%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 816890, 16:9); the wall stretched left and up; planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      }
+    },
+    {
+      "id": "W6",
+      "chapter": "ch7",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "7",
+      "instruction": "Your site",
+      "lead": "The paid tools, three findings, and the advanced rows of your checklist.",
+      "points": [
+        {
+          "icon": "wrench"
+        },
+        {
+          "icon": "file-check"
+        },
+        {
+          "icon": "check"
+        }
+      ],
+      "sources": [
+        "deck s52"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Everything today comes together on your own site.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "F1",
+      "chapter": "ch7",
+      "template": "goalCards",
+      "step": {
+        "verb": "Explore"
+      },
+      "eyebrow": "The paid tools",
+      "instruction": "Open each tool: what is it known for?",
+      "hint": "Open each card.",
+      "goals": [
+        {
+          "id": "semrush",
+          "n": "01",
+          "title": "Semrush",
+          "tone": "teal",
+          "text": "Keyword Magic Tool, competitors, site audits."
+        },
+        {
+          "id": "ahrefs",
+          "n": "02",
+          "title": "Ahrefs",
+          "tone": "blue",
+          "text": "Links, and Content Explorer."
+        },
+        {
+          "id": "moz",
+          "n": "03",
+          "title": "Moz Pro",
+          "tone": "green",
+          "text": "Rank tracking and site audits."
+        },
+        {
+          "id": "rank",
+          "n": "04",
+          "title": "Rank Tracker",
+          "tone": "amber",
+          "text": "Part of SEO PowerSuite, on your desktop."
+        },
+        {
+          "id": "gsc",
+          "n": "05",
+          "title": "Search Console",
+          "tone": "purple",
+          "text": "None replaces it: it is free, and it is Google’s own data.",
+          "keyLine": "None replaces Search Console."
+        }
+      ],
+      "sources": [
+        "deck s53"
+      ],
+      "tracking": [],
+      "coach": {
+        "kind": "idea",
+        "tip": "A paid tool adds views. Search Console stays your source of truth.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "ghost": {
+        "act": false
+      }
+    },
+    {
+      "id": "F2",
+      "chapter": "ch7",
+      "template": "decision",
+      "variant": "fields",
+      "step": {
+        "verb": "Match",
+        "icon": "decide"
+      },
+      "minutes": 3,
+      "context": "Three findings from the example clinic's site analysis.",
+      "instruction": "Give each finding its fix",
+      "lead": "A finding has three parts: the number, the page, the fix.",
+      "header": "The example clinic's site analysis",
+      "bank": false,
+      "join": "fix:",
+      "choose": "Choose the fix",
+      "columns": [
+        {
+          "id": "title",
+          "label": "Home page title cut off at 72 characters",
+          "n": 1
+        },
+        {
+          "id": "rank",
+          "label": "Target phrase at position 18, with 300 impressions",
+          "n": 2
+        },
+        {
+          "id": "markup",
+          "label": "No LocalBusiness markup on the site",
+          "n": 3
+        }
+      ],
+      "cards": [
+        {
+          "n": 1,
+          "text": "Shorten it to 60 characters",
+          "column": "title",
+          "feedback": {
+            "correct": "A number, a page and a fix.",
+            "wrong": "Which finding is about a length?"
+          }
+        },
+        {
+          "n": 2,
+          "text": "Two internal links from the blog",
+          "column": "rank",
+          "feedback": {
+            "correct": "Links push a page that is close to page one.",
+            "wrong": "Which finding is about a page almost on page one?"
+          }
+        },
+        {
+          "n": 3,
+          "text": "Add it, matching the business profile",
+          "column": "markup",
+          "feedback": {
+            "correct": "The markup and the profile say the same facts.",
+            "wrong": "Which finding is about missing code?"
+          }
+        }
+      ],
+      "hint": "Each fix answers one number on one page.",
+      "taughtBy": "WB2",
+      "tracking": [
+        {
+          "id": "M5L3_F2_1",
+          "type": "matching",
+          "description": "Give three site-analysis findings their fix",
+          "correctResponse": "1.title,2.rank,3.markup",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "objective": "Write a finding with evidence and a fix"
+        }
+      ],
+      "pilotCopy": [
+        "lead",
+        "hint",
+        "header"
+      ],
+      "sources": [
+        "deck s54 and notes (the good answer examples)"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Read the number in each finding. What would change it?",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      }
+    },
+    {
+      "id": "WB4",
+      "chapter": "ch7",
+      "template": "workbookStop",
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 15,
+      "instruction": "Workbook time · Part 4 of 4",
+      "line": "Analyse your own site from your Lesson 2 report and the checklist. Write three findings: a number, a page, a fix. Then ask the coach to read them.",
+      "part": 4,
+      "handoff": {
+        "activity": "dm-m5l3-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 45,
+        "why": "Slide 54’s task, alone on your own site (no partner)"
+      },
+      "sources": [
+        "deck s54 and notes",
+        "class page section 4"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "A vague finding has no number. Each one needs a number, a page and a fix.",
+        "tipDrafted": true
+      },
+      "image": {
+        "src": "assets/img/m5l3/class-practice-page.png",
+        "alt": "The class practice page: profile, schema, and a site analysis.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m5l3-class (its first page), 21 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m5l3/w6-your-site.jpg",
+        "position": "100% 100%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 354735, 16:9); the second person cropped out (her face showed), the room stretched left and up; planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      }
+    },
+    {
+      "id": "F3",
+      "chapter": "ch7",
+      "template": "checkSheet",
+      "step": {
+        "verb": "Check",
+        "icon": "help-circle"
+      },
+      "minutes": 2,
+      "context": "The checklist you opened with. Now the advanced rows.",
+      "instruction": "Are the advanced rows done?",
+      "lead": "Check each row on your own site. Then set its status.",
+      "sheet": {
+        "file": "M5 SEO checklist.xlsx",
+        "tab": "the advanced rows",
+        "cols": [
+          "Item",
+          "What to check",
+          "Status"
+        ]
+      },
+      "rows": [
+        {
+          "n": 1,
+          "item": "Structured data",
+          "how": "Organization or LocalBusiness passes both tests."
+        },
+        {
+          "n": 2,
+          "item": "Details match",
+          "how": "Name, address, phone: the same on the site, the markup and the profile."
+        },
+        {
+          "n": 3,
+          "item": "Business profile",
+          "how": "Claimed, verified, complete, with replies."
+        },
+        {
+          "n": 4,
+          "item": "Duplicates",
+          "how": "A canonical on every page that repeats content."
+        }
+      ],
+      "statuses": {
+        "done": "Done",
+        "gap": "Not yet"
+      },
+      "closing": {
+        "keyLine": "The advanced stage, checked row by row.",
+        "ifGap": "Row {rows}: it is in your home practice.",
+        "ifGapMany": "Rows {rows}: they are in your home practice."
+      },
+      "needLabel": "Set a status on every row first",
+      "ghost": {
+        "act": false
+      },
+      "tracking": [],
+      "words": {
+        "max": 80,
+        "why": "The course’s own checklist rows with their “what to check” lines (student file)"
+      },
+      "pilotCopy": [
+        "lead",
+        "closing"
+      ],
+      "sources": [
+        "student file: M5 SEO checklist rows 32-38"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Be honest: a Not yet is your home practice, not a mark against you.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      }
+    },
+    {
+      "id": "F4",
+      "chapter": "ch7",
+      "template": "closing",
+      "variant": "quote",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "endOfChapter": true,
+      "instruction": "What to leave with",
+      "keyLine": "SEO is ongoing: technical work, content, analysis and time.",
+      "line": "Advanced only after the basics. Stay in touch with demand. Structured data, canonicals and hreflang help engines read your site. Test expensive keywords with PPC, and check what AI tells you.",
+      "sources": [
+        "deck s55"
+      ],
+      "tracking": [],
+      "coach": {
+        "kind": "idea",
+        "tip": "Which of the five will you do first on your own site?",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      }
+    },
+    {
+      "id": "HS",
+      "chapter": "ch7",
+      "template": "homeStop",
+      "locked": "homeStop",
+      "step": {
+        "verb": "Homework"
+      },
+      "minutes": 2,
+      "eyebrow": "Home practice · Before Lesson 4",
+      "instruction": "Open the home practice",
+      "steps": [
+        "Fix your three findings, each with a date.",
+        "Add the missing structured data; validate it in both tools.",
+        "Make name, address and phone identical everywhere.",
+        "Finish your profile, or the competitor audit."
+      ],
+      "line": "Hand in the fixes, both tests’ screenshots, and the profile or audit.",
+      "keyLine": "Lesson 4 opens your validated markup.",
+      "image": {
+        "src": "assets/img/m5l3/home-practice-page.png",
+        "alt": "The home practice page.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m5l3-home (its first page), 21 Dec 2026",
+        "prompt": null
+      },
+      "handoff": {
+        "activity": "dm-m5l3-home",
+        "href": "@links.homework",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The home practice is open in a new tab. This lesson keeps your place.",
+      "words": {
+        "max": 55,
+        "why": "Slide 56’s four steps and the hand-in (BRD-21)"
+      },
+      "sources": [
+        "deck s56, s57"
+      ],
+      "tracking": [],
+      "coach": {
+        "kind": "workbook",
+        "tip": "Date each fix. Lesson 4 starts from your validated markup.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "R",
+      "chapter": "ch7",
+      "template": "result",
+      "presentation": true,
+      "step": {
+        "verb": "Finish"
+      },
+      "instruction": "You got {x} of {n} right",
+      "passNote": "Your score: {p} of 100. Pass mark: 70.",
+      "passed": {
+        "chip": "Passed",
+        "text": "Your site can now speak to machines, and you can check it."
+      },
+      "notPassed": {
+        "chip": "Not passed",
+        "text": "Review what you missed, then go on to your home practice."
+      },
+      "reviewLabel": "Review Chapter {n}",
+      "ringAlt": "{p} of 100",
+      "photo": false,
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [],
+      "suspend": [
+        "attempt",
+        "lastScore",
+        "passed"
+      ],
+      "sources": [
+        "the kit’s result screen"
+      ],
+      "coach": {
+        "kind": "review",
+        "tip": "Missed one? Open its chapter from the link and read why.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "END",
+      "chapter": "ch7",
+      "template": "end",
+      "step": {
+        "verb": "Finish"
+      },
+      "presentation": true,
+      "instruction": "Lesson complete",
+      "accent": "complete",
+      "passed": {
+        "chip": "Passed"
+      },
+      "notPassed": {
+        "chip": "Not passed"
+      },
+      "homework": {
+        "href": "@links.homework"
+      },
+      "advance": "none",
+      "tracking": [],
+      "photo": {
+        "src": "assets/covers/dm.jpg",
+        "position": "100% 30%",
+        "temp": false,
+        "source": "The course cover (a kit asset since 0.3.9)"
+      },
+      "sources": [
+        "deck s59",
+        "the kit’s end screen"
+      ],
+      "coach": {
+        "kind": "hello",
+        "tip": "Keep your three findings. Lesson 4 starts from your markup.",
+        "tipDrafted": true
+      }
+    }
+  ]
+}

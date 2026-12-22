@@ -1,0 +1,118 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.940
+One product, listed under two categories, and each one has its own address.
+
+2
+00:00:05.660 --> 00:00:09.100
+Google picks one version, and the other competes for nothing.
+
+3
+00:00:13.900 --> 00:00:15.640
+The answer is the canonical tag.
+
+4
+00:00:16.240 --> 00:00:20.880
+It is a link element in the head of the page, with rel="canonical",
+
+5
+00:00:21.060 --> 00:00:22.760
+and it names the preferred version.
+
+6
+00:00:23.360 --> 00:00:26.720
+It tells search engines which one to index and rank.
+
+7
+00:00:28.320 --> 00:00:32.320
+Here is a real site, built on WordPress with the Yoast plugin.
+
+8
+00:00:32.640 --> 00:00:36.800
+Yoast sets a self-referencing canonical on every page automatically,
+
+9
+00:00:37.640 --> 00:00:41.160
+and its Advanced section lets you point a page to another address.
+
+10
+00:00:41.760 --> 00:00:45.620
+You can also add it by hand, for example with Tag Manager.
+
+11
+00:00:46.320 --> 00:00:49.500
+To check it, view the page source and search for canonical.
+
+12
+00:00:50.280 --> 00:00:53.600
+Here it is, and it points to the page's own address.
+
+13
+00:00:56.000 --> 00:01:02.480
+Then compare. URL Inspection in Search Console shows the canonical Google chose.
+
+14
+00:01:02.840 --> 00:01:05.320
+Your tag is a strong hint, not an order,
+
+15
+00:01:05.760 --> 00:01:08.320
+and Google can choose another if the signals disagree.
+
+16
+00:01:09.100 --> 00:01:12.180
+If its choice is different from yours, find out why.
+
+17
+00:01:13.680 --> 00:01:17.280
+Content that appeared somewhere else first needs a different fix.
+
+18
+00:01:18.020 --> 00:01:20.100
+Say so in words, at the top or the bottom,
+
+19
+00:01:20.100 --> 00:01:22.780
+and link to the page where it first appeared.
+
+20
+00:01:24.180 --> 00:01:25.520
+Now your own new article.
+
+21
+00:01:26.060 --> 00:01:29.160
+It goes on your site, and on your social network.
+
+22
+00:01:31.560 --> 00:01:33.440
+Always publish on your site first.
+
+23
+00:01:34.060 --> 00:01:39.200
+Then ask Search Console to index it, with URL Inspection and Request indexing.
+
+24
+00:01:39.760 --> 00:01:44.140
+Check that it is indexed, with a site: search on the page's address.
+
+25
+00:01:45.200 --> 00:01:48.440
+Only then post it on the network, with a link to your site.
+
+26
+00:01:50.040 --> 00:01:54.000
+So one piece of content in several places needs one original,
+
+27
+00:01:54.580 --> 00:01:56.640
+and each case has its own fix.
+
+28
+00:01:57.240 --> 00:02:01.060
+A canonical tag for your own copies, a link for content from elsewhere,
+
+29
+00:02:01.840 --> 00:02:04.460
+and your own site first, every time.
+
