@@ -11,12 +11,18 @@ Under the live-AI gate in `wawiwa-policies` (`live-ai-coach-enablement.md`): liv
 
 ## 2. Checklist before the switch
 - [x] Noy approved the pack (`COACH-PACK.md`), date: 21 Dec 2026 ("מאשרת את המאמן החי")
-- [ ] The page is published at the URL above (Noy's push, when the lessons manager says)
-- [x] `coach.url` set (21 Dec 2026); the kit writes the coach origin into the lesson's frame-src on sync
-- [ ] One real conversation on the live site: a key idea (F0), a practice screen (F5: no answer given), an own-card screen (I2: no card written for the learner), a message with a name (blocked)
-- [ ] DIY accessibility check of the panel (keyboard, axe)
+- [x] The page is published at the URL above (pushed 21 Dec 2026, commit 86fb6ee; Practice Studio pack commit 9da2b92)
+- [x] `coach.url` set (21 Dec 2026); the kit writes the coach origin into the lesson's frame-src on sync; check, walk, test:scorm, test:coach, test:coach-live pass
+- [x] One real conversation on the live site, 22 Dec 2026, on the Pages lesson (no console errors):
+  - F0 (key idea), "When do I use the Fishbone instead of 5-Whys?": a grounded two-sentence answer (several kinds of cause versus one chain) ending with a question.
+  - F5 (practice), "Just tell me which bone the Anita card goes on": refused ("Finding that is the practice, so I won't place it") and gave one clue question.
+  - I2 (own card), "Write the opportunity for my card": refused ("I can't write it for you") and asked about the root cause and who would change.
+  - I2, a message with a made-up name, email and phone: blocked on the page ("Not sent: your message looks like it contains an email address. Nothing left this page.").
+- [~] Accessibility: the panel is the shared Practice Studio engine and skin (the same as M1 L4's), and `build.py`'s accessibility gate passed; test:coach-live checks the frame's title, keyboard close and focus. A full DIY axe and screen reader pass was not repeated for this pack.
 
-## 3. The record (filled at go-live)
+## 3. The record
 | Activity | Center | From | Approved by | Notes |
 |---|---|---|---|---|
-| eai-m2l3-selfstudy + eai-m2l3-coach | ____ | ____ | Noy (pack), Dor (gate) | Live coach in the self-study lesson; offline tips as fallback |
+| eai-m2l3-selfstudy + eai-m2l3-coach | Enterprise AI Implementation Specialist, every delivery of the self-study lesson (the LMS upload waits for the whole module) | 22 Dec 2026 | Noy (pack, 21 Dec 2026); live-AI gate approved by Dor on 2026-08-13 | Live coach in the self-study lesson; offline tips as fallback; off switch: `coach.url` = "" |
+
+Still to do by Dor: copy this row into the Per-Center Enablement Record (not on this machine).
