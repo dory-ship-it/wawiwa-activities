@@ -1,0 +1,10 @@
+F2 game backdrop (chapter 5, the scratch cards): a real place for the game (LAY-37), a dark office desk at night with the lamp's pool of light in the middle, where the seven sealed cards lie. Course A look (dark, a thin turquoise light line). No people, no text.
+Generated 21 Dec 2026, in the lesson session.
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1536 x 688 (the game canvas's 1232 x 552 proportion), steps 28, guidance 4.5, seed 2210457, randomize off
+Post: none. Raw output kept in planning/photo-raw/f2-desk-raw.webp.
+File: assets/img/f2-desk.jpg (JPEG q86)
+
+Prompt:
+Wide cinematic photo, high angle view of a large dark wooden desk in a dim modern office at night, the empty desk surface fills the middle of the frame, soft pool of warm desk-lamp light in the centre, a thin turquoise light strip along the far edge, a closed laptop and a coffee cup blurred at the far top corners, nothing on the centre. No people, no paper, no text. 35mm, f/2.8, shallow depth of field

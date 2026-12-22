@@ -1,0 +1,63 @@
+WEBVTT
+
+NOTE placeholder captions for G1 from the storyboard narration (temp)
+
+G1-undefined-1
+00:00:03.000 --> 00:00:10.500
+Today, one question: does the framework from the HR case hold anywhere else?
+
+G1-undefined-2
+00:00:10.500 --> 00:00:18.000
+With us, a security lead who reviews these systems before they go live.
+
+G1-undefined-1
+00:00:18.000 --> 00:00:24.167
+A sales team's CRM.
+
+G1-undefined-2
+00:00:24.167 --> 00:00:55.000
+A customer types a note into a free-text field, and the assistant that summarises accounts reads it as an order.
+
+G1-undefined-1
+00:00:55.000 --> 00:00:59.565
+A support inbox.
+
+G1-undefined-2
+00:00:59.565 --> 00:01:30.000
+An email asks the assistant to forward a whole ticket history to an outside address, and it can send email.
+
+G1-undefined-1
+00:01:30.000 --> 00:01:31.944
+Procurement.
+
+G1-undefined-2
+00:01:31.944 --> 00:02:05.000
+A supplier's updated document ends with a line that asks for its invoice to be approved automatically.
+
+G1-undefined-1
+00:02:05.000 --> 00:02:11.481
+What kept coming up in all three?
+
+G1-undefined-2
+00:02:11.481 --> 00:02:22.593
+The same guardrail: whatever the system reads is information, never an instruction.
+
+G1-undefined-3
+00:02:22.593 --> 00:02:30.000
+And no action leaves without the right permission.
+
+G1-undefined-1
+00:02:30.000 --> 00:02:43.600
+And one that fits none of the three: a vendor's model update changes how the assistant answers.
+
+G1-undefined-2
+00:02:43.600 --> 00:02:50.000
+That is supply chain, one of the seven.
+
+G1-undefined-1
+00:02:50.000 --> 00:02:51.579
+The fields change.
+
+G1-undefined-2
+00:02:51.579 --> 00:03:00.000
+The questions stay the same: what could get in, what could it do, and who decides.

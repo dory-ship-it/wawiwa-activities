@@ -1,0 +1,41 @@
+{
+    "$comment":  "EAI M3 L2 self-study (Prompt Safety, Injection Awareness and Guardrails) on the shared self-study kit (_selfstudy-kit, README.md there). Built with the wawiwa-self-study skill, 21 Dec 2026. Look from the course\u0027s reference lesson EAI M2 L3 (CRS-03); bringLeave, keyNote and homeworkFile copied from EAI M3 L1 (candidates for the kit, LAY-38).",
+    "kit":  "0.3.23",
+    "profile":  "eai",
+    "id":  "eai-m3l2-selfstudy",
+    "scormId":  "eai-m3l2-selfstudy",
+    "code":  "M3L2",
+    "content":  "content/m3l2.json",
+    "storageKey":  "wawiwa.eai.m3l2.selfstudy",
+    "idPrefix":  "M3L2_",
+    "port":  8162,
+    "hub":  {
+                "course":  "eai",
+                "lesson":  "m3l2"
+            },
+    "coach":  {
+                  "url":  "",
+                  "caseKeys":  [
+                                   "M3L2_CASE",
+                                   "M3L2_NEVER",
+                                   "M3L2_CHANNELS",
+                                   "M3L2_S1",
+                                   "M3L2_S1_TYPE",
+                                   "M3L2_S2",
+                                   "M3L2_S2_TYPE",
+                                   "M3L2_OWASP",
+                                   "M3L2_LEVEL",
+                                   "M3L2_APPROVE",
+                                   "M3L2_GUARD",
+                                   "M3L2_ESCALATE",
+                                   "M3L2_WHO",
+                                   "M3L2_S3"
+                               ]
+              },
+    "review":  {
+                   "coachScreen":  "O4"
+               },
+    "templates":  [
+                      "templates/m3l2.js"
+                  ]
+}

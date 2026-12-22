@@ -1,0 +1,12 @@
+W1 chapter opener photo (chapter 1, "Limits first"): an HR staffer seen from behind at her desk, the HR assistant's chat on the monitor; subject in the right third (the opener card sits on the left, PHO-05). Course A look (dark cinematic, turquoise line). Chosen after Noy's note (21 Dec 2026): no still lifes of papers on a desk (PHO-01); the opener shows the chapter's idea as a moment of the case.
+Generated 21 Dec 2026, in the lesson session.
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1536 x 864, steps 28, guidance 4.5, seed 458812027, randomize off
+Post: the monitor's made-up words softened (only the lit screen pixels blurred, radius 8; the silhouette kept sharp), so nothing is readable (PHO-02). Raw output kept in planning/photo-raw/ch1-limits-raw.webp.
+File: assets/img/ch1-limits.jpg (JPEG q88)
+
+Prompt:
+Wide cinematic photo of a dark HR office at dusk, mostly empty dark wall. Small, at the far right edge of the frame, in the last third: an HR staffer seen from behind at a desk and, directly in front of her, a monitor showing a chat window with rounded message bubbles as soft blurred shapes, nothing readable; teal glow on her shoulder; a thin turquoise light line on the wall. The left two thirds are only a calm dark wall in soft shadow. No face, no text, no logos. 35mm, f/2
+
+Earlier tries, not used (same session): a desk with papers, an envelope and a pen (three seeds; Noy: still lifes say nothing); a monitor with bokeh only; an over-the-shoulder shot whose screen showed readable made-up words.

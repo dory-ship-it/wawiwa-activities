@@ -90,6 +90,7 @@
             ["Module 3 folder", "folder", "1b7ihIoH3bylsonIDNfg8BSCuLz--1UkM"]
           ] },
         { "id": "m3l2", "module": 3, "lesson": 2, "title": "Prompt Safety, Injection Awareness and Guardrails", "status": "ongoing",
+          "path": "../enterprise-ai-implementation/eai-m3l2-selfstudy/", "content": "content/m3l2.json",
           "materials": [
             ["Deck", "slides", "1xzRdImsms3Z4FieMY_b026tDgz2KYl3eZWjBP3Hm6Is"],
             ["Source deck", "file", "1ZMYSRNOGRNCX8YHHSv4_lx4VuYkyc4nt"],

@@ -1,0 +1,12 @@
+W4 chapter opener photo (chapter 4, "How much it can do"): the chapter's idea as a moment, "AI proposes, a person decides": one person holds out a tablet with a drafted message, a second person's finger hovers over the approve button, not yet pressed. Hands only, no faces (PHO-03). Course B look (bright daylight office, side view, a teal accent on the device). Subject in the right third (the opener card sits on the left, PHO-05). Chosen over a person at a monitor (W1 already shows that motif, PHO-10). No text in the image: the tablet's made-up words are blurred.
+Generated 21 Dec 2026, in the lesson session.
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1536 x 864, steps 28, guidance 4.5, seed 3307719, randomize off
+Post: every made-up word on the tablet blurred (PHO-02); the frame shifted 300 px right, the empty wall continued on the left from its own blurred edge, so the hands sit in the right half. Raw output kept in planning/photo-raw/ch4-approve-raw.webp.
+File: assets/img/ch4-approve.jpg (JPEG q88)
+
+Prompt:
+Bright daylight office, side view, shallow depth of field. In the right third only: one person's hands hold out a tablet to a second person, whose index finger hovers just above a glowing teal approve button on the tablet screen, not touching; the screen shows a soft blurred email card, nothing readable. Faces out of frame, only hands, sleeves and a shirt. Left two thirds: an empty pale office wall and window light, calm, out of focus. No text, no logos. 50mm f/2
+
+Earlier tries, not used (same session): an HR staffer in profile at a monitor (face shown, made-up words readable); a staffer from behind at a monitor (the same motif as W1).
