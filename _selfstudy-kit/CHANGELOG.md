@@ -1,5 +1,17 @@
 # Kit changelog
 
+## 0.3.24, 22 Dec 2026: four fixes DM M5 L3 needs (Noy)
+
+1. **highlight**: clicking the marker already in the hand keeps it there (it dropped it, and the next click marked nothing).
+2. **decision `cases`**: "Next case" (`ui.buttons.nextCase`) has a kit default; without the key the button was an empty white square.
+3. **questionTiles `figure` { src, alt, caption }**: a picture stands large at the left while the tiles, one column at the right, ask
+   about it (a long page shows its top; an open tile's own image takes its place). A chips tile's `text`, the answer to compare
+   with, shows once the learner has chosen (it was never drawn). The closing card's key line is ink on a dark ground (it was white on white).
+4. **quiz, the stage look**: stacked answers are 48 px high from the start, and the compact step works in this look again (the
+   panel ran 6 to 16 px into Previous / Next; now it ends 28 to 45 px above it).
+Tested on copies: DM M5 L3 (check, walk, check-overflow on E2, A4, C3, B1, B2P: 0 problems), walk on DM M2 L2, DM M4 L1, EAI M2 L3,
+EAI M2 L5. No done lesson was synced.
+
 ## 0.3.23, 21 Dec 2026: a default title for the live coach's frame
 
 `ui.coach.frameTitle` ("Wawiwa AI Coach chat") in src/ui-defaults.json: a lesson whose own ui.coach lacks it framed the live coach

@@ -1075,7 +1075,15 @@
 .w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-quiz .d2-q { font-size: 32px; line-height: 1.22; }
 .w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-opts-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-opt { min-height: 64px; font-size: 20px; font-weight: 700; }
-.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-opt-mark { width: 22px; height: 22px; border-width: 2px; }.w-stage .w-main[data-layout="dm2-quiz"][data-look="stage"] .d2:not(.d2-poll-list) { justify-items: center; } /* (over the placed-photo rule: the stage is centred whatever the photo's place) */
+.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-opt-mark { width: 22px; height: 22px; border-width: 2px; }
+/* kit 0.3.24 (DM M5 L3 A4, C3: three long answers and the feedback ran the panel 10 to 16 px into Previous / Next): stacked
+   answers are 48 px high from the start, so nothing moves after the answer; and the compact step (0.3.12), which the 64 px
+   above had overruled in this look, works again */
+.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-opts:not(.d2-opts-row) { gap: 8px; }
+.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-opts:not(.d2-opts-row) .d2-opt { min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
+.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-quiz[data-compact="true"] { padding-top: 18px; padding-bottom: 16px; gap: 14px; }
+.w-main[data-layout="dm2-quiz"][data-look="stage"] .d2-quiz[data-compact="true"] .d2-opt { min-height: 46px; }
+.w-stage .w-main[data-layout="dm2-quiz"][data-look="stage"] .d2:not(.d2-poll-list) { justify-items: center; } /* (over the placed-photo rule: the stage is centred whatever the photo's place) */
 
 /* ==================== kit 0.3.19: highlight and spotCard, the Digital Marketing look ====================
    (DM M5 L3 B1, B3; Noy's notes, 21 Dec 2026: the drawn felt-tip markers and strokes exactly as EAI M2 L3 I1, only the
@@ -1209,3 +1217,33 @@
 .w-spot-was[data-fixed="true"] { padding: 0 2px; border-radius: 3px; background: var(--wl-error-bg); color: var(--wl-error-head); text-decoration: line-through 2px var(--wl-error); }
 .w-spot-fixv { color: var(--wl-teal-ink); font-weight: 800; }
 .w-spot-fixv[hidden] { display: none; }
+/* ---------- kit 0.3.24: question tiles beside the thing they ask about (screen.figure; DM M5 L3 E2) ----------
+   the picture large at the left (a long page shows its top), the tiles in one column at the right; the open tile grows in its
+   place, its Done beside the answers, so the column stays above Previous / Next */
+.d-qt-fig { width: 100%; display: grid; grid-template-columns: 620px minmax(0, 1fr); gap: 24px; align-items: start; }
+.d-qt-figure { margin: 0; display: grid; gap: 8px; }
+.d-qt-img { overflow: hidden; border: 1px solid var(--wl-line); border-radius: 14px; background: var(--wl-white); box-shadow: var(--wl-card-shadow); }
+.d-qt-pic { display: block; width: 100%; max-height: 376px; object-fit: cover; object-position: 0 0; }
+.d-qt-figure figcaption { margin: 0; font: 600 15px/1.35 var(--wl-font-ui); }
+.d-qt-figure figcaption[hidden] { display: none; }
+.d-qt-col { min-width: 0; display: grid; gap: 12px; }
+.d-qt-fig .d-qt, .d-qt-fig .d-qt:not([data-open=""]), .d-qt-fig .d-qt[data-open=""][data-done="true"] { position: static; height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto; gap: 8px; }
+.d-qt-fig .d-qt .d-tile[data-open] { grid-column: 1; grid-row: auto; }
+.d-qt-fig .d-qt .d-tile[data-open="false"] .d-tile-head { min-height: 62px; padding: 8px 18px; }
+.d-qt-fig .d-qt:is(:not([data-open=""]), [data-done="true"]) .d-tile[data-open="false"] .d-tile-head { min-height: 46px; padding: 4px 16px; }
+.d-qt-fig .d-tile[data-open="false"] .d-tile-text { flex: 1 1 auto; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.d-qt-fig .d-tile-mark { width: 32px; height: 32px; font-size: 16px; }
+.d-qt-fig .d-tile[data-open="false"] .d-tile-q { font-size: 18px; }
+.d-qt-fig .d-tile[data-open="true"] .d-tile-head { min-height: 46px; padding: 8px 16px 4px; }
+.d-qt-fig .d-tile[data-open="true"] .d-tile-q { font-size: 20px; }
+.d-qt-fig .d-qt .d-tile-body { position: relative; gap: 0; padding: 4px 18px 12px 64px; }
+.d-qt-fig .d-tile-ask { gap: 8px; }
+.d-qt-fig .d-tile[data-open="true"] .d-chip { min-height: 44px; padding: 6px 18px; font-size: 17.5px; }
+.d-qt-fig .d-tile-foot { position: absolute; top: 4px; right: 16px; margin: 0; }
+.d-qt-fig .d-tile-done:not(:disabled) { min-width: 96px; }
+.d-tile-answer { margin: 0; font: 600 17px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
+.d-tile-answer[hidden] { display: none; }
+.d-qt-fig .d-closing { position: static; width: auto; transform: none; box-sizing: border-box; padding: 14px 20px; }
+.d-qt-fig .d-closing .d-keyline p { font-size: 20px; }
+/* the closing card is white on every ground: its key line in ink (it was white on white on a dark ground) */
+.w-stage[data-ground="darkblur"]:not([data-tone="soft"]) .d-closing .d-keyline p { color: var(--wl-ink); }

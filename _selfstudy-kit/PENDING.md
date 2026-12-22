@@ -125,6 +125,34 @@ CHANGELOG 0.3.1.)
 - DONE in dev for 0.3.18: walk's text-cut-off check exempts the case card's one-line answers and two-line case line (by design, full text on hover).
 - DONE in dev for 0.3.18: explorer takes `lead`, the line under the heading (EAI M3 L1 A3 looked empty with three cards under a lone heading).
 
+## From EAI M3 L2 build session 2 (21 Dec 2026, local_123bbe72; details in its planning/HANDOFF.md "Open")
+- decision `cases`: heading dark on darkblur; on dots the heading sits on the frame's top border and stage.top.text is not shown.
+- caseCard late steps: the 124 px summary plus three fields leaves the stage with real answers (lesson style late-card).
+- revealGame: a media piece gets the game's strings, not the lesson ui; the open card's foot says "1 of 7" on every card.
+- walk-lib arrive(): reads only the lesson's ui (kit-default locked labels fail falsely: revealGame, openTable columns); the check's question-as-heading breaks its focus rule (already listed).
+- sortDeck: placed chips cut with "..." (end state unreadable); decision fields rows show a dark "x" before any answer.
+- openTable `rows` with six lines reads too small.
+- Kit candidates when a second lesson needs them: the selfcheck coach-review (M3 L2 lesson placeholder coachReview), revealGame `scratch` mechanic, media kind `where`; a table form of caseCard (M3 L2's scenario table).
+
+## From DM M5 L3 building (21 Dec 2026, session local_82983b92), next batch
+- decision "cases" (B2P): on darkblur the heading .w-head-q .w-instruction stays navy (lesson option "light-head" covers it).
+- dm frames (questionTiles, goalCards): no lead line; add lead as on explorer.
+- known: highlight card 6 px from the nav row (B1).
+
+## From the live coaches (21 Dec 2026)
+- sync: add the scripts test:coach and test:coach-live to a lesson's package.json (the tools are synced, the scripts are not; EAI M2 L3).
+- test-coach (SCORM part): an auto demo hand that acts on review.coachScreen (O2 moduleMap tabs) writes suspend data during the test (12 -> 13): the test should stop the ghost first, or skip a coachScreen with an auto ghost (DM M4 L1 moved its coachScreen to W1).
+- test-coach-live reads ui.coach.frameTitle from the lesson's own ui only, not merged with ui-defaults (EAI M3 L1, M2 L5 failed until they added the key).
+
+## From DM M4 L1's test:fit on 0.3.20 (21 Dec 2026), next batch
+- test:fit "text over text" on revealGame memory's open pair: skip what lies under an aria-modal layer (false alarm).
+- revealGame memory dialog: contrast warning; w-mp-backbtn 164x32 under 44 (w-mp-x 40x40 already listed).
+- decision selfcheck (DM M4 L1 F2): "focus panel not centred".
+- the top bar's step words still about 4.1:1 on light photo grounds ("Compare", "Workbook", "Practice"; ACC-01): a darker
+  bar veil under the words, or a text shadow, on light grounds.
+- a kit-side guard for a layout that grows past the stage after a Check (C3 fields ran 27 px under the bar before the
+  lesson shortened its labels): with the fields compaction item above.
+
 ## From EAI M3 L2 building (21 Dec 2026), next batch
 - decision `pair` (M3 L2 A3, four situations): with 2-3 done chips the card narrows and `.w-ans-tag` prints over the
   option title (tag on its own line in narrow cards); a done chip shows a tick even when answered wrong (a cross);
@@ -150,8 +178,5 @@ CHANGELOG 0.3.1.)
   the open back), EAI M1 L4 S19B "every note full" (text off stage at the maximum length).
 
 ## From DM M5 L3
-- quiz stage look (dm2.js): three one-line answers stacked plus a one-line feedback card run the panel 10-16 px into the
-  nav row at 1280x720 (M5 L3 A4, "review 1 wrong/right"; LAY-04, does not cover the buttons). The 0.3.12 compaction
-  misses it. Next batch.
 - DONE in 0.3.19: highlight and spotCard dm looks (CHANGELOG 0.3.19).
 - Lesson-own for now (come here if a second lesson needs them): revealGame mechanic "lens"; "Link the pages" line-matching game; stages with a Fix button and a before/after picture; quiz with a growing people figure.

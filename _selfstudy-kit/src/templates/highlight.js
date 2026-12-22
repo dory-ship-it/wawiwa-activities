@@ -160,7 +160,9 @@ export const highlight = {
       if (!check || finished) return;
       check.disabled = Object.keys(at).length < screen.labels.length;
     };
-    const take = (id) => { hand = hand === id ? null : id; sync(); };
+    // (kit 0.3.24, DM M5 L3 B1: the first marker is in the hand on arrival; clicking it, as "Take a marker" says, dropped it and
+    // the next click marked nothing) a click on the held marker keeps it held
+    const take = (id) => { hand = id; sync(); };
     pens.forEach((p) => p.addEventListener('click', () => take(p.dataset.mk)));
 
     // mark sentence s with the marker in the hand (or wipe it); the stroke sweeps to the end

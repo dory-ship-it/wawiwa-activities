@@ -672,6 +672,8 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Fields: `tiles`* `[{ n, question, kind, icon, note, image, options: [{ id, label, only }], text }]` (`kind`:
   `yesno`, `chips` or `text`; `only`: a chip that clears the others), `closing`* `{ keyLine, ifMissing: { tile,
   option, text } }`, `eyebrow`, `hint`, `ghost`.
+- Kit 0.3.24: `figure` `{ src, alt, caption }` (optional): the thing the tiles ask about, large at the left, the tiles in one
+  column at the right; an open tile's own `image` takes its place. A chips tile's `text` is the answer to compare with, shown after the choice.
 - Kind: Not tracked. Words: 35 (chips not counted).
 - Used: DM S05.
 - Rules: Merged with explorer tiles and goalCards into one tiles type (CRK-09). An answered tile keeps its check and summary and
