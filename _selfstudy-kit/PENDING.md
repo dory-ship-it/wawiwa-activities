@@ -126,12 +126,13 @@ CHANGELOG 0.3.1.)
 - DONE in dev for 0.3.18: explorer takes `lead`, the line under the heading (EAI M3 L1 A3 looked empty with three cards under a lone heading).
 
 ## Left from Noy's review notes on EAI M3 L2 and DM M5 L3 (22 Dec 2026; the rest is in 0.3.25)
-- GROUNDS: take the grounds she approves in the two lessons into the kit (DM M5 L3's lesson.css: scene-warm, scene-light, sand,
-  scene-night, scene-track; EAI M3 L2's), so `darkblur` is no longer always navy. Do not invent others.
+- GROUNDS, FIRST: Noy approved the new ones (22 Dec). Take them into the kit once the two lessons are committed (DM M5 L3's
+  lesson.css: scene-warm, scene-light, sand, scene-night, scene-track; EAI M3 L2's), so `darkblur` is no longer always navy. EAI M4 L3
+  needs them before its build. Do not invent others.
 - openers: the blur even across the photo (DM W4).
 - the film screen stays as it is (Noy, 22 Dec, after seeing a larger one). Do not reopen.
-- done lessons with the old looks (sync only after she has seen before / after): EAI M1 L4, M2 L5, M3 L1; M3 L1 also has 7 flat
-  blue screens (B2, D4, E3, F4, G5, H2, H4).
+- the done lessons stay as they are (Noy, 22 Dec): no sync for looks or grounds. Tell her before any other sync of EAI M1 L4, M2 L5, M3 L1.
+- CATALOG: add `notScored` (any screen) and the `cases` layout of 0.3.25, then rerun tools/catalog-index.mjs.
 
 ## From EAI M3 L2 build session 2 (21 Dec 2026, local_123bbe72; details in its planning/HANDOFF.md "Open")
 - caseCard late steps: the 124 px summary plus three fields leaves the stage with real answers (lesson style late-card).
