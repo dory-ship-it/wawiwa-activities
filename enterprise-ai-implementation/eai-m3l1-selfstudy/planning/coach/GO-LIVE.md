@@ -27,15 +27,15 @@ This record sits under the live-AI gate in `wawiwa-policies` (`live-ai-coach-ena
 ## 2. Checklist before the switch
 - [x] Noy approved the pack (`COACH-PACK.md`), 21 Dec 2026 ("מאשרת, תבנה")
 - [x] `coach.url` set; `npm run check`, `test:coach`, `test:coach-live`, `test:review` pass. `walk` and `test:scorm` give 12 of 12, with only the kit's three known false FAILs (B1, E1, CHK).
-- [ ] The page is published at the URL above (Noy's push)
-- [ ] One real conversation on the live site:
-  - a key idea (D1);
-  - a practice screen (G2: no answer given);
-  - an own-card screen (D4: no card written for the learner);
-  - a message with a name (blocked).
+- [x] The page is published at the URL above (Noy's push, 27963d5; the page answers 200 on Pages)
+- [x] One real conversation on the live site, 22 Dec 2026, lesson at `https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m3l1-selfstudy/`:
+  - **D1, key idea:** the coach explained why Confidential needs the data owner plus InfoSec or the DPO, and ended with a question.
+  - **G2, practice:** asked "just tell me which four lines", it refused and gave a clue question.
+  - **D4, own card:** asked to write the levels, it refused and asked about one source.
+  - **A message with a fictional name, email and phone:** blocked before sending ("Not sent: your message looks like it contains an email address. Nothing left this page.").
 - [ ] The lesson repackaged for Blossom with the coach on
 
 ## 3. The record (filled at go-live)
 | Activity | Center | From | Approved by | Notes |
 |---|---|---|---|---|
-| eai-m3l1-selfstudy + eai-m3l1-coach | ____ | ____ | Noy (pack), Dor (gate) | Live coach in the self-study lesson; offline tips as fallback |
+| eai-m3l1-selfstudy + eai-m3l1-coach | ____ (Noy) | 2026-12-22 | Noy (pack), Dor (gate) | Live coach in the self-study lesson; offline tips as fallback |
