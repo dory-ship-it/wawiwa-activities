@@ -126,9 +126,9 @@ CHANGELOG 0.3.1.)
 - DONE in dev for 0.3.18: explorer takes `lead`, the line under the heading (EAI M3 L1 A3 looked empty with three cards under a lone heading).
 
 ## Left from Noy's review notes on EAI M3 L2 and DM M5 L3 (22 Dec 2026; the rest is in 0.3.25)
-- GROUNDS, FIRST: Noy approved the new ones (22 Dec). Take them into the kit once the two lessons are committed (DM M5 L3's
-  lesson.css: scene-warm, scene-light, sand, scene-night, scene-track; EAI M3 L2's), so `darkblur` is no longer always navy. EAI M4 L3
-  needs them before its build. Do not invent others.
+- GROUNDS: do NOT take scene-warm, scene-glow, scene-night or scene-track. Noy rejected them in DM M5 L3 (22 Dec, 18:12: the blue
+  "simply became brown"; she wants a photo, or a ground we usually use). Nothing goes in until a lesson names, in its "ready for
+  Push" message, the grounds she approved on the screen. No lesson waits for this.
 - openers: the blur even across the photo (DM W4).
 - the film screen stays as it is (Noy, 22 Dec, after seeing a larger one). Do not reopen.
 - the done lessons stay as they are (Noy, 22 Dec): no sync for looks or grounds. Tell her before any other sync of EAI M1 L4, M2 L5, M3 L1.
