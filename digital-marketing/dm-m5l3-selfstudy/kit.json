@@ -1,5 +1,5 @@
 {
-  "$comment": "DM M5 L3 self-study lesson (Advanced Optimisation) on the shared self-study kit (_selfstudy-kit, README.md there). kit: the kit version it was synced at (npm run kit:sync); profile: the course look; every other field is this lesson's own. Coach (COA-03): built, NOT live: Noy has not read planning/COACH-PACK.md yet (planning/GO-LIVE.md is a DRAFT), so url is empty and the lesson shows its offline tips. After her OK: url = https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m5l3-coach/ and kit:sync (the CSP frame-src). caseKeys empty: the lesson stores no free text of the learner.",
+  "$comment": "DM M5 L3 self-study lesson (Advanced Optimisation) on the shared self-study kit (_selfstudy-kit, README.md there). kit: the kit version it was synced at (npm run kit:sync); profile: the course look; every other field is this lesson's own. Coach (COA-03): the live coach page dm-m5l3-coach (Practice Studio pack, planning/COACH-PACK.md, approved 22 Dec 2026; go-live record planning/GO-LIVE.md); caseKeys empty because the lesson stores no free text of the learner; the offline tips stay on every screen as the fallback.",
   "kit": "0.3.24",
   "profile": "dm",
   "id": "dm-m5l3-selfstudy",
@@ -14,7 +14,7 @@
     "lesson": "m5l3"
   },
   "coach": {
-    "url": "",
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m5l3-coach/",
     "caseKeys": []
   },
   "review": {

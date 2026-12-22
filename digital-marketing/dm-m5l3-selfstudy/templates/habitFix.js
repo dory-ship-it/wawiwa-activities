@@ -10,8 +10,8 @@
 // field { label, keep, strike, after } }], listing { label, rating, count, address, buttons, category, hoursBefore,
 // hoursAfter, reviewsBefore, reviewsAfter, photos }, labels { habit ("Habit {n} of {total}"), address, hours, reviews, mark },
 // keyLine, doneTitle, needLabel. Look: lesson.css, m5-hf.
-import { h, fmt, reducedMotion } from '../src/util.js?v=38696777';
-import { glyph } from '../src/icons.js?v=38696777';
+import { h, fmt, reducedMotion } from '../src/util.js?v=17fd5a73';
+import { glyph } from '../src/icons.js?v=17fd5a73';
 
 export const habitFix = {
   mount(ctx) {
