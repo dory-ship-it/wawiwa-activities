@@ -6,7 +6,7 @@
 //   BRD-14 more than 2 screens in a row with no photo, film or podcast (warn)
 //   BRD-15 two choice screens in a row (warn)
 //   BRD-13 two screens of the same type in a row (warn)
-//   MED-15 a film with no photo under it (fail; the podcast stage keeps its dark ground)
+//   BRD-25 the flat blue ground, and more than two "read the boxes" screens in a lesson (warn, kit 0.3.25)
 //   CPY-27 a film heading not of the form "Watch: <short topic>" (fail)
 //   CPY-03 a task screen with no context line (warn)
 //   MED-14 lesson.css names the film frame (.w-video-head, .w-frame, --v-*) (fail)
@@ -183,10 +183,15 @@ export function lintContent({ ROOT, KIT, content }) {
     if (typeOf(a) === typeOf(b)) add('warn', 'BRD-13', `two screens of the same type in a row: ${a.id} and ${b.id} (${typeOf(a)})`);
   }
 
-  /* MED-15: a film plays on its chapter photo, blurred and dark; photo false leaves it on a bare ground */
-  for (const s of slice.filter((x) => x.template === 'video')) {
-    if (!shownPhoto(s, chapters)) add('fail', 'MED-15', `${s.id}: a film with no photo under it (photo ${JSON.stringify(s.photo)}, ground ${s.ground?.kind || 'default'}): the film sits on the chapter photo, blurred and dark`);
-  }
+  /* (MED-15, kit 0.3.25: a film may stand on the plain dark ground, the default without a photo; a busy photo behind it confused
+     Noy twice, EAI M3 L1 G3 and M3 L2 D1. The old check asked for a photo and is gone.) */
+
+  /* BRD-25: what made two finished lessons "sleepy" (Noy, 22 Dec 2026): the flat blue ground, and reading in boxes */
+  const deep = slice.filter((s) => s.ground?.kind === 'deep' && s.template !== 'podcastStage').map((s) => s.id);
+  if (deep.length) add('warn', 'BRD-25', `${deep.length} screen(s) on the flat blue ground (deep): ${deep.join(', ')}: give each a ground that fits its own subject`);
+  const READ = new Set(['openTable', 'twoCols', 'goalCards', 'keyColumns', 'revealTable']);
+  const boxes = slice.filter((s) => READ.has(s.template)).map((s) => `${s.id} (${typeOf(s)})`);
+  if (boxes.length > 2) add('warn', 'BRD-25', `${boxes.length} screens are "read the boxes": ${boxes.join(', ')} (at most 2 in a lesson: show the thing itself and let the learner act on it)`);
 
   /* CPY-27: "Watch: <short topic>" on every film (video, podcast stage): no question, 2 to 8 words, no full stop */
   for (const s of slice.filter((x) => FILM.has(x.template))) {

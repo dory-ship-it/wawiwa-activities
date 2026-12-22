@@ -678,7 +678,10 @@ function cases(ctx) {
   const dots = progressDots(list.length, (i, n) => fmt(ui.progress.caseOf, { i, n }));
   const text = h('p', { class: 'w-case-now-text' });
   const card = h('div', { class: 'w-case-now' }, h('div', { class: 'w-sit-head' }, kicker, dots.el), text);
-  layout(ctx, 'focus', sheet('focus w-sheet-cases', headRow(ctx, choiceGhost(ctx)), card, group, zones.band));
+  // kit 0.3.25 (Noy, 22 Dec 2026, EAI M3 L2 F4 and DM M5 L3 B2P: "the structure is really bad", "not centred"): the heading and
+  // its context line (stage.top) stand over the whole screen; under them the case and the answers, side by side, one height
+  const top = screen.stage?.top?.text ? contextLine(screen.stage.top.text) : null;
+  layout(ctx, 'focus', sheet('focus w-sheet-cases', h('div', { class: 'w-cases-head' }, top, headRow(ctx, choiceGhost(ctx))), card, group, zones.band));
   zones.setHintVisible(true);
   const first = {}, last = {};
   let r = 0, tries = 0, solved = false, chosen = -1;

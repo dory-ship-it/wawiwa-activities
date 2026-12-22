@@ -1,5 +1,20 @@
 # Kit changelog
 
+## 0.3.25, 22 Dec 2026: Noy's review notes on EAI M3 L2 and DM M5 L3, the shared part
+
+1. **decision `cases`** ("the structure is really bad", "not centred"): one heading over the screen with its context line
+   (`stage.top`), the case card and the answers side by side at one height, the feedback under both with its place kept, the whole
+   centred; the "1" and "2" discs are gone; the heading is white on a dark ground. "Case 1 of 4" (`progress.caseOf`) has a default.
+2. **Solid cards on a dark photo** (LAY-25; "we already solved this transparency"): `keyColumns` and `deliverable` by default. A
+   lesson's own `solid-cards` style still wins.
+3. **decision `scene`**: the photo card and the question card are one height.
+4. **`notScored: true`** on any screen shows a small "Practice, not scored" mark in the head's right slot.
+5. **check, BRD-25** (warnings): screens on the flat blue ground (`deep`), and more than two "read the boxes" screens in a lesson.
+   The old MED-15 failure (a film must stand on a photo) is gone: the plain dark ground is right.
+The film screen was measured (699 x 393 in all 15 film screens of the eight lessons), a larger one was shown, and Noy kept it as it is.
+Tested on copies: walk on EAI M1 L4 and M2 L5 (M3 L1: only the three known false FAILs), check on five lessons, check-overflow on
+the changed screens. No done lesson was synced: M1 L4 S17, K4, K3, O3, M2 L5 O4 and M3 L1 G1 will look different when they are.
+
 ## 0.3.24, 22 Dec 2026: four fixes DM M5 L3 needs (Noy)
 
 1. **highlight**: clicking the marker already in the hand keeps it there (it dropped it, and the next click marked nothing).

@@ -125,8 +125,15 @@ CHANGELOG 0.3.1.)
 - DONE in dev for 0.3.18: walk's text-cut-off check exempts the case card's one-line answers and two-line case line (by design, full text on hover).
 - DONE in dev for 0.3.18: explorer takes `lead`, the line under the heading (EAI M3 L1 A3 looked empty with three cards under a lone heading).
 
+## Left from Noy's review notes on EAI M3 L2 and DM M5 L3 (22 Dec 2026; the rest is in 0.3.25)
+- GROUNDS: take the grounds she approves in the two lessons into the kit (DM M5 L3's lesson.css: scene-warm, scene-light, sand,
+  scene-night, scene-track; EAI M3 L2's), so `darkblur` is no longer always navy. Do not invent others.
+- openers: the blur even across the photo (DM W4).
+- the film screen stays as it is (Noy, 22 Dec, after seeing a larger one). Do not reopen.
+- done lessons with the old looks (sync only after she has seen before / after): EAI M1 L4, M2 L5, M3 L1; M3 L1 also has 7 flat
+  blue screens (B2, D4, E3, F4, G5, H2, H4).
+
 ## From EAI M3 L2 build session 2 (21 Dec 2026, local_123bbe72; details in its planning/HANDOFF.md "Open")
-- decision `cases`: heading dark on darkblur; on dots the heading sits on the frame's top border and stage.top.text is not shown.
 - caseCard late steps: the 124 px summary plus three fields leaves the stage with real answers (lesson style late-card).
 - revealGame: a media piece gets the game's strings, not the lesson ui; the open card's foot says "1 of 7" on every card.
 - walk-lib arrive(): reads only the lesson's ui (kit-default locked labels fail falsely: revealGame, openTable columns); the check's question-as-heading breaks its focus rule (already listed).
@@ -135,8 +142,8 @@ CHANGELOG 0.3.1.)
 - Kit candidates when a second lesson needs them: the selfcheck coach-review (M3 L2 lesson placeholder coachReview), revealGame `scratch` mechanic, media kind `where`; a table form of caseCard (M3 L2's scenario table).
 
 ## From DM M5 L3 building (21 Dec 2026, session local_82983b92), next batch
-- decision "cases" (B2P): on darkblur the heading .w-head-q .w-instruction stays navy (lesson option "light-head" covers it).
 - dm frames (questionTiles, goalCards): no lead line; add lead as on explorer.
+- openTable w-ot-mark 42x42 (44; the lesson sets it in lesson.css); dm.css .w-hl-note 13.5 px (14; same).
 - known: highlight card 6 px from the nav row (B1).
 
 ## From the live coaches (21 Dec 2026)
