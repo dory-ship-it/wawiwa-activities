@@ -1,5 +1,15 @@
 # Kit changelog
 
+## 0.3.26, 23 Dec 2026: the grounds are the course's, never the lesson's (LAY-11)
+
+Noy: "the new lessons suddenly started inventing grounds and styles of their own". Measured on every lesson: the finished ones have 0 to
+2 sharp-photo screens besides the openers and no ground CSS of their own; EAI M3 L2 had 20 such screens, DM M5 L3 ten ground rules in
+lesson.css. The cause was the skill's own text of 22 Dec ("every screen a real place with its own light"), now put back.
+1. **check, LAY-11 (fails)**: more than two `full` screens besides the openers; a lesson.css rule that restyles a ground layer
+   (`.w-scene*`, `.w-wash*`, `.w-g-*`) or paints the stage under an option. Approved exceptions: `cover-fade`, `ad-scene`.
+2. **check, BRD-25**: the `deep` warning now points to the usual grounds, not to a new one per screen.
+No screen changes. The reference: contact sheets of the first four lessons in the Standard's `grounds-reference\`.
+
 ## 0.3.25, 22 Dec 2026: Noy's review notes on EAI M3 L2 and DM M5 L3, the shared part
 
 1. **decision `cases`** ("the structure is really bad", "not centred"): one heading over the screen with its context line
