@@ -98,6 +98,7 @@
             ["Module 3 folder", "folder", "1b7ihIoH3bylsonIDNfg8BSCuLz--1UkM"]
           ] },
         { "id": "m4l3", "module": 4, "lesson": 3, "title": "From Need to Specification", "status": "ongoing",
+          "path": "../enterprise-ai-implementation/eai-m4l3-selfstudy/", "content": "content/m4l3.json",
           "materials": [
             ["Deck", "slides", "1U0PoxBxWBv2_kx0-eUaqThVnRDsAIlWljJH_f_-t_Is"],
             ["Source deck (Hebrew)", "file", "1S07dI7pQDkUmGG9VheW71opB6ZWmGBqG"],

@@ -1,0 +1,10 @@
+The laptop on the desk: the place where the request tracker is shown (templates/m4l3.js laptop(), LAY-41: a product screen sits where the learner meets it). Course B look (a bright daylight office), warm, not blue (Noy, 22 Dec 2026: "everything looks the same, blue").
+Generated 22 Dec 2026, in the lesson session.
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1280 x 720, steps 24, guidance 4.5, seed 4301, randomize off
+Post: none. The blank screen is at x 383 to 880, y 178 to 512; lesson.css (.m-lap) scales the photo so the app covers it.
+File: assets/img/laptop-desk.jpg (JPEG, ffmpeg q 3)
+
+Prompt:
+Straight front view of an open laptop on a light oak desk in a small bright open-plan office, the laptop screen completely blank pure white, screen perfectly rectangular and facing the camera, a coffee mug and a notebook beside it, soft daylight from a window on the left, blurred desks and plants in the background, warm natural tones, 35mm lens, shallow depth of field, editorial photography

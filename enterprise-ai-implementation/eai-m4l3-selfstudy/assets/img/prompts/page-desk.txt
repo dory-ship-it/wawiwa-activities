@@ -1,0 +1,9 @@
+A blank page on a desk, from above, for the chapters about the learner's own page (not placed on a screen yet).
+Generated 22 Dec 2026, in the lesson session.
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1280 x 720, steps 24, guidance 4.5, seed 4302, randomize off
+File: assets/img/page-desk.jpg (JPEG, ffmpeg q 3)
+
+Prompt:
+Top-down view of a light wooden desk in warm morning daylight, a clean blank white sheet of paper lying flat on the right half of the frame, a turquoise pen resting beside it, the corner of a laptop keyboard and a small green plant at the left edge, soft shadows from a window, natural warm tones, 50mm lens, crisp editorial still life photography

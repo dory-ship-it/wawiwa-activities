@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.key
+planning/shots*/
+planning/reference/
+planning/show/
+planning/sketches/
+planning/plan-he.html
