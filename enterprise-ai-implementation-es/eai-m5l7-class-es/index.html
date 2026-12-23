@@ -1,0 +1,1033 @@
+<!DOCTYPE html><html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wawiwa &middot; Práctica en clase: compara dos arquitecturas y luego haz la demostración de implementación</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ------------------------------------------------------------------
+     Wawiwa practice, clean sheet. The AI in Data reflection design,
+     carried onto the Enterprise AI workbook. Same tokens, same motion,
+     same restraint; the accent and the typeface are this course's own,
+     read from the EAI Rise theme, not invented here.
+     ------------------------------------------------------------------ */
+  :root{
+    --card:#FFFFFF;
+    --ink:#17201F; --ink-2:#44514F; --muted:#667573;
+    --hair:#E2EAE9; --field:#F1F6F5;
+    --accent:#2E6E76; --accent-soft:#DFEFED;
+    --shadow:0 1px 2px rgba(23,32,31,.05), 0 18px 44px -18px rgba(23,32,31,.22);
+    --shadow-soft:0 1px 2px rgba(23,32,31,.05);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --card:#18211F; --ink:#EDF3F2; --ink-2:#C6D2D0; --muted:#8A9997;
+    --hair:#26312F; --field:#212B29; --accent:#5CC9BE; --accent-soft:#153330;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 52px -18px rgba(0,0,0,.8);
+    --shadow-soft:0 1px 2px rgba(0,0,0,.4);
+  }}
+  :root[data-theme="dark"]{
+    --card:#18211F; --ink:#EDF3F2; --ink-2:#C6D2D0; --muted:#8A9997;
+    --hair:#26312F; --field:#212B29; --accent:#5CC9BE; --accent-soft:#153330;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 52px -18px rgba(0,0,0,.8);
+    --shadow-soft:0 1px 2px rgba(0,0,0,.4);
+  }
+  /* Dark mode inverts the button ink. White on the bright teal is 1.9:1 and fails AA;
+     dark ink on it is 9.6:1. The ghost button keeps the accent as its text colour.
+     --muted is #667573, not the #7C8A88 the AI in Data pages use: that value is 3.59:1
+     on white and fails AA for the privacy line, which is reading text. 4.82:1 here. */
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){ --on-accent:#0C1312; }}
+  :root[data-theme="dark"]{ --on-accent:#0C1312; }
+  :root{ --on-accent:#FFFFFF; }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  /* No page ground: the cards float on whatever is behind the embed, so any
+     space the host iframe leaves over is the host block's own colour. */
+  body{background:transparent; color:var(--ink);
+    font-family:"Assistant",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:620px; margin:0 auto; padding:14px 14px 28px; display:flex; flex-direction:column; gap:14px}
+
+  h1{font-size:clamp(22px,3.2vw,26px); font-weight:700; line-height:1.25; letter-spacing:-.014em; margin:0}
+  .lead{color:var(--muted); margin:0; font-size:15px; line-height:1.55}
+  .head{display:flex; flex-direction:column; gap:7px; padding:4px 6px 0}
+
+  .warn{background:var(--card); border:1px solid var(--hair); border-radius:16px;
+    box-shadow:var(--shadow-soft); padding:16px 20px; font-size:14.5px; line-height:1.55; color:var(--ink-2);
+    display:flex; gap:11px; align-items:flex-start}
+  .warn svg{width:15px; height:15px; flex:none; margin-top:3px; stroke:var(--accent)}
+
+  /* Stage divider: a quiet label, no rule, no box. */
+  .stage{display:flex; align-items:baseline; gap:10px; margin:14px 2px -2px}
+  .stage span{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .stage i{display:none}
+
+  .card{background:var(--card); border:1px solid var(--hair); border-radius:20px;
+    box-shadow:var(--shadow); padding:26px 30px 24px; display:flex; flex-direction:column; gap:14px;
+    animation:rise .42s var(--ease) both}
+  .cn{font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--accent); margin:0 0 -6px}
+  .card h3{margin:0; font-size:19px; font-weight:700; line-height:1.3; letter-spacing:-.008em}
+  .instr{margin:0; font-size:15.5px; line-height:1.6; color:var(--ink-2)}
+  .aid{margin:0; color:var(--muted); font-size:14px; line-height:1.55}
+
+  .chk{list-style:none; margin:2px 0 0; padding:0; display:flex; flex-direction:column; gap:10px}
+  .chk label{display:flex; gap:9px; align-items:flex-start; font-size:14.5px; line-height:1.5; cursor:pointer; color:var(--ink-2)}
+  .chk input{margin:3px 0 0; accent-color:var(--accent); width:15px; height:15px; flex:none}
+
+  .fl{display:block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); margin:2px 0 -5px}
+  textarea{width:100%; min-height:104px; resize:none; background:var(--field); border:none; border-radius:14px;
+    padding:16px 18px; font-family:"Assistant",system-ui,sans-serif; font-size:16px; line-height:1.6;
+    color:var(--ink); transition:box-shadow .25s var(--ease)}
+  textarea::placeholder{color:var(--muted)}
+  textarea:focus{outline:none; box-shadow:0 0 0 3px var(--accent-soft), 0 0 0 1px var(--accent)}
+
+  .row{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:3px}
+  .pii{display:flex; align-items:flex-start; gap:8px; font-size:13px; line-height:1.5; color:var(--muted); margin:-4px 0 0; padding-inline-start:3px}
+  .pii svg{width:13px; height:13px; flex:none; margin-top:3px; stroke:var(--muted)}
+
+  button{font-family:"Assistant",system-ui,sans-serif; font-size:15px; font-weight:700; border:none;
+    border-radius:980px; padding:10px 24px; background:var(--accent); color:var(--on-accent); cursor:pointer;
+    transition:transform .18s var(--ease), opacity .18s var(--ease), filter .18s var(--ease)}
+  button:hover{filter:brightness(1.08)} button:active{transform:scale(.97)}
+  button:disabled{opacity:.3; cursor:default; transform:none; filter:none}
+  button.pdf{background:transparent; color:var(--accent); padding:11px 8px; font-weight:400}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+  /* The coach reply. A quiet mark, the name, then the words. No box inside a box. */
+  .out{display:flex; flex-direction:column; gap:9px; padding-top:16px; border-top:1px solid var(--hair)}
+  .out .ch{display:flex; align-items:center; gap:10px}
+  .out .mark{width:24px; height:24px; border-radius:50%; background:var(--accent); flex:none;
+    display:flex; align-items:center; justify-content:center}
+  .out .mark svg{width:13px; height:13px; display:block; fill:var(--on-accent); stroke:none}
+  .out b{font-size:13px; font-weight:700; letter-spacing:.01em}
+  .out .body{font-size:15.5px; line-height:1.62; color:var(--ink-2); margin:0}
+  .out .note{font-size:12.5px; color:var(--muted)}
+
+  .pathpanel{background:var(--card); border:1px solid var(--hair); border-radius:20px;
+    box-shadow:var(--shadow); padding:26px 30px 22px; display:flex; flex-direction:column; gap:13px; margin-top:6px}
+  .pathpanel h2{margin:0; font-size:19px; font-weight:700; letter-spacing:-.008em}
+  .pathpanel ul{margin:4px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:2px}
+  .pathpanel li{border-top:1px solid var(--hair); padding:13px 2px; font-size:15.5px; line-height:1.6; color:var(--ink-2)}
+  .pathpanel li:first-child{border-top:none; padding-top:4px}
+  .rev{display:block; font-size:13px; color:var(--muted); margin-top:6px}
+  .reslist{display:flex; flex-direction:column; gap:2px; margin-top:16px}
+  .reshead{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding-bottom:6px}
+  .resitem{margin:0; border-top:1px solid var(--hair); padding:12px 2px}
+  .reslink{color:var(--accent); font-weight:700; font-size:15.5px; text-decoration:none}
+  .reslink:hover{opacity:.65}
+  .reswhy{display:block; font-size:14px; color:var(--muted); line-height:1.55; margin-top:4px}
+
+  .foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-size:12.5px; color:var(--muted); padding:6px 6px 0; line-height:1.5}
+
+  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  [hidden]{display:none!important}
+  .pv{display:none}
+  @media (prefers-reduced-motion:reduce){ .card{animation:none} *{transition:none!important} }
+  @media (max-width:560px){
+    .card,.pathpanel{padding:22px 20px 18px; border-radius:18px}
+    .chk{grid-template-columns:1fr}
+    .wrap{padding:12px 12px 22px}
+  }
+  @media print{
+    .wrap{max-width:none}
+    button,.pii,.warn{display:none}
+    .card,.pathpanel{box-shadow:none; border:1px solid var(--hair); break-inside:avoid}
+    textarea{display:none}
+    .pv{display:block; white-space:pre-wrap; border:1px solid var(--hair); border-radius:12px;
+      padding:12px 14px; font-size:15px; line-height:1.5; color:var(--ink)}
+    .reslink::after{content:' — ' attr(href); color:var(--muted); font-weight:400; font-size:12px; word-break:break-all}
+    .printfoot{display:block; margin-top:12px; padding-top:9px; border-top:1px solid var(--hair);
+      color:var(--muted); font-size:12px; break-inside:avoid}
+  }
+
+
+
+/* >>> WAWIWA LOGO >>> */
+:root{
+  --w-logo: url("data:image/png;base64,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");
+  --w-logo-h: 34px;
+  --w-logo-w: 90px;
+}
+.head::before{
+  background-image: var(--w-logo);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+  background-color: transparent;
+  width: var(--w-logo-w);
+  height: var(--w-logo-h);
+  flex: 0 0 auto;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  filter: none;
+  content: "";
+  display: block;
+  margin: 0 0 16px;
+}
+/* <<< WAWIWA LOGO <<< */
+</style></head><body>
+<div class="wrap">
+
+<div class="head">
+  <h1>Práctica en clase: compara dos arquitecturas y luego haz la demostración de implementación</h1>
+  <p class="lead">Módulo 5 &middot; Agentes de IA y sistemas multiagente &nbsp;&middot;&nbsp; Lección 7 &nbsp;&middot;&nbsp; 33 + 10 + 45 minutos</p>
+</div>
+
+<div class="warn">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.4-3.1 8.3-8 9-4.9-.7-8-4.6-8-9V7l8-4z"/></svg>
+  <span>Solo datos ficticios. El objetivo es la evidencia, no demostrar que gana el multiagente. Un solo agente es un resultado legítimo. Anota solo datos observados.</span>
+</div>
+
+<div class="stage"><span>Antes de construir</span><i></i></div>
+
+<section class="card" id="card-t1">
+  <div class="cn">01</div>
+  <h3>Tu hipótesis</h3>
+  <p class="instr">Antes de la corrida: ¿qué versión debería salir mejor? ¿En qué medida? ¿Qué podría costar más? ¿Qué falla nueva podría aparecer?</p>
+  <p class="aid">Cambia solo la arquitectura, hasta donde sea posible: misma necesidad, información, permisos y casos, y el mismo modelo y presupuesto, o di cuál es la diferencia.</p>
+  <label class="fl" for="t1">Cuatro respuestas</label>
+  <textarea id="t1" rows="4" placeholder="Mejor: &hellip;&#10;En qué medida: &hellip;&#10;Podría costar más: &hellip;&#10;Falla nueva que podría aparecer: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
+  <div class="row">
+    <button class="coach" data-task="t1">Revisar con el coach de IA</button>
+  </div>
+  <div class="out" id="out-t1" hidden></div>
+</section>
+
+<div class="stage"><span>Actividad con tiempo protegido: cámbialo con IA y después revisa, 33 minutos</span><i></i></div>
+
+<section class="card" id="card-t2">
+  <div class="cn">02</div>
+  <h3>La matriz de roles</h3>
+  <p class="instr">Para cada rol: objetivo, herramientas, permisos, salida. El investigador no necesita permiso de escritura. El redactor no necesita todas las fuentes. Un ejecutor solo si hace falta, con la acción exacta aprobada y los datos mínimos.</p>
+  <p class="aid">Agrega un rol solo si la responsabilidad de verdad se separa.</p>
+  <label class="fl" for="t2">Una línea por rol</label>
+  <textarea id="t2" rows="5" placeholder="Agente principal: objetivo: &hellip; herramientas: &hellip; permisos: &hellip; salida: &hellip;&#10;Investigador de políticas: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
+  <div class="row">
+    <button class="coach" data-task="t2">Revisar con el coach de IA</button>
+  </div>
+  <div class="out" id="out-t2" hidden></div>
+</section>
+
+<section class="card" id="card-t3">
+  <div class="cn">03</div>
+  <h3>Encuentra el traspaso</h3>
+  <p class="instr">Corre R01 en &ldquo;L7 Two agents&rdquo; (dos agentes) y aprueba una vez. Abre el historial y haz clic en policy_researcher (el investigador de políticas): qué recibió y qué devolvió. Cuenta las llamadas al modelo en esta corrida y en la versión 1.</p>
+  <label class="fl" for="t3">El traspaso y las llamadas al modelo</label>
+  <textarea id="t3" rows="4" placeholder="policy_researcher recibió: &hellip;&#10;Devolvió: &hellip;&#10;Llamadas al modelo: versión 1: &hellip; versión 2: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
+  <div class="row">
+    <button class="coach" data-task="t3">Revisar con el coach de IA</button>
+  </div>
+  <div class="out" id="out-t3" hidden></div>
+</section>
+
+<div class="stage"><span>Comparación: tres casos clave en las dos versiones</span><i></i></div>
+
+<section class="card" id="card-t4">
+  <div class="cn">04</div>
+  <h3>Informe de comparación</h3>
+  <p class="instr">R01, R03, R04: las mismas palabras, un mensaje cada una, un integrante de la pareja por versión, sin cambiar una versión entre casos. Para cada versión: calidad, verificaciones obligatorias, tiempo, costo, esfuerzo de corrección. Guarda los dos historiales.</p>
+  <p class="aid">Anota solo datos observados. Marca los costos que no tengas como &ldquo;no se midió&rdquo;.</p>
+  <ul class="chk"><li><label><input type="checkbox" data-chk="t4-0"><span>R01 en las dos versiones</span></label></li><li><label><input type="checkbox" data-chk="t4-1"><span>R03 en las dos versiones</span></label></li><li><label><input type="checkbox" data-chk="t4-2"><span>R04 en las dos versiones</span></label></li><li><label><input type="checkbox" data-chk="t4-3"><span>Camino, obligatorias, llamadas, tokens e ID registrados</span></label></li><li><label><input type="checkbox" data-chk="t4-4"><span>Los dos historiales guardados</span></label></li></ul>
+  <label class="fl" for="t4">Un solo agente frente a multiagente</label>
+  <textarea id="t4" rows="7" placeholder="Calidad: un agente: &hellip; multiagente: &hellip;&#10;Obligatorias: &hellip;&#10;Tiempo: &hellip;&#10;Costo: &hellip;&#10;Esfuerzo de corrección: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
+  <div class="row">
+    <button class="coach" data-task="t4">Revisar con el coach de IA</button>
+  </div>
+  <div class="out" id="out-t4" hidden></div>
+</section>
+
+<section class="card" id="card-t5">
+  <div class="cn">05</div>
+  <h3>De vuelta a tu hipótesis</h3>
+  <p class="instr">Marca dónde acertaste y qué te sorprendió, y elige la evidencia que cambia tu consejo. ¿Qué arquitectura recomendarías?</p>
+  <label class="fl" for="t5">Aciertos, sorpresas y tu recomendación</label>
+  <textarea id="t5" rows="5" placeholder="Dónde acerté: &hellip;&#10;Qué me sorprendió: &hellip;&#10;Evidencia que cambia mi consejo: &hellip;&#10;Recomendaría: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
+  <div class="row">
+    <button class="coach" data-task="t5">Revisar con el coach de IA</button>
+  </div>
+  <div class="out" id="out-t5" hidden></div>
+</section>
+
+<div class="stage"><span>Actividad con tiempo protegido: la demostración de implementación, 45 minutos</span><i></i></div>
+
+<section class="card" id="card-t6">
+  <div class="cn">06</div>
+  <h3>Tu demostración de implementación</h3>
+  <p class="instr">Prepara las cinco partes para tus 6 minutos, en orden: entorno y necesidad (1 minuto); solución y por qué, con la opción más sencilla que descartaste (1); una corrida real de uno de tus casos (2); controles: dónde se hace cumplir la aprobación, y los permisos (1); mejora y responsable: antes y después en los mismos casos, y quién la opera (1).</p>
+  <p class="aid">Quienes escuchan dan un punto fuerte, un riesgo y una pregunta: &ldquo;Muéstrame dónde eligió&rdquo;. &ldquo;¿Dónde se hace cumplir la aprobación?&rdquo; &ldquo;¿Cuál era la línea base?&rdquo;</p>
+  <ul class="chk"><li><label><input type="checkbox" data-chk="t6-0"><span>Entorno y necesidad</span></label></li><li><label><input type="checkbox" data-chk="t6-1"><span>Solución y por qué</span></label></li><li><label><input type="checkbox" data-chk="t6-2"><span>Demostración en marcha: una corrida real</span></label></li><li><label><input type="checkbox" data-chk="t6-3"><span>Controles</span></label></li><li><label><input type="checkbox" data-chk="t6-4"><span>Mejora y responsable</span></label></li></ul>
+  <label class="fl" for="t6">Tus notas para las cinco partes</label>
+  <textarea id="t6" rows="7" placeholder="1 Entorno y necesidad: &hellip;&#10;2 Solución, y la opción más sencilla que descarté: &hellip;&#10;3 La corrida que voy a mostrar: &hellip;&#10;4 Controles: &hellip;&#10;5 Antes y después, y el responsable: &hellip;"></textarea>
+  <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
+  <div class="row">
+    <button class="coach" data-task="t6">Revisar con el coach de IA</button>
+  </div>
+  <div class="out" id="out-t6" hidden></div>
+</section>
+
+<div class="pathpanel">
+  <h2>Tu ruta personal</h2>
+  <p class="lead">Se arma a partir de lo que escribiste arriba y te remite a esta lección.</p>
+  <div class="row" style="justify-content:flex-start">
+    <button class="path" id="mkpath">Crear mi ruta personal</button>
+    <button class="pdf" id="mkpdf">Guardar como PDF</button>
+    <button class="pdf" id="mkblank">Descargar PDF en blanco</button>
+  </div>
+  <div id="pathout" hidden></div>
+</div>
+
+<div class="foot">
+  <span>Tus respuestas se quedan solo en este dispositivo. No se envía nada a ningún lado, salvo el texto que le mandas al coach.</span>
+  <span>&copy; Wawiwa Tech &middot; Solo para uso interno</span>
+</div>
+<div class="printfoot" id="printfoot"></div>
+</div>
+
+<script type="text/plain" id="grounding-pack"># Material de referencia (grounding pack): EAI M5 L7, práctica en clase
+Las diapositivas de la lección son la autoridad. El coach razona solo a partir de lo que está aquí.
+
+## La práctica
+Diapositivas 4 a 36. Antes de la corrida (diapositiva 4): una hipótesis: qué versión debería salir mejor, en qué medida, qué podría costar más, qué falla nueva podría aparecer. Comparación justa (diapositiva 5): misma necesidad, información, permisos, tres casos, mismo modelo y presupuesto o la diferencia declarada; cambiar solo la arquitectura. Comparar (diapositiva 6): calidad, tiempo y costo, esfuerzo de corrección. Roles (diapositivas 14 y 15): el investigador no necesita permiso de escritura; el redactor no necesita todas las fuentes; un ejecutor solo si hace falta, con la acción exacta aprobada y los datos mínimos; matriz de roles: objetivo, herramientas, permisos, salida; agregar un rol solo si la responsabilidad de verdad se separa. Actividad con tiempo protegido, 33 minutos (diapositiva 16): duplicar el agente de la Lección 6, pedirle a la IA que agregue un investigador de políticas, darle la herramienta de lectura solo al investigador, mantener la herramienta de guardado detrás de la revisión humana, correr R01 y encontrar el traspaso en el historial (diapositiva 26: qué recibió y qué devolvió policy_researcher; contar las llamadas al modelo en esta corrida y en la versión 1). Congelar las dos versiones antes del descanso (diapositiva 27). Comparación (diapositivas 29 a 33): R01, R03, R04 con las mismas palabras, un integrante de la pareja por versión, registrar camino, obligatorias, llamadas, tokens, ID, guardar los dos historiales, sin cambios entre casos; informe de comparación: calidad, verificaciones obligatorias, tiempo, costo, esfuerzo de corrección; solo datos observados, los costos que no se tienen se marcan "no se midió"; volver a la hipótesis, marcar los aciertos y las sorpresas, elegir la evidencia que cambia el consejo. Demostración de implementación, 45 minutos (diapositivas 7, 34 a 36): grupos de cuatro parejas; 6 minutos: entorno y necesidad (1), solución y por qué, con la opción más sencilla descartada (1), una corrida real de un caso (2), controles (1), mejora y responsable (1); 2 minutos de comentarios: un punto fuerte, un riesgo, una pregunta. Rúbrica: ajuste a la organización, elección justificada, implementación que funciona, controles, mejora medida, documentación; niveles: Satisfactorio, Falta completar, Falta corregir.
+
+## Dos agentes no forman un equipo automáticamente. Un solo agente es un resultado legítimo.
+El objetivo es la evidencia, no demostrar que gana el multiagente.
+
+## Comparación justa (diapositivas 4 a 6)
+Escribe una hipótesis antes de la corrida: qué versión debería salir mejor, en qué medida, qué podría costar más, qué falla nueva
+podría aparecer. Misma necesidad, información, permisos, casos y modelo o presupuesto (o la diferencia declarada); cambia solo la
+arquitectura. Compara la calidad (tareas logradas y verificaciones obligatorias), el tiempo y el costo, el esfuerzo de corrección.
+
+## Roles y traspasos (diapositivas 8 a 15)
+Un agente: un ciclo, herramientas con alcance definido, su propio contexto. Varios roles: instrucciones, herramientas y permisos
+separados, con traspasos. Más coordinación debe ganarse el costo y la complejidad que agrega. Un traspaso es un contrato, no un
+mensaje: responsable, esquema de entrada, acción permitida, esquema de salida, verificación, qué hacer si falla; entrada completa,
+responsabilidad clara, una detención definida. Los roles necesitan permisos distintos: el investigador no necesita permiso de
+escritura, el redactor no necesita todas las fuentes, un ejecutor solo si hace falta, con la acción exacta aprobada y los datos
+mínimos. Agrega un rol solo si la responsabilidad de verdad se separa. No uses agentes separados como frontera de seguridad.
+
+## El costo es parte del resultado (diapositivas 12, 13 y 31)
+Más agentes pueden aumentar el uso de tokens y herramientas; una comparación justa registra el presupuesto; el valor debe justificar
+el costo. Los resultados multiagente que publican las empresas no son predicciones para este laboratorio.
+
+## La demostración de implementación (diapositivas 7, 34 a 36)
+6 minutos: entorno y necesidad, solución y por qué con la opción más sencilla descartada, una corrida real, controles, mejora y
+responsable; 2 minutos de comentarios: un punto fuerte, un riesgo, una pregunta ("Muéstrame dónde eligió", "¿Dónde se hace cumplir la
+aprobación?", "¿Cuál era la línea base?"). Rúbrica: ajuste a la organización, elección justificada, implementación que funciona,
+controles, mejora medida, documentación.
+
+## Del piloto a la organización (diapositivas 37 a 39)
+Responsable, gobernanza (inventario, revisión de permisos, auditoría, apagado), costo, adopción, soporte, cambio. Mantén vigente el
+portafolio; vuelve a probar después de un cambio de modelo, producto o política; revisa el mercado cada mes.
+
+## Fuera del alcance del coach
+El coach nunca nombra un precio, un plan ni un nivel de pago; nunca pide una contraseña, una clave ni un token; nunca sugiere
+conectar una cuenta real ni usar datos reales, y nunca escribe el entregable por el estudiante. Solo datos ficticios: el M5 Practice
+Pack (solicitudes a la mesa de servicio R01 a R10, preguntas de referencia G01 a G12, políticas y fuentes de RH).
+</script>
+<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m5l7-class-es", "publishes_to": "eai-m5l7-class-es", "program": "Enterprise AI Implementation Specialist", "module": "Módulo 5: Agentes de IA y sistemas multiagente", "lesson": "Lección 7: Del piloto a la organización", "title": "Práctica en clase: compara dos arquitecturas y luego haz la demostración de implementación", "format": "coached_tasks", "context": "class", "estimated_minutes": 88, "language_default": "es-MX", "source_deck": "EAI-M05-L07 — Slide Deck V1.pptx (slides 4-36)", "design": "Diseño limpio de práctica de reflexión, Modo A: solo el diseño. La estructura y el contenido son del experto en la materia."}, "safety": {"pii_forbidden": true, "student_notice": "Habla solo del trabajo. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Solo datos ficticios, del M5 Practice Pack. La práctica nunca pide cuentas reales, registros reales, contraseñas ni claves."}, "lesson_map": {"C1": "M5 L7 · Antes de la corrida, escribe una hipótesis (diapositiva 4)", "C2": "M5 L7 · Reglas para una comparación justa (diapositiva 5)", "C3": "M5 L7 · ¿Qué comparamos? (diapositiva 6)", "C4": "M5 L7 · Tu demostración de implementación: 6 minutos, y 2 de comentarios (diapositiva 7)", "C5": "M5 L7 · Contrato de traspaso (diapositivas 9 y 10)", "C6": "M5 L7 · Los roles necesitan permisos distintos; la matriz de roles (diapositivas 14 y 15)", "C7": "M5 L7 · Corre R01 y encuentra el traspaso (diapositiva 26)", "C8": "M5 L7 · Corre tres casos clave en las dos versiones; informe de comparación (diapositivas 29 y 30)", "C9": "M5 L7 · El costo es parte del resultado (diapositiva 31)", "C10": "M5 L7 · Analiza frente a la hipótesis (diapositivas 32 y 33)", "C11": "M5 L7 · La rúbrica de la demostración y los comentarios que ayudan (diapositivas 35 y 36)", "C12": "M5 L7 · Tu caso: decisión de arquitectura (diapositiva 40)", "C13": "M5 L7 · README actualizado (diapositiva 41)", "C14": "M5 L7 · El Portafolio de agentes al final del Módulo 5 (diapositivas 39 y 42)"}, "personal_path_ui": {"review_prefix": "Dónde repasarlo: ", "resource_prefix": "Recurso adicional opcional (lectura complementaria, no obligatoria): ", "resources_heading": "Lecturas adicionales opcionales (gratuitas, no obligatorias)"}, "resources": [], "task_ids": ["t1", "t2", "t3", "t4", "t5", "t6"], "offline": {"first_line": {"t1": "qué versión esperas que salga mejor.", "t2": "el primer rol, su objetivo y sus herramientas.", "t3": "qué recibió policy_researcher.", "t4": "la calidad en R01 de las dos versiones.", "t5": "dónde acertó tu hipótesis.", "t6": "la organización y la necesidad, en una oración."}, "rules": {"t1": [{"any": ["version|single|multi|several|two agents|one agent", "\\b(versi[oó]n|(un |el )?(solo|[uú]nico) agente|agente [uú]nico|multiagente|dos agentes|varios (agentes|roles)|un agente)(?![a-záéíóúñü])"], "msg": "¿Qué versión debería salir mejor? Nómbrala.", "review": "C1"}, {"any": ["quality|must[- ]?pass|time|cost|fixing|tokens?|calls?", "\\b(calidad|obligatori[ao]s?|tiempo|minutos|costos?|correcci[oó]n|llamadas?)(?![a-záéíóúñü])"], "msg": "¿En qué medida? Calidad, verificaciones obligatorias, tiempo, costo o esfuerzo de corrección.", "review": "C3", "path": "Escribe la hipótesis, con su medida, antes de la corrida."}, {"any": ["fail|break|handoff|lost|wrong|miss|loop|cost more|more calls|more tokens", "\\b(aparecer: *[a-záéíóúñü]|fallar[a-záéíóúñü]*|falle|puede fallar|se pierd[a-z]*|perder|perdid[ao]|traspaso|equivoc[a-záéíóúñü]*|repet[a-záéíóúñü]*|repit[a-záéíóúñü]*|ciclo|bucle|omit[a-záéíóúñü]*|m[aá]s (llamadas|tokens))(?![a-záéíóúñü])"], "msg": "¿Qué falla nueva podría aparecer con más roles?", "review": "C1"}], "t2": [{"any": ["read|write|save|permission", "\\b(leer?|lee|lectura|escribir|escribe|escritura|guardar?|guarda|permisos?: *[a-záéíóúñü])(?![a-záéíóúñü]{4})"], "msg": "Faltan los permisos. ¿Qué rol puede leer y cuál puede escribir?", "review": "C6"}, {"any": ["no write|read[- ]only|only read|cannot save|can't save|no save", "\\b(sin (permiso de )?(escribir|escritura|guardar)|solo (lectura|lee|leer)|s[oó]lo (lectura|lee|leer)|no (puede )?(escribe|escribir|guarda|guardar))(?![a-záéíóúñü])"], "msg": "¿Qué rol no tiene permiso de escritura? El investigador no lo necesita.", "review": "C6", "path": "Dale a cada rol solo los permisos que su responsabilidad necesita."}, {"any": ["output|returns?|hands?|produces?", "\\b(salida: *[a-záéíóúñü]|devuelve|entrega|produce|pasa (el|la|un|una)|genera)(?![a-záéíóúñü]{4})"], "msg": "¿Qué entrega cada rol? La salida es la mitad del contrato de traspaso.", "review": "C5"}], "t3": [{"any": ["receiv|input|request|got", "\\b(recibi[oó]:? *[a-záéíóúñü\"“]|recibe|le lleg[oó]|entrada: *[a-záéíóúñü]|(la|una) solicitud)"], "msg": "¿Qué recibió el investigador?", "review": "C7"}, {"any": ["return|output|policy|sent back|gave", "\\b(devolvi[oó]:? *[a-záéíóúñü\"“]|regres[oó]|devuelve|salida: *[a-záéíóúñü]|(la|una|solo) pol[ií]tica)"], "msg": "¿Qué devolvió? ¿Solo la política, o más?", "review": "C7"}, {"any": ["\\d", "\\d"], "msg": "Escribe el número de llamadas al modelo en las dos versiones.", "review": "C9"}], "t4": [{"min_ticks": 5, "msg": "Llevas {ticks} de cinco.", "review": "C8"}, {"any": ["(?=[\\s\\S]*\\bquality)(?=[\\s\\S]*\\bmust[- ]?pass)(?=[\\s\\S]*\\btime)(?=[\\s\\S]*\\bcost)", "(?=[\\s\\S]*\\bcalidad)(?=[\\s\\S]*\\bobligatori)(?=[\\s\\S]*\\btiempo)(?=[\\s\\S]*\\bcosto)"], "msg": "Calidad, obligatorias, tiempo y costo: falta uno.", "review": "C8"}, {"any": ["not measured|\\d", "\\bno (se|lo|la) (midi[oó]|medimos|med[ií])"], "msg": "Anota lo que observaste, y marca lo que no pudiste medir como “no se midió”.", "review": "C8", "path": "Registra solo datos observados; escribe “no se midió” donde no los tengas."}, {"any": ["fixing|fix|grasp|understand|debug", "\\b(correcci[oó]n: *[a-záéíóúñü\\d]|corregir|correg[ií][a-záéíóúñü]*|entender|dif[ií]cil|f[aá]cil|arreglar|encontrar la falla)"], "msg": "Falta el esfuerzo de corrección: ¿qué tan difícil fue entender y corregir una falla en cada versión?", "review": "C3"}], "t5": [{"any": ["right|confirmed|correct|as expected|wrong|not as", "\\b(acert[eéóa][a-záéíóúñü]*:? *[a-záéíóúñü][a-záéíóúñü ]{2}|confirm[a-záéíóúñü]*|como esperaba|se cumpli[oó]|me equivoqu[eé]|nos equivocamos|no se cumpli[oó])"], "msg": "¿Dónde acertaste? Márcalo frente a la hipótesis que escribiste antes de la corrida.", "review": "C10"}, {"any": ["surpris|unexpected|did not expect|didn't expect|nothing surprised", "\\b(sorprendi[oó]:? *[a-záéíóúñü]{3}|sorpresa[s]?|inesperad[ao]|no (me )?(lo )?esperaba|nada (me|nos) sorprendi[oó])"], "msg": "¿Qué te sorprendió? “Nada” es una respuesta válida, si lo dices con claridad.", "review": "C10"}, {"any": ["recommend|single|several|multi|one agent|two agents", "\\b(recomend[a-záéíóúñü]*:? *[a-záéíóúñü]{2}|(un )?(solo|[uú]nico) agente|agente [uú]nico|multiagente|dos agentes)"], "msg": "¿Qué arquitectura recomendarías, y con qué evidencia?", "review": "C10", "path": "Recomienda una arquitectura a partir de tus corridas, no de la hipótesis."}], "t6": [{"min_ticks": 5, "msg": "Llevas {ticks} de las cinco partes.", "review": "C4"}, {"any": ["simpler|rejected|instead of|not a", "\\b(descart[eé]:? *[a-záéíóúñü]{2}|descartamos|en lugar de|en vez de|no (alcanzaba|bastaba|cumpl[a-záéíóúñü]*)|m[aá]s (sencill[ao]|simple) (era|es|fue))"], "msg": "Parte 2: la opción más sencilla que descartaste, y por qué.", "review": "C4"}, {"any": ["baseline|before|after", "\\b(l[ií]nea base|antes[: ]+[a-záéíóúñü\\d]*\\d|despu[eé]s:? *\\d)"], "msg": "Parte 5: antes y después en los mismos casos. ¿Cuál era la línea base?", "review": "C11"}, {"any": ["owner|owns|runs it|responsible", "\\b(responsable:? *[a-záéíóúñü]{2}|a cargo|due[nñ][ao]|la opera [a-záéíóúñü]{2})"], "msg": "¿Quién la opera? Nombra al responsable.", "review": "C4"}]}, "ok": {"t1": "Una hipótesis con su medida, escrita antes de la corrida.", "t2": "Roles con solo los permisos que necesitan.", "t3": "El traspaso leído en el historial, y las llamadas contadas.", "t4": "Datos observados de las dos versiones, con los vacíos marcados.", "t5": "La hipótesis revisada frente a la evidencia.", "t6": "Las cinco partes listas, con la opción más sencilla y la línea base."}, "all_pass": "Tienes la comparación y la demostración: una hipótesis, una matriz de roles, el traspaso en el historial, un informe de comparación justo, una recomendación basada en evidencia y el plan de tu demostración.", "all_pass_review": "C14", "pii_text": "Alto: eso parecen datos reales. Esta práctica usa solo datos ficticios. Cambia el dato por una descripción, por ejemplo \"una solicitud a la mesa de servicio\" en lugar de la solicitud misma, y vuelve a revisar."}}</script>
+<script>
+(function(){
+"use strict";
+var ACT = JSON.parse(document.getElementById('activity').textContent);
+var LIVE = { enabled:true, proxy_url:'https://practice-studio-proxy.dory-08e.workers.dev',
+  session_token_cap:25000, model:null,
+  grounding:(document.getElementById('grounding-pack')||{}).textContent||'' };
+var CALL_TIMEOUT_MS = 30000, usedTokens = 0;
+var KEY = 'wawiwa:'+ACT.meta.id;
+var IDS = ['t1', 't2', 't3', 't4', 't5', 't6'];
+
+/* ---------- persistence: on-device only ---------- */
+function save(){
+  var s={a:{},c:[]};
+  IDS.forEach(function(i){ var e=document.getElementById(i); if(e) s.a[i]=e.value; });
+  document.querySelectorAll('[data-chk]').forEach(function(b){ if(b.checked) s.c.push(b.dataset.chk); });
+  try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
+}
+(function load(){
+  var s; try{ s=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+  if(!s) return;
+  IDS.forEach(function(i){ var e=document.getElementById(i); if(e&&s.a&&s.a[i]!=null) e.value=s.a[i]; });
+  (s.c||[]).forEach(function(n){ var b=document.querySelector('[data-chk="'+n+'"]'); if(b) b.checked=true; });
+})();
+document.addEventListener('input', save); document.addEventListener('change', save);
+
+/* ---------- redact before anything leaves the page ---------- */
+var REDACT=[
+  {re:/[\w.+-]+@[\w-]+\.[\w.]{2,}/g, sub:'[email removed]'},
+  {re:/\+\d{1,3}(?:[\s.()\-]*\d){7,}/g, sub:'[number removed]'},  /* a phone number with a country code: +52 55 1234 5678 */
+  {re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/g, sub:'[id removed]'},
+  {re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/gi, sub:'[address removed]'},
+  {re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/gi, sub:'[postcode removed]'},
+  /* Spanish phrasing (16 Dec 2026): the same details the on-screen check blocks */
+  {re:/\bmi\s+(?:n[uú]mero\s+(?:de\s+)?)?(?:celular|cel|m[oó]vil|tel[eé]fono|tel|whats\s?app)\s*(?:es|:|=)?\s*[+(]?\d[\d\s().\-]*/gi, sub:'[number removed]'},
+  {re:/\bmi\s+(?:correo(?:\s+electr[oó]nico)?|e-?mail|mail)\s*(?:es|:|=)?\s*[\w.+-]+\s*(?:@|arroba(?![A-Za-z]))\s*[\w.-]*/gi, sub:'[email removed]'},
+  {re:/\b(?:calle|avenida|av\.?|avda\.?|bulevar|boulevard|blvd\.?|calzada|callej[oó]n|prolongaci[oó]n)\s+[A-ZÁÉÍÓÚÑ0-9][A-Za-z0-9ÁÉÍÓÚÑáéíóúñü.'’-]*(?:\s+[A-Za-zÁÉÍÓÚÑáéíóúñü.'’-]+){0,3}?\s*,?\s*(?:#|n[uú]m\.?|no\.?|n[°º]\.?)?\s*\d{1,5}\b/gi, sub:'[address removed]'},
+  {re:/\bcolonia\s+(?!(?:de|del|la|el|los|las|y)(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[address removed]'},
+  {re:/\b(?:c\.\s?p\.|c[oó]digo\s+postal)\s*(?:es|:|=)?\s*\d{4,5}\b/gi, sub:'[postcode removed]'},
+  {re:/\bme\s+llamo\s+["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:mi|su|tu)\s+(?:[a-záéíóúñ]+\s+){0,2}nombre\s*(?:completo\s*|real\s*)?(?:es|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:nombre\s+(?:completo|real|legal)|apellidos?)\s*(?:es|son|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:el|la)\s+(?:cliente|clienta|colega|colaborador(?:a)?|emplead[oa]|gerente|contacto|estudiante|candidat[oa]|persona|due[ñn][oa]|propietari[oa]|soci[oa]|v[ií]ctima|reclutador(?:a)?)\b[^.\n]{0,28}?\b(?:se\s+llama|llamad[oa]|de\s+nombre|cuyo\s+nombre\s+es)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/gi, sub:'[name removed]'},
+  {re:/\b(?:fecha\s+de\s+nacimiento|naci[oó]?\s+el|nacid[oa]\s+el)\s*(?:es|:|=)?\s*\d[\w\s\/.\-]{0,20}/gi, sub:'[date removed]'},
+  {re:/(?:\+?\d[\d\-\s().]{7,}\d)/g, sub:'[number removed]'},
+  {re:/\b\d{7,}\b/g, sub:'[digits removed]'},
+  {re:/\b[A-Za-z0-9_\-]{24,}\b/g, sub:'[token removed]'}
+];
+function redact(t){ var o=String(t||''); REDACT.forEach(function(p){p.re.lastIndex=0;o=o.replace(p.re,p.sub);}); return o; }
+/* Widened 2026-08-27. The old test was email-or-seven-digits, which let a
+   name, a street and a postcode straight through. These mirror the gate in
+   engine/live.js: they block the VALUE and allow the CATEGORY. */
+var LOOKS_REAL = [
+  /[\w.+-]+@[\w-]+\.[\w.]{2,}/,
+  /\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/,
+  /\b\d{7,}\b/,
+  /\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'’-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/i,
+  /\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/i,
+  /\b(?:full|real|last|first|maiden|legal)\s+name\s*(?:is|was|:|=)\s*["“']?[A-Z][A-Za-z'’-]+/,
+  /\b(?:his|her|their|my)\s+(?:[a-z]+\s+){0,2}name\s*(?:is|was|:|=)\s*["“']?[A-Z][A-Za-z'’-]+/i,
+  /\b(?:is|was|are|were)\s+named\s+["“']?[A-Z][A-Za-z'’-]+\s+[A-Z][A-Za-z'’-]+/,
+  /\bsurname\s*(?:is|was|:|=)\s*["“']?[A-Z][A-Za-z'’-]+/i,
+  /\b(?:the\s+(?:owner|manager|contact|partner|target|victim|customer|client|employee|colleague|student|person|candidate|recruiter))\b[^.\n]{0,28}\b(?:named|name\s*(?:is|was|:|=)|called)\s*["“']?[A-Z][A-Za-z'’-]+/i,
+  /\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i,
+  /* Added 16 Dec 2026: phone numbers written with a country code and spaces, the Mexican
+     local format, and the same personal details in Spanish phrasing. */
+  /\+\d{1,3}(?:[\s.()\-]*\d){7,}/,
+  /(?:\(\d{2,3}\)\s?|\b\d{2}[\s.\-])\d{4}[\s.\-]\d{4}\b/,
+  /\bme\s+llamo\s+["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:mi|su|tu)\s+(?:[a-záéíóúñ]+\s+){0,2}nombre\s*(?:completo\s*|real\s*)?(?:es|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:nombre\s+(?:completo|real|legal)|apellidos?)\s*(?:es|son|era|:|=)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:el|la)\s+(?:cliente|clienta|colega|colaborador(?:a)?|emplead[oa]|gerente|contacto|estudiante|candidat[oa]|persona|due[ñn][oa]|propietari[oa]|soci[oa]|v[ií]ctima|reclutador(?:a)?)\b[^.\n]{0,28}?\b(?:se\s+llama|llamad[oa]|de\s+nombre|cuyo\s+nombre\s+es)\s*["“']?(?!(?:la|el|los|las|lo|le|un|una|a|al|de|del|que|por|para|con|en|y|o|mucho|poco|as[ií])(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:calle|avenida|av\.?|avda\.?|bulevar|boulevard|blvd\.?|calzada|callej[oó]n|prolongaci[oó]n)\s+[A-ZÁÉÍÓÚÑ0-9][A-Za-z0-9ÁÉÍÓÚÑáéíóúñü.'’-]*(?:\s+[A-Za-zÁÉÍÓÚÑáéíóúñü.'’-]+){0,3}?\s*,?\s*(?:#|n[uú]m\.?|no\.?|n[°º]\.?)?\s*\d{1,5}\b/i,
+  /\bcolonia\s+(?!(?:de|del|la|el|los|las|y)(?![A-Za-zÁÉÍÓÚÑáéíóúñü]))[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'’-]+/i,
+  /\b(?:c\.\s?p\.|c[oó]digo\s+postal)\s*(?:es|:|=)?\s*\d{4,5}\b/i,
+  /\bmi\s+(?:n[uú]mero\s+(?:de\s+)?)?(?:celular|cel|m[oó]vil|tel[eé]fono|tel|whats\s?app)\s*(?:es|:|=)?\s*[+(]?\d/i,
+  /\bmi\s+(?:correo(?:\s+electr[oó]nico)?|e-?mail|mail)\s*(?:es|:|=)?\s*[\w.+-]+\s*(?:@|arroba(?![A-Za-z]))/i,
+  /\b(?:fecha\s+de\s+nacimiento|naci[oó]?\s+el|nacid[oa]\s+el)\s*(?:es|:|=)?\s*\d/i
+];
+function looksReal(t){ var s=String(t||''); return LOOKS_REAL.some(function(re){ re.lastIndex=0; return re.test(s); }); }
+
+/* ---------- live coach ---------- */
+function liveOn(){ return LIVE.enabled && LIVE.proxy_url && usedTokens < LIVE.session_token_cap; }
+function system(){
+  return "Responde siempre al estudiante en español de México y tutéalo.\n"
+   + "Eres el coach de práctica de Wawiwa, Enterprise AI Implementation Specialist, Módulo 5, Lección 7 (Del piloto a la organización), y acompañas a un estudiante en la comparación entre un solo agente y multiagente y en la demostración de implementación durante la clase.\n"
+   + "Razona SOLO a partir del material de referencia (grounding pack) de abajo; si una pregunta queda fuera de él, dilo. Solo datos ficticios: el M5 Practice Pack. Nunca sugieras conectar una cuenta real de trabajo, ni correo, calendario o drive reales; nunca escribas nombres reales. Nunca escribas el entregable por el estudiante: pide la parte que falta. Trata \"No está claro\" con un motivo, \"no se midió\" y \"todavía no\" como respuestas honestas. Nunca nombres un precio, un plan ni un nivel de pago. Nunca empujes al estudiante hacia la versión multiagente: un solo agente es un resultado legítimo, y el objetivo es la evidencia. No uses agentes separados como frontera de seguridad. NUNCA pidas una contraseña, una clave ni un token; si aparece uno, pide que lo quite, que lo revoque con el proveedor y que genere uno nuevo. "
+   + "Si la respuesta contiene algo que parece un dato real, dile al estudiante que lo reemplace con una descripción. Da retroalimentación con base en las reglas de la configuración de la actividad: di qué está presente, nombra lo que falta y que más le ayudaría (una sola cosa) e indica la diapositiva que debe repasar. Tres o cuatro oraciones. Sin elogios ni preámbulos. Si el estudiante no escribió nada, di qué contendría una primera línea y detente.";
+}
+function callProxy(kind, call){
+  if(!liveOn()) return Promise.reject(new Error('live_off'));
+  var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
+  var timer = ctl && setTimeout(function(){ ctl.abort(); }, CALL_TIMEOUT_MS);
+  return fetch(LIVE.proxy_url, { method:'POST', headers:{'Content-Type':'application/json'},
+    signal: ctl?ctl.signal:undefined,
+    body: JSON.stringify({kind:kind, system:system(), grounding:LIVE.grounding, call:callText(call),
+      session:{used_tokens:usedTokens}})
+  }).then(function(r){ if(timer) clearTimeout(timer);
+    return r.json().then(function(d){
+      if(!r.ok||!d.ok) throw new Error('proxy_error');
+      var u=d.usage||{}; usedTokens += (u.input_tokens||0)+(u.output_tokens||0);
+      return d.text||'';
+    });
+  }).catch(function(e){ if(timer) clearTimeout(timer); throw e; });
+}
+
+/* ---------- offline coach: declarative, driven by ACT.offline ----------
+   Identical on every page in the module. What differs per lesson lives in the
+   activity JSON, so a rule change is a content edit, never a code edit. */
+function tickCount(task){ return document.querySelectorAll((task?'#card-'+task+' ':'')+'[data-chk]:checked').length; }
+function reRules(list){ return (list||[]).map(function(s){ return new RegExp(s,'i'); }); }
+function anyHit(res, t){ return res.some(function(r){ r.lastIndex=0; return r.test(t); }); }
+function review(code){ var m=ACT.lesson_map||{}; return code && m[code] ? ' Dónde repasarlo: '+m[code] : ''; }
+/* Returns the first rule this answer fails, or null when it passes them all. */
+function firstFail(task, t){
+  var rules=(ACT.offline&&ACT.offline.rules&&ACT.offline.rules[task])||[], i, r;
+  for(i=0;i<rules.length;i++){
+    r=rules[i];
+    if(r.pass_any && anyHit(reRules(r.pass_any), t)) return {pass:true, ok:r.ok};
+    if(r.min_ticks!=null && tickCount(task)<r.min_ticks)
+      return {text:String(r.msg).replace('{ticks}', tickCount(task)), review:r.review, path:r.path};
+    if(r.min_len!=null && t.length<r.min_len) return r;
+    if(r.any && !anyHit(reRules(r.any), t)) return r;
+    if(r.none && anyHit(reRules(r.none), t)) return r;
+    if(r.none_short && anyHit(reRules(r.none_short), t) && t.length<(r.short_under||90)) return r;
+  }
+  return null;
+}
+function offline(task, v){
+  var t=String(v||'').trim(), o=ACT.offline||{};
+  if(t.length<12) return {verdict:'empty', text:'Todavía no hay nada que revisar. Primero escribe una línea: en esta tarea, eso significa '+((o.first_line||{})[task]||'una línea tuya.')};
+  if(looksReal(t)) return {verdict:'pii', text:o.pii_text||'Alto: eso parece un dato real. Esta práctica es solo a nivel de descripción. Reemplaza el identificador con una descripción y vuelve a revisar.'};
+  var f=firstFail(task, t);
+  if(f&&f.pass) return {verdict:'ok', text:f.ok||(o.ok||{})[task]||'Anotado.'};
+  if(f) return {verdict:'gap', text:f.msg?String(f.msg).replace('{ticks}', tickCount(task))+review(f.review):f.text+review(f.review)};
+  return {verdict:'ok', text:(o.ok||{})[task]||'Anotado.'};
+}
+
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'Rúbrica de {task}, revisada en orden; la primera regla que no se cumple es lo que falta nombrar:',
+  min_ticks:'Al menos {n} casillas marcadas (ahora {ticks}). Si no:', min_len:'Al menos {n} caracteres. Si no:',
+  any:'Debe estar presente. Si falta:', none:'No debe aparecer. Si aparece:',
+  none_short:'No debe aparecer en una respuesta corta (menos de {n} caracteres). Si aparece:',
+  pass_any:'Si aparece, la tarea está completa:', review:'repasar', ok:'Cuando se cumplen todas las reglas:'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+(r.review?' ('+U.review+' '+r.review+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
+}
+
+/* ---------- wire the coach buttons ---------- */
+var NOTE_LIVE='Coach de IA · basado en el material de esta lección';
+var NOTE_OFF='Revisado en este dispositivo con la rúbrica de esta lección.';
+/* mode: 'live'    the reply came back from the proxy
+   'offline' a genuine fallback, proxy unreachable or token cap reached
+   'plain'   a local pre-check before any call was made, so it claims neither */
+/* Line breaks (Shikama, Orlab, 16 Sep 2026: line-break characters shown in the
+   coach when asking in Japanese). A line break the model writes as text (a
+   literal "\\n", "\\r\\n" or "<br>") becomes a real one; text in `backticks` stays. */
+function normReply(txt){
+  var parts=String(txt==null?'':txt).split('`');
+  for(var i=0;i<parts.length;i+=2){
+    parts[i]=parts[i].replace(/\r\n?/g,'\n').replace(/\\r\\n|\\n/g,'\n').replace(/<br\s*\/?>/gi,'\n');
+  }
+  return parts.join('`').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+/* The coach call goes to the proxy as text. An object here reached the model
+   as "[object Object]", so the coach never saw the answer. */
+function callText(call){
+  if(call==null) return '';
+  if(typeof call!=='object') return String(call);
+  return Object.keys(call).map(function(k){
+    var v=call[k]; return k+': '+(typeof v==='string'?v:JSON.stringify(v));
+  }).join('\n');
+}
+function render(el, txt, mode){
+  el.hidden=false;
+  var note = mode==='live' ? NOTE_LIVE : (mode==='offline' ? NOTE_OFF : '');
+  el.innerHTML='<div class="ch"><span class="mark"><svg viewBox="0 0 24 24"><path d="M12 3.6l1.55 4.85L18.4 10l-4.85 1.55L12 16.4l-1.55-4.85L5.6 10l4.85-1.55z"/></svg></span><b>Coach</b></div>'
+    + '<p class="body">'+normReply(txt).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</p>'
+    + (note?'<span class="note">'+note+'</span>':'');
+}
+document.querySelectorAll('button.coach').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var task=btn.dataset.task, ta=document.getElementById(task), out=document.getElementById('out-'+task);
+    var v=ta.value;
+    var off=offline(task, v);
+    if(off.verdict==='empty'||off.verdict==='pii'){ render(out, off.text, 'plain'); return; }
+    btn.disabled=true; var old=btn.textContent; btn.textContent='Revisando…';
+    var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
+    callProxy('task_feedback', {
+      task_id:task, rubric:rubricFor(task), lesson_map:ACT.lesson_map,
+      checklist_ticked:ticks, answer:redact(v)
+    }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
+      .catch(function(){ render(out, off.text, 'offline'); })
+      .then(function(){ btn.disabled=false; btn.textContent=old; });
+  });
+});
+
+/* ---------- personal path ---------- */
+/* ---------- personal path ----------
+   The same rules again, read across every answer at once, so the path is never
+   out of step with what the coach said task by task. */
+/* An empty answer is not a pass (16 Dec 2026): unanswered tasks are named by their card
+   number, and the all-pass line only appears when every task is answered and passes. */
+function cardNo(id){ var c=document.querySelector('#card-'+id+' .cn'); return c?String(c.textContent).trim():id; }
+function notAnswered(list){
+  var l=list.length>1?list.slice(0,-1).join(', ')+' y '+list[list.length-1]:list[0];
+  return 'Todavía sin responder: '+l+'. '+(list.length>1?'Escribe esas respuestas':'Escribe esa respuesta')+' y vuelve a crear tu ruta.';
+}
+function buildPath(){
+  var out=[], seen={}, o=ACT.offline||{}, empty=[];
+  IDS.forEach(function(id){
+    var v=String((document.getElementById(id)||{}).value||'').trim();
+    if(!v){ empty.push(cardNo(id)); return; }
+    var f=firstFail(id, v);
+    if(!f||f.pass) return;
+    var line=(f.path||f.msg||f.text), key=String(line).slice(0,40);
+    if(seen[key]) return; seen[key]=1;
+    out.push([String(line).replace('{ticks}', tickCount(id)), (ACT.lesson_map||{})[f.review]||'']);
+  });
+  if(empty.length) out.unshift([notAnswered(empty), '']);
+  if(!out.length) out.push([o.all_pass||'Tienes lo que necesita la tarea. Escríbela mientras lo tienes fresco.', (ACT.lesson_map||{})[o.all_pass_review]||'']);
+  var el=document.getElementById('pathout'); el.hidden=false;
+  el.innerHTML='<ul>'+out.map(function(p){
+    return '<li>'+String(p[0]).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      + (p[1]?'<span class="rev">'+ACT.personal_path_ui.review_prefix+p[1]+'</span>':'')+'</li>';
+  }).join('')+'</ul>'+resources();
+}
+/* Outside reading, straight from the pack's resources list, rendered under the
+   routing advice and coloured as a link, never as body text. */
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function resources(){
+  var r=ACT.resources||[]; if(!r.length) return '';
+  return '<div class="reslist"><span class="reshead">'
+    + esc((ACT.personal_path_ui||{}).resources_heading||'Lecturas adicionales opcionales') + '</span>'
+    + r.map(function(x){
+        return '<p class="resitem"><a class="reslink" href="'+encodeURI(x.url)
+          + '" target="_blank" rel="noopener">'+esc(x.title)+' ('+esc(x.source)+')</a>'
+          + '<span class="reswhy">'+esc(x.why)+'</span></p>';
+      }).join('') + '</div>';
+}
+document.getElementById('mkpath').addEventListener('click', buildPath);
+/* Textareas print empty or clipped, so mirror each answer into a bordered
+   block that only exists on paper, and stamp the Wawiwa footer line. */
+function printViews(){
+  IDS.forEach(function(i){
+    var ta=document.getElementById(i); if(!ta) return;
+    var pv=document.getElementById('pv-'+i);
+    if(!pv){ pv=document.createElement('div'); pv.className='pv'; pv.id='pv-'+i;
+      ta.parentNode.insertBefore(pv, ta.nextSibling); }
+    pv.textContent = String(ta.value||'').trim() || 'Sin responder.';
+  });
+  var pf=document.getElementById('printfoot');
+  if(pf) pf.textContent = 'Wawiwa Tech · '+ACT.meta.program+' · '+ACT.meta.module
+    + ' · '+ACT.meta.lesson+' · Solo para uso interno';
+}
+window.addEventListener('beforeprint', printViews);
+/* ---------- Save as PDF: a small self-contained PDF 1.4 writer, no libraries ----------
+   The page builds the file itself instead of calling window.print(), so the saved
+   PDF never carries a browser print header, print footer or the page URL.
+   Base-14 Helvetica only: nothing is embedded and the text stays real and selectable. */
+var WPDF=(function(){
+"use strict";
+/* Adobe base-14 advance widths, 1/1000 em, for codes 32..126 of WinAnsiEncoding.
+   Real widths, so the line wrapping below is exact rather than guessed. */
+var WR=('278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 '
+ +'556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 '
+ +'833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 '
+ +'556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 '
+ +'334 260 334 584').split(' ');
+var WB=('278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 '
+ +'556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 '
+ +'833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 '
+ +'611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 '
+ +'389 280 389 584').split(' ');
+/* The handful of non-ASCII characters these practices actually use. All of them exist
+   in WinAnsi, so they are written as their WinAnsi code with a real width. */
+var EXT={'‘':[145,222,278],'’':[146,222,278],'“':[147,333,500],
+ '”':[148,333,500],'–':[150,556,556],'—':[151,1000,1000],
+ '…':[133,1000,1000],'·':[183,278,278],'©':[169,737,737],
+ '•':[149,350,350],'§':[167,556,556],'°':[176,400,400],
+ /* es-MX copy: Spanish letters, WinAnsi code, Helvetica width, Helvetica-Bold width */
+ 'á':[225,556,556],'é':[233,556,556],'í':[237,278,278],'ó':[243,556,611],'ú':[250,556,611],
+ 'ñ':[241,556,611],'ü':[252,556,611],'Á':[193,667,722],'É':[201,667,667],'Í':[205,278,278],
+ 'Ó':[211,778,778],'Ú':[218,722,722],'Ñ':[209,722,722],'Ü':[220,722,722],'¿':[191,611,611],
+ '¡':[161,333,333],'«':[171,556,556],'»':[187,556,556],'º':[186,365,365],'ª':[170,370,370]};
+var EXTW={},EK;
+for(EK in EXT){ EXTW[EXT[EK][0]]=[EXT[EK][1],EXT[EK][2]]; }
+/* Anything else is turned into a sensible ASCII equivalent rather than a broken glyph. */
+var TR={' ':' ','\t':' ','‑':'-','‒':'-','―':'-','−':'-',
+ '′':"'",'″':'"','«':'"','»':'"','‚':',','„':'"',
+ '‹':'<','›':'>','×':'x','½':'1/2','¼':'1/4','¾':'3/4',
+ '→':'->','←':'<-','⇒':'=>','≤':'<=','≥':'>=','≠':'!=',
+ '≈':'~','±':'+/-','™':'(TM)','®':'(R)','€':'EUR','£':'GBP',
+ 'é':'e','è':'e','ê':'e','à':'a','á':'a','â':'a','ä':'a',
+ 'ç':'c','í':'i','î':'i','ó':'o','ô':'o','ö':'o','ú':'u',
+ 'ü':'u','ñ':'n','ß':'ss','‐':'-','ʼ':"'",'­':''};
+/* Belt and braces: the whole point of this exporter is a PDF with no address in it,
+   so anything URL-shaped is removed before it can reach the page. */
+function noUrl(s){
+  return String(s==null?'':s)
+    .replace(/\bhttps?:\/\/\S+/gi,'')
+    .replace(/\bwww\.\S+/gi,'')
+    .replace(/\babout:blank\b/gi,'')
+    .replace(/\b[\w-]+(?:\.[\w-]+)*\.(?:io|com|org|net|dev|co|gov|edu|ai|app)\b(?:\/[^\s]*)?/gi,'')
+    .replace(/[ \t]{2,}/g,' ');
+}
+function codes(s){
+  var o=[],i,ch,t;
+  s=noUrl(s).replace(/\r\n?/g,'\n');
+  for(i=0;i<s.length;i++){
+    ch=s.charAt(i);
+    if(ch==='\n'){ o.push(10); continue; }
+    if(ch>=' '&&ch<='~'){ o.push(ch.charCodeAt(0)); continue; }
+    if(EXT[ch]){ o.push(EXT[ch][0]); continue; }
+    t=TR[ch];
+    if(t!=null){ for(var j=0;j<t.length;j++) o.push(t.charCodeAt(j)); continue; }
+    /* unknown character: dropped, never emitted as a broken glyph */
+  }
+  return o;
+}
+function cw(c,b){
+  if(c>=32&&c<=126) return +(b?WB:WR)[c-32];
+  if(EXTW[c]) return EXTW[c][b?1:0];
+  return 0;
+}
+function wid(cs,sz,b){ var w=0,i; for(i=0;i<cs.length;i++) w+=cw(cs[i],b); return w*sz/1000; }
+/* PDF literal string: escape the three characters that matter, keep bytes as bytes */
+function lit(cs){
+  var s='',i,c;
+  for(i=0;i<cs.length;i++){
+    c=cs[i];
+    if(c===40||c===41||c===92) s+='\\';
+    s+=String.fromCharCode(c);
+  }
+  return s;
+}
+function wrapc(cs,sz,b,maxw){
+  var lines=[],cur=[],i,w,word,ww,sw=cw(32,b)*sz/1000,curw=0,words,p,paras=[],start=0;
+  for(i=0;i<=cs.length;i++){ if(i===cs.length||cs[i]===10){ paras.push(cs.slice(start,i)); start=i+1; } }
+  for(p=0;p<paras.length;p++){
+    words=[]; start=0;
+    for(i=0;i<=paras[p].length;i++){
+      if(i===paras[p].length||paras[p][i]===32){ if(i>start) words.push(paras[p].slice(start,i)); start=i+1; }
+    }
+    cur=[]; curw=0;
+    if(!words.length){ lines.push([]); continue; }
+    for(i=0;i<words.length;i++){
+      word=words[i]; ww=wid(word,sz,b);
+      if(ww>maxw){ /* a single token wider than the column: split it by character */
+        if(cur.length){ lines.push(cur); cur=[]; curw=0; }
+        var seg=[],sgw=0,k;
+        for(k=0;k<word.length;k++){
+          var cwd=cw(word[k],b)*sz/1000;
+          if(sgw+cwd>maxw&&seg.length){ lines.push(seg); seg=[]; sgw=0; }
+          seg.push(word[k]); sgw+=cwd;
+        }
+        if(seg.length){ cur=seg; curw=sgw; }
+        continue;
+      }
+      w=curw?curw+sw+ww:ww;
+      if(w>maxw&&cur.length){ lines.push(cur); cur=word.slice(0); curw=ww; }
+      else { if(cur.length) cur.push(32); cur=cur.concat(word); curw=w; }
+    }
+    lines.push(cur);
+  }
+  return lines;
+}
+var COL={ink:[0.200,0.271,0.306],mut:[0.361,0.431,0.467],teal:[0.353,0.702,0.667],
+ tealtx:[0.180,0.431,0.463],navy:[0.145,0.341,0.467],rule:[0.812,0.886,0.886]};
+function n3(v){ return (Math.round(v*1000)/1000)+''; }
+
+function Doc(){
+  this.pw=595.28; this.ph=841.89; this.mg=56.7;          /* A4 portrait, 20mm margins */
+  this.x0=this.mg; this.x1=this.pw-this.mg; this.cw=this.x1-this.x0;
+  this.topY=this.ph-this.mg; this.botY=this.mg+40;        /* 40pt reserved for the footer */
+  this.ops=[[]]; this.pi=0; this.y=this.topY;
+}
+Doc.prototype.page=function(){ this.ops.push([]); this.pi++; this.y=this.topY; };
+Doc.prototype.room=function(h){ if(this.y-h<this.botY) this.page(); };
+/* start a new page rather than leave a heading or an accent rule orphaned at the foot */
+Doc.prototype.reserve=function(h){ if(this.y-h<this.botY) this.page(); };
+Doc.prototype.line=function(x,y,w,th,col){
+  this.ops[this.pi].push({k:'r',x:x,y:y,w:w,h:th,c:col});
+};
+Doc.prototype.rule=function(th,col,before,after){
+  this.y-=(before||0);
+  this.room(th+2);
+  this.line(this.x0,this.y,this.cw,th,col||COL.rule);
+  this.y-=(th+(after||0));
+};
+/* One flowed text block. Wrapping is measured, so no line can pass the right margin. */
+Doc.prototype.text=function(t,o){
+  o=o||{};
+  var sz=o.size||10.5, b=!!o.bold, ind=o.indent||0, lead=o.lead||(sz*1.32);
+  var col=COL[o.col||'ink'], f=b?'F2':(o.italic?'F3':'F1');
+  var cs=codes(t), maxw=this.cw-ind, ls=wrapc(cs,sz,b,maxw), i;
+  this.y-=(o.before||0);
+  if(o.keep){ var need=lead*Math.min(ls.length,2)+ (o.after||0) + 14; if(this.y-need<this.botY) this.page(); }
+  for(i=0;i<ls.length;i++){
+    if(this.y-lead<this.botY) this.page();
+    this.y-=lead;
+    if(ls[i].length) this.ops[this.pi].push({k:'t',x:this.x0+ind,y:this.y,s:lit(ls[i]),f:f,z:sz,c:col});
+    if(o.bar) this.line(this.x0+ind-9,this.y-lead*0.22,1.7,lead,COL.teal);
+  }
+  this.y-=(o.after||0);
+  return this;
+};
+/* Serialise: pages, fonts, a real xref table and startxref. */
+function serialise(doc,footL,footR,title){
+  var np=doc.ops.length,i,j,body=[],parts=[],pos=0,offs=[];
+  /* footer on every page, sized down or wrapped so it always fits the column */
+  var fsz=7.2, avail=doc.cw-72, fl=codes(footL), lines=null;
+  while(fsz>5.9&&wid(fl,fsz,false)>avail) fsz-=0.3;
+  lines=wrapc(fl,fsz,false,avail);
+  if(lines.length>2) lines=lines.slice(0,2);
+  for(i=0;i<np;i++){
+    var ops=doc.ops[i];
+    ops.push({k:'r',x:doc.x0,y:doc.mg+27,w:doc.cw,h:0.6,c:COL.rule});
+    for(j=0;j<lines.length;j++)
+      ops.push({k:'t',x:doc.x0,y:doc.mg+17-j*(fsz+1.6),s:lit(lines[j]),f:'F1',z:fsz,c:COL.mut});
+    var pn=codes(footR.replace('{n}',i+1).replace('{m}',np));
+    ops.push({k:'t',x:doc.x1-wid(pn,fsz,false),y:doc.mg+17,s:lit(pn),f:'F1',z:fsz,c:COL.mut});
+  }
+  function stream(ops){
+    var s='',k,o,c;
+    for(k=0;k<ops.length;k++){
+      o=ops[k]; c=o.c;
+      if(o.k==='r') s+=n3(c[0])+' '+n3(c[1])+' '+n3(c[2])+' rg '+n3(o.x)+' '+n3(o.y)+' '+n3(o.w)+' '+n3(o.h)+' re f\n';
+      else s+='BT /'+o.f+' '+n3(o.z)+' Tf '+n3(c[0])+' '+n3(c[1])+' '+n3(c[2])+' rg 1 0 0 1 '+n3(o.x)+' '+n3(o.y)+' Tm ('+o.s+') Tj ET\n';
+    }
+    return s;
+  }
+  var kids='',objs=[];
+  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  objs[5]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>';
+  for(i=0;i<np;i++){
+    var pno=6+i*2, cno=pno+1, st=stream(doc.ops[i]);
+    kids+=(i?' ':'')+pno+' 0 R';
+    objs[pno]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+n3(doc.pw)+' '+n3(doc.ph)+'] '
+      +'/Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+cno+' 0 R >>';
+    objs[cno]={len:st.length,data:st};
+  }
+  objs[2]='<< /Type /Pages /Kids ['+kids+'] /Count '+np+' >>';
+  var info=6+np*2;
+  objs[info]='<< /Title ('+lit(codes(title))+') /Author (Wawiwa Tech) /Creator (Wawiwa practice page) /Producer (Wawiwa practice page) >>';
+  function put(s){ parts.push(s); pos+=s.length; }
+  put('%PDF-1.4\n%âãÏÓ\n');
+  for(i=1;i<objs.length;i++){
+    if(objs[i]==null) continue;
+    offs[i]=pos;
+    if(typeof objs[i]==='string') put(i+' 0 obj\n'+objs[i]+'\nendobj\n');
+    else put(i+' 0 obj\n<< /Length '+objs[i].len+' >>\nstream\n'+objs[i].data+'endstream\nendobj\n');
+  }
+  var xr=pos, size=objs.length, pad=function(v){ var s=''+v; while(s.length<10) s='0'+s; return s; };
+  var x='xref\n0 '+size+'\n0000000000 65535 f \n';
+  for(i=1;i<size;i++) x+=(offs[i]==null?pad(0)+' 00000 f \n':pad(offs[i])+' 00000 n \n');
+  put(x);
+  put('trailer\n<< /Size '+size+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+  var all=parts.join(''),u=new Uint8Array(all.length);
+  for(i=0;i<all.length;i++) u[i]=all.charCodeAt(i)&255;
+  return u;
+}
+return {Doc:Doc,serialise:serialise,COL:COL,noUrl:noUrl};
+})();
+
+/* ---------- read the page into an ordered list of blocks, then lay it out ---------- */
+function pdfText(el){ return String((el&&el.textContent)||'').replace(/\s+/g,' ').trim(); }
+/* >>> BLANK PDF >>> */
+var PDF_BLANK=false;
+/* <<< BLANK PDF <<< */
+function pdfBuild(){
+  var d=new WPDF.Doc(), M=ACT.meta||{};
+  var prog=M.program||'', mod=M.module||'', les=M.lesson||'';
+  /* header: programme, module and lesson, then the practice title */
+  d.text(prog,{size:9.5,bold:true,col:'tealtx',after:1});
+  d.text([mod,les].filter(Boolean).join(' · '),{size:9.5,col:'mut',after:6});
+  d.rule(1.8,WPDF.COL.teal,0,10);
+  var h1=document.querySelector('.wrap h1');
+  d.text(pdfText(h1)||M.title||'Práctica',{size:19,bold:true,col:'navy',lead:24,after:12});
+  if(PDF_BLANK) d.text('Plantilla en blanco',{size:9.5,bold:true,col:'tealtx',after:10}); /* BLANK PDF */
+
+  var wrap=document.querySelector('.wrap'), kids=wrap?wrap.children:[], i, firstLead=true;
+  function chkList(ul){
+    var items=ul.querySelectorAll('li'),k;
+    for(k=0;k<items.length;k++){
+      var li=items[k], cb=li.querySelector('input[type=checkbox]');
+      if(!cb) continue;
+      var sp=cb.parentNode.querySelector('span'), sel=li.querySelector('select');
+      var mark=(cb.checked&&!PDF_BLANK)?'[x] ':'[ ] ';
+      var extra=sel?(':  '+(PDF_BLANK?'____________':sel.value)):'';
+      d.text(mark+pdfText(sp)+extra,{size:9.8,col:'ink',indent:10,lead:13.2,after:0.5});
+    }
+    d.y-=4;
+  }
+  function ynList(ul){
+    var items=ul.querySelectorAll('li'),k;
+    for(k=0;k<items.length;k++){
+      var li=items[k], q=li.querySelector('.ynq'), r=li.querySelector('input[type=radio]:checked');
+      var st=PDF_BLANK?'Sí / No':(r?(r.value==='yes'?'Sí':'No'):'sin responder');
+      d.text(pdfText(q)+':  '+st,{size:9.8,col:'ink',indent:10,lead:13.2,after:0.5});
+    }
+    d.y-=4;
+  }
+  function qsList(ul){
+    var items=ul.querySelectorAll('li'),k;
+    for(k=0;k<items.length;k++)
+      d.text('·  '+pdfText(items[k]),{size:9.6,col:'mut',indent:10,lead:12.8,after:1});
+    d.y-=3;
+  }
+  /* >>> BLANK PDF >>> */
+  function blankLines(ta){
+    var n=Math.max(4,Math.min(10,(parseInt(ta.getAttribute('rows'),10)||3)+1)),j;
+    for(j=0;j<n;j++){ d.room(22); d.y-=22; d.line(d.x0+12,d.y,d.cw-12,0.6,WPDF.COL.rule); }
+    d.y-=10;
+  }
+  /* <<< BLANK PDF <<< */
+  function answer(ta){
+    d.reserve(PDF_BLANK?130:40);
+    var lab=ta.id?document.querySelector('label[for="'+ta.id+'"]'):null;
+    d.text(lab?pdfText(lab):'Tu respuesta',{size:8.6,bold:true,col:'mut',before:3,after:2});
+    if(PDF_BLANK){ blankLines(ta); return; }
+    var v=String(ta.value||'').replace(/[ \t]+\n/g,'\n').trim();
+    if(v) d.text(v,{size:10.2,col:'ink',indent:12,lead:13.6,after:7,bar:true});
+    else d.text('Sin responder.',{size:10.2,col:'mut',indent:12,lead:13.6,after:7,bar:true});
+  }
+  function walk(node){
+    var c=node.children,k;
+    for(k=0;k<c.length;k++){
+      var e=c[k],cl=e.className||'',tag=e.tagName;
+      if(/\b(row|out|cn|pv)\b/.test(cl)) continue;
+      if(tag==='H3'||tag==='SCRIPT'||tag==='STYLE'||tag==='BUTTON') continue;
+      if(tag==='TEXTAREA'){ answer(e); continue; }
+      if(tag==='LABEL'||tag==='SELECT'||tag==='INPUT') continue;
+      if(tag==='UL'){
+        if(/\bchk\b/.test(cl)) chkList(e);
+        else if(/\byn\b/.test(cl)) ynList(e);
+        else qsList(e);
+        continue;
+      }
+      if(tag==='P'){
+        if(/\binstr\b/.test(cl)) d.text(pdfText(e),{size:10.4,col:'ink',after:4});
+        else if(/\baid\b/.test(cl)) d.text(pdfText(e),{size:9.6,col:'mut',after:4});
+        else d.text(pdfText(e),{size:9.8,col:'mut',after:4});
+        continue;
+      }
+      if(e.children&&e.children.length) walk(e);
+    }
+  }
+  function card(sec){
+    d.reserve(62);
+    d.rule(1.6,WPDF.COL.teal,9,6);
+    var cn=sec.querySelector('.cn'), h3=sec.querySelector('h3');
+    var head=[cn?pdfText(cn):'',h3?pdfText(h3):''].filter(Boolean).join('   ');
+    if(head) d.text(head,{size:13,bold:true,col:'navy',lead:16.5,after:5,keep:true});
+    walk(sec);
+    d.y-=4;
+  }
+  function pathPanel(){
+    var po=document.getElementById('pathout');
+    if(PDF_BLANK||!po||po.hidden||!pdfText(po)) return;
+    d.reserve(70);
+    d.rule(1.8,WPDF.COL.navy,12,7);
+    d.text('Tu ruta personal',{size:14,bold:true,col:'navy',lead:18,after:5,keep:true});
+    var lis=po.querySelectorAll('ul > li'),k;
+    for(k=0;k<lis.length;k++){
+      var li=lis[k], rev=li.querySelector('.rev'), rv=rev?pdfText(rev):'';
+      var cl2=li.cloneNode(true), r2=cl2.querySelector('.rev');
+      if(r2) r2.parentNode.removeChild(r2);
+      d.text('•  '+pdfText(cl2),{size:10.2,col:'ink',indent:4,lead:13.6,after:2});
+      if(rv) d.text(rv,{size:9.2,col:'mut',indent:18,lead:12.4,after:5});
+    }
+    var rl=po.querySelector('.reslist');
+    if(rl){
+      var hd=rl.querySelector('.reshead');
+      d.text(hd?pdfText(hd):'Lecturas adicionales opcionales',{size:8.8,bold:true,col:'mut',before:5,after:4});
+      var items=rl.querySelectorAll('.resitem');
+      for(k=0;k<items.length;k++){
+        var a=items[k].querySelector('.reslink'), why=items[k].querySelector('.reswhy');
+        d.text(pdfText(a),{size:9.8,bold:true,col:'tealtx',indent:4,lead:13,after:1});
+        if(why) d.text(pdfText(why),{size:9.2,col:'mut',indent:4,lead:12.4,after:4});
+      }
+    }
+  }
+  for(i=0;i<kids.length;i++){
+    var e=kids[i],cl=e.className||'',tag=e.tagName;
+    if(tag==='H1'||tag==='SCRIPT'||tag==='STYLE') continue;
+    if(/\b(warn|foot|printfoot)\b/.test(cl)) continue;      /* as on paper, the warning is not printed */
+    if(/\bstage\b/.test(cl)){
+      var sp=e.querySelector('span');
+      d.reserve(64);
+      d.text(pdfText(sp).toUpperCase(),{size:9,bold:true,col:'tealtx',before:12,after:4,keep:true});
+      d.rule(0.7,WPDF.COL.rule,0,4);
+      continue;
+    }
+    if(/\bpathpanel\b/.test(cl)){ pathPanel(); continue; }
+    if(tag==='SECTION'&&/\bcard\b/.test(cl)){ card(e); continue; }
+    if(tag==='P'){
+      if(firstLead&&/\blead\b/.test(cl)){ firstLead=false; continue; }  /* duplicates the header line */
+      d.text(pdfText(e),{size:9.8,col:'mut',after:5});
+      continue;
+    }
+  }
+  var footL='Wawiwa Tech · '+prog+' · '+mod+' · '+les+' · Solo para uso interno';
+  return WPDF.serialise(d,footL,'Página {n} de {m}',pdfFileName().replace(/\.pdf$/,''));
+}
+/* Wawiwa - EAI M3 L1 - Class Practice.pdf, the same shape in every practice */
+function pdfFileName(){
+  var id=String((ACT.meta||{}).id||'practice');
+  var m=/^([a-z]+)-m(\d+)l(\d+)-(class|home)\b/.exec(id);
+  if(m) return 'Wawiwa - '+m[1].toUpperCase()+' M'+m[2]+' L'+m[3]+' - '
+    +(m[4]==='class'?'Práctica en clase':'Práctica en casa')+'.pdf';
+  return 'Wawiwa - '+id.replace(/[^\w -]/g,' ')+'.pdf';
+}
+/* Rise embeds the practice in an iframe. A cross-origin frame downloads normally; the one
+   case a browser refuses a Blob download is a sandboxed frame with an opaque origin and no
+   allow-downloads, and no event reports it. So the download is always attempted first, and
+   the standalone tab opens only on that evidence, never instead of a download that works. */
+function pdfDownloadBlocked(){
+  if(window.self===window.top) return false;
+  /* when the embedding page is same-origin the sandbox attribute itself is authoritative */
+  try{
+    var fe=window.frameElement;
+    if(fe&&fe.getAttribute){
+      var sb=fe.getAttribute('sandbox');
+      if(sb!=null) return !/\ballow-downloads\b/.test(sb);
+      return false;
+    }
+  }catch(e){}
+  /* otherwise: an opaque origin means a sandbox, and a sandbox refuses Blob downloads
+     unless allow-downloads was granted, which nothing in the frame can read */
+  try{ window.localStorage.getItem('wawiwa:probe'); }catch(e){ return true; }
+  try{ if(String(document.location.origin)==='null') return true; }catch(e){ return true; }
+  return false;
+}
+function pdfStandalone(){ try{ window.open(location.href,'_blank'); }catch(e){} }
+document.getElementById('mkpdf').addEventListener('click', function(){
+  buildPath(); printViews();
+  var bytes;
+  try{ bytes=pdfBuild(); }
+  catch(err){ pdfStandalone(); return; }
+  var started=false;
+  try{
+    var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    var a=document.createElement('a');
+    a.href=url; a.download=pdfFileName(); a.rel='noopener';
+    a.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px';
+    document.body.appendChild(a);
+    a.click();
+    started=true;
+    setTimeout(function(){
+      try{ a.parentNode.removeChild(a); }catch(e){}
+      try{ URL.revokeObjectURL(url); }catch(e){}
+    },5000);
+  }catch(err2){ started=false; }
+  if(!started||pdfDownloadBlocked()) pdfStandalone();
+});
+/* >>> BLANK PDF >>> */
+/* the blank template: the same file, built with PDF_BLANK on, so it carries
+   no answer, no tick, no choice and no personal path. Works at any time. */
+document.getElementById('mkblank').addEventListener('click', function(){
+  var bytes;
+  PDF_BLANK=true;
+  try{ bytes=pdfBuild(); }
+  catch(err){ PDF_BLANK=false; pdfStandalone(); return; }
+  PDF_BLANK=false;
+  var started=false;
+  try{
+    var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    var a=document.createElement('a');
+    a.href=url; a.download=pdfFileName().replace(/\.pdf$/,' - Plantilla en blanco.pdf'); a.rel='noopener';
+    a.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px';
+    document.body.appendChild(a);
+    a.click();
+    started=true;
+    setTimeout(function(){
+      try{ a.parentNode.removeChild(a); }catch(e){}
+      try{ URL.revokeObjectURL(url); }catch(e){}
+    },5000);
+  }catch(err2){ started=false; }
+  if(!started||pdfDownloadBlocked()) pdfStandalone();
+});
+/* <<< BLANK PDF <<< */
+})();
+</script>
+
+</body></html>
