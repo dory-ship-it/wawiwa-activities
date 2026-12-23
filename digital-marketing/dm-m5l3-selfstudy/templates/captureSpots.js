@@ -6,8 +6,8 @@
 // Near kit types (CRK-03): explorer tiles cut the capture into thumbnails on flip cards (her note); openTable has no picture.
 // Content: capture { src, alt, url, ratio }, spots [{ n, x, y (percent of the capture), title, text, crop { src, alt } }],
 // intro (the card before any point is open: one line), context, instruction, lead, needLabel. Look: lesson.css, m5-cp.
-import { h } from '../src/util.js?v=17fd5a73';
-import { glyph } from '../src/icons.js?v=17fd5a73';
+import { h } from '../src/util.js?v=a73b54b7';
+import { glyph } from '../src/icons.js?v=a73b54b7';
 
 export const captureSpots = {
   mount(ctx) {

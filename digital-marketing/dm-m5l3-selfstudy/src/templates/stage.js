@@ -10,8 +10,8 @@
 //                multi-select), and paint() for their selected / correct / wrong states
 //   showMe       the "Show me" outline button with the hand
 // Each template builds its own layout inside zones.main from these parts; layout() names it.
-import { h, nextId } from '../util.js?v=17fd5a73';
-import { glyph } from '../icons.js?v=17fd5a73';
+import { h, nextId } from '../util.js?v=a73b54b7';
+import { glyph } from '../icons.js?v=a73b54b7';
 
 // layout(ctx, name, ...children): set main's layout and fill it
 export function layout(ctx, name, ...children) {
@@ -31,7 +31,8 @@ export function head(ctx, { eyebrow = null, icon = 'learn', eyebrowClass = 'w-ey
   return h('header', { class: ('w-head w-focus-head ' + className).trim() },
     h('div', { class: 'w-head-text' }, pill, context ? h('p', { class: 'w-context' }, context) : null, ctx.zones.instruction,
       action ? h('p', { class: 'w-head-action' }, action) : null),
-    h('div', { class: 'w-head-tools' }, flat(tools)));
+    // kit 0.3.25 (Noy, DM M5 L3 B1: "is it only practice, or does it count?"): screen.notScored shows a small mark in the head
+    h('div', { class: 'w-head-tools' }, ctx.screen?.notScored ? h('span', { class: 'w-notscored' }, ctx.ui.notScored) : null, flat(tools)));
 }
 
 // frame(ctx, name, { kind, head, body, aside, feedback, panel, extra }): the screen in the one frame.

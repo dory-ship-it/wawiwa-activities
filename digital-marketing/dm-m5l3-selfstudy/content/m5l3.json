@@ -515,11 +515,11 @@
       "inSlice": true,
       "pauseMarker": null,
       "photo": {
-        "src": "assets/img/m5l3/w4-test-first.jpg",
-        "position": "100% 100%",
+        "src": "assets/img/m5l3/w4-first-visit.jpg",
+        "position": "100% 40%",
         "temp": false,
-        "place": "left-upper",
-        "source": "Generated for this lesson (Z-Image Turbo, seed 205756); the planner blurred (no writing), the wall stretched left and up; planning/PHOTOS.md"
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 148383); planning/PHOTOS.md"
       }
     },
     {
@@ -739,11 +739,11 @@
         "act": false
       },
       "photo": {
-        "src": "assets/img/m5l3/o3-site-check.jpg",
+        "src": "assets/img/m5l3/o5-office.jpg",
         "position": "50% 50%",
         "temp": false,
         "place": "center",
-        "source": "Generated for this lesson (Z-Image Turbo, seed 519231); planning/PHOTOS.md"
+        "source": "Generated for this lesson (Z-Image Turbo, seed 41762); planning/PHOTOS.md"
       },
       "styles": [
         "white-close"
@@ -751,20 +751,21 @@
     },
     {
       "id": "O4",
-      "chapter": "ch1",
-      "template": "openTable",
-      "step": {
-        "verb": "Explore"
+      "coach": {
+        "kind": "practice",
+        "tip": "Open your site, its Search Console and your Lesson 2 report now. The workbook stops use them.",
+        "tipDrafted": true
       },
+      "template": "siteGrow",
       "context": "Where today sits",
-      "instruction": "Where this lesson fits in your course",
-      "lead": "Click each column to see where today fits.",
-      "columns": [
+      "instruction": "Watch your site grow through the course",
+      "lead": "Click each stage to build it.",
+      "stages": [
         {
           "id": "have",
-          "n": 1,
-          "name": "You bring",
-          "open": true,
+          "kind": "site",
+          "title": "What you bring",
+          "url": "your-site",
           "lines": [
             {
               "lead": "Lesson 1:",
@@ -782,9 +783,15 @@
         },
         {
           "id": "adds",
-          "n": 2,
-          "name": "Today you add",
-          "count": "5 things",
+          "kind": "shop",
+          "title": "What you add today",
+          "open": "Build today’s site",
+          "url": "your-site",
+          "name": "Your business",
+          "photo": {
+            "src": "assets/img/m5l3/p2-storefront.jpg",
+            "alt": "A small shop front."
+          },
           "lines": [
             "A complete business profile",
             "Structured data, tested in the real validators",
@@ -795,40 +802,36 @@
         },
         {
           "id": "feeds",
-          "n": 3,
-          "name": "Where it goes",
-          "count": "2 next steps",
+          "kind": "feeds",
+          "title": "Where it goes next",
+          "open": "See where it goes",
           "lines": [
             {
-              "lead": "Lesson 4:",
-              "text": "being cited in AI answers. It opens your validated markup."
+              "lead": "Lesson 4",
+              "text": "Being cited in AI answers. It opens your validated markup."
             },
             {
-              "lead": "Module 6:",
+              "lead": "Module 6",
               "text": "Google Ads. It asks for your test phrase."
             }
           ]
         }
       ],
+      "needLabel": "Build both stages first",
       "words": {
         "max": 100,
         "why": "Slide 3 kept word for word (CRS-10), its heading changed (CPY-30)"
       },
+      "ground": {
+        "kind": "dots"
+      },
+      "chapter": "ch1",
+      "step": {
+        "verb": "Explore"
+      },
       "sources": [
         "deck s3, s57",
         "M5 L4 deck s57"
-      ],
-      "coach": {
-        "kind": "practice",
-        "tip": "Open your site, its Search Console and your Lesson 2 report now. The workbook stops use them.",
-        "tipDrafted": true
-      },
-      "ground": {
-        "kind": "blur"
-      },
-      "photo": false,
-      "styles": [
-        "tinted-heads"
       ]
     },
     {
@@ -887,9 +890,9 @@
       "photo": {
         "src": "assets/img/m5l3/o5-office.jpg",
         "position": "50% 50%",
-        "place": "left-middle",
         "temp": false,
-        "source": "Generated for this lesson (Z-Image Turbo), round 1 proposals; planning/PHOTOS.md"
+        "place": "center",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 41762); planning/PHOTOS.md"
       }
     },
     {
@@ -951,8 +954,8 @@
           "image": {
             "src": "assets/img/m5l3/class-practice-page.png",
             "alt": "The practice page of this lesson.",
-            "position": "8% 12%",
-            "size": "150%"
+            "position": "50% 0%",
+            "size": "cover"
           }
         },
         {
@@ -968,7 +971,7 @@
       ],
       "keyLine": "An example can show the mistakes, and its code can be broken safely.",
       "ground": {
-        "kind": "deep"
+        "kind": "dots"
       },
       "pilotCopy": [
         "steps",
@@ -983,7 +986,10 @@
         "tip": "Every step comes first on the example clinic, then on your own business.",
         "tipDrafted": true
       },
-      "tracking": []
+      "tracking": [],
+      "styles": [
+        "step-arrows"
+      ]
     },
     {
       "id": "P2",
@@ -1050,7 +1056,7 @@
         "src": "assets/img/m5l3/a1-places-pack.png",
         "alt": "A Google search for a sports physiotherapy clinic in London: sponsored places, the places pack with stars, buttons and a map.",
         "url": "google.com/search?q=sports+physiotherapy+clinic+london",
-        "ratio": "898 / 594"
+        "ratio": "1190 / 789"
       },
       "spots": [
         {
@@ -1113,7 +1119,7 @@
       },
       "tracking": [],
       "ground": {
-        "kind": "deep"
+        "kind": "dots"
       },
       "ghost": {
         "act": false
@@ -1127,8 +1133,8 @@
         "verb": "Practice"
       },
       "context": "The example clinic",
-      "instruction": "Fix the four habits",
-      "lead": "Press the button on each habit. Watch what searchers see.",
+      "instruction": "Four things hurt this listing",
+      "lead": "Click a number, then fix it on the listing.",
       "habits": [
         {
           "n": 1,
@@ -1210,11 +1216,13 @@
         ]
       },
       "labels": {
-        "habit": "Habit {n} of {total}",
         "address": "Address",
         "hours": "Hours",
         "reviews": "Reviews",
-        "mark": "Example screen, made for this lesson"
+        "mark": "Example screen, made for this lesson",
+        "open": "Problem {n}: {name}. Open it",
+        "fixed": "Problem {n}: {name}, fixed",
+        "count": "{i} of {n} fixed"
       },
       "doneTitle": "All four habits, fixed",
       "keyLine": "The real name, every detail, real photos, a reply to every review.",
@@ -1232,12 +1240,12 @@
       ],
       "coach": {
         "kind": "practice",
-        "tip": "Read the habit, press its button, and watch the listing on the right change.",
+        "tip": "Click a number on the listing, read what is wrong, and fix it there.",
         "tipDrafted": true
       },
       "tracking": [],
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       },
       "ghost": {
         "act": false
@@ -1433,10 +1441,6 @@
         "verb": "Mark",
         "icon": "write"
       },
-      "context": {
-        "lead": "The example clinic again",
-        "rest": "Mark each fact on its page, and watch it become code."
-      },
       "instruction": "The same facts, written for machines",
       "notesLabel": "clearview-physio.example · the home page",
       "penLabel": "The markers",
@@ -1556,6 +1560,11 @@
       },
       "ground": {
         "kind": "dots"
+      },
+      "notScored": true,
+      "context": {
+        "lead": "The example clinic again",
+        "rest": "Mark each fact on its page, and watch it become code."
       }
     },
     {
@@ -1674,7 +1683,8 @@
             "rows": [
               {
                 "as": "art",
-                "art": "stage"
+                "art": "stage",
+                "prop": "image"
               },
               {
                 "as": "title",
@@ -2036,67 +2046,88 @@
       "ground": {
         "kind": "darkblur"
       },
-      "context": "Four more pages. Pick the type a machine should read for each.",
-      "styles": [
-        "light-head"
-      ]
+      "context": "Four more pages. Pick the type a machine should read for each."
     },
     {
       "id": "B3a",
-      "chapter": "ch3",
-      "template": "pictureSteps",
-      "step": {
-        "verb": "Read"
-      },
-      "presentation": true,
-      "eyebrow": "Three ways to add it",
-      "instruction": "Hard, OK, best",
-      "more": "nextStage",
-      "steps": [
-        {
-          "n": 1,
-          "text": "By hand: slow and error-prone, with full control.",
-          "image": {
-            "src": "assets/img/m5l3/b3a-by-hand.png",
-            "alt": "The clinic’s code typed by hand in an editor.",
-            "position": "0% 0%",
-            "size": "cover"
-          }
-        },
-        {
-          "n": 2,
-          "text": "A generator: fast. Check every default it fills in.",
-          "image": {
-            "src": "assets/img/m5l3/b3a-generator.png",
-            "alt": "A structured data generator with the clinic’s details, September 2026.",
-            "position": "0% 0%",
-            "size": "130%"
-          }
-        },
-        {
-          "n": 3,
-          "text": "Your content system: best. WooCommerce and Yoast write it.",
-          "image": {
-            "src": "assets/img/m5l3/b3a-yoast.png",
-            "alt": "Yoast SEO’s Schema tab, September 2026.",
-            "position": "0% 0%",
-            "size": "120%"
-          }
-        }
-      ],
-      "keyLine": "Check what your plugins already write before you add more.",
-      "ground": {
-        "kind": "deep"
-      },
-      "sources": [
-        "deck s16, s17, s18 (captures September 2026)"
-      ],
       "tracking": [],
       "coach": {
         "kind": "idea",
         "tip": "Before you add code, check what your plugins already write.",
         "tipDrafted": true
-      }
+      },
+      "template": "codeWays",
+      "context": "The same clinic code",
+      "instruction": "Three ways to add the code to your site",
+      "lead": "Click each way to see it at work.",
+      "ways": [
+        {
+          "id": "hand",
+          "n": 1,
+          "name": "By hand",
+          "tag": "Slow",
+          "tone": "slow",
+          "text": "Error-prone, with full control.",
+          "url": "clinic-page.html",
+          "code": [
+            "<script type=\"application/ld+json\">",
+            "{",
+            "  \"@context\": \"https://schema.org\",",
+            "  \"@type\": \"Physiotherapy\",",
+            "  \"name\": \"Clearview Physio\"* ← no comma*",
+            "  \"telephone\": \"+44 20 7946 0123\",",
+            "  \"openingHours\": \"Mo-Fr 08:00-19:00\"",
+            "}",
+            "</script>"
+          ],
+          "note": {
+            "title": "One comma is missing.",
+            "text": "The whole block is broken."
+          }
+        },
+        {
+          "id": "generator",
+          "n": 2,
+          "name": "A generator",
+          "tag": "Fast",
+          "tone": "ok",
+          "text": "Check every default it fills in.",
+          "url": "A structured data generator · September 2026",
+          "image": {
+            "src": "assets/img/m5l3/b3a-generator.png",
+            "alt": "A structured data generator with the clinic’s details, September 2026."
+          }
+        },
+        {
+          "id": "plugin",
+          "n": 3,
+          "name": "Your content system",
+          "tag": "Best",
+          "tone": "best",
+          "text": "WooCommerce and Yoast write it.",
+          "url": "Yoast SEO, Schema tab · September 2026",
+          "image": {
+            "src": "assets/img/m5l3/b3a-yoast.png",
+            "alt": "Yoast SEO’s Schema tab, September 2026."
+          }
+        }
+      ],
+      "keyLine": "Check what your plugins already write before you add more.",
+      "needLabel": "See all three ways first",
+      "words": {
+        "max": 60,
+        "why": "The slide’s three ways and its rule kept (CRS-10)"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "chapter": "ch3",
+      "step": {
+        "verb": "Read"
+      },
+      "sources": [
+        "deck s16, s17, s18 (captures September 2026)"
+      ]
     },
     {
       "id": "B3",
@@ -2187,7 +2218,7 @@
         "tipDrafted": true
       },
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       }
     },
     {
@@ -2305,64 +2336,124 @@
     },
     {
       "id": "B4",
-      "chapter": "ch3",
-      "template": "openTable",
-      "step": {
-        "verb": "Explore"
-      },
-      "context": "What changed in 2026",
-      "instruction": "Rich results come and go",
-      "lead": "Open both columns.",
-      "columns": [
-        {
-          "id": "retired",
-          "n": 1,
-          "name": "Retired",
-          "count": "8 types",
-          "lines": [
-            {
-              "lead": "May 2026:",
-              "text": "FAQ rich results"
-            },
-            {
-              "lead": "2025:",
-              "text": "Course Info, Claim Review, Estimated Salary, Learning Video, Special Announcement, Vehicle Listing, Book Actions"
-            }
-          ]
-        },
-        {
-          "id": "shown",
-          "n": 2,
-          "name": "Still shown, among others",
-          "count": "7 types",
-          "lines": [
-            "Product, with price and reviews",
-            "Event",
-            "Local business",
-            "Recipe",
-            "Article",
-            "Video",
-            "Breadcrumb"
-          ]
-        }
-      ],
-      "keyLine": "Check Google’s search gallery before you promise one.",
-      "words": {
-        "max": 60,
-        "why": "Slide 22 kept whole (CRS-10): both lists are the source"
-      },
-      "sources": [
-        "deck s22 and notes"
-      ],
       "tracking": [],
       "coach": {
         "kind": "idea",
         "tip": "Valid markup is not a promise. Google decides which rich results it still shows.",
         "tipDrafted": true
       },
+      "template": "yearSlider",
+      "context": "What Google shows",
+      "instruction": "Rich results come and go",
+      "lead": "Move the line to May 2026. What disappears?",
+      "types": [
+        {
+          "name": "Product",
+          "icon": "tag"
+        },
+        {
+          "name": "FAQ",
+          "icon": "help-circle",
+          "gone": 2
+        },
+        {
+          "name": "Event",
+          "icon": "calendar"
+        },
+        {
+          "name": "Course Info",
+          "icon": "learn",
+          "gone": 1
+        },
+        {
+          "name": "Local business",
+          "icon": "map-pin"
+        },
+        {
+          "name": "Claim Review",
+          "icon": "shield-check",
+          "gone": 1
+        },
+        {
+          "name": "Recipe",
+          "icon": "list"
+        },
+        {
+          "name": "Estimated Salary",
+          "icon": "chart",
+          "gone": 1
+        },
+        {
+          "name": "Article",
+          "icon": "file-text"
+        },
+        {
+          "name": "Learning Video",
+          "icon": "play",
+          "gone": 1
+        },
+        {
+          "name": "Video",
+          "icon": "play"
+        },
+        {
+          "name": "Special Announcement",
+          "icon": "flag",
+          "gone": 1
+        },
+        {
+          "name": "Breadcrumb",
+          "icon": "arrow-right"
+        },
+        {
+          "name": "Vehicle Listing",
+          "icon": "search",
+          "gone": 1
+        },
+        {
+          "name": "Book Actions",
+          "icon": "check-circle",
+          "gone": 1
+        }
+      ],
+      "labels": {
+        "slider": "Year",
+        "url": "google.com/search",
+        "gone": "Stopped, {when}"
+      },
+      "keyLine": "Check Google’s search gallery before you promise one.",
+      "needLabel": "Move the line to May 2026",
+      "words": {
+        "max": 80,
+        "why": "Slide 22 kept whole (CRS-10): both lists are the source"
+      },
       "ground": {
-        "kind": "darkblur"
-      }
+        "kind": "dots"
+      },
+      "chapter": "ch3",
+      "step": {
+        "verb": "Explore"
+      },
+      "sources": [
+        "deck s22 and notes"
+      ],
+      "years": [
+        {
+          "id": "before",
+          "label": "Before 2025",
+          "say": "All of these could show in search."
+        },
+        {
+          "id": "y2025",
+          "label": "2025",
+          "say": "Seven of them stopped."
+        },
+        {
+          "id": "may",
+          "label": "May 2026",
+          "say": "FAQ stopped too. These seven still show, among others."
+        }
+      ]
     },
     {
       "id": "B5",
@@ -2802,88 +2893,99 @@
         "tipDrafted": true
       },
       "ground": {
-        "kind": "darkblur"
+        "kind": "blur"
       }
     },
     {
       "id": "C4",
-      "chapter": "ch4",
-      "template": "openTable",
-      "variant": "rows",
-      "step": {
-        "verb": "Explore"
-      },
-      "context": "One page, several languages",
-      "instruction": "Each version for its own audience",
-      "lead": "Open each code: language first, then country.",
-      "rows": [
-        {
-          "id": "en",
-          "n": 1,
-          "name": "en",
-          "count": "English",
-          "lines": [
-            "English, any country"
-          ]
-        },
-        {
-          "id": "es-ES",
-          "n": 2,
-          "name": "es-ES",
-          "count": "Spanish",
-          "lines": [
-            "Spanish, for Spain"
-          ]
-        },
-        {
-          "id": "es-MX",
-          "n": 3,
-          "name": "es-MX",
-          "count": "Spanish",
-          "lines": [
-            "Spanish, for Mexico"
-          ]
-        },
-        {
-          "id": "x-default",
-          "n": 4,
-          "name": "x-default",
-          "count": "Everyone else",
-          "lines": [
-            "Everyone else, when no version fits"
-          ]
-        }
-      ],
-      "marks": [
-        {
-          "id": "pairs",
-          "column": "en",
-          "title": "Always in pairs",
-          "lines": [
-            "Each version names the other, and back.",
-            "No return tag: Google ignores the pair."
-          ]
-        }
-      ],
-      "keyLine": "Each version ranks for its own audience; no version competes.",
-      "sources": [
-        "deck s32, s33, s34 and notes"
-      ],
       "tracking": [],
       "coach": {
         "kind": "idea",
         "tip": "Language first, then country. And every version names the others, and itself.",
         "tipDrafted": true
       },
-      "ground": {
-        "kind": "deep"
+      "template": "whoLands",
+      "context": "One page, several languages",
+      "instruction": "Who lands on which version?",
+      "lead": "Click a visitor and follow them to their page.",
+      "visitors": [
+        {
+          "id": "london",
+          "city": "London",
+          "speaks": "searches in English",
+          "code": "en",
+          "means": "English, any country",
+          "page": {
+            "url": "shop.example/shoes",
+            "title": "Running shoes",
+            "line": "Free delivery",
+            "button": "Buy now"
+          }
+        },
+        {
+          "id": "madrid",
+          "city": "Madrid",
+          "speaks": "searches in Spanish",
+          "code": "es-ES",
+          "means": "Spanish, for Spain",
+          "page": {
+            "url": "shop.example/es/zapatillas",
+            "title": "Zapatillas de running",
+            "line": "Envío a toda España",
+            "button": "Comprar",
+            "note": "The same shoe, in the words people use in Spain."
+          }
+        },
+        {
+          "id": "mexico",
+          "city": "Mexico City",
+          "speaks": "searches in Spanish",
+          "code": "es-MX",
+          "means": "Spanish, for Mexico",
+          "page": {
+            "url": "shop.example/mx/tenis",
+            "title": "Tenis para correr",
+            "line": "Envío a todo México",
+            "button": "Comprar",
+            "note": "The same shoe, in the words people use in Mexico."
+          }
+        },
+        {
+          "id": "tokyo",
+          "city": "Tokyo",
+          "speaks": "searches in Japanese",
+          "code": "x-default",
+          "means": "Everyone else, when no version fits",
+          "page": {
+            "url": "shop.example",
+            "title": "Choose your language",
+            "line": "English · Español",
+            "button": "Continue"
+          }
+        }
+      ],
+      "pair": {
+        "title": "Always in pairs.",
+        "text": "Each version names the other, and back. No return tag: Google ignores the pair."
       },
+      "labels": {
+        "page": "The page they land on"
+      },
+      "keyLine": "Each version ranks for its own audience; no version competes.",
+      "needLabel": "Follow all four visitors first",
       "words": {
-        "max": 50,
+        "max": 85,
         "why": "Slide 33’s code table kept whole, with slide 34’s pair rule (CRS-10)"
       },
-      "styles": [
-        "pair-block"
+      "ground": {
+        "kind": "darkblur"
+      },
+      "chapter": "ch4",
+      "step": {
+        "verb": "Explore"
+      },
+      "sources": [
+        "deck s32, s33, s34 and notes"
       ]
     },
     {
@@ -3207,7 +3309,7 @@
         "tipDrafted": true
       },
       "ground": {
-        "kind": "deep"
+        "kind": "full"
       },
       "sources": [
         "deck s35 and notes",
@@ -3219,6 +3321,16 @@
         "strings",
         "keyLine",
         "coach.tip"
+      ],
+      "photo": {
+        "src": "assets/img/m5l3/g1-monitor.jpg",
+        "position": "50% 50%",
+        "temp": false,
+        "place": "center",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 202547); planning/PHOTOS.md"
+      },
+      "styles": [
+        "room-photo"
       ]
     },
     {
@@ -3250,58 +3362,64 @@
         "kind": "idea",
         "tip": "SEO takes months. A small paid test tells you in days whether a phrase is worth it.",
         "tipDrafted": true
+      },
+      "photo": {
+        "src": "assets/img/m5l3/w4-first-visit.jpg",
+        "position": "100% 40%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 148383); planning/PHOTOS.md"
       }
     },
     {
       "id": "D1",
-      "chapter": "ch5",
-      "template": "twoCols",
-      "step": {
-        "verb": "Read"
-      },
-      "presentation": true,
-      "eyebrow": "Months or days",
-      "instruction": "Why not test the keyword first?",
-      "cols": [
-        {
-          "id": "problem",
-          "icon": "hourglass",
-          "title": "SEO, on its own",
-          "text": "Months of work and money, and it may never rank. Hard to A/B test."
-        },
-        {
-          "id": "idea",
-          "icon": "lightning",
-          "title": "A PPC test first",
-          "text": "Data in a day or two, on a capped 100 dollars. Easy A/B tests; Analytics shows quality."
-        }
-      ],
-      "keyLine": "Low-quality visits from PPC? The page will not do well in SEO either.",
-      "words": {
-        "max": 60,
-        "why": "Slides 37 and 38 kept (CRS-10): the four challenges and the five lines"
-      },
-      "sources": [
-        "deck s37, s38 and notes"
-      ],
       "tracking": [],
-      "ground": {
-        "kind": "deep"
-      },
       "coach": {
         "kind": "idea",
         "tip": "Module 6 builds the campaign. Here you only decide what a test can tell you.",
         "tipDrafted": true
       },
-      "photo": {
-        "src": "assets/img/m5l3/w4-test-first.jpg",
-        "position": "100% 100%",
-        "temp": false,
-        "place": "center",
-        "source": "Generated for this lesson (Z-Image Turbo, seed 205756); the planner blurred (no writing), the wall stretched left and up; planning/PHOTOS.md"
+      "template": "twoRoutes",
+      "context": "Months or days",
+      "instruction": "Why not test the keyword first?",
+      "lead": "Start both, and see which one tells you sooner.",
+      "slow": {
+        "title": "SEO, on its own",
+        "sub": "Months of work and money",
+        "unit": "Month",
+        "count": 6,
+        "lines": [
+          "It may never rank",
+          "Hard to A/B test"
+        ]
       },
-      "styles": [
-        "white-key"
+      "fast": {
+        "title": "A PPC test first",
+        "sub": "Capped at 100 dollars",
+        "unit": "Day",
+        "count": 2,
+        "done": "You have data",
+        "lines": [
+          "Easy A/B tests",
+          "Analytics shows quality"
+        ]
+      },
+      "start": "Start both",
+      "keyLine": "Low-quality visits from PPC? The page will not do well in SEO either.",
+      "needLabel": "Start both first",
+      "words": {
+        "max": 70,
+        "why": "Slides 37 and 38 kept (CRS-10): the four challenges and the five lines"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "chapter": "ch5",
+      "step": {
+        "verb": "Read"
+      },
+      "sources": [
+        "deck s37, s38 and notes"
       ]
     },
     {
@@ -3556,103 +3674,148 @@
     },
     {
       "id": "D3",
-      "chapter": "ch5",
-      "template": "twoCols",
-      "step": {
-        "verb": "Read"
-      },
-      "presentation": true,
-      "eyebrow": "Long tail or focused",
-      "instruction": "Two kinds of keyword",
-      "cols": [
-        {
-          "id": "long",
-          "icon": "search",
-          "title": "Long tail",
-          "text": "“physio for lower back pain from sitting all day”. Less competition, clear intent. But low volume."
-        },
-        {
-          "id": "focused",
-          "icon": "target",
-          "title": "Focused",
-          "text": "“physiotherapy london”. High volume. But more competition, vague intent."
-        }
-      ],
-      "keyLine": "Test with PPC before you invest in focused keywords.",
-      "words": {
-        "max": 55,
-        "why": "Slides 40 and 41 kept (CRS-10), with slide 42’s last rule"
-      },
-      "sources": [
-        "deck s40, s41, s42"
-      ],
       "tracking": [],
-      "ground": {
-        "kind": "darkblur"
-      },
       "coach": {
         "kind": "idea",
         "tip": "One product: a few focused phrases. Many services: a longer list.",
         "tipDrafted": true
       },
-      "photo": {
-        "src": "assets/img/m5l3/w4-test-first.jpg",
-        "position": "100% 100%",
-        "temp": false,
-        "place": "center",
-        "source": "Generated for this lesson (Z-Image Turbo, seed 205756); the planner blurred (no writing), the wall stretched left and up; planning/PHOTOS.md"
-      }
+      "template": "whoSearches",
+      "context": "Long tail or focused",
+      "instruction": "Who is behind each search?",
+      "lead": "Slide from one kind of keyword to the other.",
+      "kinds": [
+        {
+          "id": "focused",
+          "name": "Focused",
+          "query": "physiotherapy london",
+          "say": "Many people. Who knows what each one wants?",
+          "people": 34,
+          "meters": [
+            92,
+            90,
+            25
+          ],
+          "words": [
+            "High",
+            "More",
+            "Vague"
+          ]
+        },
+        {
+          "id": "long",
+          "name": "Long tail",
+          "query": "physio for lower back pain from sitting all day",
+          "say": "“My back hurts. I want help now.”",
+          "people": 3,
+          "meters": [
+            16,
+            22,
+            94
+          ],
+          "words": [
+            "Low",
+            "Less",
+            "Clear"
+          ]
+        }
+      ],
+      "meters": [
+        "Volume",
+        "Competition",
+        "Intent"
+      ],
+      "labels": {
+        "slider": "Kind of keyword"
+      },
+      "keyLine": "Test with PPC before you invest in focused keywords.",
+      "needLabel": "Slide to the long tail",
+      "words": {
+        "max": 60,
+        "why": "Slides 40 and 41 kept (CRS-10), with slide 42’s last rule"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "chapter": "ch5",
+      "step": {
+        "verb": "Read"
+      },
+      "sources": [
+        "deck s40, s41, s42"
+      ]
     },
     {
       "id": "D4",
-      "chapter": "ch5",
-      "template": "poll",
-      "step": {
-        "verb": "Decide",
-        "icon": "decide"
+      "tracking": [],
+      "coach": {
+        "kind": "practice",
+        "tip": "Which one phrase would you test with 100 dollars, and why that one?",
+        "tipDrafted": true
       },
-      "eyebrow": "Your business, no right answer",
-      "instruction": "Long tail or focused, for your business?",
+      "template": "phraseTest",
+      "context": "Your business, no right answer",
+      "instruction": "Which phrase would you test?",
+      "labels": {
+        "phrase": "Your phrase",
+        "placeholder": "sourdough bakery near me",
+        "kind": "Which kind is it?",
+        "sponsored": "Sponsored",
+        "url": "your-site.example",
+        "adLine": "Your ad, on the words you typed.",
+        "empty": "Your phrase shows here",
+        "private": "Only on your screen. It is not saved."
+      },
       "options": [
         {
           "id": "long",
           "label": "Long tail",
-          "icon": "search",
           "feedback": "Long tail fits a service business with many needs: less competition, clearer intent. Test any focused phrase first."
         },
         {
           "id": "focused",
           "label": "Focused",
-          "icon": "target",
           "feedback": "Focused fits one product or a strong local brand. Test the phrase with 100 dollars before months of SEO."
         }
       ],
+      "card": {
+        "title": "Your test, for Module 6",
+        "rows": [
+          {
+            "label": "Budget",
+            "text": "100 dollars, capped"
+          },
+          {
+            "label": "Data",
+            "text": "In a day or two"
+          },
+          {
+            "label": "Look at",
+            "text": "Clicks and behaviour"
+          }
+        ]
+      },
       "keyLine": "Write your test phrase at the top of your keyword list. Module 6 starts there.",
-      "hint": "There is no right answer: it depends on your business.",
-      "tracking": [],
+      "needLabel": "Choose the kind first",
+      "words": {
+        "max": 95,
+        "why": "The poll’s advice and slide 42’s rule kept; the test card repeats D1’s facts"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "chapter": "ch5",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
       "pilotCopy": [
         "options.feedback (from slide 43 notes)"
       ],
       "sources": [
         "deck s43 and notes",
         "M5 L4 deck: Next session"
-      ],
-      "coach": {
-        "kind": "practice",
-        "tip": "Which one phrase would you test with 100 dollars, and why that one?",
-        "tipDrafted": true
-      },
-      "ground": {
-        "kind": "deep"
-      },
-      "duel": true,
-      "photo": {
-        "src": "assets/img/m5l3/w4-test-first.jpg",
-        "position": "100% 100%",
-        "temp": false,
-        "place": "center",
-        "source": "Generated for this lesson (Z-Image Turbo, seed 205756); the planner blurred (no writing), the wall stretched left and up; planning/PHOTOS.md"
-      }
+      ]
     },
     {
       "id": "W5",
@@ -3687,74 +3850,78 @@
     },
     {
       "id": "E1a",
-      "chapter": "ch6",
-      "template": "pictureSteps",
-      "step": {
-        "verb": "Read"
-      },
-      "presentation": true,
-      "eyebrow": "Keywords with AI",
-      "instruction": "One question, two assistants",
-      "more": "nextStage",
-      "steps": [
-        {
-          "n": 1,
-          "text": "A test from class: one question about Garmin watches in the UK.",
-          "chat": {
-            "app": "Gemini",
-            "ask": "What are the best keywords to focus on when selling Garmin watches online in the UK?"
-          }
-        },
-        {
-          "n": 2,
-          "text": "Gemini: phrases grouped by intent, in seconds. No real volumes.",
-          "chat": {
-            "app": "Gemini",
-            "ask": "What are the best keywords to focus on when selling Garmin watches online in the UK?",
-            "lead": "To capture online shoppers buying Garmin watches in the UK, your keyword strategy needs to span the entire sales funnel.",
-            "head": "1. High-intent commercial and transactional keywords",
-            "chips": [
-              "buy garmin watch uk",
-              "cheap garmin watches uk",
-              "garmin watch deals uk",
-              "garmin watch sale uk",
-              "refurbished garmin watch uk"
-            ]
-          }
-        },
-        {
-          "n": 3,
-          "text": "Another assistant: four other groups. Product, model, feature, comparison.",
-          "chat": {
-            "app": "Another assistant",
-            "ask": "What are the best keywords to focus on when selling Garmin watches online in the UK?",
-            "groups": [
-              "Product: 'buy garmin watches'",
-              "Model: 'garmin forerunner [model]'",
-              "Feature: 'waterproof garmin watch'",
-              "Comparison: 'garmin vs apple watch'"
-            ]
-          }
-        }
-      ],
-      "keyLine": "Two assistants, two lists. Neither is the market.",
-      "ground": {
-        "kind": "deep"
-      },
-      "sources": [
-        "deck s46 (capture 28 Sep 2026), s47",
-        "M4 L1 E2 (reminder in the coach tip)",
-        "deck s46 (Gemini capture, its words typed out)",
-        "deck s47 (the four groups)"
-      ],
       "tracking": [],
       "coach": {
         "kind": "idea",
         "tip": "In Module 4 an assistant left blank the volumes it did not have. Here two assistants disagree.",
         "tipDrafted": true
       },
-      "layout": "chat",
-      "mark": "Illustration · the class test, Gemini, 28 September 2026"
+      "template": "twoChats",
+      "context": "Keywords with AI",
+      "instruction": "One question, two assistants",
+      "lead": "A test from class. Send the question to both.",
+      "ask": "What are the best keywords to focus on when selling Garmin watches online in the UK?",
+      "send": "Send to both",
+      "chats": [
+        {
+          "id": "gemini",
+          "app": "Gemini",
+          "tone": "light",
+          "lead": "High-intent commercial and transactional keywords",
+          "chips": [
+            "buy garmin watch uk",
+            "cheap garmin watches uk",
+            "garmin watch deals uk",
+            "refurbished garmin watch uk"
+          ],
+          "sum": "Grouped by intent, in seconds. No real volumes."
+        },
+        {
+          "id": "other",
+          "app": "Another assistant",
+          "tone": "dark",
+          "lead": "Four other groups",
+          "lines": [
+            {
+              "lead": "Product:",
+              "text": "buy garmin watches"
+            },
+            {
+              "lead": "Model:",
+              "text": "garmin forerunner [model]"
+            },
+            {
+              "lead": "Feature:",
+              "text": "waterproof garmin watch"
+            },
+            {
+              "lead": "Comparison:",
+              "text": "garmin vs apple watch"
+            }
+          ],
+          "sum": "The same question, grouped another way."
+        }
+      ],
+      "keyLine": "Two assistants, two lists. Neither is the market.",
+      "mark": "Illustration · the class test, Gemini, 28 September 2026",
+      "needLabel": "Send the question first",
+      "words": {
+        "max": 75,
+        "why": "The class test’s question and both answers (CRS-10)"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "chapter": "ch6",
+      "step": {
+        "verb": "Read"
+      },
+      "sources": [
+        "deck s46 (capture 28 Sep 2026), s47",
+        "M4 L1 E2 (reminder in the coach tip)",
+        "deck s46 (Gemini capture, its words typed out)",
+        "deck s47 (the four groups)"
+      ]
     },
     {
       "id": "E1",
@@ -4003,7 +4170,7 @@
         "src": "assets/img/m5l3/e2-ai-article.png",
         "alt": "An AI-written article about Garmin watches, from the 2024 lesson.",
         "temp": false,
-        "source": "deck s49 (2024 picture), cropped"
+        "source": "deck s49 (2024 picture), the deck’s original at full size, cropped"
       }
     },
     {
@@ -4091,85 +4258,100 @@
     },
     {
       "id": "F1",
-      "chapter": "ch7",
-      "template": "goalCards",
-      "step": {
-        "verb": "Explore"
-      },
-      "eyebrow": "The paid tools",
-      "instruction": "Open each tool: what is it known for?",
-      "hint": "Open each card.",
-      "goals": [
-        {
-          "id": "semrush",
-          "n": "01",
-          "title": "Semrush",
-          "tone": "teal",
-          "text": "Keyword Magic Tool, competitors, site audits."
-        },
-        {
-          "id": "ahrefs",
-          "n": "02",
-          "title": "Ahrefs",
-          "tone": "blue",
-          "text": "Links, and Content Explorer."
-        },
-        {
-          "id": "moz",
-          "n": "03",
-          "title": "Moz Pro",
-          "tone": "green",
-          "text": "Rank tracking and site audits."
-        },
-        {
-          "id": "rank",
-          "n": "04",
-          "title": "Rank Tracker",
-          "tone": "amber",
-          "text": "Part of SEO PowerSuite, on your desktop."
-        },
-        {
-          "id": "gsc",
-          "n": "05",
-          "title": "Search Console",
-          "tone": "purple",
-          "text": "None replaces it: it is free, and it is Google’s own data.",
-          "keyLine": "None replaces Search Console."
-        }
-      ],
-      "sources": [
-        "deck s53"
-      ],
       "tracking": [],
       "coach": {
         "kind": "idea",
         "tip": "A paid tool adds views. Search Console stays your source of truth.",
         "tipDrafted": true
       },
+      "template": "toolCards",
+      "context": "The paid tools",
+      "instruction": "What is each tool known for?",
+      "lead": "Click each card to turn it.",
+      "tools": [
+        {
+          "id": "semrush",
+          "name": "Semrush",
+          "tone": "teal",
+          "text": "Keyword Magic Tool, competitors, site audits.",
+          "logo": "assets/img/m5l3/logo-semrush.svg"
+        },
+        {
+          "id": "ahrefs",
+          "name": "Ahrefs",
+          "tone": "blue",
+          "text": "Links, and Content Explorer.",
+          "logo": "assets/img/m5l3/logo-ahrefs.svg"
+        },
+        {
+          "id": "moz",
+          "name": "Moz Pro",
+          "tone": "green",
+          "text": "Rank tracking and site audits.",
+          "logo": "assets/img/m5l3/logo-moz.svg"
+        },
+        {
+          "id": "rank",
+          "name": "Rank Tracker",
+          "tone": "amber",
+          "text": "Part of SEO PowerSuite, on your desktop.",
+          "logo": "assets/img/m5l3/logo-rank.png"
+        },
+        {
+          "id": "gsc",
+          "name": "Search Console",
+          "tone": "purple",
+          "text": "Free, and Google’s own data.",
+          "key": "None replaces it.",
+          "logo": "assets/img/m5l3/logo-gsc.svg"
+        }
+      ],
+      "labels": {
+        "turn": "Turn the card",
+        "mark": "Logos belong to their owners"
+      },
+      "needLabel": "Turn all five cards first",
+      "words": {
+        "max": 60,
+        "why": "Slide 53’s table kept (CRS-10)"
+      },
       "ground": {
         "kind": "darkblur"
       },
-      "ghost": {
-        "act": false
-      }
+      "chapter": "ch7",
+      "step": {
+        "verb": "Explore"
+      },
+      "sources": [
+        "deck s53"
+      ]
     },
     {
       "id": "F2",
-      "chapter": "ch7",
-      "template": "decision",
-      "variant": "fields",
-      "step": {
-        "verb": "Match",
-        "icon": "decide"
+      "tracking": [
+        {
+          "id": "M5L3_F2_1",
+          "type": "matching",
+          "description": "Give three site-analysis findings their fix",
+          "correctResponse": "1.title,2.rank,3.markup",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "objective": "Write a finding with evidence and a fix"
+        }
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Read the number in each finding. What would change it?",
+        "tipDrafted": true
       },
       "minutes": 3,
-      "context": "Three findings from the example clinic's site analysis.",
+      "taughtBy": "WB2",
+      "template": "dragFix",
+      "variant": "fields",
+      "context": "The example clinic’s site analysis",
       "instruction": "Give each finding its fix",
-      "lead": "A finding has three parts: the number, the page, the fix.",
-      "header": "The example clinic's site analysis",
-      "bank": false,
-      "join": "fix:",
-      "choose": "Choose the fix",
+      "lead": "Drag each fix onto its problem.",
       "columns": [
         {
           "id": "title",
@@ -4216,20 +4398,45 @@
           }
         }
       ],
-      "hint": "Each fix answers one number on one page.",
-      "taughtBy": "WB2",
-      "tracking": [
-        {
-          "id": "M5L3_F2_1",
-          "type": "matching",
-          "description": "Give three site-analysis findings their fix",
-          "correctResponse": "1.title,2.rank,3.markup",
-          "scored": true,
-          "bloom": "Apply",
-          "result": "graded",
-          "objective": "Write a finding with evidence and a fix"
+      "finds": {
+        "title": {
+          "kind": "title",
+          "before": "Sports Physiotherapy, Back Pain and Desk Work, London | Cle…",
+          "after": "Physiotherapy for Desk Workers, London E1 | Clearview Physio",
+          "note": "clearview-physio.example",
+          "noteAfter": "60 characters: the whole title shows"
+        },
+        "rank": {
+          "kind": "rank",
+          "before": "18",
+          "after": "18",
+          "note": "Seen often, on the second page",
+          "noteAfter": "Two pages of the blog now point here"
+        },
+        "markup": {
+          "kind": "code",
+          "before": "{ ? }",
+          "after": "{ ✓ }",
+          "note": "A machine cannot tell what this business is",
+          "noteAfter": "Name, address, hours: the same as the profile"
         }
-      ],
+      },
+      "hint": "Each fix answers one number on one page.",
+      "needLabel": "Place the three fixes",
+      "ground": {
+        "kind": "dots"
+      },
+      "strings": {
+        "url": "clearview-physio.example · site analysis",
+        "fixes": "Your fixes",
+        "drop": "Drop a fix here",
+        "placed": "Placed: {fix}"
+      },
+      "chapter": "ch7",
+      "step": {
+        "verb": "Match",
+        "icon": "decide"
+      },
       "pilotCopy": [
         "lead",
         "hint",
@@ -4237,15 +4444,7 @@
       ],
       "sources": [
         "deck s54 and notes (the good answer examples)"
-      ],
-      "coach": {
-        "kind": "practice",
-        "tip": "Read the number in each finding. What would change it?",
-        "tipDrafted": true
-      },
-      "ground": {
-        "kind": "dots"
-      }
+      ]
     },
     {
       "id": "WB4",
@@ -4470,7 +4669,6 @@
       },
       "reviewLabel": "Review Chapter {n}",
       "ringAlt": "{p} of 100",
-      "photo": false,
       "ground": {
         "kind": "darkblur"
       },

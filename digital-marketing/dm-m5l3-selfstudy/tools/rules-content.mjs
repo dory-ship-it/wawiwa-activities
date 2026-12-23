@@ -6,9 +6,10 @@
 //   BRD-14 more than 2 screens in a row with no photo, film or podcast (warn)
 //   BRD-15 two choice screens in a row (warn)
 //   BRD-13 two screens of the same type in a row (warn)
-//   MED-15 a film with no photo under it (fail; the podcast stage keeps its dark ground)
+//   BRD-25 the flat blue ground, and more than two "read the boxes" screens in a lesson (warn, kit 0.3.25)
 //   CPY-27 a film heading not of the form "Watch: <short topic>" (fail)
 //   CPY-03 a task screen with no context line (warn)
+//   LAY-11 more than two sharp full-photo screens besides the openers, or a lesson.css that restyles a ground (fail, kit 0.3.26)
 //   MED-14 lesson.css names the film frame (.w-video-head, .w-frame, --v-*) (fail)
 //   LAY-20 lesson.css: global .w-* rules not scoped to an option or a layout; CSS for templates the lesson does not
 //          load (warn)
@@ -93,6 +94,18 @@ export function lintCss(css, { loadedTemplates }) {
   // MED-14: the film's heading and frame are the kit's, fixed; a lesson never touches them
   const filmHits = [...plain.matchAll(/\.w-video-head\b|\.w-frame\b|--v-[\w-]+/g)].map((m) => `${m[0]} (line ${lineAt(plain, m.index)})`);
   if (filmHits.length) out.push({ level: 'fail', id: 'MED-14', msg: `lesson.css names the film frame (the kit fixes its heading and frame; never override): ${[...new Set(filmHits)].slice(0, 8).join(', ')}${filmHits.length > 8 ? ` and ${filmHits.length - 8} more` : ''}` });
+  // LAY-11 (kit 0.3.26): the grounds are the kit's; a lesson never restyles the ground's layers or paints the stage under an
+  // option of its own (DM M5 L3 did it ten times, EAI M3 L2 four; the finished lessons never). Approved: cover-fade, ad-scene.
+  const groundHits = [];
+  for (const m of plain.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    for (const sel of splitSelectors(m[1].trim())) {
+      if (/\[data-styles~="?(cover-fade|ad-scene)"?\]/.test(sel)) continue;
+      const layer = /\.w-(scene|wash|g)(-[\w-]+)?(?![\w-])/.test(sel);
+      const stage = /\.w-stage(\[[^\]]*\])*$/.test(sel) && /(^|[;\s])background(-image|-color)?\s*:/.test(m[2]);
+      if (layer || stage) groundHits.push(`${sel.replace(/\s+/g, ' ').slice(0, 70)} (line ${lineAt(plain, m.index + m[0].indexOf(m[1].trimStart()))})`);
+    }
+  }
+  if (groundHits.length) out.push({ level: 'fail', id: 'LAY-11', msg: `lesson.css restyles the ground in ${groundHits.length} rule(s); the grounds are the course's, never a lesson's own: ${groundHits.slice(0, 6).join('; ')}${groundHits.length > 6 ? '; ...' : ''}` });
   // LAY-20: a global rule on a kit class changes that type on every screen of the lesson: scope it under an option
   // ([data-styles~=...]) or a layout ([data-layout=...]), or a class of the lesson's own template
   const global = [];
@@ -183,10 +196,19 @@ export function lintContent({ ROOT, KIT, content }) {
     if (typeOf(a) === typeOf(b)) add('warn', 'BRD-13', `two screens of the same type in a row: ${a.id} and ${b.id} (${typeOf(a)})`);
   }
 
-  /* MED-15: a film plays on its chapter photo, blurred and dark; photo false leaves it on a bare ground */
-  for (const s of slice.filter((x) => x.template === 'video')) {
-    if (!shownPhoto(s, chapters)) add('fail', 'MED-15', `${s.id}: a film with no photo under it (photo ${JSON.stringify(s.photo)}, ground ${s.ground?.kind || 'default'}): the film sits on the chapter photo, blurred and dark`);
-  }
+  /* (MED-15, kit 0.3.25: a film may stand on the plain dark ground, the default without a photo; a busy photo behind it confused
+     Noy twice, EAI M3 L1 G3 and M3 L2 D1. The old check asked for a photo and is gone.) */
+
+  /* BRD-25: what made two finished lessons "sleepy" (Noy, 22 Dec 2026): the flat blue ground, and reading in boxes */
+  const deep = slice.filter((s) => s.ground?.kind === 'deep' && s.template !== 'podcastStage').map((s) => s.id);
+  if (deep.length) add('warn', 'BRD-25', `${deep.length} screen(s) on the flat blue ground (deep): ${deep.join(', ')}: use the course's usual grounds instead, dots or the chapter photo under darkblur (LAY-11)`);
+  const READ = new Set(['openTable', 'twoCols', 'goalCards', 'keyColumns', 'revealTable']);
+  const boxes = slice.filter((s) => READ.has(s.template)).map((s) => `${s.id} (${typeOf(s)})`);
+  if (boxes.length > 2) add('warn', 'BRD-25', `${boxes.length} screens are "read the boxes": ${boxes.join(', ')} (at most 2 in a lesson: show the thing itself and let the learner act on it)`);
+
+  /* LAY-11 (kit 0.3.26): the grounds are the course's. The finished lessons have 0 to 2 sharp-photo screens besides the openers; EAI M3 L2 had 20 */
+  const sharp = slice.filter((s) => s.ground?.kind === 'full' && !['opener', 'title', 'end'].includes(s.template)).map((s) => `${s.id} (${typeOf(s)})`);
+  if (sharp.length > 2) add('fail', 'LAY-11', `${sharp.length} screens besides the openers stand on a sharp full photo (at most 2, such as the voices scene): ${sharp.join(', ')}: use dots, or the chapter photo under darkblur`);
 
   /* CPY-27: "Watch: <short topic>" on every film (video, podcast stage): no question, 2 to 8 words, no full stop */
   for (const s of slice.filter((x) => FILM.has(x.template))) {

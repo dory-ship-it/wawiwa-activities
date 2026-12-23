@@ -37,3 +37,16 @@ Model: Hugging Face Space `mcp-tools/Z-Image-Turbo`, tool `gr6_z_image_turbo_gen
 Z-Image Turbo, 1536x864, seed 519231. Two colleagues from behind check a website on a large wall screen, deep navy wall.
 Used on O3 only, blurred dark behind the sheet. Noy, 22 Dec 2026: the course cover only on the first and the last screen;
 she does not like the wall with the notes (`o4-studio.jpg`), so it stays unused.
+
+## Round 2 grounds (22 Dec 2026, Noy: "the screen is always blue and sleepy: fit each screen its own background")
+All Z-Image Turbo, 1536x864, one place per screen, always blurred by the ground except g1-monitor. No faces in focus. Licence of the model: still to check (stage 7).
+- g-morning-desk.jpg (746175): O4, B2P. g-street.jpg (837180): A2 (its shop sign is gibberish: blurred only). g-night-desk.jpg (722108): B3a.
+- g-city.jpg (316166): C4, R. g-track.jpg (549503): D1. g-sofa.jpg (805160): D3. g-bakery.jpg (379038): D4, B5. g-studio.jpg (155749): P1, F1.
+- g1-monitor.jpg (202547): G1, sharp, mirrored, cropped to 1280x720, book titles blurred. Its screen area on the stage: x 410 to 1172, y 110 to 536; the game sits exactly on it (lesson.css, "room-photo").
+- w4-first-visit.jpg (148383): chapter 5's opener, replaces w4-test-first.jpg. Blurred with all the openers (lesson.css, 7px).
+- o4-cafe.jpg (963740): B4. o5-office.jpg (41762): O5, E1a.
+- a1-*.png and e2-ai-article.png were cut again from the deck's own full-size pictures (planning/photos-raw/deck-p6, deck-p49).
+- F1's five tool screens are drawn in code (templates/toolCards.js), marked "Example screens, drawn for this lesson"; no real captures were in the course materials.
+- F1 (changed later the same day, Noy: the real logos): logo-semrush.svg, logo-ahrefs.svg, logo-gsc.svg, logo-rank.png, logo-moz.svg (its shape from the site's own icon file, in black), each from the tool's official site, 22 Dec 2026. The drawn screens are gone.
+- **Real photo grounds (22 Dec 2026, night; Noy: "what I said about the blue simply became brown; I preferred a photo")**, all Z-Image Turbo, 1536x864, style `photo` (sharp, no blur): O3 g-coral-shelf (seed 3107), A2 g-clinic-turquoise (3108), B3a g-window-desk (3101), B4 g-balloons (3109), C1 g-same-shoes (3102), C4 g-globe (3112, set smaller on an extended wall), D3 g-phone-sofa (3105), E1a g-two-lamps (3106), E2 g-yellow-desk (3104), F2 g-tools-wall (3111); D1 g-track, O5 o5-office, R g-studio as before but sharp; B5 the usual dots. Raw files and the parked brown ones (g-city, g-night-desk, g-sofa, g-street, g-clinic-desk) in photos-raw.
+- **23 Dec 2026: back to the course's usual grounds (STANDARD LAY-11).** The photo grounds of 22 Dec are not used; their files are parked in photos-raw, the version that used them in backup-photos-22dec. In use: the seven chapter photos, o5-office (O3, O5), p2-clinic-knee (P2), g1-monitor (G1, the same photo graded cool; the warm one is photos-raw\g1-monitor-warm.jpg).

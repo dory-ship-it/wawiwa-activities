@@ -1,6 +1,6 @@
 {
   "$comment": "DM M5 L3 self-study lesson (Advanced Optimisation) on the shared self-study kit (_selfstudy-kit, README.md there). kit: the kit version it was synced at (npm run kit:sync); profile: the course look; every other field is this lesson's own. Coach (COA-03): the live coach page dm-m5l3-coach (Practice Studio pack, planning/COACH-PACK.md, approved 22 Dec 2026; go-live record planning/GO-LIVE.md); caseKeys empty because the lesson stores no free text of the learner; the offline tips stay on every screen as the fallback.",
-  "kit": "0.3.24",
+  "kit": "0.3.26",
   "profile": "dm",
   "id": "dm-m5l3-selfstudy",
   "scormId": "dm-m5l3-selfstudy",
@@ -28,6 +28,16 @@
     "templates/factCard.js",
     "templates/lensGame.js",
     "templates/quizFigure.js",
-    "templates/linkPages.js"
+    "templates/linkPages.js",
+    "templates/siteGrow.js",
+    "templates/codeWays.js",
+    "templates/yearSlider.js",
+    "templates/whoLands.js",
+    "templates/twoRoutes.js",
+    "templates/whoSearches.js",
+    "templates/phraseTest.js",
+    "templates/twoChats.js",
+    "templates/toolCards.js",
+    "templates/dragFix.js"
   ]
 }

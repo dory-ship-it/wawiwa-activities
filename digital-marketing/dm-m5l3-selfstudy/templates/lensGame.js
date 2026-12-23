@@ -18,10 +18,10 @@
 // caption } | code { lines, caption, label }, props [[code, says]] }], summary { heading, types, note, shot }, keyLine,
 // context, instruction, labels (back, seeAll, backToDesk, type, page, pageRead, desk) over ui.revealGame.
 // Look: lesson.css, the m5-lz- block (lensGame (B2)).
-import { h, fmt, nextId, reducedMotion, trapTab } from '../src/util.js?v=17fd5a73';
-import { icon, glyph } from '../src/icons.js?v=17fd5a73';
-import { frame } from '../src/templates/stage.js?v=17fd5a73';
-import { registerMechanic } from '../src/templates/revealGame.js?v=17fd5a73';
+import { h, fmt, nextId, reducedMotion, trapTab } from '../src/util.js?v=a73b54b7';
+import { icon, glyph } from '../src/icons.js?v=a73b54b7';
+import { frame } from '../src/templates/stage.js?v=a73b54b7';
+import { registerMechanic } from '../src/templates/revealGame.js?v=a73b54b7';
 
 const LENS = 180, RIM = 8; // the lens's outer size and rim (stage px; lesson.css .m5-lz-lens keeps the same numbers)
 const R = LENS / 2 - RIM; // the glass's radius: the x-ray shows inside it only

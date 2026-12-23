@@ -2933,3 +2933,22 @@ a.w-btn { text-decoration: none; }
 .w-main[data-frame][data-layout="sort-deck"] > .w-body > .w-float-under { margin: 0; }
 .w-main[data-frame][data-layout="sort-deck"] > .w-body { gap: 10px; }
 .w-main[data-frame][data-layout="sort-deck"] > .w-body:has(> .w-sdeck > .w-deck-stack[data-done="true"]) > .w-drops { margin-top: 0; }
+/* ---------- kit 0.3.25 (Noy's notes on EAI M3 L2 and DM M5 L3, 22 Dec 2026) ---------- */
+/* decision cases: one heading over the screen (no more "1" and "2"), the case card and the answers one height, the feedback
+   under both with its place kept, the whole centred between the bar and Previous / Next */
+.w-stage .w-main > .w-sheet-cases.w-sheet-focus { grid-template-columns: 440px minmax(0, 1fr); column-gap: 28px; row-gap: 0; align-content: safe center; }
+.w-stage .w-sheet-cases > .w-cases-head { grid-column: 1 / -1; grid-row: 1; margin: 0 0 32px; display: grid; gap: 8px; justify-items: start; }
+.w-stage .w-sheet-cases > .w-cases-head > .w-head-row { width: 100%; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.w-stage .w-sheet-cases > .w-cases-head > .w-context { margin: 0; }
+.w-stage .w-main > .w-sheet-cases .w-case-now { grid-column: 1; grid-row: 2; align-self: stretch; align-content: center; margin: 0; }
+.w-stage .w-main > .w-sheet-cases .w-case-now::before { content: none; }
+.w-stage .w-main > .w-sheet-cases .w-options { grid-column: 2; grid-row: 2; }
+.w-stage .w-main > .w-sheet-cases > .w-band { grid-column: 1 / -1; grid-row: 3; min-height: 88px; }
+.w-stage:is([data-ground="darkblur"], [data-ground="deep"], [data-ground="full"]) .w-main > .w-sheet-cases .w-instruction { color: var(--wl-white); }
+/* cards on a dark photo are solid (LAY-25; "we already solved this transparency"): key columns and the deliverable pair */
+.w-stage[data-ground="darkblur"] .w-kcol-list li[data-icon], .w-stage:is([data-ground="darkblur"], [data-ground="full"], [data-ground="deep"]) .w-dlv-card { background: var(--wl-rg-panel); border: 1px solid rgba(255, 255, 255, .2); box-shadow: 0 8px 20px rgba(0, 0, 0, .3); }
+/* a decision beside a person (scene): the photo card and the question card one height */
+.w-main[data-frame="panel"][data-layout="decision-scene"] > .w-body:has(> .w-body-aside) { align-items: stretch; }
+.w-main[data-frame="panel"][data-layout="decision-scene"] > .w-body:has(> .w-body-aside) > .w-sheet { align-self: stretch; box-sizing: border-box; display: flex; flex-direction: column; justify-content: safe center; }
+/* the practice mark (screen.notScored) */
+.w-notscored { flex: none; display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px; border-radius: 999px; background: var(--wl-chip-bg); font: 700 15px/1.2 var(--wl-font-label); color: var(--wl-correct-head); white-space: nowrap; }
