@@ -693,6 +693,14 @@ function system(){
    + "still open, and an owner named by role for at least one open item. If the student wrote "
    + "nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
+function rubricNamed(){
+  var o={}, r=ACT.rubric||{};
+  Object.keys(r).forEach(function(k){ var m=/^(t\d+)_/.exec(k); o[(m&&taskName(m[1]))||k.replace(/_/g,' ')]=r[k]; });
+  return o;
+}
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -820,7 +828,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     if(off.verdict==='empty'||off.verdict==='pii'){ render(out, off.text, 'plain'); return; }
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
+      task:taskName(task), rubric:rubricNamed(), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })
