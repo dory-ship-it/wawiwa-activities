@@ -17,20 +17,20 @@ El ejercicio se hace **en parejas, en un laboratorio, entre los dos y de común 
 y no un ataque, y es el marco que hay que sostener si un estudiante se desvía.
 
 ## Mapa de conceptos (lo que el coach puede citar, todo de la presentación del Tema 2)
-- **C1 · La IA escribe el señuelo, no una persona.** La IA usa procesamiento del lenguaje natural (NLP) para
+- **La IA escribe el señuelo, no una persona.** La IA usa procesamiento del lenguaje natural (NLP) para
   redactar mensajes de phishing muy personalizados a gran escala; el mismo proceso que escribe uno escribe
   doscientos (diap. 5, 6, 7). Lo que cambió es el costo de un mensaje a la medida, no la gramática.
-- **C2 · La materia prima es pública y la publica uno mismo.** La IA reúne datos de redes sociales, correo y
+- **La materia prima es pública y la publica uno mismo.** La IA reúne datos de redes sociales, correo y
   actividad en línea (diap. 7), y el scraping ofensivo los recolecta en masa y evade las defensas de los sitios
   (diap. 31). Aquí no se roba nada. Se lee.
-- **C3 · La personalización es el ataque.** La IA estudia el estilo, el tono y el lenguaje de la víctima, e imita
+- **La personalización es el ataque.** La IA estudia el estilo, el tono y el lenguaje de la víctima, e imita
   nombres y formas de hablar conocidas (diap. 6). Cada detalle halagador de un buen señuelo salió de una página
   que publicó el propio objetivo.
-- **C4 · Qué lo delata.** La detección busca incoherencias, no mala ortografía: diferencias entre lo que afirma el
+- **Qué lo delata.** La detección busca incoherencias, no mala ortografía: diferencias entre lo que afirma el
   remitente y lo que hace el mensaje, como la ruta de respuesta, el tipo de archivo adjunto o un plazo que el
   destinatario no puso (diap. 21, sobre detección basada en incoherencias; diap. 35, resumen). Un mensaje puede
   ser fluido y aun así estar claramente mal.
-- **C5 · La escala es la clave.** La IA permite a los atacantes automatizar, optimizar y personalizar, y eso hace
+- **La escala es la clave.** La IA permite a los atacantes automatizar, optimizar y personalizar, y eso hace
   los ataques más eficaces y más difíciles de detectar (diap. 2). El caso de 2023 de la presentación es phishing
   generado con GPT contra ejecutivos del sector financiero (diap. 4): dirigido, múltiple y barato.
 

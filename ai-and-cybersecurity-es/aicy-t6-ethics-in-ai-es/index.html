@@ -970,7 +970,7 @@ Los tres artículos (en inglés):
   }
   function conceptNames(routes){
     return (routes || []).map(function(k){
-      return k + ': ' + (ACTIVITY.lesson_map[k] || '');
+      return ACTIVITY.lesson_map[k] || '';
     }).join('; ') || 'none';
   }
   /* student-facing concept label: drop the internal slide pointer, and
@@ -1119,7 +1119,7 @@ Los tres artículos (en inglés):
         if (!resp.ok || !data.ok) throw new Error('proxy_error');
         var u = data.usage || {};
         usedTokens += (u.input_tokens || 0) + (u.output_tokens || 0);
-        return data.text || '';
+        return String(data.text || '').replace(/\s*\((?:C\d(?:\s*[,;y]\s*)?)+\)/g, ''); /* no internal codes to the student */
       });
     }).catch(function(err){ if (timer) clearTimeout(timer); throw err; });
   }

@@ -17,21 +17,21 @@ El ejercicio es **individual**, sobre **BuggySite**, un proyecto interno que el 
 que se publique. Esa autorización es el marco; sosténlo si un estudiante se desvía hacia analizar otra cosa.
 
 ## Mapa de conceptos (lo que el coach puede citar, todo de la presentación del Tema 3)
-- **C1 · Escaneo de vulnerabilidades con IA.** El aprendizaje automático analiza grandes cantidades de datos para
+- **Escaneo de vulnerabilidades con IA.** El aprendizaje automático analiza grandes cantidades de datos para
   identificar debilidades con más eficacia que los métodos tradicionales, y puede priorizar las de alto riesgo y
   predecir cuáles es más probable que se exploten (diap. 4). El resultado de una herramienta es una lista ordenada
   de candidatos, no un veredicto.
-- **C2 · Explotación automatizada.** Una vez identificada una vulnerabilidad, la IA puede automatizar la
+- **Explotación automatizada.** Una vez identificada una vulnerabilidad, la IA puede automatizar la
   explotación y adaptar el exploit al entorno objetivo: sistema operativo, versión, topología de red (diap. 5, 13,
   16). Las herramientas que nombra la presentación son Metasploit y AutoSploit (diap. 14). La automatización
   cierra la distancia entre "encontrado" y "explotado".
-- **C3 · La IA en las pruebas de penetración.** La IA puede simular ataques, identificar vulnerabilidades y
+- **La IA en las pruebas de penetración.** La IA puede simular ataques, identificar vulnerabilidades y
   desarrollar exploits de forma autónoma (diap. 17). El caso de 2023 de la presentación es una empresa de seguridad
   que usó herramientas de IA en la infraestructura de sus clientes y halló vulnerabilidades de día cero (diap. 19).
-- **C4 · Ataques a aplicaciones web, automatizados.** La inyección SQL, el XSS y la inyección de comandos se pueden
+- **Ataques a aplicaciones web, automatizados.** La inyección SQL, el XSS y la inyección de comandos se pueden
   automatizar y optimizar con IA, que genera vectores de ataque y los prueba sin intervención manual (diap. 18). El
   código de la aplicación y sus dependencias son la superficie.
-- **C5 · Los dos lados usan la misma automatización.** La IA ofensiva hace los ataques más rápidos, adaptables y
+- **Los dos lados usan la misma automatización.** La IA ofensiva hace los ataques más rápidos, adaptables y
   eficientes, y entender esas técnicas es lo que hace posible una defensa eficaz (diap. 20, 21, 23). Analizar tus
   propias dependencias antes de publicar es esa idea convertida en hábito.
 
