@@ -201,8 +201,8 @@ const screens = [
   {
     id: 'B1', chapter: 'ch2', template: 'video', step: { verb: 'Watch', icon: 'watch' }, ground: { kind: 'darkblur' }, photo: PH.ch2,
     ...tip('idea', 'Watch where each of the three paths ends.'),
-    // Noy rebuilds this film herself (24 Dec 2026): v1 stands in, marked temp, until she brings the new one
-    instruction: 'Watch: one task, three paths', title: 'One task, three paths', showTitle: false, ghost: null, media: film('m4l4-three-paths-v1', 57.3, '0:57', '', true),
+    // the new film, approved by Noy 24 Dec 2026
+    instruction: 'Watch: one task, three paths', title: 'One task, three paths', showTitle: false, ghost: null, media: film('m4l4-three-paths-v2', 77.52, '1:17', ''),
     stops: [], tracking: [], sources: ['M4 L4 deck slides 8, 10 (planning/films.md, film 1)'],
   },
   {
@@ -428,7 +428,7 @@ const screens = [
   {
     id: 'E3', chapter: 'ch5', template: 'video', step: { verb: 'Watch', icon: 'watch' }, ground: { kind: 'darkblur' }, photo: PH.ch5,
     ...tip('idea', 'Watch what the screen says at each moment.'),
-    instruction: "Watch: a new colleague's first morning", title: "A new colleague's first morning", showTitle: false, ghost: null, media: film('m4l4-first-morning-v2', 57.06, '0:57', ''),
+    instruction: "Watch: a new colleague's first morning", title: "A new colleague's first morning", showTitle: false, ghost: null, media: film('m4l4-first-morning-v3', 72.48, '1:12', ''),
     stops: [], tracking: [], sources: ['M4 L4 deck slides 23, 26 (planning/films.md, film 2)'],
   },
   {

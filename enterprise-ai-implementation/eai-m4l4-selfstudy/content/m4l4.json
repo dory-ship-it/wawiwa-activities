@@ -1528,18 +1528,18 @@
       "showTitle": false,
       "ghost": null,
       "media": {
-        "src": "assets/video/m4l4-three-paths-v1.mp4",
-        "poster": "assets/video/m4l4-three-paths-v1-poster.jpg",
+        "src": "assets/video/m4l4-three-paths-v2.mp4",
+        "poster": "assets/video/m4l4-three-paths-v2-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/m4l4-three-paths-v1.en.vtt"
+            "src": "assets/video/m4l4-three-paths-v2.en.vtt"
           }
         ],
-        "duration": 57.3,
-        "length": "0:57",
-        "temp": true,
+        "duration": 77.52,
+        "length": "1:17",
+        "temp": false,
         "captionPlaces": []
       },
       "stops": [],
@@ -3199,17 +3199,17 @@
       "showTitle": false,
       "ghost": null,
       "media": {
-        "src": "assets/video/m4l4-first-morning-v2.mp4",
-        "poster": "assets/video/m4l4-first-morning-v2-poster.jpg",
+        "src": "assets/video/m4l4-first-morning-v3.mp4",
+        "poster": "assets/video/m4l4-first-morning-v3-poster.jpg",
         "captions": [
           {
             "lang": "en",
             "label": "English",
-            "src": "assets/video/m4l4-first-morning-v2.en.vtt"
+            "src": "assets/video/m4l4-first-morning-v3.en.vtt"
           }
         ],
-        "duration": 57.06,
-        "length": "0:57",
+        "duration": 72.48,
+        "length": "1:12",
         "temp": false,
         "captionPlaces": []
       },

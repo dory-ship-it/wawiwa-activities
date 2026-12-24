@@ -9,12 +9,12 @@ This file; SKILL.md, `stages/05-build.md`, `courses/implementor.md`; BOARD.md (l
 FACTS / CRACKS / `_neighbours-notes.md` section 2 only where a screen needs them. Load the UX skill (PRC-18, PRC-19).
 
 ## Built
-All 41 screens, both films in place (B1 holds film 1 v1 until Noy's own version arrives), the walk (`tests/walk.mjs`), the coach pack
+All 41 screens, both new films in place (B1 = three-paths v2, approved by Noy 24 Dec; E3 = first-morning v3, she has not watched it yet), the walk (`tests/walk.mjs`), the coach pack
 (`COACH-PACK.md`, waits for Noy's line-by-line OK, then Practice Studio and `coach.url`) and LESSON-CARD.md.
 
 ## Still to do
 STOP 3: Noy's notes on the whole lesson, in one round. After it: the coach page (pack approved, Practice Studio, `coach.url`), go-live
-record, SCORM upload with the module, hub done (only on her yes), films (her own film 1 replaces B1; her OK on film 2).
+record, SCORM upload with the module, hub done (only on her yes), her OK on film 2 (v3).
 
 ## Tests (24 Dec 2026, kit 0.3.29)
 Passed: check, walk, test:scorm, test:review, test:coach, check-rules, `node tests/walk-wrong.mjs`, `node tests/walk-example.mjs`. test:fit: one known report, E1 "cut":
@@ -31,10 +31,8 @@ lesson's own types (kit gap). Small spacing warnings stay on A4, B2, C3, C4, D2,
   kind in a row, openers counted as dark.
 
 ## Films (`C:\Users\noyam\Desktop\Wawiwa\EAI film upgrade\m4l4\`)
-- Film 1 "One task, three paths": Noy rebuilds it herself in ANOTHER conversation from `film1-brief.md`. Do not touch or rebuild it. B1 gets a
-  clearly marked placeholder until she brings the new one. Existing version: `film1\lesson\m4l4-three-paths-v1.mp4`.
-- Film 2 "The first morning": `film2\lesson\m4l4-first-morning-v2.mp4` (with .vtt, cues, poster), 57 s. Sent to Noy; her OK not given yet.
-  v2 = the line "It names the field. Before the save, not after." re-recorded with a pause (her note). v1 is kept. Use v2 in E3.
+- Film 1 "One task, three paths": v2, 77.5 s, in B1, approved. Film 2 "The first morning": v3, 72.5 s, in E3, not reviewed yet. Both made in Noy's films
+  session. The older files (film 1 v1, film 2 v2) stay in assets/video, unused; delete only on Noy's yes (PRC-35).
 - Her note on the openings: the course's opening is a dark night wide shot with the title in the middle.
 - Cost: about 500 to 2,500 ElevenLabs credits a film is normal; she approved this lesson's narration.
 

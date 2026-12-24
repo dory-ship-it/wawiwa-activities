@@ -56,8 +56,8 @@ Written by tools/lesson-card.mjs (2026-12-24); the next lesson reads this card i
 
 ## Films, podcasts and voices
 
-- B1 video: One task, three paths (assets/video/m4l4-three-paths-v1.mp4)
-- E3 video: A new colleague's first morning (assets/video/m4l4-first-morning-v2.mp4)
+- B1 video: One task, three paths (assets/video/m4l4-three-paths-v2.mp4)
+- E3 video: A new colleague's first morning (assets/video/m4l4-first-morning-v3.mp4)
 
 ## Interaction mix
 
