@@ -252,6 +252,10 @@ export function lintContent({ ROOT, KIT, content }) {
   const share = dots.length / Math.max(slice.length, 1);
   if (slice.length >= 12 && share > 1 / 3) add(share > 0.4 ? 'fail' : 'warn', 'LAY-11', `${dots.length} of ${slice.length} screens stand on the light dots (${Math.round(share * 100)}%; a quarter to a third is the course's look): ${dots.join(', ')}: move the ones that teach or ask one question to darkblur`);
 
+  /* LAY-48 (kit 0.3.31): no production notes on a screen (Noy, 24 Dec 2026, EAI M4 L3 C5: "always remove this sentence") */
+  const notes = JSON.stringify(content).match(/"(?:example|illustrative) screen,? made for this lesson\.?"/gi);
+  if (notes) add('fail', 'LAY-48', `${notes.length} line(s) "Example screen, made for this lesson" on the screens: take them off`);
+
   /* CRK-03 and INT-08 (kit 0.3.30): the lesson's own screen types. A fix in the kit never reaches them, so Noy's old notes come back on
      them (EAI M4 L4: 26 own types on 26 of 41 screens, one hand between them; Noy, 24 Dec 2026: "I keep making the same notes") */
   const kitNames = new Set();

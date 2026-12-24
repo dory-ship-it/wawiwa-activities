@@ -22,7 +22,7 @@ const opener = (id, ch, n, title, lead, icon, src) => ({ id, chapter: ch, templa
 // ---------------------------------------------------------------- the worked example: the request tracker (M4 L3's app, now as a product)
 const app = {
   name: 'Request tracker', list: 'Requests', add: 'Add request', edit: 'Edit request', archive: 'Archive', reports: 'Reports', search: 'Search requests',
-  save: 'Save', cancel: 'Cancel', count: '12', example: 'Example screen, made for this lesson',
+  save: 'Save', cancel: 'Cancel', count: '12',
   cols: { s: 'Subject', c: 'Category', d: 'Due date', st: 'Status' },
   f: { subject: 'Subject', category: 'Category', due: 'Due date', priority: 'Priority', notes: 'Notes', status: 'Status' },
   st: { open: 'Open', prog: 'In progress', done: 'Done' },
@@ -583,7 +583,7 @@ const content = {
   lesson: {
     id: 'eai-m4l4-selfstudy', code: 'M4L4', program: 'Enterprise AI Implementation Specialist', module: 'Module 4',
     title: 'UX and UI Improvement for Internal Tools', lang: 'en', dir: 'ltr',
-    contentVersion: 'Build 2, 24 Dec 2026: the whole lesson; kit 0.3.30',
+    contentVersion: 'Build 2, 24 Dec 2026: the whole lesson; kit 0.3.31',
     ownTypesSeen: 'Built before kit 0.3.30; accepted by the lessons manager 24 Dec 2026; Noy sees them in her whole-lesson review',
     slice: chapters.flatMap((c) => c.screens),
     completion: { rule: 'finish', passMark: 70, $comment: 'Pass mark 70, one attempt, no retake (SCO-02).' },

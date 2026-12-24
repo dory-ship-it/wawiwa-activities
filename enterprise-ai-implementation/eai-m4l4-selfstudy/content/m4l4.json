@@ -9,7 +9,7 @@
     "title": "UX and UI Improvement for Internal Tools",
     "lang": "en",
     "dir": "ltr",
-    "contentVersion": "Build 2, 24 Dec 2026: the whole lesson; kit 0.3.30",
+    "contentVersion": "Build 2, 24 Dec 2026: the whole lesson; kit 0.3.31",
     "ownTypesSeen": "Built before kit 0.3.30; accepted by the lessons manager 24 Dec 2026; Noy sees them in her whole-lesson review",
     "slice": [
       "O1",
@@ -483,7 +483,6 @@
     "save": "Save",
     "cancel": "Cancel",
     "count": "12",
-    "example": "Example screen, made for this lesson",
     "cols": {
       "s": "Subject",
       "c": "Category",
