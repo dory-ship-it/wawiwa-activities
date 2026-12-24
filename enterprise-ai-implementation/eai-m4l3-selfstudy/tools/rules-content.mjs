@@ -10,6 +10,9 @@
 //   CPY-27 a film heading not of the form "Watch: <short topic>" (fail)
 //   CPY-03 a task screen with no context line (warn)
 //   LAY-11 more than two sharp full-photo screens besides the openers, or a lesson.css that restyles a ground (fail, kit 0.3.26)
+//   LAY-11 light dots on more than a third of the screens (warn), on more than 40% (fail, kit 0.3.30)
+//   CRK-03 more than one screen type that is not in the kit (warn), more than three that Noy did not see at STOP 2 (fail, kit 0.3.30)
+//   INT-08 a working screen on the lesson's own type with no demo hand (fail, kit 0.3.30)
 //   MED-14 lesson.css names the film frame (.w-video-head, .w-frame, --v-*) (fail)
 //   LAY-20 lesson.css: global .w-* rules not scoped to an option or a layout; CSS for templates the lesson does not
 //          load (warn)
@@ -210,12 +213,14 @@ export function lintContent({ ROOT, KIT, content }) {
   const sharp = slice.filter((s) => s.ground?.kind === 'full' && !['opener', 'title', 'end'].includes(s.template)).map((s) => `${s.id} (${typeOf(s)})`);
   if (sharp.length > 2) add('fail', 'LAY-11', `${sharp.length} screens besides the openers stand on a sharp full photo (at most 2, such as the voices scene): ${sharp.join(', ')}: use dots, or the chapter photo under darkblur`);
 
-  /* CPY-27: "Watch: <short topic>" on every film (video, podcast stage): no question, 2 to 8 words, no full stop */
+  /* CPY-27: "Watch: <short topic>" on every film (video, podcast stage): no question, 2 to 8 words, no full stop. A podcast
+     (podcastStage, or a film screen whose step verb is Listen) may say "Listen: <short topic>" (kit 0.3.29, EAI M3 L2 G1) */
   for (const s of slice.filter((x) => FILM.has(x.template))) {
     const h = strip(s.instruction);
-    const m = h.match(/^Watch:\s+(.+)$/);
-    const why = !m ? 'does not start with "Watch: "' : /\?/.test(h) ? 'is a question' : wordsIn(m[1]) > 8 ? `topic of ${wordsIn(m[1])} words (a short topic: 2 to 8)` : wordsIn(m[1]) < 2 ? 'topic under 2 words' : /\.\s*$/.test(h) ? 'ends with a full stop' : '';
-    if (why) add('fail', 'CPY-27', `${s.id}: film heading "${h}" ${why}; the form is "Watch: <short topic>"`);
+    const podcast = s.template === 'podcastStage' || s.step?.verb === 'Listen';
+    const m = h.match(podcast ? /^(?:Watch|Listen):\s+(.+)$/ : /^Watch:\s+(.+)$/);
+    const why = !m ? `does not start with "${podcast ? 'Listen' : 'Watch'}: "` : /\?/.test(h) ? 'is a question' : wordsIn(m[1]) > 8 ? `topic of ${wordsIn(m[1])} words (a short topic: 2 to 8)` : wordsIn(m[1]) < 2 ? 'topic under 2 words' : /\.\s*$/.test(h) ? 'ends with a full stop' : '';
+    if (why) add('fail', 'CPY-27', `${s.id}: film heading "${h}" ${why}; the form is "${podcast ? 'Listen' : 'Watch'}: <short topic>"`);
   }
 
   /* CPY-03: a task screen sets its scene in one context line before the task */
@@ -241,6 +246,28 @@ export function lintContent({ ROOT, KIT, content }) {
     // loaded: kit.json templates, the lesson's templates/ folder (helper modules such as art.js), the kit's own
     // src/templates (always there), the types the content uses
     const files = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => /\.m?js$/.test(f)).map((f) => f.replace(/\.m?js$/, '')) : []);
+
+  /* LAY-11 (kit 0.3.30): light dots carry a quarter to a third of a lesson; EAI M4 L4 had 19 of 41 ("a white screen again", Noy, 24 Dec 2026) */
+  const dots = slice.filter((s) => s.ground?.kind === 'dots').map((s) => s.id);
+  const share = dots.length / Math.max(slice.length, 1);
+  if (slice.length >= 12 && share > 1 / 3) add(share > 0.4 ? 'fail' : 'warn', 'LAY-11', `${dots.length} of ${slice.length} screens stand on the light dots (${Math.round(share * 100)}%; a quarter to a third is the course's look): ${dots.join(', ')}: move the ones that teach or ask one question to darkblur`);
+
+  /* CRK-03 and INT-08 (kit 0.3.30): the lesson's own screen types. A fix in the kit never reaches them, so Noy's old notes come back on
+     them (EAI M4 L4: 26 own types on 26 of 41 screens, one hand between them; Noy, 24 Dec 2026: "I keep making the same notes") */
+  const kitNames = new Set();
+  for (const f of files(join(ROOT, 'src', 'templates'))) for (const m of readFileSync(join(ROOT, 'src', 'templates', f + '.js'), 'utf8').matchAll(/export (?:const|function) (\w+)/g)) kitNames.add(m[1]);
+  const ownScreens = kitNames.size ? slice.filter((s) => !kitNames.has(s.template)) : [];
+  const ownTypes = [...new Set(ownScreens.map((s) => s.template))];
+  const ownSeen = content.lesson.ownTypesSeen; // "Noy, <date>": she saw these structures built (STOP 2)
+  if (ownTypes.length > 1) add(ownTypes.length > 3 && !ownSeen ? 'fail' : 'warn', 'CRK-03', `${ownTypes.length} screen types are not in the kit (${ownScreens.length} screens): ${ownTypes.join(', ')}. At most one new type in a lesson: use the kit's types, with a new scene and action inside them${ownTypes.length > 3 && !ownSeen ? '. More only when Noy saw them built at STOP 2: lesson.ownTypesSeen "Noy, <date>"' : ''}`);
+  // a hand may also live in the type's own code
+  const codeWithHand = new Set();
+  for (const rel of [...(KIT.templates || []), ...files(join(ROOT, 'templates')).map((f) => `templates/${f}.js`)]) {
+    const src = existsSync(join(ROOT, rel)) ? readFileSync(join(ROOT, rel), 'utf8') : '';
+    for (const part of src.split(/^export /m)) { const n = part.match(/^(?:const|function) (\w+)/)?.[1]; if (n && /ghost/i.test(part)) codeWithHand.add(n); }
+  }
+  const noHand = ownScreens.filter((s) => isInteractive(s) && !s.ghost && !codeWithHand.has(s.template)).map((s) => `${s.id} (${s.template})`);
+  if (noHand.length) add('fail', 'INT-08', `${noHand.length} working screen(s) on the lesson's own types have no demo hand: ${noHand.join(', ')}: give each a ghost, or ghost.obvious true where the first move is plain at a glance`);
     const loadedTemplates = new Set([...(KIT.templates || []).map((p) => basename(p).replace(/\.m?js$/, '')), ...files(join(ROOT, 'templates')),
       ...files(join(ROOT, 'src', 'templates')), ...content.screens.map((s) => s.template)]);
     out.push(...lintCss(readFileSync(cssPath, 'utf8'), { loadedTemplates }));

@@ -1,6 +1,6 @@
 {
  "$comment": "Written by npm run kit:sync. Every file below is a copy of _selfstudy-kit: never edit it here (npm run check fails).",
- "kit": "0.3.28",
+ "kit": "0.3.30",
  "profile": "eai",
  "files": {
   "assets/covers/eai.jpg": "f4aaae213445",
@@ -97,7 +97,7 @@
   "tools/make-placeholder-video.mjs": "c41be1ab0d6a",
   "tools/package-scorm.mjs": "7ce951f18c26",
   "tools/probe.mjs": "b0d5b3f2c4a5",
-  "tools/rules-content.mjs": "869751271c61",
+  "tools/rules-content.mjs": "9b0ae5ef3c47",
   "tools/scorm-mock-start.js": "ed75d063ba17",
   "tools/scorm-mock.html": "1a1258a33682",
   "tools/scorm-mock.js": "3a31106c4393",
@@ -112,7 +112,7 @@
   "tools/test-finish.mjs": "478374168222",
   "tools/test-fit.mjs": "93e70f31a8f4",
   "tools/test-lms-origin.mjs": "bd53b6a1dc87",
-  "tools/test-review.mjs": "cbfbe1513492",
+  "tools/test-review.mjs": "a181c7e1a6fb",
   "tools/walk-lib.mjs": "bf216e041ff5",
   "tools/walk-wrong.mjs": "e64591cfa2a1",
   "tools/walk.mjs": "63e058cf5f3f"

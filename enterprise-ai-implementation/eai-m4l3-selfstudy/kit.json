@@ -1,6 +1,6 @@
 {
   "$comment": "EAI M4 L3 self-study (From Need to Specification) on the shared self-study kit (_selfstudy-kit, README.md there). Built with the wawiwa-self-study skill, 22 Dec 2026. Look from the course's reference lesson EAI M2 L3 (CRS-03).",
-  "kit": "0.3.28",
+  "kit": "0.3.30",
   "profile": "eai",
   "id": "eai-m4l3-selfstudy",
   "scormId": "eai-m4l3-selfstudy",

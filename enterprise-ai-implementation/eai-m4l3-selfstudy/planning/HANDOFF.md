@@ -129,4 +129,5 @@ Noy, from the overview: the lesson looks different from her others (things not i
 - Scored total still 10 (A4 x3, B4, C2 x3, C3, D6, E4), pass mark 70. Films untouched.
 - Checks: `check` passes; the SCORM finish check passes; overflow clean on the changed screens except D5 "page full" and its like: the kit's saved-answer lines end in "..." by design (the full text on hover) and the tool reads the hidden rest as text off the stage. `tests/walk.mjs` still does not exist.
 - Kit gap sent: `caseCard` with six or more saved answers presses their lines until the letters are cut; lesson style `whole-lines` holds it until the kit does.
+- Later the same day: kit 0.3.30 and the review of all 40 screens (TST-16), `planning/NOY-EYES.md`: what failed, what was fixed, what stays and why. Many headings and lines changed; what is scored, which answer is right and the films did not (wording did, in A4, B4, C2, C3, D6 and E4). O3, C2, A4, E5 and F1 now stand on the dark photo.
 - Next: her notes on the whole lesson, on the site, after her Push.

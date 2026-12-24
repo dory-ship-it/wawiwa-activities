@@ -9,7 +9,7 @@
     "title": "From Need to Specification",
     "lang": "en",
     "dir": "ltr",
-    "contentVersion": "Build 3, 24 Dec 2026: the kit-fit pass (the case card, the app as a window, new photos); kit 0.3.28",
+    "contentVersion": "Build 3, 24 Dec 2026: the kit-fit pass (the case card, the app as a window, new photos); kit 0.3.30",
     "slice": [
       "O1",
       "O2",
@@ -59,7 +59,8 @@
     },
     "lmsReport": {
       "skip": []
-    }
+    },
+    "ownTypesSeen": "Noy, 22 Dec 2026 (5 of the 8 types, shown built; no verdict given)"
   },
   "ui": {
     "buttons": {
@@ -111,7 +112,7 @@
       "copied": "Copied",
       "notYet": "Not yet",
       "reopenWorkbook": "Open it again",
-      "fileCard": "File my table",
+      "fileCard": "Make my Word file",
       "nextCase": "Next case"
     },
     "attempts": {
@@ -144,7 +145,7 @@
       "srWrong": "Incorrect answer.",
       "srWrongFinal": "Incorrect answer.",
       "srNeutral": "Answer recorded.",
-      "wrongBack": "The wrong ones went back. Place them again, then Check."
+      "wrongBack": "What was wrong went back. Place it again, then press Check."
     },
     "footer": {
       "previous": "Previous",
@@ -196,7 +197,8 @@
         "spotCard": "Next, locked until you check your answer",
         "highlight": "Next, locked until you check your card",
         "revealGame": "Next, locked until you open every piece",
-        "columns": "Next, locked until you open every column"
+        "columns": "Next, locked until you open every column",
+        "podcastStage": "Next, locked until the podcast ends"
       },
       "need": {
         "single": "Choose an answer, then Check.",
@@ -462,6 +464,9 @@
     },
     "record": {
       "empty": "Not written yet"
+    },
+    "flags": {
+      "placeAll": "Flag three cards first"
     }
   },
   "links": {
@@ -838,7 +843,7 @@
     {
       "id": "ch5",
       "n": 5,
-      "title": "Spec to build",
+      "title": "Specification to build",
       "photo": {
         "src": "assets/img/ch5-page-lamp.jpg",
         "position": "80% 60%",
@@ -861,7 +866,7 @@
     {
       "id": "ch6",
       "n": 6,
-      "title": "Your pack",
+      "title": "Your page",
       "photo": {
         "src": "assets/img/ch6-folder.jpg",
         "position": "70% 50%",
@@ -930,8 +935,8 @@
       },
       "hint": "Open a station to see what each lesson of the module adds.",
       "eyebrow": "Where you are",
-      "instruction": "Lesson 2 built an app. Today you decide what to ask for",
-      "line": "Module 4 takes one need from an idea to a working tool.",
+      "instruction": "Last lesson you built an app. Today you write what it should do",
+      "line": "Click a circle to see what each lesson adds.",
       "cue": false,
       "ghost": {
         "type": "tabs",
@@ -1005,9 +1010,10 @@
         "tip": "Press Send, then open each numbered point. Ask who took that decision."
       },
       "hint": "Press Send, then open each numbered point. Ask who took that decision.",
-      "instruction": "Send your Lesson 2 brief again",
+      "instruction": "See what your Lesson 2 brief left open",
       "context": "The request tracker, from Lesson 2",
-      "lead": "Press Send. Then open the four numbered points.",
+      "lead": "Press Send to build the app again.",
+      "leadSent": "Open the four numbered points on the app.",
       "promptLabel": "Your brief",
       "brief": "Build an internal request tracker for a small team. The user is a team member who needs one place that collects everything the team has to handle. Create a home screen showing what is due and what is late, a request list page, and a form to add a request. Each request has a subject, a category, a due date, a priority and a status. Allow filtering by category and by status, and updating the status. Keep the design clean and calm, and usable on a laptop and on a phone. Use dummy data only.",
       "built": {
@@ -1019,7 +1025,7 @@
       },
       "send": "Send",
       "before": "This is the brief you sent in Lesson 2.",
-      "ask": "It built an app. Four things in it were never in your brief.",
+      "ask": "You never wrote how to do these four things. Open 1 to 4.",
       "countLine": "{n} of {total}",
       "points": [
         {
@@ -1060,9 +1066,8 @@
         "M4 L3 deck slide 4 (every decision you skip still gets taken)"
       ],
       "ground": {
-        "kind": "dots"
-      },
-      "photo": false
+        "kind": "darkblur"
+      }
     },
     {
       "id": "O4",
@@ -1074,14 +1079,14 @@
       },
       "coach": {
         "kind": "own",
-        "tip": "Look at the last line of your Lesson 2 record: one thing the platform decided unasked."
+        "tip": "Name one thing the platform decided unasked. Your Lesson 2 record ends with it."
       },
-      "hint": "Look at the last line of your Lesson 2 record: one thing the platform decided unasked.",
-      "instruction": "What did the platform decide for you in Lesson 2?",
+      "hint": "Name one thing the platform decided unasked. Your Lesson 2 record ends with it.",
+      "instruction": "What did the platform choose without asking you?",
       "stage": {
         "top": {
           "kind": "line",
-          "text": "Take the last line of your Lesson 2 record."
+          "text": "Think of the request tracker you built in Lesson 2"
         },
         "bottom": {
           "kind": "privacy",
@@ -1093,7 +1098,7 @@
       "fields": [
         {
           "id": "decided",
-          "label": "It decided",
+          "label": "It chose",
           "placeholder": "A field, a default, a screen you never asked for",
           "maxLength": 140,
           "multiline": true,
@@ -1140,7 +1145,8 @@
       "variant": "build",
       "cardStep": "idea",
       "styles": [
-        "whole-lines"
+        "whole-lines",
+        "first-step"
       ],
       "step": {
         "verb": "Write",
@@ -1151,8 +1157,8 @@
         "tip": "Pick one idea only. A process you mapped in Module 1 or 2 is a good one."
       },
       "hint": "Pick one idea only. A process you mapped in Module 1 or 2 is a good one.",
-      "instruction": "This page is what you leave with",
-      "intro": "Eight answers, one page. Start by naming one idea.",
+      "instruction": "Name one idea for your specification",
+      "intro": "You fill this page through the lesson, and take it with you.",
       "fill": [
         {
           "row": "idea",
@@ -1206,14 +1212,10 @@
         "tip": "If you do not decide, the build tool fills the gaps by itself."
       },
       "hint": "If you do not decide, the build tool fills the gaps by itself.",
-      "instruction": "Who decides",
+      "instruction": "Who decides: you or the tool?",
       "number": "1",
       "lead": "If you do not decide, the build tool fills the gaps by itself.",
-      "points": [
-        {
-          "icon": "pointer"
-        }
-      ],
+      "points": [],
       "photo": {
         "src": "assets/img/ch1-dusk-laptop.jpg",
         "position": "75% 55%",
@@ -1248,7 +1250,7 @@
       "stage": {
         "top": {
           "kind": "line",
-          "text": "Five parts make up what you ask for. Place the line you just wrote."
+          "text": "Take the thing you just wrote. Which of these five parts is it?"
         }
       },
       "options": [
@@ -1334,7 +1336,7 @@
         "tip": "Flip all four. They describe the same request tracker in four different ways."
       },
       "hint": "Flip all four. They describe the same request tracker in four different ways.",
-      "instruction": "Four words that are not the same thing",
+      "instruction": "Idea, problem, value, product: four different things",
       "lead": "Flip each one to see it on the request tracker.",
       "ghost": {
         "type": "open"
@@ -1419,12 +1421,12 @@
           "id": "spec",
           "icon": "file-check",
           "title": "A specification",
-          "text": "For whom, why, how, and what not: \"Every request lands in one list.\""
+          "text": "For whom, why, how, and what to leave out: \"Every request lands in one list.\""
         }
       ],
       "foot": {
         "icon": "flag",
-        "text": "Stopping to write it is the cheapest part of the build."
+        "text": "Writing the specification first is the cheapest part of the build."
       },
       "ground": {
         "kind": "darkblur"
@@ -1457,19 +1459,19 @@
         "tip": "Ask: will this line still be true after the next prompt?"
       },
       "hint": "Ask: will this line still be true after the next prompt?",
-      "instruction": "On the page, or in a prompt?",
+      "instruction": "In the specification, or in a prompt?",
       "context": "Three lines about the request tracker",
       "rules": {
         "label": "Where does each line belong?",
         "items": [
-          "On the page",
+          "In the specification",
           "In a prompt"
         ]
       },
       "options": [
         {
           "id": "a",
-          "label": "On the page",
+          "label": "In the specification",
           "icon": "file-check",
           "sub": "A decision that stays true"
         },
@@ -1511,15 +1513,23 @@
           "trackingId": "M4L3_A4_3",
           "feedback": {
             "a": "What not to build is a decision of the product. It stays.",
-            "b": "A boundary is decided once and holds for every prompt. It belongs on the page."
+            "b": "A boundary is decided once and holds for every prompt. It belongs in the specification."
           }
         }
       ],
       "advance": "after-all-rounds",
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur",
+        "tone": "soft"
       },
-      "photo": false,
+      "photo": {
+        "src": "assets/img/ch1-dusk-laptop.jpg",
+        "position": "75% 55%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
       "tracking": [
         {
           "id": "M4L3_A4_1",
@@ -1568,11 +1578,7 @@
       "instruction": "Problem first",
       "number": "2",
       "lead": "A good problem comes before a good idea.",
-      "points": [
-        {
-          "icon": "flag"
-        }
-      ],
+      "points": [],
       "photo": {
         "src": "assets/img/ch2-desk-phone.jpg",
         "position": "80% 60%",
@@ -1604,37 +1610,33 @@
       },
       "hint": "Read all the answers before you choose. You get one try.",
       "instruction": "Who exactly is the tracker for?",
-      "context": "Question 1",
+      "context": "Question 1 of your specification",
       "figure": {
         "kind": "people",
-        "kicker": "Not everyone",
-        "title": "One central person, in their situation",
+        "kicker": "Before any feature",
+        "title": "Someone here needs the tracker most",
         "total": 20,
         "lit": 1,
         "keep": 1,
         "cols": 5,
-        "alt": "Twenty people, one of them lit",
-        "legend": [
-          "the central person",
-          "everyone else"
-        ]
+        "alt": "Twenty people, one of them lit"
       },
       "options": [
         {
           "id": "a",
-          "label": "Everyone in the company",
+          "label": "Everyone in the company, so nobody is left out",
           "correct": false,
           "feedback": "Everyone is nobody. You cannot name a problem for \"everyone\"."
         },
         {
           "id": "b",
-          "label": "Team leads",
+          "label": "Team leads, because they manage the team",
           "correct": false,
           "feedback": "A job title is a start. Push once more: in which situation?"
         },
         {
           "id": "c",
-          "label": "A team member who gets requests in chat, by email and at the desk, and has to keep track of them",
+          "label": "A team member who gets requests in chat, by email and at the desk",
           "correct": true,
           "feedback": "One person, and how they cope today. Now you can name their problem."
         }
@@ -1676,11 +1678,14 @@
       },
       "coach": {
         "kind": "idea",
-        "tip": "Three questions about the person come before any word about the solution."
+        "tip": "As in Module 2: one process, one user, one product."
       },
-      "hint": "Three questions about the person come before any word about the solution.",
-      "instruction": "Do not jump straight to features",
-      "lead": "Open them in order.",
+      "hint": "As in Module 2: one process, one user, one product.",
+      "instruction": "Ask these before features",
+      "styles": [
+        "big-lines"
+      ],
+      "lead": "Open in order.",
       "columns": [
         {
           "id": "who",
@@ -1688,7 +1693,7 @@
           "name": "Who",
           "count": "The person",
           "lines": [
-            "Who exactly is it?"
+            "A busy team member"
           ]
         },
         {
@@ -1697,7 +1702,7 @@
           "name": "What hurts",
           "count": "Today",
           "lines": [
-            "What fails them today?"
+            "Some requests get missed"
           ]
         },
         {
@@ -1706,20 +1711,19 @@
           "name": "What changes",
           "count": "The outcome",
           "lines": [
-            "Which outcome?"
+            "No request gets missed"
           ]
         },
         {
           "id": "then",
           "n": 4,
-          "name": "Only then",
-          "count": "The solution",
+          "name": "Solution",
+          "count": "Last",
           "lines": [
-            "Talk about a solution."
+            "Now discuss an app"
           ]
         }
       ],
-      "keyLine": "As in Module 2: one process, one user, one product.",
       "ground": {
         "kind": "dots"
       },
@@ -1742,7 +1746,10 @@
         "tip": "Does the line name a thing to build, or a moment where something goes wrong?"
       },
       "hint": "Does the line name a thing to build, or a moment where something goes wrong?",
-      "instruction": "Listen: a product, or a moment?",
+      "instruction": "Does the speaker name a product, or what goes wrong?",
+      "styles": [
+        "clear-roles"
+      ],
       "ground": {
         "kind": "full"
       },
@@ -1759,22 +1766,22 @@
           "name": "Maya",
           "role": "Team member",
           "tag": [
-            200,
-            404
+            262,
+            430
           ],
           "head": [
-            262,
-            268
+            290,
+            296
           ],
-          "ring": 150
+          "ring": 130
         },
         {
           "id": "priya",
           "name": "Priya",
           "role": "Team member",
           "tag": [
-            376,
-            396
+            436,
+            430
           ],
           "head": [
             436,
@@ -1787,8 +1794,8 @@
           "name": "Tom",
           "role": "Team member",
           "tag": [
-            838,
-            372
+            890,
+            430
           ],
           "head": [
             896,
@@ -1801,8 +1808,8 @@
           "name": "Lucas",
           "role": "Team member",
           "tag": [
-            1066,
-            424
+            1130,
+            430
           ],
           "head": [
             1122,
@@ -1817,10 +1824,10 @@
           "text": "We need a request-management app.",
           "role": "product",
           "bubble": [
-            300,
+            150,
             84
           ],
-          "tail": 120,
+          "tail": 130,
           "audio": "assets/audio/b4/b4-1-maya.mp3",
           "feedback": {
             "correct": "It names a thing to build, not what goes wrong.",
@@ -1832,10 +1839,10 @@
           "text": "We miss requests because there is no single place that collects what the team has to handle.",
           "role": "moment",
           "bubble": [
-            470,
-            70
+            474,
+            84
           ],
-          "tail": 90,
+          "tail": 24,
           "audio": "assets/audio/b4/b4-2-priya.mp3",
           "feedback": {
             "correct": "A situation: something goes wrong, and you know why.",
@@ -1847,10 +1854,10 @@
           "text": "A dashboard with filters would sort this out.",
           "role": "product",
           "bubble": [
-            520,
-            96
+            486,
+            84
           ],
-          "tail": 420,
+          "tail": 330,
           "audio": "assets/audio/b4/b4-3-tom.mp3",
           "feedback": {
             "correct": "A feature. It still does not say what the problem is.",
@@ -1862,10 +1869,10 @@
           "text": "Last week two of us answered the same request, and another one got no answer at all.",
           "role": "moment",
           "bubble": [
-            690,
-            60
+            660,
+            84
           ],
-          "tail": 430,
+          "tail": 340,
           "audio": "assets/audio/b4/b4-4-lucas.mp3",
           "feedback": {
             "correct": "A real moment where something went wrong.",
@@ -1875,7 +1882,7 @@
       ],
       "roles": {
         "product": "Names a product",
-        "moment": "Names a moment"
+        "moment": "Names what goes wrong"
       },
       "nextVoice": "Next voice",
       "pitchButton": "To the problem statement",
@@ -2007,17 +2014,13 @@
       },
       "coach": {
         "kind": "idea",
-        "tip": "One short story beats ten features."
+        "tip": "Choose one short story of use. It beats ten features."
       },
-      "hint": "One short story beats ten features.",
+      "hint": "Choose one short story of use. It beats ten features.",
       "instruction": "One scenario",
       "number": "3",
-      "lead": "One short story beats ten features.",
-      "points": [
-        {
-          "icon": "arrows"
-        }
-      ],
+      "lead": "Choose one short story of use. It beats ten features.",
+      "points": [],
       "photo": {
         "src": "assets/img/ch3-one-card.jpg",
         "position": "80% 45%",
@@ -2138,12 +2141,12 @@
         "tip": "Read all the answers before you choose. You get one try."
       },
       "hint": "Read all the answers before you choose. You get one try.",
-      "instruction": "A room-booking tool. You can keep one scenario",
+      "instruction": "Which one scenario would you keep?",
       "layout": "stage-decision",
       "stage": {
         "top": {
           "kind": "line",
-          "text": "If the other two were impossible, which one would you keep?"
+          "text": "A room-booking tool. Only one of these three can be built."
         },
         "bottom": {
           "kind": "options",
@@ -2216,7 +2219,7 @@
         "tip": "Question 4 is one story, start to finish: the user comes in, does one thing, gets value."
       },
       "hint": "Question 4 is one story, start to finish: the user comes in, does one thing, gets value.",
-      "instruction": "Write what changes, and your one scenario",
+      "instruction": "Write what has to change, and the main scenario",
       "intro": "More than one scenario means you have not prioritised yet.",
       "fill": [
         {
@@ -2276,12 +2279,12 @@
       },
       "coach": {
         "kind": "practice",
-        "tip": "Look at what is lit, then name it."
+        "tip": "Look at what is highlighted, then name it."
       },
-      "hint": "Look at what is lit, then name it.",
-      "instruction": "Name the lit part",
-      "context": "The request tracker, question 6",
-      "lead": "A view, a component and an action are three different things.",
+      "hint": "Look at what is highlighted, then name it.",
+      "instruction": "Name the highlighted part",
+      "context": "The request tracker",
+      "lead": "View: a whole screen. Component: one part of it. Action: what the user does.",
       "roundLine": "Round {n} of {total}.",
       "next": "Next round",
       "need": "Name all three parts",
@@ -2308,7 +2311,7 @@
             "screen": "form",
             "lit": "form"
           },
-          "ask": "The whole Add request form is lit.",
+          "ask": "Add request is highlighted.",
           "feedback": {
             "view": "Yes. The whole form is a view.",
             "component": "Not quite. A component is one part on a screen. The whole form is a view.",
@@ -2323,7 +2326,7 @@
             "screen": "list",
             "lit": "status"
           },
-          "ask": "One status tag is lit.",
+          "ask": "One status tag is highlighted.",
           "feedback": {
             "view": "Not quite. The view is the whole screen. The tag is a component on it.",
             "component": "Yes. The status tag is a component.",
@@ -2381,9 +2384,8 @@
         "M4 L3 deck slide 17 (a view, a component and an action are three different things; name each on the tracker)"
       ],
       "ground": {
-        "kind": "dots"
-      },
-      "photo": false
+        "kind": "darkblur"
+      }
     },
     {
       "id": "C5",
@@ -2399,10 +2401,11 @@
       },
       "hint": "Ask of each one: can the main scenario finish without it?",
       "instruction": "Switch off what the first version can live without",
-      "context": "The request tracker, question 5",
+      "context": "The request tracker",
       "lead": "The main scenario: add a request, see it in the list.",
       "need": "Switch some off, then check",
       "check": "Check my first version",
+      "checkWait": "Switch something off first",
       "caps": [
         {
           "id": "create",
@@ -2484,8 +2487,8 @@
         "tip": "First write what this version cannot do without, then what is outside it."
       },
       "hint": "First write what this version cannot do without, then what is outside it.",
-      "instruction": "Write your minimum, and what the user does",
-      "intro": "Say what is outside this version too. That is a decision.",
+      "instruction": "Write the smallest first version, and what the user does",
+      "intro": "In \"The minimum\", also say what you leave out. That is a decision.",
       "fill": [
         {
           "row": "q5",
@@ -2544,17 +2547,13 @@
       },
       "coach": {
         "kind": "idea",
-        "tip": "A product is judged when things do not go to plan."
+        "tip": "What the tool stores, and how you check it when things do not go to plan."
       },
-      "hint": "A product is judged when things do not go to plan.",
+      "hint": "What the tool stores, and how you check it when things do not go to plan.",
       "instruction": "Data and checks",
       "number": "4",
-      "lead": "A product is judged when things do not go to plan.",
-      "points": [
-        {
-          "icon": "check"
-        }
-      ],
+      "lead": "What the tool stores, and how you check it when things do not go to plan.",
+      "points": [],
       "photo": {
         "src": "assets/img/ch4-clipboard.jpg",
         "position": "60% 50%",
@@ -2584,8 +2583,8 @@
         "tip": "Try both types. Read the dates from the top each time."
       },
       "hint": "Try both types. Read the dates from the top each time.",
-      "instruction": "Choose a type for the due date",
-      "context": "The request tracker, question 7",
+      "instruction": "Store the due date as text, or as a date?",
+      "context": "The request tracker",
       "lead": "Try both. Watch the order of the list.",
       "field": {
         "name": "Due date",
@@ -2650,8 +2649,8 @@
         "tip": "Name the one thing you track. Then each field with its type, whether it is required, and its default."
       },
       "hint": "Name the one thing you track. Then each field with its type, whether it is required, and its default.",
-      "instruction": "Write your data: the thing, and its fields",
-      "intro": "For each field: its type, required or not, its default.",
+      "instruction": "Write which information your tool keeps",
+      "intro": "One thing and its fields. For each: type, required or not, starting value.",
       "fill": [
         {
           "row": "q7",
@@ -2699,11 +2698,14 @@
         "tip": "Read each answer against its own question: a situation? one scenario? only what cannot wait?"
       },
       "hint": "Read each answer against its own question: a situation? one scenario? only what cannot wait?",
-      "instruction": "Flag the three answers that fail",
-      "lead": "Three answers on this page fail. Click a card to flag it.",
+      "instruction": "Which three answers need rewriting?",
+      "styles": [
+        "flag-clear"
+      ],
+      "lead": "Click a card to flag it. Click again to undo.",
       "context": "Someone else's page: an inquiry tracker for a small shop",
       "dragHelp": "helpFields",
-      "flagLabel": "Fails",
+      "flagLabel": "Rewrite",
       "flags": [
         {
           "id": "f1"
@@ -2761,9 +2763,9 @@
         {
           "n": 7,
           "title": "Information",
-          "text": "An inquiry: subject, date, status",
+          "text": "An inquiry. Subject: text, required. Status: a choice, default Open",
           "correct": false,
-          "feedback": "One thing and its fields. It holds."
+          "feedback": "One thing, its fields and their types. It holds."
         },
         {
           "n": 8,
@@ -2803,7 +2805,8 @@
       "variant": "build",
       "cardStep": "checks",
       "styles": [
-        "whole-lines"
+        "whole-lines",
+        "last-step"
       ],
       "step": {
         "verb": "Write",
@@ -2814,7 +2817,7 @@
         "tip": "Three to five checks, each a yes or a no. Add one for when things go wrong."
       },
       "hint": "Three to five checks, each a yes or a no. Add one for when things go wrong.",
-      "instruction": "Write checks you can answer yes or no",
+      "instruction": "Write checks that get a yes or a no",
       "intro": "\"Works well\" cannot be checked. \"Cannot be saved without a name\" can.",
       "fill": [
         {
@@ -2860,17 +2863,13 @@
       },
       "coach": {
         "kind": "idea",
-        "tip": "Do not compress the whole project into one giant prompt."
+        "tip": "Build in small rounds, not in one giant prompt."
       },
-      "hint": "Do not compress the whole project into one giant prompt.",
-      "instruction": "Spec to build",
+      "hint": "Build in small rounds, not in one giant prompt.",
+      "instruction": "From specification to build",
       "number": "5",
-      "lead": "Do not compress the whole project into one giant prompt.",
-      "points": [
-        {
-          "icon": "lightning"
-        }
-      ],
+      "lead": "Build in small rounds, not in one giant prompt.",
+      "points": [],
       "photo": {
         "src": "assets/img/ch5-page-lamp.jpg",
         "position": "80% 60%",
@@ -2907,7 +2906,7 @@
       "instruction": "Build the first prompt from the page",
       "context": {
         "lead": "The request tracker's page",
-        "rest": "Mark who and why, what to build, and what to leave out."
+        "rest": "Pick a marker, then click its sentence. Context: who and why. Structure: what to build. Boundaries: what to leave out."
       },
       "penLabel": "Markers",
       "notesLabel": "Specification · Request tracker",
@@ -3097,7 +3096,7 @@
         "tip": "Read all the answers before you choose. You get one try."
       },
       "hint": "Read all the answers before you choose. You get one try.",
-      "instruction": "What do you tell them?",
+      "instruction": "What do you tell your teammate?",
       "context": "A check on the build fails",
       "speaker": {
         "photo": {
@@ -3114,7 +3113,7 @@
           "id": "a",
           "label": "Send a third change on top",
           "correct": false,
-          "feedback": "Now three changes are mixed. You know even less about what each one does."
+          "feedback": "Now three changes are mixed. Send one, then test, so the result tells you something."
         },
         {
           "id": "b",
@@ -3124,9 +3123,9 @@
         },
         {
           "id": "c",
-          "label": "Move on to the extensions",
+          "label": "Move on to extra features",
           "correct": false,
-          "feedback": "A failed check stays open. Extensions come only after the core passes."
+          "feedback": "A failed check stays open. Send one change, then test. Extras come after the core passes."
         }
       ],
       "advance": "after-correct",
@@ -3171,7 +3170,7 @@
       "hint": "Do what the check says in the app, then judge only what you saw.",
       "instruction": "It looks good. Does it pass?",
       "context": "A first build of the request tracker",
-      "lead": "Five checks. Do each one in the app, then give your verdict.",
+      "lead": "Some of these five checks will fail. Do each one in the app, then judge it.",
       "idBase": "M4L3_E3",
       "need": "Run all five checks, then fix one gap",
       "labels": {
@@ -3185,11 +3184,16 @@
       "checks": [
         {
           "name": "You can create a request",
-          "try": "Press Add request.",
+          "try": "The form is filled in. Press Save.",
           "passes": true,
           "before": {
-            "screen": "list",
-            "lit": "add"
+            "screen": "form",
+            "lit": "save",
+            "form": {
+              "subject": "Projector for room 2",
+              "category": "Equipment",
+              "due": "20 Jan 2027"
+            }
           },
           "after": {
             "screen": "list",
@@ -3508,9 +3512,9 @@
         "tip": "Swap the tracker for any small product: the eight questions stay the same."
       },
       "hint": "Swap the tracker for any small product: the eight questions stay the same.",
-      "instruction": "Same questions, another product: a personal task list",
-      "context": "Another product",
-      "band": "Drag each line to its place on the page.",
+      "instruction": "Sort the lines for a personal task list",
+      "context": "The same thinking, another product",
+      "band": "Drag each line to its box.",
       "columns": [
         {
           "id": "problem",
@@ -3588,9 +3592,16 @@
         }
       ],
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       },
-      "photo": false,
+      "photo": {
+        "src": "assets/img/ch5-page-lamp.jpg",
+        "position": "80% 60%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/kitfit.txt",
+        "place": "left-middle"
+      },
       "tracking": [
         {
           "id": "M4L3_E5_1",
@@ -3617,17 +3628,13 @@
       },
       "coach": {
         "kind": "idea",
-        "tip": "One pack, one page. Then you build the core."
+        "tip": "Check it, copy it, and build the core at home."
       },
-      "hint": "One pack, one page. Then you build the core.",
-      "instruction": "Your pack",
+      "hint": "Check it, copy it, and build the core at home.",
+      "instruction": "Your page",
       "number": "6",
-      "lead": "One pack, one page. Then you build the core.",
-      "points": [
-        {
-          "icon": "file-check"
-        }
-      ],
+      "lead": "Check it, copy it, and build the core at home.",
+      "points": [],
       "photo": {
         "src": "assets/img/ch6-folder.jpg",
         "position": "70% 50%",
@@ -3649,8 +3656,8 @@
       "chapter": "ch6",
       "template": "ownPrompt",
       "step": {
-        "verb": "Write",
-        "icon": "write"
+        "verb": "Read",
+        "icon": "learn"
       },
       "coach": {
         "kind": "own",
@@ -3658,8 +3665,9 @@
       },
       "hint": "Read the three blocks. Fix a word if you need to, then copy the prompt for your build.",
       "instruction": "Your first prompt, from your own page",
-      "context": "Your specification",
-      "lead": "Three blocks, built from your answers. Copy it for your build.",
+      "context": "Built from your answers",
+      "windowTitle": "My first prompt",
+      "lead": "Read the three blocks, then copy the prompt. You paste it into the build tool at home.",
       "blocks": [
         {
           "id": "context",
@@ -3705,11 +3713,19 @@
       "empty": "Not written yet",
       "copy": "Copy the prompt",
       "copied": "Copied. Paste it into your build platform.",
+      "copiedEmpty": "Copied, but some answers are still missing.",
       "need": "Copy your prompt",
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       },
-      "photo": false,
+      "photo": {
+        "src": "assets/img/ch6-folder.jpg",
+        "position": "70% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/kitfit.txt",
+        "place": "left-middle"
+      },
       "tracking": [
         {
           "id": "M4L3_F1_1",
@@ -3737,10 +3753,10 @@
         "tip": "Ask me to go over your page. I will ask, you decide."
       },
       "hint": "Ask me to go over your page. I will ask, you decide.",
-      "instruction": "Your review partner is the coach",
+      "instruction": "Check your page with the coach",
       "context": "Your page, before you build",
       "button": "Review my page with the coach",
-      "or": "No coach here? Check the same three points yourself:",
+      "or": "Or check it yourself. Answer all three:",
       "rows": [
         {
           "id": "q1",
@@ -3821,11 +3837,12 @@
         "tip": "Copy your page first. The home practice has a box for each part."
       },
       "hint": "Copy your page first. The home practice has a box for each part.",
-      "instruction": "Your home practice: build the core",
+      "instruction": "Take your page to the home practice",
       "context": "Your page is ready",
-      "lead": "Copy your page, then open the home practice.",
+      "lead": "First copy your page. Then open the home practice.",
+      "stepsTitle": "There you will:",
       "steps": [
-        "Paste your specification and your checks.",
+        "Paste your page.",
         "Build the core only, one round at a time.",
         "Check the result, criterion by criterion.",
         "Name one thing the platform decided for you."
@@ -3834,7 +3851,7 @@
       "copied": "Copied",
       "open": "Open the home practice",
       "empty": "Not written yet",
-      "note": "Hand it in there as a PDF, before the next lesson. Keep the build small. Dummy data only.",
+      "note": "Save the home practice as a PDF and hand it in before the next lesson. Dummy data only.",
       "need": "Open the home practice",
       "ground": {
         "kind": "dots"
@@ -3861,7 +3878,7 @@
       },
       "hint": "Need, specification, build, test, fix, extend. Say the cycle once before you close.",
       "label": "What you take with you",
-      "instruction": "We do not plan everything. We do not build blind",
+      "instruction": "Write it, build it, check it",
       "parts": [
         {
           "id": "q",
@@ -3872,8 +3889,8 @@
         {
           "id": "b",
           "title": "Specification to build",
-          "text": "The page is the truth. The prompt is the task.",
-          "case": "Build."
+          "text": "The page decides. A prompt is one task.",
+          "case": "Build in rounds."
         },
         {
           "id": "t",
@@ -3883,6 +3900,7 @@
         }
       ],
       "caseToggle": "Show the cycle",
+      "caseToggleOpen": "Hide the cycle",
       "caseLabel": "Cycle",
       "ground": {
         "kind": "darkblur"
@@ -3923,7 +3941,7 @@
       },
       "notPassed": {
         "chip": "Not passed",
-        "text": "Look again at what you missed before you build."
+        "text": "This score is final. Review what you missed before you build."
       },
       "ground": {
         "kind": "darkblur",
@@ -3958,7 +3976,7 @@
       "hint": "Take your page to the home practice, and build the core.",
       "instruction": "Lesson complete",
       "accent": "complete",
-      "sub": "Now build the core, and check it against your own page.",
+      "sub": "We do not plan everything. We do not build blind.",
       "passed": {
         "chip": "Passed"
       },

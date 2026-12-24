@@ -12,11 +12,11 @@
 //   coachReview    (F2), packPage (F4): the page before the build, and the page to hand on
 // The learner's page itself is the kit's caseCard (24 Dec 2026).
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
-// prefers-reduced-motion and on a revisit. Every one of these stands on the light dots ground (round 2).
+// prefers-reduced-motion and on a revisit. The ground is the screen's own (content): light dots or the chapter photo, dark and blurred.
 
-import { h, reducedMotion } from '../src/util.js?v=26c474c3';
-import { icon } from '../src/icons.js?v=26c474c3';
-import { frame } from '../src/templates/stage.js?v=26c474c3';
+import { h, reducedMotion } from '../src/util.js?v=f59028a5';
+import { icon } from '../src/icons.js?v=f59028a5';
+import { frame } from '../src/templates/stage.js?v=f59028a5';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
@@ -24,12 +24,13 @@ const light = () => ({ kind: 'dots' });
 
 /* ---------------------------------------------------------------- the tracker --------------------------------------
    view: { screen: 'list' | 'form' | 'prompt', rows: [ids], extra, cols, sortLabel, form: { subject, category, due },
-           error, empty, mark: [row ids marked overdue], fresh, hotDue, lit: 'list' | 'add' | 'save', off: [capability ids] } */
+           error, empty, mark: [row ids marked overdue], fresh, hotDue, live: 'add' | 'save' (the one real button; every other control is drawn quiet, INT-22), lit: 'list' | 'add' | 'save', off: [capability ids] } */
 function tracker(ctx, view = {}) {
   const A = ctx.content.app;
   const el = h('div', { class: 'm-app', dataset: { screen: view.screen || 'list', lit: view.lit || '', off: (view.off || A.coreOff).join(' ') } });
   const top = h('div', { class: 'm-app-top', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('span', {}, A.name));
-  const add = h('button', { class: 'm-app-add', type: 'button', dataset: { part: 'add', cap: 'create' } }, A.add);
+  const act = (part, text, cap) => view.live === part ? h('button', { class: 'm-app-add', type: 'button', dataset: { part, ...(cap ? { cap } : {}) } }, text) : h('span', { class: 'm-app-quiet', dataset: { part, ...(cap ? { cap } : {}) } }, text);
+  const add = act('add', A.add, 'create');
   const pill = (cap, text) => h('span', { class: 'm-app-chip', dataset: { cap } }, text);
   const rows = (view.rows || A.rows.map((r) => r.id)).map((id) => A.rows.find((r) => r.id === id) || view.extra?.find((r) => r.id === id)).filter(Boolean);
   const cols = view.cols || ['subject', 'category', 'due', 'status'];
@@ -45,7 +46,7 @@ function tracker(ctx, view = {}) {
   const F = view.form || {};
   const field = (k, wide) => h('label', { class: 'm-app-field', dataset: { wide: String(!!wide), bad: String(view.error === k) } }, h('b', {}, A.cols[k]), h('span', { class: 'm-app-input' }, F[k] || ''),
     view.error === k ? h('em', {}, A.error) : null);
-  const save = h('button', { class: 'm-app-add', type: 'button', dataset: { part: 'save' } }, A.save);
+  const save = act('save', A.save);
   const body = view.screen === 'form'
     ? [h('div', { class: 'm-app-hd' }, h('b', {}, A.addTitle), h('span', { class: 'm-app-back' }, A.back)), h('div', { class: 'm-app-form', dataset: { part: 'form' } }, field('subject', true), field('category'), field('due'), h('div', { class: 'm-app-actions' }, save))]
     : [h('div', { class: 'm-app-hd' }, h('b', {}, A.title), h('span', { class: 'm-app-tools' }, view.sortLabel ? h('span', { class: 'm-app-chip m-app-sort' }, view.sortLabel) : null, pill('notify', A.caps.notify), pill('share', A.caps.share), pill('calendar', A.caps.calendar), pill('filter', A.caps.filter), add)),
@@ -83,9 +84,12 @@ export const briefBuild = {
     const card = h('div', { class: 'm-bb-card', 'aria-live': 'polite' });
     const board = h('div', { class: 'm-bb', dataset: { still: String(still(ctx)) } }, lap.wrap, card);
     frame(ctx, 'briefBuild', { kind: 'stage', head: { context: S.context, action: S.lead }, body: board });
+    if (!ctx.revisit && !sent) ctx.zones.main.querySelector('.w-head-tools')?.append(ctx.ghost({ type: 'brief', steps: () => [{ el: send, hold: 900 }], restore: () => {} }).button);
     send.addEventListener('click', () => { sent = true; ctx.flags.set('sent', 1); lap.set(built); built.dataset.fresh = 'true'; paint(); });
     function paint() {
       const all = open.size === S.points.length;
+      const act = ctx.zones.main.querySelector('.w-head-action'); if (act && sent) act.textContent = S.leadSent;
+      if (sent) ctx.zones.main.querySelector('.w-head-tools .w-showme')?.remove();
       dots.forEach((d, i) => { d.dataset.open = String(open.has(S.points[i].id)); d.dataset.now = String(S.points[i].id === now); });
       const t = S.points.find((x) => x.id === now);
       card.dataset.state = !sent ? 'before' : all && !t ? 'key' : t ? 'point' : 'ask';
@@ -94,7 +98,6 @@ export const briefBuild = {
           : all ? [h('p', { class: 'm-bb-key' }, S.keyLine)] : [h('p', { class: 'm-bb-big' }, S.ask)]));
       if (all) done(ctx); else ctx.need(sent ? S.needPoints : S.needSend);
     }
-    if (!ctx.revisit && !sent) ctx.ghost({ type: 'open', steps: () => [{ el: send, tap: () => {}, hold: 900 }], restore: () => {} });
     paint();
   },
 };
@@ -121,8 +124,11 @@ export const trackerName = {
       });
       return btn;
     });
-    const side = h('div', { class: 'm-side' }, line, h('div', { class: 'm-tn-opts', role: 'group' }, opts), fb, more);
-    frame(ctx, 'trackerName', { kind: 'stage', head: { context: S.context, action: S.lead }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
+    const side = h('div', { class: 'm-side m-side-card' }, line, h('div', { class: 'm-tn-opts', role: 'group' }, opts), fb, more);
+    // the hand passes beside the three answers and presses none of them
+    const beside = (el, below) => () => { const r = el.getBoundingClientRect(); return { x: r.right - 40, y: below ? r.bottom + 12 : r.top - 8 }; };
+    const g = !ctx.revisit && !ans.length ? ctx.ghost({ type: 'name', chip: ctx.ui.ghost.pickOne, steps: () => [{ point: beside(opts[0]), from: 'above', sweep: true, hold: 60 }, { point: beside(opts[2], true), sweep: true, slow: true, hold: 1100 }] }) : null;
+    frame(ctx, 'trackerName', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
     more.addEventListener('click', () => { k += 1; paint(); });
     function paint() {
       const r = R[k], a = ans[k] || (ctx.revisit ? r.correct : null);
@@ -161,7 +167,8 @@ export const trackerTiers = {
       return b;
     });
     const side = h('div', { class: 'm-side' }, h('div', { class: 'm-tt-list' }, togs), h('div', { class: 'm-tt-foot' }, check, fb), key);
-    frame(ctx, 'trackerTiers', { kind: 'stage', head: { context: S.context, action: S.lead }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
+    const g = !ctx.revisit && !st.off.length && !st.checks ? ctx.ghost({ type: 'switch', steps: () => [{ el: togs[1].querySelector('i'), hold: 900 }], restore: () => {} }) : null;
+    frame(ctx, 'trackerTiers', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
     const wrong = () => C.filter((c) => (c.tier === 'core') === st.off.includes(c.id));
     check.addEventListener('click', () => {
       const w = wrong();
@@ -174,12 +181,11 @@ export const trackerTiers = {
     });
     function paint() {
       const fin = st.checks >= 2;
-      lap.set(tracker(ctx, { off: st.off }).el);
+      const app = tracker(ctx, { off: st.off }).el; app.dataset.trial = String(!fin); lap.set(app); // (until the end a switched-off part stays in its place, struck through, so the learner sees what went)
       togs.forEach((b, i) => { const on = !st.off.includes(C[i].id); b.setAttribute('aria-checked', String(on)); b.disabled = fin; b.querySelector('em').textContent = fin ? S.tierNames[C[i].tier] : ''; b.dataset.tier = fin ? C[i].tier : ''; });
-      check.hidden = fin; check.disabled = !st.off.length; key.hidden = !fin;
+      check.hidden = fin; check.disabled = !st.off.length; check.textContent = st.off.length ? S.check : S.checkWait; key.hidden = !fin;
       if (fin) done(ctx); else ctx.need(S.need);
     }
-    if (!ctx.revisit && !st.off.length && !st.checks) ctx.ghost({ type: 'open', steps: () => [{ el: togs[1], tap: () => {}, hold: 900 }], restore: () => {} });
     paint();
   },
 };
@@ -201,7 +207,8 @@ export const trackerField = {
     });
     const key = h('p', { class: 'm-key', hidden: true }, S.keyLine);
     const side = h('div', { class: 'm-side' }, h('div', { class: 'm-tf-card' }, h('b', {}, S.field.name), h('small', {}, S.field.typeLabel), h('div', { class: 'm-tf-seg', role: 'radiogroup', 'aria-label': S.field.typeLabel }, btns)), note, key);
-    frame(ctx, 'trackerField', { kind: 'stage', head: { context: S.context, action: S.lead }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
+    const g = !ctx.revisit && !cur ? ctx.ghost({ type: 'type', steps: () => [{ el: btns[0], hold: 900 }], restore: () => {} }) : null;
+    frame(ctx, 'trackerField', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
     function paint() {
       const t = T.find((x) => x.id === cur);
       btns.forEach((b, i) => b.setAttribute('aria-checked', String(T[i].id === cur)));
@@ -210,7 +217,6 @@ export const trackerField = {
       const all = seen.size === T.length; key.hidden = !all;
       if (all) done(ctx); else ctx.need(S.need);
     }
-    if (!ctx.revisit && !cur) ctx.ghost({ type: 'open', steps: () => [{ el: btns[0], tap: () => {}, hold: 900 }], restore: () => {} });
     paint();
   },
 };
@@ -226,13 +232,14 @@ export const trackerRun = {
     const lap = laptop(ctx, h('div'));
         const list = h('ol', { class: 'm-tr-list' });
     const foot = h('div', { class: 'm-tr-foot', 'aria-live': 'polite' });
-    frame(ctx, 'trackerRun', { kind: 'stage', head: { context: S.context, action: S.lead }, body: h('div', { class: 'm-two' }, lap.wrap, h('div', { class: 'm-side' }, list, foot)) });
+    const g = !ctx.revisit && !st.tried ? ctx.ghost({ type: 'run', steps: () => [{ el: lap.scr.querySelector('.m-app-add'), hold: 900 }], restore: () => {} }) : null;
+    frame(ctx, 'trackerRun', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, h('div', { class: 'm-side' }, list, foot)) });
     const btn = (label, cls, fn) => { const b = h('button', { class: cls, type: 'button' }, label); b.addEventListener('click', fn); return b; };
     function paint() {
       const k = st.v.length, running = k < C.length;
       const c = running ? C[k] : null;
       const view = running ? (st.tried > k ? c.after : c.before) : st.retest ? S.fix.options.find((o) => o.id === st.fix).fixed : C[C.length - 1].after;
-      const app = tracker(ctx, view);
+      const app = tracker(ctx, running && st.tried <= k && c.before.lit ? { ...view, live: c.before.lit } : view);
       lap.set(app.el);
       const target = running && st.tried <= k ? (c.before.lit === 'add' ? app.add : c.before.lit === 'save' ? app.save : null) : null;
       const go = () => { st.tried = k + 1; save(); paint(); };
@@ -279,10 +286,11 @@ export const ownPrompt = {
     const copy = h('button', { class: 'm-btn m-btn-main', type: 'button', dataset: { action: 'copyPrompt' } }, icon('file-check', { size: 18 }), h('span', {}, S.copy));
     copy.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(text()); } catch { /* (a blocked clipboard: the blocks stay selectable) */ }
-      said.textContent = S.copied; ctx.flags.set('copied', 1);
+      said.textContent = S.blocks.some((b) => b.rows.some((r) => val(r.q) === S.empty)) ? S.copiedEmpty : S.copied; ctx.flags.set('copied', 1);
       ctx.answer({ trackingId: S.tracking[0].id, response: 'a', result: 'neutral' }); done(ctx);
     });
-    frame(ctx, 'ownPrompt', { kind: 'stage', head: { context: S.context, action: S.lead }, body: h('div', { class: 'm-op' }, h('div', { class: 'm-op-win' }, h('div', { class: 'm-app-top', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('span', {}, P.title)), h('div', { class: 'm-op-blocks' }, blocks)), h('div', { class: 'm-sp-act' }, copy, said)) });
+    const g = !ctx.revisit && !ctx.flags.get('copied') ? ctx.ghost({ type: 'copy', steps: () => [{ el: copy, hold: 900 }], restore: () => {} }) : null;
+    frame(ctx, 'ownPrompt', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-op' }, h('div', { class: 'm-op-win' }, h('div', { class: 'm-app-top', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('span', {}, S.windowTitle)), h('div', { class: 'm-op-blocks' }, blocks)), h('div', { class: 'm-sp-act' }, copy, said)) });
     if (ctx.revisit || ctx.flags.get('copied')) done(ctx); else ctx.need(S.need);
   },
 };
@@ -299,12 +307,13 @@ export const packPage = {
     const paper = h('div', { class: 'm-sp-paper m-pk-paper' }, h('div', { class: 'm-sp-top' }, h('b', {}, P.title), h('span', { class: 'm-sp-idea' }, ctx.store.get(P.ideaKey) || P.ideaFallback)),
       P.questions.map((q) => h('div', { class: 'm-pk-row', dataset: { empty: String(!val(q)) } }, h('span', { class: 'm-sp-n', 'aria-hidden': 'true' }, String(q.n)), h('p', {}, h('b', {}, q.label + ' '), val(q) || S.empty))));
     const said = h('span', { class: 'm-sp-saved', 'aria-live': 'polite' });
-    const copy = h('button', { class: 'm-btn', type: 'button', dataset: { action: 'copyPage' } }, icon('file-check', { size: 18 }), h('span', {}, S.copy));
-    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text()); } catch { /* selectable text stays */ } said.textContent = S.copied; });
-    const open = h('a', { class: 'm-btn m-btn-main m-pk-open', href: ctx.content.links.homework, target: '_blank', rel: 'noopener' }, h('span', {}, S.open), icon('external-link', { size: 18 }));
+    const copy = h('button', { class: 'm-btn m-btn-main', type: 'button', dataset: { action: 'copyPage' } }, icon('file-check', { size: 18 }), h('span', {}, S.copy));
+    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text()); } catch { /* selectable text stays */ } said.textContent = S.copied; copy.classList.remove('m-btn-main'); open.classList.add('m-btn-main'); });
+    const open = h('a', { class: 'm-btn m-pk-open', href: ctx.content.links.homework, target: '_blank', rel: 'noopener' }, h('span', {}, S.open), icon('external-link', { size: 18 }));
     open.addEventListener('click', () => { ctx.flags.set('opened', 1); done(ctx); });
-    const side = h('div', { class: 'm-side' }, h('ol', { class: 'm-pk-steps' }, S.steps.map((s) => h('li', {}, s))), h('div', { class: 'm-sp-act' }, copy, said), open, h('p', { class: 'm-sp-note' }, S.note));
-    frame(ctx, 'packPage', { kind: 'stage', head: { context: S.context, action: S.lead }, body: h('div', { class: 'm-two m-pk' }, paper, side) });
+    const side = h('div', { class: 'm-side' }, h('div', { class: 'm-sp-act' }, copy, said), open, h('p', { class: 'm-pk-then' }, S.stepsTitle), h('ul', { class: 'm-pk-steps' }, S.steps.map((s) => h('li', {}, s))), h('p', { class: 'm-sp-note' }, S.note));
+    const g = !ctx.revisit && !ctx.flags.get('opened') ? ctx.ghost({ type: 'copyPage', steps: () => [{ el: copy, hold: 900 }], restore: () => {} }) : null;
+    frame(ctx, 'packPage', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two m-pk' }, paper, side) });
     if (ctx.revisit || ctx.flags.get('opened')) done(ctx); else ctx.need(S.need);
   },
 };
@@ -337,7 +346,8 @@ export const coachReview = {
       return row;
     });
     const body = h('div', { class: 'm-cr' }, h('div', { class: 'm-cr-row1' }, btn), h('p', { class: 'm-cr-or' }, S.or), h('ol', { class: 'm-cr-list' }, rows));
-    frame(ctx, 'coachReview', { kind: 'panel', panel: 'light', head: { context: S.context }, body });
+    const g = !ctx.revisit && !ctx.flags.get('asked') && !Object.keys(ans).length ? ctx.ghost({ type: 'coach', steps: () => [{ el: btn, hold: 900 }], restore: () => {} }) : null;
+    frame(ctx, 'coachReview', { kind: 'panel', panel: 'light', head: { context: S.context, tools: g ? g.button : null }, body });
     btn.addEventListener('click', () => {
       const l = document.querySelector('.w-coach-launcher');
       if (l && l.getAttribute('aria-expanded') !== 'true') l.click();
