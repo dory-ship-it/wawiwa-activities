@@ -14,9 +14,9 @@
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. The ground is the screen's own (content): light dots or the chapter photo, dark and blurred.
 
-import { h, reducedMotion } from '../src/util.js?v=f59028a5';
-import { icon } from '../src/icons.js?v=f59028a5';
-import { frame } from '../src/templates/stage.js?v=f59028a5';
+import { h, reducedMotion } from '../src/util.js?v=df9db7b0';
+import { icon } from '../src/icons.js?v=df9db7b0';
+import { frame } from '../src/templates/stage.js?v=df9db7b0';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
@@ -58,9 +58,13 @@ function tracker(ctx, view = {}) {
 // (24 Dec 2026; it was a cropped laptop photo); `screen` may be any element (the prompt box in O3)
 function laptop(ctx, screenEl) {
   const scr = h('div', { class: 'm-lap-screen' }, screenEl);
-  const wrap = h('figure', { class: 'm-lap' }, scr, h('figcaption', { class: 'm-lap-ex' }, ctx.content.app.example));
+  const wrap = h('div', { class: 'm-lap' }, scr); // (no "Example screen" line: Noy, 24 Dec 2026)
   return { wrap, scr, set: (el) => scr.replaceChildren(el) };
 }
+
+// B4 (kit voices): the photo zooms in on arrival and the ring is measured during that zoom, so it lands beside the face.
+// Once the zoom ends, a resize makes the kit measure again. Take this out when the kit does it (24 Dec 2026).
+if (typeof document !== 'undefined') document.addEventListener('animationend', (e) => { if (e.animationName === 'w-push' && document.querySelector('.w-vc')) window.dispatchEvent(new Event('resize')); });
 
 /* ---------------------------------------------------------------- briefBuild (O3) ---------------------------------- */
 export const briefBuild = {
@@ -85,11 +89,18 @@ export const briefBuild = {
     const board = h('div', { class: 'm-bb', dataset: { still: String(still(ctx)) } }, lap.wrap, card);
     frame(ctx, 'briefBuild', { kind: 'stage', head: { context: S.context, action: S.lead }, body: board });
     if (!ctx.revisit && !sent) ctx.zones.main.querySelector('.w-head-tools')?.append(ctx.ghost({ type: 'brief', steps: () => [{ el: send, hold: 900 }], restore: () => {} }).button);
-    send.addEventListener('click', () => { sent = true; ctx.flags.set('sent', 1); lap.set(built); built.dataset.fresh = 'true'; paint(); });
+    send.addEventListener('click', () => { sent = true; ctx.flags.set('sent', 1); lap.set(built); built.dataset.fresh = 'true'; paint(); showDots(2000); });
+    // after Send the hand goes over the four points, one by one, and opens none (Noy, 24 Dec 2026)
+    let g2 = null;
+    function showDots(delay) {
+      if (ctx.revisit || open.size) return;
+      g2 = ctx.ghost({ type: 'briefDots', delay, steps: () => dots.map((d) => ({ el: d, act: false, hold: 500 })), restore: () => {} });
+      ctx.zones.main.querySelector('.w-head-tools')?.append(g2.button);
+    }
     function paint() {
       const all = open.size === S.points.length;
       const act = ctx.zones.main.querySelector('.w-head-action'); if (act && sent) act.textContent = S.leadSent;
-      if (sent) ctx.zones.main.querySelector('.w-head-tools .w-showme')?.remove();
+      if (sent) { ctx.zones.main.querySelector('.w-head-tools .w-showme')?.remove(); g2?.cancel(); }
       dots.forEach((d, i) => { d.dataset.open = String(open.has(S.points[i].id)); d.dataset.now = String(S.points[i].id === now); });
       const t = S.points.find((x) => x.id === now);
       card.dataset.state = !sent ? 'before' : all && !t ? 'key' : t ? 'point' : 'ask';
@@ -99,6 +110,7 @@ export const briefBuild = {
       if (all) done(ctx); else ctx.need(sent ? S.needPoints : S.needSend);
     }
     paint();
+    if (sent) showDots(null);
   },
 };
 

@@ -26,8 +26,6 @@
 /* ---------- the app's window (laptop()): a card on the ground, as in the two films ---------- */
 .m-lap { position: relative; margin: 0; width: 640px; }
 .m-lap-screen { height: 364px; overflow: hidden; border-radius: 14px; background: var(--wl-white); box-shadow: 0 12px 30px rgba(22, 41, 58, .2); }
-.m-lap-ex { margin-top: 6px; text-align: right; font: 600 13px/1.4 var(--wl-font-ui); color: var(--wl-text-2); }
-.w-stage[data-ground="darkblur"] .m-lap-ex { color: var(--wl-white); }
 
 /* ---------- the request tracker (tracker()) ---------- */
 .m-app { height: 100%; background: var(--wl-white); color: var(--wl-ink); font: 400 16px/1.3 var(--wl-font-ui); }
@@ -240,6 +238,8 @@
 /* last-step (D5): the page is full, so the box keeps the kit's own height */
 .w-stage[data-styles~="last-step"] .w-oc-long { min-height: 84px; }
 .w-stage[data-styles~="flag-clear"] .w-board-flags { margin-top: 14px; }
+/* the specification card is solid: its side is navy, never see-through (LAY-25; Noy, 24 Dec 2026) */
+.w-stage[data-styles~="whole-lines"] .w-oc-side { background: var(--wl-o1-ground); }
 /* first-step (O5): the first step's own box is the field itself; the kit's line above it kept saying "Not named yet" after Save */
 .w-stage[data-styles~="first-step"] .w-oc-pain { display: none; }
 /* clear-roles (B4): the two answers look like buttons, not like switched-off ones */

@@ -499,7 +499,6 @@
     "late": "Overdue",
     "noSubject": "(no subject)",
     "error": "Add a subject to save",
-    "example": "Example screen, made for this lesson",
     "cols": {
       "subject": "Subject",
       "category": "Category",
@@ -1770,10 +1769,10 @@
             430
           ],
           "head": [
-            290,
-            296
+            300,
+            290
           ],
-          "ring": 130
+          "ring": 150
         },
         {
           "id": "priya",
@@ -1784,10 +1783,10 @@
             430
           ],
           "head": [
-            436,
-            300
+            440,
+            302
           ],
-          "ring": 130
+          "ring": 124
         },
         {
           "id": "tom",
@@ -1798,10 +1797,10 @@
             430
           ],
           "head": [
-            896,
-            284
+            902,
+            292
           ],
-          "ring": 130
+          "ring": 132
         },
         {
           "id": "lucas",
@@ -1813,9 +1812,9 @@
           ],
           "head": [
             1122,
-            276
+            288
           ],
-          "ring": 170
+          "ring": 192
         }
       ],
       "lines": [
@@ -1839,7 +1838,7 @@
           "text": "We miss requests because there is no single place that collects what the team has to handle.",
           "role": "moment",
           "bubble": [
-            474,
+            506,
             84
           ],
           "tail": 24,

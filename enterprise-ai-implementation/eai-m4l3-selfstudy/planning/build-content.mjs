@@ -16,7 +16,7 @@ const COVER = photo('assets/img/o1-course-cover.jpg', '70% 40%', 'Implementor co
 const app = {
   name: 'Request tracker', title: 'Requests', add: 'Add request', addTitle: 'Add request', back: 'Back to the list', save: 'Save', edit: 'Edit',
   caps: { filter: 'Filter', notify: 'Notify', share: 'Share', calendar: 'Calendar' }, coreOff: ['edit', 'status', 'filter', 'notify', 'share', 'calendar'], late: 'Overdue', noSubject: '(no subject)', error: 'Add a subject to save',
-  example: 'Example screen, made for this lesson',
+  
   cols: { subject: 'Subject', category: 'Category', due: 'Due date', priority: 'Priority', status: 'Status' },
   statuses: ['Open', 'In progress', 'Done'],
   rows: [
