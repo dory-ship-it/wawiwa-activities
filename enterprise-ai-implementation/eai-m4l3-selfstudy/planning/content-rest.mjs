@@ -1,16 +1,16 @@
-// EAI M4 L3: the screens around the seven first samples, and the lesson's chapters (planning/build-content.mjs merges
-// them; the samples O3, B5, C2, C5, D1, E1, E3 stay in that file). Board: planning/BOARD.md with the swaps of
+// EAI M4 L3: the screens around the first samples, and the lesson's chapters (planning/build-content.mjs merges
+// them; the samples O3, C2, C5, D1, E1, E3 stay in that file). Board: planning/BOARD.md with the swaps of
 // planning/HANDOFF.md (22 Dec 2026): each screen judged for itself, the photo behind only where it fits the content.
 export function rest({ P, track, photo, TRACKER, COVER }) {
   const choice = (id, correct, bloom = 'Understand') => ({ id, type: 'choice', correctResponse: correct, scored: true, bloom, result: 'graded' });
   const tip = (kind, t) => ({ coach: { kind, tip: t }, hint: t });
   const PH = {
     ch1: photo('assets/img/ch1-dusk-laptop.jpg', '75% 55%', 'New, see assets/img/prompts/chapters.txt', { place: 'left-middle' }),
-    ch2: photo('assets/img/ch2-requests.jpg', '72% 40%', 'New, see assets/img/prompts/chapters.txt', { place: 'left-middle' }),
-    ch3: photo('assets/img/ch3-list.jpg', '70% 50%', 'New, see assets/img/prompts/chapters.txt', { place: 'left-middle' }),
-    ch4: photo('assets/img/ch4-checklist.jpg', '70% 55%', 'New, see assets/img/prompts/chapters.txt', { place: 'left-middle' }),
-    ch5: photo('assets/img/page-desk.jpg', '60% 50%', 'New, see assets/img/prompts/page-desk.txt', { place: 'left-middle' }),
-    ch6: photo('assets/img/ch6-handover-cool.jpg', '70% 55%', 'New, see assets/img/prompts/chapters.txt', { place: 'left-middle' }),
+    ch2: photo('assets/img/ch2-desk-phone.jpg', '80% 60%', 'New, see assets/img/prompts/kitfit.txt', { place: 'left-middle' }),
+    ch3: photo('assets/img/ch3-one-card.jpg', '80% 45%', 'New, see assets/img/prompts/kitfit.txt', { place: 'left-middle' }),
+    ch4: photo('assets/img/ch4-clipboard.jpg', '60% 50%', 'New, see assets/img/prompts/kitfit.txt', { place: 'left-middle' }),
+    ch5: photo('assets/img/ch5-page-lamp.jpg', '80% 60%', 'New, see assets/img/prompts/kitfit.txt', { place: 'left-middle' }),
+    ch6: photo('assets/img/ch6-folder.jpg', '70% 50%', 'New, see assets/img/prompts/kitfit.txt', { place: 'left-middle' }),
     team: photo('assets/img/b4-team-table.jpg', '50% 50%', 'New, see assets/img/prompts/chapters.txt'),
   };
   const opener = (id, ch, n, title, lead, icon, ph, src) => ({ id, chapter: ch, template: 'opener', presentation: true, step: { verb: 'Read', icon: 'learn' }, ...tip('idea', lead),
@@ -21,13 +21,19 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
     options: options.map(([label, correct, feedback], i) => ({ id: 'abcd'[i], label, correct, feedback })), advance: 'after-correct',
     ground: { kind: 'darkblur', tone: 'soft' }, photo: ph,
     tracking: [{ ...choice(`${P}${id}_1`, 'abcd'[options.findIndex((o) => o[1])], 'Apply'), scored: !!taughtBy }], ...(taughtBy ? { taughtBy } : {}), sources: [src] });
-  const FIG = {"O5":["page-desk.jpg","62% 45%"],"C4":["ch3-list.jpg","80% 55%"],"C6":["laptop-desk.jpg","50% 60%"],"D2":["ch4-checklist.jpg","78% 62%"],"D5":["ch4-checklist.jpg","18% 60%"]}; // the picture beside each writing screen
-  const spec = (id, ch, title, context, lead, open, need, extra = {}) => ({ id, chapter: ch, template: 'specPage', step: { verb: 'Write', icon: 'write' },
-    ...tip('own', extra.tip || 'Write about your own idea. One full sentence is enough for each answer.'), instruction: title, context, lead, open,
-    example: { button: 'See an example', title: 'The request tracker', lines: open.map((n) => ({ n, text: TRACKER[n] })) },
-    note: extra.note || 'Dummy data, nothing personal.', need, ground: { kind: 'dots' }, photo: false, ...(extra.screen || {}),
-    ...(FIG[id] ? { figure: { src: `assets/img/${FIG[id][0]}`, position: FIG[id][1] } } : {}),
-    tracking: open.map((n, i) => track(`${P}${id}_${i + 1}`)), sources: extra.sources || [] });
+  const card = {
+    title: 'My specification', back: 'Back to your specification', painLabel: 'Your idea', painFallback: 'Not named yet',
+    steps: [{ id: 'idea', label: 'Your idea', rows: ['idea'] }, { id: 'who', label: 'Who and why', rows: ['q1', 'q2'] }, { id: 'scenario', label: 'One scenario', rows: ['q3', 'q4'] },
+      { id: 'minimum', label: 'The minimum', rows: ['q5', 'q6'] }, { id: 'data', label: 'The data', rows: ['q7'] }, { id: 'checks', label: 'The checks', rows: ['q8'] }],
+    rows: [['idea', 'Your idea, in a few words', 'IDEA'], ['q1', 'Who it is for', 'Q1'], ['q2', 'The problem', 'Q2'], ['q3', 'What has to change', 'Q3'], ['q4', 'The main scenario', 'Q4'],
+      ['q5', 'The minimum', 'Q5'], ['q6', 'What they see and do', 'Q6'], ['q7', 'The information', 'Q7'], ['q8', 'How we know it works', 'Q8']].map(([id, label, k]) => ({ id, label, store: P + k })),
+    saveNote: 'Your page is saved through the lesson. At the end you copy it for your home practice.',
+  };
+  const spec = (id, ch, cardStep, title, intro, fill, extra = {}) => ({ id, chapter: ch, template: 'caseCard', variant: 'build', cardStep, styles: ['whole-lines'], step: { verb: 'Write', icon: 'write' },
+    ...tip('own', extra.tip), instruction: title, intro,
+    fill: fill.map(([row, placeholder, maxLength, kind = 'long'], i) => ({ row, kind, maxLength, placeholder, trackingId: `${P}${id}_${i + 1}` })),
+    note: extra.note ?? 'Dummy data, nothing personal.', save: 'save', feedback: { saved: 'Saved on your page.', empty: 'Write an answer first. One full sentence is enough.' },
+    ground: { kind: 'darkblur' }, ...(extra.photo ? { photo: extra.photo } : {}), tracking: fill.map((f, i) => track(`${P}${id}_${i + 1}`)), sources: extra.sources });
   // The two films. `src` is the hosted file link (stage 06, section 6a); while it is empty the screen plays the placeholder.
   const FILMS = {
     C1: { file: 'm4l3-c1-v1', src: 'https://player.vimeo.com/progressive_redirect/playback/1257776402/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=3e315d2c1b234ad4fcacf322b8d458bc09a54e31b2258a7aab194feae11dcf1d' },
@@ -48,13 +54,11 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
       stage: { top: { kind: 'line', text: 'Take the last line of your Lesson 2 record.' }, bottom: { kind: 'privacy', icon: 'shield', text: 'No names or identifying details.', action: 'save' } },
       fields: [{ id: 'decided', label: 'It decided', placeholder: 'A field, a default, a screen you never asked for', maxLength: 140, multiline: true, demo: 'It sorted the list by the date each request was added', store: `${P}DECIDED`, trackingId: `${P}O4_1` }],
       saveWhenFilled: true, feedback: { saved: 'Saved. Keep it in mind: in a minute you will see which part of your brief left it open.', empty: 'Write one thing first. Not sure? A list order nobody asked for.' },
-      advance: 'after-save', ground: { kind: 'half', side: 'left', size: 'narrow' }, photo: photo('assets/img/laptop-desk.jpg', '50% 50%', 'New, see assets/img/prompts/laptop-desk.txt'),
+      advance: 'after-save', ground: { kind: 'darkblur' }, photo: COVER,
       tracking: [track(`${P}O4_1`)], sources: ['M4 L3 deck slide 2 notes (one thing the platform decided unasked, kept for slide 9)', 'M4 L2 home practice, item 4'] },
-    { ...spec('O5', 'ch0', 'This page is what you leave with', 'Your specification', 'Eight answers, one page. Start by naming one idea.', [], 'Name your idea, then save',
-      { tip: 'Pick one idea only. A process you mapped in Module 1 or 2 is a good one.', note: 'One idea only. Dummy data, nothing personal.',
-        screen: { example: undefined, ideaField: { label: 'Your idea, in a few words', placeholder: 'For example: leave requests in one place', trackingId: `${P}O5_1` }, showAll: true },
+    spec('O5', 'ch0', 'idea', 'This page is what you leave with', 'Eight answers, one page. Start by naming one idea.', [['idea', 'Example: leave requests in one place', 60, 'text']],
+      { tip: 'Pick one idea only. A process you mapped in Module 1 or 2 is a good one.', note: 'One idea only. Dummy data, nothing personal.', photo: COVER,
         sources: ['M4 L3 deck slide 3 (the deliverable), slide 7 notes (the whole specification fits on one page), slide 10 (eight questions), slide 21 (choose one idea)'] }),
-      tracking: [track(`${P}O5_1`)] },
 
     // ------------------------------------------------------------ 1 Who decides
     opener('W1', 'ch1', 1, 'Who decides', 'If you do not decide, the build tool fills the gaps by itself.', 'pointer', PH.ch1, 'M4 L3 deck slide 4'),
@@ -74,21 +78,20 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
     { id: 'A2', chapter: 'ch1', template: 'explorer', variant: 'tiles', layout: 'tiles', styles: ['four-cards'], step: { verb: 'Explore', icon: 'explore' }, ...tip('idea', 'Flip all four. They describe the same request tracker in four different ways.'),
       instruction: 'Four words that are not the same thing', lead: 'Flip each one to see it on the request tracker.', ghost: { type: 'open' }, advance: 'after-all-opened',
       tiles: [
-        { n: 1, icon: 'guess', title: 'Idea', back: 'What could be built: "a request tracker".', photo: { src: 'assets/img/ch1-dusk-laptop.jpg', position: '82% 70%' } },
-        { n: 2, icon: 'flag', title: 'Problem', back: 'What does not work, for someone: "we miss requests".', photo: { src: 'assets/img/ch2-requests.jpg', position: '88% 30%' } },
-        { n: 3, icon: 'arrows', title: 'Value hypothesis', back: 'Why it might help: one list, so nothing gets missed.', photo: { src: 'assets/img/b4-team-table.jpg', position: '30% 45%' } },
-        { n: 4, icon: 'file-check', title: 'Product', back: 'The concrete thing you build: a list and an add form.', photo: { src: 'assets/img/laptop-desk.jpg', position: '50% 55%' } },
+        { n: 1, icon: 'guess', title: 'Idea', back: 'What could be built: "a request tracker".', photo: { src: 'assets/img/a2-idea.jpg', position: '50% 50%' } },
+        { n: 2, icon: 'flag', title: 'Problem', back: 'What does not work, for someone: "we miss requests".', photo: { src: 'assets/img/a2-problem.jpg', position: '50% 50%' } },
+        { n: 3, icon: 'arrows', title: 'Value hypothesis', back: 'Why it might help: one list, so nothing gets missed.', photo: { src: 'assets/img/a2-value.jpg', position: '50% 50%' } },
+        { n: 4, icon: 'file-check', title: 'Product', back: 'The concrete thing you build: a list and an add form.', photo: { src: 'assets/img/a2-product.jpg', position: '50% 50%' } },
       ],
       keyLine: 'A feature is value only if it solves a defined problem.',
       ground: { kind: 'dots' }, photo: false, tracking: [], sources: ['M4 L3 deck slide 5 (four distinctions and its foot line); the tracker lines from slides 13 and 15'] },
-    { id: 'A3', chapter: 'ch1', template: 'keyParts', presentation: true, step: { verb: 'Read', icon: 'learn' }, ...tip('idea', 'A prompt is used once. The page stays true across every prompt you write.'),
+    { id: 'A3', chapter: 'ch1', template: 'deliverable', presentation: true, step: { verb: 'Read', icon: 'learn' }, ...tip('idea', 'A prompt is used once. The page stays true across every prompt you write.'),
       label: 'Key idea', instruction: 'A prompt is for now. A specification stays',
       parts: [
-        { id: 'prompt', title: 'A prompt', text: 'What to build now. You will write many.', case: '"Add a filter by status."' },
-        { id: 'spec', title: 'A specification', text: 'For whom, why, how, and what not.', case: '"Every request lands in one list."' },
-        { id: 'stop', title: 'Stopping', text: 'The cheapest part of the build.', case: 'Less rebuilding.' },
+        { id: 'prompt', icon: 'lightning', title: 'A prompt', text: 'What to build now. You will write many: "Add a filter by status."' },
+        { id: 'spec', icon: 'file-check', title: 'A specification', text: 'For whom, why, how, and what not: "Every request lands in one list."' },
       ],
-      caseToggle: 'Show it on the tracker', caseLabel: 'Tracker', ground: { kind: 'darkblur' }, photo: PH.ch1, tracking: [],
+      foot: { icon: 'flag', text: 'Stopping to write it is the cheapest part of the build.' }, ground: { kind: 'darkblur' }, photo: PH.ch1, tracking: [],
       sources: ['M4 L3 deck slide 6 (prompt, specification, "stopping is not a delay") and slide 7 (more precision, less rebuilding, easier to test)'] },
     { id: 'A4', chapter: 'ch1', template: 'decision', variant: 'rounds', layout: 'wide', step: { verb: 'Choose', icon: 'pointer' }, ...tip('practice', 'Ask: will this line still be true after the next prompt?'),
       instruction: 'On the page, or in a prompt?', context: 'Three lines about the request tracker',
@@ -104,21 +107,26 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
 
     // ------------------------------------------------------------ 2 Problem first
     opener('W2', 'ch2', 2, 'Problem first', 'A good problem comes before a good idea.', 'flag', PH.ch2, 'M4 L3 deck slide 8 (the foot line)'),
-    { id: 'B1', chapter: 'ch2', template: 'explorer', variant: 'tiles', layout: 'tiles', styles: ['four-cards'], step: { verb: 'Explore', icon: 'explore' }, ...tip('idea', 'Three questions about the person come before any word about the solution.'),
-      instruction: 'Do not jump straight to features', lead: 'Open them in order. The solution comes last.', ghost: { type: 'open' }, advance: 'after-all-opened', ordered: true,
-      tiles: [
-        { n: 1, icon: 'pointer', title: 'Who', back: 'Who exactly is the person.', photo: { src: 'assets/img/b4-team-table.jpg', position: '74% 38%' } },
-        { n: 2, icon: 'flag', title: 'What hurts', back: 'What does not work for them today.', photo: { src: 'assets/img/ch2-requests.jpg', position: '70% 78%' } },
-        { n: 3, icon: 'arrows', title: 'What changes', back: 'Which outcome they need.', photo: { src: 'assets/img/ch3-list.jpg', position: '85% 50%' } },
-        { n: 4, icon: 'file-check', title: 'Only then', back: 'You start talking about a solution.', photo: { src: 'assets/img/page-desk.jpg', position: '55% 45%' } },
+    { id: 'B1', chapter: 'ch2', template: 'openTable', variant: 'columns', step: { verb: 'Explore', icon: 'explore' }, ...tip('idea', 'Three questions about the person come before any word about the solution.'),
+      instruction: 'Do not jump straight to features', lead: 'Open them in order.',
+      columns: [
+        { id: 'who', n: 1, name: 'Who', count: 'The person', lines: ['Who exactly is it?'] },
+        { id: 'hurts', n: 2, name: 'What hurts', count: 'Today', lines: ['What fails them today?'] },
+        { id: 'changes', n: 3, name: 'What changes', count: 'The outcome', lines: ['Which outcome?'] },
+        { id: 'then', n: 4, name: 'Only then', count: 'The solution', lines: ['Talk about a solution.'] },
       ],
-      keyLine: 'The same move as Module 2, one level down: one process, one user, one product.',
-      ground: { kind: 'darkblur' }, photo: PH.ch2, tracking: [], sources: ['M4 L3 deck slide 8 (the problem space; the Module 2 link)'] },
-    single('B3', 'ch2', 'Who exactly is the tracker for?', 'Question 1. Not everyone: one central person, in their situation.', [
-      ['Everyone in the company', false, 'Everyone is nobody. You cannot name a problem for "everyone".'],
-      ['Team leads', false, 'A job title is a start. Push once more: in which situation?'],
-      ['A team member who gets requests in chat, by email and at the desk, and has to keep track of them', true, 'One person, and how they cope today. Now you can name their problem.'],
-    ], PH.ch2, null, 'M4 L3 deck slide 12 (one central person: situation, context, goal) and its notes (a job title first; push for a situation)', 'one central person'),
+      keyLine: 'As in Module 2: one process, one user, one product.',
+      ground: { kind: 'dots' }, photo: false, tracking: [], sources: ['M4 L3 deck slide 8 (the problem space; the Module 2 link)'] },
+    { id: 'B3', chapter: 'ch2', template: 'decision', variant: 'figure', step: { verb: 'Choose', icon: 'pointer' }, ...tip('practice', 'Read all the answers before you choose. You get one try.'),
+      instruction: 'Who exactly is the tracker for?', context: 'Question 1',
+      figure: { kind: 'people', kicker: 'Not everyone', title: 'One central person, in their situation', total: 20, lit: 1, keep: 1, cols: 5, alt: 'Twenty people, one of them lit', legend: ['the central person', 'everyone else'] },
+      options: [
+        { id: 'a', label: 'Everyone in the company', correct: false, feedback: 'Everyone is nobody. You cannot name a problem for "everyone".' },
+        { id: 'b', label: 'Team leads', correct: false, feedback: 'A job title is a start. Push once more: in which situation?' },
+        { id: 'c', label: 'A team member who gets requests in chat, by email and at the desk, and has to keep track of them', correct: true, feedback: 'One person, and how they cope today. Now you can name their problem.' },
+      ],
+      advance: 'after-correct', ground: { kind: 'darkblur' }, photo: PH.ch2, tracking: [{ ...choice(`${P}B3_1`, 'c', 'Apply'), scored: false }],
+      sources: ['M4 L3 deck slide 12 (one central person: situation, context, goal) and its notes (a job title first; push for a situation)'] },
     { id: 'B4', chapter: 'ch2', template: 'voices', step: { verb: 'Sort', icon: 'sort' }, ...tip('practice', 'Does the line name a thing to build, or a moment where something goes wrong?'),
       instruction: 'Listen: a product, or a moment?', ground: { kind: 'full' }, photo: PH.team,
       people: [
@@ -142,6 +150,11 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
         { id: `${P}B4_2`, type: 'choice', correctResponse: '', scored: false, bloom: 'Apply', result: 'graded', key: 'priya,maya' }],
       taughtBy: 'B1', sources: ['M4 L3 deck slide 13 (weak and precise description; "a situation, not a feature") and its notes (the room rewrites statements out loud)', 'Lines 3 and 4 and the four first names: written for the lesson (BOARD, an addition shown to Noy)'] },
 
+    spec('B5', 'ch2', 'who', 'Write your first two answers', 'One full sentence each. Hard to write means not decided yet.', [
+      ['q1', 'Example: a team member who gets requests in chat, by email and at the desk', 220], ['q2', 'Example: we miss requests, because no single place collects them', 220]],
+      { tip: 'Name one person and the moment something goes wrong for them. Not a product.',
+        sources: ['M4 L3 deck slides 12, 13 (questions 1 and 2) and 21 (full sentences; "that is the answer that is not decided yet")', 'Practice page eai-m4l3-class (one idea only, dummy data, nothing personal)'] }),
+
     // ------------------------------------------------------------ 3 One scenario
     opener('W3', 'ch3', 3, 'One scenario', 'One short story beats ten features.', 'arrows', PH.ch3, 'M4 L3 deck slide 14'),
     film('C1', 'ch3', 'one request, start to finish', 'One request, start to finish', 'C1', 61, '1:01', [
@@ -156,17 +169,21 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
       ['Get a reminder before the meeting', false, 'A reminder needs bookings first. It supports the story, it is not the story.'],
       ['Book a room and see the booking in the list', true, 'This is the story the product exists for. The rest can wait.'],
     ], PH.ch3, 'C1', 'M4 L3 deck slide 14 (one main scenario) and its notes ("which one would they keep if the other two were impossible")'),
-    spec('C4', 'ch3', 'Write what changes, and your one scenario', 'Your idea, questions 3 and 4', 'More than one scenario means you have not prioritised yet.', [3, 4], 'Write both answers, then save',
+    spec('C4', 'ch3', 'scenario', 'Write what changes, and your one scenario', 'More than one scenario means you have not prioritised yet.', [
+      ['q3', 'Example: every request lands in one list', 200], ['q4', 'Example: open the list, add a request, see it in the list', 260]],
       { tip: 'Question 4 is one story, start to finish: the user comes in, does one thing, gets value.', sources: ['M4 L3 deck slide 14 (outcome and one main scenario)'] }),
-    spec('C6', 'ch3', 'Write your minimum, and what the user does', 'Your idea, questions 5 and 6', 'Say what is outside this version too. That is a decision.', [5, 6], 'Write both answers, then save',
-      { tip: 'In answer 5 write what this version cannot do without, then what is outside it.', sources: ['M4 L3 deck slides 16 (the MVP; out of scope is a decision) and 17 (screens and actions)'] }),
+    spec('C6', 'ch3', 'minimum', 'Write your minimum, and what the user does', 'Say what is outside this version too. That is a decision.', [
+      ['q5', 'Example: create a request and view it. Not now: filters, sharing', 220], ['q6', 'Example: request list, Add request, the required fields, Save', 260]],
+      { tip: 'First write what this version cannot do without, then what is outside it.', sources: ['M4 L3 deck slides 16 (the MVP; out of scope is a decision) and 17 (screens and actions)'] }),
 
     // ------------------------------------------------------------ 4 Data and checks
     opener('W4', 'ch4', 4, 'Data and checks', 'A product is judged when things do not go to plan.', 'check', PH.ch4, 'M4 L3 deck slide 19'),
-    spec('D2', 'ch4', 'Write your data: the thing, and its fields', 'Your idea, question 7', 'For each field: its type, required or not, its default.', [7], 'Write your answer, then save',
+    spec('D2', 'ch4', 'data', 'Write your data: the thing, and its fields', 'For each field: its type, required or not, its default.', [
+      ['q7', 'Example: a request. Subject: text, required. Due date: a date. Status: a choice, default Open', 260]],
       { tip: 'Name the one thing you track. Then each field with its type, whether it is required, and its default.', sources: ['M4 L3 deck slide 18 (entity, fields; type, required, default)'] }),
-    spec('D5', 'ch4', 'Write checks you can answer yes or no', 'Your idea, question 8', '"Works well" cannot be checked. "Cannot be saved without a name" can.', [8], 'Write your checks, then save',
-      { tip: 'Three to five checks, each a yes or a no. Add one for when things go wrong.', sources: ['M4 L3 deck slide 19 (a good criterion gets a yes or a no; edge cases)', 'Practice page eai-m4l3-class task 04 (its two examples)'] }),
+    spec('D5', 'ch4', 'checks', 'Write checks you can answer yes or no', '"Works well" cannot be checked. "Cannot be saved without a name" can.', [
+      ['q8', 'Example: a request can be created. It cannot be saved without a subject. A past date is marked', 320]],
+      { note: '', tip: 'Three to five checks, each a yes or a no. Add one for when things go wrong.', sources: ['M4 L3 deck slide 19 (a good criterion gets a yes or a no; edge cases)', 'Practice page eai-m4l3-class task 04 (its two examples)'] }),
     { id: 'D6', chapter: 'ch4', template: 'flags', variant: 'map', layout: 'flags', step: { verb: 'Mark', icon: 'flag' }, ...tip('practice', 'Read each answer against its own question: a situation? one scenario? only what cannot wait?'),
       instruction: 'Flag the three answers that fail', lead: 'Three answers on this page fail. Click a card to flag it.', context: 'Someone else\'s page: an inquiry tracker for a small shop',
       dragHelp: 'helpFields', flagLabel: 'Fails', flags: [{ id: 'f1' }, { id: 'f2' }, { id: 'f3' }],
@@ -181,7 +198,7 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
         { n: 8, title: 'Checks', text: 'An inquiry can be added. It appears in the open list', correct: false, feedback: 'Two checks you can answer yes or no. It holds.' },
       ],
       feedbackCorrect: 'All three have the same cure: go back one question and answer it properly.',
-      advance: 'after-all-placed', ground: { kind: 'darkblur' }, photo: PH.ch4,
+      advance: 'after-all-placed', ground: { kind: 'dots' }, photo: false,
       tracking: [{ id: `${P}D6_1`, type: 'choice', correctResponse: '2,4,5', multiple: true, scored: true, bloom: 'Analyze', result: 'graded' }],
       taughtBy: 'C5', sources: ['M4 L3 deck slide 20 (three failures, one cure)', 'The page: written for the lesson on the Hebrew source deck\'s second example, inquiry tracking in a small business (an addition shown to Noy)'] },
 
@@ -194,19 +211,27 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
       ['0:40', 'Why only one? If you change three things and the result improves, you do not know which one did it, and you cannot repeat it.'],
       ['0:49', 'One change, one check, one conclusion.'], ['0:53', 'Only then comes round five, the extensions.'], ['0:57', 'A round you can check is worth more than a leap you cannot.'],
     ], 'M4 L3 deck slides 22, 25, 26 (planning/films.md, film 2)'),
-    single('E4', 'ch5', 'You sent two changes together. The check still fails', 'What do you do next?', [
-      ['Send a third change on top', false, 'Now three changes are mixed. You know even less about what each one does.'],
-      ['Go back, send one change, then test', true, 'One change, one check. Now a result tells you something.'],
-      ['Move on to the extensions', false, 'A failed check stays open. Extensions come only after the core passes.'],
-    ], PH.ch5, 'E2', 'M4 L3 deck slide 26 (why one change at a time)'),
-    { id: 'E5', chapter: 'ch5', template: 'keyParts', presentation: true, step: { verb: 'Read', icon: 'learn' }, ...tip('idea', 'Swap the tracker for any small product: the eight questions stay the same.'),
-      label: 'Another product', instruction: 'The same eight questions on a personal task list',
-      parts: [
-        { id: 'problem', title: 'The problem', text: 'Someone misses what they meant to do.', case: 'No single place collects it.' },
-        { id: 'core', title: 'The core', text: 'Creating a task, and viewing it.', case: 'As in the tracker.' },
-        { id: 'not', title: 'Not now', text: 'Notifications, sharing, a calendar link.', case: 'The same three.' },
+    { id: 'E4', chapter: 'ch5', template: 'decision', variant: 'scene', step: { verb: 'Choose', icon: 'pointer' }, ...tip('practice', 'Read all the answers before you choose. You get one try.'),
+      instruction: 'What do you tell them?', context: 'A check on the build fails',
+      speaker: { photo: { src: 'assets/img/e4-stuck.jpg', position: '50% 30%', alt: 'A man at a laptop, his hands behind his head' }, name: 'Teammate', role: 'the request tracker', line: '"I sent two changes together. The check still fails."' },
+      options: [
+        { id: 'a', label: 'Send a third change on top', correct: false, feedback: 'Now three changes are mixed. You know even less about what each one does.' },
+        { id: 'b', label: 'Go back, send one change, then test', correct: true, feedback: 'One change, one check. Now a result tells you something.' },
+        { id: 'c', label: 'Move on to the extensions', correct: false, feedback: 'A failed check stays open. Extensions come only after the core passes.' },
       ],
-      caseToggle: 'Compare with the tracker', caseLabel: 'Tracker', ground: { kind: 'darkblur', tone: 'soft' }, photo: PH.ch5, tracking: [],
+      advance: 'after-correct', ground: { kind: 'darkblur' }, photo: PH.ch5, tracking: [choice(`${P}E4_1`, 'b', 'Apply')], taughtBy: 'E2', sources: ['M4 L3 deck slide 26 (why one change at a time)'] },
+    { id: 'E5', chapter: 'ch5', template: 'sortDeck', step: { verb: 'Sort', icon: 'sort' }, ...tip('practice', 'Swap the tracker for any small product: the eight questions stay the same.'),
+      instruction: 'Same questions, another product: a personal task list', context: 'Another product', band: 'Drag each line to its place on the page.',
+      columns: [{ id: 'problem', label: 'The problem', sub: 'what goes wrong', icon: 'flag' }, { id: 'core', label: 'The core', sub: 'build it now', icon: 'check' }, { id: 'later', label: 'Not now', sub: 'outside this version', icon: 'list' }],
+      cards: [
+        { n: 1, text: 'Someone misses what they meant to do', column: 'problem', feedback: { correct: 'A moment that goes wrong.', wrong: 'Nothing to build here: it is what goes wrong.' } },
+        { n: 2, text: 'Creating a task', column: 'core', feedback: { correct: 'Without it there is no list.', wrong: 'Without it there is no list: the core.' } },
+        { n: 3, text: 'Notifications', column: 'later', feedback: { correct: 'The scenario finishes without them.', wrong: 'The main scenario finishes without them: not now.' } },
+        { n: 4, text: 'Viewing the task', column: 'core', feedback: { correct: 'The scenario ends here.', wrong: 'The main scenario ends with seeing it: the core.' } },
+        { n: 5, text: 'Sharing', column: 'later', feedback: { correct: 'A personal list works without it.', wrong: 'A personal list works without it: not now.' } },
+        { n: 6, text: 'No single place collects the tasks', column: 'problem', feedback: { correct: 'The cause, as in the tracker.', wrong: 'It is why things get missed: the problem.' } },
+      ],
+      ground: { kind: 'dots' }, photo: false, tracking: [{ id: `${P}E5_1`, type: 'matching', correctResponse: '1.problem,2.core,3.later,4.core,5.later,6.problem', scored: false, bloom: 'Apply', result: 'graded' }], taughtBy: 'C5',
       sources: ['M4 L3 deck slide 27 (the transfer: a personal task list; the frame does not depend on the tool or the type of application)'] },
 
     // ------------------------------------------------------------ 6 Your pack
@@ -262,5 +287,5 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
   const titles = { ch0: 'Opening', ch1: 'Who decides', ch2: 'Problem first', ch3: 'One scenario', ch4: 'Data and checks', ch5: 'Spec to build', ch6: 'Your pack' };
   const photos = { ch0: COVER, ch1: PH.ch1, ch2: PH.ch2, ch3: PH.ch3, ch4: PH.ch4, ch5: PH.ch5, ch6: PH.ch6 };
   const chapters = Object.keys(order).map((id, n) => ({ id, n, title: titles[id], photo: photos[id], screens: order[id], inSlice: true, pauseMarker: null }));
-  return { screens, chapters };
+  return { screens, chapters, card };
 }

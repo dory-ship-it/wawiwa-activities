@@ -1,21 +1,22 @@
 // EAI M4 L3's own screen types (board 22 Dec 2026; round 2 the same day, after Noy's notes on the first samples:
 // "not clear what to do, a lot of text, everything looks the same, blue"). All draw through the kit's frame (frame()).
 //   tracker()      the worked example, the request tracker, drawn once as a small app
-//   laptop()       the app where the learner meets it: on the screen of a laptop on a desk (LAY-41), the scene's photo
+//   laptop()       the app's window, a card on the ground
 //   briefBuild     (O3) the Lesson 2 brief sits in the tool's prompt box; Send; the app builds; four numbered points
 //                  on it open one at a time: what the brief never said
 //   trackerName    (C2) name the lit part: view, component or action (three rounds, one try each)
 //   trackerTiers   (C5) switch off what the first version can live without, then Check (two Checks)
 //   trackerField   (D1) choose the due date's type and watch the list sort
 //   trackerRun     (E3) the acceptance run: do each check in the app, give a verdict, fix one gap, test again
-//   specPage       (B2 ... F3, E5) the learner's object: one page, eight answers; a step shows only its own questions
-//   promptDerive   (E1, F1) the first prompt built from the page, block by block
+//   ownPrompt      (F1) the learner's own first prompt, built from the page
+//   coachReview    (F2), packPage (F4): the page before the build, and the page to hand on
+// The learner's page itself is the kit's caseCard (24 Dec 2026).
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. Every one of these stands on the light dots ground (round 2).
 
-import { h, reducedMotion } from '../src/util.js?v=c88089a5';
-import { icon } from '../src/icons.js?v=c88089a5';
-import { frame } from '../src/templates/stage.js?v=c88089a5';
+import { h, reducedMotion } from '../src/util.js?v=26c474c3';
+import { icon } from '../src/icons.js?v=26c474c3';
+import { frame } from '../src/templates/stage.js?v=26c474c3';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
@@ -52,11 +53,11 @@ function tracker(ctx, view = {}) {
   el.append(top, ...body);
   return { el, add, save, table };
 }
-// the laptop: the photo of the desk, the app on its screen; `screen` may be any element (the prompt box in O3)
+// the app's window: the app as its own card on the ground, as in the two films and as the course's other lessons show an app
+// (24 Dec 2026; it was a cropped laptop photo); `screen` may be any element (the prompt box in O3)
 function laptop(ctx, screenEl) {
-  const A = ctx.content.app;
   const scr = h('div', { class: 'm-lap-screen' }, screenEl);
-  const wrap = h('figure', { class: 'm-lap' }, h('img', { class: 'm-lap-bg', src: A.photo.src, alt: '' }), scr, h('figcaption', { class: 'm-lap-ex' }, A.example));
+  const wrap = h('figure', { class: 'm-lap' }, scr, h('figcaption', { class: 'm-lap-ex' }, ctx.content.app.example));
   return { wrap, scr, set: (el) => scr.replaceChildren(el) };
 }
 
@@ -264,90 +265,6 @@ export const trackerRun = {
   },
 };
 
-/* ---------------------------------------------------------------- specPage: the learner's one-page specification ----
-   content.page: { title, ideaKey, questions: [{ n, label, ask, store, trackingId, placeholder, max, rows }] }
-   screen: { open: [n, ...], example: { button, title, lines: [{ n, text }] }, ideaField, note, need }
-   A step shows only its own questions, large; the eight numbers at the page's head show where the learner is.          */
-export const specPage = {
-  scene: () => 'focus', ground: light,
-  words: (screen, { opt }) => [screen.context, screen.lead, screen.note, ...opt([screen.example?.button, screen.example?.title, ...(screen.example?.lines || []).map((l) => l.text)])].filter(Boolean),
-  mount(ctx) {
-    const S = ctx.screen, P = ctx.content.page;
-    const open = new Set(S.open || []);
-    const Q = P.questions.filter((q) => open.has(q.n));
-    const idea = S.ideaField ? h('input', { class: 'm-sp-in m-sp-idea-in', type: 'text', maxLength: '60', placeholder: S.ideaField.placeholder, 'aria-label': S.ideaField.label }) : null;
-    if (idea) idea.value = ctx.store.get(P.ideaKey) || '';
-    const track = h('ol', { class: 'm-sp-track', 'aria-label': P.trackLabel }, P.questions.map((q) => h('li', { dataset: { state: open.has(q.n) ? 'now' : ctx.store.get(q.store) ? 'done' : 'todo' } }, String(q.n))));
-    const rows = Q.map((q) => {
-      const ta = h('textarea', { class: 'm-sp-in', rows: String(q.rows || 2), maxLength: String(q.max || 220), placeholder: q.placeholder || '', 'aria-labelledby': `m-sp-l${q.n}`, dataset: { q: String(q.n) } });
-      ta.value = ctx.store.get(q.store) || '';
-      return h('div', { class: 'm-sp-q' }, h('span', { class: 'm-sp-n', 'aria-hidden': 'true' }, String(q.n)), h('div', {}, h('b', { id: `m-sp-l${q.n}` }, q.label), ta));
-    });
-    const paper = h('div', { class: 'm-sp-paper' }, h('div', { class: 'm-sp-top' }, h('b', {}, P.title), idea ? null : h('span', { class: 'm-sp-idea' }, ctx.store.get(P.ideaKey) || P.ideaFallback), track),
-      idea ? h('label', { class: 'm-sp-q m-sp-idea-row' }, h('span', {}), h('div', {}, h('b', {}, S.ideaField.label), idea)) : null, rows,
-      S.showAll ? h('ol', { class: 'm-sp-all' }, P.questions.map((q) => h('li', {}, q.label))) : null);
-    const saved = h('span', { class: 'm-sp-saved', 'aria-live': 'polite' });
-    const save = h('button', { class: 'm-btn m-btn-main', type: 'button', dataset: { action: 'save' } }, S.save || ctx.ui.buttons.save || 'Save');
-    const fig = S.figure ? h('img', { class: 'm-sp-fig', src: S.figure.src, alt: '' }) : null;
-    if (fig && S.figure.position) fig.style.objectPosition = S.figure.position;
-    const exCard = S.example ? h('div', { class: 'm-sp-ex', hidden: true }, h('b', {}, S.example.title), S.example.lines.map((l) => h('p', {}, h('span', {}, String(l.n)), l.text))) : null;
-    const exBtn = S.example ? h('button', { class: 'm-btn', type: 'button', 'aria-expanded': 'false' }, icon('learn', { size: 18 }), h('span', {}, S.example.button)) : null;
-    exBtn?.addEventListener('click', () => { exCard.hidden = !exCard.hidden; exBtn.setAttribute('aria-expanded', String(!exCard.hidden)); if (fig) fig.hidden = !exCard.hidden; });
-    const side = h('div', { class: 'm-side' }, h('div', { class: 'm-sp-act' }, save, saved), S.note ? h('p', { class: 'm-sp-note' }, S.note) : null, exBtn, exCard, fig);
-    frame(ctx, 'specPage', { kind: 'stage', head: { context: S.context, action: S.lead }, body: h('div', { class: 'm-two m-sp' }, paper, side) });
-    const inputs = [...paper.querySelectorAll('textarea')];
-    const ready = () => inputs.every((t) => t.value.trim().length >= 8) && (!idea || idea.value.trim().length >= 3);
-    const sync = () => { save.disabled = !ready(); };
-    [...inputs, idea].filter(Boolean).forEach((t) => t.addEventListener('input', () => { saved.textContent = ''; sync(); }));
-    save.addEventListener('click', () => {
-      if (!ready()) return;
-      if (idea) { ctx.store.set(P.ideaKey, idea.value.trim()); if (S.ideaField.trackingId) ctx.answer({ trackingId: S.ideaField.trackingId, response: idea.value.trim(), result: 'neutral' }); }
-      inputs.forEach((t) => {
-        const q = P.questions.find((x) => String(x.n) === t.dataset.q);
-        ctx.store.set(q.store, t.value.trim());
-        ctx.answer({ trackingId: q.trackingId, response: t.value.trim(), result: 'neutral' });
-      });
-      saved.textContent = S.savedLine || ctx.ui.feedback?.saved || 'Saved';
-      done(ctx);
-    });
-    sync();
-    if (ctx.revisit || (ready() && Q.every((q) => ctx.store.get(q.store)))) done(ctx); else ctx.need(S.need);
-  },
-};
-
-/* ---------------------------------------------------------------- promptDerive (E1, F1) ---------------------------- */
-export const promptDerive = {
-  scene: () => 'focus', ground: light,
-  words: (screen, { opt }) => [screen.context, screen.lead, screen.keyLine, ...opt([screen.pageTitle, ...screen.lines.map((l) => l.text), ...screen.blocks.flatMap((b) => [b.name, b.from, b.text, b.cta])])].filter(Boolean),
-  mount(ctx) {
-    const S = ctx.screen;
-    const built = new Set(ctx.revisit ? S.blocks.map((b) => b.id) : ctx.flags.get('built') || []);
-    let now = null;
-    const lines = S.lines.map((l) => h('div', { class: 'm-pd-line', dataset: { n: String(l.n) } }, h('span', { class: 'm-sp-n', 'aria-hidden': 'true' }, String(l.n)), h('p', {}, l.text)));
-    const paper = h('div', { class: 'm-sp-paper m-pd-paper' }, h('div', { class: 'm-sp-top' }, h('b', {}, S.pageTitle)), lines);
-    const blocks = S.blocks.map((b) => {
-      const el = h('div', { class: 'm-pd-block', dataset: { id: b.id } });
-      const cta = h('button', { class: 'm-pd-cta', type: 'button' }, h('b', {}, b.name), h('span', {}, b.cta));
-      cta.addEventListener('click', () => { built.add(b.id); now = b.id; if (!ctx.revisit) ctx.flags.set('built', [...built]); paint(); });
-      el.append(cta, h('div', { class: 'm-pd-text' }, h('b', {}, b.name), h('small', {}, b.from), h('p', {}, b.text)));
-      return el;
-    });
-    const key = h('p', { class: 'm-key', hidden: true }, S.keyLine);
-    frame(ctx, 'promptDerive', { kind: 'stage', head: { context: S.context, action: S.lead }, body: h('div', { class: 'm-two m-pd', dataset: { still: String(still(ctx)) } }, paper, h('div', { class: 'm-side m-pd-right' }, h('p', { class: 'm-pd-label' }, S.promptLabel), blocks, key)) });
-    function paint() {
-      const src = new Set(S.blocks.filter((b) => b.id === now).flatMap((b) => b.lines));
-      const used = new Set(S.blocks.filter((b) => built.has(b.id)).flatMap((b) => b.lines));
-      lines.forEach((l) => { const n = Number(l.dataset.n); l.dataset.src = String(src.has(n)); l.dataset.used = String(used.has(n)); });
-      const next = S.blocks.find((b) => !built.has(b.id));
-      blocks.forEach((el, i) => { const b = S.blocks[i]; el.dataset.state = built.has(b.id) ? 'built' : next === b ? 'next' : 'wait'; el.dataset.now = String(b.id === now); el.querySelector('.m-pd-cta').disabled = next !== b; });
-      const all = built.size === S.blocks.length; key.hidden = !all;
-      if (all) done(ctx); else ctx.need(S.need);
-    }
-    if (!ctx.revisit && !built.size) ctx.ghost({ type: 'open', steps: () => [{ el: blocks[0].querySelector('.m-pd-cta'), tap: () => {}, hold: 900 }], restore: () => {} });
-    paint();
-  },
-};
-
 /* ---------------------------------------------------------------- ownPrompt (F1) ------------------------------------
    The learner's own first prompt: three blocks filled from their page (content.page stores), then one Copy.          */
 export const ownPrompt = {
@@ -365,7 +282,7 @@ export const ownPrompt = {
       said.textContent = S.copied; ctx.flags.set('copied', 1);
       ctx.answer({ trackingId: S.tracking[0].id, response: 'a', result: 'neutral' }); done(ctx);
     });
-    frame(ctx, 'ownPrompt', { kind: 'stage', head: { context: S.context, action: S.lead }, body: h('div', { class: 'm-op' }, h('div', { class: 'm-op-blocks' }, blocks), h('div', { class: 'm-sp-act' }, copy, said)) });
+    frame(ctx, 'ownPrompt', { kind: 'stage', head: { context: S.context, action: S.lead }, body: h('div', { class: 'm-op' }, h('div', { class: 'm-op-win' }, h('div', { class: 'm-app-top', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('span', {}, P.title)), h('div', { class: 'm-op-blocks' }, blocks)), h('div', { class: 'm-sp-act' }, copy, said)) });
     if (ctx.revisit || ctx.flags.get('copied')) done(ctx); else ctx.need(S.need);
   },
 };

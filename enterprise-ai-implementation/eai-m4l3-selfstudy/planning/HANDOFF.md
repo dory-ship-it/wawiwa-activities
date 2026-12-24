@@ -118,3 +118,15 @@ screens; its Grounds block was rewritten today), `planning/films.md` (two film s
 - Kit 0.3.28: the result screen reports to the LMS (`test:scorm` finish check passes). Still missing: `tests/walk.mjs`, live coach pack, SCORM zip, lesson card.
 - A fresh-eyes reviewer ran on 24 Dec; its findings go to Noy first (PRC-13, PRC-31).
 - Open for a person: commercial licence of FLUX Krea, FLUX Kontext and Wan 2.2 before students see the films.
+
+## Update 24 Dec 2026, later: the kit-fit pass (Opus 5.6)
+Noy, from the overview: the lesson looks different from her others (things not in the kit, screens built in a strange way, odd photos, cards and interactions that repeat). Compared with the arrivals of M2 L3 and M3 L2, then changed. This replaces what is written above about specPage, promptDerive, the laptop photo and the photos.
+- **The writing steps** O5, B5, C4, C6, D2, D5 are the kit's `caseCard` ("My specification", six steps, `content.card`), on the chapter photo. The store keys (M4L3_IDEA, M4L3_Q1 to Q8) are unchanged, so F1, F4 and the coach read them as before. The tracker's own answers are now the "Example:" text in each field (the "See an example" button is gone).
+- **The app** (O3, C2, C5, D1, E3) is a window on the ground, as in the films; no laptop photo. C2 is back on dots.
+- **Swapped types**: A3 deliverable (two cards), B1 openTable columns, B3 decision figure (still a guess, not scored), D6 on dots, E1 the kit's highlight (mark the page's words; two Checks, not scored), E4 decision scene with a frame of film 2 (scored as before; the question now reads "What do you tell them?"), E5 sortDeck (not scored). F5 is the only keyParts left, C3 the only plain question panel.
+- **Photos**: chapters 2 to 6 and the four cards of A2 are new, dark teal (`assets/img/prompts/kitfit.txt`). A2's four are used once each. O4 stands on the course cover, blurred. No longer used, not deleted (ask Noy): ch2-requests, ch3-list, ch4-checklist, page-desk, ch6-handover-cool, laptop-desk.
+- **Kept as lesson templates** (the kit has no type for them): briefBuild, trackerName, trackerTiers, trackerField, trackerRun (the tracker itself), ownPrompt, packPage, coachReview (as in M3 L2).
+- Scored total still 10 (A4 x3, B4, C2 x3, C3, D6, E4), pass mark 70. Films untouched.
+- Checks: `check` passes; the SCORM finish check passes; overflow clean on the changed screens except D5 "page full" and its like: the kit's saved-answer lines end in "..." by design (the full text on hover) and the tool reads the hidden rest as text off the stage. `tests/walk.mjs` still does not exist.
+- Kit gap sent: `caseCard` with six or more saved answers presses their lines until the letters are cut; lesson style `whole-lines` holds it until the kit does.
+- Next: her notes on the whole lesson, on the site, after her Push.

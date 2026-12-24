@@ -17,7 +17,6 @@ const app = {
   name: 'Request tracker', title: 'Requests', add: 'Add request', addTitle: 'Add request', back: 'Back to the list', save: 'Save', edit: 'Edit',
   caps: { filter: 'Filter', notify: 'Notify', share: 'Share', calendar: 'Calendar' }, coreOff: ['edit', 'status', 'filter', 'notify', 'share', 'calendar'], late: 'Overdue', noSubject: '(no subject)', error: 'Add a subject to save',
   example: 'Example screen, made for this lesson',
-  photo: { src: 'assets/img/laptop-desk.jpg', alt: '', temp: false, source: 'New, see assets/img/prompts/laptop-desk.txt' },
   cols: { subject: 'Subject', category: 'Category', due: 'Due date', priority: 'Priority', status: 'Status' },
   statuses: ['Open', 'In progress', 'Done'],
   rows: [
@@ -95,8 +94,8 @@ const screens = [
     send: 'Send', before: 'This is the brief you sent in Lesson 2.', ask: 'It built an app. Four things in it were never in your brief.', countLine: '{n} of {total}',
     points: [
       { id: 'layout', at: 'layout', name: 'Layout', text: 'Where each part sits was never in the brief. The platform chose.' },
-      { id: 'types', at: 'types', name: 'Field types', text: 'The brief named the fields, not their types. The platform chose each one.' },
       { id: 'order', at: 'order', name: 'List order', text: 'Which request comes first? The brief never said. The platform chose.' },
+      { id: 'types', at: 'types', name: 'Field types', text: 'The brief named the fields, not their types. The platform chose each one.' },
       { id: 'colours', at: 'colours', name: 'Colours', text: '"Clean and calm" was all you wrote. Every colour is the platform\'s pick.' },
     ],
     keyLine: 'Every decision you skip still gets taken. It just does not get taken by you.',
@@ -105,19 +104,7 @@ const screens = [
     tracking: [], sources: ['M4 L2 deck slide 15 (the shared brief, word for word) and its notes (left open: layout, colours, field types, list order)', 'M4 L3 deck slide 4 (every decision you skip still gets taken)'],
   },
   {
-    id: 'B5', chapter: 'ch2', template: 'specPage', step: { verb: 'Write', icon: 'write' },
-    coach: { kind: 'own', tip: 'Name one person and the moment something goes wrong for them. Not a product.' }, hint: 'Name one person and the moment something goes wrong for them. Not a product.',
-    instruction: 'Write your first two answers',
-    context: 'Your idea, questions 1 and 2', lead: 'One full sentence each. Hard to write means not decided yet.',
-    open: [1, 2],
-    example: { button: 'See an example', title: 'The request tracker', lines: [1, 2].map((n) => ({ n, text: TRACKER[n] })) },
-    note: 'One idea only. Dummy data, nothing personal.', need: 'Write both answers, then save',
-    figure: { src: 'assets/img/ch2-requests.jpg', position: '86% 28%' },
-    tracking: [track(`${P}B5_1`), track(`${P}B5_2`)],
-    sources: ['M4 L3 deck slides 12, 13 (questions 1 and 2) and 21 (full sentences; "that is the answer that is not decided yet")', 'Practice page eai-m4l3-class (one idea only, dummy data, nothing personal)'],
-  },
-  {
-    id: 'C2', chapter: 'ch3', template: 'trackerName', variant: 'rounds', styles: ['on-dark'], ground: { kind: 'darkblur' }, step: { verb: 'Choose', icon: 'pointer' },
+    id: 'C2', chapter: 'ch3', template: 'trackerName', variant: 'rounds', step: { verb: 'Choose', icon: 'pointer' },
     coach: { kind: 'practice', tip: 'Look at what is lit, then name it.' }, hint: 'Look at what is lit, then name it.',
     instruction: 'Name the lit part',
     context: 'The request tracker, question 6', lead: 'A view, a component and an action are three different things.',
@@ -168,20 +155,27 @@ const screens = [
     tracking: [], sources: ['M4 L3 deck slide 18 (entity, fields; type, required, default) and its notes (a date stored as text looks fine until you sort by it)'],
   },
   {
-    id: 'E1', chapter: 'ch5', template: 'promptDerive', step: { verb: 'Explore', icon: 'explore' },
-    coach: { kind: 'idea', tip: 'Each block comes from answers already on the page. Nothing is written from scratch.' }, hint: 'Each block comes from answers already on the page. Nothing is written from scratch.',
+    id: 'E1', chapter: 'ch5', template: 'highlight', step: { verb: 'Mark', icon: 'write' }, photo: false, ground: { kind: 'dots' },
+    coach: { kind: 'practice', tip: 'Context: who and why. Structure: what to build. Boundaries: what not to build.' }, hint: 'Context: who and why. Structure: what to build. Boundaries: what not to build.',
     instruction: 'Build the first prompt from the page',
-    context: 'The request tracker\'s page', lead: 'Three blocks, in this order. Click each one.',
-    promptLabel: 'The first prompt',
-    pageTitle: 'Specification: request tracker',
-    lines: Object.entries(TRACKER).map(([n, text]) => ({ n: Number(n), text })),
-    blocks: [
-      { id: 'context', name: 'Context', cta: 'Build it from answers 1 and 2', from: 'from answers 1 and 2', lines: [1, 2], text: 'Build an internal request tracker for a small team. The user is a team member who needs one place that collects everything the team has to handle.' },
-      { id: 'structure', name: 'Structure', cta: 'Build it from answers 6 and 7', from: 'from answers 6 and 7', lines: [6, 7], text: 'Create a request list page and a form to add a request. A request has a subject (text, required), a due date (a date) and a status (a choice, default Open).' },
-      { id: 'boundaries', name: 'Boundaries', cta: 'Build it from answer 5', from: 'from answer 5', lines: [5], text: 'Do not build yet: editing, filters, notifications, sharing or a calendar link. Use dummy data only.' },
+    context: { lead: 'The request tracker\'s page', rest: 'Mark who and why, what to build, and what to leave out.' },
+    penLabel: 'Markers', notesLabel: 'Specification · Request tracker', wiped: 'mark wiped',
+    labels: [
+      { id: 'context', name: 'Context', answer: 's1', why: 'Context is who it is for, and what goes wrong for them today.' },
+      { id: 'structure', name: 'Structure', answer: 's3', why: 'Structure is what the user sees and does, and the information in it.' },
+      { id: 'boundaries', name: 'Boundaries', answer: 's4', why: 'Boundaries say what not to build in this version.' },
     ],
-    keyLine: 'Boundaries is the block people leave out. It stops the tool inventing scope.', need: 'Build all three blocks',
-    tracking: [], sources: ['M4 L3 deck slides 23 (specification, prompt, check, improve) and 24 (context, structure, boundaries; the boundaries block)', 'The prompt text: written for the lesson from the tracker\'s page (FACTS 9.1)'],
+    targets: [
+      { id: 's1', text: 'A team member gets requests in chat, by email and at the desk, and some get missed.', card: 'For a team member who misses requests today' },
+      { id: 's2', text: 'A request can be created, and it appears in the list.', card: 'A request can be created' },
+      { id: 's3', text: 'The user sees a request list and an Add request form: subject, due date, status.', card: 'Create a request list and an Add request form' },
+      { id: 's4', text: 'Not in this version: editing, filters, notifications, sharing, a calendar link.', card: 'Do not build yet: editing, filters, sharing' },
+      { id: 's5', text: 'A past date is marked.', card: 'A past date is marked' },
+    ],
+    card: { title: 'The first prompt', sub: 'You build it', rows: [{ marker: 'context' }, { marker: 'structure' }, { marker: 'boundaries' }] },
+    feedback: { correct: 'Boundaries is the block people leave out. It stops the tool inventing scope. The checks wait until after the build.' },
+    tracking: [{ id: `${P}E1_1`, type: 'matching', correctResponse: '', key: 'context.s1,structure.s3,boundaries.s4', scored: false, bloom: 'Apply', result: 'graded' }],
+    sources: ['M4 L3 deck slides 23 (specification, prompt, check, improve) and 24 (context, structure, boundaries; the boundaries block)', 'The five sentences: the tracker\'s page (FACTS 9.1), shortened; the two left over are its checks (slide 19)'],
   },
   {
     id: 'E3', chapter: 'ch5', template: 'trackerRun', step: { verb: 'Play', icon: 'lightning' },
@@ -217,7 +211,7 @@ const screens = [
 ];
 
 // this lesson's own screens stand on the light dots ground (round 2, 22 Dec 2026); the check wants the ground named
-for (const s of screens) if (!s.ground && ['briefBuild', 'specPage', 'trackerName', 'trackerTiers', 'trackerField', 'trackerRun', 'promptDerive'].includes(s.template)) { s.ground = { kind: 'dots' }; s.photo = false; }
+for (const s of screens) if (!s.ground && ['briefBuild', 'trackerName', 'trackerTiers', 'trackerField', 'trackerRun'].includes(s.template)) { s.ground = { kind: 'dots' }; s.photo = false; }
 
 // the rest of the lesson (planning/content-rest.mjs), merged in chapter order
 const more = rest({ P, track, photo, TRACKER, COVER });
@@ -232,7 +226,7 @@ const content = {
   lesson: {
     id: 'eai-m4l3-selfstudy', code: 'M4L3', program: 'Enterprise AI Implementation Specialist', module: 'Module 4',
     title: 'From Need to Specification', lang: 'en', dir: 'ltr',
-    contentVersion: 'Build 2, 22 Dec 2026: every screen; the two films and the voices are placeholders; kit 0.3.24',
+    contentVersion: 'Build 3, 24 Dec 2026: the kit-fit pass (the case card, the app as a window, new photos); kit 0.3.28',
     slice: chapters.flatMap((c) => c.screens),
     completion: { rule: 'finish', passMark: 70, $comment: 'Pass mark 70, one attempt, no retake (SCO-02).' },
     lmsReport: { skip: [] },
@@ -243,6 +237,7 @@ const content = {
   characters: {},
   app,
   page,
+  card: more.card,
   chapters,
   screens: all,
 };

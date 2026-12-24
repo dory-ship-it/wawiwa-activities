@@ -1,0 +1,11 @@
+The photos of the kit-fit pass, 24 Dec 2026: the chapter photos 2 to 6 and the four cards of A2, in the course's dark teal look (CRS-05, the look of the two films).
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev), steps 24, guidance 4.5, randomize off. JPEG, ffmpeg q 3. No readable words.
+
+ch2-desk-phone.jpg (seed 5201, 1280 x 720): dark modern office in the evening, cool teal-graded, a desk phone beside a messy pile of blank sticky notes and envelopes in the right third, turquoise rim light, nobody in frame
+ch3-one-card.jpg (seed 5210, 1280 x 720): dark modern office, a hand pinning one single blank white card on a dark board, turquoise light on the one card, olive sleeve, no face
+ch4-clipboard.jpg (seed 5203, 1280 x 720): dark desk at night, a hand with a black pen over a clipboard with empty checkboxes and plain grey lines, no text
+ch5-page-lamp.jpg (seed 5204, 1280 x 720; post: the logo on the laptop lid blurred out): dark wooden desk, a single sheet of paper and a pen beside a laptop, turquoise light
+ch6-folder.jpg (seed 5205, cropped to leave the face out, 1280 x 720): two hands holding a closed dark folder over a clean desk at dusk, turquoise rim light
+a2-idea.jpg (seed 5206), a2-problem.jpg (5207), a2-value.jpg (5208), a2-product.jpg (5209; post: the made-up words on the tablet blurred), 768 x 640: a pencil sketch of empty boxes; scattered blank notes; one neat stack of cards in a tray; a tablet with a simple list app
+
+e4-stuck.jpg: a frame of this lesson's approved film 2 (m4l3-e2-v2, 0:48), cropped without its overlays.

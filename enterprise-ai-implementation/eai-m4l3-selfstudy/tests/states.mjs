@@ -1,7 +1,7 @@
 // EAI M4 L3: the states of every screen, driven with the mouse (the kit's tools/test-fit.mjs, check-overflow.mjs
 // and shots.mjs read this list through tools/states.mjs).
 // STATES: [screen id, state name, async (page) => {}], each from a fresh ?reset=1&screen=ID load.
-import { shift, click, sleep } from '../tools/state-helpers.mjs';
+import { shift, click, sleep, deck } from '../tools/state-helpers.mjs';
 
 const arrive = async (p) => { await shift(p); };
 const clicks = (...sels) => async (p) => { await shift(p); for (const s of sels) { await click(p, s); await sleep(350); } await sleep(1900); };
@@ -20,6 +20,10 @@ const run = (upTo, after = async () => {}) => async (p) => {
   await after(p); await sleep(400);
 };
 
+const markAll = async (p, ids) => { for (const x of ids) { await click(p, `.w-hl-s[data-id="${x}"]`); await sleep(200); } };
+const pick = (id) => async (p) => { await shift(p); await click(p, `.w-opt[data-id="${id}"]`); await click(p, '[data-action="check"]:not([disabled])'); await sleep(900); };
+const CHECK = '[data-action="check"]:not([disabled])';
+
 export const STATES = [
   ['O1', 'title', arrive],
   ['O2', 'today open', arrive],
@@ -36,11 +40,12 @@ export const STATES = [
   ['A4', 'arrival', arrive],
   ['W2', 'arrival', arrive],
   ['B3', 'arrival', arrive],
+  ['B3', 'answered wrong', pick('b')],
   ['B1', 'arrival', arrive],
-  ['B1', 'all open', async (p) => { await shift(p); for (let i = 1; i <= 4; i++) { await click(p, '.w-tile:nth-child(' + i + ')'); await sleep(450); } await sleep(600); }],
+  ['B1', 'all open', clicks('[data-col="who"] .w-ot-open', '[data-col="hurts"] .w-ot-open', '[data-col="changes"] .w-ot-open', '[data-col="then"] .w-ot-open')],
   ['B4', 'arrival', arrive],
   ['B5', 'arrival', arrive],
-  ['B5', 'long answers saved', async (p) => { await shift(p); await type(p, '.m-sp-in[data-q="1"]', LONG1); await type(p, '.m-sp-in[data-q="2"]', LONG2); await click(p, '.m-sp-act .m-btn-main'); await click(p, '.m-side > .m-btn'); await sleep(400); }],
+  ['B5', 'long answers saved', async (p) => { await shift(p); await type(p, '#w-oc-in-q1', LONG1); await type(p, '#w-oc-in-q2', LONG2); await click(p, '.w-oc-save'); await sleep(400); }],
   ['W3', 'arrival', arrive],
   ['C1', 'arrival', arrive],
   ['C3', 'arrival', arrive],
@@ -59,12 +64,16 @@ export const STATES = [
   ['D2', 'arrival', arrive],
   ['D6', 'arrival', arrive],
   ['D5', 'arrival', arrive],
+  ['D5', 'page full', async (p) => { await p.evaluate(([a, b]) => { ['IDEA', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7'].forEach((k, i) => { window.__l4.state.f['M4L3_' + k] = i ? (i % 2 ? a : b) : 'Leave requests in one place'; }); window.__l4.go('W6'); }, [LONG1, LONG2]); await sleep(300); await p.evaluate(() => window.__l4.go('D5')); await arrive(p); }],
   ['W5', 'arrival', arrive],
   ['E1', 'arrival', arrive],
-  ['E1', 'context built', clicks('.m-pd-block[data-id="context"] .m-pd-cta')],
-  ['E1', 'all built', clicks('.m-pd-block[data-id="context"] .m-pd-cta', '.m-pd-block[data-id="structure"] .m-pd-cta', '.m-pd-block[data-id="boundaries"] .m-pd-cta')],
+  ['E1', 'one wrong, checked', async (p) => { await shift(p); await markAll(p, ['s1', 's2', 's4']); await click(p, CHECK); await sleep(1200); }],
+  ['E1', 'second check, fixed', async (p) => { await shift(p); await markAll(p, ['s1', 's2', 's4']); await click(p, CHECK); await sleep(1200); await markAll(p, ['s5']); await click(p, CHECK); await sleep(1500); }],
+  ['E1', 'all right', async (p) => { await shift(p); await markAll(p, ['s1', 's3', 's4']); await click(p, CHECK); await sleep(1200); }],
   ['E2', 'arrival', arrive],
   ['E4', 'arrival', arrive],
+  ['E4', 'answered wrong', pick('a')],
+  ['E4', 'right', pick('b')],
   ['E3', 'check 1', arrive],
   ['E3', 'check 2 tried', run(1, tryIt)],
   ['E3', 'check 3', run(2)],
@@ -73,10 +82,14 @@ export const STATES = [
   ['E3', 'change sent', run(5, async (p) => { await click(p, '.m-tr-foot .m-btn:nth-child(1)'); })],
   ['E3', 'retested', run(5, async (p) => { await click(p, '.m-tr-foot .m-btn:nth-child(1)'); await sleep(300); await click(p, '.m-tr-foot .m-btn-main'); })],
   ['E5', 'arrival', arrive],
+  ['E5', 'one wrong, checked', async (p) => { await shift(p); await deck(p, ['problem', 'core', 'later', 'core', 'core', 'problem']); await click(p, CHECK); await sleep(1200); }],
+  ['E5', 'all right', async (p) => { await shift(p); await deck(p, ['problem', 'core', 'later', 'core', 'later', 'problem']); await click(p, CHECK); await sleep(1200); }],
   ['W6', 'arrival', arrive],
   ['F1', 'arrival', arrive],
+  ['F1', 'page full', async (p) => { await p.evaluate(([a, b]) => { ['IDEA', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'].forEach((k, i) => { window.__l4.state.f['M4L3_' + k] = i ? (i % 2 ? a : b) : 'Leave requests in one place'; }); window.__l4.go('W6'); }, [LONG1, LONG2]); await sleep(300); await p.evaluate(() => window.__l4.go('F1')); await arrive(p); }],
   ['F2', 'arrival', arrive],
   ['F4', 'arrival', arrive],
+  ['F4', 'page full', async (p) => { await p.evaluate(([a, b]) => { ['IDEA', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'].forEach((k, i) => { window.__l4.state.f['M4L3_' + k] = i ? (i % 2 ? a : b) : 'Leave requests in one place'; }); window.__l4.go('W6'); }, [LONG1, LONG2]); await sleep(300); await p.evaluate(() => window.__l4.go('F4')); await arrive(p); }],
   ['F5', 'arrival', arrive],
   ['R1', 'arrival', arrive],
   ['END', 'arrival', arrive],
