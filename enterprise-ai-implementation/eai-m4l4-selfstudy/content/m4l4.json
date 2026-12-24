@@ -1,0 +1,4038 @@
+{
+  "$comment": "EAI M4 L4 self-study: every word the learner sees. Built by planning/build-content.mjs from the board (planning/BOARD.md, 22 Dec 2026).",
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "eai-m4l4-selfstudy",
+    "code": "M4L4",
+    "program": "Enterprise AI Implementation Specialist",
+    "module": "Module 4",
+    "title": "UX and UI Improvement for Internal Tools",
+    "lang": "en",
+    "dir": "ltr",
+    "contentVersion": "Build 2, 24 Dec 2026: the whole lesson; kit 0.3.29",
+    "slice": [
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5",
+      "W1",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "W2",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "W3",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "W4",
+      "D1",
+      "D2",
+      "D3",
+      "W5",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "W6",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "R1",
+      "END"
+    ],
+    "completion": {
+      "rule": "finish",
+      "passMark": 70,
+      "$comment": "Pass mark 70, one attempt, no retake (SCO-02)."
+    },
+    "lmsReport": {
+      "skip": []
+    }
+  },
+  "ui": {
+    "buttons": {
+      "check": "Check",
+      "hint": "Hint",
+      "continue": "Continue",
+      "open": "Open the home practice",
+      "play": "Play",
+      "replay": "Replay segment",
+      "close": "Close",
+      "resume": "Resume",
+      "startOver": "Start over",
+      "cancel": "Cancel",
+      "captionsOn": "Captions on",
+      "captionsOff": "Captions off",
+      "transcript": "Transcript",
+      "yes": "Yes",
+      "startLesson": "Start the lesson",
+      "showMe": "Show me how",
+      "openWorkbook": "Open the home practice",
+      "explore": "Explore",
+      "done": "Done",
+      "canAnswer": "I can answer",
+      "gap": "Gap",
+      "allDimensions": "All dimensions",
+      "nextItem": "Next: {name}",
+      "no": "No",
+      "nextQuestion": "Next question",
+      "finishCheck": "Finish the check",
+      "nextAnswer": "Next answer",
+      "retake": "Retake now",
+      "backToCheck": "Back to the check",
+      "openHomework": "Open the home practice",
+      "nextRound": "Next round",
+      "nextStage": "Show the next stage",
+      "nextSentence": "Show the next sentence",
+      "send": "Send",
+      "fillColumn": "Fill this column",
+      "why": "Why?",
+      "save": "Save",
+      "nextSituation": "Next situation",
+      "add": "Add an AI agent to the Northeast",
+      "part": "Next part",
+      "openLibrary": "Open the library",
+      "nextIdea": "Next idea",
+      "addAuto": "Add payment automation",
+      "nextCause": "Next cause",
+      "copy": "Copy",
+      "copied": "Copied",
+      "notYet": "Not yet",
+      "reopenWorkbook": "Open it again",
+      "fileCard": "File my table",
+      "nextCase": "Next case"
+    },
+    "attempts": {
+      "label": "Attempt {i} of {n}"
+    },
+    "ghost": {
+      "pickOne": "Pick one",
+      "pickTwo": "Pick two"
+    },
+    "header": "Module 3 · Lesson 1 · Zero Trust and Data Handling",
+    "moduleMap": {
+      "today": "Today",
+      "clickToOpen": "Click to open",
+      "label": "The two lessons of Module 3",
+      "status": {
+        "done": "done",
+        "today": "today, current",
+        "next": "to come"
+      }
+    },
+    "feedback": {
+      "correctPrefix": "Correct.",
+      "wrongPrefix": "Not quite.",
+      "oneOfTwo": "One of two.",
+      "revealed": "Not quite. Here is the right answer.",
+      "revealedPlaces": "Here are the right places.",
+      "allPlaced": "Every card is in its place.",
+      "allPlacedNow": "Every card is in its place now.",
+      "srCorrect": "Correct answer.",
+      "srWrong": "Incorrect answer.",
+      "srWrongFinal": "Incorrect answer.",
+      "srNeutral": "Answer recorded.",
+      "wrongBack": "The wrong ones went back. Place them again, then Check."
+    },
+    "footer": {
+      "previous": "Previous",
+      "next": "Next",
+      "locked": {
+        "single": "Next, locked until you check your answer",
+        "sortDeck": "Next, locked until every card is placed",
+        "video": "Next, locked until the video ends and every stop is answered",
+        "openWorkbook": "Next, locked until you open the workbook",
+        "bring": "Next, locked until you open all three rows",
+        "questionTiles": "Next, locked until you answer all four questions",
+        "questionCards": "Next, locked until you mark all six questions",
+        "dimensionMap": "Next, locked until you explore all eight dimensions",
+        "goalCards": "Next, locked until you open all five goal types",
+        "default": "Next, locked until you finish this screen",
+        "checklist": "Next, locked until you mark at least one challenge and press Done",
+        "revealTable": "Next, locked until you open all nine channels",
+        "quiz": "Next, locked until all three rounds are answered",
+        "builder": "Next, locked until all five columns are filled",
+        "client": "Next, locked until you answer the three questions of the client",
+        "caseFile": "Next, locked until you commit to an answer",
+        "podcast": "Next, locked until the audio ends",
+        "call": "Next, locked until the call ends",
+        "poll": "Next, locked until you choose",
+        "funnelCalc": "Next, locked until you change the number of sales once",
+        "dataTable": "Next, locked until all three rounds are answered",
+        "infographic": "Next, locked until you open four elements of the plan",
+        "fields": "Next, locked until every row has its card and is checked",
+        "check": "Next, locked until you finish the check",
+        "homeStop": "Next, locked until you open the home practice",
+        "last": "Next, locked: this is the last screen of the lesson",
+        "prep": "Next, locked until you save the pain you will follow",
+        "whys": "Next, locked until you reach the root cause",
+        "card": "Next, locked until you save your card",
+        "flowCompare": "Next, locked until you add the agent",
+        "reveal": "Next, locked until you open every part",
+        "whysPractice": "Next, locked until you reach the root",
+        "fishbone": "Next, locked until every cause is on its bone",
+        "pair": "Next, locked until you answer every situation",
+        "tiles": "Next, locked until you open all four categories",
+        "tenCards": "Next, locked until you turn your pains into cards",
+        "gate": "Next, locked until you see all three ideas",
+        "voices": "Next, locked until you answer every voice and the sentence",
+        "tiers": "Next, locked until you finish this screen",
+        "gauge": "Next, locked until every row has an answer",
+        "download": "Next, locked until you download your cards",
+        "aiFlags": "Next, locked until you flag every field that needs a fix",
+        "selfCheck": "Next, locked until every line has an answer",
+        "spotCard": "Next, locked until you check your answer",
+        "highlight": "Next, locked until you check your card",
+        "revealGame": "Next, locked until you open every piece",
+        "columns": "Next, locked until you open every column"
+      },
+      "need": {
+        "single": "Choose an answer, then Check.",
+        "sortDeck": "Drag every card to continue.",
+        "video": "Watch to the end to continue.",
+        "stop": "Answer the question to go on.",
+        "openWorkbook": "Open the workbook to continue.",
+        "bring": "Open all three rows to continue.",
+        "questionTiles": "Answer all four questions to continue.",
+        "questionCards": "Mark all six questions to continue.",
+        "dimensionMap": "Explore all eight dimensions to continue.",
+        "goalCards": "Open all five goal types to continue.",
+        "default": "Finish this screen to continue.",
+        "checklist": "Mark at least one challenge, then press Done.",
+        "revealTable": "Open all nine channels to continue.",
+        "quiz": "Answer all three rounds to continue.",
+        "builder": "Fill all five columns to continue.",
+        "client": "Answer the three questions to continue.",
+        "caseFile": "Choose an answer, then Check.",
+        "podcast": "Listen to the end to continue.",
+        "call": "Answer the call and listen to the end to continue.",
+        "poll": "Choose one to continue.",
+        "funnelCalc": "Change the number of sales once to continue.",
+        "dataTable": "Answer all three rounds to continue.",
+        "infographic": "Open four elements to continue.",
+        "fields": "Choose a card for every row, then Check.",
+        "check": "Finish the check to continue.",
+        "homeStop": "Open the home practice to continue.",
+        "prep": "Write and save your pain for today.",
+        "whys": "Ask why until you reach the root cause.",
+        "card": "Fill the lit rows, then Save.",
+        "flowCompare": "Add the agent to see what happens.",
+        "reveal": "Open every part to continue.",
+        "whysPractice": "Pick the next why at every level.",
+        "fishbone": "Drag every cause onto its bone.",
+        "pair": "Answer every situation to continue.",
+        "tiles": "Open all four categories to continue.",
+        "tenCards": "Turn your pains into cards to continue.",
+        "gate": "Open the next idea to continue.",
+        "voices": "Answer every voice, then the sentence.",
+        "gauge": "Give every row a score, or Ask IT.",
+        "download": "Download your cards to continue.",
+        "aiFlags": "Flag every field that needs a fix.",
+        "selfCheck": "Answer every line to continue.",
+        "spotCard": "Click a card, then Check.",
+        "highlight": "Mark all four fields, then Check."
+      },
+      "needCards": "Place {n} more cards.",
+      "needCards1": "Place the last card.",
+      "upNext": "Up next: {what}",
+      "upNextChapter": "Up next: Chapter {n}, {title}",
+      "needLeft": "{n} more to go.",
+      "needLeft1": "One more to go.",
+      "needTiles": "{n} more to open.",
+      "needTiles1": "One more to open."
+    },
+    "marks": {
+      "yours": "Your answer",
+      "right": "Right answer"
+    },
+    "checkWhy": {
+      "pick": "Pick {n} first",
+      "one": "Choose one first",
+      "fields": "Fill every row first",
+      "reply": "Choose a reply first",
+      "row": "Click a row first",
+      "fishbone": "Drag every cause first",
+      "aiFlags": "Place every flag first",
+      "spotCard": "Click a card first",
+      "highlight": "Use all three markers first"
+    },
+    "progress": {
+      "card": "Card {i} of {n}",
+      "deck": "{i} of {n}",
+      "deckDone": "All {n} cards placed.",
+      "opened": "{i} of {n} opened",
+      "item": "{i} of {n}",
+      "question": "Question {i} of {n}",
+      "round": "Round {i} of {n}",
+      "turn": "Question {i} of {n}",
+      "situation": "Situation {i} of {n}"
+    },
+    "drag": {
+      "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+      "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+      "chosen": "{target} chosen. Press Enter to drop.",
+      "cancelled": "Cancelled."
+    },
+    "video": {
+      "kicker": "Video",
+      "stopKicker": "Stop {i} of {n}",
+      "ccChip": "CC",
+      "guiding": "Guiding question:",
+      "play": "Play",
+      "pause": "Pause",
+      "controls": "Video controls",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "stopMarker": "Stop {i} at {t}",
+      "captions": "Captions",
+      "mute": "Mute",
+      "transcript": "Transcript",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "stopLabel": "Stop {i} of {n} · {title}",
+      "pausedAt": "Paused at {t}",
+      "resume": "Resume video",
+      "resumeLocked": "Resume video, locked until the answer is correct",
+      "seekLimit": "Answer the stop first. The video continues after the right answer.",
+      "seekAhead": "You can move ahead only to the part you have already watched.",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "speedMenu": "Playback speed",
+      "speedNormal": "Normal"
+    },
+    "rail": {
+      "label": "Chapters",
+      "openMenu": "Open chapters menu",
+      "steps": "Chapter steps",
+      "chapterOf": "Chapter {n} of {total}",
+      "stepStatus": {
+        "done": "done",
+        "current": "current step",
+        "next": "to come"
+      },
+      "dot": "{title}, {status}",
+      "status": {
+        "done": "complete",
+        "current": "in progress",
+        "locked": "not started",
+        "notInPilot": "coming in a later part"
+      },
+      "percent": "{p}%",
+      "done": "done",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen"
+    },
+    "saved": "Saved",
+    "notSaved": "Not saved",
+    "resumePrompt": "Welcome back. Pick up where you left off?",
+    "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+    "startOverLmsNote": "Answers already sent to your course record stay there.",
+    "videoResumeNote": "The video continues after the right answer.",
+    "sliceEnd": "End of the lesson.",
+    "newTabNote": "Opens in a new tab",
+    "smallScreenNote": "This lesson works best on a computer.",
+    "logoAlt": "Wawiwa",
+    "boot": {
+      "error": "The lesson could not load.",
+      "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+    },
+    "menu": {
+      "title": "Chapters",
+      "close": "Close chapters menu",
+      "kicker": "Module 2 · Lesson 3",
+      "complete": "{p}% complete",
+      "progressLabel": "Lesson progress",
+      "done": "Done",
+      "chapterLabel": "{title}, {status}",
+      "help": "Help",
+      "startOver": "Start over"
+    },
+    "coach": {
+      "open": "Open the coach",
+      "title": "Wawiwa AI Coach",
+      "close": "Close the coach",
+      "grip": "Move the coach. Arrow keys switch sides.",
+      "dockedLeft": "Coach on the left.",
+      "dockedRight": "Coach on the right.",
+      "lines": {
+        "idea": "Questions about this idea? Ask me.",
+        "practice": "Stuck? Ask me.",
+        "workbook": "Fill this part in the workbook, then come back here.",
+        "hello": "Hi, I'm here if you need me.",
+        "review": "Want to go over a question? Ask me.",
+        "locked": "No hints during the check.",
+        "own": "Working on your own note? Ask me."
+      },
+      "offlinePlaceholder": "Tips only for now",
+      "inputLabel": "Ask the coach",
+      "send": "Send",
+      "privacy": "Don't share personal info. The coach can make mistakes.",
+      "thinking": "The coach is thinking",
+      "cap": "That was your last live question for now.",
+      "hint": "Stuck? Ask me.",
+      "gotIt": "Got it",
+      "tipChip": "What do I do here?",
+      "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+      "demoOn": "O2",
+      "reviewQuestion": "Where do I start with this one?",
+      "locked": "No hints during the check. I'm back after you finish it.",
+      "openLocked": "Open the coach. Paused during the check.",
+      "frameTitle": "Wawiwa AI Coach chat"
+    },
+    "help": [
+      "Read the heading on each screen: it tells you what to do.",
+      "Feedback appears in a card under each task.",
+      "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+      "The videos and the audio stop for questions or have a transcript beside them.",
+      "Your place is saved. You can leave and come back."
+    ],
+    "dm": {
+      "$comment": "New UI copy for the DM lesson templates (pilotCopy, listed in planning/REPORT-P1.md).",
+      "rowClosed": "Click to see",
+      "rowOpen": "open",
+      "tileDone": "answered",
+      "tileLater": "In the workbook",
+      "chooseFirst": "Choose one first",
+      "boardLabel": "The four components",
+      "boardDone": "done",
+      "boardNow": "in progress",
+      "boardNext": "to come",
+      "visited": "explored",
+      "question": "The question",
+      "values": "Possible values",
+      "insight": "Required insight",
+      "dimensions": "Dimensions",
+      "mapHint": "Pick a dimension",
+      "opened": "opened",
+      "where": "Where the answer lives",
+      "newTab": "Opens in a new tab",
+      "seen": "I have seen this",
+      "example": "Example",
+      "youReply": "You",
+      "client": "Client",
+      "rightReply": "The right reply",
+      "caseFile": "Case file",
+      "yourAnswer": "Your answer",
+      "salesNeeded": "Sales you need",
+      "fewer": "One sale fewer",
+      "more": "One sale more",
+      "noCost": "no media cost",
+      "research": "Your research",
+      "plan": "The work plan",
+      "comesFrom": "Where it comes from",
+      "yourView": "Your view",
+      "filled": "filled",
+      "hiddenCell": "Click to see",
+      "showCase": "Show the case",
+      "backToAnswer": "Back to the answer",
+      "done": "done"
+    },
+    "chooseCard": "Choose a card",
+    "counter": "{n} / {max}",
+    "audio": {
+      "play": "Play",
+      "pause": "Pause",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "transcript": "Transcript",
+      "captions": "Captions",
+      "now": "Now",
+      "voiceA": "Voice one",
+      "voiceB": "Voice two",
+      "controls": "Audio controls",
+      "seekAhead": "You can move ahead only to the part you have already heard."
+    },
+    "warmup": {
+      "prompt": "Pick one. Any answer is fine.",
+      "guess": "Your guess"
+    },
+    "record": {
+      "empty": "Not written yet"
+    }
+  },
+  "links": {
+    "homework": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m4l4-home/"
+  },
+  "tooltips": {},
+  "characters": {},
+  "app": {
+    "name": "Request tracker",
+    "list": "Requests",
+    "add": "Add request",
+    "edit": "Edit request",
+    "archive": "Archive",
+    "reports": "Reports",
+    "search": "Search requests",
+    "save": "Save",
+    "cancel": "Cancel",
+    "count": "12",
+    "example": "Example screen, made for this lesson",
+    "cols": {
+      "s": "Subject",
+      "c": "Category",
+      "d": "Due date",
+      "st": "Status"
+    },
+    "f": {
+      "subject": "Subject",
+      "category": "Category",
+      "due": "Due date",
+      "priority": "Priority",
+      "notes": "Notes",
+      "status": "Status"
+    },
+    "st": {
+      "open": "Open",
+      "prog": "In progress",
+      "done": "Done"
+    },
+    "rows": [
+      {
+        "s": "New laptop for the design desk",
+        "c": "Equipment",
+        "d": "12 Jan 2027",
+        "st": "open"
+      },
+      {
+        "s": "Access to the shared drive",
+        "c": "Access",
+        "d": "18 Jan 2027",
+        "st": "prog"
+      },
+      {
+        "s": "Update the holiday calendar",
+        "c": "Admin",
+        "d": "3 Feb 2027",
+        "st": "done"
+      },
+      {
+        "s": "Projector for the meeting room",
+        "c": "Equipment",
+        "d": "9 Feb 2027",
+        "st": "open"
+      },
+      {
+        "s": "New chairs for reception",
+        "c": "Equipment",
+        "d": "16 Feb 2027",
+        "st": "prog"
+      },
+      {
+        "s": "Printer toner, second floor",
+        "c": "Admin",
+        "d": "1 Mar 2027",
+        "st": "open"
+      }
+    ],
+    "badge": {
+      "s": "Badge for the new team member",
+      "c": "Access",
+      "d": "14 Jan 2027",
+      "st": "open"
+    },
+    "home": {
+      "nav": [
+        "Home",
+        "Requests",
+        "Archive",
+        "Reports",
+        "Teams",
+        "Settings"
+      ],
+      "search": "Search",
+      "banner": "Spring update is here. See what is new, change your colours and invite your team.",
+      "buttons": [
+        "Add request",
+        "Export",
+        "Invite",
+        "Import list",
+        "New report",
+        "Add request +"
+      ],
+      "tiles": [
+        [
+          "48",
+          "All requests"
+        ],
+        [
+          "12",
+          "Open"
+        ],
+        [
+          "9",
+          "In progress"
+        ],
+        [
+          "27",
+          "Done"
+        ],
+        [
+          "3",
+          "Late"
+        ]
+      ],
+      "chart": "Requests by month",
+      "late": "Late this week",
+      "none": "No data"
+    }
+  },
+  "note": {
+    "title": "Handover note",
+    "part": "Findings",
+    "cols": {
+      "what": "Problem",
+      "where": "Where",
+      "sev": "Severity"
+    },
+    "pickKey": "M4L4_PICK",
+    "exampleTool": "Request tracker (the example)",
+    "toolKey": "M4L4_TOOL",
+    "flowKey": "M4L4_FLOW",
+    "findingKeys": [
+      "M4L4_F1",
+      "M4L4_F2",
+      "M4L4_F3",
+      "M4L4_F4",
+      "M4L4_F5",
+      "M4L4_F6"
+    ],
+    "requestKeys": [
+      "M4L4_R1",
+      "M4L4_R2",
+      "M4L4_R3"
+    ],
+    "auditKeys": [
+      "M4L4_A1",
+      "M4L4_A2",
+      "M4L4_A3"
+    ],
+    "severityKeys": [
+      "M4L4_AS1",
+      "M4L4_AS2",
+      "M4L4_AS3"
+    ],
+    "reportKey": "M4L4_REPORT",
+    "detailKey": "M4L4_DETAILS",
+    "leftKeys": [
+      "M4L4_L1",
+      "M4L4_L2",
+      "M4L4_L3"
+    ],
+    "sentenceKeys": [
+      "M4L4_Q1",
+      "M4L4_Q2",
+      "M4L4_Q3",
+      "M4L4_Q4"
+    ]
+  },
+  "chapters": [
+    {
+      "id": "ch0",
+      "n": 0,
+      "title": "Opening",
+      "photo": {
+        "src": "assets/img/o1-course-cover.jpg",
+        "position": "70% 40%",
+        "temp": false,
+        "alt": "",
+        "source": "Implementor course cover, copied from EAI M4 L3 (its O1)"
+      },
+      "screens": [
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch1",
+      "n": 1,
+      "title": "Name the fault",
+      "photo": {
+        "src": "assets/img/ch1-screen.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "screens": [
+        "W1",
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch2",
+      "n": 2,
+      "title": "Three paths",
+      "photo": {
+        "src": "assets/img/ch2-aisle.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "screens": [
+        "W2",
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch3",
+      "n": 3,
+      "title": "Report first",
+      "photo": {
+        "src": "assets/img/ch3-cabinet.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "screens": [
+        "W3",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch4",
+      "n": 4,
+      "title": "One button",
+      "photo": {
+        "src": "assets/img/ch4-doors.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "screens": [
+        "W4",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch5",
+      "n": 5,
+      "title": "Off the happy path",
+      "photo": {
+        "src": "assets/img/ch5-corridor.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "screens": [
+        "W5",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch6",
+      "n": 6,
+      "title": "Your handover note",
+      "photo": {
+        "src": "assets/img/ch6-shift.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "screens": [
+        "W6",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "R1",
+        "END"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    }
+  ],
+  "screens": [
+    {
+      "id": "O1",
+      "chapter": "ch0",
+      "template": "title",
+      "step": {
+        "verb": "Start",
+        "icon": "start"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "hello",
+        "tip": "Today you make a working tool easy to use."
+      },
+      "hint": "Today you make a working tool easy to use.",
+      "instruction": "UX and UI Improvement for Internal Tools",
+      "kicker": "Module 4 · Lesson 4",
+      "sub": "From \"it works\" to \"my colleagues use it\"",
+      "quote": "A tool can be correct, attractive and infuriating at the same time.",
+      "start": "startLesson",
+      "photo": {
+        "src": "assets/img/o1-course-cover.jpg",
+        "position": "70% 40%",
+        "temp": false,
+        "alt": "",
+        "source": "Implementor course cover, copied from EAI M4 L3 (its O1)"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 1 (title, quote)"
+      ]
+    },
+    {
+      "id": "O2",
+      "chapter": "ch0",
+      "template": "moduleMap",
+      "step": {
+        "verb": "Map",
+        "icon": "map"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Open a station to see what each lesson of the module adds."
+      },
+      "hint": "Open a station to see what each lesson of the module adds.",
+      "eyebrow": "Where you are",
+      "instruction": "Working, specified, and now usable",
+      "line": "Module 4 takes one need from an idea to a working tool.",
+      "cue": false,
+      "ghost": {
+        "type": "tabs",
+        "target": "l5",
+        "delay": 1200
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "layout": "wide",
+      "styles": [
+        "calm"
+      ],
+      "stations": [
+        {
+          "id": "l1",
+          "n": "01",
+          "kicker": "The ground",
+          "status": "done",
+          "text": "Done: what Vibe Coding is, and the four stages from need to tested version."
+        },
+        {
+          "id": "l2",
+          "n": "02",
+          "kicker": "The first app",
+          "status": "done",
+          "text": "Done: the request tracker, built from a finished brief, tested and published."
+        },
+        {
+          "id": "l3",
+          "n": "03",
+          "kicker": "Specification",
+          "status": "done",
+          "text": "Done: one page that says what to build, and how you will check it."
+        },
+        {
+          "id": "l4",
+          "n": "04",
+          "kicker": "UX and UI",
+          "status": "today",
+          "open": true,
+          "format": "Self-study",
+          "text": "Today: find what slows your colleagues down, and choose what to fix."
+        },
+        {
+          "id": "l5",
+          "n": "05",
+          "kicker": "Behind the dashboard",
+          "status": "next",
+          "format": "Self-study",
+          "text": "Next: the data and layers under the screens."
+        }
+      ],
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 2 (where we are)",
+        "Self-study mapping: M4 L3 to L5 self-study"
+      ]
+    },
+    {
+      "id": "O3",
+      "chapter": "ch0",
+      "template": "saveApp",
+      "step": {
+        "verb": "Explore",
+        "icon": "explore"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "idea",
+        "tip": "Press Save and watch the screen. What does it tell you?"
+      },
+      "hint": "Press Save and watch the screen. What does it tell you?",
+      "instruction": "Add one request to the tracker",
+      "lead": "The form is filled in. Press Save.",
+      "form": {
+        "subject": "Badge for the new team member",
+        "category": "Access",
+        "due": "14 Jan 2027",
+        "priority": "Medium",
+        "notes": "Starts on Monday. Needs floor 2 and both meeting rooms."
+      },
+      "pressed": "Look for a sign that it worked.",
+      "ask": [
+        "You pressed Save. Did it work?",
+        "You pressed again. And now?"
+      ],
+      "open": "Open the list",
+      "after": [
+        "Your request is in the list. The screen never said so.",
+        "Your request is in the list. Twice."
+      ],
+      "checksTitle": "The five checks from Lesson 3",
+      "checks": [
+        "You can create a request",
+        "No save without a subject",
+        "The request appears in the list",
+        "An empty list shows a message",
+        "A past date is marked"
+      ],
+      "keyLine": "It passed every check. You still did not know.",
+      "need": "Press Save, then open the list",
+      "words": {
+        "max": 55,
+        "why": "the five checks are the list the learner ran in Lesson 3, shown together once they have all passed"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slides 1, 2, 10 (a save with no sign; working is not usable)",
+        "The five checks: M4 L3 deck slide 19"
+      ]
+    },
+    {
+      "id": "O4",
+      "chapter": "ch0",
+      "template": "noteParts",
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "presentation": true,
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/o1-course-cover.jpg",
+        "position": "70% 40%",
+        "temp": false,
+        "alt": "",
+        "source": "Implementor course cover, copied from EAI M4 L3 (its O1)"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Everything you write in this lesson goes onto this one page."
+      },
+      "hint": "Everything you write in this lesson goes onto this one page.",
+      "instruction": "One page your team can act on",
+      "lead": "You fill this handover note as you go.",
+      "cols": [
+        "Problem",
+        "Where",
+        "Severity",
+        "My request",
+        "Left, and why"
+      ],
+      "parts": [
+        {
+          "name": "The tool",
+          "text": "And the one thing it is there to do."
+        },
+        {
+          "name": "The findings",
+          "text": "What is wrong, and how much it hurts."
+        },
+        {
+          "name": "Four sentences",
+          "text": "One fix you can defend."
+        }
+      ],
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 3 (the objectives and the deliverable)",
+        "Class and home practice pages (the handover note)"
+      ]
+    },
+    {
+      "id": "O5",
+      "chapter": "ch0",
+      "template": "toolPick",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "own",
+        "tip": "Take the tool you built in Lesson 2 or 3. No build? The example works just as well."
+      },
+      "hint": "Take the tool you built in Lesson 2 or 3. No build? The example works just as well.",
+      "instruction": "Which tool will you check today?",
+      "lead": "Your own build, or the request tracker.",
+      "own": {
+        "title": "My own build",
+        "tool": "Name of the tool",
+        "toolPh": "What do you call it?",
+        "flow": "The one task it is there for, start to finish",
+        "flowPh": "A colleague opens it, and at the end...",
+        "go": "Check my tool"
+      },
+      "example": {
+        "title": "The example tracker",
+        "text": "A team member adds a request and sees it in the list.",
+        "go": "Use the example",
+        "tool": "Request tracker (the example)",
+        "flow": "A team member adds a request and sees it in the list."
+      },
+      "chosen": "Chosen",
+      "need": "Choose the tool you will check",
+      "tracking": [
+        {
+          "id": "M4L4_O5_1",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_O5_2",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "M4 L4 deck slide 28 (the one flow the tool exists for, start to finish)"
+      ]
+    },
+    {
+      "id": "W1",
+      "chapter": "ch1",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "\"It feels off\" cannot be fixed. A named fault can."
+      },
+      "hint": "\"It feels off\" cannot be fixed. A named fault can.",
+      "instruction": "Name the fault",
+      "number": "2",
+      "lead": "\"It feels off\" cannot be fixed. A named fault can.",
+      "points": [
+        {
+          "icon": "pointer"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/ch1-screen.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slides 5, 6"
+      ]
+    },
+    {
+      "id": "A1",
+      "chapter": "ch1",
+      "template": "layersApp",
+      "step": {
+        "verb": "Explore",
+        "icon": "explore"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch1-screen.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Drag the handle to the right, or press it once."
+      },
+      "hint": "Drag the handle to the right, or press it once.",
+      "instruction": "Pull the screen apart",
+      "lead": "Drag the handle to the right.",
+      "open": "One screen. Three layers.",
+      "handle": "Pull the screen apart",
+      "layers": [
+        {
+          "id": "look",
+          "name": "The look",
+          "q": "How does it look?"
+        },
+        {
+          "id": "path",
+          "name": "The path",
+          "q": "Did I succeed?",
+          "steps": [
+            "Open the list",
+            "Add request",
+            "See it saved"
+          ]
+        },
+        {
+          "id": "why",
+          "name": "The reason",
+          "q": "Why does it exist?",
+          "text": "A team lead needs one place that shows what the team still has to handle."
+        }
+      ],
+      "keyLine": "The AI gives you the look almost for free.",
+      "need": "Pull the screen apart first",
+      "words": {
+        "max": 50,
+        "why": "three layers side by side, each with the question the deck gives it"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slides 4, 5 (three layers and their questions; what the AI gives almost free)"
+      ]
+    },
+    {
+      "id": "A2",
+      "chapter": "ch1",
+      "template": "sortDeck",
+      "layout": "sort-deck",
+      "step": {
+        "verb": "Sort",
+        "icon": "sort"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "practice",
+        "tip": "Ask: is it how it looks, how the task goes, or whether we need it at all?"
+      },
+      "hint": "Ask: is it how it looks, how the task goes, or whether we need it at all?",
+      "instruction": "Which layer is the complaint about?",
+      "band": "Six colleagues, six complaints. Drag each one to its layer.",
+      "columns": [
+        {
+          "id": "look",
+          "label": "The look",
+          "sub": "How does it look?",
+          "icon": "eye"
+        },
+        {
+          "id": "path",
+          "label": "The path",
+          "sub": "Did I succeed?",
+          "icon": "route"
+        },
+        {
+          "id": "why",
+          "label": "The reason",
+          "sub": "Why does it exist?",
+          "icon": "help-circle"
+        }
+      ],
+      "cards": [
+        {
+          "n": 1,
+          "text": "The buttons are three different blues",
+          "column": "look",
+          "tag": "What the eye sees",
+          "feedback": {
+            "correct": "Colour is the look.",
+            "wrong": "Colour is what you see: the look."
+          }
+        },
+        {
+          "n": 2,
+          "text": "I never know if it saved",
+          "column": "path",
+          "tag": "No sign of success",
+          "feedback": {
+            "correct": "They cannot tell if they succeeded.",
+            "wrong": "They cannot tell if they succeeded: the path."
+          }
+        },
+        {
+          "n": 3,
+          "text": "Nobody here needs this report",
+          "column": "why",
+          "tag": "No one to serve",
+          "feedback": {
+            "correct": "No design fixes a screen nobody needs.",
+            "wrong": "It asks why the screen exists: the reason."
+          }
+        },
+        {
+          "n": 4,
+          "text": "The text is too small to read",
+          "column": "look",
+          "tag": "What the eye sees",
+          "feedback": {
+            "correct": "Text size is the look.",
+            "wrong": "Text size is what you see: the look."
+          }
+        },
+        {
+          "n": 5,
+          "text": "Six clicks to change one status",
+          "column": "path",
+          "tag": "A long way",
+          "feedback": {
+            "correct": "The way through is too long.",
+            "wrong": "The way through is too long: the path."
+          }
+        },
+        {
+          "n": 6,
+          "text": "It tracks requests, but our problem is approvals",
+          "column": "why",
+          "tag": "The wrong problem",
+          "feedback": {
+            "correct": "It solves a different problem.",
+            "wrong": "It solves a different problem: the reason."
+          }
+        }
+      ],
+      "taughtBy": "A1",
+      "tracking": [
+        {
+          "id": "M4L4_A2_1",
+          "type": "matching",
+          "correctResponse": "1.look,2.path,3.why,4.look,5.path,6.why",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded"
+        }
+      ],
+      "sources": [
+        "M4 L4 deck slide 5 and its notes (sort a real complaint into a layer)",
+        "The six complaints: written for the lesson (MAT-09)"
+      ]
+    },
+    {
+      "id": "A3",
+      "chapter": "ch1",
+      "template": "lookApp",
+      "step": {
+        "verb": "Explore",
+        "icon": "explore"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "idea",
+        "tip": "Look where your eye goes by itself. Do not search."
+      },
+      "hint": "Look where your eye goes by itself. Do not search.",
+      "instruction": "You have two seconds",
+      "lead": "One screen, then it is gone. Where does your eye go?",
+      "start": "Show me the screen",
+      "stays": "It stays for two seconds.",
+      "watching": "Look at it.",
+      "where": "Click the place your eye went to.",
+      "gone": "The screen is gone. Click the empty frame.",
+      "cover": "The hidden screen. Click where your eye went.",
+      "marked": "Four colleagues tried the same screen in our example.",
+      "you": "You",
+      "verdict": "Four colleagues, four different places. This screen has no hierarchy.",
+      "toWords": "See the five words",
+      "wordsLead": "Five words for what is wrong here. Click each one.",
+      "words5": [
+        {
+          "id": "hierarchy",
+          "label": "Hierarchy",
+          "q": "What does the eye land on first?"
+        },
+        {
+          "id": "primary",
+          "label": "Primary action",
+          "q": "Where is the one important button?"
+        },
+        {
+          "id": "consistency",
+          "label": "Consistency",
+          "q": "Does the same thing look the same?"
+        },
+        {
+          "id": "load",
+          "label": "Load",
+          "q": "What could be removed from this screen?"
+        },
+        {
+          "id": "states",
+          "label": "States",
+          "q": "What happens when there is no data?"
+        }
+      ],
+      "need": "Look, click, then open the five words",
+      "words": {
+        "max": 55,
+        "why": "the five words and their questions, word for word from the deck; the learner opens them one at a time"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 6 (the five words and their questions; look for two seconds)"
+      ]
+    },
+    {
+      "id": "A4",
+      "chapter": "ch1",
+      "template": "wordPin",
+      "variant": "rounds",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch1-screen.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "Ask what the colleague could not do: find, compare, or take it all in."
+      },
+      "hint": "Ask what the colleague could not do: find, compare, or take it all in.",
+      "instruction": "Give the complaint its professional word",
+      "lead": "A colleague says it in their own words.",
+      "question": "Which word names it?",
+      "options": [
+        {
+          "id": "primary",
+          "label": "Primary action"
+        },
+        {
+          "id": "consistency",
+          "label": "Consistency"
+        },
+        {
+          "id": "load",
+          "label": "Load"
+        },
+        {
+          "id": "states",
+          "label": "States"
+        }
+      ],
+      "next": "Next complaint",
+      "need": "Name both complaints",
+      "count": "Complaint {n} of {total}",
+      "yours": "Your answer",
+      "right": "Right answer",
+      "rounds": [
+        {
+          "id": "r1",
+          "trackingId": "M4L4_A4_1",
+          "correct": "primary",
+          "ask": "I looked for the button for a minute.",
+          "feedback": {
+            "primary": "Six buttons, six colours. The one important button has nothing that sets it apart, so finding it takes a minute.",
+            "consistency": "The buttons do differ, but the complaint is about finding one of them. That is the primary action.",
+            "load": "There is a lot here, but the complaint is about finding one button. That is the primary action.",
+            "states": "States are about an empty, slow or failed screen. This one is about finding the button: the primary action."
+          }
+        },
+        {
+          "id": "r2",
+          "trackingId": "M4L4_A4_2",
+          "correct": "load",
+          "ask": "This page tells me everything at once.",
+          "feedback": {
+            "primary": "No button is missing in this complaint. There is too much on the page: that is load.",
+            "consistency": "Nothing here is compared with another screen. There is too much on the page: that is load.",
+            "load": "Too much to take in at once is load. Now ask what could be removed from this screen.",
+            "states": "The page has data, and it has too much of it. That is load."
+          }
+        }
+      ],
+      "tracking": [
+        {
+          "id": "M4L4_A4_1",
+          "type": "choice",
+          "correctResponse": "a",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded"
+        },
+        {
+          "id": "M4L4_A4_2",
+          "type": "choice",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "A3",
+      "sources": [
+        "M4 L4 deck slide 6 (the vague complaints and the professional words)"
+      ]
+    },
+    {
+      "id": "W2",
+      "chapter": "ch2",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Ask for a screen, get a screen. Plan a flow, get a tool."
+      },
+      "hint": "Ask for a screen, get a screen. Plan a flow, get a tool.",
+      "instruction": "Three paths",
+      "number": "3",
+      "lead": "Ask for a screen, get a screen. Plan a flow, get a tool.",
+      "points": [
+        {
+          "icon": "arrows"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/ch2-aisle.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 8"
+      ]
+    },
+    {
+      "id": "B1",
+      "chapter": "ch2",
+      "template": "video",
+      "step": {
+        "verb": "Watch",
+        "icon": "watch"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch2-aisle.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Watch where each of the three paths ends."
+      },
+      "hint": "Watch where each of the three paths ends.",
+      "instruction": "Watch: one task, three paths",
+      "title": "One task, three paths",
+      "showTitle": false,
+      "ghost": null,
+      "media": {
+        "src": "assets/video/m4l4-three-paths-v1.mp4",
+        "poster": "assets/video/m4l4-three-paths-v1-poster.jpg",
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/m4l4-three-paths-v1.en.vtt"
+          }
+        ],
+        "duration": 57.3,
+        "length": "0:57",
+        "temp": true,
+        "captionPlaces": []
+      },
+      "stops": [],
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slides 8, 10 (planning/films.md, film 1)"
+      ]
+    },
+    {
+      "id": "B2",
+      "chapter": "ch2",
+      "template": "windowPick",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "practice",
+        "tip": "Think of the person who just typed it. What do they need now?"
+      },
+      "hint": "Think of the person who just typed it. What do they need now?",
+      "instruction": "The request already exists. What should the tool do?",
+      "lead": "A colleague typed it again, with a note: \"Needs a long cable\". Then pressed Save.",
+      "typed": "Projector for the meeting room",
+      "note": "Needs a long cable",
+      "noteAdded": "Your note was added",
+      "exists": "This request is already in the list",
+      "error": "Error: duplicate entry",
+      "emptyField": "Type a subject",
+      "options": [
+        {
+          "id": "clear",
+          "label": "Clear the form, and show them an error",
+          "why": "They typed everything and lost it. Taking them to the request keeps one request and their note."
+        },
+        {
+          "id": "move",
+          "label": "Open it, and keep what they typed",
+          "correct": true,
+          "why": "They land on the request that exists, and nothing they typed is lost."
+        },
+        {
+          "id": "copy",
+          "label": "Save it as a second copy in the list",
+          "why": "Now there are two of the same. Taking them to it keeps one request and their note."
+        }
+      ],
+      "need": "Choose one, then check",
+      "yours": "Your answer",
+      "right": "Right answer",
+      "tracking": [
+        {
+          "id": "M4L4_B2_1",
+          "type": "choice",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "B1",
+      "sources": [
+        "M4 L4 deck slides 8, 10 (the alternative path; keep what they typed)"
+      ]
+    },
+    {
+      "id": "B3",
+      "chapter": "ch2",
+      "template": "fourAsk",
+      "step": {
+        "verb": "Write",
+        "icon": "write"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch2-aisle.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "own",
+        "tip": "One short line for each. Your page from Lesson 3 holds the first three."
+      },
+      "hint": "One short line for each. Your page from Lesson 3 holds the first three.",
+      "instruction": "Four questions before you move a pixel",
+      "lead": "Your page from Lesson 3 helps.",
+      "fields": [
+        {
+          "label": "Who is the user?",
+          "icon": "user",
+          "placeholder": "One person, in their situation",
+          "store": "M4L4_WHO",
+          "trackingId": "M4L4_B3_1",
+          "example": "A team member who gets requests in chat, by email and at the desk."
+        },
+        {
+          "label": "What are they trying to do?",
+          "icon": "target",
+          "placeholder": "The one task",
+          "store": "M4L4_TASK",
+          "trackingId": "M4L4_B3_2",
+          "example": "Add a request, and see it in the list."
+        },
+        {
+          "label": "What counts as success?",
+          "icon": "check-circle",
+          "placeholder": "How do they know it worked?",
+          "store": "M4L4_SUCCESS",
+          "trackingId": "M4L4_B3_3",
+          "example": "The request is in the list once, and the screen says so."
+        },
+        {
+          "label": "What gets in the way?",
+          "icon": "x-square",
+          "placeholder": "What stops or slows them?",
+          "store": "M4L4_WAY",
+          "trackingId": "M4L4_B3_4",
+          "example": "Save gives no sign, so they press it twice."
+        }
+      ],
+      "useExample": "Fill in the example",
+      "foot": "No answers? Go back to your page from Lesson 3.",
+      "need": "Answer the four questions",
+      "tracking": [
+        {
+          "id": "M4L4_B3_1",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_B3_2",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_B3_3",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_B3_4",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "M4 L4 deck slide 9 (four questions; \"go back to the specification\")"
+      ]
+    },
+    {
+      "id": "B4",
+      "chapter": "ch2",
+      "template": "realityNote",
+      "step": {
+        "verb": "Write",
+        "icon": "write"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "own",
+        "tip": "Do it for real in your tool. Then say only what the screen told you."
+      },
+      "hint": "Do it for real in your tool. Then say only what the screen told you.",
+      "instruction": "Try six things on your tool",
+      "lead": "Do it in the tool, then say what the screen told you.",
+      "exampleLead": "You chose the example: read what the tracker does, then answer.",
+      "count": "Situation {n} of {total}",
+      "yes": "It tells me",
+      "no": "It does not say",
+      "undo": "Change the last answer",
+      "peek": "What does the tracker do?",
+      "peekLabel": "The tracker:",
+      "tries": [
+        {
+          "do": "Send the form with one required field empty.",
+          "where": "Request form",
+          "finding": "It does not say which field is missing",
+          "tracker": "It marks the empty field and says \"Add a subject\"."
+        },
+        {
+          "do": "Add a request that already exists.",
+          "where": "Request form",
+          "finding": "It does not say the request already exists",
+          "tracker": "It saves a second copy and says nothing."
+        },
+        {
+          "do": "Turn the connection off, then save.",
+          "where": "Request form",
+          "finding": "It does not say if anything was kept",
+          "tracker": "It says \"Error 500\". You do not know what was kept."
+        },
+        {
+          "do": "Open a list with nothing in it.",
+          "where": "Empty list",
+          "finding": "It does not say what the empty list is for",
+          "tracker": "The empty Archive says \"No data\"."
+        },
+        {
+          "do": "Press Back mid-form. Does it warn you?",
+          "where": "Request form",
+          "finding": "It does not say what happened to the draft",
+          "tracker": "The form closes. The draft is gone, with no question."
+        },
+        {
+          "do": "Save. Does the screen say it was saved?",
+          "where": "After saving",
+          "finding": "It does not say it was saved",
+          "tracker": "You stay on the form, and nothing changes."
+        }
+      ],
+      "end": "All six tried",
+      "endLine": "{n} findings are in your note.",
+      "endOne": "One finding is in your note.",
+      "endNone": "No findings. Try the same six on a phone.",
+      "need": "Try all six",
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 11 (the six situations)",
+        "What the tracker does: written for the lesson (planning/FACTS.md 9)"
+      ]
+    },
+    {
+      "id": "W3",
+      "chapter": "ch3",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Report first. Then choose. Only then change."
+      },
+      "hint": "Report first. Then choose. Only then change.",
+      "instruction": "Report first",
+      "number": "4",
+      "lead": "Report first. Then choose. Only then change.",
+      "points": [
+        {
+          "icon": "file-check"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/ch3-cabinet.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 12"
+      ]
+    },
+    {
+      "id": "C1",
+      "chapter": "ch3",
+      "template": "diffGame",
+      "step": {
+        "verb": "Explore",
+        "icon": "explore"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "idea",
+        "tip": "Compare the button, the words, the colours and the rows."
+      },
+      "hint": "Compare the button, the words, the colours and the rows.",
+      "instruction": "You asked for better. Find what moved",
+      "lead": "Six things changed. Click them on the right, even where something is missing.",
+      "before": "Before",
+      "afterLabel": "After you asked:",
+      "asked": "Improve the design.",
+      "submit": "Submit",
+      "page": "1 of 2",
+      "changes": [
+        {
+          "id": "place",
+          "text": "The main button moved down",
+          "spot": "Top right corner"
+        },
+        {
+          "id": "name",
+          "text": "It is now called Submit",
+          "spot": "The button at the bottom"
+        },
+        {
+          "id": "colour",
+          "text": "Every status is blue",
+          "spot": "The statuses"
+        },
+        {
+          "id": "order",
+          "text": "The order turned around",
+          "spot": "The subjects"
+        },
+        {
+          "id": "rows",
+          "text": "Only four rows fit",
+          "spot": "The page number"
+        },
+        {
+          "id": "date",
+          "text": "The due date is gone",
+          "spot": "The space between subject and status"
+        }
+      ],
+      "count": "{n} of {total} found",
+      "same": "That part did not change.",
+      "show": "Show me one",
+      "keyLine": "Six changes. You asked for none of them by name.",
+      "need": "Find all six changes",
+      "words": {
+        "max": 60,
+        "why": "the six changes appear one by one, as the learner finds them"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slides 12, 13 (\"improve the design\" and what comes back)",
+        "The six changes: written for the lesson"
+      ]
+    },
+    {
+      "id": "C2",
+      "chapter": "ch3",
+      "template": "promptCut",
+      "step": {
+        "verb": "Explore",
+        "icon": "explore"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch3-cabinet.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Click an underlined part. The answer on the right changes."
+      },
+      "hint": "Click an underlined part. The answer on the right changes.",
+      "instruction": "Cross out a line. See what you lose",
+      "lead": "Click an underlined part of the request. Try at least three.",
+      "paperTitle": "UX audit",
+      "tool": "The tool answers",
+      "lines": [
+        {
+          "t": "Run a UX audit of this screen. [code|Do not change any code.]"
+        },
+        {
+          "t": "Identify problems in visual hierarchy, navigation, cognitive load, consistency, feedback and microcopy. [table|For each problem report:]"
+        },
+        {
+          "t": "what the problem is, and exactly where it is",
+          "in": true
+        },
+        {
+          "t": "why it hurts the user, in one sentence",
+          "in": true
+        },
+        {
+          "t": "[severity|severity: blocking / damaging / cosmetic]",
+          "in": true
+        },
+        {
+          "t": "[minimal|the smallest change that would resolve it]",
+          "in": true
+        },
+        {
+          "t": "Sort by severity. [scope|Do not touch anything I did not ask you to review.]"
+        },
+        {
+          "t": "[stop|Stop and wait for my approval before making any change.]"
+        }
+      ],
+      "replies": {
+        "whole": {
+          "say": "I found 7 problems. Nothing has changed.",
+          "rows": [
+            [
+              "Save gives no sign",
+              "Blocking"
+            ],
+            [
+              "Save is off the screen on a phone",
+              "Blocking"
+            ],
+            [
+              "\"Invalid input\" on a past date",
+              "Damaging"
+            ],
+            [
+              "and 4 more",
+              ""
+            ]
+          ],
+          "line": "Waiting for your approval."
+        },
+        "code": {
+          "say": "On it. I am changing your code.",
+          "rows": [
+            [
+              "Request form",
+              "64 lines added"
+            ],
+            [
+              "Request list",
+              "118 lines added"
+            ],
+            [
+              "Side menu",
+              "41 lines added"
+            ],
+            [
+              "Colours",
+              "22 lines added"
+            ]
+          ],
+          "line": "You asked for a report. It is already editing."
+        },
+        "table": {
+          "say": "Overall the screen feels a bit busy.",
+          "text": "The form could be friendlier and the colours could work together better. Consider a more modern layout, clearer buttons and more space.",
+          "line": "An opinion. Nothing here to choose from."
+        },
+        "severity": {
+          "say": "I found 7 problems. All are urgent.",
+          "rows": [
+            [
+              "Save gives no sign",
+              "Urgent"
+            ],
+            [
+              "Uneven shadows",
+              "Urgent"
+            ],
+            [
+              "Two styles of icon",
+              "Urgent"
+            ],
+            [
+              "\"Invalid input\" on a past date",
+              "Urgent"
+            ]
+          ],
+          "line": "A shadow now weighs the same as a lost save."
+        },
+        "minimal": {
+          "say": "I suggest a new request form.",
+          "rows": [
+            [
+              "Rebuild the form in four steps",
+              ""
+            ],
+            [
+              "Replace the side menu",
+              ""
+            ],
+            [
+              "Choose a new set of colours",
+              ""
+            ]
+          ],
+          "line": "One missing message became a new form."
+        },
+        "scope": {
+          "say": "I also reviewed the other screens.",
+          "rows": [
+            [
+              "Request form",
+              "7 findings"
+            ],
+            [
+              "Archive",
+              "11 findings"
+            ],
+            [
+              "Reports",
+              "14 findings"
+            ],
+            [
+              "Settings",
+              "9 findings"
+            ]
+          ],
+          "line": "41 findings. You asked about one screen."
+        },
+        "stop": {
+          "say": "Report done. I planned all 7 fixes too.",
+          "rows": [
+            [
+              "A sign after Save",
+              "Planned"
+            ],
+            [
+              "Save fits on a phone",
+              "Planned"
+            ],
+            [
+              "New error messages",
+              "Planned"
+            ],
+            [
+              "One set of icons",
+              "Planned"
+            ]
+          ],
+          "line": "You have not chosen yet. It has already moved on."
+        }
+      },
+      "minSeen": 3,
+      "need": "Cross out three parts",
+      "words": {
+        "max": 130,
+        "why": "the audit request is shown word for word, as the deck prints it, and one short reply beside it"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 15 (the UX audit, word for word), slides 13, 14 (what each line protects)",
+        "The replies: written for the lesson"
+      ]
+    },
+    {
+      "id": "C3",
+      "chapter": "ch3",
+      "template": "slipGap",
+      "variant": "rounds",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "practice",
+        "tip": "Read the request without the empty line. What would the tool do that you did not want?"
+      },
+      "hint": "Read the request without the empty line. What would the tool do that you did not want?",
+      "instruction": "What is missing from this request?",
+      "lead": "Click the line that belongs in the gap.",
+      "head": "Message to the build tool",
+      "count": "Request {n} of {total}",
+      "next": "Next request",
+      "need": "Complete both requests",
+      "slot": "The missing line",
+      "yours": "Your answer",
+      "right": "Right answer",
+      "options": [
+        {
+          "id": "easy",
+          "label": "Start with the problems that are easy to fix."
+        },
+        {
+          "id": "scope",
+          "label": "Check only the request form."
+        },
+        {
+          "id": "all",
+          "label": "List every problem you can find."
+        },
+        {
+          "id": "stop",
+          "label": "Stop and wait for my approval."
+        },
+        {
+          "id": "look",
+          "label": "Suggest a more modern look."
+        }
+      ],
+      "rounds": [
+        {
+          "id": "r1",
+          "trackingId": "M4L4_C3_1",
+          "correct": "scope",
+          "show": [
+            "easy",
+            "scope",
+            "all",
+            "look"
+          ],
+          "before": [
+            "Run a UX audit. Do not change any code."
+          ],
+          "after": [
+            "For each problem: where it is, its severity, and the smallest change."
+          ],
+          "feedback": {
+            "easy": "The order can wait. This request never says which screen, so every screen gets reviewed.",
+            "all": "A longer list does not help. This request never says which screen, so every screen gets reviewed.",
+            "scope": "Without it, the whole product gets reviewed, and the one screen you care about is lost in the list.",
+            "look": "That asks for a new look, not for a report. What is missing is which screen to check."
+          }
+        },
+        {
+          "id": "r2",
+          "trackingId": "M4L4_C3_2",
+          "correct": "stop",
+          "show": [
+            "easy",
+            "all",
+            "stop",
+            "look"
+          ],
+          "before": [
+            "Run a UX audit of the request form only.",
+            "For each problem: where it is, and its severity."
+          ],
+          "after": [],
+          "feedback": {
+            "easy": "That tells it to start working. Nothing here tells it to wait for you.",
+            "all": "A longer list does not make it wait. What is missing is the stop.",
+            "look": "That starts a redesign. What is missing is the line that makes it wait for you.",
+            "stop": "The report comes first, and nothing changes until you choose."
+          }
+        }
+      ],
+      "tracking": [
+        {
+          "id": "M4L4_C3_1",
+          "type": "choice",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded"
+        },
+        {
+          "id": "M4L4_C3_2",
+          "type": "choice",
+          "correctResponse": "d",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "C2",
+      "sources": [
+        "M4 L4 deck slides 13, 14 (scope and the stop)"
+      ]
+    },
+    {
+      "id": "C4",
+      "chapter": "ch3",
+      "template": "reportPick",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch3-cabinet.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "Take the worst first, then stay on the one thing the tool is for."
+      },
+      "hint": "Take the worst first, then stay on the one thing the tool is for.",
+      "instruction": "Seven findings. One afternoon. Pick three",
+      "lead": "The tracker has one job: add a request, then see it in the list. Circle the three to fix first.",
+      "count": "{n} of {total} circled",
+      "pick": 3,
+      "options": [
+        {
+          "id": "r1",
+          "problem": "Save gives no sign. Requests get saved twice.",
+          "where": "Request form",
+          "sev": "Blocking",
+          "correct": true,
+          "label": "Save gives no sign. Requests get saved twice."
+        },
+        {
+          "id": "r2",
+          "problem": "On a phone, Save is off the screen.",
+          "where": "Request form",
+          "sev": "Blocking",
+          "correct": true,
+          "label": "On a phone, Save is off the screen."
+        },
+        {
+          "id": "r4",
+          "problem": "The empty Archive says \"No data\".",
+          "where": "Archive",
+          "sev": "Damaging",
+          "off": "3 is in the Archive, not on the way to a new request.",
+          "label": "The empty Archive says \"No data\"."
+        },
+        {
+          "id": "r5",
+          "problem": "The edit screen says Update, not Save.",
+          "where": "Edit screen",
+          "sev": "Damaging",
+          "off": "4 is on the edit screen, not on the way to a new request.",
+          "label": "The edit screen says Update, not Save."
+        },
+        {
+          "id": "r3",
+          "problem": "A past due date answers \"Invalid input\".",
+          "where": "Request form",
+          "sev": "Damaging",
+          "correct": true,
+          "label": "A past due date answers \"Invalid input\"."
+        },
+        {
+          "id": "r6",
+          "problem": "The icons come in two styles.",
+          "where": "Side menu",
+          "sev": "Cosmetic",
+          "off": "6 is cosmetic: it stops nobody.",
+          "label": "The icons come in two styles."
+        },
+        {
+          "id": "r7",
+          "problem": "The shadows are uneven.",
+          "where": "Home",
+          "sev": "Cosmetic",
+          "off": "7 is cosmetic: it stops nobody.",
+          "label": "The shadows are uneven."
+        }
+      ],
+      "need": "Circle three, then check",
+      "whyCheck": "Circle three first",
+      "feedback": {
+        "retry": "{n} of your three are right. Look at the severity, then at what the tool is for.",
+        "correct": "The worst come first, and all three sit on the one thing this tool is for.",
+        "shown": "First come 1, 2 and 5."
+      },
+      "words": {
+        "max": 110,
+        "why": "the seven findings are a printed report the learner chooses from"
+      },
+      "multiple": true,
+      "tracking": [
+        {
+          "id": "M4L4_C4_1",
+          "type": "choice",
+          "correctResponse": "a,b,e",
+          "scored": true,
+          "bloom": "Evaluate",
+          "result": "graded",
+          "multiple": true
+        }
+      ],
+      "taughtBy": [
+        "C2",
+        "A3"
+      ],
+      "sources": [
+        "M4 L4 deck slides 13, 28 (rank by severity; stay on the main flow; three findings)",
+        "The report: written for the lesson (planning/BOARD.md C4)"
+      ]
+    },
+    {
+      "id": "C5",
+      "chapter": "ch3",
+      "template": "auditRun",
+      "step": {
+        "verb": "Write",
+        "icon": "write"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "own",
+        "tip": "Change nothing in the prompt. The report comes first, the fixes come later."
+      },
+      "hint": "Change nothing in the prompt. The report comes first, the fixes come later.",
+      "instruction": "Run the audit on your tool",
+      "lead": "The report first. Nothing changes yet.",
+      "exampleLead": "You chose the example: the report on the tracker is already here.",
+      "lead2": "Turn the report into rows of your note. One is enough, three is better.",
+      "promptTitle": "UX audit",
+      "prompt": [
+        "Run a UX audit of this screen. Do not change any code.",
+        "Identify problems in visual hierarchy, navigation, cognitive load, consistency, feedback and microcopy. For each problem report:",
+        "- what the problem is, and exactly where it is\n- why it hurts the user, in one sentence\n- severity: blocking / damaging / cosmetic\n- the smallest change that would resolve it",
+        "Sort by severity. Do not touch anything I did not ask you to review.",
+        "Stop and wait for my approval before making any change."
+      ],
+      "copy": "Copy the prompt",
+      "copied": "Copied",
+      "steps": [
+        "Copy the prompt",
+        "Run it on one screen, unchanged",
+        "Paste the report here, without names or real data"
+      ],
+      "reportLabel": "The report",
+      "reportPh": "Paste what the tool answered.",
+      "toRows": "Now write the rows",
+      "useExample": "Use the example report",
+      "example": [
+        {
+          "what": "Save gives no sign. Requests get saved twice.",
+          "where": "Request form",
+          "sev": "Blocking",
+          "first": true
+        },
+        {
+          "what": "On a phone, Save is off the screen.",
+          "where": "Request form",
+          "sev": "Blocking",
+          "first": true
+        },
+        {
+          "what": "The empty Archive says \"No data\".",
+          "where": "Archive",
+          "sev": "Damaging",
+          "first": false
+        },
+        {
+          "what": "The edit screen says Update, not Save.",
+          "where": "Edit screen",
+          "sev": "Damaging",
+          "first": false
+        },
+        {
+          "what": "A past due date answers \"Invalid input\".",
+          "where": "Request form",
+          "sev": "Damaging",
+          "first": true
+        },
+        {
+          "what": "The icons come in two styles.",
+          "where": "Side menu",
+          "sev": "Cosmetic",
+          "first": false
+        },
+        {
+          "what": "The shadows are uneven.",
+          "where": "Home",
+          "sev": "Cosmetic",
+          "first": false
+        }
+      ],
+      "rowsTitle": "Findings in your note",
+      "whatPh": "Problem",
+      "wherePh": "Where",
+      "sevLabel": "Severity",
+      "sevs": [
+        "Blocking",
+        "Damaging",
+        "Cosmetic"
+      ],
+      "useRows": "Fill in from the example",
+      "back": "Back to the prompt",
+      "need": "Paste a report, or use the example",
+      "need2": "Write one row and its severity",
+      "words": {
+        "max": 60,
+        "why": "three steps beside the full prompt, which the learner copies and does not study"
+      },
+      "tracking": [
+        {
+          "id": "M4L4_C5_1",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Analyze",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "M4 L4 deck slide 15 (the prompt, word for word), slide 28 notes (the prompt goes in unchanged)"
+      ]
+    },
+    {
+      "id": "C6",
+      "chapter": "ch3",
+      "template": "cardBox",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "practice",
+        "tip": "Each card checks one thing. Which one would find this problem?"
+      },
+      "hint": "Each card checks one thing. Which one would find this problem?",
+      "instruction": "Which audit answers this question?",
+      "lead": "A colleague writes to you. Draw one card from the box.",
+      "from": "A colleague writes:",
+      "box": "Eight audits",
+      "when": "When:",
+      "copy": "Copy the prompt",
+      "copied": "Copied",
+      "next": "Next question",
+      "all": "Open any card",
+      "rightCard": "The right card",
+      "back": "Put the card back",
+      "practice": [
+        {
+          "q": "The form works, but something about it feels wrong.",
+          "correct": "ux",
+          "right": "They feel a problem but cannot name it. This card finds it and names it.",
+          "wrong": "The {card} card looks for one kind of problem. This colleague cannot say which kind it is yet. Try another card.",
+          "wrongLast": "Final polish comes last, before handover. This form needs its own check first. Try another card."
+        },
+        {
+          "q": "We built five screens, and each has its own blue.",
+          "correct": "system",
+          "right": "Each screen chose its own blue. This card compares all five.",
+          "wrong": "The {card} card does not compare the colours of five screens. Try another card.",
+          "wrongLast": "Final polish comes last, before handover. Five blues need fixing first. Try another card."
+        }
+      ],
+      "q": "In our Dubai office, the menu and the arrows are on the wrong side.",
+      "options": [
+        {
+          "id": "flow",
+          "label": "User flow",
+          "correct": false
+        },
+        {
+          "id": "ux",
+          "label": "UX",
+          "correct": false
+        },
+        {
+          "id": "system",
+          "label": "Design system",
+          "correct": false
+        },
+        {
+          "id": "responsive",
+          "label": "Responsive",
+          "correct": false
+        },
+        {
+          "id": "language",
+          "label": "Language",
+          "correct": true
+        },
+        {
+          "id": "states",
+          "label": "States",
+          "correct": false
+        },
+        {
+          "id": "microcopy",
+          "label": "Microcopy",
+          "correct": false
+        },
+        {
+          "id": "polish",
+          "label": "Final polish",
+          "correct": false
+        }
+      ],
+      "cards": [
+        {
+          "id": "flow",
+          "name": "User flow",
+          "when": "Before you fix single screens.",
+          "prompt": [
+            "Map all the screens and the moves between them. Do not change any code.",
+            "For the main process [describe it]:",
+            "1. Write the happy path, step by step.\n2. Find missing alternative paths, error paths and edge cases.\n3. Find screens with no way out, or with no clear next step.\n4. Check: zero items, a large number of items, Back, two open tabs, and two people editing at once.",
+            "Show a table: step, state, problem, severity, smallest change. Stop and wait for my approval."
+          ]
+        },
+        {
+          "id": "ux",
+          "name": "UX",
+          "when": "When a screen feels wrong and you cannot say why.",
+          "prompt": [
+            "Run a UX audit of this screen. Do not change any code.",
+            "Identify problems in visual hierarchy, navigation, cognitive load, consistency, feedback and microcopy. For each problem report:",
+            "- what the problem is, and exactly where it is\n- why it hurts the user, in one sentence\n- severity: blocking / damaging / cosmetic\n- the smallest change that would resolve it",
+            "Sort by severity. Do not touch anything I did not ask you to review.",
+            "Stop and wait for my approval before making any change."
+          ]
+        },
+        {
+          "id": "system",
+          "name": "Design system",
+          "when": "After several rounds of building.",
+          "prompt": [
+            "Scan the project. Do not change any code.",
+            "Check: colours, typography, spacing, corner radius, shadows, buttons and components.",
+            "- For each one, show every value in use and how many times it appears.\n- Mark values that are almost the same, and exceptions to the main pattern.\n- Propose a minimal design system from the most common values.",
+            "Show a table: existing value, recommended value, impact, risk. Stop and wait for my approval."
+          ]
+        },
+        {
+          "id": "responsive",
+          "name": "Responsive",
+          "when": "Before handover, and after a big change of layout.",
+          "prompt": [
+            "Check every screen at these widths: 360, 390, 430, 768, 1024, 1280 and 1920. Do not change any code.",
+            "Report on:",
+            "- sideways scrolling, cut text and images that spill out\n- anything clickable that is smaller than 44 x 44\n- tables, dialogs and navigation that break\n- actions that appear only on hover\n- fixed widths or heights that stop the screen from adapting",
+            "Show a table: width, screen, problem, severity, smallest change. Stop and wait for my approval."
+          ]
+        },
+        {
+          "id": "language",
+          "name": "Language",
+          "when": "Before people use the tool in another language.",
+          "prompt": [
+            "Check that the tool fully supports the language your organisation uses, and its direction. Do not change any code.",
+            "Check: side menu, navigation, tables, forms, dialogs and breadcrumbs.",
+            "1. Are the language and the direction set correctly?\n2. Find everything fixed to left or right, and propose settings that follow the language.\n3. Check icons that point: which must be mirrored, and which must not.\n4. Check numbers, dates and text that mixes two languages.\n5. Mark the fields that always run left to right: email, web address, phone and password.",
+            "Show a table: blocking / damaging / cosmetic. Stop and wait for my approval."
+          ]
+        },
+        {
+          "id": "states",
+          "name": "States",
+          "when": "On every screen with data, and every form.",
+          "prompt": [
+            "Go through every screen that shows data or holds a form. Do not change any code.",
+            "Build a table: every row is a screen, every column is a state: loading, empty, error, success, validation and confirmation.",
+            "- For each cell mark: present, missing, or present but poor.\n- Note empty states with no guidance, errors in technical language, and actions that cannot be undone and ask nothing first.",
+            "Sort by severity and by effect on the main process. Stop and wait for my approval."
+          ]
+        },
+        {
+          "id": "microcopy",
+          "name": "Microcopy",
+          "when": "When the words sound generic or technical.",
+          "prompt": [
+            "Collect every text the user sees. Do not change any code.",
+            "Check: buttons, headings, labels, hints inside fields, errors, success messages, empty states and tooltips.",
+            "- Mark text left in another language.\n- Mark errors that are technical, or that blame the user.\n- Mark unnatural wording, and one thing with two names.",
+            "Show a table with better wording for each one. Stop and wait for my approval."
+          ]
+        },
+        {
+          "id": "polish",
+          "name": "Final polish",
+          "when": "Last, before handover.",
+          "prompt": [
+            "Run a final audit of the whole product. Do not change any code.",
+            "Check: design system, buttons, components, icons, typography, responsive behaviour, language and direction, states, forms, microcopy, page title, link preview, favicon, error page, first-run experience, accessibility, performance and privacy signals.",
+            "For each category report a score out of five, the three most serious findings, and the effort to fix each one.",
+            "Then list the ten actions with the highest impact for the effort involved. Mark which must be fixed before handover and which can wait.",
+            "Stop and wait for my approval."
+          ]
+        }
+      ],
+      "feedback": {
+        "correct": "Arabic runs from right to left. This card checks the language and the direction, before anyone there opens the tool.",
+        "wrong": "Arabic runs from right to left. The Language card checks direction, icons and mixed text one by one."
+      },
+      "keyLine": "Flow first. Final polish last.",
+      "need": "Answer all three questions",
+      "countLine": "Question {n} of {total}",
+      "notCounted": "Practice",
+      "counted": "Counts",
+      "words": {
+        "max": 170,
+        "why": "the drawn card shows its full audit prompt, for the learner to copy"
+      },
+      "tracking": [
+        {
+          "id": "M4L4_C6_1",
+          "type": "choice",
+          "correctResponse": "e",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "C5",
+      "sources": [
+        "M4 L4 deck slides 16, 27 (the eight audits and when to use each; the final polish prompt)",
+        "The other prompts: planning/audits.mjs"
+      ]
+    },
+    {
+      "id": "W4",
+      "chapter": "ch4",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Every screen is fine. Together they are not a product."
+      },
+      "hint": "Every screen is fine. Together they are not a product.",
+      "instruction": "One button",
+      "number": "5",
+      "lead": "Every screen is fine. Together they are not a product.",
+      "points": [
+        {
+          "icon": "list"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/ch4-doors.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slides 17, 18"
+      ]
+    },
+    {
+      "id": "D1",
+      "chapter": "ch4",
+      "template": "driftApp",
+      "step": {
+        "verb": "Explore",
+        "icon": "explore"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch4-doors.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Find the button that saves on each screen, and press it."
+      },
+      "hint": "Find the button that saves on each screen, and press it.",
+      "instruction": "Save this request. Three times",
+      "lead": "Find the button that saves, and press it.",
+      "count": "Screen {n} of {total}",
+      "wrong": "That one does not save. Look again.",
+      "views": [
+        {
+          "id": "save",
+          "title": "Add request",
+          "f": [
+            [
+              "Subject",
+              "New chairs for reception"
+            ],
+            [
+              "Category",
+              "Equipment"
+            ],
+            [
+              "Due date",
+              "16 Feb 2027"
+            ]
+          ],
+          "hit": "Save",
+          "others": [
+            "Cancel"
+          ]
+        },
+        {
+          "id": "upd",
+          "title": "Edit request",
+          "f": [
+            [
+              "Subject",
+              "New chairs for reception"
+            ],
+            [
+              "Status",
+              "In progress"
+            ],
+            [
+              "Due date",
+              "16 Feb 2027"
+            ]
+          ],
+          "hit": "Update",
+          "others": [
+            "Duplicate",
+            "Print"
+          ]
+        },
+        {
+          "id": "sub",
+          "title": "Nueva solicitud",
+          "lang": "es",
+          "f": [
+            [
+              "Asunto",
+              "Sillas nuevas para recepción"
+            ],
+            [
+              "Categoría",
+              "Equipamiento"
+            ],
+            [
+              "Fecha límite",
+              "16 feb 2027"
+            ]
+          ],
+          "hit": "Submit",
+          "others": [
+            "Volver a la lista"
+          ]
+        }
+      ],
+      "endLead": "One job: three names, three colours, three places.",
+      "was": "Now",
+      "will": "One button",
+      "one": [
+        "Save",
+        "Save",
+        "Guardar"
+      ],
+      "keyLine": "One button. Learned once, found every time.",
+      "need": "Save on all three screens",
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 18 (design drift: Save, Update, Submit)"
+      ]
+    },
+    {
+      "id": "D2",
+      "chapter": "ch4",
+      "template": "dressApp",
+      "variant": "cases",
+      "step": {
+        "verb": "Match",
+        "icon": "label"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "practice",
+        "tip": "Start with the one next step. Only one button on a screen gets that look."
+      },
+      "hint": "Start with the one next step. Only one button on a screen gets that look.",
+      "instruction": "Dress the four buttons",
+      "lead": "Click a look, then click the button that should wear it.",
+      "railLabel": "The four looks",
+      "looks": [
+        {
+          "id": "quiet",
+          "name": "Quiet",
+          "line": "A way out"
+        },
+        {
+          "id": "primary",
+          "name": "Primary",
+          "line": "The one next step"
+        },
+        {
+          "id": "danger",
+          "name": "Danger",
+          "line": "Cannot be undone"
+        },
+        {
+          "id": "secondary",
+          "name": "Secondary",
+          "line": "Useful, not the main one"
+        }
+      ],
+      "formTitle": "New chairs for reception",
+      "formText": "The request is ready. The team lead has to approve it.",
+      "cards": [
+        {
+          "id": "delete",
+          "label": "Delete request",
+          "column": "danger"
+        },
+        {
+          "id": "draft",
+          "label": "Save as draft",
+          "column": "secondary"
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "column": "quiet"
+        },
+        {
+          "id": "send",
+          "label": "Send for approval",
+          "column": "primary"
+        }
+      ],
+      "whyCheck": "Dress all four first",
+      "need": "Dress the four buttons, then check",
+      "feedback": {
+        "correct": "One main step, one clear danger. Now every screen can follow the same four.",
+        "retry": "{n} of 4 fit. The others are plain again: try once more.",
+        "shown": "Sending is the next step, deleting cannot be undone, a draft is useful, Cancel is the way out."
+      },
+      "taughtBy": "D1",
+      "tracking": [
+        {
+          "id": "M4L4_D2_1",
+          "type": "matching",
+          "correctResponse": "delete.danger,draft.secondary,cancel.quiet,send.primary",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "sources": [
+        "M4 L4 deck slide 19 (one component, four variants)",
+        "The screen: written for the lesson (MAT-09)"
+      ]
+    },
+    {
+      "id": "D3",
+      "chapter": "ch4",
+      "template": "decision",
+      "variant": "single",
+      "layout": "stage-decision",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch4-doors.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "Finding something and being allowed to use it are two different things."
+      },
+      "hint": "Finding something and being allowed to use it are two different things.",
+      "instruction": "You found the perfect font on another site. What now?",
+      "stage": {
+        "top": {
+          "kind": "line",
+          "text": "It looks right, and the site lets you download it."
+        },
+        "bottom": {
+          "kind": "options",
+          "arrange": "stack"
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Use it now, and ask about it later",
+          "correct": false,
+          "feedback": "By then it is on every screen. Check the licence first."
+        },
+        {
+          "id": "b",
+          "label": "Check its licence before it goes near the tool",
+          "correct": true,
+          "feedback": "Fonts are the usual trap. Check it, adapt it, and write down where it came from."
+        },
+        {
+          "id": "c",
+          "label": "Use it: the site is public, so it is free",
+          "correct": false,
+          "feedback": "Public is not the same as free. \"I found it\" is not \"I am allowed to use it\"."
+        }
+      ],
+      "advance": "after-correct",
+      "tracking": [
+        {
+          "id": "M4L4_D3_1",
+          "type": "choice",
+          "correctResponse": "b",
+          "scored": false,
+          "bloom": "Apply",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "D2",
+      "sources": [
+        "M4 L4 deck slide 19 (\"I found it on the internet\" is not \"I am allowed to use it\"; fonts are the usual trap)"
+      ]
+    },
+    {
+      "id": "W5",
+      "chapter": "ch5",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "A demo lives on the happy path. Colleagues live in the margins."
+      },
+      "hint": "A demo lives on the happy path. Colleagues live in the margins.",
+      "instruction": "Off the happy path",
+      "number": "6",
+      "lead": "A demo lives on the happy path. Colleagues live in the margins.",
+      "points": [
+        {
+          "icon": "flag"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/ch5-corridor.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 20"
+      ]
+    },
+    {
+      "id": "E1",
+      "chapter": "ch5",
+      "template": "resizeApp",
+      "step": {
+        "verb": "Explore",
+        "icon": "explore"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "idea",
+        "tip": "Pull the right edge of the window to the left, or press it once."
+      },
+      "hint": "Pull the right edge of the window to the left, or press it once.",
+      "instruction": "Shrink the window to a phone",
+      "lead": "Take the right edge and pull it in.",
+      "handle": "The right edge of the window",
+      "form": {
+        "subject": "Wheelchair for ward 4",
+        "category": "Equipment",
+        "due": "20 Jan 2027",
+        "status": "In progress",
+        "notes": "The left brake sticks. Ask the store for a spare."
+      },
+      "cut": {
+        "lead": "The window is a phone now. The screen is not.",
+        "key": "Save is outside the screen.",
+        "text": "Every part is there. The colleague in the corridor cannot reach it.",
+        "go": "Now change the structure"
+      },
+      "fit": {
+        "lead": "Where will they use it? Design for that one first.",
+        "a": [
+          "Standing, one hand",
+          "One column. Save sits right under the thumb."
+        ],
+        "b": [
+          "Sitting at a desk",
+          "Fields side by side, all in one view."
+        ]
+      },
+      "need": "Drag the window, then change the structure",
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 21 (shrinking is not adapting; the context decides)"
+      ]
+    },
+    {
+      "id": "E2",
+      "chapter": "ch5",
+      "template": "turnApp",
+      "step": {
+        "verb": "Mark",
+        "icon": "flag"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "practice",
+        "tip": "You do not need Arabic. Look at where each part starts and which way it points."
+      },
+      "hint": "You do not need Arabic. Look at where each part starts and which way it points.",
+      "instruction": "Mark what still points the wrong way",
+      "lead": "Arabic starts on the right. Mark the four parts that did not turn.",
+      "options": [
+        {
+          "id": "logo",
+          "label": "Logo",
+          "correct": false,
+          "off": "A logo stays as it is. The menu, Back, the columns and the steps should turn."
+        },
+        {
+          "id": "back",
+          "label": "Back",
+          "correct": true
+        },
+        {
+          "id": "menu",
+          "label": "Side menu",
+          "correct": true
+        },
+        {
+          "id": "cols",
+          "label": "Columns",
+          "correct": true
+        },
+        {
+          "id": "steps",
+          "label": "Order of the steps",
+          "correct": true
+        },
+        {
+          "id": "phone",
+          "label": "Phone number",
+          "correct": false,
+          "off": "A phone number reads the same way. The menu, Back, the columns and the steps should turn."
+        }
+      ],
+      "ar": {
+        "back": "رجوع",
+        "menu": [
+          "الطلبات",
+          "الأرشيف",
+          "التقارير"
+        ],
+        "cols": [
+          "الموضوع",
+          "الفئة",
+          "الحالة"
+        ],
+        "rows": [
+          [
+            "كراسي للاستقبال",
+            "معدات",
+            "مفتوح"
+          ],
+          [
+            "تحديث التقويم",
+            "إدارة",
+            "مكتمل"
+          ]
+        ],
+        "steps": [
+          "مفتوح",
+          "قيد التنفيذ",
+          "مكتمل"
+        ],
+        "phone": "الهاتف",
+        "number": "020 7946 0112"
+      },
+      "whyCheck": "Mark four parts first",
+      "need": "Mark four parts, then check",
+      "feedback": {
+        "correct": "Turning the text is not supporting the language. The whole screen has to turn.",
+        "retry": "{n} of your four are right. Look at where each part starts.",
+        "shown": "The menu, Back, the columns and the steps should turn."
+      },
+      "taughtBy": "E1",
+      "tracking": [
+        {
+          "id": "M4L4_E2_1",
+          "type": "choice",
+          "correctResponse": "b,c,d,e",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "multiple": true
+        }
+      ],
+      "sources": [
+        "M4 L4 deck slide 22 (the quick fix against doing it properly)",
+        "The Arabic screen: written for the lesson"
+      ]
+    },
+    {
+      "id": "E3",
+      "chapter": "ch5",
+      "template": "video",
+      "step": {
+        "verb": "Watch",
+        "icon": "watch"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch5-corridor.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Watch what the screen says at each moment."
+      },
+      "hint": "Watch what the screen says at each moment.",
+      "instruction": "Watch: a new colleague's first morning",
+      "title": "A new colleague's first morning",
+      "showTitle": false,
+      "ghost": null,
+      "media": {
+        "src": "assets/video/m4l4-first-morning-v2.mp4",
+        "poster": "assets/video/m4l4-first-morning-v2-poster.jpg",
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/m4l4-first-morning-v2.en.vtt"
+          }
+        ],
+        "duration": 57.06,
+        "length": "0:57",
+        "temp": false,
+        "captionPlaces": []
+      },
+      "stops": [],
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slides 23, 26 (planning/films.md, film 2)"
+      ]
+    },
+    {
+      "id": "E4",
+      "chapter": "ch5",
+      "template": "decision",
+      "variant": "single",
+      "layout": "stage-decision",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch5-corridor.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "Think of the empty screen in the film. What did it say?"
+      },
+      "hint": "Think of the empty screen in the film. What did it say?",
+      "instruction": "What should an empty list show a new colleague?",
+      "stage": {
+        "top": {
+          "kind": "line",
+          "text": "First day. They open the tracker, and there is nothing in it yet."
+        },
+        "bottom": {
+          "kind": "options",
+          "arrange": "stack"
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "A loading sign until the first request comes in",
+          "correct": false,
+          "feedback": "Loading promises that something is coming. Nothing is."
+        },
+        {
+          "id": "b",
+          "label": "The words \"No data\", so they know it is empty",
+          "correct": false,
+          "feedback": "True, and no help. They still do not know what to do."
+        },
+        {
+          "id": "c",
+          "label": "What this screen is for, and one thing to do",
+          "correct": true,
+          "feedback": "It gets built last and seen first. Now it starts their work."
+        }
+      ],
+      "advance": "after-correct",
+      "tracking": [
+        {
+          "id": "M4L4_E4_1",
+          "type": "choice",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded"
+        }
+      ],
+      "taughtBy": "E3",
+      "sources": [
+        "M4 L4 deck slides 23, 26 (the empty state is built last and seen first; first success)"
+      ]
+    },
+    {
+      "id": "E5",
+      "chapter": "ch5",
+      "template": "wordsApp",
+      "step": {
+        "verb": "Write",
+        "icon": "write"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "own",
+        "tip": "Say what happened, what was kept, and what to do now."
+      },
+      "hint": "Say what happened, what was kept, and what to do now.",
+      "instruction": "Rewrite the small words",
+      "lead": "Click a marked text and write your own. Two at least.",
+      "hintIn": "Type your words here",
+      "compare": "Compare",
+      "ours": "One way to say it",
+      "close": "Back to the screen",
+      "parts": {
+        "happened": "What happened",
+        "kept": "What was kept",
+        "now": "What to do now"
+      },
+      "form": {
+        "subject": "Projector for the meeting room",
+        "category": "Equipment",
+        "due": "4 Jan 2027"
+      },
+      "today": "Today: 11 Jan 2027",
+      "spots": [
+        {
+          "id": "err",
+          "side": "left",
+          "was": "Error 500: request failed",
+          "p": [
+            [
+              "happened",
+              "We could not save your request."
+            ],
+            [
+              "kept",
+              "Everything you typed is here, as a draft."
+            ],
+            [
+              "now",
+              "Try again in a minute."
+            ]
+          ]
+        },
+        {
+          "id": "inv",
+          "side": "left",
+          "was": "Invalid input",
+          "p": [
+            [
+              "happened",
+              "This due date has already passed."
+            ],
+            [
+              "kept",
+              "The rest of your request is still here."
+            ],
+            [
+              "now",
+              "Choose today or a later date."
+            ]
+          ]
+        },
+        {
+          "id": "sub",
+          "side": "left",
+          "was": "Submit",
+          "p": [
+            [
+              "now",
+              "Save"
+            ]
+          ]
+        },
+        {
+          "id": "non",
+          "side": "right",
+          "was": "No data",
+          "p": [
+            [
+              "happened",
+              "Nothing is archived yet."
+            ],
+            [
+              "kept",
+              "Your open requests are in the list."
+            ],
+            [
+              "now",
+              "Mark one as Done and it moves here."
+            ]
+          ]
+        }
+      ],
+      "min": 2,
+      "need": "Rewrite two of the four texts",
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 24 (four texts that fail; what happened, what was kept, what to do now)"
+      ]
+    },
+    {
+      "id": "E6",
+      "chapter": "ch5",
+      "template": "detailList",
+      "step": {
+        "verb": "Check",
+        "icon": "list"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch5-corridor.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "own",
+        "tip": "Not sure, or using the example? Choose Not yet and look later."
+      },
+      "hint": "Not sure, or using the example? Choose Not yet and look later.",
+      "instruction": "Does your tool have the small details?",
+      "lead": "Trust is assembled from dozens of small details, and lost with one.",
+      "details": [
+        {
+          "icon": "diagram",
+          "text": "One style of icons"
+        },
+        {
+          "icon": "spark",
+          "text": "Its own icon in the browser tab"
+        },
+        {
+          "icon": "tag",
+          "text": "A clear name in the browser tab"
+        },
+        {
+          "icon": "write",
+          "text": "Fonts you may use"
+        },
+        {
+          "icon": "help-circle",
+          "text": "A helpful page when a link is broken"
+        },
+        {
+          "icon": "pointer",
+          "text": "Works without a mouse"
+        },
+        {
+          "icon": "gauge",
+          "text": "Opens fast"
+        },
+        {
+          "icon": "shield-check",
+          "text": "Says what it does with your data"
+        }
+      ],
+      "yes": "Yes",
+      "no": "Not yet",
+      "count": "{n} of {total} checked",
+      "endNone": "All eight are there.",
+      "endOne": "One detail for later. It is in your note now.",
+      "endMany": "{n} details for later. They are in your note now.",
+      "need": "Answer all eight lines",
+      "words": {
+        "max": 60,
+        "why": "the eight details of the slide, one short line each, answered with one click"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slides 7, 25 (trust details)"
+      ]
+    },
+    {
+      "id": "W6",
+      "chapter": "ch6",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "What you leave unfixed is a decision. Write it down."
+      },
+      "hint": "What you leave unfixed is a decision. Write it down.",
+      "instruction": "Your handover note",
+      "number": "7",
+      "lead": "What you leave unfixed is a decision. Write it down.",
+      "points": [
+        {
+          "icon": "write"
+        }
+      ],
+      "photo": {
+        "src": "assets/img/ch6-shift.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slides 28, 30"
+      ]
+    },
+    {
+      "id": "F1",
+      "chapter": "ch6",
+      "template": "promptBox",
+      "step": {
+        "verb": "Write",
+        "icon": "write"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "own",
+        "tip": "Name one thing the user will see after the fix."
+      },
+      "hint": "Name one thing the user will see after the fix.",
+      "instruction": "Turn findings into requests",
+      "lead": "One finding, one line. Say what the screen should do.",
+      "pickLead": "First choose the three to fix. The rest you leave, with a reason.",
+      "pickGo": "Fix these three",
+      "pickCount": "{n} of 3 chosen",
+      "pickNeed": "Choose three findings",
+      "exampleFrom": "On the tracker:",
+      "mine": "Your findings",
+      "fallback": "Findings on the tracker",
+      "findings": [
+        {
+          "what": "Save gives no sign. Requests get saved twice.",
+          "where": "Request form"
+        },
+        {
+          "what": "On a phone, Save is off the screen.",
+          "where": "Request form"
+        },
+        {
+          "what": "A past due date answers \"Invalid input\".",
+          "where": "Request form"
+        }
+      ],
+      "box": "My requests to the build tool",
+      "fill": "Write the request for this finding",
+      "placeholder": "When..., show...",
+      "add": "Add this request",
+      "update": "Save the change",
+      "example": "See an example",
+      "examples": [
+        "When Save works, show \"Request saved\" in the form, with a link to the request.",
+        "On a phone, keep the Save button at the bottom of the screen.",
+        "When the due date has passed, show under the field: \"Choose today or a later date.\""
+      ],
+      "vague": "That is a wish. Which one thing should the screen do?",
+      "done": "One request for each finding. Send them one at a time.",
+      "max": 160,
+      "need": "Write a request for each finding",
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slides 13, 28 (one behaviour per request; \"make it better\")",
+        "Example requests: written for the lesson"
+      ]
+    },
+    {
+      "id": "F2",
+      "chapter": "ch6",
+      "template": "noteFinish",
+      "step": {
+        "verb": "Write",
+        "icon": "write"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch6-shift.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "own",
+        "tip": "A good reason to leave a finding: it stops nobody on the way through the main task."
+      },
+      "hint": "A good reason to leave a finding: it stops nobody on the way through the main task.",
+      "instruction": "Say what you leave, and defend one fix",
+      "lead": "Give one reason or more, then four sentences about one fix.",
+      "leftTitle": "Left for now, and why",
+      "leftExample": "Left for now, and why (the example tracker)",
+      "whyLabel": "Why you leave it:",
+      "whyPh": "I leave it because...",
+      "sentTitle": "One fix in four sentences",
+      "useExample": "Fill in the example",
+      "need": "One reason and four sentences",
+      "exampleLeft": [
+        "The empty Archive says \"No data\".",
+        "The edit screen says Update, not Save.",
+        "The icons come in two styles."
+      ],
+      "reasons": {
+        "The empty Archive says \"No data\".": "The archive is not on the way to a new request.",
+        "The edit screen says Update, not Save.": "Few people edit. It goes in the next round.",
+        "The icons come in two styles.": "Cosmetic. It stops nobody.",
+        "The shadows are uneven.": "Cosmetic. It stops nobody.",
+        "It does not say which field is missing": "It happens rarely. It goes in the next round.",
+        "It does not say the request already exists": "A second copy is easy to delete. Next round.",
+        "It does not say if anything was kept": "The connection rarely drops. Next round.",
+        "It does not say what the empty list is for": "The archive is not on the way to a new request.",
+        "It does not say what happened to the draft": "Few people leave in the middle. Next round.",
+        "It does not say it was saved": "It goes together with the first fix."
+      },
+      "fields": [
+        {
+          "label": "Left 1",
+          "store": "M4L4_L1",
+          "trackingId": "M4L4_F2_1",
+          "example": "The archive is not on the way to a new request."
+        },
+        {
+          "label": "Left 2",
+          "store": "M4L4_L2",
+          "trackingId": "M4L4_F2_2",
+          "example": "Few people edit. It goes in the next round."
+        },
+        {
+          "label": "Left 3",
+          "store": "M4L4_L3",
+          "trackingId": "M4L4_F2_3",
+          "example": "Cosmetic. It stops nobody."
+        },
+        {
+          "label": "The fault",
+          "placeholder": "What is wrong?",
+          "store": "M4L4_Q1",
+          "trackingId": "M4L4_F2_4",
+          "example": "Save gives no feedback."
+        },
+        {
+          "label": "Who it hurts",
+          "placeholder": "Who, and how?",
+          "store": "M4L4_Q2",
+          "trackingId": "M4L4_F2_5",
+          "example": "Everyone who adds a request: they save it twice."
+        },
+        {
+          "label": "What changes",
+          "placeholder": "One behaviour",
+          "store": "M4L4_Q3",
+          "trackingId": "M4L4_F2_6",
+          "example": "The form will say \"Request saved\", with a link to it."
+        },
+        {
+          "label": "Why it is better",
+          "placeholder": "What can they do now?",
+          "store": "M4L4_Q4",
+          "trackingId": "M4L4_F2_7",
+          "example": "They will know it worked, press once and move on."
+        }
+      ],
+      "words": {
+        "max": 50,
+        "why": "two short parts of the learner's own page"
+      },
+      "tracking": [
+        {
+          "id": "M4L4_F2_1",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_F2_2",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_F2_3",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_F2_4",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_F2_5",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_F2_6",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_F2_7",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "M4 L4 deck slides 28, 29 (the finding left with its reason; four sentences)"
+      ]
+    },
+    {
+      "id": "F3",
+      "chapter": "ch6",
+      "template": "coachAsks",
+      "step": {
+        "verb": "Review",
+        "icon": "list"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "own",
+        "tip": "Tell me what you fix first. I will ask, you decide."
+      },
+      "hint": "Tell me what you fix first. I will ask, you decide.",
+      "instruction": "Defend your choices",
+      "lead": "Say why these fixes come first, and why the others can wait.",
+      "coachTitle": "Tell the coach what you fix first",
+      "coachText": "It asks one question at a time.",
+      "button": "Defend them to the coach",
+      "or": "Or answer for yourself:",
+      "yes": "Yes",
+      "no": "Not yet",
+      "rows": [
+        {
+          "id": "q1",
+          "text": "Are these the worst ones for the main task?",
+          "trackingId": "M4L4_F3_1"
+        },
+        {
+          "id": "q2",
+          "text": "Can you say who each one hurts?",
+          "trackingId": "M4L4_F3_2"
+        },
+        {
+          "id": "q3",
+          "text": "Does each request change one behaviour only?",
+          "trackingId": "M4L4_F3_3"
+        },
+        {
+          "id": "q4",
+          "text": "Do you have a reason for what you leave?",
+          "trackingId": "M4L4_F3_4"
+        }
+      ],
+      "need": "Talk to the coach, or answer all four",
+      "words": {
+        "max": 60,
+        "why": "the coach and the same four questions as a self-check"
+      },
+      "tracking": [
+        {
+          "id": "M4L4_F3_1",
+          "type": "choice",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_F3_2",
+          "type": "choice",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_F3_3",
+          "type": "choice",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L4_F3_4",
+          "type": "choice",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Evaluate",
+          "result": "neutral"
+        }
+      ],
+      "sources": [
+        "M4 L4 deck slide 28 (the partner questions)",
+        "COA-07"
+      ]
+    },
+    {
+      "id": "F4",
+      "chapter": "ch6",
+      "template": "packHome",
+      "step": {
+        "verb": "Homework",
+        "icon": "explore"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "workbook",
+        "tip": "Copy your note first, then open the home practice and paste it."
+      },
+      "hint": "Copy your note first, then open the home practice and paste it.",
+      "instruction": "Your home practice: fix, check, hand over",
+      "lead": "Three steps, on your own tool or on the example.",
+      "steps": [
+        {
+          "icon": "wrench",
+          "name": "Fix one at a time",
+          "text": "Send one request, look at the result, then send the next."
+        },
+        {
+          "icon": "check-circle",
+          "name": "Check each fix",
+          "text": "On a laptop, on a phone, and in the language you use."
+        },
+        {
+          "icon": "file-check",
+          "name": "Final polish, last",
+          "text": "Run its prompt once, when the fixes are in."
+        }
+      ],
+      "take": "Take with you",
+      "copyNote": "Copy my note",
+      "copyPolish": "Copy the final polish prompt",
+      "copied": "Copied",
+      "open": "Open the home practice",
+      "note": "Take a screenshot before the first fix and after the last. Bring the page to the next lesson.",
+      "polish": [
+        "Run a final audit of the whole product. Do not change any code.",
+        "Check: design system, buttons, components, icons, typography, responsive behaviour, language and direction, states, forms, microcopy, page title, link preview, favicon, error page, first-run experience, accessibility, performance and privacy signals.",
+        "For each category report a score out of five, the three most serious findings, and the effort to fix each one.",
+        "Then list the ten actions with the highest impact for the effort involved. Mark which must be fixed before handover and which can wait.",
+        "Stop and wait for my approval."
+      ],
+      "t": {
+        "requests": "Requests",
+        "left": "Left, and why",
+        "four": "Four sentences",
+        "details": "Details for later"
+      },
+      "need": "Open the home practice",
+      "words": {
+        "max": 70,
+        "why": "three steps, two copy buttons and what to bring"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slides 27, 29 (the final polish; the homework)",
+        "Home practice page eai-m4l4-home"
+      ]
+    },
+    {
+      "id": "F5",
+      "chapter": "ch6",
+      "template": "cycleLine",
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "presentation": true,
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch6-shift.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Five words to keep. They work on any tool, not only on yours."
+      },
+      "hint": "Five words to keep. They work on any tool, not only on yours.",
+      "instruction": "Every improvement goes round the same five steps",
+      "lead": "",
+      "steps": [
+        {
+          "icon": "search",
+          "name": "Audit",
+          "text": "Ask, and change nothing"
+        },
+        {
+          "icon": "list",
+          "name": "Report",
+          "text": "A table, worst first"
+        },
+        {
+          "icon": "target",
+          "name": "Choose",
+          "text": "Three to fix, the rest with a reason"
+        },
+        {
+          "icon": "wrench",
+          "name": "One change",
+          "text": "One behaviour at a time"
+        },
+        {
+          "icon": "check-circle",
+          "name": "Verify",
+          "text": "Laptop, phone, language"
+        }
+      ],
+      "nextLabel": "Next lesson:",
+      "next": "Behind the Dashboard: Data, Layers and System Management",
+      "tracking": [],
+      "sources": [
+        "M4 L4 deck slide 30 (the cycle; the next lesson)"
+      ]
+    },
+    {
+      "id": "R1",
+      "chapter": "ch6",
+      "template": "result",
+      "presentation": true,
+      "step": {
+        "verb": "Finish",
+        "icon": "finish"
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "photo": false,
+      "coach": {
+        "kind": "idea",
+        "tip": "Your score comes from the scored questions along the lesson. Review any chapter listed here."
+      },
+      "hint": "Your score comes from the scored questions along the lesson. Review any chapter listed here.",
+      "instruction": "You got {x} of {n} right",
+      "passNote": "Your score: {p} of 100. Pass mark: {pass}.",
+      "ringAlt": "Your score: {p} of 100",
+      "reviewLabel": "Review Chapter {n}",
+      "passed": {
+        "chip": "Passed",
+        "text": "You can name a fault, and choose what to fix first."
+      },
+      "notPassed": {
+        "chip": "Not passed",
+        "text": "Look again at what you missed before you change your tool."
+      },
+      "tracking": [],
+      "sources": [
+        "SCO-01 to SCO-03"
+      ]
+    },
+    {
+      "id": "END",
+      "chapter": "ch6",
+      "template": "end",
+      "step": {
+        "verb": "Finish",
+        "icon": "finish"
+      },
+      "presentation": true,
+      "photo": {
+        "src": "assets/img/o1-course-cover.jpg",
+        "position": "70% 40%",
+        "temp": false,
+        "alt": "",
+        "source": "Implementor course cover, copied from EAI M4 L3 (its O1)"
+      },
+      "coach": {
+        "kind": "hello",
+        "tip": "Take your note to the home practice, and make the first fix."
+      },
+      "hint": "Take your note to the home practice, and make the first fix.",
+      "instruction": "Lesson complete",
+      "accent": "complete",
+      "passed": {
+        "chip": "Passed"
+      },
+      "notPassed": {
+        "chip": "Not passed"
+      },
+      "advance": "none",
+      "homework": {
+        "href": "@links.homework"
+      },
+      "tracking": [],
+      "sources": [
+        "BRD-10",
+        "M4 L4 deck slide 29 (the homework)"
+      ]
+    }
+  ]
+}

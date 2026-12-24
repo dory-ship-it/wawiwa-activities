@@ -1,0 +1,52 @@
+{
+  "$comment": "EAI M4 L4 self-study (UX and UI Improvement for Internal Tools) on the shared self-study kit (_selfstudy-kit). Built with the wawiwa-self-study skill, 23 Dec 2026. Look from the course's reference lesson EAI M2 L3 (CRS-03).",
+  "kit": "0.3.29",
+  "profile": "eai",
+  "id": "eai-m4l4-selfstudy",
+  "scormId": "eai-m4l4-selfstudy",
+  "code": "M4L4",
+  "content": "content/m4l4.json",
+  "storageKey": "wawiwa.eai.m4l4.selfstudy",
+  "idPrefix": "M4L4_",
+  "port": 8167,
+  "hub": {
+    "course": "eai",
+    "lesson": "m4l4"
+  },
+  "coach": {
+    "url": "",
+    "caseKeys": [
+      "M4L4_TOOL",
+      "M4L4_FLOW",
+      "M4L4_WHO",
+      "M4L4_TASK",
+      "M4L4_SUCCESS",
+      "M4L4_WAY",
+      "M4L4_A1",
+      "M4L4_A2",
+      "M4L4_A3",
+      "M4L4_F1",
+      "M4L4_F2",
+      "M4L4_F3",
+      "M4L4_F4",
+      "M4L4_F5",
+      "M4L4_F6",
+      "M4L4_R1",
+      "M4L4_R2",
+      "M4L4_R3",
+      "M4L4_L1",
+      "M4L4_L2",
+      "M4L4_L3",
+      "M4L4_Q1",
+      "M4L4_Q2",
+      "M4L4_Q3",
+      "M4L4_Q4"
+    ]
+  },
+  "review": {
+    "coachScreen": "O2"
+  },
+  "templates": [
+    "templates/m4l4.js"
+  ]
+}

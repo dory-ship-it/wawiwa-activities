@@ -1,0 +1,19 @@
+EAI M4 L4: the six chapter photos (openers, and the same photo blurred under the chapter's dark screens)
+Model: FLUX.1 Krea-dev, 1280 x 720, steps 24, guidance 4.5, seed fixed. Made 23 Dec 2026. No real person, no brand.
+One set: muted teal and grey, one person at work seen from behind, calm wall or depth on the left for the opener's card.
+
+ch1-screen.jpg    seed 4421  a man seen from behind, leaning toward his monitor, daylight office.
+                  Edit: 300 px more plain wall on the left (the wall stretched), right edge cropped; the words on the monitor and the maker's mark softened.
+ch2-aisle.jpg     seed 4412  a warehouse colleague from behind with a tablet, the aisle blurred. No edit.
+ch3-cabinet.jpg   seed 4413  a technician with a clipboard at an open control cabinet, the toolbox still closed (report first, tools later).
+                  Edit: two small labels removed (ffmpeg delogo).
+ch4-doors.jpg     seed 4424  a man before a row of doors, each with a different handle.
+                  Edit: one small sign softened.
+ch5-corridor.jpg  seed 4435  a nurse from behind in a hospital corridor, one hand on a wheelchair, a phone in the other.
+                  Edit: 300 px more plain wall on the left, right edge cropped.
+                  Prompt: Wide documentary photo, bright hospital corridor in cool morning light, left two thirds softly blurred plain pale walls and windows, in the right third a nurse in teal scrubs photographed directly from behind, back of the head only, one hand on the handle of an empty wheelchair, the other hand holding a phone at waist height, bare walls, no signs, no posters, no text, muted teal, 50mm, f/2
+ch6-shift.jpg     seed 4416  two colleagues at a change of shift in a control room, one points at the big screen.
+                  Edit: marks on the big screen softened.
+
+Two subjects differ from the board: ch3 (board: a printed table on a clipboard) and ch6 (board: one page passed over a desk), because
+EAI M4 L3 already uses papers and hands.

@@ -106,9 +106,10 @@
             ["Module 4 folder", "folder", "1yHu_HOp6iEvDGfd2ffSlyWmu4FGxOkNf"]
           ] },
         { "id": "m4l4", "module": 4, "lesson": 4, "title": "UX and UI Improvement for Internal Tools", "status": "ongoing",
+          "path": "../enterprise-ai-implementation/eai-m4l4-selfstudy/", "content": "content/m4l4.json",
           "materials": [
             ["Deck", "slides", "1pEGWsz4Vj8fT41uX9ddCL9HDNmzLk1pKLJ8XquJHbso"],
-            ["Source deck (Hebrew)", "file", "1sCLzU7Yz-rUeQp7Sp-kO2G8tuzlUhTag"],
+            ["Source deck (Hebrew)", "file", "1sHgO6n1HC_0VRZdVk2T9hTkoTxlQEHFI"],
             ["Lecture summaries (whole module, Hebrew)", "file", "1qcAH3zCGDSawfsywpjHFXppWdMPtJB2X"],
             ["Module 4 folder", "folder", "1yHu_HOp6iEvDGfd2ffSlyWmu4FGxOkNf"]
           ] },
