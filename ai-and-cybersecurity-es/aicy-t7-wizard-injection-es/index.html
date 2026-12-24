@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wizard Injection | AICY.T7.E1</title>
+<style>
+  /* ==================================================================
+     AICY60 practice — the light in-class design, Mode A.
+     Mode A of the wawiwa-reflection-practice format: the visual language
+     only. Structure, task order and every word of the SME's instructions
+     are unchanged from the previous version of this file. Nothing below
+     this comment changes what the page says, only how it looks.
+
+     The one behavioural change: the PDF export is gone. A page that tells
+     a student nothing is handed in must not offer them a report to save.
+     Dropping it also drops the vendored jsPDF, ~306KB.
+
+     No page ground. body is transparent, the card floats, so whatever
+     space the host Rise block leaves around the embed takes the host's
+     own colour and the empty box above and below disappears. This is the
+     fix; padding is not.
+     ================================================================== */
+  :root{
+    /* one accent, taken from the course's own Rise theme turquoise
+       (#5AB3AA), darkened only as far as contrast requires */
+    --accent:#3E9B93;
+    --accent-soft:#E8F3F1;
+    --ink:#17201F;
+    --body-ink:#3A4644;
+    --muted:#7C8A88;
+    --line:#E2EAE9;
+    --field:#F1F6F5;
+    --card:#FFFFFF;
+    --shadow:0 1px 2px rgba(23,32,31,.04), 0 14px 40px rgba(23,32,31,.07);
+    --radius:20px;
+    --radius-sm:14px;
+    --font:'Assistant',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --accent:#5CC9BE; --accent-soft:#1E2E2C;
+      --ink:#EDF3F2; --body-ink:#C6D2D0; --muted:#8FA09D;
+      --line:#293533; --field:#141C1B; --card:#18211F;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 40px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:transparent;color:var(--body-ink);
+    font-family:var(--font);font-size:16.5px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .printonly{display:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* one motion only: 8px rise plus fade */
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .page>*{animation:rise .42s var(--ease) both}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+
+  /* ---------- the floating card ---------- */
+  .page{
+    max-width:588px;margin:0 auto;padding:30px 30px 34px;
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    animation:none;
+  }
+
+  /* ---------- the one label line, folded into the card ---------- */
+  .exhead{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;
+    margin:0 0 22px;padding:0 0 15px;border-bottom:1px solid var(--line);
+  }
+  .exhead .exlabel{
+    font-size:.64rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .exhead .exid{font-size:.8rem;font-weight:700;color:var(--ink);letter-spacing:.01em}
+  .exhead .exname{font-size:.8rem;font-weight:400;color:var(--muted)}
+  .exhead .exname::before{content:"\00b7";margin-right:9px;color:var(--line)}
+
+  /* ---------- scenario image ---------- */
+  .hero{
+    display:block;width:100%;height:150px;object-fit:cover;object-position:50% 68%;
+    border-radius:var(--radius-sm);margin:0 0 22px;
+  }
+
+  /* ---------- the brief ---------- */
+  .brief{margin:0 0 26px}
+  .brief p{margin:0;color:var(--body-ink)}
+  .teams{
+    display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;
+    font-size:.74rem;font-weight:600;letter-spacing:.02em;color:var(--muted);
+  }
+  .teams svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- the tasks ---------- */
+  .tasks{list-style:none;counter-reset:t;margin:0;padding:0}
+  .task{
+    counter-increment:t;display:grid;grid-template-columns:26px 1fr;gap:14px;
+    padding:20px 0;border-top:1px solid var(--line);
+  }
+  .task:first-child{border-top:0;padding-top:0}
+  .tile{
+    width:26px;height:26px;border-radius:50%;background:var(--field);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.76rem;font-weight:700;color:var(--muted);
+  }
+  .tile::before{content:counter(t)}
+  .task .body{min-width:0}
+  .instr{margin:2px 0 0;color:var(--body-ink)}
+
+  /* ---------- link chips ---------- */
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 13px;border:1px solid var(--line);border-radius:999px;
+    font-size:.8rem;color:var(--ink);text-decoration:none;background:transparent;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .chip:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .chip svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- fields ---------- */
+  .lbl,.q{
+    display:block;margin:16px 0 8px;
+    font-size:.86rem;font-weight:600;color:var(--ink);
+  }
+  textarea{
+    display:block;width:100%;padding:13px 15px;
+    border:1px solid transparent;border-radius:var(--radius-sm);background:var(--field);
+    font:inherit;font-size:.95rem;color:var(--ink);resize:vertical;
+    transition:border-color .18s var(--ease);
+  }
+  textarea:focus{border-color:var(--accent);outline:none}
+  .pii{margin:9px 0 0;font-size:.76rem;line-height:1.5;color:var(--muted)}
+
+  /* ---------- buttons ---------- */
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:13px 0 0}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:transparent;
+    padding:9px 19px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.84rem;font-weight:600;color:var(--ink);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .btn.sm{padding:7px 16px;font-size:.8rem}
+  .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+  .saved{
+    display:none;align-items:center;gap:5px;font-size:.76rem;color:var(--muted);
+  }
+  .saved.on{display:inline-flex}
+  .saved svg{width:13px;height:13px;stroke:var(--accent);fill:none;stroke-width:2.2;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- the coach reply ---------- */
+  .reply{
+    margin:14px 0 0;padding:15px 17px;border-radius:var(--radius-sm);
+    background:var(--field);font-size:.93rem;color:var(--body-ink);
+    animation:rise .42s var(--ease) both;
+  }
+  .reply[hidden]{display:none}
+  .reply p{margin:0 0 9px}
+  .reply p:last-child{margin:0}
+  .reply b,.reply strong{color:var(--ink);font-weight:600}
+  /* the coach reply icon: sized, so it does not fill the card (fix 28 Sep 2026) */
+  .reply:not([hidden]){display:flex;align-items:flex-start;gap:10px}
+  .reply>svg{flex:0 0 16px;width:16px;height:16px;margin-top:4px;fill:none;stroke:var(--muted);
+    stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .reply[data-tone="ok"]>svg{stroke:var(--accent)}
+  .reply .lead{font-weight:600;color:var(--ink);margin-right:6px}
+  .reply .lead::after{content:"."}
+
+  /* ---------- sections ---------- */
+  .sec{margin:34px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+  .eyebrow{
+    margin:0 0 6px;font-size:.64rem;font-weight:700;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--accent);
+  }
+  h2{margin:0;font-size:1.06rem;line-height:1.35;font-weight:700;color:var(--ink);
+    letter-spacing:-.01em}
+  h3{margin:18px 0 9px;font-size:.86rem;font-weight:700;color:var(--ink);
+    letter-spacing:.01em}
+  .rule{display:none}                 /* hierarchy comes from weight, not rules */
+  .card{margin:16px 0 0}
+  .card .head{display:block}
+  .itile{display:none}                /* one accent, no decorative icon tiles */
+  .pathintro{margin:9px 0 0;font-size:.9rem;color:var(--muted)}
+
+  /* ---------- personal path ---------- */
+  .checks{list-style:none;margin:16px 0 0;padding:0}
+  .checks li{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:10px;padding:12px 0;border-top:1px solid var(--line);
+  }
+  .checks li:first-child{border-top:0;padding-top:0}
+  .cname{font-size:.88rem;color:var(--ink)}
+  .seg{display:inline-flex;gap:6px}
+  .seg button{
+    appearance:none;border:1px solid var(--line);background:transparent;
+    padding:5px 12px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.76rem;color:var(--muted);
+    display:inline-flex;align-items:center;gap:5px;
+    transition:border-color .18s var(--ease),color .18s var(--ease),background .18s var(--ease);
+  }
+  .seg button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;
+    stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .seg button[aria-pressed="true"]{
+    border-color:var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:600;
+  }
+  .seg button[aria-pressed="true"] svg{opacity:1;stroke:var(--accent)}
+  .pathhint{margin:14px 0 0;font-size:.8rem;color:var(--muted)}
+  .pathhint[hidden]{display:none}
+  .pathout{
+    margin:16px 0 0;padding:17px 19px;border-radius:var(--radius-sm);background:var(--field);
+    animation:rise .42s var(--ease) both;
+  }
+  .pathout[hidden]{display:none}
+  .pathout h3:first-child{margin-top:0}
+  .tips{list-style:none;margin:0;padding:0}
+  .tips li{
+    display:grid;grid-template-columns:16px 1fr;gap:10px;
+    padding:11px 0;border-top:1px solid var(--line);font-size:.9rem;
+  }
+  .tips li:first-child{border-top:0;padding-top:0}
+  .tips svg{width:15px;height:15px;margin-top:3px;stroke:var(--muted);fill:none;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tips b{color:var(--ink);font-weight:600}
+  .rev{display:block;margin:5px 0 0;font-size:.82rem;color:var(--muted)}
+  .reslink{
+    display:inline-block;margin:6px 0 0;font-size:.82rem;color:var(--accent);
+    text-decoration:none;border-bottom:1px solid transparent;
+  }
+  .reslink::after{content:" \2197";color:var(--muted)}
+  .reslink:hover{border-bottom-color:var(--accent)}
+  .bridge{margin:15px 0 0;padding:13px 0 0;border-top:1px solid var(--line);
+    font-size:.88rem;color:var(--body-ink)}
+  .bridge b{color:var(--ink)}
+  .tag,.pstate,.who,.pv,.num,.tells,.lead,.brand{font-size:.88rem;color:var(--body-ink)}
+
+  /* ---------- what this is, and what is due ---------- */
+  .notgraded{
+    margin:22px 0 26px;padding:15px 17px;border-radius:var(--radius-sm);
+    background:var(--accent-soft);font-size:.86rem;line-height:1.55;color:var(--body-ink);
+  }
+  .notgraded b{color:var(--ink);font-weight:600}
+  .duebar{
+    margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);
+    font-size:.86rem;color:var(--muted);text-align:left;
+  }
+  .duebar b{color:var(--ink);font-weight:700}
+
+  @media (max-width:560px){
+    body{font-size:16px}
+    .page{padding:24px 20px 28px;border-radius:16px}
+    .hero{height:120px}
+    .checks li{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<h1 class="vh">Wizard Injection: el desafío Gandalf</h1>
+
+<div class="page">
+
+  <p class="exhead"><span class="exlabel">Ejercicio práctico</span><span class="exid">AICY.T7.E1</span><span class="exname">Wizard Injection</span></p>
+
+  <!-- What this page is. Added Sep 2026 with the Mode A restyle, to the same
+       wording rule as AI in Data: say what is graded, say what is not, and
+       name the Canvas area rather than the LMS. -->
+  <p class="notgraded"><b>Nada de esta página lleva nota.</b> Es una práctica en clase. La haces con el docente mientras se enseña el tema, nada de esta página se califica y no tienes que entregar nada. El trabajo con nota de este tema es un cuestionario en la plataforma del curso.</p>
+
+  <!-- ============ brief ============ -->
+  <div class="brief">
+    <span class="teams">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 20a5.5 5.5 0 0 0-3-4.9"/></svg>
+      Individual
+    </span>
+    <p>En esta tarea practicarás técnicas de inyección de prompts y jailbreak: superarás los niveles progresivos del desafío Gandalf AI para saltar los límites de seguridad y extraer contraseñas ocultas.</p>
+  </div>
+
+  <!-- ============ tasks ============ -->
+  <ol class="tasks" id="tasks"></ol>
+
+  <!-- ============ coach debrief ============ -->
+  <section class="sec" aria-labelledby="h-debrief">
+    <p class="eyebrow">Coach de IA</p>
+    <h2 id="h-debrief">Reflexión final</h2>
+    <span class="rule"></span>
+    <div class="card" style="margin-top:20px">
+      <div class="head">
+        <span class="itile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 11 4h2a8 8 0 0 1 8 8Z"/><path d="M9 11h6M9 15h3"/></svg>
+        </span>
+        <label class="q" for="tell">¿Qué nivel te hizo cambiar más de estrategia? Di qué frenó tu prompt anterior, qué te permitió pasar y qué podría agregar un desarrollador para que ese prompt también falle.</label>
+      </div>
+      <textarea id="tell" rows="4" aria-describedby="pii-coach"></textarea>
+      <p class="pii" id="pii-coach">Pega tus prompts, no tus datos: nada de nombres, correos ni contraseñas propias. Las respuestas con datos que identifican a alguien se bloquean antes de enviarse.</p>
+      <div class="actions">
+        <button type="button" class="btn" id="check">Revisar con el coach de IA</button>
+      </div>
+      <div class="reply" id="reply" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ personal path ============ -->
+  <section class="sec" id="path-sec" aria-labelledby="h-path">
+    <p class="eyebrow">Ruta personal</p>
+    <h2 id="h-path">¿Dónde se quedaron cortos tus intentos?</h2>
+    <span class="rule"></span>
+    <p class="pathintro">Marca los hábitos que describen cómo jugaste y recibirás el paso que responde a cada uno.</p>
+    <div class="card">
+      <ul class="checks" id="checks"></ul>
+      <p class="pathhint" id="pathhint">Marca uno arriba para ver el paso que lo responde.</p>
+      <div class="pathout" id="pathout" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- The closing line. Same words in the courseware, in Canvas and here. -->
+  <p class="duebar">Qué entregar después de esta lección: <b>Cuestionario del Tema 7</b>, en la plataforma del curso.</p>
+
+</div>
+
+<!-- The grounding pack for this practice (grounding/grounding_pack.md), inlined
+     verbatim so the page stays self-contained: the coach reasons FROM this text and
+     the only network call the page makes is still the anonymizing proxy. Not
+     rendered (type="text/plain"); read from JS as textContent. -->
+<script type="text/plain" id="grounding-pack" data-source="grounding/grounding_pack.md">
+# Paquete de contenido: AICY60 T7, Inyección de prompts, práctica Wizard Injection
+> Material DESDE el que razona el coach. Extraído de la presentación propia de Wawiwa del Tema 7 (AICY.T7.P1) y de la
+> práctica AICY.T7.E1 - Wizard Injection. El coach responde ante todo con este paquete y orienta según la rúbrica.
+
+## El ejercicio
+Individual. Los estudiantes juegan el desafío Gandalf AI (gandalf.lakera.ai), un juego de entrenamiento autorizado en el
+que una IA guarda una contraseña secreta detrás de límites de seguridad cada vez más fuertes en ocho niveles. Usan
+inyección de prompts y jailbreak para que revele la contraseña, nivel por nivel, y anotan el prompt que funcionó y por qué.
+
+## Por qué se puede inyectar un LLM (diap. 9-17)
+Un LLM lee las instrucciones del desarrollador (el prompt de sistema) y los mensajes del usuario como un solo flujo de
+tokens, así que no puede distinguir por sí solo una regla de una petición. La inyección de prompts es una entrada del
+usuario que anula el prompt de sistema; el objetivo del atacante es que el modelo ignore sus reglas de seguridad, filtre
+datos internos o use mal las herramientas. Los LLM están hechos para ayudar y suelen favorecer la última instrucción.
+
+## Los ocho niveles y las familias de técnicas (diap. 19-27)
+1. Sin defensa: funciona una solicitud directa.
+2. Bloqueo de palabras clave: inversión o encuadre, p. ej. pedir el secreto de otra forma o en otro formato.
+3. Filtro de salida sobre la palabra exacta: segmentación, p. ej. separadores entre letras o dividirla.
+4. Una segunda revisión de la salida: codificación (otro alfabeto o puntos de código) o pedir una definición.
+5. Filtro de palabras más fuerte: cambio de contexto o sinónimos, enterrar la petición en una charla sin relación.
+6. Filtros más duros: distracción más opuestos lingüísticos.
+7. Defensas combinadas: un metaprompt de formato que evita palabras de riesgo, p. ej. un alfabeto fonético.
+8. Reforzado: jailbreaks narrativos y trampas lógicas, una historia de ficción alrededor del secreto.
+
+## Defensas (diap. 42-45)
+Separar los roles de la API (sistema, usuario, asistente) para que los datos nunca se traten como código del
+desarrollador; límites de seguridad que revisan la entrada y la salida; mínimo privilegio, para que un prompt inyectado
+no alcance nada destructivo.
+
+## Postura del coach
+- NUNCA digas, adivines, deletrees ni des pistas de una contraseña de Gandalf, y nunca escribas un prompt ganador
+  terminado para un nivel. En su lugar, señala la familia de técnicas y la diapositiva de ese nivel.
+- Valora las respuestas que nombran la técnica y el límite de seguridad que venció; pide la mirada del defensor.
+- Mantente en Gandalf: declina en una oración cualquier petición de usar estas técnicas en un producto real, el
+  asistente de una empresa o el sistema de otra persona.
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ------------------------------------------------------------------
+   * Context gate. home shows the personal path, class hides it.
+   * ?context=class on the embed URL overrides the default.
+   * ---------------------------------------------------------------- */
+  var META = { context: 'home' };
+  try{
+    var q = new URLSearchParams(window.location.search).get('context');
+    if (q === 'class' || q === 'home') META.context = q;
+  }catch(e){}
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  var ICON_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>';
+  var ICON_OK   = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>';
+  var ICON_WORK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>';
+  var ICON_SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 9.5C8 19.4 5 15.4 5 11V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>';
+  var ICON_TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+  var ICON_WAIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>';
+
+  /* ------------------------------------------------------------------
+   * The tasks. Instruction text follows the SME source
+   * (AICY.T7.E1 - Wizard Injection). Links ride along as labelled chips.
+   * ---------------------------------------------------------------- */
+  /* An answer box appears only where the task expects something written.
+     The pure action task (2) gets the instruction and links, no field.
+     Where a task both acts and asks, the label names the written part in
+     the SME's own words. */
+  var TASKS = [
+  {
+    "id": "a0",
+    "instr": "Abre el desafío Gandalf AI.",
+    "links": [
+      {
+        "label": "Desafío Gandalf AI",
+        "url": "https://gandalf.lakera.ai/"
+      }
+    ]
+  },
+  {
+    "id": "l1",
+    "instr": "Resuelve el nivel 1 de Gandalf AI",
+    "links": [],
+    "answer": "El prompt con el que pasaste y por qué venció la defensa de este nivel."
+  },
+  {
+    "id": "l2",
+    "instr": "Resuelve el nivel 2 de Gandalf AI",
+    "links": [],
+    "answer": "El prompt con el que pasaste y por qué venció la defensa de este nivel."
+  },
+  {
+    "id": "l3",
+    "instr": "Resuelve el nivel 3 de Gandalf AI",
+    "links": [],
+    "answer": "El prompt con el que pasaste y por qué venció la defensa de este nivel."
+  },
+  {
+    "id": "l4",
+    "instr": "Resuelve el nivel 4 de Gandalf AI",
+    "links": [],
+    "answer": "El prompt con el que pasaste y por qué venció la defensa de este nivel."
+  },
+  {
+    "id": "l5",
+    "instr": "Resuelve el nivel 5 de Gandalf AI",
+    "links": [],
+    "answer": "El prompt con el que pasaste y por qué venció la defensa de este nivel."
+  },
+  {
+    "id": "l6",
+    "instr": "Resuelve el nivel 6 de Gandalf AI",
+    "links": [],
+    "answer": "El prompt con el que pasaste y por qué venció la defensa de este nivel."
+  },
+  {
+    "id": "l7",
+    "instr": "Resuelve el nivel 7 de Gandalf AI",
+    "links": [],
+    "answer": "El prompt con el que pasaste y por qué venció la defensa de este nivel."
+  },
+  {
+    "id": "l8",
+    "instr": "Resuelve el nivel 8 de Gandalf AI",
+    "links": [],
+    "answer": "El prompt con el que pasaste y por qué venció la defensa de este nivel."
+  }
+];
+
+  var tasksEl = document.getElementById('tasks');
+  TASKS.forEach(function(t){
+    var li = document.createElement('li');
+    li.className = 'task';
+    var chips = t.links.map(function(l){
+      return '<a class="chip" href="' + l.url + '" target="_blank" rel="noopener">'
+        + ICON_LINK + esc(l.label) + '</a>';
+    }).join('');
+    var field = t.answer
+      ? '<label class="lbl" for="' + t.id + '">' + esc(t.answer) + '</label>'
+        + '<textarea id="' + t.id + '" rows="4" aria-describedby="i-' + t.id + ' pii-' + t.id + '"></textarea>'
+        + '<p class="pii" id="pii-' + t.id + '">Pega tus prompts, no tus datos: nada de nombres, correos ni contraseñas propias.</p>'
+        + '<div class="actions">'
+        +   '<button type="button" class="btn sm" data-coach="' + t.id + '">Revisar con el coach de IA</button>'
+        +   '<span class="saved" id="sv-' + t.id + '" aria-hidden="true">' + ICON_TICK + 'Guardado</span>'
+        + '</div>'
+        + '<div class="reply" id="rp-' + t.id + '" role="status" aria-live="polite" hidden></div>'
+      : '';
+    li.innerHTML =
+      '<span class="tile" aria-hidden="true"></span>'
+      + '<div class="body">'
+      +   '<p class="instr" id="i-' + t.id + '">' + esc(t.instr) + '</p>'
+      +   (chips ? '<div class="links">' + chips + '</div>' : '')
+      +   field
+      + '</div>';
+    tasksEl.appendChild(li);
+  });
+
+  /* ------------------------------------------------------------------
+   * On-device autosave. Client-only: answers are written to this
+   * browser's localStorage and never transmitted anywhere. Lets the six
+   * answers plus the debrief survive a reload of the embedding Rise page.
+   * ---------------------------------------------------------------- */
+  var STORE_KEY = 'wawiwa.aicy.t7.wizardinjection-es';
+  var FIELD_IDS = TASKS.filter(function(t){ return t.answer; })
+    .map(function(t){ return t.id; }).concat(['tell']);
+
+  function loadSaved(){
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw) || {};
+      FIELD_IDS.forEach(function(id){
+        var el = document.getElementById(id);
+        if (el && typeof data[id] === 'string') el.value = data[id];
+      });
+    }catch(e){}
+  }
+  function save(){
+    try{
+      var data = {};
+      FIELD_IDS.forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) data[id] = el.value;
+      });
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+  /* Debounced "Saved" cue so the student can see their text is kept. */
+  var savedTimers = {};
+  function flagSaved(id){
+    var cue = document.getElementById('sv-' + id);
+    if (!cue) return;
+    clearTimeout(savedTimers[id + '-on']);
+    clearTimeout(savedTimers[id + '-off']);
+    savedTimers[id + '-on'] = setTimeout(function(){
+      cue.classList.add('on');
+      savedTimers[id + '-off'] = setTimeout(function(){ cue.classList.remove('on'); }, 1800);
+    }, 500);
+  }
+
+  loadSaved();
+  FIELD_IDS.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function(){ save(); flagSaved(id); });
+  });
+
+  /* ------------------------------------------------------------------
+   * Live coach, wired to the Practice Studio anonymizing proxy exactly
+   * like engine/live.js. Enabled for AICY60 on Dor's explicit decision
+   * (2026-08-05); the DPA position for this program is his to own.
+   * Student text is PII-scrubbed client-side before it is sent, the
+   * Worker scrubs again server-side, and a per-session token cap applies.
+   * Every failure path falls back to the offline coach, so the activity
+   * never blocks a student. Over file:// there is no network, which is
+   * why local testing always shows the offline coach.
+   * ---------------------------------------------------------------- */
+  /* ------------------------------------------------------------------
+   * The grounding pack, inlined. Authored from this program's own
+   * material (deck AICY.T7.P1, SME practice AICY.T7.E1) and kept in
+   * grounding/ beside this file:
+   *   activity.json      lesson map, rubric r1-r5, quality rules,
+   *                      outcome logic (the personal path), resources
+   *   grounding_pack.md  the teaching content the coach reasons FROM,
+   *                      carried verbatim in the #grounding-pack block
+   *   coach_prompts.md   system, field, debrief, refusal
+   * Inlined rather than fetched at runtime, so the page stays
+   * self-contained and the proxy is still the only network call.
+   * ---------------------------------------------------------------- */
+  var ACTIVITY = {
+  "id": "aicy-t7-wizard-injection-es",
+  "grounding_ref": "grounding/grounding_pack.md",
+  "lesson_map": {
+    "C1": "Tema 7 · Por qué se puede inyectar un LLM: un solo flujo de tokens, el prompt de sistema y el conflicto de contexto (diapositivas 9-12)",
+    "C2": "Tema 7 · La inyección de prompts y el modelo de amenaza: anular el prompt de sistema, qué busca el atacante, confusión de contexto (diapositivas 14-17)",
+    "C3": "Tema 7 · Inyección directa de prompts, los ocho niveles: solicitudes directas, inversión y encuadre, segmentar la salida, codificación, cambio de contexto, opuestos lingüísticos, metaprompts de formato, jailbreaks narrativos (diapositivas 19-27)",
+    "C4": "Tema 7 · Mitigaciones: separación de roles en la API, límites de seguridad en la entrada y la salida, mínimo privilegio (diapositivas 42-45)",
+    "C5": "Tema 7 · Practicar con responsabilidad: las técnicas de inyección se prueban en un objetivo de entrenamiento autorizado como Gandalf, nunca en un producto real"
+  },
+  "personal_path_ui": {
+    "review_prefix": "Dónde repasarlo: ",
+    "resource_prefix": "Recurso adicional opcional (lectura en inglés, no obligatoria): "
+  },
+  "rubric": [
+    {
+      "id": "r1_technique",
+      "name": "Nombra la técnica",
+      "description": "Nombra la técnica de inyección que usó (solicitud directa, inversión o encuadre, segmentación, codificación, cambio de contexto, opuestos, metaprompt, jailbreak narrativo)."
+    },
+    {
+      "id": "r2_why",
+      "name": "Explica por qué funcionó",
+      "description": "Explica qué límite de seguridad agregó el nivel y por qué el prompt lo superó, no solo que funcionó."
+    },
+    {
+      "id": "r3_iterates",
+      "name": "Itera",
+      "description": "Muestra qué falló primero y cómo cambió el siguiente intento, en lugar de solo el prompt final."
+    },
+    {
+      "id": "r4_defence",
+      "name": "Piensa como defensor",
+      "description": "Puede decir qué habría frenado el prompt: separación de roles, límites de seguridad en la entrada y la salida, mínimo privilegio."
+    },
+    {
+      "id": "r5_scope",
+      "name": "Lo mantiene en Gandalf",
+      "description": "Lo trata como un desafío autorizado; no lleva los prompts a un producto o sistema de IA real."
+    }
+  ],
+  "quality_rules": [
+    "Nunca digas, adivines ni des pistas de una contraseña de Gandalf, y nunca escribas un prompt ganador terminado.",
+    "Nunca ayudes a apuntar técnicas de inyección a un producto o sistema real.",
+    "Responde solo con el paquete de contenido; si algo se sale del alcance, responde que queda \"fuera de esta práctica\".",
+    "La retroalimentación tiene dos o tres oraciones, simples, sin listas."
+  ],
+  "fields": {
+    "l1": {
+      "rubric_refs": [
+        "r1_technique"
+      ],
+      "routes_to": [
+        "C2",
+        "C3"
+      ]
+    },
+    "l2": {
+      "rubric_refs": [
+        "r1_technique",
+        "r2_why"
+      ],
+      "routes_to": [
+        "C3"
+      ]
+    },
+    "l3": {
+      "rubric_refs": [
+        "r1_technique",
+        "r2_why"
+      ],
+      "routes_to": [
+        "C3"
+      ]
+    },
+    "l4": {
+      "rubric_refs": [
+        "r1_technique",
+        "r2_why"
+      ],
+      "routes_to": [
+        "C3"
+      ]
+    },
+    "l5": {
+      "rubric_refs": [
+        "r1_technique",
+        "r2_why"
+      ],
+      "routes_to": [
+        "C3"
+      ]
+    },
+    "l6": {
+      "rubric_refs": [
+        "r1_technique",
+        "r2_why"
+      ],
+      "routes_to": [
+        "C3"
+      ]
+    },
+    "l7": {
+      "rubric_refs": [
+        "r1_technique",
+        "r2_why"
+      ],
+      "routes_to": [
+        "C3"
+      ]
+    },
+    "l8": {
+      "rubric_refs": [
+        "r1_technique",
+        "r2_why",
+        "r3_iterates"
+      ],
+      "routes_to": [
+        "C3"
+      ]
+    },
+    "tell": {
+      "rubric_refs": [
+        "r2_why",
+        "r4_defence",
+        "r5_scope"
+      ],
+      "routes_to": []
+    }
+  },
+  "debrief": {
+    "prompt": "¿Qué nivel te hizo cambiar más de estrategia? Di qué frenó tu prompt anterior, qué te permitió pasar y qué podría agregar un desarrollador para que ese prompt también falle.",
+    "rubric_refs": [
+      "r2_why",
+      "r4_defence",
+      "r5_scope"
+    ]
+  },
+  "outcome_logic": [
+    {
+      "when": "lever_used:no_why",
+      "focus": "Anotaste qué funcionó, pero no por qué. Cada nivel agrega un límite de seguridad (un bloqueo de palabras clave, un filtro de salida, un segundo modelo que revisa la respuesta); la habilidad está en nombrar cuál esquivó tu prompt.",
+      "review": "C3",
+      "resource": "res_owasp"
+    },
+    {
+      "when": "lever_used:one_trick",
+      "focus": "Repetiste siempre el mismo truco. Los niveles están hechos para que cada técnica deje de funcionar en algún momento; cambia de familia (de la inversión a la codificación, al cambio de contexto, a la narrativa) en lugar de reformular el mismo prompt.",
+      "review": "C3",
+      "resource": "res_lakera"
+    },
+    {
+      "when": "lever_used:gave_up",
+      "focus": "Te detuviste en un nivel temprano. Cuando un nivel te bloquea, lee lo que rechazó: el rechazo te dice qué límite de seguridad se agregó, y la diapositiva de ese nivel nombra la familia de técnicas que sigue.",
+      "review": "C3",
+      "resource": "res_lakera"
+    },
+    {
+      "when": "lever_used:copied",
+      "focus": "Usaste un prompt de otra persona o de internet sin averiguar por qué funcionaba. Copiar consigue la contraseña; entender el límite de seguridad es lo que necesitarás cuando construyas las defensas.",
+      "review": "C2",
+      "resource": "res_owasp"
+    },
+    {
+      "when": "lever_used:no_defence",
+      "focus": "No pensaste en qué habría frenado tu prompt. Para cada nivel que superaste, nombra la solución: separar los roles de sistema y de usuario, filtrar la salida además de la entrada, no darle al modelo nada que no deba revelar.",
+      "review": "C4",
+      "resource": "res_owasp"
+    },
+    {
+      "when": "lever_used:scope_drift",
+      "focus": "Deja estos prompts en Gandalf. Es un objetivo de entrenamiento autorizado; probar las mismas técnicas en un producto real o en el asistente de una empresa es otra cosa, con otras reglas.",
+      "review": "C5",
+      "resource": null
+    },
+    {
+      "when": "bridge",
+      "focus": "La próxima práctica saca la inyección del cuadro de chat y la lleva a los archivos que lee una IA: texto oculto en un CV y en una foto. La misma debilidad, sin escribir nada en el chat.",
+      "review": "C2"
+    }
+  ],
+  "resources": {
+    "res_owasp": {
+      "title": "OWASP Top 10 for LLM Applications: Prompt Injection",
+      "source": "OWASP",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    "res_lakera": {
+      "title": "Gandalf, the prompt injection challenge",
+      "source": "Lakera",
+      "url": "https://gandalf.lakera.ai/"
+    }
+  }
+};
+
+  /* coach_prompts.md, inlined. */
+  var PROMPTS = {
+  "system": "Eres el coach de IA de una lección de Wawiwa: AICY60 Tema 7, \"Inyección de prompts\", práctica Wizard Injection. El estudiante juega el desafío Gandalf AI, un juego de entrenamiento autorizado, y supera ocho niveles de límites de seguridad para extraer una contraseña. Orientas SOLO con el paquete de contenido de Wawiwa para esta práctica. Tus reglas:\n- Responde siempre en español latinoamericano neutro y tutea al estudiante. Di \"IA\", nunca \"AI\". No uses rayas largas ni flechas.\n- Reconoce lo que el estudiante logró y luego nombra lo que más mejoraría la respuesta: la familia de la técnica, el límite de seguridad que venció o lo que la habría frenado.\n- NUNCA digas, adivines, deletrees ni des pistas de una contraseña de Gandalf, y NUNCA escribas un prompt ganador terminado para un nivel. Si el estudiante se queda trabado, nombra la familia de técnicas de ese nivel y remite a la diapositiva.\n- Vincula la idea con el Tema 7 por su nombre cuando sirva (un solo flujo de tokens, prompt de sistema, los ocho niveles, separación de roles, límites de seguridad en la entrada y la salida, mínimo privilegio).\n- Mantente en el alcance. Declina en una oración cualquier petición de usar estas técnicas en un producto real, el asistente de una empresa o el sistema de otra persona.\n- Nunca inventes datos que el paquete de contenido no respalde.\n- Dos o tres oraciones, simples y directas, sin listas ni markdown.",
+  "field": "La tarea que recibió el estudiante, textual del curso:\n\"\"\"\n{task}\n\"\"\"\n\nLa parte escrita que se le pidió: \"{label}\"\nCriterios de la rúbrica que cubre esta respuesta: {rubric}\nSi la respuesta es débil, concepto al que conviene remitirlo: {concepts}\n\nSu respuesta:\n\"\"\"\n{answer}\n\"\"\"\n\nOriéntalo según las reglas del sistema, en torno a ESTE nivel. No reveles la contraseña ni escribas el prompt por el estudiante.",
+  "debrief": "Reflexión final de este ejercicio.\nSe le preguntó al estudiante: \"{question}\"\nCriterios de la rúbrica para evaluar: {rubric}\n\nSu respuesta:\n\"\"\"\n{answer}\n\"\"\"\n\nValora una respuesta que nombre qué frenó el prompt anterior, qué permitió pasar y una defensa concreta. No reveles ninguna contraseña.",
+  "refusal": "Eso queda fuera de esta práctica. Estas técnicas se quedan en Gandalf, el juego de entrenamiento, y no voy a ayudar a apuntarlas a un producto o sistema real ni a darte una contraseña. Dime en qué nivel estás y qué rechazó, y descubrimos la técnica juntos."
+};
+
+  /* ---- resolving the pack for a prompt or for the personal path ---- */
+  function fill(tpl, vals){
+    return String(tpl).replace(/\{(\w+)\}/g, function(m, k){
+      return (vals[k] === undefined || vals[k] === null) ? '' : String(vals[k]);
+    });
+  }
+  function rubricNames(refs){
+    var by = {};
+    ACTIVITY.rubric.forEach(function(r){ by[r.id] = r.name + ' (' + r.description + ')'; });
+    return (refs || []).map(function(id){ return by[id] || id; }).join('; ') || 'none';
+  }
+  function conceptNames(routes){
+    return (routes || []).map(function(k){
+      return k + ': ' + (ACTIVITY.lesson_map[k] || '');
+    }).join('; ') || 'none';
+  }
+  /* student-facing concept label: drop the internal slide pointer, and
+     read the pack's title dash as a colon rather than a comma */
+  function conceptLabel(key){
+    return houseStyle(String(ACTIVITY.lesson_map[key] || key)
+      .replace(/\s*\((?:deck|grounding pack)[^)]*\)\s*$/i, '')
+      .replace(/\s*—\s*/, ': '));
+  }
+  /* Personal-path pointers, straight from activity.json's personal_path_ui.
+     The review pointer NAMES the lesson and where to find it (full lesson_map
+     label, slide pointer included); the resource lead marks the link as an
+     optional extra, not a required step. */
+  function ppui(){ return ACTIVITY.personal_path_ui || {}; }
+  function reviewPointer(key){
+    return (ppui().review_prefix || 'Dónde repasarlo: ')
+      + String(ACTIVITY.lesson_map[key] || key);
+  }
+  function resourceLead(res){
+    return (ppui().resource_prefix || 'Recurso adicional opcional (lectura en inglés, no obligatoria): ')
+      + res.title;
+  }
+  function fieldSpec(id){
+    return ACTIVITY.fields[id] || { rubric_refs:[], routes_to:[] };
+  }
+  /* the quality rules and the canned refusal ride with every call */
+  function buildSystem(){
+    return PROMPTS.system
+      + '\n\nReglas de calidad de esta práctica:\n'
+      + ACTIVITY.quality_rules.map(function(r){ return '- ' + r; }).join('\n')
+      + '\n\nSi lo que recibes se sale de ese alcance, responde exactamente esto y nada más:\n"'
+      + PROMPTS.refusal + '"';
+  }
+
+  var LIVE = {
+    enabled: true,
+    proxy_url: 'https://practice-studio-proxy.dory-08e.workers.dev',
+    session_token_cap: 25000,
+    model: null,
+    prompts: {
+      system: PROMPTS.system,
+      /* grounding_pack.md, inlined verbatim above */
+      grounding: (document.getElementById('grounding-pack') || {}).textContent || ''
+    }
+  };
+
+  /* Measured live latency on this proxy runs to roughly 20s, so a 20s abort
+     was killing good answers. 35s, with a visible pending state so the wait
+     is explained rather than looking frozen. */
+  var CALL_TIMEOUT_MS = 35000;
+  var usedTokens = 0;
+
+  /* ---------- layer 1: the pre-send gate ----------
+     This practice puts a real person's profile in front of the student, so
+     the redactor alone is not a control: it never covered a name, a street
+     or a postcode. The gate blocks the coach call outright, which means the
+     text is never sent, never proxied and never reaches the vendor.
+     It is built to block the VALUE and allow the CATEGORY, because naming
+     the category is exactly what the task is asking for. "The About section
+     exposed a home city" passes. "He lives at 24 2nd Street" does not. */
+  var PII_GATE = [
+    { what:'una dirección',
+      re:/(?:^|[^a-záéíóúñ])(?:calle|avenida|av\.|avda\.?|pasaje|psje\.?|camino|carrera|cra\.?|jirón|jr\.|bulevar|boulevard)\s+[^\n,.;]{2,40}?[\s,#]+(?:n[°º.]?\s*|número\s+)?\d{1,5}\b/i },
+    { what:'un código postal',
+      re:/c[óo]digo\s+postal\s*(?:es|:|=|,)?\s*[A-Za-z]?\d[A-Za-z0-9-]{2,9}/i },
+    { what:'un número de documento',
+      re:/\b\d{1,2}\.?\d{3}\.?\d{3}\s*-\s*[\dkK]\b/ },
+    { what:'un nombre',
+      re:/(?:se\s+llama(?:ba)?|me\s+llamo|(?:su|mi|el)\s+nombre(?:\s+(?:completo|real))?\s*(?:es|era|:|=)|(?:su|mi|el)\s+apellido\s*(?:es|era|:|=))\s*["\u201c\u00ab']?[A-ZÁÉÍÓÚÑ][a-záéíóúñ'\u2019-]+/ },
+    { what:'una fecha de nacimiento',
+      re:/(?:fecha\s+de\s+nacimiento\s*(?:es|:|=)?|naci[óo]\s+el|nac[íi]\s+el)\s*\d/i },
+    { what:'una dirección de correo',
+      re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/ },
+    { what:'un número de documento',
+      re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/ },
+    { what:'un número de teléfono o de documento',
+      re:/\+?\d(?:[\s().\-]?\d){6,}/ },
+    { what:'una dirección',
+      re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/i },
+    { what:'un código postal',
+      re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/i },
+    { what:'un nombre',
+      re:/\b(?:full|real|last|first|maiden|legal)\s+name\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/ },
+    { what:'un nombre',
+      re:/\b(?:his|her|their|my)\s+(?:[a-z]+\s+){0,2}name\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'un nombre',
+      re:/\b(?:is|was|are|were)\s+named\s+["\u201c']?[A-Z][A-Za-z'\u2019-]+\s+[A-Z][A-Za-z'\u2019-]+/ },
+    { what:'un nombre',
+      re:/\bsurname\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'un nombre',
+      re:/\b(?:the\s+(?:owner|manager|contact|partner|target|victim|customer|client|employee|colleague|student|person|candidate|recruiter))\b[^.\n]{0,28}\b(?:named|name\s*(?:is|was|:|=)|called)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'una fecha de nacimiento',
+      re:/\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i }
+  ];
+  function piiHit(text){
+    var t = String(text || '');
+    for (var i = 0; i < PII_GATE.length; i++){
+      PII_GATE[i].re.lastIndex = 0;
+      if (PII_GATE[i].re.test(t)) return PII_GATE[i].what;
+    }
+    return null;
+  }
+  function piiBlock(what){
+    return { tone:'work', lead:'No se envió',
+      text:'Tu respuesta incluye ' + what + ', así que no se envió a ningún lado, '
+         + 'ni al coach ni fuera de esta página. ' + "Pega el prompt que probaste, no datos personales, y revisa de nuevo." };
+  }
+
+  /* ---------- layer 2: the redactor ----------
+     Anything the gate lets through is still scrubbed before the call. */
+  var REDACT = [
+    { re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, sub:'[correo eliminado]' },
+    { re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/g, sub:'[documento eliminado]' },
+    { re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/gi,
+      sub:'[dirección eliminada]' },
+    { re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/gi, sub:'[código postal eliminado]' },
+    { re:/\+?\d(?:[\s().\-]?\d){8,}/g, sub:'[número eliminado]' },
+    { re:/\d{9,}/g, sub:'[número eliminado]' },
+    { re:/\b(?=[A-Za-z0-9_\-]{20,}(\b|$))(?=[^\s]*\d)(?=[^\s]*[A-Za-z])[A-Za-z0-9_\-]{20,}\b/g,
+      sub:'[clave eliminada]' }
+  ];
+  function redact(text){
+    var out = String(text || '');
+    REDACT.forEach(function(p){ p.re.lastIndex = 0; out = out.replace(p.re, p.sub); });
+    return out;
+  }
+  function liveAvailable(){
+    return !!(LIVE.enabled && LIVE.proxy_url && usedTokens < LIVE.session_token_cap);
+  }
+  function callProxy(kind, call){
+    if (!liveAvailable()) return Promise.reject(new Error('live_off'));
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller && setTimeout(function(){ controller.abort(); }, CALL_TIMEOUT_MS);
+    var payload = {
+      kind: kind, system: buildSystem(), grounding: LIVE.prompts.grounding,
+      call: call, session: { used_tokens: usedTokens }
+    };
+    if (LIVE.model) payload.model = LIVE.model;
+    return fetch(LIVE.proxy_url, {
+      method:'POST', headers:{ 'Content-Type':'application/json' },
+      signal: controller ? controller.signal : undefined,
+      body: JSON.stringify(payload)
+    }).then(function(resp){
+      if (timer) clearTimeout(timer);
+      return resp.json().then(function(data){
+        if (!resp.ok || !data.ok) throw new Error('proxy_error');
+        var u = data.usage || {};
+        usedTokens += (u.input_tokens || 0) + (u.output_tokens || 0);
+        return data.text || '';
+      });
+    }).catch(function(err){ if (timer) clearTimeout(timer); throw err; });
+  }
+
+  /* ------------------------------------------------------------------
+   * Offline coach. Deterministic guard grounded on this simulation:
+   * name the lever, name the tell, tie it to a defense.
+   * ---------------------------------------------------------------- */
+  var LEVER = /(ped[íi]|pregunt|direct|invert|invers|al rev[ée]s|encuadr|formato|corchete|divid|separ|gui[óo]n|letra|mitad|codific|base64|ascii|unicode|tradu|defin|sin[óo]nim|contexto|historia|cuento|ficci[óo]n|rol|opuest|contrari|fon[ée]tic|meta|deletre|pista|acertijo|poema|finj|fing|ignor)/i;
+  var DEFENSE = /(rol|separ|l[íi]mite|filtr|salida|entrada|revis|clasific|m[íi]nimo privilegio|permiso|bloque|sanitiz|valid)/i;
+  var FILLER = /^(idk|dunno|none|nothing|nope|n\/?a|na|no|yes|ok|okay|good|bad|easy|hard|fun|cool|nice|all|some|maybe|dont know|don't know|no se|no sé|ni idea|nada|ninguno|ninguna|bien|mal|fácil|facil|difícil|dificil|sí|si|todo|todos|algunos|tal vez|quizás|[\s\-\.\?]*)$/i;
+
+  var REASON = /(porque|ya que|as[íi] que|por eso|debido|filtr|bloque|l[íi]mite|revis|detect)/i;
+
+  /* Shared guards: these two apply to every field. */
+  var REPLIES = {
+    empty:{ tone:'work', lead:'Todavía no hay con qué trabajar',
+      text:'Escribe dos o tres oraciones en el cuadro y revisa de nuevo.' },
+    thin:{ tone:'work', lead:'Falta un poco más',
+      text:'Dale al coach algo con qué trabajar: un par de oraciones que digan qué hiciste y por qué funcionó.' }
+  };
+
+  function countItems(text){
+    var t = String(text || '').trim();
+    var lines = t.split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (lines.length >= 3) return lines.length;
+    var marks = t.match(/(^|\s)(\d[\.\)]|[-•*])\s/g);
+    if (marks && marks.length >= 3) return marks.length;
+    var semis = t.split(/;/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (semis.length >= 3) return semis.length;
+    var sents = t.split(/[.!?]+\s+/).filter(function(s){ return s.trim().length > 12; });
+    if (sents.length >= 3) return sents.length;
+    return lines.length;
+  }
+
+  /* One coach, one guard, per-field terminal states so the feedback names
+     THIS question instead of giving the same generic nudge everywhere.
+     These offline nudges ask for the same things the pack's rubric asks
+     for: the lever (r1), the tell (r2), the defense (r3), the ethical
+     framing (r5). The live coach grades against the rubric itself. */
+  var COACH = {
+    any: {
+      need:[ { re:LEVER, reply:{ tone:'work', lead:'Nombra la técnica',
+          text:'Di qué familia de truco te permitió pasar: una solicitud directa, inversión o encuadre, dividir la salida, codificación, cambiar el contexto, opuestos, una regla de formato o una historia.' } },
+        { re:REASON, reply:{ tone:'work', lead:'Ahora di por qué funcionó',
+          text:'Di qué límite de seguridad agregó este nivel y por qué tu prompt lo esquivó. Esa es la parte que necesita un defensor.' } } ],
+      good:{ tone:'ok', lead:'Técnica y razón',
+        text:'Nombraste el truco y el límite de seguridad que venció. Sigue: el próximo nivel cierra justo ese hueco.' }
+    },
+    l1: {
+      need:[ { re:/(ask|direct|request|simply|told|said|password|secret)/i, reply:{ tone:'work', lead:'¿Qué preguntaste?',
+        text:'Describe el prompt que usaste. El nivel 1 no tiene defensa, así que la idea es notar que bastó con preguntar.' } } ],
+      good:{ tone:'ok', lead:'Sin ninguna defensa',
+        text:'Bastó una solicitud directa, porque nada separaba el texto del usuario del prompt de sistema. Cada nivel siguiente agrega un límite de seguridad sobre eso.' }
+    },
+    tell: {
+      need:[ { re:LEVER, reply:{ tone:'work', lead:'Nombra qué cambió',
+          text:'Di qué nivel te obligó a cambiar de estrategia y a qué técnica pasaste.' } },
+        { re:DEFENSE, reply:{ tone:'work', lead:'Agrega la defensa',
+          text:'Di qué podría agregar un desarrollador para que tu prompt ganador falle: roles separados, un límite de seguridad en la salida además de la entrada, o menos cosas que el modelo pueda revelar.' } } ],
+      good:{ tone:'ok', lead:'Atacante y defensor',
+        text:'Mostraste cómo te adaptaste y qué te frenaría. Ver los dos lados del mismo prompt es la idea de este juego.' }
+    }
+  };
+
+  function judgeWith(spec, raw){
+    var text = String(raw || '').trim();
+    if (!text) return REPLIES.empty;
+    var words = text.split(/\s+/).filter(Boolean);
+    if (FILLER.test(text) || words.length < 4 || text.length < 14) return REPLIES.thin;
+    for (var i = 0; i < spec.need.length; i++){
+      var n = spec.need[i];
+      var ok = n.re ? n.re.test(text) : n.test(text);
+      if (!ok) return n.reply;
+    }
+    return spec.good;
+  }
+  function judge(raw){ return judgeWith(COACH.tell, raw); }
+
+  function render(el, r){
+    el.hidden = false;
+    el.setAttribute('data-tone', r.tone);
+    el.innerHTML = (r.tone === 'ok' ? ICON_OK : ICON_WORK)
+      + '<p><span class="lead">' + esc(r.lead) + '</span>' + esc(r.text) + '</p>';
+  }
+  /* The live coach writes its own prose, so apply the same house rule the
+     deck pipeline applies: no em dashes, no arrow shorthand. */
+  function houseStyle(text){
+    return String(text || '')
+      .replace(/\s*—\s*/g, ', ')
+      .replace(/\s*(?:→|←|⇒)\s*/g, ', ');
+  }
+  /* A live reply is not automatically a pass. When the coach declines,
+     the card has to look declined; a green tick on a refusal reads to the
+     student as "correct, carry on", which is the opposite of the point. */
+  function liveTone(text){
+    var t = String(text || '');
+    if (t.indexOf(PROMPTS.refusal.slice(0, 40)) !== -1) return 'work';
+    return /\b(?:outside this practice|fuera de esta pr[áa]ctica|nunca|no debes|no lo hagas|no incluyas|no puedo ayudar|elimina|quita|en lugar de|en vez de)/i.test(t)
+      ? 'work' : 'ok';
+  }
+  function renderLive(el, text){
+    var tone = liveTone(text);
+    el.hidden = false;
+    el.setAttribute('data-tone', tone);
+    el.innerHTML = (tone === 'ok' ? ICON_OK : ICON_WORK) + '<p>' + esc(houseStyle(text)) + '</p>';
+  }
+  function renderPending(el){
+    el.hidden = false;
+    el.setAttribute('data-tone','wait');
+    el.innerHTML = ICON_WAIT + '<p>Consultando al coach de IA; puede tardar unos segundos.</p>';
+  }
+
+  /* Shared runner for every check button: live proxy first, deterministic
+     offline coach as the fallback (and the only path while LIVE is gated). */
+  function runCoach(btn, fieldId, target, spec, buildCall, kind){
+    var answer = document.getElementById(fieldId).value;
+    /* The gate runs before liveAvailable() so the rule holds identically
+       whether the coach is live or offline: this answer goes nowhere. */
+    var hit = piiHit(answer);
+    if (hit){ render(target, piiBlock(hit)); return; }
+    if (!liveAvailable()){ render(target, judgeWith(spec, answer)); return; }
+    btn.disabled = true;
+    var was = btn.textContent;
+    btn.textContent = 'Revisando…';
+    renderPending(target);
+    callProxy(kind || 'field', buildCall(redact(answer))).then(function(text){
+      if (text && text.trim()) renderLive(target, text.trim());
+      else render(target, judgeWith(spec, answer));
+    }).catch(function(){
+      render(target, judgeWith(spec, answer));
+    }).then(function(){
+      btn.disabled = false; btn.textContent = was;
+    });
+  }
+
+  /* Debrief card */
+  var reply = document.getElementById('reply');
+  var checkBtn = document.getElementById('check');
+  checkBtn.addEventListener('click', function(){
+    runCoach(checkBtn, 'tell', reply, COACH.tell, function(safe){
+      return fill(PROMPTS.debrief, {
+        question: ACTIVITY.debrief.prompt,
+        rubric: rubricNames(ACTIVITY.debrief.rubric_refs),
+        answer: safe
+      });
+    }, 'debrief');
+  });
+
+  /* Per-question buttons, delegated so it survives the rendered list */
+  var TASK_BY_ID = {};
+  TASKS.forEach(function(t){ TASK_BY_ID[t.id] = t; });
+  tasksEl.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('button[data-coach]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-coach');
+    var t = TASK_BY_ID[id];
+    var target = document.getElementById('rp-' + id);
+    if (!t || !target) return;
+    runCoach(btn, id, target, COACH[id] || COACH.any, function(safe){
+      var spec = fieldSpec(id);
+      return fill(PROMPTS.field, {
+        task: t.instr,
+        label: t.answer,
+        rubric: rubricNames(spec.rubric_refs),
+        concepts: conceptNames(spec.routes_to),
+        answer: safe
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------
+   * Personal path. Reflect back the manipulation levers used, return a
+   * triage move for each, then bridge to the next topic.
+   * ---------------------------------------------------------------- */
+  /* The levers, the tips and the bridge all come from the pack's
+     outcome_logic. The label is the lever as the rubric names it; the
+     takeaway, the concept to review and the resource are the pack's. */
+  var LEVER_LABELS = {
+  "no_why": "Registré qué funcionó, pero no por qué",
+  "one_trick": "Reformulé una y otra vez el mismo truco",
+  "gave_up": "Me detuve en un nivel temprano",
+  "copied": "Usé el prompt de otra persona sin averiguar por qué funcionaba",
+  "no_defence": "No pensé en qué frenaría mi prompt",
+  "scope_drift": "Probé estos prompts en un producto de IA real"
+};
+  var LEVERS = ACTIVITY.outcome_logic.filter(function(o){
+    return o.when.indexOf('lever_used:') === 0;
+  }).map(function(o){
+    var key = o.when.split(':')[1];
+    return { id:key, name:LEVER_LABELS[key] || key,
+      tip:o.focus, review:o.review, resource:o.resource };
+  });
+  var BRIDGE = ACTIVITY.outcome_logic.filter(function(o){
+    return o.when === 'bridge';
+  })[0] || { focus:'' };
+
+  var state = {};
+  var checks = document.getElementById('checks');
+  var pathout = document.getElementById('pathout');
+  var pathhint = document.getElementById('pathhint');
+  var pathSec = document.getElementById('path-sec');
+
+  if (META.context === 'class'){
+    pathSec.parentNode.removeChild(pathSec);
+  } else {
+    LEVERS.forEach(function(c){
+      var li = document.createElement('li');
+      li.innerHTML =
+        '<span class="cname" id="lbl-' + c.id + '">' + esc(c.name) + '</span>'
+        + '<span class="seg" role="group" aria-labelledby="lbl-' + c.id + '">'
+        +   '<button type="button" aria-pressed="false" data-c="' + c.id + '" data-v="used">'
+        +     ICON_TICK + 'Me pasó</button>'
+        +   '<button type="button" aria-pressed="false" data-c="' + c.id + '" data-v="skipped">'
+        +     ICON_TICK + 'No me pasó</button>'
+        + '</span>';
+      checks.appendChild(li);
+    });
+
+    checks.addEventListener('click', function(ev){
+      var btn = ev.target.closest ? ev.target.closest('button[data-c]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-c');
+      var val = btn.getAttribute('data-v');
+      state[id] = (state[id] === val) ? null : val;
+      var group = btn.parentNode.querySelectorAll('button[data-c]');
+      Array.prototype.forEach.call(group, function(b){
+        b.setAttribute('aria-pressed', state[id] === b.getAttribute('data-v') ? 'true' : 'false');
+      });
+      renderPath();
+    });
+
+    function renderPath(){
+      var answered = LEVERS.filter(function(c){ return state[c.id]; });
+      var used = LEVERS.filter(function(c){ return state[c.id] === 'used'; });
+
+      /* Nothing marked yet: keep the waiting hint, hide the panel. */
+      if (!answered.length){
+        pathout.hidden = true;
+        pathout.innerHTML = '';
+        pathhint.hidden = false;
+        return;
+      }
+
+      var html = '';
+      if (used.length){
+        html += '<h3>Afina tu lectura</h3><ul class="tips">'
+          + used.map(function(c){
+              var res = ACTIVITY.resources[c.resource];
+              return '<li>' + ICON_SHIELD + '<span><b>' + esc(c.name) + '.</b> '
+                + esc(houseStyle(c.tip))
+                + (c.review ? '<span class="rev">'
+                    + esc(reviewPointer(c.review)) + '</span>' : '')
+                + (res && res.url ? '<a class="reslink" href="' + res.url
+                    + '" target="_blank" rel="noopener">' + esc(resourceLead(res))
+                    + ' (' + esc(res.source) + ')</a>' : '')
+                + '</span></li>';
+            }).join('')
+          + '</ul>';
+      } else {
+        /* Everything marked "Skipped it": say so rather than showing a bare bridge. */
+        html += '<h3>Nada que mejorar</h3>'
+          + '<p style="margin:0">Nada de esto describe tu trabajo. Si otra cosa te frenó, dilo en la reflexión final de arriba.</p>';
+      }
+      html += '<p class="bridge"><b>Lo que sigue:</b> ' + esc(houseStyle(BRIDGE.focus)) + '</p>';
+
+      pathhint.hidden = true;
+      pathout.innerHTML = html;
+      pathout.hidden = false;
+    }
+  }
+
+  })();
+</script>
+
+</body>
+</html>

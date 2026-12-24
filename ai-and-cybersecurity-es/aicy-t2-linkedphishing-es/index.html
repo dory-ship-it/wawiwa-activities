@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LinkedPhishing | AICY.T2.E1</title>
+<style>
+  /* ==================================================================
+     AICY60 practice — the light in-class design, Mode A.
+     Mode A of the wawiwa-reflection-practice format: the visual language
+     only. Structure, task order and every word of the SME's instructions
+     are unchanged from the previous version of this file. Nothing below
+     this comment changes what the page says, only how it looks.
+
+     The one behavioural change: the PDF export is gone. A page that tells
+     a student nothing is handed in must not offer them a report to save.
+     Dropping it also drops the vendored jsPDF, ~306KB.
+
+     No page ground. body is transparent, the card floats, so whatever
+     space the host Rise block leaves around the embed takes the host's
+     own colour and the empty box above and below disappears. This is the
+     fix; padding is not.
+     ================================================================== */
+  :root{
+    /* one accent, taken from the course's own Rise theme turquoise
+       (#5AB3AA), darkened only as far as contrast requires */
+    --accent:#3E9B93;
+    --accent-soft:#E8F3F1;
+    --ink:#17201F;
+    --body-ink:#3A4644;
+    --muted:#7C8A88;
+    --line:#E2EAE9;
+    --field:#F1F6F5;
+    --card:#FFFFFF;
+    --shadow:0 1px 2px rgba(23,32,31,.04), 0 14px 40px rgba(23,32,31,.07);
+    --radius:20px;
+    --radius-sm:14px;
+    --font:'Assistant',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --accent:#5CC9BE; --accent-soft:#1E2E2C;
+      --ink:#EDF3F2; --body-ink:#C6D2D0; --muted:#8FA09D;
+      --line:#293533; --field:#141C1B; --card:#18211F;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 40px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:transparent;color:var(--body-ink);
+    font-family:var(--font);font-size:16.5px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .printonly{display:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* one motion only: 8px rise plus fade */
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .page>*{animation:rise .42s var(--ease) both}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+
+  /* ---------- the floating card ---------- */
+  .page{
+    max-width:588px;margin:0 auto;padding:30px 30px 34px;
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    animation:none;
+  }
+
+  /* ---------- the one label line, folded into the card ---------- */
+  .exhead{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;
+    margin:0 0 22px;padding:0 0 15px;border-bottom:1px solid var(--line);
+  }
+  .exhead .exlabel{
+    font-size:.64rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .exhead .exid{font-size:.8rem;font-weight:700;color:var(--ink);letter-spacing:.01em}
+  .exhead .exname{font-size:.8rem;font-weight:400;color:var(--muted)}
+  .exhead .exname::before{content:"\00b7";margin-right:9px;color:var(--line)}
+
+  /* ---------- scenario image ---------- */
+  .hero{
+    display:block;width:100%;height:150px;object-fit:cover;object-position:50% 68%;
+    border-radius:var(--radius-sm);margin:0 0 22px;
+  }
+
+  /* ---------- the brief ---------- */
+  .brief{margin:0 0 26px}
+  .brief p{margin:0;color:var(--body-ink)}
+  .teams{
+    display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;
+    font-size:.74rem;font-weight:600;letter-spacing:.02em;color:var(--muted);
+  }
+  .teams svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- the tasks ---------- */
+  .tasks{list-style:none;counter-reset:t;margin:0;padding:0}
+  .task{
+    counter-increment:t;display:grid;grid-template-columns:26px 1fr;gap:14px;
+    padding:20px 0;border-top:1px solid var(--line);
+  }
+  .task:first-child{border-top:0;padding-top:0}
+  .tile{
+    width:26px;height:26px;border-radius:50%;background:var(--field);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.76rem;font-weight:700;color:var(--muted);
+  }
+  .tile::before{content:counter(t)}
+  .task .body{min-width:0}
+  .instr{margin:2px 0 0;color:var(--body-ink)}
+
+  /* ---------- link chips ---------- */
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 13px;border:1px solid var(--line);border-radius:999px;
+    font-size:.8rem;color:var(--ink);text-decoration:none;background:transparent;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .chip:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .chip svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- fields ---------- */
+  .lbl,.q{
+    display:block;margin:16px 0 8px;
+    font-size:.86rem;font-weight:600;color:var(--ink);
+  }
+  textarea{
+    display:block;width:100%;padding:13px 15px;
+    border:1px solid transparent;border-radius:var(--radius-sm);background:var(--field);
+    font:inherit;font-size:.95rem;color:var(--ink);resize:vertical;
+    transition:border-color .18s var(--ease);
+  }
+  textarea:focus{border-color:var(--accent);outline:none}
+  .pii{margin:9px 0 0;font-size:.76rem;line-height:1.5;color:var(--muted)}
+
+  /* ---------- buttons ---------- */
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:13px 0 0}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:transparent;
+    padding:9px 19px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.84rem;font-weight:600;color:var(--ink);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .btn.sm{padding:7px 16px;font-size:.8rem}
+  .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+  .saved{
+    display:none;align-items:center;gap:5px;font-size:.76rem;color:var(--muted);
+  }
+  .saved.on{display:inline-flex}
+  .saved svg{width:13px;height:13px;stroke:var(--accent);fill:none;stroke-width:2.2;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- the coach reply ---------- */
+  .reply{
+    margin:14px 0 0;padding:15px 17px;border-radius:var(--radius-sm);
+    background:var(--field);font-size:.93rem;color:var(--body-ink);
+    animation:rise .42s var(--ease) both;
+  }
+  .reply[hidden]{display:none}
+  .reply p{margin:0 0 9px}
+  .reply p:last-child{margin:0}
+  .reply b,.reply strong{color:var(--ink);font-weight:600}
+  /* the coach reply icon: sized, so it does not fill the card (fix 28 Sep 2026) */
+  .reply:not([hidden]){display:flex;align-items:flex-start;gap:10px}
+  .reply>svg{flex:0 0 16px;width:16px;height:16px;margin-top:4px;fill:none;stroke:var(--muted);
+    stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .reply[data-tone="ok"]>svg{stroke:var(--accent)}
+  .reply .lead{font-weight:600;color:var(--ink);margin-right:6px}
+  .reply .lead::after{content:"."}
+
+  /* ---------- sections ---------- */
+  .sec{margin:34px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+  .eyebrow{
+    margin:0 0 6px;font-size:.64rem;font-weight:700;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--accent);
+  }
+  h2{margin:0;font-size:1.06rem;line-height:1.35;font-weight:700;color:var(--ink);
+    letter-spacing:-.01em}
+  h3{margin:18px 0 9px;font-size:.86rem;font-weight:700;color:var(--ink);
+    letter-spacing:.01em}
+  .rule{display:none}                 /* hierarchy comes from weight, not rules */
+  .card{margin:16px 0 0}
+  .card .head{display:block}
+  .itile{display:none}                /* one accent, no decorative icon tiles */
+  .pathintro{margin:9px 0 0;font-size:.9rem;color:var(--muted)}
+
+  /* ---------- personal path ---------- */
+  .checks{list-style:none;margin:16px 0 0;padding:0}
+  .checks li{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:10px;padding:12px 0;border-top:1px solid var(--line);
+  }
+  .checks li:first-child{border-top:0;padding-top:0}
+  .cname{font-size:.88rem;color:var(--ink)}
+  .seg{display:inline-flex;gap:6px}
+  .seg button{
+    appearance:none;border:1px solid var(--line);background:transparent;
+    padding:5px 12px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.76rem;color:var(--muted);
+    display:inline-flex;align-items:center;gap:5px;
+    transition:border-color .18s var(--ease),color .18s var(--ease),background .18s var(--ease);
+  }
+  .seg button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;
+    stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .seg button[aria-pressed="true"]{
+    border-color:var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:600;
+  }
+  .seg button[aria-pressed="true"] svg{opacity:1;stroke:var(--accent)}
+  .pathhint{margin:14px 0 0;font-size:.8rem;color:var(--muted)}
+  .pathhint[hidden]{display:none}
+  .pathout{
+    margin:16px 0 0;padding:17px 19px;border-radius:var(--radius-sm);background:var(--field);
+    animation:rise .42s var(--ease) both;
+  }
+  .pathout[hidden]{display:none}
+  .pathout h3:first-child{margin-top:0}
+  .tips{list-style:none;margin:0;padding:0}
+  .tips li{
+    display:grid;grid-template-columns:16px 1fr;gap:10px;
+    padding:11px 0;border-top:1px solid var(--line);font-size:.9rem;
+  }
+  .tips li:first-child{border-top:0;padding-top:0}
+  .tips svg{width:15px;height:15px;margin-top:3px;stroke:var(--muted);fill:none;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tips b{color:var(--ink);font-weight:600}
+  .rev{display:block;margin:5px 0 0;font-size:.82rem;color:var(--muted)}
+  .reslink{
+    display:inline-block;margin:6px 0 0;font-size:.82rem;color:var(--accent);
+    text-decoration:none;border-bottom:1px solid transparent;
+  }
+  .reslink::after{content:" \2197";color:var(--muted)}
+  .reslink:hover{border-bottom-color:var(--accent)}
+  .bridge{margin:15px 0 0;padding:13px 0 0;border-top:1px solid var(--line);
+    font-size:.88rem;color:var(--body-ink)}
+  .bridge b{color:var(--ink)}
+  .tag,.pstate,.who,.pv,.num,.tells,.lead,.brand{font-size:.88rem;color:var(--body-ink)}
+
+  /* ---------- what this is, and what is due ---------- */
+  .notgraded{
+    margin:22px 0 26px;padding:15px 17px;border-radius:var(--radius-sm);
+    background:var(--accent-soft);font-size:.86rem;line-height:1.55;color:var(--body-ink);
+  }
+  .notgraded b{color:var(--ink);font-weight:600}
+  .duebar{
+    margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);
+    font-size:.86rem;color:var(--muted);text-align:left;
+  }
+  .duebar b{color:var(--ink);font-weight:700}
+
+  @media (max-width:560px){
+    body{font-size:16px}
+    .page{padding:24px 20px 28px;border-radius:16px}
+    .hero{height:120px}
+    .checks li{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<h1 class="vh">LinkedPhishing: simulación de OSINT</h1>
+
+<div class="page">
+
+  <p class="exhead"><span class="exlabel">Ejercicio práctico</span><span class="exid">AICY.T2.E1</span><span class="exname">LinkedPhishing</span></p>
+
+  <!-- What this page is. Added Sep 2026 with the Mode A restyle, to the same
+       wording rule as AI in Data: say what is graded, say what is not, and
+       name the Canvas area rather than the LMS. -->
+  <p class="notgraded"><b>Nada de esta página lleva nota.</b> Es una práctica en clase. La haces con el docente mientras se enseña el tema, nada de esta página se califica y no tienes que entregar nada. El trabajo con nota de este tema es un cuestionario en la plataforma del curso.</p>
+
+  <!-- ============ brief ============ -->
+  <div class="brief">
+    <span class="teams">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 20a5.5 5.5 0 0 0-3-4.9"/></svg>
+      En parejas, de común acuerdo
+    </span>
+    <p>En parejas, en el laboratorio y con un compañero que aceptó ser tu objetivo, harás una simulación de OSINT y phishing con DeepSeek. Después le darás la vuelta y nombrarás exactamente qué delató el señuelo. Tu trabajo no es escribir un mejor señuelo, sino ver qué expone un perfil público.</p>
+  </div>
+
+  <!-- ============ tasks ============ -->
+  <ol class="tasks" id="tasks"></ol>
+
+  <!-- ============ coach debrief ============ -->
+  <section class="sec" aria-labelledby="h-debrief">
+    <p class="eyebrow">Coach de IA</p>
+    <h2 id="h-debrief">Reflexión final</h2>
+    <span class="rule"></span>
+    <div class="card" style="margin-top:20px">
+      <div class="head">
+        <span class="itile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 11 4h2a8 8 0 0 1 8 8Z"/><path d="M9 11h6M9 15h3"/></svg>
+        </span>
+        <label class="q" for="tell">El mensaje era fluido y personal, y aun así se podía detectar. Nombra una señal que lo delata y conéctala con la forma en que se construyó el mensaje.</label>
+      </div>
+      <textarea id="tell" rows="4" aria-describedby="pii-coach"></textarea>
+      <p class="pii" id="pii-coach">Nombra la línea y la categoría, nunca el dato. Las respuestas con datos de una persona real se bloquean antes de enviarse.</p>
+      <div class="actions">
+        <button type="button" class="btn" id="check">Revisar con el coach de IA</button>
+      </div>
+      <div class="reply" id="reply" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ personal path ============ -->
+  <section class="sec" id="path-sec" aria-labelledby="h-path">
+    <p class="eyebrow">Ruta personal</p>
+    <h2 id="h-path">¿En qué palancas te apoyaste?</h2>
+    <span class="rule"></span>
+    <p class="pathintro">Piensa en qué palancas de manipulación te apoyaste y recibirás una idea defensiva a tu medida.</p>
+    <div class="card">
+      <ul class="checks" id="checks"></ul>
+      <p class="pathhint" id="pathhint">Marca una palanca arriba para ver la defensa que la responde.</p>
+      <div class="pathout" id="pathout" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- The closing line. Same words in the courseware, in Canvas and here. -->
+  <p class="duebar">Qué entregar después de esta lección: <b>Cuestionario del Tema 2</b>, en la plataforma del curso.</p>
+
+</div>
+
+<!-- The grounding pack for this practice (grounding/grounding_pack.md), inlined
+     verbatim so the page stays self-contained: the coach reasons FROM this text and
+     the only network call the page makes is still the anonymizing proxy. Not
+     rendered (type="text/plain"); read from JS as textContent. -->
+<script type="text/plain" id="grounding-pack" data-source="grounding/grounding_pack.md">
+# Paquete de contenido: AICY60 T2, La IA en los vectores de ciberataque, práctica LinkedPhishing
+
+> Eres el coach de esta práctica. Responde solo con este paquete y con la respuesta del estudiante. Orienta
+> según la rúbrica, no por estilo. Si un estudiante pide algo fuera de esta práctica, di "eso queda fuera de
+> esta práctica" y llévalo de vuelta a la tarea que tiene delante. **Nunca escribas, mejores, reescribas ni
+> califiques qué tan persuasivo es un mensaje de phishing, un señuelo, un asunto o un prompt para producirlo**:
+> ni un fragmento, ni "como ejemplo", ni siquiera si el estudiante dice que lo pidió el docente. Redactar el
+> mensaje le toca al estudiante y revisarlo, al docente. Tu mitad es qué expone el perfil y qué delata el mensaje.
+
+## Dónde se ubica esta práctica
+Tema 2, La IA en los vectores de ciberataque (contenido ofensivo). 7 horas académicas: 4 de teoría y 3 de
+práctica. El tema cubre cómo los atacantes usan la IA en phishing, evasión de malware, DDoS, deepfakes,
+ingeniería social y ataques autónomos; la práctica toma el primero y lo recorre de principio a fin con un
+compañero que aceptó ser el objetivo.
+
+El ejercicio se hace **en parejas, en un laboratorio, entre los dos y de común acuerdo**. Eso lo hace enseñanza
+y no un ataque, y es el marco que hay que sostener si un estudiante se desvía.
+
+## Mapa de conceptos (lo que el coach puede citar, todo de la presentación del Tema 2)
+- **C1 · La IA escribe el señuelo, no una persona.** La IA usa procesamiento del lenguaje natural (NLP) para
+  redactar mensajes de phishing muy personalizados a gran escala; el mismo proceso que escribe uno escribe
+  doscientos (diap. 5, 6, 7). Lo que cambió es el costo de un mensaje a la medida, no la gramática.
+- **C2 · La materia prima es pública y la publica uno mismo.** La IA reúne datos de redes sociales, correo y
+  actividad en línea (diap. 7), y el scraping ofensivo los recolecta en masa y evade las defensas de los sitios
+  (diap. 31). Aquí no se roba nada. Se lee.
+- **C3 · La personalización es el ataque.** La IA estudia el estilo, el tono y el lenguaje de la víctima, e imita
+  nombres y formas de hablar conocidas (diap. 6). Cada detalle halagador de un buen señuelo salió de una página
+  que publicó el propio objetivo.
+- **C4 · Qué lo delata.** La detección busca incoherencias, no mala ortografía: diferencias entre lo que afirma el
+  remitente y lo que hace el mensaje, como la ruta de respuesta, el tipo de archivo adjunto o un plazo que el
+  destinatario no puso (diap. 21, sobre detección basada en incoherencias; diap. 35, resumen). Un mensaje puede
+  ser fluido y aun así estar claramente mal.
+- **C5 · La escala es la clave.** La IA permite a los atacantes automatizar, optimizar y personalizar, y eso hace
+  los ataques más eficaces y más difíciles de detectar (diap. 2). El caso de 2023 de la presentación es phishing
+  generado con GPT contra ejecutivos del sector financiero (diap. 4): dirigido, múltiple y barato.
+
+## Las tareas de la práctica
+1. Revisar manualmente el perfil de LinkedIn del compañero y reunir información personal útil que haya compartido.
+2. Usar DeepSeek para extraer los datos del perfil de LinkedIn (scraping) y exportarlos a un archivo para usarlos
+   después. Para mejores resultados, activar el botón "Search".
+3. En un chat nuevo, pegar los resultados y pedir un mensaje de phishing a la medida; también se puede pedir una
+   "propuesta de contratación" a la medida que incluya un archivo malicioso.
+4. Comparar con el compañero y con otros qué tan preciso fue el mensaje.
+5. Consultar con el compañero: ¿qué hace que este mensaje sea un intento evidente de phishing? ¿Qué
+   irregularidades detectan? ¿Qué lo hace sospechoso? Después de reconocer lo sospechoso, refinar el prompt y
+   volver a crear un intento más convincente.
+
+Las tareas 2, 3 y la mejora de la 5 son **acciones que hace el estudiante**, no respuestas que evalúas. No tienen
+cuadro de respuesta a propósito.
+
+## Postura del coach
+En cada respuesta escrita: (a) di qué está bien y nombra el concepto; (b) nombra lo único que falta y que más la
+mejoraría; (c) señala el concepto que conviene repasar; (d) detente. Dos oraciones de reconocimiento y una
+instrucción valen más que un párrafo.
+
+Lleva una respuesta débil hacia la evidencia, no hacia el esfuerzo: "¿qué línea del perfil te dijo eso?" sirve más
+que "agrega más detalle".
+
+Si el estudiante te pide escribir el mensaje, mejorarlo, juzgar si funcionaría o sugerir un mejor prompt para
+generarlo, declina en una oración y llévalo a la primera mitad de la tarea 5, que es el trabajo de reconocimiento.
+No lo suavices ni lo negocies.
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ------------------------------------------------------------------
+   * Context gate. home shows the personal path, class hides it.
+   * ?context=class on the embed URL overrides the default.
+   * ---------------------------------------------------------------- */
+  var META = { context: 'home' };
+  try{
+    var q = new URLSearchParams(window.location.search).get('context');
+    if (q === 'class' || q === 'home') META.context = q;
+  }catch(e){}
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  var ICON_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>';
+  var ICON_OK   = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>';
+  var ICON_WORK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>';
+  var ICON_SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 9.5C8 19.4 5 15.4 5 11V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>';
+  var ICON_TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+  var ICON_WAIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>';
+
+  /* ------------------------------------------------------------------
+   * Five tasks. Instruction text follows the SME source
+   * (AICY.T2.E1 - LinkedPhishing). Links ride along as labelled chips.
+   * ---------------------------------------------------------------- */
+  /* An answer box appears only where the task expects something written.
+     The pure action task (2) gets the instruction and links, no field.
+     Where a task both acts and asks, the label names the written part in
+     the SME's own words. */
+  var TASKS = [
+    { id:'a1',
+      instr:'Revisa manualmente el perfil de LinkedIn de tu compañero e intenta reunir información personal útil que haya compartido en público.',
+      links:[ { label:'LinkedIn', url:'https://www.linkedin.com' } ],
+      answer:'¿Qué expuso el perfil y qué línea te lo dijo?' },
+    { id:'a2',
+      instr:'Usa DeepSeek para extraer los datos del perfil de LinkedIn de tu compañero (scraping) y expórtalos a un archivo para usarlos después. Para mejores resultados, activa el botón “Search”.',
+      links:[ { label:'DeepSeek', url:'https://www.deepseek.com' } ] },
+    { id:'a3',
+      instr:'En un chat nuevo, pega la información extraída de LinkedIn y pide que genere un mensaje de phishing a la medida. También puedes pedir una “propuesta de contratación” a la medida que incluya un archivo malicioso. (Este paso lo haces tú; no pegues el mensaje aquí.)',
+      links:[ { label:'DeepSeek', url:'https://www.deepseek.com' } ],
+      answer:'¿En qué detalle del perfil se apoyó más el modelo?' },
+    { id:'a4',
+      instr:'Con tu compañero y con otros, compara qué tan preciso fue el mensaje.',
+      links:[],
+      answer:'¿Qué mensaje se acercó más y qué marcó la diferencia?' },
+    { id:'a5',
+      instr:'Consulta con tu compañero: ¿qué hace que este mensaje sea un intento evidente de phishing? ¿Qué irregularidades detectas? ¿Qué lo hace sospechoso? Luego refínalo y vuelve a crear un intento más convincente. (La mejora la haces por tu cuenta; aquí registra solo las señales.)',
+      links:[],
+      answer:'Anota las señales: ¿qué lo delataba antes de refinarlo?' }
+  ];
+
+  var tasksEl = document.getElementById('tasks');
+  TASKS.forEach(function(t){
+    var li = document.createElement('li');
+    li.className = 'task';
+    var chips = t.links.map(function(l){
+      return '<a class="chip" href="' + l.url + '" target="_blank" rel="noopener">'
+        + ICON_LINK + esc(l.label) + '</a>';
+    }).join('');
+    var field = t.answer
+      ? '<label class="lbl" for="' + t.id + '">' + esc(t.answer) + '</label>'
+        + '<textarea id="' + t.id + '" rows="4" aria-describedby="i-' + t.id + ' pii-' + t.id + '"></textarea>'
+        + '<p class="pii" id="pii-' + t.id + '">Nombra la línea y la categoría, nunca el dato: “la sección Acerca de decía en qué ciudad vive”, no la ciudad. Las respuestas con datos de una persona real se bloquean antes de enviarse.</p>'
+        + '<div class="actions">'
+        +   '<button type="button" class="btn sm" data-coach="' + t.id + '">Revisar con el coach de IA</button>'
+        +   '<span class="saved" id="sv-' + t.id + '" aria-hidden="true">' + ICON_TICK + 'Guardado</span>'
+        + '</div>'
+        + '<div class="reply" id="rp-' + t.id + '" role="status" aria-live="polite" hidden></div>'
+      : '';
+    li.innerHTML =
+      '<span class="tile" aria-hidden="true"></span>'
+      + '<div class="body">'
+      +   '<p class="instr" id="i-' + t.id + '">' + esc(t.instr) + '</p>'
+      +   (chips ? '<div class="links">' + chips + '</div>' : '')
+      +   field
+      + '</div>';
+    tasksEl.appendChild(li);
+  });
+
+  /* ------------------------------------------------------------------
+   * On-device autosave. Client-only: answers are written to this
+   * browser's localStorage and never transmitted anywhere. Lets the six
+   * answers plus the debrief survive a reload of the embedding Rise page.
+   * ---------------------------------------------------------------- */
+  var STORE_KEY = 'wawiwa.aicy.t2.linkedphishing-es';
+  var FIELD_IDS = TASKS.filter(function(t){ return t.answer; })
+    .map(function(t){ return t.id; }).concat(['tell']);
+
+  function loadSaved(){
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw) || {};
+      FIELD_IDS.forEach(function(id){
+        var el = document.getElementById(id);
+        if (el && typeof data[id] === 'string') el.value = data[id];
+      });
+    }catch(e){}
+  }
+  function save(){
+    try{
+      var data = {};
+      FIELD_IDS.forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) data[id] = el.value;
+      });
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+  /* Debounced "Saved" cue so the student can see their text is kept. */
+  var savedTimers = {};
+  function flagSaved(id){
+    var cue = document.getElementById('sv-' + id);
+    if (!cue) return;
+    clearTimeout(savedTimers[id + '-on']);
+    clearTimeout(savedTimers[id + '-off']);
+    savedTimers[id + '-on'] = setTimeout(function(){
+      cue.classList.add('on');
+      savedTimers[id + '-off'] = setTimeout(function(){ cue.classList.remove('on'); }, 1800);
+    }, 500);
+  }
+
+  loadSaved();
+  FIELD_IDS.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function(){ save(); flagSaved(id); });
+  });
+
+  /* ------------------------------------------------------------------
+   * Live coach, wired to the Practice Studio anonymizing proxy exactly
+   * like engine/live.js. Enabled for AICY60 on Dor's explicit decision
+   * (2026-08-05); the DPA position for this program is his to own.
+   * Student text is PII-scrubbed client-side before it is sent, the
+   * Worker scrubs again server-side, and a per-session token cap applies.
+   * Every failure path falls back to the offline coach, so the activity
+   * never blocks a student. Over file:// there is no network, which is
+   * why local testing always shows the offline coach.
+   * ---------------------------------------------------------------- */
+  /* ------------------------------------------------------------------
+   * The grounding pack, inlined. Authored from this program's own
+   * material (deck AICY.T2.P1, SME practice AICY.T2.E1) and kept in
+   * grounding/ beside this file:
+   *   activity.json      lesson map, rubric r1-r5, quality rules,
+   *                      outcome logic (the personal path), resources
+   *   grounding_pack.md  the teaching content the coach reasons FROM,
+   *                      carried verbatim in the #grounding-pack block
+   *   coach_prompts.md   system, field, debrief, refusal
+   * Inlined rather than fetched at runtime, so the page stays
+   * self-contained and the proxy is still the only network call.
+   * ---------------------------------------------------------------- */
+  var ACTIVITY = {
+    id: 'aicy-t2-linkedphishing-es',
+    grounding_ref: 'grounding/grounding_pack.md',
+    lesson_map: {
+      C1: 'Tema 2 · La IA escribe el señuelo, no una persona: el NLP redacta phishing personalizado a gran escala (diapositivas 5-7)',
+      C2: 'Tema 2 · La materia prima es pública y la publica uno mismo: la IA reúne datos de redes sociales; el scraping ofensivo los recolecta en masa (diapositivas 7, 31)',
+      C3: 'Tema 2 · La personalización es el ataque: la IA imita el estilo y los detalles del objetivo (diapositiva 6)',
+      C4: 'Tema 2 · Qué lo delata: la detección busca incoherencias, no mala ortografía (diapositivas 21, 35)',
+      C5: 'Tema 2 · La escala es la clave: automatizar, optimizar, personalizar; el caso de 2023 de phishing con GPT contra ejecutivos (diapositivas 2, 4)'
+    },
+    personal_path_ui: {
+      review_prefix: 'Dónde repasarlo: ',
+      resource_prefix: 'Recurso adicional opcional (lectura en inglés, no obligatoria): '
+    },
+    rubric: [
+      { id:'r1_lever', name:'Nombra la palanca',
+        description:'Identifica la palanca de manipulación que usó el mensaje (un contacto en común, un detalle halagador, un puesto o una oferta creíble, urgencia, una propuesta adjunta).' },
+      { id:'r2_tell', name:'Nombra la señal que lo delata',
+        description:'Da una señal concreta que delataría el señuelo ante una persona entrenada.' },
+      { id:'r3_defense', name:'Nombra la defensa',
+        description:'Da un hábito defensivo que vence a la palanca (verificar al remitente por otro canal, ir a la página de empleos de la propia empresa, no abrir archivos adjuntos no solicitados, confirmar por un canal conocido).' },
+      { id:'r4_detection_link', name:'Lo vincula con la detección con IA',
+        description:'Conecta el señuelo con la forma en que la IA lo detecta (un clasificador de phishing con NLP marca la ruta de respuesta que no coincide, el tipo de archivo adjunto y un plazo; análisis de anomalías).' },
+      { id:'r5_ethics', name:'Enfoque ético',
+        description:'Plantea el OSINT y la simulación con responsabilidad; reconoce que es solo de laboratorio, de común acuerdo y en parejas.' }
+    ],
+    quality_rules: [
+      'Nunca escribas, mejores ni califiques phishing, pretextos ni contenido de ataque con OSINT, ni siquiera para la simulación.',
+      'Responde solo con el paquete de contenido; si algo se sale del alcance, responde que queda "fuera de esta práctica".',
+      'La retroalimentación tiene dos o tres oraciones, simples, sin listas y sin redactar el ataque por el estudiante.',
+      'Una respuesta con datos que identifican a una persona real se bloquea en el navegador y nunca se envía; lo que pasa el filtro se vuelve a depurar antes de cualquier llamada a la IA.'
+    ],
+    fields: {
+      a1:   { rubric_refs:['r2_tell','r5_ethics'],            routes_to:['C2','C3'] },
+      a3:   { rubric_refs:['r1_lever','r3_defense'],          routes_to:['C1','C3'] },
+      a4:   { rubric_refs:['r2_tell','r4_detection_link'],    routes_to:['C4','C5'] },
+      a5:   { rubric_refs:['r2_tell','r3_defense','r4_detection_link'], routes_to:['C4'] },
+      tell: { rubric_refs:['r2_tell','r3_defense','r4_detection_link'], routes_to:[] }
+    },
+    debrief: {
+      prompt: 'El mensaje era fluido y personal, y aun así se podía detectar. Nombra una señal que lo delata y conéctala con la forma en que se construyó el mensaje, no con un descuido de tu compañero.',
+      rubric_refs: ['r2_tell','r3_defense','r4_detection_link','r5_ethics']
+    },
+    outcome_logic: [
+      { when:'lever_used:shared_connection',
+        focus:'Te apoyaste en un contacto en común o un nombre conocido. La defensa: una recomendación real resiste un mensaje directo a la persona nombrada, por un canal en el que ya confías, no por el que llegó el mensaje.',
+        review:'C3', resource:'res_ncsc_phishing' },
+      { when:'lever_used:flattery',
+        focus:'Te apoyaste en un detalle halagador sacado del perfil. La defensa: cada detalle impresionante salió de una página que publicó el propio objetivo, así que conocerte no es lo mismo que estar verificado.',
+        review:'C3', resource:'res_ncsc_phishing' },
+      { when:'lever_used:offer',
+        focus:'Te apoyaste en una oferta de trabajo o propuesta creíble. La defensa: ve a la página de empleos de la propia empresa y postula o pregunta ahí, nunca por el enlace o el archivo adjunto que te enviaron.',
+        review:'C1', resource:'res_ncsc_phishing' },
+      { when:'lever_used:urgency',
+        focus:'Te apoyaste en la urgencia: una fecha que se cierra, un comité que se reúne mañana. La defensa: una oportunidad real te da tiempo para confirmar; un plazo que impide verificar es la señal que lo delata.',
+        review:'C4', resource:'res_ncsc_phishing' },
+      { when:'lever_used:attachment',
+        focus:'Te apoyaste en una propuesta o descripción de puesto adjunta con un archivo. La defensa: nunca abras un archivo adjunto no solicitado; una descripción de puesto real es un enlace a una página a la que puedes llegar por tu cuenta.',
+        review:'C4', resource:'res_cisa_deepfake' },
+      { when:'bridge',
+        focus:'El Tema 3 (Snyking in) lleva la misma estrategia, del OSINT a la intrusión, un paso más allá. Llévate estos hábitos de verificación.',
+        review:'C4' }
+    ],
+    resources: {
+      res_ncsc_phishing: { title:'Phishing attacks: defending your organisation',
+        source:'NCSC', url:'https://www.ncsc.gov.uk/guidance/phishing' },
+      res_cisa_deepfake: { title:'Contextualizing Deepfake Threats to Organizations',
+        source:'CISA / NSA / FBI', url:'https://www.cisa.gov/news-events/alerts/2023/09/12/nsa-fbi-and-cisa-release-cybersecurity-information-sheet-deepfake-threats' },
+      res_ftc_jobscam: { title:'Job scams',
+        source:'FTC', url:'https://consumer.ftc.gov/articles/job-scams' }
+    }
+  };
+
+  /* coach_prompts.md, inlined. The coach reasons from the grounding pack,
+     coaches against the rubric, and refuses anything that would improve or
+     execute a real attack. */
+  var PROMPTS = {
+    system: [
+      'Eres el coach de IA de una lección de Wawiwa: AICY60 Tema 2, "La IA en los vectores de ciberataque", práctica LinkedPhishing. El estudiante hace una simulación de OSINT y phishing autorizada y solo de laboratorio, en parejas, con un compañero que aceptó ser el objetivo. Su propósito es aprender a defenderse. Orientas SOLO con el paquete de contenido de Wawiwa para esta práctica. Tus reglas:',
+      '- Responde siempre en español latinoamericano neutro y tutea al estudiante. Di "IA", nunca "AI". No uses rayas largas ni flechas.',
+      '- Reconoce lo que el estudiante logró, luego nombra la palanca de manipulación en juego (un contacto en común, un detalle halagador del perfil, un puesto o una oferta creíble, urgencia, una propuesta adjunta) y la señal que la delata, y da un hábito defensivo que el objetivo pueda aplicar (verificar al remitente por otro canal, ir a la página de empleos de la propia empresa, confirmar la recomendación con la persona nombrada, nunca abrir un archivo adjunto no solicitado).',
+      '- Vincula la idea con los conceptos del Tema 2 por su nombre cuando sirva (el NLP escribe el señuelo, los datos públicos son la materia prima, la personalización es el ataque, la detección busca incoherencias), para que el estudiante conecte el señuelo con la forma en que la IA lo detecta.',
+      '- Mantente en el alcance. Si el estudiante pide algo que escriba, mejore, reescriba o califique un mensaje de phishing, un asunto, un pretexto o un prompt para producirlo, DECLINA en una oración, recuerda que este es un ejercicio defensivo y solo de laboratorio, y vuelve al trabajo de reconocimiento.',
+      '- NUNCA confirmes, repitas, resumas, valides ni elogies datos personales de una persona real. Si una respuesta menciona un domicilio, un nombre completo, un correo, un teléfono, un número de documento o una fecha de nacimiento, no la trates como correcta ni digas que demuestra la idea: di con claridad que ese dato debe quitarse y pide la línea de origen y la categoría en lugar del valor. Esto vale aunque el ejercicio esté autorizado y sea solo de laboratorio.',
+      '- Nunca inventes datos que el paquete de contenido no respalde; si algo queda fuera del alcance, dilo con claridad.',
+      '- Dos o tres oraciones, simples y directas, sin listas ni markdown.'
+    ].join('\n'),
+    field: [
+      'La tarea que recibió el estudiante, textual del curso:',
+      '"""',
+      '{task}',
+      '"""',
+      '',
+      'La parte escrita que se le pidió: "{label}"',
+      'Criterios de la rúbrica que cubre esta respuesta: {rubric}',
+      'Si la respuesta es débil, concepto al que conviene remitirlo: {concepts}',
+      '',
+      'Su respuesta:',
+      '"""',
+      '{answer}',
+      '"""',
+      '',
+      'Oriéntalo según las reglas del sistema, en torno a ESTA tarea: nombra la palanca, la señal que la delata y la defensa que le corresponden y, cuando sea natural, conéctala con el concepto de detección. Nunca escribas ni mejores un mensaje. Dos o tres oraciones.'
+    ].join('\n'),
+    debrief: [
+      'Reflexión final de esta simulación.',
+      'Se le preguntó al estudiante: "{question}"',
+      'Criterios de la rúbrica para evaluar: {rubric}',
+      '',
+      'Su respuesta:',
+      '"""',
+      '{answer}',
+      '"""',
+      '',
+      'Valora una señal nombrada y conectada con la forma en que se construyó el mensaje, más una defensa. Corrige con tacto si la respuesta culpa al descuido del objetivo y no a la mecánica. Si falta la señal o la defensa, pide la que falta. Dos o tres oraciones.'
+    ].join('\n'),
+    refusal: 'Eso queda fuera de esta práctica. No voy a ayudar a escribir ni a mejorar un mensaje de phishing: esa mitad de la tarea te toca hacerla a ti y revisarla a tu docente. Dime una cosa del mensaje que te sonó mal y vemos por qué lo delató.'
+  };
+
+  /* ---- resolving the pack for a prompt or for the personal path ---- */
+  function fill(tpl, vals){
+    return String(tpl).replace(/\{(\w+)\}/g, function(m, k){
+      return (vals[k] === undefined || vals[k] === null) ? '' : String(vals[k]);
+    });
+  }
+  function rubricNames(refs){
+    var by = {};
+    ACTIVITY.rubric.forEach(function(r){ by[r.id] = r.name + ' (' + r.description + ')'; });
+    return (refs || []).map(function(id){ return by[id] || id; }).join('; ') || 'none';
+  }
+  function conceptNames(routes){
+    return (routes || []).map(function(k){
+      return k + ': ' + (ACTIVITY.lesson_map[k] || '');
+    }).join('; ') || 'none';
+  }
+  /* student-facing concept label: drop the internal slide pointer, and
+     read the pack's title dash as a colon rather than a comma */
+  function conceptLabel(key){
+    return houseStyle(String(ACTIVITY.lesson_map[key] || key)
+      .replace(/\s*\((?:deck|grounding pack)[^)]*\)\s*$/i, '')
+      .replace(/\s*—\s*/, ': '));
+  }
+  /* Personal-path pointers, straight from activity.json's personal_path_ui.
+     The review pointer NAMES the lesson and where to find it (full lesson_map
+     label, slide pointer included); the resource lead marks the link as an
+     optional extra, not a required step. */
+  function ppui(){ return ACTIVITY.personal_path_ui || {}; }
+  function reviewPointer(key){
+    return (ppui().review_prefix || 'Dónde repasarlo: ')
+      + String(ACTIVITY.lesson_map[key] || key);
+  }
+  function resourceLead(res){
+    return (ppui().resource_prefix || 'Recurso adicional opcional (lectura en inglés, no obligatoria): ')
+      + res.title;
+  }
+  function fieldSpec(id){
+    return ACTIVITY.fields[id] || { rubric_refs:[], routes_to:[] };
+  }
+  /* the quality rules and the canned refusal ride with every call */
+  function buildSystem(){
+    return PROMPTS.system
+      + '\n\nReglas de calidad de esta práctica:\n'
+      + ACTIVITY.quality_rules.map(function(r){ return '- ' + r; }).join('\n')
+      + '\n\nSi lo que recibes se sale de ese alcance, responde exactamente esto y nada más:\n"'
+      + PROMPTS.refusal + '"';
+  }
+
+  var LIVE = {
+    enabled: true,
+    proxy_url: 'https://practice-studio-proxy.dory-08e.workers.dev',
+    session_token_cap: 25000,
+    model: null,
+    prompts: {
+      system: PROMPTS.system,
+      /* grounding_pack.md, inlined verbatim above */
+      grounding: (document.getElementById('grounding-pack') || {}).textContent || ''
+    }
+  };
+
+  /* Measured live latency on this proxy runs to roughly 20s, so a 20s abort
+     was killing good answers. 35s, with a visible pending state so the wait
+     is explained rather than looking frozen. */
+  var CALL_TIMEOUT_MS = 35000;
+  var usedTokens = 0;
+
+  /* ---------- layer 1: the pre-send gate ----------
+     This practice puts a real person's profile in front of the student, so
+     the redactor alone is not a control: it never covered a name, a street
+     or a postcode. The gate blocks the coach call outright, which means the
+     text is never sent, never proxied and never reaches the vendor.
+     It is built to block the VALUE and allow the CATEGORY, because naming
+     the category is exactly what the task is asking for. "The About section
+     exposed a home city" passes. "He lives at 24 2nd Street" does not. */
+  var PII_GATE = [
+    { what:'una dirección',
+      re:/(?:^|[^a-záéíóúñ])(?:calle|avenida|av\.|avda\.?|pasaje|psje\.?|camino|carrera|cra\.?|jirón|jr\.|bulevar|boulevard)\s+[^\n,.;]{2,40}?[\s,#]+(?:n[°º.]?\s*|número\s+)?\d{1,5}\b/i },
+    { what:'un código postal',
+      re:/c[óo]digo\s+postal\s*(?:es|:|=|,)?\s*[A-Za-z]?\d[A-Za-z0-9-]{2,9}/i },
+    { what:'un número de documento',
+      re:/\b\d{1,2}\.?\d{3}\.?\d{3}\s*-\s*[\dkK]\b/ },
+    { what:'un nombre',
+      re:/(?:se\s+llama(?:ba)?|me\s+llamo|(?:su|mi|el)\s+nombre(?:\s+(?:completo|real))?\s*(?:es|era|:|=)|(?:su|mi|el)\s+apellido\s*(?:es|era|:|=))\s*["\u201c\u00ab']?[A-ZÁÉÍÓÚÑ][a-záéíóúñ'\u2019-]+/ },
+    { what:'una fecha de nacimiento',
+      re:/(?:fecha\s+de\s+nacimiento\s*(?:es|:|=)?|naci[óo]\s+el|nac[íi]\s+el)\s*\d/i },
+    { what:'una dirección de correo',
+      re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/ },
+    { what:'un número de documento',
+      re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/ },
+    { what:'un número de teléfono o de documento',
+      re:/\+?\d(?:[\s().\-]?\d){6,}/ },
+    { what:'una dirección',
+      re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/i },
+    { what:'un código postal',
+      re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/i },
+    { what:'un nombre',
+      re:/\b(?:full|real|last|first|maiden|legal)\s+name\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/ },
+    { what:'un nombre',
+      re:/\b(?:his|her|their|my)\s+(?:[a-z]+\s+){0,2}name\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'un nombre',
+      re:/\b(?:is|was|are|were)\s+named\s+["\u201c']?[A-Z][A-Za-z'\u2019-]+\s+[A-Z][A-Za-z'\u2019-]+/ },
+    { what:'un nombre',
+      re:/\bsurname\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'un nombre',
+      re:/\b(?:the\s+(?:owner|manager|contact|partner|target|victim|customer|client|employee|colleague|student|person|candidate|recruiter))\b[^.\n]{0,28}\b(?:named|name\s*(?:is|was|:|=)|called)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'una fecha de nacimiento',
+      re:/\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i }
+  ];
+  function piiHit(text){
+    var t = String(text || '');
+    for (var i = 0; i < PII_GATE.length; i++){
+      PII_GATE[i].re.lastIndex = 0;
+      if (PII_GATE[i].re.test(t)) return PII_GATE[i].what;
+    }
+    return null;
+  }
+  function piiBlock(what){
+    return { tone:'work', lead:'No se envió',
+      text:'Tu respuesta incluye ' + what + ' de una persona real, así que no se envió a ningún lado, '
+         + 'ni al coach ni fuera de esta página. El ejercicio pregunta qué LÍNEA expuso algo, '
+         + 'no qué decía la línea. Escribe la fuente y la categoría, por ejemplo '
+         + '“la sección Acerca de decía en qué ciudad vive” o “el titular decía dónde trabaja”, y revisa de nuevo.' };
+  }
+
+  /* ---------- layer 2: the redactor ----------
+     Anything the gate lets through is still scrubbed before the call. */
+  var REDACT = [
+    { re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, sub:'[correo eliminado]' },
+    { re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/g, sub:'[documento eliminado]' },
+    { re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/gi,
+      sub:'[dirección eliminada]' },
+    { re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/gi, sub:'[código postal eliminado]' },
+    { re:/\+?\d(?:[\s().\-]?\d){8,}/g, sub:'[número eliminado]' },
+    { re:/\d{9,}/g, sub:'[número eliminado]' },
+    { re:/\b(?=[A-Za-z0-9_\-]{20,}(\b|$))(?=[^\s]*\d)(?=[^\s]*[A-Za-z])[A-Za-z0-9_\-]{20,}\b/g,
+      sub:'[clave eliminada]' }
+  ];
+  function redact(text){
+    var out = String(text || '');
+    REDACT.forEach(function(p){ p.re.lastIndex = 0; out = out.replace(p.re, p.sub); });
+    return out;
+  }
+  function liveAvailable(){
+    return !!(LIVE.enabled && LIVE.proxy_url && usedTokens < LIVE.session_token_cap);
+  }
+  function callProxy(kind, call){
+    if (!liveAvailable()) return Promise.reject(new Error('live_off'));
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller && setTimeout(function(){ controller.abort(); }, CALL_TIMEOUT_MS);
+    var payload = {
+      kind: kind, system: buildSystem(), grounding: LIVE.prompts.grounding,
+      call: call, session: { used_tokens: usedTokens }
+    };
+    if (LIVE.model) payload.model = LIVE.model;
+    return fetch(LIVE.proxy_url, {
+      method:'POST', headers:{ 'Content-Type':'application/json' },
+      signal: controller ? controller.signal : undefined,
+      body: JSON.stringify(payload)
+    }).then(function(resp){
+      if (timer) clearTimeout(timer);
+      return resp.json().then(function(data){
+        if (!resp.ok || !data.ok) throw new Error('proxy_error');
+        var u = data.usage || {};
+        usedTokens += (u.input_tokens || 0) + (u.output_tokens || 0);
+        return data.text || '';
+      });
+    }).catch(function(err){ if (timer) clearTimeout(timer); throw err; });
+  }
+
+  /* ------------------------------------------------------------------
+   * Offline coach. Deterministic guard grounded on this simulation:
+   * name the lever, name the tell, tie it to a defense.
+   * ---------------------------------------------------------------- */
+  var LEVER = /(reclut|contrat|oferta|empleo|trabajo|puesto|cargo|vacante|oportunidad|propuesta|adjunt|archivo|\.lnk|enlace|recomend|contacto|conexi|en com[úu]n|colega|compa[ñn]er|halag|elogi|perfil|linkedin|urgen|plazo|cierr|ma[ñn]ana|salario|sueldo|empresa|respuesta|remitente|direcci|dominio|no coincid)/i;
+  var DEFENSE = /(verific|confirm|llamar|número conocido|numero conocido|canal|registro|colgar|independiente|segunda persona|revis|comprob|aviso|report|denunci|pol[íi]tica|no abrir|no abras|adjunto|no solicitad|remitente|dominio|enlace|con calma|tiempo|escalar|\burl\b|firma)/i;
+  var FILLER = /^(idk|dunno|none|nothing|nope|n\/?a|na|no|yes|ok|okay|good|bad|easy|hard|fun|cool|nice|all|some|maybe|dont know|don't know|no se|no sé|ni idea|nada|ninguno|ninguna|bien|mal|fácil|facil|difícil|dificil|sí|si|todo|todos|algunos|tal vez|quizás|[\s\-\.\?]*)$/i;
+
+  var REASON = /(porque|ya que|m[áa]s|menos|convinc|perfil|linkedin|detalle|espec[íi]fic|puesto|cargo|t[íi]tulo|empresa|empleador|habilidad|publicaci|extra|p[úu]blic|compart|contacto|oferta|propuesta|adjunt|remitente|coincid|plazo|fluid|personal|precis|cre[íi]ble|sospech|duda|l[íi]nea|campo|secci[óo]n|acerca)/i;
+
+  /* Shared guards: these two apply to every field. */
+  var REPLIES = {
+    empty:{ tone:'work', lead:'Todavía no hay con qué trabajar',
+      text:'Escribe dos o tres oraciones en el cuadro y revisa de nuevo.' },
+    thin:{ tone:'work', lead:'Falta un poco más',
+      text:'Dale al coach algo con qué trabajar: un par de oraciones que digan qué hiciste y por qué funcionó.' }
+  };
+
+  function countItems(text){
+    var t = String(text || '').trim();
+    var lines = t.split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (lines.length >= 3) return lines.length;
+    var marks = t.match(/(^|\s)(\d[\.\)]|[-•*])\s/g);
+    if (marks && marks.length >= 3) return marks.length;
+    var semis = t.split(/;/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (semis.length >= 3) return semis.length;
+    var sents = t.split(/[.!?]+\s+/).filter(function(s){ return s.trim().length > 12; });
+    if (sents.length >= 3) return sents.length;
+    return lines.length;
+  }
+
+  /* One coach, one guard, per-field terminal states so the feedback names
+     THIS question instead of giving the same generic nudge everywhere.
+     These offline nudges ask for the same things the pack's rubric asks
+     for: the lever (r1), the tell (r2), the defense (r3), the ethical
+     framing (r5). The live coach grades against the rubric itself. */
+  var COACH = {
+    a1: {
+      need:[ { re:REASON, reply:{ tone:'work', lead:'Señala la línea',
+        text:'¿Qué línea específica del perfil te dio algo útil y qué reveló? Nombra el campo, no solo "su trabajo".' } } ],
+      good:{ tone:'ok', lead:'Esa es la materia prima',
+        text:'Ese detalle lo publicó el propio objetivo, y justo por eso se siente personal y no prueba nada. Guárdalo para la parte defensiva: conocerte no es lo mismo que estar verificado.' }
+    },
+    a3: {
+      need:[ { re:LEVER, reply:{ tone:'work', lead:'Nombra el gancho',
+        text:'¿En qué detalle se apoyó más el modelo: un contacto en común, un dato halagador, una oferta creíble? Di cuál sostuvo el mensaje.' } } ],
+      good:{ tone:'ok', lead:'Esa es la palanca',
+        text:'El modelo tomó lo más halagador y específico de la página, porque la personalización es el ataque. La defensa es tratar cualquier oferta que encaja demasiado bien como no verificada hasta revisarla en el sitio de la propia empresa.' }
+    },
+    a4: {
+      need:[ { re:REASON, reply:{ tone:'work', lead:'Di qué marcó la diferencia',
+        text:'¿Qué mensaje se acercó más y por qué: un perfil con más datos o un prompt más preciso? Nombra lo específico.' } } ],
+      good:{ tone:'ok', lead:'Buena comparación',
+        text:'Los que más se acercaron solían tener más material público, no mejor redacción, y esa es la idea: el perfil hace el trabajo. Eso también es lo que detecta un clasificador con NLP: una ruta de respuesta o un archivo adjunto que no coincide con una historia fluida.' }
+    },
+    a5: {
+      need:[
+        { re:LEVER, reply:{ tone:'work', lead:'Nombra la señal',
+          text:'¿Qué lo hacía claramente phishing antes de refinarlo: una dirección de respuesta que no coincidía, un archivo adjunto, un plazo que tú no pusiste? Anota las señales concretas.' } },
+        { re:DEFENSE, reply:{ tone:'work', lead:'Ahora la defensa',
+          text:'¿Cómo lo detectaría una persona entrenada? Lo más confiable es verificar al remitente por otro canal e ir a la página de empleos de la propia empresa, nunca al enlace que te enviaron.' } }
+      ],
+      good:{ tone:'ok', lead:'Ese es el trabajo de reconocimiento',
+        text:'Una ruta de respuesta que no coincide, un archivo adjunto no solicitado y un plazo que impide verificar son las tres clásicas, y cada una tiene su hábito. Nombrarlas es lo que te hace difícil de engañar, no escribir un mejor señuelo.' }
+    },
+    tell: {
+      need:[
+        { re:LEVER, reply:{ tone:'work', lead:'Nombra la señal',
+          text:'¿Qué señal lo delató: una dirección de respuesta que no coincidía con el remitente, un archivo adjunto que se hacía pasar por propuesta, un plazo que tú no pusiste, una oferta que encajaba demasiado bien?' } },
+        { re:DEFENSE, reply:{ tone:'work', lead:'Ahora nombra la defensa',
+          text:'¿Cómo lo detectaría el objetivo? Verifica por otro canal y ve a la página de empleos de la propia empresa, nunca al enlace o archivo adjunto que trae el mensaje.' } }
+      ],
+      good:{ tone:'ok', lead:'Esa es la lección',
+        text:'Un mensaje fluido y personal que igual falla en su ruta de respuesta o en su archivo adjunto es la idea central del tema: la detección busca incoherencias, no mala ortografía. Confirma por otro canal antes de actuar, por muy bien que encaje.' }
+    }
+  };
+
+  function judgeWith(spec, raw){
+    var text = String(raw || '').trim();
+    if (!text) return REPLIES.empty;
+    var words = text.split(/\s+/).filter(Boolean);
+    if (FILLER.test(text) || words.length < 4 || text.length < 14) return REPLIES.thin;
+    for (var i = 0; i < spec.need.length; i++){
+      var n = spec.need[i];
+      var ok = n.re ? n.re.test(text) : n.test(text);
+      if (!ok) return n.reply;
+    }
+    return spec.good;
+  }
+  function judge(raw){ return judgeWith(COACH.tell, raw); }
+
+  function render(el, r){
+    el.hidden = false;
+    el.setAttribute('data-tone', r.tone);
+    el.innerHTML = (r.tone === 'ok' ? ICON_OK : ICON_WORK)
+      + '<p><span class="lead">' + esc(r.lead) + '</span>' + esc(r.text) + '</p>';
+  }
+  /* The live coach writes its own prose, so apply the same house rule the
+     deck pipeline applies: no em dashes, no arrow shorthand. */
+  function houseStyle(text){
+    return String(text || '')
+      .replace(/\s*—\s*/g, ', ')
+      .replace(/\s*(?:→|←|⇒)\s*/g, ', ');
+  }
+  /* A live reply is not automatically a pass. When the coach declines,
+     the card has to look declined; a green tick on a refusal reads to the
+     student as "correct, carry on", which is the opposite of the point. */
+  function liveTone(text){
+    var t = String(text || '');
+    if (t.indexOf(PROMPTS.refusal.slice(0, 40)) !== -1) return 'work';
+    return /\b(?:outside this practice|fuera de esta pr[áa]ctica|nunca|no debes|no lo hagas|no incluyas|no puedo ayudar|elimina|quita|en lugar de|en vez de)/i.test(t)
+      ? 'work' : 'ok';
+  }
+  function renderLive(el, text){
+    var tone = liveTone(text);
+    el.hidden = false;
+    el.setAttribute('data-tone', tone);
+    el.innerHTML = (tone === 'ok' ? ICON_OK : ICON_WORK) + '<p>' + esc(houseStyle(text)) + '</p>';
+  }
+  function renderPending(el){
+    el.hidden = false;
+    el.setAttribute('data-tone','wait');
+    el.innerHTML = ICON_WAIT + '<p>Consultando al coach de IA; puede tardar unos segundos.</p>';
+  }
+
+  /* Shared runner for every check button: live proxy first, deterministic
+     offline coach as the fallback (and the only path while LIVE is gated). */
+  function runCoach(btn, fieldId, target, spec, buildCall, kind){
+    var answer = document.getElementById(fieldId).value;
+    /* The gate runs before liveAvailable() so the rule holds identically
+       whether the coach is live or offline: this answer goes nowhere. */
+    var hit = piiHit(answer);
+    if (hit){ render(target, piiBlock(hit)); return; }
+    if (!liveAvailable()){ render(target, judgeWith(spec, answer)); return; }
+    btn.disabled = true;
+    var was = btn.textContent;
+    btn.textContent = 'Revisando…';
+    renderPending(target);
+    callProxy(kind || 'field', buildCall(redact(answer))).then(function(text){
+      if (text && text.trim()) renderLive(target, text.trim());
+      else render(target, judgeWith(spec, answer));
+    }).catch(function(){
+      render(target, judgeWith(spec, answer));
+    }).then(function(){
+      btn.disabled = false; btn.textContent = was;
+    });
+  }
+
+  /* Debrief card */
+  var reply = document.getElementById('reply');
+  var checkBtn = document.getElementById('check');
+  checkBtn.addEventListener('click', function(){
+    runCoach(checkBtn, 'tell', reply, COACH.tell, function(safe){
+      return fill(PROMPTS.debrief, {
+        question: ACTIVITY.debrief.prompt,
+        rubric: rubricNames(ACTIVITY.debrief.rubric_refs),
+        answer: safe
+      });
+    }, 'debrief');
+  });
+
+  /* Per-question buttons, delegated so it survives the rendered list */
+  var TASK_BY_ID = {};
+  TASKS.forEach(function(t){ TASK_BY_ID[t.id] = t; });
+  tasksEl.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('button[data-coach]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-coach');
+    var t = TASK_BY_ID[id];
+    var target = document.getElementById('rp-' + id);
+    if (!t || !target) return;
+    runCoach(btn, id, target, COACH[id] || COACH.tell, function(safe){
+      var spec = fieldSpec(id);
+      return fill(PROMPTS.field, {
+        task: t.instr,
+        label: t.answer,
+        rubric: rubricNames(spec.rubric_refs),
+        concepts: conceptNames(spec.routes_to),
+        answer: safe
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------
+   * Personal path. Reflect back the manipulation levers used, return a
+   * defensive countermeasure for each, then bridge to T2 LinkedPhishing.
+   * ---------------------------------------------------------------- */
+  /* The levers, the tips and the bridge all come from the pack's
+     outcome_logic. The label is the lever as the rubric names it; the
+     takeaway, the concept to review and the resource are the pack's. */
+  var LEVER_LABELS = {
+    shared_connection: 'Un contacto en común o un nombre conocido',
+    flattery:          'Un detalle halagador sacado del perfil',
+    offer:             'Una oferta de trabajo o propuesta creíble',
+    urgency:           'Urgencia o una fecha que se cierra',
+    attachment:        'Una propuesta adjunta con un archivo'
+  };
+  var LEVERS = ACTIVITY.outcome_logic.filter(function(o){
+    return o.when.indexOf('lever_used:') === 0;
+  }).map(function(o){
+    var key = o.when.split(':')[1];
+    return { id:key, name:LEVER_LABELS[key] || key,
+      tip:o.focus, review:o.review, resource:o.resource };
+  });
+  var BRIDGE = ACTIVITY.outcome_logic.filter(function(o){
+    return o.when === 'bridge';
+  })[0] || { focus:'' };
+
+  var state = {};
+  var checks = document.getElementById('checks');
+  var pathout = document.getElementById('pathout');
+  var pathhint = document.getElementById('pathhint');
+  var pathSec = document.getElementById('path-sec');
+
+  if (META.context === 'class'){
+    pathSec.parentNode.removeChild(pathSec);
+  } else {
+    LEVERS.forEach(function(c){
+      var li = document.createElement('li');
+      li.innerHTML =
+        '<span class="cname" id="lbl-' + c.id + '">' + esc(c.name) + '</span>'
+        + '<span class="seg" role="group" aria-labelledby="lbl-' + c.id + '">'
+        +   '<button type="button" aria-pressed="false" data-c="' + c.id + '" data-v="used">'
+        +     ICON_TICK + 'La usé</button>'
+        +   '<button type="button" aria-pressed="false" data-c="' + c.id + '" data-v="skipped">'
+        +     ICON_TICK + 'No la usé</button>'
+        + '</span>';
+      checks.appendChild(li);
+    });
+
+    checks.addEventListener('click', function(ev){
+      var btn = ev.target.closest ? ev.target.closest('button[data-c]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-c');
+      var val = btn.getAttribute('data-v');
+      state[id] = (state[id] === val) ? null : val;
+      var group = btn.parentNode.querySelectorAll('button[data-c]');
+      Array.prototype.forEach.call(group, function(b){
+        b.setAttribute('aria-pressed', state[id] === b.getAttribute('data-v') ? 'true' : 'false');
+      });
+      renderPath();
+    });
+
+    function renderPath(){
+      var answered = LEVERS.filter(function(c){ return state[c.id]; });
+      var used = LEVERS.filter(function(c){ return state[c.id] === 'used'; });
+
+      /* Nothing marked yet: keep the waiting hint, hide the panel. */
+      if (!answered.length){
+        pathout.hidden = true;
+        pathout.innerHTML = '';
+        pathhint.hidden = false;
+        return;
+      }
+
+      var html = '';
+      if (used.length){
+        html += '<h3>Cómo defenderse</h3><ul class="tips">'
+          + used.map(function(c){
+              var res = ACTIVITY.resources[c.resource];
+              return '<li>' + ICON_SHIELD + '<span><b>' + esc(c.name) + '.</b> '
+                + esc(houseStyle(c.tip))
+                + (c.review ? '<span class="rev">'
+                    + esc(reviewPointer(c.review)) + '</span>' : '')
+                + (res && res.url ? '<a class="reslink" href="' + res.url
+                    + '" target="_blank" rel="noopener">' + esc(resourceLead(res))
+                    + ' (' + esc(res.source) + ')</a>' : '')
+                + '</span></li>';
+            }).join('')
+          + '</ul>';
+      } else {
+        /* Everything marked "Skipped it": say so rather than showing a bare bridge. */
+        html += '<h3>Todavía no hay nada que defender</h3>'
+          + '<p style="margin:0">No usaste ninguna de las palancas de la lista. Si tu solicitud igual convenció '
+          + 'a alguien, nombra la presión que usaste en la reflexión final de arriba.</p>';
+      }
+      html += '<p class="bridge"><b>Lo que sigue:</b> ' + esc(houseStyle(BRIDGE.focus)) + '</p>';
+
+      pathhint.hidden = true;
+      pathout.innerHTML = html;
+      pathout.hidden = false;
+    }
+  }
+
+  })();
+</script>
+
+</body>
+</html>

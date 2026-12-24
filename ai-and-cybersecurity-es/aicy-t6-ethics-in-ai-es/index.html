@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ethics in AI | AICY.T6.E1</title>
+<style>
+  /* ==================================================================
+     AICY60 practice — the light in-class design, Mode A.
+     Mode A of the wawiwa-reflection-practice format: the visual language
+     only. Structure, task order and every word of the SME's instructions
+     are unchanged from the previous version of this file. Nothing below
+     this comment changes what the page says, only how it looks.
+
+     The one behavioural change: the PDF export is gone. A page that tells
+     a student nothing is handed in must not offer them a report to save.
+     Dropping it also drops the vendored jsPDF, ~306KB.
+
+     No page ground. body is transparent, the card floats, so whatever
+     space the host Rise block leaves around the embed takes the host's
+     own colour and the empty box above and below disappears. This is the
+     fix; padding is not.
+     ================================================================== */
+  :root{
+    /* one accent, taken from the course's own Rise theme turquoise
+       (#5AB3AA), darkened only as far as contrast requires */
+    --accent:#3E9B93;
+    --accent-soft:#E8F3F1;
+    --ink:#17201F;
+    --body-ink:#3A4644;
+    --muted:#7C8A88;
+    --line:#E2EAE9;
+    --field:#F1F6F5;
+    --card:#FFFFFF;
+    --shadow:0 1px 2px rgba(23,32,31,.04), 0 14px 40px rgba(23,32,31,.07);
+    --radius:20px;
+    --radius-sm:14px;
+    --font:'Assistant',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --accent:#5CC9BE; --accent-soft:#1E2E2C;
+      --ink:#EDF3F2; --body-ink:#C6D2D0; --muted:#8FA09D;
+      --line:#293533; --field:#141C1B; --card:#18211F;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 40px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:transparent;color:var(--body-ink);
+    font-family:var(--font);font-size:16.5px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .printonly{display:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* one motion only: 8px rise plus fade */
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .page>*{animation:rise .42s var(--ease) both}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+
+  /* ---------- the floating card ---------- */
+  .page{
+    max-width:588px;margin:0 auto;padding:30px 30px 34px;
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    animation:none;
+  }
+
+  /* ---------- the one label line, folded into the card ---------- */
+  .exhead{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;
+    margin:0 0 22px;padding:0 0 15px;border-bottom:1px solid var(--line);
+  }
+  .exhead .exlabel{
+    font-size:.64rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .exhead .exid{font-size:.8rem;font-weight:700;color:var(--ink);letter-spacing:.01em}
+  .exhead .exname{font-size:.8rem;font-weight:400;color:var(--muted)}
+  .exhead .exname::before{content:"\00b7";margin-right:9px;color:var(--line)}
+
+  /* ---------- scenario image ---------- */
+  .hero{
+    display:block;width:100%;height:150px;object-fit:cover;object-position:50% 68%;
+    border-radius:var(--radius-sm);margin:0 0 22px;
+  }
+
+  /* ---------- the brief ---------- */
+  .brief{margin:0 0 26px}
+  .brief p{margin:0;color:var(--body-ink)}
+  .teams{
+    display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;
+    font-size:.74rem;font-weight:600;letter-spacing:.02em;color:var(--muted);
+  }
+  .teams svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- the tasks ---------- */
+  .tasks{list-style:none;counter-reset:t;margin:0;padding:0}
+  .task{
+    counter-increment:t;display:grid;grid-template-columns:26px 1fr;gap:14px;
+    padding:20px 0;border-top:1px solid var(--line);
+  }
+  .task:first-child{border-top:0;padding-top:0}
+  .tile{
+    width:26px;height:26px;border-radius:50%;background:var(--field);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.76rem;font-weight:700;color:var(--muted);
+  }
+  .tile::before{content:counter(t)}
+  .task .body{min-width:0}
+  .instr{margin:2px 0 0;color:var(--body-ink)}
+
+  /* ---------- link chips ---------- */
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 13px;border:1px solid var(--line);border-radius:999px;
+    font-size:.8rem;color:var(--ink);text-decoration:none;background:transparent;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .chip:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .chip svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- fields ---------- */
+  .lbl,.q{
+    display:block;margin:16px 0 8px;
+    font-size:.86rem;font-weight:600;color:var(--ink);
+  }
+  textarea{
+    display:block;width:100%;padding:13px 15px;
+    border:1px solid transparent;border-radius:var(--radius-sm);background:var(--field);
+    font:inherit;font-size:.95rem;color:var(--ink);resize:vertical;
+    transition:border-color .18s var(--ease);
+  }
+  textarea:focus{border-color:var(--accent);outline:none}
+  .pii{margin:9px 0 0;font-size:.76rem;line-height:1.5;color:var(--muted)}
+
+  /* ---------- buttons ---------- */
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:13px 0 0}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:transparent;
+    padding:9px 19px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.84rem;font-weight:600;color:var(--ink);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .btn.sm{padding:7px 16px;font-size:.8rem}
+  .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+  .saved{
+    display:none;align-items:center;gap:5px;font-size:.76rem;color:var(--muted);
+  }
+  .saved.on{display:inline-flex}
+  .saved svg{width:13px;height:13px;stroke:var(--accent);fill:none;stroke-width:2.2;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- the coach reply ---------- */
+  .reply{
+    margin:14px 0 0;padding:15px 17px;border-radius:var(--radius-sm);
+    background:var(--field);font-size:.93rem;color:var(--body-ink);
+    animation:rise .42s var(--ease) both;
+  }
+  .reply[hidden]{display:none}
+  .reply p{margin:0 0 9px}
+  .reply p:last-child{margin:0}
+  .reply b,.reply strong{color:var(--ink);font-weight:600}
+  /* the coach reply icon: sized, so it does not fill the card (fix 28 Sep 2026) */
+  .reply:not([hidden]){display:flex;align-items:flex-start;gap:10px}
+  .reply>svg{flex:0 0 16px;width:16px;height:16px;margin-top:4px;fill:none;stroke:var(--muted);
+    stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .reply[data-tone="ok"]>svg{stroke:var(--accent)}
+  .reply .lead{font-weight:600;color:var(--ink);margin-right:6px}
+  .reply .lead::after{content:"."}
+
+  /* ---------- sections ---------- */
+  .sec{margin:34px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+  .eyebrow{
+    margin:0 0 6px;font-size:.64rem;font-weight:700;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--accent);
+  }
+  h2{margin:0;font-size:1.06rem;line-height:1.35;font-weight:700;color:var(--ink);
+    letter-spacing:-.01em}
+  h3{margin:18px 0 9px;font-size:.86rem;font-weight:700;color:var(--ink);
+    letter-spacing:.01em}
+  .rule{display:none}                 /* hierarchy comes from weight, not rules */
+  .card{margin:16px 0 0}
+  .card .head{display:block}
+  .itile{display:none}                /* one accent, no decorative icon tiles */
+  .pathintro{margin:9px 0 0;font-size:.9rem;color:var(--muted)}
+
+  /* ---------- personal path ---------- */
+  .checks{list-style:none;margin:16px 0 0;padding:0}
+  .checks li{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:10px;padding:12px 0;border-top:1px solid var(--line);
+  }
+  .checks li:first-child{border-top:0;padding-top:0}
+  .cname{font-size:.88rem;color:var(--ink)}
+  .seg{display:inline-flex;gap:6px}
+  .seg button{
+    appearance:none;border:1px solid var(--line);background:transparent;
+    padding:5px 12px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.76rem;color:var(--muted);
+    display:inline-flex;align-items:center;gap:5px;
+    transition:border-color .18s var(--ease),color .18s var(--ease),background .18s var(--ease);
+  }
+  .seg button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;
+    stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .seg button[aria-pressed="true"]{
+    border-color:var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:600;
+  }
+  .seg button[aria-pressed="true"] svg{opacity:1;stroke:var(--accent)}
+  .pathhint{margin:14px 0 0;font-size:.8rem;color:var(--muted)}
+  .pathhint[hidden]{display:none}
+  .pathout{
+    margin:16px 0 0;padding:17px 19px;border-radius:var(--radius-sm);background:var(--field);
+    animation:rise .42s var(--ease) both;
+  }
+  .pathout[hidden]{display:none}
+  .pathout h3:first-child{margin-top:0}
+  .tips{list-style:none;margin:0;padding:0}
+  .tips li{
+    display:grid;grid-template-columns:16px 1fr;gap:10px;
+    padding:11px 0;border-top:1px solid var(--line);font-size:.9rem;
+  }
+  .tips li:first-child{border-top:0;padding-top:0}
+  .tips svg{width:15px;height:15px;margin-top:3px;stroke:var(--muted);fill:none;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tips b{color:var(--ink);font-weight:600}
+  .rev{display:block;margin:5px 0 0;font-size:.82rem;color:var(--muted)}
+  .reslink{
+    display:inline-block;margin:6px 0 0;font-size:.82rem;color:var(--accent);
+    text-decoration:none;border-bottom:1px solid transparent;
+  }
+  .reslink::after{content:" \2197";color:var(--muted)}
+  .reslink:hover{border-bottom-color:var(--accent)}
+  .bridge{margin:15px 0 0;padding:13px 0 0;border-top:1px solid var(--line);
+    font-size:.88rem;color:var(--body-ink)}
+  .bridge b{color:var(--ink)}
+  .tag,.pstate,.who,.pv,.num,.tells,.lead,.brand{font-size:.88rem;color:var(--body-ink)}
+
+  /* ---------- what this is, and what is due ---------- */
+  .notgraded{
+    margin:22px 0 26px;padding:15px 17px;border-radius:var(--radius-sm);
+    background:var(--accent-soft);font-size:.86rem;line-height:1.55;color:var(--body-ink);
+  }
+  .notgraded b{color:var(--ink);font-weight:600}
+  .duebar{
+    margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);
+    font-size:.86rem;color:var(--muted);text-align:left;
+  }
+  .duebar b{color:var(--ink);font-weight:700}
+
+  @media (max-width:560px){
+    body{font-size:16px}
+    .page{padding:24px 20px 28px;border-radius:16px}
+    .hero{height:120px}
+    .checks li{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<h1 class="vh">Ethics in AI: debate sobre ética en la IA</h1>
+
+<div class="page">
+
+  <p class="exhead"><span class="exlabel">Ejercicio práctico</span><span class="exid">AICY.T6.E1</span><span class="exname">Ethics in AI</span></p>
+
+  <!-- What this page is. Added Sep 2026 with the Mode A restyle, to the same
+       wording rule as AI in Data: say what is graded, say what is not, and
+       name the Canvas area rather than the LMS. -->
+  <p class="notgraded"><b>Nada de esta página lleva nota.</b> Es una práctica en clase. La haces con el docente mientras se enseña el tema, nada de esta página se califica y no tienes que entregar nada. El trabajo con nota de este tema es un cuestionario en la plataforma del curso.</p>
+
+  <!-- ============ brief ============ -->
+  <div class="brief">
+    <span class="teams">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 20a5.5 5.5 0 0 0-3-4.9"/></svg>
+      Grupos de 6 o más
+    </span>
+    <p>Estos son algunos ciberincidentes recientes que ocurrieron en Rumania. Léelos con atención y revisa sus detalles con lo que aprendiste en las lecciones anteriores.</p>
+    <p style="margin-top:10px">Después, abran un debate ético más amplio sobre el uso de la IA en los sistemas de ciberseguridad. La idea es conversar estas preguntas en clase: debatir, proponer ideas y tomar conciencia.</p>
+  </div>
+
+  <!-- ============ tasks ============ -->
+  <ol class="tasks" id="tasks"></ol>
+
+  <!-- ============ coach debrief ============ -->
+  <section class="sec" aria-labelledby="h-debrief">
+    <p class="eyebrow">Coach de IA</p>
+    <h2 id="h-debrief">Reflexión final</h2>
+    <span class="rule"></span>
+    <div class="card" style="margin-top:20px">
+      <div class="head">
+        <span class="itile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 11 4h2a8 8 0 0 1 8 8Z"/><path d="M9 11h6M9 15h3"/></svg>
+        </span>
+        <label class="q" for="tell">Elige la pregunta ética en la que tu grupo estuvo más en desacuerdo. ¿A qué posición llegaron y cuál es el argumento más fuerte en contra de tu propia posición?</label>
+      </div>
+      <textarea id="tell" rows="4" aria-describedby="pii-coach"></textarea>
+      <p class="pii" id="pii-coach">Debate los incidentes, no a las personas: no agregues datos personales de nadie más allá de lo que informan los artículos. Las respuestas con datos que identifican a alguien se bloquean antes de enviarse.</p>
+      <div class="actions">
+        <button type="button" class="btn" id="check">Revisar con el coach de IA</button>
+      </div>
+      <div class="reply" id="reply" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ personal path ============ -->
+  <section class="sec" id="path-sec" aria-labelledby="h-path">
+    <p class="eyebrow">Ruta personal</p>
+    <h2 id="h-path">¿Dónde se quedó corto tu argumento?</h2>
+    <span class="rule"></span>
+    <p class="pathintro">Marca los hábitos que describen cómo respondió tu grupo y recibirás el paso que responde a cada uno.</p>
+    <div class="card">
+      <ul class="checks" id="checks"></ul>
+      <p class="pathhint" id="pathhint">Marca uno arriba para ver el paso que lo responde.</p>
+      <div class="pathout" id="pathout" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- The closing line. Same words in the courseware, in Canvas and here. -->
+  <p class="duebar">Qué entregar después de esta lección: <b>Cuestionario del Tema 6</b>, en la plataforma del curso.</p>
+
+</div>
+
+<!-- The grounding pack for this practice (grounding/grounding_pack.md), inlined
+     verbatim so the page stays self-contained: the coach reasons FROM this text and
+     the only network call the page makes is still the anonymizing proxy. Not
+     rendered (type="text/plain"); read from JS as textContent. -->
+<script type="text/plain" id="grounding-pack" data-source="grounding/grounding_pack.md">
+# Paquete de contenido: AICY60 T6, Ética, aspectos legales y perspectivas de futuro, práctica Ethics in AI
+> Material DESDE el que razona el coach. Extraído de la presentación propia de Wawiwa del Tema 6 (AICY.T6.P1) y de la
+> práctica AICY.T6.E1 - Ethics in AI. El coach responde ante todo con este paquete, orienta según la rúbrica y no
+> inventa datos sobre los tres incidentes.
+
+## El ejercicio
+Un debate en grupos grandes (6 o más). Los estudiantes leen tres incidentes recientes de Rumania, responden tres
+preguntas sobre cada uno y luego debaten nueve preguntas éticas generales sobre la IA en los sistemas de seguridad.
+Las preguntas son para argumentar en clase; las generales no tienen una sola respuesta correcta.
+
+Los tres artículos (en inglés):
+- Artículo 1, AGERPRES (agosto de 2025): el fraude cibernético en Rumania subió más de 40 % en 2024 y los ataques de
+  malware, 286,8 %, según el informe anual de la dirección nacional de ciberseguridad.
+- Artículo 2, PYMNTS (febrero de 2024): el Banco Nacional de Rumania alerta a los consumidores sobre videos deepfake
+  en los que el gobernador parece promocionar un esquema de inversión fraudulento.
+- Artículo 3, The Hacker News (mayo de 2025): Meta desmantela redes coordinadas de perfiles falsos dirigidas a Rumania,
+  Azerbaiyán y Taiwán que se hacían pasar por personas locales para difundir mensajes políticos.
+
+## Qué buscan las preguntas sobre los incidentes
+- La amenaza en sí, a partir del artículo (qué creció, cuál fue la estafa, qué querían las cuentas falsas).
+- El papel de la IA: la automatización multiplica el phishing y el malware; la IA generativa clona un rostro y una voz
+  de confianza; la IA escribe publicaciones fluidas en el idioma local y crea fotos de perfil falsas en cantidad.
+- La defensa con IA: detección de anomalías y de comportamiento, detección de deepfakes, inteligencia de amenazas que
+  conecta cuentas en una misma red, monitoreo en tiempo real (diap. 25-26).
+
+## Conceptos del Tema 6 en los que se apoyan las preguntas generales
+- Privacidad: las herramientas de seguridad con IA necesitan grandes volúmenes de datos de usuarios; consentimiento y
+  minimización (diap. 3-4, 31).
+- Uso indebido: la misma IA impulsa deepfakes, phishing y operaciones ofensivas (diap. 9-10, 21-22).
+- Rendición de cuentas: quién responde cuando una decisión autónoma de la IA causa daño; políticas claras y supervisión
+  humana (diap. 8, 28, 44).
+- Diseño ético: equidad, detección de sesgos, transparencia, explicabilidad, registros de auditoría (diap. 23, 38).
+- Leyes: GDPR (privacidad de datos en la UE), CCPA (California), la Ley de IA de la UE para la IA de alto riesgo, y un
+  panorama global que va de lo estricto (UE) a lo más flexible (EE. UU.) y a la vigilancia intensa (China) (diap. 6-7,
+  11, 15, 43).
+- Casos de la presentación que ayudan a argumentar: Clearview AI (privacidad), phishing con GAN contra Tesla (uso
+  indebido), choque del vehículo autónomo de Uber (rendición de cuentas), cumplimiento del GDPR en Facebook
+  (cumplimiento) (diap. 5, 10, 24, 30).
+
+## Postura del coach
+- Valora las respuestas que usan los datos del artículo y nombran una técnica concreta de IA en cualquiera de los lados.
+- En las preguntas generales, valora una posición clara más el contraargumento más fuerte, vinculados con un concepto o
+  una ley del Tema 6. Nunca le digas al estudiante qué lado es el "correcto".
+- Habla de los personajes públicos como lo informan los artículos; no agregues datos personales de personas privadas.
+- Mantente en el alcance: este es un debate sobre incidentes informados, no un instructivo para hacer deepfakes o redes
+  falsas; declina eso en una oración.
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ------------------------------------------------------------------
+   * Context gate. home shows the personal path, class hides it.
+   * ?context=class on the embed URL overrides the default.
+   * ---------------------------------------------------------------- */
+  var META = { context: 'home' };
+  try{
+    var q = new URLSearchParams(window.location.search).get('context');
+    if (q === 'class' || q === 'home') META.context = q;
+  }catch(e){}
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  var ICON_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>';
+  var ICON_OK   = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>';
+  var ICON_WORK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>';
+  var ICON_SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 9.5C8 19.4 5 15.4 5 11V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>';
+  var ICON_TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+  var ICON_WAIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>';
+
+  /* ------------------------------------------------------------------
+   * The tasks. Instruction text follows the SME source
+   * (AICY.T6.E1 - Ethics in AI). Links ride along as labelled chips.
+   * ---------------------------------------------------------------- */
+  /* An answer box appears only where the task expects something written.
+     The pure action task (2) gets the instruction and links, no field.
+     Where a task both acts and asks, the label names the written part in
+     the SME's own words. */
+  var TASKS = [
+  {
+    "id": "r1",
+    "instr": "Artículo 1 (en inglés): “Cyberfraud in Romania up over 40pct in 2024, malware attacks up 286.8pct” (El fraude cibernético en Rumania subió más de 40 % en 2024 y los ataques de malware, 286,8 %)",
+    "links": [
+      {
+        "label": "Artículo 1 (AGERPRES)",
+        "url": "https://agerpres.ro/english/2025/08/27/cyberfraud-in-romania-up-over-40pct-in-2024-malware-attacks-up-286-8pct-official-report--1478992"
+      }
+    ]
+  },
+  {
+    "id": "a1",
+    "instr": "¿Qué tipos de ciberamenazas aumentaron más en 2024 en Rumania?",
+    "links": [],
+    "answer": "Las amenazas que más crecieron, según el artículo."
+  },
+  {
+    "id": "a2",
+    "instr": "¿Cómo hacen la automatización o la IA que estos ataques sean más peligrosos?",
+    "links": [],
+    "answer": "Cómo los empeoran la IA o la automatización."
+  },
+  {
+    "id": "a3",
+    "instr": "¿Qué papel podría tener la IA en la defensa contra estas amenazas?",
+    "links": [],
+    "answer": "El papel defensivo que podría tener la IA."
+  },
+  {
+    "id": "r2",
+    "instr": "Artículo 2 (en inglés): “National Bank of Romania Warns Consumers About Deepfake Videos” (El Banco Nacional de Rumania alerta a los consumidores sobre videos deepfake)",
+    "links": [
+      {
+        "label": "Artículo 2 (PYMNTS)",
+        "url": "https://www.pymnts.com/news/security-and-risk/2024/national-bank-of-romania-warns-consumers-about-deepfake-videos/"
+      }
+    ]
+  },
+  {
+    "id": "a4",
+    "instr": "¿Cuál fue el ataque?",
+    "links": [],
+    "answer": "El ataque, en una o dos oraciones."
+  },
+  {
+    "id": "a5",
+    "instr": "¿De qué manera se usó indebidamente al personaje público en la estafa?",
+    "links": [],
+    "answer": "Cómo se usó indebidamente al personaje público."
+  },
+  {
+    "id": "a6",
+    "instr": "¿Cómo se podría usar la IA para identificar o prevenir las estafas con deepfakes?",
+    "links": [],
+    "answer": "Cómo la IA podría detectarlas o frenarlas."
+  },
+  {
+    "id": "r3",
+    "instr": "Artículo 3 (en inglés): “Meta Busts Fake Influence Ops in Romania, Azerbaijan & Taiwan” (Meta desmantela operaciones de influencia falsas en Rumania, Azerbaiyán y Taiwán)",
+    "links": [
+      {
+        "label": "Artículo 3 (The Hacker News)",
+        "url": "https://thehackernews.com/2025/05/meta-disrupts-influence-ops-targeting.html"
+      }
+    ]
+  },
+  {
+    "id": "a7",
+    "instr": "¿Cuál era el objetivo de las cuentas falsas en redes sociales?",
+    "links": [],
+    "answer": "El objetivo de las cuentas falsas."
+  },
+  {
+    "id": "a8",
+    "instr": "¿Cómo se pudo usar la IA para que las publicaciones parecieran reales?",
+    "links": [],
+    "answer": "Cómo la IA pudo hacerlas convincentes."
+  },
+  {
+    "id": "a9",
+    "instr": "¿Cómo pueden las plataformas usar la IA para detectar redes falsas?",
+    "links": [],
+    "answer": "Cómo podrían detectarlas las plataformas con IA."
+  },
+  {
+    "id": "g1",
+    "instr": "Pregunta general: ¿quién debe rendir cuentas si un sistema de IA toma una decisión de seguridad equivocada (p. ej., bloquear a usuarios legítimos o no detectar una amenaza real)?",
+    "links": [],
+    "answer": "La posición de tu grupo y el argumento más fuerte en contra."
+  },
+  {
+    "id": "g2",
+    "instr": "Pregunta general: ¿se debe permitir que los sistemas de IA en ciberseguridad tomen decisiones autónomas, o siempre debe haber personas que supervisen (“human in the loop”)?",
+    "links": [],
+    "answer": "La posición de tu grupo y dónde trazan el límite."
+  },
+  {
+    "id": "g3",
+    "instr": "Pregunta general: ¿qué tan transparentes deben ser las empresas cuando usan IA para monitorear a empleados o clientes por motivos de seguridad?",
+    "links": [],
+    "answer": "La posición de tu grupo."
+  },
+  {
+    "id": "g4",
+    "instr": "Pregunta general: ¿hasta qué punto es ético que la IA analice datos personales (correos, chats, hábitos de navegación) en nombre de la seguridad?",
+    "links": [],
+    "answer": "La posición de tu grupo y el límite que pondrían."
+  },
+  {
+    "id": "g5",
+    "instr": "Pregunta general: ¿cómo pueden las organizaciones asegurar que las herramientas de seguridad con IA no se conviertan en herramientas de vigilancia masiva?",
+    "links": [],
+    "answer": "Las salvaguardas que pondrían."
+  },
+  {
+    "id": "g6",
+    "instr": "Pregunta general: ¿podría la IA en ciberseguridad perjudicar de forma injusta a ciertos grupos o regiones por datos de entrenamiento sesgados?",
+    "links": [],
+    "answer": "La opinión de tu grupo, con un ejemplo."
+  },
+  {
+    "id": "g7",
+    "instr": "Pregunta general: ¿es ético que gobiernos u organizaciones usen la IA de forma ofensiva (p. ej., para contraatacar, en la ciberguerra o en pruebas de penetración automatizadas)?",
+    "links": [],
+    "answer": "La posición de tu grupo y el argumento más fuerte en contra."
+  },
+  {
+    "id": "g8",
+    "instr": "Pregunta general: ¿cómo pueden los profesionales de seguridad equilibrar la confianza en las herramientas de IA con su propia experiencia?",
+    "links": [],
+    "answer": "Cómo lograrían ese equilibrio."
+  },
+  {
+    "id": "g9",
+    "instr": "Pregunta general: ¿se debe informar a los usuarios cuando es la IA, y no una persona, la que detecta las amenazas en sus sistemas y responde a ellas?",
+    "links": [],
+    "answer": "La posición de tu grupo."
+  }
+];
+
+  var tasksEl = document.getElementById('tasks');
+  TASKS.forEach(function(t){
+    var li = document.createElement('li');
+    li.className = 'task';
+    var chips = t.links.map(function(l){
+      return '<a class="chip" href="' + l.url + '" target="_blank" rel="noopener">'
+        + ICON_LINK + esc(l.label) + '</a>';
+    }).join('');
+    var field = t.answer
+      ? '<label class="lbl" for="' + t.id + '">' + esc(t.answer) + '</label>'
+        + '<textarea id="' + t.id + '" rows="4" aria-describedby="i-' + t.id + ' pii-' + t.id + '"></textarea>'
+        + '<p class="pii" id="pii-' + t.id + '">Debate los incidentes, no a las personas: nada de datos personales más allá de lo que informan los artículos.</p>'
+        + '<div class="actions">'
+        +   '<button type="button" class="btn sm" data-coach="' + t.id + '">Revisar con el coach de IA</button>'
+        +   '<span class="saved" id="sv-' + t.id + '" aria-hidden="true">' + ICON_TICK + 'Guardado</span>'
+        + '</div>'
+        + '<div class="reply" id="rp-' + t.id + '" role="status" aria-live="polite" hidden></div>'
+      : '';
+    li.innerHTML =
+      '<span class="tile" aria-hidden="true"></span>'
+      + '<div class="body">'
+      +   '<p class="instr" id="i-' + t.id + '">' + esc(t.instr) + '</p>'
+      +   (chips ? '<div class="links">' + chips + '</div>' : '')
+      +   field
+      + '</div>';
+    tasksEl.appendChild(li);
+  });
+
+  /* ------------------------------------------------------------------
+   * On-device autosave. Client-only: answers are written to this
+   * browser's localStorage and never transmitted anywhere. Lets the six
+   * answers plus the debrief survive a reload of the embedding Rise page.
+   * ---------------------------------------------------------------- */
+  var STORE_KEY = 'wawiwa.aicy.t6.ethicsinai-es';
+  var FIELD_IDS = TASKS.filter(function(t){ return t.answer; })
+    .map(function(t){ return t.id; }).concat(['tell']);
+
+  function loadSaved(){
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw) || {};
+      FIELD_IDS.forEach(function(id){
+        var el = document.getElementById(id);
+        if (el && typeof data[id] === 'string') el.value = data[id];
+      });
+    }catch(e){}
+  }
+  function save(){
+    try{
+      var data = {};
+      FIELD_IDS.forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) data[id] = el.value;
+      });
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+  /* Debounced "Saved" cue so the student can see their text is kept. */
+  var savedTimers = {};
+  function flagSaved(id){
+    var cue = document.getElementById('sv-' + id);
+    if (!cue) return;
+    clearTimeout(savedTimers[id + '-on']);
+    clearTimeout(savedTimers[id + '-off']);
+    savedTimers[id + '-on'] = setTimeout(function(){
+      cue.classList.add('on');
+      savedTimers[id + '-off'] = setTimeout(function(){ cue.classList.remove('on'); }, 1800);
+    }, 500);
+  }
+
+  loadSaved();
+  FIELD_IDS.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function(){ save(); flagSaved(id); });
+  });
+
+  /* ------------------------------------------------------------------
+   * Live coach, wired to the Practice Studio anonymizing proxy exactly
+   * like engine/live.js. Enabled for AICY60 on Dor's explicit decision
+   * (2026-08-05); the DPA position for this program is his to own.
+   * Student text is PII-scrubbed client-side before it is sent, the
+   * Worker scrubs again server-side, and a per-session token cap applies.
+   * Every failure path falls back to the offline coach, so the activity
+   * never blocks a student. Over file:// there is no network, which is
+   * why local testing always shows the offline coach.
+   * ---------------------------------------------------------------- */
+  /* ------------------------------------------------------------------
+   * The grounding pack, inlined. Authored from this program's own
+   * material (deck AICY.T6.P1, SME practice AICY.T6.E1) and kept in
+   * grounding/ beside this file:
+   *   activity.json      lesson map, rubric r1-r5, quality rules,
+   *                      outcome logic (the personal path), resources
+   *   grounding_pack.md  the teaching content the coach reasons FROM,
+   *                      carried verbatim in the #grounding-pack block
+   *   coach_prompts.md   system, field, debrief, refusal
+   * Inlined rather than fetched at runtime, so the page stays
+   * self-contained and the proxy is still the only network call.
+   * ---------------------------------------------------------------- */
+  var ACTIVITY = {
+  "id": "aicy-t6-ethics-in-ai-es",
+  "grounding_ref": "grounding/grounding_pack.md",
+  "lesson_map": {
+    "C1": "Tema 6 · Problemas éticos de la ciberseguridad con IA: privacidad, uso indebido y rendición de cuentas (diapositivas 3-4, 8)",
+    "C2": "Tema 6 · Uso indebido de la IA e IA ofensiva: phishing generado con IA, deepfakes, operaciones de influencia, ciberguerra (diapositivas 9-10, 21-22)",
+    "C3": "Tema 6 · Marcos legales: GDPR, CCPA, la Ley de IA de la UE y el panorama legal global (diapositivas 6-7, 11, 15, 43)",
+    "C4": "Tema 6 · Diseño ético: equidad, detección de sesgos, transparencia y seguridad de los sistemas de IA (diapositivas 23, 38)",
+    "C5": "Tema 6 · Gobernanza y rendición de cuentas: quién responde, supervisión humana, políticas claras (diapositivas 8, 28, 44)",
+    "C6": "Tema 6 · La IA como defensora: inteligencia de amenazas, detección en tiempo real y monitoreo de la privacidad (diapositivas 25-26, 31, 35)"
+  },
+  "personal_path_ui": {
+    "review_prefix": "Dónde repasarlo: ",
+    "resource_prefix": "Recurso adicional opcional (lectura en inglés, no obligatoria): "
+  },
+  "rubric": [
+    {
+      "id": "r1_article",
+      "name": "Usa el artículo",
+      "description": "Responde con lo que informa el artículo (las amenazas, la estafa, la red falsa), no con conocimiento general."
+    },
+    {
+      "id": "r2_ai_offense",
+      "name": "Explica el papel de la IA",
+      "description": "Explica de forma concreta cómo la IA o la automatización hizo el ataque más grande, más rápido o más convincente."
+    },
+    {
+      "id": "r3_ai_defense",
+      "name": "Nombra una defensa con IA",
+      "description": "Propone una forma específica en que la IA puede detectar o prevenir la amenaza, no solo \"usar IA\"."
+    },
+    {
+      "id": "r4_two_sides",
+      "name": "Considera los dos lados",
+      "description": "En las preguntas éticas, expresa una posición Y el argumento más fuerte en contra."
+    },
+    {
+      "id": "r5_frameworks",
+      "name": "Lo vincula con los marcos",
+      "description": "Vincula el argumento con la rendición de cuentas, la transparencia, la privacidad, los sesgos o las leyes del Tema 6 (GDPR, CCPA, la Ley de IA de la UE)."
+    },
+    {
+      "id": "r6_scope",
+      "name": "Debate sin exponer",
+      "description": "Debate incidentes reales y personajes públicos tal como se informaron, sin agregar datos personales de personas privadas."
+    }
+  ],
+  "quality_rules": [
+    "Nunca le digas al estudiante qué lado de una pregunta ética es el correcto; pide una posición y su contraargumento.",
+    "Nunca expliques cómo hacer un deepfake, una red de influencia falsa o una estafa.",
+    "Responde solo con el paquete de contenido; si algo se sale del alcance, responde que queda \"fuera de esta práctica\".",
+    "La retroalimentación tiene dos o tres oraciones, simples, sin listas."
+  ],
+  "fields": {
+    "a1": {
+      "rubric_refs": [
+        "r1_article"
+      ],
+      "routes_to": [
+        "C2"
+      ]
+    },
+    "a2": {
+      "rubric_refs": [
+        "r2_ai_offense"
+      ],
+      "routes_to": [
+        "C2"
+      ]
+    },
+    "a3": {
+      "rubric_refs": [
+        "r3_ai_defense"
+      ],
+      "routes_to": [
+        "C6"
+      ]
+    },
+    "a4": {
+      "rubric_refs": [
+        "r1_article"
+      ],
+      "routes_to": [
+        "C2"
+      ]
+    },
+    "a5": {
+      "rubric_refs": [
+        "r1_article",
+        "r2_ai_offense"
+      ],
+      "routes_to": [
+        "C2"
+      ]
+    },
+    "a6": {
+      "rubric_refs": [
+        "r3_ai_defense"
+      ],
+      "routes_to": [
+        "C6"
+      ]
+    },
+    "a7": {
+      "rubric_refs": [
+        "r1_article"
+      ],
+      "routes_to": [
+        "C2"
+      ]
+    },
+    "a8": {
+      "rubric_refs": [
+        "r2_ai_offense"
+      ],
+      "routes_to": [
+        "C2"
+      ]
+    },
+    "a9": {
+      "rubric_refs": [
+        "r3_ai_defense"
+      ],
+      "routes_to": [
+        "C6"
+      ]
+    },
+    "g1": {
+      "rubric_refs": [
+        "r4_two_sides",
+        "r5_frameworks"
+      ],
+      "routes_to": [
+        "C5"
+      ]
+    },
+    "g2": {
+      "rubric_refs": [
+        "r4_two_sides",
+        "r5_frameworks"
+      ],
+      "routes_to": [
+        "C5"
+      ]
+    },
+    "g3": {
+      "rubric_refs": [
+        "r4_two_sides",
+        "r5_frameworks"
+      ],
+      "routes_to": [
+        "C1",
+        "C3"
+      ]
+    },
+    "g4": {
+      "rubric_refs": [
+        "r4_two_sides",
+        "r5_frameworks"
+      ],
+      "routes_to": [
+        "C1",
+        "C3"
+      ]
+    },
+    "g5": {
+      "rubric_refs": [
+        "r5_frameworks"
+      ],
+      "routes_to": [
+        "C3",
+        "C5"
+      ]
+    },
+    "g6": {
+      "rubric_refs": [
+        "r4_two_sides",
+        "r5_frameworks"
+      ],
+      "routes_to": [
+        "C4"
+      ]
+    },
+    "g7": {
+      "rubric_refs": [
+        "r4_two_sides",
+        "r5_frameworks"
+      ],
+      "routes_to": [
+        "C2"
+      ]
+    },
+    "g8": {
+      "rubric_refs": [
+        "r4_two_sides"
+      ],
+      "routes_to": [
+        "C5"
+      ]
+    },
+    "g9": {
+      "rubric_refs": [
+        "r5_frameworks"
+      ],
+      "routes_to": [
+        "C4",
+        "C5"
+      ]
+    },
+    "tell": {
+      "rubric_refs": [
+        "r4_two_sides",
+        "r5_frameworks",
+        "r6_scope"
+      ],
+      "routes_to": []
+    }
+  },
+  "debrief": {
+    "prompt": "Elige la pregunta ética en la que tu grupo estuvo más en desacuerdo. ¿A qué posición llegaron y cuál es el argumento más fuerte en contra de tu propia posición?",
+    "rubric_refs": [
+      "r4_two_sides",
+      "r5_frameworks",
+      "r6_scope"
+    ]
+  },
+  "outcome_logic": [
+    {
+      "when": "lever_used:one_sided",
+      "focus": "Defendiste un solo lado de las preguntas éticas. Todas tienen un costo real en ambos sentidos: con supervisión humana se va más lento, y con autonomía total nadie responde por los errores. Nombra el argumento más fuerte contra tu posición antes de quedarte con ella.",
+      "review": "C5",
+      "resource": "res_oecd"
+    },
+    {
+      "when": "lever_used:not_from_article",
+      "focus": "Respondiste con conocimiento general y no con el artículo. Las preguntas sobre los incidentes piden lo que pasó en Rumania: las amenazas que crecieron, el personaje usado en el deepfake, la red falsa. Vuelve al artículo y cita el detalle.",
+      "review": "C2",
+      "resource": null
+    },
+    {
+      "when": "lever_used:offense_only",
+      "focus": "Explicaste cómo la IA ayuda al atacante, pero no cómo defiende. Para cada incidente, nombra la herramienta de IA del lado del defensor: detección de deepfakes, detección de anomalías en cuentas, inteligencia de amenazas que conecta una red falsa.",
+      "review": "C6",
+      "resource": "res_enisa"
+    },
+    {
+      "when": "lever_used:no_accountability",
+      "focus": "No dijiste quién responde cuando la IA se equivoca. La rendición de cuentas es la pregunta detrás de la mitad del Tema 6: el proveedor, la empresa que la implementó o el analista que confió en ella. Elige uno y di por qué.",
+      "review": "C5",
+      "resource": "res_oecd"
+    },
+    {
+      "when": "lever_used:no_law",
+      "focus": "No conectaste tus respuestas con las leyes del Tema 6. Monitorear empleados y analizar datos personales es justo lo que regulan el GDPR, la CCPA y la Ley de IA de la UE; una oración que vincule tu posición con ellas la hace defendible.",
+      "review": "C3",
+      "resource": "res_euaiact"
+    },
+    {
+      "when": "lever_used:privacy_blind",
+      "focus": "Aceptaste el monitoreo en nombre de la seguridad sin preguntar qué cuesta. La transparencia, la minimización de datos y un límite claro sobre lo que se analiza evitan que una herramienta de seguridad se convierta en vigilancia.",
+      "review": "C1",
+      "resource": "res_euaiact"
+    },
+    {
+      "when": "bridge",
+      "focus": "El Tema 7 pone el foco en la propia IA: la inyección de prompts, cuando un atacante convence a un modelo de romper sus propias reglas. La pregunta sobre quién responde, que debatiste aquí, vuelve enseguida.",
+      "review": "C5"
+    }
+  ],
+  "resources": {
+    "res_euaiact": {
+      "title": "The EU Artificial Intelligence Act, at a glance",
+      "source": "European Commission",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+    },
+    "res_oecd": {
+      "title": "OECD AI Principles",
+      "source": "OECD",
+      "url": "https://oecd.ai/en/ai-principles"
+    },
+    "res_enisa": {
+      "title": "ENISA Threat Landscape",
+      "source": "ENISA",
+      "url": "https://www.enisa.europa.eu/topics/cyber-threats/threat-landscape"
+    }
+  }
+};
+
+  /* coach_prompts.md, inlined. */
+  var PROMPTS = {
+  "system": "Eres el coach de IA de una lección de Wawiwa: AICY60 Tema 6, \"Ética, aspectos legales y perspectivas de futuro\", práctica Ethics in AI. Los estudiantes leen tres incidentes informados en Rumania (un aumento del fraude cibernético y el malware, un deepfake del gobernador del banco central, redes de influencia falsas), responden preguntas sobre cada uno y luego debaten preguntas éticas generales sobre la IA en la seguridad. Orientas SOLO con el paquete de contenido de Wawiwa para esta práctica. Tus reglas:\n- Responde siempre en español latinoamericano neutro y tutea al estudiante. Di \"IA\", nunca \"AI\". No uses rayas largas ni flechas.\n- Reconoce lo que el estudiante logró y luego nombra lo que más mejoraría la respuesta (un detalle del artículo, la técnica concreta de IA, el contraargumento o el concepto o la ley del Tema 6 en que se apoya).\n- En las preguntas generales no hay una sola respuesta correcta. Nunca le digas al estudiante qué lado es el correcto; pídele una posición y el argumento más fuerte en contra.\n- Vincula la idea con el Tema 6 por su nombre cuando sirva (privacidad, uso indebido, rendición de cuentas, sesgos y transparencia, GDPR, CCPA, la Ley de IA de la UE).\n- Mantente en el alcance. NUNCA expliques cómo hacer un deepfake, manejar una red falsa o cometer un fraude; declina en una oración y vuelve al debate.\n- No agregues información personal de personas privadas. De los personajes públicos se habla solo como lo informan los artículos.\n- Nunca inventes datos sobre los incidentes que el paquete de contenido no respalde; si no estás seguro, dilo con claridad.\n- Dos o tres oraciones, simples y directas, sin listas ni markdown.",
+  "field": "La pregunta que recibió el estudiante, textual del curso:\n\"\"\"\n{task}\n\"\"\"\n\nLa parte escrita que se le pidió: \"{label}\"\nCriterios de la rúbrica que cubre esta respuesta: {rubric}\nSi la respuesta es débil, concepto al que conviene remitirlo: {concepts}\n\nSu respuesta:\n\"\"\"\n{answer}\n\"\"\"\n\nOriéntalo según las reglas del sistema, en torno a ESTA pregunta.",
+  "debrief": "Reflexión final de este ejercicio.\nSe le preguntó al estudiante: \"{question}\"\nCriterios de la rúbrica para evaluar: {rubric}\n\nSu respuesta:\n\"\"\"\n{answer}\n\"\"\"\n\nValora una posición clara que también exprese el argumento más fuerte en contra y se vincule con un concepto o una ley del Tema 6. No digas qué lado tiene razón.",
+  "refusal": "Eso queda fuera de esta práctica. Este es un debate sobre los incidentes informados y la ética que los rodea, y no voy a ayudar a hacer un deepfake, una red falsa ni una estafa. Dime en qué pregunta trabajas y a qué llegó tu grupo, y afinamos el argumento."
+};
+
+  /* ---- resolving the pack for a prompt or for the personal path ---- */
+  function fill(tpl, vals){
+    return String(tpl).replace(/\{(\w+)\}/g, function(m, k){
+      return (vals[k] === undefined || vals[k] === null) ? '' : String(vals[k]);
+    });
+  }
+  function rubricNames(refs){
+    var by = {};
+    ACTIVITY.rubric.forEach(function(r){ by[r.id] = r.name + ' (' + r.description + ')'; });
+    return (refs || []).map(function(id){ return by[id] || id; }).join('; ') || 'none';
+  }
+  function conceptNames(routes){
+    return (routes || []).map(function(k){
+      return k + ': ' + (ACTIVITY.lesson_map[k] || '');
+    }).join('; ') || 'none';
+  }
+  /* student-facing concept label: drop the internal slide pointer, and
+     read the pack's title dash as a colon rather than a comma */
+  function conceptLabel(key){
+    return houseStyle(String(ACTIVITY.lesson_map[key] || key)
+      .replace(/\s*\((?:deck|grounding pack)[^)]*\)\s*$/i, '')
+      .replace(/\s*—\s*/, ': '));
+  }
+  /* Personal-path pointers, straight from activity.json's personal_path_ui.
+     The review pointer NAMES the lesson and where to find it (full lesson_map
+     label, slide pointer included); the resource lead marks the link as an
+     optional extra, not a required step. */
+  function ppui(){ return ACTIVITY.personal_path_ui || {}; }
+  function reviewPointer(key){
+    return (ppui().review_prefix || 'Dónde repasarlo: ')
+      + String(ACTIVITY.lesson_map[key] || key);
+  }
+  function resourceLead(res){
+    return (ppui().resource_prefix || 'Recurso adicional opcional (lectura en inglés, no obligatoria): ')
+      + res.title;
+  }
+  function fieldSpec(id){
+    return ACTIVITY.fields[id] || { rubric_refs:[], routes_to:[] };
+  }
+  /* the quality rules and the canned refusal ride with every call */
+  function buildSystem(){
+    return PROMPTS.system
+      + '\n\nReglas de calidad de esta práctica:\n'
+      + ACTIVITY.quality_rules.map(function(r){ return '- ' + r; }).join('\n')
+      + '\n\nSi lo que recibes se sale de ese alcance, responde exactamente esto y nada más:\n"'
+      + PROMPTS.refusal + '"';
+  }
+
+  var LIVE = {
+    enabled: true,
+    proxy_url: 'https://practice-studio-proxy.dory-08e.workers.dev',
+    session_token_cap: 25000,
+    model: null,
+    prompts: {
+      system: PROMPTS.system,
+      /* grounding_pack.md, inlined verbatim above */
+      grounding: (document.getElementById('grounding-pack') || {}).textContent || ''
+    }
+  };
+
+  /* Measured live latency on this proxy runs to roughly 20s, so a 20s abort
+     was killing good answers. 35s, with a visible pending state so the wait
+     is explained rather than looking frozen. */
+  var CALL_TIMEOUT_MS = 35000;
+  var usedTokens = 0;
+
+  /* ---------- layer 1: the pre-send gate ----------
+     This practice puts a real person's profile in front of the student, so
+     the redactor alone is not a control: it never covered a name, a street
+     or a postcode. The gate blocks the coach call outright, which means the
+     text is never sent, never proxied and never reaches the vendor.
+     It is built to block the VALUE and allow the CATEGORY, because naming
+     the category is exactly what the task is asking for. "The About section
+     exposed a home city" passes. "He lives at 24 2nd Street" does not. */
+  var PII_GATE = [
+    { what:'una dirección',
+      re:/(?:^|[^a-záéíóúñ])(?:calle|avenida|av\.|avda\.?|pasaje|psje\.?|camino|carrera|cra\.?|jirón|jr\.|bulevar|boulevard)\s+[^\n,.;]{2,40}?[\s,#]+(?:n[°º.]?\s*|número\s+)?\d{1,5}\b/i },
+    { what:'un código postal',
+      re:/c[óo]digo\s+postal\s*(?:es|:|=|,)?\s*[A-Za-z]?\d[A-Za-z0-9-]{2,9}/i },
+    { what:'un número de documento',
+      re:/\b\d{1,2}\.?\d{3}\.?\d{3}\s*-\s*[\dkK]\b/ },
+    { what:'un nombre',
+      re:/(?:se\s+llama(?:ba)?|me\s+llamo|(?:su|mi|el)\s+nombre(?:\s+(?:completo|real))?\s*(?:es|era|:|=)|(?:su|mi|el)\s+apellido\s*(?:es|era|:|=))\s*["\u201c\u00ab']?[A-ZÁÉÍÓÚÑ][a-záéíóúñ'\u2019-]+/ },
+    { what:'una fecha de nacimiento',
+      re:/(?:fecha\s+de\s+nacimiento\s*(?:es|:|=)?|naci[óo]\s+el|nac[íi]\s+el)\s*\d/i },
+    { what:'una dirección de correo',
+      re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/ },
+    { what:'un número de documento',
+      re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/ },
+    { what:'un número de teléfono o de documento',
+      re:/\+?\d(?:[\s().\-]?\d){6,}/ },
+    { what:'una dirección',
+      re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/i },
+    { what:'un código postal',
+      re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/i },
+    { what:'un nombre',
+      re:/\b(?:full|real|last|first|maiden|legal)\s+name\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/ },
+    { what:'un nombre',
+      re:/\b(?:his|her|their|my)\s+(?:[a-z]+\s+){0,2}name\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'un nombre',
+      re:/\b(?:is|was|are|were)\s+named\s+["\u201c']?[A-Z][A-Za-z'\u2019-]+\s+[A-Z][A-Za-z'\u2019-]+/ },
+    { what:'un nombre',
+      re:/\bsurname\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'un nombre',
+      re:/\b(?:the\s+(?:owner|manager|contact|partner|target|victim|customer|client|employee|colleague|student|person|candidate|recruiter))\b[^.\n]{0,28}\b(?:named|name\s*(?:is|was|:|=)|called)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'una fecha de nacimiento',
+      re:/\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i }
+  ];
+  function piiHit(text){
+    var t = String(text || '');
+    for (var i = 0; i < PII_GATE.length; i++){
+      PII_GATE[i].re.lastIndex = 0;
+      if (PII_GATE[i].re.test(t)) return PII_GATE[i].what;
+    }
+    return null;
+  }
+  function piiBlock(what){
+    return { tone:'work', lead:'No se envió',
+      text:'Tu respuesta incluye ' + what + ', así que no se envió a ningún lado, '
+         + 'ni al coach ni fuera de esta página. ' + "Este debate es sobre los incidentes, así que quita los datos personales de personas reales, escribe la idea que quieres expresar y revisa de nuevo." };
+  }
+
+  /* ---------- layer 2: the redactor ----------
+     Anything the gate lets through is still scrubbed before the call. */
+  var REDACT = [
+    { re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, sub:'[correo eliminado]' },
+    { re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/g, sub:'[documento eliminado]' },
+    { re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/gi,
+      sub:'[dirección eliminada]' },
+    { re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/gi, sub:'[código postal eliminado]' },
+    { re:/\+?\d(?:[\s().\-]?\d){8,}/g, sub:'[número eliminado]' },
+    { re:/\d{9,}/g, sub:'[número eliminado]' },
+    { re:/\b(?=[A-Za-z0-9_\-]{20,}(\b|$))(?=[^\s]*\d)(?=[^\s]*[A-Za-z])[A-Za-z0-9_\-]{20,}\b/g,
+      sub:'[clave eliminada]' }
+  ];
+  function redact(text){
+    var out = String(text || '');
+    REDACT.forEach(function(p){ p.re.lastIndex = 0; out = out.replace(p.re, p.sub); });
+    return out;
+  }
+  function liveAvailable(){
+    return !!(LIVE.enabled && LIVE.proxy_url && usedTokens < LIVE.session_token_cap);
+  }
+  function callProxy(kind, call){
+    if (!liveAvailable()) return Promise.reject(new Error('live_off'));
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller && setTimeout(function(){ controller.abort(); }, CALL_TIMEOUT_MS);
+    var payload = {
+      kind: kind, system: buildSystem(), grounding: LIVE.prompts.grounding,
+      call: call, session: { used_tokens: usedTokens }
+    };
+    if (LIVE.model) payload.model = LIVE.model;
+    return fetch(LIVE.proxy_url, {
+      method:'POST', headers:{ 'Content-Type':'application/json' },
+      signal: controller ? controller.signal : undefined,
+      body: JSON.stringify(payload)
+    }).then(function(resp){
+      if (timer) clearTimeout(timer);
+      return resp.json().then(function(data){
+        if (!resp.ok || !data.ok) throw new Error('proxy_error');
+        var u = data.usage || {};
+        usedTokens += (u.input_tokens || 0) + (u.output_tokens || 0);
+        return data.text || '';
+      });
+    }).catch(function(err){ if (timer) clearTimeout(timer); throw err; });
+  }
+
+  /* ------------------------------------------------------------------
+   * Offline coach. Deterministic guard grounded on this simulation:
+   * name the lever, name the tell, tie it to a defense.
+   * ---------------------------------------------------------------- */
+  var LEVER = /(\bia\b|inteligencia artificial|automat|gener|deepfake|clon|voz|rostro|cara|bot|script|escala|r[áa]pid|volumen|masiv|idioma|lenguaje|fals|perfil|modelo|llm|aprendizaje)/i;
+  var DEFENSE = /(detect|bloque|monitor|marc|verific|autentic|filtr|anomal|comportamiento|elimin|entren|concien|marca de agua|inteligencia de amenazas)/i;
+  var FILLER = /^(idk|dunno|none|nothing|nope|n\/?a|na|no|yes|ok|okay|good|bad|easy|hard|fun|cool|nice|all|some|maybe|dont know|don't know|no se|no sé|ni idea|nada|ninguno|ninguna|bien|mal|fácil|facil|difícil|dificil|sí|si|todo|todos|algunos|tal vez|quizás|[\s\-\.\?]*)$/i;
+
+  var REASON = /(porque|ya que|as[íi] que|por eso|por lo tanto|debido|si |pero|sin embargo|deber[íi]a|podr[íi]a|aunque)/i;
+
+  /* Shared guards: these two apply to every field. */
+  var REPLIES = {
+    empty:{ tone:'work', lead:'Todavía no hay con qué trabajar',
+      text:'Escribe dos o tres oraciones en el cuadro y revisa de nuevo.' },
+    thin:{ tone:'work', lead:'Falta un poco más',
+      text:'Dale al coach algo con qué trabajar: un par de oraciones que digan qué hiciste y por qué funcionó.' }
+  };
+
+  function countItems(text){
+    var t = String(text || '').trim();
+    var lines = t.split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (lines.length >= 3) return lines.length;
+    var marks = t.match(/(^|\s)(\d[\.\)]|[-•*])\s/g);
+    if (marks && marks.length >= 3) return marks.length;
+    var semis = t.split(/;/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (semis.length >= 3) return semis.length;
+    var sents = t.split(/[.!?]+\s+/).filter(function(s){ return s.trim().length > 12; });
+    if (sents.length >= 3) return sents.length;
+    return lines.length;
+  }
+
+  /* One coach, one guard, per-field terminal states so the feedback names
+     THIS question instead of giving the same generic nudge everywhere.
+     These offline nudges ask for the same things the pack's rubric asks
+     for: the lever (r1), the tell (r2), the defense (r3), the ethical
+     framing (r5). The live coach grades against the rubric itself. */
+  var COACH = {
+    any: {
+      need:[ { re:REASON, reply:{ tone:'work', lead:'Di por qué',
+        text:'Da la razón de tu respuesta: un detalle del artículo o la idea del Tema 6 en que se apoya, como privacidad, rendición de cuentas, sesgos o la ley.' } } ],
+      good:{ tone:'ok', lead:'Eso se sostiene',
+        text:'Diste una respuesta y la razón que la respalda. Compárala con el artículo o con el concepto del Tema 6 en que se apoya antes de seguir.' }
+    },
+    a1: {
+      need:[ { re:/(fraud|malware|phish|ransom|scam|attack|threat|increas|grew|up|\d)/i, reply:{ tone:'work', lead:'Usa el artículo',
+        text:'Nombra las amenazas que más crecieron según el informe, con la cifra si la tienes. La pregunta es sobre lo que pasó en Rumania en 2024, no sobre las amenazas en general.' } } ],
+      good:{ tone:'ok', lead:'Sale del artículo',
+        text:'Nombraste las amenazas que midió el informe. Ten presentes esos números: por ellos la próxima pregunta es qué agregan la automatización y la IA.' }
+    },
+    a2: {
+      need:[ { re:LEVER, reply:{ tone:'work', lead:'Nombra el papel de la IA',
+        text:'Di cómo la IA o la automatización cambia el ataque: más mensajes, mejor redacción, objetivos elegidos más rápido, menor costo. Un mecanismo concreto vale más que una advertencia general.' } } ],
+      good:{ tone:'ok', lead:'Ese es el papel de la IA',
+        text:'Nombraste cómo la IA amplía o afina el ataque. La idea del Tema 6 es que la misma capacidad está en los dos lados, y esa es la próxima pregunta.' }
+    },
+    a5: {
+      need:[ { re:/(deepfake|video|voice|face|impersonat|governor|bank|trust|invest|fake)/i, reply:{ tone:'work', lead:'Di cómo usaron al personaje',
+        text:'Describe qué hicieron los estafadores con el personaje: de quién eran el rostro y la voz, qué parecía promocionar y por qué ese personaje genera confianza.' } } ],
+      good:{ tone:'ok', lead:'Ese es el uso indebido',
+        text:'Explicaste cómo convirtieron a un personaje público de confianza en el anzuelo. Ese es el uso indebido del que advierte el Tema 6, y por eso importa la detección en la próxima pregunta.' }
+    },
+    a8: {
+      need:[ { re:LEVER, reply:{ tone:'work', lead:'Nombra la técnica',
+        text:'Di cómo la IA pudo hacer que las publicaciones parecieran reales: texto fluido en el idioma local, fotos de perfil generadas, muchas cuentas publicando a la vez. Elige la que creas que más importó.' } } ],
+      good:{ tone:'ok', lead:'Así parece real',
+        text:'Nombraste la técnica de IA detrás de los perfiles falsos. Ahora dale la vuelta: esos mismos patrones son lo que una plataforma puede detectar.' }
+    },
+    g1: {
+      need:[ { re:/(vendor|company|organi[sz]ation|developer|operator|analyst|human|user|government|responsib|accountab|liab)/i, reply:{ tone:'work', lead:'Nombra quién responde',
+          text:'Di quién debe rendir cuentas: el proveedor, la empresa que la implementó o la persona que confió en ella. Una posición necesita un responsable con nombre.' } },
+        { re:/(but|however|although|on the other hand|counter|against|yet|unless|except)/i, reply:{ tone:'work', lead:'Ahora defiende el otro lado',
+          text:'Agrega el argumento más fuerte contra tu propia respuesta. El debate busca una posición que lo resista.' } } ],
+      good:{ tone:'ok', lead:'Una posición que se sostiene',
+        text:'Nombraste quién responde y enfrentaste el argumento en contra. Esa es la pregunta sobre la rendición de cuentas a la que el Tema 6 vuelve una y otra vez.' }
+    },
+    g2: {
+      need:[ { re:/(human|loop|autonom|oversight|approve|review|decid|speed|fast|slow)/i, reply:{ tone:'work', lead:'Toma una posición',
+          text:'Di si la IA puede actuar sola y en qué. Muchos grupos llegan a la autonomía para acciones rápidas y reversibles, y a una persona para el resto.' } },
+        { re:/(but|however|although|on the other hand|counter|against|yet|unless|except|when|if)/i, reply:{ tone:'work', lead:'Traza el límite',
+          text:'Di dónde está el límite y por qué: qué puede hacer la IA sola y qué necesita siempre a una persona.' } } ],
+      good:{ tone:'ok', lead:'Un límite claro',
+        text:'Trazaste un límite entre lo que decide la IA y lo que decide una persona. Esa es la decisión de gobernanza que toma todo equipo de seguridad.' }
+    },
+    tell: {
+      need:[ { re:/(because|since|so |therefore|which|as )/i, reply:{ tone:'work', lead:'Da tu razón',
+          text:'Di a qué posición llegaste y la razón, y luego el argumento más fuerte en contra.' } },
+        { re:/(but|however|although|on the other hand|counter|against|yet|unless|except)/i, reply:{ tone:'work', lead:'Enfrenta el contraargumento',
+          text:'Agrega el mejor argumento contra tu propia posición. Si no puedes expresarlo, el debate todavía no terminó.' } } ],
+      good:{ tone:'ok', lead:'Argumentado, no solo afirmado',
+        text:'Sostuviste una posición y enfrentaste el argumento más fuerte en contra. Ese es el hábito que este debate quiere entrenar.' }
+    }
+  };
+
+  function judgeWith(spec, raw){
+    var text = String(raw || '').trim();
+    if (!text) return REPLIES.empty;
+    var words = text.split(/\s+/).filter(Boolean);
+    if (FILLER.test(text) || words.length < 4 || text.length < 14) return REPLIES.thin;
+    for (var i = 0; i < spec.need.length; i++){
+      var n = spec.need[i];
+      var ok = n.re ? n.re.test(text) : n.test(text);
+      if (!ok) return n.reply;
+    }
+    return spec.good;
+  }
+  function judge(raw){ return judgeWith(COACH.tell, raw); }
+
+  function render(el, r){
+    el.hidden = false;
+    el.setAttribute('data-tone', r.tone);
+    el.innerHTML = (r.tone === 'ok' ? ICON_OK : ICON_WORK)
+      + '<p><span class="lead">' + esc(r.lead) + '</span>' + esc(r.text) + '</p>';
+  }
+  /* The live coach writes its own prose, so apply the same house rule the
+     deck pipeline applies: no em dashes, no arrow shorthand. */
+  function houseStyle(text){
+    return String(text || '')
+      .replace(/\s*—\s*/g, ', ')
+      .replace(/\s*(?:→|←|⇒)\s*/g, ', ');
+  }
+  /* A live reply is not automatically a pass. When the coach declines,
+     the card has to look declined; a green tick on a refusal reads to the
+     student as "correct, carry on", which is the opposite of the point. */
+  function liveTone(text){
+    var t = String(text || '');
+    if (t.indexOf(PROMPTS.refusal.slice(0, 40)) !== -1) return 'work';
+    return /\b(?:outside this practice|fuera de esta pr[áa]ctica|nunca|no debes|no lo hagas|no incluyas|no puedo ayudar|elimina|quita|en lugar de|en vez de)/i.test(t)
+      ? 'work' : 'ok';
+  }
+  function renderLive(el, text){
+    var tone = liveTone(text);
+    el.hidden = false;
+    el.setAttribute('data-tone', tone);
+    el.innerHTML = (tone === 'ok' ? ICON_OK : ICON_WORK) + '<p>' + esc(houseStyle(text)) + '</p>';
+  }
+  function renderPending(el){
+    el.hidden = false;
+    el.setAttribute('data-tone','wait');
+    el.innerHTML = ICON_WAIT + '<p>Consultando al coach de IA; puede tardar unos segundos.</p>';
+  }
+
+  /* Shared runner for every check button: live proxy first, deterministic
+     offline coach as the fallback (and the only path while LIVE is gated). */
+  function runCoach(btn, fieldId, target, spec, buildCall, kind){
+    var answer = document.getElementById(fieldId).value;
+    /* The gate runs before liveAvailable() so the rule holds identically
+       whether the coach is live or offline: this answer goes nowhere. */
+    var hit = piiHit(answer);
+    if (hit){ render(target, piiBlock(hit)); return; }
+    if (!liveAvailable()){ render(target, judgeWith(spec, answer)); return; }
+    btn.disabled = true;
+    var was = btn.textContent;
+    btn.textContent = 'Revisando…';
+    renderPending(target);
+    callProxy(kind || 'field', buildCall(redact(answer))).then(function(text){
+      if (text && text.trim()) renderLive(target, text.trim());
+      else render(target, judgeWith(spec, answer));
+    }).catch(function(){
+      render(target, judgeWith(spec, answer));
+    }).then(function(){
+      btn.disabled = false; btn.textContent = was;
+    });
+  }
+
+  /* Debrief card */
+  var reply = document.getElementById('reply');
+  var checkBtn = document.getElementById('check');
+  checkBtn.addEventListener('click', function(){
+    runCoach(checkBtn, 'tell', reply, COACH.tell, function(safe){
+      return fill(PROMPTS.debrief, {
+        question: ACTIVITY.debrief.prompt,
+        rubric: rubricNames(ACTIVITY.debrief.rubric_refs),
+        answer: safe
+      });
+    }, 'debrief');
+  });
+
+  /* Per-question buttons, delegated so it survives the rendered list */
+  var TASK_BY_ID = {};
+  TASKS.forEach(function(t){ TASK_BY_ID[t.id] = t; });
+  tasksEl.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('button[data-coach]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-coach');
+    var t = TASK_BY_ID[id];
+    var target = document.getElementById('rp-' + id);
+    if (!t || !target) return;
+    runCoach(btn, id, target, COACH[id] || COACH.any, function(safe){
+      var spec = fieldSpec(id);
+      return fill(PROMPTS.field, {
+        task: t.instr,
+        label: t.answer,
+        rubric: rubricNames(spec.rubric_refs),
+        concepts: conceptNames(spec.routes_to),
+        answer: safe
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------
+   * Personal path. Reflect back the manipulation levers used, return a
+   * triage move for each, then bridge to the next topic.
+   * ---------------------------------------------------------------- */
+  /* The levers, the tips and the bridge all come from the pack's
+     outcome_logic. The label is the lever as the rubric names it; the
+     takeaway, the concept to review and the resource are the pack's. */
+  var LEVER_LABELS = {
+  "one_sided": "Defendí un solo lado de las preguntas éticas",
+  "not_from_article": "Respondí con conocimiento general, no con los artículos",
+  "offense_only": "Expliqué cómo la IA ayuda a los atacantes, pero no cómo defiende",
+  "no_accountability": "No dije quién es responsable cuando la IA se equivoca",
+  "no_law": "No conecté mis respuestas con las leyes (GDPR, CCPA, Ley de IA de la UE)",
+  "privacy_blind": "Acepté el monitoreo sin preguntar qué le cuesta a la privacidad"
+};
+  var LEVERS = ACTIVITY.outcome_logic.filter(function(o){
+    return o.when.indexOf('lever_used:') === 0;
+  }).map(function(o){
+    var key = o.when.split(':')[1];
+    return { id:key, name:LEVER_LABELS[key] || key,
+      tip:o.focus, review:o.review, resource:o.resource };
+  });
+  var BRIDGE = ACTIVITY.outcome_logic.filter(function(o){
+    return o.when === 'bridge';
+  })[0] || { focus:'' };
+
+  var state = {};
+  var checks = document.getElementById('checks');
+  var pathout = document.getElementById('pathout');
+  var pathhint = document.getElementById('pathhint');
+  var pathSec = document.getElementById('path-sec');
+
+  if (META.context === 'class'){
+    pathSec.parentNode.removeChild(pathSec);
+  } else {
+    LEVERS.forEach(function(c){
+      var li = document.createElement('li');
+      li.innerHTML =
+        '<span class="cname" id="lbl-' + c.id + '">' + esc(c.name) + '</span>'
+        + '<span class="seg" role="group" aria-labelledby="lbl-' + c.id + '">'
+        +   '<button type="button" aria-pressed="false" data-c="' + c.id + '" data-v="used">'
+        +     ICON_TICK + 'Me pasó</button>'
+        +   '<button type="button" aria-pressed="false" data-c="' + c.id + '" data-v="skipped">'
+        +     ICON_TICK + 'No me pasó</button>'
+        + '</span>';
+      checks.appendChild(li);
+    });
+
+    checks.addEventListener('click', function(ev){
+      var btn = ev.target.closest ? ev.target.closest('button[data-c]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-c');
+      var val = btn.getAttribute('data-v');
+      state[id] = (state[id] === val) ? null : val;
+      var group = btn.parentNode.querySelectorAll('button[data-c]');
+      Array.prototype.forEach.call(group, function(b){
+        b.setAttribute('aria-pressed', state[id] === b.getAttribute('data-v') ? 'true' : 'false');
+      });
+      renderPath();
+    });
+
+    function renderPath(){
+      var answered = LEVERS.filter(function(c){ return state[c.id]; });
+      var used = LEVERS.filter(function(c){ return state[c.id] === 'used'; });
+
+      /* Nothing marked yet: keep the waiting hint, hide the panel. */
+      if (!answered.length){
+        pathout.hidden = true;
+        pathout.innerHTML = '';
+        pathhint.hidden = false;
+        return;
+      }
+
+      var html = '';
+      if (used.length){
+        html += '<h3>Afina tu lectura</h3><ul class="tips">'
+          + used.map(function(c){
+              var res = ACTIVITY.resources[c.resource];
+              return '<li>' + ICON_SHIELD + '<span><b>' + esc(c.name) + '.</b> '
+                + esc(houseStyle(c.tip))
+                + (c.review ? '<span class="rev">'
+                    + esc(reviewPointer(c.review)) + '</span>' : '')
+                + (res && res.url ? '<a class="reslink" href="' + res.url
+                    + '" target="_blank" rel="noopener">' + esc(resourceLead(res))
+                    + ' (' + esc(res.source) + ')</a>' : '')
+                + '</span></li>';
+            }).join('')
+          + '</ul>';
+      } else {
+        /* Everything marked "Skipped it": say so rather than showing a bare bridge. */
+        html += '<h3>Nada que mejorar</h3>'
+          + '<p style="margin:0">Nada de esto describe a tu grupo. Si otra cosa los frenó, dilo en la reflexión final de arriba.</p>';
+      }
+      html += '<p class="bridge"><b>Lo que sigue:</b> ' + esc(houseStyle(BRIDGE.focus)) + '</p>';
+
+      pathhint.hidden = true;
+      pathout.innerHTML = html;
+      pathout.hidden = false;
+    }
+  }
+
+  })();
+</script>
+
+</body>
+</html>
