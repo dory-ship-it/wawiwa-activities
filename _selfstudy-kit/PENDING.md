@@ -216,3 +216,5 @@ CHANGELOG 0.3.1.)
 ## From DM M5 L3
 - DONE in 0.3.19: highlight and spotCard dm looks (CHANGELOG 0.3.19).
 - Lesson-own for now (come here if a second lesson needs them): revealGame mechanic "lens"; "Link the pages" line-matching game; stages with a Fix button and a before/after picture; quiz with a growing people figure.
+- From EAI M4 L4 (24 Dec 2026): tools/walk-wrong.mjs has no hook for a lesson's own screen types and stops there (at its O5); the lesson carries its own tests/walk-wrong.mjs until the kit has the hook.
+- From EAI M4 L4 (24 Dec 2026): test:fit "text over text" also counts an aria-hidden copy lying behind an opaque window on purpose (its E1). Same family as the revealGame memory false alarm above: fix both together.
