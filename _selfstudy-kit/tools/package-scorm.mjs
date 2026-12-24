@@ -11,7 +11,7 @@
 // only with ?review=1, the review page, the word counter) is skipped; in the package ?review=1 runs
 // without its toolbar.
 // The zip is written with node:zlib (deflate raw + CRC-32), no zip library.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname, posix } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import { ROOT } from './serve.mjs';
@@ -25,7 +25,8 @@ const missing = [];
 // a link's version stamp (tools/stamp.mjs, "?v=...") is part of the URL, not of the file name
 const file = (p) => p.split('?')[0];
 const read = (p) => readFileSync(join(ROOT, file(p)), 'utf8');
-const REVIEW_ONLY = /^(review\.html$|src\/review\/)/;
+// kit 0.3.28: src/review/words.js goes in: the engine imports it at the top, and without it the packaged lesson stayed blank
+const REVIEW_ONLY = /^(review\.html$|src\/review\/(?!words\.js$))/;
 const add = (p) => {
   p = posix.normalize(file(p).replace(/\\/g, '/'));
   if (files.has(p) || REVIEW_ONLY.test(p)) return false;
@@ -62,12 +63,37 @@ const walk = (v) => {
   else if (v && typeof v === 'object') Object.values(v).forEach(walk);
 };
 walk(content);
-// files a sibling folder holds (kit.json siblings: ../<folder>/...) cannot go into the zip: the packaged lesson would not find them
+// kit 0.3.28: the files a packaged cues file names too (the podcast stage's icons), by their assets/ path or next to the cues
+for (const p of [...files].filter((x) => /^assets\/.+\.json$/.test(x))) (function w(v) {
+  if (typeof v === 'string') {
+    if (/^assets\/\S+\.\w+$/.test(v)) add(v);
+    else if (/^[\w./-]+\.(svg|png|jpg|webp|mp3|mp4)$/.test(v) && existsSync(join(ROOT, dirname(p), v))) add(posix.join(posix.dirname(p), v));
+  } else if (Array.isArray(v)) v.forEach(w);
+  else if (v && typeof v === 'object') Object.values(v).forEach(w);
+})(JSON.parse(read(p)));
+// kit 0.3.28 (EAI M3 L1, The Archive): a game in a sibling folder (kit.json siblings, "../<folder>/index.html" in the content) goes
+// into the zip whole, under assets/siblings/<folder>/, and the packaged content points there; the live lesson keeps its link
+const inside = new Map(); // zip path -> file on disk
+const games = [...new Set([...JSON.stringify(content).matchAll(/"\.\.\/([\w-]+)\/index\.html"/g)].map((m) => m[1]))].filter((g) => (KIT.siblings || []).includes(g));
+for (const g of games) (function dir(d, to) {
+  for (const n of readdirSync(d)) {
+    const p = join(d, n);
+    if (statSync(p).isDirectory()) dir(p, to + '/' + n);
+    else if (!n.endsWith('.md')) inside.set(to + '/' + n, p);
+  }
+})(join(ROOT, '..', g), 'assets/siblings/' + g);
+const inGame = (v) => games.some((g) => v.startsWith('../' + g + '/'));
+// any other file of a sibling folder (the films of a copy) stays out: the packaged lesson would not find it
 const outside = [];
-(function w(v) { if (typeof v === 'string') { if (/^\.\.\/\S+\.\w+$/.test(v)) outside.push(v); } else if (Array.isArray(v)) v.forEach(w); else if (v && typeof v === 'object') Object.values(v).forEach(w); })(content);
+(function w(v) { if (typeof v === 'string') { if (/^\.\.\/\S+\.\w+$/.test(v) && !inGame(v)) outside.push(v); } else if (Array.isArray(v)) v.forEach(w); else if (v && typeof v === 'object') Object.values(v).forEach(w); })(content);
 
+// kit 0.3.28: a file the lesson imports at its top must be in the zip, or nothing opens in the LMS
+for (const p of [...files].filter((x) => x.endsWith('.js'))) for (const [, a, b] of read(p).matchAll(/^(?:import|export)\s[^'";]*?from\s*['"](\.{1,2}\/[^'"]+)['"]|^import\s*['"](\.{1,2}\/[^'"]+)['"]/gm)) {
+  const need = posix.normalize(posix.join(posix.dirname(p), file(a || b)));
+  if (!files.has(need)) missing.push(`${need} (imported by ${p})`);
+}
 if (missing.length) { console.error('package: missing files\n  ' + missing.join('\n  ')); process.exit(1); }
-const list = [...files].sort();
+const list = [...files, ...inside.keys()].sort();
 
 // imsmanifest.xml (SCORM 1.2, ADL CP 1.2)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -110,6 +136,8 @@ const dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) 
 // and font-src also allow https:. Scripts, styles and fetches stay 'self'; the Pages copy stays strict.
 const LMS_CSP = [[/img-src 'self' data:/, "img-src 'self' data: https:"], [/media-src 'self'/, "media-src 'self' https:"], [/font-src 'self'/, "font-src 'self' https:"]];
 const packaged = (f) => {
+  if (inside.has(f)) return readFileSync(inside.get(f));
+  if (f === KIT.content && games.length) return Buffer.from(games.reduce((s, g) => s.replaceAll(`"../${g}/`, `"assets/siblings/${g}/`), readFileSync(join(ROOT, f), 'utf8')), 'utf8');
   if (f !== 'index.html') return readFileSync(join(ROOT, f));
   let s = readFileSync(join(ROOT, f), 'utf8');
   for (const [re, to] of LMS_CSP) { if (!re.test(s)) { console.error('package: CSP directive not found ' + re); process.exit(1); } s = s.replace(re, to); }
@@ -149,6 +177,7 @@ writeFileSync(OUT, zip);
 const temp = list.filter((f) => f.includes('/temp/'));
 console.log(`package: ${entries.length} files (imsmanifest.xml + ${list.length})`);
 console.log(`  ${list.filter((f) => f.startsWith('src/')).length} src modules and styles, ${list.filter((f) => f.startsWith('assets/')).length} assets`);
+if (games.length) console.log(`  the game folder${games.length > 1 ? 's' : ''} ${games.join(', ')} inside the zip (${inside.size} files)`);
 if (outside.length) console.log(`  WARNING ${outside.length} files from a sibling folder are NOT in the zip (the films of a copy that loads them from ../): in an LMS they will not load. Copy them into this lesson before a release:\n    ${[...new Set(outside)].join('\n    ')}`);
 if (temp.length) console.log(`  WARNING ${temp.length} temp assets packaged (placeholders, replace before release):\n    ${temp.join('\n    ')}`);
 if (!existsSync(join(ROOT, 'tools', 'scorm12-schemas'))) console.log('  note: no SCORM 1.2 .xsd files in tools/scorm12-schemas, the manifest names them but they are not packaged');

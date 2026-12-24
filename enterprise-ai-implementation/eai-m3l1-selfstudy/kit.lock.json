@@ -3,7 +3,8 @@
  "kit": "0.3.23",
  "profile": "eai",
  "backports": [
-  "0.3.27: the finish reaches the LMS (src/engine.js, tools/test-finish.mjs), 24 Dec 2026"
+  "0.3.27: the finish reaches the LMS (src/engine.js, tools/test-finish.mjs), 24 Dec 2026",
+  "0.3.28: the SCORM package opens, with the game inside it (tools/package-scorm.mjs), 24 Dec 2026"
  ],
  "files": {
   "assets/covers/eai.jpg": "f4aaae213445",
@@ -98,7 +99,7 @@
   "tools/lib.mjs": "294d50ff9fdb",
   "tools/make-placeholder-audio.mjs": "e74df0600f2d",
   "tools/make-placeholder-video.mjs": "c41be1ab0d6a",
-  "tools/package-scorm.mjs": "4cac70fb7b58",
+  "tools/package-scorm.mjs": "7ce951f18c26",
   "tools/probe.mjs": "b0d5b3f2c4a5",
   "tools/rules-content.mjs": "5086610b64cc",
   "tools/scorm-mock-start.js": "ed75d063ba17",

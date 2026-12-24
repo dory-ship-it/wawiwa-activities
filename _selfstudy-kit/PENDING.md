@@ -140,6 +140,9 @@ CHANGELOG 0.3.1.)
 - a lesson's own template standing on `darkblur` has no ready text styling (M4 L3 wrote a lesson style `on-dark`): offer it in the kit.
 - `coachReview` is now in two lessons (M3 L2, M4 L3), with M4 L4 planning it: take it into the kit.
 
+## The package test (24 Dec 2026)
+- a kit tool that unpacks the zip, serves it alone with the mock LMS, visits every screen and fails on any missing file: part of stage 7 before a lesson is proposed as done (five blank packages went unnoticed). The script that did it by hand: ask the manager's notes, open-package.mjs.
+
 ## From Noy's notes of 24 Dec 2026 (each said more than once: automatic checks)
 - MED-15: warn when a `video` screen carries its own `photo` (it overrides the plain dark ground; EAI M3 L1 G3, M3 L2 D1 and O4). Warn, not fail: the finished EAI M2 L3, M2 L5 and M3 L1 have it and stay as they are.
 - INT-08: warn on every tab, drag, tile, input or lesson-template screen with neither `ghost.auto` nor `ghost.obvious` (Noy asked again for the hand in DM M5 L3 on ten screens and in EAI M3 L2 A3).

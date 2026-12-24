@@ -1,5 +1,15 @@
 # Kit changelog
 
+## 0.3.28, 24 Dec 2026: the SCORM package really opens
+
+The packages of all six finished lessons were unpacked and opened alone: five stayed blank (EAI M3 L1 too, before the fix). The engine
+imports src/review/words.js at its top, and the packager left all of src/review/ out.
+1. **package-scorm.mjs**: words.js goes in; a file a module imports at its top and is not in the zip stops the packaging.
+2. **package-scorm.mjs**: a game in a sibling folder (kit.json siblings, `../<folder>/index.html`) goes into the zip whole and the packaged
+   content points to it (EAI M3 L1, The Archive; played from the package, inside the lesson).
+3. **package-scorm.mjs**: the files a cues file names go in too (the podcast stage's icons, missing in EAI M2 L3 and DM M2 L2).
+All six packages rebuilt: each opens alone, every screen visited, no missing file. The lessons did not change. Not yet run in Blossom.
+
 ## 0.3.27, 24 Dec 2026: the lesson always reports its finish to the LMS
 
 Found by the DM M5 L3 session: the learner saw "Passed" and the LMS stayed "incomplete" with no score. Only a closing decision or a
