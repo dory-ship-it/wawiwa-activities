@@ -220,3 +220,4 @@ CHANGELOG 0.3.1.)
 - From EAI M4 L4 (24 Dec 2026): test:fit "text over text" also counts an aria-hidden copy lying behind an opaque window on purpose (its E1). Same family as the revealGame memory false alarm above: fix both together.
 - A **comic** type (CRK-26; Noy, 21 and 24 Dec 2026): not built until a lesson has a story worth it. Then: 4 to 6 pictures without text, speech bubbles as real text in the content, panels that open one by one, one action at the turn. The first lesson sketches and builds it; take it into the kit from there.
 - Tests to consider, from Noy's notes on EAI M3 L2 (24 Dec 2026): objects that can be pressed in a photo scene against the photo behind them (LAY-47); an input whose table or card stays empty after saving (INT-21).
+- INT-22 as a test (Noy, EAI M4 L4, 24 Dec 2026): on every arrival state, click each control that looks pressable and fail when nothing changes; list filled circles, pills and menu lines that are no control.

@@ -1,5 +1,12 @@
 # Kit changelog
 
+## 0.3.30, 24 Dec 2026: the notes Noy repeats now stop a lesson
+
+Noy on EAI M4 L4: "I keep making the same notes." The rules were text; check let the lesson pass with two warnings.
+1. **check, CRK-03**: more than one screen type that is not in the kit warns; more than three fail, unless Noy saw them built at STOP 2 (content `lesson.ownTypesSeen`: "Noy, <date>").
+2. **check, INT-08**: a working screen on the lesson's own type with no demo hand fails (a hand in the content or in the type's code, or `ghost.obvious`).
+3. **check, LAY-11**: light dots on more than a third of the screens warn, on more than 40% fail.
+Tools only, no screen changes. Finished lessons stay on their version.
 ## 0.3.29, 24 Dec 2026: two checks that failed correct lessons
 
 1. **check, CPY-27**: a podcast (podcastStage, or a film screen whose step verb is Listen) may be headed "Listen: <short topic>" (EAI M3 L2 G1).
