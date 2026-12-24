@@ -2,6 +2,9 @@
  "$comment": "Written by npm run kit:sync. Every file below is a copy of _selfstudy-kit: never edit it here (npm run check fails).",
  "kit": "0.3.23",
  "profile": "eai",
+ "backports": [
+  "0.3.27: the finish reaches the LMS (src/engine.js, tools/test-finish.mjs), 24 Dec 2026"
+ ],
  "files": {
   "assets/covers/eai.jpg": "f4aaae213445",
   "assets/fonts/assistant-latin-400-normal.woff2": "3a631b56e5f7",
@@ -26,7 +29,7 @@
   "src/compose.js": "7f371e901903",
   "src/config.js": "16603edf6f64",
   "src/drag.js": "5209482ce732",
-  "src/engine.js": "786c67bffe12",
+  "src/engine.js": "0b0b3157346b",
   "src/estimate.js": "87113e503c6c",
   "src/fonts.css": "0a25fd1d959d",
   "src/fresh.js": "c35f3780102a",
@@ -109,6 +112,7 @@
   "tools/test-adapt.mjs": "1c6964e9e09d",
   "tools/test-coach-live.mjs": "03caf5bdf4f9",
   "tools/test-coach.mjs": "1ff2408d2690",
+  "tools/test-finish.mjs": "478374168222",
   "tools/test-fit.mjs": "93e70f31a8f4",
   "tools/test-lms-origin.mjs": "bd53b6a1dc87",
   "tools/test-review.mjs": "cbfbe1513492",

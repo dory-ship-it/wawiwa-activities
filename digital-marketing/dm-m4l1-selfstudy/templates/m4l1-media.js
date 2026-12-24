@@ -3,8 +3,8 @@
 // and what it supports (CRACKS B3: the learner finds the two-year-old source). Stays open once opened (INT-18).
 // Fields: { kind: 'sourceDate', src, alt, button, hot: { left, top, width, height } (percent of the picture), reveal:
 // { lead, text }, caption }. Look: lesson.css, the m4-sd block.
-import { h } from '../src/util.js?v=a15b5962';
-import { registerMedia } from '../src/media.js?v=a15b5962';
+import { h } from '../src/util.js?v=a8d5f5e1';
+import { registerMedia } from '../src/media.js?v=a8d5f5e1';
 
 registerMedia('sourceDate', (m) => {
   const note = h('p', { class: 'm4-sd-note', 'aria-live': 'polite' });
