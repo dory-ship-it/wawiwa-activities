@@ -832,7 +832,10 @@
       "sources": [
         "deck s3, s57",
         "M5 L4 deck s57"
-      ]
+      ],
+      "ghost": {
+        "act": false
+      }
     },
     {
       "id": "O5",
@@ -2127,7 +2130,10 @@
       },
       "sources": [
         "deck s16, s17, s18 (captures September 2026)"
-      ]
+      ],
+      "ghost": {
+        "act": false
+      }
     },
     {
       "id": "B3",
@@ -2453,7 +2459,10 @@
           "label": "May 2026",
           "say": "FAQ stopped too. These seven still show, among others."
         }
-      ]
+      ],
+      "ghost": {
+        "act": false
+      }
     },
     {
       "id": "B5",
@@ -2986,7 +2995,10 @@
       },
       "sources": [
         "deck s32, s33, s34 and notes"
-      ]
+      ],
+      "ghost": {
+        "act": false
+      }
     },
     {
       "id": "G1",
@@ -3420,7 +3432,10 @@
       },
       "sources": [
         "deck s37, s38 and notes"
-      ]
+      ],
+      "ghost": {
+        "act": false
+      }
     },
     {
       "id": "D2",
@@ -3743,7 +3758,10 @@
       },
       "sources": [
         "deck s40, s41, s42"
-      ]
+      ],
+      "ghost": {
+        "act": false
+      }
     },
     {
       "id": "D4",
@@ -3815,7 +3833,10 @@
       "sources": [
         "deck s43 and notes",
         "M5 L4 deck: Next session"
-      ]
+      ],
+      "ghost": {
+        "act": false
+      }
     },
     {
       "id": "W5",
@@ -3879,7 +3900,7 @@
         {
           "id": "other",
           "app": "Another assistant",
-          "tone": "dark",
+          "tone": "mint",
           "lead": "Four other groups",
           "lines": [
             {
@@ -3921,7 +3942,10 @@
         "M4 L1 E2 (reminder in the coach tip)",
         "deck s46 (Gemini capture, its words typed out)",
         "deck s47 (the four groups)"
-      ]
+      ],
+      "ghost": {
+        "act": false
+      }
     },
     {
       "id": "E1",
@@ -4307,8 +4331,7 @@
         }
       ],
       "labels": {
-        "turn": "Turn the card",
-        "mark": "Logos belong to their owners"
+        "turn": "Turn the card"
       },
       "needLabel": "Turn all five cards first",
       "words": {
@@ -4324,7 +4347,10 @@
       },
       "sources": [
         "deck s53"
-      ]
+      ],
+      "ghost": {
+        "act": false
+      }
     },
     {
       "id": "F2",
@@ -4444,7 +4470,10 @@
       ],
       "sources": [
         "deck s54 and notes (the good answer examples)"
-      ]
+      ],
+      "ghost": {
+        "act": false
+      }
     },
     {
       "id": "WB4",

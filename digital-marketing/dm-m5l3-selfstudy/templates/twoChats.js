@@ -1,10 +1,11 @@
 // DM M5 L3's own screen type twoChats (E1a; Noy's round 2, 22 Dec 2026: "maybe one more interesting background, a screen or a
 // nice chat"). One question, sent once to two assistants whose windows stand side by side over an evening desk; both write
 // their answer at the same time, a line at a time. Then the key line, Next. Reduced motion: both answers at once. Not tracked.
-// Content: ask, send, chats [{ id, app, tone (light | dark), lead, chips [], lines [{ lead, text }], sum }], mark, keyLine,
+// Content: ask, send, chats [{ id, app, tone (light | mint), lead, chips [], lines [{ lead, text }], sum }], mark, keyLine,
 // needLabel. Look: lesson.css, m5-tc.
-import { h, reducedMotion } from '../src/util.js?v=a73b54b7';
-import { icon } from '../src/icons.js?v=a73b54b7';
+import { h, reducedMotion } from '../src/util.js?v=cb55ef78';
+import { spot } from './hand.js?v=cb55ef78';
+import { icon } from '../src/icons.js?v=cb55ef78';
 
 export const twoChats = {
   mount(ctx) {
@@ -15,7 +16,7 @@ export const twoChats = {
       const bits = [h('p', { class: 'm5-tc-lead' }, c.lead), ...(c.chips || []).map((t) => h('span', { class: 'm5-tc-chip' }, t)),
         ...(c.lines || []).map((l) => h('p', { class: 'm5-tc-line' }, h('b', {}, l.lead + ' '), l.text)), h('p', { class: 'm5-tc-sum' }, c.sum)];
       const body = h('div', { class: 'm5-tc-body' });
-      return { bits, body, el: h('section', { class: 'm5-tc-win', dataset: { tone: c.tone } }, h('h2', {}, h('i', { 'aria-hidden': 'true' }, c.tone === 'dark' ? '◍' : '✦'), c.app), body) };
+      return { bits, body, el: h('section', { class: 'm5-tc-win', dataset: { tone: c.tone } }, h('h2', {}, h('i', { 'aria-hidden': 'true' }, c.tone === 'mint' ? '◍' : '✦'), c.app), body) };
     });
     const key = h('p', { class: 'm5-key', hidden: true }, screen.keyLine);
     function end(live) { key.hidden = false; if (live) ctx.complete(); ctx.unlockNext({ focus: live }); }
@@ -31,7 +32,8 @@ export const twoChats = {
     });
     const scene = h('div', { class: 'm5-tc', dataset: { interaction: '', sent: String(!!ctx.revisit) } },
       h('div', { class: 'm5-tc-ask' }, h('p', {}, screen.ask), send), h('div', { class: 'm5-tc-pair', 'aria-live': 'polite' }, wins.map((w) => w.el)));
-    ctx.shell({ name: 'twoChats', head: { context: screen.context || null, action: screen.lead || null }, body: [scene, h('div', { class: 'm5-tc-foot' }, key, h('p', { class: 'm5-mark' }, screen.mark))], feedback: false });
+    const g = !ctx.revisit ? ctx.ghost({ type: 'send', steps: () => [spot(send, 0.92, 0.75)] }) : null;
+    ctx.shell({ name: 'twoChats', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [scene, h('div', { class: 'm5-tc-foot' }, key, h('p', { class: 'm5-mark' }, screen.mark))], feedback: false });
     ctx.zones.setHintVisible?.(false);
     if (ctx.revisit) { send.hidden = true; wins.forEach((w) => w.body.replaceChildren(...w.bits)); end(false); } else ctx.need(screen.needLabel || ui.footer.need?.default);
     return { unmount() { timers.forEach(clearTimeout); } };

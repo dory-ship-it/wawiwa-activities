@@ -4,7 +4,8 @@
 // The phrase stays in this page's memory only: it is never saved, tracked or sent to the coach (CRS-12, no free text stored).
 // Content: labels { phrase, placeholder, kind, sponsored, url, adLine, empty, private }, options [{ id, label, feedback }],
 // card { title, rows [{ label, text }] }, keyLine, needLabel. Look: lesson.css, m5-pt.
-import { h } from '../src/util.js?v=a73b54b7';
+import { h } from '../src/util.js?v=cb55ef78';
+import { spot } from './hand.js?v=cb55ef78';
 
 export const phraseTest = {
   mount(ctx) {
@@ -24,7 +25,8 @@ export const phraseTest = {
       if (!done) { done = true; if (live) { ctx.flags.set('k', o.id); ctx.complete(); } ctx.unlockNext({ focus: false }); }
     };
     btns.forEach((b, i) => b.addEventListener('click', () => pick(screen.options[i], true)));
-    ctx.shell({ name: 'phraseTest', head: { context: screen.context || null, action: screen.lead || null }, body: [h('div', { class: 'm5-pt', dataset: { interaction: '' } },
+    const g = !ctx.revisit ? ctx.ghost({ type: 'phrase', steps: () => [spot(input, 0.6, 0.5, { hold: 700 }), spot(btns[0].parentElement, 0.5, 0.5, { slow: true })] }) : null;
+    ctx.shell({ name: 'phraseTest', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm5-pt', dataset: { interaction: '' } },
       h('section', { class: 'm5-pt-form' }, h('label', { for: 'm5-pt-phrase' }, L.phrase), input, h('small', {}, L.private),
         h('p', { class: 'm5-pt-q', id: 'm5-pt-q' }, L.kind), h('div', { class: 'm5-pt-kinds', role: 'group', 'aria-labelledby': 'm5-pt-q' }, btns), say),
       h('div', { class: 'm5-pt-side' }, h('section', { class: 'm5-win' }, h('div', { class: 'm5-chrome' }, h('span', { class: 'm5-dots', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), box),

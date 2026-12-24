@@ -3,8 +3,9 @@
 // goes next (the places that show it). Each stage still to come is a dashed outline with its name: a click builds it.
 // Content: stages [{ id, title, kind (site | shop | feeds), url, name, photo { src, alt }, lines [{ lead, text } | text] }],
 // needLabel. Look: lesson.css, m5-sg. Not tracked.
-import { h } from '../src/util.js?v=a73b54b7';
-import { icon } from '../src/icons.js?v=a73b54b7';
+import { h } from '../src/util.js?v=cb55ef78';
+import { spot } from './hand.js?v=cb55ef78';
+import { icon } from '../src/icons.js?v=cb55ef78';
 
 const line = (l) => (typeof l === 'string' ? h('li', {}, l) : h('li', {}, h('b', {}, l.lead + ' '), l.text));
 
@@ -37,7 +38,8 @@ export const siteGrow = {
       };
       return { el, paint };
     });
-    ctx.shell({ name: 'siteGrow', head: { context: screen.context || null, action: screen.lead || null }, body: [h('div', { class: 'm5-sg', dataset: { interaction: '' }, 'aria-live': 'polite' }, cols.map((c) => c.el))], feedback: false });
+    const g = !ctx.revisit ? ctx.ghost({ type: 'grow', steps: () => [spot(cols.map((c) => c.el.querySelector('button')).find(Boolean) || cols[0].el, 0.5, 0.72)] }) : null;
+    ctx.shell({ name: 'siteGrow', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm5-sg', dataset: { interaction: '' }, 'aria-live': 'polite' }, cols.map((c) => c.el))], feedback: false });
     ctx.zones.setHintVisible?.(false);
     cols.forEach((c) => c.paint(false));
     if (ctx.revisit) ctx.unlockNext({ focus: false }); else ctx.need(screen.needLabel || ui.footer.need?.default);

@@ -5,8 +5,9 @@
 // Tracking: the same one matching interaction as before ("1.title,2.rank,3.markup"), sent once at the deciding Check.
 // Content: cards [{ n, text, column, feedback { correct, wrong } }], columns [{ id, n, label }], finds { id: { kind (title |
 // rank | code), before, after, note, noteAfter } }, strings { url, fixes, drop, placed, slot }, hint, needLabel. Look: lesson.css, m5-df.
-import { h, fmt } from '../src/util.js?v=a73b54b7';
-import { checkButton } from '../src/templates/decision.js?v=a73b54b7';
+import { h, fmt } from '../src/util.js?v=cb55ef78';
+import { spot } from './hand.js?v=cb55ef78';
+import { checkButton } from '../src/templates/decision.js?v=cb55ef78';
 
 export const dragFix = {
   mount(ctx) {
@@ -93,7 +94,8 @@ export const dragFix = {
       el.addEventListener('pointerup', (e) => up(e, false)); el.addEventListener('pointercancel', (e) => up(e, true));
     });
 
-    ctx.shell({ name: 'dragFix', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null }, body: [scene], feedback: false });
+    const g = !ctx.revisit ? ctx.ghost({ type: 'fix', steps: () => [spot(tiles[0].el, 0.3, 0.5, { hold: 500 }), spot(finds.find((f) => f.col.id !== tiles[0].c.column).slot, 0.85, 0.6, { slow: true })] }) : null;
+    ctx.shell({ name: 'dragFix', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [scene], feedback: false });
     zones.setHintVisible?.(false);
     if (ctx.revisit) { screen.cards.forEach((c) => { placed[c.column] = c.n; }); finds.forEach((f) => { f.el.dataset.state = 'ok'; }); finish(false); }
     else { zones.setTool(check); ctx.need(screen.needLabel || ui.footer.need?.default); paint(); }

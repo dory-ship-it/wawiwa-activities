@@ -4,7 +4,8 @@
 // reduced motion both lanes show finished at once. Not tracked.
 // Content: slow { title, sub, unit, count, lines [] }, fast { title, sub, unit, count, done, lines [] }, start, keyLine,
 // needLabel. Look: lesson.css, m5-tr.
-import { h, reducedMotion } from '../src/util.js?v=a73b54b7';
+import { h, reducedMotion } from '../src/util.js?v=cb55ef78';
+import { spot } from './hand.js?v=cb55ef78';
 
 export const twoRoutes = {
   mount(ctx) {
@@ -34,7 +35,8 @@ export const twoRoutes = {
     }
     const all = () => { [...S, ...F].forEach(flip); top.dataset.done = bottom.dataset.done = 'true'; };
     go.addEventListener('click', () => { if (reducedMotion()) { all(); end(true); } else run(); });
-    ctx.shell({ name: 'twoRoutes', head: { context: screen.context || null, action: screen.lead || null }, body: [h('div', { class: 'm5-tr', dataset: { interaction: '' } }, top, bottom, foot)], feedback: false });
+    const g = !ctx.revisit ? ctx.ghost({ type: 'race', steps: () => [spot(go, 0.9, 0.7)] }) : null;
+    ctx.shell({ name: 'twoRoutes', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm5-tr', dataset: { interaction: '' } }, top, bottom, foot)], feedback: false });
     ctx.zones.setHintVisible?.(false);
     if (ctx.revisit) { all(); end(false); } else ctx.need(screen.needLabel || ui.footer.need?.default);
     return { unmount() { timers.forEach(clearTimeout); } };

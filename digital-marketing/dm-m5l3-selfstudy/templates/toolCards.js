@@ -4,7 +4,8 @@
 // Search Console is the one that stands out. All five turned: Next. Not tracked.
 // Content: tools [{ id, name, tone, logo (a file), text, key }], labels { turn, mark },
 // needLabel. Look: lesson.css, m5-tk.
-import { h } from '../src/util.js?v=a73b54b7';
+import { h } from '../src/util.js?v=cb55ef78';
+import { spot } from './hand.js?v=cb55ef78';
 
 export const toolCards = {
   mount(ctx) {
@@ -21,7 +22,8 @@ export const toolCards = {
       });
       return b;
     });
-    ctx.shell({ name: 'toolCards', head: { context: screen.context || null, action: screen.lead || null }, body: [h('div', { class: 'm5-tk', role: 'group', 'aria-labelledby': 'w-instruction', dataset: { interaction: '' } }, cards), h('p', { class: 'm5-mark' }, L.mark)], feedback: false });
+    const g = !ctx.revisit ? ctx.ghost({ type: 'turn', steps: () => [spot(cards[0], 0.6, 0.75)] }) : null;
+    ctx.shell({ name: 'toolCards', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm5-tk', role: 'group', 'aria-labelledby': 'w-instruction', dataset: { interaction: '' } }, cards), L.mark ? h('p', { class: 'm5-mark' }, L.mark) : null], feedback: false });
     ctx.zones.setHintVisible?.(false);
     if (ctx.revisit) ctx.unlockNext({ focus: false }); else ctx.need(screen.needLabel || ui.footer.need?.default);
     return { unmount() {} };
