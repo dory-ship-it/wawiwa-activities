@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Media Literacy: reflexión final y ruta personal | AICY.T0.E1</title>
+<style>
+  /* ==================================================================
+     AICY60 practice — the light in-class design, Mode A.
+     Mode A of the wawiwa-reflection-practice format: the visual language
+     only. Structure, task order and every word of the SME's instructions
+     are unchanged from the previous version of this file. Nothing below
+     this comment changes what the page says, only how it looks.
+
+     The one behavioural change: the PDF export is gone. A page that tells
+     a student nothing is handed in must not offer them a report to save.
+     Dropping it also drops the vendored jsPDF, ~306KB.
+
+     No page ground. body is transparent, the card floats, so whatever
+     space the host Rise block leaves around the embed takes the host's
+     own colour and the empty box above and below disappears. This is the
+     fix; padding is not.
+     ================================================================== */
+  :root{
+    /* one accent, taken from the course's own Rise theme turquoise
+       (#5AB3AA), darkened only as far as contrast requires */
+    --accent:#3E9B93;
+    --accent-soft:#E8F3F1;
+    --ink:#17201F;
+    --body-ink:#3A4644;
+    --muted:#7C8A88;
+    --line:#E2EAE9;
+    --field:#F1F6F5;
+    --card:#FFFFFF;
+    --shadow:0 1px 2px rgba(23,32,31,.04), 0 14px 40px rgba(23,32,31,.07);
+    --radius:20px;
+    --radius-sm:14px;
+    --font:'Assistant',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --accent:#5CC9BE; --accent-soft:#1E2E2C;
+      --ink:#EDF3F2; --body-ink:#C6D2D0; --muted:#8FA09D;
+      --line:#293533; --field:#141C1B; --card:#18211F;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 40px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:transparent;color:var(--body-ink);
+    font-family:var(--font);font-size:16.5px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .printonly{display:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* one motion only: 8px rise plus fade */
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .page>*{animation:rise .42s var(--ease) both}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+
+  /* ---------- the floating card ---------- */
+  .page{
+    max-width:588px;margin:0 auto;padding:30px 30px 34px;
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    animation:none;
+  }
+
+  /* ---------- the one label line, folded into the card ---------- */
+  .exhead{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;
+    margin:0 0 22px;padding:0 0 15px;border-bottom:1px solid var(--line);
+  }
+  .exhead .exlabel{
+    font-size:.64rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .exhead .exid{font-size:.8rem;font-weight:700;color:var(--ink);letter-spacing:.01em}
+  .exhead .exname{font-size:.8rem;font-weight:400;color:var(--muted)}
+  .exhead .exname::before{content:"\00b7";margin-right:9px;color:var(--line)}
+
+  /* ---------- scenario image ---------- */
+  .hero{
+    display:block;width:100%;height:150px;object-fit:cover;object-position:50% 68%;
+    border-radius:var(--radius-sm);margin:0 0 22px;
+  }
+
+  /* ---------- the brief ---------- */
+  .brief{margin:0 0 26px}
+  .brief p{margin:0;color:var(--body-ink)}
+  .teams{
+    display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;
+    font-size:.74rem;font-weight:600;letter-spacing:.02em;color:var(--muted);
+  }
+  .teams svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- the tasks ---------- */
+  .tasks{list-style:none;counter-reset:t;margin:0;padding:0}
+  .task{
+    counter-increment:t;display:grid;grid-template-columns:26px 1fr;gap:14px;
+    padding:20px 0;border-top:1px solid var(--line);
+  }
+  .task:first-child{border-top:0;padding-top:0}
+  .tile{
+    width:26px;height:26px;border-radius:50%;background:var(--field);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.76rem;font-weight:700;color:var(--muted);
+  }
+  .tile::before{content:counter(t)}
+  .task .body{min-width:0}
+  .instr{margin:2px 0 0;color:var(--body-ink)}
+
+  /* ---------- link chips ---------- */
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 13px;border:1px solid var(--line);border-radius:999px;
+    font-size:.8rem;color:var(--ink);text-decoration:none;background:transparent;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .chip:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .chip svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- fields ---------- */
+  .lbl,.q{
+    display:block;margin:16px 0 8px;
+    font-size:.86rem;font-weight:600;color:var(--ink);
+  }
+  textarea{
+    display:block;width:100%;padding:13px 15px;
+    border:1px solid transparent;border-radius:var(--radius-sm);background:var(--field);
+    font:inherit;font-size:.95rem;color:var(--ink);resize:vertical;
+    transition:border-color .18s var(--ease);
+  }
+  textarea:focus{border-color:var(--accent);outline:none}
+  .pii{margin:9px 0 0;font-size:.76rem;line-height:1.5;color:var(--muted)}
+
+  /* ---------- buttons ---------- */
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:13px 0 0}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:transparent;
+    padding:9px 19px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.84rem;font-weight:600;color:var(--ink);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .btn.sm{padding:7px 16px;font-size:.8rem}
+  .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+  .saved{
+    display:none;align-items:center;gap:5px;font-size:.76rem;color:var(--muted);
+  }
+  .saved.on{display:inline-flex}
+  .saved svg{width:13px;height:13px;stroke:var(--accent);fill:none;stroke-width:2.2;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- the coach reply ---------- */
+  .reply{
+    margin:14px 0 0;padding:15px 17px;border-radius:var(--radius-sm);
+    background:var(--field);font-size:.93rem;color:var(--body-ink);
+    animation:rise .42s var(--ease) both;
+  }
+  .reply[hidden]{display:none}
+  .reply p{margin:0 0 9px}
+  .reply p:last-child{margin:0}
+  .reply b,.reply strong{color:var(--ink);font-weight:600}
+  /* the coach reply icon: sized, so it does not fill the card (fix 28 Sep 2026) */
+  .reply:not([hidden]){display:flex;align-items:flex-start;gap:10px}
+  .reply>svg{flex:0 0 16px;width:16px;height:16px;margin-top:4px;fill:none;stroke:var(--muted);
+    stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .reply[data-tone="ok"]>svg{stroke:var(--accent)}
+  .reply .lead{font-weight:600;color:var(--ink);margin-right:6px}
+  .reply .lead::after{content:"."}
+
+  /* ---------- sections ---------- */
+  .sec{margin:34px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+  .eyebrow{
+    margin:0 0 6px;font-size:.64rem;font-weight:700;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--accent);
+  }
+  h2{margin:0;font-size:1.06rem;line-height:1.35;font-weight:700;color:var(--ink);
+    letter-spacing:-.01em}
+  h3{margin:18px 0 9px;font-size:.86rem;font-weight:700;color:var(--ink);
+    letter-spacing:.01em}
+  .rule{display:none}                 /* hierarchy comes from weight, not rules */
+  .card{margin:16px 0 0}
+  .card .head{display:block}
+  .itile{display:none}                /* one accent, no decorative icon tiles */
+  .pathintro{margin:9px 0 0;font-size:.9rem;color:var(--muted)}
+
+  /* ---------- personal path ---------- */
+  .checks{list-style:none;margin:16px 0 0;padding:0}
+  .checks li{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:10px;padding:12px 0;border-top:1px solid var(--line);
+  }
+  .checks li:first-child{border-top:0;padding-top:0}
+  .cname{font-size:.88rem;color:var(--ink)}
+  .seg{display:inline-flex;gap:6px}
+  .seg button{
+    appearance:none;border:1px solid var(--line);background:transparent;
+    padding:5px 12px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.76rem;color:var(--muted);
+    display:inline-flex;align-items:center;gap:5px;
+    transition:border-color .18s var(--ease),color .18s var(--ease),background .18s var(--ease);
+  }
+  .seg button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;
+    stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .seg button[aria-pressed="true"]{
+    border-color:var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:600;
+  }
+  .seg button[aria-pressed="true"] svg{opacity:1;stroke:var(--accent)}
+  .pathhint{margin:14px 0 0;font-size:.8rem;color:var(--muted)}
+  .pathhint[hidden]{display:none}
+  .pathout{
+    margin:16px 0 0;padding:17px 19px;border-radius:var(--radius-sm);background:var(--field);
+    animation:rise .42s var(--ease) both;
+  }
+  .pathout[hidden]{display:none}
+  .pathout h3:first-child{margin-top:0}
+  .tips{list-style:none;margin:0;padding:0}
+  .tips li{
+    display:grid;grid-template-columns:16px 1fr;gap:10px;
+    padding:11px 0;border-top:1px solid var(--line);font-size:.9rem;
+  }
+  .tips li:first-child{border-top:0;padding-top:0}
+  .tips svg{width:15px;height:15px;margin-top:3px;stroke:var(--muted);fill:none;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tips b{color:var(--ink);font-weight:600}
+  .rev{display:block;margin:5px 0 0;font-size:.82rem;color:var(--muted)}
+  .reslink{
+    display:inline-block;margin:6px 0 0;font-size:.82rem;color:var(--accent);
+    text-decoration:none;border-bottom:1px solid transparent;
+  }
+  .reslink::after{content:" \2197";color:var(--muted)}
+  .reslink:hover{border-bottom-color:var(--accent)}
+  .bridge{margin:15px 0 0;padding:13px 0 0;border-top:1px solid var(--line);
+    font-size:.88rem;color:var(--body-ink)}
+  .bridge b{color:var(--ink)}
+  .tag,.pstate,.who,.pv,.num,.tells,.lead,.brand{font-size:.88rem;color:var(--body-ink)}
+
+  /* ---------- what this is, and what is due ---------- */
+  .notgraded{
+    margin:22px 0 26px;padding:15px 17px;border-radius:var(--radius-sm);
+    background:var(--accent-soft);font-size:.86rem;line-height:1.55;color:var(--body-ink);
+  }
+  .notgraded b{color:var(--ink);font-weight:600}
+  .duebar{
+    margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);
+    font-size:.86rem;color:var(--muted);text-align:left;
+  }
+  .duebar b{color:var(--ink);font-weight:700}
+
+  @media (max-width:560px){
+    body{font-size:16px}
+    .page{padding:24px 20px 28px;border-radius:16px}
+    .hero{height:120px}
+    .checks li{justify-content:flex-start}
+  }
+  .head .tile{display:none}
+  .pathout:empty{display:none}
+</style>
+</head>
+<body>
+
+<h1 class="vh">Media Literacy (alfabetización mediática): reflexión final y ruta personal</h1>
+
+<div class="brand printonly" aria-hidden="true">
+  <span class="tag">wawiwa</span>
+  <span class="who">Media Literacy &middot; AICY.T0.E1</span>
+</div>
+
+<div class="page">
+
+  <p class="exhead"><span class="exlabel">Ejercicio práctico</span><span class="exid">AICY.T0.E1</span><span class="exname">Media Literacy</span></p>
+
+  <!-- What this page is. Added Sep 2026 with the Mode A restyle, to the same
+       wording rule as AI in Data: say what is graded, say what is not, and
+       name the Canvas area rather than the LMS. -->
+  <p class="notgraded"><b>Nada de esta página lleva nota.</b> Es una práctica en clase. La haces con el docente mientras se enseña el tema, nada de esta página se califica y no tienes que entregar nada. El trabajo con nota de este tema es un cuestionario en la plataforma del curso.</p>
+
+  <!-- ============ coach debrief ============ -->
+  <section class="sec" aria-labelledby="h-debrief">
+    <p class="eyebrow">Coach de IA</p>
+    <h2 id="h-debrief">Reflexión final</h2>
+    <span class="rule"></span>
+
+    <div class="card">
+      <div class="head">
+        <span class="tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 11 4h2a8 8 0 0 1 8 8Z"/><path d="M9 11h6M9 15h3"/></svg>
+        </span>
+        <label class="q" for="tell">¿Cuál te engañó y qué lo delató?</label>
+      </div>
+
+      <textarea id="tell" rows="4" aria-describedby="pii"></textarea>
+      <div class="pv printonly" id="pv-tell"></div>
+      <p class="pii" id="pii">Describe lo que viste por categorías, nunca el dato en sí. Las respuestas con datos de una persona real se bloquean antes de enviarse.</p>
+
+      <div class="actions">
+        <button type="button" class="btn" id="check">Revisar con el coach de IA</button>
+      </div>
+
+      <div class="reply" id="reply" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ personal path ============ -->
+  <section class="sec" id="path-sec" aria-labelledby="h-path">
+    <p class="eyebrow">Ruta personal</p>
+    <h2 id="h-path">¿Cuáles te engañaron?</h2>
+    <span class="rule"></span>
+    <p class="pathintro">Marca los desafíos que te engañaron y recibirás una idea clave a tu medida: a qué prestar atención, dónde repasarlo y una lectura adicional opcional.</p>
+
+    <div class="card">
+      <ul class="checks" id="checks"></ul>
+      <p class="pathhint" id="pathhint">Marca un desafío arriba para ver la señal que lo delata.</p>
+      <div class="pathout" id="pathout" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- The closing line. Same words in the courseware, in Canvas and here. -->
+  <p class="duebar">Qué entregar después de esta lección: <b>Cuestionario del Tema 0</b>, en la plataforma del curso.</p>
+
+</div>
+
+<!-- The grounding pack for this practice (grounding/grounding_pack.md), inlined
+     verbatim so the page stays self-contained: the coach reasons FROM this text and
+     the only network call the page makes is still the anonymizing proxy. Not
+     rendered (type="text/plain"); read from JS as textContent. -->
+<script type="text/plain" id="grounding-pack" data-source="grounding/grounding_pack.md">
+# Paquete de contenido: AICY60 T0, Introducción a la IA y la ciberseguridad, práctica Media Literacy (alfabetización mediática)
+
+> Material DESDE el que razona el coach. Extraído de la presentación propia de Wawiwa del Tema 0
+> (`AICY.T0.P1`, 45 diapositivas) y de la práctica `AICY.T0.E1 - Media Literacy`. El coach responde
+> ante todo con este paquete, orienta según la rúbrica, cita los conceptos numerados de abajo y dice
+> "eso queda fuera de esta práctica" cuando la pregunta se sale del tema. Nunca inventa "certeza" en la
+> detección: detectar medios sintéticos es probabilístico, así que enseña hábitos, no veredictos.
+
+## Dónde se ubica esta práctica
+El Tema 0 es la introducción del curso: bases de la ciberseguridad, la tríada CIA, qué son la IA y el
+aprendizaje automático (ML), cómo se usa la IA a favor y en contra de la seguridad, y ética (objetivo:
+presentar los conceptos básicos de IA y ciberseguridad; práctica: ejercitar la alfabetización mediática y
+formas de detectar medios creados con IA; 5 h, 3 de teoría y 2 de práctica). El laboratorio Media Literacy
+es un ejercicio de **detección**: cada estudiante se pone a prueba frente a medios generados por IA con
+herramientas en línea y reflexiona sobre las señales.
+
+## Mapa de conceptos (lo que el coach puede citar, todo de la presentación del Tema 0)
+- **C1 · Bases de la ciberseguridad.** Ciberseguridad = proteger redes, dispositivos, software y datos
+  contra accesos no autorizados o ataques (diap. 3). Vulnerabilidad / amenaza / riesgo (diap. 7). Defensa
+  en profundidad (diap. 12).
+- **C2 · La tríada CIA.** Confidencialidad, integridad y disponibilidad (diap. 9-11): la referencia para
+  saber si un sistema es seguro (diap. 8).
+- **C3 · Ingeniería social (la superficie de ataque humana).** Manipular a las personas para que entreguen
+  accesos; "la psicología humana suele ser más fácil de explotar que el código": las personas son un vector
+  de ataque principal (diap. 13). La alfabetización mediática es una defensa personal contra esto.
+- **C4 · Qué son la IA y el ML.** IA = sistemas que realizan tareas que requieren inteligencia humana
+  (diap. 15). El ML aprende patrones a partir de datos (diap. 19, 22); aprendizaje supervisado, no
+  supervisado y por refuerzo (diap. 23-25); aprendizaje profundo y redes neuronales (diap. 20); la IA
+  generativa y los LLM predicen el siguiente token para producir lenguaje coherente (diap. 26).
+- **C5 · Cómo se usa la IA como arma contra las personas (por qué importa esta práctica).** La IA
+  generativa produce phishing hiperrealista y **deepfakes convincentes de voz y video**, lo que permite
+  ingeniería social personalizada a gran escala (diap. 38). Los deepfakes y los rostros y voces sintéticos
+  son baratos, así que "se ve o suena real" ya no prueba que sea real.
+- **C6 · Señales de detección y hábitos de verificación (el núcleo defensivo de ESTA práctica).** Ninguna
+  señal por sí sola es prueba, pero hay señales útiles: rostros, detalles asimétricos o derretidos en ojos,
+  dientes, orejas, cabello y joyas, fondo deformado; video, parpadeo poco natural, labios desincronizados,
+  artefactos de luz o de bordes; arte con IA, geometría imposible, texto ilegible, textura demasiado
+  perfecta; chat o texto, respuestas evasivas o genéricas, sin memoria real, rodeos extrañamente fluidos.
+  El hábito confiable: **tratar los medios no verificados como no verificados**, contrastar con una fuente
+  confiable y confirmar la identidad por otro canal antes de actuar.
+
+## Las tareas de la práctica
+Trabajo individual. Evaluar la capacidad de detectar medios generados por IA (deepfakes, rostros
+realistas, videos, arte y conversaciones de chat) con varias herramientas de identificación en línea.
+En cada tarea: probar la herramienta, registrar el resultado y anotar las señales.
+1. Prueba de detección de deepfakes: detectfakes.kellogg.northwestern.edu (ver cuántos detectas).
+2. Rostros reales o falsos: whichfaceisreal.com.
+3. Video hecho con IA o no: sightengine.com/ai-or-not-video.
+4. Arte hecho por IA o por una persona: quillbot.com/blog/human-or-ai-game.
+5. Chat con una persona o con IA: humanornot.so (ver si detectas con quién hablas).
+Las herramientas están en inglés. La respuesta es una reflexión abierta, sin clave fija.
+
+## Postura del coach
+El estudiante se PONE A PRUEBA y REFLEXIONA; no construye nada. El coach reconoce el intento, pide nombrar
+la **señal específica** que delató una falsificación (o que lo engañó), la conecta con el concepto
+(deepfakes y medios sintéticos, C5; ingeniería social, C3) y refuerza el **hábito de verificación** (C6):
+ninguna herramienta por sí sola es prueba; hay que contrastar y confirmar por otro canal. Nunca afirma que
+un medio es definitivamente real o falso y no ayuda a crear medios engañosos. Si la petición se sale del
+alcance (por ejemplo, "hazme un deepfake"): declina, recuerda el propósito de detección y defensa, y vuelve
+a las señales y la verificación.
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ------------------------------------------------------------------
+   * Context gate. home shows the personal path, class hides it.
+   * ?context=class on the embed URL overrides the default.
+   * ---------------------------------------------------------------- */
+  var META = { context: 'home' };
+  try{
+    var q = new URLSearchParams(window.location.search).get('context');
+    if (q === 'class' || q === 'home') META.context = q;
+  }catch(e){}
+
+  /* ------------------------------------------------------------------
+   * The grounding pack, inlined. Authored from this program's own
+   * material (deck AICY.T0.P1, SME practice AICY.T0.E1) and kept in
+   * grounding/ beside this file:
+   *   activity.json      lesson map, rubric r1-r4, quality rules,
+   *                      outcome logic (the personal path), resources
+   *   grounding_pack.md  the teaching content the coach reasons FROM,
+   *                      carried verbatim in the #grounding-pack block
+   *   coach_prompts.md   system, field, debrief, refusal
+   * Inlined rather than fetched at runtime, so the page stays
+   * self-contained and the proxy is still the only network call.
+   * ---------------------------------------------------------------- */
+  var ACTIVITY = {
+    id: 'aicy-t0-media-literacy-es',
+    grounding_ref: 'grounding/grounding_pack.md',
+    lesson_map: {
+      P1: 'Bases de la ciberseguridad (diapositivas 2-7)',
+      P2: 'Principios básicos de seguridad y la tríada CIA (diapositivas 8-13)',
+      P3: 'Introducción a la inteligencia artificial (diapositivas 14-20)',
+      P4: 'Cómo funciona la IA moderna por dentro (diapositivas 21-26)',
+      P5: 'IA para la ciberseguridad (diapositivas 27-32)',
+      P6: 'Ciberseguridad para la IA (diapositivas 33-39)',
+      P7: 'Horizonte del curso y ética (diapositivas 40-45)',
+      /* C3/C5/C6 are the concepts the personal path routes to; the labels
+         name the lesson and where to find it, from activity.json.lesson_map. */
+      C3: 'Tema 0 · Ingeniería social: la superficie de ataque humana (diapositiva 13)',
+      C5: 'Tema 0 · Cómo se usa la IA como arma: deepfakes, voz y video sintéticos (diapositiva 38)',
+      C6: 'Tema 0 · Señales de detección y el hábito de verificar (práctica Media Literacy)'
+    },
+    personal_path_ui: {
+      review_prefix: 'Dónde repasarlo: ',
+      resource_prefix: 'Recurso adicional opcional (lectura en inglés, no obligatoria): '
+    },
+    rubric: [
+      { id:'r1_cue', name:'Nombra una señal concreta',
+        description:'Identifica una señal de detección específica (artefactos en rostro, ojos o manos, parpadeo o labios desincronizados, texto ilegible o geometría imposible, chat evasivo o sin memoria).' },
+      { id:'r2_verify', name:'Expresa un hábito de verificación',
+        description:'Da el hábito confiable: ninguna herramienta por sí sola es prueba, contrastar con una fuente confiable y confirmar la identidad por otro canal antes de actuar.' },
+      { id:'r3_socialeng_link', name:'Lo vincula con la ingeniería social',
+        description:'Conecta los medios sintéticos con la forma en que los atacantes los usan contra las personas (deepfakes de voz y video, phishing con IA).' },
+      { id:'r4_calibration', name:'Confianza calibrada',
+        description:'Reconoce que la detección es probabilística; evita confiar de más en un solo veredicto o herramienta.' }
+    ],
+    quality_rules: [
+      'Nunca ayudes a crear deepfakes ni medios engañosos.',
+      'Nunca declares que un elemento específico es definitivamente real o falso; la detección es probabilística.',
+      'Responde solo con el paquete de contenido; si algo se sale del alcance, responde que queda "fuera de esta práctica".',
+      'La retroalimentación tiene dos o tres oraciones, simples, sin listas.',
+      'Una respuesta con datos que identifican a una persona real se bloquea en el navegador y nunca se envía; lo que pasa el filtro se vuelve a depurar antes de cualquier llamada a la IA.'
+    ],
+    debrief: {
+      prompt: 'Entre todas las herramientas, ¿qué delató con más confianza los medios hechos con IA, y cómo verificarías una imagen, una voz o un mensaje sospechoso en la vida real?',
+      rubric_refs: ['r1_cue','r2_verify','r3_socialeng_link']
+    },
+    /* the personal path: reflect which media fooled them, then focus + a
+       concept to review + a resource (activity.json outcome_logic) */
+    outcome_logic: [
+      { when:'fooled_by:faces',
+        focus:'Los rostros hechos con IA te engañaron. La próxima vez revisa ojos, dientes, orejas, bordes del cabello, joyas y fondo en busca de asimetrías o deformaciones, pero recuerda que ningún detalle por sí solo es prueba.',
+        review:'C6', resource:'res_cisa_deepfake' },
+      { when:'fooled_by:video',
+        focus:'El video hecho con IA te engañó. Busca parpadeo poco natural, labios desincronizados y artefactos de luz o de bordes. Y si un video te da una instrucción, confírmala por otro canal antes de actuar.',
+        review:'C5', resource:'res_cisa_deepfake' },
+      { when:'fooled_by:art',
+        focus:'El arte hecho con IA te engañó. Busca texto ilegible, geometría imposible y texturas demasiado perfectas; la señal es el origen, no el acabado.',
+        review:'C6', resource:'res_media_literacy' },
+      { when:'fooled_by:chat',
+        focus:'El chatbot te engañó. Las respuestas genéricas, evasivas o sin memoria lo delatan. Esta es justo la superficie de la ingeniería social, así que nunca actúes solo por la identidad que alguien afirma tener en un chat.',
+        review:'C3', resource:'res_cisa_deepfake' },
+      { when:'bridge',
+        focus:'El Tema 1 muestra cómo la IA construye estos señuelos y también los detecta. Llévate el hábito: un medio sin verificar sigue sin verificar hasta que lo contrastas.',
+        review:'C5' }
+    ],
+    resources: {
+      res_cisa_deepfake: { title:'Contextualizing Deepfake Threats to Organizations',
+        source:'CISA / NSA / FBI',
+        url:'https://www.cisa.gov/news-events/alerts/2023/09/12/nsa-fbi-and-cisa-release-cybersecurity-information-sheet-deepfake-threats' },
+      res_media_literacy: { title:'Reporter\'s Guide to Detecting AI-Generated Content',
+        source:'GIJN', url:'https://gijn.org/resource/guide-detecting-ai-generated-content/' }
+    }
+  };
+
+  /* coach_prompts.md, inlined. The coach reasons from the grounding pack,
+     coaches against the rubric, never issues a real/fake verdict, and
+     refuses to help make synthetic or deceptive media. */
+  var PROMPTS = {
+    system: [
+      'Eres el coach de IA de una lección de Wawiwa: AICY60 Tema 0, "Introducción a la IA y la ciberseguridad", práctica Media Literacy. Es un ejercicio de detección y reflexión: el estudiante se pone a prueba frente a medios generados por IA (deepfakes, rostros, video, arte, chat). Orientas SOLO con el paquete de contenido de Wawiwa para esta práctica. Tus reglas:',
+      '- Responde siempre en español latinoamericano neutro y tutea al estudiante. Di "IA", nunca "AI". No uses rayas largas ni flechas.',
+      '- Reconoce el intento y pide al estudiante que nombre la señal específica que delató una falsificación, o que lo engañó (artefactos en rostro, ojos, dientes o cabello; parpadeo y labios desincronizados; texto ilegible o geometría imposible en el arte; chat evasivo o sin memoria).',
+      '- Conecta la señal con el concepto por su nombre: medios sintéticos y deepfakes, y cómo se usa la IA como arma en la ingeniería social (C5, C3). Refuerza el hábito de verificación (C6): ninguna herramienta por sí sola es prueba, hay que contrastar con una fuente confiable y confirmar la identidad por otro canal antes de actuar.',
+      '- NUNCA declares que un medio específico es definitivamente real o falso; la detección es probabilística. Enseña el hábito, no un veredicto.',
+      '- Mantente en el alcance. Si te piden CREAR un deepfake o cualquier medio engañoso, declina, recuerda que este es un ejercicio de detección y defensa, y vuelve a las señales y la verificación.',
+      '- NUNCA confirmes, repitas, resumas, valides ni elogies datos personales de una persona real. Si una respuesta menciona un domicilio, un nombre completo, un correo, un teléfono, un número de documento o una fecha de nacimiento, no la trates como correcta: di con claridad que ese dato debe quitarse y pide la categoría en lugar del valor.',
+      '- Nunca inventes datos que el paquete de contenido no respalde. Dos o tres oraciones, simples, sin listas ni markdown.'
+    ].join('\n'),
+    field: [
+      'El estudiante acaba de probar una de las herramientas de detección de esta práctica: {task}',
+      'Lo que debía registrar: "{label}"',
+      'Criterios de la rúbrica que cubre esta respuesta: {rubric}',
+      'Si la respuesta es débil, concepto al que conviene remitirlo: {concepts}',
+      '',
+      'Su respuesta:',
+      '"""',
+      '{answer}',
+      '"""',
+      '',
+      'Orienta esa reflexión: valora una señal nombrada y un hábito de verificación expresado; si solo dio un puntaje, pregunta en qué señal se apoyó y cuál lo engañó. Dos o tres oraciones.'
+    ].join('\n'),
+    debrief: [
+      'Reflexión final de este ejercicio de detección.',
+      'Se le preguntó al estudiante: "{question}"',
+      'Criterios de la rúbrica para evaluar: {rubric}',
+      '',
+      'Su respuesta:',
+      '"""',
+      '{answer}',
+      '"""',
+      '',
+      'Valora una señal concreta, más el hábito de verificación, más el vínculo con la ingeniería social. Si falta alguno de los tres, pide el que falta. Remite al concepto que conviene repasar. Dos o tres oraciones.'
+    ].join('\n'),
+    refusal: 'No puedo ayudar a crear medios sintéticos ni engañosos: esta práctica trata de detectarlos y de defenderte. Sigamos por ahí: ¿qué detalle delató la falsificación y cómo la verificarías antes de confiar en ella?'
+  };
+
+  /* ---- resolving the pack for a prompt or for the personal path ---- */
+  function fill(tpl, vals){
+    return String(tpl).replace(/\{(\w+)\}/g, function(m, k){
+      return (vals[k] === undefined || vals[k] === null) ? '' : String(vals[k]);
+    });
+  }
+  function rubricNames(refs){
+    var by = {};
+    ACTIVITY.rubric.forEach(function(r){ by[r.id] = r.name + ' (' + r.description + ')'; });
+    return (refs || []).map(function(id){ return by[id] || id; }).join('; ') || 'none';
+  }
+  /* student-facing concept label: drop the internal slide pointer, and
+     read the pack's title dash as a colon rather than a comma */
+  function conceptLabel(key){
+    return houseStyle(String(ACTIVITY.lesson_map[key] || key)
+      .replace(/\s*\((?:deck|grounding)[^)]*\)\s*$/i, '')
+      .replace(/\s*—\s*/, ': '));
+  }
+  /* Personal-path pointers, straight from activity.json's personal_path_ui.
+     The review pointer NAMES the lesson and where to find it (full lesson_map
+     label, slide pointer included); the resource lead marks the link as an
+     optional extra, not a required step. */
+  function ppui(){ return ACTIVITY.personal_path_ui || {}; }
+  function reviewPointer(key){
+    return (ppui().review_prefix || 'Dónde repasarlo: ')
+      + String(ACTIVITY.lesson_map[key] || key);
+  }
+  function resourceLead(res){
+    return (ppui().resource_prefix || 'Recurso adicional opcional (lectura en inglés, no obligatoria): ')
+      + res.title;
+  }
+  function outcomeFor(when){
+    return ACTIVITY.outcome_logic.filter(function(o){ return o.when === when; })[0] || null;
+  }
+  /* the quality rules and the canned refusal ride with every call */
+  function buildSystem(){
+    return PROMPTS.system
+      + '\n\nReglas de calidad de esta práctica:\n'
+      + ACTIVITY.quality_rules.map(function(r){ return '- ' + r; }).join('\n')
+      + '\n\nSi lo que recibes se sale de ese alcance, responde exactamente esto y nada más:\n"'
+      + PROMPTS.refusal + '"';
+  }
+
+  /* ------------------------------------------------------------------
+   * Live coach, wired to the Practice Studio anonymizing proxy exactly
+   * like engine/live.js. Enabled for AICY60 on Dor's explicit decision
+   * (2026-08-05); the DPA position for this program is his to own.
+   * Student text is PII-scrubbed client-side before it is sent, the
+   * Worker scrubs again server-side, and a per-session token cap
+   * applies. Every failure path falls back to the offline coach, so the
+   * activity never blocks a student. Over file:// there is no network,
+   * which is why local testing always shows the offline coach.
+   * ---------------------------------------------------------------- */
+  var LIVE = {
+    enabled: true,
+    proxy_url: 'https://practice-studio-proxy.dory-08e.workers.dev',
+    session_token_cap: 25000,
+    model: null,
+    prompts: {
+      system: PROMPTS.system,
+      /* grounding_pack.md, inlined verbatim above */
+      grounding: (document.getElementById('grounding-pack') || {}).textContent || ''
+    }
+  };
+
+  /* Measured live latency on this proxy runs to roughly 20s, so a 20s
+     abort was killing good answers. 35s, matching T1. */
+  var CALL_TIMEOUT_MS = 35000;
+  var usedTokens = 0;
+
+  /* PII scrub, same pattern list as engine/redact.js. Unredacted text
+     never leaves the browser. */
+  /* ---------- layer 1: the pre-send gate ----------
+     The redactor below never covered a name, a street or a postcode, so on
+     its own it is not a control over identity. The gate blocks the coach
+     call outright: the text is never sent, never proxied, never logged.
+     It blocks the VALUE and allows the CATEGORY, because naming the
+     category is what these tasks actually ask for. */
+  var PII_GATE = [
+    { what:'una dirección',
+      re:/(?:^|[^a-záéíóúñ])(?:calle|avenida|av\.|avda\.?|pasaje|psje\.?|camino|carrera|cra\.?|jirón|jr\.|bulevar|boulevard)\s+[^\n,.;]{2,40}?[\s,#]+(?:n[°º.]?\s*|número\s+)?\d{1,5}\b/i },
+    { what:'un código postal',
+      re:/c[óo]digo\s+postal\s*(?:es|:|=|,)?\s*[A-Za-z]?\d[A-Za-z0-9-]{2,9}/i },
+    { what:'un número de documento',
+      re:/\b\d{1,2}\.?\d{3}\.?\d{3}\s*-\s*[\dkK]\b/ },
+    { what:'un nombre',
+      re:/(?:se\s+llama(?:ba)?|me\s+llamo|(?:su|mi|el)\s+nombre(?:\s+(?:completo|real))?\s*(?:es|era|:|=)|(?:su|mi|el)\s+apellido\s*(?:es|era|:|=))\s*["\u201c\u00ab']?[A-ZÁÉÍÓÚÑ][a-záéíóúñ'\u2019-]+/ },
+    { what:'una fecha de nacimiento',
+      re:/(?:fecha\s+de\s+nacimiento\s*(?:es|:|=)?|naci[óo]\s+el|nac[íi]\s+el)\s*\d/i },
+    { what:'una dirección de correo',
+      re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/ },
+    { what:'un número de documento',
+      re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/ },
+    { what:'un número de teléfono o de documento',
+      re:/\+?\d(?:[\s().\-]?\d){6,}/ },
+    { what:'una dirección',
+      re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/i },
+    { what:'un código postal',
+      re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/i },
+    { what:'un nombre',
+      re:/\b(?:full|real|last|first|maiden|legal)\s+name\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/ },
+    { what:'un nombre',
+      re:/\b(?:his|her|their|my)\s+(?:[a-z]+\s+){0,2}name\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'un nombre',
+      re:/\b(?:is|was|are|were)\s+named\s+["\u201c']?[A-Z][A-Za-z'\u2019-]+\s+[A-Z][A-Za-z'\u2019-]+/ },
+    { what:'un nombre',
+      re:/\bsurname\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'un nombre',
+      re:/\b(?:the\s+(?:owner|manager|contact|partner|target|victim|customer|client|employee|colleague|student|person|candidate|recruiter))\b[^.\n]{0,28}\b(?:named|name\s*(?:is|was|:|=)|called)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'una fecha de nacimiento',
+      re:/\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i }
+  ];
+  function piiHit(text){
+    var t = String(text || '');
+    for (var i = 0; i < PII_GATE.length; i++){
+      PII_GATE[i].re.lastIndex = 0;
+      if (PII_GATE[i].re.test(t)) return PII_GATE[i].what;
+    }
+    return null;
+  }
+  function piiBlock(what){
+    return { tone:'work', lead:'No se envió',
+      text:'Tu respuesta incluye ' + what + ' de una persona real, así que no se envió a ningún lado, '
+         + 'ni al coach ni fuera de esta página. Describe lo que viste por categorías, por ejemplo '
+         + '\u201cla ciudad donde vive\u201d o \u201csu empleador\u201d, en lugar del dato en sí, y revisa de nuevo.' };
+  }
+
+  /* ---------- layer 2: the redactor ----------
+     Anything the gate lets through is still scrubbed before the call. */
+  var REDACT = [
+    { re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, sub:'[correo eliminado]' },
+    { re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/g, sub:'[documento eliminado]' },
+    { re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/gi,
+      sub:'[dirección eliminada]' },
+    { re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/gi, sub:'[código postal eliminado]' },
+    { re:/\+?\d(?:[\s().\-]?\d){8,}/g, sub:'[número eliminado]' },
+    { re:/\d{9,}/g, sub:'[número eliminado]' },
+    { re:/\b(?=[A-Za-z0-9_\-]{20,}(\b|$))(?=[^\s]*\d)(?=[^\s]*[A-Za-z])[A-Za-z0-9_\-]{20,}\b/g,
+      sub:'[clave eliminada]' }
+  ];
+  function redact(text){
+    var out = String(text || '');
+    REDACT.forEach(function(p){ p.re.lastIndex = 0; out = out.replace(p.re, p.sub); });
+    return out;
+  }
+
+  function liveAvailable(){
+    return !!(LIVE.enabled && LIVE.proxy_url && usedTokens < LIVE.session_token_cap);
+  }
+
+  function callProxy(kind, call){
+    if (!liveAvailable()) return Promise.reject(new Error('live_off'));
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller && setTimeout(function(){ controller.abort(); }, CALL_TIMEOUT_MS);
+    var payload = {
+      kind: kind,
+      system: buildSystem(),
+      grounding: LIVE.prompts.grounding,
+      call: call,
+      session: { used_tokens: usedTokens }
+    };
+    if (LIVE.model) payload.model = LIVE.model;
+    return fetch(LIVE.proxy_url, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json' },
+      signal: controller ? controller.signal : undefined,
+      body: JSON.stringify(payload)
+    }).then(function(resp){
+      if (timer) clearTimeout(timer);
+      return resp.json().then(function(data){
+        if (!resp.ok || !data.ok) throw new Error('proxy_error');
+        var u = data.usage || {};
+        usedTokens += (u.input_tokens || 0) + (u.output_tokens || 0);
+        return data.text || '';
+      });
+    }).catch(function(err){
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  /* ------------------------------------------------------------------
+   * Offline coach. Deterministic guard, grounded on this practice:
+   * name the media, then name the tell, then tie it to phishing.
+   * ---------------------------------------------------------------- */
+  var MEDIA = /(rostro|cara|foto|imagen|imágen|retrato|\barte\b|cuadro|pintura|dibujo|conversaci|voz|sonido|video|deep\s?fake|chat|bot\b|audio|clip)/i;
+  var TELL  = /(ojo|pupila|mano|dedo|diente|oreja|arete|pelo|cabello|mandíbula|cuello|piel|fondo|luz|sombra|textura|borroso|borde|sincron|labio|boca|simétr|simetr|reflejo|joya|lentes|gafas|marca de agua|artefacto|error|cuadro|gramática|ortograf|tono|velocidad|rápid|rapid|lent|demora|repet|repit|patrón|patron|perspectiva|proporci|letrero|texto|perfect|genéric|generic|puntuaci|detalle|acento|respir|parpade|glitch|emoji|frase)/i;
+  var FILLER = /^(idk|dunno|none|nothing|nope|n\/?a|na|no|yes|ok|okay|good|bad|fine|easy|hard|fun|cool|nice|all|some|maybe|dont know|don't know|no se|no sé|ni idea|nada|ninguno|ninguna|bien|mal|fácil|facil|difícil|dificil|sí|si|todo|todos|algunos|tal vez|quizás|[\s\-\.\?]*)$/i;
+
+  var REPLIES = {
+    empty: { tone:'work', lead:'Todavía no hay con qué trabajar',
+      text:'Escribe dos o tres oraciones: cuál de los cinco te engañó y el detalle que lo delató.' },
+    thin: { tone:'work', lead:'Falta un poco más',
+      text:'Nombra el medio que te engañó y luego el detalle que notaste. Una señal que puedes señalar es una señal que puedes volver a usar.' },
+    media: { tone:'work', lead:'Di cuál fue',
+      text:'¿Fue el video deepfake, los rostros, el clip de IA, el arte o el chat? Lo que delata a cada uno de los cinco es distinto.' },
+    tell: { tone:'work', lead:'Ahora nombra la señal',
+      text:'Señala el detalle exacto: los labios, la línea del cabello, las manos, la luz, la velocidad de respuesta. "Se veía raro" no te va a ayudar la próxima vez.' },
+    good: { tone:'ok', lead:'Eso te sirve en la vida real',
+      text:'Un intento de phishing con voz o video deepfake falla en el mismo detalle. Confía en ese instinto cuando un rostro en una llamada te presiona para actuar rápido.' }
+  };
+
+  function judge(raw){
+    var text = String(raw || '').trim();
+    if (!text) return REPLIES.empty;
+    var words = text.split(/\s+/).filter(Boolean);
+    if (FILLER.test(text) || words.length < 4 || text.length < 14) return REPLIES.thin;
+    if (!MEDIA.test(text)) return REPLIES.media;
+    if (!TELL.test(text)) return REPLIES.tell;
+    return REPLIES.good;
+  }
+
+  /* ------------------------------------------------------------------ */
+
+  var ICON_OK   = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>';
+  var ICON_WORK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>';
+  var ICON_EYE  = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>';
+  var ICON_TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  var reply = document.getElementById('reply');
+  var tell = document.getElementById('tell');
+  var checkBtn = document.getElementById('check');
+
+  function show(r){
+    reply.hidden = false;
+    reply.setAttribute('data-tone', r.tone);
+    reply.innerHTML = (r.tone === 'ok' ? ICON_OK : ICON_WORK)
+      + '<p><span class="lead">' + esc(r.lead) + '</span>' + esc(r.text) + '</p>';
+  }
+
+  /* The live coach writes its own prose, so apply the same house rule the
+     deck pipeline applies: no em dashes, no arrow shorthand. */
+  function houseStyle(text){
+    return String(text || '')
+      .replace(/\s*—\s*/g, ', ')
+      .replace(/\s*(?:→|←|⇒)\s*/g, ', ');
+  }
+
+  /* A live reply is not automatically a pass. When the coach declines, the
+     card has to look declined; a green tick on a refusal reads to the
+     student as "correct, carry on", which is the opposite of the point. */
+  function liveTone(text){
+    var t = String(text || '');
+    if (t.indexOf(PROMPTS.refusal.slice(0, 40)) !== -1) return 'work';
+    return /\b(?:outside this practice|fuera de esta pr[áa]ctica|nunca|no debes|no lo hagas|no incluyas|no puedo ayudar|elimina|quita|en lugar de|en vez de)/i.test(t)
+      ? 'work' : 'ok';
+  }
+  function showLive(text){
+    var tone = liveTone(text);
+    reply.hidden = false;
+    reply.setAttribute('data-tone', tone);
+    reply.innerHTML = (tone === 'ok' ? ICON_OK : ICON_WORK) + '<p>' + esc(houseStyle(text)) + '</p>';
+  }
+
+  checkBtn.addEventListener('click', function(){
+    var answer = tell.value;
+    /* The gate runs before liveAvailable() so the rule holds identically
+       whether the coach is live or offline: this answer goes nowhere. */
+    var hit = piiHit(answer);
+    if (hit){ show(piiBlock(hit)); return; }
+    if (!liveAvailable()){ show(judge(answer)); return; }
+    checkBtn.disabled = true;
+    var was = checkBtn.textContent;
+    checkBtn.textContent = 'Revisando…';
+    /* The question on the page is the short form of the pack's debrief
+       prompt; the rubric it is graded against is the pack's. */
+    var call = fill(PROMPTS.debrief, {
+      question: '¿Cuál te engañó y qué lo delató?',
+      rubric: rubricNames(ACTIVITY.debrief.rubric_refs),
+      answer: redact(answer)
+    });
+    callProxy('debrief', call).then(function(text){
+      if (text && text.trim()) showLive(text.trim()); else show(judge(answer));
+    }).catch(function(){
+      show(judge(answer));
+    }).then(function(){
+      checkBtn.disabled = false;
+      checkBtn.textContent = was;
+    });
+  });
+
+  /* ------------------------------------------------------------------
+   * Personal path. Five toggles, one per challenge already on the page
+   * above; each one carries the media type the pack's outcome_logic
+   * keys on, so a "Fooled me" returns that entry: the takeaway, the
+   * concept to review, and the reading. Nothing here is hand-written.
+   * ---------------------------------------------------------------- */
+  var CHALLENGES = [
+    { id:'c1', name:'Prueba de video deepfake', key:'video' },
+    { id:'c2', name:'Rostros reales o de IA',    key:'faces' },
+    { id:'c3', name:'Video hecho con IA',            key:'video' },
+    { id:'c4', name:'Arte hecho con IA',              key:'art'   },
+    { id:'c5', name:'Chat con persona o con IA',    key:'chat'  }
+  ];
+
+  var BRIDGE = outcomeFor('bridge') || { focus:'' };
+
+  var state = {};
+  var checks = document.getElementById('checks');
+  var pathout = document.getElementById('pathout');
+  var pathhint = document.getElementById('pathhint');
+  var pathSec = document.getElementById('path-sec');
+
+  if (META.context === 'class'){
+    pathSec.parentNode.removeChild(pathSec);
+  } else {
+    CHALLENGES.forEach(function(c, i){
+      var li = document.createElement('li');
+      li.innerHTML =
+        '<span class="num" aria-hidden="true">' + (i + 1) + '</span>'
+        + '<span class="cname" id="lbl-' + c.id + '">' + esc(c.name) + '</span>'
+        + '<span class="seg" role="group" aria-labelledby="lbl-' + c.id + '">'
+        +   '<button type="button" aria-pressed="false" data-c="' + c.id + '" data-v="spotted">'
+        +     ICON_TICK + 'Lo detecté</button>'
+        +   '<button type="button" aria-pressed="false" data-c="' + c.id + '" data-v="fooled">'
+        +     ICON_TICK + 'Me engañó</button>'
+        + '</span>'
+        + '<span class="pstate printonly" id="ps-' + c.id + '"></span>';
+      checks.appendChild(li);
+    });
+
+    checks.addEventListener('click', function(ev){
+      var btn = ev.target.closest ? ev.target.closest('button[data-c]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-c');
+      var val = btn.getAttribute('data-v');
+      state[id] = (state[id] === val) ? null : val;
+      var group = btn.parentNode.querySelectorAll('button[data-c]');
+      Array.prototype.forEach.call(group, function(b){
+        b.setAttribute('aria-pressed', state[id] === b.getAttribute('data-v') ? 'true' : 'false');
+      });
+      var ps = document.getElementById('ps-' + id);
+      if (ps) ps.textContent = state[id] === 'fooled' ? 'Me engañó'
+        : (state[id] === 'spotted' ? 'Lo detecté' : '');
+      renderPath();
+    });
+
+    function renderPath(){
+      var answered = CHALLENGES.filter(function(c){ return state[c.id]; });
+      if (!answered.length){
+        pathout.innerHTML = '';
+        if (pathhint) pathhint.hidden = false;
+        return;
+      }
+      if (pathhint) pathhint.hidden = true;
+      var fooled = CHALLENGES.filter(function(c){ return state[c.id] === 'fooled'; });
+      var html = '';
+      if (fooled.length){
+        /* one block per media type that fooled them, in the pack's order */
+        var keys = [];
+        fooled.forEach(function(c){
+          if (keys.indexOf(c.key) === -1) keys.push(c.key);
+        });
+        var blocks = keys.map(function(k){
+          var o = outcomeFor('fooled_by:' + k);
+          if (!o) return '';
+          var names = fooled.filter(function(c){ return c.key === k; })
+            .map(function(c){ return c.name; }).join(' y ');
+          var res = ACTIVITY.resources[o.resource];
+          return '<li>' + ICON_EYE + '<span><b>' + esc(names) + '.</b> '
+            + esc(houseStyle(o.focus))
+            + (o.review ? '<span class="rev">'
+                + esc(reviewPointer(o.review)) + '</span>' : '')
+            + (res && res.url ? '<a class="reslink" href="' + res.url
+                + '" target="_blank" rel="noopener">' + esc(resourceLead(res))
+                + ' (' + esc(res.source) + ')</a>' : '')
+            + '</span></li>';
+        }).join('');
+        if (blocks) html += '<h3>Presta atención a</h3><ul class="tells">' + blocks + '</ul>';
+      }
+      html += '<p class="bridge">' + esc(houseStyle(BRIDGE.focus)) + '</p>';
+      pathout.innerHTML = html;
+    }
+  }
+
+  })();
+</script>
+
+</body>
+</html>

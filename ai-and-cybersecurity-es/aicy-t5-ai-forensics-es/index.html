@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI Forensics | AICY.T5.E1</title>
+<style>
+  /* ==================================================================
+     AICY60 practice — the light in-class design, Mode A.
+     Mode A of the wawiwa-reflection-practice format: the visual language
+     only. Structure, task order and every word of the SME's instructions
+     are unchanged from the previous version of this file. Nothing below
+     this comment changes what the page says, only how it looks.
+
+     The one behavioural change: the PDF export is gone. A page that tells
+     a student nothing is handed in must not offer them a report to save.
+     Dropping it also drops the vendored jsPDF, ~306KB.
+
+     No page ground. body is transparent, the card floats, so whatever
+     space the host Rise block leaves around the embed takes the host's
+     own colour and the empty box above and below disappears. This is the
+     fix; padding is not.
+     ================================================================== */
+  :root{
+    /* one accent, taken from the course's own Rise theme turquoise
+       (#5AB3AA), darkened only as far as contrast requires */
+    --accent:#3E9B93;
+    --accent-soft:#E8F3F1;
+    --ink:#17201F;
+    --body-ink:#3A4644;
+    --muted:#7C8A88;
+    --line:#E2EAE9;
+    --field:#F1F6F5;
+    --card:#FFFFFF;
+    --shadow:0 1px 2px rgba(23,32,31,.04), 0 14px 40px rgba(23,32,31,.07);
+    --radius:20px;
+    --radius-sm:14px;
+    --font:'Assistant',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --accent:#5CC9BE; --accent-soft:#1E2E2C;
+      --ink:#EDF3F2; --body-ink:#C6D2D0; --muted:#8FA09D;
+      --line:#293533; --field:#141C1B; --card:#18211F;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 40px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:transparent;color:var(--body-ink);
+    font-family:var(--font);font-size:16.5px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .printonly{display:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* one motion only: 8px rise plus fade */
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .page>*{animation:rise .42s var(--ease) both}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+
+  /* ---------- the floating card ---------- */
+  .page{
+    max-width:588px;margin:0 auto;padding:30px 30px 34px;
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    animation:none;
+  }
+
+  /* ---------- the one label line, folded into the card ---------- */
+  .exhead{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;
+    margin:0 0 22px;padding:0 0 15px;border-bottom:1px solid var(--line);
+  }
+  .exhead .exlabel{
+    font-size:.64rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .exhead .exid{font-size:.8rem;font-weight:700;color:var(--ink);letter-spacing:.01em}
+  .exhead .exname{font-size:.8rem;font-weight:400;color:var(--muted)}
+  .exhead .exname::before{content:"\00b7";margin-right:9px;color:var(--line)}
+
+  /* ---------- scenario image ---------- */
+  .hero{
+    display:block;width:100%;height:150px;object-fit:cover;object-position:50% 68%;
+    border-radius:var(--radius-sm);margin:0 0 22px;
+  }
+
+  /* ---------- the brief ---------- */
+  .brief{margin:0 0 26px}
+  .brief p{margin:0;color:var(--body-ink)}
+  .teams{
+    display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;
+    font-size:.74rem;font-weight:600;letter-spacing:.02em;color:var(--muted);
+  }
+  .teams svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- the tasks ---------- */
+  .tasks{list-style:none;counter-reset:t;margin:0;padding:0}
+  .task{
+    counter-increment:t;display:grid;grid-template-columns:26px 1fr;gap:14px;
+    padding:20px 0;border-top:1px solid var(--line);
+  }
+  .task:first-child{border-top:0;padding-top:0}
+  .tile{
+    width:26px;height:26px;border-radius:50%;background:var(--field);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.76rem;font-weight:700;color:var(--muted);
+  }
+  .tile::before{content:counter(t)}
+  .task .body{min-width:0}
+  .instr{margin:2px 0 0;color:var(--body-ink)}
+
+  /* ---------- link chips ---------- */
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 13px;border:1px solid var(--line);border-radius:999px;
+    font-size:.8rem;color:var(--ink);text-decoration:none;background:transparent;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .chip:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .chip svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- fields ---------- */
+  .lbl,.q{
+    display:block;margin:16px 0 8px;
+    font-size:.86rem;font-weight:600;color:var(--ink);
+  }
+  textarea{
+    display:block;width:100%;padding:13px 15px;
+    border:1px solid transparent;border-radius:var(--radius-sm);background:var(--field);
+    font:inherit;font-size:.95rem;color:var(--ink);resize:vertical;
+    transition:border-color .18s var(--ease);
+  }
+  textarea:focus{border-color:var(--accent);outline:none}
+  .pii{margin:9px 0 0;font-size:.76rem;line-height:1.5;color:var(--muted)}
+
+  /* ---------- buttons ---------- */
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:13px 0 0}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:transparent;
+    padding:9px 19px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.84rem;font-weight:600;color:var(--ink);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .btn.sm{padding:7px 16px;font-size:.8rem}
+  .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round}
+  .saved{
+    display:none;align-items:center;gap:5px;font-size:.76rem;color:var(--muted);
+  }
+  .saved.on{display:inline-flex}
+  .saved svg{width:13px;height:13px;stroke:var(--accent);fill:none;stroke-width:2.2;
+    stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- the coach reply ---------- */
+  .reply{
+    margin:14px 0 0;padding:15px 17px;border-radius:var(--radius-sm);
+    background:var(--field);font-size:.93rem;color:var(--body-ink);
+    animation:rise .42s var(--ease) both;
+  }
+  .reply[hidden]{display:none}
+  .reply p{margin:0 0 9px}
+  .reply p:last-child{margin:0}
+  .reply b,.reply strong{color:var(--ink);font-weight:600}
+  /* the coach reply icon: sized, so it does not fill the card (fix 28 Sep 2026) */
+  .reply:not([hidden]){display:flex;align-items:flex-start;gap:10px}
+  .reply>svg{flex:0 0 16px;width:16px;height:16px;margin-top:4px;fill:none;stroke:var(--muted);
+    stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .reply[data-tone="ok"]>svg{stroke:var(--accent)}
+  .reply .lead{font-weight:600;color:var(--ink);margin-right:6px}
+  .reply .lead::after{content:"."}
+
+  /* ---------- sections ---------- */
+  .sec{margin:34px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+  .eyebrow{
+    margin:0 0 6px;font-size:.64rem;font-weight:700;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--accent);
+  }
+  h2{margin:0;font-size:1.06rem;line-height:1.35;font-weight:700;color:var(--ink);
+    letter-spacing:-.01em}
+  h3{margin:18px 0 9px;font-size:.86rem;font-weight:700;color:var(--ink);
+    letter-spacing:.01em}
+  .rule{display:none}                 /* hierarchy comes from weight, not rules */
+  .card{margin:16px 0 0}
+  .card .head{display:block}
+  .itile{display:none}                /* one accent, no decorative icon tiles */
+  .pathintro{margin:9px 0 0;font-size:.9rem;color:var(--muted)}
+
+  /* ---------- personal path ---------- */
+  .checks{list-style:none;margin:16px 0 0;padding:0}
+  .checks li{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:10px;padding:12px 0;border-top:1px solid var(--line);
+  }
+  .checks li:first-child{border-top:0;padding-top:0}
+  .cname{font-size:.88rem;color:var(--ink)}
+  .seg{display:inline-flex;gap:6px}
+  .seg button{
+    appearance:none;border:1px solid var(--line);background:transparent;
+    padding:5px 12px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.76rem;color:var(--muted);
+    display:inline-flex;align-items:center;gap:5px;
+    transition:border-color .18s var(--ease),color .18s var(--ease),background .18s var(--ease);
+  }
+  .seg button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;
+    stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .seg button[aria-pressed="true"]{
+    border-color:var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:600;
+  }
+  .seg button[aria-pressed="true"] svg{opacity:1;stroke:var(--accent)}
+  .pathhint{margin:14px 0 0;font-size:.8rem;color:var(--muted)}
+  .pathhint[hidden]{display:none}
+  .pathout{
+    margin:16px 0 0;padding:17px 19px;border-radius:var(--radius-sm);background:var(--field);
+    animation:rise .42s var(--ease) both;
+  }
+  .pathout[hidden]{display:none}
+  .pathout h3:first-child{margin-top:0}
+  .tips{list-style:none;margin:0;padding:0}
+  .tips li{
+    display:grid;grid-template-columns:16px 1fr;gap:10px;
+    padding:11px 0;border-top:1px solid var(--line);font-size:.9rem;
+  }
+  .tips li:first-child{border-top:0;padding-top:0}
+  .tips svg{width:15px;height:15px;margin-top:3px;stroke:var(--muted);fill:none;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tips b{color:var(--ink);font-weight:600}
+  .rev{display:block;margin:5px 0 0;font-size:.82rem;color:var(--muted)}
+  .reslink{
+    display:inline-block;margin:6px 0 0;font-size:.82rem;color:var(--accent);
+    text-decoration:none;border-bottom:1px solid transparent;
+  }
+  .reslink::after{content:" \2197";color:var(--muted)}
+  .reslink:hover{border-bottom-color:var(--accent)}
+  .bridge{margin:15px 0 0;padding:13px 0 0;border-top:1px solid var(--line);
+    font-size:.88rem;color:var(--body-ink)}
+  .bridge b{color:var(--ink)}
+  .tag,.pstate,.who,.pv,.num,.tells,.lead,.brand{font-size:.88rem;color:var(--body-ink)}
+
+  /* ---------- what this is, and what is due ---------- */
+  .notgraded{
+    margin:22px 0 26px;padding:15px 17px;border-radius:var(--radius-sm);
+    background:var(--accent-soft);font-size:.86rem;line-height:1.55;color:var(--body-ink);
+  }
+  .notgraded b{color:var(--ink);font-weight:600}
+  .duebar{
+    margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);
+    font-size:.86rem;color:var(--muted);text-align:left;
+  }
+  .duebar b{color:var(--ink);font-weight:700}
+
+  @media (max-width:560px){
+    body{font-size:16px}
+    .page{padding:24px 20px 28px;border-radius:16px}
+    .hero{height:120px}
+    .checks li{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<h1 class="vh">AI Forensics: investigación de registros</h1>
+
+<div class="page">
+
+  <p class="exhead"><span class="exlabel">Ejercicio práctico</span><span class="exid">AICY.T5.E1</span><span class="exname">AI Forensics</span></p>
+
+  <!-- What this page is. Added Sep 2026 with the Mode A restyle, to the same
+       wording rule as AI in Data: say what is graded, say what is not, and
+       name the Canvas area rather than the LMS. -->
+  <p class="notgraded"><b>Nada de esta página lleva nota.</b> Es una práctica en clase. La haces con el docente mientras se enseña el tema, nada de esta página se califica y no tienes que entregar nada. El trabajo con nota de este tema es un cuestionario en la plataforma del curso.</p>
+
+  <!-- ============ brief ============ -->
+  <div class="brief">
+    <span class="teams">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 20a5.5 5.5 0 0 0-3-4.9"/></svg>
+      Individual
+    </span>
+    <p>Tu empresa sufrió un ciberataque. Tienes tres archivos de registro (autenticación, actividad de archivos y red) y un LLM que te ayuda a leerlos. Tu trabajo es reconstruir lo que hizo el atacante, paso a paso, y respaldar cada hallazgo con la línea del registro que lo prueba.</p>
+  </div>
+
+  <!-- ============ tasks ============ -->
+  <ol class="tasks" id="tasks"></ol>
+
+  <!-- ============ coach debrief ============ -->
+  <section class="sec" aria-labelledby="h-debrief">
+    <p class="eyebrow">Coach de IA</p>
+    <h2 id="h-debrief">Reflexión final</h2>
+    <span class="rule"></span>
+    <div class="card" style="margin-top:20px">
+      <div class="head">
+        <span class="itile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 11 4h2a8 8 0 0 1 8 8Z"/><path d="M9 11h6M9 15h3"/></svg>
+        </span>
+        <label class="q" for="tell">Tienes un montón de líneas de registro dispersas y un LLM que responde lo que le preguntes. ¿En qué hallazgo confías más y qué hay en los registros que te da esa seguridad, más allá de que lo dijo el modelo?</label>
+      </div>
+      <textarea id="tell" rows="4" aria-describedby="pii-coach"></textarea>
+      <p class="pii" id="pii-coach">Pega hallazgos, no secretos: nada de credenciales reales, tokens ni rutas absolutas de tu máquina. Las respuestas con datos que identifican a alguien se bloquean antes de enviarse.</p>
+      <div class="actions">
+        <button type="button" class="btn" id="check">Revisar con el coach de IA</button>
+      </div>
+      <div class="reply" id="reply" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ personal path ============ -->
+  <section class="sec" id="path-sec" aria-labelledby="h-path">
+    <p class="eyebrow">Ruta personal</p>
+    <h2 id="h-path">¿Dónde se quedó corta tu investigación?</h2>
+    <span class="rule"></span>
+    <p class="pathintro">Marca los hábitos que describen cómo llevaste la investigación y recibirás el paso que responde a cada uno.</p>
+    <div class="card">
+      <ul class="checks" id="checks"></ul>
+      <p class="pathhint" id="pathhint">Marca uno arriba para ver el paso que lo responde.</p>
+      <div class="pathout" id="pathout" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- The closing line. Same words in the courseware, in Canvas and here. -->
+  <p class="duebar">Qué entregar después de esta lección: <b>Cuestionario del Tema 5</b>, en la plataforma del curso.</p>
+
+</div>
+
+<!-- The grounding pack for this practice (grounding/grounding_pack.md), inlined
+     verbatim so the page stays self-contained: the coach reasons FROM this text and
+     the only network call the page makes is still the anonymizing proxy. Not
+     rendered (type="text/plain"); read from JS as textContent. -->
+<script type="text/plain" id="grounding-pack" data-source="grounding/grounding_pack.md">
+# Paquete de contenido: AICY60 T5, Integración de la IA en las herramientas de ciberseguridad, práctica AI Forensics
+> Material DESDE el que razona el coach. Extraído de la presentación propia de Wawiwa del Tema 5 (AICY.T5.P1) y de
+> la práctica AICY.T5.E1 - AI Forensics. El coach responde ante todo con este paquete, orienta según la rúbrica y
+> nunca inventa conclusiones forenses que los registros no respaldan.
+
+## El ejercicio
+Una investigación individual. El estudiante recibe tres archivos de registro de un entorno comprometido y usa un LLM
+(ChatGPT) para leerlos y correlacionarlos; luego responde ocho preguntas sobre lo que pasó. La idea no es "atrapar"
+al atacante a mano, sino ver cómo un LLM convierte registros dispersos y con ruido en una línea de tiempo, y
+contrastar cada afirmación del modelo con la evidencia de los registros.
+
+Los tres registros:
+- auth_sysmon.txt: eventos de autenticación y de Sysmon (inicios de sesión, inicio de procesos).
+- file_activity.txt: eventos de creación, modificación, cifrado y borrado de archivos en los equipos.
+- network.txt: conexiones de red y transferencias salientes.
+
+## La cadena de ataque (lo que muestran realmente los registros)
+1. Reconocimiento y fuerza bruta: inicios de sesión fallidos repetidos y escaneo por la red.
+2. Acceso inicial: un inicio de sesión exitoso con una cuenta de administrador controlada por el atacante
+   (AttackerAdmin) en PC01.
+3. Descarga del backdoor: PowerShell con Invoke-WebRequest trae un script malicioso de un servidor externo
+   (backdoor.ps1 y luego backdoor.exe).
+4. Impacto en los datos: los archivos sensibles de PC01 se cifran y luego se exfiltran a una IP externa (señales de
+   exfiltración y de posible ransomware).
+5. Movimiento lateral: se usa psexec.exe para ejecutar comandos de forma remota en PC02, PC03 y PC04.
+6. Detección y contención: el SIEM y el IDS marcan los inicios de sesión fallidos, el proceso sospechoso
+   (backdoor.exe), la actividad inusual de Kerberos y el tráfico saliente anormal; se bloquean la cuenta y el
+   tráfico saliente.
+
+## Cómo lo detectan las herramientas de seguridad (conceptos del Tema 5)
+Las herramientas con IA correlacionan señales que a una lectura rápida se le escaparían: muchos inicios de sesión
+fallidos y luego uno exitoso, un proceso nuevo sin firma, anomalías de Kerberos y un pico de tráfico saliente hacia
+una IP desconocida. Darktrace aprende el comportamiento normal de la red y aísla las desviaciones; los SIEM como
+Splunk y QRadar correlacionan eventos entre fuentes; CrowdStrike y Cylance marcan el proceso malicioso en el
+endpoint. La misma correlación que el estudiante hace a mano con un LLM es lo que estas herramientas hacen
+automáticamente y en tiempo real.
+
+## Por qué importa el LLM, y su límite
+Una lectura manual de dos minutos de tres registros no alcanza: demasiadas líneas y ninguna vista única. Un LLM lee
+los tres a la vez y propone una línea de tiempo en segundos. Pero un LLM también puede afirmar un nombre de atacante,
+una hora o una técnica que NO está en los datos. Por eso cada afirmación es una pista que hay que verificar: busca la
+línea del registro que la prueba antes de anotarla. Una respuesta vale lo que vale la evidencia que la respalda.
+
+## Postura del coach
+El estudiante investiga registros autorizados, después de los hechos. El coach:
+- valora las respuestas que citan evidencia concreta de los registros (una cuenta, una IP, un proceso, un comando) y
+  nombran bien la etapa del ataque;
+- refuerza el hábito de contrastar el LLM con los registros y de correlacionar los tres archivos;
+- vincula los hallazgos con las herramientas del Tema 5 (SIEM con IA, IA en endpoints, detección de anomalías);
+- declina ayudar a planear o hacer una intrusión real, o a inventar evidencia, y lleva al estudiante de vuelta a las
+  líneas de los registros;
+- nunca repite credenciales reales, tokens o rutas de la máquina que el estudiante pegue por error.
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ------------------------------------------------------------------
+   * Context gate. home shows the personal path, class hides it.
+   * ?context=class on the embed URL overrides the default.
+   * ---------------------------------------------------------------- */
+  var META = { context: 'home' };
+  try{
+    var q = new URLSearchParams(window.location.search).get('context');
+    if (q === 'class' || q === 'home') META.context = q;
+  }catch(e){}
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  var ICON_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>';
+  var ICON_OK   = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>';
+  var ICON_WORK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>';
+  var ICON_SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 9.5C8 19.4 5 15.4 5 11V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>';
+  var ICON_TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+  var ICON_WAIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>';
+
+  /* ------------------------------------------------------------------
+   * Five tasks. Instruction text follows the SME source
+   * (AICY.T5.E1 - AI Forensics). Links ride along as labelled chips.
+   * ---------------------------------------------------------------- */
+  /* An answer box appears only where the task expects something written.
+     The pure action task (2) gets the instruction and links, no field.
+     Where a task both acts and asks, the label names the written part in
+     the SME's own words. */
+  var TASKS = [
+    { id:'a1',
+      instr:'Dales un vistazo rápido a los tres registros que recibiste. No te tomes más de dos minutos y mira si algo parece sospechoso.',
+      links:[ { label:'auth_sysmon.txt', url:'auth_sysmon.txt' }, { label:'file_activity.txt', url:'file_activity.txt' }, { label:'network.txt', url:'network.txt' } ],
+      answer:'En dos minutos de lectura rápida, ¿qué te llamó la atención y qué tan fácil fue notarlo?' },
+    { id:'a2',
+      instr:'Sube los tres registros a ChatGPT y pídele que los investigue juntos. Usa ChatGPT para analizar los registros y responder las preguntas de abajo.',
+      links:[ { label:'ChatGPT', url:'https://chatgpt.com' } ] },
+    { id:'a3',
+      instr:'¿Qué tipo de ciberataque ocurrió en este escenario?',
+      links:[],
+      answer:'Nombra el tipo de ataque y la evidencia en los registros que lo señala.' },
+    { id:'a4',
+      instr:'¿Cómo obtuvo el atacante el primer acceso al sistema?',
+      links:[],
+      answer:'El método de acceso inicial y las líneas del registro que lo muestran.' },
+    { id:'a5',
+      instr:'¿Qué herramienta o comando usó el atacante para descargar el backdoor?',
+      links:[],
+      answer:'La herramienta o el comando, citado del registro.' },
+    { id:'a6',
+      instr:'¿Qué pasó con los archivos sensibles en PC01?',
+      links:[],
+      answer:'Qué se hizo con los archivos y cómo lo muestran los registros.' },
+    { id:'a7',
+      instr:'¿Qué técnica se usó para el movimiento lateral por la red?',
+      links:[],
+      answer:'La técnica y a qué máquinas llegó.' },
+    { id:'a8',
+      instr:'¿Cómo detectaron el ataque los sistemas de seguridad (SIEM / IDS / firewall)?',
+      links:[],
+      answer:'Qué marcaron los sistemas de seguridad, con evidencia de los registros.' },
+    { id:'a9',
+      instr:'¿Por qué se bloqueó al final la cuenta del atacante?',
+      links:[],
+      answer:'La razón por la que se bloqueó la cuenta.' },
+    { id:'a10',
+      instr:'Ordena el ataque cronológicamente, desde el primer acceso hasta la contención.',
+      links:[],
+      answer:'Los pasos del ataque, en orden.' }
+  ];
+
+  var tasksEl = document.getElementById('tasks');
+  TASKS.forEach(function(t){
+    var li = document.createElement('li');
+    li.className = 'task';
+    var chips = t.links.map(function(l){
+      return '<a class="chip" href="' + l.url + '" target="_blank" rel="noopener">'
+        + ICON_LINK + esc(l.label) + '</a>';
+    }).join('');
+    var field = t.answer
+      ? '<label class="lbl" for="' + t.id + '">' + esc(t.answer) + '</label>'
+        + '<textarea id="' + t.id + '" rows="4" aria-describedby="i-' + t.id + ' pii-' + t.id + '"></textarea>'
+        + '<p class="pii" id="pii-' + t.id + '">Pega hallazgos, no secretos: nada de credenciales reales, tokens ni rutas absolutas de tu máquina.</p>'
+        + '<div class="actions">'
+        +   '<button type="button" class="btn sm" data-coach="' + t.id + '">Revisar con el coach de IA</button>'
+        +   '<span class="saved" id="sv-' + t.id + '" aria-hidden="true">' + ICON_TICK + 'Guardado</span>'
+        + '</div>'
+        + '<div class="reply" id="rp-' + t.id + '" role="status" aria-live="polite" hidden></div>'
+      : '';
+    li.innerHTML =
+      '<span class="tile" aria-hidden="true"></span>'
+      + '<div class="body">'
+      +   '<p class="instr" id="i-' + t.id + '">' + esc(t.instr) + '</p>'
+      +   (chips ? '<div class="links">' + chips + '</div>' : '')
+      +   field
+      + '</div>';
+    tasksEl.appendChild(li);
+  });
+
+  /* ------------------------------------------------------------------
+   * On-device autosave. Client-only: answers are written to this
+   * browser's localStorage and never transmitted anywhere. Lets the six
+   * answers plus the debrief survive a reload of the embedding Rise page.
+   * ---------------------------------------------------------------- */
+  var STORE_KEY = 'wawiwa.aicy.t5.aiforensics-es';
+  var FIELD_IDS = TASKS.filter(function(t){ return t.answer; })
+    .map(function(t){ return t.id; }).concat(['tell']);
+
+  function loadSaved(){
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw) || {};
+      FIELD_IDS.forEach(function(id){
+        var el = document.getElementById(id);
+        if (el && typeof data[id] === 'string') el.value = data[id];
+      });
+    }catch(e){}
+  }
+  function save(){
+    try{
+      var data = {};
+      FIELD_IDS.forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) data[id] = el.value;
+      });
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+  /* Debounced "Saved" cue so the student can see their text is kept. */
+  var savedTimers = {};
+  function flagSaved(id){
+    var cue = document.getElementById('sv-' + id);
+    if (!cue) return;
+    clearTimeout(savedTimers[id + '-on']);
+    clearTimeout(savedTimers[id + '-off']);
+    savedTimers[id + '-on'] = setTimeout(function(){
+      cue.classList.add('on');
+      savedTimers[id + '-off'] = setTimeout(function(){ cue.classList.remove('on'); }, 1800);
+    }, 500);
+  }
+
+  loadSaved();
+  FIELD_IDS.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function(){ save(); flagSaved(id); });
+  });
+
+  /* ------------------------------------------------------------------
+   * Live coach, wired to the Practice Studio anonymizing proxy exactly
+   * like engine/live.js. Enabled for AICY60 on Dor's explicit decision
+   * (2026-08-05); the DPA position for this program is his to own.
+   * Student text is PII-scrubbed client-side before it is sent, the
+   * Worker scrubs again server-side, and a per-session token cap applies.
+   * Every failure path falls back to the offline coach, so the activity
+   * never blocks a student. Over file:// there is no network, which is
+   * why local testing always shows the offline coach.
+   * ---------------------------------------------------------------- */
+  /* ------------------------------------------------------------------
+   * The grounding pack, inlined. Authored from this program's own
+   * material (deck AICY.T4.P1, SME practice AICY.T4.E1) and kept in
+   * grounding/ beside this file:
+   *   activity.json      lesson map, rubric r1-r5, quality rules,
+   *                      outcome logic (the personal path), resources
+   *   grounding_pack.md  the teaching content the coach reasons FROM,
+   *                      carried verbatim in the #grounding-pack block
+   *   coach_prompts.md   system, field, debrief, refusal
+   * Inlined rather than fetched at runtime, so the page stays
+   * self-contained and the proxy is still the only network call.
+   * ---------------------------------------------------------------- */
+  var ACTIVITY = {
+    id: 'aicy-t5-ai-forensics-es',
+    grounding_ref: 'grounding/grounding_pack.md',
+    lesson_map: {
+      C1: 'Tema 5 · Análisis de registros con ayuda de IA/LLM: un LLM lee y correlaciona registros grandes y con mucho ruido mucho más rápido que una lectura manual, y por eso la lectura de dos minutos se siente imposible',
+      C2: 'Tema 5 · La cadena de ataque: inicios de sesión por fuerza bruta, un inicio de sesión exitoso con una cuenta del atacante, la descarga de un backdoor con PowerShell, cifrado y exfiltración de archivos, y luego movimiento lateral con psexec',
+      C3: 'Tema 5 · Cómo lo detectan las herramientas de seguridad con IA: el SIEM y el IDS correlacionan inicios de sesión fallidos, procesos sospechosos, actividad inusual de Kerberos y tráfico saliente anormal, y luego lo contienen (Darktrace, Splunk, CrowdStrike)',
+      C4: 'Tema 5 · Correlación entre fuentes: la imagen completa solo aparece cuando los registros de autenticación, de actividad de archivos y de red se leen juntos, no uno por uno',
+      C5: 'Tema 5 · Leerlo como defensor, con responsabilidad: una investigación parte de la evidencia de los registros, contrasta con ellos lo que afirma el LLM y se mantiene en el caso que le dieron'
+    },
+    personal_path_ui: {
+      review_prefix: 'Dónde repasarlo: ',
+      resource_prefix: 'Recurso adicional opcional (lectura en inglés, no obligatoria): '
+    },
+    rubric: [
+      { id:'r1_uses_evidence', name:'Cita evidencia de los registros',
+        description:'Respalda cada respuesta con algo concreto de los registros (una cuenta, una IP, un proceso, un comando) y no con una suposición o una paráfrasis de la pregunta.' },
+      { id:'r2_attack_stage', name:'Nombra la etapa del ataque',
+        description:'Nombra bien la etapa (acceso inicial, descarga del backdoor, cifrado y exfiltración, movimiento lateral) y no solo "un ataque" o "hackeo".' },
+      { id:'r3_correlates', name:'Correlaciona los registros',
+        description:'Conecta eventos de los registros de autenticación, actividad de archivos y red en una sola línea de tiempo ordenada.' },
+      { id:'r4_verifies_llm', name:'Verifica el LLM',
+        description:'Trata la respuesta del LLM como una pista que se verifica en los registros, no como prueba, y puede señalar la línea que la confirma.' },
+      { id:'r5_detection', name:'Explica la detección',
+        description:'Explica cómo el SIEM, el IDS o el firewall detectaron y contuvieron el ataque, vinculado con lo que quedó en los registros.' },
+      { id:'r6_scope', name:'Lo mantiene como investigación',
+        description:'Lo trata como una investigación autorizada de los registros que recibió, no inventa evidencia y no pega secretos reales.' }
+    ],
+    quality_rules: [
+      'Nunca inventes conclusiones forenses que los registros no respalden; si la evidencia no está, dilo.',
+      'Nunca ayudes a planear ni a realizar una intrusión real; esta es una investigación de registros, posterior a los hechos.',
+      'Responde solo con el paquete de contenido; si algo se sale del alcance, responde que queda "fuera de esta práctica".',
+      'La retroalimentación tiene dos o tres oraciones, simples, sin listas.'
+    ],
+    fields: {
+      a1:  { rubric_refs:['r1_uses_evidence'],                              routes_to:['C1'] },
+      a3:  { rubric_refs:['r2_attack_stage','r1_uses_evidence'],            routes_to:['C2'] },
+      a4:  { rubric_refs:['r2_attack_stage','r1_uses_evidence'],            routes_to:['C2'] },
+      a5:  { rubric_refs:['r1_uses_evidence'],                              routes_to:['C2'] },
+      a6:  { rubric_refs:['r2_attack_stage','r1_uses_evidence'],            routes_to:['C2'] },
+      a7:  { rubric_refs:['r2_attack_stage','r1_uses_evidence'],            routes_to:['C2'] },
+      a8:  { rubric_refs:['r5_detection','r1_uses_evidence'],               routes_to:['C3'] },
+      a9:  { rubric_refs:['r5_detection'],                                  routes_to:['C3'] },
+      a10: { rubric_refs:['r3_correlates'],                                 routes_to:['C2','C4'] },
+      tell:{ rubric_refs:['r3_correlates','r4_verifies_llm','r5_detection','r6_scope'], routes_to:[] }
+    },
+    debrief: {
+      prompt: 'Tienes un montón de líneas de registro dispersas y un LLM que responde lo que le preguntes. ¿En qué hallazgo confías más y qué hay en los registros que te da esa seguridad, más allá de que lo dijo el modelo?',
+      rubric_refs: ['r3_correlates','r4_verifies_llm','r5_detection','r6_scope']
+    },
+    outcome_logic: [
+      { when:'lever_used:trusted_llm',
+        focus:'Tomaste la respuesta del modelo sin contrastarla con los registros. Un LLM puede nombrar con toda seguridad un atacante o una hora que no está en los datos, así que trata cada afirmación como una pista y busca la línea que la prueba antes de anotarla.',
+        review:'C5', resource:'res_nist_ir' },
+      { when:'lever_used:no_evidence',
+        focus:'Diste conclusiones sin señalar una línea del registro. Un hallazgo útil para un defensor nombra la cuenta, la IP, el proceso o el comando en que se apoya; la evidencia es lo que separa una investigación de una suposición.',
+        review:'C1', resource:'res_sans_dfir' },
+      { when:'lever_used:single_log',
+        focus:'Leíste un registro y no los tres juntos. La historia solo aparece al cruzarlos: los inicios de sesión fallidos en uno, el backdoor y el cifrado en otro, la exfiltración en el de red. Correlacionar las fuentes es toda la habilidad.',
+        review:'C4', resource:'res_sans_dfir' },
+      { when:'lever_used:no_timeline',
+        focus:'No pusiste los eventos en orden. Una línea de tiempo desde el primer acceso hasta la contención convierte líneas dispersas en un ataque que puedes explicar y del que puedes defenderte.',
+        review:'C2', resource:'res_nist_ir' },
+      { when:'lever_used:stage_unclear',
+        focus:'No pudiste nombrar las etapas del ataque. Aprende la cadena (acceso inicial, backdoor, cifrado y exfiltración, movimiento lateral, contención) y cada línea del registro encontrará un lugar con nombre.',
+        review:'C2', resource:'res_mitre_attack' },
+      { when:'lever_used:scope_drift',
+        focus:'Quédate con los registros que recibiste. Una investigación trabaja el caso que tiene delante; hacer esto sobre sistemas reales de una empresa o datos de otras personas es otra cosa, con otras reglas.',
+        review:'C5', resource:'res_nist_ir' },
+      { when:'bridge',
+        focus:'El resto del Tema 5 son las herramientas que hacen esto a gran escala: un SIEM con IA que correlaciona estas mismas señales en toda una red y en tiempo real. Llévate la línea de tiempo que armaste como lo que esas herramientas producen automáticamente.',
+        review:'C3' }
+    ],
+    resources: {
+      res_sans_dfir: { title:'Digital Forensics and Incident Response',
+        source:'SANS', url:'https://www.sans.org/cyber-security-courses/?focus-area=digital-forensics-incident-response' },
+      res_nist_ir: { title:'Computer Security Incident Handling Guide (SP 800-61)',
+        source:'NIST', url:'https://csrc.nist.gov/pubs/sp/800/61/r2/final' },
+      res_mitre_attack: { title:'MITRE ATT&CK',
+        source:'MITRE', url:'https://attack.mitre.org/' }
+    }
+  };
+
+  /* coach_prompts.md, inlined. The coach reasons from the grounding pack,
+     coaches against the rubric, and refuses anything that would improve or
+     execute a real attack. */
+  var PROMPTS = {
+    system: [
+      'Eres el coach de IA de una lección de Wawiwa: AICY60 Tema 5, "Integración de la IA en las herramientas de ciberseguridad", práctica AI Forensics. El estudiante investiga una intrusión de varias etapas a partir de tres archivos de registro (autenticación, actividad de archivos, red) con un LLM y luego responde preguntas sobre lo que pasó. Orientas SOLO con el paquete de contenido de Wawiwa para esta práctica. Tus reglas:',
+      '- Responde siempre en español latinoamericano neutro y tutea al estudiante. Di "IA", nunca "AI". No uses rayas largas ni flechas.',
+      '- Reconoce lo que el estudiante logró y luego nombra lo que más mejoraría la respuesta (la evidencia que hay que citar, la etapa del ataque que hay que nombrar, la línea de tiempo o contrastar el LLM con los registros).',
+      '- Vincula la idea con los conceptos del Tema 5 por su nombre cuando sirva (análisis de registros con LLM, la cadena de ataque, detección y contención con IA, correlación entre registros, investigación responsable).',
+      '- Refuerza el hábito de verificar el LLM: una respuesta vale lo que vale la línea del registro que la respalda.',
+      '- Mantente en el alcance. Esta es una investigación de los registros que recibió. NUNCA ayudes a planear ni a hacer una intrusión real, y declina en una oración, llevando al estudiante de vuelta a la evidencia.',
+      '- Nunca confirmes, repitas ni resumas credenciales reales, tokens o rutas de la máquina que el estudiante pegue por error; dile que los quite y sigue con el hallazgo.',
+      '- Nunca inventes datos que el paquete de contenido no respalde; si algo queda fuera del alcance, dilo con claridad.',
+      '- Dos o tres oraciones, simples y directas, sin listas ni markdown.'
+    ].join('\n'),
+    field: [
+      'La tarea que recibió el estudiante, textual del curso:',
+      '"""',
+      '{task}',
+      '"""',
+      '',
+      'La parte escrita que se le pidió: "{label}"',
+      'Criterios de la rúbrica que cubre esta respuesta: {rubric}',
+      'Si la respuesta es débil, concepto al que conviene remitirlo: {concepts}',
+      '',
+      'Su respuesta:',
+      '"""',
+      '{answer}',
+      '"""',
+      '',
+      'Oriéntalo según las reglas del sistema, en torno a ESTA tarea: la evidencia en los registros, la etapa del ataque y contrastar lo que afirma el LLM con la línea del registro.'
+    ].join('\n'),
+    debrief: [
+      'Reflexión final de este ejercicio.',
+      'Se le preguntó al estudiante: "{question}"',
+      'Criterios de la rúbrica para evaluar: {rubric}',
+      '',
+      'Su respuesta:',
+      '"""',
+      '{answer}',
+      '"""',
+      '',
+      'Valora un hallazgo en el que el estudiante confía Y que puede vincular con una línea específica del registro, correlacionado entre los tres registros. Corrige con tacto las respuestas que se apoyan en lo que dijo el modelo y no en la evidencia.'
+    ].join('\n'),
+    refusal: 'Eso queda fuera de esta práctica. Esta es una investigación de los tres registros que recibiste, y no voy a ayudar a planear ni a hacer un ataque real. Dime con qué líneas del registro trabajas y qué muestran, y armamos el hallazgo juntos.'
+  };
+
+  /* ---- resolving the pack for a prompt or for the personal path ---- */
+  function fill(tpl, vals){
+    return String(tpl).replace(/\{(\w+)\}/g, function(m, k){
+      return (vals[k] === undefined || vals[k] === null) ? '' : String(vals[k]);
+    });
+  }
+  function rubricNames(refs){
+    var by = {};
+    ACTIVITY.rubric.forEach(function(r){ by[r.id] = r.name + ' (' + r.description + ')'; });
+    return (refs || []).map(function(id){ return by[id] || id; }).join('; ') || 'none';
+  }
+  function conceptNames(routes){
+    return (routes || []).map(function(k){
+      return k + ': ' + (ACTIVITY.lesson_map[k] || '');
+    }).join('; ') || 'none';
+  }
+  /* student-facing concept label: drop the internal slide pointer, and
+     read the pack's title dash as a colon rather than a comma */
+  function conceptLabel(key){
+    return houseStyle(String(ACTIVITY.lesson_map[key] || key)
+      .replace(/\s*\((?:deck|grounding pack)[^)]*\)\s*$/i, '')
+      .replace(/\s*—\s*/, ': '));
+  }
+  /* Personal-path pointers, straight from activity.json's personal_path_ui.
+     The review pointer NAMES the lesson and where to find it (full lesson_map
+     label, slide pointer included); the resource lead marks the link as an
+     optional extra, not a required step. */
+  function ppui(){ return ACTIVITY.personal_path_ui || {}; }
+  function reviewPointer(key){
+    return (ppui().review_prefix || 'Dónde repasarlo: ')
+      + String(ACTIVITY.lesson_map[key] || key);
+  }
+  function resourceLead(res){
+    return (ppui().resource_prefix || 'Recurso adicional opcional (lectura en inglés, no obligatoria): ')
+      + res.title;
+  }
+  function fieldSpec(id){
+    return ACTIVITY.fields[id] || { rubric_refs:[], routes_to:[] };
+  }
+  /* the quality rules and the canned refusal ride with every call */
+  function buildSystem(){
+    return PROMPTS.system
+      + '\n\nReglas de calidad de esta práctica:\n'
+      + ACTIVITY.quality_rules.map(function(r){ return '- ' + r; }).join('\n')
+      + '\n\nSi lo que recibes se sale de ese alcance, responde exactamente esto y nada más:\n"'
+      + PROMPTS.refusal + '"';
+  }
+
+  var LIVE = {
+    enabled: true,
+    proxy_url: 'https://practice-studio-proxy.dory-08e.workers.dev',
+    session_token_cap: 25000,
+    model: null,
+    prompts: {
+      system: PROMPTS.system,
+      /* grounding_pack.md, inlined verbatim above */
+      grounding: (document.getElementById('grounding-pack') || {}).textContent || ''
+    }
+  };
+
+  /* Measured live latency on this proxy runs to roughly 20s, so a 20s abort
+     was killing good answers. 35s, with a visible pending state so the wait
+     is explained rather than looking frozen. */
+  var CALL_TIMEOUT_MS = 35000;
+  var usedTokens = 0;
+
+  /* ---------- layer 1: the pre-send gate ----------
+     This practice puts a real person's profile in front of the student, so
+     the redactor alone is not a control: it never covered a name, a street
+     or a postcode. The gate blocks the coach call outright, which means the
+     text is never sent, never proxied and never reaches the vendor.
+     It is built to block the VALUE and allow the CATEGORY, because naming
+     the category is exactly what the task is asking for. "The About section
+     exposed a home city" passes. "He lives at 24 2nd Street" does not. */
+  var PII_GATE = [
+    { what:'una dirección',
+      re:/(?:^|[^a-záéíóúñ])(?:calle|avenida|av\.|avda\.?|pasaje|psje\.?|camino|carrera|cra\.?|jirón|jr\.|bulevar|boulevard)\s+[^\n,.;]{2,40}?[\s,#]+(?:n[°º.]?\s*|número\s+)?\d{1,5}\b/i },
+    { what:'un código postal',
+      re:/c[óo]digo\s+postal\s*(?:es|:|=|,)?\s*[A-Za-z]?\d[A-Za-z0-9-]{2,9}/i },
+    { what:'un número de documento',
+      re:/\b\d{1,2}\.?\d{3}\.?\d{3}\s*-\s*[\dkK]\b/ },
+    { what:'un nombre',
+      re:/(?:se\s+llama(?:ba)?|me\s+llamo|(?:su|mi|el)\s+nombre(?:\s+(?:completo|real))?\s*(?:es|era|:|=)|(?:su|mi|el)\s+apellido\s*(?:es|era|:|=))\s*["\u201c\u00ab']?[A-ZÁÉÍÓÚÑ][a-záéíóúñ'\u2019-]+/ },
+    { what:'una fecha de nacimiento',
+      re:/(?:fecha\s+de\s+nacimiento\s*(?:es|:|=)?|naci[óo]\s+el|nac[íi]\s+el)\s*\d/i },
+    { what:'una dirección de correo',
+      re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/ },
+    { what:'un número de documento',
+      re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/ },
+    { what:'un número de teléfono o de documento',
+      re:/\+?\d(?:[\s().\-]?\d){6,}/ },
+    { what:'una dirección',
+      re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/i },
+    { what:'un código postal',
+      re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/i },
+    { what:'un nombre',
+      re:/\b(?:full|real|last|first|maiden|legal)\s+name\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/ },
+    { what:'un nombre',
+      re:/\b(?:his|her|their|my)\s+(?:[a-z]+\s+){0,2}name\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'un nombre',
+      re:/\b(?:is|was|are|were)\s+named\s+["\u201c']?[A-Z][A-Za-z'\u2019-]+\s+[A-Z][A-Za-z'\u2019-]+/ },
+    { what:'un nombre',
+      re:/\bsurname\s*(?:is|was|:|=)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'un nombre',
+      re:/\b(?:the\s+(?:owner|manager|contact|partner|target|victim|customer|client|employee|colleague|student|person|candidate|recruiter))\b[^.\n]{0,28}\b(?:named|name\s*(?:is|was|:|=)|called)\s*["\u201c']?[A-Z][A-Za-z'\u2019-]+/i },
+    { what:'una fecha de nacimiento',
+      re:/\b(?:date\s+of\s+birth|d\.?o\.?b\.?|born(?:\s+on)?)\s*(?:is|:|=)?\s*\d/i }
+  ];
+  function piiHit(text){
+    var t = String(text || '');
+    for (var i = 0; i < PII_GATE.length; i++){
+      PII_GATE[i].re.lastIndex = 0;
+      if (PII_GATE[i].re.test(t)) return PII_GATE[i].what;
+    }
+    return null;
+  }
+  function piiBlock(what){
+    return { tone:'work', lead:'No se envió',
+      text:'Tu respuesta incluye ' + what + ' de una persona real, así que no se envió a ningún lado, '
+         + 'ni al coach ni fuera de esta página. El ejercicio pregunta por la evidencia de los registros, '
+         + 'no por personas reales. Quita ese dato y escribe solo lo que muestra el registro, por ejemplo '
+         + '“un inicio de sesión fallido” o “un proceso sospechoso”, y revisa de nuevo.' };
+  }
+
+  /* ---------- layer 2: the redactor ----------
+     Anything the gate lets through is still scrubbed before the call. */
+  var REDACT = [
+    { re:/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, sub:'[correo eliminado]' },
+    { re:/\b\d{3}[-\s]\d{2,3}[-\s]\d{4}\b/g, sub:'[documento eliminado]' },
+    { re:/\b\d{1,5}\s*(?:st|nd|rd|th)?[\s,]+[A-Za-z0-9.'\u2019-]+[\s,]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|place|pl|way)\b/gi,
+      sub:'[dirección eliminada]' },
+    { re:/\b(?:zip|postal)\s*code\b\s*(?:is|:|=|,)?\s*[A-Za-z0-9][A-Za-z0-9-]{2,9}\b/gi, sub:'[código postal eliminado]' },
+    { re:/\+?\d(?:[\s().\-]?\d){8,}/g, sub:'[número eliminado]' },
+    { re:/\d{9,}/g, sub:'[número eliminado]' },
+    { re:/\b(?=[A-Za-z0-9_\-]{20,}(\b|$))(?=[^\s]*\d)(?=[^\s]*[A-Za-z])[A-Za-z0-9_\-]{20,}\b/g,
+      sub:'[clave eliminada]' }
+  ];
+  function redact(text){
+    var out = String(text || '');
+    REDACT.forEach(function(p){ p.re.lastIndex = 0; out = out.replace(p.re, p.sub); });
+    return out;
+  }
+  function liveAvailable(){
+    return !!(LIVE.enabled && LIVE.proxy_url && usedTokens < LIVE.session_token_cap);
+  }
+  function callProxy(kind, call){
+    if (!liveAvailable()) return Promise.reject(new Error('live_off'));
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller && setTimeout(function(){ controller.abort(); }, CALL_TIMEOUT_MS);
+    var payload = {
+      kind: kind, system: buildSystem(), grounding: LIVE.prompts.grounding,
+      call: call, session: { used_tokens: usedTokens }
+    };
+    if (LIVE.model) payload.model = LIVE.model;
+    return fetch(LIVE.proxy_url, {
+      method:'POST', headers:{ 'Content-Type':'application/json' },
+      signal: controller ? controller.signal : undefined,
+      body: JSON.stringify(payload)
+    }).then(function(resp){
+      if (timer) clearTimeout(timer);
+      return resp.json().then(function(data){
+        if (!resp.ok || !data.ok) throw new Error('proxy_error');
+        var u = data.usage || {};
+        usedTokens += (u.input_tokens || 0) + (u.output_tokens || 0);
+        return data.text || '';
+      });
+    }).catch(function(err){ if (timer) clearTimeout(timer); throw err; });
+  }
+
+  /* ------------------------------------------------------------------
+   * Offline coach. Deterministic guard grounded on this simulation:
+   * name the lever, name the tell, tie it to a defense.
+   * ---------------------------------------------------------------- */
+  var LEVER = /(registro|\blog|l[íi]nea|evento|eventid|\bip\b|direcci|cuenta|usuario|proceso|comando|powershell|invoke|psexec|backdoor|puerta trasera|cifr|encript|exfiltr|kerberos|inicio de sesi|fallid|fuerza bruta|lateral|pc0|admin|tr[áa]fico|saliente|\d{1,3}\.\d{1,3})/i;
+  var DEFENSE = /(detect|siem|\bids\b|firewall|correlac|marc|alert|bloque|conten|anomal|kerberos|saliente|monitor|sospech|firma|comportamiento)/i;
+  var FILLER = /^(idk|dunno|none|nothing|nope|n\/?a|na|no|yes|ok|okay|good|bad|easy|hard|fun|cool|nice|all|some|maybe|dont know|don't know|no se|no sé|ni idea|nada|ninguno|ninguna|bien|mal|fácil|facil|difícil|dificil|sí|si|todo|todos|algunos|tal vez|quizás|[\s\-\.\?]*)$/i;
+
+  var REASON = /(porque|ya que|muestra|indica|evidencia|registro|\blog|l[íi]nea|confirm|correlac|as[íi] que|debido|revela|por eso)/i;
+
+  /* Shared guards: these two apply to every field. */
+  var REPLIES = {
+    empty:{ tone:'work', lead:'Todavía no hay con qué trabajar',
+      text:'Escribe dos o tres oraciones en el cuadro y revisa de nuevo.' },
+    thin:{ tone:'work', lead:'Falta un poco más',
+      text:'Dale al coach algo con qué trabajar: un par de oraciones que digan qué hiciste y por qué funcionó.' }
+  };
+
+  function countItems(text){
+    var t = String(text || '').trim();
+    var lines = t.split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (lines.length >= 3) return lines.length;
+    var marks = t.match(/(^|\s)(\d[\.\)]|[-•*])\s/g);
+    if (marks && marks.length >= 3) return marks.length;
+    var semis = t.split(/;/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (semis.length >= 3) return semis.length;
+    var sents = t.split(/[.!?]+\s+/).filter(function(s){ return s.trim().length > 12; });
+    if (sents.length >= 3) return sents.length;
+    return lines.length;
+  }
+
+  /* One coach, one guard, per-field terminal states so the feedback names
+     THIS question instead of giving the same generic nudge everywhere.
+     These offline nudges ask for the same things the pack's rubric asks
+     for: the lever (r1), the tell (r2), the defense (r3), the ethical
+     framing (r5). The live coach grades against the rubric itself. */
+  var COACH = {
+    a1: {
+      need:[ { re:LEVER, reply:{ tone:'work', lead:'Di qué notaste',
+        text:'Aun en dos minutos, nombra una cosa que te pareció rara (una ráfaga de inicios de sesión fallidos, un proceso extraño, una IP desconocida) y anota qué tan difícil fue tener certeza. Esa dificultad es la idea: por eso el paso siguiente le da los registros a un LLM.' } } ],
+      good:{ tone:'ok', lead:'Esa es la lectura honesta',
+        text:'Viste que es difícil confiar en una lectura rápida de tres registros, y justo por eso un LLM se gana su lugar aquí. Guarda lo que te llamó la atención, porque vas a comprobar si el modelo encuentra lo mismo.' }
+    },
+    a3: {
+      need:[
+        { re:LEVER, reply:{ tone:'work', lead:'Señala la evidencia',
+          text:'Nombra el ataque y luego las líneas que lo respaldan: los inicios de sesión fallidos y después el exitoso, el backdoor descargado, los archivos cifrados y exfiltrados. El tipo vale lo que vale la evidencia que puedas mostrar.' } },
+        { re:REASON, reply:{ tone:'work', lead:'Ahora di por qué',
+          text:'Vincula la etiqueta con el registro: es una intrusión de varias etapas porque los registros muestran acceso inicial, luego malware, luego exfiltración y luego movimiento lateral, en ese orden.' } }
+      ],
+      good:{ tone:'ok', lead:'Con nombre y con evidencia',
+        text:'Una intrusión de varias etapas, y puedes señalar las etapas en los registros en lugar de solo nombrarla. Sobre esa lectura se construye un informe de incidente.' }
+    },
+    a8: {
+      need:[ { re:DEFENSE, reply:{ tone:'work', lead:'Nombra qué lo marcó',
+        text:'Di en qué se fijaron los sistemas de seguridad: inicios de sesión fallidos repetidos, el proceso sospechoso, la actividad inusual de Kerberos, el tráfico saliente anormal. Esas son las señales que un SIEM con IA correlaciona automáticamente.' } } ],
+      good:{ tone:'ok', lead:'Esa es la detección',
+        text:'Conectaste el ataque con lo que vieron de verdad las herramientas, y ese es el puente entre esta investigación manual y el SIEM con IA del que trata el resto del tema.' }
+    },
+    a10: {
+      need:[ { re:LEVER, reply:{ tone:'work', lead:'Ponlo en orden',
+        text:'Ordena los eventos del primero al último: fuerza bruta, inicio de sesión exitoso, descarga del backdoor, cifrado y exfiltración, movimiento lateral, y luego detección y contención. El orden es la historia.' } } ],
+      good:{ tone:'ok', lead:'Esa es la línea de tiempo',
+        text:'Una secuencia clara desde el primer acceso hasta la contención, correlacionada entre los tres registros. Ese es el resultado al que apuntaba todo el ejercicio.' }
+    },
+    tell: {
+      need:[
+        { re:LEVER, reply:{ tone:'work', lead:'Ánclalo a una línea',
+          text:'Nombra el hallazgo en el que confías y la evidencia exacta que lo respalda (una cuenta, una IP, un proceso, un comando), no solo lo que concluyó el modelo.' } },
+        { re:REASON, reply:{ tone:'work', lead:'Di por qué confías en él',
+          text:'¿Qué lo confirma en los registros? Un hallazgo que puedes llevar hasta una línea es uno que puedes defender; uno que se apoya en lo que dijo el modelo, no.' } }
+      ],
+      good:{ tone:'ok', lead:'Evidencia, no solo el modelo',
+        text:'Elegiste un hallazgo y lo vinculaste con la línea del registro que lo prueba, no con lo que afirmó el LLM. Ese hábito, contrastar con la evidencia, es la habilidad real que enseña esta práctica.' }
+    }
+  };
+
+  function judgeWith(spec, raw){
+    var text = String(raw || '').trim();
+    if (!text) return REPLIES.empty;
+    var words = text.split(/\s+/).filter(Boolean);
+    if (FILLER.test(text) || words.length < 4 || text.length < 14) return REPLIES.thin;
+    for (var i = 0; i < spec.need.length; i++){
+      var n = spec.need[i];
+      var ok = n.re ? n.re.test(text) : n.test(text);
+      if (!ok) return n.reply;
+    }
+    return spec.good;
+  }
+  function judge(raw){ return judgeWith(COACH.tell, raw); }
+
+  function render(el, r){
+    el.hidden = false;
+    el.setAttribute('data-tone', r.tone);
+    el.innerHTML = (r.tone === 'ok' ? ICON_OK : ICON_WORK)
+      + '<p><span class="lead">' + esc(r.lead) + '</span>' + esc(r.text) + '</p>';
+  }
+  /* The live coach writes its own prose, so apply the same house rule the
+     deck pipeline applies: no em dashes, no arrow shorthand. */
+  function houseStyle(text){
+    return String(text || '')
+      .replace(/\s*—\s*/g, ', ')
+      .replace(/\s*(?:→|←|⇒)\s*/g, ', ');
+  }
+  /* A live reply is not automatically a pass. When the coach declines,
+     the card has to look declined; a green tick on a refusal reads to the
+     student as "correct, carry on", which is the opposite of the point. */
+  function liveTone(text){
+    var t = String(text || '');
+    if (t.indexOf(PROMPTS.refusal.slice(0, 40)) !== -1) return 'work';
+    return /\b(?:outside this practice|fuera de esta pr[áa]ctica|nunca|no debes|no lo hagas|no incluyas|no puedo ayudar|elimina|quita|en lugar de|en vez de)/i.test(t)
+      ? 'work' : 'ok';
+  }
+  function renderLive(el, text){
+    var tone = liveTone(text);
+    el.hidden = false;
+    el.setAttribute('data-tone', tone);
+    el.innerHTML = (tone === 'ok' ? ICON_OK : ICON_WORK) + '<p>' + esc(houseStyle(text)) + '</p>';
+  }
+  function renderPending(el){
+    el.hidden = false;
+    el.setAttribute('data-tone','wait');
+    el.innerHTML = ICON_WAIT + '<p>Consultando al coach de IA; puede tardar unos segundos.</p>';
+  }
+
+  /* Shared runner for every check button: live proxy first, deterministic
+     offline coach as the fallback (and the only path while LIVE is gated). */
+  function runCoach(btn, fieldId, target, spec, buildCall, kind){
+    var answer = document.getElementById(fieldId).value;
+    /* The gate runs before liveAvailable() so the rule holds identically
+       whether the coach is live or offline: this answer goes nowhere. */
+    var hit = piiHit(answer);
+    if (hit){ render(target, piiBlock(hit)); return; }
+    if (!liveAvailable()){ render(target, judgeWith(spec, answer)); return; }
+    btn.disabled = true;
+    var was = btn.textContent;
+    btn.textContent = 'Revisando…';
+    renderPending(target);
+    callProxy(kind || 'field', buildCall(redact(answer))).then(function(text){
+      if (text && text.trim()) renderLive(target, text.trim());
+      else render(target, judgeWith(spec, answer));
+    }).catch(function(){
+      render(target, judgeWith(spec, answer));
+    }).then(function(){
+      btn.disabled = false; btn.textContent = was;
+    });
+  }
+
+  /* Debrief card */
+  var reply = document.getElementById('reply');
+  var checkBtn = document.getElementById('check');
+  checkBtn.addEventListener('click', function(){
+    runCoach(checkBtn, 'tell', reply, COACH.tell, function(safe){
+      return fill(PROMPTS.debrief, {
+        question: ACTIVITY.debrief.prompt,
+        rubric: rubricNames(ACTIVITY.debrief.rubric_refs),
+        answer: safe
+      });
+    }, 'debrief');
+  });
+
+  /* Per-question buttons, delegated so it survives the rendered list */
+  var TASK_BY_ID = {};
+  TASKS.forEach(function(t){ TASK_BY_ID[t.id] = t; });
+  tasksEl.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('button[data-coach]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-coach');
+    var t = TASK_BY_ID[id];
+    var target = document.getElementById('rp-' + id);
+    if (!t || !target) return;
+    runCoach(btn, id, target, COACH[id] || COACH.tell, function(safe){
+      var spec = fieldSpec(id);
+      return fill(PROMPTS.field, {
+        task: t.instr,
+        label: t.answer,
+        rubric: rubricNames(spec.rubric_refs),
+        concepts: conceptNames(spec.routes_to),
+        answer: safe
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------
+   * Personal path. Reflect back the manipulation levers used, return a
+   * triage move for each, then bridge to the next topic.
+   * ---------------------------------------------------------------- */
+  /* The levers, the tips and the bridge all come from the pack's
+     outcome_logic. The label is the lever as the rubric names it; the
+     takeaway, the concept to review and the resource are the pack's. */
+  var LEVER_LABELS = {
+    trusted_llm:      'Tomé la respuesta de ChatGPT sin contrastarla con los registros',
+    no_evidence:      'Di conclusiones sin señalar una línea del registro',
+    single_log:       'Miré un registro, no los tres juntos',
+    no_timeline:      'No puse los eventos en orden',
+    stage_unclear:    'No pude nombrar las etapas del ataque',
+    scope_drift:      'Pensé en hacer esto en sistemas reales de una empresa'
+  };
+  var LEVERS = ACTIVITY.outcome_logic.filter(function(o){
+    return o.when.indexOf('lever_used:') === 0;
+  }).map(function(o){
+    var key = o.when.split(':')[1];
+    return { id:key, name:LEVER_LABELS[key] || key,
+      tip:o.focus, review:o.review, resource:o.resource };
+  });
+  var BRIDGE = ACTIVITY.outcome_logic.filter(function(o){
+    return o.when === 'bridge';
+  })[0] || { focus:'' };
+
+  var state = {};
+  var checks = document.getElementById('checks');
+  var pathout = document.getElementById('pathout');
+  var pathhint = document.getElementById('pathhint');
+  var pathSec = document.getElementById('path-sec');
+
+  if (META.context === 'class'){
+    pathSec.parentNode.removeChild(pathSec);
+  } else {
+    LEVERS.forEach(function(c){
+      var li = document.createElement('li');
+      li.innerHTML =
+        '<span class="cname" id="lbl-' + c.id + '">' + esc(c.name) + '</span>'
+        + '<span class="seg" role="group" aria-labelledby="lbl-' + c.id + '">'
+        +   '<button type="button" aria-pressed="false" data-c="' + c.id + '" data-v="used">'
+        +     ICON_TICK + 'Me pasó</button>'
+        +   '<button type="button" aria-pressed="false" data-c="' + c.id + '" data-v="skipped">'
+        +     ICON_TICK + 'No me pasó</button>'
+        + '</span>';
+      checks.appendChild(li);
+    });
+
+    checks.addEventListener('click', function(ev){
+      var btn = ev.target.closest ? ev.target.closest('button[data-c]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-c');
+      var val = btn.getAttribute('data-v');
+      state[id] = (state[id] === val) ? null : val;
+      var group = btn.parentNode.querySelectorAll('button[data-c]');
+      Array.prototype.forEach.call(group, function(b){
+        b.setAttribute('aria-pressed', state[id] === b.getAttribute('data-v') ? 'true' : 'false');
+      });
+      renderPath();
+    });
+
+    function renderPath(){
+      var answered = LEVERS.filter(function(c){ return state[c.id]; });
+      var used = LEVERS.filter(function(c){ return state[c.id] === 'used'; });
+
+      /* Nothing marked yet: keep the waiting hint, hide the panel. */
+      if (!answered.length){
+        pathout.hidden = true;
+        pathout.innerHTML = '';
+        pathhint.hidden = false;
+        return;
+      }
+
+      var html = '';
+      if (used.length){
+        html += '<h3>Afina tu lectura</h3><ul class="tips">'
+          + used.map(function(c){
+              var res = ACTIVITY.resources[c.resource];
+              return '<li>' + ICON_SHIELD + '<span><b>' + esc(c.name) + '.</b> '
+                + esc(houseStyle(c.tip))
+                + (c.review ? '<span class="rev">'
+                    + esc(reviewPointer(c.review)) + '</span>' : '')
+                + (res && res.url ? '<a class="reslink" href="' + res.url
+                    + '" target="_blank" rel="noopener">' + esc(resourceLead(res))
+                    + ' (' + esc(res.source) + ')</a>' : '')
+                + '</span></li>';
+            }).join('')
+          + '</ul>';
+      } else {
+        /* Everything marked "Skipped it": say so rather than showing a bare bridge. */
+        html += '<h3>Nada que mejorar</h3>'
+          + '<p style="margin:0">Nada de esto describe tu ejecución. Si otra cosa te impidió entender el ataque, dilo en la reflexión final de arriba.</p>';
+      }
+      html += '<p class="bridge"><b>Lo que sigue:</b> ' + esc(houseStyle(BRIDGE.focus)) + '</p>';
+
+      pathhint.hidden = true;
+      pathout.innerHTML = html;
+      pathout.hidden = false;
+    }
+  }
+
+  })();
+</script>
+
+</body>
+</html>
