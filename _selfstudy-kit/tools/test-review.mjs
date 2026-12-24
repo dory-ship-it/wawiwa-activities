@@ -6,7 +6,7 @@
 //  3. ?screen=ID&review=1 opens any screen, also one outside the slice route
 //  4. review.html: one card per screen in review order, every thumbnail renders its own screen,
 //     the "Over word limit" filter shows exactly the screens over the rule
-//  5. the SCORM package holds no review file
+//  5. the SCORM package holds no review file but src/review/words.js
 //  6. (kit) review.html's slim top line: "Back to the hub" (kit.json hub ids) and "Open as a learner", nothing else
 // The lesson may name the screen it answers and the screens it opens by id (tests/review.mjs export default
 // { answerScreen, answer(page), screens }); without one, the first graded single-choice screen and the
@@ -219,8 +219,8 @@ console.log('\npackage');
   const manifest = (method === 8 ? inflateRawSync(body) : body).toString('utf8');
   const names = [...manifest.matchAll(/<file href="([^"]+)"\/>/g)].map((m) => m[1]);
   const zipNames = zip.toString('latin1'); // entry names are stored as plain text in the headers
-  expect(names.length > 0 && !names.some((n) => n === 'review.html' || n.startsWith('src/review/')) && !zipNames.includes('src/review/') && !zipNames.includes('review.html'),
-    `SCORM package: ${names.length} files in imsmanifest.xml, none from review.html or src/review/, and none in the zip`);
+  expect(names.length > 0 && !names.some((n) => n === 'review.html' || (n.startsWith('src/review/') && n !== 'src/review/words.js')) && !zipNames.replaceAll('src/review/words.js', '').includes('src/review/') && !zipNames.includes('review.html'),
+    `SCORM package: ${names.length} files in imsmanifest.xml, none from review.html or src/review/ but words.js (the engine imports it, kit 0.3.28), and none in the zip`);
 }
 
 await browser.close();

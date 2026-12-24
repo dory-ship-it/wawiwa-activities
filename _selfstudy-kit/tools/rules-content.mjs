@@ -210,12 +210,14 @@ export function lintContent({ ROOT, KIT, content }) {
   const sharp = slice.filter((s) => s.ground?.kind === 'full' && !['opener', 'title', 'end'].includes(s.template)).map((s) => `${s.id} (${typeOf(s)})`);
   if (sharp.length > 2) add('fail', 'LAY-11', `${sharp.length} screens besides the openers stand on a sharp full photo (at most 2, such as the voices scene): ${sharp.join(', ')}: use dots, or the chapter photo under darkblur`);
 
-  /* CPY-27: "Watch: <short topic>" on every film (video, podcast stage): no question, 2 to 8 words, no full stop */
+  /* CPY-27: "Watch: <short topic>" on every film (video, podcast stage): no question, 2 to 8 words, no full stop. A podcast
+     (podcastStage, or a film screen whose step verb is Listen) may say "Listen: <short topic>" (kit 0.3.29, EAI M3 L2 G1) */
   for (const s of slice.filter((x) => FILM.has(x.template))) {
     const h = strip(s.instruction);
-    const m = h.match(/^Watch:\s+(.+)$/);
-    const why = !m ? 'does not start with "Watch: "' : /\?/.test(h) ? 'is a question' : wordsIn(m[1]) > 8 ? `topic of ${wordsIn(m[1])} words (a short topic: 2 to 8)` : wordsIn(m[1]) < 2 ? 'topic under 2 words' : /\.\s*$/.test(h) ? 'ends with a full stop' : '';
-    if (why) add('fail', 'CPY-27', `${s.id}: film heading "${h}" ${why}; the form is "Watch: <short topic>"`);
+    const podcast = s.template === 'podcastStage' || s.step?.verb === 'Listen';
+    const m = h.match(podcast ? /^(?:Watch|Listen):\s+(.+)$/ : /^Watch:\s+(.+)$/);
+    const why = !m ? `does not start with "${podcast ? 'Listen' : 'Watch'}: "` : /\?/.test(h) ? 'is a question' : wordsIn(m[1]) > 8 ? `topic of ${wordsIn(m[1])} words (a short topic: 2 to 8)` : wordsIn(m[1]) < 2 ? 'topic under 2 words' : /\.\s*$/.test(h) ? 'ends with a full stop' : '';
+    if (why) add('fail', 'CPY-27', `${s.id}: film heading "${h}" ${why}; the form is "${podcast ? 'Listen' : 'Watch'}: <short topic>"`);
   }
 
   /* CPY-03: a task screen sets its scene in one context line before the task */

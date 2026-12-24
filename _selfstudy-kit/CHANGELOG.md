@@ -1,5 +1,11 @@
 # Kit changelog
 
+## 0.3.29, 24 Dec 2026: two checks that failed correct lessons
+
+1. **check, CPY-27**: a podcast (podcastStage, or a film screen whose step verb is Listen) may be headed "Listen: <short topic>" (EAI M3 L2 G1).
+2. **test-review**: src/review/words.js is allowed in the package, where 0.3.28 puts it on purpose; any other review file still fails.
+Tools only, no screen changes.
+
 ## 0.3.28, 24 Dec 2026: the SCORM package really opens
 
 The packages of all six finished lessons were unpacked and opened alone: five stayed blank (EAI M3 L1 too, before the fix). The engine

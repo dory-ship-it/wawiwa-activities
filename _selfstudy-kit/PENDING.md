@@ -140,6 +140,11 @@ CHANGELOG 0.3.1.)
 - a lesson's own template standing on `darkblur` has no ready text styling (M4 L3 wrote a lesson style `on-dark`): offer it in the kit.
 - `coachReview` is now in two lessons (M3 L2, M4 L3), with M4 L4 planning it: take it into the kit.
 
+## From DM M5 L3, done (24 Dec 2026)
+- questionTiles: a pick that differs from the answer closes with a tick beside it (solved in the lesson: templates/answerTiles.js, tiles[].answer): take that in.
+- result, not passed: "Review Chapter N" lands on the chapter opener, not on the missed question.
+- revealGame: the footer texts speak of pairs, wrong for the lens mechanic.
+
 ## The package test (24 Dec 2026)
 - a kit tool that unpacks the zip, serves it alone with the mock LMS, visits every screen and fails on any missing file: part of stage 7 before a lesson is proposed as done (five blank packages went unnoticed). The script that did it by hand: ask the manager's notes, open-package.mjs.
 
