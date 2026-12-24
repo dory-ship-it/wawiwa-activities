@@ -713,3 +713,15 @@
 .m5-ws-crowd { height: 80px; margin-top: 4px; } .m5-ws-p { fill: var(--wl-navy); } .m5-ws g[data-near="true"] > .m5-ws-p { fill: var(--m5-coral); }
 .m5-ws-meters { gap: 10px; } .m5-ws-meters li { padding: 5px 12px; gap: 8px; grid-template-columns: auto minmax(0, 1fr) auto; background: var(--m5-mint); font-size: 17px; }
 .m5-ws .m5-key { box-shadow: none; background: var(--m5-amber-soft); font-size: 19px; padding: 5px 18px; }
+
+/* the student agent's fixes, 24 Dec 2026: C4's real line, G1's arrow, the two downloads, D3's fourth meter */
+.m5-wl-stage { grid-template-rows: 212px 56px; row-gap: 12px; } .m5-wl-page { height: 212px; } .m5-wl-body { padding: 14px 24px 8px; } .m5-wl-code { margin-top: 30px; } .m5-wl-way { gap: 16px; }
+.m5-wl-note { padding-top: 8px; font-size: 17px; }
+.m5-wl-tag { grid-column: 1 / -1; margin: 0 0 0 24px; padding: 6px 16px; border-radius: 10px; background: var(--wl-ink); color: var(--wl-white); display: grid; gap: 1px; align-content: center; }
+.m5-wl-tag span { font: 400 15px/1.3 var(--wl-font-ui); } .m5-wl-tag code { font: 700 16px/1.35 Consolas, "Courier New", monospace; white-space: nowrap; }
+.m5-lp-pick[data-dir="left"] .m5-lp-art { transform: scaleX(-1); }
+.m5-dl { color: inherit; font-weight: 700; text-underline-offset: 3px; } .m5-dl:focus-visible { outline: 3px solid var(--wl-rg-gold); outline-offset: 2px; }
+.m5-cs-rib .m5-dl { margin-left: auto; } .m5-lz-media figcaption .m5-dl { color: var(--wl-navy); }
+.m5-ws-meters { grid-template-columns: repeat(4, 1fr); }
+.m5-wl-body { padding: 10px 24px 6px; gap: 20px; } .m5-wl-body .m5-shoe { height: 106px; width: 138px; } .m5-wl-ptext { gap: 6px; } .m5-wl-title { font-size: 26px; } .m5-wl-buy { padding: 6px 18px; }
+.m5-dl { display: inline-flex; align-items: center; min-height: 44px; } .m5-cs-rib:has(.m5-dl) { height: 44px; } .m5-lz-media figcaption { line-height: 44px; }

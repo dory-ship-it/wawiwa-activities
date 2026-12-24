@@ -6,7 +6,7 @@
 // Content: habits [{ n, short, title, text, button, part (name | details | photos | reviews), field { keep, strike, after } }],
 // listing { label, rating, count, address, buttons, category, hoursBefore, hoursAfter, reviewsBefore, reviewsAfter, photos,
 // photosBefore }, labels { address, hours, reviews, mark, open }, keyLine, doneTitle, needLabel. Look: lesson.css, m5-hf.
-import { h, fmt, reducedMotion } from '../src/util.js?v=cb55ef78';
+import { h, fmt, reducedMotion } from '../src/util.js?v=d8cca791';
 
 export const habitFix = {
   mount(ctx) {

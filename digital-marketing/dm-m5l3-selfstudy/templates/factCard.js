@@ -5,8 +5,8 @@
 // Near kit types (CRK-03): twoCols lays two glass columns and a key line over a blurred photo (her note); caseCard is the
 // learner's own growing case, not a business introduced once.
 // Content: pill, instruction (the h1), note, facts [{ icon, text }], keyLine, photo (with place). Look: lesson.css, m5-fc.
-import { h } from '../src/util.js?v=cb55ef78';
-import { icon } from '../src/icons.js?v=cb55ef78';
+import { h } from '../src/util.js?v=d8cca791';
+import { icon } from '../src/icons.js?v=d8cca791';
 
 export const factCard = {
   mount(ctx) {

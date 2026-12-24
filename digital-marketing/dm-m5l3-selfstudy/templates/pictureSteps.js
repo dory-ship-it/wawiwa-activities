@@ -8,7 +8,7 @@
 // Content: steps [{ n, text, image { src, alt, position, size } | chat { app, ask, lead, head, chips [], groups [] } }],
 // layout ("chat"), mark (the window's Illustration line), keyLine, more (a ui.buttons key), eyebrow, instruction.
 // Look: lesson.css, m5-ps.
-import { h, reducedMotion } from '../src/util.js?v=cb55ef78';
+import { h, reducedMotion } from '../src/util.js?v=d8cca791';
 
 function chatBody(c) {
   return [

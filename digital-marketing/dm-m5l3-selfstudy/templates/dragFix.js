@@ -5,9 +5,9 @@
 // Tracking: the same one matching interaction as before ("1.title,2.rank,3.markup"), sent once at the deciding Check.
 // Content: cards [{ n, text, column, feedback { correct, wrong } }], columns [{ id, n, label }], finds { id: { kind (title |
 // rank | code), before, after, note, noteAfter } }, strings { url, fixes, drop, placed, slot }, hint, needLabel. Look: lesson.css, m5-df.
-import { h, fmt } from '../src/util.js?v=cb55ef78';
-import { spot } from './hand.js?v=cb55ef78';
-import { checkButton } from '../src/templates/decision.js?v=cb55ef78';
+import { h, fmt } from '../src/util.js?v=d8cca791';
+import { spot } from './hand.js?v=d8cca791';
+import { checkButton } from '../src/templates/decision.js?v=d8cca791';
 
 export const dragFix = {
   mount(ctx) {

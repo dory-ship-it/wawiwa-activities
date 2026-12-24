@@ -2,10 +2,10 @@
 // The learner types the one phrase they would test for their own business and sees it at once in a search ad; then picks its
 // kind (long tail or focused, no right answer) and gets that kind's advice and a small test card to take to Module 6.
 // The phrase stays in this page's memory only: it is never saved, tracked or sent to the coach (CRS-12, no free text stored).
-// Content: labels { phrase, placeholder, kind, sponsored, url, adLine, empty, private }, options [{ id, label, feedback }],
+// Content: labels { phrase, placeholder, kind, sponsored, url, adLine, empty, private, first }, options [{ id, label, feedback }],
 // card { title, rows [{ label, text }] }, keyLine, needLabel. Look: lesson.css, m5-pt.
-import { h } from '../src/util.js?v=cb55ef78';
-import { spot } from './hand.js?v=cb55ef78';
+import { h } from '../src/util.js?v=d8cca791';
+import { spot } from './hand.js?v=d8cca791';
 
 export const phraseTest = {
   mount(ctx) {
@@ -16,15 +16,19 @@ export const phraseTest = {
     const btns = screen.options.map((o) => h('button', { class: 'm5-pt-kind', type: 'button', 'aria-pressed': 'false', dataset: { id: o.id, action: 'save' } }, o.label));
     const say = h('p', { class: 'm5-pt-say', 'aria-live': 'polite', hidden: true });
     const card = h('section', { class: 'm5-pt-card', hidden: true }, h('h2', {}, screen.card.title), h('dl', {}, screen.card.rows.map((r) => h('div', {}, h('dt', {}, r.label), h('dd', {}, r.text)))), h('p', {}, screen.keyLine));
-    const paint = () => { const t = input.value.trim(); box.textContent = t || L.placeholder; title.textContent = t ? t[0].toUpperCase() + t.slice(1) : L.empty; title.dataset.empty = String(!t); };
-    input.addEventListener('input', paint);
+    const paint = () => { const t = input.value.trim(); box.textContent = t || L.empty; title.textContent = t ? t[0].toUpperCase() + t.slice(1) : L.empty; title.dataset.empty = String(!t); if (t && !done) { say.hidden = true; } };
     let done = false;
+    input.addEventListener('input', paint);
     const pick = (o, live) => {
       btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === o.id)));
       say.textContent = o.feedback; say.hidden = false; card.hidden = false;
       if (!done) { done = true; if (live) { ctx.flags.set('k', o.id); ctx.complete(); } ctx.unlockNext({ focus: false }); }
     };
-    btns.forEach((b, i) => b.addEventListener('click', () => pick(screen.options[i], true)));
+    // (24 Dec 2026, the student agent: the screen could be finished with no phrase) a phrase first, then its kind
+    btns.forEach((b, i) => b.addEventListener('click', () => {
+      if (!done && !input.value.trim()) { say.textContent = L.first; say.hidden = false; input.focus(); return; }
+      pick(screen.options[i], true);
+    }));
     const g = !ctx.revisit ? ctx.ghost({ type: 'phrase', steps: () => [spot(input, 0.6, 0.5, { hold: 700 }), spot(btns[0].parentElement, 0.5, 0.5, { slow: true })] }) : null;
     ctx.shell({ name: 'phraseTest', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm5-pt', dataset: { interaction: '' } },
       h('section', { class: 'm5-pt-form' }, h('label', { for: 'm5-pt-phrase' }, L.phrase), input, h('small', {}, L.private),

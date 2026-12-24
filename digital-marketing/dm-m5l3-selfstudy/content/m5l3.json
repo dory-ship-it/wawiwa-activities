@@ -155,7 +155,7 @@
         "explorer": "Next, locked until you open every card",
         "sortDeck": "Next, locked until every card is placed",
         "stages": "Next, locked until you see every step",
-        "revealGame": "Next, locked until you find every pair and see them all",
+        "revealGame": "Next, locked until you open every page and see them all",
         "quiz": "Next, locked until every sentence is answered",
         "dimensionMap": "Next, locked until you open all six steps",
         "adDeciders": "Next, locked until you open all three deciders",
@@ -174,7 +174,7 @@
         "explorer": "Open every card to continue.",
         "sortDeck": "Place every card to continue.",
         "stages": "Show every step to continue.",
-        "revealGame": "Find every pair, then see them all.",
+        "revealGame": "Open every page, then see them all.",
         "quiz": "Answer every sentence to continue.",
         "dimensionMap": "Open all six steps to continue.",
         "adDeciders": "Open all three deciders to continue.",
@@ -667,13 +667,17 @@
       "instruction": "Are the basics done on your site?",
       "lead": "Check each row on your own site, the way the sheet says. Then set its status.",
       "sheet": {
-        "file": "M5 SEO checklist.xlsx",
+        "file": "SEO checklist",
         "tab": "the basics",
         "cols": [
           "Item",
           "What to check",
           "Status"
-        ]
+        ],
+        "download": {
+          "href": "assets/files/M5L3-SEO-checklist.xlsx",
+          "label": "Download the checklist"
+        }
       },
       "rows": [
         {
@@ -694,7 +698,7 @@
         {
           "n": 4,
           "item": "Titles and descriptions",
-          "how": "Every main page: titles about 65 characters, descriptions about 120."
+          "how": "Every main page: titles up to about 65 characters, descriptions about 120."
         },
         {
           "n": 5,
@@ -884,7 +888,7 @@
       ],
       "coach": {
         "kind": "idea",
-        "tip": "Six goals, in the order clients ask about them.",
+        "tip": "Five goals, in the order clients ask about them.",
         "tipDrafted": true
       },
       "ground": {
@@ -1053,8 +1057,8 @@
         "verb": "Explore"
       },
       "context": "A real local search, 28 September 2026",
-      "instruction": "Why every local business needs one",
-      "intro": "Click each number on the search.",
+      "instruction": "Why every local business needs a Google Business Profile",
+      "intro": "It is free: you claim it, then verify it. It used to be called Google My Business. Click each number on the search.",
       "capture": {
         "src": "assets/img/m5l3/a1-places-pack.png",
         "alt": "A Google search for a sports physiotherapy clinic in London: sponsored places, the places pack with stars, buttons and a map.",
@@ -1075,13 +1079,13 @@
         },
         {
           "n": 2,
-          "x": 24,
-          "y": 31,
+          "x": 17,
+          "y": 72,
           "title": "A higher click rate",
-          "text": "The listing can sit above the organic results: searchers see it first.",
+          "text": "The free listing sits under Places, above the organic results. “Sponsored” ones are ads.",
           "crop": {
-            "src": "assets/img/m5l3/a1-above.png",
-            "alt": "Sponsored places at the top of the results."
+            "src": "assets/img/m5l3/a1-places.png",
+            "alt": "The Places block: a clinic’s listing beside the map."
           }
         },
         {
@@ -1335,7 +1339,7 @@
               "id": "b",
               "label": "Thank you for telling us, and sorry for the wait. Please call us so we can put this right.",
               "correct": true,
-              "feedback": "Right: thanks, sorry, and an offer to talk."
+              "feedback": "Thanks, sorry, and an offer to talk."
             },
             {
               "id": "c",
@@ -1367,7 +1371,7 @@
               "id": "c",
               "label": "Thank you, Anna! We are so glad your back is better.",
               "correct": true,
-              "feedback": "Right: her name and what she liked."
+              "feedback": "Her name and what she liked."
             }
           ],
           "test": "The example clinic’s profile"
@@ -1579,7 +1583,7 @@
         "verb": "Explore"
       },
       "context": "Google's lens",
-      "instruction": "Drag the lens over each page to see what a machine reads there",
+      "instruction": "Drag the lens over each page and hold it still to see what a machine reads",
       "ghost": {
         "type": "lens",
         "act": false
@@ -1713,7 +1717,7 @@
           "shot": {
             "src": "assets/img/m5l3/b2-event.png",
             "alt": "Google results for \"concert in london\": under one result, three events, each with its dates and its name.",
-            "caption": "Events under a result · from the 2024 lesson"
+            "caption": "Events under a result · 2024 example"
           },
           "props": [
             [
@@ -1775,7 +1779,7 @@
           },
           "code": {
             "label": "The example clinic's structured data, in JSON-LD",
-            "caption": "The example clinic's code · student file",
+            "caption": "The example clinic's code",
             "lines": [
               "{",
               "  \"@context\": \"https://schema.org\",",
@@ -1793,7 +1797,11 @@
               "  },",
               "  \"openingHours\": \"Mo-Fr 08:00-19:00\"",
               "}"
-            ]
+            ],
+            "download": {
+              "href": "assets/files/clearview-physio-structured-data.txt",
+              "label": "Download the code"
+            }
           },
           "props": [
             [
@@ -1854,7 +1862,7 @@
           },
           "code": {
             "label": "The FAQ page's structured data, in JSON-LD",
-            "caption": "The clinic's FAQ code · student file",
+            "caption": "The clinic's FAQ code",
             "lines": [
               "{",
               "  \"@context\": \"https://schema.org\",",
@@ -1873,7 +1881,11 @@
               "      \"text\": \"No. You can book directly.\" }",
               "  }]",
               "}"
-            ]
+            ],
+            "download": {
+              "href": "assets/files/clearview-physio-structured-data.txt",
+              "label": "Download the code"
+            }
           },
           "props": [
             [
@@ -2115,7 +2127,7 @@
           }
         }
       ],
-      "keyLine": "Check what your plugins already write before you add more.",
+      "keyLine": "Check what your plugins already write: two can write the same markup twice.",
       "needLabel": "See all three ways first",
       "words": {
         "max": 60,
@@ -2277,7 +2289,7 @@
               "id": "c",
               "label": "The phone line: phone is not a Schema.org property; the right name is telephone",
               "correct": true,
-              "feedback": "a name the vocabulary does not know is ignored; the rest of the item is still read."
+              "feedback": "A name the vocabulary does not know is ignored; the rest of the item is still read."
             }
           ],
           "cueId": "stop1",
@@ -2292,7 +2304,7 @@
         },
         {
           "id": "stop2",
-          "t": 88.76,
+          "t": 104.9,
           "question": "The validator found an FAQPage. Why is it missing from Google's test?",
           "options": [
             {
@@ -2305,7 +2317,7 @@
               "id": "b",
               "label": "Google stopped showing FAQ rich results in May 2026",
               "correct": true,
-              "feedback": "the code is valid, but Google no longer shows FAQ rich results, so its test does not list them."
+              "feedback": "The code is valid, but Google no longer shows FAQ rich results, so its test does not list them."
             },
             {
               "id": "c",
@@ -2476,7 +2488,7 @@
       "minutes": 2,
       "stage": {
         "top": {
-          "text": "A client asks you for something Google stopped."
+          "text": "A client asks for FAQ markup."
         }
       },
       "instruction": "What do you tell her?",
@@ -2540,7 +2552,7 @@
       "ground": {
         "kind": "darkblur"
       },
-      "context": "A client asks you for something Google stopped."
+      "context": "A client asks for FAQ markup."
     },
     {
       "id": "WB2",
@@ -2724,7 +2736,7 @@
       "stops": [
         {
           "id": "stop1",
-          "t": 53.8,
+          "t": 72.7,
           "question": "Your page source shows your canonical. Where do you check which version Google chose?",
           "options": [
             {
@@ -2737,7 +2749,7 @@
               "id": "b",
               "label": "In URL Inspection, in Search Console",
               "correct": true,
-              "feedback": "the tag is a strong hint, not an order; URL Inspection shows the canonical Google chose."
+              "feedback": "The tag is a strong hint, not an order; URL Inspection shows the canonical Google chose."
             },
             {
               "id": "c",
@@ -2758,7 +2770,7 @@
         },
         {
           "id": "stop2",
-          "t": 89.36,
+          "t": 109,
           "question": "What comes first: the post on the network or the page on your site?",
           "options": [
             {
@@ -2914,7 +2926,7 @@
         "tipDrafted": true
       },
       "template": "whoLands",
-      "context": "One page, several languages",
+      "context": "hreflang: one page, several languages",
       "instruction": "Who lands on which version?",
       "lead": "Click a visitor and follow them to their page.",
       "visitors": [
@@ -2929,7 +2941,8 @@
             "title": "Running shoes",
             "line": "Free delivery",
             "button": "Buy now"
-          }
+          },
+          "tag": "<link rel=\"alternate\" hreflang=\"en\" href=\"https://shop.example/shoes\">"
         },
         {
           "id": "madrid",
@@ -2943,7 +2956,8 @@
             "line": "Envío a toda España",
             "button": "Comprar",
             "note": "The same shoe, in the words people use in Spain."
-          }
+          },
+          "tag": "<link rel=\"alternate\" hreflang=\"es-ES\" href=\"https://shop.example/es/zapatillas\">"
         },
         {
           "id": "mexico",
@@ -2957,7 +2971,8 @@
             "line": "Envío a todo México",
             "button": "Comprar",
             "note": "The same shoe, in the words people use in Mexico."
-          }
+          },
+          "tag": "<link rel=\"alternate\" hreflang=\"es-MX\" href=\"https://shop.example/mx/tenis\">"
         },
         {
           "id": "tokyo",
@@ -2970,15 +2985,17 @@
             "title": "Choose your language",
             "line": "English · Español",
             "button": "Continue"
-          }
+          },
+          "tag": "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://shop.example\">"
         }
       ],
       "pair": {
         "title": "Always in pairs.",
-        "text": "Each version names the other, and back. No return tag: Google ignores the pair."
+        "text": "Each version names the others, and itself. No return tag: Google ignores the pair."
       },
       "labels": {
-        "page": "The page they land on"
+        "page": "The page they land on",
+        "tag": "hreflang, the line in the page’s code. Plugins such as WPML and Polylang write it."
       },
       "keyLine": "Each version ranks for its own audience; no version competes.",
       "needLabel": "Follow all four visitors first",
@@ -3011,7 +3028,7 @@
       },
       "context": "Pages arrive in pairs.",
       "instruction": "Link the pages",
-      "lead": "Five rounds. Drag from one page to the other, then choose the link.",
+      "lead": "Drag between the pages. For a copy, from the copy to the original.",
       "rounds": [
         {
           "n": 1,
@@ -3100,7 +3117,7 @@
           "feedback": {
             "right": "Almost the same English for two countries: en-GB and en-US, each page naming the other.",
             "c": "A canonical would hide one country's page. Two audiences need hreflang, each page naming the other.",
-            "w": "Language first, then country: en-GB for the United Kingdom, en-US for the United States."
+            "w": "Language first, then country. The code for the United Kingdom is GB, not UK: en-GB and en-US."
           }
         },
         {
@@ -3709,12 +3726,14 @@
           "meters": [
             92,
             90,
+            25,
             25
           ],
           "words": [
             "High",
             "More",
-            "Vague"
+            "Vague",
+            "Harder"
           ]
         },
         {
@@ -3726,24 +3745,27 @@
           "meters": [
             16,
             22,
-            94
+            94,
+            82
           ],
           "words": [
             "Low",
             "Less",
-            "Clear"
+            "Clear",
+            "Higher"
           ]
         }
       ],
       "meters": [
         "Volume",
         "Competition",
-        "Intent"
+        "Intent",
+        "Conversion"
       ],
       "labels": {
         "slider": "Kind of keyword"
       },
-      "keyLine": "Test with PPC before you invest in focused keywords.",
+      "keyLine": "One product: a few focused phrases, tested with PPC first. Many services: a longer list.",
       "needLabel": "Slide to the long tail",
       "words": {
         "max": 60,
@@ -3776,24 +3798,25 @@
       "instruction": "Which phrase would you test?",
       "labels": {
         "phrase": "Your phrase",
-        "placeholder": "sourdough bakery near me",
+        "placeholder": "e.g. sourdough bakery near me",
         "kind": "Which kind is it?",
         "sponsored": "Sponsored",
         "url": "your-site.example",
         "adLine": "Your ad, on the words you typed.",
         "empty": "Your phrase shows here",
-        "private": "Only on your screen. It is not saved."
+        "private": "Only on your screen. It is not saved.",
+        "first": "Type a phrase first."
       },
       "options": [
         {
           "id": "long",
           "label": "Long tail",
-          "feedback": "Long tail fits a service business with many needs: less competition, clearer intent. Test any focused phrase first."
+          "feedback": "Long tail fits a service business with many needs: less competition, clearer intent."
         },
         {
           "id": "focused",
           "label": "Focused",
-          "feedback": "Focused fits one product or a strong local brand. Test the phrase with 100 dollars before months of SEO."
+          "feedback": "Focused fits one product or a strong local brand. First test the phrase you are least sure of."
         }
       ],
       "card": {
@@ -3814,7 +3837,7 @@
         ]
       },
       "keyLine": "Write your test phrase at the top of your keyword list. Module 6 starts there.",
-      "needLabel": "Choose the kind first",
+      "needLabel": "Type a phrase, then choose its kind",
       "words": {
         "max": 95,
         "why": "The poll’s advice and slide 42’s rule kept; the test card repeats D1’s facts"
@@ -3880,7 +3903,7 @@
       "template": "twoChats",
       "context": "Keywords with AI",
       "instruction": "One question, two assistants",
-      "lead": "A test from class. Send the question to both.",
+      "lead": "One real question, two AI tools. Send it to both.",
       "ask": "What are the best keywords to focus on when selling Garmin watches online in the UK?",
       "send": "Send to both",
       "chats": [
@@ -3924,7 +3947,7 @@
         }
       ],
       "keyLine": "Two assistants, two lists. Neither is the market.",
-      "mark": "Illustration · the class test, Gemini, 28 September 2026",
+      "mark": "Illustration · a real test, Gemini, 28 September 2026",
       "needLabel": "Send the question first",
       "words": {
         "max": 75,
@@ -4076,7 +4099,7 @@
       },
       "eyebrow": "Content with AI",
       "instruction": "Is the AI's article ready to publish?",
-      "hint": "Pick your answer first, then read the deck’s.",
+      "hint": "Pick your answer first, then compare it with ours.",
       "tiles": [
         {
           "n": 1,
@@ -4093,7 +4116,8 @@
               "label": "Low"
             }
           ],
-          "text": "High: an AI article is fluent at once."
+          "text": "High: an AI article is fluent at once.",
+          "answer": "high"
         },
         {
           "n": 2,
@@ -4110,7 +4134,8 @@
               "label": "Not sure"
             }
           ],
-          "text": "Not sure. Fluent is not the same as good."
+          "text": "Not sure. Fluent is not the same as good.",
+          "answer": "unsure"
         },
         {
           "n": 3,
@@ -4127,7 +4152,8 @@
               "label": "Not sure"
             }
           ],
-          "text": "Not sure either. Check every fact."
+          "text": "Not sure either. Check every fact.",
+          "answer": "unsure"
         },
         {
           "n": 4,
@@ -4144,7 +4170,8 @@
               "label": "Unlikely"
             }
           ],
-          "text": "Definitely. Pages made at scale only to rank are scaled content abuse."
+          "text": "Definitely. Pages made at scale only to rank are scaled content abuse.",
+          "answer": "yes"
         },
         {
           "n": 5,
@@ -4168,7 +4195,8 @@
               "label": "Perhaps"
             }
           ],
-          "text": "Perhaps, as a draft. The tools already suggest: you still check."
+          "text": "Perhaps, as a draft. AI also suggests phrases inside Yoast, Semrush and Ahrefs: their suggestion, then your check.",
+          "answer": "draft"
         }
       ],
       "closing": {
@@ -4192,10 +4220,11 @@
       },
       "figure": {
         "src": "assets/img/m5l3/e2-ai-article.png",
-        "alt": "An AI-written article about Garmin watches, from the 2024 lesson.",
+        "alt": "An AI-written article about Garmin watches, from 2024.",
         "temp": false,
         "source": "deck s49 (2024 picture), the deck’s original at full size, cropped"
-      }
+      },
+      "picked": "you: {pick}"
     },
     {
       "id": "WB3",
@@ -4485,7 +4514,7 @@
       },
       "minutes": 15,
       "instruction": "Workbook time · Part 4 of 4",
-      "line": "Analyse your own site from your Lesson 2 report and the checklist. Write three findings: a number, a page, a fix. Then ask the coach to read them.",
+      "line": "Analyse your own site: titles and descriptions, Analytics traffic from Google, Search Console positions, the checklist. Write three findings: a number, a page, a fix. Where the page says “your partner”, that is you. Then ask the coach to read them.",
       "part": 4,
       "handoff": {
         "activity": "dm-m5l3-class",
@@ -4540,13 +4569,17 @@
       "instruction": "Are the advanced rows done?",
       "lead": "Check each row on your own site. Then set its status.",
       "sheet": {
-        "file": "M5 SEO checklist.xlsx",
+        "file": "SEO checklist",
         "tab": "the advanced rows",
         "cols": [
           "Item",
           "What to check",
           "Status"
-        ]
+        ],
+        "download": {
+          "href": "assets/files/M5L3-SEO-checklist.xlsx",
+          "label": "Download the checklist"
+        }
       },
       "rows": [
         {
@@ -4576,8 +4609,8 @@
       },
       "closing": {
         "keyLine": "The advanced stage, checked row by row.",
-        "ifGap": "Row {rows}: it is in your home practice.",
-        "ifGapMany": "Rows {rows}: they are in your home practice."
+        "ifGap": "Row {rows}: add it to the fixes in your home practice.",
+        "ifGapMany": "Rows {rows}: add them to the fixes in your home practice."
       },
       "needLabel": "Set a status on every row first",
       "ghost": {
@@ -4602,7 +4635,8 @@
       },
       "ground": {
         "kind": "dots"
-      }
+      },
+      "finishes": true
     },
     {
       "id": "F4",
@@ -4663,7 +4697,7 @@
         "newTab": true,
         "rel": "noopener noreferrer"
       },
-      "openFeedback": "The home practice is open in a new tab. This lesson keeps your place.",
+      "openFeedback": "Open in a new tab. When you finish, upload the fixes, both tests’ screenshots, and the profile or audit.",
       "words": {
         "max": 55,
         "why": "Slide 56’s four steps and the hand-in (BRD-21)"

@@ -1,0 +1,49 @@
+﻿Clearview Physio: structured data in JSON-LD (practice)
+A practice clinic made for this course, not a real business.
+
+1. The clinic page (type: Physiotherapy)
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Physiotherapy",
+  "name": "Clearview Physio",
+  "url": "https://clearview-physio.example/",
+  "telephone": "+44 20 7946 0123",
+  "priceRange": "££",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "14 Harbour Street",
+    "addressLocality": "London",
+    "postalCode": "E1 6AN",
+    "addressCountry": "GB"
+  },
+  "openingHours": "Mo-Fr 08:00-19:00"
+}
+</script>
+
+2. The questions page (type: FAQPage)
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "How long is a first assessment?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "45 minutes, with a written plan." }
+  }, {
+    "@type": "Question",
+    "name": "Do I need a GP referral?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. You can book directly." }
+  }]
+}
+</script>
+
+Try this: change "telephone" to "phone" and run the validator again.
+Validator: https://validator.schema.org
+Google's test: https://search.google.com/test/rich-results

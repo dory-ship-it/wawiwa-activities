@@ -18,10 +18,10 @@
 // caption } | code { lines, caption, label }, props [[code, says]] }], summary { heading, types, note, shot }, keyLine,
 // context, instruction, labels (back, seeAll, backToDesk, type, page, pageRead, desk) over ui.revealGame.
 // Look: lesson.css, the m5-lz- block (lensGame (B2)).
-import { h, fmt, nextId, reducedMotion, trapTab } from '../src/util.js?v=cb55ef78';
-import { icon, glyph } from '../src/icons.js?v=cb55ef78';
-import { frame } from '../src/templates/stage.js?v=cb55ef78';
-import { registerMechanic } from '../src/templates/revealGame.js?v=cb55ef78';
+import { h, fmt, nextId, reducedMotion, trapTab } from '../src/util.js?v=d8cca791';
+import { icon, glyph } from '../src/icons.js?v=d8cca791';
+import { frame } from '../src/templates/stage.js?v=d8cca791';
+import { registerMechanic } from '../src/templates/revealGame.js?v=d8cca791';
 
 const LENS = 180, RIM = 8; // the lens's outer size and rim (stage px; lesson.css .m5-lz-lens keeps the same numbers)
 const R = LENS / 2 - RIM; // the glass's radius: the x-ray shows inside it only
@@ -240,7 +240,7 @@ const lens = {
     let lastFocus = null;
     function media(it) {
       if (it.shot) return h('figure', { class: 'm5-lz-media', dataset: { kind: 'picture' } }, h('img', { src: it.shot.src, alt: it.shot.alt || '' }), it.shot.caption ? h('figcaption', {}, it.shot.caption) : null);
-      if (it.code) return h('figure', { class: 'm5-lz-media', dataset: { kind: 'code' } }, h('pre', { class: 'm5-lz-code', tabindex: '0', 'aria-label': it.code.label || null }, h('code', {}, it.code.lines.map(codeLine))), it.code.caption ? h('figcaption', {}, it.code.caption) : null);
+      if (it.code) return h('figure', { class: 'm5-lz-media', dataset: { kind: 'code' } }, h('pre', { class: 'm5-lz-code', tabindex: '0', 'aria-label': it.code.label || null }, h('code', {}, it.code.lines.map(codeLine))), it.code.caption ? h('figcaption', {}, it.code.caption, it.code.download ? [' · ', h('a', { class: 'm5-dl', href: it.code.download.href, download: '', dataset: { action: 'download' } }, it.code.download.label)] : null) : null);
       return null;
     }
     function openCard(p) {

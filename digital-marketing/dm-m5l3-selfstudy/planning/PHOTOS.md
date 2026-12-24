@@ -39,7 +39,7 @@ Used on O3 only, blurred dark behind the sheet. Noy, 22 Dec 2026: the course cov
 she does not like the wall with the notes (`o4-studio.jpg`), so it stays unused.
 
 ## Round 2 grounds (22 Dec 2026, Noy: "the screen is always blue and sleepy: fit each screen its own background")
-All Z-Image Turbo, 1536x864, one place per screen, always blurred by the ground except g1-monitor. No faces in focus. Licence of the model: still to check (stage 7).
+All Z-Image Turbo, 1536x864, one place per screen, always blurred by the ground except g1-monitor. No faces in focus. Licence of the models: Z-Image Turbo and Wan 2.2 are Apache-2.0 (checked 24 Dec 2026).
 - g-morning-desk.jpg (746175): O4, B2P. g-street.jpg (837180): A2 (its shop sign is gibberish: blurred only). g-night-desk.jpg (722108): B3a.
 - g-city.jpg (316166): C4, R. g-track.jpg (549503): D1. g-sofa.jpg (805160): D3. g-bakery.jpg (379038): D4, B5. g-studio.jpg (155749): P1, F1.
 - g1-monitor.jpg (202547): G1, sharp, mirrored, cropped to 1280x720, book titles blurred. Its screen area on the stage: x 410 to 1172, y 110 to 536; the game sits exactly on it (lesson.css, "room-photo").

@@ -6,9 +6,9 @@
 // Near kit types (CRK-03): questionCards shows one card at a time with no "what to check" and no sheet (Noy: "based on what do
 // you decide it is not done yet?"); checklist is a list of toggles with one state; decision selfcheck is a choice panel, not
 // the learner's own sheet.
-// Content: sheet { file, tab, cols: [item, how, status] }, rows [{ n, item, how }], statuses { done, gap }, closing { keyLine,
+// Content: sheet { file, tab, download { href, label } (the same rows as a file to keep), cols: [item, how, status] }, rows [{ n, item, how }], statuses { done, gap }, closing { keyLine,
 // ifGap ("{rows}" = the Not yet row numbers) }, context, instruction, lead, needLabel. Look: lesson.css, m5-cs.
-import { h, fmt } from '../src/util.js?v=cb55ef78';
+import { h, fmt } from '../src/util.js?v=d8cca791';
 
 export const checkSheet = {
   mount(ctx) {
@@ -38,7 +38,8 @@ export const checkSheet = {
       h('thead', {}, h('tr', {}, h('th', { 'aria-hidden': 'true' }), ...screen.sheet.cols.map((c) => h('th', { scope: 'col' }, c)))),
       h('tbody', {}, lines.map((l) => l.tr)));
     const sheet = h('div', { class: 'm5-cs', dataset: { interaction: '' } },
-      h('div', { class: 'm5-cs-rib' }, h('b', {}, screen.sheet.file), h('span', {}, ' · ' + screen.sheet.tab)), table);
+      h('div', { class: 'm5-cs-rib' }, h('b', {}, screen.sheet.file), h('span', {}, ' · ' + screen.sheet.tab),
+        screen.sheet.download ? h('a', { class: 'm5-dl', href: screen.sheet.download.href, download: '', dataset: { action: 'download' } }, screen.sheet.download.label) : null), table);
 
     let done = false;
     function paint(user) {
@@ -51,7 +52,12 @@ export const checkSheet = {
       close.dataset.state = all ? 'on' : 'wait';
       gapLine.textContent = all && gaps.length ? fmt(gaps.length > 1 && screen.closing.ifGapMany ? screen.closing.ifGapMany : screen.closing.ifGap, { rows: gaps.join(', ') }) : '';
       gapLine.hidden = !(all && gaps.length);
-      if (all && !done) { done = true; ctx.complete(); ctx.unlockNext({ focus: false }); }
+      if (all && !done) {
+        done = true; ctx.complete(); ctx.unlockNext({ focus: false });
+        // F3 (screen.finishes): the last task after the last scored item. The score goes to the LMS here, passed or failed: the kit's
+        // result and end screens do not send it (found by the whole-lesson walk, 24 Dec 2026)
+        if (screen.finishes && !ctx.finished()) ctx.finishLesson();
+      }
       else if (!all && !done && user) ctx.need(screen.needLabel || ui.footer.need?.default);
     }
     function set(n, v) { st[n] = v; ctx.flags.set('r' + n, v); paint(true); }

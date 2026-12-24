@@ -4,8 +4,8 @@
 // Search Console is the one that stands out. All five turned: Next. Not tracked.
 // Content: tools [{ id, name, tone, logo (a file), text, key }], labels { turn, mark },
 // needLabel. Look: lesson.css, m5-tk.
-import { h } from '../src/util.js?v=cb55ef78';
-import { spot } from './hand.js?v=cb55ef78';
+import { h } from '../src/util.js?v=d8cca791';
+import { spot } from './hand.js?v=d8cca791';
 
 export const toolCards = {
   mount(ctx) {
