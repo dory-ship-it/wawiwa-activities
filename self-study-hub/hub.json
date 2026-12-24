@@ -189,7 +189,7 @@
           "path": "../digital-marketing/dm-m4l1-selfstudy/", "content": "content/m4l1.json", "materials": "dm" },
         { "id": "m5l3", "module": 5, "lesson": 3, "title": "Advanced Optimisation", "status": "done",
           "path": "../digital-marketing/dm-m5l3-selfstudy/", "content": "content/m5l3.json", "materials": "dm" },
-        { "id": "m6l2", "module": 6, "lesson": 2, "title": "Keywords and Structure", "status": "planned", "materials": "dm" },
+        { "id": "m6l2", "module": 6, "lesson": 2, "title": "Keywords and Structure", "status": "ongoing", "materials": "dm" },
         { "id": "m7l3", "module": 7, "lesson": 3, "title": "Instagram", "status": "planned", "materials": "dm" }
       ]
     }
