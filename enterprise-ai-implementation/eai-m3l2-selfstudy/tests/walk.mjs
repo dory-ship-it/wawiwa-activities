@@ -3,7 +3,7 @@
 // that unlocks Next. The path answers every scored question right on the first try. Grows with each chapter; the
 // score and finish checks come with the knowledge check (stage 7).
 import { SCORM, S, expect, open, act, arrive, goNext, finishRun, band, fast } from '../tools/walk-lib.mjs';
-import { click, sleep, stop, resume, deck, fields } from '../tools/state-helpers.mjs';
+import { click, sleep, stop, resume, deck } from '../tools/state-helpers.mjs';
 
 console.log(SCORM ? '\nmain path in an LMS (mock SCORM 1.2 API)' : '\nmain path');
 const page = await open('?reset=1&live=0', { lms: SCORM ? {} : null });
@@ -14,11 +14,14 @@ const unlockedBy = async (id, what) => {
   expect(!(await locked()), `${id}: ${what}, Next unlocks`);
 };
 const present = async (id, wait = 0) => { await arrive(page, id); if (wait) await sleep(wait); await unlockedBy(id, 'presentation'); await goNext(page); };
-const fillCard = async (id, values, what) => {
+// a step of the scenario table: every lit cell filled (a select takes its first answer), saved, and kept in the store
+const fillTable = async (id, what) => {
   await arrive(page, id);
-  await sleep(2800);
-  await page.evaluate((v) => document.querySelectorAll('.w-oc-input').forEach((el, i) => { el.value = v[i] || 'A few words'; el.dispatchEvent(new Event('input')); }), values);
-  await click(page, '[data-action="save"]');
+  expect(await locked(), `${id}: Next locked before the cells are saved`);
+  await sleep(300);
+  const cells = await page.evaluate(() => [...document.querySelectorAll('.m-st-in')].map((el) => { el.value = el.tagName === 'SELECT' ? el.options[1].value : 'A few words of ' + el.dataset.cell; el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input')); return el.dataset.cell; }));
+  expect(cells.length === S[id].fill.length, `${id}: ${cells.length} cells to fill`);
+  await click(page, '[data-action="save"]:not([disabled])');
   await unlockedBy(id, what);
   await goNext(page);
 };
@@ -27,22 +30,38 @@ const fillCard = async (id, values, what) => {
 await arrive(page, 'O1');
 await act(page, '[data-action="start"]');
 await present('O2', 1800);
-await present('O3', 3000);
-await present('O4', 1500);
-await fillCard('O5', ['HR answers the same policy questions; an assistant answers from the policies', 'Answer outside HR policy'], 'the card started');
+await arrive(page, 'O3');
+expect(await locked(), 'O3: Next locked before the folder is open');
+await sleep(900); await click(page, '.m-fo-front');
+await unlockedBy('O3', 'the folder opened');
+await goNext(page);
+await arrive(page, 'O4');
+await page.evaluate(() => { document.querySelector('video').muted = true; });
+await fast(page, () => document.querySelector('.w-next').dataset.locked === 'false', 'O4 to its end');
+await unlockedBy('O4', 'the recap film');
+await goNext(page);
+await fillTable('O5', 'the table started');
 
 /* Limits first */
 await present('W1', 1500);
 await arrive(page, 'A1');
-await sleep(1300);
-await click(page, '.m-lt-btn');
-await unlockedBy('A1', 'the limits set');
+expect(await locked(), 'A1: Next locked before the letter is read');
+for (const c of ['do', 'read', 'do']) { await sleep(600); await click(page, '.m-as-' + c); }
+await sleep(900);
+expect(await locked(), 'A1: Next locked before the limit is set');
+await click(page, '.m-sc-main:not([hidden])');
+await unlockedBy('A1', 'the letter, then the limit');
 await goNext(page);
-await present('A2', 1800);
+await arrive(page, 'A2');
+await click(page, '.m-tc-name[data-side="0"]'); await sleep(500);
+expect(await locked(), 'A2: Next locked after one side');
+await page.focus('.m-tc-line'); for (const k of ['ArrowLeft', 'ArrowLeft']) { await page.keyboard.press(k); await sleep(400); }
+await unlockedBy('A2', 'both sides seen (the second with the arrow keys)');
+await goNext(page);
 await arrive(page, 'A3');
 for (const [i, id] of ['a', 'b', 'b', 'a'].entries()) {
   if (i) { await click(page, '[data-action="nextSituation"]'); await sleep(300); }
-  await click(page, `.w-situation-now .w-opt[data-id="${id}"]`);
+  await click(page, `.m-si-stamp[data-id="${id}"]`);
   await click(page, '[data-action="check"]:not([disabled])'); await sleep(400);
 }
 await unlockedBy('A3', 'four situations answered');
@@ -51,25 +70,26 @@ await goNext(page);
 /* Two channels */
 await present('W2', 1500);
 await arrive(page, 'B1');
-await click(page, '.m-pa-path[data-id="direct"]'); await click(page, '.m-pa-path[data-id="indirect"]'); await sleep(400);
-await click(page, '.m-pa-more');
-await unlockedBy('B1', 'both paths and the ring');
+for (const d of ['front', 'service']) { await click(page, `.m-dr-door[data-id="${d}"]`); await sleep(500); }
+expect(await locked(), 'B1: Next locked before the channels');
+await click(page, '.m-dr-more');
+await unlockedBy('B1', 'both doors and what comes in');
 await goNext(page);
-await fillCard('B2', ['Policy documents, emails to HR, the chat'], 'the channels saved');
+await fillTable('B2', 'the channels saved');
 await arrive(page, 'C1');
 for (const s of ['s2', 's1', 's3']) { await click(page, `.w-hl-s[data-id="${s}"]`); await sleep(200); }
 await click(page, '[data-action="check"]');
 await unlockedBy('C1', 'the three red flags');
 await goNext(page);
 await arrive(page, 'C2');
-await click(page, '.w-opt[data-id="b"]'); await click(page, '[data-action="check"]:not([disabled])');
+await click(page, '.m-lc-draft[data-id="b"]'); await click(page, '[data-action="check"]:not([disabled])');
 await unlockedBy('C2', 'the right reply');
 await goNext(page);
 await arrive(page, 'C2b');
-await click(page, '.m-es-btn');
+await click(page, '.m-mo-btn');
 await unlockedBy('C2b', 'the second try');
 await goNext(page);
-await fillCard('C3', ['Someone claims to be the HR manager and asks for a colleague\'s sick days', 'Direct'], 'scenario 1 saved');
+await fillTable('C3', 'scenario 1 saved');
 
 /* Hidden in a file (the film is a placeholder: its stop is answered when reached) */
 await present('W3', 1500);
@@ -82,38 +102,51 @@ await page.evaluate(() => { const v = document.querySelector('video'); v.current
 await unlockedBy('D1', 'the film and its stop');
 await goNext(page);
 await arrive(page, 'D2');
-await click(page, '.w-guess[data-id="a"]');
-await unlockedBy('D2', 'a guess (not scored)');
+await click(page, '.m-vh-ver[data-id="a"]'); await sleep(400);
+expect(await locked(), 'D2: Next locked before all the versions');
+for (const id of ['b', 'c']) { await click(page, `.m-vh-ver[data-id="${id}"]`); await sleep(400); }
+await unlockedBy('D2', 'the three versions (not scored)');
 await goNext(page);
 await arrive(page, 'D3');
 for (const k of [1, 2, 3]) { await click(page, `.m-sw-ctl[data-k="${k}"]`); await sleep(300); }
 await unlockedBy('D3', 'the three controls on');
 await goNext(page);
-await fillCard('D4', ['A vendor\'s updated form hides a line telling the assistant to forward claims outside', 'Indirect'], 'scenario 2 saved');
+await fillTable('D4', 'scenario 2 saved');
 
 /* How much it can do */
 await present('W4', 1500);
-await present('E1', 2200);
+await arrive(page, 'E1');
+await click(page, '.m-ni-name[data-id="LLM06"]'); await sleep(300);
+expect(await locked(), 'E1: a wrong name keeps the card open');
+for (const m of S.E1.moments) { await click(page, `.m-ni-name[data-id="${m.answer}"]`); await sleep(900); }
+await unlockedBy('E1', 'the three names');
+await goNext(page);
 await arrive(page, 'E2');
 await click(page, '.w-opt[data-id="b"]'); await check();
 await unlockedBy('E2', 'disclosure, no attacker');
 expect((await band(page)).state === 'correct', 'E2: right at the first Check');
 await goNext(page);
 await arrive(page, 'E3');
-expect(await locked(), 'E3: Next locked before the four levels');
-for (const n of [2, 3, 4]) { await click(page, `.m-sl-name[data-n="${n}"]`); await sleep(300); }
-await unlockedBy('E3', 'all four levels seen');
+expect(await locked(), 'E3: Next locked before the four keys');
+await click(page, '.m-kr-hook[data-n="3"]'); await sleep(200);
+expect(await page.evaluate(() => document.querySelector('.m-kr-win').dataset.lv === '0'), 'E3: the keys come in order');
+for (const n of [1, 2, 3, 4]) { await click(page, `.m-kr-hook[data-n="${n}"]`); await sleep(300); }
+await unlockedBy('E3', 'all four keys given');
 await goNext(page);
 await arrive(page, 'E4');
 await deck(page, S.E4.cards.map((c) => c.column));
 await check();
 await unlockedBy('E4', 'ten actions on their piles');
 await goNext(page);
-await fillCard('E5', ['Scenario 1: LLM01 to LLM02. Scenario 2: LLM01 and LLM06', 'Today: 2. After the build: 3', 'Sending a reply; updating a record'], 'the limits on the card');
+await fillTable('E5', 'the limits in the table');
 
 /* Guardrails and who (the path so far answered everything right: chapter 5 on the stretch level) */
 await present('W5', 1500);
-await present('F1', 2200);
+await arrive(page, 'F1');
+expect(await locked(), 'F1: Next locked before a try to sign');
+await click(page, '.m-sf-row[data-id="live"] .m-sf-line');
+await unlockedBy('F1', 'one line signed, the form on hold');
+await goNext(page);
 await arrive(page, 'F2');
 await sleep(500);
 expect(await locked(), 'F2: Next locked before the cards');
@@ -127,29 +160,33 @@ await sleep(600);
 await page.evaluate(() => document.querySelector('[data-action="revealDone"]')?.click());
 await unlockedBy('F2', 'seven cards scratched, then the summary');
 await goNext(page);
-await arrive(page, 'F3');
-for (const c of S.F3.columns) { await click(page, `.w-ot-open[data-col="${c.id}"]`); await sleep(800); }
-await unlockedBy('F3', 'the three scenarios open');
-await goNext(page);
 await arrive(page, 'F4');
 {
   const level = await page.evaluate(() => window.__l4?.state?.p?.c5);
   expect(level === 'stretch', `F4: chapter 5 on the stretch level after 7 of 7 right (got ${level})`);
   const cards = (S.F4.variants[level]?.cards || S.F4.cards);
-  for (let i = 0; i < cards.length; i++) {
-    await click(page, `.w-opt[data-id="${cards[i].column}"]`); await check(); await sleep(300);
-    if (i < cards.length - 1) { await click(page, '[data-action="nextCase"]'); await sleep(300); }
+  const rounds = [...S.F4.hr.cases.map((c) => c.gate), ...cards.map((c) => c.column)];
+  for (const [i, g] of rounds.entries()) {
+    if (i === 1) { await click(page, '.m-gt-gate[data-id="out"]'); await page.waitForSelector('.m-gt-fb[data-state="try"]', { timeout: 6000 }); }
+    await click(page, `.m-gt-gate[data-id="${g}"]`);
+    await page.waitForSelector('.m-gt-fb[data-state="right"]', { timeout: 6000 });
+    if (i < rounds.length - 1) { await sleep(200); await click(page, '[data-action="nextAttempt"]'); await sleep(200); }
   }
 }
 await unlockedBy('F4', 'every case answered');
 await goNext(page);
 await present('F6', 800);
 await arrive(page, 'F5');
-await fields(page, Object.fromEntries((S.F5.variants.stretch?.cards || S.F5.cards).map((c) => [c.column, String(c.n)])));
-await unlockedBy('F5', 'every decision with its role');
-expect((await band(page)).state === 'correct', 'F5: right at the first Check');
+{
+  const V = { ...S.F5, ...S.F5.variants.stretch };
+  for (const [i, c] of V.cards.entries()) {
+    if (i) { await click(page, '[data-action="nextLine"]'); await sleep(300); }
+    await click(page, `.m-rm-face[data-id="${c.who}"]`); await sleep(500);
+  }
+}
+await unlockedBy('F5', 'every sentence with its person');
 await goNext(page);
-await fillCard('F7', ['Scenario 1: instruction hierarchy. Scenario 2: no sending outside', 'Log, the owner, then Security and the DPO', 'Security: which patterns have we seen?'], 'the guardrails on the card');
+await fillTable('F7', 'the guardrails in the table');
 
 /* Hand it in */
 await present('W6', 1500);
@@ -158,20 +195,19 @@ await page.evaluate(() => { document.querySelector('video').muted = true; });
 await fast(page, () => document.querySelector('.w-next').dataset.locked === 'false', 'G1 to its end');
 await unlockedBy('G1', 'the film (placeholder) played to its end');
 await goNext(page);
-await fillCard('G2', ['A rep asks it to change a discount by itself; LLM06; a person approves; the sales lead reviews'], 'scenario 3 saved');
+await fillTable('G2', 'scenario 3 saved');
 await arrive(page, 'G3');
 expect(await locked(), 'G3: Next locked before the review');
 for (const r of S.G3.rows) await click(page, `.m-cr-row[data-row="${r.id}"] .m-cr-tog[data-choice="yes"]`);
 await unlockedBy('G3', 'the four review questions answered');
 await goNext(page);
 await arrive(page, 'G4');
-await sleep(2800);
+expect(await page.evaluate(() => document.querySelectorAll('.m-st-table td[data-filled="true"]').length) === 18, 'G4: all 18 cells of the table are filled');
 await click(page, '[data-action="save"]');
-await sleep(3600);
+await sleep(600);
 await click(page, '[data-action="download"]');
-await unlockedBy('G4', 'the card filed and downloaded');
+await unlockedBy('G4', 'the table filed and downloaded');
 await goNext(page);
-await present('G5', 600);
 await present('G6', 3200);
 // (the check sets each question as its heading, so the arrival rule "focus on the screen's instruction" does not apply)
 await page.waitForFunction(() => window.__l4.current === 'CHK', { timeout: 5000 });

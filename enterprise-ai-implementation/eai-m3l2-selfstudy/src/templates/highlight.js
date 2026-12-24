@@ -25,10 +25,10 @@
 //     becomes card.done, `after` shows under the notes, Next opens.
 //   card.code: true: the card's keys and values in monospace (a code block: the values carry their own quotes);
 //   a row's note: a small tag under its value; card.foot: a monospace line under the rows, with its own note.
-import { h, fmt, reducedMotion } from '../util.js?v=c2b32a9a';
-import { glyph } from '../icons.js?v=c2b32a9a';
-import { frame } from '../templates/stage.js?v=c2b32a9a';
-import { checkButton } from '../templates/decision.js?v=c2b32a9a';
+import { h, fmt, reducedMotion } from '../util.js?v=7a1bf5f8';
+import { glyph } from '../icons.js?v=7a1bf5f8';
+import { frame } from '../templates/stage.js?v=7a1bf5f8';
+import { checkButton } from '../templates/decision.js?v=7a1bf5f8';
 
 const NS = 'http://www.w3.org/2000/svg';
 // the highlighter, drawn: a coloured cap, the navy body with a coloured band, the chisel tip (colours from CSS)
@@ -160,7 +160,9 @@ export const highlight = {
       if (!check || finished) return;
       check.disabled = Object.keys(at).length < screen.labels.length;
     };
-    const take = (id) => { hand = hand === id ? null : id; sync(); };
+    // (kit 0.3.24, DM M5 L3 B1: the first marker is in the hand on arrival; clicking it, as "Take a marker" says, dropped it and
+    // the next click marked nothing) a click on the held marker keeps it held
+    const take = (id) => { hand = id; sync(); };
     pens.forEach((p) => p.addEventListener('click', () => take(p.dataset.mk)));
 
     // mark sentence s with the marker in the hand (or wipe it); the stroke sweeps to the end

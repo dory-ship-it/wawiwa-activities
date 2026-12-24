@@ -1,0 +1,10 @@
+B1, two ways in: the front door (someone types it) and the service door (a file carries it in). The door boxes in templates/scenes.js follow this picture.
+Generated 22 Dec 2026, in the lesson session (the refresh round).
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1536 x 864, steps 28, guidance 4.5, seed 90417, randomize off
+Post: the made-up notices on the glass blurred (PHO-02).
+File: assets/img/b1-two-doors.jpg
+
+Prompt:
+Wide cinematic photo of an office building at night seen from the street, straight on: on the left a bright glass main entrance with an empty reception desk behind it, on the right of the same wall a small half open service door with a stack of parcels on a trolley beside it, dark calm facade between them, thin turquoise light line above the entrance, wet pavement. No people, no text, no signs, no logos. 35mm, f/2.8

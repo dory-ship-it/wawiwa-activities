@@ -1,0 +1,36 @@
+{
+  "$comment": "O4 recap film, written from film-work/eai-m3l2/recap (build.mjs); local file until Noy approves the upload",
+  "media": {
+    "src": "assets/video/m3l2-hr-recap-v1.mp4",
+    "poster": "assets/video/m3l2-hr-recap-v1-poster.jpg",
+    "captions": [
+      {
+        "lang": "en",
+        "label": "English",
+        "src": "assets/video/m3l2-hr-recap-v1.en.vtt"
+      }
+    ],
+    "duration": 35.92,
+    "length": "0:35",
+    "temp": false,
+    "captionPlaces": []
+  },
+  "segments": [
+    {
+      "time": "0:02",
+      "narration": "You know this HR case. A company of about four hundred people, where HR answers the same questions, all day long."
+    },
+    {
+      "time": "0:10",
+      "narration": "So far, the plan is an assistant that answers from the company's policies, and hands unusual cases to a person. Last lesson, you classified its data, and you listed who must be involved."
+    },
+    {
+      "time": "0:23",
+      "narration": "Soon, someone will build it. But one question is still open."
+    },
+    {
+      "time": "0:27",
+      "narration": "What must it never do, without a control? And who decides?"
+    }
+  ]
+}

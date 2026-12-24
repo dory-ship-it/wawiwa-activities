@@ -1,0 +1,10 @@
+F5, the meeting room: five colleagues of the HR company; the learner clicks the person to ask first. Bright on purpose (the screens before it are dark).
+Generated 22 Dec 2026, in the lesson session (the refresh round).
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1536 x 864, steps 28, guidance 4.5, seed 1187204, randomize off
+Post: one extra person removed with FLUX.1 Kontext-Dev, seed 27 ("Keep the older man with glasses and grey jacket at the head of the table. Remove only the boy in the pale blue shirt next to the dark-haired woman, showing the empty wall behind her. Five people remain. Everything else stays identical."); the top 150 px of wall stretched to 240 for the heading, then cropped and resized. The rings on the faces (SEATS in templates/scenes.js) follow this picture.
+File: assets/img/f5-meeting.jpg
+
+Prompt:
+Candid wide photo of a staff meeting in a bright modern office: five colleagues of different ages and backgrounds seated around the far side of a long light wooden table, evenly spaced apart, each face clearly visible and turned toward the viewer, relaxed friendly expressions, one grey-haired woman, one older man with glasses, pens and closed laptops, plain pale wall above them, the near half of the wooden table empty. No text, no logos. 35mm, f/5.6, soft window light

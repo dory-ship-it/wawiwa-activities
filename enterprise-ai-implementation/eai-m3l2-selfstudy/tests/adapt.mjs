@@ -54,14 +54,14 @@ await page.setViewport({ width: 1280, height: 720 });
 const base = `http://127.0.0.1:${server.address().port}/index.html`;
 const words = /\b(support|stretch|core level|level: (support|core|stretch))\b/i;
 const probe = {
-  F4: () => [...document.querySelectorAll('.w-case-card, .w-case-line, main p')].map((e) => e.textContent).join(' '),
-  F5: () => [...document.querySelectorAll('.w-wb-field')].map((e) => e.textContent).join(' '),
-  G2: () => document.querySelector('.w-oc-input')?.getAttribute('placeholder') || '',
+  F4: () => document.querySelector('.m-gt-text').textContent,
+  F5: () => document.querySelector('.m-rm-line').textContent,
+  G2: () => document.querySelector('.m-st-in')?.getAttribute('placeholder') || '',
   G3: () => document.querySelector('main').textContent,
 };
 const marker = {
   F4: (v) => v.cards[0].text.slice(0, 30),
-  F5: (v) => v.columns[0].label.slice(1, 20),
+  F5: (v) => v.cards[0].text.slice(1, 25),
   G2: (v) => v.fill[0].placeholder.slice(0, 30),
   G3: (v) => v.rows[0].text.slice(0, 30),
 };
@@ -69,7 +69,9 @@ for (const id of ['F4', 'F5', 'G2', 'G3']) {
   for (const lv of ['support', 'core', 'stretch']) {
     await page.goto(`${base}?reset=1&debug=1&level=${lv}&screen=${id}`, { waitUntil: 'networkidle0' });
     await page.keyboard.press('Shift');
-    await new Promise((r) => setTimeout(r, id === 'G2' ? 3000 : 600));
+    await new Promise((r) => setTimeout(r, 600));
+    // (F4: the three HR attempts come first, the same on every level; then the level's own cases)
+    if (id === 'F4') for (const c of S.F4.hr.cases) { await page.click(`.m-gt-gate[data-id="${c.gate}"]`); await page.waitForSelector('[data-action="nextAttempt"]', { timeout: 6000 }); await page.click('[data-action="nextAttempt"]'); await new Promise((r) => setTimeout(r, 150)); }
     const text = await page.evaluate(probe[id]);
     const want = marker[id](variantOf(S[id], lv));
     expect(text.includes(want), `${id} ${lv}: shows its variant ("${want}...")`);

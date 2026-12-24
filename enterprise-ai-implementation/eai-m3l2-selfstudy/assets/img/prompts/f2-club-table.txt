@@ -1,0 +1,10 @@
+F2, the table of the scratch cards.
+Generated 22 Dec 2026, in the lesson session (the refresh round).
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1536 x 688, steps 28, guidance 4.5, seed 5518823, randomize off
+Post: none.
+File: assets/img/f2-club-table.jpg
+
+Prompt:
+Elegant card table in a private club at night, high angle view, deep teal felt surface filling most of the frame, polished dark walnut rim with brass trim curving along the top edge, a warm low pendant lamp pooling light on the empty centre of the felt, a small stack of gold coins at the far right corner, soft bokeh in the dark background. Sophisticated, realistic, no people, no cards, no text, no numbers. 35mm, f/2.8

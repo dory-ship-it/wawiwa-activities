@@ -1,0 +1,10 @@
+E3, four keys on a board (their places are in templates/places.js, KEYS).
+Generated 22 Dec 2026, in the lesson session (the second refresh round, "show, don't write").
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1536 x 864, steps 28, guidance 4.5, seed 52213, randomize off
+Post: none.
+File: assets/img/e3-keys.jpg
+
+Prompt:
+Straight on photo of a dark teal wall, on the far right a small plain wooden board with four simple smooth brass keys hanging in one row, four keys only, evenly spaced, all the same size, plain blank round bows without engraving. The left two thirds of the wall is empty and dark. Warm side light, realistic. No text, no letters, no people. 85mm, flat frontal view

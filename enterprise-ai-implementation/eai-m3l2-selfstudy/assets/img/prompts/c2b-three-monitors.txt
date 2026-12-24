@@ -1,0 +1,10 @@
+C2b, the three monitors that light up (their glass is in templates/places.js, MONITORS).
+Generated 22 Dec 2026, in the lesson session (the second refresh round, "show, don't write").
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1536 x 864, steps 28, guidance 4.5, seed 52231, randomize off
+Post: the made-up names on the frames blurred; the picture moved 90 px down, the dark wall continued above it, so the heading stands clear of the monitors.
+File: assets/img/c2b-three-monitors.jpg
+
+Prompt:
+Cinematic wide photo of an empty security control desk at night, seen straight on: three very large identical monitors side by side in one straight row filling most of the frame width, all switched off, plain matte black blank glass, flat to the camera. Below them a dark empty desk with only a keyboard in the centre, thin turquoise light under the desk edge, faint warm light on the far wall. No lamp, no people, no text, no logos. 35mm

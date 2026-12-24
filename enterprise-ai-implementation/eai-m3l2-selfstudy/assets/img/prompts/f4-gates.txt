@@ -1,0 +1,10 @@
+F4, the gates: a corridor with four glass gates; the learner shuts the one that stops the attempt. The gates in templates/scenes.js (GATES) follow this picture.
+Generated 22 Dec 2026, in the lesson session (the refresh round).
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1536 x 864, steps 28, guidance 4.5, seed 771204, randomize off
+Post: made-up words on the gates blurred (PHO-02).
+File: assets/img/f4-gates.jpg
+
+Prompt:
+Wide cinematic photo, straight side view of a long modern security corridor at night, four tall glass security gates standing in a row across the frame from left to right with equal gaps, each gate a clear glass panel in a slim dark metal frame, polished dark floor with reflections, soft turquoise light, a warm lamp glow at the far right end. Empty, no people, no text, no signs. Symmetrical, realistic, 35mm, f/4

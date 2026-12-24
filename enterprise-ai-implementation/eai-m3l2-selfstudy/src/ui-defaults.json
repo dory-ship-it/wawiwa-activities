@@ -146,12 +146,17 @@
   },
   "buttons": {
     "openHomework1": "Open Homework 1",
-    "save": "Save"
+    "save": "Save",
+    "nextCase": "Next case"
   },
   "caseCard": "Your case",
   "copyKeys": "Ctrl+C",
   "copyFallback": "Press Ctrl+C (Cmd+C on Mac)",
   "coach": {
     "frameTitle": "Wawiwa AI Coach chat"
+  },
+  "notScored": "Practice, not scored",
+  "progress": {
+    "caseOf": "Case {i} of {n}"
   }
 }

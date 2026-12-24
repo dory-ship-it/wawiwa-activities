@@ -37,12 +37,12 @@
 //                     steps: three takeaway cards (any one), then the homework line with Open homework
 //                     (new tab), Download my lesson record and Finish lesson.
 // State is never colour alone: a check or cross mark with a label, the verdict word in the strip.
-import { h, fmt, resolveLink } from '../util.js?v=c2b32a9a';
-import { glyph, icon } from '../icons.js?v=c2b32a9a';
-import { attachTip } from '../tooltip.js?v=c2b32a9a';
-import { letter } from '../tracking/index.js?v=c2b32a9a';
-import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=c2b32a9a';
-import { targetSteps } from '../ghost.js?v=c2b32a9a';
+import { h, fmt, resolveLink } from '../util.js?v=7a1bf5f8';
+import { glyph, icon } from '../icons.js?v=7a1bf5f8';
+import { attachTip } from '../tooltip.js?v=7a1bf5f8';
+import { letter } from '../tracking/index.js?v=7a1bf5f8';
+import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=7a1bf5f8';
+import { targetSteps } from '../ghost.js?v=7a1bf5f8';
 
 const isStage = (screen) => screen.variant === 'single' && screen.stage?.top?.kind === 'character';
 const isCase = (screen) => screen.variant === 'single' && screen.scene === 'stage' && !isStage(screen);
@@ -678,7 +678,10 @@ function cases(ctx) {
   const dots = progressDots(list.length, (i, n) => fmt(ui.progress.caseOf, { i, n }));
   const text = h('p', { class: 'w-case-now-text' });
   const card = h('div', { class: 'w-case-now' }, h('div', { class: 'w-sit-head' }, kicker, dots.el), text);
-  layout(ctx, 'focus', sheet('focus w-sheet-cases', headRow(ctx, choiceGhost(ctx)), card, group, zones.band));
+  // kit 0.3.25 (Noy, 22 Dec 2026, EAI M3 L2 F4 and DM M5 L3 B2P: "the structure is really bad", "not centred"): the heading and
+  // its context line (stage.top) stand over the whole screen; under them the case and the answers, side by side, one height
+  const top = screen.stage?.top?.text ? contextLine(screen.stage.top.text) : null;
+  layout(ctx, 'focus', sheet('focus w-sheet-cases', h('div', { class: 'w-cases-head' }, top, headRow(ctx, choiceGhost(ctx))), card, group, zones.band));
   zones.setHintVisible(true);
   const first = {}, last = {};
   let r = 0, tries = 0, solved = false, chosen = -1;
