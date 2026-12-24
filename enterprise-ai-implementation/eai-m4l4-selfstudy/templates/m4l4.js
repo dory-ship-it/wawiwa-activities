@@ -12,12 +12,12 @@
 //   dressApp    D2  four variants on four buttons (scored)        turnApp    E2  the Arabic screen (scored)
 //   detailList  E6  eight small details                           noteFinish F2  what stays and why, four sentences
 //   coachAsks   F3  the coach as the partner                      packHome   F4  the way to the home practice
-//   cycleLine   F5  the method in five words
+//   cycleLine   F5  the five steps on the learner's own page   firstDay   E4  write the empty screen, a colleague reacts (scored)
 // Every word comes from content/m4l4.json. The product (the tracker) has its own look: Roboto, green, warm white.
-import { icon } from '../src/icons.js?v=d05b8747';
-import { h, reducedMotion } from '../src/util.js?v=d05b8747';
-import { frame } from '../src/templates/stage.js?v=d05b8747';
-import { checkButton } from '../src/templates/decision.js?v=d05b8747';
+import { icon } from '../src/icons.js?v=984c8704';
+import { h, reducedMotion } from '../src/util.js?v=984c8704';
+import { frame } from '../src/templates/stage.js?v=984c8704';
+import { checkButton } from '../src/templates/decision.js?v=984c8704';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -822,6 +822,49 @@ export const packHome = base((s, { opt }) => [s.lead, s.steps.map((x) => [x.name
 
 /* ---------------------------------------------------------------- F5 cycleLine: the method in five words --------------- */
 export const cycleLine = base((s) => [s.lead, s.steps.map((x) => [x.name, x.text]), s.next], (ctx) => {
-  const S = ctx.screen;
-  stage(ctx, 'cycleLine', h('div', { class: 'u u-cycle' }, h('ol', { class: 'cy-line' }, S.steps.map((x) => h('li', {}, h('span', { class: 'cy-i', 'aria-hidden': 'true' }, icon(x.icon, { size: 44 })), h('b', {}, x.name), h('p', {}, x.text)))), h('p', { class: 'cy-next' }, h('span', {}, S.nextLabel), ' ', h('b', {}, S.next))));
+  const S = ctx.screen, N = ctx.content.note, fix = chosenOf(ctx), all = findingsOf(ctx), demo = !fix.length;
+  // a finding of the audit carries its severity, one of the six situations does not
+  const sevOf = (f) => { const k = N.auditKeys.findIndex((x) => typed(ctx, x) === f); return k >= 0 ? typed(ctx, N.severityKeys[k]) : ''; };
+  const mine = (f) => ({ ...partsOf(f), sev: sevOf(f) });
+  const rest = all.filter((f) => !fix.includes(f)).slice(0, 3);
+  const rows = demo ? S.exampleRows : fix.map((f, k) => ({ ...mine(f), change: typed(ctx, N.requestKeys[k]) }));
+  const left = demo ? S.exampleLeft.slice(0, 1) : (rest.length ? rest.map(mine) : S.exampleLeft).map((r, k) => ({ ...r, change: typed(ctx, N.leftKeys[k]) })).filter((r) => r.change).slice(0, 1);
+  const cell5 = (c, ...x) => h('td', { class: c }, ...x);
+  const two = (x) => h('div', { class: 'cy-2' }, x); // the page shows two lines of a long text; the note keeps it whole
+  const row = (r, on, k) => h('tr', { dataset: { fix: String(on) } }, cell5('cy-p', two(r.what)), cell5('', h('span', {}, r.where), r.sev ? h('b', {}, r.sev) : null), cell5('cy-k', on ? S.fix : S.left), cell5(r.change ? '' : 'cy-none', two(r.change || S.none)), on && !k ? h('td', { class: 'cy-v', rowspan: String(rows.length) }, S.home) : on ? null : cell5('', ''));
+  const head = S.steps.map((x) => h('th', { scope: 'col' }, h('span', { class: 'cy-i', 'aria-hidden': 'true' }, icon(x.icon, { size: 32 })), h('b', {}, x.name), h('span', { class: 'cy-t' }, x.text)));
+  stage(ctx, 'cycleLine', h('div', { class: 'u u-cycle' }, h('table', { class: 'cy-page' }, h('thead', {}, h('tr', {}, head)), h('tbody', {}, rows.map((r, k) => row(r, true, k)), left.map((r) => row(r, false, 0)))), h('p', { class: 'cy-next' }, h('span', {}, S.nextLabel), ' ', h('b', {}, S.next))));
+  if (demo) setLead(ctx, S.exampleLead);
+});
+
+/* ---------------------------------------------------------------- E4 firstDay (scored on the first check) ------------- */
+// the learner writes the empty screen of the film's tool; the new colleague reacts; the right words start the first request
+export const firstDay = base((s, { opt }) => [s.lead, s.before, s.slot, opt(s.options.map((o) => o.label))], (ctx) => {
+  const S = ctx.screen, A = ctx.content.app, D = S.options, right = D.find((o) => o.correct).id;
+  const st = ctx.revisit ? { tried: [right], ok: true } : { tried: [], ok: false, ...(ctx.flags.get('st') || {}) };
+  let pick = st.ok ? right : null, seen = st.ok;
+  const body = el(`<div class="u u-first"><div class="fd-opts" role="group" aria-label="${esc(S.instruction)}">${D.map((o) => `<button type="button" class="fd-o" data-id="${o.id}" aria-pressed="false"><i></i><span>${esc(o.label)}</span></button>`).join('')}</div>
+    <div class="fd-app"><header>${I.logo}<b>${esc(A.list)}</b></header><div class="fd-main" aria-live="polite"></div></div>
+    <figure class="fd-man"><img src="${esc(S.person.src)}" alt="${esc(S.person.alt)}"><figcaption aria-live="polite"><small>${esc(S.thinks)}</small><b></b></figcaption></figure></div>`);
+  const main = $(body, '.fd-main'), says = $(body, 'figcaption b'), btns = $$(body, '.fd-o');
+  const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => {
+    if (!pick || st.ok || st.tried.includes(pick)) return;
+    const k = D.findIndex((o) => o.id === pick);
+    if (!st.tried.length) ctx.answer({ trackingId: S.tracking[0].id, response: String.fromCharCode(97 + k), result: D[k].correct ? 'correct' : 'wrong' });
+    st.tried = [...st.tried, pick]; st.ok = !!D[k].correct; seen = true; ctx.flags.set('st', { tried: st.tried, ok: st.ok }); paint();
+    if (st.ok) later(ctx, 1500, first);
+  }, ctx.ui.checkWhy.one || S.need);
+  const f = stage(ctx, 'firstDay', body, { fb: true, dock: check });
+  btns.forEach((b) => b.addEventListener('click', () => { if (st.ok || st.tried.includes(b.dataset.id)) return; pick = b.dataset.id; seen = false; paint(); }));
+  const screen = (o) => { main.innerHTML = !o ? `<p class="fd-slot">${esc(S.slot)}</p>` : `<div class="fd-msg" data-k="${o.id}">${o.id === 'a' ? '<span class="fd-spin" aria-hidden="true"></span>' : I.box}<b>${esc(o.head)}</b><span>${esc(o.line)}</span>${o.correct ? `<em class="rt-btn rt-save is-small">${esc(A.add)}</em>` : ''}</div>`; };
+  const first = () => { main.innerHTML = `<div class="fd-list">${table(A, [{ ...S.first, hot: true }], ['s', 'st'])}</div>`; };
+  function paint() {
+    const o = D.find((x) => x.id === pick);
+    btns.forEach((b) => { const id = b.dataset.id, bad = st.tried.includes(id) && id !== right; b.setAttribute('aria-pressed', String(id === pick)); b.dataset.result = st.ok && id === right ? 'correct' : bad ? 'wrong' : st.ok ? 'off' : ''; b.setAttribute('aria-disabled', String(st.ok || bad)); $(b, 'i').innerHTML = b.dataset.result === 'correct' ? I.tick : bad ? I.cross : ''; });
+    screen(o); says.textContent = seen && o ? o.thought : S.before; body.dataset.mood = !seen ? '' : st.ok ? 'good' : 'lost';
+    check.disabled = !pick || st.tried.includes(pick); check.hidden = st.ok;
+    if (seen && o) f.say({ state: st.ok ? 'correct' : 'wrong', verdict: verdictOf(ctx, st.ok), text: o.feedback }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    if (st.ok) finish(ctx); else ctx.need(S.need);
+  }
+  paint(); if (st.ok) first();
 });

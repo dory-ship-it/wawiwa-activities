@@ -21,7 +21,7 @@ const MOVES = {
   D2: async () => { await clicks([...dress, CHECK]); await clicks([...dress, CHECK]); },
   D3: async () => { await clicks(pickOpt('a')); },
   E2: async () => { await clicks([...['logo', 'phone', 'back', 'menu'].map((x) => id('tn-s', x)), CHECK]); await clicks([...['logo', 'phone'].map((x) => id('tn-s', x)), CHECK]); },
-  E4: async () => { await clicks(pickOpt('a')); },
+  E4: async () => { await clicks(['a', 'b', 'c'].flatMap((x) => [`.fd-o[data-id="${x}"]`, CHECK])); },
 };
 const unlocked = () => page.evaluate(() => document.querySelector('.w-next').dataset.locked === 'false');
 for (const [name, move] of Object.entries(MOVES)) {

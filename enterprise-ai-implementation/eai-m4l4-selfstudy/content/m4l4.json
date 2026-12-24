@@ -3409,9 +3409,7 @@
     {
       "id": "E4",
       "chapter": "ch5",
-      "template": "decision",
-      "variant": "single",
-      "layout": "stage-decision",
+      "template": "firstDay",
       "step": {
         "verb": "Choose",
         "icon": "pointer"
@@ -3433,37 +3431,50 @@
       },
       "hint": "Think of the empty screen in the film. What did it say?",
       "instruction": "What should an empty list show a new colleague?",
-      "stage": {
-        "top": {
-          "kind": "line",
-          "text": "First day. A new colleague opens the tracker, and there is nothing in it yet."
-        },
-        "bottom": {
-          "kind": "options",
-          "arrange": "stack"
-        }
+      "lead": "Choose the words for the empty screen, then see how your colleague reacts.",
+      "person": {
+        "src": "assets/img/e4-colleague.jpg",
+        "alt": "The new colleague from the film, at the desk, seen from the side"
+      },
+      "slot": "Your words appear here",
+      "thinks": "Your colleague thinks:",
+      "before": "First day. Where do I start?",
+      "first": {
+        "s": "Ceiling lamp, second floor",
+        "c": "Equipment",
+        "d": "14 Jan 2027",
+        "st": "open"
       },
       "options": [
         {
           "id": "a",
-          "label": "A loading sign until the first request comes in",
+          "label": "Getting your requests. This can take a minute.",
+          "head": "Getting your requests",
+          "line": "This can take a minute.",
           "correct": false,
-          "feedback": "Loading promises that something is coming. Nothing is."
+          "thought": "It is still loading. I will wait.",
+          "feedback": "Loading promises that something is coming. Nothing is. Choose other words."
         },
         {
           "id": "b",
-          "label": "The words \"No data\", so they know it is empty",
+          "label": "No data. There are 0 requests in this list.",
+          "head": "No data",
+          "line": "There are 0 requests in this list.",
           "correct": false,
-          "feedback": "True, and no help. They still do not know what to do."
+          "thought": "Is it broken, or did I miss something?",
+          "feedback": "True, and no help. They still do not know what to do. Choose other words."
         },
         {
           "id": "c",
-          "label": "What this screen is for, and one thing to do",
+          "label": "No requests yet. Add the first one to start.",
+          "head": "No requests yet",
+          "line": "Add the first one to start.",
           "correct": true,
+          "thought": "I know what to do here.",
           "feedback": "It gets built last and seen first. Now it starts their work."
         }
       ],
-      "advance": "after-correct",
+      "need": "Find the words that help",
       "tracking": [
         {
           "id": "M4L4_E4_1",
@@ -3476,8 +3487,12 @@
       ],
       "taughtBy": "E3",
       "sources": [
-        "M4 L4 deck slides 23, 26 (the empty state is built last and seen first; first success)"
-      ]
+        "M4 L4 deck slides 23, 26 (the empty state is built last and seen first; first success)",
+        "The colleague: a frame of film 2 (assets/video/m4l4-first-morning-v3.mp4)"
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "E5",
@@ -4145,40 +4160,86 @@
         "tip": "Five words to keep. They work on any tool, not only on yours."
       },
       "hint": "Five words to keep. They work on any tool, not only on yours.",
-      "instruction": "The five steps of every improvement",
-      "lead": "",
+      "instruction": "You did it in five steps",
+      "lead": "This is your page. The same five steps work on any tool.",
+      "exampleLead": "This is the example page. The same five steps work on any tool.",
       "steps": [
         {
           "icon": "search",
           "name": "Audit",
-          "text": "The AI looks, and changes nothing"
+          "text": "Find the problems"
         },
         {
           "icon": "list",
           "name": "Report",
-          "text": "A list of problems, worst first"
+          "text": "Where, and how bad"
         },
         {
           "icon": "target",
           "name": "Choose",
-          "text": "Three to fix, the rest with a reason"
+          "text": "Three to fix"
         },
         {
           "icon": "wrench",
           "name": "One change",
-          "text": "One behaviour at a time"
+          "text": "One request at a time"
         },
         {
           "icon": "check-circle",
           "name": "Verify",
-          "text": "Laptop, phone, language"
+          "text": "Look again"
+        }
+      ],
+      "fix": "Fix first",
+      "left": "Left",
+      "home": "At home: laptop, phone, language",
+      "none": "Not written yet",
+      "exampleRows": [
+        {
+          "what": "Save gives no sign. Requests get saved twice.",
+          "where": "Request form",
+          "sev": "Blocking",
+          "change": "When Save works, show \"Request saved\" in the form, with a link to the request."
+        },
+        {
+          "what": "On a phone, Save is off the screen.",
+          "where": "Request form",
+          "sev": "Blocking",
+          "change": "On a phone, keep the Save button at the bottom of the screen."
+        },
+        {
+          "what": "A past due date answers \"Invalid input\".",
+          "where": "Request form",
+          "sev": "Damaging",
+          "change": "When the due date has passed, show under the field: \"Choose today or a later date.\""
+        }
+      ],
+      "exampleLeft": [
+        {
+          "what": "The empty Archive says \"No data\".",
+          "where": "Archive",
+          "sev": "Damaging",
+          "change": "The archive is not on the way to a new request."
+        },
+        {
+          "what": "The edit screen says Update, not Save.",
+          "where": "Edit screen",
+          "sev": "Damaging",
+          "change": "Few people edit. It goes in the next round."
+        },
+        {
+          "what": "The icons come in two styles.",
+          "where": "Side menu",
+          "sev": "Cosmetic",
+          "change": "Cosmetic. It stops nobody."
         }
       ],
       "nextLabel": "Next lesson:",
       "next": "Behind the Dashboard: Data, Layers and System Management",
       "tracking": [],
       "sources": [
-        "M4 L4 deck slide 30 (the cycle; the next lesson)"
+        "M4 L4 deck slide 30 (the cycle; the next lesson)",
+        "planning/BOARD.md F5: the five words on the learner's own note"
       ]
     },
     {

@@ -72,6 +72,7 @@ const REPORT = [
   { id: 'r7', problem: 'The shadows are uneven.', where: 'Home', sev: 'Cosmetic', off: '7 is cosmetic: it stops nobody.' },
 ].map((r) => ({ ...r, label: r.problem }));
 
+const EXAMPLE_REQUESTS = ['When Save works, show "Request saved" in the form, with a link to the request.', 'On a phone, keep the Save button at the bottom of the screen.', 'When the due date has passed, show under the field: "Choose today or a later date."'];
 const neutral = (id, type, bloom = 'Apply') => ({ id, type, correctResponse: null, scored: false, bloom, result: 'neutral' });
 const film = (name, duration, length, transcript, temp = false) => ({ src: `assets/video/${name}.mp4`, poster: `assets/video/${name}-poster.jpg`, captions: [{ lang: 'en', label: 'English', src: `assets/video/${name}.en.vtt` }], duration, length, temp, captionPlaces: [] });
 const EXAMPLE = { tool: 'Request tracker (the example)', flow: 'A team member adds a request and sees it in the list.' };
@@ -432,17 +433,19 @@ const screens = [
     stops: [], tracking: [], sources: ['M4 L4 deck slides 23, 26 (planning/films.md, film 2)'],
   },
   {
-    id: 'E4', chapter: 'ch5', template: 'decision', variant: 'single', layout: 'stage-decision', step: { verb: 'Choose', icon: 'pointer' }, ...dark(5),
+    id: 'E4', chapter: 'ch5', template: 'firstDay', step: { verb: 'Choose', icon: 'pointer' }, ...dark(5),
     ...tip('practice', 'Think of the empty screen in the film. What did it say?'),
-    instruction: 'What should an empty list show a new colleague?',
-    stage: { top: { kind: 'line', text: 'First day. A new colleague opens the tracker, and there is nothing in it yet.' }, bottom: { kind: 'options', arrange: 'stack' } },
+    instruction: 'What should an empty list show a new colleague?', lead: 'Choose the words for the empty screen, then see how your colleague reacts.',
+    person: { src: 'assets/img/e4-colleague.jpg', alt: 'The new colleague from the film, at the desk, seen from the side' },
+    slot: 'Your words appear here', thinks: 'Your colleague thinks:', before: 'First day. Where do I start?', first: { s: 'Ceiling lamp, second floor', c: 'Equipment', d: '14 Jan 2027', st: 'open' },
     options: [
-      { id: 'a', label: 'A loading sign until the first request comes in', correct: false, feedback: 'Loading promises that something is coming. Nothing is.' },
-      { id: 'b', label: 'The words "No data", so they know it is empty', correct: false, feedback: 'True, and no help. They still do not know what to do.' },
-      { id: 'c', label: 'What this screen is for, and one thing to do', correct: true, feedback: 'It gets built last and seen first. Now it starts their work.' },
+      { id: 'a', label: 'Getting your requests. This can take a minute.', head: 'Getting your requests', line: 'This can take a minute.', correct: false, thought: 'It is still loading. I will wait.', feedback: 'Loading promises that something is coming. Nothing is. Choose other words.' },
+      { id: 'b', label: 'No data. There are 0 requests in this list.', head: 'No data', line: 'There are 0 requests in this list.', correct: false, thought: 'Is it broken, or did I miss something?', feedback: 'True, and no help. They still do not know what to do. Choose other words.' },
+      { id: 'c', label: 'No requests yet. Add the first one to start.', head: 'No requests yet', line: 'Add the first one to start.', correct: true, thought: 'I know what to do here.', feedback: 'It gets built last and seen first. Now it starts their work.' },
     ],
-    advance: 'after-correct', tracking: [graded(`${P}E4_1`, 2, 'Understand')], taughtBy: 'E3',
-    sources: ['M4 L4 deck slides 23, 26 (the empty state is built last and seen first; first success)'],
+    need: 'Find the words that help',
+    tracking: [graded(`${P}E4_1`, 2, 'Understand')], taughtBy: 'E3',
+    sources: ['M4 L4 deck slides 23, 26 (the empty state is built last and seen first; first success)', 'The colleague: a frame of film 2 (assets/video/m4l4-first-morning-v3.mp4)'],
   },
   {
     id: 'E5', chapter: 'ch5', template: 'wordsApp', step: { verb: 'Write', icon: 'write' }, ...DOTS,
@@ -479,7 +482,7 @@ const screens = [
     instruction: 'Ask the tool to fix each problem', lead: 'Write what the screen should do. One request for each problem.', pickLead: 'First choose the three to fix. The rest you leave, with a reason.', pickGo: 'Fix these three', pickCount: '{n} of 3 chosen', pickNeed: 'Choose three findings', exampleFrom: 'On the tracker:',
     mine: 'Your three problems', fallback: 'Three problems in the tracker', findings: REPORT.filter((r) => r.correct).map((r) => ({ what: r.problem, where: r.where })),
     box: 'My requests to the build tool', fill: 'Write the request for this problem', placeholder: 'When..., show...', add: 'Add this request', update: 'Save the change', example: 'See an example',
-    examples: ['When Save works, show "Request saved" in the form, with a link to the request.', 'On a phone, keep the Save button at the bottom of the screen.', 'When the due date has passed, show under the field: "Choose today or a later date."'],
+    examples: EXAMPLE_REQUESTS,
     vague: 'That is a wish. Which one thing should the screen do?', done: 'One request for each problem. Send them one at a time.', max: 160,
     need: 'Write a request for each problem',
     tracking: [], sources: ['M4 L4 deck slides 13, 28 (one behaviour per request; "make it better")', 'Example requests: written for the lesson'],
@@ -539,16 +542,19 @@ const screens = [
   {
     id: 'F5', chapter: 'ch6', template: 'cycleLine', step: { verb: 'Read', icon: 'learn' }, presentation: true, ...dark(6),
     ...tip('idea', 'Five words to keep. They work on any tool, not only on yours.'),
-    instruction: 'The five steps of every improvement', lead: '',
+    instruction: 'You did it in five steps', lead: 'This is your page. The same five steps work on any tool.', exampleLead: 'This is the example page. The same five steps work on any tool.',
     steps: [
-      { icon: 'search', name: 'Audit', text: 'The AI looks, and changes nothing' },
-      { icon: 'list', name: 'Report', text: 'A list of problems, worst first' },
-      { icon: 'target', name: 'Choose', text: 'Three to fix, the rest with a reason' },
-      { icon: 'wrench', name: 'One change', text: 'One behaviour at a time' },
-      { icon: 'check-circle', name: 'Verify', text: 'Laptop, phone, language' },
+      { icon: 'search', name: 'Audit', text: 'Find the problems' },
+      { icon: 'list', name: 'Report', text: 'Where, and how bad' },
+      { icon: 'target', name: 'Choose', text: 'Three to fix' },
+      { icon: 'wrench', name: 'One change', text: 'One request at a time' },
+      { icon: 'check-circle', name: 'Verify', text: 'Look again' },
     ],
+    fix: 'Fix first', left: 'Left', home: 'At home: laptop, phone, language', none: 'Not written yet',
+    exampleRows: REPORT.filter((r) => r.correct).map((r, i) => ({ what: r.problem, where: r.where, sev: r.sev, change: EXAMPLE_REQUESTS[i] })),
+    exampleLeft: REPORT.filter((r) => !r.correct).slice(0, 3).map((r, i) => ({ what: r.problem, where: r.where, sev: r.sev, change: ['The archive is not on the way to a new request.', 'Few people edit. It goes in the next round.', 'Cosmetic. It stops nobody.'][i] })),
     nextLabel: 'Next lesson:', next: 'Behind the Dashboard: Data, Layers and System Management',
-    tracking: [], sources: ['M4 L4 deck slide 30 (the cycle; the next lesson)'],
+    tracking: [], sources: ['M4 L4 deck slide 30 (the cycle; the next lesson)', 'planning/BOARD.md F5: the five words on the learner\'s own note'],
   },
   {
     id: 'R1', chapter: 'ch6', template: 'result', presentation: true, step: { verb: 'Finish', icon: 'finish' }, ...DOTS,
@@ -569,7 +575,7 @@ const titles = { ch0: 'Opening', ch1: 'Name the fault', ch2: 'Three paths', ch3:
 // the hand shows the first press on every screen with a move of its own, not only on the first one (INT-08, Noy 24 Dec 2026)
 for (const s of screens) if (['saveApp', 'layersApp', 'lookApp', 'promptCut', 'cardBox', 'dressApp', 'resizeApp', 'wordsApp', 'fourAsk', 'auditRun', 'coachAsks', 'packHome', 'reportPick', 'turnApp', 'promptBox', 'noteFinish'].includes(s.template)) s.ghost = { type: 'open', auto: true };
   // plain choices, fields and marked buttons: the first move is in plain sight
-  else if (['toolPick', 'wordPin', 'windowPick', 'realityNote', 'diffGame', 'slipGap', 'driftApp', 'detailList'].includes(s.template)) s.ghost = { obvious: true };
+  else if (['toolPick', 'wordPin', 'windowPick', 'realityNote', 'diffGame', 'slipGap', 'driftApp', 'detailList', 'firstDay'].includes(s.template)) s.ghost = { obvious: true };
 // what each saved line is called when the learner sends it to the live coach
 screens.find((s) => s.id === 'O5').caseFields = [['TOOL', 'My tool'], ['FLOW', 'Its main task'], ['WHO', 'Who the user is'], ['TASK', 'What they try to do'], ['SUCCESS', 'What counts as success'], ['WAY', 'What gets in the way'],
   ...[1, 2, 3].map((n) => ['A' + n, 'Finding from the audit ' + n]), ...[1, 2, 3, 4, 5, 6].map((n) => ['F' + n, 'Finding from my own try ' + n]), ...[1, 2, 3].map((n) => ['R' + n, 'My request ' + n]), ...[1, 2, 3].map((n) => ['L' + n, 'Left for now, and why ' + n]),

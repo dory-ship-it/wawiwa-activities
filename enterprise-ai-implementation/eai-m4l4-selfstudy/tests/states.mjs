@@ -64,7 +64,7 @@ export const STATES = [
   ['W5', 'arrival', arrive],
   ['E1', 'arrival', arrive], ['E1', 'cut', async (p) => { await arrive(p); await p.focus('.rz-h'); await p.keyboard.press('Enter'); await sleep(500); }],
   ['E1', 'restructured', async (p) => { await arrive(p); await p.focus('.rz-h'); await p.keyboard.press('Enter'); await click(p, '[data-action="restructure"]'); await sleep(500); }],
-  ['E2', 'arrival', arrive], ['E2', 'first check', turn('menu', 'back', 'cols', 'phone')], ['E2', 'right', turn('menu', 'back', 'cols', 'steps')], ['E3', 'arrival', arrive], ['E4', 'arrival', arrive],
+  ['E2', 'arrival', arrive], ['E2', 'first check', turn('menu', 'back', 'cols', 'phone')], ['E2', 'right', turn('menu', 'back', 'cols', 'steps')], ['E3', 'arrival', arrive], ['E4', 'arrival', arrive], ['E4', 'words placed', clicks('.fd-o[data-id="b"]')], ['E4', 'wrong, they are lost', clicks('.fd-o[data-id="b"]', CHECK)], ['E4', 'right', clicks('.fd-o[data-id="c"]', CHECK)], ['E4', 'first request', async (p) => { await clicks('.fd-o[data-id="c"]', CHECK)(p); await sleep(1800); }],
   ['E5', 'arrival', arrive], ['E5', 'typing', clicks('.is-err .wd-text')], ['E5', 'typing the date error', clicks('.is-inv .wd-text')], ['E5', 'compare, long text', rewrite('err', LONG)], ['E5', 'compare empty list', rewrite('non', LONG)],
   ['E6', 'arrival', arrive], ['E6', 'all answered', tiles(['yes', 'no', 'no', 'yes', 'yes', 'no', 'yes', 'yes'])],
   ['W6', 'arrival', arrive],
@@ -72,5 +72,5 @@ export const STATES = [
   ['F1', 'arrival', arrive], ['F1', 'example', clicks('[data-action="example"]')],
   ['F1', 'vague', async (p) => { await arrive(p); await type(p, '.rq-in textarea', 'Make the form better and more modern please'); await click(p, '[data-action="add"]'); await sleep(300); }],
   ['F1', 'one added, long', ask(1)], ['F1', 'all three', ask(3)],
-  ['F2', 'arrival', arrive], ['F2', 'example', act('example')], ['F3', 'arrival', arrive], ['F3', 'all answered', lines2(['yes', 'yes', 'no', 'yes'])], ['F4', 'arrival', arrive], ['F5', 'arrival', arrive], ['R1', 'arrival', arrive], ['END', 'arrival', arrive],
+  ['F2', 'arrival', arrive], ['F2', 'example', act('example')], ['F3', 'arrival', arrive], ['F3', 'all answered', lines2(['yes', 'yes', 'no', 'yes'])], ['F4', 'arrival', arrive], ['F5', 'arrival', arrive], ['F5', 'my own page, long', async (p) => { await go(p, 'B4'); await real('nnnnnn')(p); await go(p, 'F1'); await sleep(500); for (const n of [1, 2, 6]) await click(p, `.rq-pick:nth-child(${n})`); await click(p, '[data-action="choose"]'); await sleep(300); for (let i = 0; i < 3; i++) { await type(p, '.rq-in textarea', LONG + ' Then show what was kept, and one thing to do.'); await click(p, '[data-action="add"]'); await sleep(200); } await go(p, 'F2'); await sleep(400); await click(p, '[data-action="example"]'); await sleep(200); await go(p, 'F5'); await sleep(1800); }], ['R1', 'arrival', arrive], ['END', 'arrival', arrive],
 ];

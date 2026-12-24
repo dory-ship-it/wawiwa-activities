@@ -81,7 +81,7 @@ await present('W5', 900);
 await task('E1', 'dragged down, then a new structure', async () => { await page.focus('.rz-h'); await page.keyboard.press('Enter'); await sleep(500); await click(page, a('restructure')); });
 await task('E2', 'four parts marked', async () => { await clicks(['menu', 'back', 'cols', 'steps'].map((x) => id('tn-s', x)).concat(CHECK)); }, { right: true });
 await film('E3');
-await task('E4', 'what the empty list owes', async () => { await pick(page, 'c'); });
+await task('E4', 'what the empty list owes', async () => { await clicks(['.fd-o[data-id="c"]', CHECK]); });
 await task('E5', 'two texts rewritten', async () => {
   for (const [x, t] of [['err', 'We could not save this. Your text is here, try again in a minute.'], ['inv', 'This date has passed. Choose today or later.']]) {
     await click(page, `.wd-spot[data-id="${x}"] .wd-text`); await sleep(200); await type('.wd-spot textarea', t); await click(page, '.wd-go'); await sleep(400);

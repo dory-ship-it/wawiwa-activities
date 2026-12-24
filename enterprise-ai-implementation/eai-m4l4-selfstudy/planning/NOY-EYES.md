@@ -40,7 +40,7 @@ Fixed by kind:
 | E1 | pass | | |
 | E2 | 2, 5, 6, 8 | The parts have a turquoise frame; a wrong try says why it does not turn | |
 | E3 | pass | | |
-| E4 | 4, 5, 7 | "They" is now "a new colleague" | The empty screen is in the film just before |
+| E4 | 4, 5, 7 | Rebuilt on 24 Dec at Noy's request: the learner fills the empty screen, the colleague of film 2 reacts, the right words start the first request | |
 | E5 | 1, 2, 6 | Heading and line | Submit is one of the texts to rewrite |
 | E6 | 1, 5, 6 | Heading; two unclear details | Eight short checks, dark, one click each |
 | W6 | 1 | Chapter line | The name |
@@ -48,6 +48,6 @@ Fixed by kind:
 | F2 | 1, 2, 5, 6 | Heading; the line gives the order; the first box glows | "Fill in the example": as in B3 |
 | F3 | 1, 2, 4, 8 | Heading, button, questions; "Not yet" gets an answer | |
 | F4 | 3, 4, 5, 6 | Dark ground; clearer polish and screenshot lines | Three steps then three buttons: the kit's homework pattern |
-| F5 | 5, 6 | Two clipped lines | A one-look summary |
+| F5 | 5, 6 | Rebuilt on 24 Dec at Noy's request: the five steps stand over the learner's own page | A very long request shows two lines and an ellipsis; the note keeps it whole (test-fit reports it as cut) |
 | R1 | 3, 6 | | The kit's result screen |
 | END | 1 | | The kit's end screen; "Lesson complete" over "Not passed" is sent to the lessons manager |
