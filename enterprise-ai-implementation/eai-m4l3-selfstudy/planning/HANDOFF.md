@@ -110,3 +110,11 @@ screens; its Grounds block was rewritten today), `planning/films.md` (two film s
   to the lesson only.
 - Model: Noy wanted Opus 5.6 for the build; this session ran on Fable 5.2 to the end. She switches when the new
   session opens.
+
+## Update 24 Dec 2026: films in, kit 0.3.28
+- Noy approved both films (film 1 v1, film 2 v2). Both are on Vimeo (ids 1257776402 C1, 1257776401 E2; Private, Embeddable off), wired through `FILMS` in `planning/content-rest.mjs`, recorded in `vimeo-films.json`. Commit 86a52b9, waiting for Noy's Push.
+- Local mp4s in `assets/video/` are gitignored; delete them (and the unused `m4l3-e2-v1.*` files and `assets/video/temp/` placeholders) only on Noy's yes.
+- Upload lesson: `file_upload` reads only files inside the session's folders, one part per call (not batched); parts were cut into `planning/show/upload/` and removed after.
+- Kit 0.3.28: the result screen reports to the LMS (`test:scorm` finish check passes). Still missing: `tests/walk.mjs`, live coach pack, SCORM zip, lesson card.
+- A fresh-eyes reviewer ran on 24 Dec; its findings go to Noy first (PRC-13, PRC-31).
+- Open for a person: commercial licence of FLUX Krea, FLUX Kontext and Wan 2.2 before students see the films.

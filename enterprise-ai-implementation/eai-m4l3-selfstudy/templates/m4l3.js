@@ -13,9 +13,9 @@
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. Every one of these stands on the light dots ground (round 2).
 
-import { h, reducedMotion } from '../src/util.js?v=b826e1c2';
-import { icon } from '../src/icons.js?v=b826e1c2';
-import { frame } from '../src/templates/stage.js?v=b826e1c2';
+import { h, reducedMotion } from '../src/util.js?v=c88089a5';
+import { icon } from '../src/icons.js?v=c88089a5';
+import { frame } from '../src/templates/stage.js?v=c88089a5';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
@@ -33,7 +33,7 @@ function tracker(ctx, view = {}) {
   const rows = (view.rows || A.rows.map((r) => r.id)).map((id) => A.rows.find((r) => r.id === id) || view.extra?.find((r) => r.id === id)).filter(Boolean);
   const cols = view.cols || ['subject', 'category', 'due', 'status'];
   const late = (r) => (view.mark || []).includes(r.id);
-  const cell = (r, c) => c === 'status' ? h('td', {}, h('span', { class: 'm-app-pill', dataset: { s: String(A.statuses.indexOf(r.status || A.statuses[0])) } }, r.status || A.statuses[0], h('i', { dataset: { cap: 'status' } }, ' \u25BE')))
+  const cell = (r, c) => c === 'status' ? h('td', {}, h('span', { class: 'm-app-pill', dataset: { part: 'status', s: String(A.statuses.indexOf(r.status || A.statuses[0])) } }, r.status || A.statuses[0], h('i', { dataset: { cap: 'status' } }, ' \u25BE')))
     : c === 'due' ? h('td', { dataset: { hot: String(!!view.hotDue) } }, r.due, late(r) ? h('b', { class: 'm-app-late' }, A.late) : null)
       : c === 'category' ? h('td', {}, h('span', { class: 'm-app-cat', dataset: { c: r.category } }, r.category))
         : h('td', {}, r[c] || (c === 'subject' ? h('i', { class: 'm-app-blank' }, A.noSubject) : ''));
@@ -46,7 +46,7 @@ function tracker(ctx, view = {}) {
     view.error === k ? h('em', {}, A.error) : null);
   const save = h('button', { class: 'm-app-add', type: 'button', dataset: { part: 'save' } }, A.save);
   const body = view.screen === 'form'
-    ? [h('div', { class: 'm-app-hd' }, h('b', {}, A.addTitle), h('span', { class: 'm-app-back' }, A.back)), h('div', { class: 'm-app-form' }, field('subject', true), field('category'), field('due'), h('div', { class: 'm-app-actions' }, save))]
+    ? [h('div', { class: 'm-app-hd' }, h('b', {}, A.addTitle), h('span', { class: 'm-app-back' }, A.back)), h('div', { class: 'm-app-form', dataset: { part: 'form' } }, field('subject', true), field('category'), field('due'), h('div', { class: 'm-app-actions' }, save))]
     : [h('div', { class: 'm-app-hd' }, h('b', {}, A.title), h('span', { class: 'm-app-tools' }, view.sortLabel ? h('span', { class: 'm-app-chip m-app-sort' }, view.sortLabel) : null, pill('notify', A.caps.notify), pill('share', A.caps.share), pill('calendar', A.caps.calendar), pill('filter', A.caps.filter), add)),
       rows.length ? table : empty];
   el.append(top, ...body);
@@ -236,7 +236,9 @@ export const trackerRun = {
       const target = running && st.tried <= k ? (c.before.lit === 'add' ? app.add : c.before.lit === 'save' ? app.save : null) : null;
       const go = () => { st.tried = k + 1; save(); paint(); };
       if (target) target.addEventListener('click', go);
-      list.replaceChildren(...C.map((x, i) => {
+      const fixedAt = st.retest ? C.indexOf(C.filter((x) => !x.passes)[S.fix.options.findIndex((o) => o.id === st.fix)]) : -1;
+      list.replaceChildren(...C.map((x0, i) => {
+        const x = i === fixedAt ? { ...x0, passes: true } : x0;
         const v = st.v[i];
         const row = h('li', { class: 'm-tr-check', dataset: { state: i < k ? 'done' : i === k ? 'now' : 'todo', pass: v ? String(x.passes) : '' } }, h('span', { class: 'm-tr-n' }, String(i + 1)), h('span', { class: 'm-tr-name' }, x.name),
           v ? h('b', { class: 'm-tr-v' }, x.passes ? U.passes : U.fails) : null);

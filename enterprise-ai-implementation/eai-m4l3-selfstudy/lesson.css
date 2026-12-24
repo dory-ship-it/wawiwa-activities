@@ -66,7 +66,7 @@
 .m-app[data-off~="create"] [data-cap="create"], .m-app[data-off~="view"] [data-cap="view"], .m-app[data-off~="edit"] [data-cap="edit"], .m-app[data-off~="status"] [data-cap="status"],
 .m-app[data-off~="filter"] [data-cap="filter"], .m-app[data-off~="notify"] [data-cap="notify"], .m-app[data-off~="share"] [data-cap="share"], .m-app[data-off~="calendar"] [data-cap="calendar"] { display: none; }
 /* the lit part */
-.m-app[data-lit="list"] .m-app-table, .m-app[data-lit="add"] [data-part="add"], .m-app[data-lit="save"] [data-part="save"] { outline: 4px solid rgba(242, 181, 74, 1); outline-offset: 2px; border-radius: 8px; }
+.m-app[data-lit="list"] .m-app-table, .m-app[data-lit="add"] [data-part="add"], .m-app[data-lit="save"] [data-part="save"], .m-app[data-lit="form"] [data-part="form"], .m-app[data-lit="status"] tbody tr:first-child [data-part="status"] { outline: 4px solid rgba(242, 181, 74, 1); outline-offset: 2px; border-radius: 8px; }
 .m-app[data-lit="add"] [data-part="add"], .m-app[data-lit="save"] [data-part="save"] { cursor: pointer; }
 
 /* ---------- briefBuild (O3) ---------- */

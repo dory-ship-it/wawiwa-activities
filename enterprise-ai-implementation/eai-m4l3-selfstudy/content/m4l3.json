@@ -1314,7 +1314,7 @@
           "id": "spec",
           "title": "A specification",
           "text": "For whom, why, how, and what not.",
-          "case": "\"The user is a team member.\""
+          "case": "\"Every request lands in one list.\""
         },
         {
           "id": "stop",
@@ -1359,9 +1359,10 @@
       "instruction": "On the page, or in a prompt?",
       "context": "Three lines about the request tracker",
       "rules": {
-        "label": "Ask of each line:",
+        "label": "Where does each line belong?",
         "items": [
-          "Still true after the next prompt?"
+          "On the page",
+          "In a prompt"
         ]
       },
       "options": [
@@ -2053,7 +2054,7 @@
         "tip": "Read all the answers before you choose. You get one try."
       },
       "hint": "Read all the answers before you choose. You get one try.",
-      "instruction": "Three scenarios. You can keep one",
+      "instruction": "A room-booking tool. You can keep one scenario",
       "layout": "stage-decision",
       "stage": {
         "top": {
@@ -2068,21 +2069,21 @@
       "options": [
         {
           "id": "a",
-          "label": "Filter the requests by status",
+          "label": "See which rooms are busiest this month",
           "correct": false,
-          "feedback": "Useful later. With nothing in the list, there is nothing to filter."
+          "feedback": "Useful later. With no bookings in it, there is nothing to see."
         },
         {
           "id": "b",
-          "label": "Add a request and see it in the list",
-          "correct": true,
-          "feedback": "This is the story the product exists for. The rest can wait."
+          "label": "Get a reminder before the meeting",
+          "correct": false,
+          "feedback": "A reminder needs bookings first. It supports the story, it is not the story."
         },
         {
           "id": "c",
-          "label": "Get a reminder before the due date",
-          "correct": false,
-          "feedback": "A reminder needs requests first. It supports the story, it is not the story."
+          "label": "Book a room and see the booking in the list",
+          "correct": true,
+          "feedback": "This is the story the product exists for. The rest can wait."
         }
       ],
       "advance": "after-correct",
@@ -2102,7 +2103,7 @@
         {
           "id": "M4L3_C3_1",
           "type": "choice",
-          "correctResponse": "b",
+          "correctResponse": "c",
           "scored": true,
           "bloom": "Apply",
           "result": "graded"
@@ -2225,14 +2226,14 @@
           "trackingId": "M4L3_C2_1",
           "correct": "view",
           "view": {
-            "screen": "list",
-            "lit": "list"
+            "screen": "form",
+            "lit": "form"
           },
-          "ask": "The whole request list is lit.",
+          "ask": "The whole Add request form is lit.",
           "feedback": {
-            "view": "Yes. The request list is a view.",
-            "component": "Not quite. A component is one part on a screen. The whole list is a view.",
-            "action": "Not quite. Nothing is being done here. The list is a view."
+            "view": "Yes. The whole form is a view.",
+            "component": "Not quite. A component is one part on a screen. The whole form is a view.",
+            "action": "Not quite. Nothing is being done here. The form is a view."
           }
         },
         {
@@ -2241,13 +2242,13 @@
           "correct": "component",
           "view": {
             "screen": "list",
-            "lit": "add"
+            "lit": "status"
           },
-          "ask": "The Add request button is lit.",
+          "ask": "One status tag is lit.",
           "feedback": {
-            "view": "Not quite. The view is the whole screen. The button is a component on it.",
-            "component": "Yes. The button is a component.",
-            "action": "Not quite. Pressing it would be an action. The button itself is a component."
+            "view": "Not quite. The view is the whole screen. The tag is a component on it.",
+            "component": "Yes. The status tag is a component.",
+            "action": "Not quite. Changing a status would be an action. The tag itself is a component."
           }
         },
         {
@@ -2255,38 +2256,17 @@
           "trackingId": "M4L3_C2_3",
           "correct": "action",
           "view": {
-            "screen": "form",
-            "lit": "save",
-            "form": {
-              "subject": "Projector for room 2",
-              "category": "Equipment",
-              "due": "20 Jan 2027"
-            }
+            "screen": "list",
+            "lit": "add"
           },
-          "ask": "The user presses Save and the request is stored.",
+          "ask": "The user presses Add request and the form opens.",
           "feedback": {
-            "view": "Not quite. The form is the view. Saving is an action.",
-            "component": "Not quite. The Save button is a component. Pressing it to store the request is an action.",
-            "action": "Yes. Saving is an action."
+            "view": "Not quite. The form that opens is a view. Opening it is an action.",
+            "component": "Not quite. The button is a component. Pressing it to open the form is an action.",
+            "action": "Yes. Opening the form is an action."
           },
           "after": {
-            "screen": "list",
-            "rows": [
-              "r4",
-              "r1",
-              "r2",
-              "r3"
-            ],
-            "extra": [
-              {
-                "id": "r4",
-                "subject": "Projector for room 2",
-                "category": "Equipment",
-                "due": "20 Jan 2027",
-                "status": "Open"
-              }
-            ],
-            "fresh": "r4",
+            "screen": "form",
             "lit": ""
           }
         }
@@ -2388,7 +2368,7 @@
         "future": "Future"
       },
       "feedback": {
-        "retry": "Not quite: {n} are in the wrong position. Try again, then check.",
+        "retry": "Not quite: {n} are in the wrong position. Ask of each: can the main scenario finish without it?",
         "correct": "Right. Only the core is left.",
         "shown": "Not quite. This is the core: creating a request and viewing it."
       },
@@ -2558,7 +2538,7 @@
       },
       "sorted": "Sorted by due date",
       "need": "Try both types",
-      "keyLine": "Every field needs three decisions: type, required, default.",
+      "keyLine": "Three decisions per field: type, required (must be filled), default (starting value).",
       "tracking": [],
       "sources": [
         "M4 L3 deck slide 18 (entity, fields; type, required, default) and its notes (a date stored as text looks fine until you sort by it)"
@@ -2593,7 +2573,7 @@
         "lines": [
           {
             "n": 7,
-            "text": "A request: subject, category, due date, status, priority, notes."
+            "text": "A request. Subject: text, required. Due date: a date. Status: a choice, default Open."
           }
         ]
       },
@@ -2637,7 +2617,7 @@
       },
       "hint": "Read each answer against its own question: a situation? one scenario? only what cannot wait?",
       "instruction": "Flag the three answers that fail",
-      "lead": "A short specification can still fail. Three lines on this page do.",
+      "lead": "Three answers on this page fail. Click a card to flag it.",
       "context": "Someone else's page: an inquiry tracker for a small shop",
       "dragHelp": "helpFields",
       "flagLabel": "Fails",
@@ -2655,56 +2635,56 @@
       "map": [
         {
           "n": 1,
-          "title": "1 Who",
+          "title": "Who",
           "text": "A shop owner who answers inquiries between customers",
           "correct": false,
           "feedback": "One person, in their situation. It holds."
         },
         {
           "n": 2,
-          "title": "2 Problem",
+          "title": "Problem",
           "text": "An inquiry-management app",
           "correct": true,
           "feedback": "A headline, not a situation. Go back one question: who, and what goes wrong?"
         },
         {
           "n": 3,
-          "title": "3 Change",
+          "title": "Change",
           "text": "No open inquiry is left without an answer",
           "correct": false,
           "feedback": "It says what has to be different. It holds."
         },
         {
           "n": 4,
-          "title": "4 Scenario",
+          "title": "Scenario",
           "text": "Add an inquiry. Also send reminders. Also sync with email",
           "correct": true,
           "feedback": "Three scenarios: the prioritising has not happened yet."
         },
         {
           "n": 5,
-          "title": "5 Minimum",
+          "title": "Minimum",
           "text": "The form, the list, reminders, email sync and reports",
           "correct": true,
-          "feedback": "An MVP that is too wide: \"build everything\", neatly phrased."
+          "feedback": "A minimum that is too wide: \"build everything\", neatly phrased."
         },
         {
           "n": 6,
-          "title": "6 See and do",
+          "title": "See and do",
           "text": "Open list, Add inquiry, fill the fields, Save",
           "correct": false,
           "feedback": "The main scenario as screens and actions. It holds."
         },
         {
           "n": 7,
-          "title": "7 Information",
+          "title": "Information",
           "text": "An inquiry: subject, date, status",
           "correct": false,
           "feedback": "One thing and its fields. It holds."
         },
         {
           "n": 8,
-          "title": "8 Checks",
+          "title": "Checks",
           "text": "An inquiry can be added. It appears in the open list",
           "correct": false,
           "feedback": "Two checks you can answer yes or no. It holds."
@@ -2765,7 +2745,7 @@
         "lines": [
           {
             "n": 8,
-            "text": "Five checks, each a yes or a no."
+            "text": "A request can be created. It cannot be saved without a subject. A past date is marked."
           }
         ]
       },
@@ -2877,11 +2857,11 @@
         },
         {
           "n": 7,
-          "text": "A request: subject, category, due date, status, priority, notes."
+          "text": "A request. Subject: text, required. Due date: a date. Status: a choice, default Open."
         },
         {
           "n": 8,
-          "text": "Five checks, each a yes or a no."
+          "text": "A request can be created. It cannot be saved without a subject. A past date is marked."
         }
       ],
       "blocks": [
@@ -2905,7 +2885,7 @@
             6,
             7
           ],
-          "text": "Create a request list page and a form to add a request. A request has a subject, a category, a due date, a status, a priority and notes. Subject is required."
+          "text": "Create a request list page and a form to add a request. A request has a subject (text, required), a due date (a date) and a status (a choice, default Open)."
         },
         {
           "id": "boundaries",
@@ -3034,12 +3014,12 @@
         "tip": "Read all the answers before you choose. You get one try."
       },
       "hint": "Read all the answers before you choose. You get one try.",
-      "instruction": "You changed three things, and it got better",
+      "instruction": "You sent two changes together. The check still fails",
       "layout": "stage-decision",
       "stage": {
         "top": {
           "kind": "line",
-          "text": "What do you know now?"
+          "text": "What do you do next?"
         },
         "bottom": {
           "kind": "options",
@@ -3049,21 +3029,21 @@
       "options": [
         {
           "id": "a",
-          "label": "All three changes helped",
+          "label": "Send a third change on top",
           "correct": false,
-          "feedback": "Maybe one did, maybe two. With three at once you cannot tell."
+          "feedback": "Now three changes are mixed. You know even less about what each one does."
         },
         {
           "id": "b",
-          "label": "The build is ready to extend",
-          "correct": false,
-          "feedback": "Better is not passed. Only the checks, one by one, say it is ready."
+          "label": "Go back, send one change, then test",
+          "correct": true,
+          "feedback": "One change, one check. Now a result tells you something."
         },
         {
           "id": "c",
-          "label": "Not which one did it, so you cannot repeat it",
-          "correct": true,
-          "feedback": "One change, one check, one conclusion. Three at once gives none."
+          "label": "Move on to the extensions",
+          "correct": false,
+          "feedback": "A failed check stays open. Extensions come only after the core passes."
         }
       ],
       "advance": "after-correct",
@@ -3083,7 +3063,7 @@
         {
           "id": "M4L3_E4_1",
           "type": "choice",
-          "correctResponse": "c",
+          "correctResponse": "b",
           "scored": true,
           "bloom": "Apply",
           "result": "graded"
@@ -3255,7 +3235,7 @@
           "miss": "The projector request is in the list. It passes."
         },
         {
-          "name": "The empty state is clear",
+          "name": "The empty list is clear",
           "try": "Open the list with no requests in it.",
           "tryButton": "Empty the list",
           "passes": true,
@@ -3447,8 +3427,8 @@
         "tip": "Swap the tracker for any small product: the eight questions stay the same."
       },
       "hint": "Swap the tracker for any small product: the eight questions stay the same.",
-      "label": "Transfer",
-      "instruction": "The same frame on a personal task list",
+      "label": "Another product",
+      "instruction": "The same eight questions on a personal task list",
       "parts": [
         {
           "id": "problem",
