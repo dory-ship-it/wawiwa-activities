@@ -1,5 +1,12 @@
 # Kit changelog
 
+## 0.3.31, 24 Dec 2026: three of Noy's notes on EAI M4 L3, fixed at the source
+
+1. **voices**: the ring and the name tags sit on the speaker's face also while the photo zooms in on arrival (it was measured during the zoom, about 7% off; shots run without motion and never showed it).
+2. **caseCard**: the steps column is solid navy, never see-through (LAY-25).
+3. **check, LAY-48**: the line "Example screen, made for this lesson" fails.
+A lesson that fixed 1 or 2 in its own files takes those lines out when it syncs. Finished lessons stay on their version.
+
 ## 0.3.30, 24 Dec 2026: the notes Noy repeats now stop a lesson
 
 Noy on EAI M4 L4: "I keep making the same notes." The rules were text; check let the lesson pass with two warnings.

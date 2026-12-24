@@ -62,12 +62,15 @@ export const voices = {
     const measure = () => {
       const g = document.querySelector('.w-g-full') || document.querySelector('.w-scene');
       if (!g || !img.naturalWidth || !scene.offsetWidth) return;
-      const b = g.getBoundingClientRect(), s = scene.getBoundingClientRect();
+      const r = g.getBoundingClientRect(), s = scene.getBoundingClientRect(), k = s.width / scene.offsetWidth;
+      // the photo zooms in on arrival (w-push): its box is taken at its final size, or the ring lands beside the face (kit 0.3.31)
+      const w = g.offsetWidth * k, hh = g.offsetHeight * k;
+      const b = { width: w, height: hh, left: r.left + (r.width - w) / 2, top: r.top + (r.height - hh) / 2 };
       const a = img.naturalWidth / img.naturalHeight;
       let iw, ih, ix, iy;
       if (b.width / b.height > a) { iw = b.width; ih = b.width / a; ix = b.left; iy = b.top + (b.height - ih) * (isNaN(py) ? 0.5 : py); }
       else { ih = b.height; iw = b.height * a; iy = b.top; ix = b.left + (b.width - iw) * (isNaN(px) ? 0.5 : px); }
-      photoBox = { ix, iy, iw, ih, ox: s.left, oy: s.top, k: s.width / scene.offsetWidth };
+      photoBox = { ix, iy, iw, ih, ox: s.left, oy: s.top, k };
       ring.style.setProperty('--fit', String(iw / REF_W / photoBox.k));
       placed.forEach(pos);
     };
