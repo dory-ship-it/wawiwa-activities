@@ -426,6 +426,26 @@ function offline(task, v){
   return {verdict:'ok', text:(o.ok||{})[task]||'確認しました。'};
 }
 
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'{task} の評価基準（上から順に確認し、最初に満たしていない項目を不足点として伝える）：',
+  min_ticks:'チェックが{n}個以上（現在{ticks}個）。満たさない場合：', min_len:'{n}文字以上。満たさない場合：',
+  any:'含まれている必要がある。ない場合：', none:'含まれていてはいけない。ある場合：',
+  none_short:'短い回答（{n}文字未満）に含まれていてはいけない。ある場合：',
+  pass_any:'含まれていれば課題は完了：', review:'復習する箇所：', ok:'すべての項目を満たした場合：'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+((ACT.lesson_map||{})[r.review]?' ('+U.review+' '+ACT.lesson_map[r.review]+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
+}
+
 /* ---------- wire the coach buttons ---------- */
 var NOTE_LIVE='AIコーチ・このレッスンの教材に基づいています';
 var NOTE_OFF='このレッスンの評価基準に照らして、この端末上で確認しました。';
@@ -467,7 +487,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='確認中…';
     var ticks=[].map.call(document.querySelectorAll('[data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task_id:task, rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

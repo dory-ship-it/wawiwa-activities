@@ -382,6 +382,26 @@ function offline(task, v){
   return {verdict:'ok', text:(o.ok||{})[task]||'Noted.'};
 }
 
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed is the gap to name:',
+  min_ticks:'At least {n} boxes ticked (now {ticks}). If not:', min_len:'At least {n} characters. If not:',
+  any:'Must be present. If missing:', none:'Must be absent. If present:',
+  none_short:'Must be absent from a short answer (under {n} characters). If present:',
+  pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+((ACT.lesson_map||{})[r.review]?' ('+U.review+' '+ACT.lesson_map[r.review]+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
+}
+
 /* ---------- wire the coach buttons ---------- */
 var NOTE_LIVE='AI coach · grounded in this lesson\'s material';
 var NOTE_OFF='Checked against this lesson\'s rubric on this device.';
@@ -423,7 +443,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task_id:task, rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

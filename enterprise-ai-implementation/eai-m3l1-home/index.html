@@ -820,7 +820,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     if(off.verdict==='empty'||off.verdict==='pii'){ render(out, off.text, 'plain'); return; }
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task_id:task, rubric:ACT.rubric, lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })
