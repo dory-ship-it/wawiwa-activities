@@ -53,7 +53,7 @@ export const STATES = [
   ['C3', 'arrival', arrive], ['C3', 'strip placed', clicks(strip('easy'))], ['C3', 'wrong', clicks(strip('easy'), CHECK)],
   ['C3', 'both right', clicks(strip('scope'), CHECK, NEXT, strip('stop'), CHECK)],
   ['C4', 'arrival', arrive], ['C4', 'first check, two right', clicks(row(1), row(2), row(5), CHECK)],
-  ['C4', 'shown', clicks(row(1), row(2), row(5), CHECK, row(5), row(4), CHECK)], ['C4', 'right', clicks(row(1), row(2), row(3), CHECK)],
+  ['C4', 'shown', clicks(row(1), row(2), row(5), CHECK, row(4), CHECK)], ['C4', 'right', clicks(row(1), row(2), row(3), CHECK)],
   ['C5', 'arrival', arrive], ['C5', 'example report', act('example')], ['C5', 'rows', act('example', 'rows')], ['C5', 'rows filled', act('example', 'rows', 'exampleRows')],
   ['C6', 'arrival', arrive], ['C6', 'wrong card', clicks(card('states'))], ['C6', 'right card', clicks(card('ux'))],
   ['C6', 'scored wrong', clicks(card('ux'), '[data-action="nextQ"]', card('system'), '[data-action="nextQ"]', card('polish'))],

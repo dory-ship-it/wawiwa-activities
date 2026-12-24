@@ -17,20 +17,8 @@ Noy's first notes (24 Dec, O2 to O5) are fixed, and the same notes were applied 
 hand on every screen that needs it, static things no longer look like buttons, no two light grounds in a row, no caption under the mock-ups.
 Next: her notes from chapter 2 on. The live coach is approved, built and wired: after the Push hold one real conversation and complete
 `COACH-GO-LIVE.md`. Then SCORM upload with the module, hub done (only on her yes), her OK on film 2 (v3).
-Open check: CRK-03 (kit 0.3.30) fails, 26 own screen types; Noy saw 15 of them at STOP 2. With the lessons manager; do not fill `ownTypesSeen`.
-## Tests (24 Dec 2026, kit 0.3.30)
-Passed: check, walk, test:scorm, test:review, test:coach, check-rules, `node tests/walk-wrong.mjs`, `node tests/walk-example.mjs`. test:fit: one known report, E1 "cut":
-the phone window lies on purpose over a faint copy of the same page. The kit's walk-wrong and that overlap check do not know this
-lesson's own types (kit gap). Small spacing warnings stay on A4, B2, C3, C4, D2, E2. Not done: a human screen-reader pass.
-## Look rules from Noy's note of 24 Dec (keep for every new screen)
-- The problem was: white card on dots 11 times out of 14, amber marks, no turquoise edge. Compare each screen with
-  `Self-Study Standard\grounds-reference\eai-m1l4.jpg, eai-m2l3.jpg, eai-m2l5.jpg`.
-- The marker is now the course turquoise (`--amber` in lesson.css points to it). App cards have the turquoise edge and soft glow.
-- One thing to look at per screen; nothing lies on top of the app.
-- Two halves, dark panel left and light panel right (A4) is the approved M2 L5 look; do not repeat it on every question.
-- Prefer kit types for the rest (LAY-28), and vary: drawings, photos in cards, dark key ideas, not another app card.
-- Grounds, replacing the BOARD table where they differ: C4, D1, E4 dark (`darkblur`); C5 light (`dots`). Never more than three of a
-  kind in a row, openers counted as dark.
+CRK-03 is settled with the lessons manager (`ownTypesSeen` holds the wording). All 41 screens were reviewed: `NOY-EYES.md` (TST-16).
+Tests of 24 Dec on this build: check, walk, scorm, all-wrong, example, review, coach, coach-live, layout rules, overflow and fit on the changed screens.
 
 ## Films (`C:\Users\noyam\Desktop\Wawiwa\EAI film upgrade\m4l4\`)
 - Film 1 "One task, three paths": v2, 77.5 s, in B1, approved. Film 2 "The first morning": v3, 72.5 s, in E3, not reviewed yet. Both made in Noy's films

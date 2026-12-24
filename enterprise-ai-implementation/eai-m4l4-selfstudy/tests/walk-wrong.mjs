@@ -16,7 +16,7 @@ const MOVES = {
   A4: () => clicks([id('wp-word', 'states'), NEXT, id('wp-word', 'states')], 400),
   B2: () => clicks([id('wn', 'copy'), CHECK]),
   C3: () => clicks([id('sl-strip', 'look'), CHECK, NEXT, id('sl-strip', 'look'), CHECK], 350),
-  C4: async () => { const w = ['r4', 'r6', 'r7'].map((r) => id('pk-row', r)); await clicks([...w, CHECK]); await clicks([CHECK]); },
+  C4: async () => { const w = ['r4', 'r6', 'r7'].map((r) => id('pk-row', r)); await clicks([...w, CHECK]); await clicks([...w, CHECK]); },
   C6: () => clicks(['.bx-card [data-id="ux"]', '[data-action="nextQ"]', '.bx-card [data-id="system"]', '[data-action="nextQ"]', '.bx-card [data-id="polish"]'], 400),
   D2: async () => { await clicks([...dress, CHECK]); await clicks([...dress, CHECK]); },
   D3: async () => { await clicks(pickOpt('a')); },

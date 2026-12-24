@@ -391,3 +391,13 @@
 .u-look .lk-screen:is([data-m="wait"], [data-m="hidden"]) { background: none; box-shadow: none; outline: 3px dashed var(--wl-turquoise); outline-offset: -3px; } .u-look .lk-screen:is([data-m="wait"], [data-m="hidden"]) > .cr { visibility: hidden; } .u-look .lk-screen:is([data-m="wait"], [data-m="hidden"]) .lk-cover { background: rgba(255, 255, 255, .1); }
 /* C4: every row carries an empty ring, so it reads as a thing to choose */
 .pk-n { padding-left: 13px; } button.pk-row:not([data-result="correct"], [data-result="wrong"], [data-result="off"]) .pk-n::before { content: ''; position: absolute; left: 0; top: -4px; width: 34px; height: 30px; box-sizing: border-box; border: 2px solid var(--wl-teal-ink); border-radius: 15px; } button.pk-row[aria-pressed="true"] .pk-n::before { display: none; }
+/* Noy's eyes, 24 Dec 2026 (planning/NOY-EYES.md): what can be pressed looks so, and nothing else does (INT-22) */
+.u-look .lk-screen[data-m="hidden"] { background: var(--wl-white); outline-style: solid; } .u-look .lk-screen[data-m="hidden"] > .cr { visibility: visible; filter: blur(11px); } .u-look .lk-screen[data-m="hidden"] .lk-cover { background: rgba(255, 255, 255, .3); }
+.u-windows .wn-save { background: none; color: var(--wl-text-2); box-shadow: inset 0 0 0 1px var(--wl-line-strong); }
+.u-diff { margin-top: 2px; } .u-diff .df-new { outline: 3px solid var(--wl-turquoise); outline-offset: 0; cursor: pointer; }
+.u .bx-n em, .u .bx-n em[data-c="true"] { padding: 0; background: none; box-shadow: none; color: inherit; } .u .bx-n em::before { content: "\00b7"; margin-right: 12px; }
+.u .dr-b[data-no="true"] { outline: 4px solid var(--wl-error); outline-offset: 3px; }
+.u .tn-s:not([aria-pressed="true"], [data-result="correct"], [data-result="wrong"], [data-result="off"]) { background: var(--wl-white); box-shadow: inset 0 0 0 2px var(--wl-teal); }
+.u .tp-card > .u-btn[data-chosen="true"] { background: var(--wl-correct-bg); color: var(--wl-ink); box-shadow: inset 0 0 0 2px var(--wl-teal-ink); } .u .tp-card > .u-btn[data-chosen="true"]::before { content: "\2713"; margin-right: 8px; }
+.rq-lines li:not([data-on="true"], [data-now="true"]) { opacity: .55; }
+.w-stage[data-ground="darkblur"] .pa-note { color: var(--wl-white); } .w-stage[data-ground="darkblur"] .pa-take { box-shadow: 0 0 0 1px var(--wl-ps-edge); }

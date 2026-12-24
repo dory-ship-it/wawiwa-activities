@@ -14,10 +14,10 @@
 //   coachAsks   F3  the coach as the partner                      packHome   F4  the way to the home practice
 //   cycleLine   F5  the method in five words
 // Every word comes from content/m4l4.json. The product (the tracker) has its own look: Roboto, green, warm white.
-import { icon } from '../src/icons.js?v=3fb46041';
-import { h, reducedMotion } from '../src/util.js?v=3fb46041';
-import { frame } from '../src/templates/stage.js?v=3fb46041';
-import { checkButton } from '../src/templates/decision.js?v=3fb46041';
+import { icon } from '../src/icons.js?v=97f3bca5';
+import { h, reducedMotion } from '../src/util.js?v=97f3bca5';
+import { frame } from '../src/templates/stage.js?v=97f3bca5';
+import { checkButton } from '../src/templates/decision.js?v=97f3bca5';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -368,9 +368,10 @@ export const reportPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) =>
     ${D.map((d, i) => `<button type="button" class="pk-row" data-id="${d.id}" aria-pressed="false"><span class="pk-n">${i + 1}<svg viewBox="0 0 50 40" aria-hidden="true"><path d="M27 4C12 2 3 11 4 21s12 16 24 14 19-10 17-19S33 4 20 6"/></svg></span><span>${esc(d.problem)}</span><span>${esc(d.where)}</span><span class="pk-s" data-s="${d.sev[0]}">${esc(d.sev)}</span><i class="pk-ok">${I.tick}</i></button>`).join('')}</div></div>`);
   const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => {
     const hit = st.on.filter((x) => right.includes(x)).length, ok = hit === right.length;
-    st.checks += 1; st.ok = ok; const last = isFin();
+    st.checks += 1; st.ok = ok; const last = isFin(), miss = D.find((d) => !d.correct && st.on.includes(d.id));
     if (last) { ctx.answer({ trackingId: S.tracking[0].id, response: st.on.map((id) => D.findIndex((d) => d.id === id)).sort().map((i) => String.fromCharCode(97 + i)).join(','), result: ok ? 'correct' : 'wrong' }); }
-    ctx.flags.set('st', { ...st }); paint(ok ? 'correct' : last ? 'shown' : 'retry', hit);
+    if (!last) st.on = st.on.filter((x) => right.includes(x));
+    ctx.flags.set('st', { ...st }); paint(ok ? 'correct' : last ? 'shown' : 'retry', hit, miss);
   }, S.whyCheck);
   const f = stage(ctx, 'reportPick', body, { fb: true, dock: check });
   $$(body, 'button.pk-row').forEach((b) => b.addEventListener('click', () => {
@@ -378,12 +379,12 @@ export const reportPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) =>
     if (st.on.includes(id)) st.on = st.on.filter((x) => x !== id); else if (st.on.length < S.pick) st.on = [...st.on, id]; else return;
     ctx.flags.set('st', { ...st }); paint();
   }));
-  function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', hit = 0) {
+  function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', hit = 0, miss = D.find((d) => !d.correct && st.on.includes(d.id))) {
     const fin = isFin(); body.dataset.fin = String(fin);
     $$(body, 'button.pk-row').forEach((b) => { const r = right.includes(b.dataset.id); b.dataset.result = !fin ? '' : r ? 'correct' : st.on.includes(b.dataset.id) ? 'wrong' : 'off'; $(b, '.pk-ok').innerHTML = fin && !r ? I.cross : I.tick; b.setAttribute('aria-pressed', String(st.on.includes(b.dataset.id))); b.setAttribute('aria-disabled', String(fin || (!st.on.includes(b.dataset.id) && st.on.length >= S.pick))); });
     $(body, '.pk-c').textContent = fin ? '' : fmt(S.count, { n: st.on.length, total: S.pick });
     check.disabled = st.on.length !== S.pick; check.hidden = fin;
-    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: `${what === 'shown' ? D.find((d) => !d.correct && st.on.includes(d.id)).off + ' ' : ''}${fmt(S.feedback[what], { n: hit })}` }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: `${what !== 'correct' && miss ? miss.off + ' ' : ''}${fmt(S.feedback[what], { n: hit })}` }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (fin) finish(ctx); else ctx.need(S.need);
   }
   paint();
@@ -436,7 +437,7 @@ export const cardBox = base((s, { opt }) => [s.lead, s.from, s.practice[0].q, op
   }
   if (st.k >= Q.length) out = Q[2].correct;
   paint();
-  if (!st.k && !out) point(ctx, () => $(body, '.bx-card[data-i="3"] button'));
+  if (!st.k && !out) point(ctx, () => $(body, '.bx-card[data-i="3"] button'), false);
 });
 
 /* ---------------------------------------------------------------- D1 driftApp ----------------------------------------- */
@@ -453,7 +454,7 @@ export const driftApp = base((s) => [s.lead, s.views[0].title, s.views[0].hit, s
     body.replaceChildren(el(`<div><div class="dr-form" data-v="${v.id}" ${v.lang ? `lang="${v.lang}"` : ''}><b class="rt-h">${esc(v.title)}</b>${v.f.map(([l, t], i) => field(l, t, '', i ? '' : 'wide')).join('')}${acts}</div><div class="dr-foot"><b>${esc(fmt(S.count, { n: k + 1, total: V.length }))}</b><span aria-live="polite"></span></div></div>`));
     t0 = performance.now(); ctx.need(S.need);
     $$(body, '.dr-b').forEach((x) => x.addEventListener('click', () => {
-      if (x.dataset.hit !== 'true') { $(body, '.dr-foot span').textContent = S.wrong; return; }
+      if (x.dataset.hit !== 'true') { $$(body, '.dr-b').forEach((y) => { delete y.dataset.no; }); x.dataset.no = 'true'; $(body, '.dr-foot span').textContent = S.wrong; return; }
       T.push(Math.max(.1, (performance.now() - t0) / 1000)); ctx.flags.set('t', T); if (T.length < V.length) go(); else end();
     }));
   };
@@ -575,7 +576,7 @@ export const promptBox = base((s) => [s.lead, s.mine, s.box, s.fill, s.add, s.ex
     setLead(ctx, S.pickLead); ctx.need(S.pickNeed);
   };
   if (ctx.revisit) now = -1;
-  if (every.length > 3 && !own.length) choose(); else paint();
+  if (every.length > 3 && !own.length) choose(); else { paint(); if (!K.some(get)) point(ctx, () => $(body, '.rq-in textarea')); }
 });
 
 /* ================================================================ the rest of the lesson (24 Dec 2026) =============== */
@@ -628,6 +629,7 @@ export const toolPick = base((s, { opt }) => [s.lead, s.own.title, s.example.tit
     [own, demo].forEach((c) => { c.dataset.on = String(c.dataset.k === which); });
     ex.textContent = which === 'example' ? S.chosen : S.example.go; fields.hidden = !open; first.hidden = open; go.hidden = !open; own.dataset.open = String(open);
     sync(); if (which === 'example') { a.value = ''; b.value = ''; go.disabled = true; }
+    [go, ex].forEach((x) => { x.dataset.chosen = String(x.textContent === S.chosen); });
     if (which || ctx.revisit) finish(ctx); else ctx.need(S.need);
   };
   paint();
@@ -745,7 +747,7 @@ export const turnApp = base((s, { opt }) => [s.lead, opt(s.options.map((o) => o.
     const fin = isFin(); body.dataset.fin = String(fin);
     spots.forEach((b) => { const id = b.dataset.id, on = st.on.includes(id); b.setAttribute('aria-pressed', String(on)); b.dataset.result = !fin ? '' : right.includes(id) ? 'correct' : on ? 'wrong' : 'off'; b.setAttribute('aria-disabled', String(fin || (!on && st.on.length >= right.length))); });
     check.disabled = st.on.length !== right.length; check.hidden = fin;
-    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: what === 'shown' && miss ? miss.off : fmt(S.feedback[what], { n }) }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: what === 'shown' && miss ? miss.off : fmt(S.feedback[what], { n, why: miss?.stay || '' }) }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (fin) finish(ctx); else ctx.need(S.need);
   }
   paint();
@@ -785,7 +787,7 @@ export const noteFinish = base((s) => [s.lead, s.leftTitle, s.sentTitle, s.field
   const right = h('section', {}, h('b', { class: 'nf-t' }, S.sentTitle), h('div', { class: 'nf-four' }, Q.map((f) => h('label', {}, h('span', {}, f.label), ins[f.store]))));
   stage(ctx, 'noteFinish', h('div', { class: 'u u-finish' }, h('div', { class: 'u-sheet nf-paper' }, h('span', { class: 'u-clip' }), left, right), h('div', { class: 'nf-foot' }, ex)));
   const paint = () => { const ok = used.some((f) => typed(ctx, f.store).length > 5) && Q.every((f) => typed(ctx, f.store).length > 5); if (ok || ctx.revisit) finish(ctx); else ctx.need(S.need); };
-  paint();
+  paint(); if (!all.some((f) => typed(ctx, f.store))) point(ctx, () => ins[all[0].store]);
 });
 
 /* ---------------------------------------------------------------- F3 coachAsks: the coach takes the partner's seat ----- */
@@ -800,6 +802,7 @@ export const coachAsks = base((s, { opt }) => [s.lead, s.or, opt(s.rows.map((r) 
   stage(ctx, 'coachAsks', h('div', { class: 'u u-coach' }, h('section', { class: 'ck-left' }, h('span', { class: 'ck-face', 'aria-hidden': 'true' }, icon('coach', { size: 92 })), h('b', {}, S.coachTitle), h('p', {}, S.coachText), ask), h('section', { class: 'ck-right' }, h('b', {}, S.or), h('ol', { class: 'dt-list' }, rows))));
   const paint = () => {
     rows.forEach((li, i) => $$(li, '.dt-b').forEach((b) => b.setAttribute('aria-checked', String(ans[S.rows[i].id] === b.dataset.v))));
+    if (S.rows.every((r) => ans[r.id])) setLead(ctx, S.rows.some((r) => ans[r.id] === 'no') ? S.someNo : S.lead);
     if (S.rows.every((r) => ans[r.id]) || ctx.flags.get('asked') || ctx.revisit) finish(ctx); else ctx.need(S.need);
   };
   paint(); if (!ctx.flags.get('asked')) point(ctx, () => ask);
