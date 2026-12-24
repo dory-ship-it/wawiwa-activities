@@ -2631,7 +2631,7 @@
         }
       ],
       "feedback": {
-        "correct": "Arabic runs from right to left. This card checks the language and the direction, before anyone there opens the tool.",
+        "correct": "Arabic runs from right to left. The Language card checks the words and the direction together.",
         "wrong": "Arabic runs from right to left. The Language card checks direction, icons and mixed text one by one."
       },
       "keyLine": "Flow first. Final polish last.",

@@ -345,7 +345,7 @@ const screens = [
     ],
     q: 'In our Dubai office, the menu and the arrows are on the wrong side.',
     options: AUDITS.map((a) => ({ id: a.id, label: a.name, correct: a.id === 'language' })), cards: AUDITS,
-    feedback: { correct: 'Arabic runs from right to left. This card checks the language and the direction, before anyone there opens the tool.', wrong: 'Arabic runs from right to left. The Language card checks direction, icons and mixed text one by one.' },
+    feedback: { correct: 'Arabic runs from right to left. The Language card checks the words and the direction together.', wrong: 'Arabic runs from right to left. The Language card checks direction, icons and mixed text one by one.' },
     keyLine: 'Flow first. Final polish last.', need: 'Answer all three questions', countLine: 'Question {n} of {total}', notCounted: 'Practice', counted: 'Counts',
     words: { max: 170, why: 'the drawn card shows its full audit prompt, for the learner to copy' },
     tracking: [graded(`${P}C6_1`, 4, 'Apply')],
