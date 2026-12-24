@@ -389,6 +389,9 @@ if (neutralScored.length) metaFail('a neutral interaction is marked scored (neut
 if (!scored.length) metaFail('completion: no scored question in the lesson (every lesson gives a score from its questions: mark them scored: true)');
 else if (comp.passMark !== 70) metaFail(`completion: pass mark ${comp.passMark} (the standard is 70)`);
 else ok(`score: ${scored.length} scored questions on ${new Set(scored.map(([s]) => s.id)).size} screens along the lesson (${[...new Set(scored.map(([s]) => s.id))].join(', ')}), pass mark ${comp.passMark}, ${comp.retake ? 'retake ALLOWED' : 'one attempt, no retake'}`);
+// kit 0.3.27: the result or the end screen reports the finish to the LMS (engine endsLesson); without them a screen must do it itself
+if (scored.length && !content.lesson.slice.map((id) => content.screens.find((s) => s.id === id)).some((s) => s && (['result', 'end'].includes(s.template) || s.variant === 'close' || s.finishes)))
+  metaFail('completion: nothing finishes the lesson, so the LMS never gets the score (add the result or the end screen)');
 if (comp.retake) console.log('  WARNING completion.retake is true: the standard is one attempt, no retake (Noy, 23 Nov 2026)');
 if (comp.scoredScreens) console.log(`  WARNING completion.scoredScreens limits the score to ${comp.scoredScreens.join(', ')} (the standard: the questions along the lesson)`);
 // fast-track cards: every route lands on a screen of the same chapter, the jump on its landing screen

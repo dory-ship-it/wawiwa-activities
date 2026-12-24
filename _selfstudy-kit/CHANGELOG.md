@@ -1,5 +1,16 @@
 # Kit changelog
 
+## 0.3.27, 24 Dec 2026: the lesson always reports its finish to the LMS
+
+Found by the DM M5 L3 session: the learner saw "Passed" and the LMS stayed "incomplete" with no score. Only a closing decision or a
+screen with `finishes` finished a lesson. In the finished lessons: DM M4 L1 never reported; EAI M3 L1 reported a pass (its final check does) but never a fail;
+EAI M1 L4, M2 L3, M2 L5 and DM M2 L2 finish by a screen of their own. The two need this fix (Noy's OK first).
+1. **engine**: the result screen finishes the lesson on arrival, unless a later screen does it itself; the end screen always does.
+2. **test-finish.mjs** (new, runs first in `npm run test:scorm`): all right gives passed and 100, all wrong gives failed and 0, and coming back
+   keeps both. Passes on copies of all six finished lessons.
+3. **check**: fails when a scored lesson has nothing that finishes it.
+No screen changes.
+
 ## 0.3.26, 23 Dec 2026: the grounds are the course's, never the lesson's (LAY-11)
 
 Noy: "the new lessons suddenly started inventing grounds and styles of their own". Measured on every lesson: the finished ones have 0 to

@@ -132,6 +132,28 @@ CHANGELOG 0.3.1.)
 - the done lessons stay as they are (Noy, 22 Dec): no sync for looks or grounds. Tell her before any other sync of EAI M1 L4, M2 L5, M3 L1.
 - CATALOG: add `notScored` (any screen) and the `cases` layout of 0.3.25, then rerun tools/catalog-index.mjs.
 
+- decision `cases` on `darkblur`: the context line stays grey, 1.4:1 (DM M5 L3, 23 Dec; one line in its lesson.css fixes it there: remove it once the kit does). FIRST in the next batch: it is an accessibility fault.
+
+## From EAI M4 L3 (23 Dec 2026)
+- check and src/review/words.js read any screen field named `rounds` as the decision type's: a lesson template with its own `rounds` crashes the word count.
+- tools/shots.mjs `--out`: accept an absolute path (it is joined to the lesson root).
+- a lesson's own template standing on `darkblur` has no ready text styling (M4 L3 wrote a lesson style `on-dark`): offer it in the kit.
+- `coachReview` is now in two lessons (M3 L2, M4 L3), with M4 L4 planning it: take it into the kit.
+
+## From Noy's notes of 24 Dec 2026 (each said more than once: automatic checks)
+- MED-15: warn when a `video` screen carries its own `photo` (it overrides the plain dark ground; EAI M3 L1 G3, M3 L2 D1 and O4). Warn, not fail: the finished EAI M2 L3, M2 L5 and M3 L1 have it and stay as they are.
+- INT-08: warn on every tab, drag, tile, input or lesson-template screen with neither `ghost.auto` nor `ghost.obvious` (Noy asked again for the hand in DM M5 L3 on ten screens and in EAI M3 L2 A3).
+- a podcast placeholder must say it is the podcast, heading "Listen: ..." (EAI M3 L2 G1: she did not see that a podcast belongs there).
+- a lesson ground drawn by the exercise itself must fill a wide window (DM M5 L3 G1 was cut on the right): add a wide-window shot to the walk.
+
+## From EAI M3 L2, nearly finished version (24 Dec 2026)
+- check-overflow `--only` with a list PowerShell splits checks 0 states and still says no overflow: 0 states must fail.
+- the coach demo covers the heading for a few seconds (O5; also EAI M3 L1 O5).
+- highlight: the first wrong Check gives no reason (C1; INT-04).
+- revealGame: "See them all" is not clear enough (F2).
+- sortDeck: after one wrong card it says "The wrong ones went back", counter "1 of 1": singular wording.
+- test:fit: "text cut off" on F5's speech bubble because of its pointer (false alarm).
+
 ## From EAI M3 L2 build session 2 (21 Dec 2026, local_123bbe72; details in its planning/HANDOFF.md "Open")
 - caseCard late steps: the 124 px summary plus three fields leaves the stage with real answers (lesson style late-card).
 - revealGame: a media piece gets the game's strings, not the lesson ui; the open card's foot says "1 of 7" on every card.
