@@ -1,6 +1,6 @@
 {
  "$comment": "Written by npm run kit:sync. Every file below is a copy of _selfstudy-kit: never edit it here (npm run check fails).",
- "kit": "0.3.26",
+ "kit": "0.3.28",
  "profile": "eai",
  "files": {
   "assets/covers/eai.jpg": "f4aaae213445",
@@ -26,7 +26,7 @@
   "src/compose.js": "7f371e901903",
   "src/config.js": "16603edf6f64",
   "src/drag.js": "5209482ce732",
-  "src/engine.js": "786c67bffe12",
+  "src/engine.js": "0b0b3157346b",
   "src/estimate.js": "87113e503c6c",
   "src/fonts.css": "0a25fd1d959d",
   "src/fresh.js": "c35f3780102a",
@@ -84,7 +84,7 @@
   "tools/catalog-index.mjs": "eebea4f33ac9",
   "tools/check-overflow.mjs": "0c4fd06533d1",
   "tools/check-rules.mjs": "8bc6439b71df",
-  "tools/check.mjs": "09f8baeb65c3",
+  "tools/check.mjs": "124040a5fe4e",
   "tools/coach-stub.html": "169f117fce58",
   "tools/contact-sheet.mjs": "ecdc4f52a07b",
   "tools/dom-outline.mjs": "064aec1842bb",
@@ -95,7 +95,7 @@
   "tools/lib.mjs": "294d50ff9fdb",
   "tools/make-placeholder-audio.mjs": "e74df0600f2d",
   "tools/make-placeholder-video.mjs": "c41be1ab0d6a",
-  "tools/package-scorm.mjs": "4cac70fb7b58",
+  "tools/package-scorm.mjs": "7ce951f18c26",
   "tools/probe.mjs": "b0d5b3f2c4a5",
   "tools/rules-content.mjs": "869751271c61",
   "tools/scorm-mock-start.js": "ed75d063ba17",
@@ -109,11 +109,12 @@
   "tools/test-adapt.mjs": "1c6964e9e09d",
   "tools/test-coach-live.mjs": "03caf5bdf4f9",
   "tools/test-coach.mjs": "1ff2408d2690",
+  "tools/test-finish.mjs": "478374168222",
   "tools/test-fit.mjs": "93e70f31a8f4",
   "tools/test-lms-origin.mjs": "bd53b6a1dc87",
   "tools/test-review.mjs": "cbfbe1513492",
   "tools/walk-lib.mjs": "bf216e041ff5",
   "tools/walk-wrong.mjs": "e64591cfa2a1",
-  "tools/walk.mjs": "255b249e3fa5"
+  "tools/walk.mjs": "63e058cf5f3f"
  }
 }

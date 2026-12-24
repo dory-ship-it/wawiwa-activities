@@ -28,10 +28,17 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
     note: extra.note || 'Dummy data, nothing personal.', need, ground: { kind: 'dots' }, photo: false, ...(extra.screen || {}),
     ...(FIG[id] ? { figure: { src: `assets/img/${FIG[id][0]}`, position: FIG[id][1] } } : {}),
     tracking: open.map((n, i) => track(`${P}${id}_${i + 1}`)), sources: extra.sources || [] });
+  // The two films. `src` is the hosted file link (stage 06, section 6a); while it is empty the screen plays the placeholder.
+  const FILMS = {
+    C1: { file: 'm4l3-c1-v1', src: 'https://player.vimeo.com/progressive_redirect/playback/1257776402/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=3e315d2c1b234ad4fcacf322b8d458bc09a54e31b2258a7aab194feae11dcf1d' },
+    E2: { file: 'm4l3-e2-v2', src: 'https://player.vimeo.com/progressive_redirect/playback/1257776401/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=0d0262da6fa32811396de7601de2e7ba628a8eb301cc7dc5e9f085944564bac6' },
+  };
   const film = (id, ch, title, name, n, dur, len, segs, src) => ({ id, chapter: ch, template: 'video', step: { verb: 'Watch', icon: 'watch' },
     ...tip('idea', 'Watch it once through. The next screen uses what you saw.'), instruction: `Watch: ${title}`, title: name, showTitle: false, ghost: null,
-    media: { src: `assets/video/temp/${n}-placeholder.mp4`, poster: '', captions: [{ lang: 'en', label: 'English', src: `assets/video/temp/${n}-placeholder.en.vtt` }], duration: dur, length: len, temp: true, captionPlaces: [] },
-    production: { $comment: 'Placeholder until the film exists (MED-24): script and shots in planning/films.md.', segments: segs.map(([time, narration]) => ({ time, narration })) },
+    media: FILMS[n].src
+      ? { src: FILMS[n].src, poster: `assets/video/${FILMS[n].file}-poster.jpg`, captions: [{ lang: 'en', label: 'English', src: `assets/video/${FILMS[n].file}.en.vtt` }], duration: dur, length: len, temp: false, captionPlaces: [] }
+      : { src: `assets/video/temp/${n}-placeholder.mp4`, poster: '', captions: [{ lang: 'en', label: 'English', src: `assets/video/temp/${n}-placeholder.en.vtt` }], duration: dur, length: len, temp: true, captionPlaces: [] },
+    production: { $comment: `The approved film ${FILMS[n].file} (Noy, 24 Dec 2026): narration as in assets/video/${FILMS[n].file}.transcript.txt, times from its cues.${FILMS[n].src ? '' : ' Still on the placeholder file until the film is hosted (MED-24).'}`, segments: segs.map(([time, narration]) => ({ time, narration })) },
     stops: [], ground: { kind: 'darkblur' }, tracking: [], sources: [src] });
 
   const screens = [
@@ -137,12 +144,12 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
 
     // ------------------------------------------------------------ 3 One scenario
     opener('W3', 'ch3', 3, 'One scenario', 'One short story beats ten features.', 'arrows', PH.ch3, 'M4 L3 deck slide 14'),
-    film('C1', 'ch3', 'one request, start to finish', 'One request, start to finish', 'C1', 70, '1:10', [
-      ['0:04', 'A small team handles requests all day. They arrive in chat, by email, and at someone\'s desk.'], ['0:10', 'No single place collects them. So some get missed.'],
-      ['0:16', 'That is the before. What has to change: every request lands in one list.'], ['0:23', 'Now the main scenario. Once, end to end.'],
-      ['0:28', 'A team member opens the request list. The list is a view.'], ['0:35', 'They click Add request. The button is a component.'],
-      ['0:41', 'They fill in the required fields, and save. Saving is an action.'], ['0:48', 'The request appears in the list.'],
-      ['0:53', 'And the next morning, this is where they look first.'], ['0:58', 'One short story beats ten features.'], ['1:03', 'A second main scenario would mean the prioritising has not happened yet.'],
+    film('C1', 'ch3', 'one request, start to finish', 'One request, start to finish', 'C1', 61, '1:01', [
+      ['0:04', 'A small team handles requests all day. They arrive in chat, by email, and at someone\'s desk.'], ['0:11', 'No single place collects them, so some get missed.'],
+      ['0:14', 'That is the before. What has to change is this: every request lands in one list.'], ['0:21', 'Now comes the main scenario, once, from start to finish.'],
+      ['0:25', 'A team member opens the request list. The list is a view.'], ['0:30', 'They click Add request. The button is a component.'],
+      ['0:34', 'They fill in the required fields and save. Saving is an action.'], ['0:39', 'The request appears in the list.'],
+      ['0:42', 'And the next morning, this is where they look first.'], ['0:45', 'One short story beats ten features.'], ['0:49', 'A second main scenario would mean the prioritising has not happened yet.'],
     ], 'M4 L3 deck slides 13, 14, 17 (planning/films.md, film 1)'),
     single('C3', 'ch3', 'Three scenarios. You can keep one', 'If the other two were impossible, which one would you keep?', [
       ['Filter the requests by status', false, 'Useful later. With nothing in the list, there is nothing to filter.'],
@@ -180,12 +187,12 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
 
     // ------------------------------------------------------------ 5 Spec to build
     opener('W5', 'ch5', 5, 'Spec to build', 'Do not compress the whole project into one giant prompt.', 'lightning', PH.ch5, 'M4 L3 deck slide 22'),
-    film('E2', 'ch5', 'five rounds, five checks', 'Five rounds, five checks', 'E2', 80, '1:20', [
-      ['0:04', 'The specification is written. Now the build. Not in one giant prompt.'], ['0:11', 'Round one: the basic structure. One prompt.'], ['0:16', 'Then one check. Is the structure there?'],
-      ['0:22', 'Round two: the form, and save. Check it. Does a request really save?'], ['0:30', 'Round three: the list, and the empty state. Check both.'],
-      ['0:37', 'Round four: the acceptance checks. Criterion by criterion.'], ['0:44', 'When a check fails, record the gap. Fix one change. Test again.'],
-      ['0:52', 'Why one? Change three things, and if the result improves, you do not know which one did it. You cannot repeat it.'],
-      ['1:03', 'One change, one check, one conclusion.'], ['1:08', 'Only then, round five: extensions.'], ['1:13', 'A round you can check is worth more than a leap you cannot.'],
+    film('E2', 'ch5', 'five rounds, five checks', 'Five rounds, five checks', 'E2', 67.6, '1:08', [
+      ['0:04', 'The specification is written, and now the build begins. It does not happen in one giant prompt.'], ['0:11', 'Round one is the basic structure, with one prompt.'], ['0:15', 'Then comes one check. Is the structure there?'],
+      ['0:19', 'Round two is the form and the save. Check it. Does a request really save?'], ['0:25', 'Round three is the list and the empty state. Check both.'],
+      ['0:30', 'Round four is the acceptance checks, criterion by criterion.'], ['0:34', 'When a check fails, record the gap, fix one change, and test again.'],
+      ['0:40', 'Why only one? If you change three things and the result improves, you do not know which one did it, and you cannot repeat it.'],
+      ['0:49', 'One change, one check, one conclusion.'], ['0:53', 'Only then comes round five, the extensions.'], ['0:57', 'A round you can check is worth more than a leap you cannot.'],
     ], 'M4 L3 deck slides 22, 25, 26 (planning/films.md, film 2)'),
     single('E4', 'ch5', 'You changed three things, and it got better', 'What do you know now?', [
       ['All three changes helped', false, 'Maybe one did, maybe two. With three at once you cannot tell.'],

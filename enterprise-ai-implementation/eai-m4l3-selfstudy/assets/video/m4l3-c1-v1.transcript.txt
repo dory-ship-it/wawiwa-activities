@@ -1,0 +1,23 @@
+One short story
+
+A small team handles requests all day. They arrive in chat, by email, and at someone's desk.
+
+No single place collects them, so some get missed.
+
+That is the before. What has to change is this: every request lands in one list.
+
+Now comes the main scenario, once, from start to finish.
+
+A team member opens the request list. The list is a view.
+
+They click Add request. The button is a component.
+
+They fill in the required fields and save. Saving is an action.
+
+The request appears in the list.
+
+And the next morning, this is where they look first.
+
+One short story beats ten features.
+
+A second main scenario would mean the prioritising has not happened yet.

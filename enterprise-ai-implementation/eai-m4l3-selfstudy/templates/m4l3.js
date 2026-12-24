@@ -13,9 +13,9 @@
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. Every one of these stands on the light dots ground (round 2).
 
-import { h, reducedMotion } from '../src/util.js?v=cc419e8b';
-import { icon } from '../src/icons.js?v=cc419e8b';
-import { frame } from '../src/templates/stage.js?v=cc419e8b';
+import { h, reducedMotion } from '../src/util.js?v=b826e1c2';
+import { icon } from '../src/icons.js?v=b826e1c2';
+import { frame } from '../src/templates/stage.js?v=b826e1c2';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };

@@ -1,0 +1,23 @@
+Rounds, not leaps
+
+The specification is written, and now the build begins. It does not happen in one giant prompt.
+
+Round one is the basic structure, with one prompt.
+
+Then comes one check. Is the structure there?
+
+Round two is the form and the save. Check it. Does a request really save?
+
+Round three is the list and the empty state. Check both.
+
+Round four is the acceptance checks, criterion by criterion.
+
+When a check fails, record the gap, fix one change, and test again.
+
+Why only one? If you change three things and the result improves, you do not know which one did it, and you cannot repeat it.
+
+One change, one check, one conclusion.
+
+Only then comes round five, the extensions.
+
+A round you can check is worth more than a leap you cannot.
