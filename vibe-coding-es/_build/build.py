@@ -89,7 +89,7 @@ def card(c, n):
 
 def page(p):
     s, kind = p['session'], p['kind']; pid = p['id']
-    part = {'class': 'Práctica en clase', 'home': 'Práctica en casa'}[kind]
+    part = p.get('part') or {'class': 'Práctica en clase', 'home': 'Práctica en casa'}[kind]
     body, n, ids = [], 0, []
     for c in p['cards']:
         if 'stage' in c: body.append('<div class="stage"><span>%s</span><i></i></div>' % c['stage']); continue

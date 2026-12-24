@@ -40,7 +40,7 @@ async function one(id){
   await p.click('#mkpath'); const path=await p.innerText('#pathout'); if(!path.includes(act.offline.all_pass)) say('path: '+path.slice(0,160));
   await p.reload(); const back=await p.evaluate(t=>document.getElementById(t).value,t0); if(back!==[].concat(T[id][t0].good)[0].replace(/\r/g,'')) say('answers not kept after reload');
   for(const sel of ['#mkpdf','#mkblank']){ const [d]=await Promise.all([p.waitForEvent('download',{timeout:8000}),p.click(sel)]); const f=readFileSync(await d.path()); const s=f.toString('latin1');
-    if(!s.startsWith('%PDF-1.4')||!/%%EOF\s*$/.test(s)) say('bad pdf'); if(/https?:/.test(s)) say('address in pdf'); const nm=await p.evaluate(()=>[...document.querySelectorAll('a[download]')].at(-1).download); if(!/^Wawiwa - Vibe Coding S\d\d - Práctica en (clase|casa)( \d)?( - Plantilla en blanco)?\.pdf$/.test(nm)) say('pdf name '+nm);
+    if(!s.startsWith('%PDF-1.4')||!/%%EOF\s*$/.test(s)) say('bad pdf'); if(/https?:/.test(s)) say('address in pdf'); const nm=await p.evaluate(()=>[...document.querySelectorAll('a[download]')].at(-1).download); if(!/^Wawiwa - Vibe Coding S\d\d - (Práctica en (clase|casa)( \d)?|Demo Day)( - Plantilla en blanco)?\.pdf$/.test(nm)) say('pdf name '+nm);
     if(process.env.SHOTS) writeFileSync(join(process.env.SHOTS,id+(sel==='#mkpdf'?'':'-blank')+'.pdf'),f); }
   await p.evaluate(AXE);
   for(const scheme of ['light','dark']){ await p.emulateMedia({colorScheme:scheme,reducedMotion:'reduce'}); await p.evaluate(s=>{document.body.style.background=s==='dark'?'#0F1514':'#fff'; document.querySelectorAll('details').forEach(d=>d.open=true);},scheme);

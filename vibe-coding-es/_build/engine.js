@@ -624,6 +624,7 @@ function pdfBuild(){
 function pdfFileName(){
   var id=String((ACT.meta||{}).id||'practice');
   var m=/^vc-s(\d+)-(class|home)(\d?)/.exec(id);
+  if(id==='vc-s10-home-es') return 'Wawiwa - Vibe Coding S10 - Demo Day.pdf';
   if(m) return 'Wawiwa - Vibe Coding S'+m[1]+' - '+(m[2]==='class'?'Práctica en clase':'Práctica en casa')+(m[3]?' '+m[3]:'')+'.pdf';
   return 'Wawiwa - '+id.replace(/[^\w -]/g,' ')+'.pdf';
 }
