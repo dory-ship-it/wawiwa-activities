@@ -17,7 +17,7 @@ const dark = (n) => ({ ground: { kind: 'darkblur' }, photo: PH[`ch${n}`] });
 const abc = (i) => 'abcdefgh'[i];
 const graded = (id, i, bloom, o = {}) => ({ id, type: 'choice', correctResponse: Array.isArray(i) ? i.map(abc).join(',') : abc(i), scored: true, bloom, result: 'graded', ...o });
 const opener = (id, ch, n, title, lead, icon, src) => ({ id, chapter: ch, template: 'opener', presentation: true, step: { verb: 'Read', icon: 'learn' }, ...tip('idea', lead),
-  instruction: title, number: String(n + 1), lead, points: [{ icon }], photo: PH[ch], ground: { kind: 'full' }, tracking: [], sources: [src] });
+  instruction: title, number: String(n + 1), lead, points: [], photo: PH[ch], ground: { kind: 'full' }, tracking: [], sources: [src] });
 
 // ---------------------------------------------------------------- the worked example: the request tracker (M4 L3's app, now as a product)
 const app = {
@@ -89,22 +89,22 @@ const screens = [
   {
     id: 'O2', chapter: 'ch0', template: 'moduleMap', step: { verb: 'Map', icon: 'map' }, presentation: true,
     ...tip('idea', 'Open a station to see what each lesson of the module adds.'),
-    eyebrow: 'Where you are', instruction: 'Working, specified, and now usable',
-    line: 'Module 4 takes one need from an idea to a working tool.', cue: false,
+    eyebrow: 'Where you are', instruction: 'Today you make your tool easy to use',
+    line: 'You built a tool and wrote its specification.', cue: false,
     ghost: { type: 'tabs', target: 'l5', delay: 1200 }, ground: { kind: 'dots' }, layout: 'wide', styles: ['calm'],
     stations: [
       { id: 'l1', n: '01', kicker: 'The ground', status: 'done', text: 'Done: what Vibe Coding is, and the four stages from need to tested version.' },
       { id: 'l2', n: '02', kicker: 'The first app', status: 'done', text: 'Done: the request tracker, built from a finished brief, tested and published.' },
-      { id: 'l3', n: '03', kicker: 'Specification', status: 'done', text: 'Done: one page that says what to build, and how you will check it.' },
+      { id: 'l3', n: '03', kicker: 'Specification', status: 'done', format: 'Self-study', text: 'Done: one page that says what to build, and how you will check it.' },
       { id: 'l4', n: '04', kicker: 'UX and UI', status: 'today', open: true, format: 'Self-study', text: 'Today: find what slows your colleagues down, and choose what to fix.' },
       { id: 'l5', n: '05', kicker: 'Behind the dashboard', status: 'next', format: 'Self-study', text: 'Next: the data and layers under the screens.' },
     ],
     tracking: [], sources: ['M4 L4 deck slide 2 (where we are)', 'Self-study mapping: M4 L3 to L5 self-study'],
   },
   {
-    id: 'O3', chapter: 'ch0', template: 'saveApp', step: { verb: 'Explore', icon: 'explore' }, ...DOTS,
+    id: 'O3', chapter: 'ch0', template: 'saveApp', step: { verb: 'Explore', icon: 'explore' }, ground: { kind: 'darkblur' }, photo: COVER,
     ...tip('idea', 'Press Save and watch the screen. What does it tell you?'),
-    instruction: 'Add one request to the tracker', lead: 'The form is filled in. Press Save.',
+    instruction: 'Save this request in the tracker', lead: 'The form is already filled in. Press the green Save button.',
     form: { subject: app.badge.s, category: app.badge.c, due: app.badge.d, priority: 'Medium', notes: 'Starts on Monday. Needs floor 2 and both meeting rooms.' },
     pressed: 'Look for a sign that it worked.', ask: ['You pressed Save. Did it work?', 'You pressed again. And now?'], open: 'Open the list',
     after: ['Your request is in the list. The screen never said so.', 'Your request is in the list. Twice.'],
@@ -115,7 +115,7 @@ const screens = [
   {
     id: 'O4', chapter: 'ch0', template: 'noteParts', step: { verb: 'Read', icon: 'learn' }, presentation: true, ground: { kind: 'darkblur' }, photo: COVER,
     ...tip('idea', 'Everything you write in this lesson goes onto this one page.'),
-    instruction: 'One page your team can act on', lead: 'You fill this handover note as you go.',
+    instruction: 'Today you write a handover note', lead: 'One page: what to fix first, and why. It fills up as you work.',
     cols: ['Problem', 'Where', 'Severity', 'My request', 'Left, and why'],
     parts: [
       { name: 'The tool', text: 'And the one thing it is there to do.' },
@@ -125,10 +125,10 @@ const screens = [
     tracking: [], sources: ['M4 L4 deck slide 3 (the objectives and the deliverable)', 'Class and home practice pages (the handover note)'],
   },
   {
-    id: 'O5', chapter: 'ch0', template: 'toolPick', step: { verb: 'Choose', icon: 'pointer' }, ...DOTS,
+    id: 'O5', chapter: 'ch0', template: 'toolPick', step: { verb: 'Choose', icon: 'pointer' }, ground: { kind: 'darkblur' }, photo: COVER,
     ...tip('own', 'Take the tool you built in Lesson 2 or 3. No build? The example works just as well.'),
-    instruction: 'Which tool will you check today?', lead: 'Your own build, or the request tracker.',
-    own: { title: 'My own build', tool: 'Name of the tool', toolPh: 'What do you call it?', flow: 'The one task it is there for, start to finish', flowPh: 'A colleague opens it, and at the end...', go: 'Check my tool' },
+    instruction: 'Which tool will you check today?', lead: 'Press one of the two buttons.',
+    own: { title: 'My own tool', text: 'The one you built in Lesson 2 or 3.', openGo: 'Use my own tool', locked: 'Fill in both lines first', tool: 'Name of the tool', toolPh: 'What do you call it?', flow: 'The one task it is there for, start to finish', flowPh: 'A colleague opens it, and at the end...', go: 'Check my tool' },
     example: { title: 'The example tracker', text: 'A team member adds a request and sees it in the list.', go: 'Use the example', ...EXAMPLE },
     chosen: 'Chosen', need: 'Choose the tool you will check',
     tracking: [neutral(`${P}O5_1`, 'fill-in'), neutral(`${P}O5_2`, 'fill-in')], sources: ['M4 L4 deck slide 28 (the one flow the tool exists for, start to finish)'],
@@ -138,7 +138,7 @@ const screens = [
   {
     id: 'A1', chapter: 'ch1', template: 'layersApp', step: { verb: 'Explore', icon: 'explore' }, ...dark(1),
     ...tip('idea', 'Drag the handle to the right, or press it once.'),
-    instruction: 'Pull the screen apart', lead: 'Drag the handle to the right.', open: 'One screen. Three layers.', handle: 'Pull the screen apart',
+    instruction: 'Every screen has three layers', lead: 'Drag the turquoise handle to the right to see them.', open: 'One screen. Three layers.', handle: 'Pull the screen apart',
     layers: [
       { id: 'look', name: 'The look', q: 'How does it look?' },
       { id: 'path', name: 'The path', q: 'Did I succeed?', steps: ['Open the list', 'Add request', 'See it saved'] },
@@ -164,9 +164,9 @@ const screens = [
     sources: ['M4 L4 deck slide 5 and its notes (sort a real complaint into a layer)', 'The six complaints: written for the lesson (MAT-09)'],
   },
   {
-    id: 'A3', chapter: 'ch1', template: 'lookApp', step: { verb: 'Explore', icon: 'explore' }, ...DOTS,
+    id: 'A3', chapter: 'ch1', template: 'lookApp', step: { verb: 'Explore', icon: 'explore' }, ...dark(1),
     ...tip('idea', 'Look where your eye goes by itself. Do not search.'),
-    instruction: 'You have two seconds', lead: 'One screen, then it is gone. Where does your eye go?',
+    instruction: 'What do you notice first on this screen?', lead: 'You see it for two seconds. Press the button to start.',
     start: 'Show me the screen', stays: 'It stays for two seconds.', watching: 'Look at it.',
     where: 'Click the place your eye went to.', gone: 'The screen is gone. Click the empty frame.', cover: 'The hidden screen. Click where your eye went.',
     marked: 'Four colleagues tried the same screen in our example.', you: 'You', verdict: 'Four colleagues, four different places. This screen has no hierarchy.', toWords: 'See the five words',
@@ -175,9 +175,9 @@ const screens = [
     tracking: [], sources: ['M4 L4 deck slide 6 (the five words and their questions; look for two seconds)'],
   },
   {
-    id: 'A4', chapter: 'ch1', template: 'wordPin', variant: 'rounds', step: { verb: 'Choose', icon: 'pointer' }, ...dark(1),
+    id: 'A4', chapter: 'ch1', template: 'wordPin', variant: 'rounds', step: { verb: 'Choose', icon: 'pointer' }, ...DOTS,
     ...tip('practice', 'Ask what the colleague could not do: find, compare, or take it all in.'),
-    instruction: 'Give the complaint its professional word', lead: 'A colleague says it in their own words.', question: 'Which word names it?',
+    instruction: 'Which design word fits this complaint?', lead: 'Read what a colleague says, then click one word.', question: 'Choose one word',
     options: WORDS.filter((w) => w.id !== 'hierarchy').map(({ id, label }) => ({ id, label })), next: 'Next complaint', need: 'Name both complaints', count: 'Complaint {n} of {total}', yours: 'Your answer', right: 'Right answer',
     rounds: [
       { id: 'r1', trackingId: `${P}A4_1`, correct: 'primary', ask: 'I looked for the button for a minute.',
@@ -223,7 +223,7 @@ const screens = [
   {
     id: 'B3', chapter: 'ch2', template: 'fourAsk', step: { verb: 'Write', icon: 'write' }, ...dark(2),
     ...tip('own', 'One short line for each. Your page from Lesson 3 holds the first three.'),
-    instruction: 'Four questions before you move a pixel', lead: 'Your page from Lesson 3 helps.',
+    instruction: 'Four questions before you change the design', lead: 'Write one line in each box.',
     fields: [
       { label: 'Who is the user?', icon: 'user', placeholder: 'One person, in their situation', store: `${P}WHO`, trackingId: `${P}B3_1`, example: 'A team member who gets requests in chat, by email and at the desk.' },
       { label: 'What are they trying to do?', icon: 'target', placeholder: 'The one task', store: `${P}TASK`, trackingId: `${P}B3_2`, example: 'Add a request, and see it in the list.' },
@@ -254,7 +254,7 @@ const screens = [
   {
     id: 'C1', chapter: 'ch3', template: 'diffGame', step: { verb: 'Explore', icon: 'explore' }, ...DOTS,
     ...tip('idea', 'Compare the button, the words, the colours and the rows.'),
-    instruction: 'You asked for better. Find what moved', lead: 'Six things changed. Click them on the right, even where something is missing.',
+    instruction: 'Find six things the AI changed without being asked', lead: 'Click them on the right, even where something is missing.',
     before: 'Before', afterLabel: 'After you asked:', asked: 'Improve the design.', submit: 'Submit', page: '1 of 2',
     changes: [
       { id: 'place', text: 'The main button moved down', spot: 'Top right corner' }, { id: 'name', text: 'It is now called Submit', spot: 'The button at the bottom' },
@@ -268,7 +268,7 @@ const screens = [
   {
     id: 'C2', chapter: 'ch3', template: 'promptCut', step: { verb: 'Explore', icon: 'explore' }, ...dark(3),
     ...tip('idea', 'Click an underlined part. The answer on the right changes.'),
-    instruction: 'Cross out a line. See what you lose', lead: 'Click an underlined part of the request. Try at least three.',
+    instruction: 'What does each part of the audit prompt do?', lead: 'Click an underlined part to cross it out, and watch the answer change. Try three.',
     paperTitle: 'UX audit', tool: 'The tool answers',
     // the printed request, word for word (deck slide 15); [id|text] is a part the learner can cross out
     lines: [
@@ -313,9 +313,9 @@ const screens = [
   {
     id: 'C4', chapter: 'ch3', template: 'reportPick', step: { verb: 'Choose', icon: 'pointer' }, ...dark(3),
     ...tip('practice', 'Take the worst first, then stay on the one thing the tool is for.'),
-    instruction: 'Seven findings. One afternoon. Pick three', lead: 'The tracker has one job: add a request, then see it in the list. Circle the three to fix first.',
-    count: '{n} of {total} circled', pick: 3,
-    options: REPORT, need: 'Circle three, then check', whyCheck: 'Circle three first',
+    instruction: 'Which three problems do you fix first?', lead: 'You have one afternoon. The tracker has one job: add a request, then see it in the list. Click three rows.',
+    count: '{n} of {total} chosen', pick: 3,
+    options: REPORT, need: 'Choose three, then check', whyCheck: 'Choose three first',
     feedback: { retry: '{n} of your three are right. Look at the severity, then at what the tool is for.', correct: 'The worst come first, and all three sit on the one thing this tool is for.', shown: 'First come 1, 2 and 5.' },
     words: { max: 110, why: 'the seven findings are a printed report the learner chooses from' },
     multiple: true, tracking: [graded(`${P}C4_1`, [0, 1, 4], 'Evaluate', { multiple: true })],
@@ -324,7 +324,7 @@ const screens = [
   {
     id: 'C5', chapter: 'ch3', template: 'auditRun', step: { verb: 'Write', icon: 'write' }, ...DOTS,
     ...tip('own', 'Change nothing in the prompt. The report comes first, the fixes come later.'),
-    instruction: 'Run the audit on your tool', lead: 'The report first. Nothing changes yet.', exampleLead: 'You chose the example: the report on the tracker is already here.', lead2: 'Turn the report into rows of your note. One is enough, three is better.',
+    instruction: 'Run the audit on your tool', lead: 'Copy the prompt, run it in your build tool, and paste the report here.', exampleLead: 'You chose the example: the report on the tracker is already here.', lead2: 'Turn the report into rows of your note. One is enough, three is better.',
     promptTitle: 'UX audit', prompt: AUDITS.find((a) => a.id === 'ux').prompt, copy: 'Copy the prompt', copied: 'Copied',
     steps: ['Copy the prompt', 'Run it on one screen, unchanged', 'Paste the report here, without names or real data'],
     reportLabel: 'The report', reportPh: 'Paste what the tool answered.', toRows: 'Now write the rows', useExample: 'Use the example report',
@@ -335,9 +335,9 @@ const screens = [
     tracking: [neutral(`${P}C5_1`, 'fill-in', 'Analyze')], sources: ['M4 L4 deck slide 15 (the prompt, word for word), slide 28 notes (the prompt goes in unchanged)'],
   },
   {
-    id: 'C6', chapter: 'ch3', template: 'cardBox', step: { verb: 'Choose', icon: 'pointer' }, ...DOTS,
+    id: 'C6', chapter: 'ch3', template: 'cardBox', step: { verb: 'Choose', icon: 'pointer' }, ...dark(3),
     ...tip('practice', 'Each card checks one thing. Which one would find this problem?'),
-    instruction: 'Which audit answers this question?', lead: 'A colleague writes to you. Draw one card from the box.',
+    instruction: 'Which audit answers this question?', lead: 'Read the message from a colleague, then click one card.',
     from: 'A colleague writes:', box: 'Eight audits', when: 'When:', copy: 'Copy the prompt', copied: 'Copied', next: 'Next question', all: 'Open any card', rightCard: 'The right card', back: 'Put the card back',
     practice: [
       { q: 'The form works, but something about it feels wrong.', correct: 'ux', right: 'They feel a problem but cannot name it. This card finds it and names it.', wrong: 'The {card} card looks for one kind of problem. This colleague cannot say which kind it is yet. Try another card.', wrongLast: 'Final polish comes last, before handover. This form needs its own check first. Try another card.' },
@@ -356,7 +356,7 @@ const screens = [
   {
     id: 'D1', chapter: 'ch4', template: 'driftApp', step: { verb: 'Explore', icon: 'explore' }, ...dark(4),
     ...tip('idea', 'Find the button that saves on each screen, and press it.'),
-    instruction: 'Save this request. Three times', lead: 'Find the button that saves, and press it.', count: 'Screen {n} of {total}', wrong: 'That one does not save. Look again.',
+    instruction: 'Save the same request on three screens', lead: 'Find the button that saves, and press it.', count: 'Screen {n} of {total}', wrong: 'That one does not save. Look again.',
     views: [
       { id: 'save', title: 'Add request', f: [['Subject', 'New chairs for reception'], ['Category', 'Equipment'], ['Due date', '16 Feb 2027']], hit: 'Save', others: ['Cancel'] },
       { id: 'upd', title: 'Edit request', f: [['Subject', 'New chairs for reception'], ['Status', 'In progress'], ['Due date', '16 Feb 2027']], hit: 'Update', others: ['Duplicate', 'Print'] },
@@ -369,7 +369,7 @@ const screens = [
   {
     id: 'D2', chapter: 'ch4', template: 'dressApp', variant: 'cases', step: { verb: 'Match', icon: 'label' }, ...DOTS,
     ...tip('practice', 'Start with the one next step. Only one button on a screen gets that look.'),
-    instruction: 'Dress the four buttons', lead: 'Click a look, then click the button that should wear it.', railLabel: 'The four looks',
+    instruction: 'Which look does each button get?', lead: 'Click a look at the top, then click the button it fits.', railLabel: 'The four looks',
     looks: [
       { id: 'quiet', name: 'Quiet', line: 'A way out' },
       { id: 'primary', name: 'Primary', line: 'The one next step' },
@@ -378,7 +378,7 @@ const screens = [
     ],
     formTitle: 'New chairs for reception', formText: 'The request is ready. The team lead has to approve it.',
     cards: [{ id: 'delete', label: 'Delete request', column: 'danger' }, { id: 'draft', label: 'Save as draft', column: 'secondary' }, { id: 'cancel', label: 'Cancel', column: 'quiet' }, { id: 'send', label: 'Send for approval', column: 'primary' }],
-    whyCheck: 'Dress all four first', need: 'Dress the four buttons, then check',
+    whyCheck: 'Give all four a look first', need: 'Dress the four buttons, then check',
     feedback: { correct: 'One main step, one clear danger. Now every screen can follow the same four.', retry: '{n} of 4 fit. The others are plain again: try once more.', shown: 'Sending is the next step, deleting cannot be undone, a draft is useful, Cancel is the way out.' },
     taughtBy: 'D1', tracking: [{ id: `${P}D2_1`, type: 'matching', correctResponse: 'delete.danger,draft.secondary,cancel.quiet,send.primary', scored: true, bloom: 'Apply', result: 'graded' }],
     sources: ['M4 L4 deck slide 19 (one component, four variants)', 'The screen: written for the lesson (MAT-09)'],
@@ -401,7 +401,7 @@ const screens = [
   {
     id: 'E1', chapter: 'ch5', template: 'resizeApp', step: { verb: 'Explore', icon: 'explore' }, ...DOTS,
     ...tip('idea', 'Pull the right edge of the window to the left, or press it once.'),
-    instruction: 'Shrink the window to a phone', lead: 'Take the right edge and pull it in.', handle: 'The right edge of the window',
+    instruction: 'What happens to this screen on a phone?', lead: 'Drag the turquoise handle to the left.', handle: 'The right edge of the window',
     form: { subject: 'Wheelchair for ward 4', category: 'Equipment', due: '20 Jan 2027', status: 'In progress', notes: 'The left brake sticks. Ask the store for a spare.' },
     cut: { lead: 'The window is a phone now. The screen is not.', key: 'Save is outside the screen.', text: 'Every part is there. The colleague in the corridor cannot reach it.', go: 'Now change the structure' },
     fit: { lead: 'Where will they use it? Design for that one first.', a: ['Standing, one hand', 'One column. Save sits right under the thumb.'], b: ['Sitting at a desk', 'Fields side by side, all in one view.'] },
@@ -409,9 +409,9 @@ const screens = [
     tracking: [], sources: ['M4 L4 deck slide 21 (shrinking is not adapting; the context decides)'],
   },
   {
-    id: 'E2', chapter: 'ch5', template: 'turnApp', step: { verb: 'Mark', icon: 'flag' }, ...DOTS,
+    id: 'E2', chapter: 'ch5', template: 'turnApp', step: { verb: 'Mark', icon: 'flag' }, ...dark(5),
     ...tip('practice', 'You do not need Arabic. Look at where each part starts and which way it points.'),
-    instruction: 'Mark what still points the wrong way', lead: 'Arabic starts on the right. Mark the four parts that did not turn.',
+    instruction: 'Which parts of this screen still face the wrong way?', lead: 'Arabic reads from right to left. Click the four parts that did not turn.',
     options: [
       { id: 'logo', label: 'Logo', correct: false, off: 'A logo stays as it is. The menu, Back, the columns and the steps should turn.' },
       { id: 'back', label: 'Back', correct: true }, { id: 'menu', label: 'Side menu', correct: true }, { id: 'cols', label: 'Columns', correct: true }, { id: 'steps', label: 'Order of the steps', correct: true },
@@ -447,7 +447,7 @@ const screens = [
   {
     id: 'E5', chapter: 'ch5', template: 'wordsApp', step: { verb: 'Write', icon: 'write' }, ...DOTS,
     ...tip('own', 'Say what happened, what was kept, and what to do now.'),
-    instruction: 'Rewrite the small words', lead: 'Click a marked text and write your own. Two at least.', hintIn: 'Type your words here', compare: 'Compare', ours: 'One way to say it', close: 'Back to the screen',
+    instruction: 'Write clearer messages for the tool', lead: 'Click a marked message and write a better one. Two at least.', hintIn: 'Type your words here', compare: 'Compare', ours: 'One way to say it', close: 'Back to the screen',
     parts: { happened: 'What happened', kept: 'What was kept', now: 'What to do now' },
     form: { subject: 'Projector for the meeting room', category: 'Equipment', due: '4 Jan 2027' }, today: 'Today: 11 Jan 2027',
     spots: [
@@ -462,7 +462,7 @@ const screens = [
   {
     id: 'E6', chapter: 'ch5', template: 'detailList', step: { verb: 'Check', icon: 'list' }, ...dark(5),
     ...tip('own', 'Not sure, or using the example? Choose Not yet and look later.'),
-    instruction: 'Does your tool have the small details?', lead: 'Trust is assembled from dozens of small details, and lost with one.',
+    instruction: 'Does your tool have the small details?', lead: 'Click Yes or Not yet on each card.',
     details: [
       { icon: 'diagram', text: 'One style of icons' }, { icon: 'spark', text: 'Its own icon in the browser tab' }, { icon: 'tag', text: 'A clear name in the browser tab' }, { icon: 'write', text: 'Fonts you may use' },
       { icon: 'help-circle', text: 'A helpful page when a link is broken' }, { icon: 'pointer', text: 'Works without a mouse' }, { icon: 'gauge', text: 'Opens fast' }, { icon: 'shield-check', text: 'Says what it does with your data' },
@@ -476,7 +476,7 @@ const screens = [
   {
     id: 'F1', chapter: 'ch6', template: 'promptBox', step: { verb: 'Write', icon: 'write' }, ...DOTS,
     ...tip('own', 'Name one thing the user will see after the fix.'),
-    instruction: 'Turn findings into requests', lead: 'One finding, one line. Say what the screen should do.', pickLead: 'First choose the three to fix. The rest you leave, with a reason.', pickGo: 'Fix these three', pickCount: '{n} of 3 chosen', pickNeed: 'Choose three findings', exampleFrom: 'On the tracker:',
+    instruction: 'Write one request for each finding', lead: 'Click a finding, then write what the screen should do.', pickLead: 'First choose the three to fix. The rest you leave, with a reason.', pickGo: 'Fix these three', pickCount: '{n} of 3 chosen', pickNeed: 'Choose three findings', exampleFrom: 'On the tracker:',
     mine: 'Your findings', fallback: 'Findings on the tracker', findings: REPORT.filter((r) => r.correct).map((r) => ({ what: r.problem, where: r.where })),
     box: 'My requests to the build tool', fill: 'Write the request for this finding', placeholder: 'When..., show...', add: 'Add this request', update: 'Save the change', example: 'See an example',
     examples: ['When Save works, show "Request saved" in the form, with a link to the request.', 'On a phone, keep the Save button at the bottom of the screen.', 'When the due date has passed, show under the field: "Choose today or a later date."'],
@@ -487,7 +487,7 @@ const screens = [
   {
     id: 'F2', chapter: 'ch6', template: 'noteFinish', step: { verb: 'Write', icon: 'write' }, ...dark(6),
     ...tip('own', 'A good reason to leave a finding: it stops nobody on the way through the main task.'),
-    instruction: 'Say what you leave, and defend one fix', lead: 'Give one reason or more, then four sentences about one fix.',
+    instruction: 'Explain what you leave, and one thing you fix', lead: 'Give one reason or more, then four sentences about one fix.',
     leftTitle: 'Left for now, and why', leftExample: 'Left for now, and why (the example tracker)', whyLabel: 'Why you leave it:', whyPh: 'I leave it because...', sentTitle: 'One fix in four sentences', useExample: 'Fill in the example', need: 'One reason and four sentences',
     exampleLeft: REPORT.filter((r) => !r.correct).slice(0, 3).map((r) => r.problem),
     reasons: {
@@ -508,9 +508,9 @@ const screens = [
     tracking: [1, 2, 3, 4, 5, 6, 7].map((n) => neutral(`${P}F2_${n}`, 'fill-in', 'Evaluate')), sources: ['M4 L4 deck slides 28, 29 (the finding left with its reason; four sentences)'],
   },
   {
-    id: 'F3', chapter: 'ch6', template: 'coachAsks', step: { verb: 'Review', icon: 'list' }, ...DOTS,
+    id: 'F3', chapter: 'ch6', template: 'coachAsks', step: { verb: 'Review', icon: 'list' }, ...dark(6),
     ...tip('own', 'Tell me what you fix first. I will ask, you decide.'),
-    instruction: 'Defend your choices', lead: 'Say why these fixes come first, and why the others can wait.',
+    instruction: 'Can you explain your choices?', lead: 'Talk to the coach, or answer the four questions yourself.',
     coachTitle: 'Tell the coach what you fix first', coachText: 'It asks one question at a time.', button: 'Defend them to the coach',
     or: 'Or answer for yourself:', yes: 'Yes', no: 'Not yet',
     rows: [
@@ -525,7 +525,7 @@ const screens = [
   {
     id: 'F4', chapter: 'ch6', template: 'packHome', step: { verb: 'Homework', icon: 'explore' }, ...DOTS,
     ...tip('workbook', 'Copy your note first, then open the home practice and paste it.'),
-    instruction: 'Your home practice: fix, check, hand over', lead: 'Three steps, on your own tool or on the example.',
+    instruction: 'What you do in the home practice', lead: 'Copy your note, then open the home practice and paste it there.',
     steps: [
       { icon: 'wrench', name: 'Fix one at a time', text: 'Send one request, look at the result, then send the next.' },
       { icon: 'check-circle', name: 'Check each fix', text: 'On a laptop, on a phone, and in the language you use.' },
@@ -539,7 +539,7 @@ const screens = [
   {
     id: 'F5', chapter: 'ch6', template: 'cycleLine', step: { verb: 'Read', icon: 'learn' }, presentation: true, ...dark(6),
     ...tip('idea', 'Five words to keep. They work on any tool, not only on yours.'),
-    instruction: 'Every improvement goes round the same five steps', lead: '',
+    instruction: 'The five steps of every improvement', lead: '',
     steps: [
       { icon: 'search', name: 'Audit', text: 'Ask, and change nothing' },
       { icon: 'list', name: 'Report', text: 'A table, worst first' },
@@ -566,6 +566,14 @@ const screens = [
 ];
 
 const titles = { ch0: 'Opening', ch1: 'Name the fault', ch2: 'Three paths', ch3: 'Report first', ch4: 'One button', ch5: 'Off the happy path', ch6: 'Your handover note' };
+// the hand shows the first press on every screen with a move of its own, not only on the first one (INT-08, Noy 24 Dec 2026)
+for (const s of screens) if (['saveApp', 'layersApp', 'lookApp', 'promptCut', 'cardBox', 'dressApp', 'resizeApp', 'wordsApp', 'fourAsk', 'auditRun', 'coachAsks', 'packHome', 'reportPick', 'turnApp'].includes(s.template)) s.ghost = { type: 'open', auto: true };
+  // plain choices, fields and marked buttons: the first move is in plain sight
+  else if (['toolPick', 'wordPin', 'windowPick', 'realityNote', 'diffGame', 'slipGap', 'driftApp', 'detailList', 'promptBox', 'noteFinish'].includes(s.template)) s.ghost = { obvious: true };
+// what each saved line is called when the learner sends it to the live coach
+screens.find((s) => s.id === 'O5').caseFields = [['TOOL', 'My tool'], ['FLOW', 'Its main task'], ['WHO', 'Who the user is'], ['TASK', 'What they try to do'], ['SUCCESS', 'What counts as success'], ['WAY', 'What gets in the way'],
+  ...[1, 2, 3].map((n) => ['A' + n, 'Finding from the audit ' + n]), ...[1, 2, 3, 4, 5, 6].map((n) => ['F' + n, 'Finding from my own try ' + n]), ...[1, 2, 3].map((n) => ['R' + n, 'My request ' + n]), ...[1, 2, 3].map((n) => ['L' + n, 'Left for now, and why ' + n]),
+  ['Q1', 'The fault'], ['Q2', 'Who it hurts'], ['Q3', 'What changes'], ['Q4', 'Why it is better']].map(([k, label]) => ({ store: P + k, label }));
 const chapters = Object.keys(titles).map((id, n) => ({ id, n, title: titles[id], photo: n ? PH[id] : COVER, screens: screens.filter((s) => s.chapter === id).map((s) => s.id), inSlice: true, pauseMarker: null }));
 
 const { where, ...ui } = prev.ui;
@@ -575,7 +583,7 @@ const content = {
   lesson: {
     id: 'eai-m4l4-selfstudy', code: 'M4L4', program: 'Enterprise AI Implementation Specialist', module: 'Module 4',
     title: 'UX and UI Improvement for Internal Tools', lang: 'en', dir: 'ltr',
-    contentVersion: 'Build 2, 24 Dec 2026: the whole lesson; kit 0.3.29',
+    contentVersion: 'Build 2, 24 Dec 2026: the whole lesson; kit 0.3.30',
     slice: chapters.flatMap((c) => c.screens),
     completion: { rule: 'finish', passMark: 70, $comment: 'Pass mark 70, one attempt, no retake (SCO-02).' },
     lmsReport: { skip: [] },

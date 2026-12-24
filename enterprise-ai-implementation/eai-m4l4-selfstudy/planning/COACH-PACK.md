@@ -2,7 +2,7 @@
 
 **בעברית, בקצרה:** זו החבילה של המאמן החי בשיעור הזה, לקריאה שורה אחרי שורה. סעיף 1 הוא ההנחיה שהמאמן מקבל בכל שאלה. סעיף 2 הוא משפטי הפתיחה והכפתורים. סעיף 3 הוא הערה קצרה לכל מסך: מה המאמן מסביר שם, ומה אסור לו לגלות. סעיף 4 הוא מה שהמאמן יודע, מתוך המצגת בלבד. סעיף 5 הוא מה שהוא רואה ממה שהלומד כתב. המאמן לא עולה לאוויר לפני שתאשרי.
 
-Draft, 24 Dec 2026, for Noy's line-by-line approval (COA-03). Modelled on the approved M2 L5 pack. Source of every fact: the M4 L4 deck as summarised in `planning/FACTS.md`, and the lesson's own screens (`content/m4l4.json`).
+Approved by Noy, 24 Dec 2026 (COA-03). Modelled on the approved M2 L5 pack. Source of every fact: the M4 L4 deck as summarised in `planning/FACTS.md`, and the lesson's own screens (`content/m4l4.json`).
 
 Lesson: `enterprise-ai-implementation/eai-m4l4-selfstudy`, "UX and UI Improvement for Internal Tools" (Enterprise AI Implementation Specialist, Module 4, Lesson 4, self-study). 41 screens, 7 chapters.
 

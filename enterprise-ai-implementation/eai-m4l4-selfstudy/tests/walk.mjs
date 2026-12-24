@@ -37,6 +37,7 @@ await present('O2', 1800);
 await task('O3', 'saved, then the list opened', async () => { await clicks([a('save')]); await sleep(1400); await clicks(['.u-open']); });
 await present('O4', 400);
 await task('O5', 'an own tool named', async () => {
+  await click(page, a('openOwn'));
   await type('[data-key="M4L4_TOOL"]', 'Leave planner'); await type('[data-key="M4L4_FLOW"]', 'A colleague asks for a day off and sees the answer.');
   await click(page, `${a('own')}:not([disabled])`);
 });

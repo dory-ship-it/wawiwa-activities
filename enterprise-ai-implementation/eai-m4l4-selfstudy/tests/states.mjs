@@ -27,7 +27,7 @@ export const STATES = [
   ['O3', 'saved once', async (p) => { await arrive(p); await click(p, '[data-action="save"]'); await sleep(1300); }],
   ['O3', 'in the list', async (p) => { await arrive(p); await click(p, '[data-action="save"]'); await sleep(1300); await click(p, '.u-open'); await sleep(400); }],
   ['O3', 'in the list twice', async (p) => { await arrive(p); await click(p, '[data-action="save"]'); await sleep(1300); await click(p, '[data-action="save"]'); await click(p, '.u-open'); await sleep(400); }],
-  ['O4', 'arrival', arrive], ['O5', 'arrival', arrive], ['O5', 'example', act('example')],
+  ['O4', 'arrival', arrive], ['O5', 'arrival', arrive], ['O5', 'example', act('example')], ['O5', 'own', act('openOwn')],
   ['W1', 'arrival', arrive],
   ['A1', 'arrival', arrive],
   ['A1', 'apart', async (p) => { await arrive(p); await click(p, '.ly-handle'); await sleep(1300); }],

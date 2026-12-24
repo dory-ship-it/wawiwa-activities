@@ -13,10 +13,12 @@ All 41 screens, both new films in place (B1 = three-paths v2, approved by Noy 24
 (`COACH-PACK.md`, waits for Noy's line-by-line OK, then Practice Studio and `coach.url`) and LESSON-CARD.md.
 
 ## Still to do
-STOP 3: Noy's notes on the whole lesson, in one round. After it: the coach page (pack approved, Practice Studio, `coach.url`), go-live
-record, SCORM upload with the module, hub done (only on her yes), her OK on film 2 (v3).
-
-## Tests (24 Dec 2026, kit 0.3.29)
+Noy's first notes (24 Dec, O2 to O5) are fixed, and the same notes were applied to all 41 screens: plain headings, one glowing target and the
+hand on every screen that needs it, static things no longer look like buttons, no two light grounds in a row, no caption under the mock-ups.
+Next: her notes from chapter 2 on. The live coach is approved, built and wired: after the Push hold one real conversation and complete
+`COACH-GO-LIVE.md`. Then SCORM upload with the module, hub done (only on her yes), her OK on film 2 (v3).
+Open check: CRK-03 (kit 0.3.30) fails, 26 own screen types; Noy saw 15 of them at STOP 2. With the lessons manager; do not fill `ownTypesSeen`.
+## Tests (24 Dec 2026, kit 0.3.30)
 Passed: check, walk, test:scorm, test:review, test:coach, check-rules, `node tests/walk-wrong.mjs`, `node tests/walk-example.mjs`. test:fit: one known report, E1 "cut":
 the phone window lies on purpose over a faint copy of the same page. The kit's walk-wrong and that overlap check do not know this
 lesson's own types (kit gap). Small spacing warnings stay on A4, B2, C3, C4, D2, E2. Not done: a human screen-reader pass.

@@ -9,7 +9,7 @@
     "title": "UX and UI Improvement for Internal Tools",
     "lang": "en",
     "dir": "ltr",
-    "contentVersion": "Build 2, 24 Dec 2026: the whole lesson; kit 0.3.29",
+    "contentVersion": "Build 2, 24 Dec 2026: the whole lesson; kit 0.3.30",
     "slice": [
       "O1",
       "O2",
@@ -112,7 +112,7 @@
       "copied": "Copied",
       "notYet": "Not yet",
       "reopenWorkbook": "Open it again",
-      "fileCard": "File my table",
+      "fileCard": "Make my Word file",
       "nextCase": "Next case"
     },
     "attempts": {
@@ -145,7 +145,7 @@
       "srWrong": "Incorrect answer.",
       "srWrongFinal": "Incorrect answer.",
       "srNeutral": "Answer recorded.",
-      "wrongBack": "The wrong ones went back. Place them again, then Check."
+      "wrongBack": "What was wrong went back. Place it again, then press Check."
     },
     "footer": {
       "previous": "Previous",
@@ -848,8 +848,8 @@
       },
       "hint": "Open a station to see what each lesson of the module adds.",
       "eyebrow": "Where you are",
-      "instruction": "Working, specified, and now usable",
-      "line": "Module 4 takes one need from an idea to a working tool.",
+      "instruction": "Today you make your tool easy to use",
+      "line": "You built a tool and wrote its specification.",
       "cue": false,
       "ghost": {
         "type": "tabs",
@@ -883,6 +883,7 @@
           "n": "03",
           "kicker": "Specification",
           "status": "done",
+          "format": "Self-study",
           "text": "Done: one page that says what to build, and how you will check it."
         },
         {
@@ -918,16 +919,22 @@
         "icon": "explore"
       },
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       },
-      "photo": false,
+      "photo": {
+        "src": "assets/img/o1-course-cover.jpg",
+        "position": "70% 40%",
+        "temp": false,
+        "alt": "",
+        "source": "Implementor course cover, copied from EAI M4 L3 (its O1)"
+      },
       "coach": {
         "kind": "idea",
         "tip": "Press Save and watch the screen. What does it tell you?"
       },
       "hint": "Press Save and watch the screen. What does it tell you?",
-      "instruction": "Add one request to the tracker",
-      "lead": "The form is filled in. Press Save.",
+      "instruction": "Save this request in the tracker",
+      "lead": "The form is already filled in. Press the green Save button.",
       "form": {
         "subject": "Badge for the new team member",
         "category": "Access",
@@ -963,7 +970,11 @@
       "sources": [
         "M4 L4 deck slides 1, 2, 10 (a save with no sign; working is not usable)",
         "The five checks: M4 L3 deck slide 19"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "O4",
@@ -989,8 +1000,8 @@
         "tip": "Everything you write in this lesson goes onto this one page."
       },
       "hint": "Everything you write in this lesson goes onto this one page.",
-      "instruction": "One page your team can act on",
-      "lead": "You fill this handover note as you go.",
+      "instruction": "Today you write a handover note",
+      "lead": "One page: what to fix first, and why. It fills up as you work.",
       "cols": [
         "Problem",
         "Where",
@@ -1027,18 +1038,27 @@
         "icon": "pointer"
       },
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       },
-      "photo": false,
+      "photo": {
+        "src": "assets/img/o1-course-cover.jpg",
+        "position": "70% 40%",
+        "temp": false,
+        "alt": "",
+        "source": "Implementor course cover, copied from EAI M4 L3 (its O1)"
+      },
       "coach": {
         "kind": "own",
         "tip": "Take the tool you built in Lesson 2 or 3. No build? The example works just as well."
       },
       "hint": "Take the tool you built in Lesson 2 or 3. No build? The example works just as well.",
       "instruction": "Which tool will you check today?",
-      "lead": "Your own build, or the request tracker.",
+      "lead": "Press one of the two buttons.",
       "own": {
-        "title": "My own build",
+        "title": "My own tool",
+        "text": "The one you built in Lesson 2 or 3.",
+        "openGo": "Use my own tool",
+        "locked": "Fill in both lines first",
         "tool": "Name of the tool",
         "toolPh": "What do you call it?",
         "flow": "The one task it is there for, start to finish",
@@ -1074,6 +1094,111 @@
       ],
       "sources": [
         "M4 L4 deck slide 28 (the one flow the tool exists for, start to finish)"
+      ],
+      "ghost": {
+        "obvious": true
+      },
+      "caseFields": [
+        {
+          "store": "M4L4_TOOL",
+          "label": "My tool"
+        },
+        {
+          "store": "M4L4_FLOW",
+          "label": "Its main task"
+        },
+        {
+          "store": "M4L4_WHO",
+          "label": "Who the user is"
+        },
+        {
+          "store": "M4L4_TASK",
+          "label": "What they try to do"
+        },
+        {
+          "store": "M4L4_SUCCESS",
+          "label": "What counts as success"
+        },
+        {
+          "store": "M4L4_WAY",
+          "label": "What gets in the way"
+        },
+        {
+          "store": "M4L4_A1",
+          "label": "Finding from the audit 1"
+        },
+        {
+          "store": "M4L4_A2",
+          "label": "Finding from the audit 2"
+        },
+        {
+          "store": "M4L4_A3",
+          "label": "Finding from the audit 3"
+        },
+        {
+          "store": "M4L4_F1",
+          "label": "Finding from my own try 1"
+        },
+        {
+          "store": "M4L4_F2",
+          "label": "Finding from my own try 2"
+        },
+        {
+          "store": "M4L4_F3",
+          "label": "Finding from my own try 3"
+        },
+        {
+          "store": "M4L4_F4",
+          "label": "Finding from my own try 4"
+        },
+        {
+          "store": "M4L4_F5",
+          "label": "Finding from my own try 5"
+        },
+        {
+          "store": "M4L4_F6",
+          "label": "Finding from my own try 6"
+        },
+        {
+          "store": "M4L4_R1",
+          "label": "My request 1"
+        },
+        {
+          "store": "M4L4_R2",
+          "label": "My request 2"
+        },
+        {
+          "store": "M4L4_R3",
+          "label": "My request 3"
+        },
+        {
+          "store": "M4L4_L1",
+          "label": "Left for now, and why 1"
+        },
+        {
+          "store": "M4L4_L2",
+          "label": "Left for now, and why 2"
+        },
+        {
+          "store": "M4L4_L3",
+          "label": "Left for now, and why 3"
+        },
+        {
+          "store": "M4L4_Q1",
+          "label": "The fault"
+        },
+        {
+          "store": "M4L4_Q2",
+          "label": "Who it hurts"
+        },
+        {
+          "store": "M4L4_Q3",
+          "label": "What changes"
+        },
+        {
+          "store": "M4L4_Q4",
+          "label": "Why it is better"
+        }
       ]
     },
     {
@@ -1093,11 +1218,7 @@
       "instruction": "Name the fault",
       "number": "2",
       "lead": "\"It feels off\" cannot be fixed. A named fault can.",
-      "points": [
-        {
-          "icon": "pointer"
-        }
-      ],
+      "points": [],
       "photo": {
         "src": "assets/img/ch1-screen.jpg",
         "position": "80% 50%",
@@ -1138,8 +1259,8 @@
         "tip": "Drag the handle to the right, or press it once."
       },
       "hint": "Drag the handle to the right, or press it once.",
-      "instruction": "Pull the screen apart",
-      "lead": "Drag the handle to the right.",
+      "instruction": "Every screen has three layers",
+      "lead": "Drag the turquoise handle to the right to see them.",
       "open": "One screen. Three layers.",
       "handle": "Pull the screen apart",
       "layers": [
@@ -1174,7 +1295,11 @@
       "tracking": [],
       "sources": [
         "M4 L4 deck slides 4, 5 (three layers and their questions; what the AI gives almost free)"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "A2",
@@ -1303,16 +1428,23 @@
         "icon": "explore"
       },
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       },
-      "photo": false,
+      "photo": {
+        "src": "assets/img/ch1-screen.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
       "coach": {
         "kind": "idea",
         "tip": "Look where your eye goes by itself. Do not search."
       },
       "hint": "Look where your eye goes by itself. Do not search.",
-      "instruction": "You have two seconds",
-      "lead": "One screen, then it is gone. Where does your eye go?",
+      "instruction": "What do you notice first on this screen?",
+      "lead": "You see it for two seconds. Press the button to start.",
       "start": "Show me the screen",
       "stays": "It stays for two seconds.",
       "watching": "Look at it.",
@@ -1359,7 +1491,11 @@
       "tracking": [],
       "sources": [
         "M4 L4 deck slide 6 (the five words and their questions; look for two seconds)"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "A4",
@@ -1371,24 +1507,17 @@
         "icon": "pointer"
       },
       "ground": {
-        "kind": "darkblur"
+        "kind": "dots"
       },
-      "photo": {
-        "src": "assets/img/ch1-screen.jpg",
-        "position": "80% 50%",
-        "temp": false,
-        "alt": "",
-        "source": "New, see assets/img/prompts/chapters.txt",
-        "place": "left-middle"
-      },
+      "photo": false,
       "coach": {
         "kind": "practice",
         "tip": "Ask what the colleague could not do: find, compare, or take it all in."
       },
       "hint": "Ask what the colleague could not do: find, compare, or take it all in.",
-      "instruction": "Give the complaint its professional word",
-      "lead": "A colleague says it in their own words.",
-      "question": "Which word names it?",
+      "instruction": "Which design word fits this complaint?",
+      "lead": "Read what a colleague says, then click one word.",
+      "question": "Choose one word",
       "options": [
         {
           "id": "primary",
@@ -1459,7 +1588,10 @@
       "taughtBy": "A3",
       "sources": [
         "M4 L4 deck slide 6 (the vague complaints and the professional words)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W2",
@@ -1478,11 +1610,7 @@
       "instruction": "Three paths",
       "number": "3",
       "lead": "Ask for a screen, get a screen. Plan a flow, get a tool.",
-      "points": [
-        {
-          "icon": "arrows"
-        }
-      ],
+      "points": [],
       "photo": {
         "src": "assets/img/ch2-aisle.jpg",
         "position": "80% 50%",
@@ -1607,7 +1735,10 @@
       "taughtBy": "B1",
       "sources": [
         "M4 L4 deck slides 8, 10 (the alternative path; keep what they typed)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "B3",
@@ -1633,8 +1764,8 @@
         "tip": "One short line for each. Your page from Lesson 3 holds the first three."
       },
       "hint": "One short line for each. Your page from Lesson 3 holds the first three.",
-      "instruction": "Four questions before you move a pixel",
-      "lead": "Your page from Lesson 3 helps.",
+      "instruction": "Four questions before you change the design",
+      "lead": "Write one line in each box.",
       "fields": [
         {
           "label": "Who is the user?",
@@ -1708,7 +1839,11 @@
       ],
       "sources": [
         "M4 L4 deck slide 9 (four questions; \"go back to the specification\")"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "B4",
@@ -1783,7 +1918,10 @@
       "sources": [
         "M4 L4 deck slide 11 (the six situations)",
         "What the tracker does: written for the lesson (planning/FACTS.md 9)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W3",
@@ -1802,11 +1940,7 @@
       "instruction": "Report first",
       "number": "4",
       "lead": "Report first. Then choose. Only then change.",
-      "points": [
-        {
-          "icon": "file-check"
-        }
-      ],
+      "points": [],
       "photo": {
         "src": "assets/img/ch3-cabinet.jpg",
         "position": "80% 50%",
@@ -1840,8 +1974,8 @@
         "tip": "Compare the button, the words, the colours and the rows."
       },
       "hint": "Compare the button, the words, the colours and the rows.",
-      "instruction": "You asked for better. Find what moved",
-      "lead": "Six things changed. Click them on the right, even where something is missing.",
+      "instruction": "Find six things the AI changed without being asked",
+      "lead": "Click them on the right, even where something is missing.",
       "before": "Before",
       "afterLabel": "After you asked:",
       "asked": "Improve the design.",
@@ -1892,7 +2026,10 @@
       "sources": [
         "M4 L4 deck slides 12, 13 (\"improve the design\" and what comes back)",
         "The six changes: written for the lesson"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "C2",
@@ -1918,8 +2055,8 @@
         "tip": "Click an underlined part. The answer on the right changes."
       },
       "hint": "Click an underlined part. The answer on the right changes.",
-      "instruction": "Cross out a line. See what you lose",
-      "lead": "Click an underlined part of the request. Try at least three.",
+      "instruction": "What does each part of the audit prompt do?",
+      "lead": "Click an underlined part to cross it out, and watch the answer change. Try three.",
       "paperTitle": "UX audit",
       "tool": "The tool answers",
       "lines": [
@@ -2097,7 +2234,11 @@
       "sources": [
         "M4 L4 deck slide 15 (the UX audit, word for word), slides 13, 14 (what each line protects)",
         "The replies: written for the lesson"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "C3",
@@ -2216,7 +2357,10 @@
       "taughtBy": "C2",
       "sources": [
         "M4 L4 deck slides 13, 14 (scope and the stop)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "C4",
@@ -2242,9 +2386,9 @@
         "tip": "Take the worst first, then stay on the one thing the tool is for."
       },
       "hint": "Take the worst first, then stay on the one thing the tool is for.",
-      "instruction": "Seven findings. One afternoon. Pick three",
-      "lead": "The tracker has one job: add a request, then see it in the list. Circle the three to fix first.",
-      "count": "{n} of {total} circled",
+      "instruction": "Which three problems do you fix first?",
+      "lead": "You have one afternoon. The tracker has one job: add a request, then see it in the list. Click three rows.",
+      "count": "{n} of {total} chosen",
       "pick": 3,
       "options": [
         {
@@ -2304,8 +2448,8 @@
           "label": "The shadows are uneven."
         }
       ],
-      "need": "Circle three, then check",
-      "whyCheck": "Circle three first",
+      "need": "Choose three, then check",
+      "whyCheck": "Choose three first",
       "feedback": {
         "retry": "{n} of your three are right. Look at the severity, then at what the tool is for.",
         "correct": "The worst come first, and all three sit on the one thing this tool is for.",
@@ -2334,7 +2478,11 @@
       "sources": [
         "M4 L4 deck slides 13, 28 (rank by severity; stay on the main flow; three findings)",
         "The report: written for the lesson (planning/BOARD.md C4)"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "C5",
@@ -2354,7 +2502,7 @@
       },
       "hint": "Change nothing in the prompt. The report comes first, the fixes come later.",
       "instruction": "Run the audit on your tool",
-      "lead": "The report first. Nothing changes yet.",
+      "lead": "Copy the prompt, run it in your build tool, and paste the report here.",
       "exampleLead": "You chose the example: the report on the tracker is already here.",
       "lead2": "Turn the report into rows of your note. One is enough, three is better.",
       "promptTitle": "UX audit",
@@ -2449,7 +2597,11 @@
       ],
       "sources": [
         "M4 L4 deck slide 15 (the prompt, word for word), slide 28 notes (the prompt goes in unchanged)"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "C6",
@@ -2460,16 +2612,23 @@
         "icon": "pointer"
       },
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       },
-      "photo": false,
+      "photo": {
+        "src": "assets/img/ch3-cabinet.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
       "coach": {
         "kind": "practice",
         "tip": "Each card checks one thing. Which one would find this problem?"
       },
       "hint": "Each card checks one thing. Which one would find this problem?",
       "instruction": "Which audit answers this question?",
-      "lead": "A colleague writes to you. Draw one card from the box.",
+      "lead": "Read the message from a colleague, then click one card.",
       "from": "A colleague writes:",
       "box": "Eight audits",
       "when": "When:",
@@ -2657,7 +2816,11 @@
       "sources": [
         "M4 L4 deck slides 16, 27 (the eight audits and when to use each; the final polish prompt)",
         "The other prompts: planning/audits.mjs"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "W4",
@@ -2676,11 +2839,7 @@
       "instruction": "One button",
       "number": "5",
       "lead": "Every screen is fine. Together they are not a product.",
-      "points": [
-        {
-          "icon": "list"
-        }
-      ],
+      "points": [],
       "photo": {
         "src": "assets/img/ch4-doors.jpg",
         "position": "80% 50%",
@@ -2721,7 +2880,7 @@
         "tip": "Find the button that saves on each screen, and press it."
       },
       "hint": "Find the button that saves on each screen, and press it.",
-      "instruction": "Save this request. Three times",
+      "instruction": "Save the same request on three screens",
       "lead": "Find the button that saves, and press it.",
       "count": "Screen {n} of {total}",
       "wrong": "That one does not save. Look again.",
@@ -2808,7 +2967,10 @@
       "tracking": [],
       "sources": [
         "M4 L4 deck slide 18 (design drift: Save, Update, Submit)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "D2",
@@ -2828,8 +2990,8 @@
         "tip": "Start with the one next step. Only one button on a screen gets that look."
       },
       "hint": "Start with the one next step. Only one button on a screen gets that look.",
-      "instruction": "Dress the four buttons",
-      "lead": "Click a look, then click the button that should wear it.",
+      "instruction": "Which look does each button get?",
+      "lead": "Click a look at the top, then click the button it fits.",
       "railLabel": "The four looks",
       "looks": [
         {
@@ -2877,7 +3039,7 @@
           "column": "primary"
         }
       ],
-      "whyCheck": "Dress all four first",
+      "whyCheck": "Give all four a look first",
       "need": "Dress the four buttons, then check",
       "feedback": {
         "correct": "One main step, one clear danger. Now every screen can follow the same four.",
@@ -2898,7 +3060,11 @@
       "sources": [
         "M4 L4 deck slide 19 (one component, four variants)",
         "The screen: written for the lesson (MAT-09)"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "D3",
@@ -2990,11 +3156,7 @@
       "instruction": "Off the happy path",
       "number": "6",
       "lead": "A demo lives on the happy path. Colleagues live in the margins.",
-      "points": [
-        {
-          "icon": "flag"
-        }
-      ],
+      "points": [],
       "photo": {
         "src": "assets/img/ch5-corridor.jpg",
         "position": "80% 50%",
@@ -3028,8 +3190,8 @@
         "tip": "Pull the right edge of the window to the left, or press it once."
       },
       "hint": "Pull the right edge of the window to the left, or press it once.",
-      "instruction": "Shrink the window to a phone",
-      "lead": "Take the right edge and pull it in.",
+      "instruction": "What happens to this screen on a phone?",
+      "lead": "Drag the turquoise handle to the left.",
       "handle": "The right edge of the window",
       "form": {
         "subject": "Wheelchair for ward 4",
@@ -3059,7 +3221,11 @@
       "tracking": [],
       "sources": [
         "M4 L4 deck slide 21 (shrinking is not adapting; the context decides)"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "E2",
@@ -3070,16 +3236,23 @@
         "icon": "flag"
       },
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       },
-      "photo": false,
+      "photo": {
+        "src": "assets/img/ch5-corridor.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
       "coach": {
         "kind": "practice",
         "tip": "You do not need Arabic. Look at where each part starts and which way it points."
       },
       "hint": "You do not need Arabic. Look at where each part starts and which way it points.",
-      "instruction": "Mark what still points the wrong way",
-      "lead": "Arabic starts on the right. Mark the four parts that did not turn.",
+      "instruction": "Which parts of this screen still face the wrong way?",
+      "lead": "Arabic reads from right to left. Click the four parts that did not turn.",
       "options": [
         {
           "id": "logo",
@@ -3168,7 +3341,11 @@
       "sources": [
         "M4 L4 deck slide 22 (the quick fix against doing it properly)",
         "The Arabic screen: written for the lesson"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "E3",
@@ -3309,8 +3486,8 @@
         "tip": "Say what happened, what was kept, and what to do now."
       },
       "hint": "Say what happened, what was kept, and what to do now.",
-      "instruction": "Rewrite the small words",
-      "lead": "Click a marked text and write your own. Two at least.",
+      "instruction": "Write clearer messages for the tool",
+      "lead": "Click a marked message and write a better one. Two at least.",
       "hintIn": "Type your words here",
       "compare": "Compare",
       "ours": "One way to say it",
@@ -3401,7 +3578,11 @@
       "tracking": [],
       "sources": [
         "M4 L4 deck slide 24 (four texts that fail; what happened, what was kept, what to do now)"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "E6",
@@ -3428,7 +3609,7 @@
       },
       "hint": "Not sure, or using the example? Choose Not yet and look later.",
       "instruction": "Does your tool have the small details?",
-      "lead": "Trust is assembled from dozens of small details, and lost with one.",
+      "lead": "Click Yes or Not yet on each card.",
       "details": [
         {
           "icon": "diagram",
@@ -3477,7 +3658,10 @@
       "tracking": [],
       "sources": [
         "M4 L4 deck slides 7, 25 (trust details)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W6",
@@ -3496,11 +3680,7 @@
       "instruction": "Your handover note",
       "number": "7",
       "lead": "What you leave unfixed is a decision. Write it down.",
-      "points": [
-        {
-          "icon": "write"
-        }
-      ],
+      "points": [],
       "photo": {
         "src": "assets/img/ch6-shift.jpg",
         "position": "80% 50%",
@@ -3534,8 +3714,8 @@
         "tip": "Name one thing the user will see after the fix."
       },
       "hint": "Name one thing the user will see after the fix.",
-      "instruction": "Turn findings into requests",
-      "lead": "One finding, one line. Say what the screen should do.",
+      "instruction": "Write one request for each finding",
+      "lead": "Click a finding, then write what the screen should do.",
       "pickLead": "First choose the three to fix. The rest you leave, with a reason.",
       "pickGo": "Fix these three",
       "pickCount": "{n} of 3 chosen",
@@ -3576,7 +3756,10 @@
       "sources": [
         "M4 L4 deck slides 13, 28 (one behaviour per request; \"make it better\")",
         "Example requests: written for the lesson"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "F2",
@@ -3602,7 +3785,7 @@
         "tip": "A good reason to leave a finding: it stops nobody on the way through the main task."
       },
       "hint": "A good reason to leave a finding: it stops nobody on the way through the main task.",
-      "instruction": "Say what you leave, and defend one fix",
+      "instruction": "Explain what you leave, and one thing you fix",
       "lead": "Give one reason or more, then four sentences about one fix.",
       "leftTitle": "Left for now, and why",
       "leftExample": "Left for now, and why (the example tracker)",
@@ -3740,7 +3923,10 @@
       ],
       "sources": [
         "M4 L4 deck slides 28, 29 (the finding left with its reason; four sentences)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "F3",
@@ -3751,16 +3937,23 @@
         "icon": "list"
       },
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       },
-      "photo": false,
+      "photo": {
+        "src": "assets/img/ch6-shift.jpg",
+        "position": "80% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
       "coach": {
         "kind": "own",
         "tip": "Tell me what you fix first. I will ask, you decide."
       },
       "hint": "Tell me what you fix first. I will ask, you decide.",
-      "instruction": "Defend your choices",
-      "lead": "Say why these fixes come first, and why the others can wait.",
+      "instruction": "Can you explain your choices?",
+      "lead": "Talk to the coach, or answer the four questions yourself.",
       "coachTitle": "Tell the coach what you fix first",
       "coachText": "It asks one question at a time.",
       "button": "Defend them to the coach",
@@ -3831,7 +4024,11 @@
       "sources": [
         "M4 L4 deck slide 28 (the partner questions)",
         "COA-07"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "F4",
@@ -3850,8 +4047,8 @@
         "tip": "Copy your note first, then open the home practice and paste it."
       },
       "hint": "Copy your note first, then open the home practice and paste it.",
-      "instruction": "Your home practice: fix, check, hand over",
-      "lead": "Three steps, on your own tool or on the example.",
+      "instruction": "What you do in the home practice",
+      "lead": "Copy your note, then open the home practice and paste it there.",
       "steps": [
         {
           "icon": "wrench",
@@ -3897,7 +4094,11 @@
       "sources": [
         "M4 L4 deck slides 27, 29 (the final polish; the homework)",
         "Home practice page eai-m4l4-home"
-      ]
+      ],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      }
     },
     {
       "id": "F5",
@@ -3924,7 +4125,7 @@
         "tip": "Five words to keep. They work on any tool, not only on yours."
       },
       "hint": "Five words to keep. They work on any tool, not only on yours.",
-      "instruction": "Every improvement goes round the same five steps",
+      "instruction": "The five steps of every improvement",
       "lead": "",
       "steps": [
         {

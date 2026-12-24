@@ -1,6 +1,6 @@
 {
   "$comment": "EAI M4 L4 self-study (UX and UI Improvement for Internal Tools) on the shared self-study kit (_selfstudy-kit). Built with the wawiwa-self-study skill, 23 Dec 2026. Look from the course's reference lesson EAI M2 L3 (CRS-03).",
-  "kit": "0.3.29",
+  "kit": "0.3.30",
   "profile": "eai",
   "id": "eai-m4l4-selfstudy",
   "scormId": "eai-m4l4-selfstudy",
@@ -14,7 +14,7 @@
     "lesson": "m4l4"
   },
   "coach": {
-    "url": "",
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m4l4-coach/",
     "caseKeys": [
       "M4L4_TOOL",
       "M4L4_FLOW",

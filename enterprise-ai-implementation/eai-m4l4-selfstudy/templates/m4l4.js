@@ -14,10 +14,10 @@
 //   coachAsks   F3  the coach as the partner                      packHome   F4  the way to the home practice
 //   cycleLine   F5  the method in five words
 // Every word comes from content/m4l4.json. The product (the tracker) has its own look: Roboto, green, warm white.
-import { icon } from '../src/icons.js?v=0dc895c5';
-import { h, reducedMotion } from '../src/util.js?v=0dc895c5';
-import { frame } from '../src/templates/stage.js?v=0dc895c5';
-import { checkButton } from '../src/templates/decision.js?v=0dc895c5';
+import { icon } from '../src/icons.js?v=3fb46041';
+import { h, reducedMotion } from '../src/util.js?v=3fb46041';
+import { frame } from '../src/templates/stage.js?v=3fb46041';
+import { checkButton } from '../src/templates/decision.js?v=3fb46041';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -37,7 +37,8 @@ function stage(ctx, name, body, { fb = false, dock = null } = {}) {
   return { ...f, say: (o) => { band.hidden = false; ctx.zones.setFeedback(o); } };
 }
 const verdictOf = (ctx, ok) => (ok ? ctx.ui.feedback.correctPrefix : ctx.ui.feedback.wrongPrefix);
-const point = (ctx, target) => { if (!ctx.revisit && !reducedMotion()) ctx.ghost({ type: 'open', steps: () => [{ el: target(), tap: () => {}, hold: 900 }], restore: () => {} }); };
+// the thing to press: it carries the only turquoise glow on the screen until the first press, and the hand shows it on every screen (INT-08)
+const point = (ctx, target, glow = true) => { if (ctx.revisit) return; const t = target(); if (!t) return; if (glow) t.classList.add('u-live'); const off = () => t.classList.remove('u-live'); ['pointerdown', 'click'].forEach((e) => ctx.zones.main.addEventListener(e, off, { once: true, capture: true })); if (!reducedMotion()) ctx.ghost({ type: 'open', steps: () => [{ el: target(), tap: () => {}, hold: 900 }], restore: () => {} }); };
 const later = (ctx, ms, fn) => { const t = setTimeout(() => { if (ctx.zones.main.isConnected) fn(); }, reducedMotion() ? Math.min(ms, 60) : ms); return t; };
 
 /* ---------------------------------------------------------------- the tracker, drawn as a product ------------------- */
@@ -59,7 +60,6 @@ const status = (A, st) => `<span class="rt-st" data-s="${st}">${esc(A.st[st])}</
 const table = (A, rows, cols = ['s', 'c', 'd', 'st']) => `<table class="rt-table"><thead><tr>${cols.map((c) => `<th scope="col" data-c="${c}">${esc(A.cols[c])}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr class="${r.hot ? 'is-hot' : ''}">${cols.map((c) => `<td data-c="${c}">${c === 'st' ? status(A, r.st) : esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const product = (A, main, on = 'list', count = A.count) => `<div class="rt"><div class="rt-side"><div class="rt-logo">${I.logo}<b>${esc(A.name)}</b></div>${[['list', A.list, I.list, count], ['archive', A.archive, I.box, ''], ['reports', A.reports, I.chart, '']].map(([k, n, i, c]) => `<span class="rt-nav" data-on="${k === on}">${i}${esc(n)}${c ? `<em>${c}</em>` : ''}</span>`).join('')}</div><div class="rt-main">${main}</div></div>`;
 const field = (l, v, icon = '', cls = '') => `<div class="rt-f ${cls}"><span class="rt-l">${esc(l)}</span><div class="rt-in">${esc(v)}${icon}</div></div>`;
-const example = (A) => `<p class="u-ex">${esc(A.example)}</p>`;
 const tag = (S, kind) => `<em class="u-tag" data-k="${kind}">${kind === 'right' ? I.tick : I.cross}${esc(kind === 'right' ? S.right : S.yours)}</em>`;
 
 /* ---------------------------------------------------------------- O3 saveApp ----------------------------------------- */
@@ -70,8 +70,8 @@ export const saveApp = base((s) => [s.after[0], s.checksTitle, s.checks, s.keyLi
   stage(ctx, 'saveApp', body);
   const form = () => {
     body.replaceChildren(el(`<div>${product(A, `<header class="rt-hd"><b class="rt-h">${esc(A.add)}</b></header>
-      <div class="rt-form">${field(A.f.subject, S.form.subject, '', 'wide')}${field(A.f.category, S.form.category, I.down)}${field(A.f.due, S.form.due, I.cal)}${field(A.f.priority, S.form.priority, I.down)}${field(A.f.notes, S.form.notes, '', 'wide')}</div>
-      <footer class="rt-foot"><span class="u-ask" aria-live="polite"></span><span class="rt-btn rt-quiet">${esc(A.cancel)}</span><button type="button" class="rt-btn rt-save" data-action="save">${esc(A.save)}</button></footer>`, '')}${example(A)}</div>`));
+      <div class="rt-form">${field(A.f.subject, S.form.subject, '', 'wide')}${field(A.f.category, S.form.category)}${field(A.f.due, S.form.due)}${field(A.f.priority, S.form.priority)}${field(A.f.notes, S.form.notes, '', 'wide')}</div>
+      <footer class="rt-foot"><span class="u-ask" aria-live="polite"></span><button type="button" class="rt-btn rt-save" data-action="save">${esc(A.save)}</button></footer>`, '')}</div>`));
     ctx.need(S.need);
     $(body, '.rt-save').addEventListener('click', () => {
       n += 1; ctx.flags.set('n', n);
@@ -89,7 +89,7 @@ export const saveApp = base((s) => [s.after[0], s.checksTitle, s.checks, s.keyLi
     ctx.flags.set('list', true);
     setLead(ctx, S.after[n > 1 ? 1 : 0]);
     const extra = Array.from({ length: n > 1 ? 2 : 1 }, () => ({ ...A.badge, hot: true }));
-    body.replaceChildren(el(`<div>${product(A, `<header class="rt-hd"><b class="rt-h">${esc(A.list)}</b><span class="rt-search">${I.search}${esc(A.search)}</span><span class="rt-btn rt-save is-small">${esc(A.add)}</span></header>${table(A, [...extra, A.rows[0]])}`, 'list', String(Number(A.count) + extra.length))}
+    body.replaceChildren(el(`<div>${product(A, `<header class="rt-hd"><b class="rt-h">${esc(A.list)}</b></header>${table(A, [...extra, A.rows[0]])}`, 'list', String(Number(A.count) + extra.length))}
       <div class="u-checks"><b>${esc(S.checksTitle)}</b><ul>${S.checks.map((t) => `<li><i>${I.tick}</i>${esc(t)}</li>`).join('')}</ul></div><p class="u-key">${esc(S.keyLine)}</p></div>`));
     finish(ctx);
   };
@@ -134,7 +134,7 @@ const crowded = (A, { small = false } = {}) => {
 export const lookApp = base((s) => [s.wordsLead, s.words5.map((w) => [w.label, w.q])], (ctx) => {
   const S = ctx.screen, A = ctx.content.app, W = S.words5;
   const seen = new Set(ctx.flags.get('seen') || []);
-  const body = el(`<div class="u u-look"><div class="lk-screen" data-m="wait">${crowded(A)}<button type="button" class="lk-cover" aria-label="${esc(S.cover)}" disabled></button>${W.map((w, i) => `<span class="lk-lit" data-i="${i}"><b>${i + 1}</b></span>`).join('')}</div><div class="lk-foot" aria-live="polite"></div>${example(A)}</div>`);
+  const body = el(`<div class="u u-look"><div class="lk-screen" data-m="wait">${crowded(A)}<button type="button" class="lk-cover" aria-label="${esc(S.cover)}" disabled></button>${W.map((w, i) => `<span class="lk-lit" data-i="${i}"><b>${i + 1}</b></span>`).join('')}</div><div class="lk-foot" aria-live="polite"></div></div>`);
   stage(ctx, 'lookApp', body);
   const scr = $(body, '.lk-screen'), foot = $(body, '.lk-foot'), cov = $(body, '.lk-cover');
   const mode = (m) => { scr.dataset.m = m; cov.disabled = m !== 'hidden'; };
@@ -387,6 +387,7 @@ export const reportPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) =>
     if (fin) finish(ctx); else ctx.need(S.need);
   }
   paint();
+  if (!st.on.length) point(ctx, () => $(body, '.pk-row[data-id="r7"]'), false);
 });
 
 /* ---------------------------------------------------------------- C6 cardBox (two practice questions, one scored) ------ */
@@ -449,7 +450,7 @@ export const driftApp = base((s) => [s.lead, s.views[0].title, s.views[0].hit, s
   const go = () => {
     const k = T.length, v = V[k];
     const acts = `<div class="dr-act">${v.id === 'upd' ? b(v, v.hit, true) + v.others.map((t) => b(v, t)).join('') : v.id === 'sub' ? b(v, v.hit, true) + v.others.map((t) => b(v, t)).join('') : v.others.map((t) => b(v, t)).join('') + b(v, v.hit, true)}</div>`;
-    body.replaceChildren(el(`<div><div class="dr-form" data-v="${v.id}" ${v.lang ? `lang="${v.lang}"` : ''}><b class="rt-h">${esc(v.title)}</b>${v.f.map(([l, t], i) => field(l, t, '', i ? '' : 'wide')).join('')}${acts}</div><div class="dr-foot"><b>${esc(fmt(S.count, { n: k + 1, total: V.length }))}</b><span aria-live="polite"></span>${example(A)}</div></div>`));
+    body.replaceChildren(el(`<div><div class="dr-form" data-v="${v.id}" ${v.lang ? `lang="${v.lang}"` : ''}><b class="rt-h">${esc(v.title)}</b>${v.f.map(([l, t], i) => field(l, t, '', i ? '' : 'wide')).join('')}${acts}</div><div class="dr-foot"><b>${esc(fmt(S.count, { n: k + 1, total: V.length }))}</b><span aria-live="polite"></span></div></div>`));
     t0 = performance.now(); ctx.need(S.need);
     $$(body, '.dr-b').forEach((x) => x.addEventListener('click', () => {
       if (x.dataset.hit !== 'true') { $(body, '.dr-foot span').textContent = S.wrong; return; }
@@ -470,7 +471,7 @@ export const resizeApp = base((s) => [s.fit.lead, s.fit.a, s.fit.b], (ctx) => {
   const S = ctx.screen, A = ctx.content.app, F = S.form, WIDE = 1040, PHONE = 330;
   const page = product(A, `<header class="rt-hd"><b class="rt-h">${esc(A.edit)}</b></header><div class="rt-form">${field(A.f.subject, F.subject, '', 'wide')}${field(A.f.category, F.category, I.down)}${field(A.f.due, F.due, I.cal)}${field(A.f.status, F.status, I.down)}${field(A.f.notes, F.notes, '', 'wide')}</div><footer class="rt-foot"><span class="rt-btn rt-quiet">${esc(A.cancel)}</span><span class="rt-btn rt-save">${esc(A.save)}</span></footer>`);
   const phone = `<div class="ph"><header>${I.logo}<b>${esc(A.edit)}</b></header><div class="ph-f">${field(A.f.subject, F.subject)}${field(A.f.category, F.category, I.down)}${field(A.f.due, F.due, I.cal)}${field(A.f.status, F.status, I.down)}${field(A.f.notes, F.notes)}</div><div class="ph-act"><span>${esc(A.save)}</span></div></div>`;
-  const body = el(`<div class="u u-resize" data-m="wide"><div class="rz-ghost" aria-hidden="true">${page}</div><div class="rz-win"><div class="rz-page">${page}</div><div class="rz-phone">${phone}</div></div><button type="button" class="rz-h" aria-label="${esc(S.handle)}">${I.sides}</button><div class="rz-say" aria-live="polite"></div>${example(A)}</div>`);
+  const body = el(`<div class="u u-resize" data-m="wide"><div class="rz-ghost" aria-hidden="true">${page}</div><div class="rz-win"><div class="rz-page">${page}</div><div class="rz-phone">${phone}</div></div><button type="button" class="rz-h" aria-label="${esc(S.handle)}">${I.sides}</button><div class="rz-say" aria-live="polite"></div></div>`);
   stage(ctx, 'resizeApp', body);
   const hnd = $(body, '.rz-h'), say = $(body, '.rz-say');
   let w = WIDE, from = null;
@@ -501,7 +502,7 @@ export const wordsApp = base((s) => [s.lead, s.spots.map((x) => x.was)], (ctx) =
   let open = null;
   const spot = (id) => `<div class="wd-spot is-${id}" data-id="${id}"></div>`;
   const body = el(`<div class="u u-words"><div class="wd"><div class="wd-side" data-s="left"><span class="wd-today">${esc(S.today)}</span><b class="rt-h">${esc(A.add)}</b>${spot('err')}<div class="wd-g">${field(A.f.subject, S.form.subject, '', 'wide')}${field(A.f.category, S.form.category, I.down)}${field(A.f.due, S.form.due, I.cal, 'is-bad')}<div class="wd-inv">${spot('inv')}</div></div>${spot('sub')}</div>
-    <div class="wd-side" data-s="right"><b class="rt-h">${esc(A.archive)}</b><div class="wd-empty">${I.box}${spot('non')}</div></div><aside class="wd-ours" hidden aria-live="polite"></aside></div>${example(A)}</div>`);
+    <div class="wd-side" data-s="right"><b class="rt-h">${esc(A.archive)}</b><div class="wd-empty">${I.box}${spot('non')}</div></div><aside class="wd-ours" hidden aria-live="polite"></aside></div></div>`);
   stage(ctx, 'wordsApp', body);
   const ours = $(body, '.wd-ours');
   const hide = () => { ours.hidden = true; delete $(body, '.wd').dataset.ours; };
@@ -599,31 +600,33 @@ export const noteParts = base((s) => [s.lead, s.parts.map((p) => [p.name, p.text
   const S = ctx.screen, N = ctx.content.note;
   const row = `<div class="np-row">${'<i></i>'.repeat(S.cols.length)}</div>`;
   stage(ctx, 'noteParts', el(`<div class="u u-parts"><div class="u-sheet np-paper" aria-hidden="true"><span class="u-clip"></span>
-    <div class="np-a"><b>${esc(N.title)}</b><span></span><em class="np-n">1</em></div>
-    <div class="np-b"><div class="np-row np-cols">${S.cols.map((c) => `<b>${esc(c)}</b>`).join('')}</div>${row.repeat(3)}<em class="np-n">2</em></div>
-    <div class="np-c"><u></u><u></u><u></u><u></u><em class="np-n">3</em></div></div>
-    <ol class="np-list">${S.parts.map((p, i) => `<li><em class="np-n">${i + 1}</em><div><b>${esc(p.name)}</b><p>${esc(p.text)}</p></div></li>`).join('')}</ol></div>`));
+    <div class="np-a"><b>${esc(N.title)}</b><span></span></div>
+    <div class="np-b"><div class="np-row np-cols">${S.cols.map((c) => `<b>${esc(c)}</b>`).join('')}</div>${row.repeat(3)}</div>
+    <div class="np-c"><u></u><u></u><u></u><u></u></div></div>
+    <ol class="np-list">${S.parts.map((p) => `<li><div><b>${esc(p.name)}</b><p>${esc(p.text)}</p></div></li>`).join('')}</ol></div>`));
 });
 
 /* ---------------------------------------------------------------- O5 toolPick: my own build, or the example ------------- */
 export const toolPick = base((s, { opt }) => [s.lead, s.own.title, s.example.title, opt([s.own.tool, s.own.flow, s.example.text])], (ctx) => {
   const S = ctx.screen, N = ctx.content.note, [K, F] = [N.toolKey, N.flowKey];
-  let which = ctx.flags.get('which') || '';
+  let which = ctx.flags.get('which') || '', open = which === 'own';
   const go = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'own' }, onclick: () => choose('own') }, S.own.go);
-  const sync = () => { go.disabled = a.value.trim().length < 2 || b.value.trim().length < 8; };
+  const sync = () => { go.disabled = a.value.trim().length < 2 || b.value.trim().length < 8; go.textContent = go.disabled ? S.own.locked : which === 'own' ? S.chosen : S.own.go; };
   const a = cell(ctx, K, S.own.tool, S.own.toolPh, sync, { max: 60, rows: 1 }), b = cell(ctx, F, S.own.flow, S.own.flowPh, sync, { max: 140 });
-  const ex = h('button', { type: 'button', class: 'u-btn', dataset: { action: 'example' }, onclick: () => choose('example') }, S.example.go);
-  const own = h('section', { class: 'tp-card', dataset: { k: 'own' } }, h('b', { class: 'tp-t' }, S.own.title), h('label', { class: 'nt-l' }, S.own.tool), a, h('label', { class: 'nt-l' }, S.own.flow), b, go);
-  const demo = h('section', { class: 'tp-card', dataset: { k: 'example' } }, h('b', { class: 'tp-t' }, S.example.title), el(`<div class="tp-mini" aria-hidden="true">${table(ctx.content.app, ctx.content.app.rows.slice(0, 3), ['s', 'st'])}</div>`), h('p', {}, S.example.text), ex);
+  const ex = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'example' }, onclick: () => choose('example') }, S.example.go);
+  const first = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'openOwn' }, onclick: () => { open = true; paint(); a.focus(); } }, S.own.openGo);
+  const fields = h('div', { class: 'tp-in' }, h('label', { class: 'nt-l' }, S.own.tool), a, h('label', { class: 'nt-l' }, S.own.flow), b);
+  const own = h('section', { class: 'tp-card', dataset: { k: 'own' } }, h('span', { class: 'tp-i', 'aria-hidden': 'true' }, icon('wrench', { size: 52 })), h('b', { class: 'tp-t' }, S.own.title), h('p', {}, S.own.text), fields, first, go);
+  const demo = h('section', { class: 'tp-card', dataset: { k: 'example' } }, el(`<span class="tp-i" aria-hidden="true">${I.logo}</span>`), h('b', { class: 'tp-t' }, S.example.title), h('p', {}, S.example.text), ex);
   stage(ctx, 'toolPick', h('div', { class: 'u u-tool' }, own, demo));
   function choose(w) {
     which = w; ctx.flags.set('which', w);
-    if (w === 'example') { ctx.store.set(K, S.example.tool); ctx.store.set(F, S.example.flow); a.value = ''; b.value = ''; }
+    if (w === 'example') { open = false; ctx.store.set(K, S.example.tool); ctx.store.set(F, S.example.flow); a.value = ''; b.value = ''; }
     S.tracking.forEach((t, i) => fillIn(ctx, t.id, typed(ctx, i ? F : K))); paint();
   }
   const paint = () => {
     [own, demo].forEach((c) => { c.dataset.on = String(c.dataset.k === which); });
-    ex.textContent = which === 'example' ? S.chosen : S.example.go; go.textContent = which === 'own' ? S.chosen : S.own.go;
+    ex.textContent = which === 'example' ? S.chosen : S.example.go; fields.hidden = !open; first.hidden = open; go.hidden = !open; own.dataset.open = String(open);
     sync(); if (which === 'example') { a.value = ''; b.value = ''; go.disabled = true; }
     if (which || ctx.revisit) finish(ctx); else ctx.need(S.need);
   };
@@ -640,7 +643,7 @@ export const fourAsk = base((s) => [s.lead, s.fields.map((f) => f.label), s.foot
   const cards = S.fields.map((f, i) => h('section', { class: 'fa-card' }, h('span', { class: 'fa-i', 'aria-hidden': 'true' }, icon(f.icon, { size: 26 })), h('b', {}, f.label), ins[i]));
   stage(ctx, 'fourAsk', h('div', { class: 'u u-four' }, h('div', { class: 'fa-grid' }, cards), h('div', { class: 'fa-foot' }, ex, h('p', {}, S.foot))));
   const paint = () => { cards.forEach((c, i) => { c.dataset.on = String(typed(ctx, S.fields[i].store).length > 3); }); ex.disabled = all(); if (all() || ctx.revisit) finish(ctx); else ctx.need(S.need); };
-  paint();
+  paint(); if (!all()) point(ctx, () => ins[0]);
 });
 
 /* ---------------------------------------------------------------- C5 auditRun: run it, paste it, write the rows ------- */
@@ -680,7 +683,7 @@ export const auditRun = base((s) => [s.lead, s.steps, s.reportLabel], (ctx) => {
     state();
   }
   function paint() { body.dataset.part = String(part); if (part === 1) { one(); ctx.need(S.need); } else two(); if (ctx.revisit) finish(ctx); }
-  paint();
+  paint(); if (part === 1) point(ctx, () => $(body, demo ? '[data-action="rows"]' : '[data-action="copy"]'));
 });
 
 /* ---------------------------------------------------------------- D2 dressApp: four buttons, four variants (scored) ---- */
@@ -746,6 +749,7 @@ export const turnApp = base((s, { opt }) => [s.lead, opt(s.options.map((o) => o.
     if (fin) finish(ctx); else ctx.need(S.need);
   }
   paint();
+  if (!st.on.length) point(ctx, () => $(body, '.tn-s[data-id="logo"]'), false);
 });
 
 /* ---------------------------------------------------------------- E6 detailList: eight small details ------------------- */
@@ -798,7 +802,7 @@ export const coachAsks = base((s, { opt }) => [s.lead, s.or, opt(s.rows.map((r) 
     rows.forEach((li, i) => $$(li, '.dt-b').forEach((b) => b.setAttribute('aria-checked', String(ans[S.rows[i].id] === b.dataset.v))));
     if (S.rows.every((r) => ans[r.id]) || ctx.flags.get('asked') || ctx.revisit) finish(ctx); else ctx.need(S.need);
   };
-  paint();
+  paint(); if (!ctx.flags.get('asked')) point(ctx, () => ask);
 });
 
 /* ---------------------------------------------------------------- F4 packHome: to the home practice -------------------- */
@@ -810,7 +814,7 @@ export const packHome = base((s, { opt }) => [s.lead, s.steps.map((x) => [x.name
   const open = h('a', { class: 'u-btn u-main ph-open', href: ctx.content.links.homework, target: '_blank', rel: 'noopener noreferrer', dataset: { action: 'open' }, onclick: () => { ctx.flags.set('o', 1); finish(ctx); } }, h('span', {}, S.open), icon('external-link', { size: 20 }), h('span', { class: 'w-sr-only' }, ` (${ctx.ui.newTabNote})`));
   stage(ctx, 'packHome', h('div', { class: 'u u-pack' }, h('ol', { class: 'pa-steps' }, S.steps.map((x) => h('li', {}, h('span', { class: 'fa-i', 'aria-hidden': 'true' }, icon(x.icon, { size: 28 })), h('b', {}, x.name), h('p', {}, x.text)))),
     h('div', { class: 'pa-take' }, h('b', {}, S.take), a, b, open), h('p', { class: 'pa-note' }, S.note)));
-  if (ctx.revisit || ctx.flags.get('o')) finish(ctx); else ctx.need(S.need);
+  if (ctx.revisit || ctx.flags.get('o')) finish(ctx); else { ctx.need(S.need); point(ctx, () => a); }
 });
 
 /* ---------------------------------------------------------------- F5 cycleLine: the method in five words --------------- */
