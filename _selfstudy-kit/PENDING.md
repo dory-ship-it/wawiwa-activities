@@ -29,6 +29,8 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
   `elementFromPoint` at its centre must be the button or inside it (CRK-22).
 - **NEXT PASS, with it: "Review Chapter N" opens the first missed question of that chapter**, not the chapter's opener (student agent on EAI M4 L4,
   27 Dec 2026). Since 0.3.33 that question shows the learner's own answer, so the link can finally lead to what they missed.
+- From the finished lessons (27 Dec 2026): walk-wrong cannot fill the writing screens of EAI M2 L3 E4, M2 L5 G2 and M3 L2 C3, so it never reaches
+  the end there (a gap of the test; the test-revisit of all three passes). dataTable, DM M2 L2 S30: on a return the side card runs under Next.
 - **NEXT PASS, with it: voices gets one button, a play or a stop icon, no word on it** (Noy on EAI M4 L3 B4, 27 Dec 2026; today the button only starts
   the line again). Model: `export const voices` in eai-m4l3-selfstudy/templates/m4l3.js, which wraps the kit's type; once the kit has it the
   lesson drops the wrap. The words in `screen.sound.play` / `.stop` go to the screen reader only.
