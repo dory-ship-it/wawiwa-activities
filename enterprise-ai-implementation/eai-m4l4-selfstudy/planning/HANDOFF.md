@@ -47,3 +47,5 @@ Three questions for the head of field (BOARD). A human screen-reader pass. No Le
 27 Dec 2026: R1 and END have no Start over line (one attempt, SCO-02; Noy: the not-passed end stays as in the other lessons).
 
 27 Dec 2026: O3, O5, B4 rewritten after Noy asked for an explanation of the lesson (NOY-EYES.md). The coach pack still describes the older O3, B4 and F3.
+
+27 Dec 2026: Noy asked to mark the lesson done. Coach notes O3, B4, F1, F3 brought up to date. Left: SCORM upload with the module; Noy did not say she watched film 2 (v3).

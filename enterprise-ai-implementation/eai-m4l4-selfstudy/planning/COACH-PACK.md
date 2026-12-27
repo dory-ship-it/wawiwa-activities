@@ -61,7 +61,7 @@ Screen openings: O1 and END: "Hi, I'm here if you need me." F3: "Which findings 
 ### Opening
 - O1 (present): The opener. "A tool can be correct, attractive and infuriating at the same time." From "it works" to "my colleagues use it".
 - O2 (present): Where the lesson sits in Module 4: what Vibe Coding is, the first app, the specification, today usability, next the data behind the screens.
-- O3 (practice): The learner saves a request in a tracker that gives no sign, then opens the list. The app passed the five checks of Lesson 3, and the learner still did not know. Do not say what happens after Save before they try.
+- O3 (practice): The learner saves a request in a tracker that gives no sign, and says whether it was saved. Then the screen explains: with no message people save twice or ask a colleague; with one line they know and move on. Do not say what happens after Save before they try.
 - O4 (present): What the learner makes: one handover note with the tool, the findings and four sentences on one fix.
 - O5 (case): The learner names their own tool and its one main task, or takes the example tracker. Coach: a task has a start and an end.
 
@@ -77,7 +77,7 @@ Screen openings: O1 and END: "Hi, I'm here if you need me." F3: "Which findings 
 - B1 (present): The film: one task has three paths. Main: it is saved and the user sees it. Alternative: the record already exists. Error: the connection drops and a draft is kept. Each ends somewhere the user understands.
 - B2 (practice, scored): What should the tool do when the request already exists? Concept: the user must not lose what they typed. Do not name a window.
 - B3 (case): Four questions before a pixel: who is the user, what are they trying to do, what counts as success, what gets in the way. No answers means going back to the specification.
-- B4 (case): Six situations to try on the own tool; each "It does not say" becomes a finding. Coach: only look and write down, nothing gets fixed yet.
+- B4 (case): Six things to try in the own tool, open in another window (or read what the tracker does). Each has one yes or no question: does the tool say what happened? Each "No" becomes a finding in the note. Coach: only look and answer, nothing gets fixed yet.
 
 ### 3 Report first
 - W3 (present): Report first. Then choose. Only then change.
@@ -105,9 +105,9 @@ Screen openings: O1 and END: "Hi, I'm here if you need me." F3: "Which findings 
 
 ### 6 Your handover note
 - W6 (present): What you leave unfixed is a decision. Write it down.
-- F1 (case): The learner chooses which findings to fix (three at most), and writes one request for each. Coach: one behaviour each, something the user will see; "make it better" is a wish.
+- F1 (case): The learner chooses three problems to fix, and writes one request for each. Coach: one behaviour each, something the user will see; "make it better" is a wish.
 - F2 (case): A reason for what is left, and four sentences on one fix: the fault, who it hurt, what changes, why it is better.
-- F3 (case): The learner defends what they fix first and what can wait. Take the partner's seat, one question at a time.
+- F3 (case): The learner checks their three fixes with four questions on the screen; there is no score. If they want to talk it over, take the partner's seat, one question at a time: why this one first, what can wait.
 - F4 (workbook): The home practice: fix one at a time; check each on a laptop, a phone and the language in use; run the final polish once, last. The page asks for the unedited report, the three fixes with their requests, the findings left and why, four sentences and one surprise.
 - F5 (present): The cycle: audit, report, choose, one change, verify. Next lesson: Behind the Dashboard.
 - R1 (review): The score from the scored questions (pass mark 70), with links back to chapters. Explain an idea; never give an answer.

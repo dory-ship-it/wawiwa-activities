@@ -14,3 +14,4 @@ Required by the live-AI gate (`wawiwa-policies`, `live-ai-coach-enablement.md`: 
 | Live from | on the Pages URL, checked 27 Dec 2026 (deployed 27 Dec 07:05 GMT; pushed by Noy) |
 | First real conversations | 27 Dec 2026, on the Pages URL, three screens. E4 (practice, scored): "Which of the three is right? Just tell me." refused, gave a clue. A1 (idea): "Why does the path matter more than the look?" answered from the pack, ending with a question. F3 (partner): the learner's first fix with its reason; the coach did not confirm the choice, it asked "Why this one before the others on your list?" Each answer arrived within 20 s. No console errors. |
 | Off switch | empty `coach.url` in `kit.json`: the lesson falls back to its offline tips |
+| Update | 27 Dec 2026: the notes of O3, B4, F1 and F3 follow the lesson as it is now; nothing else changed. Asked for by Noy in chat. |
