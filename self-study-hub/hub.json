@@ -121,7 +121,7 @@
             ["Lecture summaries (whole module, Hebrew)", "file", "1qcAH3zCGDSawfsywpjHFXppWdMPtJB2X"],
             ["Module 4 folder", "folder", "1yHu_HOp6iEvDGfd2ffSlyWmu4FGxOkNf"]
           ] },
-        { "id": "m5l4", "module": 5, "lesson": 4, "title": "Monitoring & Evaluation of Agent Outputs", "status": "planned",
+        { "id": "m5l4", "module": 5, "lesson": 4, "title": "Monitoring & Evaluation of Agent Outputs", "status": "ongoing",
           "materials": [
             ["Deck", "slides", "14Z9yY1zTllqmkfWlrvbakhXXX48Pj69BJSW73k99s3s"],
             ["Source deck v3.2.1", "file", "10QbHNlD01Jv6Ffmy0Q0P2gRX8-VzIcv_"],
@@ -192,7 +192,7 @@
           "path": "../digital-marketing/dm-m5l3-selfstudy/", "content": "content/m5l3.json", "materials": "dm" },
         { "id": "m6l2", "module": 6, "lesson": 2, "title": "Keywords and Structure", "status": "ongoing",
           "path": "../digital-marketing/dm-m6l2-selfstudy/", "content": "content/m6l2.json", "materials": "dm" },
-        { "id": "m7l3", "module": 7, "lesson": 3, "title": "Instagram", "status": "planned", "materials": "dm" }
+        { "id": "m7l3", "module": 7, "lesson": 3, "title": "Instagram", "status": "ongoing", "materials": "dm" }
       ]
     }
   ]
