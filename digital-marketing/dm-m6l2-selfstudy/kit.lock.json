@@ -1,6 +1,6 @@
 {
  "$comment": "Written by npm run kit:sync. Every file below is a copy of _selfstudy-kit: never edit it here (npm run check fails).",
- "kit": "0.3.33",
+ "kit": "0.3.35",
  "profile": "dm",
  "files": {
   "assets/covers/dm.jpg": "c9bc35533e73",
@@ -16,7 +16,7 @@
   "assets/fonts/space-grotesk-latin-700-normal.woff2": "094681c9ad35",
   "assets/logo/wawiwa-logo-1000.png": "de4d755947c7",
   "assets/logo/wawiwa-logo.png": "7ff8a2c40c4c",
-  "index.html": "481c3adbc8d4",
+  "index.html": "7c95a7e8995a",
   "review.html": "6edb34452dcb",
   "src/adapt.js": "ed5eed42626e",
   "src/base.css": "ca915d328c9d",
@@ -68,7 +68,7 @@
   "src/templates/spotcard.js": "7c38d7ad227d",
   "src/templates/stage.js": "7cd30893e37e",
   "src/templates/video.js": "6585421abf49",
-  "src/templates/voices.js": "492d5649f526",
+  "src/templates/voices.js": "c384f8647a10",
   "src/tokens.css": "b65878199908",
   "src/tooltip.js": "35c5685e48ca",
   "src/tracking/describe.js": "e65ddc9011a7",
@@ -97,7 +97,7 @@
   "tools/make-placeholder-video.mjs": "c41be1ab0d6a",
   "tools/package-scorm.mjs": "7ce951f18c26",
   "tools/probe.mjs": "b0d5b3f2c4a5",
-  "tools/rules-content.mjs": "2f2fd932d627",
+  "tools/rules-content.mjs": "2a5c81f3e62e",
   "tools/scorm-mock-start.js": "ed75d063ba17",
   "tools/scorm-mock.html": "1a1258a33682",
   "tools/scorm-mock.js": "3a31106c4393",
@@ -113,7 +113,7 @@
   "tools/test-fit.mjs": "93e70f31a8f4",
   "tools/test-lms-origin.mjs": "bd53b6a1dc87",
   "tools/test-review.mjs": "a181c7e1a6fb",
-  "tools/test-revisit.mjs": "e2d9a34f027a",
+  "tools/test-revisit.mjs": "78c126abe41e",
   "tools/walk-lib.mjs": "bf216e041ff5",
   "tools/walk-wrong.mjs": "e64591cfa2a1",
   "tools/walk.mjs": "63e058cf5f3f"

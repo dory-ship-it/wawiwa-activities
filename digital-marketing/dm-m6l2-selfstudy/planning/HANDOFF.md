@@ -18,3 +18,10 @@
 5. Films on Vimeo 27 Dec (V1 1258134621, V2 1258134620, V3 1258134619; Private, Embeddable off), wired and registered in vimeo-films.json, all three play in the lesson. Local assets/video/v1-3.mp4 kept: never commit them; delete only on Noy's yes. test:fit passed on all 8 sizes (stamp 621bcbc8). Next: site upload, on Noy's yes.
 6. Open: test:review fails on one line since the Vimeo links, every run: V3's first range request on review.html ends in ERR_CONNECTION_CLOSED, and Chrome loads it again at once (206). The V3 file reads whole and plays to 2:40 in the lesson; walk and test:scorm pass. DM M5 L3 does not show it. Not a learner problem as far as checked; look again before release, or raise with the kit writer. test:fit V1 stop 1 failed once (AbortError on play/pause) while four tests ran together, passed alone.
 7. Committed 27 Dec for the first site upload (Noy's yes). Left out by .gitignore: video/, the local mp4s, assets/video/temp/, planning/*.html, planning/_*.md, w7-planner.jpg. After Noy's Push: check photos, fonts, the game and the three films on the site.
+
+
+## Live site check, 27 Dec 2026
+Pushed. On the site: all 132 files answer, 39 screens load (no missing picture or font), the game starts and moves, the three Vimeo films play with captions. Left before done: live coach (waits for Noy's yes), game on a real phone, licences of Z-Image Turbo and Wan 2.2, the one test:review line.
+
+## Live coach, 27 Dec 2026
+Approved by Noy, 27 Dec 2026; the lesson is marked done in the hub on Noy's word. Committed with digital-marketing/dm-m6l2-coach. After Noy's Push: one real conversation on the Pages URL (E2 answer request, WB2 write-for-me, F3 sum, V1 stop) and complete planning/GO-LIVE.md. Kit moved 0.3.33 to 0.3.35. Source: Practice-Studio/drafts/dm-m6l2-coach (its repo not committed).

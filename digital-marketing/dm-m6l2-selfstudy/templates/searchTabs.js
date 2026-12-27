@@ -8,8 +8,8 @@
 // the word in each example that gives the source away. tabs[].photo { src, position, alt } (E4): the exercise's business.
 // Content: tabs [{ n, tab, title, line, examples [5] }], instruction, lead, context. Keyboard: a tablist (arrows, Home,
 // End). No motion on a revisit or with prefers-reduced-motion. Look: lesson.css, m6-st.
-import { h, reducedMotion } from '../src/util.js?v=621bcbc8';
-import { glyph, icon } from '../src/icons.js?v=621bcbc8';
+import { h, reducedMotion } from '../src/util.js?v=69a796fc';
+import { glyph, icon } from '../src/icons.js?v=69a796fc';
 
 export const searchTabs = {
   mount(ctx) {

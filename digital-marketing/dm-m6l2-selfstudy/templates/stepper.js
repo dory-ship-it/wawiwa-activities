@@ -7,9 +7,9 @@
 // DM M6 L2 (A1): the meter only when labels.machine names it; a node with today: true says labels.today over its name.
 // Content: nodes [{ id, n, name, short, icon, question (what the machine does), insight (what it left for you) }], instruction,
 // keyLine, labels { left, you, machine, next }. Look: lesson.css, m4-sp.
-import { h } from '../src/util.js?v=621bcbc8';
-import { icon } from '../src/icons.js?v=621bcbc8';
-import { glyph } from '../src/icons.js?v=621bcbc8';
+import { h } from '../src/util.js?v=69a796fc';
+import { icon } from '../src/icons.js?v=69a796fc';
+import { glyph } from '../src/icons.js?v=69a796fc';
 
 export const stepper = {
   mount(ctx) {

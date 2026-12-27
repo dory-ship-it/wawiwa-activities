@@ -1,5 +1,5 @@
 // Kit tool (kit 0.3.33; EAI M4 L3 and DM M6 L2, 27 Dec 2026: a question the learner had missed came back saying "Correct."):
-// every scored screen is opened again after a WRONG first answer. It must show that answer: a wrong mark or a moved card, and
+// every scored or graded screen is opened again after a WRONG first answer. It must show that answer: a wrong mark or a moved card, and
 // never "Correct" as its verdict. A lesson's own type (templates/<name>.js) may keep its picks in its own flags, which this test cannot
 // write: it is listed to look at by hand (answer wrong, go on, come back). One page for the whole lesson, no reloads: under a minute.
 // Usage: node tools/test-revisit.mjs [--shots=DIR] [ids]     (exit 1 when a screen says "Correct")
@@ -33,6 +33,7 @@ const read = (id) => page.evaluate((id) => {
       const roles = Object.keys(v.roles);
       return v.lines.map((l, i) => `${i + 1}.${i ? l.role : roles.find((x) => x !== l.role)}`).join(',');
     }
+    if (!r && v.template === 'voices' && v.pitch?.blanks?.length > 1 && t.id === v.tracking[1]?.id) return v.pitch.blanks.map((b) => b.answer).reverse().join(',');
     if (!r) return null;
     if (t.type === 'matching') {
       const p = r.split(',').map((x) => x.split('.')), i = p.findIndex((x) => x[1] !== p[0][1]);
@@ -44,7 +45,7 @@ const read = (id) => page.evaluate((id) => {
     const other = pool.find((x) => !parts.includes(x));
     return other ? [...parts.slice(1), other].sort().join(',') : null;
   };
-  return { id, template: v.template, name: [v.template, v.variant].filter(Boolean).join(' '), t: (v.tracking || []).filter((t) => t.scored).map((t) => [t.id, spoil(t)]) };
+  return { id, template: v.template, name: [v.template, v.variant].filter(Boolean).join(' '), t: (v.tracking || []).filter((t) => t.scored || t.result === 'graded').map((t) => [t.id, spoil(t), !!t.scored]).filter(([, w, must]) => must || w !== null) };
 }, id);
 const ids = await page.evaluate(() => window.__l4.slice);
 // the lesson's own types: named in its templates/ folder
@@ -80,13 +81,13 @@ for (const id of ids) {
   const says = got.verdict.startsWith(got.good.replace(/[.:]\s*$/, '')) || /\bcorrect\b/.test(got.band);
   const why = [opened ? 'does not open: ' + opened : '', says ? 'says "' + (got.verdict || 'correct') + '" after a wrong answer' : '', !says && !got.marks && !got.verdict ? 'does not show that the answer was wrong' : '',
     got.locked ? 'Next is locked' : '', errors.length > before ? 'page error: ' + errors[before] : ''].filter(Boolean);
+  if (shots) await page.screenshot({ path: join(ROOT, shots, `${x.id}.png`) });
   if (why.length && own) { hand.push(`${x.id} (${x.name})`); continue; }
   if (why.length) { bad += 1; console.log(`FAIL ${x.id} (${x.name}): ${why.join('; ')}`); }
-  if (shots) await page.screenshot({ path: join(ROOT, shots, `${x.id}.png`) });
 }
 await browser.close();
 server.close();
 if (skipped.length) console.log(`not tried (no correctResponse in the content): ${skipped.join(', ')}`);
 if (hand.length) console.log(`the lesson's own types, look by hand: ${hand.join(', ')}`);
-console.log(`test-revisit: ${n} scored screens opened again after a wrong answer; ${bad} problem(s)`);
+console.log(`test-revisit: ${n} graded screens opened again after a wrong answer; ${bad} problem(s)`);
 process.exit(bad ? 1 : 0);

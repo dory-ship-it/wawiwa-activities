@@ -1,6 +1,6 @@
 {
-  "$comment": "DM M6 L2 self-study lesson (Keywords and Structure) on the shared self-study kit (_selfstudy-kit). Own templates are copies of approved screens (CRK-27), named on planning/BOARD.md. Coach: offline tips until the coach pack (stage 7).",
-  "kit": "0.3.33",
+  "$comment": "DM M6 L2 self-study lesson (Keywords and Structure) on the shared self-study kit (_selfstudy-kit). Own templates are copies of approved screens (CRK-27), named on planning/BOARD.md. Coach (COA-03): the live coach page dm-m6l2-coach (Practice Studio pack, planning/COACH-PACK.md; go-live record planning/GO-LIVE.md); caseKeys empty because the lesson stores no free text of the learner; the offline tips stay on every screen as the fallback.",
+  "kit": "0.3.35",
   "profile": "dm",
   "id": "dm-m6l2-selfstudy",
   "scormId": "dm-m6l2-selfstudy",
@@ -14,7 +14,7 @@
     "lesson": "m6l2"
   },
   "coach": {
-    "url": "",
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m6l2-coach/",
     "caseKeys": []
   },
   "review": {

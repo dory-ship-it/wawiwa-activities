@@ -6,12 +6,15 @@
 //   BRD-14 more than 2 screens in a row with no photo, film or podcast (warn)
 //   BRD-15 two choice screens in a row (warn)
 //   BRD-13 two screens of the same type in a row (warn)
+//   INT-16 no adaptive screens and no written reason, lesson.personalPath (warn, kit 0.3.34)
+//   BRD-07 the module map tags a trainer lesson (fail), or its heading names the lesson's format (warn, kit 0.3.34)
 //   BRD-25 the flat blue ground, and more than two "read the boxes" screens in a lesson (warn, kit 0.3.25)
 //   CPY-27 a film heading not of the form "Watch: <short topic>" (fail)
 //   CPY-03 a task screen with no context line (warn)
 //   LAY-11 more than two sharp full-photo screens besides the openers, or a lesson.css that restyles a ground (fail, kit 0.3.26)
 //   LAY-11 light dots on more than a third of the screens (warn), on more than 40% (fail, kit 0.3.30)
-//   CRK-03 more than one screen type that is not in the kit (warn), more than three that Noy did not see at STOP 2 (fail, kit 0.3.30)
+//   CRK-03 more than three screen types that are not in the kit: warn, and fail when Noy did not see them at STOP 2 (kit 0.3.35)
+//   LAY-40 two light screens (dots, blur) in a row (warn, kit 0.3.35)
 //   INT-08 a working screen on the lesson's own type with no demo hand (fail, kit 0.3.30)
 //   MED-14 lesson.css names the film frame (.w-video-head, .w-frame, --v-*) (fail)
 //   LAY-20 lesson.css: global .w-* rules not scoped to an option or a layout; CSS for templates the lesson does not
@@ -187,6 +190,18 @@ export function lintContent({ ROOT, KIT, content }) {
   if (noTaught.length) add('warn', 'INT-11', `${noTaught.length} of ${scoredScreens.length} scored screens name no taughtBy (the earlier screen that taught it): ${noTaught.join(', ')}. New field: a warning until the lessons carry it`);
   if (badTaught.length) add('warn', 'INT-11', `taughtBy must name an earlier screen of the slice: ${badTaught.join('; ')}`);
 
+  /* INT-16 (Noy, 27 Dec 2026: "make sure every lesson checks whether a personal path fits it"; EAI M4 L5 had never decided) */
+  if (!JSON.stringify(content.screens).includes('"variants":') && !content.lesson.personalPath)
+    add('warn', 'INT-16', 'no personal path, and no reason written: decide it on the board, then lesson.personalPath "none: <why>"');
+
+  /* BRD-07 (Noy, 20 and 27 Dec 2026: "it should not say With the trainer below, only Self-study where needed"; the heading says what the
+     learner does today) */
+  for (const s of slice.filter((x) => x.template === 'moduleMap')) {
+    const tags = (s.stations || []).filter((x) => /trainer|class|teacher/i.test(x.format || ''));
+    if (tags.length) add('fail', 'BRD-07', `${s.id}: ${tags.length} station(s) tagged "${tags[0].format}": only a self-study lesson gets a format tag`);
+    if (/self-study/i.test(s.instruction || '')) add('warn', 'BRD-07', `${s.id}: the heading "${s.instruction}" names the lesson's format: say what the learner does today`);
+  }
+
   /* BRD-14 / BRD-15 / BRD-13: the runs, in slice order */
   const flat = (s) => !shownPhoto(s, chapters) && !hasFilm(s);
   let run = [];
@@ -253,6 +268,11 @@ export function lintContent({ ROOT, KIT, content }) {
   const share = dots.length / Math.max(slice.length, 1);
   if (slice.length >= 12 && share > 1 / 3) add(share > 0.4 ? 'fail' : 'warn', 'LAY-11', `${dots.length} of ${slice.length} screens stand on the light dots (${Math.round(share * 100)}%; a quarter to a third is the course's look): ${dots.join(', ')}: move the ones that teach or ask one question to darkblur`);
 
+  /* LAY-40 (kit 0.3.35): never two light screens in a row (Noy, 14 and 24 Dec 2026: "a white background after a white background") */
+  const light = (s) => ['dots', 'blur'].includes(s?.ground?.kind);
+  const pairs = slice.filter((s, i) => light(s) && light(slice[i - 1])).map((s) => s.id);
+  if (pairs.length) add('warn', 'LAY-40', `${pairs.length} light screen(s) right after a light screen: ${pairs.join(', ')}: light and dark take turns`);
+
   /* LAY-48 (kit 0.3.31): no production notes on a screen (Noy, 24 Dec 2026, EAI M4 L3 C5: "always remove this sentence") */
   const notes = JSON.stringify(content).match(/"(?:example|illustrative) screen,? made for this lesson\.?"/gi);
   if (notes) add('fail', 'LAY-48', `${notes.length} line(s) "Example screen, made for this lesson" on the screens: take them off`);
@@ -264,7 +284,7 @@ export function lintContent({ ROOT, KIT, content }) {
   const ownScreens = kitNames.size ? slice.filter((s) => !kitNames.has(s.template)) : [];
   const ownTypes = [...new Set(ownScreens.map((s) => s.template))];
   const ownSeen = content.lesson.ownTypesSeen; // "Noy, <date>": she saw these structures built (STOP 2)
-  if (ownTypes.length > 1) add(ownTypes.length > 3 && !ownSeen ? 'fail' : 'warn', 'CRK-03', `${ownTypes.length} screen types are not in the kit (${ownScreens.length} screens): ${ownTypes.join(', ')}. At most one new type in a lesson: use the kit's types, with a new scene and action inside them${ownTypes.length > 3 && !ownSeen ? '. More only when Noy saw them built at STOP 2: lesson.ownTypesSeen "Noy, <date>"' : ''}`);
+  if (ownTypes.length > 3) add(!ownSeen ? 'fail' : 'warn', 'CRK-03', `${ownTypes.length} screen types are not in the kit (${ownScreens.length} screens): ${ownTypes.join(', ')}. At most three special types in a lesson (CRK-27): start from the approved screens, with a new scene and action inside them, on the kit's own hand, glow and colours${!ownSeen ? '. More only when Noy saw them built at STOP 2: lesson.ownTypesSeen "Noy, <date>"' : ''}`);
   // a hand may also live in the type's own code
   const codeWithHand = new Set();
   for (const rel of [...(KIT.templates || []), ...files(join(ROOT, 'templates')).map((f) => `templates/${f}.js`)]) {

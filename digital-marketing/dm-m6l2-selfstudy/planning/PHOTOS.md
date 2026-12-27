@@ -9,3 +9,4 @@ Full prompts: in the session log of 24 Dec 2026; copy them here when the finals 
 ## Softer opener photos (Noy, 27 Dec 2026: the chapter page should be more blurred)
 `*-soft.jpg` are the same seven chapter photos, blurred evenly and a little darker, made here with Pillow; the sharp originals stay beside them.
 - e4-diet, e4-shoes, e4-pasta, e4-novels, e4-oven, e4-couple .jpg: the six exercise businesses (E4), Z-Image Turbo, 1248 x 832, seeds 612401, 612402, 612413, 612404, 612405, 612406; a tiny mark on the shoe's tongue blurred out. g1-kitchen-soft.jpg: G1's photo, blurred (27 Dec 2026).
+- a2-street.jpg: made again with Z-Image Turbo (2048 x 1152, result xc5kb1), not the Kontext edit street-963457-edit, which stays only as a sketch. Licences checked 27 Dec 2026 on the model pages: Z-Image Turbo and Wan 2.2 are Apache 2.0.
