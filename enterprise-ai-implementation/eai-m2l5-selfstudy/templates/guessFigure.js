@@ -10,9 +10,9 @@
 // Content: panel { title, chip }, options [{ id, label }], feedback { verdict, text }, figure { kicker, total,
 // lit, keep, cols, label (screen readers), before { title, legend: [lit, rest] }, after { title, mark, line } },
 // tracking (one neutral choice).
-import { h } from '../src/util.js?v=cd4219cf';
-import { letter } from '../src/tracking/index.js?v=cd4219cf';
-import { layout, arrowNav } from '../src/templates/stage.js?v=cd4219cf';
+import { h } from '../src/util.js?v=f4e0a6eb';
+import { letter } from '../src/tracking/index.js?v=f4e0a6eb';
+import { layout, arrowNav } from '../src/templates/stage.js?v=f4e0a6eb';
 
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (name, attrs) => { const e = document.createElementNS(NS, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };

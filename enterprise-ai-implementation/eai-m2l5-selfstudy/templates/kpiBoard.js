@@ -7,9 +7,9 @@
 // Content: label, context, instruction, weeks, weekLabel ("Week {n}"), nextWeek, ask, tiles [{ id, kind, cadence, metric,
 // trend [numbers per week] | pending, good: 'down'|'up', alertFrom, alert, status }], right (tile id), feedback { <id> },
 // keyLine. No numbers are shown: the trend values only shape the lines.
-import { h } from '../src/util.js?v=cd4219cf';
-import { glyph } from '../src/icons.js?v=cd4219cf';
-import { layout } from '../src/templates/stage.js?v=cd4219cf';
+import { h } from '../src/util.js?v=f4e0a6eb';
+import { glyph } from '../src/icons.js?v=f4e0a6eb';
+import { layout } from '../src/templates/stage.js?v=f4e0a6eb';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (name, attrs = {}) => { const e = document.createElementNS(NS, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); return e; };
@@ -68,7 +68,7 @@ export const kpiBoard = {
       if (focus) ask.focus({ preventScroll: true });
     }
     function done(id, focus) {
-      picked = id;
+      picked = id; if (!ctx.revisit) ctx.flags.set('p', id); // (kept for a return visit)
       const right = id === screen.right;
       tiles.forEach(({ t, btn }) => { btn.disabled = true; btn.dataset.state = t.id === screen.right ? 'correct' : t.id === id ? 'wrong' : ''; btn.setAttribute('aria-pressed', String(t.id === id)); });
       zones.setFeedback({ state: right ? 'correct' : 'wrong', text: screen.feedback[id] });
@@ -78,7 +78,7 @@ export const kpiBoard = {
     tiles.forEach(({ t, btn }) => btn.addEventListener('click', () => { if (picked == null) done(t.id, true); }));
 
     paint();
-    if (ctx.revisit) { next.hidden = true; ask.hidden = false; done(screen.right, false); }
+    if (ctx.revisit) { next.hidden = true; ask.hidden = false; const p = ctx.flags.get('p'); done(screen.tiles.some((t) => t.id === p) ? p : screen.right, false); }
     else {
       zones.setFeedback({ state: 'hint', text: screen.hint });
       ctx.ghost({ type: 'open', steps: () => [{ el: next, hold: 1300 }] });

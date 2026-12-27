@@ -7,18 +7,18 @@
 // row's letter), scored as the content says.
 // Content: label, instruction, head [names], rows [[name, ...cells]], rounds [{ id, text, column, trackingId,
 // correct (row index), feedback: { correct, wrong } }], keyLine, progress ("Question {i} of {n}").
-import { h, fmt } from '../src/util.js?v=cd4219cf';
-import { glyph } from '../src/icons.js?v=cd4219cf';
-import { letter } from '../src/tracking/index.js?v=cd4219cf';
-import { layout, arrowNav } from '../src/templates/stage.js?v=cd4219cf';
-import { checkButton } from '../src/templates/decision.js?v=cd4219cf';
+import { h, fmt } from '../src/util.js?v=f4e0a6eb';
+import { glyph } from '../src/icons.js?v=f4e0a6eb';
+import { letter } from '../src/tracking/index.js?v=f4e0a6eb';
+import { layout, arrowNav } from '../src/templates/stage.js?v=f4e0a6eb';
+import { checkButton } from '../src/templates/decision.js?v=f4e0a6eb';
 
 export const rowTable = {
   scene: () => 'focus',
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const S = screen.rounds;
-    let round = ctx.revisit ? S.length : 0, pick = -1, answered = false;
+    let round = 0, pick = -1, answered = false;
 
     const rowBtns = [], trs = [];
     const body = screen.rows.map((r, k) => {
@@ -68,31 +68,37 @@ export const rowTable = {
     };
     function commit() {
       if (pick < 0 || answered) return;
+      const s = S[round];
+      ctx.answer({ trackingId: s.trackingId, response: letter(pick), result: pick === s.correct ? 'correct' : 'wrong' });
+      settle(true);
+    }
+    function settle(live) {
       const s = S[round], right = pick === s.correct;
       answered = true;
-      ctx.answer({ trackingId: s.trackingId, response: letter(pick), result: right ? 'correct' : 'wrong' });
       trs[s.correct].dataset.state = 'correct';
       if (!right) trs[pick].dataset.state = 'wrong';
       zones.setFeedback({ state: right ? 'correct' : 'wrong', text: right ? s.feedback.correct : s.feedback.wrong });
       check.hidden = true;
       paint();
-      if (round < S.length - 1) { nextRound.hidden = false; nextRound.focus({ preventScroll: true }); }
-      else finish(true);
+      if (round < S.length - 1) { nextRound.hidden = false; if (live) nextRound.focus({ preventScroll: true }); }
+      else finish(live);
     }
-    nextRound.addEventListener('click', () => { round += 1; showRound(true); });
+    // coming back: from the first question, each with the learner's own first answer
+    function replay(focus) {
+      showRound(false);
+      const a = ctx.firstAnswer?.(S[round].trackingId), k = rowBtns.findIndex((b) => b.dataset.id === a?.response);
+      pick = k >= 0 ? k : S[round].correct;
+      settle(false);
+      if (focus) (nextRound.hidden ? q : nextRound).focus({ preventScroll: true });
+    }
+    nextRound.addEventListener('click', () => { round += 1; if (ctx.revisit) replay(true); else showRound(true); });
     function finish(focus) {
       key.hidden = false;
       table.dataset.col = String(screen.finalColumn || '');
       ctx.complete();
       ctx.unlockNext({ focus });
     }
-    if (ctx.revisit) {
-      const last = S[S.length - 1];
-      prog.textContent = fmt(screen.progress, { i: S.length, n: S.length });
-      q.textContent = last.text; check.hidden = true;
-      trs[last.correct].dataset.state = 'correct';
-      finish(false);
-    } else showRound(false);
+    if (ctx.revisit) { replay(false); ctx.unlockNext({ focus: false }); } else showRound(false);
     return { unmount() {} };
   },
 };

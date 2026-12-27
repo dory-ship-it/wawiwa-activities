@@ -1,19 +1,19 @@
-// cfoRoom: three hard questions from the CFO, in her own voice (EAI M2 L5 E0; slide 13's note: "the mock-CFO challenge is
+﻿// cfoRoom: three hard questions from the CFO, in her own voice (EAI M2 L5 E0; slide 13's note: "the mock-CFO challenge is
 // the most valuable part of the lesson"; slide 8's question; slide 6's change management; L6's "every ROI number against
 // the source data"). Noy, 6 Dec 2026: the plain question screen "looks strange, what goes on the left?", and the lesson
 // needs a game. A scene: at the left Sarah at the meeting table (the cast photo, cropped on her), her question in a
 // speech bubble with play; at the right the answers, Check, the feedback card and a credibility meter (one light per
 // question). One try per question (choice rule): after Check Sarah answers back in her bubble (her voice), the meter
 // light shows how it went, the card says why. After the third, her closing line and Next. Each question is one graded
-// choice, scored. Coming back: the last question answered, the meter as it was.
+// choice, scored. Coming back: from the first question, each with the learner's own answer, the meter as it was.
 // Content: person { name, role }, portrait { src, focus [x, y] on 1280 x 720, zoom }, label, context, instruction,
 // meterLabel, progress ("Question {i} of {n}"), rounds [{ ask, audio, options [{ id, label, correct }], reply { correct
 // { text, audio }, wrong { text, audio } }, feedback { correct, wrong }, trackingId }], close { high, low } (her last line,
 // by score: high when at least two are right), nextQuestion.
-import { h, reducedMotion } from '../src/util.js?v=cd4219cf';
-import { glyph } from '../src/icons.js?v=cd4219cf';
-import { layout, arrowNav } from '../src/templates/stage.js?v=cd4219cf';
-import { checkButton } from '../src/templates/decision.js?v=cd4219cf';
+import { h, reducedMotion } from '../src/util.js?v=f4e0a6eb';
+import { glyph } from '../src/icons.js?v=f4e0a6eb';
+import { layout, arrowNav } from '../src/templates/stage.js?v=f4e0a6eb';
+import { checkButton } from '../src/templates/decision.js?v=f4e0a6eb';
 
 export const cfoRoom = {
   scene: () => 'focus',
@@ -88,9 +88,13 @@ export const cfoRoom = {
     }
     function commit() {
       if (pick < 0 || answered) return;
-      const r = R[i], o = r.options[pick], right = !!o.correct;
+      const r = R[i], o = r.options[pick];
+      ctx.answer({ trackingId: r.trackingId, response: o.id, result: o.correct ? 'correct' : 'wrong' });
+      settle(true);
+    }
+    function settle(live) {
+      const r = R[i], right = !!r.options[pick].correct;
       answered = true; results.push(right);
-      ctx.answer({ trackingId: r.trackingId, response: o.id, result: right ? 'correct' : 'wrong' });
       btns.forEach((b, k) => { b.disabled = true; if (r.options[k].correct) b.dataset.state = 'correct'; else if (k === pick) b.dataset.state = 'wrong'; });
       lights[i].dataset.state = right ? 'up' : 'down';
       meterSr.textContent = `${screen.meterLabel}: ${results.filter(Boolean).length} / ${R.length}`;
@@ -98,10 +102,17 @@ export const cfoRoom = {
       const rep = right ? r.reply.correct : r.reply.wrong;
       say(rep.text, rep.audio, true);
       check.hidden = true; paint();
-      if (i < R.length - 1) { nextQ.hidden = false; nextQ.focus({ preventScroll: true }); }
-      else finish(true);
+      if (i < R.length - 1) { nextQ.hidden = false; if (live) nextQ.focus({ preventScroll: true }); }
+      else finish(live);
     }
-    nextQ.addEventListener('click', () => { i += 1; showRound(true, true); });
+    function replay(focus) {
+      showRound(false, false);
+      const r = R[i], k = r.options.findIndex((o) => o.id === ctx.firstAnswer?.(r.trackingId)?.response);
+      pick = k >= 0 ? k : r.options.findIndex((o) => o.correct);
+      settle(false);
+      if (focus) { if (nextQ.hidden) ctx.unlockNext({ focus: true }); else nextQ.focus({ preventScroll: true }); }
+    }
+    nextQ.addEventListener('click', () => { i += 1; if (ctx.revisit) replay(true); else showRound(true, true); });
     function finish(focus) {
       const good = results.filter(Boolean).length >= 2;
       const c = good ? screen.close.high : screen.close.low;
@@ -109,15 +120,7 @@ export const cfoRoom = {
       else say(c.text, null, false);
       ctx.complete(); ctx.unlockNext({ focus });
     }
-    if (ctx.revisit) {
-      i = R.length - 1; showRound(false, false);
-      const r = R[i], k = r.options.findIndex((o) => o.correct);
-      answered = true; check.hidden = true;
-      btns.forEach((b, j) => { b.disabled = true; if (j === k) b.dataset.state = 'correct'; });
-      meter.hidden = true; // (the earlier answers are not kept: no meter to show on a return visit)
-      results.push(true, true);
-      finish(false);
-    } else showRound(false, false);
+    if (ctx.revisit) { replay(false); ctx.unlockNext({ focus: false }); } else showRound(false, false);
     return { unmount() { audio.pause(); } };
   },
 };
