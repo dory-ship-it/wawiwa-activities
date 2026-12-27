@@ -11,6 +11,14 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
   strip says only `ui.feedback.wrongBack`; the learner tries again with no clue. Show the reason of the card on top of the deck
   (`c.feedback.wrong`, changing with the card), sortdeck.js about line 275; tallestStrip already measures the cards' lines, so add the
   verdict "Try again" with each `wrong` line there.
+- **NEXT PASS, with it: gaps the student agent found in DM M6 L2** (kit 0.3.31, reported 27 Dec 2026; confirm each in the code first):
+  1. decision, rounds with variants: after a wrong choice only the right option's text shows; the line written for the chosen wrong
+     option never appears (decision.js, onRight). Learners lose the reason, so this one comes first.
+  2. Review after a failed lesson: a missed question reopens on its last round saying "Correct", with no way to the earlier rounds
+     (decision, sortDeck, own types); the button says "Back to the check" in a lesson with no check.
+  3. End screen: "Lesson complete" stands beside "Not passed", with no review button (also seen on EAI M4 L3 END).
+  4. sortDeck: after a first wrong Check the example line under each pile disappears.
+  5. Goals screen: opened goals get no tick. Chapter opener: the icon discs look pressable.
 - From the sweep of Noy's notes in the lesson sessions (13 Dec 2026; full table in the manager's notes):
   (1) and (2) done in kit 0.3.10 (caseCard, LAY-38). EAI M2 L3 moves its card to caseCard at its next pass (its cardsPdf.js through registerCardFile, its tenCards through cardDoc from the kit);
   (3) an invisible layer over a button (M3 L1 O2) passed every test: in lib.mjs, for every visible button of a state,
