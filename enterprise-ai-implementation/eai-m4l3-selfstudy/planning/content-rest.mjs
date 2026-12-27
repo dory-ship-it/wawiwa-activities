@@ -142,7 +142,7 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
     { id: 'B4', chapter: 'ch1', template: 'voices', step: { verb: 'Sort', icon: 'sort' }, ...tip('practice', 'Does the line name a thing to build, or a moment where something goes wrong?'),
       instruction: 'Scored: does the line name a product, or what goes wrong?', styles: ['clear-roles'], ground: { kind: 'full' }, photo: PH.team,
       people: [
-        { id: 'maya', name: 'Maya', role: 'Team member', tag: [262, 388], head: [314, 288], ring: 144 },
+        { id: 'maya', name: 'Maya', role: 'Team member', tag: [262, 388], head: [299, 288], ring: 144 },
         { id: 'priya', name: 'Priya', role: 'Team member', tag: [436, 388], head: [440, 302], ring: 124 },
         { id: 'tom', name: 'Tom', role: 'Team member', tag: [890, 388], head: [902, 292], ring: 132 },
         { id: 'lucas', name: 'Lucas', role: 'Team member', tag: [1130, 388], head: [1116, 288], ring: 180 },
