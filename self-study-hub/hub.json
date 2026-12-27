@@ -122,6 +122,7 @@
             ["Module 4 folder", "folder", "1yHu_HOp6iEvDGfd2ffSlyWmu4FGxOkNf"]
           ] },
         { "id": "m5l4", "module": 5, "lesson": 4, "title": "Monitoring & Evaluation of Agent Outputs", "status": "ongoing",
+          "path": "../enterprise-ai-implementation/eai-m5l4-selfstudy/", "content": "content/m5l4.json",
           "materials": [
             ["Deck", "slides", "14Z9yY1zTllqmkfWlrvbakhXXX48Pj69BJSW73k99s3s"],
             ["Source deck v3.2.1", "file", "10QbHNlD01Jv6Ffmy0Q0P2gRX8-VzIcv_"],

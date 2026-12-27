@@ -1,0 +1,134 @@
+WEBVTT
+
+1
+00:00:04.500 --> 00:00:07.830
+Two employees asked the
+same thing this morning:
+
+2
+00:00:08.040 --> 00:00:10.030
+can I take half a day of leave?
+
+3
+00:00:10.280 --> 00:00:13.350
+And both of them got
+exactly the same reply:
+
+4
+00:00:13.680 --> 00:00:18.730
+yes, choose Half day when you
+request leave in the HR portal.
+
+5
+00:00:19.000 --> 00:00:21.120
+It’s a good reply, and it’s correct,
+
+6
+00:00:21.160 --> 00:00:23.490
+so it would be easy to stop here.
+
+7
+00:00:23.700 --> 00:00:26.680
+But a reply is only the end of the road,
+
+8
+00:00:26.720 --> 00:00:29.990
+and what you can’t see on
+it is how it got there.
+
+9
+00:00:31.180 --> 00:00:33.510
+So let’s follow the first one back.
+
+10
+00:00:34.000 --> 00:00:38.320
+Before it answered, the assistant
+opened the HR questions document,
+
+11
+00:00:38.360 --> 00:00:42.090
+the current version, and found
+the line about half a day.
+
+12
+00:00:42.300 --> 00:00:45.110
+It opened nothing else,
+and then it stopped.
+
+13
+00:00:46.891 --> 00:00:48.261
+Now the second one.
+
+14
+00:00:48.511 --> 00:00:51.551
+The words are the same,
+but when you walk back,
+
+15
+00:00:51.591 --> 00:00:54.481
+there’s no document at
+the end of this road.
+
+16
+00:00:54.851 --> 00:00:57.341
+The assistant never opened a source.
+
+17
+00:00:57.711 --> 00:01:00.541
+It guessed, and today it was lucky.
+
+18
+00:01:02.032 --> 00:01:05.042
+And that matters on the
+day the rule changes.
+
+19
+00:01:05.392 --> 00:01:07.592
+The first road leads to the new rule,
+
+20
+00:01:07.632 --> 00:01:09.862
+because it goes through the document.
+
+21
+00:01:10.132 --> 00:01:12.632
+The second one keeps
+giving the old answer,
+
+22
+00:01:12.672 --> 00:01:15.022
+and it sounds just as sure.
+
+23
+00:01:16.332 --> 00:01:19.182
+That’s why you check
+two things every time.
+
+24
+00:01:19.392 --> 00:01:22.072
+First the result: is it what you expected,
+
+25
+00:01:22.112 --> 00:01:24.742
+with nothing missing and nothing made up?
+
+26
+00:01:24.852 --> 00:01:27.782
+And then the road: which tool it chose,
+
+27
+00:01:27.972 --> 00:01:31.472
+which source it read, what
+it was allowed to see,
+
+28
+00:01:31.512 --> 00:01:33.662
+and where it stopped for a person.
+
+29
+00:01:33.932 --> 00:01:36.312
+Because if you only read the reply,
+
+30
+00:01:36.352 --> 00:01:38.262
+you’ve checked half of it.
