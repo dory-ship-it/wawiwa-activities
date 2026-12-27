@@ -16,6 +16,12 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
      option never appears (decision.js, onRight). Learners lose the reason, so this one comes first.
   2. Review after a failed lesson: a missed question reopens on its last round saying "Correct", with no way to the earlier rounds
      (decision, sortDeck, own types); the button says "Back to the check" in a lesson with no check.
+     **FIRST OF ALL, misleads a learner** (also EAI M4 L3, 27 Dec: decision single, scene, rounds; voices; flags map): a revisit after a
+     wrong answer must show the learner's own first answer beside the right one, never "Correct". EAI M4 L3 overrides the button text
+     with "Back to where you were": take that wording.
+  2b. EAI M4 L3, 27 Dec: flags map says "went back, place it again" though cards are clicked; moduleMap's last station may read
+     "undefined" to a screen reader (not reproduced); caseCard's answer boxes show three lines, with no counter; the menu estimate gave
+     105 minutes where 65 is right (the lesson set its own chapter minutes).
   3. End screen, "Lesson complete" beside "Not passed": NOT a gap. Noy, 27 Dec 2026: "leave it as it is" (BRD-10 stands).
   4. sortDeck: after a first wrong Check the example line under each pile disappears.
   5. Goals screen: opened goals get no tick. Chapter opener: the icon discs look pressable.
