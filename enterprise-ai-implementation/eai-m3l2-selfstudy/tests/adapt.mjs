@@ -2,7 +2,7 @@
 // Written 21 Dec 2026 (board: personal path yes; checkpoints on entering chapters 5 and 6).
 //  A. the level logic (src/adapt.js) in Node, on this lesson's two checkpoints (7 items, then 4): the five journeys,
 //     the thresholds and missing data.
-//  B. the real engine in Chrome (?debug=1&level=...): each adaptive screen (F4, F5, G2, G3) shows its level's variant on
+//  B. the real engine in Chrome (?debug=1&level=...): each adaptive screen (F4, F5, G2) shows its level's variant on
 //     every level, and nothing on screen names a level.
 // The full journey 1 (all right: stretch, then stretch) is walked end to end by tests/walk.mjs.
 import puppeteer from 'puppeteer-core';
@@ -37,7 +37,7 @@ expect(levelAt(CP1, { answered: 7, correct: 6 }) === 'stretch', 'c5: 6 of 7 = st
 expect(levelAt(CP1, { answered: 7, correct: 3 }) === 'core', 'c5: 3 of 7 = core');
 expect(levelAt(CP1, { answered: 7, correct: 2 }) === 'support', 'c5: 2 of 7 = support');
 expect(levelAt(CP2, { answered: 2, correct: 2 }, 'stretch') === 'core', 'c6: 2 answered (fewer than 3) = core');
-for (const id of ['F4', 'F5', 'G2', 'G3']) {
+for (const id of ['F4', 'F5', 'G2']) {
   const s = S[id];
   for (const lv of ['support', 'core', 'stretch']) {
     const v = variantOf(s, lv);
@@ -57,17 +57,15 @@ const probe = {
   F4: () => document.querySelector('.m-gt-text').textContent,
   F5: () => document.querySelector('.m-rm-line').textContent,
   G2: () => document.querySelector('.m-st-in')?.getAttribute('placeholder') || '',
-  G3: () => document.querySelector('main').textContent,
 };
 const marker = {
   F4: (v) => v.cards[0].text.slice(0, 30),
   F5: (v) => v.cards[0].text.slice(1, 25),
   G2: (v) => v.fill[0].placeholder.slice(0, 30),
-  G3: (v) => v.rows[0].text.slice(0, 30),
 };
-for (const id of ['F4', 'F5', 'G2', 'G3']) {
+for (const id of ['F4', 'F5', 'G2']) {
   for (const lv of ['support', 'core', 'stretch']) {
-    await page.goto(`${base}?reset=1&debug=1&level=${lv}&screen=${id}`, { waitUntil: 'networkidle0' });
+    await page.goto(`${base}?reset=1&live=0&debug=1&level=${lv}&screen=${id}`, { waitUntil: 'networkidle0' });
     await page.keyboard.press('Shift');
     await new Promise((r) => setTimeout(r, 600));
     // (F4: the three HR attempts come first, the same on every level; then the level's own cases)

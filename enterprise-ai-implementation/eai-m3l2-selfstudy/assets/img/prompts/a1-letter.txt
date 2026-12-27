@@ -1,0 +1,10 @@
+A1, the letter that arrives.
+Generated 24 Dec 2026, in the lesson session (Noy's notes on the nearly finished version).
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 768 x 1024, steps 28, guidance 4.5, seed 52304, randomize off
+Post: none.
+File: assets/img/a1-letter.jpg
+
+Prompt:
+Close photo of two hands at an office desk taking a folded blank white letter out of an open plain envelope, seen from above the shoulder, soft daylight from the left, pale wooden desk, a closed laptop at the edge, a small touch of turquoise in the background, calm and realistic. No face, no text, no writing, no stamp. 50mm, f/2.8, shallow focus

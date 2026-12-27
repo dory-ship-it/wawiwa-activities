@@ -1,0 +1,10 @@
+C2b, Security and the DPO.
+Generated 24 Dec 2026, in the lesson session (Noy's notes on the nearly finished version).
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1024 x 640, steps 28, guidance 4.5, seed 52311, randomize off
+Post: the maker's name under the monitor painted out, cut to the people.
+File: assets/img/c2b-security.jpg
+
+Prompt:
+Over the shoulder photo from directly behind two office workers seated side by side at one desk, only the backs of their heads and shoulders visible, a large monitor in front of them showing a soft out of focus teal glow, plain empty wall, bright calm office daylight. No faces, no text, no letters, no logos, no signs. 50mm, f/2.8, realistic

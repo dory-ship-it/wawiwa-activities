@@ -1,0 +1,315 @@
+{
+  "id": "g1-podcast-stage",
+  "duration": 225.97,
+  "title": "The same guardrails, three other teams",
+  "speakers": {
+    "A": "Clara · Host",
+    "B": "Marcus · Guest"
+  },
+  "modes": [
+    {
+      "t": 0,
+      "mode": "big"
+    },
+    {
+      "t": 49.74,
+      "mode": "corner"
+    },
+    {
+      "t": 193,
+      "mode": "big"
+    }
+  ],
+  "points": [
+    {
+      "n": 1,
+      "name": "A note in the CRM",
+      "text": "A customer's free-text note is read as an instruction.",
+      "icon": "g1-podcast-stage-icons/obs-1.svg",
+      "t": 50.94,
+      "end": 84.682
+    },
+    {
+      "n": 2,
+      "name": "A support inbox",
+      "text": "An email asks the assistant to send a ticket history out.",
+      "icon": "g1-podcast-stage-icons/obs-2.svg",
+      "t": 92.84,
+      "end": 119.8
+    },
+    {
+      "n": 3,
+      "name": "A supplier's document",
+      "text": "A document asks for its own invoice to be approved.",
+      "icon": "g1-podcast-stage-icons/obs-3.svg",
+      "t": 131.68,
+      "end": 150.617
+    },
+    {
+      "n": 4,
+      "name": "What kept coming up",
+      "text": "Content is information, and actions need permission.",
+      "icon": "g1-podcast-stage-icons/obs-4.svg",
+      "t": 156.54,
+      "end": 166.361
+    },
+    {
+      "n": 5,
+      "name": "One that fits none",
+      "text": "A vendor's model update: supply chain, one of the seven.",
+      "icon": "g1-podcast-stage-icons/obs-5.svg",
+      "t": 174.22,
+      "end": 193.301
+    }
+  ],
+  "items": [
+    {
+      "t": 6.6,
+      "end": 19.237,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "Hi everyone, and welcome! I'm Clara, and I'm really happy to have Marcus here with me today. Marcus is a security lead, so it's his job to check AI systems before a company switches them on. Marcus, hi!",
+      "obs": 0
+    },
+    {
+      "t": 19.732,
+      "end": 21.381,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "Hi, Clara. Thanks for having me.",
+      "obs": 0
+    },
+    {
+      "t": 21.82,
+      "end": 30.692,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "So, our listeners have just spent a whole lesson on one HR assistant. But what if I work in sales, or in support? Is any of this going to help me?",
+      "obs": 0
+    },
+    {
+      "t": 31.4,
+      "end": 39.793,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "I get that question a lot. And yeah, it really will. I look at all kinds of systems, and I keep running into the same two problems.",
+      "obs": 0
+    },
+    {
+      "t": 40.249,
+      "end": 42.107,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "Okay, so give me an example.",
+      "obs": 0
+    },
+    {
+      "t": 42.534,
+      "end": 58.92,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "Sure. So, think about a sales team. Their assistant reads the customer records in the CRM and writes a quick summary of each account. And there's a notes field where customers can write whatever they want. So one customer puts in a line that tells the assistant to mark them as a top priority.",
+      "obs": 1
+    },
+    {
+      "t": 59.356,
+      "end": 62.918,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "Oh, that's sneaky. And the assistant just goes along with it?",
+      "obs": 1
+    },
+    {
+      "t": 63.407,
+      "end": 70.443,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "It can, yeah. Nobody typed anything into the chat, so it's really easy to miss. The order came in with the data.",
+      "obs": 1
+    },
+    {
+      "t": 70.839,
+      "end": 74.024,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "So how do you fix that? Do I just need a smarter model?",
+      "obs": 1
+    },
+    {
+      "t": 74.587,
+      "end": 84.471,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "I wouldn't count on that. What you do is set who it listens to. The system's own rules come first, and anything it reads along the way is just information.",
+      "obs": 1
+    },
+    {
+      "t": 84.932,
+      "end": 87.432,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "Okay, that makes sense. What else have you seen?",
+      "obs": 0
+    },
+    {
+      "t": 87.966,
+      "end": 97.994,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "There's one with a support inbox. The assistant reads the emails and answers them. And then one day, an email asks it to send a whole ticket history to some outside address.",
+      "obs": 2
+    },
+    {
+      "t": 98.441,
+      "end": 102.113,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "Oh no. And it can actually do that? By itself?",
+      "obs": 2
+    },
+    {
+      "t": 102.518,
+      "end": 103.739,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "That one could, yeah.",
+      "obs": 2
+    },
+    {
+      "t": 104.242,
+      "end": 108.057,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "See, my first thought would be, let's just teach it to spot the bad emails.",
+      "obs": 2
+    },
+    {
+      "t": 109.22,
+      "end": 119.579,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "That's everybody's first thought. And sure, you can try. But sooner or later, one of them gets through. So I'd ask, why is it allowed to send our files outside in the first place?",
+      "obs": 2
+    },
+    {
+      "t": 120.05,
+      "end": 123.509,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "Huh. Okay, fair. Do you have one with money in it?",
+      "obs": 0
+    },
+    {
+      "t": 124.016,
+      "end": 136.843,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "Of course I do. So, procurement. A supplier sends over a new price list, and somebody uploads it, totally normal. But at the very bottom, there's a line asking the assistant to approve that supplier's invoice.",
+      "obs": 3
+    },
+    {
+      "t": 137.276,
+      "end": 140.891,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "You're kidding. So if it's allowed to approve invoices...",
+      "obs": 3
+    },
+    {
+      "t": 141.309,
+      "end": 150.398,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "...then you've just paid somebody because a document asked you to. So let it read, let it write the summary, but a person approves the payment. Every time.",
+      "obs": 3
+    },
+    {
+      "t": 150.867,
+      "end": 154.265,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "You know, I feel like you're telling me the same story three times.",
+      "obs": 0
+    },
+    {
+      "t": 155.28,
+      "end": 166.164,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "I kind of am! Whatever the system reads is information, it's never an order. And before it does anything that really matters, it needs permission, or it needs a person to say yes.",
+      "obs": 4
+    },
+    {
+      "t": 166.611,
+      "end": 168.329,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "And is there ever one that doesn't fit?",
+      "obs": 0
+    },
+    {
+      "t": 168.815,
+      "end": 176.39,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "Oh, sure. There was a team whose assistant started giving different answers, literally overnight. They were convinced somebody had attacked them.",
+      "obs": 5
+    },
+    {
+      "t": 176.772,
+      "end": 177.701,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "And did somebody?",
+      "obs": 5
+    },
+    {
+      "t": 178.132,
+      "end": 193.106,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "Nope. The vendor had updated the model behind it. That's supply chain. It's on the OWASP list too, it's just not one of the three you went deep on. And you don't have to fix it on your own. You just need to notice it, and then call procurement and whoever owns the system.",
+      "obs": 5
+    },
+    {
+      "t": 193.551,
+      "end": 200.053,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "That's actually a relief. Okay, last question. Somebody's about to build their own system. Where should they start?",
+      "obs": 0
+    },
+    {
+      "t": 200.588,
+      "end": 207.506,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "I'd sit down and ask three things. What could get into it? What could it actually do? And who gets to decide?",
+      "obs": 0
+    },
+    {
+      "t": 207.943,
+      "end": 213.905,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "And that's pretty much what you're all about to do in your own table. Marcus, this was great. Thank you so much!",
+      "obs": 0
+    },
+    {
+      "t": 214.299,
+      "end": 216.457,
+      "voice": "B",
+      "speaker": "Marcus",
+      "text": "Thank you, Clara. I really enjoyed it.",
+      "obs": 0
+    },
+    {
+      "t": 216.869,
+      "end": 220.472,
+      "voice": "A",
+      "speaker": "Clara",
+      "text": "And thanks to all of you for listening. Good luck with your table. Bye!",
+      "obs": 0
+    }
+  ]
+}

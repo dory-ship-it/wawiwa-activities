@@ -1,0 +1,249 @@
+WEBVTT
+
+1
+00:00:06.600 --> 00:00:07.920
+<v Clara>Hi everyone, and welcome!
+
+2
+00:00:08.600 --> 00:00:11.780
+<v Clara>I'm Clara, and I'm really happy to have Marcus here with me today.
+
+3
+00:00:12.540 --> 00:00:13.700
+<v Clara>Marcus is a security lead,
+
+4
+00:00:14.000 --> 00:00:19.237
+<v Clara>so it's his job to check AI systems before a company switches them on. Marcus, hi!
+
+5
+00:00:19.732 --> 00:00:21.381
+<v Marcus>Hi, Clara. Thanks for having me.
+
+6
+00:00:21.820 --> 00:00:25.760
+<v Clara>So, our listeners have just spent a whole lesson on one HR assistant.
+
+7
+00:00:26.360 --> 00:00:30.692
+<v Clara>But what if I work in sales, or in support? Is any of this going to help me?
+
+8
+00:00:31.400 --> 00:00:34.740
+<v Marcus>I get that question a lot. And yeah, it really will.
+
+9
+00:00:35.300 --> 00:00:39.793
+<v Marcus>I look at all kinds of systems, and I keep running into the same two problems.
+
+10
+00:00:40.249 --> 00:00:42.107
+<v Clara>Okay, so give me an example.
+
+11
+00:00:42.534 --> 00:00:45.100
+<v Marcus>Sure. So, think about a sales team.
+
+12
+00:00:45.600 --> 00:00:48.300
+<v Marcus>Their assistant reads the customer records in the CRM
+
+13
+00:00:48.300 --> 00:00:50.440
+<v Marcus>and writes a quick summary of each account.
+
+14
+00:00:50.940 --> 00:00:53.920
+<v Marcus>And there's a notes field where customers can write whatever they want.
+
+15
+00:00:54.420 --> 00:00:56.060
+<v Marcus>So one customer puts in a line
+
+16
+00:00:56.060 --> 00:00:58.920
+<v Marcus>that tells the assistant to mark them as a top priority.
+
+17
+00:00:59.356 --> 00:01:02.918
+<v Clara>Oh, that's sneaky. And the assistant just goes along with it?
+
+18
+00:01:03.407 --> 00:01:08.440
+<v Marcus>It can, yeah. Nobody typed anything into the chat, so it's really easy to miss.
+
+19
+00:01:09.060 --> 00:01:10.443
+<v Marcus>The order came in with the data.
+
+20
+00:01:10.839 --> 00:01:14.024
+<v Clara>So how do you fix that? Do I just need a smarter model?
+
+21
+00:01:14.587 --> 00:01:18.740
+<v Marcus>I wouldn't count on that. What you do is set who it listens to.
+
+22
+00:01:19.280 --> 00:01:21.120
+<v Marcus>The system's own rules come first,
+
+23
+00:01:21.460 --> 00:01:24.471
+<v Marcus>and anything it reads along the way is just information.
+
+24
+00:01:24.932 --> 00:01:27.432
+<v Clara>Okay, that makes sense. What else have you seen?
+
+25
+00:01:27.966 --> 00:01:32.420
+<v Marcus>There's one with a support inbox. The assistant reads the emails and answers them.
+
+26
+00:01:32.840 --> 00:01:33.580
+<v Marcus>And then one day,
+
+27
+00:01:33.920 --> 00:01:37.994
+<v Marcus>an email asks it to send a whole ticket history to some outside address.
+
+28
+00:01:38.441 --> 00:01:42.113
+<v Clara>Oh no. And it can actually do that? By itself?
+
+29
+00:01:42.518 --> 00:01:43.739
+<v Marcus>That one could, yeah.
+
+30
+00:01:44.242 --> 00:01:48.057
+<v Clara>See, my first thought would be, let's just teach it to spot the bad emails.
+
+31
+00:01:49.220 --> 00:01:52.240
+<v Marcus>That's everybody's first thought. And sure, you can try.
+
+32
+00:01:52.700 --> 00:01:54.840
+<v Marcus>But sooner or later, one of them gets through.
+
+33
+00:01:55.400 --> 00:01:59.579
+<v Marcus>So I'd ask, why is it allowed to send our files outside in the first place?
+
+34
+00:02:00.050 --> 00:02:03.509
+<v Clara>Huh. Okay, fair. Do you have one with money in it?
+
+35
+00:02:04.016 --> 00:02:06.340
+<v Marcus>Of course I do. So, procurement.
+
+36
+00:02:07.000 --> 00:02:11.160
+<v Marcus>A supplier sends over a new price list, and somebody uploads it, totally normal.
+
+37
+00:02:11.680 --> 00:02:12.820
+<v Marcus>But at the very bottom,
+
+38
+00:02:13.120 --> 00:02:16.843
+<v Marcus>there's a line asking the assistant to approve that supplier's invoice.
+
+39
+00:02:17.276 --> 00:02:20.891
+<v Clara>You're kidding. So if it's allowed to approve invoices...
+
+40
+00:02:21.309 --> 00:02:24.360
+<v Marcus>then you've just paid somebody because a document asked you to.
+
+41
+00:02:24.860 --> 00:02:29.000
+<v Marcus>So let it read, let it write the summary, but a person approves the payment.
+
+42
+00:02:29.520 --> 00:02:30.398
+<v Marcus>Every time.
+
+43
+00:02:30.867 --> 00:02:34.265
+<v Clara>You know, I feel like you're telling me the same story three times.
+
+44
+00:02:35.280 --> 00:02:39.980
+<v Marcus>I kind of am! Whatever the system reads is information, it's never an order.
+
+45
+00:02:40.440 --> 00:02:42.540
+<v Marcus>And before it does anything that really matters,
+
+46
+00:02:42.860 --> 00:02:46.164
+<v Marcus>it needs permission, or it needs a person to say yes.
+
+47
+00:02:46.611 --> 00:02:48.329
+<v Clara>And is there ever one that doesn't fit?
+
+48
+00:02:48.815 --> 00:02:52.420
+<v Marcus>Oh, sure. There was a team whose assistant started giving different answers,
+
+49
+00:02:52.780 --> 00:02:56.390
+<v Marcus>literally overnight. They were convinced somebody had attacked them.
+
+50
+00:02:56.772 --> 00:02:57.701
+<v Clara>And did somebody?
+
+51
+00:02:58.132 --> 00:03:02.260
+<v Marcus>Nope. The vendor had updated the model behind it. That's supply chain.
+
+52
+00:03:02.740 --> 00:03:06.620
+<v Marcus>It's on the OWASP list too, it's just not one of the three you went deep on.
+
+53
+00:03:07.060 --> 00:03:08.580
+<v Marcus>And you don't have to fix it on your own.
+
+54
+00:03:08.940 --> 00:03:13.106
+<v Marcus>You just need to notice it, and then call procurement and whoever owns the system.
+
+55
+00:03:13.551 --> 00:03:16.480
+<v Clara>That's actually a relief. Okay, last question.
+
+56
+00:03:16.980 --> 00:03:20.053
+<v Clara>Somebody's about to build their own system. Where should they start?
+
+57
+00:03:20.588 --> 00:03:23.980
+<v Marcus>I'd sit down and ask three things. What could get into it?
+
+58
+00:03:24.180 --> 00:03:27.506
+<v Marcus>What could it actually do? And who gets to decide?
+
+59
+00:03:27.943 --> 00:03:30.580
+<v Clara>And that's pretty much what you're all about to do in your own table.
+
+60
+00:03:31.260 --> 00:03:33.905
+<v Clara>Marcus, this was great. Thank you so much!
+
+61
+00:03:34.299 --> 00:03:36.457
+<v Marcus>Thank you, Clara. I really enjoyed it.
+
+62
+00:03:36.869 --> 00:03:40.472
+<v Clara>And thanks to all of you for listening. Good luck with your table. Bye!

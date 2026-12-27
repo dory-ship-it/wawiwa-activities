@@ -2,7 +2,7 @@
 // approved the same day, planning/shots-refresh/). Each is a real place with one obvious action and few words:
 //   assistant (A1)  for one minute the learner is the HR assistant: a letter comes line by line, do it or only read it; the
 //                   last line is an order. Then the learner sets the limit the assistant never had.
-//   doors (B1)      the building at night: the front door (an employee types it) and the service door (a file carries it in).
+//   doors (B1)      two photos: the front door (an employee types it) and the side door (a file carries it in).
 //   nameIt (E1)     three things that went wrong, shown as they happened; each gets the name security teams use for it.
 //   gates (F4)      a corridor of four gates: an attempt comes, the learner shuts the gate that stops it. First the HR case,
 //                   whose table row writes itself, then other fields (the scored item, with its personal-path variants).
@@ -11,8 +11,8 @@
 // On a photo everything stands on photo points (1280 x 720, the photo covering the stage), placed on the photo as it is
 // drawn now, so a ring stays on a face in any window (the kit's voices does the same).
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h, reducedMotion } from '../src/util.js?v=7a1bf5f8';
-import { icon } from '../src/icons.js?v=7a1bf5f8';
+import { h, reducedMotion } from '../src/util.js?v=89652c03';
+import { icon } from '../src/icons.js?v=89652c03';
 
 export const still = (ctx) => reducedMotion() || ctx.revisit;
 export const wait = (ctx, ms) => (still(ctx) ? 0 : ms);
@@ -60,9 +60,23 @@ export function scene(ctx, name, { action = null } = {}) {
   const finish = (user) => { ctx.complete(); ctx.unlockNext({ focus: user === true }); };
   return { root, head, pin, picture, xy, measure, finish, box: () => box, off: () => window.removeEventListener('resize', measure) };
 }
+// a photo beside the exercise: decoration, so a background and not an image with words
+export const still_ = (src, cls) => { const e = h('div', { class: 'm-sc-photo ' + cls, 'aria-hidden': 'true' }); e.style.backgroundImage = `url("${src}")`; return e; };
 export const button = (label, cls, onClick, ic = null) => { const b = h('button', { class: 'm-sc-btn ' + (cls || ''), type: 'button' }, ic ? icon(ic, { size: 20 }) : null, h('span', {}, label)); b.addEventListener('click', onClick); return b; };
 // after a "next" button inside the screen goes away: the keyboard goes to the first choice; after a mouse the focus rests on the
 // card, so that no choice looks picked
+// the demo hand of these screens (INT-08): each interaction has its own type, so the hand plays once on arrival. Where the
+// choice is the learner's to make, it sweeps along all the choices and past the last one: it never stops on an answer.
+export const ghostPoint = (ctx, type, ...els) => { if (!ctx.revisit) ctx.ghost({ type, steps: () => els.map((el) => ({ el, tap: () => {}, hold: 900 })), restore: () => {} }); };
+export const sweepSteps = (els) => {
+  const box = () => { const r = els.map((el) => el.getBoundingClientRect()), a = r[0], b = r[r.length - 1]; return { a, b, row: Math.abs(b.left - a.left) > Math.abs(b.top - a.top) }; };
+  return [
+    { point: () => { const { a, row } = box(); return row ? { x: a.left + a.width * 0.2, y: a.top + a.height * 0.6 } : { x: a.right - a.width * 0.12, y: a.top + 4 }; }, sweep: true, hold: 60 },
+    { point: () => { const { b, row } = box(); return row ? { x: b.right + 10, y: b.top + b.height * 0.6 } : { x: b.right - b.width * 0.12, y: b.bottom + 14 }; }, sweep: true, slow: true, hold: 900 },
+  ];
+};
+export const ghostSweep = (ctx, type, els, then = []) => { if (!ctx.revisit) ctx.ghost({ type, steps: () => [...sweepSteps(els()), ...then.map((el) => ({ el, tap: () => {}, hold: 900 }))], restore: () => {} }); };
+
 export const goOn = (e, card, first) => { if (e.detail === 0) first.focus({ preventScroll: true }); else { card.tabIndex = -1; card.focus({ preventScroll: true }); } };
 
 /* ---------------------------------------------------------------- assistant (A1) ---------------------------------- */
@@ -78,7 +92,7 @@ export const assistant = {
     const lines = S.lines.map((l) => h('li', { class: 'm-as-line', dataset: { state: 'wait', hot: String(!!l.hot) } }, h('span', {}, l.text), h('b', { class: 'm-as-tag' })));
     const letter = h('section', { class: 'm-as-letter', 'aria-label': S.from, 'aria-live': 'polite' }, rule, h('p', { class: 'm-as-from' }, S.from), h('ol', {}, lines));
     const desk = h('div', { class: 'm-as-desk' }, letter);
-    Z.root.append(desk);
+    Z.root.append(desk, still_(S.picture, 'm-as-pic'));
     let i = did.length;
     const tag = (k, how) => { lines[k].dataset.state = 'past'; lines[k].dataset.did = how; lines[k].querySelector('b').textContent = how === 'do' ? S.tags.do : S.tags.read; };
     const answer = h('div', { class: 'm-as-answer', role: 'group', 'aria-label': S.lead });
@@ -115,58 +129,51 @@ export const assistant = {
       setTimeout(() => Z.finish(user), user ? wait(ctx, 900) : 0);
     }
     if (ctx.revisit || ctx.flags.get('set')) { lines.forEach((_, k) => tag(k, 'read')); limit(false); }
-    else { did.forEach((how, k) => tag(k, how)); if (i >= S.lines.length) end(false); else show(false); }
+    else { did.forEach((how, k) => tag(k, how)); if (i >= S.lines.length) end(false); else { show(false); if (!i) ghostSweep(ctx, 'assistant', () => [...answer.children]); } }
     return { unmount: Z.off };
   },
 };
 
 /* ---------------------------------------------------------------- doors (B1) -------------------------------------- */
+// two photos, two doors (Noy, 24 Dec 2026: on one dark photo of the building nobody saw two doors); the words stand under each
 export const doors = {
   scene: () => 'focus',
   ground: () => ({ kind: 'dots' }),
-  words: (S, { opt }) => [S.instruction, S.lead, ...opt([...S.doors.flatMap((d) => [d.name, d.what, d.title, d.text]), S.more, ...S.channels.flatMap((c) => [c.name, c.text])])],
+  words: (S, { opt }) => [S.instruction, S.lead, ...opt([...S.doors.flatMap((d) => [d.name, d.what, d.title, d.text]), S.open, S.more, S.waysTitle, ...S.channels.flatMap((c) => [c.name, c.text])])],
   mount(ctx) {
     const S = ctx.screen;
     const Z = scene(ctx, 'doors', { action: S.lead });
-    Z.picture(S.picture, 64, 204, 1152, 433);
     const open = new Set(ctx.revisit ? S.doors.map((d) => d.id) : ctx.flags.get('p') || []);
     let all = ctx.revisit || !!ctx.flags.get('ring');
-    const at = { front: { x: 160, y: 250, w: 382, h: 266, lx: 350 }, service: { x: 772, y: 316, w: 192, h: 220, lx: 868 } };
-    const hits = []; // the drawn doors open too, with the mouse (the button under each is the way for everyone)
     const parts = S.doors.map((d) => {
-      const g = at[d.id];
-      const glow = Z.pin(h('span', { class: 'm-dr-glow', 'aria-hidden': 'true' }), g.x, g.y, g.w, g.h);
-      const btn = h('button', { class: 'm-dr-door', type: 'button', dataset: { id: d.id } }, h('b', {}, d.name), h('span', {}, d.what));
-      Z.pin(btn, g.lx, 532);
-      const card = h('div', { class: 'm-dr-card', dataset: { id: d.id }, 'aria-live': 'polite' });
-      Z.pin(card, g.lx, d.id === 'front' ? 268 : 236);
+      const btn = button(S.open, 'm-sc-main m-dr-door', () => press(), null); btn.dataset.id = d.id; btn.setAttribute('aria-label', `${S.open}: ${d.name}`);
+      const pic = still_(d.picture, 'm-dr-pic'); pic.append(h('i', {}, icon(d.id === 'front' ? 'person' : 'document', { size: 34 })));
+      pic.addEventListener('click', () => { if (!open.has(d.id)) press(); }); // (the photo opens too, with the mouse; the button is the way for everyone)
+      const said = h('div', { class: 'm-dr-said' });
+      const el = h('section', { class: 'm-dr-card', dataset: { id: d.id }, 'aria-live': 'polite' }, pic, h('div', { class: 'm-dr-body' }, said, btn));
       const paint = (user) => {
-        const on = open.has(d.id); btn.dataset.open = String(on); glow.dataset.open = String(on);
-        if (on && !card.firstChild) card.append(h('p', { class: 'm-dr-in' }, icon(d.id === 'front' ? 'person' : 'document', { size: 22 }), h('span', {}, d.text)), h('p', { class: 'm-dr-title' }, d.title));
-        card.hidden = !on; card.dataset.play = String(!!user);
+        const on = open.has(d.id); el.dataset.open = String(on); el.dataset.play = String(!!user); btn.hidden = on;
+        said.replaceChildren(h('p', { class: 'm-dr-name' }, h('b', {}, d.name), h('span', {}, d.what)), ...(on ? [h('p', { class: 'm-dr-title' }, d.title), h('p', { class: 'm-dr-in' }, d.text)] : []));
       };
-      const press = () => { open.add(d.id); if (!ctx.revisit) ctx.flags.set('p', [...open]); paint(true); step(); };
-      btn.addEventListener('click', press); hits.push([glow, press]);
+      const press = () => { open.add(d.id); if (!ctx.revisit) ctx.flags.set('p', [...open]); paint(true); step(); parts.find((x) => !open.has(x.id))?.btn.focus({ preventScroll: true }); };
       paint(false);
-      return { btn };
+      return { id: d.id, btn, el };
     });
     const more = button(S.more, 'm-sc-main m-dr-more', () => { all = true; if (!ctx.revisit) ctx.flags.set('ring', 1); step(true); }, null);
     more.append(icon('arrow-right', { size: 18 }));
-    const list = h('ul', { class: 'm-dr-ways' }, S.channels.map((c) => h('li', {}, h('b', {}, icon(c.icon || 'document', { size: 20 }), h('span', {}, c.name)), h('p', {}, c.text))));
-    Z.pin(more, 606, 532); Z.pin(list, 972, 214);
-    const over = (e) => (e.target.closest('button, .m-dr-card, .m-dr-ways, .m-sc-head') ? null : hits.find(([g]) => { const r = g.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; }));
-    const main = ctx.zones.main;
-    const click = (e) => over(e)?.[1](), move = (e) => { main.style.cursor = over(e) ? 'pointer' : ''; };
-    main.addEventListener('click', click); main.addEventListener('pointermove', move);
+    const list = h('section', { class: 'm-dr-ways' }, h('h2', {}, S.waysTitle), h('ul', {}, S.channels.map((c) => h('li', {}, h('b', {}, icon(c.icon || 'document', { size: 22 }), h('span', {}, c.name)), h('p', {}, c.text)))));
+    parts[1].el.querySelector('.m-dr-body').append(more);
+    Z.root.append(h('div', { class: 'm-dr' }, parts.map((x) => x.el), list));
     function step(user) {
       const both = open.size === S.doors.length;
       Z.root.dataset.all = String(all); Z.root.dataset.play = String(!!user);
       more.hidden = !both || all; list.hidden = !all;
+      if (both && !all && !ctx.revisit) more.focus({ preventScroll: true });
       if (all) Z.finish(user); else ctx.need(both ? S.needMore : S.need);
     }
     step();
-    if (!ctx.revisit && open.size === 0) ctx.ghost({ type: 'open', steps: () => [{ el: parts[0].btn, tap: () => {}, hold: 900 }], restore: () => {} });
-    return { unmount() { main.removeEventListener('click', click); main.removeEventListener('pointermove', move); main.style.cursor = ''; Z.off(); } };
+    if (!ctx.revisit && open.size === 0) ctx.ghost({ type: 'doors', steps: () => [{ el: parts[0].btn, tap: () => {}, hold: 900 }], restore: () => {} });
+    return { unmount: Z.off };
   },
 };
 
@@ -214,8 +221,8 @@ export const nameIt = {
     S.names.forEach((n) => { const b = button(n.label, 'm-ni-name', () => pick(n.id, b)); b.dataset.id = n.id; names.append(b); });
     function pick(id, b) {
       const m = S.moments[done];
-      if (id !== m.answer) { say.textContent = m.near[id]; b.dataset.no = 'true'; setTimeout(() => { b.dataset.no = 'false'; }, 700); return; }
-      say.textContent = '';
+      if (id !== m.answer) { names.querySelectorAll('button').forEach((x) => { x.dataset.no = 'false'; }); void b.offsetWidth; b.dataset.no = 'true'; say.dataset.state = 'no'; say.replaceChildren(h('b', {}, S.no), h('span', {}, m.near[id])); return; } // (the wrong pick stays marked until the next one)
+      say.replaceChildren(); say.dataset.state = ''; names.querySelectorAll('button').forEach((x) => { x.dataset.no = 'false'; });
       done++; if (!ctx.revisit) ctx.flags.set('n', done);
       paint(done - 1);
       names.querySelector('button:not([hidden])')?.focus({ preventScroll: true });
@@ -233,6 +240,7 @@ export const nameIt = {
       if (all) Z.finish(just >= 0); else ctx.need(S.need);
     }
     paint();
+    if (!done) ghostSweep(ctx, 'name', () => [...names.children]);
     return { unmount: Z.off };
   },
 };
@@ -240,8 +248,8 @@ export const nameIt = {
 /* ---------------------------------------------------------------- gates (F4) -------------------------------------- */
 // the four gates on the photo: the opening (the glass that lights when it shuts), the hit area, the label's place
 const GATES = [
-  { poly: [168, 203, 326, 196, 326, 529, 168, 552], hit: [130, 150, 230, 376], tag: [248, 96, 176], stop: [196, 400], mid: [252, 388], size: 1 },
-  { poly: [385, 228, 524, 224, 524, 542, 385, 542], hit: [384, 193, 178, 333], tag: [458, 148, 176], stop: [398, 392], mid: [455, 386], size: 0.86 },
+  { poly: [168, 203, 326, 196, 326, 529, 168, 552], hit: [130, 150, 230, 376], tag: [248, 90, 194], stop: [196, 400], mid: [252, 388], size: 1 },
+  { poly: [385, 228, 524, 224, 524, 542, 385, 542], hit: [384, 193, 178, 333], tag: [456, 146, 186], stop: [398, 392], mid: [455, 386], size: 0.86 },
   { poly: [563, 246, 640, 245, 640, 520, 563, 528], hit: [563, 220, 106, 306], tag: [606, 138, 104], stop: [560, 384], mid: [603, 382], size: 0.7 },
   { poly: [672, 262, 728, 262, 728, 500, 672, 505], hit: [671, 239, 86, 280], tag: [716, 170, 104], stop: [668, 380], mid: [702, 378], size: 0.6 },
 ];
@@ -269,7 +277,7 @@ export const gates = {
       Z.pin(b, ...g.hit);
       const tag = h('span', { class: 'm-gt-tag', 'aria-hidden': 'true' }, o.label);
       Z.pin(tag, g.tag[0], g.tag[1]); tag.style.setProperty('--w', g.tag[2] + 'px');
-      b.addEventListener('click', () => shut(i));
+      b.addEventListener('click', () => shut(i)); tag.addEventListener('click', () => shut(i)); // (the name closes its gate too)
       const light = (on) => { tag.dataset.over = String(on); glass[i].dataset.over = String(on); };
       b.addEventListener('pointerenter', () => light(true)); b.addEventListener('pointerleave', () => light(false));
       b.addEventListener('focus', () => light(true)); b.addEventListener('blur', () => light(false));
@@ -360,7 +368,7 @@ export const gates = {
       glass[i].dataset.shut = 'true'; glass[i].dataset.ok = 'true'; btns[i].tag.dataset.shut = 'true'; btns[i].tag.dataset.ok = 'true';
       fb.dataset.state = 'right'; fb.replaceChildren(h('p', {}, rounds[k].right), h('p', { class: 'm-gt-end' }, S.end));
       Z.finish();
-    } else show();
+    } else { show(); if (!k) ghostSweep(ctx, 'gates', () => btns.map((b) => b.b)); }
     return { unmount() { run++; Z.off(); } };
   },
 };
@@ -402,7 +410,7 @@ export const room = {
       seats.forEach((x, j) => { x.dataset.state = j === i ? (ok ? 'right' : 'no') : ''; });
       if (!ok) { says(i, S.notMe.replace('{about}', p.about), 'no'); return; }
       solved = true;
-      says(i, L.ask, 'right');
+      says(i, `${S.mine} ${L.ask}`, 'right');
       const last = k === n - 1;
       if (last) {
         const by = Object.fromEntries(S.people.map((x) => [x.id, x.n]));
@@ -423,9 +431,9 @@ export const room = {
     }
     if (k >= n) {
       k = n - 1; show(); solved = true;
-      const i = S.people.findIndex((p) => p.id === S.cards[k].who); seats[i].dataset.state = 'right'; says(i, S.cards[k].ask, 'right');
+      const i = S.people.findIndex((p) => p.id === S.cards[k].who); seats[i].dataset.state = 'right'; says(i, `${S.mine} ${S.cards[k].ask}`, 'right');
       foot.replaceChildren(h('b', { class: 'm-rm-end' }, S.end)); Z.finish();
-    } else show();
+    } else { show(); if (!k) ghostSweep(ctx, 'room', () => seats); }
     return { unmount: Z.off };
   },
 };

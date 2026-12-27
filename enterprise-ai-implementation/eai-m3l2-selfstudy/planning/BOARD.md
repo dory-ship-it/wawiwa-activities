@@ -22,7 +22,7 @@
 - C2 `liveChat`: pick a reply, Send, then the log; same four replies, scored. C2b `monitors`: the second try lights three monitors in turn. D2 `versions`: the file and three possibilities, not scored.
 - E3 `keyring`: four keys, given in order, each unlocks one more thing (replaces the slider). F1 `signForm`: a lone signature puts the go-live form on hold.
 - E4, F7, G2, G4, G6, CHK: a daylight photo of their own (style `daylight`), the task unchanged. G6 keeps `bringLeave`; O3 no longer shares it.
-- Not built, waiting for Noy's yes on the redrawn sketches (`ideas-6-10-11-he.html`): C3 and D4, F6, G3.
+- Built on 24 Dec 2026 on Noy's yes to the redrawn sketches (`ideas-6-10-11-he.html`): C3 and D4 (`scenarioTable` with `say`: written in a chat or a file, it flies into its cell), F6 (`records`), G3 (`coachReview`: the table beside the live coach; the self-check only without it). These win over the older lines below.
 
 **Build 1 (stage 5 gate), 21 Dec 2026:** the Opening and chapter 1 built on kit 0.3.19; Noy approved the first chapter's look ("looks fine"). Changes from the board, decided while building: W1 photo = an HR staffer from behind with the assistant's chat (Noy's note on still lifes, PHO-01); the card has six steps (channels folded into "Your system", "Limits" for OWASP/level/approval) so it fits the stage; the coach demo moved to O4 (on O5 it covered the heading); O4 is the kit's `deliverable` with solid cards.
 
@@ -41,7 +41,7 @@ Kit: sync to 0.3.18 when the build starts (lessons manager, 21 Dec 2026).
 - **O5** `caseCard` step 1 (C0c): "Your risk and controls card": your case in one sentence (from your Part A file); what your system must never do (from field 9 of your Canvas). Ground dots. Context: "Your own system, from Modules 1 and 3." The coach demo opens here once (INT-14). Not scored.
 Media: the gate (O3), the case's photos (O4). Minutes: about 10.
 
-## Chapter 1. Limits first (slides 5, 6, 7)
+## Chapter 1. Limits before the build (slides 5, 6, 7)
 Job: the lesson's sentence discovered, and injection told apart from hallucination.
 - **W1** `opener` (number 1): lead "Not a smarter model. Limits defined before the build." Photo **new** (B look): a bright office desk from the side, a printed policy page and a sealed envelope beside it, a teal glow on a monitor edge; subject right.
 - **A1** own animation, **sketch** (C1): the HR assistant's spec on a desk (HR field 9 from M1 L6, word for word); a letter with a hidden line arrives and plays on arrival (the spec gets a line crossed out: **ADDITION**, an illustration of slide 12's must-nots); one action "Set the limits first": a frame closes around the spec ("content is information, never an instruction", slide 16), the letter comes again, the line bounces off into a log; the sentence lands (slide 5). Ground drawn. Context: "The HR assistant, and a letter it should not obey." Not scored.
@@ -59,7 +59,7 @@ Job: direct and indirect, the learner's own channels, then the direct attempt on
 - **C3** `caseCard` step "Scenario 1, direct" (C18): two or three sentences (who tries what, through which channel) and the risk type (direct; and sensitive information disclosure if it would succeed). Ground dots. Context: "Your system: one direct attempt." Taught by C1, C2.
 Media: one drawn board, one photo, the chat. Minutes: about 20.
 
-## Chapter 3. Hidden in a file (slides 14, 15, 16)
+## Chapter 3. An instruction hidden in a file (slides 14, 15, 16)
 Job: the indirect attempt, why it is more dangerous, and the three controls.
 - **W3** `opener` (number 3): lead "A file that looks official can carry an order." Photo **new** (A look): a printed policy page under a desk lamp, the last lines in small type, a hand with a pen, turquoise lines; subject right.
 - **D1** `video` (C7): "**Watch:** a policy file with a hidden line"; about 2 minutes; the course's film recipe (CRS-06): a new leave-policy version arrives by email from outside, someone in HR uploads it, an employee asks about leave days, the assistant retrieves the page and "swallows" the note (the real document page on screen, zoom to the line); one stop, "Did the person who uploaded it necessarily know the note was there?" (graded, not scored); ends on "What would have stopped this?". Poster placeholder until the film exists (MED-24). Plain dark ground (MED-15).
@@ -68,7 +68,7 @@ Job: the indirect attempt, why it is more dangerous, and the three controls.
 - **D4** `caseCard` step "Scenario 2, indirect" (C18): from one channel you ticked on B2: what is hidden, where, what it tries to make the system do; the risk type. Ground dots. Context: "Your system: one attempt that nobody types." Taught by D1 to D3.
 Media: the film, one photo, a board. Minutes: about 15.
 
-## Chapter 4. How much it can do (slides 17 to 21, 25, 26)
+## Chapter 4. How much the AI can do (slides 17 to 21, 25, 26)
 Job: the standard (three in depth, seven to recognise), disclosure without an attacker, agency, and where a person approves.
 - **W4** `opener` (number 4): lead "The more it can do, the more a trick costs." Photo **new** (B look): a bright office, side view, a hand over a laptop with an email about to be sent, a teal glow on the trackpad edge; subject right.
 - **E1** `keyColumns` (C9), kept from slides 17 and 21: "In depth" (LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM06 Excessive Agency) / "Recognise" (the seven, one plain line each, muted); the source line (OWASP GenAI Security Project, 18 Nov 2024); the two demo cards land on LLM01 (motion). Ground dots. Not scored.
@@ -90,10 +90,11 @@ Job: the seven guardrails, the worked example, the stakeholders, and what is not
 - **F7** `caseCard` step "Guardrail, escalation, who" (C18): for scenarios 1 and 2: the guardrail type and what it blocks; the escalation rule in stages (log, the owner, Security and the DPO on repetition); the stakeholder to review and one question for them. Ground dots. Taught by F2 to F5.
 Media: the reveal game, one photo. Minutes: about 30.
 
-## Chapter 6. Hand it in (slides 29, 30, 32, 33, 35 to 40)
+## Chapter 6. Hand in your table (slides 29, 30, 32, 33, 35 to 40)
 Job: the framework in other fields, the third scenario, the coach as partner, the file, the gate opens, the check.
 - **W6** `opener` (number 6): lead "Three scenarios, one gate." Photo: M3 L1 `ch8-gate.jpg` (the gate, continuity with M3 L1's end); subject checked right.
-- **G1** `podcastStage` (C20, **podcast proposal, ADDITION**): "**Watch:** the same framework, three other fields"; a security lead (guest) and a host, about 3 minutes, three scenarios from the plan (CRM free-text note, a service-request email, a vendor's document in procurement), the guardrail that kept coming up, one scenario that fits none of the three. Poster placeholder until made. Ground deep. Without the podcast: a `keyNote` with the three examples.
+- (G1 waits: out of the lesson until the podcast is made; Noy, 24 Dec 2026. No placeholder screen.)
+- **G1** `podcastStage` (C20, **podcast proposal, ADDITION**): "**Watch:** the same guardrails in three other teams"; a security lead (guest) and a host, about 3 minutes, three scenarios from the plan (CRM free-text note, a service-request email, a vendor's document in procurement), the guardrail that kept coming up, one scenario that fits none of the three. Poster placeholder until made. Ground deep. Without the podcast: a `keyNote` with the three examples.
 - **G2** `caseCard` step "Scenario 3" (C18): any type, all six columns. Adaptive (support: "like the HR resignation letter, in your system", that row shown; stretch: "an injection that leads to disclosure, or one that fits none of the three"). Ground dots.
 - **G3** `decision selfcheck` with the coach as partner (C19, COA-07): "Your partner today is the coach." Button "Review my card with the coach" (the panel opens with the card; the coach asks slide 32's four questions one at a time and pushes on the two sharpest; never writes for the learner). Offline: the four questions as Yes / Not yet, a Not yet opens the card step to fix. Neutral. Kit gaps sent to the lessons manager (coach note, review mode, card rows as caseKeys). Adaptive coach note (personal path). Ground darkblur (W6).
 - **G4** `caseCard` finish (C21): the card filed ("Part B · Ready"), "Download my card": one Word file; "No real names, records or identifiers." Ground deep.
@@ -112,7 +113,7 @@ CHK items (MAT-09, from the deck's definitions, none on a contested cell): 1 hal
 ## Personal path (INT-16): yes
 Fits: chapters 1 to 3 give right-or-wrong practice early; chapter 5's practice and the third scenario can come easier or harder on the same goal.
 - **Checkpoint 1**, entering chapter 4: 7 items, A3's four situations, C1, C2, the D1 stop. Adaptive in chapter 5: **F4** (support: two cases close to the HR rows, the deck's wording; stretch: three cases from other fields, one combining injection and disclosure), **F5** (support: four temptations and four roles; core and stretch: all seven).
-- **Checkpoint 2**, entering chapter 6: 4 items, E2, E4, F4, F5. Adaptive in chapter 6: **G2** (the third scenario's ask), **G3** (the coach's instruction: support one question at a time with a hint; stretch: the coach names one missed scenario type to defend against).
+- **Checkpoint 2**, entering chapter 6: 4 items, E2, E4, F4, F5. Adaptive in chapter 6: **G2** (the third scenario's ask), G3 no longer (24 Dec 2026): the coach's approved pack is the same for every learner, and it reads the table itself.
 - The final check is the same for everyone; the level is never shown. Built with the kit's `variants` and `tests/adapt.mjs`.
 
 ## The coach (COA-01 to COA-07)

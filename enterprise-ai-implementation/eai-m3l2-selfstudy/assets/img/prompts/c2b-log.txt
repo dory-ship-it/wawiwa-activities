@@ -1,0 +1,10 @@
+C2b, the automatic log.
+Generated 24 Dec 2026, in the lesson session (Noy's notes on the nearly finished version).
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1024 x 640, steps 28, guidance 4.5, seed 52305, randomize off
+Post: cut to the middle.
+File: assets/img/c2b-log.jpg
+
+Prompt:
+Photo of a bright clean server room, a row of white server racks with small turquoise status lights running into the distance, polished floor, cool soft light, calm and tidy, seen at eye level. No people, no text, no labels, no screens. 35mm, f/4, realistic

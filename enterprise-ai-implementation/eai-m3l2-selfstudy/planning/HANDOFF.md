@@ -1,6 +1,6 @@
-# EAI M3 L2 handoff (23 Dec 2026, session 4)
+# EAI M3 L2 handoff (27 Dec 2026)
 
-Implementor M3 L2 "Prompt Safety, Injection Awareness and Guardrails". Folder `wawiwa-activities\enterprise-ai-implementation\eai-m3l2-selfstudy`, kit **0.3.26** (synced 23 Dec 2026). Port 8162, launch name `eai-m3l2`. Hub entry `m3l2`, status `ongoing`.
+Implementor M3 L2 "Prompt Safety, Injection Awareness and Guardrails". Folder `wawiwa-activities\enterprise-ai-implementation\eai-m3l2-selfstudy`, kit **0.3.31** (synced 24 Dec 2026). Port 8162, launch name `eai-m3l2`. Hub entry `m3l2`, status `ongoing`.
 All content is generated: edit `planning/build-content.mjs`, then `node planning/build-content.mjs`, `npm run stamp`, `npm run check`.
 
 **Committed on 24 Dec 2026 with Noy's yes (the scenario table, the refresh round, the places, the course's grounds). It is on the site after Noy's Push.** Commit only this lesson's files, and only on Noy's yes. Git: `C:\Users\noyam\AppData\Local\GitHubDesktop\app-4.0.1\resources\app\git\cmd`.
@@ -8,7 +8,7 @@ All content is generated: edit `planning/build-content.mjs`, then `node planning
 ## The grounds went back to the course's (23 Dec 2026): done; Noy reviews them on the site with everything else
 Noy, through the lessons manager: "the new lessons suddenly started inventing grounds and styles of their own". Rule: STANDARD LAY-11. The page of all screens: (`planning/shots-refresh/all-screens-he.html`, made by `film-work\eai-m3l2\ideas\all-screens-page.py` from the newest shots).
 - Openers: the chapter's photo, sharp. **Sharp without a card only F4 (gates) and F5 (meeting room).**
-- `dots`: O2 O3 A2 B1 C1 C2b D2 E1 E3 E4 F1 G2 G4. `darkblur` with the chapter's photo: O4 O5 A1 A3 B2 C2 C3 D1 D3 D4 E2 E5 F2 F6 F7 G1 G3 G6 CHK R1.
+- `dots`: O2 A2 B1 C1 C2b D2 E1 E4 F1 G2 G4 (O3 and E3 went dark on 24 Dec: two light screens stood in a row). `darkblur` with the chapter's photo: O3 O5 A1 A3 B2 C2 C3 D3 D4 E2 E3 E5 F2 F6 F7 G3 G6 CHK R1. The films O4, D1 and G1 stand on the plain dark ground.
 - B1, C2b and E3 need their photo: it stands inside a card (content field `picture`, `Z.picture()` in `scenes.js`), on the same photo points; what is pinned on it is inside the card.
 - No plate behind a heading; F5's heading moved into its white card. The styles `plain-dark`, `head-plate`, `daylight` are gone. One left edge, 64 px, for heading and work.
 - Tests on the final files, 23 Dec 2026, all passed: `check`, `walk`, `walk --scorm`, `adapt`, `review`, a learner pass with a real mouse on the eight places, overflow on every changed screen (F4 is unchanged). `test:fit` on the changed screens: only the known text cut off (D4, E5, G2 by design, F5 bubble a false alarm). No fresh-eyes reviewer on this round.
@@ -16,15 +16,35 @@ Noy, through the lessons manager: "the new lessons suddenly started inventing gr
 ## The version on the site: a nearly finished one, for final notes
 Checked as the site serves it (a sub-folder, exact file names, only the files of the commit): 43 screens, nothing missing, the recap film plays from the lesson folder (7.6 MB). The 14 unused photos of 22 Dec and their prompt records are not in the commit: they stay as untracked local files until Noy decides about deleting them. Noy was asked to watch both films (O4, D1) and to read the podcast script (planning/shots-refresh/podcast-script-he.html).
 
+## 24 Dec 2026, second round: every screen through Noy's eyes, and the podcast (not committed)
+- `planning/NOY-EYES.md`: the review of all 43 screens and what was changed on each. Chapter names, headings, leads, the locks on waiting buttons and the demo hands come from it.
+- **G1 is back** as the podcast stage, with the full film (43 screens). Voices approved by Noy ("version B"). Lip sync: LatentSync (free), because the paid Veed left drawn faces unsynced. How: `film-work/eai-m3l2/podcast/work` (`sync-face.mjs`, `paste-mouth.py`, then `node build.mjs stage`), prompts and settings in its `prompts.md`.
+- `assets/video/g1-podcast-stage.mp4` is a local file of about 33 MB: **never commit it**. The lesson plays the Vimeo link (27 Dec 2026); the poster, captions, cues and icons are committed. The same file is in `film-work/eai-m3l2/podcast/out/`; deleting the copy here waits for Noy's yes.
+- Order asked by Noy: finish the podcast, show it inside the lesson, then everything goes to the site together.
+
+## Tests on the final files, 24 Dec 2026 (43 screens, the three new ideas and the podcast in)
+Pass: `check`, `walk`, `walk --scorm`, `tests/adapt.mjs`, `test:review`, `test-finish`, `package`. `check:overflow` on every screen: clean, except D3, where the round seal 1 stands on the assistant's card by design. `test:fit` on the four new screens: only the earlier row on D4 is shortened, by design.
+The live coach beside the table (G3): tried with a stand-in page only; a changed cell reached it, and with no answer the self-check came up.
+Not checked: sound by ear, touch, screen readers, the real live coach, Blossom.
+**27 Dec 2026: Noy approved the whole lesson for the site, with the podcast and the coach ("כן, להעלות").** The podcast is on Vimeo (1258121114, private, Embeddable off) and `media.src` holds its link; the package is 10.4 MB. Committed with `../eai-m3l2-coach/index.html`. **Next: Noy's Push, then the real conversations of `planning/coach/GO-LIVE.md` on the live site, then propose to Noy to mark the lesson done.**
+
+## Noy's notes of 24 Dec 2026: fixed, not committed, wait for Noy's OK
+The page Noy got: planning/shots-refresh/notes-24dec-he.html (made by film-work/eai-m3l2/ideas/notes24-page.py). New photos: film-work/eai-m3l2/ideas/build-photos-24dec.py, prompts in assets/img/prompts.
+- O4, D1, G1: `photo: false`, the plain dark ground behind a film (MED-15; the grounds round of 23 Dec had put the chapter photo back by mistake).
+- Scenario table (every writing step): the system lines stand inside the sheet, a saved field stays as written text with a check, and an empty part names the chapter that fills it (`table.when`; it is read from the screens, never typed).
+- A1: the letter's photo. A3: the phone in a hand (a cut-out PNG), the demo hand goes chat, page, stamp. B1: two photo cards. C1: lower and larger. C2: the message on the left, the replies on the right. C2b: two tries over three photo cards. F1: a question as the heading, plainer words, f1-pen.jpg. F4: f4-gates-lit.jpg, outlined gates, names on white.
+- The opener numbers follow the top bar (2 to 7), as in the finished lessons; they were one behind.
+- Now unused: b1-two-doors.jpg, c2b-three-monitors.jpg, f4-gates.jpg (they are in the last commit). f1-pen.jpg is used again and must go into the next commit.
+
 ## After that
 1. Noy's notes on the built screens (page: `planning/shots-refresh/new-screens-he.html`, made by `film-work\eai-m3l2\ideas\built-page.py` from the newest shots).
-2. Noy's yes or no on the three redrawn proposals (`planning/shots-refresh/ideas-6-10-11-he.html`). **Not built, no answer yet:**
+2. The three redrawn proposals (`planning/shots-refresh/ideas-6-10-11-he.html`): **Noy said yes on 24 Dec 2026 ("כן, לבנות"); built the same day, not committed:**
 
-| No. | Screen | Build on Noy's yes |
+| No. | Screen | What was built |
 |---|---|---|
-| 6 | C3, D4 | write in the chat (D4: inside a file), the sentence flies into its row, the risk type is chosen there; the table stays |
-| 10 | F6 | choose one country / Europe / many countries: the message stays, the pile of records grows |
-| 11 | G3 | the table beside the live coach, feedback on what was written; Yes / Not yet only when there is no coach. The coach itself is stage 7 (COA-03, read `wawiwa-policies`) |
+| 6 | C3, D4 | `say` in the content, `sayFirst()` in `scenario-table.js`: the sentence is written in a chat (D4: inside a file), flies into its cell, the focus goes to the risk type. The stored values and tracking are unchanged; a saved sentence or a revisit opens straight on the table. No flight with reduced motion |
+| 10 | F6 | type `records` in `places.js`: 1, 3 and 7 sheets. Next after all three. Israel stays out (open head-of-field question) |
+| 11 | G3 | `coachReview` in `m3l2.js`, two modes. `kit.json` `coach.url` empty, `?live=0`, review mode, or the coach page not answering within 6 s: the self-check. With it: the panel opens on the left, four columns of the table on the right, a changed cell is stored at once and the coach gets the table again (`tableNotes()`, cut to the page's 1,200 characters). The guidelines: `planning/coach/COACH-PACK.md`, approved by Noy and connected, 24 Dec 2026 |
 
 3. Next: Noy's final notes (from the lesson's Overview page), then one fix round in a fresh session (LRD-02), with a yes before the next commit.
 
@@ -60,8 +80,8 @@ Not checked: sound by ear, the live coach, touch, screen readers.
 |---|---|
 | D1 film (ch3) | In the lesson from Vimeo 1257330259 (private; `vimeo-films.json`). Waits for Noy's OK |
 | O4 recap film | 36 s, `assets/video/m3l2-hr-recap-v1.mp4`, source `film-work\eai-m3l2\recap`. Local file only: a Vimeo upload needs Noy's yes |
-| G1 podcast (ch6) | **Does not exist**, not approved. A silent video marked "G1 placeholder" stands in. Script: `podcast-g1-script.md`; about 10,000 credits (an estimate) |
-| Coach | Offline tips only; the live coach pack is stage 7. Noy was told it is connected once the screens are final, and reads its guidelines first |
+| G1 podcast (ch7) | **Assembled and in the lesson (24 Dec 2026), waits for Noy's OK.** 3:46, all 47 talking shots lip-synced, five cards. Sound -16.3 LUFS, true peak -1.8 dB (the limiter in `build.mjs` was raising the level: fixed). Seen by eye: every shot once, mouths frame by frame in eight shots; a little soft around the mouth in close-ups. Not heard by ear. The version before the sync: `film-work/eai-m3l2/podcast/out/g1-podcast-stage-before-sync.mp4` |
+| Coach | **Connected on 24 Dec 2026 on Noy's yes, not published yet.** Pack `planning/coach/COACH-PACK.md` (approved), page `../eai-m3l2-coach/index.html` from Practice Studio `activities/eai-m3l2-coach` (built by the approved text, not committed there yet). It answers only from the live site. Steps left: `planning/coach/GO-LIVE.md` |
 
 ## The scenario table
 `templates/scenario-table.js`, words in `content.table`, stores in `content.card.rows`; a cell's id is `s<n><what|type|owasp|guard|esc|who>`. Steps: O5 the system, B2 ways in, C3 row 1, D4 row 2, E5 OWASP + level + approvals, F7 guardrail, escalation, who, G2 row 3, G4 read across, file, download, what is left for home. The Word file: `content.cardFile`, `downloadCard` in `templates/m3l2.js`; its picture: `node planning/shot-word-file.mjs`.

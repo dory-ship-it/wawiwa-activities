@@ -1,0 +1,10 @@
+B1, the front door.
+Generated 24 Dec 2026, in the lesson session (Noy's notes on the nearly finished version).
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1024 x 768, steps 28, guidance 4.5, seed 52302, randomize off
+Post: the marks on the plate at the right painted out.
+File: assets/img/b1-front-door.jpg
+
+Prompt:
+Daylight photo of the main entrance of a modern office building seen straight on, one wide clean glass double door in the centre with long steel handles, bright white lobby with a reception desk visible behind the glass, pale stone facade, two green plants beside the door, a thin turquoise line above it. Bright, crisp, welcoming. No people, no text, no signs. 35mm, f/8, realistic
