@@ -41,7 +41,7 @@ Written by tools/lesson-card.mjs (2026-12-27); the next lesson reads this card i
   - W5 opener: What stops the risk, who decides
   - F1 signForm: Can you approve the system on your own?
   - F2 revealGame: Seven guardrails
-  - F4 gates.cases: Click the gate that stops this [scored 1]
+  - F4 gates.cases: Click the gate that fully stops this [scored 1]
   - F6 records: Why you ask Privacy and Legal
   - F5 room.fields: Who decides this? [scored 1]
   - F7 scenarioTable: What stops each scenario, and who reviews?

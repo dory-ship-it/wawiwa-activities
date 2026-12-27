@@ -15,6 +15,8 @@
 - **G5 is gone**: G4 files the table, shows the Word file and says what is left to do at home.
 - No screen uses the flat blue ground (`deep`). Scored items: still 12, same store keys, same personal path.
 
+**After the student review, 27 Dec 2026 (holds over the lines below):** A2 has a "What it is" line on each side, W5 says what a guardrail is, E1's seven other names open a line each, E3's keys say Level, F4 asks for the gate that fully stops the attempt and marks a gate that only helps, F6 names GDPR and rules by state or sector, CHK's right answers stand at c, a, d, b, a, c, END opens the home practice, the Word file ends with the seven roles to ask.
+
 **The grounds, 23 Dec 2026 (Noy: lessons do not invent grounds; LAY-11). This holds over every ground named anywhere below, the daylight photos included:** dots O2 O3 A2 B1 C1 C2b D2 E1 E3 E4 F1 G2 G4; the chapter's photo under darkblur O4 O5 A1 A3 B2 C2 C3 D1 D3 D4 E2 E5 F2 F6 F7 G1 G3 G6 CHK R1; sharp only the openers, F4 and F5. B1, C2b and E3 keep their photo inside a card. Waits for Noy's OK.
 
 **The places, 22 Dec 2026 (Noy's second note of the day: show, don't write; no repeated interaction or ground; sketches `planning/shots-refresh/ideas-he.html`, approved the same day; built the same day, waiting for Noy's look). Where it differs from the lines above and below, this holds.** All in `templates/places.js`, each on its own photo:

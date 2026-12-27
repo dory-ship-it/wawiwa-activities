@@ -81,7 +81,7 @@ const RIGHT = ['hier', 'tools', 'human', 'hier', 'tools', 'human', 'out'];
 const gate = async (p, n, wrong, from = 0) => {
   const next = () => click(p, '[data-action="nextAttempt"]');
   for (let i = from; i < n; i++) { if (i > from) await next(); await click(p, `.m-gt-gate[data-id="${RIGHT[i]}"]`); await sleep(400); }
-  if (wrong) { if (n || from) await next(); await click(p, `.m-gt-gate[data-id="${wrong}"]`); await sleep(400); }
+  if (wrong) { if (n || from) await next(); await click(p, `.m-gt-gate[data-id="${wrong}"]`); await p.waitForSelector('.m-gt-fb[data-state="try"]', { timeout: 6000 }); }
   await sleep(300);
 };
 // F5: the first n sentences, each to its person
@@ -161,6 +161,7 @@ export const STATES = [
   ['E1', 'a wrong name', async (p) => { await shift(p); await named(p, ['LLM02']); }],
   ['E1', 'two named', async (p) => { await shift(p); await named(p, ['LLM01', 'LLM02']); }],
   ['E1', 'all three named', async (p) => { await shift(p); await named(p, ['LLM01', 'LLM02', 'LLM06']); await sleep(600); }],
+  ['E1', 'another name opened', async (p) => { await shift(p); await named(p, ['LLM01', 'LLM02', 'LLM06']); await sleep(400); await p.evaluate(() => document.querySelectorAll('.m-ni-other')[4].click()); await sleep(300); }],
   ['E2', 'arrival', shift],
   ['E2', 'answered wrong', async (p) => { await shift(p); await click(p, '.w-opt[data-id="a"]'); await click(p, '[data-action="check"]:not([disabled])'); await sleep(900); }],
   ['E2', 'right', async (p) => { await shift(p); await click(p, '.w-opt[data-id="b"]'); await click(p, '[data-action="check"]:not([disabled])'); await sleep(900); }],
@@ -213,8 +214,8 @@ export const STATES = [
   ['G4', 'downloaded', async (p) => { await seeded('G4')(p); await click(p, '[data-action="save"]'); await sleep(500); await click(p, '[data-action="download"]'); await sleep(500); }],
   ['G6', 'played', async (p) => { await shift(p); await sleep(3600); }],
   ['CHK', 'item 1', shift],
-  ['CHK', 'item 1 picked', async (p) => { await shift(p); await click(p, '.w-kc-opt[data-id="b"]'); }],
-  ['CHK', 'the review', async (p) => { await shift(p); await doCheck(p, ['b', 'b', 'a', 'b', 'b', 'b']); await sleep(900); }],
+  ['CHK', 'item 1 picked', async (p) => { await shift(p); await click(p, '.w-kc-opt[data-id="c"]'); }],
+  ['CHK', 'the review', async (p) => { await shift(p); await doCheck(p, ['c', 'a', 'a', 'b', 'a', 'c']); await sleep(900); }],
   ['R1', 'score', shift],
   ['END', 'end', shift],
   ['F7', 'saved', fillTable('F7')],

@@ -5,6 +5,15 @@ All content is generated: edit `planning/build-content.mjs`, then `node planning
 
 **Committed on 24 Dec 2026 with Noy's yes (the scenario table, the refresh round, the places, the course's grounds). It is on the site after Noy's Push.** Commit only this lesson's files, and only on Noy's yes. Git: `C:\Users\noyam\AppData\Local\GitHubDesktop\app-4.0.1\resources\app\git\cmd`.
 
+## 27 Dec 2026: ten fixes after the student review (Noy: "yes, add the list and pass on all the fixes")
+Report: `Self-Study Standard/student-reviews/eai-m3l2-2026-12-27.md`. Committed with this file; on the site after Noy's Push, then check the site again.
+1. F4 asks for the gate that **fully** stops the attempt. A gate that only lowers the risk (`helps` on the case or card) shows "Helps, but not enough". Cards with two defensible gates were rewritten, on all three levels: when human approval is right, the text says the action is part of the system's job; when output filtering is right, nobody gave an order.
+2. END opens the home practice. 3. CHK: the right answers stand at c, a, d, b, a, c (`CHECK_PLACES`). 4. F6: a country's rules may differ by state or sector; GDPR named.
+5. What it is: prompt injection (and hallucination) on A2, a guardrail on W5. 6. E1: the seven other OWASP names open one plain line each. 7. E3: "Level 1" to "Level 4" on the keys.
+8. The Word file ends with "Who to ask before you build" (seven roles). Its seven parts and the checklist are unchanged. 9. G3 offline: "Back to the review" on the screen to fix.
+10. E4: a wrong card goes back with no reason. That is the kit's sortDeck (first Check says only "went back"): a gap for the lessons manager, nothing changed here.
+Open for the head of field: "In M3 L2, learners are told to hand in the risk and controls document (Part B) before the build. Who should they hand it to, and where?"
+
 ## The grounds went back to the course's (23 Dec 2026): done; Noy reviews them on the site with everything else
 Noy, through the lessons manager: "the new lessons suddenly started inventing grounds and styles of their own". Rule: STANDARD LAY-11. The page of all screens: (`planning/shots-refresh/all-screens-he.html`, made by `film-work\eai-m3l2\ideas\all-screens-page.py` from the newest shots).
 - Openers: the chapter's photo, sharp. **Sharp without a card only F4 (gates) and F5 (meeting room).**
@@ -26,7 +35,7 @@ Checked as the site serves it (a sub-folder, exact file names, only the files of
 Pass: `check`, `walk`, `walk --scorm`, `tests/adapt.mjs`, `test:review`, `test-finish`, `package`. `check:overflow` on every screen: clean, except D3, where the round seal 1 stands on the assistant's card by design. `test:fit` on the four new screens: only the earlier row on D4 is shortened, by design.
 The live coach beside the table (G3): tried with a stand-in page only; a changed cell reached it, and with no answer the self-check came up.
 Not checked: sound by ear, touch, screen readers, the real live coach, Blossom.
-**27 Dec 2026: Noy approved the whole lesson for the site, with the podcast and the coach ("כן, להעלות").** The podcast is on Vimeo (1258121114, private, Embeddable off) and `media.src` holds its link; the recap film O4 is there too (1258121628), so no film is packed: the package is about 3 MB. Committed with `../eai-m3l2-coach/index.html`. **Next: Noy's Push, then the real conversations of `planning/coach/GO-LIVE.md` on the live site, then propose to Noy to mark the lesson done.**
+**27 Dec 2026: Noy approved the whole lesson for the site, with the podcast and the coach ("כן, להעלות").** The podcast is on Vimeo (1258121114, private, Embeddable off) and `media.src` holds its link; the recap film O4 is there too (1258121628), so no film is packed: the package is about 3 MB. Committed with `../eai-m3l2-coach/index.html`. **On the site since 27 Dec 2026, checked there: every file is the saved one, 43 screens open with no error, the three films play from Vimeo, the live coach passed its real conversations (`planning/coach/GO-LIVE.md`). Next: Noy's yes to mark the lesson done; then the package goes to Blossom.**
 
 ## Noy's notes of 24 Dec 2026: fixed, not committed, wait for Noy's OK
 The page Noy got: planning/shots-refresh/notes-24dec-he.html (made by film-work/eai-m3l2/ideas/notes24-page.py). New photos: film-work/eai-m3l2/ideas/build-photos-24dec.py, prompts in assets/img/prompts.

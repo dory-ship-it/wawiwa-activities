@@ -10,8 +10,8 @@
 //                multi-select), and paint() for their selected / correct / wrong states
 //   showMe       the "Show me" outline button with the hand
 // Each template builds its own layout inside zones.main from these parts; layout() names it.
-import { h, nextId } from '../util.js?v=89652c03';
-import { glyph } from '../icons.js?v=89652c03';
+import { h, nextId } from '../util.js?v=7a909d18';
+import { glyph } from '../icons.js?v=7a909d18';
 
 // layout(ctx, name, ...children): set main's layout and fill it
 export function layout(ctx, name, ...children) {

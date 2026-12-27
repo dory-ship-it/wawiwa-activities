@@ -11,8 +11,8 @@
 // On a photo everything stands on photo points (1280 x 720, the photo covering the stage), placed on the photo as it is
 // drawn now, so a ring stays on a face in any window (the kit's voices does the same).
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h, reducedMotion } from '../src/util.js?v=89652c03';
-import { icon } from '../src/icons.js?v=89652c03';
+import { h, reducedMotion } from '../src/util.js?v=7a909d18';
+import { icon } from '../src/icons.js?v=7a909d18';
 
 export const still = (ctx) => reducedMotion() || ctx.revisit;
 export const wait = (ctx, ms) => (still(ctx) ? 0 : ms);
@@ -197,7 +197,7 @@ export const plateNote = {
 export const nameIt = {
   scene: () => 'focus',
   ground: () => ({ kind: 'dots' }),
-  words: (S, { opt }) => [S.instruction, S.lead, ...opt([...S.moments.flatMap((m) => [m.title, ...m.body.flatMap((b) => [b.text, ...(b.rows || []).flat()])]), ...S.names.map((n) => n.label), S.ask]), S.moreLabel].filter(Boolean),
+  words: (S, { opt }) => [S.instruction, S.lead, ...opt([...S.moments.flatMap((m) => [m.title, ...m.body.flatMap((b) => [b.text, ...(b.rows || []).flat()])]), ...S.names.map((n) => n.label), S.ask, ...S.more.flatMap((x) => [x.name, x.means])]), S.moreLabel].filter(Boolean),
   mount(ctx) {
     const S = ctx.screen;
     const Z = scene(ctx, 'name-it', { action: S.lead });
@@ -216,7 +216,10 @@ export const nameIt = {
     });
     const names = h('div', { class: 'm-ni-names', role: 'group', 'aria-label': S.lead });
     const say = h('p', { class: 'm-ni-say', 'aria-live': 'polite' });
-    const more = h('div', { class: 'm-ni-more', hidden: true }, h('p', {}, S.moreLabel), h('ul', {}, S.more.map((t) => h('li', {}, t))));
+    // the seven other names: a click shows what each means, one at a time (27 Dec 2026)
+    const means = h('p', { class: 'm-ni-means', 'aria-live': 'polite' });
+    const others = S.more.map((x) => { const b = h('button', { class: 'm-ni-other', type: 'button', 'aria-pressed': 'false' }, x.name); b.addEventListener('click', () => { others.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); means.textContent = x.means; }); return b; });
+    const more = h('div', { class: 'm-ni-more', hidden: true }, h('p', {}, S.moreLabel), h('ul', {}, others.map((b) => h('li', {}, b))), means);
     Z.root.append(h('div', { class: 'm-ni-row' }, cards.map((c) => c.el)), h('div', { class: 'm-ni-dock' }, names, say, more));
     S.names.forEach((n) => { const b = button(n.label, 'm-ni-name', () => pick(n.id, b)); b.dataset.id = n.id; names.append(b); });
     function pick(id, b) {
@@ -330,8 +333,8 @@ export const gates = {
       else fly([...GATES.map((g) => ({ p: g.mid, z: g.size })), { p: OUT, z: 0.74 }], 1900, () => slip(i));
     }
     function slip(i) {
-      const R = rounds[k];
-      busy = false; escaped.hidden = false; paper.dataset.state = 'out';
+      const R = rounds[k], helps = !!R.helps?.includes(S.options[i].id); // (a gate that lowers the risk but does not end it says so)
+      busy = false; escaped.hidden = false; escaped.textContent = helps ? S.helped : S.escaped; escaped.dataset.helps = String(helps); paper.dataset.state = 'out';
       glass[i].dataset.shut = 'false'; btns[i].tag.dataset.shut = 'false';
       fb.dataset.state = 'try';
       fb.replaceChildren(h('p', {}, (R.near && R.near[S.options[i].id]) || R.feedback?.wrong || R.wrong));

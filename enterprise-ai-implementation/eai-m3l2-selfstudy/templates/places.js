@@ -11,9 +11,9 @@
 //   signForm (F1)     the approval form that stops a lone signature.
 // They stand on the shared parts of templates/scenes.js (the heading, the photo points, the picture in a card). Every drag has a key and a click way.
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h } from '../src/util.js?v=89652c03';
-import { icon } from '../src/icons.js?v=89652c03';
-import { scene, button, still_, still, wait, goOn, sweepSteps, ghostSweep, ghostPoint, svg as s } from './scenes.js?v=89652c03';
+import { h } from '../src/util.js?v=7a909d18';
+import { icon } from '../src/icons.js?v=7a909d18';
+import { scene, button, still_, still, wait, goOn, sweepSteps, ghostSweep, ghostPoint, svg as s } from './scenes.js?v=7a909d18';
 
 const letter = (i) => 'abcdefgh'[i];
 const later = (ctx, user, ms, fn) => setTimeout(fn, user ? wait(ctx, ms) : 0);
@@ -282,7 +282,7 @@ export const versions = {
 const KEYS = [713, 815, 916, 1015], SHIFT = 72; // SHIFT: the photo moved right, so the keys stand in the middle of the card
 export const keyring = {
   ...on('dots'),
-  words: (S, { opt }) => [S.instruction, S.lead, S.keyLine, ...opt([S.noteLabel, S.note, S.start, ...S.levels.flatMap((l) => [l.name, l.can, l.risk, l.title, l.text, l.outcome])])],
+  words: (S, { opt }) => [S.instruction, S.lead, S.keyLine, ...opt([S.noteLabel, S.note, S.start, S.level, ...S.levels.flatMap((l) => [l.name, l.can, l.risk, l.title, l.text, l.outcome])])],
   mount(ctx) {
     const S = ctx.screen, L = S.levels, n = L.length;
     const Z = scene(ctx, 'keyring', { action: S.lead });
@@ -297,7 +297,7 @@ export const keyring = {
     const mails = h('div', { class: 'm-kr-mails', 'aria-hidden': 'true' }, [0, 1, 2].map(() => h('span', {}, icon('external-link', { size: 26 }))));
     Z.pin(win, 64, 215, 572); Z.pin(mails, 656, 229, 560, 44);
     const keys = L.map((l, i) => {
-      const b = h('button', { class: 'm-kr-hook', type: 'button', dataset: { n: String(l.n) } }, h('span', { class: 'm-kr-tag' }, h('b', {}, String(l.n), icon('check', { size: 14 })), h('span', {}, l.name)));
+      const b = h('button', { class: 'm-kr-hook', type: 'button', dataset: { n: String(l.n) } }, h('span', { class: 'm-kr-tag' }, h('b', {}, S.level.replace('{n}', l.n), icon('check', { size: 14 })), h('span', {}, l.name)));
       Z.pin(b, KEYS[i] + SHIFT - 48, 270, 96, 232); b.addEventListener('click', () => { if (i > top) { win.dataset.play = ''; keys[top].dataset.nudge = 'true'; setTimeout(() => { keys[top].dataset.nudge = 'false'; }, 700); return; } give(i + 1, true); });
       return b;
     });

@@ -217,6 +217,12 @@ if (S.G1) { // the podcast: only once it is in the lesson
 await fillTable('G2', 'scenario 3 saved');
 await arrive(page, 'G3');
 expect(await locked(), 'G3: Next locked before the review');
+{ // "Not yet" on the first question: to scenario 3 and back to the review
+  await click(page, '.m-cr-row[data-row="q1"] .m-cr-tog[data-choice="notYet"]'); await click(page, '.m-cr-fix[data-fix="G2"]');
+  await page.waitForFunction(() => window.__l4.current === 'G2', { timeout: 5000 }); await sleep(600);
+  expect(await page.evaluate(() => document.querySelector('.w-backchip:not([hidden]) span')?.textContent) === S.G3.back, 'G3: the screen to fix offers the way back to the review');
+  await click(page, '[data-action="backToCheck"]'); await page.waitForFunction(() => window.__l4.current === 'G3', { timeout: 5000 }); await sleep(600);
+}
 for (const r of S.G3.rows) await click(page, `.m-cr-row[data-row="${r.id}"] .m-cr-tog[data-choice="yes"]`);
 await unlockedBy('G3', 'the four review questions answered');
 await goNext(page);
