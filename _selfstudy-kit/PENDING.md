@@ -3,6 +3,10 @@
 Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, then delete the line.
 (Kit 0.3.6, 13 Dec 2026, applied the seven gaps EAI M3 L1 reported: see CHANGELOG 0.3.6.)
 
+- **NEXT PASS, FIRST: the score and tries line** (INT-23; Noy's notes on EAI M4 L4, 27 Dec 2026: "tries? counted?"). Every working type
+  says before the first answer whether it counts and how many tries it gives, in one fixed place: top right of the head. Model: EAI M4 L4
+  C3 (`scoreNote`, `scoreLeft` in its content JSON). Today zones.setAttempts shows "Attempt i of n" only where a type calls it, and
+  nothing says that a screen counts. Put it in the kit's head from the tracking data, with a check that a scored screen has it.
 - From the sweep of Noy's notes in the lesson sessions (13 Dec 2026; full table in the manager's notes):
   (1) and (2) done in kit 0.3.10 (caseCard, LAY-38). EAI M2 L3 moves its card to caseCard at its next pass (its cardsPdf.js through registerCardFile, its tenCards through cardDoc from the kit);
   (3) an invisible layer over a button (M3 L1 O2) passed every test: in lib.mjs, for every visible button of a state,
