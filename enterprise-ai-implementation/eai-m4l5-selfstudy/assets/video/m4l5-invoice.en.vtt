@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:04.400 --> 00:00:09.540
+This is an invoice. Somebody attaches
+it to an order, presses Save,
+
+00:00:09.580 --> 00:00:12.400
+and from where they sit,
+that’s the end of it.
+
+00:00:12.440 --> 00:00:14.690
+But it has only just gone in.
+
+00:00:15.811 --> 00:00:18.761
+The screen it went
+through is the interface,
+
+00:00:18.811 --> 00:00:22.801
+the top layer, and the only
+one most people ever see.
+
+00:00:23.211 --> 00:00:25.161
+Right under it are the rules.
+
+00:00:25.491 --> 00:00:28.971
+One of them looks at the order
+and decides what happens next,
+
+00:00:29.011 --> 00:00:31.481
+so now the order is marked as billed.
+
+00:00:32.752 --> 00:00:34.932
+Below the rules is the data.
+
+00:00:34.972 --> 00:00:39.112
+And here’s what surprises people:
+the invoice isn’t in the row.
+
+00:00:39.152 --> 00:00:41.502
+All the order keeps is a reference,
+
+00:00:41.552 --> 00:00:44.982
+one small line that says where to find it.
+
+00:00:45.953 --> 00:00:49.253
+The invoice itself lives one floor down,
+
+00:00:49.293 --> 00:00:52.293
+with the other files,
+exactly as it arrived.
+
+00:00:52.333 --> 00:00:54.383
+So the two can come apart.
+
+00:00:54.833 --> 00:00:58.833
+Delete the file here, and the
+order up there still points to it,
+
+00:00:58.873 --> 00:01:01.623
+only now it points at an empty shelf.
+
+00:01:03.224 --> 00:01:05.574
+All of this has to run somewhere.
+
+00:01:05.764 --> 00:01:08.984
+That’s hosting, the ground
+the building stands on.
+
+00:01:09.024 --> 00:01:14.014
+And one thing has no floor of its
+own, and that’s who may come in.
+
+00:01:14.104 --> 00:01:16.784
+Users and permissions cross every layer,
+
+00:01:16.824 --> 00:01:20.084
+because a locked door
+upstairs doesn’t help much
+
+00:01:20.124 --> 00:01:23.434
+if this shelf opens for
+anyone with the link.
+
+00:01:24.775 --> 00:01:28.500
+So the next time something breaks,
+don’t start with why.
+
+00:01:28.600 --> 00:01:30.045
+Ask which layer.

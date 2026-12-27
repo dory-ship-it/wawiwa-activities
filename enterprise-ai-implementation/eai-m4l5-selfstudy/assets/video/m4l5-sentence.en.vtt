@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:04.300 --> 00:00:07.150
+“The status doesn’t work. Fix it.”
+
+00:00:07.360 --> 00:00:10.360
+It’s a fair thing to say
+at the end of a long day.
+
+00:00:10.400 --> 00:00:15.110
+But send it like that, and the tool
+has to guess where the problem is.
+
+00:00:16.380 --> 00:00:20.120
+So before she sends anything,
+she makes it happen again.
+
+00:00:20.160 --> 00:00:22.200
+She changes an order to shipped,
+
+00:00:22.260 --> 00:00:25.200
+reloads the page, and it’s back to new.
+
+00:00:25.240 --> 00:00:28.350
+She tries another one,
+and it does the same.
+
+00:00:28.540 --> 00:00:32.970
+Good, because a fault you can repeat
+is a fault you can check later.
+
+00:00:34.191 --> 00:00:37.860
+Now she writes down what she did
+and what she saw,
+
+00:00:37.920 --> 00:00:39.441
+not what she thinks.
+
+00:00:40.051 --> 00:00:42.141
+“I changed an order to shipped.
+
+00:00:42.271 --> 00:00:44.781
+After a reload it was new again.”
+
+00:00:45.051 --> 00:00:49.381
+And the sentence is already better,
+because it says where it hurts.
+
+00:00:50.762 --> 00:00:55.462
+What it doesn’t say yet is what the
+system did, so she opens the log.
+
+00:00:55.502 --> 00:00:58.642
+At two minutes past
+ten, the update failed.
+
+00:00:58.682 --> 00:01:02.112
+And in the data area
+the order is still new.
+
+00:01:02.242 --> 00:01:05.812
+The screen was showing a
+change that was never saved.
+
+00:01:07.182 --> 00:01:11.582
+With that in hand, she asks
+for one thing: find the cause,
+
+00:01:11.622 --> 00:01:15.712
+propose one fix, and don’t
+change any code yet.
+
+00:01:16.022 --> 00:01:18.972
+The answer is short, and so is the fix.
+
+00:01:20.602 --> 00:01:23.632
+Then she tries again,
+and the status stays.
+
+00:01:23.882 --> 00:01:27.202
+She saves a new order
+too, and opens the list,
+
+00:01:27.242 --> 00:01:30.972
+because those worked this
+morning and they still have to.
+
+00:01:31.182 --> 00:01:33.382
+Most of the time spent fixing things
+
+00:01:33.422 --> 00:01:35.932
+goes on guessing where the problem is.
+
+00:01:36.162 --> 00:01:37.932
+She didn’t have to guess.
