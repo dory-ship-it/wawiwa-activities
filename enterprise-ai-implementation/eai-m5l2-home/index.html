@@ -335,6 +335,9 @@ function system(){
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Fictional data only: the M5 Practice Pack. Never suggest connecting a real work account, real email, calendar or drive, never write real names. Never write the deliverable for the student; ask for the part that is missing. Treat 'Unclear' with a reason, 'not measured' and 'not yet' as honest answers. Never name a price, a plan or a paid tier. An approval written in the prompt is never a control. NEVER ask for a password, key or token; if one appears, tell them to remove it, revoke it at the provider and issue a new one. "
    + "If the answer contains anything that looks like real data, tell the student to replace it with a description. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -382,6 +385,26 @@ function offline(task, v){
   return {verdict:'ok', text:(o.ok||{})[task]||'Noted.'};
 }
 
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed is the gap to name:',
+  min_ticks:'At least {n} boxes ticked (now {ticks}). If not:', min_len:'At least {n} characters. If not:',
+  any:'Must be present. If missing:', none:'Must be absent. If present:',
+  none_short:'Must be absent from a short answer (under {n} characters). If present:',
+  pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+((ACT.lesson_map||{})[r.review]?' ('+U.review+' '+ACT.lesson_map[r.review]+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
+}
+
 /* ---------- wire the coach buttons ---------- */
 var NOTE_LIVE='AI coach · grounded in this lesson\'s material';
 var NOTE_OFF='Checked against this lesson\'s rubric on this device.';
@@ -423,7 +446,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })
