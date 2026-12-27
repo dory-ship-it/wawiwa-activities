@@ -44,3 +44,5 @@ Rebuild: in `tools/`, `node keys.mjs`, `node build-plan.mjs`, `node shoot.mjs`, 
 - Three captions split at the voice so none breaks to one word on a second line; captions go to the top while film 1 names Hosting.
 - Participant card (head of field plans none): not critical, this lesson never mentions it. The English deck notes (slides 1, 27) still promise it.
 - Noy approved the lesson with its films, 27 Dec 2026. Left: Push, then a look at the live page.
+- Live coach: approved, built and connected 27 Dec 2026 (`COACH-PACK.md`, `COACH-GO-LIVE.md`); kit moved to 0.3.35 (tools only). LESSON-CARD.md written.
+- Left: Push; then open the live lesson, play both films, hold one real conversation with the coach and fill the last two rows of `COACH-GO-LIVE.md`. Done in the hub only on Noy's yes. Blossom goes up with the module.

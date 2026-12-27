@@ -1,6 +1,6 @@
 {
   "$comment": "EAI M4 L5 self-study (Behind the Dashboard) on the shared self-study kit. Built with the short draft skill, 24 Dec 2026.",
-  "kit": "0.3.33",
+  "kit": "0.3.35",
   "profile": "eai",
   "id": "eai-m4l5-selfstudy",
   "scormId": "eai-m4l5-selfstudy",
@@ -14,7 +14,7 @@
     "lesson": "m4l5"
   },
   "coach": {
-    "url": "",
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m4l5-coach/",
     "caseKeys": [
       "M4L5_Q1",
       "M4L5_Q2",
@@ -30,7 +30,6 @@
       "M4L5_D2",
       "M4L5_D3",
       "M4L5_D4",
-      "M4L5_D5",
       "M4L5_W1",
       "M4L5_W2",
       "M4L5_W3",
@@ -40,7 +39,6 @@
       "M4L5_R1",
       "M4L5_R2",
       "M4L5_R3",
-      "M4L5_REQ",
       "M4L5_X1",
       "M4L5_X2",
       "M4L5_T1",

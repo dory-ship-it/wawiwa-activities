@@ -659,6 +659,116 @@
    },
    "sources": [
     "M4 L5 deck slide 1"
+   ],
+   "coachLines": [
+    {
+     "store": "M4L5_Q1",
+     "label": "Opening question, where my text is stored"
+    },
+    {
+     "store": "M4L5_Q2",
+     "label": "Opening question, how to see a failure"
+    },
+    {
+     "store": "M4L5_Q3",
+     "label": "Opening question, what a delete does"
+    },
+    {
+     "store": "M4L5_Q4",
+     "label": "Opening question, a rule nobody asked for"
+    },
+    {
+     "store": "M4L5_S1",
+     "label": "Main thing the app keeps"
+    },
+    {
+     "store": "M4L5_S2",
+     "label": "Its details and their types"
+    },
+    {
+     "store": "M4L5_S3",
+     "label": "Second thing connected to it"
+    },
+    {
+     "store": "M4L5_S4",
+     "label": "Shape of the connection"
+    },
+    {
+     "store": "M4L5_S5",
+     "label": "Does the app know they are connected"
+    },
+    {
+     "store": "M4L5_S6",
+     "label": "Added by the tool, never asked for"
+    },
+    {
+     "store": "M4L5_D1",
+     "label": "Is a record I added really stored"
+    },
+    {
+     "store": "M4L5_D2",
+     "label": "The last thing that failed, from the log"
+    },
+    {
+     "store": "M4L5_D3",
+     "label": "A rule I never asked for"
+    },
+    {
+     "store": "M4L5_D4",
+     "label": "Who can open my files"
+    },
+    {
+     "store": "M4L5_W1",
+     "label": "Must always work, 1"
+    },
+    {
+     "store": "M4L5_W2",
+     "label": "Must always work, 2"
+    },
+    {
+     "store": "M4L5_W3",
+     "label": "Must always work, 3"
+    },
+    {
+     "store": "M4L5_W4",
+     "label": "Must always work, 4"
+    },
+    {
+     "store": "M4L5_W5",
+     "label": "Must always work, 5"
+    },
+    {
+     "store": "M4L5_W6",
+     "label": "Must be refused"
+    },
+    {
+     "store": "M4L5_R1",
+     "label": "Repair message, what goes wrong and when"
+    },
+    {
+     "store": "M4L5_R2",
+     "label": "Repair message, evidence"
+    },
+    {
+     "store": "M4L5_R3",
+     "label": "Repair message, what must keep working"
+    },
+    {
+     "store": "M4L5_X1",
+     "label": "Most likely mistake in my app"
+    },
+    {
+     "store": "M4L5_X2",
+     "label": "What I would count to see real use"
+    },
+    {
+     "store": "M4L5_T1",
+     "label": "What I found that I did not know was there"
+    },
+    {
+     "store": "M4L5_T2",
+     "label": "The question I could not answer"
+    }
    ]
   },
   {

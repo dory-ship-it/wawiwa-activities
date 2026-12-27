@@ -3,12 +3,12 @@
 // index.html?screen=ID&review=1 at 1280 x 720, scaled to 25%), loaded only when it nears the viewport.
 // Under each: id, template, word count (red over 45). A click opens the screen full size in review
 // mode in a new tab. Filters: All, one chapter, Over word limit, Paths (PP1). Review-only strings live here.
-import { h, chapterNo } from '../util.js?v=8c8b0795';
-import { reviewOrder, loadContent, lessonTemplates } from '../engine.js?v=8c8b0795';
-import { cfg, localKey } from '../config.js?v=8c8b0795';
-import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=8c8b0795';
-import { JOURNEYS, variantOf } from '../adapt.js?v=8c8b0795';
-import { freshPage } from '../fresh.js?v=8c8b0795';
+import { h, chapterNo } from '../util.js?v=9f176ee1';
+import { reviewOrder, loadContent, lessonTemplates } from '../engine.js?v=9f176ee1';
+import { cfg, localKey } from '../config.js?v=9f176ee1';
+import { screenWords, MAX_SCREEN_WORDS, MAX_FEEDBACK_WORDS } from './words.js?v=9f176ee1';
+import { JOURNEYS, variantOf } from '../adapt.js?v=9f176ee1';
+import { freshPage } from '../fresh.js?v=9f176ee1';
 // kit 0.3.14: an old cached review page reloads once to the server's newer one
 await freshPage(import.meta.url, 'src/review/page.js');
 

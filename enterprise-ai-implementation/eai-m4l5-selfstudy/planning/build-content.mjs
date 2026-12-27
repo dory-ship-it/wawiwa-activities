@@ -311,6 +311,14 @@ const D1 = get('D1'); const D1s = D1.asks.filter((a) => a.trackingId);
 D1.situations = D1s.map((a) => ({ trackingId: a.trackingId, options: D1.tools[a.tool].menu.map((m) => ({ label: m, correct: m === a.right })) }));
 D1.tracking = D1s.map((a) => graded(a.trackingId, 'choice', L(D1.tools[a.tool].menu.indexOf(a.right)), 'Apply'));
 
+// what each saved line is, for the live coach (src/coach/live.js reads store + label): the question the learner answered
+const COACH = [['Q1', 'Opening question, where my text is stored'], ['Q2', 'Opening question, how to see a failure'], ['Q3', 'Opening question, what a delete does'], ['Q4', 'Opening question, a rule nobody asked for'],
+  ['S1', 'Main thing the app keeps'], ['S2', 'Its details and their types'], ['S3', 'Second thing connected to it'], ['S4', 'Shape of the connection'], ['S5', 'Does the app know they are connected'], ['S6', 'Added by the tool, never asked for'],
+  ['D1', 'Is a record I added really stored'], ['D2', 'The last thing that failed, from the log'], ['D3', 'A rule I never asked for'], ['D4', 'Who can open my files'],
+  ...[1, 2, 3, 4, 5].map((n) => [`W${n}`, `Must always work, ${n}`]), ['W6', 'Must be refused'], ['R1', 'Repair message, what goes wrong and when'], ['R2', 'Repair message, evidence'], ['R3', 'Repair message, what must keep working'],
+  ['X1', 'Most likely mistake in my app'], ['X2', 'What I would count to see real use'], ['T1', 'What I found that I did not know was there'], ['T2', 'The question I could not answer']];
+get('O1').coachLines = COACH.map(([k, label]) => ({ store: `M4L5_${k}`, label }));
+
 const titles = ['Opening', 'One click', 'What it knows', 'Rules and truth', 'The dashboard', 'Evidence', 'Your system sheet'];
 const content = {
   $comment: 'EAI M4 L5 self-study: every word the learner sees. Written by planning/build-content.mjs: change it there.',
