@@ -19,6 +19,9 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
   3. End screen: "Lesson complete" stands beside "Not passed", with no review button (also seen on EAI M4 L3 END).
   4. sortDeck: after a first wrong Check the example line under each pile disappears.
   5. Goals screen: opened goals get no tick. Chapter opener: the icon discs look pressable.
+- **NEXT PASS, with it: a check that the answer does not give itself away** (6 student reports, 27 Dec 2026). check-rules warns when,
+  over a lesson's scored single-choice questions, the right option is the longest in more than half, or sits in the same place in more
+  than half. Also warn on a wrong option with no reason of its own.
 - From the sweep of Noy's notes in the lesson sessions (13 Dec 2026; full table in the manager's notes):
   (1) and (2) done in kit 0.3.10 (caseCard, LAY-38). EAI M2 L3 moves its card to caseCard at its next pass (its cardsPdf.js through registerCardFile, its tenCards through cardDoc from the kit);
   (3) an invisible layer over a button (M3 L1 O2) passed every test: in lib.mjs, for every visible button of a state,
