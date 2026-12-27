@@ -6,6 +6,7 @@
 //   BRD-14 more than 2 screens in a row with no photo, film or podcast (warn)
 //   BRD-15 two choice screens in a row (warn)
 //   BRD-13 two screens of the same type in a row (warn)
+//   BRD-07 the module map tags a trainer lesson (fail), or its heading names the lesson's format (warn, kit 0.3.34)
 //   BRD-25 the flat blue ground, and more than two "read the boxes" screens in a lesson (warn, kit 0.3.25)
 //   CPY-27 a film heading not of the form "Watch: <short topic>" (fail)
 //   CPY-03 a task screen with no context line (warn)
@@ -186,6 +187,14 @@ export function lintContent({ ROOT, KIT, content }) {
   }
   if (noTaught.length) add('warn', 'INT-11', `${noTaught.length} of ${scoredScreens.length} scored screens name no taughtBy (the earlier screen that taught it): ${noTaught.join(', ')}. New field: a warning until the lessons carry it`);
   if (badTaught.length) add('warn', 'INT-11', `taughtBy must name an earlier screen of the slice: ${badTaught.join('; ')}`);
+
+  /* BRD-07 (Noy, 20 and 27 Dec 2026: "it should not say With the trainer below, only Self-study where needed"; the heading says what the
+     learner does today) */
+  for (const s of slice.filter((x) => x.template === 'moduleMap')) {
+    const tags = (s.stations || []).filter((x) => /trainer|class|teacher/i.test(x.format || ''));
+    if (tags.length) add('fail', 'BRD-07', `${s.id}: ${tags.length} station(s) tagged "${tags[0].format}": only a self-study lesson gets a format tag`);
+    if (/self-study/i.test(s.instruction || '')) add('warn', 'BRD-07', `${s.id}: the heading "${s.instruction}" names the lesson's format: say what the learner does today`);
+  }
 
   /* BRD-14 / BRD-15 / BRD-13: the runs, in slice order */
   const flat = (s) => !shownPhoto(s, chapters) && !hasFilm(s);

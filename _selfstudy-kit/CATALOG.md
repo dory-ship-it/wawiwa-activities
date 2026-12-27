@@ -189,12 +189,13 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Used: DM O2, EAI O2.
 - Rules: "Where you are" has three approved variants; the content picks one (BRD-08): A (an instruction heading, "Lesson N" +
   title stations, then a deliverable screen), B (a status sentence, numbered stations, then a bring screen), C (a status
-  sentence, six stations, then a prep field). Choose by how much it matters to see where we stand, and whether the lesson
+  sentence, six stations, then a prep field). The heading says what the learner does today ("Today you choose which searches to pay for"),
+  never which lesson or format this is ("Lesson 2 of Module 6 is a self-study lesson"; Noy, 27 Dec 2026). DM M5 L3 still has the old wording: do not copy it. Choose by how much it matters to see where we stand, and whether the lesson
   continues something from another lesson or a process across lessons.
 - Kit 0.3.1 (KIT-FIX-PLAN A5): the stations, their width, the done and to-come lines and the caret are computed from the
   number of stations and today's (`intro.js` mapGeometry): up to 215 px apart; more stations share the card's 1075 px.
-  No lesson CSS for six stations. `station.format`: the station's format in the course's own word ("Self-study",
-  "With the trainer"; BRD-07, CPY-14), a small tag under its title.
+  No lesson CSS for six stations. `station.format`: "Self-study" on the self-study lessons only (BRD-07), a small tag under the
+  title. Other stations get none: never "With the trainer".
 - See it: `enterprise-ai-implementation/eai-m1l4-selfstudy-kit/index.html?screen=O2&review=1`
 
 #### goals
