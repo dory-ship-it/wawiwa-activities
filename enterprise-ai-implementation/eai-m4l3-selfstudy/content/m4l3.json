@@ -9,42 +9,42 @@
     "title": "From Need to Specification",
     "lang": "en",
     "dir": "ltr",
-    "contentVersion": "Build 3, 24 Dec 2026: the kit-fit pass (the case card, the app as a window, new photos); kit 0.3.30",
+    "contentVersion": "Build 4, 27 Dec 2026: the rethink (five chapters, seven new scenes, the card in two sittings); kit 0.3.30",
     "slice": [
       "O1",
       "O2",
       "O3",
       "O4",
-      "O5",
-      "W1",
       "A1",
       "A2",
       "A3",
       "A4",
+      "A5",
+      "A6",
       "W2",
-      "B3",
       "B1",
+      "B3",
       "B4",
       "B5",
       "W3",
       "C1",
       "C3",
       "C4",
-      "C2",
       "C5",
-      "C6",
+      "C2",
       "W4",
       "D1",
       "D2",
+      "D3",
       "D6",
       "D5",
       "W5",
       "E1",
       "E2",
+      "E6",
       "E4",
       "E3",
       "E5",
-      "W6",
       "F1",
       "F2",
       "F4",
@@ -60,7 +60,7 @@
     "lmsReport": {
       "skip": []
     },
-    "ownTypesSeen": "Noy, 22 Dec 2026 (5 of the 8 types, shown built; no verdict given)"
+    "ownTypesSeen": "Noy, 27 Dec 2026 (sameHouse, talk, balloon approved as sketches; the older ones seen 22 and 24 Dec; tower and moments not seen yet)"
   },
   "ui": {
     "buttons": {
@@ -552,7 +552,7 @@
         "rows": 3,
         "kind": "text",
         "store": "M4L3_Q1",
-        "trackingId": "M4L3_B5_1"
+        "trackingId": "M4L3_C4_1"
       },
       {
         "n": 2,
@@ -562,7 +562,7 @@
         "rows": 3,
         "kind": "text",
         "store": "M4L3_Q2",
-        "trackingId": "M4L3_B5_2"
+        "trackingId": "M4L3_C4_2"
       },
       {
         "n": 3,
@@ -572,7 +572,7 @@
         "rows": 3,
         "kind": "text",
         "store": "M4L3_Q3",
-        "trackingId": "M4L3_C4_1"
+        "trackingId": "M4L3_C4_3"
       },
       {
         "n": 4,
@@ -582,7 +582,7 @@
         "rows": 3,
         "kind": "text",
         "store": "M4L3_Q4",
-        "trackingId": "M4L3_C4_2"
+        "trackingId": "M4L3_C4_4"
       },
       {
         "n": 5,
@@ -592,7 +592,7 @@
         "rows": 3,
         "kind": "text",
         "store": "M4L3_Q5",
-        "trackingId": "M4L3_C6_1"
+        "trackingId": "M4L3_D5_1"
       },
       {
         "n": 6,
@@ -602,7 +602,7 @@
         "rows": 3,
         "kind": "text",
         "store": "M4L3_Q6",
-        "trackingId": "M4L3_C6_2"
+        "trackingId": "M4L3_D5_2"
       },
       {
         "n": 7,
@@ -612,7 +612,7 @@
         "rows": 3,
         "kind": "text",
         "store": "M4L3_Q7",
-        "trackingId": "M4L3_D2_1"
+        "trackingId": "M4L3_D5_3"
       },
       {
         "n": 8,
@@ -622,7 +622,7 @@
         "rows": 3,
         "kind": "text",
         "store": "M4L3_Q8",
-        "trackingId": "M4L3_D5_1"
+        "trackingId": "M4L3_D5_4"
       }
     ]
   },
@@ -640,40 +640,22 @@
         ]
       },
       {
-        "id": "who",
-        "label": "Who and why",
+        "id": "first",
+        "label": "Questions 1 to 4",
         "rows": [
           "q1",
-          "q2"
-        ]
-      },
-      {
-        "id": "scenario",
-        "label": "One scenario",
-        "rows": [
+          "q2",
           "q3",
           "q4"
         ]
       },
       {
-        "id": "minimum",
-        "label": "The minimum",
+        "id": "second",
+        "label": "Questions 5 to 8",
         "rows": [
           "q5",
-          "q6"
-        ]
-      },
-      {
-        "id": "data",
-        "label": "The data",
-        "rows": [
-          "q7"
-        ]
-      },
-      {
-        "id": "checks",
-        "label": "The checks",
-        "rows": [
+          "q6",
+          "q7",
           "q8"
         ]
       }
@@ -731,7 +713,7 @@
     {
       "id": "ch0",
       "n": 0,
-      "title": "Opening",
+      "title": "Who decides",
       "photo": {
         "src": "assets/img/o1-course-cover.jpg",
         "position": "70% 40%",
@@ -744,7 +726,12 @@
         "O2",
         "O3",
         "O4",
-        "O5"
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6"
       ],
       "inSlice": true,
       "pauseMarker": null
@@ -752,28 +739,6 @@
     {
       "id": "ch1",
       "n": 1,
-      "title": "Who decides",
-      "photo": {
-        "src": "assets/img/ch1-dusk-laptop.jpg",
-        "position": "75% 55%",
-        "temp": false,
-        "alt": "",
-        "source": "New, see assets/img/prompts/chapters.txt",
-        "place": "left-middle"
-      },
-      "screens": [
-        "W1",
-        "A1",
-        "A2",
-        "A3",
-        "A4"
-      ],
-      "inSlice": true,
-      "pauseMarker": null
-    },
-    {
-      "id": "ch2",
-      "n": 2,
       "title": "Problem first",
       "photo": {
         "src": "assets/img/ch2-desk-phone.jpg",
@@ -785,8 +750,8 @@
       },
       "screens": [
         "W2",
-        "B3",
         "B1",
+        "B3",
         "B4",
         "B5"
       ],
@@ -794,8 +759,8 @@
       "pauseMarker": null
     },
     {
-      "id": "ch3",
-      "n": 3,
+      "id": "ch2",
+      "n": 2,
       "title": "One scenario",
       "photo": {
         "src": "assets/img/ch3-one-card.jpg",
@@ -810,16 +775,15 @@
         "C1",
         "C3",
         "C4",
-        "C2",
         "C5",
-        "C6"
+        "C2"
       ],
       "inSlice": true,
       "pauseMarker": null
     },
     {
-      "id": "ch4",
-      "n": 4,
+      "id": "ch3",
+      "n": 3,
       "title": "Data and checks",
       "photo": {
         "src": "assets/img/ch4-clipboard.jpg",
@@ -833,6 +797,7 @@
         "W4",
         "D1",
         "D2",
+        "D3",
         "D6",
         "D5"
       ],
@@ -840,9 +805,9 @@
       "pauseMarker": null
     },
     {
-      "id": "ch5",
-      "n": 5,
-      "title": "Specification to build",
+      "id": "ch4",
+      "n": 4,
+      "title": "Build and check",
       "photo": {
         "src": "assets/img/ch5-page-lamp.jpg",
         "position": "80% 60%",
@@ -855,27 +820,10 @@
         "W5",
         "E1",
         "E2",
+        "E6",
         "E4",
         "E3",
-        "E5"
-      ],
-      "inSlice": true,
-      "pauseMarker": null
-    },
-    {
-      "id": "ch6",
-      "n": 6,
-      "title": "Your page",
-      "photo": {
-        "src": "assets/img/ch6-folder.jpg",
-        "position": "70% 50%",
-        "temp": false,
-        "alt": "",
-        "source": "New, see assets/img/prompts/kitfit.txt",
-        "place": "left-middle"
-      },
-      "screens": [
-        "W6",
+        "E5",
         "F1",
         "F2",
         "F4",
@@ -1138,163 +1086,76 @@
       ]
     },
     {
-      "id": "O5",
+      "id": "A1",
       "chapter": "ch0",
-      "template": "caseCard",
-      "variant": "build",
-      "cardStep": "idea",
-      "styles": [
-        "whole-lines",
-        "first-step"
-      ],
+      "template": "sameHouse",
       "step": {
-        "verb": "Write",
-        "icon": "write"
+        "verb": "Play",
+        "icon": "lightning"
       },
       "coach": {
         "kind": "own",
-        "tip": "Pick one idea only. A process you mapped in Module 1 or 2 is a good one."
+        "tip": "Think of the line you just wrote. Which of the five parts did your brief leave open?"
       },
-      "hint": "Pick one idea only. A process you mapped in Module 1 or 2 is a good one.",
-      "instruction": "Name one idea for your specification",
-      "intro": "You fill this page through the lesson, and take it with you.",
-      "fill": [
-        {
-          "row": "idea",
-          "kind": "text",
-          "maxLength": 60,
-          "placeholder": "Example: leave requests in one place",
-          "trackingId": "M4L3_O5_1"
-        }
+      "hint": "Think of the line you just wrote. Which of the five parts did your brief leave open?",
+      "instruction": "What happens to what you do not say?",
+      "introTitle": "What happens to what you do not say?",
+      "introPhoto": "assets/img/ch1-dusk-laptop.jpg",
+      "introText": "In Lesson 2 you described an app in a few sentences, and an AI tool built it. Many things you never mentioned were decided anyway. It is easier to see with something you know well. So for one minute, leave apps and order a house.",
+      "introButton": "Order a house",
+      "houses": [
+        "assets/img/a1-cabin.jpg",
+        "assets/img/a1-villa.jpg",
+        "assets/img/a1-boat.jpg"
       ],
-      "note": "One idea only. Dummy data, nothing personal.",
-      "save": "save",
-      "feedback": {
-        "saved": "Saved on your page.",
-        "empty": "Write an answer first. One full sentence is enough."
-      },
-      "ground": {
-        "kind": "darkblur"
-      },
-      "photo": {
-        "src": "assets/img/o1-course-cover.jpg",
-        "position": "70% 40%",
-        "temp": false,
-        "alt": "",
-        "source": "Implementor course cover, copied from EAI M3 L2 (its O1)"
-      },
-      "tracking": [
-        {
-          "id": "M4L3_O5_1",
-          "type": "fill-in",
-          "correctResponse": null,
-          "scored": false,
-          "bloom": "Apply",
-          "result": "neutral"
-        }
+      "sentence": "\"Please build a house for my family.\"",
+      "build": "Build it",
+      "again": "Ask again, same words",
+      "why": "Why did it change?",
+      "titles": [
+        "You send the builder one sentence",
+        "Here is your house",
+        "The same sentence, another house",
+        "And again. This one floats"
       ],
-      "sources": [
-        "M4 L3 deck slide 3 (the deliverable), slide 7 notes (the whole specification fits on one page), slide 10 (eight questions), slide 21 (choose one idea)"
-      ]
-    },
-    {
-      "id": "W1",
-      "chapter": "ch1",
-      "template": "opener",
-      "presentation": true,
-      "step": {
-        "verb": "Read",
-        "icon": "learn"
-      },
-      "coach": {
-        "kind": "idea",
-        "tip": "If you do not decide, the build tool fills the gaps by itself."
-      },
-      "hint": "If you do not decide, the build tool fills the gaps by itself.",
-      "instruction": "Who decides: you or the tool?",
-      "number": "1",
-      "lead": "If you do not decide, the build tool fills the gaps by itself.",
-      "points": [],
-      "photo": {
-        "src": "assets/img/ch1-dusk-laptop.jpg",
-        "position": "75% 55%",
-        "temp": false,
-        "alt": "",
-        "source": "New, see assets/img/prompts/chapters.txt",
-        "place": "left-middle"
+      "endTitle": "You did not decide, so the builder did",
+      "endSub": "An AI tool does the same with your app. These are the five things it fills in for you:",
+      "rowHouse": "In a house",
+      "rowApp": "In your app",
+      "five": [
+        [
+          "Interface",
+          "How does it look?",
+          "What do you see?"
+        ],
+        [
+          "Data",
+          "What is kept inside?",
+          "What is stored?"
+        ],
+        [
+          "Logic",
+          "How do you get in?",
+          "What happens?"
+        ],
+        [
+          "User",
+          "Who lives here?",
+          "Who is it for?"
+        ],
+        [
+          "Feel",
+          "Cosy or grand?",
+          "How does it feel?"
+        ]
+      ],
+      "need": "Build the house first",
+      "ghost": {
+        "obvious": true
       },
       "ground": {
         "kind": "full"
       },
-      "tracking": [],
-      "sources": [
-        "M4 L3 deck slide 4"
-      ]
-    },
-    {
-      "id": "A1",
-      "chapter": "ch1",
-      "template": "decision",
-      "variant": "risk",
-      "step": {
-        "verb": "Choose",
-        "icon": "pointer"
-      },
-      "coach": {
-        "kind": "own",
-        "tip": "Think of the line you just wrote. Which of the five did your brief leave open?"
-      },
-      "hint": "Think of the line you just wrote. Which of the five did your brief leave open?",
-      "instruction": "Which part did your brief leave open?",
-      "stage": {
-        "top": {
-          "kind": "line",
-          "text": "Take the thing you just wrote. Which of these five parts is it?"
-        }
-      },
-      "options": [
-        {
-          "id": "a",
-          "label": "Interface",
-          "sub": "What do you see?",
-          "icon": "explore",
-          "feedback": "A screen or a layout you never described. The platform drew it for you."
-        },
-        {
-          "id": "b",
-          "label": "Data",
-          "sub": "What is stored?",
-          "icon": "list",
-          "feedback": "A field, a type or a default you never set. The platform chose it."
-        },
-        {
-          "id": "c",
-          "label": "Logic",
-          "sub": "What happens?",
-          "icon": "lightning",
-          "feedback": "A rule you never wrote: an order, a filter, what happens on save."
-        },
-        {
-          "id": "d",
-          "label": "User",
-          "sub": "Who is it for?",
-          "icon": "pointer",
-          "feedback": "It guessed who uses it and what they need to see first."
-        },
-        {
-          "id": "e",
-          "label": "Feel",
-          "sub": "What should it feel like?",
-          "icon": "guess",
-          "feedback": "Colours, tone, density. \"Clean and calm\" leaves almost all of it open."
-        }
-      ],
-      "closing": "That is not a failure of the tool. It is a decision you handed over without noticing.",
-      "advance": "after-any",
-      "ground": {
-        "kind": "darkblur",
-        "tone": "soft"
-      },
       "photo": {
         "src": "assets/img/ch1-dusk-laptop.jpg",
         "position": "75% 55%",
@@ -1303,23 +1164,15 @@
         "source": "New, see assets/img/prompts/chapters.txt",
         "place": "left-middle"
       },
-      "tracking": [
-        {
-          "id": "M4L3_A1_1",
-          "type": "choice",
-          "correctResponse": null,
-          "scored": false,
-          "bloom": "Analyze",
-          "result": "neutral"
-        }
-      ],
+      "tracking": [],
       "sources": [
-        "M4 L3 deck slide 9 (five parts; \"a decision you handed over without noticing\") and its notes (place the example, ask which part was left open)"
+        "M4 L3 deck slide 9 (five parts; \"a decision you handed over without noticing\") and its notes",
+        "The house: an addition, approved by Noy as a sketch (27 Dec 2026)"
       ]
     },
     {
       "id": "A2",
-      "chapter": "ch1",
+      "chapter": "ch0",
       "template": "explorer",
       "variant": "tiles",
       "layout": "tiles",
@@ -1395,7 +1248,7 @@
     },
     {
       "id": "A3",
-      "chapter": "ch1",
+      "chapter": "ch0",
       "template": "deliverable",
       "presentation": true,
       "step": {
@@ -1445,7 +1298,7 @@
     },
     {
       "id": "A4",
-      "chapter": "ch1",
+      "chapter": "ch0",
       "template": "decision",
       "variant": "rounds",
       "layout": "wide",
@@ -1561,8 +1414,187 @@
       ]
     },
     {
+      "id": "A5",
+      "chapter": "ch0",
+      "template": "moments",
+      "look": "plan",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Change a word on the page now, or rebuild a finished app later."
+      },
+      "hint": "Change a word on the page now, or rebuild a finished app later.",
+      "instruction": "Why not just start building?",
+      "pics": [
+        "assets/img/a5-plan.jpg",
+        "assets/img/a5-wall.jpg"
+      ],
+      "nodes": {
+        "start": {
+          "title": "Why not just start building?",
+          "text": "Many people want to skip the writing. So back to your house for a moment. You want to move one wall.",
+          "asks": [
+            [
+              "Move it on the plan",
+              "plan"
+            ],
+            [
+              "Move it in the finished house",
+              "wall"
+            ]
+          ],
+          "then": "end"
+        },
+        "plan": {
+          "title": "You rub out one line",
+          "text": "You draw another one. Nothing else has to change.",
+          "asks": [
+            [
+              "Now move it in the finished house",
+              "wall"
+            ],
+            [
+              "What does this mean for my app?",
+              "end"
+            ]
+          ]
+        },
+        "wall": {
+          "pic": 1,
+          "title": "You break the wall",
+          "text": "Then you clear the bricks and build it again.",
+          "asks": [
+            [
+              "Now move it on the plan",
+              "plan"
+            ],
+            [
+              "What does this mean for my app?",
+              "end"
+            ]
+          ]
+        },
+        "end": {
+          "title": "Three reasons to write before you build",
+          "points": [
+            [
+              "More precise",
+              "The tool has less to guess."
+            ],
+            [
+              "Less rebuilding",
+              "You change a sentence, not a finished app."
+            ],
+            [
+              "Easier to test",
+              "You already know what to check."
+            ]
+          ]
+        }
+      },
+      "need": "Move the wall first",
+      "ghost": {
+        "obvious": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch1-dusk-laptop.jpg",
+        "position": "75% 55%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L3 deck slide 7 (more precision, less rebuilding, easier to test)",
+        "The wall: an addition, it goes on with the house of A1"
+      ]
+    },
+    {
+      "id": "A6",
+      "chapter": "ch0",
+      "template": "tower",
+      "step": {
+        "verb": "Build",
+        "icon": "list"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "An answer feels weak? Go back one question."
+      },
+      "hint": "An answer feels weak? Go back one question.",
+      "instruction": "Eight questions make a specification",
+      "table": "assets/img/a6-table.jpg",
+      "weak": 1,
+      "blocks": [
+        "Who is it for?",
+        "Which problem?",
+        "What has to change?",
+        "What is the main scenario?",
+        "What is the minimum?",
+        "What do they see and do?",
+        "Which information?",
+        "How will we know it works?"
+      ],
+      "steps": [
+        {
+          "title": "Eight questions make a specification",
+          "text": "You will build yours in this lesson, for an idea of your own. It stands like a tower: every answer rests on the one below.",
+          "button": "Put down the first two"
+        },
+        {
+          "title": "Start with a person and a problem",
+          "text": "Who is it for, and what goes wrong for them today?",
+          "button": "Add two more"
+        },
+        {
+          "title": "Then one story",
+          "text": "What has to change, and how does it go from start to finish?",
+          "button": "Add two more"
+        },
+        {
+          "title": "Then the first version",
+          "text": "The least you need, and what people see and do in it.",
+          "button": "Add the last two"
+        }
+      ],
+      "weakTitle": "All eight are standing",
+      "weakText": "Now see what one weak answer does. Click block 2 and pull it out.",
+      "fallTitle": "Everything above it fell",
+      "fallText": "If the problem is not clear, the answers after it have nothing to stand on.",
+      "fallButton": "Answer it again",
+      "endTitle": "The eight answers are your specification",
+      "endText": "When an answer feels weak, go back one question. The rest of the lesson takes you through all eight.",
+      "need": "Build the tower first",
+      "ghost": {
+        "obvious": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch1-dusk-laptop.jpg",
+        "position": "75% 55%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L3 deck slide 10 (the eight questions; \"Each answer rests on the one before it\"; the answers together are the specification) and slide 20 (the cure: go back one question)",
+        "The tower: an addition, it acts out the slide's line"
+      ]
+    },
+    {
       "id": "W2",
-      "chapter": "ch2",
+      "chapter": "ch1",
       "template": "opener",
       "presentation": true,
       "step": {
@@ -1595,52 +1627,97 @@
       ]
     },
     {
-      "id": "B3",
-      "chapter": "ch2",
-      "template": "decision",
-      "variant": "figure",
+      "id": "B1",
+      "chapter": "ch1",
+      "template": "talk",
       "step": {
-        "verb": "Choose",
-        "icon": "pointer"
+        "verb": "Explore",
+        "icon": "explore"
       },
       "coach": {
-        "kind": "practice",
-        "tip": "Read all the answers before you choose. You get one try."
+        "kind": "idea",
+        "tip": "She talks about an app. Ask about what happened, not about features."
       },
-      "hint": "Read all the answers before you choose. You get one try.",
-      "instruction": "Who exactly is the tracker for?",
-      "context": "Question 1 of your specification",
-      "figure": {
-        "kind": "people",
-        "kicker": "Before any feature",
-        "title": "Someone here needs the tracker most",
-        "total": 20,
-        "lit": 1,
-        "keep": 1,
-        "cols": 5,
-        "alt": "Twenty people, one of them lit"
-      },
-      "options": [
-        {
-          "id": "a",
-          "label": "Everyone in the company, so nobody is left out",
-          "correct": false,
-          "feedback": "Everyone is nobody. You cannot name a problem for \"everyone\"."
+      "hint": "She talks about an app. Ask about what happened, not about features.",
+      "instruction": "You have a new message",
+      "phone": "assets/img/b1-phone.jpg",
+      "face": "assets/img/b1-maya-face.jpg",
+      "name": "Maya",
+      "status": "From your team",
+      "day": "Today, 10:04",
+      "introTitle": "You have a new message",
+      "introText": "People will ask you for an app all the time. Before you build, find out what problem is behind the request. Maya just wrote to you. Choose what to answer.",
+      "introButton": "Answer Maya",
+      "askTitle": "What do you write back?",
+      "waiting": "Maya is typing...",
+      "nodes": {
+        "start": {
+          "says": "We need an app. Can you build it by Friday?",
+          "asks": [
+            [
+              "What should the app do?",
+              "more"
+            ],
+            [
+              "What happened that made you ask?",
+              "why"
+            ]
+          ]
         },
-        {
-          "id": "b",
-          "label": "Team leads, because they manage the team",
-          "correct": false,
-          "feedback": "A job title is a start. Push once more: in which situation?"
+        "more": {
+          "says": "Filters. A dashboard. Reminders. And make it look good!",
+          "asks": [
+            [
+              "Which colours do you like?",
+              "colour"
+            ],
+            [
+              "What happened that made you ask?",
+              "why"
+            ]
+          ]
         },
-        {
-          "id": "c",
-          "label": "A team member who gets requests in chat, by email and at the desk",
-          "correct": true,
-          "feedback": "One person, and how they cope today. Now you can name their problem."
+        "colour": {
+          "says": "Blue? I do not know. I just need it to help me.",
+          "asks": [
+            [
+              "What happened that made you ask?",
+              "why"
+            ]
+          ]
+        },
+        "why": {
+          "says": "A request sat in my inbox for a week. Nobody else knew about it.",
+          "asks": [
+            [
+              "Should we add email alerts?",
+              "alerts"
+            ],
+            [
+              "Where do your requests arrive today?",
+              "end"
+            ]
+          ]
+        },
+        "alerts": {
+          "says": "More email? Please, no.",
+          "asks": [
+            [
+              "Where do your requests arrive today?",
+              "end"
+            ]
+          ]
+        },
+        "end": {
+          "says": "Everywhere. There is no single place, so we miss them."
         }
-      ],
-      "advance": "after-correct",
+      },
+      "endTitle": "Now you know the problem",
+      "endText": "She named a product: an app. You asked what happened, and found what goes wrong: requests get missed, because no single place collects them.",
+      "need": "Finish the chat first",
+      "ghost": {
+        "obvious": true
+      },
       "ground": {
         "kind": "darkblur"
       },
@@ -1652,89 +1729,152 @@
         "source": "New, see assets/img/prompts/kitfit.txt",
         "place": "left-middle"
       },
-      "tracking": [
-        {
-          "id": "M4L3_B3_1",
-          "type": "choice",
-          "correctResponse": "c",
-          "scored": false,
-          "bloom": "Apply",
-          "result": "graded"
-        }
+      "tracking": [],
+      "sources": [
+        "M4 L3 deck slide 8 (who, what hurts, what changes, only then a solution) and slide 13 (the problem statement)",
+        "The chat with Maya: an addition, approved by Noy as a sketch (27 Dec 2026)"
+      ]
+    },
+    {
+      "id": "B3",
+      "chapter": "ch1",
+      "template": "moments",
+      "look": "crowd",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "A job title is a start. Look for one person in one situation."
+      },
+      "hint": "A job title is a start. Look for one person in one situation.",
+      "instruction": "Who is the app for?",
+      "pics": [
+        "assets/img/b3-crowd.jpg"
       ],
+      "nodes": {
+        "start": {
+          "light": [
+            [
+              320,
+              320,
+              620,
+              620
+            ]
+          ],
+          "title": "Who is the app for?",
+          "text": "This is question 1 of your specification. Maya is not the only one who gets requests. Who do you build for?",
+          "asks": [
+            [
+              "Everyone in the company",
+              "all"
+            ],
+            [
+              "The team leads",
+              "leads"
+            ],
+            [
+              "One person, in one situation",
+              "one"
+            ]
+          ]
+        },
+        "all": {
+          "light": [
+            [
+              320,
+              320,
+              620,
+              620
+            ]
+          ],
+          "title": "Everyone is nobody",
+          "text": "You cannot name one problem that all of them have.",
+          "asks": [
+            [
+              "The team leads",
+              "leads"
+            ],
+            [
+              "One person, in one situation",
+              "one"
+            ]
+          ]
+        },
+        "leads": {
+          "light": [
+            [
+              202,
+              120,
+              62,
+              150
+            ],
+            [
+              576,
+              350,
+              66,
+              180
+            ]
+          ],
+          "title": "A job title is a start",
+          "text": "But what happens to them, and when? You still do not know.",
+          "asks": [
+            [
+              "One person, in one situation",
+              "one"
+            ]
+          ]
+        },
+        "one": {
+          "light": [
+            [
+              320,
+              400,
+              100,
+              235
+            ]
+          ],
+          "title": "Now you can build for her",
+          "points": [
+            [
+              "Situation",
+              "She gets requests in chat, by email and at her desk."
+            ],
+            [
+              "Context",
+              "She handles them between other tasks."
+            ],
+            [
+              "Goal",
+              "No request gets missed."
+            ]
+          ]
+        }
+      },
+      "need": "Find the one person first",
+      "ghost": {
+        "obvious": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch2-desk-phone.jpg",
+        "position": "80% 60%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/kitfit.txt",
+        "place": "left-middle"
+      },
+      "tracking": [],
       "sources": [
         "M4 L3 deck slide 12 (one central person: situation, context, goal) and its notes (a job title first; push for a situation)"
       ]
     },
     {
-      "id": "B1",
-      "chapter": "ch2",
-      "template": "openTable",
-      "variant": "columns",
-      "step": {
-        "verb": "Explore",
-        "icon": "explore"
-      },
-      "coach": {
-        "kind": "idea",
-        "tip": "As in Module 2: one process, one user, one product."
-      },
-      "hint": "As in Module 2: one process, one user, one product.",
-      "instruction": "Ask these before features",
-      "styles": [
-        "big-lines"
-      ],
-      "lead": "Open in order.",
-      "columns": [
-        {
-          "id": "who",
-          "n": 1,
-          "name": "Who",
-          "count": "The person",
-          "lines": [
-            "A busy team member"
-          ]
-        },
-        {
-          "id": "hurts",
-          "n": 2,
-          "name": "What hurts",
-          "count": "Today",
-          "lines": [
-            "Some requests get missed"
-          ]
-        },
-        {
-          "id": "changes",
-          "n": 3,
-          "name": "What changes",
-          "count": "The outcome",
-          "lines": [
-            "No request gets missed"
-          ]
-        },
-        {
-          "id": "then",
-          "n": 4,
-          "name": "Solution",
-          "count": "Last",
-          "lines": [
-            "Now discuss an app"
-          ]
-        }
-      ],
-      "ground": {
-        "kind": "dots"
-      },
-      "photo": false,
-      "tracking": [],
-      "sources": [
-        "M4 L3 deck slide 8 (the problem space; the Module 2 link)"
-      ]
-    },
-    {
       "id": "B4",
-      "chapter": "ch2",
+      "chapter": "ch1",
       "template": "voices",
       "step": {
         "verb": "Sort",
@@ -1754,7 +1894,7 @@
       },
       "photo": {
         "src": "assets/img/b4-team-table.jpg",
-        "position": "50% 50%",
+        "position": "50% 0%",
         "temp": false,
         "alt": "",
         "source": "New, see assets/img/prompts/chapters.txt"
@@ -1766,13 +1906,13 @@
           "role": "Team member",
           "tag": [
             262,
-            430
+            388
           ],
           "head": [
-            300,
-            290
+            314,
+            288
           ],
-          "ring": 150
+          "ring": 144
         },
         {
           "id": "priya",
@@ -1780,7 +1920,7 @@
           "role": "Team member",
           "tag": [
             436,
-            430
+            388
           ],
           "head": [
             440,
@@ -1794,7 +1934,7 @@
           "role": "Team member",
           "tag": [
             890,
-            430
+            388
           ],
           "head": [
             902,
@@ -1808,13 +1948,13 @@
           "role": "Team member",
           "tag": [
             1130,
-            430
+            388
           ],
           "head": [
-            1122,
+            1116,
             288
           ],
-          "ring": 192
+          "ring": 180
         }
       ],
       "lines": [
@@ -1823,10 +1963,10 @@
           "text": "We need a request-management app.",
           "role": "product",
           "bubble": [
-            150,
-            84
+            396,
+            124
           ],
-          "tail": 130,
+          "tail": 0,
           "audio": "assets/audio/b4/b4-1-maya.mp3",
           "feedback": {
             "correct": "It names a thing to build, not what goes wrong.",
@@ -1868,10 +2008,10 @@
           "text": "Last week two of us answered the same request, and another one got no answer at all.",
           "role": "moment",
           "bubble": [
-            660,
+            664,
             84
           ],
-          "tail": 340,
+          "tail": 360,
           "audio": "assets/audio/b4/b4-4-lucas.mp3",
           "feedback": {
             "correct": "A real moment where something went wrong.",
@@ -1887,26 +2027,25 @@
       "pitchButton": "To the problem statement",
       "pitch": {
         "instruction": "Choose whose line goes on the page",
-        "before": "The line that tells you what to build and what to leave out is",
-        "mid": "'s. The line that names only a product is",
-        "after": "'s.",
+        "before": "On the page: the real problem",
+        "mid": "Off the page: just an app",
+        "after": "",
         "blanks": [
           {
             "id": "page",
             "answer": "priya",
-            "label": "On the page"
+            "label": "Choose a person"
           },
           {
             "id": "weak",
             "answer": "maya",
-            "label": "Only a product"
+            "label": "Choose a person"
           }
         ],
         "feedback": {
-          "correct": "The precise version names a moment where something goes wrong.",
-          "wrong": "Priya's line names the moment and its cause. Maya's names only a product."
-        },
-        "note": "The problem describes a situation, not a feature."
+          "correct": "Priya's line describes a situation, not a feature.",
+          "wrong": "Priya's line names what goes wrong and why. Maya's names only an app."
+        }
       },
       "tracking": [
         {
@@ -1936,48 +2075,58 @@
     },
     {
       "id": "B5",
-      "chapter": "ch2",
-      "template": "caseCard",
-      "variant": "build",
-      "cardStep": "who",
-      "styles": [
-        "whole-lines"
-      ],
+      "chapter": "ch1",
+      "template": "input",
       "step": {
         "verb": "Write",
         "icon": "write"
       },
       "coach": {
         "kind": "own",
-        "tip": "Name one person and the moment something goes wrong for them. Not a product."
+        "tip": "Pick one idea only. A process you mapped in Module 1 or 2 is a good one."
       },
-      "hint": "Name one person and the moment something goes wrong for them. Not a product.",
-      "instruction": "Write your first two answers",
-      "intro": "One full sentence each. Hard to write means not decided yet.",
-      "fill": [
-        {
-          "row": "q1",
-          "kind": "long",
-          "maxLength": 220,
-          "placeholder": "Example: a team member who gets requests in chat, by email and at the desk",
-          "trackingId": "M4L3_B5_1"
+      "hint": "Pick one idea only. A process you mapped in Module 1 or 2 is a good one.",
+      "instruction": "Now choose one idea of your own",
+      "stage": {
+        "top": {
+          "kind": "line",
+          "text": "In the next chapter you answer the first four questions about it"
         },
+        "bottom": {
+          "kind": "privacy",
+          "icon": "shield",
+          "text": "Dummy data, nothing personal.",
+          "action": "save"
+        }
+      },
+      "fields": [
         {
-          "row": "q2",
-          "kind": "long",
-          "maxLength": 220,
-          "placeholder": "Example: we miss requests, because no single place collects them",
-          "trackingId": "M4L3_B5_2"
+          "id": "idea",
+          "label": "My idea",
+          "placeholder": "Example: leave requests in one place",
+          "maxLength": 60,
+          "multiline": false,
+          "demo": "Leave requests in one place",
+          "store": "M4L3_IDEA",
+          "trackingId": "M4L3_B5_1"
         }
       ],
-      "note": "Dummy data, nothing personal.",
-      "save": "save",
+      "saveWhenFilled": true,
       "feedback": {
-        "saved": "Saved on your page.",
-        "empty": "Write an answer first. One full sentence is enough."
+        "saved": "Saved. It is now the title of your specification.",
+        "empty": "Write one idea first, in a few words."
       },
+      "advance": "after-save",
       "ground": {
         "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch2-desk-phone.jpg",
+        "position": "80% 60%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/kitfit.txt",
+        "place": "left-middle"
       },
       "tracking": [
         {
@@ -1987,24 +2136,15 @@
           "scored": false,
           "bloom": "Apply",
           "result": "neutral"
-        },
-        {
-          "id": "M4L3_B5_2",
-          "type": "fill-in",
-          "correctResponse": null,
-          "scored": false,
-          "bloom": "Apply",
-          "result": "neutral"
         }
       ],
       "sources": [
-        "M4 L3 deck slides 12, 13 (questions 1 and 2) and 21 (full sentences; \"that is the answer that is not decided yet\")",
-        "Practice page eai-m4l3-class (one idea only, dummy data, nothing personal)"
+        "M4 L3 deck slide 3 (the deliverable, on the learner's own case) and slide 21 (choose one idea)"
       ]
     },
     {
       "id": "W3",
-      "chapter": "ch3",
+      "chapter": "ch2",
       "template": "opener",
       "presentation": true,
       "step": {
@@ -2038,7 +2178,7 @@
     },
     {
       "id": "C1",
-      "chapter": "ch3",
+      "chapter": "ch2",
       "template": "video",
       "step": {
         "verb": "Watch",
@@ -2128,7 +2268,7 @@
     },
     {
       "id": "C3",
-      "chapter": "ch3",
+      "chapter": "ch2",
       "template": "decision",
       "variant": "single",
       "step": {
@@ -2202,12 +2342,13 @@
     },
     {
       "id": "C4",
-      "chapter": "ch3",
+      "chapter": "ch2",
       "template": "caseCard",
       "variant": "build",
-      "cardStep": "scenario",
+      "cardStep": "first",
       "styles": [
-        "whole-lines"
+        "whole-lines",
+        "four-fields"
       ],
       "step": {
         "verb": "Write",
@@ -2215,25 +2356,39 @@
       },
       "coach": {
         "kind": "own",
-        "tip": "Question 4 is one story, start to finish: the user comes in, does one thing, gets value."
+        "tip": "Name one person, what goes wrong for them, and one story from start to finish."
       },
-      "hint": "Question 4 is one story, start to finish: the user comes in, does one thing, gets value.",
-      "instruction": "Write what has to change, and the main scenario",
-      "intro": "More than one scenario means you have not prioritised yet.",
+      "hint": "Name one person, what goes wrong for them, and one story from start to finish.",
+      "instruction": "Answer the first four questions",
+      "intro": "The first half of your page. One full sentence each.",
       "fill": [
+        {
+          "row": "q1",
+          "kind": "long",
+          "maxLength": 220,
+          "placeholder": "Example: a team member who gets requests in chat, by email and at the desk",
+          "trackingId": "M4L3_C4_1"
+        },
+        {
+          "row": "q2",
+          "kind": "long",
+          "maxLength": 220,
+          "placeholder": "Example: we miss requests, because no single place collects them",
+          "trackingId": "M4L3_C4_2"
+        },
         {
           "row": "q3",
           "kind": "long",
           "maxLength": 200,
           "placeholder": "Example: every request lands in one list",
-          "trackingId": "M4L3_C4_1"
+          "trackingId": "M4L3_C4_3"
         },
         {
           "row": "q4",
           "kind": "long",
           "maxLength": 260,
           "placeholder": "Example: open the list, add a request, see it in the list",
-          "trackingId": "M4L3_C4_2"
+          "trackingId": "M4L3_C4_4"
         }
       ],
       "note": "Dummy data, nothing personal.",
@@ -2261,15 +2416,111 @@
           "scored": false,
           "bloom": "Apply",
           "result": "neutral"
+        },
+        {
+          "id": "M4L3_C4_3",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L3_C4_4",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
         }
       ],
       "sources": [
-        "M4 L3 deck slide 14 (outcome and one main scenario)"
+        "M4 L3 deck slide 21 (pause and answer questions 1 to 4, in full sentences), slides 12 to 14"
+      ]
+    },
+    {
+      "id": "C5",
+      "chapter": "ch2",
+      "template": "balloon",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Ask of each sack: can the main scenario finish without it?"
+      },
+      "hint": "Ask of each sack: can the main scenario finish without it?",
+      "instruction": "Eight features, too heavy to fly",
+      "sky": "assets/img/c5-sky.jpg",
+      "balloon": "assets/img/c5-balloon.png",
+      "start": "Click a sack that can wait for a later version.",
+      "introLabel": "From the problem to the first version",
+      "introTitle": "Everyone has an idea for the app",
+      "introText": "You know the problem, and your team already asks for eight features. Build all eight, and nobody can use it for a long time. A first version is like a hot air balloon: it only takes off when it is light.",
+      "introButton": "See the balloon",
+      "sacks": [
+        {
+          "text": "Filters",
+          "why": "Filters can wait. A short list is easy to read."
+        },
+        {
+          "text": "Calendar link",
+          "why": "It can wait. The requests work without it."
+        },
+        {
+          "text": "Create a request",
+          "core": true,
+          "why": "This one stays. Without it there is nothing to track."
+        },
+        {
+          "text": "Notifications",
+          "why": "They can wait. First there must be something to notify about."
+        },
+        {
+          "text": "Edit a request",
+          "why": "It can wait. Useful, but the main scenario works without it."
+        },
+        {
+          "text": "See it in a list",
+          "core": true,
+          "why": "This one stays. A request nobody can see is lost again."
+        },
+        {
+          "text": "Sharing",
+          "why": "It can wait. Start with your own team."
+        },
+        {
+          "text": "Status",
+          "why": "It can wait for the next version."
+        }
+      ],
+      "still": "Lighter, but still on the ground",
+      "endTitle": "It flies! This is your MVP",
+      "endSub": "The smallest version people can already use: create a request, see it in a list.",
+      "need": "Let the balloon fly first",
+      "ghost": {
+        "type": "sack"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "photo": {
+        "src": "assets/img/c5-sky.jpg",
+        "position": "50% 90%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/rethink.txt"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L3 deck slide 15 (core, supporting, future) and slide 16 (the MVP: the smallest unit of value you can build and test)",
+        "The balloon: an addition, approved by Noy as a sketch (27 Dec 2026)"
       ]
     },
     {
       "id": "C2",
-      "chapter": "ch3",
+      "chapter": "ch2",
       "template": "trackerName",
       "variant": "rounds",
       "step": {
@@ -2387,157 +2638,8 @@
       }
     },
     {
-      "id": "C5",
-      "chapter": "ch3",
-      "template": "trackerTiers",
-      "step": {
-        "verb": "Explore",
-        "icon": "explore"
-      },
-      "coach": {
-        "kind": "idea",
-        "tip": "Ask of each one: can the main scenario finish without it?"
-      },
-      "hint": "Ask of each one: can the main scenario finish without it?",
-      "instruction": "Switch off what the first version can live without",
-      "context": "The request tracker",
-      "lead": "The main scenario: add a request, see it in the list.",
-      "need": "Switch some off, then check",
-      "check": "Check my first version",
-      "checkWait": "Switch something off first",
-      "caps": [
-        {
-          "id": "create",
-          "name": "Creating a request",
-          "tier": "core"
-        },
-        {
-          "id": "notify",
-          "name": "Notifications",
-          "tier": "future"
-        },
-        {
-          "id": "edit",
-          "name": "Editing",
-          "tier": "supporting"
-        },
-        {
-          "id": "view",
-          "name": "Viewing the list",
-          "tier": "core"
-        },
-        {
-          "id": "filter",
-          "name": "Filtering",
-          "tier": "supporting"
-        },
-        {
-          "id": "share",
-          "name": "Sharing",
-          "tier": "future"
-        },
-        {
-          "id": "status",
-          "name": "Changing the status",
-          "tier": "supporting"
-        },
-        {
-          "id": "calendar",
-          "name": "A calendar link",
-          "tier": "future"
-        }
-      ],
-      "tierNames": {
-        "core": "Core",
-        "supporting": "Supporting",
-        "future": "Future"
-      },
-      "feedback": {
-        "retry": "Not quite: {n} are in the wrong position. Ask of each: can the main scenario finish without it?",
-        "correct": "Right. Only the core is left.",
-        "shown": "Not quite. This is the core: creating a request and viewing it."
-      },
-      "seam": "In Lesson 2 the brief asked for all of it at once.",
-      "keyLine": "Now you build the core only.",
-      "tracking": [],
-      "sources": [
-        "M4 L3 deck slide 15 (core, supporting, future, now) and slide 11 notes (what specifying it first would have changed)"
-      ],
-      "ground": {
-        "kind": "dots"
-      },
-      "photo": false
-    },
-    {
-      "id": "C6",
-      "chapter": "ch3",
-      "template": "caseCard",
-      "variant": "build",
-      "cardStep": "minimum",
-      "styles": [
-        "whole-lines"
-      ],
-      "step": {
-        "verb": "Write",
-        "icon": "write"
-      },
-      "coach": {
-        "kind": "own",
-        "tip": "First write what this version cannot do without, then what is outside it."
-      },
-      "hint": "First write what this version cannot do without, then what is outside it.",
-      "instruction": "Write the smallest first version, and what the user does",
-      "intro": "In \"The minimum\", also say what you leave out. That is a decision.",
-      "fill": [
-        {
-          "row": "q5",
-          "kind": "long",
-          "maxLength": 220,
-          "placeholder": "Example: create a request and view it. Not now: filters, sharing",
-          "trackingId": "M4L3_C6_1"
-        },
-        {
-          "row": "q6",
-          "kind": "long",
-          "maxLength": 260,
-          "placeholder": "Example: request list, Add request, the required fields, Save",
-          "trackingId": "M4L3_C6_2"
-        }
-      ],
-      "note": "Dummy data, nothing personal.",
-      "save": "save",
-      "feedback": {
-        "saved": "Saved on your page.",
-        "empty": "Write an answer first. One full sentence is enough."
-      },
-      "ground": {
-        "kind": "darkblur"
-      },
-      "tracking": [
-        {
-          "id": "M4L3_C6_1",
-          "type": "fill-in",
-          "correctResponse": null,
-          "scored": false,
-          "bloom": "Apply",
-          "result": "neutral"
-        },
-        {
-          "id": "M4L3_C6_2",
-          "type": "fill-in",
-          "correctResponse": null,
-          "scored": false,
-          "bloom": "Apply",
-          "result": "neutral"
-        }
-      ],
-      "sources": [
-        "M4 L3 deck slides 16 (the MVP; out of scope is a decision) and 17 (screens and actions)"
-      ]
-    },
-    {
       "id": "W4",
-      "chapter": "ch4",
+      "chapter": "ch3",
       "template": "opener",
       "presentation": true,
       "step": {
@@ -2571,7 +2673,7 @@
     },
     {
       "id": "D1",
-      "chapter": "ch4",
+      "chapter": "ch3",
       "template": "trackerField",
       "step": {
         "verb": "Explore",
@@ -2620,7 +2722,7 @@
       },
       "sorted": "Sorted by due date",
       "need": "Try both types",
-      "keyLine": "Three decisions per field: type, required (must be filled), default (starting value).",
+      "keyLine": "The type of a field is a decision. Skip it, and the tool picks one.",
       "tracking": [],
       "sources": [
         "M4 L3 deck slide 18 (entity, fields; type, required, default) and its notes (a date stored as text looks fine until you sort by it)"
@@ -2632,59 +2734,159 @@
     },
     {
       "id": "D2",
-      "chapter": "ch4",
-      "template": "caseCard",
-      "variant": "build",
-      "cardStep": "data",
-      "styles": [
-        "whole-lines"
-      ],
+      "chapter": "ch3",
+      "template": "keyParts",
+      "presentation": true,
       "step": {
-        "verb": "Write",
-        "icon": "write"
+        "verb": "Read",
+        "icon": "learn"
       },
       "coach": {
-        "kind": "own",
-        "tip": "Name the one thing you track. Then each field with its type, whether it is required, and its default."
+        "kind": "idea",
+        "tip": "Type, required, default. Decide all three for every field."
       },
-      "hint": "Name the one thing you track. Then each field with its type, whether it is required, and its default.",
-      "instruction": "Write which information your tool keeps",
-      "intro": "One thing and its fields. For each: type, required or not, starting value.",
-      "fill": [
+      "hint": "Type, required, default. Decide all three for every field.",
+      "label": "Key idea",
+      "instruction": "Three decisions for every field",
+      "parts": [
         {
-          "row": "q7",
-          "kind": "long",
-          "maxLength": 260,
-          "placeholder": "Example: a request. Subject: text, required. Due date: a date. Status: a choice, default Open",
-          "trackingId": "M4L3_D2_1"
+          "id": "type",
+          "title": "Type",
+          "text": "What kind of answer goes in?",
+          "case": "A choice: Open, In progress, Done."
+        },
+        {
+          "id": "required",
+          "title": "Required",
+          "text": "Can it stay empty?",
+          "case": "No. Every request has a status."
+        },
+        {
+          "id": "default",
+          "title": "Default",
+          "text": "What is there at the start?",
+          "case": "Open."
         }
       ],
-      "note": "Dummy data, nothing personal.",
-      "save": "save",
-      "feedback": {
-        "saved": "Saved on your page.",
-        "empty": "Write an answer first. One full sentence is enough."
+      "caseToggle": "Show it on the Status field",
+      "caseToggleOpen": "Hide the Status field",
+      "caseLabel": "Status",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch4-clipboard.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/kitfit.txt",
+        "place": "left-middle"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L3 deck slide 18 (type, required, default; the status example)"
+      ]
+    },
+    {
+      "id": "D3",
+      "chapter": "ch3",
+      "template": "moments",
+      "look": "machine",
+      "step": {
+        "verb": "Explore",
+        "icon": "explore"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Ask of your own idea: what if it is empty, late, or something is missing?"
+      },
+      "hint": "Ask of your own idea: what if it is empty, late, or something is missing?",
+      "instruction": "What if something goes wrong?",
+      "pics": [
+        "assets/img/d3-machine.jpg"
+      ],
+      "nodes": {
+        "start": {
+          "screen": "Welcome",
+          "title": "What if something goes wrong?",
+          "text": "So far you planned the good day, when everything works. A good machine also knows what to do on a bad day. Try it on a cash machine.",
+          "asks": [
+            [
+              "Go to the machine",
+              "try"
+            ]
+          ]
+        },
+        "try": {
+          "screen": "Insert your card",
+          "title": "Now make it go wrong",
+          "asks": [
+            [
+              "Use a card that is out of date",
+              "late"
+            ],
+            [
+              "Press OK with no amount",
+              "blank"
+            ],
+            [
+              "Come when the machine is empty",
+              "none"
+            ]
+          ],
+          "then": "end"
+        },
+        "late": {
+          "screen": "This card is out of date. Please use another one.",
+          "title": "It tells you the date has passed",
+          "text": "In the tracker: a request whose due date has passed is marked as overdue.",
+          "then": "try",
+          "thenLabel": "Go on"
+        },
+        "blank": {
+          "screen": "Please enter an amount first.",
+          "title": "It stops you, and says why",
+          "text": "In the tracker: a request with no subject cannot be saved, and an error explains it.",
+          "then": "try",
+          "thenLabel": "Go on"
+        },
+        "none": {
+          "screen": "No cash here right now. The next machine is at the station.",
+          "title": "It does not leave you with nothing",
+          "text": "In the tracker: a list with no requests says so clearly.",
+          "then": "try",
+          "thenLabel": "Go on"
+        },
+        "end": {
+          "screen": "Thank you. Goodbye.",
+          "title": "Now write it as a check",
+          "text": "A check gets a yes or a no: \"It cannot be saved without a subject.\" If you do not decide what happens on a bad day, the tool will."
+        }
+      },
+      "need": "Try all three first",
+      "ghost": {
+        "obvious": true
       },
       "ground": {
         "kind": "darkblur"
       },
-      "tracking": [
-        {
-          "id": "M4L3_D2_1",
-          "type": "fill-in",
-          "correctResponse": null,
-          "scored": false,
-          "bloom": "Apply",
-          "result": "neutral"
-        }
-      ],
+      "photo": {
+        "src": "assets/img/ch4-clipboard.jpg",
+        "position": "60% 50%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/kitfit.txt",
+        "place": "left-middle"
+      },
+      "tracking": [],
       "sources": [
-        "M4 L3 deck slide 18 (entity, fields; type, required, default)"
+        "M4 L3 deck slide 19 (yes-or-no checks; three edge cases: no requests, a past date, a required field missing; \"A product is judged when things do not go to plan\")",
+        "The cash machine: an addition, it makes the slide's three edge cases familiar"
       ]
     },
     {
       "id": "D6",
-      "chapter": "ch4",
+      "chapter": "ch3",
       "template": "flags",
       "variant": "map",
       "layout": "flags",
@@ -2799,13 +3001,13 @@
     },
     {
       "id": "D5",
-      "chapter": "ch4",
+      "chapter": "ch3",
       "template": "caseCard",
       "variant": "build",
-      "cardStep": "checks",
+      "cardStep": "second",
       "styles": [
         "whole-lines",
-        "last-step"
+        "four-fields"
       ],
       "step": {
         "verb": "Write",
@@ -2813,18 +3015,39 @@
       },
       "coach": {
         "kind": "own",
-        "tip": "Three to five checks, each a yes or a no. Add one for when things go wrong."
+        "tip": "In the minimum, also say what you leave out. A check gets a yes or a no."
       },
-      "hint": "Three to five checks, each a yes or a no. Add one for when things go wrong.",
-      "instruction": "Write checks that get a yes or a no",
-      "intro": "\"Works well\" cannot be checked. \"Cannot be saved without a name\" can.",
+      "hint": "In the minimum, also say what you leave out. A check gets a yes or a no.",
+      "instruction": "Answer the last four questions",
+      "intro": "The second half of your page. After this it is complete.",
       "fill": [
+        {
+          "row": "q5",
+          "kind": "long",
+          "maxLength": 220,
+          "placeholder": "Example: create a request and view it. Not now: filters, sharing",
+          "trackingId": "M4L3_D5_1"
+        },
+        {
+          "row": "q6",
+          "kind": "long",
+          "maxLength": 260,
+          "placeholder": "Example: request list, Add request, the required fields, Save",
+          "trackingId": "M4L3_D5_2"
+        },
+        {
+          "row": "q7",
+          "kind": "long",
+          "maxLength": 260,
+          "placeholder": "Example: a request. Subject: text, required. Status: a choice, default Open",
+          "trackingId": "M4L3_D5_3"
+        },
         {
           "row": "q8",
           "kind": "long",
           "maxLength": 320,
-          "placeholder": "Example: a request can be created. It cannot be saved without a subject. A past date is marked",
-          "trackingId": "M4L3_D5_1"
+          "placeholder": "Example: a request can be created. It cannot be saved without a subject",
+          "trackingId": "M4L3_D5_4"
         }
       ],
       "note": "",
@@ -2844,16 +3067,40 @@
           "scored": false,
           "bloom": "Apply",
           "result": "neutral"
+        },
+        {
+          "id": "M4L3_D5_2",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L3_D5_3",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
+        },
+        {
+          "id": "M4L3_D5_4",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
         }
       ],
       "sources": [
-        "M4 L3 deck slide 19 (a good criterion gets a yes or a no; edge cases)",
-        "Practice page eai-m4l3-class task 04 (its two examples)"
+        "M4 L3 deck slides 16 to 19 (questions 5 to 8) and slide 28, Stage A",
+        "Practice page eai-m4l3-class tasks 03 and 04 (their examples)"
       ]
     },
     {
       "id": "W5",
-      "chapter": "ch5",
+      "chapter": "ch4",
       "template": "opener",
       "presentation": true,
       "step": {
@@ -2865,7 +3112,7 @@
         "tip": "Build in small rounds, not in one giant prompt."
       },
       "hint": "Build in small rounds, not in one giant prompt.",
-      "instruction": "From specification to build",
+      "instruction": "Build and check",
       "number": "5",
       "lead": "Build in small rounds, not in one giant prompt.",
       "points": [],
@@ -2887,7 +3134,7 @@
     },
     {
       "id": "E1",
-      "chapter": "ch5",
+      "chapter": "ch4",
       "template": "highlight",
       "step": {
         "verb": "Mark",
@@ -2993,7 +3240,7 @@
     },
     {
       "id": "E2",
-      "chapter": "ch5",
+      "chapter": "ch4",
       "template": "video",
       "step": {
         "verb": "Watch",
@@ -3082,8 +3329,129 @@
       ]
     },
     {
+      "id": "E6",
+      "chapter": "ch4",
+      "template": "moments",
+      "look": "soup",
+      "step": {
+        "verb": "Choose",
+        "icon": "pointer"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "One change, one check, one conclusion."
+      },
+      "hint": "One change, one check, one conclusion.",
+      "instruction": "The soup has no taste",
+      "pics": [
+        "assets/img/e6-soup.jpg"
+      ],
+      "nodes": {
+        "start": {
+          "title": "The soup has no taste",
+          "text": "Why only one change at a time? Fixing an app is like fixing a soup. You can add salt, lemon or chili. What do you do?",
+          "asks": [
+            [
+              "Add all three together",
+              "all"
+            ],
+            [
+              "Add one, then taste",
+              "one"
+            ]
+          ]
+        },
+        "all": {
+          "title": "It tastes good. But why?",
+          "text": "Was it the salt, the lemon or the chili? You do not know, so you cannot cook it again.",
+          "asks": [
+            [
+              "Start again, one at a time",
+              "one"
+            ]
+          ]
+        },
+        "one": {
+          "title": "A small bowl for each try",
+          "text": "What do you add first?",
+          "asks": [
+            [
+              "Salt",
+              "salt"
+            ],
+            [
+              "Lemon",
+              "lemon"
+            ],
+            [
+              "Chili",
+              "chili"
+            ]
+          ]
+        },
+        "salt": {
+          "title": "Salt: still no taste",
+          "text": "Now you know it is not the salt. Take a new bowl.",
+          "asks": [
+            [
+              "Lemon",
+              "lemon"
+            ],
+            [
+              "Chili",
+              "chili"
+            ]
+          ]
+        },
+        "chili": {
+          "title": "Chili: hot, but still no taste",
+          "text": "Now you know it is not the chili. Take a new bowl.",
+          "asks": [
+            [
+              "Salt",
+              "salt"
+            ],
+            [
+              "Lemon",
+              "lemon"
+            ]
+          ]
+        },
+        "lemon": {
+          "title": "Lemon: that is it!",
+          "text": "You know what worked, and you can do it again.",
+          "then": "end",
+          "thenLabel": "And in my app?"
+        },
+        "end": {
+          "title": "Change one thing at a time",
+          "text": "One change, one check, one conclusion. A check fails on your app? Send one change, then test the same check again."
+        }
+      },
+      "need": "Fix the soup first",
+      "ghost": {
+        "obvious": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch5-page-lamp.jpg",
+        "position": "80% 60%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/kitfit.txt",
+        "place": "left-middle"
+      },
+      "tracking": [],
+      "sources": [
+        "M4 L3 deck slide 26 (why one change at a time: with three changes you do not know which one did it, and you cannot repeat it)",
+        "The soup: an addition, it acts out the slide's box"
+      ]
+    },
+    {
       "id": "E4",
-      "chapter": "ch5",
+      "chapter": "ch4",
       "template": "decision",
       "variant": "scene",
       "step": {
@@ -3149,14 +3517,14 @@
           "result": "graded"
         }
       ],
-      "taughtBy": "E2",
+      "taughtBy": "E6",
       "sources": [
         "M4 L3 deck slide 26 (why one change at a time)"
       ]
     },
     {
       "id": "E3",
-      "chapter": "ch5",
+      "chapter": "ch4",
       "template": "trackerRun",
       "step": {
         "verb": "Play",
@@ -3500,7 +3868,7 @@
     },
     {
       "id": "E5",
-      "chapter": "ch5",
+      "chapter": "ch4",
       "template": "sortDeck",
       "step": {
         "verb": "Sort",
@@ -3617,42 +3985,8 @@
       ]
     },
     {
-      "id": "W6",
-      "chapter": "ch6",
-      "template": "opener",
-      "presentation": true,
-      "step": {
-        "verb": "Read",
-        "icon": "learn"
-      },
-      "coach": {
-        "kind": "idea",
-        "tip": "Check it, copy it, and build the core at home."
-      },
-      "hint": "Check it, copy it, and build the core at home.",
-      "instruction": "Your page",
-      "number": "6",
-      "lead": "Check it, copy it, and build the core at home.",
-      "points": [],
-      "photo": {
-        "src": "assets/img/ch6-folder.jpg",
-        "position": "70% 50%",
-        "temp": false,
-        "alt": "",
-        "source": "New, see assets/img/prompts/kitfit.txt",
-        "place": "left-middle"
-      },
-      "ground": {
-        "kind": "full"
-      },
-      "tracking": [],
-      "sources": [
-        "M4 L3 deck slide 29"
-      ]
-    },
-    {
       "id": "F1",
-      "chapter": "ch6",
+      "chapter": "ch4",
       "template": "ownPrompt",
       "step": {
         "verb": "Read",
@@ -3741,7 +4075,7 @@
     },
     {
       "id": "F2",
-      "chapter": "ch6",
+      "chapter": "ch4",
       "template": "coachReview",
       "step": {
         "verb": "Review",
@@ -3762,21 +4096,21 @@
           "text": "Is there exactly one main scenario?",
           "trackingId": "M4L3_F2_1",
           "fix": "C4",
-          "fixLabel": "Open answers 3 and 4"
+          "fixLabel": "Open answers 1 to 4"
         },
         {
           "id": "q2",
           "text": "Does every field have a type, required or not, and a default?",
           "trackingId": "M4L3_F2_2",
-          "fix": "D2",
-          "fixLabel": "Open answer 7"
+          "fix": "D5",
+          "fixLabel": "Open answers 5 to 8"
         },
         {
           "id": "q3",
           "text": "Can every check be answered yes or no?",
           "trackingId": "M4L3_F2_3",
           "fix": "D5",
-          "fixLabel": "Open answer 8"
+          "fixLabel": "Open answers 5 to 8"
         }
       ],
       "need": "Review with the coach, or answer all three",
@@ -3825,7 +4159,7 @@
     },
     {
       "id": "F4",
-      "chapter": "ch6",
+      "chapter": "ch4",
       "template": "packPage",
       "step": {
         "verb": "Finish",
@@ -3864,7 +4198,7 @@
     },
     {
       "id": "F5",
-      "chapter": "ch6",
+      "chapter": "ch4",
       "template": "keyParts",
       "presentation": true,
       "step": {
@@ -3918,7 +4252,7 @@
     },
     {
       "id": "R1",
-      "chapter": "ch6",
+      "chapter": "ch4",
       "template": "result",
       "presentation": true,
       "step": {
@@ -3961,7 +4295,7 @@
     },
     {
       "id": "END",
-      "chapter": "ch6",
+      "chapter": "ch4",
       "template": "end",
       "step": {
         "verb": "Finish",

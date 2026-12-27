@@ -5,18 +5,17 @@
 //   briefBuild     (O3) the Lesson 2 brief sits in the tool's prompt box; Send; the app builds; four numbered points
 //                  on it open one at a time: what the brief never said
 //   trackerName    (C2) name the lit part: view, component or action (three rounds, one try each)
-//   trackerTiers   (C5) switch off what the first version can live without, then Check (two Checks)
 //   trackerField   (D1) choose the due date's type and watch the list sort
 //   trackerRun     (E3) the acceptance run: do each check in the app, give a verdict, fix one gap, test again
 //   ownPrompt      (F1) the learner's own first prompt, built from the page
 //   coachReview    (F2), packPage (F4): the page before the build, and the page to hand on
-// The learner's page itself is the kit's caseCard (24 Dec 2026).
+// The learner's page itself is the kit's caseCard (24 Dec 2026), in two sittings (C4, D5). The big scenes are in scenes.js.
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. The ground is the screen's own (content): light dots or the chapter photo, dark and blurred.
 
-import { h, reducedMotion } from '../src/util.js?v=df9db7b0';
-import { icon } from '../src/icons.js?v=df9db7b0';
-import { frame } from '../src/templates/stage.js?v=df9db7b0';
+import { h, reducedMotion } from '../src/util.js?v=138d1423';
+import { icon } from '../src/icons.js?v=138d1423';
+import { frame } from '../src/templates/stage.js?v=138d1423';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
@@ -151,52 +150,6 @@ export const trackerName = {
       fb.dataset.result = !a ? '' : a === r.correct ? 'correct' : 'wrong';
       more.hidden = !a || k === R.length - 1;
       if (a && k === R.length - 1) done(ctx); else ctx.need(S.need);
-    }
-    paint();
-  },
-};
-
-/* ---------------------------------------------------------------- trackerTiers (C5) --------------------------------
-   Every capability is on. The learner switches off what the first version can live without, then Check (two Checks,
-   INT-02): the first says how many are still wrong, the second sets them and names the three tiers.                   */
-export const trackerTiers = {
-  scene: () => 'focus', ground: light,
-  words: (screen, { opt }) => [screen.context, screen.lead, screen.keyLine, screen.seam, ...opt([...screen.caps.map((c) => c.name), ...Object.values(screen.tierNames)])].filter(Boolean),
-  mount(ctx) {
-    const S = ctx.screen, C = S.caps;
-    const st = ctx.revisit ? { off: C.filter((c) => c.tier !== 'core').map((c) => c.id), checks: 2 } : { off: [], checks: 0, ...(ctx.flags.get('st') || {}) };
-    const lap = laptop(ctx, h('div'));
-    const fb = h('p', { class: 'm-side-fb', 'aria-live': 'polite' });
-    const check = h('button', { class: 'm-btn m-btn-main', type: 'button', dataset: { action: 'checkTiers' } }, S.check);
-    const key = h('div', { class: 'm-side-key', hidden: true }, h('p', {}, S.seam), h('p', { class: 'm-key' }, S.keyLine));
-    const togs = C.map((c) => {
-      const b = h('button', { class: 'm-tt-tog', type: 'button', role: 'switch', dataset: { id: c.id } }, h('span', {}, c.name), h('em', {}), h('i', { 'aria-hidden': 'true' }));
-      b.addEventListener('click', () => {
-        if (st.checks >= 2) return;
-        st.off = st.off.includes(c.id) ? st.off.filter((x) => x !== c.id) : [...st.off, c.id];
-        if (!ctx.revisit) ctx.flags.set('st', { ...st }); fb.textContent = ''; paint();
-      });
-      return b;
-    });
-    const side = h('div', { class: 'm-side' }, h('div', { class: 'm-tt-list' }, togs), h('div', { class: 'm-tt-foot' }, check, fb), key);
-    const g = !ctx.revisit && !st.off.length && !st.checks ? ctx.ghost({ type: 'switch', steps: () => [{ el: togs[1].querySelector('i'), hold: 900 }], restore: () => {} }) : null;
-    frame(ctx, 'trackerTiers', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
-    const wrong = () => C.filter((c) => (c.tier === 'core') === st.off.includes(c.id));
-    check.addEventListener('click', () => {
-      const w = wrong();
-      st.checks = w.length ? st.checks + 1 : 2;
-      if (st.checks >= 2) st.off = C.filter((c) => c.tier !== 'core').map((c) => c.id);
-      ctx.flags.set('st', { ...st });
-      fb.textContent = st.checks >= 2 ? (w.length ? S.feedback.shown : S.feedback.correct) : S.feedback.retry.replace('{n}', String(w.length));
-      fb.dataset.result = w.length ? 'wrong' : 'correct';
-      paint();
-    });
-    function paint() {
-      const fin = st.checks >= 2;
-      const app = tracker(ctx, { off: st.off }).el; app.dataset.trial = String(!fin); lap.set(app); // (until the end a switched-off part stays in its place, struck through, so the learner sees what went)
-      togs.forEach((b, i) => { const on = !st.off.includes(C[i].id); b.setAttribute('aria-checked', String(on)); b.disabled = fin; b.querySelector('em').textContent = fin ? S.tierNames[C[i].tier] : ''; b.dataset.tier = fin ? C[i].tier : ''; });
-      check.hidden = fin; check.disabled = !st.off.length; check.textContent = st.off.length ? S.check : S.checkWait; key.hidden = !fin;
-      if (fin) done(ctx); else ctx.need(S.need);
     }
     paint();
   },

@@ -31,7 +31,7 @@ const R6 = { id: 'r6', subject: 'Renew the parking permits', category: 'Admin', 
 const TODAY = 'Today: 15 Jan 2027';
 
 // ---------------------------------------------------------------- the learner's object: one page (LRN-OBJ)
-const QT = { 1: 'B5_1', 2: 'B5_2', 3: 'C4_1', 4: 'C4_2', 5: 'C6_1', 6: 'C6_2', 7: 'D2_1', 8: 'D5_1' }; // (ids as M4L3_<screen>_<n>)
+const QT = { 1: 'C4_1', 2: 'C4_2', 3: 'C4_3', 4: 'C4_4', 5: 'D5_1', 6: 'D5_2', 7: 'D5_3', 8: 'D5_4' }; // (ids as M4L3_<screen>_<n>)
 const q = (n, label, placeholder, max, rows = 3, kind = 'text') => ({ n, label, placeholder, max, rows, kind, store: `${P}Q${n}`, trackingId: `${P}${QT[n]}` });
 const page = {
   title: 'My specification', ideaKey: `${P}IDEA`, ideaFallback: 'Your idea', trackLabel: 'The eight questions',
@@ -123,24 +123,6 @@ const screens = [
     taughtBy: 'C1', sources: ['M4 L3 deck slide 17 (a view, a component and an action are three different things; name each on the tracker)'],
   },
   {
-    id: 'C5', chapter: 'ch3', template: 'trackerTiers', step: { verb: 'Explore', icon: 'explore' },
-    coach: { kind: 'idea', tip: 'Ask of each one: can the main scenario finish without it?' }, hint: 'Ask of each one: can the main scenario finish without it?',
-    instruction: 'Switch off what the first version can live without',
-    context: 'The request tracker', lead: 'The main scenario: add a request, see it in the list.',
-    need: 'Switch some off, then check', check: 'Check my first version', checkWait: 'Switch something off first',
-    caps: [
-      { id: 'create', name: 'Creating a request', tier: 'core' }, { id: 'notify', name: 'Notifications', tier: 'future' },
-      { id: 'edit', name: 'Editing', tier: 'supporting' }, { id: 'view', name: 'Viewing the list', tier: 'core' },
-      { id: 'filter', name: 'Filtering', tier: 'supporting' }, { id: 'share', name: 'Sharing', tier: 'future' },
-      { id: 'status', name: 'Changing the status', tier: 'supporting' }, { id: 'calendar', name: 'A calendar link', tier: 'future' },
-    ],
-    tierNames: { core: 'Core', supporting: 'Supporting', future: 'Future' },
-    feedback: { retry: 'Not quite: {n} are in the wrong position. Ask of each: can the main scenario finish without it?', correct: 'Right. Only the core is left.', shown: 'Not quite. This is the core: creating a request and viewing it.' },
-    seam: 'In Lesson 2 the brief asked for all of it at once.',
-    keyLine: 'Now you build the core only.',
-    tracking: [], sources: ['M4 L3 deck slide 15 (core, supporting, future, now) and slide 11 notes (what specifying it first would have changed)'],
-  },
-  {
     id: 'D1', chapter: 'ch4', template: 'trackerField', step: { verb: 'Explore', icon: 'explore' },
     coach: { kind: 'idea', tip: 'Try both types. Read the dates from the top each time.' }, hint: 'Try both types. Read the dates from the top each time.',
     instruction: 'Store the due date as text, or as a date?',
@@ -151,7 +133,7 @@ const screens = [
         { id: 'date', name: 'A date', order: ['r1', 'r2', 'r3'], tone: 'good', note: 'As a date it sorts January, February, March.' },
       ] },
     sorted: 'Sorted by due date', need: 'Try both types',
-    keyLine: 'Three decisions per field: type, required (must be filled), default (starting value).',
+    keyLine: 'The type of a field is a decision. Skip it, and the tool picks one.',
     tracking: [], sources: ['M4 L3 deck slide 18 (entity, fields; type, required, default) and its notes (a date stored as text looks fine until you sort by it)'],
   },
   {
@@ -211,7 +193,7 @@ const screens = [
 ];
 
 // this lesson's own screens stand on the light dots ground (round 2, 22 Dec 2026); the check wants the ground named
-for (const s of screens) if (!s.ground && ['briefBuild', 'trackerName', 'trackerTiers', 'trackerField', 'trackerRun'].includes(s.template)) { if (['O3', 'C2'].includes(s.id)) s.ground = { kind: 'darkblur' }; else { s.ground = { kind: 'dots' }; s.photo = false; } }
+for (const s of screens) if (!s.ground && ['briefBuild', 'trackerName', 'trackerField', 'trackerRun'].includes(s.template)) { if (['O3', 'C2'].includes(s.id)) s.ground = { kind: 'darkblur' }; else { s.ground = { kind: 'dots' }; s.photo = false; } }
 
 // the rest of the lesson (planning/content-rest.mjs), merged in chapter order
 const more = rest({ P, track, photo, TRACKER, COVER });
@@ -227,13 +209,13 @@ const content = {
   lesson: {
     id: 'eai-m4l3-selfstudy', code: 'M4L3', program: 'Enterprise AI Implementation Specialist', module: 'Module 4',
     title: 'From Need to Specification', lang: 'en', dir: 'ltr',
-    contentVersion: 'Build 3, 24 Dec 2026: the kit-fit pass (the case card, the app as a window, new photos); kit 0.3.30',
+    contentVersion: 'Build 4, 27 Dec 2026: the rethink (five chapters, seven new scenes, the card in two sittings); kit 0.3.30',
     slice: chapters.flatMap((c) => c.screens),
     completion: { rule: 'finish', passMark: 70, $comment: 'Pass mark 70, one attempt, no retake (SCO-02).' },
     lmsReport: { skip: [] },
-    // STOP 2: Noy was shown briefBuild, trackerName, trackerTiers, trackerField and trackerRun built, twice (planning/HANDOFF.md). She gave
-    // no yes or no to them. Not shown: ownPrompt, coachReview, packPage (three, the most the check allows).
-    ownTypesSeen: 'Noy, 22 Dec 2026 (5 of the 8 types, shown built; no verdict given)',
+    // Seen built by Noy: the frame types on 22 Dec, the whole lesson on 24 Dec (planning/HANDOFF.md, RETHINK.md); sameHouse, talk
+    // and balloon as built sketches, approved 27 Dec 2026. NOT seen yet: tower and moments (four screens), built on her "build it".
+    ownTypesSeen: 'Noy, 27 Dec 2026 (sameHouse, talk, balloon approved as sketches; the older ones seen 22 and 24 Dec; tower and moments not seen yet)',
   },
   ui: { ...ui, coach: { ...ui.coach, demoOn: 'O2', lines: { ...ui.coach.lines, own: 'Working on your own page? Ask me.' } } },
   links: { homework: 'https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m4l3-home/' },
