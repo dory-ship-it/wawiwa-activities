@@ -9,9 +9,9 @@
 // Content: people [{ id, name, role, tag: [x, y], head: [x, y] }] (stage px), lines [{ who, text, audio, role,
 // bubble: [x, y], tail, feedback: { correct, wrong } }], roles { <roleId>: label } (two or more; lines[].role names one), nextVoice, pitch { before, mid, after,
 // blanks: [{ id, answer, label }], check, feedback: { correct, wrong } }.
-import { h, reducedMotion } from '../util.js?v=138d1423';
-import { layout } from '../templates/stage.js?v=138d1423';
-import { checkButton } from '../templates/decision.js?v=138d1423';
+import { h, reducedMotion } from '../util.js?v=c80c6fcf';
+import { layout } from '../templates/stage.js?v=c80c6fcf';
+import { checkButton } from '../templates/decision.js?v=c80c6fcf';
 
 // The content positions are points on the meeting photo, measured in a 1280 x 720 window where the photo covers the
 // whole stage. (Noy, 30 Nov 2026: "the ring does not find the speaker again") In a window that is not 16:9 the photo
@@ -62,12 +62,15 @@ export const voices = {
     const measure = () => {
       const g = document.querySelector('.w-g-full') || document.querySelector('.w-scene');
       if (!g || !img.naturalWidth || !scene.offsetWidth) return;
-      const b = g.getBoundingClientRect(), s = scene.getBoundingClientRect();
+      const r = g.getBoundingClientRect(), s = scene.getBoundingClientRect(), k = s.width / scene.offsetWidth;
+      // the photo zooms in on arrival (w-push): its box is taken at its final size, or the ring lands beside the face (kit 0.3.31)
+      const w = g.offsetWidth * k, hh = g.offsetHeight * k;
+      const b = { width: w, height: hh, left: r.left + (r.width - w) / 2, top: r.top + (r.height - hh) / 2 };
       const a = img.naturalWidth / img.naturalHeight;
       let iw, ih, ix, iy;
       if (b.width / b.height > a) { iw = b.width; ih = b.width / a; ix = b.left; iy = b.top + (b.height - ih) * (isNaN(py) ? 0.5 : py); }
       else { ih = b.height; iw = b.height * a; iy = b.top; ix = b.left + (b.width - iw) * (isNaN(px) ? 0.5 : px); }
-      photoBox = { ix, iy, iw, ih, ox: s.left, oy: s.top, k: s.width / scene.offsetWidth };
+      photoBox = { ix, iy, iw, ih, ox: s.left, oy: s.top, k };
       ring.style.setProperty('--fit', String(iw / REF_W / photoBox.k));
       placed.forEach(pos);
     };

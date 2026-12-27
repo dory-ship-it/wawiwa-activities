@@ -7,8 +7,8 @@
 //              text, points [[lead, text]], pic, light [[cx, cy, rx, ry]], screen, asks [[label, node id]], then, thenLabel }.
 //              An ask that was used leaves its list; when none is left, `then` opens. A node with no asks and no `then` ends.
 // Noy approved the first three as sketches (24 and 27 Dec 2026). Words are all in the content. Look: lesson.css, prefix q-.
-import { h, reducedMotion } from '../src/util.js?v=138d1423';
-import { layout } from '../src/templates/stage.js?v=138d1423';
+import { h, reducedMotion } from '../src/util.js?v=c80c6fcf';
+import { layout } from '../src/templates/stage.js?v=c80c6fcf';
 
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
 const need = (ctx) => { if (ctx.revisit) ctx.unlockNext({ focus: false }); else ctx.need(ctx.screen.need); }; // (a second visit plays again with Next open)
@@ -96,19 +96,19 @@ export const balloon = {
         if (x.core) { again(b, 'q-shake'); b.dataset.core = 'true'; return; }
         b.disabled = true; b.dataset.gone = 'true'; p.remove(); out++; paint();
       });
-      b.append(h('span', {}, x.text)); b.style.setProperty('left', px + 'px'); b.style.setProperty('top', py + 'px'); return b;
+      b.append(h('i', { class: 'q-knot' }), h('span', {}, x.text)); b.style.setProperty('left', px + 'px'); b.style.setProperty('top', py + 'px'); return b;
     });
     fly.append(svg, img('q-balloon', S.balloon), ...sacks);
-    const intro = h('div', { class: 'q-intro' }, h('small', {}, S.introLabel), h('b', {}, S.introTitle), h('p', {}, S.introText), main(S.introButton, () => { scene.dataset.pre = 'false'; again(fly, 'q-in'); sacks[0].focus({ preventScroll: true }); if (!ctx.revisit) ctx.ghost({ type: 'sack', delay: 900, steps: () => [{ el: sacks[4], act: false, hold: 900 }], restore: () => {} }); }));
+    const intro = h('div', { class: 'q-intro' }, h('small', {}, S.introLabel), h('b', {}, S.introTitle), h('p', {}, S.introText), main(S.introButton, () => { scene.dataset.pre = 'false'; again(fly, 'q-in'); sacks[0].focus({ preventScroll: true }); if (!ctx.revisit) ctx.ghost({ type: 'sack', delay: 900, steps: () => [{ el: sacks[4].querySelector('.q-knot'), act: false, hold: 900 }], restore: () => {} }); }));
     stage(ctx, 'balloon', sky, fly, h('div', { class: 'q-top' }, ctx.zones.instruction), say, intro);
     const scene = sky.parentElement; scene.dataset.pre = 'true';
     function paint() {
       const end = out === W, up = out / W;
       sky.style.setProperty('transform', `translateY(${-620 + (end ? 560 : up * 90)}px)`);
-      fly.style.setProperty('transform', `translateY(${end ? -4 : 26 - up * 22}px) scale(${end ? .92 : 1})`);
+      fly.style.setProperty('transform', `translateY(${end ? -4 : 4 - up * 14}px) scale(.92)`);
       fly.dataset.end = String(end);
-      if (!end) { need(ctx); if (out) ctx.zones.instruction.textContent = S.still; return; }
-      sacks.filter((b) => !b.dataset.gone).forEach((b, i) => { b.dataset.core = 'true'; b.disabled = true; b.style.setProperty('left', (i ? 745 : 535) + 'px'); b.style.setProperty('top', '490px'); });
+      if (!end) { need(ctx); if (out) ctx.zones.instruction.textContent = W - out === 1 ? S.stillOne : S.still.replace('{n}', W - out); return; }
+      sacks.filter((b) => !b.dataset.gone).forEach((b, i) => { b.dataset.core = 'true'; b.disabled = true; b.style.setProperty('left', (i ? 745 : 535) + 'px'); b.style.setProperty('top', '466px'); });
       svg.replaceChildren(); ctx.zones.instruction.textContent = S.endTitle; say.textContent = S.endSub; done(ctx);
     }
     paint();
@@ -118,22 +118,19 @@ export const balloon = {
 /* ---- The tower: eight questions, each resting on the one before it ---- */
 export const tower = {
   scene: () => 'focus', ground: () => ({ kind: 'full' }),
-  words: (S, { opt }) => [S.endTitle, S.endText, ...opt(S.blocks)],
+  words: (S, { opt }) => [S.instruction, S.text, ...opt(S.blocks)],
   mount(ctx) {
-    const S = ctx.screen, weak = S.weak; let k = 0;
+    const S = ctx.screen, weak = S.weak;
     const blocks = S.blocks.map((t, i) => { const b = btn('', 'q-block', () => pull()); b.append(h('i', {}, String(i + 1)), h('span', {}, t)); b.disabled = true; b.style.setProperty('--i', String(i)); b.dataset.on = 'false'; return b; });
     const text = h('p', { class: 'q-note', 'aria-live': 'polite' }), opts = h('div', { class: 'q-asks' });
     const col = h('div', { class: 'q-col' }, ctx.zones.instruction, text, opts);
     const pile = h('div', { class: 'q-pile' }, blocks);
     stage(ctx, 'tower', img('q-pic q-table', S.table), pile, col);
     const right = (title, body, btns) => { ctx.zones.instruction.textContent = title; text.textContent = body; swap(opts, btns); again(col, 'q-in'); };
-    const show = (n) => blocks.forEach((b, i) => { b.dataset.on = String(i < n); b.style.setProperty('--d', String(Math.max(0, i - (n - 2)))); });
-    const step = () => {
-      if (k === S.steps.length) { blocks[weak].disabled = false; pile.dataset.state = 'weak'; right(S.weakTitle, S.weakText, []); return; }
-      const s = S.steps[k]; show(k * 2); right(s.title, s.text, [main(s.button, () => { k++; show(k * 2); step(); })]);
-    };
     function pull() { blocks[weak].disabled = true; pile.dataset.state = 'fallen'; right(S.fallTitle, S.fallText, [main(S.fallButton, () => { pile.dataset.state = 'back'; right(S.endTitle, S.endText, []); done(ctx); })]); opts.querySelector('button').focus({ preventScroll: true }); }
-    need(ctx); step();
+    // the tower builds itself on arrival; one thing to do: pull out the weak block
+    need(ctx); blocks[weak].disabled = false; pile.dataset.state = 'weak'; right(S.instruction, S.text, []);
+    blocks.forEach((b, i) => { b.style.setProperty('--d', String(i)); if (reducedMotion()) b.dataset.on = 'true'; else { void b.offsetWidth; requestAnimationFrame(() => { b.dataset.on = 'true'; }); } });
   },
 };
 
@@ -148,14 +145,14 @@ export const moments = {
     const scr = S.nodes.start.screen ? h('div', { class: 'q-machine', 'aria-live': 'polite' }) : null;
     const text = h('p', { class: 'q-note', 'aria-live': 'polite' }), points = h('dl', { class: 'q-points' }), opts = h('div', { class: 'q-asks' });
     const col = h('div', { class: 'q-col' }, ctx.zones.instruction, text, points, opts);
-    stage(ctx, 'moments', ...pics, svg, scr, col);
+    stage(ctx, 'moments', h('div', { class: 'q-frame', 'aria-hidden': 'true' }, ...pics), svg, scr, col);
     ctx.zones.main.querySelector('.q-scene').dataset.look = S.look;
     let first = true;
     function go(id) {
       const n = S.nodes[id]; used.add(id);
       const left = (n.asks || []).filter(([, to]) => !used.has(to));
       if (n.asks && !left.length && n.then) { go(n.then); return; }
-      pics.forEach((p, i) => { p.dataset.on = String(i === (n.pic || 0)); });
+      pics.forEach((p, i) => { p.dataset.on = String(i === (n.pic || 0)); p.style.setProperty('transform', n.zoom ? `scale(${n.zoom[0]})` : 'none'); if (n.zoom) p.style.setProperty('transform-origin', n.zoom[1]); });
       if (n.light) svg.innerHTML = '<defs><filter id="q-soft"><feGaussianBlur stdDeviation="16"/></filter><mask id="q-hole"><rect width="640" height="640" fill="white"/><g filter="url(#q-soft)">' + n.light.map(([x, y, a, b]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="black"/>`).join('') + '</g></mask></defs><rect width="640" height="640" mask="url(#q-hole)"/>';
       if (scr && n.screen) { scr.textContent = n.screen; again(scr, 'q-in'); }
       ctx.zones.instruction.textContent = n.title; text.textContent = n.text || ''; text.hidden = !n.text;

@@ -28,7 +28,7 @@ const app = {
 const R4 = { id: 'r4', subject: 'Projector for room 2', category: 'Equipment', due: '20 Jan 2027', status: 'Open' };
 const R5 = { id: 'r5', subject: '', category: 'Equipment', due: '25 Jan 2027', status: 'Open' };
 const R6 = { id: 'r6', subject: 'Renew the parking permits', category: 'Admin', due: '4 Jan 2027', status: 'Open' };
-const TODAY = 'Today: 15 Jan 2027';
+const TODAY = 'Today: 10 Jan 2027'; // (before r1's 12 Jan, so only the 4 Jan request is late)
 
 // ---------------------------------------------------------------- the learner's object: one page (LRN-OBJ)
 const QT = { 1: 'C4_1', 2: 'C4_2', 3: 'C4_3', 4: 'C4_4', 5: 'D5_1', 6: 'D5_2', 7: 'D5_3', 8: 'D5_4' }; // (ids as M4L3_<screen>_<n>)
@@ -72,7 +72,7 @@ const screens = [
     id: 'O2', chapter: 'ch0', template: 'moduleMap', step: { verb: 'Map', icon: 'map' }, presentation: true,
     coach: { kind: 'idea', tip: 'Open a station to see what each lesson of the module adds.' }, hint: 'Open a station to see what each lesson of the module adds.',
     eyebrow: 'Where you are', instruction: 'Last lesson you built an app. Today you write what it should do',
-    line: 'Click a circle to see what each lesson adds.', cue: false,
+    line: 'You leave with a one-page specification, a first prompt and your checks.', cue: false,
     ghost: { type: 'tabs', target: 'l4', delay: 1200 }, ground: { kind: 'dots' }, layout: 'wide', styles: ['calm'],
     stations: [
       { id: 'l1', n: '01', kicker: 'The ground', status: 'done', text: 'Done: what Vibe Coding is, and the four stages from need to tested version.' },
@@ -105,18 +105,18 @@ const screens = [
   },
   {
     id: 'C2', chapter: 'ch3', template: 'trackerName', variant: 'rounds', step: { verb: 'Choose', icon: 'pointer' },
-    coach: { kind: 'practice', tip: 'Look at what is highlighted, then name it.' }, hint: 'Look at what is highlighted, then name it.',
-    instruction: 'Name the highlighted part',
-    context: 'The request tracker', lead: 'View: a whole screen. Component: one part of it. Action: what the user does.',
-    roundLine: 'Round {n} of {total}.', next: 'Next round', need: 'Name all three parts',
+    coach: { kind: 'practice', tip: 'A whole screen, one part of it, or something the user does?' }, hint: 'A whole screen, one part of it, or something the user does?',
+    instruction: 'View, component or action?',
+    context: 'Scored, one try each', lead: 'View: a whole screen. Component: one part of it. Action: what the user does.',
+    roundLine: 'Round {n} of {total}.', next: 'Next round', need: 'Answer all three rounds',
     options: [{ id: 'view', label: 'A view' }, { id: 'component', label: 'A component' }, { id: 'action', label: 'An action' }],
     rounds: [
-      { id: 'r1', trackingId: `${P}C2_1`, correct: 'view', view: { screen: 'form', lit: 'form' }, ask: 'Add request is highlighted.',
+      { id: 'r1', trackingId: `${P}C2_1`, correct: 'view', view: { screen: 'form', lit: 'form' }, ask: 'The whole Add request screen is highlighted. What is it?',
         feedback: { view: 'Yes. The whole form is a view.', component: 'Not quite. A component is one part on a screen. The whole form is a view.', action: 'Not quite. Nothing is being done here. The form is a view.' } },
-      { id: 'r2', trackingId: `${P}C2_2`, correct: 'component', view: { screen: 'list', lit: 'status' }, ask: 'One status tag is highlighted.',
+      { id: 'r2', trackingId: `${P}C2_2`, correct: 'component', view: { screen: 'list', lit: 'status' }, ask: 'One status tag is highlighted. What is it?',
         feedback: { view: 'Not quite. The view is the whole screen. The tag is a component on it.', component: 'Yes. The status tag is a component.', action: 'Not quite. Changing a status would be an action. The tag itself is a component.' } },
-      { id: 'r3', trackingId: `${P}C2_3`, correct: 'action', view: { screen: 'list', lit: 'add' }, ask: 'The user presses Add request and the form opens.',
-        feedback: { view: 'Not quite. The form that opens is a view. Opening it is an action.', component: 'Not quite. The button is a component. Pressing it to open the form is an action.', action: 'Yes. Opening the form is an action.' },
+      { id: 'r3', trackingId: `${P}C2_3`, correct: 'action', view: { screen: 'list', lit: 'add' }, ask: 'The user clicks the Add request button. What is the click?',
+        feedback: { view: 'Not quite. The form that opens is a view. The click is an action.', component: 'Not quite. The button is a component. Pressing it to open the form is an action.', action: 'Yes. A click is something the user does: an action.' },
         after: { screen: 'form', lit: '' } },
     ],
     tracking: [1, 2, 3].map((n, k) => ({ id: `${P}C2_${n}`, type: 'choice', correctResponse: 'abc'[k], scored: true, bloom: 'Understand', result: 'graded' })),
@@ -149,7 +149,6 @@ const screens = [
     ],
     targets: [
       { id: 's1', text: 'A team member gets requests in chat, by email and at the desk, and some get missed.', card: 'For a team member who misses requests today' },
-      { id: 's2', text: 'A request can be created, and it appears in the list.', card: 'A request can be created' },
       { id: 's3', text: 'The user sees a request list and an Add request form: subject, due date, status.', card: 'Create a request list and an Add request form' },
       { id: 's4', text: 'Not in this version: editing, filters, notifications, sharing, a calendar link.', card: 'Do not build yet: editing, filters, sharing' },
       { id: 's5', text: 'A past date is marked.', card: 'A past date is marked' },
@@ -203,6 +202,8 @@ const all = chapters.flatMap((ch) => ch.screens.map((id) => { if (!byId[id]) thr
 
 const { where, ...ui } = prev.ui;
 ui.flags = { ...ui.flags, placeAll: 'Flag three cards first' };
+ui.feedback = { ...ui.feedback, wrongBack: 'What was wrong came off. What was right stays. Choose again, then press Check.' };
+ui.buttons = { ...ui.buttons, backToCheck: 'Back to where you were' };
 const content = {
   $comment: 'EAI M4 L3 self-study: every word the learner sees. Built by planning/build-content.mjs from the board (planning/BOARD.md, 22 Dec 2026).',
   schemaVersion: prev.schemaVersion,
@@ -215,6 +216,7 @@ const content = {
     lmsReport: { skip: [] },
     // Seen built by Noy: the frame types on 22 Dec, the whole lesson on 24 Dec (planning/HANDOFF.md, RETHINK.md); sameHouse, talk
     // and balloon as built sketches, approved 27 Dec 2026. NOT seen yet: tower and moments (four screens), built on her "build it".
+    fullPhotoSeen: 'Noy, 27 Dec 2026: A1, C5 (approved as sketches); B4 is the voices scene',
     ownTypesSeen: 'Noy, 27 Dec 2026 (sameHouse, talk, balloon approved as sketches; the older ones seen 22 and 24 Dec; tower and moments not seen yet)',
   },
   ui: { ...ui, coach: { ...ui.coach, demoOn: 'O2', lines: { ...ui.coach.lines, own: 'Working on your own page? Ask me.' } } },

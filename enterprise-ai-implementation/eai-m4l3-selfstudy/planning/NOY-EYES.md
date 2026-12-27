@@ -50,3 +50,40 @@ Fixed before the review: the app's idle controls are quiet words, not buttons (I
 Open for Noy: eight screen types are not in the kit. She was shown five of them built on 22 Dec (O3, C2, C5, D1, E3) and gave no yes or no; F1, F2 and F4 she has not seen built. `lesson.ownTypesSeen` in the content says exactly this.
 
 Kit gaps: caseCard gives the current step no tick after Save and keeps the old first row on screen; decision's feedback pointer does not aim at the chosen card (risk, scene); the highlight's marker in use looks switched off; the flag on `flags` map has drag dots though it is clicked.
+
+# Second round, 27 Dec 2026: the new and changed screens of the five-chapter build
+
+The rows above for O5, A1, B1, B3, B5, C4, C5, C6, D2, D5, W1 and W6 are about screens that were removed or replaced. One reviewer saw the 12 new or changed screens from the pictures alone (B5, C4 and D5 only on arrival). The builder looked at A5, C5 and E6 again after the fixes, and at A1, A6 and B1 after their own. The other screens did not change after this round, except in words.
+
+| Screen | Failed | Fixed | Left, and why |
+|---|---|---|---|
+| A1 | 1 7 | Heading: "One sentence to a builder. Who decides the rest?" | The office photo until the house is built: Noy approved the scene |
+| A5 | 7 8 | The text asks where to move the wall; the plan comes closer when it is chosen | |
+| A6 | 1 2 6 8 | Built by itself on arrival, one action instead of six; "Click block 2 and pull it out"; "Put it back" | The table is empty after the fall: that is the point |
+| B1 | 7 | | The blue ring is the keyboard focus, not seen with a mouse |
+| B3 | 1 4 8 | "Everyone is too many"; Maya tied to the question | "Everyone" lights nobody: the picture stays |
+| B5 | 1 5 6 | "Now choose an app idea of your own"; "made-up details only" | Empty right half: the kit's input card |
+| C4 | 1 5 6 | The labels are the eight questions, as on the tower | "Not named yet" shows only when no idea was saved |
+| C5 | 2 6 8 | The hand no longer covers a label; the title counts what can still go; words above the nav row | |
+| D2 | 1 2 5 6 | Heading; "Hide the example" | Cards and bar: kit keyParts |
+| D3 | 1 4 7 | "In the request tracker" | |
+| D5 | 1 4 5 6 | As C4 | The page returns by design, twice in the lesson |
+| E6 | 1 7 8 | The pot comes closer when you taste; no bowls that are not in the picture | |
+
+Ground, second look: six of the twelve have the picture on the left and the words on the right.
+
+# Third round, 27 Dec 2026: after the student agent
+
+The builder looked at each changed screen after the fixes. Items are the student's findings; the full table is in the student review.
+
+| Screen | Changed |
+|---|---|
+| O2, O4, A2, A3, D3, E6, END | Words only |
+| A4, B4, C2, C3, D6, E4 | Say that they are scored |
+| B4 | Last step: one right person for each slot |
+| C5 | "Change the status"; MVP spelled out in the title |
+| D2 | The Status example is on the cards |
+| E1 | Four sentences, not five |
+| E3 | The date fits what the checks say |
+| F2 | Before F1; under each question, the learner's own answer |
+| F4 | One copy for the page and the prompt |

@@ -13,9 +13,9 @@
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. The ground is the screen's own (content): light dots or the chapter photo, dark and blurred.
 
-import { h, reducedMotion } from '../src/util.js?v=138d1423';
-import { icon } from '../src/icons.js?v=138d1423';
-import { frame } from '../src/templates/stage.js?v=138d1423';
+import { h, reducedMotion } from '../src/util.js?v=c80c6fcf';
+import { icon } from '../src/icons.js?v=c80c6fcf';
+import { frame } from '../src/templates/stage.js?v=c80c6fcf';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
@@ -61,10 +61,6 @@ function laptop(ctx, screenEl) {
   return { wrap, scr, set: (el) => scr.replaceChildren(el) };
 }
 
-// B4 (kit voices): the photo zooms in on arrival and the ring is measured during that zoom, so it lands beside the face.
-// Once the zoom ends, a resize makes the kit measure again. Take this out when the kit does it (24 Dec 2026).
-if (typeof document !== 'undefined') document.addEventListener('animationend', (e) => { if (e.animationName === 'w-push' && document.querySelector('.w-vc')) window.dispatchEvent(new Event('resize')); });
-
 /* ---------------------------------------------------------------- briefBuild (O3) ---------------------------------- */
 export const briefBuild = {
   scene: () => 'focus', ground: light,
@@ -104,7 +100,7 @@ export const briefBuild = {
       const t = S.points.find((x) => x.id === now);
       card.dataset.state = !sent ? 'before' : all && !t ? 'key' : t ? 'point' : 'ask';
       card.replaceChildren(...(!sent ? [h('p', { class: 'm-bb-big' }, S.before)]
-        : t ? [h('span', { class: 'm-bb-count' }, S.countLine.replace('{n}', String(open.size)).replace('{total}', String(S.points.length))), h('b', {}, t.name), h('p', {}, t.text), all ? h('p', { class: 'm-bb-key' }, S.keyLine) : null]
+        : t ? [h('span', { class: 'm-bb-count' }, S.countLine.replace('{n}', String(open.size)).replace('{total}', String(S.points.length))), h('b', {}, t.name), h('p', {}, t.text), ...(all ? [h('p', { class: 'm-bb-key' }, S.keyLine)] : [])]
           : all ? [h('p', { class: 'm-bb-key' }, S.keyLine)] : [h('p', { class: 'm-bb-big' }, S.ask)]));
       if (all) done(ctx); else ctx.need(sent ? S.needPoints : S.needSend);
     }
@@ -239,13 +235,18 @@ export const trackerRun = {
 
 /* ---------------------------------------------------------------- ownPrompt (F1) ------------------------------------
    The learner's own first prompt: three blocks filled from their page (content.page stores), then one Copy.          */
+const promptText = (ctx, S) => {
+  const P = ctx.content.page;
+  const val = (n) => ctx.store.get(P.questions.find((q) => q.n === n).store) || S.empty;
+  return [S.opening + ' ' + (ctx.store.get(P.ideaKey) || P.ideaFallback) + '.', ...S.blocks.map((b) => [b.name.toUpperCase(), ...b.rows.map((r) => r.label + ' ' + val(r.q)), b.end].filter(Boolean).join('\n'))].join('\n\n');
+};
 export const ownPrompt = {
   scene: () => 'focus', ground: light,
   words: (screen, { opt }) => [screen.context, screen.lead, ...opt(screen.blocks.flatMap((b) => [b.name, ...b.rows.map((r) => r.label)]))].filter(Boolean),
   mount(ctx) {
     const S = ctx.screen, P = ctx.content.page;
     const val = (n) => ctx.store.get(P.questions.find((q) => q.n === n).store) || S.empty;
-    const text = () => [S.opening + ' ' + (ctx.store.get(P.ideaKey) || P.ideaFallback) + '.', ...S.blocks.map((b) => [b.name.toUpperCase(), ...b.rows.map((r) => r.label + ' ' + val(r.q)), b.end].filter(Boolean).join('\n'))].join('\n\n');
+    const text = () => promptText(ctx, S);
     const blocks = S.blocks.map((b) => h('div', { class: 'm-op-block' }, h('b', {}, b.name), b.rows.map((r) => h('p', {}, h('span', {}, r.label + ' '), val(r.q))), b.end ? h('p', {}, b.end) : null));
     const said = h('span', { class: 'm-sp-saved', 'aria-live': 'polite' });
     const copy = h('button', { class: 'm-btn m-btn-main', type: 'button', dataset: { action: 'copyPrompt' } }, icon('file-check', { size: 18 }), h('span', {}, S.copy));
@@ -268,7 +269,7 @@ export const packPage = {
   mount(ctx) {
     const S = ctx.screen, P = ctx.content.page;
     const val = (q) => ctx.store.get(q.store) || '';
-    const text = () => [P.title + ': ' + (ctx.store.get(P.ideaKey) || P.ideaFallback), ...P.questions.map((q) => q.n + '. ' + q.label + '\n' + (val(q) || S.empty))].join('\n\n');
+    const text = () => [P.title + ': ' + (ctx.store.get(P.ideaKey) || P.ideaFallback), ...P.questions.map((q) => q.n + '. ' + q.label + '\n' + (val(q) || S.empty)), S.promptTitle.toUpperCase(), promptText(ctx, ctx.content.screens.find((s) => s.template === 'ownPrompt'))].join('\n\n');
     const paper = h('div', { class: 'm-sp-paper m-pk-paper' }, h('div', { class: 'm-sp-top' }, h('b', {}, P.title), h('span', { class: 'm-sp-idea' }, ctx.store.get(P.ideaKey) || P.ideaFallback)),
       P.questions.map((q) => h('div', { class: 'm-pk-row', dataset: { empty: String(!val(q)) } }, h('span', { class: 'm-sp-n', 'aria-hidden': 'true' }, String(q.n)), h('p', {}, h('b', {}, q.label + ' '), val(q) || S.empty))));
     const said = h('span', { class: 'm-sp-saved', 'aria-live': 'polite' });
@@ -297,8 +298,9 @@ export const coachReview = {
       const yes = h('button', { class: 'm-cr-tog', type: 'button', role: 'radio', 'aria-checked': String(ans[r.id] === 'yes'), dataset: { choice: 'yes' } }, ctx.ui.buttons.yes || 'Yes');
       const no = h('button', { class: 'm-cr-tog', type: 'button', role: 'radio', 'aria-checked': String(ans[r.id] === 'notYet'), dataset: { choice: 'notYet' } }, ctx.ui.buttons.notYet || 'Not yet');
       const fix = r.fix ? h('button', { class: 'm-cr-fix', type: 'button', hidden: ans[r.id] !== 'notYet', dataset: { fix: r.fix } }, icon('arrow-right', { size: 16 }), h('span', {}, r.fixLabel)) : null;
-      fix?.addEventListener('click', () => ctx.goTo(r.fix));
-      const row = h('li', { class: 'm-cr-row', dataset: { row: r.id } }, h('span', { class: 'm-cr-n', 'aria-hidden': 'true' }, String(i + 1)), h('p', { id: `m-cr-q${i}` }, r.text),
+      fix?.addEventListener('click', () => ctx.reviewGo(r.fix)); // (with the kit's way back in the footer)
+      const own = ctx.store.get(ctx.content.page.questions.find((q) => q.n === r.q).store);
+      const row = h('li', { class: 'm-cr-row', dataset: { row: r.id } }, h('span', { class: 'm-cr-n', 'aria-hidden': 'true' }, String(i + 1)), h('div', { class: 'm-cr-q' }, h('p', { id: `m-cr-q${i}` }, r.text), h('p', { class: 'm-cr-own' }, h('b', {}, S.mine + ' '), own || S.empty)),
         h('div', { class: 'm-cr-tools', role: 'radiogroup', 'aria-labelledby': `m-cr-q${i}` }, yes, no), fix);
       [yes, no].forEach((b) => b.addEventListener('click', () => {
         const c = b.dataset.choice; ans[r.id] = c;

@@ -211,7 +211,8 @@ export function lintContent({ ROOT, KIT, content }) {
 
   /* LAY-11 (kit 0.3.26): the grounds are the course's. The finished lessons have 0 to 2 sharp-photo screens besides the openers; EAI M3 L2 had 20 */
   const sharp = slice.filter((s) => s.ground?.kind === 'full' && !['opener', 'title', 'end'].includes(s.template)).map((s) => `${s.id} (${typeOf(s)})`);
-  if (sharp.length > 2) add('fail', 'LAY-11', `${sharp.length} screens besides the openers stand on a sharp full photo (at most 2, such as the voices scene): ${sharp.join(', ')}: use dots, or the chapter photo under darkblur`);
+  // (kit 0.3.32) more than two only where Noy approved the picture scenes themselves: lesson.fullPhotoSeen "Noy, <date>: <ids>"
+  if (sharp.length > 2) add(content.lesson.fullPhotoSeen && sharp.length <= 4 ? 'warn' : 'fail', 'LAY-11', `${sharp.length} screens besides the openers stand on a sharp full photo (at most 2, such as the voices scene): ${sharp.join(', ')}: use dots, or the chapter photo under darkblur`);
 
   /* CPY-27: "Watch: <short topic>" on every film (video, podcast stage): no question, 2 to 8 words, no full stop. A podcast
      (podcastStage, or a film screen whose step verb is Listen) may say "Listen: <short topic>" (kit 0.3.29, EAI M3 L2 G1) */
@@ -251,6 +252,10 @@ export function lintContent({ ROOT, KIT, content }) {
   const dots = slice.filter((s) => s.ground?.kind === 'dots').map((s) => s.id);
   const share = dots.length / Math.max(slice.length, 1);
   if (slice.length >= 12 && share > 1 / 3) add(share > 0.4 ? 'fail' : 'warn', 'LAY-11', `${dots.length} of ${slice.length} screens stand on the light dots (${Math.round(share * 100)}%; a quarter to a third is the course's look): ${dots.join(', ')}: move the ones that teach or ask one question to darkblur`);
+
+  /* LAY-48 (kit 0.3.31): no production notes on a screen (Noy, 24 Dec 2026, EAI M4 L3 C5: "always remove this sentence") */
+  const notes = JSON.stringify(content).match(/"(?:example|illustrative) screen,? made for this lesson\.?"/gi);
+  if (notes) add('fail', 'LAY-48', `${notes.length} line(s) "Example screen, made for this lesson" on the screens: take them off`);
 
   /* CRK-03 and INT-08 (kit 0.3.30): the lesson's own screen types. A fix in the kit never reaches them, so Noy's old notes come back on
      them (EAI M4 L4: 26 own types on 26 of 41 screens, one hand between them; Noy, 24 Dec 2026: "I keep making the same notes") */
