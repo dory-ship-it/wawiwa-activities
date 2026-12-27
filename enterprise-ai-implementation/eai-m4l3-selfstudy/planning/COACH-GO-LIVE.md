@@ -11,6 +11,6 @@ Required by the live-AI gate (`wawiwa-policies`, `live-ai-coach-enablement.md`: 
 | Program and center | Enterprise AI Implementation Specialist, under the EAI DPA exception; live AI approved for all Wawiwa deliveries since 2026-08-13 (`wawiwa-policies`) |
 | Lesson side | `kit.json` `coach.url` and `coach.caseKeys` (10 fields, used only on O4, B5, C4, D5, F2, F1, F4); offline tips on every screen as the fallback |
 | Tests | 27 Dec 2026: `test:coach-live`, and the built page inside the lesson with a local stand-in for the AI service: right screen note, the learner's answers only on own-page screens, a message with an email refused before sending |
-| Live from | not yet: after Noy's Push |
-| First real conversations | not yet: the AI service answers only on the Pages URL. To do right after the Push: B4 (ask for the answer), A3 (an idea), F2 (the partner's seat) |
+| Live from | 27 Dec 2026, on the Pages site |
+| First real conversations | 27 Dec 2026, on the live lesson with made-up answers: 6 questions on 4 screens, all answered, no page errors. A3: short, correct explanation. B4: asked twice for the answer, refused both times and gave a clue. C4: did not write the scenario, asked which single story to keep. F2: asked the partner's first question, and pointed out three scenarios instead of one |
 | Off switch | empty `coach.url` in `kit.json`, then `kit:sync`: the lesson falls back to its offline tips |
