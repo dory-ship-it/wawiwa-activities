@@ -14,16 +14,18 @@
 //   coachAsks   F3  the coach as the partner                      packHome   F4  the way to the home practice
 //   cycleLine   F5  the five steps on the learner's own page   firstDay   E4  write the empty screen, a colleague reacts (scored)
 // Every word comes from content/m4l4.json. The product (the tracker) has its own look: Roboto, green, warm white.
-import { icon } from '../src/icons.js?v=0f5046dd';
-import { h, reducedMotion } from '../src/util.js?v=0f5046dd';
-import { frame } from '../src/templates/stage.js?v=0f5046dd';
-import { checkButton } from '../src/templates/decision.js?v=0f5046dd';
+import { icon } from '../src/icons.js?v=e9e36c71';
+import { h, reducedMotion } from '../src/util.js?v=e9e36c71';
+import { frame } from '../src/templates/stage.js?v=e9e36c71';
+import { checkButton } from '../src/templates/decision.js?v=e9e36c71';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const $ = (r, s) => r.querySelector(s);
 const $$ = (r, s) => [...r.querySelectorAll(s)];
+// back on a question with rounds: it opens on the first round that was missed
+const backTo = (ctx, R, ans, k) => { const i = ctx.revisit ? R.findIndex((r, n) => ans[n] && ans[n] !== r.correct) : -1; return i < 0 ? k : i; };
 const fmt = (t, o) => Object.entries(o).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), t);
 const finish = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
 const setLead = (ctx, t) => { const p = ctx.zones.main.querySelector('.w-head-action'); if (p && p.textContent !== t) p.textContent = t; };
@@ -169,7 +171,7 @@ export const lookApp = base((s) => [s.wordsLead, s.words5.map((w) => [w.label, w
 export const wordPin = base((s, { opt }) => [s.lead, s.rounds[0].ask, opt(s.options.map((o) => o.label))], (ctx) => {
   const S = ctx.screen, R = S.rounds;
   const ans = [...(ctx.flags.get('ans') || [])];
-  let k = Math.min(ans.length, R.length - 1);
+  let k = backTo(ctx, R, ans, Math.min(ans.length, R.length - 1));
   const more = h('button', { class: 'w-btn w-btn-action', type: 'button', hidden: true, dataset: { action: 'nextRound' } }, S.next);
   const many = (n, cls) => `<div class="wp-r ${cls}">${'<i></i>'.repeat(n)}</div>`;
   const body = el(`<div class="u u-pin"><div class="wp-said"><span class="wp-n"></span><blockquote></blockquote><div class="wp-mini" aria-hidden="true">${many(1, 'is-top')}${many(6, 'is-btns')}${many(5, 'is-tiles')}${many(3, 'is-cols')}</div></div><div class="wp-ask"><p>${esc(S.question)}</p><div class="wp-words" role="group" aria-label="${esc(S.question)}"></div></div></div>`);
@@ -197,7 +199,7 @@ export const wordPin = base((s, { opt }) => [s.lead, s.rounds[0].ask, opt(s.opti
     });
     if (a) f.say({ state: ok ? 'correct' : 'wrong', verdict: verdictOf(ctx, ok), text: r.feedback[a] }); else $(ctx.zones.main, '.u-fb').hidden = true;
     more.hidden = !a || k === R.length - 1;
-    if (a && k === R.length - 1) finish(ctx); else ctx.need(S.need);
+    if (ctx.revisit || (a && k === R.length - 1)) finish(ctx); else ctx.need(S.need);
   }
   paint();
 });
@@ -328,7 +330,7 @@ export const promptCut = base((s) => [s.lead, s.paperTitle, s.lines.map((l) => l
 export const slipGap = base((s, { opt }) => [s.lead, s.rounds[0].before, s.rounds[0].after, opt(s.options.map((o) => o.label))], (ctx) => {
   const S = ctx.screen, R = S.rounds;
   const ans = [...(ctx.flags.get('ans') || [])];
-  let k = Math.min(ans.length, R.length - 1), pick = null;
+  let k = backTo(ctx, R, ans, Math.min(ans.length, R.length - 1)), pick = null;
   const more = h('button', { class: 'w-btn w-btn-action', type: 'button', hidden: true, dataset: { action: 'nextRound' } }, S.next);
   const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => {
     if (!pick || ans[k]) return; ans[k] = pick; ctx.flags.set('ans', [...ans]);
@@ -348,7 +350,7 @@ export const slipGap = base((s, { opt }) => [s.lead, s.rounds[0].before, s.round
     strips.forEach((b) => { const id = b.dataset.id; b.hidden = !r.show.includes(id); b.dataset.used = String(id === inSlot); b.setAttribute('aria-pressed', String(id === inSlot)); b.setAttribute('aria-disabled', String(!!a)); b.dataset.result = !a ? '' : id === r.correct ? 'correct' : id === a ? 'wrong' : 'off'; $(b, '.u-tag')?.remove(); if (a && (id === r.correct || id === a)) b.insertAdjacentHTML('beforeend', tag(S, id === r.correct ? 'right' : 'yours')); });
     check.disabled = !pick; check.hidden = !!a; more.hidden = !a || k === R.length - 1;
     if (a) f.say({ state: ok ? 'correct' : 'wrong', verdict: verdictOf(ctx, ok), text: r.feedback[a] }); else $(ctx.zones.main, '.u-fb').hidden = true;
-    if (a && k === R.length - 1) finish(ctx); else ctx.need(S.need);
+    if (ctx.revisit || (a && k === R.length - 1)) finish(ctx); else ctx.need(S.need);
   }
   paint();
 });
@@ -420,7 +422,7 @@ export const cardBox = base((s, { opt }) => [s.lead, s.from, s.practice[0].q, op
     }
     if (lib) {
       const ok = st.a === q.correct;
-      left.append(el(`<p class="u-fbline" data-result="${ok ? 'correct' : 'wrong'}"><b>${esc(verdictOf(ctx, ok))}</b> ${esc(ok ? S.feedback.correct : S.feedback.wrong)}</p>`),
+      left.append(el(`<p class="u-fbline" data-result="${ok ? 'correct' : 'wrong'}"><b>${esc(verdictOf(ctx, ok))}</b> ${esc(ok ? S.feedback.correct : `${fmt(S.chose, { card: C.find((c) => c.id === st.a)?.name || '' })} ${S.feedback.wrong}`)}</p>`),
         h('button', { type: 'button', class: 'u-btn', dataset: { action: 'library' }, onclick: () => { st.lib = true; save(); paint(); } }, S.openAll));
       body.replaceChildren(left, card(C.find((c) => c.id === out)));
       body.dataset.mode = 'open'; setLead(ctx, S.endLead); finish(ctx); return;
@@ -863,7 +865,7 @@ export const cycleLine = base((s) => [s.lead, s.steps.map((x) => [x.name, x.text
 // the learner writes the empty screen of the film's tool; the new colleague reacts; the right words start the first request
 export const firstDay = base((s, { opt }) => [s.lead, s.before, s.slot, opt(s.options.map((o) => o.label))], (ctx) => {
   const S = ctx.screen, A = ctx.content.app, D = S.options, right = D.find((o) => o.correct).id;
-  const st = ctx.revisit ? { tried: [right], ok: true } : { tried: [], ok: false, ...(ctx.flags.get('st') || {}) };
+  const st = ctx.revisit && !ctx.flags.get('st')?.ok ? { tried: [right], ok: true } : { tried: [], ok: false, ...(ctx.flags.get('st') || {}) };
   let pick = st.ok ? right : null, seen = st.ok;
   const body = el(`<div class="u u-first"><div class="fd-opts" role="group" aria-label="${esc(S.instruction)}">${D.map((o) => `<button type="button" class="fd-o" data-id="${o.id}" aria-pressed="false"><i></i><span>${esc(o.label)}</span></button>`).join('')}</div>
     <div class="fd-app"><header>${I.logo}<b>${esc(A.list)}</b></header><div class="fd-main" aria-live="polite"></div></div>
@@ -885,7 +887,8 @@ export const firstDay = base((s, { opt }) => [s.lead, s.before, s.slot, opt(s.op
     btns.forEach((b) => { const id = b.dataset.id, bad = st.tried.includes(id) && id !== right; b.setAttribute('aria-pressed', String(id === pick)); b.dataset.result = st.ok && id === right ? 'correct' : bad ? 'wrong' : st.ok ? 'off' : ''; b.setAttribute('aria-disabled', String(st.ok || bad)); $(b, 'i').innerHTML = b.dataset.result === 'correct' ? I.tick : bad ? I.cross : ''; });
     screen(o); says.textContent = seen && o ? o.thought : S.before; body.dataset.mood = !seen ? '' : st.ok ? 'good' : 'lost';
     check.disabled = !pick || st.tried.includes(pick); check.hidden = st.ok;
-    if (seen && o) f.say({ state: st.ok ? 'correct' : 'wrong', verdict: verdictOf(ctx, st.ok), text: o.feedback }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    const late = ctx.revisit && st.tried.length > 1; // back on a question whose first answer, the one that counts, was wrong
+    if (seen && o) f.say({ state: st.ok && !late ? 'correct' : 'wrong', verdict: verdictOf(ctx, st.ok && !late), text: late ? S.lateText : o.feedback }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (st.ok) finish(ctx); else ctx.need(S.need);
   }
   paint(); if (st.ok) first();

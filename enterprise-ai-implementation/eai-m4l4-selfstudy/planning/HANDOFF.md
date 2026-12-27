@@ -41,3 +41,5 @@ Three questions for the head of field (BOARD). A human screen-reader pass. No Le
 27 Dec 2026: Noy's notes on O3, O5, B3, C1, C2, C3, C6 fixed, and the same faults in the later screens (list in NOY-EYES.md). Known and left: E1 'cut' shows a hidden copy of the page behind the phone on purpose (test-fit reports text over text); F5 cuts very long own text at two lines. Open: her notes on the rest of the lesson, her OK on film 2, SCORM zip not rebuilt, and COACH-PACK.md / the coach pack still describe the old O3 list.
 
 27 Dec 2026, evening: the student agent took the whole lesson; its findings are fixed (report: Self-Study Standard\student-reviews\eai-m4l4-2026-12-27.md). Open in the kit: review links open the chapter opener; END says Lesson complete when not passed. COACH-PACK.md still describes the old O3 list and the old F3 (coach first).
+
+27 Dec 2026, night: kit 0.3.33. tests/walk-wrong.mjs also opens every missed question again (our own types): the learner's own wrong answer shows, never Correct.

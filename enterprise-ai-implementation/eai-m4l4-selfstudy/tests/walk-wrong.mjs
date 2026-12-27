@@ -33,6 +33,13 @@ for (const [name, move] of Object.entries(MOVES)) {
   await page.waitForFunction(() => document.querySelector('.w-next').dataset.locked === 'false', { timeout: 6000 }).catch(() => {});
   expect(await unlocked(), `${name}: a way on after wrong answers`);
 }
+// back on every missed question: the learner's own wrong answer is marked, and nothing says Correct
+const dir = (process.argv.find((a) => a.startsWith('--shots=')) || '').split('=')[1]; if (dir) (await import('node:fs')).mkdirSync(dir, { recursive: true });
+for (const name of ['A4', 'B2', 'C3', 'C4', 'C6', 'D2', 'E2', 'E4']) {
+  await go(page, name); await sleep(600); if (dir) await page.screenshot({ path: `${dir}/${name}.png` });
+  const said = await page.evaluate(() => [...document.querySelectorAll('.w-main .u-fb, .w-main .u-fbline, .w-main [class*="-fb"]')].filter((e) => e.checkVisibility({ checkVisibilityCSS: true })).map((e) => e.innerText).join(' | '));
+  expect(/Not quite/.test(said) && !/Correct\b/.test(said), `${name}: back again, the miss still shows (${said.slice(0, 60)})`);
+}
 const sc = await page.evaluate(() => window.__l4.score());
 expect(sc.x < sc.n, `score ${sc.x} of ${sc.n}`);
 await finishRun('M4 L4, all wrong');

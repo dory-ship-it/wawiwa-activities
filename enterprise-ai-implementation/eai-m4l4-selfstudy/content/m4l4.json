@@ -2862,6 +2862,7 @@
       },
       "need": "Answer all three questions",
       "countLine": "Question {n} of {total}",
+      "chose": "You chose {card}.",
       "notCounted": "Practice, try until you find it",
       "counted": "Counts in your score, one try",
       "words": {
@@ -3543,6 +3544,7 @@
         }
       ],
       "need": "Find the words that help",
+      "lateText": "Your first answer was not right. The right words say that the list is empty and what to do first.",
       "tracking": [
         {
           "id": "M4L4_E4_1",

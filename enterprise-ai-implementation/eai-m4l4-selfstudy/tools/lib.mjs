@@ -58,6 +58,9 @@ export function measureLayout() {
   const bandOn = band && main.contains(band) && visible(band) && band.dataset.empty !== 'true';
   const B = bandOn ? box(band.getBoundingClientRect()) : null;
 
+  // scenery (kit 0.3.32): a picture layer that is only looked at, marked aria-hidden AND pointer-events none, with no words in it.
+  // It may run behind the nav row and under other layers (EAI M4 L3 C5: the balloon and its sky). Both marks are needed
+  const scenery = (el) => !!el.closest('[aria-hidden="true"]') && getComputedStyle(el).pointerEvents === 'none' && !el.textContent.trim();
   // painted boxes and text runs inside main (the band's own subtree excluded)
   const boxes = [];
   for (const el of main.querySelectorAll('*')) {
@@ -65,7 +68,7 @@ export function measureLayout() {
     if (el.closest('svg') && tag !== 'svg') continue;
     if (bandOn && (band.contains(el) || el.contains(band))) continue; // the band, and the panel it sits in
     if (el.matches('.w-video')) continue; // the film is the screen's backdrop (V1, V2), like the scene photo
-    if (!visible(el)) continue;
+    if (!visible(el) || scenery(el)) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1 || scrolledAway(el, r)) continue;
     const cs = getComputedStyle(el);
@@ -412,8 +415,12 @@ export function measureRules() {
   }
 
   /* LAY-04 clearance to the bar and the nav row */
+  // scenery (kit 0.3.32): a picture layer that is only looked at, marked aria-hidden AND pointer-events none, with no words in it.
+  // It may run behind the nav row and under other layers (EAI M4 L3 C5: the balloon and its sky). Both marks are needed
+  const scenery = (el) => !!el.closest('[aria-hidden="true"]') && getComputedStyle(el).pointerEvents === 'none' && !el.textContent.trim();
   const clear = [];
   for (const p of blocks) {
+    if (scenery(p.el)) continue;
     if (p.t < barB + 8 - 0.5) clear.push({ el: p.el, what: nm(p.el), where: 'bar', gap: round(p.t - barB) });
     // (the action button centred in the nav row is the check dock by design, kit 0.2.3: check-overflow keeps it clear of
     // Previous and Next)
@@ -428,7 +435,7 @@ export function measureRules() {
      Overlap fails. Closer than 8 px warns, except: siblings of one class (a list's rows, a toolbar's buttons, a pile's
      cards: one block by design), and blocks stacked flush at the same width (a film and its control bar) */
   // (table cells are one table; a cell touching the next is the table's grid)
-  const sib = blocks.filter((p) => p.box && p.r - p.l >= 24 && p.b - p.t >= 24 && getComputedStyle(p.el).display !== 'inline' && !['TD', 'TH', 'TR', 'THEAD', 'TBODY', 'LI'].includes(p.el.tagName));
+  const sib = blocks.filter((p) => p.box && !scenery(p.el) && p.r - p.l >= 24 && p.b - p.t >= 24 && getComputedStyle(p.el).display !== 'inline' && !['TD', 'TH', 'TR', 'THEAD', 'TBODY', 'LI'].includes(p.el.tagName));
   const byParent = new Map();
   for (const p of sib) { const k2 = p.el.parentElement; if (!byParent.has(k2)) byParent.set(k2, []); byParent.get(k2).push(p); }
   // a decorative surface: no text and no picture or control inside (a deck's under-cards, a glow, a card's shadow layer)

@@ -1,7 +1,7 @@
 // The chapters menu (createMenu, below) and the in-page dialog used for Help, the Start over confirm
 // and the resume prompt (never window.confirm).
-import { h, trapTab, focusables } from './util.js?v=0f5046dd';
-import { glyph } from './icons.js?v=0f5046dd';
+import { h, trapTab, focusables } from './util.js?v=e9e36c71';
+import { glyph } from './icons.js?v=e9e36c71';
 
 // In-page modal dialog. actions: [{ id, label, primary, cancel, onClick(close) }].
 // body: optional extra node under the text. inert: elements made inert while open. Returns { close, root }.

@@ -12,10 +12,10 @@
 // `code` (a string with \n, or a list of lines) instead of the rows: a monospace block under the card's letter and
 // `who`. Its `fix` may then be { find, with }: once answered, the first `find` in the right card's code is struck
 // through and `with` stands beside it (the fix shown inside the card). rowLabels and tags are needed only by row cards.
-import { h } from '../util.js?v=0f5046dd';
-import { glyph } from '../icons.js?v=0f5046dd';
-import { frame, paintAnswer } from '../templates/stage.js?v=0f5046dd';
-import { checkButton } from '../templates/decision.js?v=0f5046dd';
+import { h } from '../util.js?v=e9e36c71';
+import { glyph } from '../icons.js?v=e9e36c71';
+import { frame, paintAnswer } from '../templates/stage.js?v=e9e36c71';
+import { checkButton } from '../templates/decision.js?v=e9e36c71';
 
 const letter = (i) => String.fromCharCode(97 + i);
 
@@ -95,7 +95,10 @@ export const spotCard = {
       ctx.unlockNext({ focus: live });
     }
 
-    if (ctx.revisit) commit(k, false);
+    // kit 0.3.33: coming back shows the learner's own first pick (a wrong one keeps its cross beside the right card)
+    const was = ctx.firstAnswer?.(screen.tracking[0].id);
+    const w = was?.result === 'wrong' ? screen.options.findIndex((o, i) => letter(i) === was.response) : -1;
+    if (ctx.revisit) commit(w >= 0 ? w : k, false);
     else { zones.setTool(check); ctx.need(ui.footer.need.spotCard || ui.footer.need.single); }
     return { unmount() {} };
   },
