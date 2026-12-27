@@ -350,8 +350,8 @@
 
 /* one picture on the screen (Noy, 27 Dec 2026, on D3): beside the picture a plain dark ground, no second photo behind the words */
 .w-main:is([data-layout="moments"], [data-layout="talk"], [data-layout="tower"]) { background: var(--wl-o1-ground); }
-/* B4: Play and Stop, a full button with its word */
-.w-stage[data-styles~="clear-roles"] .w-vc-play { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 112px; border-radius: 22px; color: var(--wl-white); font: 800 17px/1 var(--wl-font-ui); }
-.w-stage[data-styles~="clear-roles"] .w-vc-play::after { position: static; order: -1; }
+/* B4: one round button, the icon turns from play to stop */
+.w-stage[data-styles~="clear-roles"] .w-vc-play { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; }
+.w-stage[data-styles~="clear-roles"] .w-vc-play::after { position: static; margin-left: 4px; }
 .w-stage[data-styles~="clear-roles"] .w-vc-play[data-on="true"] { background: var(--wl-teal-ink); }
-.w-stage[data-styles~="clear-roles"] .w-vc-play[data-on="true"]::after { width: 14px; height: 14px; border: 0; background: var(--wl-white); }
+.w-stage[data-styles~="clear-roles"] .w-vc-play[data-on="true"]::after { width: 16px; height: 16px; margin: 0; border: 0; border-radius: 2px; background: var(--wl-white); }
