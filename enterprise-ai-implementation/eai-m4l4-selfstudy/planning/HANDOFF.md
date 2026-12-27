@@ -43,3 +43,5 @@ Three questions for the head of field (BOARD). A human screen-reader pass. No Le
 27 Dec 2026, evening: the student agent took the whole lesson; its findings are fixed (report: Self-Study Standard\student-reviews\eai-m4l4-2026-12-27.md). Open in the kit: review links open the chapter opener; END says Lesson complete when not passed. COACH-PACK.md still describes the old O3 list and the old F3 (coach first).
 
 27 Dec 2026, night: kit 0.3.33. tests/walk-wrong.mjs also opens every missed question again (our own types): the learner's own wrong answer shows, never Correct.
+
+27 Dec 2026: R1 and END have no Start over line (one attempt, SCO-02; Noy: the not-passed end stays as in the other lessons).

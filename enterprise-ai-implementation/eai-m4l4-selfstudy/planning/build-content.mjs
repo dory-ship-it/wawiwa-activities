@@ -561,13 +561,13 @@ const screens = [
     id: 'R1', chapter: 'ch6', template: 'result', presentation: true, step: { verb: 'Finish', icon: 'finish' }, ...DOTS,
     ...tip('idea', 'Your score comes from the scored questions along the lesson. Review any chapter listed here.'),
     instruction: 'You got {x} of {n} right', passNote: 'Your score: {p} of 100. Pass mark: {pass}.', ringAlt: 'Your score: {p} of 100', reviewLabel: 'Review Chapter {n}',
-    passed: { chip: 'Passed', text: 'You can name a fault, and choose what to fix first.' }, notPassed: { chip: 'Not passed', text: 'To pass, open the menu and press Start over. It clears your answers.' },
+    passed: { chip: 'Passed', text: 'You can name a fault, and choose what to fix first.' }, notPassed: { chip: 'Not passed', text: 'Look again at what you missed before you change your tool.' },
     tracking: [], sources: ['SCO-01 to SCO-03'],
   },
   {
     id: 'END', chapter: 'ch6', template: 'end', step: { verb: 'Finish', icon: 'finish' }, presentation: true, photo: COVER,
     ...tip('hello', 'Take your note to the home practice, and make the first fix.'),
-    instruction: 'Lesson complete', accent: 'complete', passed: { chip: 'Passed' }, notPassed: { chip: 'Not passed', hint: 'To pass, open the menu and press Start over.' }, advance: 'none',
+    instruction: 'Lesson complete', accent: 'complete', passed: { chip: 'Passed' }, notPassed: { chip: 'Not passed' }, advance: 'none',
     homework: { href: '@links.homework' }, tracking: [], sources: ['BRD-10', 'M4 L4 deck slide 29 (the homework)'],
   },
 ];

@@ -4359,7 +4359,7 @@
       },
       "notPassed": {
         "chip": "Not passed",
-        "text": "To pass, open the menu and press Start over. It clears your answers."
+        "text": "Look again at what you missed before you change your tool."
       },
       "tracking": [],
       "sources": [
@@ -4393,8 +4393,7 @@
         "chip": "Passed"
       },
       "notPassed": {
-        "chip": "Not passed",
-        "hint": "To pass, open the menu and press Start over."
+        "chip": "Not passed"
       },
       "advance": "none",
       "homework": {
