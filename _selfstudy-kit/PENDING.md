@@ -27,9 +27,9 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
   (1) and (2) done in kit 0.3.10 (caseCard, LAY-38). EAI M2 L3 moves its card to caseCard at its next pass (its cardsPdf.js through registerCardFile, its tenCards through cardDoc from the kit);
   (3) an invisible layer over a button (M3 L1 O2) passed every test: in lib.mjs, for every visible button of a state,
   `elementFromPoint` at its centre must be the button or inside it (CRK-22).
-- **NEXT PASS, with it: voices gets Play and Stop, with the word on the button** (Noy on EAI M4 L3 B4, 27 Dec 2026; today the button only starts
+- **NEXT PASS, with it: voices gets one button, a play or a stop icon, no word on it** (Noy on EAI M4 L3 B4, 27 Dec 2026; today the button only starts
   the line again). Model: `export const voices` in eai-m4l3-selfstudy/templates/m4l3.js, which wraps the kit's type; once the kit has it the
-  lesson drops the wrap. Words from `screen.sound.play` / `.stop`.
+  lesson drops the wrap. The words in `screen.sound.play` / `.stop` go to the screen reader only.
 - voices: check:overflow reports an overlap on EAI M2 L5 D2 (the voices type), known and left at the lesson's release (13 Dec 2026): look at it with M2 L5's D2 state; fix in the type or add a by-design exception with its reason.
 - **NEXT PASS too: DM M4 L1 round-2 sketches Noy APPROVED, 14 Dec 2026** (dm-m4l1-selfstudy\planning\sketches\sketch2.html,
   shots b0a, b0b, b1a, o3n):
