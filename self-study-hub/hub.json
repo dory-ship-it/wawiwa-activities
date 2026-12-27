@@ -114,6 +114,7 @@
             ["Module 4 folder", "folder", "1yHu_HOp6iEvDGfd2ffSlyWmu4FGxOkNf"]
           ] },
         { "id": "m4l5", "module": 4, "lesson": 5, "title": "Behind the Dashboard: Data, Layers and System Management", "status": "ongoing",
+          "path": "../enterprise-ai-implementation/eai-m4l5-selfstudy/", "content": "content/m4l5.json",
           "materials": [
             ["Deck", "slides", "1AOY3hZpE3jP9J5723TwrRVsdLCoKdOeQmeBlI9pramA"],
             ["Source deck (Hebrew)", "file", "1gaBxQwPH5LVcId0NORPih0qV5HRy2sqT"],
