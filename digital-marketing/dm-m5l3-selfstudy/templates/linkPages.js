@@ -17,8 +17,8 @@
 // feedback { right, c, r, h, w } }], lead, keyLine, strings { page, fromSet, screen, choose, canonical, hreflang, codes,
 // redo, relCanonical, relHreflang, result, need } (named strings, not labels: the kit's LMS report, src/tracking/
 // describe.js, reads screen.labels as a list for a matching answer). Look: lesson.css, the linkPages (G1) block (m5-lp-).
-import { h, fmt, reducedMotion } from '../src/util.js?v=d8cca791';
-import { icon } from '../src/icons.js?v=d8cca791';
+import { h, fmt, reducedMotion } from '../src/util.js?v=91c6400e';
+import { icon } from '../src/icons.js?v=91c6400e';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (tag, attrs = {}) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v)); return el; };
@@ -234,7 +234,14 @@ export const linkPages = {
       ctx.complete();
       ctx.unlockNext({ focus: send });
     }
+    // a revisit: the learner's own rounds, one by one from the first (each with its verdict; the result stays in the head)
+    function again(focus) {
+      const last = ri === N - 1;
+      paintRound(); show(rounds[ri], picks[ri], picks[ri] === keyOf(rounds[ri]), false); finish(focus && last);
+      if (!last) { end.hidden = true; nextBtn.hidden = false; if (focus) nextBtn.focus({ preventScroll: true }); }
+    }
     nextBtn.addEventListener('click', () => {
+      if (ctx.revisit) { ri += 1; again(true); return; }
       if (phase !== 'shown' || picks.length >= N) return;
       ri = picks.length; paintRound(); setPhase('idle');
       wins[0].el.focus({ preventScroll: true });
@@ -287,9 +294,11 @@ export const linkPages = {
     document.addEventListener('keydown', onKey);
 
     /* ---- start: a fresh game, a resumed one (the next round), or the finished game ---- */
+    if (ctx.revisit && picks.length >= N) ri = 0;
     paintRound();
-    if (picks.length >= N) {
-      // (a revisit, or a game whose last pick was kept: the last round as it ended, the result)
+    if (ctx.revisit && picks.length >= N) requestAnimationFrame(() => { if (alive) again(false); });
+    else if (picks.length >= N) {
+      // (a game whose last pick was kept: the last round as it ended, the result)
       requestAnimationFrame(() => { if (!alive) return; show(rounds[N - 1], picks[N - 1], picks[N - 1] === keyOf(rounds[N - 1]), false); finish(!ctx.revisit); });
     } else {
       setPhase('idle');
@@ -297,7 +306,7 @@ export const linkPages = {
     }
     // (the screen's size changed: the drawn link follows the pages)
     const ro = new ResizeObserver(() => {
-      if ((phase === 'shown' || phase === 'done') && picks[ri]) { const was = phase; show(rounds[ri], picks[ri], picks[ri] === keyOf(rounds[ri]), false); if (was === 'done') { setPhase('done'); nextBtn.hidden = true; } else nextBtn.hidden = picks.length >= N; }
+      if ((phase === 'shown' || phase === 'done') && picks[ri]) { const was = phase; show(rounds[ri], picks[ri], picks[ri] === keyOf(rounds[ri]), false); if (was === 'done') { setPhase('done'); nextBtn.hidden = !(ctx.revisit && ri < N - 1); } else nextBtn.hidden = picks.length >= N; }
       else if (phase === 'choose' || phase === 'codes') link(anchor(src), anchor(dst), { state: 'set', stem: chooser.offsetTop });
     });
     ro.observe(scr);

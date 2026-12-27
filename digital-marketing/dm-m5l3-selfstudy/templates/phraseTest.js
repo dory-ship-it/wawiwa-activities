@@ -4,8 +4,8 @@
 // The phrase stays in this page's memory only: it is never saved, tracked or sent to the coach (CRS-12, no free text stored).
 // Content: labels { phrase, placeholder, kind, sponsored, url, adLine, empty, private, first }, options [{ id, label, feedback }],
 // card { title, rows [{ label, text }] }, keyLine, needLabel. Look: lesson.css, m5-pt.
-import { h } from '../src/util.js?v=d8cca791';
-import { spot } from './hand.js?v=d8cca791';
+import { h } from '../src/util.js?v=91c6400e';
+import { spot } from './hand.js?v=91c6400e';
 
 export const phraseTest = {
   mount(ctx) {
