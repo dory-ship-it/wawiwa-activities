@@ -80,9 +80,9 @@ for (const id of ids) {
   const says = got.verdict.startsWith(got.good.replace(/[.:]\s*$/, '')) || /\bcorrect\b/.test(got.band);
   const why = [opened ? 'does not open: ' + opened : '', says ? 'says "' + (got.verdict || 'correct') + '" after a wrong answer' : '', !says && !got.marks && !got.verdict ? 'does not show that the answer was wrong' : '',
     got.locked ? 'Next is locked' : '', errors.length > before ? 'page error: ' + errors[before] : ''].filter(Boolean);
+  if (shots) await page.screenshot({ path: join(ROOT, shots, `${x.id}.png`) });
   if (why.length && own) { hand.push(`${x.id} (${x.name})`); continue; }
   if (why.length) { bad += 1; console.log(`FAIL ${x.id} (${x.name}): ${why.join('; ')}`); }
-  if (shots) await page.screenshot({ path: join(ROOT, shots, `${x.id}.png`) });
 }
 await browser.close();
 server.close();
