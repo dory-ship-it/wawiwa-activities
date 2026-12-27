@@ -97,7 +97,7 @@
             ["Lesson plan (Hebrew)", "file", "1qWNwVdUhKuwnTCJVFNRuUqNb3RY4kDix"],
             ["Module 3 folder", "folder", "1b7ihIoH3bylsonIDNfg8BSCuLz--1UkM"]
           ] },
-        { "id": "m4l3", "module": 4, "lesson": 3, "title": "From Need to Specification", "status": "ongoing",
+        { "id": "m4l3", "module": 4, "lesson": 3, "title": "From Need to Specification", "status": "done",
           "path": "../enterprise-ai-implementation/eai-m4l3-selfstudy/", "content": "content/m4l3.json",
           "materials": [
             ["Deck", "slides", "1U0PoxBxWBv2_kx0-eUaqThVnRDsAIlWljJH_f_-t_Is"],
