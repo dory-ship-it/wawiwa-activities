@@ -1,6 +1,6 @@
 # EAI M3 L2 handoff (27 Dec 2026)
 
-Implementor M3 L2 "Prompt Safety, Injection Awareness and Guardrails". Folder `wawiwa-activities\enterprise-ai-implementation\eai-m3l2-selfstudy`, kit **0.3.31** (synced 24 Dec 2026). Port 8162, launch name `eai-m3l2`. Hub entry `m3l2`, status `ongoing`.
+Implementor M3 L2 "Prompt Safety, Injection Awareness and Guardrails". Folder `wawiwa-activities\enterprise-ai-implementation\eai-m3l2-selfstudy`, kit **0.3.31** (synced 24 Dec 2026). Port 8162, launch name `eai-m3l2`. Hub entry `m3l2`, status `done` (Noy, 27 Dec 2026).
 All content is generated: edit `planning/build-content.mjs`, then `node planning/build-content.mjs`, `npm run stamp`, `npm run check`.
 
 **Committed on 24 Dec 2026 with Noy's yes (the scenario table, the refresh round, the places, the course's grounds). It is on the site after Noy's Push.** Commit only this lesson's files, and only on Noy's yes. Git: `C:\Users\noyam\AppData\Local\GitHubDesktop\app-4.0.1\resources\app\git\cmd`.
