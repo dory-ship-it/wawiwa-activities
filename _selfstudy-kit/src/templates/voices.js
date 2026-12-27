@@ -153,7 +153,7 @@ export const voices = {
       }
       if (ctx.revisit) {
         const a = String(ctx.firstAnswer?.(screen.tracking[1]?.id)?.response || '').split(',');
-        s1.value = a[0] || pc.blanks[0].answer; s2.value = a[1] || pc.blanks[1].answer; commit(false);
+        s1.value = a[0] || pc.blanks[0].answer; s2.value = a[1] || pc.blanks[1].answer; commit(true); // (reached by its button: the focus moves on to Next)
       } else s1.focus();
     }
 

@@ -1,5 +1,10 @@
 # Kit changelog
 
+## 0.3.34, 27 Dec 2026: two small repairs to 0.3.33 (from the finished lessons)
+
+1. **test-revisit.mjs** writes a wrong answer for every graded question, scored or not (a practice first round made the test fail a right screen), and`n   takes a picture of the types to look at by hand too.
+2. **voices**, coming back: after the last voice the focus moves on to Next (keyboard only).
+
 ## 0.3.33, 27 Dec 2026: coming back to a missed question shows the learner's own answer (EAI M4 L3, DM M6 L2)
 
 1. **decision** (all graded variants), **sortDeck, flags, bpmn, explorer, spotCard, quiz, voices**: a screen opened again after a wrong
