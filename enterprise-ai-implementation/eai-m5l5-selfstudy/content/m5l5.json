@@ -1,0 +1,1262 @@
+{
+ "$comment": "EAI M5 L5 self-study: every word the learner sees. Written by planning/build-content.mjs: change it there.",
+ "schemaVersion": 1,
+ "lesson": {
+  "id": "eai-m5l5-selfstudy",
+  "code": "M5L5",
+  "program": "Enterprise AI Implementation Specialist",
+  "module": "Module 5",
+  "title": "When to Use Agents vs Simpler Automation",
+  "lang": "en",
+  "dir": "ltr",
+  "contentVersion": "Build 1, 27 Dec 2026: the four special screens",
+  "ownTypesSeen": "Noy approved the sketches on 27 Dec 2026 (stop 1)",
+  "slice": [
+   "O1",
+   "O2",
+   "O3",
+   "W3",
+   "C1",
+   "W4",
+   "D1",
+   "W5",
+   "E4",
+   "END"
+  ],
+  "personalPath": "yes, silent (approved 27 Dec 2026): the eight items of A3 and B4 set it, the unscored C2, E1 and E4 change; scored screens are the same for everyone. Logic: levelOf() in templates/m5l5.js",
+  "completion": {
+   "rule": "finish",
+   "passMark": 70
+  },
+  "lmsReport": {
+   "skip": []
+  }
+ },
+ "ui": {
+  "buttons": {
+   "check": "Check",
+   "hint": "Hint",
+   "continue": "Continue",
+   "open": "Open the home practice",
+   "play": "Play",
+   "replay": "Replay segment",
+   "close": "Close",
+   "resume": "Resume",
+   "startOver": "Start over",
+   "cancel": "Cancel",
+   "captionsOn": "Captions on",
+   "captionsOff": "Captions off",
+   "transcript": "Transcript",
+   "yes": "Yes",
+   "startLesson": "Start the lesson",
+   "showMe": "Show me how",
+   "openWorkbook": "Open the home practice",
+   "explore": "Explore",
+   "done": "Done",
+   "canAnswer": "I can answer",
+   "gap": "Gap",
+   "allDimensions": "All dimensions",
+   "nextItem": "Next: {name}",
+   "no": "No",
+   "nextQuestion": "Next question",
+   "finishCheck": "Finish the check",
+   "nextAnswer": "Next answer",
+   "retake": "Retake now",
+   "backToCheck": "Back to my result",
+   "openHomework": "Open the home practice",
+   "nextRound": "Next round",
+   "nextStage": "Show the next stage",
+   "nextSentence": "Show the next sentence",
+   "send": "Send",
+   "fillColumn": "Fill this column",
+   "why": "Why?",
+   "save": "Save",
+   "nextSituation": "Next situation",
+   "add": "Add an AI agent to the Northeast",
+   "part": "Next part",
+   "openLibrary": "Open the library",
+   "nextIdea": "Next idea",
+   "addAuto": "Add payment automation",
+   "nextCause": "Next cause",
+   "copy": "Copy",
+   "copied": "Copied",
+   "notYet": "Not yet",
+   "reopenWorkbook": "Open it again",
+   "fileCard": "Make my Word file",
+   "nextCase": "Next case"
+  },
+  "attempts": {
+   "label": "Attempt {i} of {n}"
+  },
+  "ghost": {
+   "pickOne": "Pick one",
+   "pickTwo": "Pick two"
+  },
+  "header": "Module 5 · Lesson 5 · Agents or simpler automation",
+  "moduleMap": {
+   "today": "Today",
+   "clickToOpen": "Click to open",
+   "label": "The seven lessons of Module 5",
+   "status": {
+    "done": "done",
+    "today": "today, current",
+    "next": "to come"
+   }
+  },
+  "feedback": {
+   "correctPrefix": "Correct.",
+   "wrongPrefix": "Not quite.",
+   "oneOfTwo": "One of two.",
+   "revealed": "Not quite. Here is the right answer.",
+   "revealedPlaces": "Here are the right places.",
+   "allPlaced": "Every card is in its place.",
+   "allPlacedNow": "Every card is in its place now.",
+   "srCorrect": "Correct answer.",
+   "srWrong": "Incorrect answer.",
+   "srWrongFinal": "Incorrect answer.",
+   "srNeutral": "Answer recorded.",
+   "wrongBack": "What was wrong went back. Place it again, then press Check."
+  },
+  "footer": {
+   "previous": "Previous",
+   "next": "Next",
+   "locked": {
+    "single": "Next, locked until you check your answer",
+    "sortDeck": "Next, locked until every card is placed",
+    "video": "Next, locked until the video ends and every stop is answered",
+    "openWorkbook": "Next, locked until you open the workbook",
+    "bring": "Next, locked until you open all three rows",
+    "questionTiles": "Next, locked until you answer all four questions",
+    "questionCards": "Next, locked until you mark all six questions",
+    "dimensionMap": "Next, locked until you explore all eight dimensions",
+    "goalCards": "Next, locked until you open all five goal types",
+    "default": "Next, locked until you finish this screen",
+    "checklist": "Next, locked until you mark at least one challenge and press Done",
+    "revealTable": "Next, locked until you open all nine channels",
+    "quiz": "Next, locked until all three rounds are answered",
+    "builder": "Next, locked until all five columns are filled",
+    "client": "Next, locked until you answer the three questions of the client",
+    "caseFile": "Next, locked until you commit to an answer",
+    "podcast": "Next, locked until the audio ends",
+    "call": "Next, locked until the call ends",
+    "poll": "Next, locked until you choose",
+    "funnelCalc": "Next, locked until you change the number of sales once",
+    "dataTable": "Next, locked until all three rounds are answered",
+    "infographic": "Next, locked until you open four elements of the plan",
+    "fields": "Next, locked until every row has its card and is checked",
+    "check": "Next, locked until you finish the check",
+    "homeStop": "Next, locked until you open the home practice",
+    "last": "Next, locked: this is the last screen of the lesson",
+    "prep": "Next, locked until you save the pain you will follow",
+    "whys": "Next, locked until you reach the root cause",
+    "card": "Next, locked until you save your card",
+    "flowCompare": "Next, locked until you add the agent",
+    "reveal": "Next, locked until you open every part",
+    "whysPractice": "Next, locked until you reach the root",
+    "fishbone": "Next, locked until every cause is on its bone",
+    "pair": "Next, locked until you answer every situation",
+    "tiles": "Next, locked until you open all four categories",
+    "tenCards": "Next, locked until you turn your pains into cards",
+    "gate": "Next, locked until you see all three ideas",
+    "voices": "Next, locked until you answer every voice and the sentence",
+    "tiers": "Next, locked until you finish this screen",
+    "gauge": "Next, locked until every row has an answer",
+    "download": "Next, locked until you download your cards",
+    "aiFlags": "Next, locked until you flag every field that needs a fix",
+    "selfCheck": "Next, locked until every line has an answer",
+    "spotCard": "Next, locked until you check your answer",
+    "highlight": "Next, locked until you check your card",
+    "revealGame": "Next, locked until you open every piece",
+    "columns": "Next, locked until you open every column",
+    "podcastStage": "Next, locked until the podcast ends"
+   },
+   "need": {
+    "single": "Choose an answer, then Check.",
+    "sortDeck": "Drag every card to continue.",
+    "video": "Watch to the end to continue.",
+    "stop": "Answer the question to go on.",
+    "openWorkbook": "Open the workbook to continue.",
+    "bring": "Open all three rows to continue.",
+    "questionTiles": "Answer all four questions to continue.",
+    "questionCards": "Mark all six questions to continue.",
+    "dimensionMap": "Explore all eight dimensions to continue.",
+    "goalCards": "Open all five goal types to continue.",
+    "default": "Finish this screen to continue.",
+    "checklist": "Mark at least one challenge, then press Done.",
+    "revealTable": "Open all nine channels to continue.",
+    "quiz": "Answer all three rounds to continue.",
+    "builder": "Fill all five columns to continue.",
+    "client": "Answer the three questions to continue.",
+    "caseFile": "Choose an answer, then Check.",
+    "podcast": "Listen to the end to continue.",
+    "call": "Answer the call and listen to the end to continue.",
+    "poll": "Choose one to continue.",
+    "funnelCalc": "Change the number of sales once to continue.",
+    "dataTable": "Answer all three rounds to continue.",
+    "infographic": "Open four elements to continue.",
+    "fields": "Choose a card for every row, then Check.",
+    "check": "Finish the check to continue.",
+    "homeStop": "Open the home practice to continue.",
+    "prep": "Write and save your pain for today.",
+    "whys": "Ask why until you reach the root cause.",
+    "card": "Fill the lit rows, then Save.",
+    "flowCompare": "Add the agent to see what happens.",
+    "reveal": "Open every part to continue.",
+    "whysPractice": "Pick the next why at every level.",
+    "fishbone": "Drag every cause onto its bone.",
+    "pair": "Answer every situation to continue.",
+    "tiles": "Open all four categories to continue.",
+    "tenCards": "Turn your pains into cards to continue.",
+    "gate": "Open the next idea to continue.",
+    "voices": "Answer every voice, then the sentence.",
+    "gauge": "Give every row a score, or Ask IT.",
+    "download": "Download your cards to continue.",
+    "aiFlags": "Flag every field that needs a fix.",
+    "selfCheck": "Answer every line to continue.",
+    "spotCard": "Click a card, then Check.",
+    "highlight": "Mark all four fields, then Check."
+   },
+   "needCards": "Place {n} more cards.",
+   "needCards1": "Place the last card.",
+   "upNext": "Up next: {what}",
+   "upNextChapter": "Up next: Chapter {n}, {title}",
+   "needLeft": "{n} more to go.",
+   "needLeft1": "One more to go.",
+   "needTiles": "{n} more to open.",
+   "needTiles1": "One more to open."
+  },
+  "marks": {
+   "yours": "Your answer",
+   "right": "Right answer"
+  },
+  "checkWhy": {
+   "pick": "Pick {n} first",
+   "one": "Choose one first",
+   "fields": "Fill every row first",
+   "reply": "Choose a reply first",
+   "row": "Click a row first",
+   "fishbone": "Drag every cause first",
+   "aiFlags": "Place every flag first",
+   "spotCard": "Click a card first",
+   "highlight": "Use all three markers first"
+  },
+  "progress": {
+   "card": "Card {i} of {n}",
+   "deck": "{i} of {n}",
+   "deckDone": "All {n} cards placed.",
+   "opened": "{i} of {n} opened",
+   "item": "{i} of {n}",
+   "question": "Question {i} of {n}",
+   "round": "Round {i} of {n}",
+   "turn": "Question {i} of {n}",
+   "situation": "Situation {i} of {n}"
+  },
+  "drag": {
+   "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+   "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+   "chosen": "{target} chosen. Press Enter to drop.",
+   "cancelled": "Cancelled."
+  },
+  "video": {
+   "kicker": "Video",
+   "stopKicker": "Stop {i} of {n}",
+   "ccChip": "CC",
+   "guiding": "Guiding question:",
+   "play": "Play",
+   "pause": "Pause",
+   "controls": "Video controls",
+   "seek": "Seek",
+   "seekText": "{t} of {d}",
+   "stopMarker": "Stop {i} at {t}",
+   "captions": "Captions",
+   "mute": "Mute",
+   "transcript": "Transcript",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen",
+   "stopLabel": "Stop {i} of {n} · {title}",
+   "pausedAt": "Paused at {t}",
+   "resume": "Resume video",
+   "resumeLocked": "Resume video, locked until the answer is correct",
+   "seekLimit": "Answer the stop first. The video continues after the right answer.",
+   "seekAhead": "You can move ahead only to the part you have already watched.",
+   "speed": "Playback speed {x} times. Press to change.",
+   "speedChip": "{x}×",
+   "speedMenu": "Playback speed",
+   "speedNormal": "Normal"
+  },
+  "rail": {
+   "label": "Chapters",
+   "openMenu": "Open chapters menu",
+   "steps": "Chapter steps",
+   "chapterOf": "Chapter {n} of {total}",
+   "stepStatus": {
+    "done": "done",
+    "current": "current step",
+    "next": "to come"
+   },
+   "dot": "{title}, {status}",
+   "status": {
+    "done": "complete",
+    "current": "in progress",
+    "locked": "not started",
+    "notInPilot": "coming in a later part"
+   },
+   "percent": "{p}%",
+   "done": "done",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen"
+  },
+  "saved": "Saved",
+  "notSaved": "Not saved",
+  "resumePrompt": "Welcome back. Pick up where you left off?",
+  "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+  "startOverLmsNote": "Answers already sent to your course record stay there.",
+  "videoResumeNote": "The video continues after the right answer.",
+  "sliceEnd": "End of the lesson.",
+  "newTabNote": "Opens in a new tab",
+  "smallScreenNote": "This lesson works best on a computer.",
+  "logoAlt": "Wawiwa",
+  "boot": {
+   "error": "The lesson could not load.",
+   "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+  },
+  "menu": {
+   "title": "Chapters",
+   "close": "Close chapters menu",
+   "kicker": "Module 2 · Lesson 3",
+   "complete": "{p}% complete",
+   "progressLabel": "Lesson progress",
+   "done": "Done",
+   "chapterLabel": "{title}, {status}",
+   "help": "Help",
+   "startOver": "Start over"
+  },
+  "coach": {
+   "open": "Open the coach",
+   "title": "Wawiwa AI Coach",
+   "close": "Close the coach",
+   "grip": "Move the coach. Arrow keys switch sides.",
+   "dockedLeft": "Coach on the left.",
+   "dockedRight": "Coach on the right.",
+   "lines": {
+    "idea": "Questions about this idea? Ask me.",
+    "practice": "Stuck? Ask me.",
+    "workbook": "You are going to a practice page. Ask me what goes where.",
+    "hello": "Hi, I'm here if you need me.",
+    "review": "Want to go over a question? Ask me.",
+    "locked": "No hints during the check.",
+    "own": "Working on your own solution? Ask me."
+   },
+   "offlinePlaceholder": "Tips only for now",
+   "inputLabel": "Ask the coach",
+   "send": "Send",
+   "privacy": "Don't share personal info. The coach can make mistakes.",
+   "thinking": "The coach is thinking",
+   "cap": "That was your last live question for now.",
+   "hint": "Stuck? Ask me.",
+   "gotIt": "Got it",
+   "tipChip": "What do I do here?",
+   "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+   "demoOn": "O2",
+   "reviewQuestion": "Where do I start with this one?",
+   "locked": "No hints during the check. I'm back after you finish it.",
+   "openLocked": "Open the coach. Paused during the check.",
+   "frameTitle": "Wawiwa AI Coach chat"
+  },
+  "help": [
+   "Read the heading on each screen: it tells you what to do.",
+   "Feedback appears in a card under each task.",
+   "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+   "The videos and the audio stop for questions or have a transcript beside them.",
+   "Your place is saved. You can leave and come back."
+  ],
+  "dm": {
+   "$comment": "New UI copy for the DM lesson templates (pilotCopy, listed in planning/REPORT-P1.md).",
+   "rowClosed": "Click to see",
+   "rowOpen": "open",
+   "tileDone": "answered",
+   "tileLater": "In the workbook",
+   "chooseFirst": "Choose one first",
+   "boardLabel": "The four components",
+   "boardDone": "done",
+   "boardNow": "in progress",
+   "boardNext": "to come",
+   "visited": "explored",
+   "question": "The question",
+   "values": "Possible values",
+   "insight": "Required insight",
+   "dimensions": "Dimensions",
+   "mapHint": "Pick a dimension",
+   "opened": "opened",
+   "where": "Where the answer lives",
+   "newTab": "Opens in a new tab",
+   "seen": "I have seen this",
+   "example": "Example",
+   "youReply": "You",
+   "client": "Client",
+   "rightReply": "The right reply",
+   "caseFile": "Case file",
+   "yourAnswer": "Your answer",
+   "salesNeeded": "Sales you need",
+   "fewer": "One sale fewer",
+   "more": "One sale more",
+   "noCost": "no media cost",
+   "research": "Your research",
+   "plan": "The work plan",
+   "comesFrom": "Where it comes from",
+   "yourView": "Your view",
+   "filled": "filled",
+   "hiddenCell": "Click to see",
+   "showCase": "Show the case",
+   "backToAnswer": "Back to the answer",
+   "done": "done"
+  },
+  "chooseCard": "Choose a card",
+  "counter": "{n} / {max}",
+  "audio": {
+   "play": "Play",
+   "pause": "Pause",
+   "seek": "Seek",
+   "seekText": "{t} of {d}",
+   "speed": "Playback speed {x} times. Press to change.",
+   "speedChip": "{x}×",
+   "transcript": "Transcript",
+   "captions": "Captions",
+   "now": "Now",
+   "voiceA": "Voice one",
+   "voiceB": "Voice two",
+   "controls": "Audio controls",
+   "seekAhead": "You can move ahead only to the part you have already heard."
+  },
+  "warmup": {
+   "prompt": "Pick one. Any answer is fine.",
+   "guess": "Your guess"
+  },
+  "record": {
+   "empty": "Not written yet"
+  }
+ },
+ "links": {
+  "homework": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m5l5-home/",
+  "practice": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m5l5-class/"
+ },
+ "tooltips": {},
+ "characters": {},
+ "chapters": [
+  {
+   "id": "ch0",
+   "n": 0,
+   "title": "Opening",
+   "photo": {
+    "src": "assets/img/o1-course-cover.jpg",
+    "position": "70% 40%",
+    "temp": false,
+    "alt": "",
+    "source": "Implementor course cover, copied from EAI M5 L4 (its O1)"
+   },
+   "screens": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch3",
+   "n": 3,
+   "title": "Who decides",
+   "photo": {
+    "src": "assets/img/ch3.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img-src",
+    "place": "left-middle"
+   },
+   "screens": [
+    "W3",
+    "C1"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch4",
+   "n": 4,
+   "title": "Worth the price",
+   "photo": {
+    "src": "assets/img/ch4.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img-src",
+    "place": "left-middle"
+   },
+   "screens": [
+    "W4",
+    "D1"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch5",
+   "n": 5,
+   "title": "Your decision",
+   "photo": {
+    "src": "assets/img/ch5.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img-src",
+    "place": "left-middle"
+   },
+   "screens": [
+    "W5",
+    "E4",
+    "END"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  }
+ ],
+ "screens": [
+  {
+   "id": "O1",
+   "chapter": "ch0",
+   "template": "title",
+   "step": {
+    "verb": "Start",
+    "icon": "start"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Today you choose, from what you saw in your own tests."
+   },
+   "hint": "Today you choose, from what you saw in your own tests.",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "When to Use Agents vs Simpler Automation",
+   "kicker": "Module 5 · Lesson 5",
+   "sub": "Choosing a solution for a real organization",
+   "quote": "The more complex solution gets no bonus.",
+   "start": "startLesson",
+   "photo": {
+    "src": "assets/img/o1-course-cover.jpg",
+    "position": "70% 40%",
+    "temp": false,
+    "alt": "",
+    "source": "Implementor course cover, copied from EAI M5 L4 (its O1)"
+   },
+   "sources": [
+    "M5 L5 deck slide 1"
+   ]
+  },
+  {
+   "id": "O2",
+   "chapter": "ch0",
+   "template": "moduleMap",
+   "step": {
+    "verb": "Map",
+    "icon": "map"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Open a lesson to see what it adds."
+   },
+   "hint": "Open a lesson to see what it adds.",
+   "tracking": [],
+   "ghost": {
+    "type": "tabs",
+    "target": "l6",
+    "delay": 1200
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "presentation": true,
+   "eyebrow": "Where you are",
+   "instruction": "Today you choose the right solution",
+   "line": "Click a lesson to see what it adds.",
+   "cue": false,
+   "layout": "wide",
+   "styles": [
+    "calm"
+   ],
+   "stations": [
+    {
+     "id": "l1",
+     "n": "01",
+     "kicker": "What an agent is",
+     "status": "done",
+     "text": "Done: who decides the next step."
+    },
+    {
+     "id": "l2",
+     "n": "02",
+     "kicker": "The Service Desk",
+     "status": "done",
+     "text": "Done: a form that a person approves."
+    },
+    {
+     "id": "l3",
+     "n": "03",
+     "kicker": "The Knowledge assistant",
+     "status": "done",
+     "text": "Done: answers from approved documents."
+    },
+    {
+     "id": "l4",
+     "n": "04",
+     "kicker": "Test and prove",
+     "status": "done",
+     "format": "Self-study",
+     "text": "Done: numbers from your own tests."
+    },
+    {
+     "id": "l5",
+     "n": "05",
+     "kicker": "Agent or not",
+     "status": "today",
+     "open": true,
+     "format": "Self-study",
+     "text": "Today: decide what fits an organization."
+    },
+    {
+     "id": "l6",
+     "n": "06",
+     "kicker": "Your own agent",
+     "status": "next",
+     "text": "Next: you build and test one agent."
+    },
+    {
+     "id": "l7",
+     "n": "07",
+     "kicker": "One agent or two",
+     "status": "next",
+     "text": "Later: compare two ways to build."
+    }
+   ],
+   "sources": [
+    "M5 L5 deck slide 2",
+    "M5 lesson titles"
+   ]
+  },
+  {
+   "id": "O3",
+   "chapter": "ch0",
+   "template": "twoBills",
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Watch what is the same on both sides, and what is not."
+   },
+   "hint": "Watch what is the same on both sides, and what is not.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "notScored": true,
+   "instruction": "Send the same reminder two ways",
+   "lead": "One is a fixed rule, the other is an AI agent. Click Send both.",
+   "waitLead": "Both are sending the same message.",
+   "done": "An agent costs more, so it needs a good reason. You look for it today.",
+   "message": "“Every Friday: please log your hours.”",
+   "sent": "Reminder sent",
+   "billTitle": "The bill",
+   "send": "Send both",
+   "ready": "Same message, same Friday, same people.",
+   "point": "The same reminder. A longer bill.",
+   "ways": [
+    {
+     "kind": "rule",
+     "title": "A fixed rule",
+     "bill": [
+      "Steps that people set once, in advance",
+      "No model call",
+      "One flow to look after"
+     ]
+    },
+    {
+     "kind": "agent",
+     "title": "An agent",
+     "bill": [
+      "Several model calls, every time",
+      "Limits and permissions to set",
+      "A log to read: every tool it chose",
+      "Tests to run again and again",
+      "Someone who owns prompts and tools"
+     ]
+    }
+   ],
+   "need": "Click Send both",
+   "words": {
+    "max": 75,
+    "why": "the two bills are what the screen compares"
+   },
+   "sources": [
+    "M5 L5 deck slide 3",
+    "Slide 8, the cost and maintenance rows"
+   ]
+  },
+  {
+   "id": "W3",
+   "chapter": "ch3",
+   "template": "opener",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Delegate the task, not the responsibility."
+   },
+   "hint": "Delegate the task, not the responsibility.",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "Who decides",
+   "number": "3",
+   "lead": "Delegate the task, not the responsibility.",
+   "points": [],
+   "photo": {
+    "src": "assets/img/ch3.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img-src",
+    "place": "left-middle"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "sources": [
+    "M5 L5 deck slide 15"
+   ]
+  },
+  {
+   "id": "C1",
+   "chapter": "ch3",
+   "template": "comic",
+   "step": {
+    "verb": "Guess",
+    "icon": "guess"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Look for the moment the lab asked, and what came after it."
+   },
+   "hint": "Look for the moment the lab asked, and what came after it.",
+   "tracking": [
+    {
+     "id": "M5L5_C1_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Understand",
+     "result": "neutral"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch3.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img-src",
+    "place": "left-middle"
+   },
+   "notScored": true,
+   "instruction": "Luna, the AI that managed people",
+   "lead": "You met Luna in Lesson 1. Click Next panel to read what happened.",
+   "askLead": "Before the last panel: who has the last word? Take a guess.",
+   "done": "Luna recommended. People decided, and people told the employee.",
+   "next": "Next panel",
+   "count": "Panel {n} of {total}",
+   "panels": [
+    {
+     "img": "assets/img/c1.jpg",
+     "at": "50% 14%",
+     "text": "2026, an experiment: Luna, an AI agent, manages a lab’s real employees."
+    },
+    {
+     "img": "assets/img/c2.jpg",
+     "at": "50% 34%",
+     "text": "Luna, the software, ran hiring, shifts and time off."
+    },
+    {
+     "img": "assets/img/c3.jpg",
+     "at": "50% 40%",
+     "text": "Then one employee kept coming late."
+    },
+    {
+     "img": "assets/img/c4.jpg",
+     "at": "50% 42%",
+     "text": "The lab asked Luna about it. Only then did it recommend dismissal."
+    },
+    {
+     "img": "assets/img/c5.jpg",
+     "at": "50% 30%",
+     "text": "The lab, as the employer, reviewed it. People delivered the decision."
+    }
+   ],
+   "ask": "Who has the last word?",
+   "answers": [
+    {
+     "label": "Luna",
+     "said": "You guessed Luna. It only recommended."
+    },
+    {
+     "label": "The lab’s people",
+     "said": "You guessed the people. They decided."
+    }
+   ],
+   "point": "A recommendation is not permission to act.",
+   "source": "From the lab’s own report on a controlled experiment, not independent research",
+   "need": "Open all the panels",
+   "words": {
+    "max": 95,
+    "why": "five picture captions tell the case"
+   },
+   "sources": [
+    "M5 L5 deck slides 14, 15"
+   ]
+  },
+  {
+   "id": "W4",
+   "chapter": "ch4",
+   "template": "opener",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "You pay for an agent when the path can’t be set in advance."
+   },
+   "hint": "You pay for an agent when the path can’t be set in advance.",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "Worth the price",
+   "number": "4",
+   "lead": "You pay for an agent when the path can’t be set in advance.",
+   "points": [],
+   "photo": {
+    "src": "assets/img/ch4.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img-src",
+    "place": "left-middle"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "sources": [
+    "M5 L5 deck slides 3, 18"
+   ]
+  },
+  {
+   "id": "D1",
+   "chapter": "ch4",
+   "template": "pathGame",
+   "step": {
+    "verb": "Practice",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Ask what this question needs before it can be answered."
+   },
+   "hint": "Ask what this question needs before it can be answered.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "notScored": true,
+   "instruction": "Write the path before the request arrives",
+   "done": "When no path can be set in advance, an agent is worth its price.",
+   "order": {
+    "lead": "The Service Desk first. Click the steps in the order they should run.",
+    "ask": "We need 12 laptops",
+    "first": "Sort",
+    "steps": [
+     "Draft",
+     "Approval",
+     "Save"
+    ],
+    "tray": [
+     "Save",
+     "Draft",
+     "Approval"
+    ],
+    "trayTitle": "Steps",
+    "full": "Your path is written. See if it works.",
+    "runLead": "Run the request through your path.",
+    "run": "Run the request",
+    "wait": "The request is on its way.",
+    "fixLead": "Put the steps in another order.",
+    "wrong": {
+     "Approval": "It stopped at Approval. There is no draft to approve yet.",
+     "Save": "It stopped at Save. There is no draft to save yet.",
+     "Draft,Save": "It stopped at Save. Nobody has approved it yet."
+    },
+    "back": "Try another order",
+    "others": [
+     "A second monitor, please",
+     "Can I get new software?"
+    ],
+    "more": "It works. Two more requests are waiting.",
+    "moreLead": "Send them through the same path.",
+    "runMore": "Run two more",
+    "point": "One path, written once. Every service desk request fits it.",
+    "pointLead": "Now try the same with questions to HR.",
+    "next": "Go to HR questions"
+   },
+   "hr": {
+    "names": {
+     "leave": "Leave policy",
+     "parental": "Parental policy",
+     "balance": "Own balance",
+     "rep": "Ask an HR rep"
+    },
+    "answer": "Answer",
+    "noStep": "No step for this",
+    "runLead": "The first HR path is written for you. Run a question through it.",
+    "run": "Run the question",
+    "wait": "The question is on its way.",
+    "trayTitle": "It needs",
+    "addLead": "Write its path. Click everything this question needs.",
+    "again": "The next question",
+    "againLead": "Run the next question.",
+    "count": "{n} paths written",
+    "countOne": "1 path written",
+    "works": "It works now.",
+    "firstOk": "It went through. Now the next question.",
+    "questions": [
+     {
+      "text": "How many vacation days carry over?",
+      "path": [
+       "leave"
+      ]
+     },
+     {
+      "text": "I’m back from parental leave. What is my balance?",
+      "path": [
+       "leave",
+       "parental",
+       "balance"
+      ],
+      "stop": "It stopped. Reading the leave policy is not enough here.",
+      "missing": {
+       "parental": "The rules are there now. But whose days are we counting?",
+       "balance": "The days are there now. But which rules cover parental leave?"
+      },
+      "extra": {
+       "rep": "No need to ask a person: the policies and the balance answer it."
+      }
+     },
+     {
+      "text": "How many days do I have left?",
+      "path": [
+       "balance"
+      ],
+      "stop": "It stopped again. No path starts with this question.",
+      "extra": {
+       "leave": "The leave policy gives the rules, not this person’s own count.",
+       "parental": "Nothing in this question is about parental leave.",
+       "rep": "No need to ask a person: the balance shows it."
+      }
+     },
+     {
+      "text": "Can I bring my dog to work?",
+      "path": [
+       "rep"
+      ],
+      "stop": "It stopped again. No policy covers this one.",
+      "extra": {
+       "leave": "The leave policy says nothing about dogs.",
+       "parental": "The parental policy says nothing about dogs.",
+       "balance": "The balance counts days off. It can’t answer this."
+      }
+     },
+     {
+      "text": "I’m moving to part time. What happens to my days?",
+      "path": [
+       "leave",
+       "balance",
+       "rep"
+      ]
+     },
+     {
+      "text": "We both work here. Can we share parental leave?",
+      "path": [
+       "parental",
+       "rep"
+      ]
+     }
+    ],
+    "choiceLead": "What would you do now?",
+    "choice": [
+     "4 paths written. A new kind of question has just arrived.",
+     "Path 5 is written. And another new kind has just arrived.",
+     "6 paths, and tomorrow brings new questions."
+    ],
+    "write": "Write path {n}",
+    "agent": "Let an agent choose the step"
+   },
+   "agent": {
+    "any": "Any HR question",
+    "name": "Agent",
+    "wait": "The same four sources. Now the agent chooses which ones, each time.",
+    "show": [
+     1,
+     3,
+     4
+    ],
+    "title": "This justifies an agent",
+    "reasons": [
+     "Steps or tools must be chosen as it runs",
+     "Writing every path is impossible, or not worth it",
+     "The flexibility is worth its price"
+    ],
+    "note": "Only a few kinds of question? A few written paths are a good choice too.",
+    "point": "It chose a different way for each question. Nobody wrote those paths."
+   },
+   "need": "Play to the end",
+   "words": {
+    "max": 80,
+    "why": "a game: the requests and the steps are its pieces"
+   },
+   "sources": [
+    "M5 L5 deck slide 18",
+    "The Service Desk of M5 L2 and the HR questions of M5 L3; the questions are examples written for the lesson"
+   ]
+  },
+  {
+   "id": "W5",
+   "chapter": "ch5",
+   "template": "opener",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Decide by evidence, not by gut feeling."
+   },
+   "hint": "Decide by evidence, not by gut feeling.",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "Your decision",
+   "number": "5",
+   "lead": "Decide by evidence, not by gut feeling.",
+   "points": [],
+   "photo": {
+    "src": "assets/img/ch5.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img-src",
+    "place": "left-middle"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "sources": [
+    "M5 L5 deck slide 20"
+   ]
+  },
+  {
+   "id": "E4",
+   "chapter": "ch5",
+   "template": "takeAway",
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Look at the measure each time, not at the name of the solution."
+   },
+   "hint": "Look at the measure each time, not at the name of the solution.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "notScored": true,
+   "instruction": "Take away until it stops working",
+   "lead": "The Service Desk form again. Click Try something simpler.",
+   "moreLead": "The measure still holds. Can it be simpler?",
+   "failLead": "Now it fails the measure. Go back one step.",
+   "done": "What is the simplest thing that still works? Ask it about your own solution.",
+   "options": [
+    "Custom agent",
+    "Configured agent",
+    "Automation with an AI step",
+    "Automation without AI"
+   ],
+   "here": "Here now",
+   "tooSimple": "Too simple",
+   "wins": "Wins",
+   "measureTitle": "The measure",
+   "measure": [
+    "Free text gets sorted",
+    "At least 4 of 5 are right",
+    "A person approves before saving"
+   ],
+   "billTitle": "The bill",
+   "yes": "Holds",
+   "no": "Fails",
+   "start": "It works. But look at the bill.",
+   "simpler": "Try something simpler",
+   "back": "Go back one",
+   "steps": [
+    {
+     "ok": [
+      1,
+      1,
+      1
+     ],
+     "bill": [
+      "Several model calls, every time",
+      "Limits and permissions to set",
+      "A log to read: every tool it chose",
+      "Tests to run again and again",
+      "Someone who writes and owns its code"
+     ]
+    },
+    {
+     "ok": [
+      1,
+      1,
+      1
+     ],
+     "bill": [
+      "Several model calls, every time",
+      "Limits and permissions to set",
+      "A log to read: every tool it chose",
+      "Tests to run again and again",
+      ">Someone who owns its settings"
+     ],
+     "say": "Nobody has to write code now. Everything still works."
+    },
+    {
+     "ok": [
+      1,
+      1,
+      1
+     ],
+     "bill": [
+      ">One or two model calls",
+      "-Limits and permissions to set",
+      "-A log to read: every tool it chose",
+      "Tests to run again and again",
+      ">One flow to look after"
+     ],
+     "say": "Fixed steps, and AI only where the text is free. It still works."
+    },
+    {
+     "ok": [
+      0,
+      0,
+      1
+     ],
+     "bill": [
+      ">No model call",
+      "-Limits and permissions to set",
+      "-A log to read: every tool it chose",
+      "-Tests to run again and again",
+      "One flow to look after"
+     ],
+     "say": "The shortest bill, but no rule can read a free text request."
+    }
+   ],
+   "point": "The simplest option that meets the measure wins.",
+   "paths": {
+    "support": {
+     "hint": "Check first: does free text still get sorted?"
+    },
+    "stretch": {
+     "guessLead": "Predict first: at which one will the measure fail?",
+     "guess": "Click the option where you think it breaks.",
+     "guessRight": "You predicted this one. ",
+     "guessWrong": "You predicted {name}, but that one held. It breaks here: no rule can read free text."
+    }
+   },
+   "need": "Go down until it fails, then go back one",
+   "words": {
+    "max": 95,
+    "why": "the four options, the measure and the bill are the material"
+   },
+   "sources": [
+    "M5 L5 deck slides 9, 24",
+    "The Service Desk form of M5 L2"
+   ]
+  },
+  {
+   "id": "END",
+   "chapter": "ch5",
+   "template": "end",
+   "step": {
+    "verb": "Finish",
+    "icon": "finish"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Finish your decision in the home practice."
+   },
+   "hint": "Finish your decision in the home practice.",
+   "tracking": [],
+   "presentation": true,
+   "photo": {
+    "src": "assets/img/o1-course-cover.jpg",
+    "position": "70% 40%",
+    "temp": false,
+    "alt": "",
+    "source": "Implementor course cover, copied from EAI M5 L4 (its O1)"
+   },
+   "instruction": "Lesson complete",
+   "accent": "complete",
+   "passed": {
+    "chip": "Passed"
+   },
+   "notPassed": {
+    "chip": "Not passed"
+   },
+   "advance": "none",
+   "homework": {
+    "href": "@links.homework"
+   },
+   "sources": [
+    "BRD-10",
+    "M5 L5 deck slide 28"
+   ]
+  }
+ ]
+}

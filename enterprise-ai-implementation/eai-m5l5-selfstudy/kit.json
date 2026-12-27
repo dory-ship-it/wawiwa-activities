@@ -1,0 +1,26 @@
+{
+  "$comment": "EAI M5 L5 self-study (When to Use Agents vs Simpler Automation) on the shared self-study kit.",
+  "kit": "0.3.36",
+  "profile": "eai",
+  "id": "eai-m5l5-selfstudy",
+  "scormId": "eai-m5l5-selfstudy",
+  "code": "M5L5",
+  "content": "content/m5l5.json",
+  "storageKey": "wawiwa.eai.m5l5.selfstudy",
+  "idPrefix": "M5L5_",
+  "port": 8170,
+  "hub": {
+    "course": "eai",
+    "lesson": "m5l5"
+  },
+  "coach": {
+    "url": "",
+    "caseKeys": []
+  },
+  "review": {
+    "coachScreen": "O2"
+  },
+  "templates": [
+    "templates/m5l5.js"
+  ]
+}
