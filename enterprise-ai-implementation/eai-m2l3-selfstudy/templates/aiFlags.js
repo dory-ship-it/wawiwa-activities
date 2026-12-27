@@ -9,11 +9,11 @@
 // One graded matching interaction, the final flags; correct only when exactly the three fields are flagged.
 // Content: label, instruction, context { lead, rest }, promptLabel, prompt, draftLabel, flag, flagsLabel, draft [{ id,
 // label, value, fix (why it needs a fix) | ok (why it is fine) }], conclusion { big, small }, hint.
-import { h, reducedMotion } from '../src/util.js?v=8d2b1580';
-import { glyph } from '../src/icons.js?v=8d2b1580';
-import { layout } from '../src/templates/stage.js?v=8d2b1580';
-import { dragDrop } from '../src/drag.js?v=8d2b1580';
-import { checkButton } from '../src/templates/decision.js?v=8d2b1580';
+import { h, reducedMotion } from '../src/util.js?v=6c3536ad';
+import { glyph } from '../src/icons.js?v=6c3536ad';
+import { layout } from '../src/templates/stage.js?v=6c3536ad';
+import { dragDrop } from '../src/drag.js?v=6c3536ad';
+import { checkButton } from '../src/templates/decision.js?v=6c3536ad';
 
 export const aiFlags = {
   scene: () => 'focus',
@@ -116,7 +116,13 @@ export const aiFlags = {
       sync();
       return 'placed';
     };
-    if (ctx.revisit) { rows.filter((r) => r.f.fix).forEach((r) => flagOf.set(r.id, null)); finished = false; finish(false); return { unmount() {} }; }
+    if (ctx.revisit) { // coming back: the learner's own sent flags ("who,pain,..."); a field they missed is dashed, as after the last Check
+      const a = ctx.firstAnswer?.(screen.tracking[0].id);
+      const sent = a?.result === 'wrong' ? String(a.response || '').split(',') : null;
+      rows.filter((r) => (sent ? sent.includes(r.id) : r.f.fix)).forEach((r) => flagOf.set(r.id, null));
+      if (sent) tray.closest('.m-af-left')?.querySelector('.m-af-prompt')?.setAttribute('hidden', ''); // (room for the feedback, as on the second try)
+      finished = false; finish(false); return { unmount() {} };
+    }
     const dd = dragDrop({ ui, live, targets: rows, nameOf: (el) => el.querySelector('b')?.textContent || el.textContent, onDrop: drop, picked: ui.drag.pickedPlace || ui.drag.picked });
     flags.forEach((f) => dd.add(f));
     sync();

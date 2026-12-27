@@ -8,9 +8,9 @@
 // Content: label (the key pill), cardField (which field of the learner's card this fills), surface
 // { label, text }, whys [text], root { label, text }, button (a ui.buttons key).
 // Kit candidate: written for this lesson's templates/; noted in _selfstudy-kit/REPORT.md for the catalog.
-import { h, reducedMotion } from '../src/util.js?v=8d2b1580';
-import { glyph } from '../src/icons.js?v=8d2b1580';
-import { layout } from '../src/templates/stage.js?v=8d2b1580';
+import { h, reducedMotion } from '../src/util.js?v=6c3536ad';
+import { glyph } from '../src/icons.js?v=6c3536ad';
+import { layout } from '../src/templates/stage.js?v=6c3536ad';
 
 export const whys = {
   scene: () => 'focus',
@@ -95,8 +95,14 @@ export const whys = {
         } else { paint(); choices.querySelector('button').focus(); }
       };
       layout(ctx, 'whys', h('div', { class: 'w-float m-why-band' }, zones.band));
-      if (ctx.revisit) { levels.forEach((l) => { l.hidden = false; }); shown = total; levels[total - 1].after(slot); finish(false); }
-      else { paint(); slot.dataset.depth = '1'; ctx.need(ui.footer.need.whysPractice); }
+      if (ctx.revisit) { // coming back: a level the learner had wrong keeps its mark, with the why of the first one
+        const a = ctx.firstAnswer?.(screen.tracking[0].id);
+        const sent = a?.result === 'wrong' ? String(a.response || '').split(',') : [];
+        const missed = screen.levels.map((l, i) => !!sent[i] && !l.options.find((x) => x.id === sent[i])?.correct);
+        levels.forEach((l, i) => { l.hidden = false; if (missed[i]) l.dataset.result = 'wrong'; });
+        shown = total; levels[total - 1].after(slot); finish(false);
+        if (missed.includes(true)) zones.setFeedback({ state: 'wrong', verdict: ui.feedback.revealed, text: screen.levels[missed.indexOf(true)].why });
+      } else { paint(); slot.dataset.depth = '1'; ctx.need(ui.footer.need.whysPractice); }
       return { unmount() {} };
     }
 
