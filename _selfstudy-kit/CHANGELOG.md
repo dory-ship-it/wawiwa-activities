@@ -1,5 +1,11 @@
 # Kit changelog
 
+## 0.3.35, 27 Dec 2026: the checks say what the cleaned rules say
+
+1. **check-rules**, CRK-03: up to three special types in a lesson pass (CRK-27); four or more warn, and fail when Noy did not see them at stop 2. It said `at most one`, against CRK-27.
+2. **check-rules**, LAY-40: warns on a light screen (dots, blur) right after a light screen.
+No screen changes. Lessons in work need no sync for this.
+
 ## 0.3.34, 27 Dec 2026: two small repairs to 0.3.33 (from the finished lessons)
 
 1. **test-revisit.mjs** writes a wrong answer for every graded question, scored or not (a practice first round made the test fail a right screen), and`n   takes a picture of the types to look at by hand too.

@@ -13,7 +13,8 @@
 //   CPY-03 a task screen with no context line (warn)
 //   LAY-11 more than two sharp full-photo screens besides the openers, or a lesson.css that restyles a ground (fail, kit 0.3.26)
 //   LAY-11 light dots on more than a third of the screens (warn), on more than 40% (fail, kit 0.3.30)
-//   CRK-03 more than one screen type that is not in the kit (warn), more than three that Noy did not see at STOP 2 (fail, kit 0.3.30)
+//   CRK-03 more than three screen types that are not in the kit: warn, and fail when Noy did not see them at STOP 2 (kit 0.3.35)
+//   LAY-40 two light screens (dots, blur) in a row (warn, kit 0.3.35)
 //   INT-08 a working screen on the lesson's own type with no demo hand (fail, kit 0.3.30)
 //   MED-14 lesson.css names the film frame (.w-video-head, .w-frame, --v-*) (fail)
 //   LAY-20 lesson.css: global .w-* rules not scoped to an option or a layout; CSS for templates the lesson does not
@@ -267,6 +268,11 @@ export function lintContent({ ROOT, KIT, content }) {
   const share = dots.length / Math.max(slice.length, 1);
   if (slice.length >= 12 && share > 1 / 3) add(share > 0.4 ? 'fail' : 'warn', 'LAY-11', `${dots.length} of ${slice.length} screens stand on the light dots (${Math.round(share * 100)}%; a quarter to a third is the course's look): ${dots.join(', ')}: move the ones that teach or ask one question to darkblur`);
 
+  /* LAY-40 (kit 0.3.35): never two light screens in a row (Noy, 14 and 24 Dec 2026: "a white background after a white background") */
+  const light = (s) => ['dots', 'blur'].includes(s?.ground?.kind);
+  const pairs = slice.filter((s, i) => light(s) && light(slice[i - 1])).map((s) => s.id);
+  if (pairs.length) add('warn', 'LAY-40', `${pairs.length} light screen(s) right after a light screen: ${pairs.join(', ')}: light and dark take turns`);
+
   /* LAY-48 (kit 0.3.31): no production notes on a screen (Noy, 24 Dec 2026, EAI M4 L3 C5: "always remove this sentence") */
   const notes = JSON.stringify(content).match(/"(?:example|illustrative) screen,? made for this lesson\.?"/gi);
   if (notes) add('fail', 'LAY-48', `${notes.length} line(s) "Example screen, made for this lesson" on the screens: take them off`);
@@ -278,7 +284,7 @@ export function lintContent({ ROOT, KIT, content }) {
   const ownScreens = kitNames.size ? slice.filter((s) => !kitNames.has(s.template)) : [];
   const ownTypes = [...new Set(ownScreens.map((s) => s.template))];
   const ownSeen = content.lesson.ownTypesSeen; // "Noy, <date>": she saw these structures built (STOP 2)
-  if (ownTypes.length > 1) add(ownTypes.length > 3 && !ownSeen ? 'fail' : 'warn', 'CRK-03', `${ownTypes.length} screen types are not in the kit (${ownScreens.length} screens): ${ownTypes.join(', ')}. At most one new type in a lesson: use the kit's types, with a new scene and action inside them${ownTypes.length > 3 && !ownSeen ? '. More only when Noy saw them built at STOP 2: lesson.ownTypesSeen "Noy, <date>"' : ''}`);
+  if (ownTypes.length > 3) add(!ownSeen ? 'fail' : 'warn', 'CRK-03', `${ownTypes.length} screen types are not in the kit (${ownScreens.length} screens): ${ownTypes.join(', ')}. At most three special types in a lesson (CRK-27): start from the approved screens, with a new scene and action inside them, on the kit's own hand, glow and colours${!ownSeen ? '. More only when Noy saw them built at STOP 2: lesson.ownTypesSeen "Noy, <date>"' : ''}`);
   // a hand may also live in the type's own code
   const codeWithHand = new Set();
   for (const rel of [...(KIT.templates || []), ...files(join(ROOT, 'templates')).map((f) => `templates/${f}.js`)]) {
