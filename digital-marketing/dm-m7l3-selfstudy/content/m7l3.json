@@ -1,0 +1,4888 @@
+{
+ "$comment": "DM M7 L3 Instagram, edited directly (planning/BOARD.md, SCRIPTS.md). Films V1 and V2 join when they are ready.",
+ "schemaVersion": 1,
+ "lesson": {
+  "id": "dm-m7l3-selfstudy",
+  "code": "M7L3",
+  "program": "Digital Marketing Specialist",
+  "module": "Module 7",
+  "title": "Instagram",
+  "lang": "en",
+  "dir": "ltr",
+  "contentVersion": "First full build, 27 Dec 2026",
+  "pilot": true,
+  "slice": [
+   "O1",
+   "O2",
+   "O3",
+   "O4",
+   "W1",
+   "A1",
+   "V1",
+   "A2",
+   "W2",
+   "B0",
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "WB1",
+   "W3",
+   "C1",
+   "C2",
+   "C3",
+   "W4",
+   "D1",
+   "D2",
+   "D3",
+   "WB2",
+   "W5",
+   "V2",
+   "E2",
+   "E3",
+   "W6",
+   "F1",
+   "F2",
+   "F3",
+   "WB3",
+   "W7",
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "WB4",
+   "CL",
+   "HS",
+   "R",
+   "END"
+  ],
+  "completion": {
+   "rule": "finish",
+   "passMark": 70
+  },
+  "lmsReport": {
+   "skip": []
+  },
+  "personalPath": "None. The early scored items test different skills (ranking, stickers, Reels, a bio), so they do not predict one later skill.",
+  "ownTypesSeen": "Noy, 27 Dec 2026"
+ },
+ "ui": {
+  "pilotCopy": true,
+  "buttons": {
+   "check": "Check",
+   "hint": "Hint",
+   "continue": "Continue",
+   "open": "Open the workbook",
+   "play": "Play video",
+   "replay": "Replay segment",
+   "close": "Close",
+   "resume": "Resume",
+   "startOver": "Start over",
+   "cancel": "Cancel",
+   "captionsOn": "Captions on",
+   "captionsOff": "Captions off",
+   "transcript": "Transcript",
+   "yes": "Yes",
+   "startLesson": "Start the lesson",
+   "showMe": "Show me how",
+   "openWorkbook": "Open the workbook",
+   "explore": "Explore",
+   "done": "Done",
+   "canAnswer": "Done",
+   "gap": "Not yet",
+   "allDimensions": "All stops",
+   "nextItem": "Next: {name}",
+   "no": "No",
+   "nextQuestion": "Next question",
+   "finishCheck": "Finish the check",
+   "nextAnswer": "Next answer",
+   "retake": "Retake now",
+   "backToCheck": "Back to where you were",
+   "openHomework": "Open the home practice",
+   "nextRound": "Next round",
+   "nextStage": "Show the next stage",
+   "nextSentence": "Show the next sentence",
+   "send": "Send",
+   "fillColumn": "Fill this column",
+   "notYet": "Not yet"
+  },
+  "attempts": {
+   "label": "Attempt {i} of {n}"
+  },
+  "ghost": {
+   "pickOne": "Pick one",
+   "pickTwo": "Pick two"
+  },
+  "header": "Lesson 3 · Instagram",
+  "moduleMap": {
+   "today": "Today",
+   "clickToOpen": "Click to open",
+   "label": "Module 6",
+   "status": {
+    "done": "done",
+    "today": "today, current",
+    "next": "to come"
+   }
+  },
+  "feedback": {
+   "correctPrefix": "Correct.",
+   "wrongPrefix": "Not quite.",
+   "oneOfTwo": "One of two.",
+   "revealed": "Not quite. Here is the right answer.",
+   "revealedPlaces": "Here are the right places.",
+   "allPlaced": "Each sticker does its job.",
+   "allPlacedNow": "Each sticker has its job now.",
+   "changeRed": "Change the red ones, then Check.",
+   "srCorrect": "Correct answer.",
+   "srWrong": "Incorrect answer.",
+   "srWrongFinal": "Incorrect answer.",
+   "srNeutral": "Answer recorded."
+  },
+  "footer": {
+   "previous": "Previous",
+   "next": "Next",
+   "locked": {
+    "single": "Next, locked until you check your answer",
+    "video": "Next, locked until the video ends and every stop is answered",
+    "openWorkbook": "Next, locked until you open the workbook",
+    "default": "Next, locked until you finish this screen",
+    "homeStop": "Next, locked until you open the home practice",
+    "last": "Next, locked: this is the last screen of the lesson",
+    "goals": "Next, locked until you open all seven goals",
+    "openTable": "Next, locked until you open every row",
+    "explorer": "Next, locked until you open every card",
+    "sortDeck": "Next, locked until every card is placed",
+    "stages": "Next, locked until you see every step",
+    "revealGame": "Next, locked until you open every page and see them all",
+    "dimensionMap": "Next, locked until you open all four stops",
+    "adDeciders": "Next, locked until you open all three deciders",
+    "fields": "Next, locked until every row has its card and is checked",
+    "flags": "Next, locked until you place both flags and check",
+    "stepper": "Next, locked until you open all five stages",
+    "clickScene": "Next, locked until you finish the sentence",
+    "searchTabs": "Next, locked until you open every tab",
+    "factFlags": "Next, locked until every fact is placed and checked",
+    "rowTable": "Next, locked until every question is answered",
+    "quizFigure": "Next, locked until all three questions are answered",
+    "gameStage": "Next, locked until you start the game",
+    "gridLooks": "Next, locked until you open all six concepts",
+    "gridPost": "Next, locked until you post four photos",
+    "reelGame": "Next, locked until the Reel plays to the end",
+    "searchFix": "Next, locked until every part has its words and is checked",
+    "phoneTour": "Next, locked until you open every part",
+    "turnCards": "Next, locked until you turn every card",
+    "tagPick": "Next, locked until you check your tags",
+    "ganttGrow": "Next, locked until both parts are filled",
+    "quiz": "Next, locked until every Reel is answered"
+   },
+   "need": {
+    "single": "Choose an answer, then Check.",
+    "video": "Watch to the end to continue.",
+    "stop": "Answer the question to go on.",
+    "openWorkbook": "Open the workbook to continue.",
+    "default": "Finish this screen to continue.",
+    "homeStop": "Open the home practice to continue.",
+    "goals": "Open all seven goals to continue.",
+    "openTable": "Open every row to continue.",
+    "explorer": "Open every card to continue.",
+    "sortDeck": "Place every card to continue.",
+    "stages": "Show every step to continue.",
+    "revealGame": "Open every page, then see them all.",
+    "quiz": "Answer both questions to continue.",
+    "dimensionMap": "Open all four stops to continue.",
+    "adDeciders": "Open all three deciders to continue.",
+    "fields": "Choose a sticker for every row, then Check.",
+    "flags": "Place both flags, then Check.",
+    "highlight": "Mark all three parts, then Check."
+   },
+   "needCards": "Place {n} more cards.",
+   "needCards1": "Place the last card.",
+   "upNext": "Up next: {what}",
+   "upNextChapter": "Up next: Chapter {n}, {title}",
+   "needLeft": "{n} more to go.",
+   "needLeft1": "One more to go.",
+   "needTiles": "Open {n} more cards.",
+   "needTiles1": "Open the last card.",
+   "needTabs": "Open every tab first"
+  },
+  "marks": {
+   "yours": "Your answer",
+   "right": "Right answer"
+  },
+  "checkWhy": {
+   "pick": "Pick {n} first",
+   "one": "Choose one first",
+   "fields": "Fill every row first",
+   "red": "Change the red ones first",
+   "reply": "Choose a reply first",
+   "row": "Click a row first"
+  },
+  "progress": {
+   "card": "Card {i} of {n}",
+   "deck": "{i} of {n}",
+   "deckDone": "All {n} cards placed.",
+   "opened": "{i} of {n} opened",
+   "item": "{i} of {n}",
+   "question": "Question {i} of {n}",
+   "round": "Round {i} of {n}",
+   "turn": "Question {i} of {n}"
+  },
+  "drag": {
+   "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+   "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+   "chosen": "{target} chosen. Press Enter to drop.",
+   "cancelled": "Cancelled."
+  },
+  "video": {
+   "kicker": "Video",
+   "stopKicker": "Stop {i} of {n}",
+   "ccChip": "CC",
+   "guiding": "Guiding question:",
+   "play": "Play",
+   "pause": "Pause",
+   "controls": "Video controls",
+   "seek": "Seek",
+   "seekText": "{t} of {d}",
+   "stopMarker": "Stop {i} at {t}",
+   "captions": "Captions",
+   "mute": "Mute",
+   "transcript": "Transcript",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen",
+   "stopLabel": "Stop {i} of {n} · {title}",
+   "pausedAt": "Paused at {t}",
+   "resume": "Resume video",
+   "resumeLocked": "Resume video, locked until the answer is correct",
+   "seekLimit": "Answer the stop first. The video continues after the right answer.",
+   "seekAhead": "You can move ahead only to the part you have already watched.",
+   "speed": "Playback speed {x} times. Press to change.",
+   "speedChip": "{x}×",
+   "speedMenu": "Playback speed",
+   "speedNormal": "Normal"
+  },
+  "rail": {
+   "label": "Chapters",
+   "openMenu": "Open chapters menu",
+   "steps": "Chapter steps",
+   "chapterOf": "Chapter {n} of {total}",
+   "stepStatus": {
+    "done": "done",
+    "current": "current step",
+    "next": "to come"
+   },
+   "dot": "{title}, {status}",
+   "status": {
+    "done": "complete",
+    "current": "in progress",
+    "locked": "not started",
+    "notInPilot": "coming in a later part"
+   },
+   "percent": "{p}%",
+   "done": "done",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen"
+  },
+  "saved": "Saved",
+  "notSaved": "Not saved",
+  "resumePrompt": "Welcome back. Pick up where you left off?",
+  "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+  "startOverLmsNote": "Answers already sent to your course record stay there.",
+  "videoResumeNote": "The video continues after the right answer.",
+  "sliceEnd": "End of the lesson.",
+  "newTabNote": "Opens in a new tab",
+  "smallScreenNote": "This lesson works best on a computer.",
+  "logoAlt": "Wawiwa",
+  "boot": {
+   "error": "The lesson could not load.",
+   "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+  },
+  "menu": {
+   "title": "Chapters",
+   "close": "Close chapters menu",
+   "kicker": "Module 6 · Lesson 3",
+   "complete": "{p}% complete",
+   "progressLabel": "Lesson progress",
+   "done": "Done",
+   "chapterLabel": "{title}, {status}",
+   "help": "Help",
+   "startOver": "Start over"
+  },
+  "coach": {
+   "open": "Open the coach",
+   "title": "Wawiwa AI Coach",
+   "close": "Close the coach",
+   "grip": "Move the coach. Arrow keys switch sides.",
+   "dockedLeft": "Coach on the left.",
+   "dockedRight": "Coach on the right.",
+   "lines": {
+    "idea": "Questions about this idea? Ask me.",
+    "practice": "Stuck? Ask me.",
+    "workbook": "Fill this part in the workbook, then come back here.",
+    "hello": "Hi, I'm here if you need me.",
+    "review": "Want to go over a question? Ask me.",
+    "locked": "No hints during the check."
+   },
+   "offlinePlaceholder": "Tips only for now",
+   "inputLabel": "Ask the coach",
+   "send": "Send",
+   "privacy": "Don't share personal info. The coach can make mistakes.",
+   "thinking": "The coach is thinking",
+   "cap": "That was your last live question for now.",
+   "hint": "Stuck? Ask me.",
+   "gotIt": "Got it",
+   "tipChip": "What do I do here?",
+   "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+   "demoOn": "O2",
+   "reviewQuestion": "Where do I start with this one?",
+   "locked": "No hints during the check. I'm back after you finish it.",
+   "openLocked": "Open the coach. Paused during the check.",
+   "frameTitle": "Wawiwa AI Coach chat"
+  },
+  "help": [
+   "Read the heading on each screen: it tells you what to do.",
+   "Feedback appears in a card under each task.",
+   "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+   "The videos and the audio stop for questions or have a transcript beside them.",
+   "Your place is saved. You can leave and come back."
+  ],
+  "dm": {
+   "$comment": "New UI copy for the DM lesson templates (pilotCopy, listed in planning/REPORT-P1.md).",
+   "rowClosed": "Click to see",
+   "rowOpen": "open",
+   "tileDone": "answered",
+   "tileLater": "In the workbook",
+   "chooseFirst": "Choose one first",
+   "boardLabel": "The four components",
+   "boardDone": "done",
+   "boardNow": "in progress",
+   "boardNext": "to come",
+   "visited": "explored",
+   "question": "The question",
+   "values": "The numbers",
+   "insight": "What it tells you",
+   "dimensions": "Stops",
+   "mapHint": "Pick a stop",
+   "opened": "opened",
+   "where": "Where the answer lives",
+   "newTab": "Opens in a new tab",
+   "seen": "I have seen this",
+   "example": "Example",
+   "youReply": "You",
+   "client": "Client",
+   "rightReply": "The right reply",
+   "caseFile": "Case file",
+   "yourAnswer": "Your answer",
+   "salesNeeded": "Sales you need",
+   "fewer": "One sale fewer",
+   "more": "One sale more",
+   "noCost": "no media cost",
+   "research": "Your research",
+   "plan": "The work plan",
+   "comesFrom": "Where it comes from",
+   "yourView": "Your view",
+   "filled": "filled",
+   "hiddenCell": "Click to see",
+   "showCase": "Show the case",
+   "backToAnswer": "Back to the answer",
+   "done": "done"
+  },
+  "chooseCard": "Choose a card",
+  "audio": {
+   "play": "Play",
+   "pause": "Pause",
+   "seek": "Seek",
+   "seekText": "{t} of {d}",
+   "speed": "Playback speed {x} times. Press to change.",
+   "speedChip": "{x}×",
+   "transcript": "Transcript",
+   "captions": "Captions",
+   "now": "Now",
+   "voiceA": "Voice one",
+   "voiceB": "Voice two",
+   "controls": "Audio controls",
+   "seekAhead": "You can move ahead only to the part you have already heard."
+  },
+  "call": {
+   "answer": "Answer",
+   "ringing": "Incoming call",
+   "talking": "On the call",
+   "ended": "Call ended",
+   "again": "Listen again",
+   "transcript": "What the client says"
+  },
+  "sound": {
+   "mute": "Mute sounds",
+   "unmute": "Sound on",
+   "$comment": "pilotCopy (Noy, 26 Nov 2026): the bar's sound button on a screen with a sound effect (the CALL ring). Its name is \"mute\" with aria-pressed; the tooltip says what a click does now."
+  }
+ },
+ "links": {
+  "workbook": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m7l3-class/",
+  "homework": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m7l3-home/"
+ },
+ "tooltips": {},
+ "characters": {},
+ "chapters": [
+  {
+   "id": "ch1",
+   "n": 0,
+   "title": "Opening",
+   "photo": {
+    "src": "assets/img/m7l3/w1.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733201); planning/PHOTOS.md"
+   },
+   "screens": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch2",
+   "n": 1,
+   "title": "Get recommended",
+   "photo": {
+    "src": "assets/img/m7l3/w1.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733201); planning/PHOTOS.md"
+   },
+   "screens": [
+    "W1",
+    "A1",
+    "V1",
+    "A2"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch3",
+   "n": 2,
+   "title": "Stories and Reels",
+   "photo": {
+    "src": "assets/img/m7l3/w2.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733202); planning/PHOTOS.md"
+   },
+   "screens": [
+    "W2",
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "WB1"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch4",
+   "n": 3,
+   "title": "The profile",
+   "photo": {
+    "src": "assets/img/m7l3/w3.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733205); planning/PHOTOS.md"
+   },
+   "screens": [
+    "W3",
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch5",
+   "n": 4,
+   "title": "The grid",
+   "photo": {
+    "src": "assets/img/m7l3/w4.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733206); planning/PHOTOS.md"
+   },
+   "screens": [
+    "W4",
+    "D1",
+    "D2",
+    "D3",
+    "WB2"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch6",
+   "n": 5,
+   "title": "The words they type",
+   "photo": {
+    "src": "assets/img/m7l3/w5.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733207); planning/PHOTOS.md"
+   },
+   "screens": [
+    "W5",
+    "V2",
+    "E2",
+    "E3"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch7",
+   "n": 6,
+   "title": "The right influencer",
+   "photo": {
+    "src": "assets/img/m7l3/w6.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733208); planning/PHOTOS.md"
+   },
+   "screens": [
+    "W6",
+    "F1",
+    "F2",
+    "F3",
+    "WB3"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch8",
+   "n": 7,
+   "title": "A month, measured",
+   "photo": {
+    "src": "assets/img/m7l3/w7.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733209); planning/PHOTOS.md"
+   },
+   "screens": [
+    "W7",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "WB4",
+    "CL",
+    "HS",
+    "R",
+    "END"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  }
+ ],
+ "screens": [
+  {
+   "id": "O1",
+   "chapter": "ch1",
+   "template": "title",
+   "step": {
+    "verb": "Start"
+   },
+   "presentation": true,
+   "instruction": "Instagram",
+   "kicker": "Module 7 · Lesson 3",
+   "sub": "The concept, the research, the routine and AI tools",
+   "quote": "“I saw, I liked, I followed.”",
+   "start": "startLesson",
+   "layout": "title",
+   "sources": [
+    "deck s1"
+   ],
+   "coach": {
+    "kind": "hello",
+    "tip": "Keep your phone and your Lesson 2 Gantt close. You use both today.",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "O2",
+   "chapter": "ch1",
+   "template": "moduleMap",
+   "step": {
+    "verb": "Start"
+   },
+   "presentation": true,
+   "eyebrow": "Where you are",
+   "instruction": "A month of Instagram for your business",
+   "cue": false,
+   "layout": "wide",
+   "stations": [
+    {
+     "id": "l1",
+     "n": "01",
+     "kicker": "Lesson 1",
+     "status": "done",
+     "text": "Your business page on Facebook."
+    },
+    {
+     "id": "l2",
+     "n": "02",
+     "kicker": "Lesson 2",
+     "status": "done",
+     "text": "Your Gantt, and three posts made in Canva."
+    },
+    {
+     "id": "l3",
+     "n": "03",
+     "kicker": "Lesson 3",
+     "status": "today",
+     "open": true,
+     "format": "Self-study",
+     "text": "A profile people follow, and a month of Instagram in your Gantt."
+    },
+    {
+     "id": "l4",
+     "n": "04",
+     "kicker": "Lesson 4",
+     "status": "next",
+     "text": "TikTok, LinkedIn and an AI content engine."
+    }
+   ],
+   "sources": [
+    "deck s3",
+    "M7 L1, L2 and L4 decks"
+   ],
+   "coach": {
+    "kind": "hello",
+    "tip": "I am here on every screen. Ask me when something is not clear.",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "dots"
+   }
+  },
+  {
+   "id": "O3",
+   "chapter": "ch1",
+   "template": "ganttGrow",
+   "step": {
+    "verb": "Explore"
+   },
+   "context": "Where today sits",
+   "instruction": "Your Gantt is about to grow",
+   "lead": "Click each empty part to fill it.",
+   "needLabel": "Fill both empty parts first",
+   "words": {
+    "max": 120,
+    "why": "Slide 3 kept almost word for word (CRS-10)"
+   },
+   "sources": [
+    "deck s3"
+   ],
+   "ghost": {
+    "act": false
+   },
+   "tracking": [],
+   "coach": {
+    "kind": "practice",
+    "tip": "Open your own Gantt from Lesson 2 now. The last workbook stop adds these rows to it.",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w7.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733209); planning/PHOTOS.md"
+   },
+   "parts": {
+    "have": {
+     "title": "You already have",
+     "lines": [
+      {
+       "lead": "Module 2",
+       "text": "Your business, its persona and market map"
+      },
+      {
+       "lead": "Module 3",
+       "text": "The landing page your bio links to"
+      },
+      {
+       "lead": "Module 4",
+       "text": "Your prompt library and brand voice"
+      },
+      {
+       "lead": "Lesson 1",
+       "text": "The Facebook page"
+      },
+      {
+       "lead": "Lesson 2",
+       "text": "The Gantt, and three Canva posts"
+      }
+     ]
+    },
+    "adds": {
+     "title": "Today adds",
+     "open": "Add today’s work",
+     "sheet": "Your Gantt",
+     "weeks": [
+      "Week 1",
+      "Week 2",
+      "Week 3",
+      "Week 4"
+     ],
+     "given": {
+      "label": "Facebook, from Lesson 2",
+      "bars": [
+       [
+        1,
+        3
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        7,
+        9
+       ]
+      ]
+     },
+     "rows": [
+      {
+       "label": "Profile and bio",
+       "bars": [
+        [
+         1,
+         2
+        ]
+       ]
+      },
+      {
+       "label": "A Story and a Reel",
+       "bars": [
+        [
+         2,
+         4
+        ],
+        [
+         5,
+         6
+        ],
+        [
+         7,
+         8
+        ]
+       ]
+      },
+      {
+       "label": "Grid and Highlights",
+       "bars": [
+        [
+         1,
+         3
+        ]
+       ]
+      },
+      {
+       "label": "Influencer proposal",
+       "bars": [
+        [
+         2,
+         5
+        ]
+       ]
+      },
+      {
+       "label": "Read your Insights",
+       "bars": [
+        [
+         8,
+         9
+        ]
+       ]
+      }
+     ]
+    },
+    "feeds": {
+     "title": "Used next in",
+     "open": "See where you use it",
+     "lines": [
+      {
+       "lead": "Lesson 4",
+       "text": "TikTok, LinkedIn and the AI content engine"
+      },
+      {
+       "lead": "The A6 assessment",
+       "text": "Your organic calendar"
+      },
+      {
+       "lead": "Module 8",
+       "text": "Boosted posts and Instagram ads"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "O4",
+   "chapter": "ch1",
+   "template": "goals",
+   "step": {
+    "verb": "Read"
+   },
+   "presentation": true,
+   "eyebrow": "What you leave with",
+   "instruction": "By the end of today you can",
+   "deliverable": {
+    "label": "You leave with",
+    "icon": "write",
+    "text": "A month of Instagram in your Gantt. A Story, a Reel and a profile of your own. 17 answers are scored, 70 of 100 to pass."
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "label": "The feed",
+     "text": "Explain what Instagram offers a business and how its feed decides what people see."
+    },
+    {
+     "id": "g2",
+     "label": "Story and Reel",
+     "text": "Make a Story with stickers and a Reel, on your phone."
+    },
+    {
+     "id": "g3",
+     "label": "Profile",
+     "text": "Set up a business profile and write a bio that is found and followed."
+    },
+    {
+     "id": "g4",
+     "label": "Grid",
+     "text": "Plan a grid with one of the six design concepts, and design Highlights covers."
+    },
+    {
+     "id": "g5",
+     "label": "Keywords",
+     "text": "Research the words customers search for, and put them where Instagram and Google read them."
+    },
+    {
+     "id": "g6",
+     "label": "Influencer",
+     "text": "Choose an influencer on evidence and write a collaboration proposal."
+    },
+    {
+     "id": "g7",
+     "label": "The month",
+     "text": "Plan, schedule and measure a month of Instagram in your Gantt."
+    }
+   ],
+   "sources": [
+    "deck s4"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Seven goals, in the order you use them when you build a profile.",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w1.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733201); planning/PHOTOS.md"
+   },
+   "styles": [
+    "seven-goals"
+   ]
+  },
+  {
+   "id": "W1",
+   "chapter": "ch2",
+   "template": "opener",
+   "step": {
+    "verb": "Read"
+   },
+   "presentation": true,
+   "number": "1",
+   "instruction": "Get recommended",
+   "lead": "Three billion people a month. What matters to a small business: are its own customers there, and how do new people find it?",
+   "points": [
+    {
+     "icon": "users"
+    },
+    {
+     "icon": "pointer"
+    },
+    {
+     "icon": "search"
+    }
+   ],
+   "sources": [
+    "deck s5 to s8, s11"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Is your persona from Module 2 on Instagram? Most of its users are 18 to 34.",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "A1",
+   "chapter": "ch2",
+   "template": "phoneTour",
+   "variant": "bar",
+   "step": {
+    "verb": "Explore"
+   },
+   "minutes": 3,
+   "context": "Instagram today",
+   "instruction": "Tap around the app",
+   "lead": "Use the phone’s own buttons.",
+   "needLabel": "Tap all five places and the +.",
+   "tracking": [],
+   "ghost": {
+    "auto": true,
+    "act": false
+   },
+   "words": {
+    "max": 60,
+    "why": "one place at a time, with the names of the six"
+   },
+   "sources": [
+    "deck s9, s11, s12, s13",
+    "deck s9, the Home capture (blurred)"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Open Instagram on your own phone and find the same buttons. They may sit in another order.",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "places": [
+    {
+     "id": "home",
+     "name": "Home",
+     "line": "Stories on top, then posts and suggestions.",
+     "more": "The + is at the top of the phone, next to the heart. Tap it too.",
+     "view": {
+      "kind": "capture",
+      "src": "assets/img/m7l3/home-capture.jpg"
+     }
+    },
+    {
+     "id": "reels",
+     "name": "Reels",
+     "icon": "play",
+     "line": "The short-video feed, with a Friends tab.",
+     "more": "This is where most new people meet a business.",
+     "view": {
+      "kind": "reels",
+      "src": "assets/img/m7l3/reel-frosting.jpg",
+      "position": "50% 50%",
+      "tabs": [
+       "Reels",
+       "Friends"
+      ]
+     }
+    },
+    {
+     "id": "messages",
+     "name": "Messages",
+     "icon": "speech",
+     "line": "The middle button, your inbox.",
+     "more": "A Reel sent to a friend arrives here.",
+     "view": {
+      "kind": "messages",
+      "title": "Messages",
+      "chats": [
+       {
+        "name": "Anna",
+        "text": "Look at this one!"
+       },
+       {
+        "name": "Ben",
+        "text": "Sent you a Reel"
+       },
+       {
+        "name": "Clara",
+        "text": "Do you deliver on Sunday?"
+       },
+       {
+        "name": "David",
+        "text": "Thank you"
+       }
+      ]
+     }
+    },
+    {
+     "id": "search",
+     "name": "Search",
+     "icon": "search",
+     "line": "The search bar, with Explore’s grid below it.",
+     "more": "Explore shows original content only, chosen for each person.",
+     "view": {
+      "kind": "search",
+      "label": "Search",
+      "photos": [
+       "assets/img/m7l3/g3.jpg",
+       "assets/img/m7l3/g6.jpg",
+       "assets/img/m7l3/i-watch.jpg",
+       "assets/img/m7l3/i-cook.jpg",
+       "assets/img/m7l3/g8.jpg",
+       "assets/img/m7l3/i-gym.jpg",
+       "assets/img/m7l3/g2.jpg",
+       "assets/img/m7l3/g9.jpg",
+       "assets/img/m7l3/w3.jpg",
+       "assets/img/m7l3/g5.jpg",
+       "assets/img/m7l3/g1.jpg",
+       "assets/img/m7l3/g4.jpg"
+      ]
+     }
+    },
+    {
+     "id": "profile",
+     "name": "Profile",
+     "icon": "user",
+     "line": "Your space, settings and the professional dashboard.",
+     "more": "Account Status, in the settings, says whether you can be recommended.",
+     "view": {
+      "kind": "profile",
+      "title": "your_business",
+      "initials": "YB",
+      "stats": [
+       [
+        "48",
+        "posts"
+       ],
+       [
+        "312",
+        "followers"
+       ]
+      ],
+      "dash": "Professional dashboard",
+      "photos": [
+       "assets/img/m7l3/g1.jpg",
+       "assets/img/m7l3/g2.jpg",
+       "assets/img/m7l3/g3.jpg",
+       "assets/img/m7l3/g4.jpg",
+       "assets/img/m7l3/g5.jpg",
+       "assets/img/m7l3/g6.jpg",
+       "assets/img/m7l3/g7.jpg",
+       "assets/img/m7l3/g8.jpg",
+       "assets/img/m7l3/g9.jpg"
+      ]
+     }
+    },
+    {
+     "id": "plus",
+     "name": "The + button",
+     "icon": "plus",
+     "line": "Post, Story, Reel or Live. It sits at the top of Home.",
+     "more": "A carousel takes up to 20 pictures. Live needs 1,000 followers. You can also schedule.",
+     "view": {
+      "kind": "create",
+      "src": "assets/img/m7l3/home-capture.jpg",
+      "title": "Create",
+      "items": [
+       "Post",
+       "Story",
+       "Reel",
+       "Live"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "V1",
+   "chapter": "ch2",
+   "template": "video",
+   "step": {
+    "verb": "Watch"
+   },
+   "instruction": "Watch: Who gets recommended",
+   "title": "Who gets recommended",
+   "showTitle": false,
+   "media": {
+    "src": "assets/video/v1.mp4",
+    "poster": "assets/video/v1-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/v1.en.vtt"
+     }
+    ],
+    "duration": 101.367,
+    "length": "1:41",
+    "temp": false,
+    "captionPlaces": [],
+    "cues": "assets/video/v1.cues.json"
+   },
+   "stops": [
+    {
+     "id": "stop1",
+     "t": 41.02,
+     "question": "The bakery wants to reach people who have never heard of it. Which sign helps most?",
+     "options": [
+      {
+       "id": "a",
+       "label": "Likes from its followers",
+       "correct": false,
+       "feedback": "Likes matter most with people who already know the bakery."
+      },
+      {
+       "id": "b",
+       "label": "Sends to a friend",
+       "correct": true,
+       "feedback": "A send takes the Reel to someone new."
+      },
+      {
+       "id": "c",
+       "label": "More posts every day",
+       "correct": false,
+       "feedback": "Instagram sets no such number. More posts do not reach new people by themselves."
+      }
+     ],
+     "cueId": "stop1",
+     "tracking": {
+      "id": "M7L3_V1_1",
+      "type": "choice",
+      "correctResponse": "b",
+      "scored": true,
+      "bloom": "Understand",
+      "result": "graded",
+      "description": "The bakery wants to reach people who have never heard of it. Which sign helps most?"
+     }
+    },
+    {
+     "id": "stop2",
+     "t": 73.24,
+     "question": "The bakery adds a border and a credit to a viral cake video, and posts it. What happens?",
+     "options": [
+      {
+       "id": "a",
+       "label": "It counts as original, because of the credit",
+       "correct": false,
+       "feedback": "A credit does not make the video yours."
+      },
+      {
+       "id": "b",
+       "label": "It is recommended only to the other account’s followers",
+       "correct": false,
+       "feedback": "Instagram does not work this way. It looks at whose video it is."
+      },
+      {
+       "id": "c",
+       "label": "It still counts as someone else’s video",
+       "correct": true,
+       "feedback": "A border or a credit does not change whose video it is."
+      }
+     ],
+     "cueId": "stop2",
+     "tracking": {
+      "id": "M7L3_V1_2",
+      "type": "choice",
+      "correctResponse": "c",
+      "scored": true,
+      "bloom": "Understand",
+      "result": "graded",
+      "description": "The bakery adds a border and a credit to a viral cake video, and posts it. What happens?"
+     }
+    }
+   ],
+   "advance": "after-video-end",
+   "tracking": [],
+   "sources": [
+    "deck s10, s11, s22, s24, s75 and notes",
+    "planning/SCRIPTS.md"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Watch what people do with the Reel. Each thing they do is a sign.",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "A2",
+   "chapter": "ch2",
+   "template": "spotCard",
+   "step": {
+    "verb": "Spot",
+    "icon": "eye"
+   },
+   "minutes": 2,
+   "label": "Three small bakeries, last 30 days",
+   "instruction": "Which account will strangers stop seeing?",
+   "lead": {
+    "rest": "Choose one account, then Check."
+   },
+   "rowLabels": {
+    "data": "Posts",
+    "flag": "Videos",
+    "run": "How"
+   },
+   "tags": {
+    "phone": "Filmed on a phone",
+    "collab": "Made with a farm",
+    "viral": "Other people’s viral cakes"
+   },
+   "options": [
+    {
+     "id": "a",
+     "who": "Account 1",
+     "label": "Sunday Loaves",
+     "data": "2 a week",
+     "flag": "phone",
+     "run": "One plain shot of the oven",
+     "feedback": "Two posts a week and a plain shot are fine. The video is its own."
+    },
+    {
+     "id": "b",
+     "who": "Account 2",
+     "label": "Rye and Shine",
+     "data": "1 a week",
+     "flag": "collab",
+     "run": "A Collab, on both profiles",
+     "feedback": "A Collab is one shared post on both profiles. Instagram counts it as original."
+    },
+    {
+     "id": "c",
+     "who": "Account 3",
+     "label": "Cake Parade",
+     "data": "14 a week",
+     "flag": "viral",
+     "run": "Saved from other accounts",
+     "correct": true,
+     "feedback": "The videos belong to other people. Posting more of them does not help."
+    }
+   ],
+   "hint": "Ask whose video it is.",
+   "taughtBy": "V1",
+   "tracking": [
+    {
+     "id": "M7L3_A2_1",
+     "type": "choice",
+     "description": "Which account will Instagram stop recommending to new people?",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded",
+     "objective": "Tell original content from reposts"
+    }
+   ],
+   "pilotCopy": [
+    "the three accounts (NEW ITEM from slides 13 and 24)"
+   ],
+   "sources": [
+    "deck s13, s24 and notes"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "Leave the numbers for a moment. Who filmed each video?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w1.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733201); planning/PHOTOS.md"
+   },
+   "styles": [
+    "three-accounts"
+   ]
+  },
+  {
+   "id": "W2",
+   "chapter": "ch3",
+   "template": "opener",
+   "step": {
+    "verb": "Read"
+   },
+   "presentation": true,
+   "number": "2",
+   "instruction": "Stories and Reels",
+   "lead": "A Story lasts 24 hours and speaks to people who follow you. A Reel stays, and it is the format Instagram shows most to people who do not.",
+   "points": [
+    {
+     "icon": "clock"
+    },
+    {
+     "icon": "play"
+    },
+    {
+     "icon": "users"
+    }
+   ],
+   "sources": [
+    "deck s16, s19"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "The best Stories do not have to disappear. You can keep them on the profile as Highlights.",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "B0",
+   "chapter": "ch3",
+   "template": "factCard",
+   "step": {
+    "verb": "Read"
+   },
+   "presentation": true,
+   "pill": "The example business",
+   "instruction": "Meet Sweet Treats",
+   "note": "A small online bakery. It comes back in most of the chapters ahead.",
+   "facts": [
+    {
+     "icon": "check-circle",
+     "text": "Gourmet cupcakes, baked to order"
+    },
+    {
+     "icon": "map-pin",
+     "text": "Delivered to your door, across London"
+    },
+    {
+     "icon": "user",
+     "text": "@sweet_treats_bakery on Instagram"
+    }
+   ],
+   "keyLine": "Everything the bakery tries, you do next for your own business.",
+   "sources": [
+    "deck s38, s58, s60"
+   ],
+   "pilotCopy": [
+    "the city (slide 58 says only “your city”)"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "What would you need to know before you order a cake from someone you have never met?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/b0.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733203); planning/PHOTOS.md"
+   }
+  },
+  {
+   "id": "B1",
+   "chapter": "ch3",
+   "template": "phoneTour",
+   "variant": "around",
+   "step": {
+    "verb": "Explore"
+   },
+   "minutes": 3,
+   "context": "Sweet Treats posts a Story",
+   "instruction": "One Story, eight stickers",
+   "lead": "Click each sticker to see it on the Story.",
+   "phone": {
+    "photo": "assets/img/m7l3/b0.jpg",
+    "position": "78% 50%",
+    "initials": "ST",
+    "name": "sweet_treats_bakery"
+   },
+   "needLabel": "Click all eight stickers.",
+   "tracking": [],
+   "ghost": {
+    "auto": true,
+    "act": false
+   },
+   "words": {
+    "max": 60,
+    "why": "eight sticker names and the job of each, word for word from slide 18"
+   },
+   "sources": [
+    "deck s16, s18 and notes"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "One of them can take people to your landing page. With the bio, it is the only free way.",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "places": [
+    {
+     "id": "location",
+     "name": "Location",
+     "line": "Be found by place",
+     "sticker": {
+      "kind": "tag",
+      "icon": "map-pin",
+      "text": "London"
+     }
+    },
+    {
+     "id": "mention",
+     "name": "Mention",
+     "line": "Tag another account",
+     "sticker": {
+      "kind": "tag",
+      "text": "@rye.and.shine"
+     }
+    },
+    {
+     "id": "hashtag",
+     "name": "Hashtag",
+     "line": "A relevant tag",
+     "sticker": {
+      "kind": "tag",
+      "text": "#HomeBakery"
+     }
+    },
+    {
+     "id": "poll",
+     "name": "Poll and quiz",
+     "line": "Let them choose",
+     "sticker": {
+      "kind": "poll",
+      "text": "Friday’s flavour?",
+      "options": [
+       "Vanilla",
+       "Lemon"
+      ]
+     }
+    },
+    {
+     "id": "question",
+     "name": "Question",
+     "line": "Collect their questions",
+     "sticker": {
+      "kind": "question",
+      "text": "Ask our baker",
+      "options": [
+       "Type something"
+      ]
+     }
+    },
+    {
+     "id": "addyours",
+     "name": "Add Yours",
+     "line": "Followers add their own photo",
+     "sticker": {
+      "kind": "add",
+      "text": "Your birthday cake",
+      "options": [
+       "Add yours"
+      ]
+     }
+    },
+    {
+     "id": "countdown",
+     "name": "Countdown",
+     "line": "A launch or an event",
+     "sticker": {
+      "kind": "count",
+      "text": "New flavour in",
+      "options": [
+       "2 days",
+       "4 hours"
+      ]
+     }
+    },
+    {
+     "id": "link",
+     "name": "Link",
+     "line": "The way out to your site",
+     "sticker": {
+      "kind": "link",
+      "icon": "external-link",
+      "text": "Order now"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "chapter": "ch3",
+   "template": "decision",
+   "variant": "fields",
+   "step": {
+    "verb": "Choose",
+    "icon": "decide"
+   },
+   "minutes": 2,
+   "context": "Four aims for one week of Stories",
+   "instruction": "Which sticker does the job?",
+   "header": "What the bakery wants",
+   "join": "use",
+   "choose": "Choose a sticker",
+   "bank": false,
+   "layout": "focus",
+   "hint": "Ask what people do after they tap it.",
+   "columns": [
+    {
+     "id": "orders",
+     "label": "Send people to the order page",
+     "n": 1
+    },
+    {
+     "id": "flavour",
+     "label": "Let followers decide Friday’s flavour",
+     "n": 2
+    },
+    {
+     "id": "photos",
+     "label": "Get customers’ own cake photos",
+     "n": 3
+    },
+    {
+     "id": "near",
+     "label": "Be found by people nearby",
+     "n": 4
+    }
+   ],
+   "cards": [
+    {
+     "n": 1,
+     "text": "Add Yours",
+     "column": "photos",
+     "feedback": {
+      "correct": "Their photo joins your Story.",
+      "wrong": "Their photo joins your Story."
+     }
+    },
+    {
+     "n": 2,
+     "text": "Location",
+     "column": "near",
+     "feedback": {
+      "correct": "People find Stories by place.",
+      "wrong": "People find Stories by place."
+     }
+    },
+    {
+     "n": 3,
+     "text": "Link",
+     "column": "orders",
+     "feedback": {
+      "correct": "It opens the order page.",
+      "wrong": "It opens the order page."
+     }
+    },
+    {
+     "n": 4,
+     "text": "Poll",
+     "column": "flavour",
+     "feedback": {
+      "correct": "One tap, and they have chosen.",
+      "wrong": "One tap, and they have chosen."
+     }
+    }
+   ],
+   "advance": "after-check",
+   "taughtBy": "B1",
+   "tracking": [
+    {
+     "id": "M7L3_B2_1",
+     "type": "matching",
+     "description": "Give each aim of the bakery its Story sticker",
+     "correctResponse": "1.photos,2.near,3.orders,4.flavour",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded",
+     "objective": "Choose a sticker by its job"
+    }
+   ],
+   "pilotCopy": [
+    "the four aims (NEW ITEM from slide 18)"
+   ],
+   "words": {
+    "max": 60,
+    "why": "four aims with a list each"
+   },
+   "sources": [
+    "deck s18 and notes"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "What should happen after the tap: a visit, a choice, a photo or a place?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w2.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733202); planning/PHOTOS.md"
+   }
+  },
+  {
+   "id": "B3",
+   "chapter": "ch3",
+   "template": "turnCards",
+   "step": {
+    "verb": "Explore"
+   },
+   "minutes": 3,
+   "context": "Four kinds of Reel",
+   "instruction": "Same bakery, four Reels",
+   "lead": "Turn all four, then keep the one that fits your business.",
+   "labels": {
+    "turn": "Turn the card"
+   },
+   "cards": [
+    {
+     "id": "fun",
+     "name": "Entertainment",
+     "photo": {
+      "src": "assets/img/m7l3/r-fun.jpg",
+      "position": "50% 40%"
+     },
+     "lines": [
+      {
+       "lead": "For",
+       "text": "Campaigns and brand image"
+      },
+      {
+       "lead": "The Reel",
+       "text": "Two bakers sing into their whisks"
+      }
+     ],
+     "reply": "Entertainment it is. What would make a stranger smile before they know your name?"
+    },
+    {
+     "id": "how",
+     "name": "Educational",
+     "photo": {
+      "src": "assets/img/m7l3/r-how.jpg",
+      "position": "60% 50%"
+     },
+     "lines": [
+      {
+       "lead": "For",
+       "text": "Demos, how-to, your expertise"
+      },
+      {
+       "lead": "The Reel",
+       "text": "How to cut a cupcake so the cream stays in"
+      }
+     ],
+     "reply": "Educational it is. What do customers ask you every week? Answer it in one Reel."
+    },
+    {
+     "id": "dawn",
+     "name": "Behind the scenes",
+     "photo": {
+      "src": "assets/img/m7l3/r-dawn.jpg",
+      "position": "70% 50%"
+     },
+     "lines": [
+      {
+       "lead": "For",
+       "text": "People, process, culture"
+      },
+      {
+       "lead": "The Reel",
+       "text": "The first tray, at five in the morning"
+      }
+     ],
+     "reply": "Behind the scenes it is. Which moment of your day has nobody ever seen?"
+    },
+    {
+     "id": "ugc",
+     "name": "User-generated",
+     "photo": {
+      "src": "assets/img/m7l3/r-ugc.jpg",
+      "position": "70% 40%"
+     },
+     "lines": [
+      {
+       "lead": "For",
+       "text": "Customers, influencers, happy buyers"
+      },
+      {
+       "lead": "The Reel",
+       "text": "A birthday, filmed by a customer"
+      }
+     ],
+     "reply": "User-generated it is. Whose video could you share, once they say yes?"
+    }
+   ],
+   "pick": {
+    "ask": "There is no right answer. Which one would you film first?",
+    "need": "Keep one Reel to continue.",
+    "button": "Keep this one",
+    "kept": "Mine"
+   },
+   "needLabel": "Turn all four cards.",
+   "tracking": [],
+   "suspend": [
+    "the Reel they kept"
+   ],
+   "ghost": {
+    "auto": true,
+    "act": false
+   },
+   "words": {
+    "max": 95,
+    "why": "four cards, one turned at a time, two short lines each"
+   },
+   "pilotCopy": [
+    "the four Reel ideas (approved by Noy with the plan, 27 Dec 2026)"
+   ],
+   "sources": [
+    "deck s20, s25 and notes"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Choose the one you could film this week, with your phone and the people you already have.",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "dots"
+   }
+  },
+  {
+   "id": "B4",
+   "chapter": "ch3",
+   "template": "reelGame",
+   "step": {
+    "verb": "Play",
+    "icon": "flag"
+   },
+   "minutes": 5,
+   "notScored": true,
+   "context": "A Reel for Sweet Treats, a small bakery",
+   "instruction": "Keep them watching",
+   "lead": "When people leave, choose the fix.",
+   "start": "Press play, and see how many of these sixteen people stay.",
+   "viewers": 16,
+   "length": 7,
+   "textAt": 1.3,
+   "clipAt": 3.2,
+   "reel": {
+    "name": "sweet_treats_bakery",
+    "initials": "ST",
+    "opening": {
+     "good": "assets/img/m7l3/reel-cupcake.jpg"
+    },
+    "clip": {
+     "bad": "assets/img/m7l3/reel-wedding.jpg",
+     "badMark": "@another.account",
+     "good": "assets/img/m7l3/reel-frosting.jpg"
+    },
+    "text": [
+     "Red velvet,",
+     "baked today"
+    ]
+   },
+   "labels": {
+    "play": "Play the Reel",
+    "playing": "Playing…",
+    "again": "Play it again",
+    "watching": "{n} of {t} are watching",
+    "sent": "{n} of {t} watched to the end, and {s} sent it to a friend"
+   },
+   "captions": {
+    "bad": "Our bakery",
+    "good": "Red velvet cupcakes, baked to order. Know someone with a birthday?"
+   },
+   "moments": [
+    {
+     "id": "opening",
+     "label": "The first second",
+     "at": 0.9,
+     "leave": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      13,
+      14
+     ],
+     "title": "Nine people swiped away at once: a high skip rate. What should come first?",
+     "options": [
+      {
+       "id": "logo",
+       "label": "A bigger logo",
+       "reply": "It is still a logo. Nobody has seen a reason to stay."
+      },
+      {
+       "id": "cake",
+       "label": "The finished cupcake",
+       "correct": true,
+       "reply": "The result comes first now. People see at once what this is about."
+      },
+      {
+       "id": "shop",
+       "label": "A slow look around the shop",
+       "reply": "A slow start loses them too. Show the result or the problem first."
+      }
+     ]
+    },
+    {
+     "id": "text",
+     "label": "Text on screen",
+     "at": 2.6,
+     "leave": [
+      0,
+      3,
+      9,
+      11,
+      12
+     ],
+     "title": "Five people could not read the text. Where should it go?",
+     "options": [
+      {
+       "id": "top",
+       "label": "Near the top, on the left",
+       "correct": true,
+       "reply": "Now nothing covers it. The buttons sit on the right, and the caption at the bottom."
+      },
+      {
+       "id": "small",
+       "label": "The same place, but smaller",
+       "reply": "The buttons and the caption still cover it."
+      },
+      {
+       "id": "none",
+       "label": "Take the text out",
+       "reply": "Many people watch with no sound. They still need the words."
+      }
+     ]
+    },
+    {
+     "id": "clip",
+     "label": "The clip",
+     "at": 4.8,
+     "leave": [
+      2,
+      6,
+      8,
+      15
+     ],
+     "title": "Four people saw this video on another account. What do you do?",
+     "options": [
+      {
+       "id": "credit",
+       "label": "Keep it and add a credit",
+       "reply": "A credit does not make it yours. Instagram looks at whose video it is."
+      },
+      {
+       "id": "border",
+       "label": "Put a border around it",
+       "reply": "A border does not make it original."
+      },
+      {
+       "id": "own",
+       "label": "Film your own kitchen",
+       "correct": true,
+       "reply": "It is yours now, so Instagram can recommend it to new people."
+      }
+     ]
+    },
+    {
+     "id": "caption",
+     "label": "The caption",
+     "at": 6.9,
+     "leave": [
+      5
+     ],
+     "title": "They watched to the end, and nobody sent it to a friend. Which caption helps?",
+     "options": [
+      {
+       "id": "love",
+       "label": "“Made with love every day, from our family to yours”",
+       "reply": "It is kind, but nobody searches for it, and it gives no reason to send it."
+      },
+      {
+       "id": "key",
+       "label": "“Red velvet cupcakes, baked to order. Know someone with a birthday?”",
+       "correct": true,
+       "reply": "It opens with the words people search for, and gives a reason to send it."
+      },
+      {
+       "id": "tags",
+       "label": "“#cake #yum #love #sweet #instafood #bakerylife”",
+       "reply": "Tags like these do not bring more people, and they say nothing to a friend."
+      }
+     ]
+    }
+   ],
+   "final": {
+    "gone": [
+     5
+    ],
+    "send": [
+     2,
+     7,
+     11,
+     14
+    ],
+    "title": "Now the Reel travels to people who do not follow the bakery.",
+    "line": "Before you post, ask one question: would someone send this to a friend?"
+   },
+   "needLabel": "Play the Reel to the end to continue.",
+   "words": {
+    "max": 80,
+    "why": "a game: one question at a time beside the Reel"
+   },
+   "tracking": [],
+   "ghost": {
+    "auto": true
+   },
+   "pilotCopy": [
+    "the viewers, the clips and the replies (approved by Noy with the plan, 27 Dec 2026)"
+   ],
+   "sources": [
+    "deck s22, s23, s24 and notes"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "Look at the Reel at the moment they leave. What would you see if it were not your own bakery?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   }
+  },
+  {
+   "id": "B5",
+   "chapter": "ch3",
+   "template": "decision",
+   "variant": "rounds",
+   "step": {
+    "verb": "Spot",
+    "icon": "eye"
+   },
+   "minutes": 3,
+   "context": "The owner reads her Insights",
+   "instruction": "What held this Reel back?",
+   "hint": "Ask when people left, and who never saw it.",
+   "layout": "wide",
+   "rules": {
+    "label": "What went wrong?",
+    "items": [
+     "The opening",
+     "The caption",
+     "Someone else’s video"
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "The opening",
+     "icon": "play",
+     "sub": "The first second gives no reason to stay"
+    },
+    {
+     "id": "b",
+     "label": "The caption",
+     "icon": "speech",
+     "sub": "No reason to send it to anyone"
+    },
+    {
+     "id": "c",
+     "label": "Someone else’s video",
+     "icon": "shield",
+     "sub": "Instagram does not recommend it"
+    }
+   ],
+   "rounds": [
+    {
+     "id": "r1",
+     "badge": "Reel 1",
+     "line": "Most people watch to the end, but almost nobody sends it. I only wrote: Our bakery.",
+     "correct": "b",
+     "trackingId": "M7L3_B5_1",
+     "feedback": {
+      "a": "They stayed to the end, so the opening worked.",
+      "b": "They liked it enough to stay. Give them a reason to send it.",
+      "c": "Nothing here says the video belongs to someone else."
+     }
+    },
+    {
+     "id": "r2",
+     "badge": "Reel 2",
+     "line": "The skip rate is high. It starts with me, walking slowly to the shop door.",
+     "correct": "a",
+     "trackingId": "M7L3_B5_2",
+     "feedback": {
+      "a": "Skip rate is the score of the first second. Show the cake first.",
+      "b": "They left before they could read a caption.",
+      "c": "It is the bakery’s own film. The slow start is the problem."
+     }
+    },
+    {
+     "id": "r3",
+     "badge": "Reel 3",
+     "line": "Followers saw it, strangers did not. I took it from another app, with its logo in the corner.",
+     "correct": "c",
+     "trackingId": "M7L3_B5_3",
+     "feedback": {
+      "a": "A weak opening loses strangers too, but first they have to see it.",
+      "b": "A better caption would not help. It was never recommended.",
+      "c": "A watermark from another app keeps a Reel out of the recommendations."
+     }
+    }
+   ],
+   "advance": "after-all-rounds",
+   "taughtBy": "B4",
+   "tracking": [
+    {
+     "id": "M7L3_B5_1",
+     "type": "choice",
+     "description": "A Reel people finish but do not send",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded",
+     "objective": "Read a Reel’s numbers"
+    },
+    {
+     "id": "M7L3_B5_2",
+     "type": "choice",
+     "description": "A Reel with a high skip rate",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded",
+     "objective": "Read a Reel’s numbers"
+    },
+    {
+     "id": "M7L3_B5_3",
+     "type": "choice",
+     "description": "A Reel only followers saw",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded",
+     "objective": "Read a Reel’s numbers"
+    }
+   ],
+   "pilotCopy": [
+    "the three Reels (NEW ITEMS from slides 22 to 24)"
+   ],
+   "words": {
+    "max": 70,
+    "why": "three causes to choose from and one Reel at a time"
+   },
+   "sources": [
+    "deck s22, s23, s24 and notes"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "First look at when they left. If they never arrived, the reason is somewhere else.",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w2.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733202); planning/PHOTOS.md"
+   },
+   "styles": [
+    "owner-says"
+   ]
+  },
+  {
+   "id": "WB1",
+   "chapter": "ch3",
+   "template": "workbookStop",
+   "step": {
+    "verb": "Workbook",
+    "icon": "workbook"
+   },
+   "minutes": 16,
+   "instruction": "Workbook time · Part 1 of 4",
+   "line": "Secure your account, then make a Story with stickers and a Reel of 15 to 30 seconds. Save both as drafts. Nothing goes live today.",
+   "part": 1,
+   "handoff": {
+    "activity": "dm-m7l3-class",
+    "href": "@links.workbook",
+    "newTab": true,
+    "rel": "noopener noreferrer"
+   },
+   "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+   "again": "Closed the tab?",
+   "words": {
+    "max": 60,
+    "why": "three tasks and the promise that nothing is published"
+   },
+   "sources": [
+    "deck s14, s28, s29 and notes",
+    "class page part 1"
+   ],
+   "coach": {
+    "kind": "workbook",
+    "tip": "No phone at hand? Write the six shots of your Reel first, and film them later.",
+    "tipDrafted": true
+   },
+   "image": {
+    "src": "assets/img/m7l3/class-practice-page.png",
+    "alt": "The class practice page of this lesson.",
+    "temp": false,
+    "position": "0% 0%",
+    "source": "screenshot of dm-m7l3-class (its first page), 27 Dec 2026",
+    "prompt": null
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w2.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733202); planning/PHOTOS.md"
+   },
+   "ground": {
+    "kind": "blur"
+   }
+  },
+  {
+   "id": "W3",
+   "chapter": "ch4",
+   "template": "opener",
+   "step": {
+    "verb": "Read"
+   },
+   "presentation": true,
+   "number": "3",
+   "instruction": "The profile",
+   "lead": "You met the five steps in Lesson 2. On Instagram, the first one is a business account and a bio that says what you do.",
+   "points": [
+    {
+     "icon": "user"
+    },
+    {
+     "icon": "speech"
+    },
+    {
+     "icon": "external-link"
+    }
+   ],
+   "sources": [
+    "deck s31"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Preparation, Research, Execution, Measurement, Improvement: the same five steps, on another app.",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "C1",
+   "chapter": "ch4",
+   "template": "decision",
+   "variant": "scene",
+   "neutral": true,
+   "step": {
+    "verb": "Decide",
+    "icon": "decide"
+   },
+   "minutes": 2,
+   "context": "A guess, before you read on",
+   "stage": {
+    "top": {
+     "text": "A guess, before you read on"
+    }
+   },
+   "instruction": "Should the bakery switch to a Creator account?",
+   "speaker": {
+    "photo": {
+     "src": "assets/img/m7l3/owner.jpg",
+     "position": "55% 30%",
+     "alt": "A bakery owner behind her counter."
+    },
+    "name": "The owner",
+    "role": "Sweet Treats",
+    "line": "Creator accounts have more songs. Can we switch?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "Yes, more songs will bring more people to the Reels",
+     "correct": false
+    },
+    {
+     "id": "b",
+     "label": "No, a shop needs a Business account, not more songs",
+     "correct": true
+    },
+    {
+     "id": "c",
+     "label": "Yes, but only for the Reels that need a song",
+     "correct": false
+    }
+   ],
+   "feedback": {
+    "verdict": "Business, for a shop.",
+    "text": "It brings ads, shopping and full analytics. Switching only for music can mute your videos, and later suspend the account."
+   },
+   "tracking": [
+    {
+     "id": "M7L3_C1_1",
+     "type": "choice",
+     "description": "The owner asks for a Creator account, for the music",
+     "scored": false,
+     "bloom": "Understand",
+     "result": "neutral",
+     "correctResponse": null
+    }
+   ],
+   "pilotCopy": [
+    "the owner’s request (approved by Noy with the plan, 27 Dec 2026)"
+   ],
+   "words": {
+    "max": 45,
+    "why": "the owner’s words and her question"
+   },
+   "sources": [
+    "deck s32, s33 and notes"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "What does a shop need that a singer does not?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w3.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733205); planning/PHOTOS.md"
+   }
+  },
+  {
+   "id": "C2",
+   "chapter": "ch4",
+   "template": "phoneTour",
+   "variant": "spots",
+   "step": {
+    "verb": "Explore"
+   },
+   "minutes": 3,
+   "context": "A fitness instructor’s profile",
+   "instruction": "Six things a visitor looks for",
+   "lead": "Click each number.",
+   "start": "A visitor decides in a moment. What do they look for?",
+   "phone": {
+    "handle": "fitness_instructor",
+    "photo": "assets/img/m7l3/i-gym.jpg",
+    "name": "Personal trainer · London",
+    "bio": [
+     "🏋️‍♀️ Your personal guide to health and fitness",
+     "Certified trainer 💪",
+     "Transforming lives one rep at a time 🔄",
+     "Book a session today 📲"
+    ],
+    "link": "fitness-instructor.example",
+    "stats": [
+     [
+      "86",
+      "posts"
+     ],
+     [
+      "1,240",
+      "followers"
+     ]
+    ],
+    "actions": [
+     "Book",
+     "Message",
+     "Call"
+    ],
+    "photos": [
+     {
+      "src": "assets/img/m7l3/i-gym.jpg",
+      "position": "18% 50%"
+     },
+     {
+      "src": "assets/img/m7l3/i-weights.jpg",
+      "position": "60% 60%"
+     },
+     {
+      "src": "assets/img/m7l3/i-run.jpg",
+      "position": "50% 30%"
+     },
+     {
+      "src": "assets/img/m7l3/i-gym.jpg",
+      "position": "88% 50%"
+     },
+     {
+      "src": "assets/img/m7l3/i-gym.jpg",
+      "position": "60% 50%"
+     },
+     {
+      "src": "assets/img/m7l3/i-weights.jpg",
+      "position": "0% 90%"
+     }
+    ]
+   },
+   "needLabel": "Click all six numbers.",
+   "tracking": [],
+   "ghost": {
+    "auto": true,
+    "act": false
+   },
+   "words": {
+    "max": 60,
+    "why": "one point at a time, with the six names"
+   },
+   "sources": [
+    "deck s35, s37, s38 and notes"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Open the profile of a business you like. How many of the six can you find?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "places": [
+    {
+     "id": "first",
+     "name": "First impression",
+     "line": "The picture and the name are the first thing a visitor sees.",
+     "at": {
+      "x": 58,
+      "y": 60
+     }
+    },
+    {
+     "id": "clear",
+     "name": "Clear message",
+     "line": "Who you are, what you do, and why they should care.",
+     "at": {
+      "x": 258,
+      "y": 112
+     }
+    },
+    {
+     "id": "keywords",
+     "name": "Keywords",
+     "line": "The words people search for. Instagram reads the name, the username and the bio.",
+     "at": {
+      "x": 258,
+      "y": 160
+     }
+    },
+    {
+     "id": "emojis",
+     "name": "Emojis",
+     "line": "A little personality, one for each idea.",
+     "at": {
+      "x": 258,
+      "y": 196
+     }
+    },
+    {
+     "id": "cta",
+     "name": "Call to action",
+     "line": "What to do next: visit, message or book. The bio holds up to five links.",
+     "more": "Your Module 3 landing page goes first.",
+     "at": {
+      "x": 258,
+      "y": 236
+     }
+    },
+    {
+     "id": "contact",
+     "name": "Contact",
+     "line": "A button for the way customers reach you: book, order or call.",
+     "at": {
+      "x": 258,
+      "y": 276
+     }
+    }
+   ],
+   "photo": {
+    "src": "assets/img/m7l3/w3.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733205); planning/PHOTOS.md"
+   }
+  },
+  {
+   "id": "C3",
+   "chapter": "ch4",
+   "template": "highlight",
+   "step": {
+    "verb": "Mark",
+    "icon": "write"
+   },
+   "minutes": 2,
+   "context": {
+    "lead": "Sweet Treats, the bakery",
+    "rest": "Take a marker, then mark its part of the bio."
+   },
+   "instruction": "Mark the three parts of this bio",
+   "notesLabel": "@sweet_treats_bakery",
+   "penLabel": "The markers",
+   "labels": [
+    {
+     "id": "cta",
+     "name": "Call to action",
+     "answer": "s4",
+     "why": "The call to action tells people what to do: order."
+    },
+    {
+     "id": "what",
+     "name": "Description",
+     "answer": "s2",
+     "why": "The description says what the bakery makes."
+    },
+    {
+     "id": "diff",
+     "name": "Difference",
+     "answer": "s3",
+     "why": "The difference is what other shops do not do: fresh, to your door."
+    }
+   ],
+   "targets": [
+    {
+     "id": "s1",
+     "text": "Sweet Treats",
+     "card": "Sweet Treats"
+    },
+    {
+     "id": "s2",
+     "text": "🧁 Makers of gourmet cupcakes and sweet treats 🍰",
+     "card": "Gourmet cupcakes and sweet treats"
+    },
+    {
+     "id": "s3",
+     "text": "Freshly baked and delivered to your doorstep 🚚",
+     "card": "Fresh, delivered to your doorstep"
+    },
+    {
+     "id": "s4",
+     "text": "Order now for a taste of happiness 🎂👇",
+     "card": "Order now"
+    },
+    {
+     "id": "s5",
+     "text": "sweet-treats.example",
+     "card": "The link"
+    }
+   ],
+   "card": {
+    "title": "What the bio says",
+    "sub": "You fill it in",
+    "done": "Complete",
+    "rows": [
+     {
+      "marker": "what"
+     },
+     {
+      "marker": "diff"
+     },
+     {
+      "marker": "cta"
+     }
+    ]
+   },
+   "feedback": {
+    "correct": "One line for what, one for why this bakery, one for what to do next."
+   },
+   "wiped": "cleared",
+   "hint": "One part says what, one says why them, one says what to do.",
+   "taughtBy": "C2",
+   "tracking": [
+    {
+     "id": "M7L3_C3_1",
+     "type": "matching",
+     "description": "Find the description, the difference and the call to action in the bakery’s bio",
+     "correctResponse": "",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded",
+     "objective": "Read the parts of a bio",
+     "key": "cta.s4,what.s2,diff.s3"
+    }
+   ],
+   "pilotCopy": [
+    "the name line and the link"
+   ],
+   "words": {
+    "max": 60,
+    "why": "the bakery’s bio, word for word from slide 38"
+   },
+   "sources": [
+    "deck s38 and notes"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "Start with the line that asks the visitor to do something.",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w3.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733205); planning/PHOTOS.md"
+   },
+   "styles": [
+    "bio-lines"
+   ]
+  },
+  {
+   "id": "W4",
+   "chapter": "ch5",
+   "template": "opener",
+   "step": {
+    "verb": "Read"
+   },
+   "presentation": true,
+   "number": "4",
+   "instruction": "A grid people follow",
+   "lead": "A visitor sees the whole grid before reading a word. People follow what looks good, stays regular and gives them something useful.",
+   "points": [
+    {
+     "icon": "eye"
+    },
+    {
+     "icon": "speech"
+    },
+    {
+     "icon": "users"
+    }
+   ],
+   "sources": [
+    "deck s41, s46"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Which profile would you follow without reading its bio? What did you see first?",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "D1",
+   "chapter": "ch5",
+   "template": "gridLooks",
+   "step": {
+    "verb": "Explore"
+   },
+   "minutes": 3,
+   "context": "Sweet Treats, the example bakery",
+   "instruction": "Nine photos. Would you follow?",
+   "lead": "Click a design concept and watch the grid change.",
+   "profile": {
+    "initials": "ST",
+    "name": "sweet_treats_bakery",
+    "line": "Sweet Treats",
+    "follow": "Follow",
+    "highlights": [
+     "Menu",
+     "Orders",
+     "Reviews",
+     "Baker"
+    ]
+   },
+   "start": {
+    "cells": [
+     {
+      "img": "assets/img/m7l3/g1.jpg",
+      "tone": ""
+     },
+     {
+      "img": "assets/img/m7l3/g2.jpg",
+      "tone": ""
+     },
+     {
+      "img": "assets/img/m7l3/g3.jpg",
+      "tone": ""
+     },
+     {
+      "img": "assets/img/m7l3/g4.jpg",
+      "tone": ""
+     },
+     {
+      "img": "assets/img/m7l3/g5.jpg",
+      "tone": ""
+     },
+     {
+      "img": "assets/img/m7l3/g6.jpg",
+      "tone": ""
+     },
+     {
+      "img": "assets/img/m7l3/g7.jpg",
+      "tone": ""
+     },
+     {
+      "img": "assets/img/m7l3/g8.jpg",
+      "tone": ""
+     },
+     {
+      "img": "assets/img/m7l3/g9.jpg",
+      "tone": ""
+     }
+    ],
+    "line": "Each photo is fine. Together they say nothing."
+   },
+   "looks": [
+    {
+     "id": "filter",
+     "name": "Consistent filter",
+     "line": "The same filter or shade on every post.",
+     "mini": "222222222",
+     "cells": [
+      {
+       "img": "assets/img/m7l3/g1.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g2.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g3.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g4.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g5.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g6.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g8.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g9.jpg",
+       "tone": "pink"
+      }
+     ]
+    },
+    {
+     "id": "columns",
+     "name": "Fixed columns",
+     "line": "Specific content every third picture.",
+     "mini": "010010010",
+     "cells": [
+      {
+       "img": "assets/img/m7l3/g1.jpg",
+       "tone": "sand"
+      },
+      {
+       "text": "Why real butter?"
+      },
+      {
+       "img": "assets/img/m7l3/g3.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g4.jpg",
+       "tone": "sand"
+      },
+      {
+       "text": "Tip Tuesday"
+      },
+      {
+       "img": "assets/img/m7l3/g6.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "sand"
+      },
+      {
+       "text": "Two flavours"
+      },
+      {
+       "img": "assets/img/m7l3/g9.jpg",
+       "tone": "sand"
+      }
+     ]
+    },
+    {
+     "id": "checker",
+     "name": "Checkerboard",
+     "line": "Pictures and text, in turns.",
+     "mini": "010101010",
+     "cells": [
+      {
+       "img": "assets/img/m7l3/g1.jpg",
+       "tone": "mint"
+      },
+      {
+       "text": "Why real butter?",
+       "tone": "teal"
+      },
+      {
+       "img": "assets/img/m7l3/g3.jpg",
+       "tone": "mint"
+      },
+      {
+       "text": "Ask the baker",
+       "tone": "teal"
+      },
+      {
+       "img": "assets/img/m7l3/g5.jpg",
+       "tone": "mint"
+      },
+      {
+       "text": "New this week",
+       "tone": "teal"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "mint"
+      },
+      {
+       "text": "Two flavours",
+       "tone": "teal"
+      },
+      {
+       "img": "assets/img/m7l3/g9.jpg",
+       "tone": "mint"
+      }
+     ]
+    },
+    {
+     "id": "diagonals",
+     "name": "Diagonals",
+     "line": "Related content every fourth picture.",
+     "mini": "100010001",
+     "cells": [
+      {
+       "img": "assets/img/m7l3/red.jpg",
+       "tone": "own"
+      },
+      {
+       "img": "assets/img/m7l3/g2.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g3.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g4.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/red.jpg",
+       "tone": "own"
+      },
+      {
+       "img": "assets/img/m7l3/g6.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g8.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/red.jpg",
+       "tone": "own"
+      }
+     ]
+    },
+    {
+     "id": "rows",
+     "name": "Rows",
+     "line": "A full row of three, posted together each time.",
+     "mini": "111000111",
+     "cells": [
+      {
+       "img": "assets/img/m7l3/g1.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g2.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g3.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g4.jpg",
+       "tone": "mint"
+      },
+      {
+       "img": "assets/img/m7l3/g5.jpg",
+       "tone": "mint"
+      },
+      {
+       "img": "assets/img/m7l3/g6.jpg",
+       "tone": "mint"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g8.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g9.jpg",
+       "tone": "sand"
+      }
+     ]
+    },
+    {
+     "id": "highlights",
+     "name": "Highlights",
+     "line": "One shade or shape on every cover, above the grid.",
+     "mini": "",
+     "cells": [
+      {
+       "img": "assets/img/m7l3/g1.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g2.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g3.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g4.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g5.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g6.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g8.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g9.jpg",
+       "tone": "pink"
+      }
+     ],
+     "covers": true
+    }
+   ],
+   "needLabel": "Open all six concepts to continue.",
+   "tracking": [],
+   "ghost": {
+    "auto": true
+   },
+   "words": {
+    "max": 60,
+    "why": "six concept names and one line at a time"
+   },
+   "pilotCopy": [
+    "the bakery’s nine photos, the opening line"
+   ],
+   "sources": [
+    "deck s41 to s45 and notes"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Look at the whole grid, not at one photo. What do you notice first?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   }
+  },
+  {
+   "id": "D2",
+   "chapter": "ch5",
+   "template": "gridPost",
+   "step": {
+    "verb": "Try",
+    "icon": "flag"
+   },
+   "minutes": 2,
+   "notScored": true,
+   "context": "The bakery posts twice a month",
+   "instruction": "Keep posting. Which grid still looks good?",
+   "lead": "One new photo at a time. It goes first, and pushes the others along.",
+   "grids": [
+    {
+     "id": "filter",
+     "name": "Consistent filter",
+     "cells": [
+      {
+       "img": "assets/img/m7l3/g1.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g2.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g3.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g4.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g5.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g6.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g8.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g9.jpg",
+       "tone": "pink"
+      }
+     ],
+     "queue": [
+      {
+       "img": "assets/img/m7l3/g4.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g1.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g5.jpg",
+       "tone": "pink"
+      }
+     ],
+     "whole": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "id": "rows",
+     "name": "Rows",
+     "cells": [
+      {
+       "img": "assets/img/m7l3/g1.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g2.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g3.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g4.jpg",
+       "tone": "mint"
+      },
+      {
+       "img": "assets/img/m7l3/g5.jpg",
+       "tone": "mint"
+      },
+      {
+       "img": "assets/img/m7l3/g6.jpg",
+       "tone": "mint"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g8.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g9.jpg",
+       "tone": "sand"
+      }
+     ],
+     "queue": [
+      {
+       "img": "assets/img/m7l3/g8.jpg",
+       "tone": "blue"
+      },
+      {
+       "img": "assets/img/m7l3/g5.jpg",
+       "tone": "blue"
+      },
+      {
+       "img": "assets/img/m7l3/g1.jpg",
+       "tone": "blue"
+      },
+      {
+       "img": "assets/img/m7l3/g9.jpg",
+       "tone": "pink"
+      }
+     ],
+     "whole": [
+      true,
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "id": "diagonals",
+     "name": "Diagonals",
+     "cells": [
+      {
+       "img": "assets/img/m7l3/red.jpg",
+       "tone": "own"
+      },
+      {
+       "img": "assets/img/m7l3/g2.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g3.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g4.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/red.jpg",
+       "tone": "own"
+      },
+      {
+       "img": "assets/img/m7l3/g6.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g8.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/red.jpg",
+       "tone": "own"
+      }
+     ],
+     "queue": [
+      {
+       "img": "assets/img/m7l3/g4.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/g1.jpg",
+       "tone": "sand"
+      },
+      {
+       "img": "assets/img/m7l3/red.jpg",
+       "tone": "own"
+      }
+     ],
+     "whole": [
+      true,
+      false,
+      false,
+      false,
+      true
+     ]
+    }
+   ],
+   "months": [
+    {
+     "name": "January",
+     "days": 28,
+     "posts": [
+      6,
+      20
+     ]
+    },
+    {
+     "name": "February",
+     "days": 28,
+     "posts": [
+      6,
+      20
+     ]
+    }
+   ],
+   "labels": {
+    "post": "Post a photo",
+    "next": "Post the next photo",
+    "whole": "Whole",
+    "broken": "Broken",
+    "tally": "Whole {n} times out of {t}",
+    "tallyBroken": "Broken {n} times out of {t}"
+   },
+   "lines": [
+    "Three grids, all finished today.",
+    "Two weeks pass before the next photo. Until then, every visitor sees this.",
+    "Two weeks later, both patterns are still broken.",
+    "The third photo fills the row, a month after the first one.",
+    ""
+   ],
+   "keyLine": "The best concept is one you can keep up for a year, with no budget.",
+   "needLabel": "Post four photos to continue.",
+   "tracking": [],
+   "ghost": {
+    "auto": true
+   },
+   "words": {
+    "max": 70,
+    "why": "three named grids and one line at a time"
+   },
+   "pilotCopy": [
+    "the year on the grid (approved by Noy with the plan, 27 Dec 2026)"
+   ],
+   "sources": [
+    "deck s50 and notes"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Think about how often you really post. How long would your pattern stay unfinished?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "dots"
+   }
+  },
+  {
+   "id": "D3",
+   "chapter": "ch5",
+   "template": "poll",
+   "variant": "plain",
+   "duel": true,
+   "step": {
+    "verb": "Choose",
+    "icon": "decide"
+   },
+   "minutes": 2,
+   "eyebrow": "Both can be right",
+   "instruction": "Your phone, or a photographer?",
+   "options": [
+    {
+     "id": "phone",
+     "label": "My phone",
+     "icon": "phone",
+     "feedback": "Real and quick, and it is yours. HelloFresh and Glossier work this way. Watch the light, and keep one style."
+    },
+    {
+     "id": "pro",
+     "label": "A photographer",
+     "icon": "user",
+     "feedback": "High quality and one look, as Airbnb and Anthropologie do. It costs more, and you work by their schedule."
+    }
+   ],
+   "keyLine": "Most small businesses need both: a professional sometimes, the phone every week.",
+   "tracking": [],
+   "hint": "Think of your next three posts.",
+   "words": {
+    "max": 60,
+    "why": "the answer and the closing line"
+   },
+   "sources": [
+    "deck s48, s49 and notes"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Count the photos you need in a month. How many of them need a professional?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w4.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733206); planning/PHOTOS.md"
+   },
+   "styles": [
+    "ink-key"
+   ]
+  },
+  {
+   "id": "WB2",
+   "chapter": "ch5",
+   "template": "workbookStop",
+   "step": {
+    "verb": "Workbook",
+    "icon": "workbook"
+   },
+   "minutes": 24,
+   "instruction": "Workbook time · Part 2 of 4",
+   "line": "With the owner’s permission, set up the business profile. Write the bio, choose a design concept you can keep up for a year, and design Highlights covers.",
+   "part": 2,
+   "handoff": {
+    "activity": "dm-m7l3-class",
+    "href": "@links.workbook",
+    "newTab": true,
+    "rel": "noopener noreferrer"
+   },
+   "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+   "again": "Closed the tab?",
+   "words": {
+    "max": 60,
+    "why": "four tasks in the page’s own words"
+   },
+   "sources": [
+    "deck s34, s39, s50, s51 and notes",
+    "class page part 2"
+   ],
+   "coach": {
+    "kind": "workbook",
+    "tip": "Ask yourself: could I keep this concept up for a year, alone, with no budget?",
+    "tipDrafted": true
+   },
+   "image": {
+    "src": "assets/img/m7l3/class-practice-page.png",
+    "alt": "The class practice page of this lesson.",
+    "temp": false,
+    "position": "0% 0%",
+    "source": "screenshot of dm-m7l3-class (its first page), 27 Dec 2026",
+    "prompt": null
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w4.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733206); planning/PHOTOS.md"
+   },
+   "ground": {
+    "kind": "blur"
+   }
+  },
+  {
+   "id": "W5",
+   "chapter": "ch6",
+   "template": "opener",
+   "step": {
+    "verb": "Read"
+   },
+   "presentation": true,
+   "number": "5",
+   "instruction": "The words customers type",
+   "lead": "People search before they follow. Step 2 is research: look at your competitors, and ask what they never post about.",
+   "points": [
+    {
+     "icon": "search"
+    },
+    {
+     "icon": "users"
+    },
+    {
+     "icon": "key"
+    }
+   ],
+   "sources": [
+    "deck s54, s55"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "The gap in what they post is often your opportunity.",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "V2",
+   "chapter": "ch6",
+   "template": "video",
+   "step": {
+    "verb": "Watch"
+   },
+   "instruction": "Watch: Found by the words they type",
+   "title": "Found by the words they type",
+   "showTitle": false,
+   "media": {
+    "src": "assets/video/v2.mp4",
+    "poster": "assets/video/v2-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/v2.en.vtt"
+     }
+    ],
+    "duration": 100.4,
+    "length": "1:40",
+    "temp": false,
+    "captionPlaces": [],
+    "cues": "assets/video/v2.cues.json"
+   },
+   "stops": [
+    {
+     "id": "stop1",
+     "t": 43.82,
+     "question": "Which name field would this person find?",
+     "options": [
+      {
+       "id": "a",
+       "label": "Sweet Treats, Cupcakes, London",
+       "correct": true,
+       "feedback": "The product and the city are the words that were typed."
+      },
+      {
+       "id": "b",
+       "label": "Sweet Treats, a taste of happiness",
+       "correct": false,
+       "feedback": "It is a kind slogan, but nobody types it into a search."
+      },
+      {
+       "id": "c",
+       "label": "Sweet Treats",
+       "correct": false,
+       "feedback": "Only people who already know the name would type it."
+      }
+     ],
+     "cueId": "stop1",
+     "tracking": {
+      "id": "M7L3_V2_1",
+      "type": "choice",
+      "correctResponse": "a",
+      "scored": true,
+      "bloom": "Apply",
+      "result": "graded",
+      "description": "Which name field would this person find?"
+     }
+    },
+    {
+     "id": "stop2",
+     "t": 69.88,
+     "question": "Where do you find the words your customers really use?",
+     "options": [
+      {
+       "id": "a",
+       "label": "In a list of popular hashtags",
+       "correct": false,
+       "feedback": "Popular tags show what others post, and not what your customers ask for."
+      },
+      {
+       "id": "b",
+       "label": "In their comments, messages and reviews",
+       "correct": true,
+       "feedback": "They already wrote the words for you."
+      },
+      {
+       "id": "c",
+       "label": "In your own slogan",
+       "correct": false,
+       "feedback": "A slogan holds your words, not theirs."
+      }
+     ],
+     "cueId": "stop2",
+     "tracking": {
+      "id": "M7L3_V2_2",
+      "type": "choice",
+      "correctResponse": "b",
+      "scored": true,
+      "bloom": "Understand",
+      "result": "graded",
+      "description": "Where do you find the words your customers really use?"
+     }
+    }
+   ],
+   "advance": "after-video-end",
+   "tracking": [],
+   "sources": [
+    "deck s56 to s59 and notes",
+    "planning/SCRIPTS.md"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Listen for the exact words the customer types.",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "E2",
+   "chapter": "ch6",
+   "template": "searchFix",
+   "step": {
+    "verb": "Practice",
+    "icon": "flag"
+   },
+   "minutes": 3,
+   "context": "A customer looks for a cake",
+   "instruction": "She searched, and the bakery is missing",
+   "lead": "Drag in the words she would type, one line for each part.",
+   "search": {
+    "query": "red velvet cupcakes london",
+    "missing": "Sweet Treats is not here.",
+    "found": "A new customer found Sweet Treats.",
+    "hit": {
+     "name": "Sweet Treats · Cupcakes · London",
+     "handle": "sweet_treats_bakery",
+     "tone": "rose"
+    },
+    "results": [
+     {
+      "name": "Crumb Corner · Cupcakes London",
+      "handle": "crumbcorner",
+      "tone": "teal"
+     },
+     {
+      "name": "Velvet & Rye · London Bakery",
+      "handle": "velvetandrye",
+      "tone": "brown"
+     },
+     {
+      "name": "Cake Post · Cupcakes Delivered",
+      "handle": "cakepost",
+      "tone": "navy"
+     }
+    ]
+   },
+   "slots": [
+    {
+     "id": "name",
+     "label": "Name field",
+     "accept": [
+      "c3"
+     ],
+     "answer": "c3",
+     "why": "The name field needs what you sell and where, next to the brand name."
+    },
+    {
+     "id": "bio",
+     "label": "Bio",
+     "accept": [
+      "c5",
+      "c1"
+     ],
+     "answer": "c5",
+     "why": "The bio needs the words a customer types, not a slogan."
+    },
+    {
+     "id": "caption",
+     "label": "First line of the caption",
+     "accept": [
+      "c1",
+      "c5"
+     ],
+     "answer": "c1",
+     "why": "The first line needs the words a customer types, not a slogan."
+    }
+   ],
+   "variant": "fields",
+   "cards": [
+    {
+     "n": 1,
+     "column": "c3"
+    },
+    {
+     "n": 2,
+     "column": "c5"
+    },
+    {
+     "n": 3,
+     "column": "c1"
+    }
+   ],
+   "chips": [
+    {
+     "id": "c1",
+     "text": "Red velvet cupcakes, baked to order",
+     "why": "These are good words, but the name field needs the brand, the product and the city."
+    },
+    {
+     "id": "c2",
+     "text": "A taste of happiness",
+     "why": "Nobody types a slogan. Look for the product and the place."
+    },
+    {
+     "id": "c3",
+     "text": "Sweet Treats · Cupcakes · London",
+     "why": "This line works as a name. Which part of the profile holds the name?"
+    },
+    {
+     "id": "c4",
+     "text": "Premium artisanal experience",
+     "why": "A customer would not type this. Look for the product and the place."
+    },
+    {
+     "id": "c5",
+     "text": "Cupcakes delivered across London",
+     "why": "These are good words, but the name field needs the brand, the product and the city."
+    },
+    {
+     "id": "c6",
+     "text": "Sweet Treats",
+     "why": "The brand name alone helps only people who already know it."
+    }
+   ],
+   "copy": {
+    "slots": "Profile and post",
+    "chips": "Words to place",
+    "left": "Fill {n} more parts.",
+    "left1": "Fill the last part.",
+    "need": "Fill every part first",
+    "check": "Search again",
+    "empty": "Put the words here"
+   },
+   "hint": "She types what she wants, and often where.",
+   "feedbackCorrect": "Nobody types a slogan, and the brand name alone helps only people who already know it.",
+   "taughtBy": "V2",
+   "ghost": {
+    "auto": true
+   },
+   "tracking": [
+    {
+     "id": "M7L3_E2_1",
+     "type": "matching",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded",
+     "description": "Give each part of the bakery’s profile the words a customer would type",
+     "correctResponse": "1.c3,2.c5,3.c1",
+     "objective": "Put search words in a profile"
+    }
+   ],
+   "words": {
+    "max": 85,
+    "why": "a phone with search results beside the profile and the words"
+   },
+   "pilotCopy": [
+    "the customer’s search, the other bakeries, the lines (approved by Noy with the plan, 27 Dec 2026)"
+   ],
+   "sources": [
+    "deck s58, s59, s60 and notes"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "Read each line and ask: would someone who does not know this bakery type it?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "dots"
+   }
+  },
+  {
+   "id": "E3",
+   "chapter": "ch6",
+   "template": "tagPick",
+   "step": {
+    "verb": "Choose",
+    "icon": "decide"
+   },
+   "minutes": 2,
+   "context": "The red velvet Reel is ready to post",
+   "instruction": "Keep three tags at most",
+   "lead": "Which tags say what this Reel is about?",
+   "post": {
+    "label": "A new Reel",
+    "photo": "assets/img/m7l3/reel-frosting.jpg",
+    "position": "50% 74%",
+    "alt": "Red velvet cupcakes being frosted.",
+    "name": "sweet_treats_bakery",
+    "caption": "Red velvet cupcakes, baked to order and delivered across London."
+   },
+   "max": 3,
+   "trayLabel": "Tags the team suggested",
+   "countLabel": "{n} of {max} tags",
+   "checkLabel": "Check",
+   "lockedLabel": "Choose a tag first",
+   "multiple": true,
+   "retry": "Some tags came back, each with its reason.",
+   "feedbackCorrect": "They say what the Reel is about. They do not add reach; the words in the caption do that.",
+   "feedbackShown": "These three fit. Zero is fine too: on Instagram, tags do not add reach.",
+   "hint": "Does the tag describe this Reel, and this bakery?",
+   "taughtBy": "V2",
+   "tracking": [
+    {
+     "id": "M7L3_E3_1",
+     "type": "choice",
+     "description": "Choose up to three hashtags for the red velvet Reel",
+     "correctResponse": "a,c,e",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded",
+     "objective": "Choose specific hashtags",
+     "multiple": true,
+     "accepts": "any set of right tags, or none"
+    }
+   ],
+   "words": {
+    "max": 60,
+    "why": "the caption and seven tags to judge"
+   },
+   "sources": [
+    "deck s57, s60 and notes"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "Read each tag next to the photo. Is it about this Reel, or this bakery?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w5.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733207); planning/PHOTOS.md"
+   },
+   "options": [
+    {
+     "id": "t1",
+     "label": "#BakingFromScratch",
+     "correct": true,
+     "feedback": "It is what the Reel shows."
+    },
+    {
+     "id": "t2",
+     "label": "#CakesOfTikTok",
+     "correct": false,
+     "feedback": "It belongs to another app."
+    },
+    {
+     "id": "t3",
+     "label": "#HomeBakery",
+     "correct": true,
+     "feedback": "It is what the business is."
+    },
+    {
+     "id": "t4",
+     "label": "#BreadMaking",
+     "correct": false,
+     "feedback": "These are cupcakes, not bread."
+    },
+    {
+     "id": "t5",
+     "label": "#SweetTreatsBakery",
+     "correct": true,
+     "feedback": "A tag of its own is fine."
+    },
+    {
+     "id": "t6",
+     "label": "#ParisBakery",
+     "correct": false,
+     "feedback": "The bakery is in London."
+    },
+    {
+     "id": "t7",
+     "label": "#BakeryLife",
+     "correct": false,
+     "feedback": "Too general to say anything."
+    },
+    {
+     "id": "t8",
+     "label": "No tags at all",
+     "correct": false,
+     "none": true,
+     "feedback": "Fine too. The words in the caption do the work."
+    }
+   ],
+   "feedbackNone": "Zero is fine. Tags do not add reach; the words in the caption do the work.",
+   "shownVerdict": "Here are the tags that fit."
+  },
+  {
+   "id": "W6",
+   "chapter": "ch7",
+   "template": "opener",
+   "step": {
+    "verb": "Read"
+   },
+   "presentation": true,
+   "number": "6",
+   "instruction": "The right influencer",
+   "lead": "You do not need a famous one. A small influencer whose followers are your customers can bring excellent results.",
+   "points": [
+    {
+     "icon": "users"
+    },
+    {
+     "icon": "speech"
+    },
+    {
+     "icon": "check-circle"
+    }
+   ],
+   "sources": [
+    "deck s62, s63"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Who do your customers already listen to?",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "F1",
+   "chapter": "ch7",
+   "template": "turnCards",
+   "step": {
+    "verb": "Explore"
+   },
+   "minutes": 3,
+   "context": "Three collaborations that worked",
+   "instruction": "Turn the cards: what did all three do?",
+   "lead": "Look for what they share.",
+   "labels": {
+    "turn": "Turn the card"
+   },
+   "cards": [
+    {
+     "id": "watch",
+     "name": "Daniel Wellington",
+     "photo": {
+      "src": "assets/img/m7l3/i-watch.jpg",
+      "position": "55% 60%"
+     },
+     "lines": [
+      {
+       "lead": "With",
+       "text": "Kendall Jenner"
+      },
+      {
+       "lead": "What happened",
+       "text": "Her fashion followers saw the watches, and revenue rose."
+      }
+     ]
+    },
+    {
+     "id": "gym",
+     "name": "Gymshark",
+     "photo": {
+      "src": "assets/img/m7l3/i-gym.jpg",
+      "position": "70% 40%"
+     },
+     "lines": [
+      {
+       "lead": "With",
+       "text": "Fitness influencers"
+      },
+      {
+       "lead": "What happened",
+       "text": "People who train followed their clothes, workouts and tips."
+      }
+     ]
+    },
+    {
+     "id": "cook",
+     "name": "HelloFresh",
+     "photo": {
+      "src": "assets/img/m7l3/i-cook.jpg",
+      "position": "50% 50%"
+     },
+     "lines": [
+      {
+       "lead": "With",
+       "text": "Jamie Oliver"
+      },
+      {
+       "lead": "What happened",
+       "text": "People who cook trusted his recipes, and customers grew."
+      }
+     ]
+    }
+   ],
+   "keyLine": "Followers were people the brand sells to, and the content was good without the ad.",
+   "needLabel": "Turn all three cards.",
+   "tracking": [],
+   "ghost": {
+    "auto": true,
+    "act": false
+   },
+   "words": {
+    "max": 80,
+    "why": "three cases, one card at a time"
+   },
+   "sources": [
+    "deck s64 and notes"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Ask of each one: would these followers buy the product anyway?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "styles": [
+    "wide-cards"
+   ]
+  },
+  {
+   "id": "F2",
+   "chapter": "ch7",
+   "template": "decision",
+   "variant": "table",
+   "step": {
+    "verb": "Compare",
+    "icon": "decide"
+   },
+   "minutes": 2,
+   "context": "Three people want to work with Sweet Treats, London",
+   "instruction": "Who should the bakery choose?",
+   "stage": {
+    "top": {
+     "text": "Three people want to work with Sweet Treats, London"
+    }
+   },
+   "table": {
+    "head": [
+     "Who",
+     "Followers",
+     "Engagement",
+     "Content"
+    ],
+    "label": "Three influencers"
+   },
+   "options": [
+    {
+     "id": "a",
+     "label": "Maya, home baker",
+     "correct": true,
+     "cells": [
+      "Maya, home baker",
+      "6,800 in London",
+      "High, real questions",
+      "Cakes for birthdays"
+     ],
+     "feedback": "Her followers live in London, plan birthdays and ask real questions. They can become the bakery’s customers."
+    },
+    {
+     "id": "b",
+     "label": "Leo, food traveller",
+     "correct": false,
+     "cells": [
+      "Leo, food traveller",
+      "210,000 worldwide",
+      "Low, few comments",
+      "Street food abroad"
+     ],
+     "feedback": "The number is large, but most of his followers live where the bakery cannot deliver."
+    },
+    {
+     "id": "c",
+     "label": "Nina, fitness coach",
+     "correct": false,
+     "cells": [
+      "Nina, fitness coach",
+      "24,000 in London",
+      "High, daily chats",
+      "Meals with no sugar"
+     ],
+     "feedback": "The city fits, but her content tells people to stay away from sugar."
+    }
+   ],
+   "hint": "Read a whole row before you choose. Size is one column only.",
+   "taughtBy": "F1",
+   "tracking": [
+    {
+     "id": "M7L3_F2_1",
+     "type": "choice",
+     "description": "Which of three influencers fits the bakery?",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded",
+     "objective": "Choose an influencer on evidence"
+    }
+   ],
+   "pilotCopy": [
+    "the three candidates (approved by Noy with the plan, 27 Dec 2026)"
+   ],
+   "words": {
+    "max": 60,
+    "why": "a table of three people and three criteria"
+   },
+   "sources": [
+    "deck s65 and notes"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "Who among their followers could order a cake this week?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w6.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733208); planning/PHOTOS.md"
+   },
+   "styles": [
+    "three-faces"
+   ]
+  },
+  {
+   "id": "F3",
+   "chapter": "ch7",
+   "template": "decision",
+   "variant": "fill",
+   "step": {
+    "verb": "Choose",
+    "icon": "write"
+   },
+   "minutes": 2,
+   "context": "One line is missing",
+   "instruction": "Finish the bakery’s proposal",
+   "situation": {
+    "icon": "write",
+    "text": "How will you measure what she brings? Agree on it before you pay."
+   },
+   "fieldRows": [
+    {
+     "label": "To",
+     "value": "Maya, a home baker in London",
+     "prefilled": true
+    },
+    {
+     "label": "Offer",
+     "value": "Twelve cupcakes for a Reel and a Story",
+     "prefilled": true
+    },
+    {
+     "label": "Fit",
+     "value": "Her followers plan birthdays in our city",
+     "prefilled": true
+    },
+    {
+     "label": "Measured by",
+     "value": "",
+     "prefilled": false
+    },
+    {
+     "label": "Ad label",
+     "value": "Paid partnership",
+     "prefilled": true
+    }
+   ],
+   "options": [
+    {
+     "id": "a",
+     "label": "Her number of followers",
+     "correct": false,
+     "feedback": "You know that number today. It says nothing about what she brings."
+    },
+    {
+     "id": "b",
+     "label": "How happy she is with the cakes",
+     "correct": false,
+     "feedback": "It is nice to know, but it is not a result for the bakery."
+    },
+    {
+     "id": "c",
+     "label": "Orders with her own code or link",
+     "correct": true,
+     "feedback": "A UTM link or a code shows which orders came from her."
+    }
+   ],
+   "hint": "What will show that an order came from Maya?",
+   "taughtBy": "F2",
+   "tracking": [
+    {
+     "id": "M7L3_F3_1",
+     "type": "choice",
+     "description": "How will the bakery measure the collaboration?",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded",
+     "objective": "Measure an influencer collaboration"
+    }
+   ],
+   "pilotCopy": [
+    "the proposal’s lines (NEW ITEM from slide 67)"
+   ],
+   "words": {
+    "max": 65,
+    "why": "the proposal’s five lines"
+   },
+   "sources": [
+    "deck s66, s67 and notes"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "Think of the day after the Reel. What would you count?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "styles": [
+    "proposal"
+   ],
+   "photo": {
+    "src": "assets/img/m7l3/w6.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733208); planning/PHOTOS.md"
+   }
+  },
+  {
+   "id": "WB3",
+   "chapter": "ch7",
+   "template": "workbookStop",
+   "step": {
+    "verb": "Workbook",
+    "icon": "workbook"
+   },
+   "minutes": 17,
+   "instruction": "Workbook time · Part 3 of 4",
+   "line": "Find ten keywords, look at your competitors, and write a proposal to one influencer in five lines. Do not send it yet.",
+   "part": 3,
+   "handoff": {
+    "activity": "dm-m7l3-class",
+    "href": "@links.workbook",
+    "newTab": true,
+    "rel": "noopener noreferrer"
+   },
+   "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+   "again": "Closed the tab?",
+   "words": {
+    "max": 60,
+    "why": "three tasks, and the line that nothing is sent"
+   },
+   "sources": [
+    "deck s60, s61, s67 and notes",
+    "class page part 3"
+   ],
+   "coach": {
+    "kind": "workbook",
+    "tip": "Start with the words in your customers’ own messages. They are your best keywords.",
+    "tipDrafted": true
+   },
+   "image": {
+    "src": "assets/img/m7l3/class-practice-page.png",
+    "alt": "The class practice page of this lesson.",
+    "temp": false,
+    "position": "0% 0%",
+    "source": "screenshot of dm-m7l3-class (its first page), 27 Dec 2026",
+    "prompt": null
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w6.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733208); planning/PHOTOS.md"
+   },
+   "ground": {
+    "kind": "blur"
+   }
+  },
+  {
+   "id": "W7",
+   "chapter": "ch8",
+   "template": "opener",
+   "step": {
+    "verb": "Read"
+   },
+   "presentation": true,
+   "number": "7",
+   "instruction": "Plan and measure a month",
+   "lead": "The last three steps: post in a rhythm you can keep, read the numbers, and let them change next month’s plan.",
+   "points": [
+    {
+     "icon": "calendar"
+    },
+    {
+     "icon": "chart"
+    },
+    {
+     "icon": "rotate-ccw"
+    }
+   ],
+   "sources": [
+    "deck s69, s77, s78"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "There is no magic number of posts a day. Choose a rhythm you can keep every week.",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "G1",
+   "chapter": "ch8",
+   "template": "dimensionMap",
+   "step": {
+    "verb": "Explore"
+   },
+   "minutes": 3,
+   "instruction": "Open all four: what do your numbers say?",
+   "context": "The number at each stop",
+   "dimensions": [
+    {
+     "id": "saw",
+     "n": 1,
+     "name": "They saw it",
+     "icon": "eye",
+     "question": "How many people did it reach, and are they new?",
+     "values": [
+      "Reach",
+      "Views",
+      "Non-followers"
+     ],
+     "insight": "Reach to people who do not follow you says you are being discovered."
+    },
+    {
+     "id": "stayed",
+     "n": 2,
+     "name": "They liked it",
+     "icon": "speech",
+     "question": "Was it good enough to keep or to send?",
+     "values": [
+      "Shares",
+      "Saves",
+      "Skip rate"
+     ],
+     "insight": "Check shares and saves first. They say more than likes."
+    },
+    {
+     "id": "visited",
+     "n": 3,
+     "name": "They looked closer",
+     "icon": "user",
+     "question": "Did they open your profile?",
+     "values": [
+      "Profile visits"
+     ],
+     "insight": "Many views and few visits? The post works, but it does not make them curious about you."
+    },
+    {
+     "id": "followed",
+     "n": 4,
+     "name": "They followed",
+     "icon": "users",
+     "question": "Did the visit bring a follow or a click?",
+     "values": [
+      "New followers",
+      "Website clicks"
+     ],
+     "insight": "Many visits and few follows? Look at your bio and your grid."
+    }
+   ],
+   "keyLine": "Each number answers one question. Start from the first one that drops.",
+   "tracking": [],
+   "ghost": {
+    "auto": true,
+    "act": false
+   },
+   "words": {
+    "max": 60,
+    "why": "four stops, one open at a time"
+   },
+   "sources": [
+    "deck s79, s80, s81 and notes"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Where on this road do people leave your own profile?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "styles": [
+    "four-stops"
+   ],
+   "photo": {
+    "src": "assets/img/m7l3/w7.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733209); planning/PHOTOS.md"
+   }
+  },
+  {
+   "id": "G2",
+   "chapter": "ch8",
+   "template": "quizFigure",
+   "variant": "pair",
+   "step": {
+    "verb": "Read",
+    "icon": "chart"
+   },
+   "minutes": 4,
+   "context": "A real dashboard, last 30 days",
+   "instruction": "Read this dashboard",
+   "labels": {
+    "progress": "Question {i} of {n}"
+   },
+   "needLabel": "Answer all three questions.",
+   "hint": "Read the two lines above the chart.",
+   "situations": [
+    {
+     "id": "share",
+     "trackingId": "M7L3_G2_1",
+     "text": "How many of the people it reached do not follow the account?",
+     "options": [
+      {
+       "id": "a",
+       "label": "About 1 in 100",
+       "correct": false,
+       "feedback": "This is the share that does follow. 187 of 189 do not."
+      },
+      {
+       "id": "b",
+       "label": "About half of them",
+       "correct": false,
+       "feedback": "The two numbers are close to each other, so it is almost everyone."
+      },
+      {
+       "id": "c",
+       "label": "About 99 in 100",
+       "correct": true,
+       "feedback": "187 thousand out of 189 thousand is about 99 per cent."
+      }
+     ]
+    },
+    {
+     "id": "means",
+     "trackingId": "M7L3_G2_2",
+     "text": "What does it say about the content?",
+     "options": [
+      {
+       "id": "a",
+       "label": "New people find it, most likely in Reels and Explore",
+       "correct": true,
+       "feedback": "Instagram is recommending it to people who do not follow the account."
+      },
+      {
+       "id": "b",
+       "label": "The account gained 187 thousand followers",
+       "correct": false,
+       "feedback": "They saw it. Nothing here says that they followed."
+      },
+      {
+       "id": "c",
+       "label": "Its own followers do not like it any more",
+       "correct": false,
+       "feedback": "The dashboard shows who was reached, not who liked it."
+      }
+     ]
+    },
+    {
+     "id": "next",
+     "trackingId": "M7L3_G2_3",
+     "text": "What do you check next?",
+     "options": [
+      {
+       "id": "a",
+       "label": "How many likes each post got",
+       "correct": false,
+       "feedback": "Likes say least about people who are new to you."
+      },
+      {
+       "id": "b",
+       "label": "Profile visits, follows and website clicks",
+       "correct": true,
+       "feedback": "If they stay low, the bio and the grid are not doing their part."
+      },
+      {
+       "id": "c",
+       "label": "Whether it can post twice as often",
+       "correct": false,
+       "feedback": "It already reaches new people. First see what they do next."
+      }
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "id": "start",
+     "src": "assets/img/m7l3/insights-capture.png",
+     "alt": "Account insights: 189K accounts reached in the last 30 days, 187K of them non-followers. The daily bars are almost all non-followers, from April 27 to May 26."
+    },
+    {
+     "id": "share",
+     "src": "assets/img/m7l3/insights-capture.png",
+     "caption": "99 in 100 are new people.",
+     "alt": "The same dashboard: about 99 in 100 of the people reached do not follow the account."
+    },
+    {
+     "id": "means",
+     "src": "assets/img/m7l3/insights-capture.png",
+     "caption": "Instagram recommends it to new people.",
+     "alt": "The same dashboard: the content is being recommended to new people."
+    },
+    {
+     "id": "next",
+     "src": "assets/img/m7l3/insights-capture.png",
+     "caption": "Next: visits, follows, clicks.",
+     "alt": "The same dashboard: next, check profile visits, follows and website clicks."
+    }
+   ],
+   "taughtBy": "G1",
+   "ghost": {
+    "obvious": true
+   },
+   "tracking": [
+    {
+     "id": "M7L3_G2_1",
+     "type": "choice",
+     "description": "What share of the reach is non-followers?",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Understand",
+     "result": "graded",
+     "objective": "Read Insights"
+    },
+    {
+     "id": "M7L3_G2_2",
+     "type": "choice",
+     "description": "What the share says about the content",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded",
+     "objective": "Read Insights"
+    },
+    {
+     "id": "M7L3_G2_3",
+     "type": "choice",
+     "description": "What to check next",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded",
+     "objective": "Read Insights"
+    }
+   ],
+   "words": {
+    "max": 60,
+    "why": "one question at a time beside the deck’s dashboard"
+   },
+   "sources": [
+    "deck s82 and notes",
+    "deck s82, the dashboard capture"
+   ],
+   "pilotCopy": [
+    "the wrong options"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "189K and 187K are almost the same number. What does that leave for the followers?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w7.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733209); planning/PHOTOS.md"
+   }
+  },
+  {
+   "id": "G3",
+   "chapter": "ch8",
+   "template": "openTable",
+   "variant": "rows",
+   "step": {
+    "verb": "Learn"
+   },
+   "minutes": 3,
+   "context": "AI helps, you decide",
+   "instruction": "Six jobs for AI, one check each",
+   "lead": "Open each job.",
+   "rows": [
+    {
+     "id": "ideas",
+     "n": 1,
+     "name": "Ideas and captions",
+     "lines": [
+      {
+       "lead": "AI:",
+       "text": "ten hooks, from ChatGPT or Claude"
+      },
+      {
+       "lead": "You check:",
+       "text": "does it sound like your brand?"
+      }
+     ]
+    },
+    {
+     "id": "replies",
+     "n": 2,
+     "name": "Replies",
+     "lines": [
+      {
+       "lead": "AI:",
+       "text": "drafts answers, within your limits"
+      },
+      {
+       "lead": "You check:",
+       "text": "a person reads before it goes out"
+      }
+     ]
+    },
+    {
+     "id": "times",
+     "n": 3,
+     "name": "Posting times",
+     "lines": [
+      {
+       "lead": "AI:",
+       "text": "finds patterns in your Insights export"
+      },
+      {
+       "lead": "You check:",
+       "text": "can you keep that rhythm?"
+      }
+     ]
+    },
+    {
+     "id": "images",
+     "n": 4,
+     "name": "Images and Reels",
+     "lines": [
+      {
+       "lead": "AI:",
+       "text": "pictures, captions, a first cut"
+      },
+      {
+       "lead": "You check:",
+       "text": "is it your real product?"
+      }
+     ]
+    },
+    {
+     "id": "rivals",
+     "n": 5,
+     "name": "Competitors",
+     "lines": [
+      {
+       "lead": "AI:",
+       "text": "lists their keywords and hooks"
+      },
+      {
+       "lead": "You check:",
+       "text": "open their profile and see"
+      }
+     ]
+    },
+    {
+     "id": "crisis",
+     "n": 6,
+     "name": "A crisis",
+     "lines": [
+      {
+       "lead": "AI:",
+       "text": "drafts, ready before you need them"
+      },
+      {
+       "lead": "You check:",
+       "text": "the facts of the day"
+      }
+     ]
+    }
+   ],
+   "keyLine": "Nothing goes out without a human check.",
+   "tracking": [],
+   "ghost": {
+    "auto": true,
+    "act": false
+   },
+   "words": {
+    "max": 120,
+    "why": "slide 85’s six jobs, opened one by one"
+   },
+   "sources": [
+    "deck s26, s27, s84, s85 and notes"
+   ],
+   "pilotCopy": [
+    "the check of each job (the slide says: a person checks)"
+   ],
+   "coach": {
+    "kind": "idea",
+    "tip": "Which of the six takes most of your time today?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "styles": [
+    "two-columns"
+   ]
+  },
+  {
+   "id": "G4",
+   "chapter": "ch8",
+   "template": "questionTiles",
+   "step": {
+    "verb": "Check",
+    "icon": "check"
+   },
+   "minutes": 3,
+   "instruction": "Does your account do this?",
+   "eyebrow": "Open each question and answer it",
+   "hint": "Answer for the account you work on.",
+   "tiles": [
+    {
+     "n": 1,
+     "question": "Do weeks go by with no post?",
+     "kind": "yesno",
+     "icon": "calendar"
+    },
+    {
+     "n": 2,
+     "question": "Are some photos dark or blurry?",
+     "kind": "yesno",
+     "icon": "eye"
+    },
+    {
+     "n": 3,
+     "question": "Do comments wait for an answer?",
+     "kind": "yesno",
+     "icon": "speech"
+    },
+    {
+     "n": 4,
+     "question": "Is it hard to see who posted it?",
+     "kind": "yesno",
+     "icon": "help-circle"
+    },
+    {
+     "n": 5,
+     "question": "Were any followers bought?",
+     "kind": "yesno",
+     "icon": "users"
+    }
+   ],
+   "closing": {
+    "keyLine": "Each “yes” is one line for next month’s Gantt. All “no”? Keep going."
+   },
+   "tracking": [],
+   "words": {
+    "max": 60,
+    "why": "five questions, one open at a time"
+   },
+   "sources": [
+    "deck s73, s83 and notes"
+   ],
+   "pilotCopy": [
+    "the five questions (slide 83’s mistakes, asked)"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "Bought followers never buy anything, and they pull your numbers down.",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w7.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733209); planning/PHOTOS.md"
+   },
+   "styles": [
+    "five-tiles"
+   ]
+  },
+  {
+   "id": "WB4",
+   "chapter": "ch8",
+   "template": "workbookStop",
+   "step": {
+    "verb": "Workbook",
+    "icon": "workbook"
+   },
+   "minutes": 28,
+   "instruction": "Workbook time · Part 4 of 4",
+   "line": "Make one post in 4:5 size, with the subject in the middle, and save it as a draft. Read a dashboard, then add a month of Instagram to your Gantt, with week one in detail.",
+   "part": 4,
+   "handoff": {
+    "activity": "dm-m7l3-class",
+    "href": "@links.workbook",
+    "newTab": true,
+    "rel": "noopener noreferrer"
+   },
+   "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+   "again": "Closed the tab?",
+   "words": {
+    "max": 60,
+    "why": "the post, the dashboard and the Gantt"
+   },
+   "sources": [
+    "deck s71, s74, s76, s86 and notes",
+    "class page part 4"
+   ],
+   "coach": {
+    "kind": "workbook",
+    "tip": "Week one could be a post, a Tip Tuesday Story, a Reel and a customer’s photo.",
+    "tipDrafted": true
+   },
+   "image": {
+    "src": "assets/img/m7l3/class-practice-page.png",
+    "alt": "The class practice page of this lesson.",
+    "temp": false,
+    "position": "0% 0%",
+    "source": "screenshot of dm-m7l3-class (its first page), 27 Dec 2026",
+    "prompt": null
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w7.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733209); planning/PHOTOS.md"
+   },
+   "ground": {
+    "kind": "blur"
+   }
+  },
+  {
+   "id": "CL",
+   "chapter": "ch8",
+   "template": "closing",
+   "variant": "quote",
+   "step": {
+    "verb": "Read"
+   },
+   "presentation": true,
+   "endOfChapter": true,
+   "instruction": "What to remember",
+   "keyLine": "Instagram moves its buttons often. The ideas stay.",
+   "line": "Make your content your own, and worth sending to a friend. Say what you do in the words people type. Keep a rhythm, and let the numbers change the plan.",
+   "sources": [
+    "deck s87, s90"
+   ],
+   "tracking": [],
+   "coach": {
+    "kind": "idea",
+    "tip": "If you keep one idea from today, which one will it be?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w1.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733201); planning/PHOTOS.md"
+   }
+  },
+  {
+   "id": "HS",
+   "chapter": "ch8",
+   "template": "homeStop",
+   "locked": "homeStop",
+   "step": {
+    "verb": "Homework"
+   },
+   "minutes": 2,
+   "eyebrow": "Home practice · Before Lesson 4",
+   "instruction": "Finish the month",
+   "steps": [
+    "Finish all four weeks of Instagram in your Gantt.",
+    "With the owner’s approval, put the bio, picture and Highlights live.",
+    "Put your keywords in the name field and the bio.",
+    "Write down today’s numbers. They are your starting point."
+   ],
+   "line": "Hand in the Gantt, the live profile, the keyword sheet and the numbers.",
+   "keyLine": "Bring the Gantt, the Reel draft and the proposal to Lesson 4.",
+   "image": {
+    "src": "assets/img/m7l3/home-practice-page.png",
+    "alt": "The home practice page.",
+    "temp": false,
+    "position": "0% 0%",
+    "source": "screenshot of dm-m7l3-home (its first page), 27 Dec 2026",
+    "prompt": null
+   },
+   "handoff": {
+    "activity": "dm-m7l3-home",
+    "href": "@links.homework",
+    "newTab": true,
+    "rel": "noopener noreferrer"
+   },
+   "openFeedback": "Open in a new tab. Then hand in the Gantt, the live profile, the keyword sheet and your numbers.",
+   "words": {
+    "max": 80,
+    "why": "Slide 88’s steps and what to bring (BRD-21)"
+   },
+   "sources": [
+    "deck s88"
+   ],
+   "tracking": [],
+   "coach": {
+    "kind": "workbook",
+    "tip": "Your first Reel is not live yet? Then write “not live yet” next to skip rate.",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "R",
+   "chapter": "ch8",
+   "template": "result",
+   "presentation": true,
+   "step": {
+    "verb": "Finish"
+   },
+   "instruction": "You got {x} of {n} right",
+   "passNote": "Your score: {p} of 100. Pass mark: 70.",
+   "passed": {
+    "chip": "Passed",
+    "text": "You can now plan a month of Instagram that new people can find."
+   },
+   "notPassed": {
+    "chip": "Not passed",
+    "text": "Review what you missed, then go on to your home practice."
+   },
+   "reviewLabel": "Review Chapter {n}",
+   "ringAlt": "{p} of 100",
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/m7l3/w7.jpg",
+    "position": "100% 50%",
+    "temp": false,
+    "place": "left-middle",
+    "source": "Generated for this lesson (Z-Image Turbo, seed 733209); planning/PHOTOS.md"
+   },
+   "tracking": [],
+   "suspend": [
+    "attempt",
+    "lastScore",
+    "passed"
+   ],
+   "sources": [
+    "the kit’s result screen"
+   ],
+   "coach": {
+    "kind": "review",
+    "tip": "Missed one? Open its chapter from the link and read why.",
+    "tipDrafted": true
+   }
+  },
+  {
+   "id": "END",
+   "chapter": "ch8",
+   "template": "end",
+   "step": {
+    "verb": "Finish"
+   },
+   "presentation": true,
+   "instruction": "Lesson complete",
+   "accent": "complete",
+   "passed": {
+    "chip": "Passed"
+   },
+   "notPassed": {
+    "chip": "Not passed"
+   },
+   "homework": {
+    "href": "@links.homework"
+   },
+   "advance": "none",
+   "tracking": [],
+   "photo": {
+    "src": "assets/covers/dm.jpg",
+    "position": "100% 30%",
+    "temp": false,
+    "source": "The course cover (a kit asset since 0.3.9)"
+   },
+   "sources": [
+    "deck s91",
+    "the kit’s end screen"
+   ],
+   "coach": {
+    "kind": "hello",
+    "tip": "Bring the Gantt, the Reel draft and the proposal. Lesson 4 starts from them.",
+    "tipDrafted": true
+   }
+  }
+ ]
+}
