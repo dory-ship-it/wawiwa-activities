@@ -11,8 +11,8 @@
 // On a photo everything stands on photo points (1280 x 720, the photo covering the stage), placed on the photo as it is
 // drawn now, so a ring stays on a face in any window (the kit's voices does the same).
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h, reducedMotion } from '../src/util.js?v=7a909d18';
-import { icon } from '../src/icons.js?v=7a909d18';
+import { h, reducedMotion } from '../src/util.js?v=f6f5e152';
+import { icon, glyph } from '../src/icons.js?v=f6f5e152';
 
 export const still = (ctx) => reducedMotion() || ctx.revisit;
 export const wait = (ctx, ms) => (still(ctx) ? 0 : ms);
@@ -265,8 +265,9 @@ export const gates = {
     const S = ctx.screen, T = ctx.content.table;
     const rounds = [...S.hr.cases.map((c) => ({ ...c, hr: true })), ...S.cards.map((c) => ({ ...c, gate: c.column, right: c.feedback.correct, near: null }))];
     const total = rounds.length, nHr = S.hr.cases.length;
-    let k = ctx.revisit ? total : ctx.flags.get('k') || 0, stopped = false, busy = false, run = 0;
+    let k = ctx.revisit ? 0 : ctx.flags.get('k') || 0, stopped = false, busy = false, run = 0;
     const picks = { ...(ctx.flags.get('picks') || {}) };
+    const sent = sentPicks(ctx) || picks; // attempt id -> the gate the learner closed first
     const Z = scene(ctx, 'gates');
     Z.head.remove();
     const art = s('svg', { class: 'm-gt-art', viewBox: '0 130 800 422', 'aria-hidden': 'true' });
@@ -365,13 +366,22 @@ export const gates = {
       T.columns.forEach((c) => write(c.id, R.hr && ['what', 'type', 'owasp'].includes(c.id) ? R.row[c.id] : ''));
       ctx.need(S.need);
     }
-    if (k >= total) { // a revisit, or a resume after the last attempt: the last gate shut, everything readable
-      k = total - 1; const i = S.options.findIndex((o) => o.id === rounds[k].gate);
+    // coming back: an attempt as it ended, the right gate shut; a scored one the learner missed first says so, their gate crossed
+    function again(focus) {
+      const R = rounds[k], i = S.options.findIndex((o) => o.id === R.gate), w = R.hr ? -1 : S.options.findIndex((o) => o.id === sent[R.id]), missed = w >= 0 && w !== i;
       show(); put(GATES[i].stop, GATES[i].size); paper.dataset.state = 'stopped'; stopped = true;
       glass[i].dataset.shut = 'true'; glass[i].dataset.ok = 'true'; btns[i].tag.dataset.shut = 'true'; btns[i].tag.dataset.ok = 'true';
-      fb.dataset.state = 'right'; fb.replaceChildren(h('p', {}, rounds[k].right), h('p', { class: 'm-gt-end' }, S.end));
-      Z.finish();
-    } else { show(); if (!k) ghostSweep(ctx, 'gates', () => btns.map((b) => b.b)); }
+      if (R.hr) ['guard', 'esc', 'who'].forEach((c) => write(c, R.row[c], false));
+      btns.forEach(({ b, tag }, j) => firstPick(ctx, b, tag, S.shut.replace('{name}', S.options[j].label), S.options[j].label, missed && j === w));
+      const next = k === total - 1 ? null : button(k === nHr - 1 ? S.other.button : S.next, 'm-sc-main m-gt-next', () => { k++; again(true); });
+      if (next) next.dataset.action = 'nextAttempt';
+      fb.dataset.state = missed ? 'try' : 'right';
+      fb.replaceChildren(h('p', {}, ...(missed ? [h('b', {}, ctx.ui.feedback.revealed), ' '] : []), R.right), next || h('p', { class: 'm-gt-end' }, S.end));
+      if (focus) (next || card).focus({ preventScroll: true });
+    }
+    if (ctx.revisit) { card.tabIndex = -1; again(false); Z.finish(); }
+    else if (k >= total) { k = total - 1; again(false); Z.finish(); } // a resume after the last attempt
+    else { show(); if (!k) ghostSweep(ctx, 'gates', () => btns.map((b) => b.b)); }
     return { unmount() { run++; Z.off(); } };
   },
 };
@@ -382,6 +392,10 @@ const SEATS = [
   { x: 172, y: 368, d: 142, bx: 214, by: 282 }, { x: 304, y: 388, d: 116, bx: 330, by: 284 }, { x: 650, y: 388, d: 122, bx: 650, by: 306 },
   { x: 990, y: 384, d: 118, bx: 950, by: 280 }, { x: 1150, y: 366, d: 144, bx: 1060, by: 268 },
 ];
+// coming back: the learner's own first picks, from the sent answer ("a.hier,b.tools", or "1.r1,3.r3"); null when none was sent
+const sentPicks = (ctx, flip = false) => { const a = ctx.firstAnswer?.(ctx.screen.tracking[0].id); return a?.response ? Object.fromEntries(a.response.split(',').map((x) => (flip ? x.split('.').reverse() : x.split('.')))) : null; };
+// the choice they missed with first: a cross before its name
+const firstPick = (ctx, btn, tag, label, name, on) => { tag.dataset.first = String(on); tag.replaceChildren(...(on ? [glyph('g-cross', { size: 20 }), ' '] : []), name); btn.setAttribute('aria-label', on ? `${label}. ${ctx.ui.feedback.wrongPrefix}` : label); };
 export const room = {
   scene: () => 'focus',
   ground: () => ({ kind: 'full' }),
@@ -390,7 +404,7 @@ export const room = {
     const S = ctx.screen, n = S.cards.length;
     const Z = scene(ctx, 'room');
     Z.head.remove();
-    let k = ctx.revisit ? n : ctx.flags.get('k') || 0, solved = false;
+    let k = ctx.revisit ? 0 : ctx.flags.get('k') || 0, solved = false;
     const picks = { ...(ctx.flags.get('picks') || {}) };
     const bubble = h('p', { class: 'm-rm-says', 'aria-live': 'polite', hidden: true });
     const seats = S.people.map((p, i) => {
@@ -401,9 +415,9 @@ export const room = {
       return ring;
     });
     Z.root.append(bubble);
-    const line = h('p', { class: 'm-rm-line' });
+    const line = h('p', { class: 'm-rm-line' }), lead = h('p', {}, S.lead);
     const foot = h('div', { class: 'm-rm-foot' });
-    const card = h('section', { class: 'm-rm-card', 'aria-live': 'polite' }, h('div', { class: 'm-rm-top' }, ctx.zones.instruction, h('p', {}, S.lead)), line, foot);
+    const card = h('section', { class: 'm-rm-card', 'aria-live': 'polite' }, h('div', { class: 'm-rm-top' }, ctx.zones.instruction, lead), line, foot);
     Z.root.append(card);
     const says = (i, text, state) => { const g = SEATS[i]; bubble.hidden = false; bubble.textContent = text; bubble.dataset.state = state; bubble.dataset.seat = String(i); Z.pin(bubble, g.bx, g.by); bubble.dataset.play = 'false'; void bubble.offsetWidth; bubble.dataset.play = String(!still(ctx)); };
     function ask(i) {
@@ -432,11 +446,21 @@ export const room = {
       card.dataset.play = 'false'; void card.offsetWidth; card.dataset.play = String(!still(ctx));
       ctx.need(S.need);
     }
-    if (k >= n) {
-      k = n - 1; show(); solved = true;
-      const i = S.people.findIndex((p) => p.id === S.cards[k].who); seats[i].dataset.state = 'right'; says(i, `${S.mine} ${S.cards[k].ask}`, 'right');
-      foot.replaceChildren(h('b', { class: 'm-rm-end' }, S.end)); Z.finish();
-    } else { show(); if (!k) ghostSweep(ctx, 'room', () => seats); }
+    // coming back: a sentence as it ended, the right person lit; one the learner missed first says so, their person crossed
+    const sent = sentPicks(ctx, true) || picks; // sentence -> the person asked first
+    function again(focus) {
+      const L = S.cards[k], i = S.people.findIndex((p) => p.id === L.who), w = S.people.findIndex((p) => String(p.n) === String(sent[L.column])), missed = w >= 0 && w !== i;
+      show(); solved = true; seats[i].dataset.state = 'right'; says(i, `${S.mine} ${L.ask}`, 'right');
+      seats.forEach((x, j) => firstPick(ctx, x, x.querySelector('.m-rm-tag'), S.people[j].name, S.people[j].name, missed && j === w));
+      const next = k === n - 1 ? null : button(S.next, 'm-sc-main', () => { k++; again(true); });
+      if (next) next.dataset.action = 'nextLine';
+      lead.textContent = missed ? ctx.ui.feedback.revealed : S.lead; lead.dataset.first = String(missed); // (in the lead's place: the card keeps its height)
+      foot.replaceChildren(next || h('b', { class: 'm-rm-end' }, S.end));
+      if (focus) (next || card).focus({ preventScroll: true });
+    }
+    if (ctx.revisit) { card.tabIndex = -1; again(false); Z.finish(); }
+    else if (k >= n) { k = n - 1; again(false); Z.finish(); } // a resume after the last sentence
+    else { show(); if (!k) ghostSweep(ctx, 'room', () => seats); }
     return { unmount: Z.off };
   },
 };

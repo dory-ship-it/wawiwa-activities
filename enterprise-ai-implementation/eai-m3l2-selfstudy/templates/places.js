@@ -11,9 +11,9 @@
 //   signForm (F1)     the approval form that stops a lone signature.
 // They stand on the shared parts of templates/scenes.js (the heading, the photo points, the picture in a card). Every drag has a key and a click way.
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h } from '../src/util.js?v=7a909d18';
-import { icon } from '../src/icons.js?v=7a909d18';
-import { scene, button, still_, still, wait, goOn, sweepSteps, ghostSweep, ghostPoint, svg as s } from './scenes.js?v=7a909d18';
+import { h } from '../src/util.js?v=f6f5e152';
+import { icon } from '../src/icons.js?v=f6f5e152';
+import { scene, button, still_, still, wait, goOn, sweepSteps, ghostSweep, ghostPoint, svg as s } from './scenes.js?v=f6f5e152';
 
 const letter = (i) => 'abcdefgh'[i];
 const later = (ctx, user, ms, fn) => setTimeout(fn, user ? wait(ctx, ms) : 0);
@@ -107,7 +107,7 @@ export const stampIt = {
   mount(ctx) {
     const S = ctx.screen, ui = ctx.ui, n = S.situations.length;
     const Z = scene(ctx, 'stamp-it', { action: S.lead });
-    let k = ctx.revisit ? n : ctx.flags.get('k') || 0, pick = -1, solved = false;
+    let k = ctx.revisit ? 0 : ctx.flags.get('k') || 0, pick = -1, solved = false;
     const page = h('section', { class: 'm-si-page', 'aria-live': 'polite' }), ink = h('p', { class: 'm-si-ink', hidden: true }), old = h('p', { class: 'm-si-ink m-si-old', hidden: true });
     const chat = h('div', { class: 'm-si-chat' });
     const phone = h('section', { class: 'm-si-phone', 'aria-label': S.phone }, still_(S.picture, 'm-si-hand'), h('div', { class: 'm-si-glass' }, h('p', { class: 'm-si-who' }, icon('speech', { size: 20 }), h('span', {}, S.phone)), chat, h('i', { class: 'm-si-type', 'aria-hidden': 'true' })));
@@ -136,7 +136,7 @@ export const stampIt = {
       inkOf(o, o.correct ? 'right' : 'wrong'); ink.dataset.play = String(!!user);
       if (!o.correct) later(ctx, user, 900, () => { if (S.situations[k] === x) { old.hidden = false; old.textContent = o.label; old.dataset.id = o.id; inkOf(right, 'right'); ink.dataset.play = 'false'; void ink.offsetWidth; ink.dataset.play = String(!!user); } });
       fb.hidden = false; fb.dataset.state = o.correct ? 'right' : 'wrong'; fb.dataset.play = String(!!user);
-      const next = last ? null : button(ui.buttons.nextSituation, 'm-sc-main', (e) => { k++; show(true, e); }, null);
+      const next = last ? null : button(ui.buttons.nextSituation, 'm-sc-main', (e) => { k++; if (ctx.revisit) again(true); else show(true, e); }, null);
       if (next) next.dataset.action = 'nextSituation';
       fb.replaceChildren(h('p', {}, ...verdict(ui, o.correct, o.feedback)), ...(next ? [next] : []));
       if (last) Z.finish(user); else if (user) next.focus({ preventScroll: true });
@@ -152,7 +152,14 @@ export const stampIt = {
       if (user) goOn(e, page, stamps.firstChild);
       ctx.need(S.need);
     }
-    if (k >= n) { k = n - 1; show(false); solve(S.situations[k].options.find((o) => o.correct), false); } else show(false);
+    // coming back: from the first one, each with the learner's own stamp
+    function again(focus) {
+      const x = S.situations[k], a = ctx.firstAnswer?.(x.trackingId);
+      show(false); solve(x.options.find((o, i) => letter(i) === a?.response) || x.options.find((o) => o.correct), false);
+      if (focus) { const next = fb.querySelector('button'); if (next) next.focus({ preventScroll: true }); else ctx.unlockNext({ focus: true }); }
+    }
+    if (ctx.revisit) { again(false); ctx.unlockNext({ focus: false }); }
+    else if (k >= n) { k = n - 1; again(false); } else show(false);
     // the hand shows the way once: along the two stamps (never over the words to compare)
     if (!ctx.revisit && k === 0) ctx.ghost({ type: 'stamp', steps: () => [...sweepSteps([...stamps.children])], restore: () => {} });
     return { unmount: Z.off };
@@ -202,7 +209,10 @@ export const liveChat = {
       fb.replaceChildren(h('p', {}, ...verdict(ui, o.correct, o.feedback)));
       Z.finish(user);
     }
-    if (ctx.revisit) { pick = S.options.findIndex((o) => o.correct); post(false); } else { ctx.need(S.need); ghostSweep(ctx, 'reply', () => [...drafts.children], [send]); }
+    if (ctx.revisit) { // coming back: the reply the learner sent
+      const a = ctx.firstAnswer?.(S.tracking[0].id), own = S.options.findIndex((o, i) => letter(i) === a?.response);
+      pick = own >= 0 ? own : S.options.findIndex((o) => o.correct); post(false);
+    } else { ctx.need(S.need); ghostSweep(ctx, 'reply', () => [...drafts.children], [send]); }
     return { unmount: Z.off };
   },
 };

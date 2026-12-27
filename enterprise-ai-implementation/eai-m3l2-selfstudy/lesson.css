@@ -963,3 +963,8 @@ select.m-st-in { padding: 7px 2px 7px 6px; font-size: 14px; text-overflow: ellip
 .m-tc-facts { gap: 8px; } .m-tc-facts div { padding: 7px 16px 8px; }
 .m-tc-win[data-play="true"] .m-tc-facts div:nth-child(4) { animation-delay: .36s; }
 .m-rc-under .m-rc-tag { flex: none; } /* F6: the longer lines beside it never break the label */
+
+/* coming back (F4, F5): the choice the learner missed with first keeps a cross before its name */
+.m-gt-tag[data-first="true"], .m-rm-tag[data-first="true"] { display: block; width: max-content; max-width: none; white-space: nowrap; }
+.m-gt-tag[data-first="true"] svg, .m-rm-tag[data-first="true"] svg { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin: 0 -2px 0 -5px; }
+.m-rm-top p[data-first="true"] { font-weight: 800; color: var(--wl-ink); }

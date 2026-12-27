@@ -7,12 +7,12 @@
 // The scenes with a place of their own are in templates/scenes.js (A1, B1, E1, F4, F5, F6) and templates/places.js (O3, A2, A3, C2, C2b, D2, E3, F1).
 // Words: every string is in the content (screen fields); motion stops with prefers-reduced-motion and on a revisit.
 
-import { h, reducedMotion } from '../src/util.js?v=7a909d18';
-import { icon } from '../src/icons.js?v=7a909d18';
-import { cfg } from '../src/config.js?v=7a909d18';
-import { buildContext, caseLabels } from '../src/coach/live.js?v=7a909d18';
-import { scene, ghostPoint } from './scenes.js?v=7a909d18';
-import { frame } from '../src/templates/stage.js?v=7a909d18';
+import { h, reducedMotion } from '../src/util.js?v=f6f5e152';
+import { icon } from '../src/icons.js?v=f6f5e152';
+import { cfg } from '../src/config.js?v=f6f5e152';
+import { buildContext, caseLabels } from '../src/coach/live.js?v=f6f5e152';
+import { scene, ghostPoint } from './scenes.js?v=f6f5e152';
+import { frame } from '../src/templates/stage.js?v=f6f5e152';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 
@@ -58,7 +58,7 @@ export const bringLeave = {
 // the lesson, what is still to add, and a box to write in; then the checklist before submitting (slide 40). Word opens
 // this HTML as a document in Print Layout; the learner edits it, saves it, and hands it in (or saves it as a PDF).
 // downloadCard(ctx) is used by H2 (the card's "Download my card", through the kit's registerCardFile) and by H3.
-import { registerCardFile } from '../src/templates/caseCard.js?v=7a909d18';
+import { registerCardFile } from '../src/templates/caseCard.js?v=f6f5e152';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function downloadCard(ctx) {
   const C = ctx.content.card, F = ctx.content.cardFile || {};
@@ -141,8 +141,8 @@ export const switches = {
 // them; it follows the pointer and scratches the foil away (a drag), and a click or Enter on a card sends the coin over it.
 // Once half of the foil is gone the rest falls away, the card shows its guardrail, and the shared game opens its card. With
 // prefers-reduced-motion the foil goes at once. The kit's revealGame owns the items, keys, cards, summary and flags.
-import { registerMechanic } from '../src/templates/revealGame.js?v=7a909d18';
-import { registerMedia } from '../src/media.js?v=7a909d18';
+import { registerMechanic } from '../src/templates/revealGame.js?v=f6f5e152';
+import { registerMedia } from '../src/media.js?v=f6f5e152';
 const SW = 1232, SH = 552, CW = 134, CH = 188, COIN = 33, REST = { x: 616, y: 484 };
 const scratch = {
   size: { w: SW, h: SH },
