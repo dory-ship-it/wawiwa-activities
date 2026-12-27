@@ -93,6 +93,21 @@ A `neutral` entry never counts (`tools/check.mjs` fails if one is marked scored)
 least one scored question. Older options the EAI pilot still uses: `completion.scoredScreens` (count only
 those screens), `completion.pointsPerItem` (points per right answer, capped at 100), `completion.retake`.
 
+### The score line (kit 0.3.36, `src/scoreline.js`, INT-23)
+
+Every graded screen says before the first answer whether it counts and how many tries it gives, in one place: the head's top
+right ("Counts · 2 tries", "Practice, not scored"), one short line at a readable size. The engine draws it from `tracking` and the lesson's score; there is nothing to
+write. It turns to "1 try left" after a first wrong Check and goes once the screen is answered; a return has none.
+- Write no small label that says the same ("Practice", "Scored", "Not scored"): the kit takes it out where it draws the line. Keep one small label at most
+  in the head, the example's name.
+- A placement type (sortDeck, flags, highlight, bpmn `label`, decision `fields`) says 2 tries, every other graded type 1 try,
+  for each question it asks. Neutral screens have no line. `notScored: true` says "Practice, not scored" on any screen.
+- `scoreNote`, `scoreLeft`: the screen's own words instead of the kit's. `scoreLine: false`: no line.
+- A type of the lesson's own: give the screen `scoreTries` (1, 2 or "each") and the kit draws the same line; a two-Check type
+  calls `ctx.triesLeft?.()` in its first wrong Check. `check` warns when a scored one has nothing (INT-23).
+- A screen whose own text already says it ("in your score", "not scored", "one try"...) never gets a second line.
+- The words: `ui.score`, `ui.notScored`.
+
 ### Word budgets (`src/review/words.js`)
 
 - Practice screen (anything answered or filled in): at most 35 words on screen, answer options not counted.
@@ -478,7 +493,8 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   be picked up and moved again; Check (kit 0.2.3: at the bottom, centred between Previous and Next, as on every
   two-Check screen) is locked until every card is placed ("Place every card to continue"). The first Check (kit
   0.2.3): the right ones stay with their tag, the wrong cards go back to the deck ("1 of 2"; nothing says where they
-  belong; `ui.feedback.wrongBack`); Check locks until they are placed again. The second Check moves every card to its
+  belong). Kit 0.3.36: the card on top shows its `hint` ("Not quite. Try again." and what to look at), changing with the card;
+  a card with none keeps `ui.feedback.wrongBack`. Check locks until they are placed again. The second Check moves every card to its
   right pile (dashed, its why on click) and the feedback card says why. Kit 0.3.4 (as 0.2.10): the deck right under the
   head, then the feedback card's place (kept for the tallest feedback card the screen can show, so the piles stay still
   when a Check fills it), then the piles (176 px high), 14 px apart, top-anchored; once the deck is empty the feedback
@@ -488,8 +504,9 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Crack: sort items into categories > sortDeck.
 - Profiles: eai, dm.
 - Fields: `columns`* `[{ id, label, sub, icon, kind, width }]` (`kind`: `good` or `poor` tints), `cards`*
-  `[{ id or n, text, column, tag, feedback: { correct, wrong, <columnId> } }]` (`tag`: why, shown on a card judged
-  right), `band` (the head's action line under the h1), `context` (kit 0.3.0: the tag above the h1), `mode: "instant"` (0.1.0's per-drop judging, a card wrong twice
+  `[{ id or n, text, column, tag, hint, feedback: { correct, wrong, <columnId> } }]` (`tag`: why, shown on a card judged
+  right; `hint`: shown before the last try, so it never names the pile: at most 20 words, what to look at; `feedback` waits for the last
+  Check), `band` (the head's action line under the h1), `context` (kit 0.3.0: the tag above the h1), `mode: "instant"` (0.1.0's per-drop judging, a card wrong twice
   moved to its pile; `check` warns), `hint`, `ghost`, `tracking`* (one entry). `feedbackBottom` is no longer read.
 - Kind: Graded `matching`: the FINAL piles at the deciding Check, `"1.value,2.insight"`, sent once (mode instant:
   each card's first pile, and one retry with the final piles). Scored-capable. Words: 35 (cards not counted). EAI profile option: `tree-glow`.
@@ -535,7 +552,8 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Profiles: eai, dm.
 - Fields: `flags`* `[{ id, code, text, target, feedback: { <step>, other } }]`, `feedbackCorrect`*, `hint`,
   `flagLabel` (name when a flag has no text), `dragHelp` (a key of `ui.drag`), `ghost`, `tracking`*.
-  - map: `map`* `[{ n, title, text, correct, feedback }]`, `context`.
+  - map: `map`* `[{ n, title, text, correct, feedback }]`, `context`, `wrongBack` (kit 0.3.36: the line after a first wrong Check, for
+     cards that are clicked: "The wrong ones were cleared. Choose again, then Check.").
   - line: `line`* `[{ n, text, icon }]`, `instructionEnd` (the h1 once Start is placed), `pair` `[{ label, text,
     tone }]` (two cards; kit 0.3.0: at the top of the body region, under the head), `lead` (the head's action line).
   - Kit 0.3.0, the stage frame: `context` is the tag above the h1; the count and "Show me how" sit in the head's right slot.
@@ -1029,7 +1047,8 @@ Their look is in the Implementor profile (`profiles/eai.css`); a DM lesson that 
 - Fields: `photo`* (the scene), `people`* `[{ id, name, role, tag: [x, y], head: [x, y], ring }]` (points on the photo
   in a 1280 x 720 frame), `lines`* `[{ who, text, audio, role, bubble: [x, y], tail, feedback: { correct, wrong } }]`,
   `roles`* `{ <roleId>: label }` (two or more), `nextVoice`*, `pitchButton`*, `pitch`* `{ instruction, note, before,
-  mid, after, blanks: [{ id, answer, label }], feedback: { correct, wrong } }`, `hint`.
+  mid, after, blanks: [{ id, answer, label }], feedback: { correct, wrong } }`, `hint`, `sound` `{ play, stop }` (kit 0.3.36:
+  the bubble's one button is a play or a stop icon with no word on it; these are its names for a screen reader).
 - Kind: Graded: `tracking[0]` one `matching` for the lines ("1.pain,2.funds,..."), `tracking[1]` the sentence. Words: 35.
 - Crack: sort people or what they say (roles, stakeholders, objections) > voices.
 - Used: EAI M2 L3 G1.
@@ -1075,8 +1094,8 @@ Their look is in the Implementor profile (`profiles/eai.css`); a DM lesson that 
 #### result
 - For: the lesson's score (DECISIONS.md Option 1; kit 0.2.0): a ring with the score, the pass mark as a tick, the
   heading, the pass-mark line, Passed / Not passed and a line, then ONE ROW PER CHAPTER with missed scored questions
-  ("Chapter 3 · HR demo" over "2 missed", "Review Chapter 3": it opens the chapter's first screen with "Back to
-  the check"). Works with or without a final check. Passed = the score at or over the pass mark. No retake button,
+  ("Chapter 3 · HR demo" over "2 missed", "Review Chapter 3": kit 0.3.36, it opens the first question missed there, with the learner's own answer, and "Back to
+  the check"; the chapter's first screen when the miss is in the final check). Works with or without a final check. Passed = the score at or over the pass mark. No retake button,
   no retake icon (`completion.retake` true brings "Retake now" back: the EAI pilot's older rule).
 - Crack: the score at the end (a frame screen) > result.
 - Profiles: eai, dm.

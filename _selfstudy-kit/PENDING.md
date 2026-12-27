@@ -3,37 +3,16 @@
 Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, then delete the line.
 (Kit 0.3.6, 13 Dec 2026, applied the seven gaps EAI M3 L1 reported: see CHANGELOG 0.3.6.)
 
-- **NEXT PASS, FIRST: the score and tries line** (INT-23; Noy's notes on EAI M4 L4, 27 Dec 2026: "tries? counted?"). Every working type
-  says before the first answer whether it counts and how many tries it gives, in one fixed place: top right of the head. Model: EAI M4 L4
-  C3 (`scoreNote`, `scoreLeft` in its content JSON). Today zones.setAttempts shows "Attempt i of n" only where a type calls it, and
-  nothing says that a screen counts. Put it in the kit's head from the tracking data, with a check that a scored screen has it.
-- (For the next line: several lessons' `feedback.wrong` names the right pile, "the CISO's question", so it cannot show before the second try; it needs its own hint text.)
-- **NEXT PASS, with it: sortDeck says why a card went back** (student agent on EAI M3 L2 E4, 27 Dec 2026). After the first Check the
-  strip says only `ui.feedback.wrongBack`; the learner tries again with no clue. Show the reason of the card on top of the deck
-  (`c.feedback.wrong`, changing with the card), sortdeck.js about line 275; tallestStrip already measures the cards' lines, so add the
-  verdict "Try again" with each `wrong` line there.
-- **NEXT PASS, with it: gaps the student agent found in DM M6 L2** (kit 0.3.31, reported 27 Dec 2026; confirm each in the code first):
-  1. and 2. done in kit 0.3.33 (the learner's own answer on a revisit; the line of the wrong pick).
-  2b. EAI M4 L3, 27 Dec: flags map says "went back, place it again" though cards are clicked; moduleMap's last station may read
-     "undefined" to a screen reader (not reproduced); caseCard's answer boxes show three lines, with no counter; the menu estimate gave
-     105 minutes where 65 is right (the lesson set its own chapter minutes).
+- Left from the 0.3.36 pass (27 Dec 2026; the rest of the "NEXT PASS" gaps are done, see CHANGELOG 0.3.36):
+  1. Chapter opener: the turquoise icon discs look pressable (DM M6 L2). A design decision: they are the approved look of every opener.
+  2. The menu estimate gave 105 minutes where 65 is right (EAI M4 L3 set its own chapter minutes): not looked into yet.
   3. End screen, "Lesson complete" beside "Not passed": NOT a gap. Noy, 27 Dec 2026: "leave it as it is" (BRD-10 stands).
-  4. sortDeck: after a first wrong Check the example line under each pile disappears.
-  5. Goals screen: opened goals get no tick. Chapter opener: the icon discs look pressable.
-- **NEXT PASS, with it: a check that the answer does not give itself away** (6 student reports, 27 Dec 2026). check-rules warns when,
-  over a lesson's scored single-choice questions, the right option is the longest in more than half, or sits in the same place in more
-  than half. Also warn on a wrong option with no reason of its own.
 - From the sweep of Noy's notes in the lesson sessions (13 Dec 2026; full table in the manager's notes):
   (1) and (2) done in kit 0.3.10 (caseCard, LAY-38). EAI M2 L3 moves its card to caseCard at its next pass (its cardsPdf.js through registerCardFile, its tenCards through cardDoc from the kit);
   (3) an invisible layer over a button (M3 L1 O2) passed every test: in lib.mjs, for every visible button of a state,
   `elementFromPoint` at its centre must be the button or inside it (CRK-22).
-- **NEXT PASS, with it: "Review Chapter N" opens the first missed question of that chapter**, not the chapter's opener (student agent on EAI M4 L4,
-  27 Dec 2026). Since 0.3.33 that question shows the learner's own answer, so the link can finally lead to what they missed.
-- From the finished lessons (27 Dec 2026): walk-wrong cannot fill the writing screens of EAI M2 L3 E4, M2 L5 G2 and M3 L2 C3, so it never reaches
-  the end there (a gap of the test; the test-revisit of all three passes). dataTable, DM M2 L2 S30: on a return the side card runs under Next.
-- **NEXT PASS, with it: voices gets one button, a play or a stop icon, no word on it** (Noy on EAI M4 L3 B4, 27 Dec 2026; today the button only starts
-  the line again). Model: `export const voices` in eai-m4l3-selfstudy/templates/m4l3.js, which wraps the kit's type; once the kit has it the
-  lesson drops the wrap. The words in `screen.sound.play` / `.stop` go to the screen reader only.
+- walk-wrong passes over a lesson's own types and the writing screens it cannot unlock (0.3.36); real wrong answers there need a handler from the lesson.
+- From the finished lessons (27 Dec 2026): dataTable, DM M2 L2 S30: on a return the side card runs under Next.
 - voices: check:overflow reports an overlap on EAI M2 L5 D2 (the voices type), known and left at the lesson's release (13 Dec 2026): look at it with M2 L5's D2 state; fix in the type or add a by-design exception with its reason.
 - **NEXT PASS too: DM M4 L1 round-2 sketches Noy APPROVED, 14 Dec 2026** (dm-m4l1-selfstudy\planning\sketches\sketch2.html,
   shots b0a, b0b, b1a, o3n):

@@ -278,6 +278,7 @@ function labelTask(ctx) {
       // (the feedback strip, a live region, says what to do)
       wrong.forEach((x) => unplace(x));
       zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
+      ctx.triesLeft?.();
       sync();
       inTray()[0]?.focus({ preventScroll: true });
       return;

@@ -308,6 +308,7 @@ export const highlight = {
       });
       hand = wrong[0].id;
       const redo = fmt(HL.again, { names: names(wrong.map((m) => m.id)) });
+      ctx.triesLeft?.();
       zones.setFeedback({ state: 'wrong', text: right.length ? `${fmt(HL.kept, { n: right.length })} ${redo}` : redo });
       sync();
       pens.find((p) => p.dataset.mk === hand)?.focus();

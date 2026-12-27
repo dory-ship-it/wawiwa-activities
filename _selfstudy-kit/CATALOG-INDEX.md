@@ -13,6 +13,8 @@ only once you consider it (fields, conditions, rules). Section headings are CATA
 
 ### The scoring rule
 
+### The score line (kit 0.3.36, `src/scoreline.js`, INT-23)
+
 ### Word budgets (`src/review/words.js`)
 
 ### The frame every type shares (kit 0.3.0, finished in 0.3.1)

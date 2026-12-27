@@ -6,6 +6,10 @@
 //   BRD-14 more than 2 screens in a row with no photo, film or podcast (warn)
 //   BRD-15 two choice screens in a row (warn)
 //   BRD-13 two screens of the same type in a row (warn)
+//   INT-23 a scored screen on the lesson's own type that does not say it counts, or how many tries (warn, kit 0.3.36)
+//   INT-25 the answer gives itself away: over the scored one-answer questions the right option is clearly the longest, or
+//          in the same place, in more than half; a wrong option with no reason of its own; a sort card's hint that names
+//          the pile (warn, kit 0.3.36)
 //   INT-16 no adaptive screens and no written reason, lesson.personalPath (warn, kit 0.3.34)
 //   BRD-07 the module map tags a trainer lesson (fail), or its heading names the lesson's format (warn, kit 0.3.34)
 //   BRD-25 the flat blue ground, and more than two "read the boxes" screens in a lesson (warn, kit 0.3.25)
@@ -27,6 +31,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { createHash } from 'node:crypto';
+import { saysItself } from '../src/scoreline.js';
 
 // types that only present (CATALOG "presenting types", plus the kit's media and frame types)
 export const PRESENTING = new Set(['title', 'moduleMap', 'goals', 'opener', 'deliverable', 'concept', 'keyParts', 'keyColumns', 'video',
@@ -73,6 +78,25 @@ export function shownPhoto(s, chapters) {
 const hasFilm = (s) => FILM.has(s.template) || !!s.media?.src || !!s.call?.media;
 const isChoice = (s) => (s.tracking || []).some((t) => t.type === 'choice') && !PLACEMENT.has(s.template) && s.template !== 'check';
 const isScored = (s) => (s.tracking || []).some((t) => t.scored) || (s.stops || []).some((st) => st.tracking?.scored);
+// every scored one-answer question of a screen: { at, options: [{ label, correct, reason }], sorts }. sorts: the same options
+// in every round (sorting into kinds), where neither the length nor the place says anything
+export function oneAnswer(s) {
+  const T = new Map([...(s.tracking || []), ...(s.stops || []).map((x) => x.tracking)].filter(Boolean).map((t) => [t.id, t]));
+  const scored = (id) => { const t = T.get(id); return !!t && t.scored === true && t.type === 'choice' && t.result !== 'neutral'; };
+  const read = (at, options, right, reasons) => {
+    const list = (options || []).filter((o) => o && typeof o === 'object').map((o) => {
+      const why = reasons?.[o.id] ?? o.feedback;
+      return { label: strip(o.label ?? o.text), correct: right !== undefined ? String(o.id) === String(right) : o.correct === true, reason: strip(typeof why === 'string' ? why : why?.wrong) };
+    });
+    return list.length > 1 && list.filter((o) => o.correct).length === 1 && list.every((o) => o.label) ? { at, options: list } : null;
+  };
+  const out = [s.situations, s.items, s.rounds].filter(Array.isArray).flat().filter((x) => x && scored(x.trackingId))
+    .map((x) => read(`${s.id} ${x.id || x.trackingId}`, x.options || s.options, x.correct, x.feedback)).filter(Boolean);
+  if (out.length > 1 && new Set(out.map((q) => q.options.map((o) => o.label).join('|'))).size === 1) out.forEach((q) => { q.sorts = true; });
+  for (const st of s.stops || []) { const q = scored(st.tracking?.id) && read(`${s.id} ${st.id}`, st.options); if (q) out.push(q); }
+  if (!out.length && s.tracking?.length === 1 && scored(s.tracking[0].id) && !s.select) { const q = read(s.id, s.options); if (q) out.push(q); }
+  return out;
+}
 export const isInteractive = (s) => !s.presentation && !PRESENTING.has(s.template);
 // the line that sets the task's scene: any of these content fields (CATALOG: context, lead, intro, stage.top, band,
 // a situation's or case's own text, a case file's facts)
@@ -190,6 +214,25 @@ export function lintContent({ ROOT, KIT, content }) {
   if (noTaught.length) add('warn', 'INT-11', `${noTaught.length} of ${scoredScreens.length} scored screens name no taughtBy (the earlier screen that taught it): ${noTaught.join(', ')}. New field: a warning until the lessons carry it`);
   if (badTaught.length) add('warn', 'INT-11', `taughtBy must name an earlier screen of the slice: ${badTaught.join('; ')}`);
 
+  /* INT-25 (six student reports, 27 Dec 2026): who knows nothing must not find the right answer by its look */
+  const asked = slice.flatMap(oneAnswer), free = asked.filter((q) => !q.sorts);
+  if (free.length >= 4) {
+    const long = free.filter((q) => {
+      const n = q.options.find((o) => o.correct).label.length, m = Math.max(...q.options.filter((o) => !o.correct).map((o) => o.label.length));
+      return n >= m * 1.2 && n - m >= 6;
+    });
+    if (long.length * 2 > free.length) add('warn', 'INT-25', `the right answer is clearly the longest in ${long.length} of ${free.length} scored questions: ${long.map((q) => q.at).join(', ')}: shorten it, or give the wrong ones the same detail`);
+    const place = new Map();
+    for (const q of free) { const i = q.options.findIndex((o) => o.correct); place.set(i, [...(place.get(i) || []), q.at]); }
+    for (const [i, at] of place) if (at.length * 2 > free.length) add('warn', 'INT-25', `the right answer is option ${i + 1} in ${at.length} of ${free.length} scored questions: ${at.join(', ')}: move it in some of them`);
+  }
+  const mute = asked.map((q) => [q.at, q.options.filter((o) => !o.correct && (!o.reason || q.options.some((p) => p !== o && p.reason === o.reason))).length]).filter(([, n]) => n);
+  if (mute.length) add('warn', 'INT-25', `wrong options with no reason of their own (none, or another option's line): ${mute.map(([at, n]) => `${at} (${n})`).join(', ')}`);
+  const told = slice.filter((s) => s.template === 'sortDeck').flatMap((s) => (s.cards || [])
+    .filter((c) => c.hint && (s.columns || []).some((p) => p.label && strip(c.hint).toLowerCase().includes(strip(p.label).toLowerCase())))
+    .map((c) => `${s.id} "${strip(c.text).slice(0, 40)}"`));
+  if (told.length) add('warn', 'INT-25', `a sort card's hint names a pile, before the last try: ${told.join(', ')}: say what to look at, not where it goes`);
+
   /* INT-16 (Noy, 27 Dec 2026: "make sure every lesson checks whether a personal path fits it"; EAI M4 L5 had never decided) */
   if (!JSON.stringify(content.screens).includes('"variants":') && !content.lesson.personalPath)
     add('warn', 'INT-16', 'no personal path, and no reason written: decide it on the board, then lesson.personalPath "none: <why>"');
@@ -291,6 +334,10 @@ export function lintContent({ ROOT, KIT, content }) {
     const src = existsSync(join(ROOT, rel)) ? readFileSync(join(ROOT, rel), 'utf8') : '';
     for (const part of src.split(/^export /m)) { const n = part.match(/^(?:const|function) (\w+)/)?.[1]; if (n && /ghost/i.test(part)) codeWithHand.add(n); }
   }
+  /* INT-23 (kit 0.3.36): the kit's types say by themselves whether they count and how many tries (src/scoreline.js); a type of
+     the lesson's own says it in the content: scoreTries, scoreNote, or a line of its own */
+  const quiet = ownScreens.filter((s) => isScored(s) && !s.scoreNote && !s.scoreTries && !saysItself(JSON.stringify({ ...s, coach: 0, sources: 0, tracking: 0 }))).map((s) => `${s.id} (${s.template})`);
+  if (quiet.length) add('warn', 'INT-23', `${quiet.length} scored screen(s) on the lesson's own types do not say that they count, or how many tries they give: ${quiet.join(', ')}: give each scoreTries (1, 2 or "each"), and the kit draws the line`);
   const noHand = ownScreens.filter((s) => isInteractive(s) && !s.ghost && !codeWithHand.has(s.template)).map((s) => `${s.id} (${s.template})`);
   if (noHand.length) add('fail', 'INT-08', `${noHand.length} working screen(s) on the lesson's own types have no demo hand: ${noHand.join(', ')}: give each a ghost, or ghost.obvious true where the first move is plain at a glance`);
     const loadedTemplates = new Set([...(KIT.templates || []).map((p) => basename(p).replace(/\.m?js$/, '')), ...files(join(ROOT, 'templates')),

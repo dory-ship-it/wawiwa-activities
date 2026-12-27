@@ -86,7 +86,7 @@ export const moduleMap = {
         h('span', { class: 'w-map-labels' }, h('b', { class: 'w-map-kicker' }, st.kicker), st.title ? h('span', { class: 'w-map-title' }, st.title) : null,
           // kit 0.3.1: the station's format in the course's own word ("Self-study", "With the trainer"), a small tag
           st.format ? h('span', { class: 'w-map-format' }, st.format) : null),
-        h('span', { class: 'w-sr-only' }, ', ' + mm.status[st.status]));
+        h('span', { class: 'w-sr-only' }, ', ' + (mm.status[st.status] || mm.status.next))); // (kit 0.3.36: a status the ui does not name, such as "later", was read as "undefined")
       tab.style.left = i * PITCH + 'px';
       tab.style.width = STATION_W + 'px';
       return { st, tab, disc };
@@ -175,9 +175,14 @@ export const goals = {
     const panelText = h('p', { class: 'w-map-panel-text' });
     const panel = h('section', { class: 'w-map-panel w-goal-panel', id: panelId, role: 'tabpanel', tabindex: '0' }, caret, panelText);
     const tiles = screen.goals.map((g, i) => h('button', { class: 'w-goal', type: 'button', role: 'tab', id: 'w-goal-tab-' + g.id, 'aria-selected': 'false', 'aria-controls': panelId, tabindex: '-1', dataset: { goal: g.id } },
-      h('span', { class: 'w-goal-num', 'aria-hidden': 'true' }, String(i + 1)), h('b', { class: 'w-goal-label' }, g.label)));
+      h('span', { class: 'w-goal-num', 'aria-hidden': 'true' }, String(i + 1), h('span', { class: 'w-goal-tick' }, glyph('g-check-b', { size: 10 }))), h('b', { class: 'w-goal-label' }, g.label), h('span', { class: 'w-sr-only' })));
+    // kit 0.3.36 (DM M6 L2): from the learner's first click, a goal they have opened carries a small tick
+    const seen = new Set();
+    const tick = (i) => { [openAt, i].forEach((j) => { if (seen.has(j)) return; seen.add(j); tiles[j].dataset.seen = 'true'; tiles[j].lastChild.textContent = ', ' + ctx.ui.rail.stepStatus.done; }); };
+    let openAt = 0;
     const list = h('div', { class: 'w-goals', role: 'tablist', 'aria-labelledby': 'w-instruction' }, tiles);
     function open(i, focus = false) {
+      openAt = i;
       tiles.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
       panel.setAttribute('aria-labelledby', tiles[i].id);
       panel.dataset.goal = screen.goals[i].id;
@@ -197,7 +202,7 @@ export const goals = {
       tiles[k].focus();
     });
     list.addEventListener('focusout', (e) => { if (!list.contains(e.relatedTarget)) tiles.forEach((t) => { t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1; }); });
-    tiles.forEach((t, i) => t.addEventListener('click', () => open(i)));
+    tiles.forEach((t, i) => t.addEventListener('click', () => { tick(i); open(i); }));
     const deliverable = h('section', { class: 'w-deliverable', 'aria-label': d.label || null },
       h('span', { class: 'w-deliverable-icon' }, glyph(d.icon || 'write', { size: 28.16 })),
       h('p', { class: 'w-deliverable-text' }, d.label ? h('span', { class: 'w-sr-only' }, d.label + ': ') : null,

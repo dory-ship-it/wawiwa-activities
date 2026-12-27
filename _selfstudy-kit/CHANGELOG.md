@@ -1,5 +1,30 @@
 # Kit changelog
 
+## 0.3.36, 27 Dec 2026: every scored screen says that it counts and how many tries it gives
+
+1. **The score line** (INT-23; Noy on EAI M4 L4: "tries? counted?"). Every graded screen says at the head's top right, before the first
+   answer, "Counts · 2 tries" or "Practice, not scored"; after a first wrong Check, "1 try left"; it goes once the screen is answered.
+   **The rule** (Noy on DM M8 L1, 27 Dec 2026: "there is already too much small text at the top"): one short line at most in that place, 19.2 px in
+   full ink, never small print, and it takes small text away: a kicker, tag or chip that only says "Practice", "Scored" or "Not scored" goes
+   ("Practice · Brisa" keeps "Brisa"), and a warm-up's small "Not scored" chip becomes this line. A head has one small label beside it at most: the example's name. Drawn by the engine from the tracking data (`src/scoreline.js`), so there is nothing to write. It replaces the small mark of 0.3.25.
+   A screen that already says it gets no second line. Own words: `scoreNote`, `scoreLeft`; off: `scoreLine: false`. "Show me how" stands under it.
+   **check**, INT-23: warns on a scored screen of the lesson's own type that says nothing: give it `scoreTries` (1, 2 or "each").
+2. **sortDeck**: a card can have a `hint`, shown after a first wrong Check for the card on top ("Not quite. Try again." and what to look at), changing
+   with the card. The rule: nothing before the last try names the right pile. `feedback.wrong` names it in most lessons, so it is never
+   shown early; a card with no `hint` keeps the old line. **check**, INT-25, warns when a hint names a pile.
+3. **sortDeck**: the example line under a pile's name stays after a first wrong Check (it went when the piles got tight).
+4. **voices**: one button, a play or a stop icon, no word on it; a second press stops the line. Its names for a screen reader: `sound.play`, `sound.stop`.
+   A lesson that wrapped the type for this (EAI M4 L3) keeps working and can drop the wrap.
+5. **result**: "Review Chapter N" opens the first question missed there, not the chapter's opener; the opener when the miss is in the final check.
+6. **check**, INT-25, the answer gives itself away: warns when the right option is clearly the longest, or in the same place, in more than half
+   of the scored one-answer questions (from four questions up; sorting into the same kinds is left out), and on a wrong option with no reason of its own.
+7. **goals**: from the first click, an opened goal gets a small tick. **caseCard**: a long answer shows its count. **flags** on the map: a screen can
+   write its own line for a first wrong Check, `wrongBack` ("The wrong ones were cleared. Choose again, then Check."); without it the old line stays. **moduleMap**: a station status the ui does not name is read as "to come", never "undefined".
+8. **sortDeck** (EAI M5 L4): a picture a lesson puts in a pile's head hides once the piles get tight, so it never covers placed cards. In 	ests/states.mjs
+   give a sort a state with ONE wrong card as well: it fills the piles more than "two wrong".
+9. **walk-wrong** (EAI M5 L4): a writing screen, or a lesson's own type, that a test entry does not unlock is passed over after three rounds and
+   named at the end, so the walk reaches END. **check-overflow**: reports the score line when it stands over words, a control or the film.
+A lesson in work: `npm run kit:sync`; `scoreTries` on its own scored types; a `hint` on each sort card. Finished lessons stay on their version.
 ## 0.3.35, 27 Dec 2026: the checks say what the cleaned rules say
 
 1. **check-rules**, CRK-03: up to three special types in a lesson pass (CRK-27); four or more warn, and fail when Noy did not see them at stop 2. It said `at most one`, against CRK-27.

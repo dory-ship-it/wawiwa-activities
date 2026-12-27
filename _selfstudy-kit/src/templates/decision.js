@@ -866,6 +866,7 @@ function fields(ctx) {
       return;
     }
     zones.setAttempts(tries + 1, max);
+    ctx.triesLeft?.();
     // kit 0.2.3 (Noy, 30 Nov 2026: "the right answers stay, the mistakes go back to their place"): the right rows
     // stay and lock; the wrong rows are emptied, with no red mark left (FX4 kept it); Check locks until each has a
     // card again, and the strip says what to do (nothing says which card belongs where)

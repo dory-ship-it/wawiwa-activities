@@ -224,7 +224,9 @@ export const flags = {
         // Focus on the first free place (the feedback strip, a live region, says what to do)
         wrong.forEach((x) => unplace(x));
         aim(pick[wrong[0].id]);
-        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
+        // (kit 0.3.36: on the map a card is clicked, nothing "goes back": the screen says it in its own wrongBack)
+        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.wrongBack || ui.feedback.wrongBack });
+        ctx.triesLeft?.();
         sync();
         targets.find((t) => !t.el.inert && !t.el.dataset.placed)?.el.focus({ preventScroll: true });
         return;
