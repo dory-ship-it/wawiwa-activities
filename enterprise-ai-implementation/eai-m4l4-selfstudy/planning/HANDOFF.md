@@ -15,8 +15,7 @@ All 41 screens, both new films in place (B1 = three-paths v2, approved by Noy 24
 ## Still to do
 Noy's first notes (24 Dec, O2 to O5) are fixed, and the same notes were applied to all 41 screens: plain headings, one glowing target and the
 hand on every screen that needs it, static things no longer look like buttons, no two light grounds in a row, no caption under the mock-ups.
-Next: her notes from chapter 2 on. The live coach is approved, built and wired: after the Push hold one real conversation and complete
-`COACH-GO-LIVE.md`. Then SCORM upload with the module, hub done (only on her yes), her OK on film 2 (v3).
+Next: her notes from chapter 2 on. The live coach is live and was tried on 27 Dec (`COACH-GO-LIVE.md`). Then SCORM upload with the module, hub done (only on her yes), her OK on film 2 (v3).
 CRK-03 is settled with the lessons manager (`ownTypesSeen` holds the wording). All 41 screens were reviewed: `NOY-EYES.md` (TST-16).
 Tests of 24 Dec on this build: check, walk, scorm, all-wrong, example, review, coach, coach-live, layout rules, overflow and fit on the changed screens.
 
