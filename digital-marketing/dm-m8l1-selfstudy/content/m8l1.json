@@ -1,0 +1,837 @@
+{
+  "$comment": "DM M8 L1 Paid Social Foundations, edited directly (planning/BOARD.md, SCRIPTS.md).",
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "dm-m8l1-selfstudy",
+    "code": "M8L1",
+    "program": "Digital Marketing Specialist",
+    "module": "Module 8",
+    "title": "Paid Social Foundations",
+    "lang": "en",
+    "dir": "ltr",
+    "contentVersion": "Three new screens, 27 Dec 2026",
+    "pilot": true,
+    "slice": [
+      "A1",
+      "C1",
+      "G1"
+    ],
+    "completion": {
+      "rule": "finish",
+      "passMark": 70
+    },
+    "lmsReport": {
+      "skip": []
+    },
+    "personalPath": "None. Only five scored items come before the later practice, and they test other skills."
+  },
+  "ui": {
+    "pilotCopy": true,
+    "buttons": {
+      "check": "Check",
+      "hint": "Hint",
+      "continue": "Continue",
+      "open": "Open the workbook",
+      "play": "Play video",
+      "replay": "Replay segment",
+      "close": "Close",
+      "resume": "Resume",
+      "startOver": "Start over",
+      "cancel": "Cancel",
+      "captionsOn": "Captions on",
+      "captionsOff": "Captions off",
+      "transcript": "Transcript",
+      "yes": "Yes",
+      "startLesson": "Start the lesson",
+      "showMe": "Show me how",
+      "openWorkbook": "Open the workbook",
+      "explore": "Explore",
+      "done": "Done",
+      "canAnswer": "Done",
+      "gap": "Not yet",
+      "allDimensions": "All dimensions",
+      "nextItem": "Next: {name}",
+      "no": "No",
+      "nextQuestion": "Next question",
+      "finishCheck": "Finish the check",
+      "nextAnswer": "Next answer",
+      "retake": "Retake now",
+      "backToCheck": "Back to where you were",
+      "openHomework": "Open the home practice",
+      "nextRound": "Next round",
+      "nextStage": "Show the next stage",
+      "nextSentence": "Show the next sentence",
+      "send": "Send",
+      "fillColumn": "Fill this column",
+      "notYet": "Not yet"
+    },
+    "attempts": {
+      "label": "Attempt {i} of {n}"
+    },
+    "ghost": {
+      "pickOne": "Pick one",
+      "pickTwo": "Pick two"
+    },
+    "header": "Lesson 3 · Instagram",
+    "moduleMap": {
+      "today": "Today",
+      "clickToOpen": "Click to open",
+      "label": "Module 6",
+      "status": {
+        "done": "done",
+        "today": "today, current",
+        "next": "to come"
+      }
+    },
+    "feedback": {
+      "correctPrefix": "Correct.",
+      "wrongPrefix": "Not quite.",
+      "oneOfTwo": "One of two.",
+      "revealed": "Not quite. Here is the right answer.",
+      "revealedPlaces": "Here are the right places.",
+      "allPlaced": "Every card is in its place.",
+      "allPlacedNow": "Every card is in its place now.",
+      "changeRed": "Change the red ones, then Check.",
+      "srCorrect": "Correct answer.",
+      "srWrong": "Incorrect answer.",
+      "srWrongFinal": "Incorrect answer.",
+      "srNeutral": "Answer recorded."
+    },
+    "footer": {
+      "previous": "Previous",
+      "next": "Next",
+      "locked": {
+        "single": "Next, locked until you check your answer",
+        "video": "Next, locked until the video ends and every stop is answered",
+        "openWorkbook": "Next, locked until you open the workbook",
+        "default": "Next, locked until you finish this screen",
+        "homeStop": "Next, locked until you open the home practice",
+        "last": "Next, locked: this is the last screen of the lesson",
+        "goals": "Next, locked until you open all seven goals",
+        "openTable": "Next, locked until you open every row",
+        "explorer": "Next, locked until you open every card",
+        "sortDeck": "Next, locked until every card is placed",
+        "stages": "Next, locked until you see every step",
+        "revealGame": "Next, locked until you open every page and see them all",
+        "dimensionMap": "Next, locked until you open all four stops",
+        "adDeciders": "Next, locked until you open all three deciders",
+        "fields": "Next, locked until every row has its card and is checked",
+        "flags": "Next, locked until you place both flags and check",
+        "stepper": "Next, locked until you open all five stages",
+        "clickScene": "Next, locked until you finish the sentence",
+        "searchTabs": "Next, locked until you open every tab",
+        "factFlags": "Next, locked until every fact is placed and checked",
+        "rowTable": "Next, locked until every question is answered",
+        "quizFigure": "Next, locked until all three questions are answered",
+        "gameStage": "Next, locked until you start the game",
+        "gridLooks": "Next, locked until you open all six concepts",
+        "gridPost": "Next, locked until you post four photos",
+        "reelGame": "Next, locked until the Reel plays to the end",
+        "searchFix": "Next, locked until every part has its words and is checked",
+        "phoneTour": "Next, locked until you open every part",
+        "turnCards": "Next, locked until you turn every card",
+        "tagPick": "Next, locked until you check your tags",
+        "ganttGrow": "Next, locked until both parts are filled",
+        "quiz": "Next, locked until every Reel is answered"
+      },
+      "need": {
+        "single": "Choose an answer, then Check.",
+        "video": "Watch to the end to continue.",
+        "stop": "Answer the question to go on.",
+        "openWorkbook": "Open the workbook to continue.",
+        "default": "Finish this screen to continue.",
+        "homeStop": "Open the home practice to continue.",
+        "goals": "Open all seven goals to continue.",
+        "openTable": "Open every row to continue.",
+        "explorer": "Open every card to continue.",
+        "sortDeck": "Place every card to continue.",
+        "stages": "Show every step to continue.",
+        "revealGame": "Open every page, then see them all.",
+        "quiz": "Answer both questions to continue.",
+        "dimensionMap": "Open all four stops to continue.",
+        "adDeciders": "Open all three deciders to continue.",
+        "fields": "Choose a card for every row, then Check.",
+        "flags": "Place both flags, then Check.",
+        "highlight": "Mark all three parts, then Check."
+      },
+      "needCards": "Place {n} more cards.",
+      "needCards1": "Place the last card.",
+      "upNext": "Up next: {what}",
+      "upNextChapter": "Up next: Chapter {n}, {title}",
+      "needLeft": "{n} more to go.",
+      "needLeft1": "One more to go.",
+      "needTiles": "Open {n} more cards.",
+      "needTiles1": "Open the last card.",
+      "needTabs": "Open every tab first"
+    },
+    "marks": {
+      "yours": "Your answer",
+      "right": "Right answer"
+    },
+    "checkWhy": {
+      "pick": "Pick {n} first",
+      "one": "Choose one first",
+      "fields": "Fill every row first",
+      "red": "Change the red ones first",
+      "reply": "Choose a reply first",
+      "row": "Click a row first"
+    },
+    "progress": {
+      "card": "Card {i} of {n}",
+      "deck": "{i} of {n}",
+      "deckDone": "All {n} cards placed.",
+      "opened": "{i} of {n} opened",
+      "item": "{i} of {n}",
+      "question": "Question {i} of {n}",
+      "round": "Round {i} of {n}",
+      "turn": "Question {i} of {n}"
+    },
+    "drag": {
+      "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+      "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+      "chosen": "{target} chosen. Press Enter to drop.",
+      "cancelled": "Cancelled."
+    },
+    "video": {
+      "kicker": "Video",
+      "stopKicker": "Stop {i} of {n}",
+      "ccChip": "CC",
+      "guiding": "Guiding question:",
+      "play": "Play",
+      "pause": "Pause",
+      "controls": "Video controls",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "stopMarker": "Stop {i} at {t}",
+      "captions": "Captions",
+      "mute": "Mute",
+      "transcript": "Transcript",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "stopLabel": "Stop {i} of {n} · {title}",
+      "pausedAt": "Paused at {t}",
+      "resume": "Resume video",
+      "resumeLocked": "Resume video, locked until the answer is correct",
+      "seekLimit": "Answer the stop first. The video continues after the right answer.",
+      "seekAhead": "You can move ahead only to the part you have already watched.",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "speedMenu": "Playback speed",
+      "speedNormal": "Normal"
+    },
+    "rail": {
+      "label": "Chapters",
+      "openMenu": "Open chapters menu",
+      "steps": "Chapter steps",
+      "chapterOf": "Chapter {n} of {total}",
+      "stepStatus": {
+        "done": "done",
+        "current": "current step",
+        "next": "to come"
+      },
+      "dot": "{title}, {status}",
+      "status": {
+        "done": "complete",
+        "current": "in progress",
+        "locked": "not started",
+        "notInPilot": "coming in a later part"
+      },
+      "percent": "{p}%",
+      "done": "done",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen"
+    },
+    "saved": "Saved",
+    "notSaved": "Not saved",
+    "resumePrompt": "Welcome back. Pick up where you left off?",
+    "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+    "startOverLmsNote": "Answers already sent to your course record stay there.",
+    "videoResumeNote": "The video continues after the right answer.",
+    "sliceEnd": "End of the lesson.",
+    "newTabNote": "Opens in a new tab",
+    "smallScreenNote": "This lesson works best on a computer.",
+    "logoAlt": "Wawiwa",
+    "boot": {
+      "error": "The lesson could not load.",
+      "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+    },
+    "menu": {
+      "title": "Chapters",
+      "close": "Close chapters menu",
+      "kicker": "Module 6 · Lesson 3",
+      "complete": "{p}% complete",
+      "progressLabel": "Lesson progress",
+      "done": "Done",
+      "chapterLabel": "{title}, {status}",
+      "help": "Help",
+      "startOver": "Start over"
+    },
+    "coach": {
+      "open": "Open the coach",
+      "title": "Wawiwa AI Coach",
+      "close": "Close the coach",
+      "grip": "Move the coach. Arrow keys switch sides.",
+      "dockedLeft": "Coach on the left.",
+      "dockedRight": "Coach on the right.",
+      "lines": {
+        "idea": "Questions about this idea? Ask me.",
+        "practice": "Stuck? Ask me.",
+        "workbook": "Fill this part in the workbook, then come back here.",
+        "hello": "Hi, I'm here if you need me.",
+        "review": "Want to go over a question? Ask me.",
+        "locked": "No hints during the check."
+      },
+      "offlinePlaceholder": "Tips only for now",
+      "inputLabel": "Ask the coach",
+      "send": "Send",
+      "privacy": "Don't share personal info. The coach can make mistakes.",
+      "thinking": "The coach is thinking",
+      "cap": "That was your last live question for now.",
+      "hint": "Stuck? Ask me.",
+      "gotIt": "Got it",
+      "tipChip": "What do I do here?",
+      "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+      "demoOn": "O2",
+      "reviewQuestion": "Where do I start with this one?",
+      "locked": "No hints during the check. I'm back after you finish it.",
+      "openLocked": "Open the coach. Paused during the check.",
+      "frameTitle": "Wawiwa AI Coach chat"
+    },
+    "help": [
+      "Read the heading on each screen: it tells you what to do.",
+      "Feedback appears in a card under each task.",
+      "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+      "The videos and the audio stop for questions or have a transcript beside them.",
+      "Your place is saved. You can leave and come back."
+    ],
+    "dm": {
+      "$comment": "New UI copy for the DM lesson templates (pilotCopy, listed in planning/REPORT-P1.md).",
+      "rowClosed": "Click to see",
+      "rowOpen": "open",
+      "tileDone": "answered",
+      "tileLater": "In the workbook",
+      "chooseFirst": "Choose one first",
+      "boardLabel": "The four components",
+      "boardDone": "done",
+      "boardNow": "in progress",
+      "boardNext": "to come",
+      "visited": "explored",
+      "question": "The machine",
+      "values": "Possible values",
+      "insight": "What it left for you",
+      "dimensions": "Steps",
+      "mapHint": "Pick a step",
+      "opened": "opened",
+      "where": "Where the answer lives",
+      "newTab": "Opens in a new tab",
+      "seen": "I have seen this",
+      "example": "Example",
+      "youReply": "You",
+      "client": "Client",
+      "rightReply": "The right reply",
+      "caseFile": "Case file",
+      "yourAnswer": "Your answer",
+      "salesNeeded": "Sales you need",
+      "fewer": "One sale fewer",
+      "more": "One sale more",
+      "noCost": "no media cost",
+      "research": "Your research",
+      "plan": "The work plan",
+      "comesFrom": "Where it comes from",
+      "yourView": "Your view",
+      "filled": "filled",
+      "hiddenCell": "Click to see",
+      "showCase": "Show the case",
+      "backToAnswer": "Back to the answer",
+      "done": "done"
+    },
+    "chooseCard": "Choose a card",
+    "audio": {
+      "play": "Play",
+      "pause": "Pause",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "transcript": "Transcript",
+      "captions": "Captions",
+      "now": "Now",
+      "voiceA": "Voice one",
+      "voiceB": "Voice two",
+      "controls": "Audio controls",
+      "seekAhead": "You can move ahead only to the part you have already heard."
+    },
+    "call": {
+      "answer": "Answer",
+      "ringing": "Incoming call",
+      "talking": "On the call",
+      "ended": "Call ended",
+      "again": "Listen again",
+      "transcript": "What the client says"
+    },
+    "sound": {
+      "mute": "Mute sounds",
+      "unmute": "Sound on",
+      "$comment": "pilotCopy (Noy, 26 Nov 2026): the bar's sound button on a screen with a sound effect (the CALL ring). Its name is \"mute\" with aria-pressed; the tooltip says what a click does now."
+    }
+  },
+  "links": {
+    "workbook": "",
+    "homework": ""
+  },
+  "tooltips": {},
+  "characters": {},
+  "chapters": [
+    {
+      "id": "ch2",
+      "n": 1,
+      "title": "Search or social",
+      "photo": {
+        "src": "assets/img/m8l1/w1.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812312); planning/PHOTOS.md"
+      },
+      "screens": [
+        "A1"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch4",
+      "n": 3,
+      "title": "The audience",
+      "photo": {
+        "src": "assets/img/m8l1/w3.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812313); planning/PHOTOS.md"
+      },
+      "screens": [
+        "C1"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch6",
+      "n": 5,
+      "title": "The first budget",
+      "photo": {
+        "src": "assets/img/m8l1/office.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812311); planning/PHOTOS.md"
+      },
+      "screens": [
+        "G1"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    }
+  ],
+  "screens": [
+    {
+      "id": "A1",
+      "chapter": "ch2",
+      "template": "feedStop",
+      "step": {
+        "verb": "Try"
+      },
+      "minutes": 2,
+      "notScored": true,
+      "context": "A specialist coffee roaster runs its first ad",
+      "instruction": "What stops the thumb?",
+      "lead": "People scroll past this ad. Change one thing, and watch the thumb.",
+      "feed": {
+        "before": [
+          {
+            "name": "Beach dog",
+            "when": "2 hours ago",
+            "img": "assets/img/m8l1/feed-dog.jpg",
+            "tone": "a"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easy dinners",
+            "when": "4 hours ago",
+            "img": "assets/img/m8l1/feed-pasta.jpg",
+            "tone": "b"
+          },
+          {
+            "name": "My balcony",
+            "when": "Yesterday",
+            "img": "assets/img/m8l1/feed-balcony.jpg",
+            "tone": "c"
+          }
+        ]
+      },
+      "ad": {
+        "name": "The coffee roaster",
+        "tag": "Sponsored",
+        "initials": "CR",
+        "dull": {
+          "img": "assets/img/m8l1/ad-dull.jpg",
+          "line": "Our coffee. Now available."
+        },
+        "strong": {
+          "img": "assets/img/m8l1/ad-strong.jpg",
+          "line": "Roasted this morning. At your door tomorrow."
+        }
+      },
+      "start": {
+        "who": "Shown to everyone in the city"
+      },
+      "tests": [
+        {
+          "id": "audience",
+          "stops": false,
+          "creative": false,
+          "icon": "users",
+          "label": "Change the audience",
+          "line": "Same ad, shown to people who love coffee",
+          "who": "Shown to people who love coffee",
+          "result": "Coffee lovers scrolled past it too"
+        },
+        {
+          "id": "creative",
+          "stops": true,
+          "creative": true,
+          "icon": "sketch",
+          "label": "Change the creative",
+          "line": "Same people, shown another picture",
+          "who": "Shown to everyone in the city",
+          "result": "They stopped to look"
+        }
+      ],
+      "keyLine": "No audience setting rescues a boring ad.",
+      "needLabel": "Try both changes first",
+      "tracking": [],
+      "sources": [
+        "deck s5"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Try one change, then the other. Watch where the feed is when it stops moving.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "words": {
+        "max": 50,
+        "why": "Two test cards with their results, the feed ad itself and the key line"
+      }
+    },
+    {
+      "id": "C1",
+      "chapter": "ch4",
+      "template": "crowdCard",
+      "step": {
+        "verb": "Build"
+      },
+      "minutes": 5,
+      "notScored": true,
+      "context": "The coffee roaster’s first audience",
+      "instruction": "From everyone to your customer",
+      "lead": "Choose one answer for each kind of data. See who lights up.",
+      "people": 72,
+      "cardTitle": "Audience card",
+      "empty": "Not chosen yet",
+      "today": "Today:",
+      "kinds": [
+        {
+          "id": "demo",
+          "name": "Demographics",
+          "question": "Which ages?",
+          "today": "teenagers can be reached by age and location only.",
+          "options": [
+            {
+              "id": "a",
+              "label": "18 to 65",
+              "keep": 68,
+              "reply": "Too wide. Who buys this coffee?"
+            },
+            {
+              "id": "b",
+              "label": "25 to 55",
+              "keep": 50,
+              "correct": true,
+              "line": "Ages 25 to 55",
+              "reply": "The people who buy this coffee for home."
+            },
+            {
+              "id": "c",
+              "label": "13 to 17",
+              "keep": 7,
+              "reply": "A small group, and they do not buy the coffee at home."
+            }
+          ]
+        },
+        {
+          "id": "place",
+          "name": "Location",
+          "question": "Where do they live?",
+          "today": "a box that is on by default also reaches people interested in the place.",
+          "options": [
+            {
+              "id": "b",
+              "label": "The city it delivers to",
+              "keep": 34,
+              "correct": true,
+              "line": "The city and its delivery areas",
+              "reply": "Now every person who clicks can also get the coffee."
+            },
+            {
+              "id": "a",
+              "label": "The whole country",
+              "keep": 50,
+              "reply": "Nobody goes dark. The roaster delivers in one city."
+            }
+          ]
+        },
+        {
+          "id": "int",
+          "name": "Interests",
+          "question": "What are they into?",
+          "today": "options are fewer and broader, and you cannot exclude an interest.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Coffee",
+              "keep": 32,
+              "reply": "That is what you sell. Almost everyone here likes coffee."
+            },
+            {
+              "id": "c",
+              "label": "Food and drink",
+              "keep": 33,
+              "reply": "Even wider. Think of what they do with the coffee at home."
+            },
+            {
+              "id": "b",
+              "label": "Home espresso",
+              "keep": 21,
+              "correct": true,
+              "line": "Home espresso, barista courses",
+              "reply": "That is what your customer is into. They care about good beans."
+            }
+          ]
+        },
+        {
+          "id": "beh",
+          "name": "Behavior",
+          "question": "What do they do?",
+          "today": "this comes from what people do, not from what they say they like.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Travel often",
+              "keep": 6,
+              "reply": "It is a real option, but it says nothing about buying coffee."
+            },
+            {
+              "id": "b",
+              "label": "Buy from ads",
+              "keep": 14,
+              "correct": true,
+              "line": "Engaged shoppers",
+              "reply": "Facebook calls them engaged shoppers."
+            }
+          ]
+        },
+        {
+          "id": "page",
+          "name": "Your page",
+          "question": "Who already knows you?",
+          "today": "you can no longer choose “people who like my page”.",
+          "options": [
+            {
+              "id": "b",
+              "label": "People who engaged with it",
+              "keep": 14,
+              "correct": true,
+              "line": "People who engaged with the page",
+              "reply": "They commented, saved or sent a message. These people, in turquoise, are a custom audience.",
+              "own": 4
+            },
+            {
+              "id": "a",
+              "label": "People who like the page",
+              "keep": 14,
+              "reply": "That option has ended. Choose people by what they did on the page.",
+              "own": 0
+            }
+          ]
+        },
+        {
+          "id": "lists",
+          "name": "Your lists",
+          "question": "Which list can you add later?",
+          "today": "a lookalike audience finds new people who are similar to your list.",
+          "options": [
+            {
+              "id": "a",
+              "label": "A list you bought",
+              "keep": 14,
+              "reply": "They never heard of you, and they never agreed. Use your own people.",
+              "own": 4
+            },
+            {
+              "id": "b",
+              "label": "Site visitors and the newsletter",
+              "keep": 14,
+              "correct": true,
+              "line": "Later: site visitors, newsletter",
+              "reply": "More people who know you, once the site has a pixel and the list is ready.",
+              "own": 9
+            }
+          ]
+        }
+      ],
+      "labels": {
+        "next": "Next: {name}",
+        "finish": "See your audience"
+      },
+      "final": {
+        "title": "This is an audience",
+        "text": "Four choices narrowed everyone down. Two more added people who already know this coffee, in turquoise.",
+        "next": "You build one like it in Lesson 3."
+      },
+      "needLabel": "Fill the audience card first",
+      "tracking": [],
+      "sources": [
+        "deck s14 to s20"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Ask what the customer does or loves, not what the roaster sells.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "words": {
+        "max": 45,
+        "why": "One question at a time, with what changed on the platform"
+      }
+    },
+    {
+      "id": "G1",
+      "chapter": "ch6",
+      "template": "weekGame",
+      "step": {
+        "verb": "Play",
+        "icon": "flag"
+      },
+      "minutes": 4,
+      "notScored": true,
+      "ground": {
+        "kind": "darkblur"
+      },
+      "context": "The coffee roaster’s first campaign, about $57 a day",
+      "instruction": "Your first week: what do you do?",
+      "lead": "The bars show what one lead cost each day. The ad needs about 50 leads to learn.",
+      "goal": 50,
+      "quiet": 4,
+      "client": {
+        "name": "The roaster",
+        "img": "assets/img/m8l1/owner.jpg"
+      },
+      "days": [
+        {
+          "cost": 19,
+          "leads": 3,
+          "say": [
+            "Day 1, and one lead costs $19!",
+            "Is the ad broken? Please do something."
+          ]
+        },
+        {
+          "cost": 5,
+          "leads": 11,
+          "say": [
+            "Now it is $5. So yesterday was a mistake?",
+            "Should we put more money in, right now?"
+          ]
+        },
+        {
+          "cost": 11,
+          "leads": 5,
+          "say": [
+            "And today it is $11 again.",
+            "I have a new picture. Can you change the ad?"
+          ]
+        },
+        {
+          "cost": 8,
+          "leads": 7,
+          "say": [
+            "Fine. I will stop looking every hour."
+          ]
+        },
+        {
+          "cost": 7,
+          "leads": 8
+        },
+        {
+          "cost": 7,
+          "leads": 8
+        },
+        {
+          "cost": 7,
+          "leads": 8
+        }
+      ],
+      "running": "The week runs on…",
+      "labels": {
+        "count": "of about 50 leads",
+        "day": "Day {n}",
+        "leave": "Leave it running",
+        "edit": "Edit the ad",
+        "restart": "Start the week again",
+        "other": "Play it the other way",
+        "learning": "Learning",
+        "again": "Learning again",
+        "learned": "Learning complete"
+      },
+      "edited": {
+        "instruction": "You edited the ad. Look at the count",
+        "lead": "A significant edit starts the week again: budget, audience or creative.",
+        "say": [
+          "Thank you! So how many leads do we have now?"
+        ],
+        "line": "You keep the {n} leads, but the learning starts again from 0."
+      },
+      "final": {
+        "instruction": "You left it alone, and it learned",
+        "lead": "Single days mislead you. The whole week gives you the cost.",
+        "say": [
+          "Seven days, and nobody touched it.",
+          "About $8 a lead. Now I can plan!"
+        ],
+        "line": "50 leads for about $400.",
+        "both": "50 leads for about $400. Every edit would start this again."
+      },
+      "needLabel": "Reach 50 leads first",
+      "tracking": [],
+      "sources": [
+        "deck s39, s40"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Before you press a button, look at the count and ask how many leads the ad still needs.",
+        "tipDrafted": true
+      },
+      "words": {
+        "max": 50,
+        "why": "The client’s messages are the game"
+      }
+    }
+  ]
+}
