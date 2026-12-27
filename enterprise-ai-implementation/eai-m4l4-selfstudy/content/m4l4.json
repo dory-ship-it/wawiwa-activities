@@ -958,7 +958,8 @@
       },
       "hint": "Press Save and watch the screen. What does it tell you?",
       "instruction": "Save this request. How do you know it worked?",
-      "lead": "Press the green Save button and watch the screen.",
+      "lead": "A new colleague starts on Monday and needs a badge. You ask for it in your team's tool. Press the green Save button.",
+      "endTitle": "It was saved. The screen did not say so.",
       "form": {
         "subject": "Badge for the new team member",
         "category": "Access",
@@ -972,31 +973,37 @@
         {
           "id": "yes",
           "label": "Yes",
-          "reply": "It was saved, but you had to guess. The screen did not tell you."
+          "reply": "You guessed right, but you had to guess. Compare the two screens."
         },
         {
           "id": "no",
           "label": "No",
-          "reply": "It was saved. You could not know, because the screen did not tell you."
+          "reply": "It was, and you had no way to know. Compare the two screens."
         },
         {
           "id": "unsure",
           "label": "I cannot tell",
-          "reply": "It was saved, but the screen did not tell you."
+          "reply": "Nobody could tell. Compare the two screens."
         }
       ],
       "cards": [
         {
-          "title": "What you saw"
+          "title": "When the screen says nothing",
+          "text": "You are not sure, so you save again, or ask a colleague. Now the request is there twice."
         },
         {
-          "title": "What you needed to see"
+          "title": "When the screen says it worked",
+          "text": "You know you are done, and you move on."
         }
       ],
       "saved": "Request saved",
       "nothing": "No message",
-      "keyLine": "A tool can work and still be hard to use. Today you fix that.",
+      "keyLine": "Today you find places like this in a tool, and write how to fix them.",
       "need": "Press Save, then answer the question",
+      "words": {
+        "max": 80,
+        "why": "the explanation after the try: what happens with and without the message"
+      },
       "tracking": [],
       "sources": [
         "M4 L4 deck slides 1, 2, 10 (a save with no sign; working is not usable)"
@@ -1083,10 +1090,10 @@
       },
       "hint": "Take the tool you built in Lesson 2 or 3. No build? The example works just as well.",
       "instruction": "Which tool will you check today?",
-      "lead": "Click one of the two cards. You work on it for the whole lesson.",
+      "lead": "In this lesson you look for problems in one tool, and write how to fix them. Click the tool you will use.",
       "own": {
         "title": "My own tool",
-        "text": "The one you built in Lesson 2 or 3.",
+        "text": "You built one in Lesson 2 or 3. Open it in another window.",
         "lead": "Now write its name and its one task.",
         "tool": "Name of the tool",
         "toolPh": "What do you call it?",
@@ -1095,7 +1102,7 @@
       },
       "example": {
         "title": "The example tracker",
-        "text": "A ready tool, where a team keeps its requests.",
+        "text": "You have no tool of your own? Check this one: a team keeps its requests in it.",
         "lead": "You chose the example. Press Next.",
         "note": "Questions about \"your tool\" are filled in for you. Near the end you write three short requests yourself.",
         "tool": "Request tracker (the example)",
@@ -1901,48 +1908,56 @@
       },
       "hint": "Do it for real in your tool. Then say only what the screen told you.",
       "instruction": "Does your tool say what happened?",
-      "lead": "Try it in your tool, then answer.",
-      "exampleLead": "Read what the tracker does, then answer.",
-      "endLead": "All six are done. Read your note, then press Next.",
-      "count": "Situation {n} of {total}",
-      "yes": "It tells me",
-      "no": "It does not say",
+      "lead": "A good tool says what happened. Try yours in another window. Each \"No\" goes into your note.",
+      "exampleLead": "A good tool says what happened. Does the example tracker? Each \"No\" goes into your note.",
+      "endLead": "Every \"No\" is a problem your colleagues meet too. Read your note, then press Next.",
+      "endLeadNone": "Your tool passed all six. Press Next.",
+      "count": "{n} of {total}: do this in your tool",
+      "countExample": "{n} of {total}: a colleague does this in the tracker",
+      "yes": "Yes",
+      "no": "No",
       "undo": "Change the last answer",
       "peek": "No tool open? See what the tracker does",
       "peekLabel": "The tracker:",
       "tries": [
         {
-          "do": "Send with a field empty. Does it say which one?",
+          "do": "Send the form with one field empty.",
+          "q": "Does it say which field is missing?",
           "where": "The form",
           "finding": "It does not say which field is missing",
           "tracker": "It marks the empty field and says \"Add a subject\"."
         },
         {
-          "do": "Add the same request twice. Does it tell you?",
+          "do": "Add the same request twice.",
+          "q": "Does it say that the request is already there?",
           "where": "The form",
           "finding": "It does not say the request already exists",
           "tracker": "It saves a second copy and says nothing."
         },
         {
-          "do": "Go offline and save. Does it say what was kept?",
+          "do": "Turn the connection off, and save.",
+          "q": "Does it say what was kept?",
           "where": "The form",
           "finding": "It does not say if anything was kept",
           "tracker": "It says \"Error 500\". You do not know what was kept."
         },
         {
-          "do": "Open an empty list. Does it say what to do?",
+          "do": "Open a list with nothing in it.",
+          "q": "Does it say what the list is for?",
           "where": "Empty list",
           "finding": "It does not say what the empty list is for",
           "tracker": "The empty Archive says \"No data\"."
         },
         {
-          "do": "Press Back mid-form. Does it warn you?",
+          "do": "Fill in half the form, and press Back.",
+          "q": "Does it say what happens to your text?",
           "where": "The form",
           "finding": "It does not say what happened to the draft",
           "tracker": "The form closes. The draft is gone, with no question."
         },
         {
-          "do": "Save. Does the screen say it was saved?",
+          "do": "Fill in the form, and save.",
+          "q": "Does it say that it was saved?",
           "where": "After saving",
           "finding": "It does not say it was saved",
           "tracker": "You stay on the form, and nothing changes."
@@ -1953,6 +1968,10 @@
       "endOne": "One finding is in your note.",
       "endNone": "No findings. Try the same six on a phone.",
       "need": "Try all six",
+      "words": {
+        "max": 60,
+        "why": "why the six tries matter, where to do them, one action and one question"
+      },
       "tracking": [],
       "sources": [
         "M4 L4 deck slide 11 (the six situations)",

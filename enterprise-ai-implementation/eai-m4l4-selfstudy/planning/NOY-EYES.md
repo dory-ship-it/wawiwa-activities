@@ -58,3 +58,5 @@ The rule taken from them: one way through each screen. The example learner (O5) 
 - O5: the two cards are the choice. B3: no fill button, no Lesson 3 line. C1: the first change is marked, tidy list. C2: "Choose three". C3: the gap no longer looks like a field. C5: one path. C6: practice or scored, how many tries, and the eight prompts open from their own button.
 - Every scored screen says that it counts and how many tries it gives (scoreNote). Wording after a cold reader on 27 Dec: A2, A4, B2, B4, C4, D1, D2, E1, E2, E4, E5, F1, F3, F4.
 - Student agent, 27 Dec: A2, B4, C4, C5, C6, D1, D2, D3, E1, E2, E5, F1, F2, F3, F4, R1, END changed. F3 has one task now (four questions), the coach is help under it.
+
+- 27 Dec, Noy: O3, O5 and B4 said what to press, not why. O3 now tells the situation first and explains both screens after the try; O5 says what the tool is for; B4 says why, where to do it, and splits the action from the question.

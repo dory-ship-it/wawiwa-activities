@@ -45,3 +45,5 @@ Three questions for the head of field (BOARD). A human screen-reader pass. No Le
 27 Dec 2026, night: kit 0.3.33. tests/walk-wrong.mjs also opens every missed question again (our own types): the learner's own wrong answer shows, never Correct.
 
 27 Dec 2026: R1 and END have no Start over line (one attempt, SCO-02; Noy: the not-passed end stays as in the other lessons).
+
+27 Dec 2026: O3, O5, B4 rewritten after Noy asked for an explanation of the lesson (NOY-EYES.md). The coach pack still describes the older O3, B4 and F3.

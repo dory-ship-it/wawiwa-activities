@@ -16,7 +16,7 @@ const free = () => page.evaluate(() => document.querySelector('.w-next').dataset
 console.log('\nthe example route');
 page = await open('?reset=1&live=0', { lms: null });
 await to('O5'); await press('[data-action="example"]');
-await to('B4'); expect((await text('.re-more')).includes('The tracker:'), 'B4: what the tracker does is shown from the start');
+await to('B4'); expect((await text('.re-peek')).includes('The tracker:'), 'B4: what the tracker does is shown from the start');
 for (const v of ['yes', 'no', 'no', 'no', 'no', 'no']) await press(`.re-b[data-v="${v}"]`);
 await shot('ex-B4');
 await to('B3'); expect(await free() && await page.evaluate(() => [...document.querySelectorAll('.fa-card textarea')].every((x) => x.value)), 'B3: the four answers are there, Next is open');

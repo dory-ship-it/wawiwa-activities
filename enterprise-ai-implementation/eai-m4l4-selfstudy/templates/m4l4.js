@@ -14,10 +14,10 @@
 //   coachAsks   F3  the coach as the partner                      packHome   F4  the way to the home practice
 //   cycleLine   F5  the five steps on the learner's own page   firstDay   E4  write the empty screen, a colleague reacts (scored)
 // Every word comes from content/m4l4.json. The product (the tracker) has its own look: Roboto, green, warm white.
-import { icon } from '../src/icons.js?v=e9e36c71';
-import { h, reducedMotion } from '../src/util.js?v=e9e36c71';
-import { frame } from '../src/templates/stage.js?v=e9e36c71';
-import { checkButton } from '../src/templates/decision.js?v=e9e36c71';
+import { icon } from '../src/icons.js?v=8121f21b';
+import { h, reducedMotion } from '../src/util.js?v=8121f21b';
+import { frame } from '../src/templates/stage.js?v=8121f21b';
+import { checkButton } from '../src/templates/decision.js?v=8121f21b';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -67,7 +67,7 @@ const field = (l, v, icon = '', cls = '') => `<div class="rt-f ${cls}"><span cla
 const tag = (S, kind) => `<em class="u-tag" data-k="${kind}">${kind === 'right' ? I.tick : I.cross}${esc(kind === 'right' ? S.right : S.yours)}</em>`;
 
 /* ---------------------------------------------------------------- O3 saveApp ----------------------------------------- */
-export const saveApp = base((s) => [s.lead, s.cards.map((c) => c.title), s.keyLine], (ctx) => {
+export const saveApp = base((s) => [s.lead, s.cards.map((c) => [c.title, c.text]), s.keyLine], (ctx) => {
   const S = ctx.screen, A = ctx.content.app;
   const body = h('div', { class: 'u u-save' });
   stage(ctx, 'saveApp', body);
@@ -84,8 +84,9 @@ export const saveApp = base((s) => [s.lead, s.cards.map((c) => c.title), s.keyLi
     $(body, '.sv-ask').dataset.on = 'true'; $(body, '.sv-ask').replaceChildren(h('b', {}, S.ask), ...S.answers.map((a) => h('button', { type: 'button', class: 'u-btn', dataset: { action: 'say', id: a.id }, onclick: () => { ctx.flags.set('said', a.id); show(); } }, a.label)));
   };
   const show = () => {
+    ctx.zones.main.querySelector('h1').textContent = S.endTitle;
     setLead(ctx, (S.answers.find((a) => a.id === ctx.flags.get('said')) || S.answers[2]).reply);
-    const win = (c, ok) => `<figure class="sv-card" data-ok="${ok}"><figcaption>${esc(c.title)}</figcaption><div class="sv-win"><b class="rt-h">${esc(A.add)}</b>${field(A.f.subject, S.form.subject)}<div class="sv-foot">${ok ? `<span class="sv-ok">${I.tick}${esc(S.saved)}</span>` : `<span class="sv-none">${esc(S.nothing)}</span>`}<span class="sv-save">${esc(A.save)}</span></div></div></figure>`;
+    const win = (c, ok) => `<figure class="sv-card" data-ok="${ok}"><figcaption>${esc(c.title)}</figcaption><div class="sv-win"><b class="rt-h">${esc(A.add)}</b>${field(A.f.subject, S.form.subject)}<div class="sv-foot">${ok ? `<span class="sv-ok">${I.tick}${esc(S.saved)}</span>` : `<span class="sv-none">${esc(S.nothing)}</span>`}<span class="sv-save">${esc(A.save)}</span></div></div><p>${esc(c.text)}</p></figure>`;
     body.replaceChildren(el(`<div><div class="sv-two">${win(S.cards[0], false)}${win(S.cards[1], true)}</div><p class="u-key">${esc(S.keyLine)}</p></div>`));
     finish(ctx);
   };
@@ -240,12 +241,12 @@ export const windowPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) =>
 });
 
 /* ---------------------------------------------------------------- B4 realityNote -------------------------------------- */
-export const realityNote = base((s) => [s.lead, s.tries[0].do, s.yes, s.no, s.peek], (ctx) => {
+export const realityNote = base((s) => [s.lead, s.tries[0].do, s.tries[0].q, s.yes, s.no, s.peek], (ctx) => {
   const S = ctx.screen, Q = S.tries, N = ctx.content.note;
   let v = [...(ctx.flags.get('v') || [])]; // true = it tells me
   const demo = typed(ctx, N.toolKey) === N.exampleTool;
   let peek = demo;
-  const body = el(`<div class="u u-real"><div class="re-card" aria-live="polite"><p class="re-n"></p><p class="re-s"></p><div class="re-btns"></div><div class="re-more"></div></div>
+  const body = el(`<div class="u u-real"><div class="re-card" aria-live="polite"><p class="re-n"></p><p class="re-s"></p><p class="re-peek"></p><p class="re-q"></p><div class="re-btns"></div><div class="re-more"></div></div>
     <div class="u-sheet re-note"><header><b>${esc(N.title)}</b><span class="re-f">${esc(N.part)}</span></header><div class="re-cols"><span>${esc(N.cols.what)}</span><span>${esc(N.cols.where)}</span></div><div class="re-rows"></div></div></div>`);
   stage(ctx, 'realityNote', body);
   const save = () => {
@@ -256,13 +257,14 @@ export const realityNote = base((s) => [s.lead, s.tries[0].do, s.yes, s.no, s.pe
   const say = (ok) => { if (v.length >= Q.length) return; v = [...v, ok]; peek = demo; save(); paint(!ok); };
   function paint(fresh = false) {
     const k = v.length, end = k >= Q.length, found = v.map((ok, i) => (ok ? null : i)).filter((x) => x != null);
-    $(body, '.re-card').dataset.end = String(end); setLead(ctx, end ? S.endLead : demo ? S.exampleLead : S.lead);
-    $(body, '.re-n').textContent = end ? S.end : fmt(S.count, { n: k + 1, total: Q.length });
+    $(body, '.re-card').dataset.end = String(end); setLead(ctx, end ? (found.length ? S.endLead : S.endLeadNone) : demo ? S.exampleLead : S.lead);
+    $(body, '.re-n').textContent = end ? S.end : fmt(demo ? S.countExample : S.count, { n: k + 1, total: Q.length });
     $(body, '.re-s').textContent = end ? (found.length === 0 ? S.endNone : found.length === 1 ? S.endOne : fmt(S.endLine, { n: found.length })) : Q[k].do;
+    $(body, '.re-q').textContent = end ? '' : Q[k].q; $(body, '.re-peek').replaceChildren(...(!end && peek ? [h('b', {}, S.peekLabel + ' '), Q[k].tracker] : []));
     const btns = $(body, '.re-btns'), more = $(body, '.re-more');
     btns.replaceChildren(...(end ? [] : [[S.yes, true], [S.no, false]].map(([t, ok]) => h('button', { type: 'button', class: 'u-btn re-b', dataset: { v: ok ? 'yes' : 'no' }, onclick: () => say(ok) }, t))));
     more.replaceChildren(...[
-      !end ? (peek ? h('p', { class: 're-peek' }, h('b', {}, S.peekLabel + ' '), Q[k].tracker) : h('button', { type: 'button', class: 'u-link', dataset: { action: 'peek' }, onclick: () => { peek = true; paint(); } }, S.peek)) : null,
+      !end && !peek ? h('button', { type: 'button', class: 'u-link', dataset: { action: 'peek' }, onclick: () => { peek = true; paint(); } }, S.peek) : null,
       k ? h('button', { type: 'button', class: 'u-link', dataset: { action: 'undo' }, onclick: () => { v = v.slice(0, -1); peek = demo; save(); paint(); } }, S.undo) : null].filter(Boolean));
     const show = found.slice(end ? 0 : -3), rows = Math.max(3, show.length);
     $(body, '.re-note').dataset.end = String(end); $(body, '.re-f').textContent = found.length ? `${N.part}: ${found.length}` : N.part;

@@ -452,3 +452,6 @@
 .wd-spot[data-mine="true"]:not([data-edit]) { position: relative; } .wd-spot[data-mine="true"]:not([data-edit])::after { content: '\2713'; position: absolute; right: -12px; top: -12px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--wl-teal-ink); color: var(--wl-white); font: 800 15px/1 var(--wl-font-ui); }
 .u-coach { grid-template-columns: 1fr; gap: 20px; width: 980px; margin: 0 auto; } .ck-right { padding: 10px 34px; } .ck-right .dt-row { min-height: 74px; } .u .ck-help { display: flex; align-items: center; gap: 16px; margin: 0; color: var(--wl-white); font: 600 19px/1.3 var(--wl-font-ui); } .ck-help .ck-face { margin: 0; line-height: 0; }
 .rq-left > .u-link { justify-self: start; }
+/* Noy, 27 Dec 2026: the reason beside the action (O3, B4) */
+.sv-card > p { margin: 2px 0 0; min-height: 54px; } .sv-win { gap: 10px; padding: 14px 24px 14px; }
+.u-real { height: 410px; } .re-card { height: 226px; padding: 8px 40px 4px; } .re-note { top: 238px; height: 172px; padding-top: 10px; } .u .re-s { margin: 2px 0 3px; font-size: 29px; } .re-q { font: 600 21px/1.25 var(--wl-font-ui); margin-bottom: 9px !important; } .re-peek { margin-bottom: 3px !important; } .re-peek:empty, .re-q:empty { display: none; } .re-more { min-height: 40px; } .re-more:empty { display: none; }
