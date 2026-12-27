@@ -21,12 +21,12 @@
 //   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=f4e0a6eb';
-import { glyph, icon } from '../icons.js?v=f4e0a6eb';
-import { letter } from '../tracking/index.js?v=f4e0a6eb';
-import { layout, picture, arrowNav, placedSide } from './stage.js?v=f4e0a6eb';
-import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=f4e0a6eb';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=f4e0a6eb';
+import { h, fmt, resolveLink } from '../util.js?v=3e8c818b';
+import { glyph, icon } from '../icons.js?v=3e8c818b';
+import { letter } from '../tracking/index.js?v=3e8c818b';
+import { layout, picture, arrowNav, placedSide } from './stage.js?v=3e8c818b';
+import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=3e8c818b';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=3e8c818b';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';

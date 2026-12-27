@@ -3,7 +3,8 @@
  "kit": "0.3.20",
  "profile": "eai",
  "backports": [
-  "0.3.33: coming back to a missed question shows the learner's own answer (src/templates: bpmn, decision, dm2, explorer, flags, sortdeck, spotcard, voices; tools/test-revisit.mjs), 27 Dec 2026"
+  "0.3.33: coming back to a missed question shows the learner's own answer (src/templates: bpmn, decision, dm2, explorer, flags, sortdeck, spotcard, voices; tools/test-revisit.mjs), 27 Dec 2026",
+  "0.3.34: voices, a return ends with the focus on Next (src/templates/voices.js); tools/test-revisit.mjs covers every graded question, 27 Dec 2026"
  ],
  "files": {
   "assets/covers/eai.jpg": "f4aaae213445",
@@ -71,7 +72,7 @@
   "src/templates/spotcard.js": "7c38d7ad227d",
   "src/templates/stage.js": "9eeeb9056e15",
   "src/templates/video.js": "6585421abf49",
-  "src/templates/voices.js": "b8e4dfe05b06",
+  "src/templates/voices.js": "de21ff22a9f8",
   "src/tokens.css": "b65878199908",
   "src/tooltip.js": "35c5685e48ca",
   "src/tracking/describe.js": "e65ddc9011a7",

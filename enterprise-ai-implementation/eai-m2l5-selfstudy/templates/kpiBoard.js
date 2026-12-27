@@ -7,9 +7,9 @@
 // Content: label, context, instruction, weeks, weekLabel ("Week {n}"), nextWeek, ask, tiles [{ id, kind, cadence, metric,
 // trend [numbers per week] | pending, good: 'down'|'up', alertFrom, alert, status }], right (tile id), feedback { <id> },
 // keyLine. No numbers are shown: the trend values only shape the lines.
-import { h } from '../src/util.js?v=f4e0a6eb';
-import { glyph } from '../src/icons.js?v=f4e0a6eb';
-import { layout } from '../src/templates/stage.js?v=f4e0a6eb';
+import { h } from '../src/util.js?v=3e8c818b';
+import { glyph } from '../src/icons.js?v=3e8c818b';
+import { layout } from '../src/templates/stage.js?v=3e8c818b';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (name, attrs = {}) => { const e = document.createElementNS(NS, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); return e; };
