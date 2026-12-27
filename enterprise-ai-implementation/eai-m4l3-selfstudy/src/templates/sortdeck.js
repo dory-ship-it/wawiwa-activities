@@ -22,11 +22,11 @@
 // screen.mode "instant" (0.1.0's behaviour, kept for older lessons; tools/check.mjs warns): every drop judged at once,
 // a wrong drop red for a moment and back to the deck with its line, a card wrong twice moved to its right pile;
 // tracking: each card's FIRST pile, one retry with the final piles when any first drop was wrong.
-import { h, fmt, reducedMotion } from '../util.js?v=8a8a08b2';
-import { glyph, icon } from '../icons.js?v=8a8a08b2';
-import { frame } from './stage.js?v=8a8a08b2';
-import { dragDrop } from '../drag.js?v=8a8a08b2';
-import { checkButton } from './decision.js?v=8a8a08b2';
+import { h, fmt, reducedMotion } from '../util.js?v=574fd9a9';
+import { glyph, icon } from '../icons.js?v=574fd9a9';
+import { frame } from './stage.js?v=574fd9a9';
+import { dragDrop } from '../drag.js?v=574fd9a9';
+import { checkButton } from './decision.js?v=574fd9a9';
 
 const keyOf = (c) => String(c.id ?? c.n);
 const WRONG_MS = 750;
@@ -340,12 +340,16 @@ export const sortDeck = {
     sync();
     if (ctx.revisit) {
       over = true;
-      cards.forEach((c) => { done.add(keyOf(c)); put(c, c.column, 'right'); });
+      // kit 0.3.33: the learner's own piles ("a.x,b.y"): a card they had wrong is dashed, with its why, as after the last Check
+      const a = ctx.firstAnswer?.(trackingId);
+      const sent = a?.result === 'wrong' ? Object.fromEntries(String(a.response || '').split(',').map((x) => x.split('.'))) : {};
+      const missed = cards.filter((c) => sent[keyOf(c)] && sent[keyOf(c)] !== String(c.column));
+      cards.forEach((c) => { done.add(keyOf(c)); put(c, c.column, missed.includes(c) ? 'shown' : 'right'); });
       qi = queue.length;
       show();
       stack.dataset.done = 'true';
       colRow.dataset.done = 'true';
-      zones.setFeedback({ state: 'correct', text: ui.feedback.allPlaced });
+      zones.setFeedback(missed.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: missed[0].feedback.correct } : { state: 'correct', text: ui.feedback.allPlaced });
       ctx.unlockNext({ focus: false });
     }
     return { unmount() { over = true; ro?.disconnect(); cancelAnimationFrame(fitting); } };

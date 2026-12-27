@@ -13,10 +13,10 @@
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. The ground is the screen's own (content): light dots or the chapter photo, dark and blurred.
 
-import { h, reducedMotion } from '../src/util.js?v=8a8a08b2';
-import { icon } from '../src/icons.js?v=8a8a08b2';
-import { frame } from '../src/templates/stage.js?v=8a8a08b2';
-import { voices as kitVoices } from '../src/templates/voices.js?v=8a8a08b2';
+import { h, reducedMotion } from '../src/util.js?v=574fd9a9';
+import { icon } from '../src/icons.js?v=574fd9a9';
+import { frame } from '../src/templates/stage.js?v=574fd9a9';
+import { voices as kitVoices } from '../src/templates/voices.js?v=574fd9a9';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
@@ -135,7 +135,7 @@ export const trackerName = {
   mount(ctx) {
     const S = ctx.screen, R = S.rounds; // (the decision type's rounds shape: options, and per round its correct id and a feedback line per option)
     const ans = [...(ctx.flags.get('ans') || [])];
-    let k = Math.min(ans.length, R.length - 1);
+    let k = ctx.revisit ? 0 : Math.min(ans.length, R.length - 1); // (a return goes through the rounds again, each with the learner's own answer)
     const lap = laptop(ctx, h('div'));
     const line = h('p', { class: 'm-side-line' });
     const fb = h('p', { class: 'm-side-fb', 'aria-live': 'polite' });
@@ -164,7 +164,7 @@ export const trackerName = {
       fb.textContent = a ? r.feedback[a] : '';
       fb.dataset.result = !a ? '' : a === r.correct ? 'correct' : 'wrong';
       more.hidden = !a || k === R.length - 1;
-      if (a && k === R.length - 1) done(ctx); else ctx.need(S.need);
+      if (ctx.revisit || (a && k === R.length - 1)) done(ctx); else ctx.need(S.need);
     }
     paint();
   },
