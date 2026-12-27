@@ -93,7 +93,7 @@
       "finishCheck": "Finish the check",
       "nextAnswer": "Next answer",
       "retake": "Retake now",
-      "backToCheck": "Back to the check",
+      "backToCheck": "Back to my result",
       "openHomework": "Open the home practice",
       "nextRound": "Next round",
       "nextStage": "Show the next stage",
@@ -629,6 +629,29 @@
     ],
     "reportKey": "M4L4_REPORT",
     "detailKey": "M4L4_DETAILS",
+    "userRows": [
+      {
+        "label": "Who is the user?",
+        "key": "M4L4_WHO"
+      },
+      {
+        "label": "What are they trying to do?",
+        "key": "M4L4_TASK"
+      },
+      {
+        "label": "What counts as success?",
+        "key": "M4L4_SUCCESS"
+      },
+      {
+        "label": "What gets in the way?",
+        "key": "M4L4_WAY"
+      }
+    ],
+    "exampleLeft": [
+      "The empty Archive says \"No data\".",
+      "The edit screen says Update, not Save.",
+      "The icons come in two styles."
+    ],
     "leftKeys": [
       "M4L4_L1",
       "M4L4_L2",
@@ -1326,7 +1349,7 @@
       },
       "hint": "Ask: is it how it looks, how the task goes, or whether we need it at all?",
       "instruction": "Which layer is the complaint about?",
-      "band": "Drag each complaint to its layer. It counts in your score.",
+      "band": "Drag each complaint to its layer. It counts in your score, with two tries.",
       "columns": [
         {
           "id": "look",
@@ -1354,8 +1377,8 @@
           "column": "look",
           "tag": "What the eye sees",
           "feedback": {
-            "correct": "Colour is the look.",
-            "wrong": "Colour is what you see: the look."
+            "correct": "Colour is something you see. That is the look.",
+            "wrong": "Colour is something you see. That is the look."
           }
         },
         {
@@ -1400,7 +1423,7 @@
         },
         {
           "n": 6,
-          "text": "It tracks requests, but our problem is approvals",
+          "text": "We need approvals, not a list of requests",
           "column": "why",
           "tag": "The wrong problem",
           "feedback": {
@@ -1890,19 +1913,19 @@
       "tries": [
         {
           "do": "Send with a field empty. Does it say which one?",
-          "where": "Request form",
+          "where": "The form",
           "finding": "It does not say which field is missing",
           "tracker": "It marks the empty field and says \"Add a subject\"."
         },
         {
           "do": "Add the same request twice. Does it tell you?",
-          "where": "Request form",
+          "where": "The form",
           "finding": "It does not say the request already exists",
           "tracker": "It saves a second copy and says nothing."
         },
         {
           "do": "Go offline and save. Does it say what was kept?",
-          "where": "Request form",
+          "where": "The form",
           "finding": "It does not say if anything was kept",
           "tracker": "It says \"Error 500\". You do not know what was kept."
         },
@@ -1914,7 +1937,7 @@
         },
         {
           "do": "Press Back mid-form. Does it warn you?",
-          "where": "Request form",
+          "where": "The form",
           "finding": "It does not say what happened to the draft",
           "tracker": "The form closes. The draft is gone, with no question."
         },
@@ -2409,6 +2432,7 @@
       "instruction": "Which three problems do you fix first?",
       "scoreNote": "Counts in your score. Two tries.",
       "scoreLeft": "Counts in your score. One try left.",
+      "scoreDone": "Counts in your score.",
       "lead": "You have one afternoon. The tracker has one job: add a request, then see it in the list. Click three rows.",
       "count": "{n} of {total} chosen",
       "pick": 3,
@@ -2469,6 +2493,20 @@
           "off": "7 is cosmetic: it stops nobody.",
           "label": "The shadows are uneven."
         }
+      ],
+      "sevKey": [
+        [
+          "Blocking",
+          "they cannot finish"
+        ],
+        [
+          "Damaging",
+          "they lose time or trust"
+        ],
+        [
+          "Cosmetic",
+          "it only looks wrong"
+        ]
       ],
       "need": "Choose three, then check",
       "whyCheck": "Choose three first",
@@ -2601,6 +2639,8 @@
         "Cosmetic"
       ],
       "back": "Back to the prompt",
+      "exampleTag": "The example",
+      "givenOwn": "Three problems of the example tracker are in your note, marked as the example. Read them, then press Next.",
       "need": "Paste the report",
       "need2": "Write one row and its severity",
       "words": {
@@ -2910,7 +2950,7 @@
       "lead": "Three screens of the same tool. Press the button that saves on each one.",
       "count": "Screen {n} of {total}",
       "wrong": "That button does not save. Try another one.",
-      "good": "Right, that one saves. Now this screen.",
+      "good": "Screen {n} done. Find the button here too.",
       "views": [
         {
           "id": "save",
@@ -3020,8 +3060,11 @@
       "instruction": "Which look does each button get?",
       "scoreNote": "Counts in your score. Two tries.",
       "scoreLeft": "Counts in your score. One try left.",
+      "scoreDone": "Counts in your score.",
       "lead": "First click a look in the top row. Then click the button below that should get it.",
       "railLabel": "The four looks",
+      "pickFirst": "Choose a look in the top row first. Then click this button.",
+      "right": "Right answer",
       "looks": [
         {
           "id": "quiet",
@@ -3071,7 +3114,7 @@
       "whyCheck": "Give all four a look first",
       "need": "Dress the four buttons, then check",
       "feedback": {
-        "correct": "One main step, one clear danger. Now every screen can follow the same four.",
+        "correct": "One main step, one clear danger. These four are now a rule: the AI may not invent a fifth.",
         "retry": "{n} of 4 fit, and they stay. Choose again for the rest.",
         "shown": "Sending is the next step, deleting cannot be undone, a draft is useful, Cancel is the way out."
       },
@@ -3125,7 +3168,7 @@
       "stage": {
         "top": {
           "kind": "line",
-          "text": "It looks right, and the site lets you download it."
+          "text": "It looks right, and the site lets you download it. (Practice: not in your score.)"
         },
         "bottom": {
           "kind": "options",
@@ -3137,7 +3180,7 @@
           "id": "a",
           "label": "Use it now, and ask about it later",
           "correct": false,
-          "feedback": "By then it is on every screen. Check the licence first."
+          "feedback": "By then it is on every screen. Check the licence first, and write down where it came from."
         },
         {
           "id": "b",
@@ -3236,7 +3279,7 @@
         "go": "Now change the structure"
       },
       "fit": {
-        "lead": "Where will they use it? Design for that one first.",
+        "lead": "Design first for the place where they use it.",
         "a": [
           "Standing, one hand",
           "One column. Save sits right under the thumb."
@@ -3283,6 +3326,7 @@
       "instruction": "Which parts of this screen still face the wrong way?",
       "scoreNote": "Counts in your score. Two tries.",
       "scoreLeft": "Counts in your score. One try left.",
+      "scoreDone": "Counts in your score.",
       "lead": "Arabic reads from right to left. Click the four parts that did not turn.",
       "options": [
         {
@@ -3540,6 +3584,8 @@
       "oneLead": "1 of 2 done. Compare your text with this one, then go back and choose another.",
       "doneLead": "You rewrote {n} texts. Do another one, or press Next.",
       "closeMore": "Back, choose another text",
+      "nextLead": "1 of 2 done. Now click another text and write a clearer one.",
+      "editLead": "Now it says \"{was}\". Write a clearer text, then save it.",
       "hintIn": "Type your words here",
       "compare": "Save my text",
       "ours": "One way to say it",
@@ -3612,11 +3658,7 @@
           "p": [
             [
               "happened",
-              "Nothing is archived yet."
-            ],
-            [
-              "kept",
-              "Your open requests are in the list."
+              "Nothing is archived yet. Your open requests are in the list."
             ],
             [
               "now",
@@ -3777,9 +3819,11 @@
         "tip": "Name one thing the user will see after the fix."
       },
       "hint": "Name one thing the user will see after the fix.",
-      "instruction": "Ask the AI to fix each problem",
+      "instruction": "Choose three problems to fix in your tool",
+      "askTitle": "Ask the AI to fix each problem",
       "lead": "Write one request for the problem marked on the left. The next one follows.",
-      "pickLead": "First choose the three to fix. The rest you leave, with a reason.",
+      "again": "Choose other problems",
+      "pickLead": "Click three. The rest you leave, with a reason.",
       "pickGo": "Fix these three",
       "pickCount": "{n} of 3 chosen",
       "pickNeed": "Choose three findings",
@@ -3811,7 +3855,7 @@
         "On a phone, keep the Save button at the bottom of the screen.",
         "When the due date has passed, show under the field: \"Choose today or a later date.\""
       ],
-      "vague": "That is a wish. Which one thing should the screen do?",
+      "vague": "Too general. Write one thing the screen should do: \"When..., show...\"",
       "done": "One request for each problem. Send them one at a time.",
       "max": 160,
       "need": "Write a request for each problem",
@@ -4021,14 +4065,13 @@
       },
       "hint": "Tell me what you fix first. I will ask, you decide.",
       "instruction": "Are you sure about your three fixes?",
-      "lead": "Do one of the two: talk to the coach, or answer the four questions.",
-      "coachTitle": "Tell the coach what you fix first",
-      "coachText": "It asks one question at a time.",
-      "button": "Talk to the coach",
-      "or": "Or answer for yourself:",
+      "lead": "Think of your note, and answer the four questions. There is no score.",
+      "coachText": "Not sure about one of them? Talk it through.",
+      "button": "Ask the coach",
+      "allYes": "Four times yes. Your note is ready, press Next.",
       "yes": "Yes",
       "no": "Not yet",
-      "someNo": "You chose Not yet. Press Previous to change your note, or press Next to continue.",
+      "someNo": "To change a reason, go back one screen. To change a problem or a request, go back two. Or press Next.",
       "rows": [
         {
           "id": "q1",
@@ -4051,7 +4094,7 @@
           "trackingId": "M4L4_F3_4"
         }
       ],
-      "need": "Talk to the coach, or answer all four",
+      "need": "Answer the four questions",
       "words": {
         "max": 60,
         "why": "the coach and the same four questions as a self-check"
@@ -4124,7 +4167,7 @@
       },
       "hint": "Copy your note first, then open the home practice and paste it.",
       "instruction": "What you do in the home practice",
-      "lead": "Copy your note, open the home practice and paste it there. Then Next opens.",
+      "lead": "First copy your note. Then open the home practice, and paste each part into its box.",
       "steps": [
         {
           "icon": "wrench",
@@ -4156,12 +4199,15 @@
         "Stop and wait for my approval."
       ],
       "t": {
-        "requests": "Requests",
-        "left": "Left, and why",
-        "four": "Four sentences",
+        "report": "The audit report, unedited",
+        "requests": "The three you fix, and the exact request for each",
+        "request": "Request",
+        "left": "The findings you do not fix, and why not",
+        "four": "Four sentences on one fix",
         "details": "Details for later"
       },
-      "need": "Open the home practice",
+      "need": "Copy your note, then open the home practice",
+      "needOpen": "Now open the home practice",
       "words": {
         "max": 70,
         "why": "three steps, two copy buttons and what to bring"
@@ -4311,7 +4357,7 @@
       },
       "notPassed": {
         "chip": "Not passed",
-        "text": "Look again at what you missed before you change your tool."
+        "text": "To pass, open the menu and press Start over. It clears your answers."
       },
       "tracking": [],
       "sources": [
@@ -4345,7 +4391,8 @@
         "chip": "Passed"
       },
       "notPassed": {
-        "chip": "Not passed"
+        "chip": "Not passed",
+        "hint": "To pass, open the menu and press Start over."
       },
       "advance": "none",
       "homework": {

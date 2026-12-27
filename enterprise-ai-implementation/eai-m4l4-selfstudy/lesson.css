@@ -444,3 +444,11 @@
 .rq-lines:not(:has(li[data-on="true"])) { display: none; } .rq-box:not(:has(li[data-on="true"])) .rq-in { margin-top: 0; }
 /* every scored screen says so, and how many tries it gives, in one place */
 .w-main :has(> .u-tries) { position: relative; } .w-main .u-tries { position: absolute; right: 0; top: 10px; margin: 0; font: 700 17px/1.2 var(--wl-font-ui); color: var(--wl-text-2); } .w-stage[data-ground="darkblur"] .u-tries { color: var(--wl-white); }
+/* the student agent's round, 27 Dec 2026 */
+.pk-paper { margin-top: 0; padding: 7px 34px 3px; } .w-main:has(.u-pick) .u-fb { margin-top: -7px; }
+.u .pk-key { display: flex; gap: 30px; margin: 0; padding: 5px 4px 2px 52px; border-top: 1px solid var(--wl-line-strong); font: 400 17px/1.2 var(--wl-font-ui); color: var(--wl-ink); }
+.u .ds-slot[data-tag] { position: relative; } .ds-slot[data-tag]::after { content: attr(data-tag); position: absolute; left: 50%; bottom: calc(100% + 5px); transform: translateX(-50%); padding: 3px 10px; border-radius: 999px; background: var(--wl-teal-ink); color: var(--wl-white); font: 700 14px/1.2 var(--wl-font-ui); white-space: nowrap; }
+.u-resize[data-m="fit"] .rz-say > div { background: none; box-shadow: none; }
+.wd-spot[data-mine="true"]:not([data-edit]) { position: relative; } .wd-spot[data-mine="true"]:not([data-edit])::after { content: '\2713'; position: absolute; right: -12px; top: -12px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--wl-teal-ink); color: var(--wl-white); font: 800 15px/1 var(--wl-font-ui); }
+.u-coach { grid-template-columns: 1fr; gap: 20px; width: 980px; margin: 0 auto; } .ck-right { padding: 10px 34px; } .ck-right .dt-row { min-height: 74px; } .u .ck-help { display: flex; align-items: center; gap: 16px; margin: 0; color: var(--wl-white); font: 600 19px/1.3 var(--wl-font-ui); } .ck-help .ck-face { margin: 0; line-height: 0; }
+.rq-left > .u-link { justify-self: start; }

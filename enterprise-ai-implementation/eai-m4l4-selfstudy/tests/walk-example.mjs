@@ -22,11 +22,11 @@ await shot('ex-B4');
 await to('B3'); expect(await free() && await page.evaluate(() => [...document.querySelectorAll('.fa-card textarea')].every((x) => x.value)), 'B3: the four answers are there, Next is open');
 await to('C5'); expect(await page.evaluate(() => document.querySelector('textarea').value.includes('Save gives no sign')), 'C5: the report on the tracker is already there');
 await shot('ex-C5'); await press('[data-action="rows"]'); expect(await free(), 'C5: three rows, Next opens');
-await to('F1'); expect((await page.$$('.rq-pick')).length === 8, 'F1: all eight findings to choose from'); await shot('ex-F1-choose');
-for (const n of [0, 1, 2]) await press('.rq-pick', n);
-await press('[data-action="choose"]'); expect((await page.$$('.w-main .rq-box')).length === 1, 'F1: one request box after the choice');
+await to('F1'); expect(!(await page.$('.rq-pick')), 'F1: the three audit findings are chosen for the example learner'); expect((await page.$$('.w-main .rq-box')).length === 1, 'F1: one request box');
 expect(!(await page.$('.rq-pick')) && (await page.$$('.w-main .u-req')).length === 1, 'F1: the list to choose from is gone');
 await press('[data-action="example"]'); await shot('ex-F1');
+await page.type('.rq-in textarea', 'Improve the design'); for (let i = 0; i < 2; i++) { await press('[data-action="add"]'); expect((await text('.rq-note')).startsWith('Too general'), `F1: a vague request is refused, with the reason in sight (${i + 1})`); }
+await page.evaluate(() => { const t = document.querySelector('.rq-in textarea'); t.value = ''; t.dispatchEvent(new Event('input')); });
 for (let i = 0; i < 3; i++) { await page.type('.rq-in textarea', `When the request is saved, show a line that says so ${i}.`); await press('[data-action="add"]'); }
 expect(await free(), 'F1: three requests, Next opens');
 await to('F2'); await shot('ex-F2');

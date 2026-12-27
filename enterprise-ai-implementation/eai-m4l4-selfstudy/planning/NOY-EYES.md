@@ -57,3 +57,4 @@ The rule taken from them: one way through each screen. The example learner (O5) 
 - O3: press Save, answer "Was your request saved?", then see what was missing next to what was there. The five checks of Lesson 3 are gone.
 - O5: the two cards are the choice. B3: no fill button, no Lesson 3 line. C1: the first change is marked, tidy list. C2: "Choose three". C3: the gap no longer looks like a field. C5: one path. C6: practice or scored, how many tries, and the eight prompts open from their own button.
 - Every scored screen says that it counts and how many tries it gives (scoreNote). Wording after a cold reader on 27 Dec: A2, A4, B2, B4, C4, D1, D2, E1, E2, E4, E5, F1, F3, F4.
+- Student agent, 27 Dec: A2, B4, C4, C5, C6, D1, D2, D3, E1, E2, E5, F1, F2, F3, F4, R1, END changed. F3 has one task now (four questions), the coach is help under it.
