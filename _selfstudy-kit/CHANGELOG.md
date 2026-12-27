@@ -20,7 +20,7 @@
    of the scored one-answer questions (from four questions up; sorting into the same kinds is left out), and on a wrong option with no reason of its own.
 7. **goals**: from the first click, an opened goal gets a small tick. **caseCard**: a long answer shows its count. **flags** on the map: a screen can
    write its own line for a first wrong Check, `wrongBack` ("The wrong ones were cleared. Choose again, then Check."); without it the old line stays. **moduleMap**: a station status the ui does not name is read as "to come", never "undefined".
-8. **sortDeck** (EAI M5 L4): a picture a lesson puts in a pile's head hides once the piles get tight, so it never covers placed cards. In 	ests/states.mjs
+8. **sortDeck** (EAI M5 L4): a picture a lesson puts in a pile's head hides once the piles get tight, so it never covers placed cards. In `tests/states.mjs`
    give a sort a state with ONE wrong card as well: it fills the piles more than "two wrong".
 9. **walk-wrong** (EAI M5 L4): a writing screen, or a lesson's own type, that a test entry does not unlock is passed over after three rounds and
    named at the end, so the walk reaches END. **check-overflow**: reports the score line when it stands over words, a control or the film.
