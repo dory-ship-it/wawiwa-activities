@@ -7,6 +7,10 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
   says before the first answer whether it counts and how many tries it gives, in one fixed place: top right of the head. Model: EAI M4 L4
   C3 (`scoreNote`, `scoreLeft` in its content JSON). Today zones.setAttempts shows "Attempt i of n" only where a type calls it, and
   nothing says that a screen counts. Put it in the kit's head from the tracking data, with a check that a scored screen has it.
+- **NEXT PASS, with it: sortDeck says why a card went back** (student agent on EAI M3 L2 E4, 27 Dec 2026). After the first Check the
+  strip says only `ui.feedback.wrongBack`; the learner tries again with no clue. Show the reason of the card on top of the deck
+  (`c.feedback.wrong`, changing with the card), sortdeck.js about line 275; tallestStrip already measures the cards' lines, so add the
+  verdict "Try again" with each `wrong` line there.
 - From the sweep of Noy's notes in the lesson sessions (13 Dec 2026; full table in the manager's notes):
   (1) and (2) done in kit 0.3.10 (caseCard, LAY-38). EAI M2 L3 moves its card to caseCard at its next pass (its cardsPdf.js through registerCardFile, its tenCards through cardDoc from the kit);
   (3) an invisible layer over a button (M3 L1 O2) passed every test: in lib.mjs, for every visible button of a state,
