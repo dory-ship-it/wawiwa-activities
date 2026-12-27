@@ -340,12 +340,16 @@ export const sortDeck = {
     sync();
     if (ctx.revisit) {
       over = true;
-      cards.forEach((c) => { done.add(keyOf(c)); put(c, c.column, 'right'); });
+      // kit 0.3.33: the learner's own piles ("a.x,b.y"): a card they had wrong is dashed, with its why, as after the last Check
+      const a = ctx.firstAnswer?.(trackingId);
+      const sent = a?.result === 'wrong' ? Object.fromEntries(String(a.response || '').split(',').map((x) => x.split('.'))) : {};
+      const missed = cards.filter((c) => sent[keyOf(c)] && sent[keyOf(c)] !== String(c.column));
+      cards.forEach((c) => { done.add(keyOf(c)); put(c, c.column, missed.includes(c) ? 'shown' : 'right'); });
       qi = queue.length;
       show();
       stack.dataset.done = 'true';
       colRow.dataset.done = 'true';
-      zones.setFeedback({ state: 'correct', text: ui.feedback.allPlaced });
+      zones.setFeedback(missed.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: missed[0].feedback.correct } : { state: 'correct', text: ui.feedback.allPlaced });
       ctx.unlockNext({ focus: false });
     }
     return { unmount() { over = true; ro?.disconnect(); cancelAnimationFrame(fitting); } };

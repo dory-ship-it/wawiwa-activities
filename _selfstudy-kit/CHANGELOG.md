@@ -1,5 +1,15 @@
 # Kit changelog
 
+## 0.3.33, 27 Dec 2026: coming back to a missed question shows the learner's own answer (EAI M4 L3, DM M6 L2)
+
+1. **decision** (all graded variants), **sortDeck, flags, bpmn, explorer, spotCard, quiz, voices**: a screen opened again after a wrong
+   answer showed the right one with "Correct.", as if the learner had chosen it. Now the learner's own pick keeps its cross beside the
+   right one, and a card or flag they had wrong is dashed ("Here are the right places.").
+2. **decision rounds, pair, cases, voices**: coming back starts at the first round and walks on with "Next round"; Next is open from the start.
+3. **decision rounds and pair**: after a wrong pick the line written for that pick shows, as in the single question.
+4. **New test**, `node tools/test-revisit.mjs [--shots=DIR] [ids]`: opens every scored screen again after a wrong answer, under a minute.
+   A lesson's own types are listed, to look at by hand: answer wrong, go on, come back.
+No change to the look, the content or the score. A lesson without a check screen writes "Back to where you were" for the review button in its ui.
 ## 0.3.32, 27 Dec 2026: picture scenes are not overlaps (EAI M4 L3)
 
 1. **check-overflow, test-fit, LAY-04**: a picture layer marked aria-hidden and pointer-events none, with no words in it, may run behind the nav row and under other layers. Words, buttons and anything pressable are still tested.

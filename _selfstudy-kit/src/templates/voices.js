@@ -102,20 +102,23 @@ export const voices = {
       panel.dataset.answered = 'false';
       paintDots();
     };
-    const judge = (role) => {
+    const judge = (role, focus = true) => {
       const l = screen.lines[i];
       const right = role === l.role;
-      picks.push(`${i + 1}.${role}`);
+      if (!ctx.revisit) picks.push(`${i + 1}.${role}`);
       roleBtns.forEach((b) => { b.disabled = true; b.dataset.result = b.dataset.role === l.role ? 'correct' : b.dataset.role === role ? 'wrong' : ''; });
       panel.dataset.answered = 'true'; // round 4: the feedback beside the two choices, so the panel does not grow over the faces
       // (no role tag stays on the person: Sarah speaks twice, once funding and once feeling a pain; the role belongs
       // to what is said)
       const last = i === screen.lines.length - 1;
-      const next = { id: 'nextVoice', label: last ? screen.pitchButton : screen.nextVoice, onClick: () => { audio.pause(); i++; if (last) pitch(); else { zones.setFeedback({ state: 'hint', text: screen.hint }); speak(); roleBtns[0].focus(); } } };
+      const next = { id: 'nextVoice', label: last ? screen.pitchButton : screen.nextVoice, onClick: () => { audio.pause(); i++; if (last) pitch(); else { zones.setFeedback({ state: 'hint', text: screen.hint }); speak(); if (ctx.revisit) again(true); else roleBtns[0].focus(); } } };
       zones.setFeedback(right ? { state: 'correct', text: l.feedback.correct, actions: [next] } : { state: 'wrong', verdict: ui.feedback.revealed, text: l.feedback.wrong, actions: [next] });
-      if (last) ctx.answer({ trackingId: screen.tracking[0].id, response: picks.join(','), result: picks.every((x, k) => x.endsWith('.' + screen.lines[k].role)) ? 'correct' : 'wrong' });
-      zones.band.querySelector('[data-action="nextVoice"]')?.focus();
+      if (last && !ctx.revisit) ctx.answer({ trackingId: screen.tracking[0].id, response: picks.join(','), result: picks.every((x, k) => x.endsWith('.' + screen.lines[k].role)) ? 'correct' : 'wrong' });
+      if (focus) zones.band.querySelector('[data-action="nextVoice"]')?.focus();
     };
+    // kit 0.3.33: coming back goes through the voices again, each with the learner's own first answer ("1.pain,2.funds,...")
+    const sent = ctx.revisit ? Object.fromEntries(String(ctx.firstAnswer?.(screen.tracking[0].id)?.response || '').split(',').map((x) => x.split('.'))) : {};
+    const again = (focus) => judge(sent[i + 1] || screen.lines[i].role, focus);
     roleBtns.forEach((b) => b.addEventListener('click', () => judge(b.dataset.role)));
 
     // the executive sentence, after the six lines
@@ -148,12 +151,15 @@ export const voices = {
         ctx.complete();
         ctx.unlockNext({ focus });
       }
-      if (ctx.revisit) { s1.value = pc.blanks[0].answer; s2.value = pc.blanks[1].answer; commit(false); } else s1.focus();
+      if (ctx.revisit) {
+        const a = String(ctx.firstAnswer?.(screen.tracking[1]?.id)?.response || '').split(',');
+        s1.value = a[0] || pc.blanks[0].answer; s2.value = a[1] || pc.blanks[1].answer; commit(false);
+      } else s1.focus();
     }
 
     // the hand, on arrival: it points at the two choices (it presses nothing)
     if (!ctx.revisit) ctx.ghost({ type: 'choice', steps: () => [{ el: roles, hold: 900 }] });
-    if (ctx.revisit) pitch();
+    if (ctx.revisit) { speak(); again(false); ctx.unlockNext({ focus: false }); }
     else { speak(); ctx.need(ui.footer.need.voices); }
     return { unmount() { audio.pause(); window.removeEventListener('resize', measure); placed.clear(); photoBox = null; } };
   },

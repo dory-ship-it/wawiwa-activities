@@ -192,9 +192,13 @@ function tiles(ctx) {
     const k = list.findIndex((x) => x.t.correct);
     solved = true;
     chosen = k;
+    // kit 0.3.33: the learner's own first pick keeps its cross beside the right tile
+    const a = ctx.firstAnswer?.(trackingId);
+    const w = a?.result === 'wrong' ? list.find((x) => String(x.t.n) === a.response && !x.t.correct) : null;
+    if (w) paintAnswer(w.btn, 'wrong', ui);
     paintAnswer(list[k].btn, 'correct', ui);
     list.forEach((y) => y.btn.setAttribute('aria-disabled', 'true'));
-    zones.setFeedback({ state: 'correct', text: list[k].t.feedback });
+    zones.setFeedback(w ? { state: 'wrong', verdict: ui.feedback.revealed, text: w.t.feedback || list[k].t.feedback } : { state: 'correct', text: list[k].t.feedback });
     ctx.unlockNext({ focus: false });
   }
 }

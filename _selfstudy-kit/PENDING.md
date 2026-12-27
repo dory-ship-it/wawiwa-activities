@@ -7,18 +7,13 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
   says before the first answer whether it counts and how many tries it gives, in one fixed place: top right of the head. Model: EAI M4 L4
   C3 (`scoreNote`, `scoreLeft` in its content JSON). Today zones.setAttempts shows "Attempt i of n" only where a type calls it, and
   nothing says that a screen counts. Put it in the kit's head from the tracking data, with a check that a scored screen has it.
+- (For the next line: several lessons' `feedback.wrong` names the right pile, "the CISO's question", so it cannot show before the second try; it needs its own hint text.)
 - **NEXT PASS, with it: sortDeck says why a card went back** (student agent on EAI M3 L2 E4, 27 Dec 2026). After the first Check the
   strip says only `ui.feedback.wrongBack`; the learner tries again with no clue. Show the reason of the card on top of the deck
   (`c.feedback.wrong`, changing with the card), sortdeck.js about line 275; tallestStrip already measures the cards' lines, so add the
   verdict "Try again" with each `wrong` line there.
 - **NEXT PASS, with it: gaps the student agent found in DM M6 L2** (kit 0.3.31, reported 27 Dec 2026; confirm each in the code first):
-  1. decision, rounds with variants: after a wrong choice only the right option's text shows; the line written for the chosen wrong
-     option never appears (decision.js, onRight). Learners lose the reason, so this one comes first.
-  2. Review after a failed lesson: a missed question reopens on its last round saying "Correct", with no way to the earlier rounds
-     (decision, sortDeck, own types); the button says "Back to the check" in a lesson with no check.
-     **FIRST OF ALL, misleads a learner** (also EAI M4 L3, 27 Dec: decision single, scene, rounds; voices; flags map): a revisit after a
-     wrong answer must show the learner's own first answer beside the right one, never "Correct". EAI M4 L3 overrides the button text
-     with "Back to where you were": take that wording.
+  1. and 2. done in kit 0.3.33 (the learner's own answer on a revisit; the line of the wrong pick).
   2b. EAI M4 L3, 27 Dec: flags map says "went back, place it again" though cards are clicked; moduleMap's last station may read
      "undefined" to a screen reader (not reproduced); caseCard's answer boxes show three lines, with no counter; the menu estimate gave
      105 minutes where 65 is right (the lesson set its own chapter minutes).

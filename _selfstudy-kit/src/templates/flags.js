@@ -289,7 +289,7 @@ export const flags = {
         ctx.answer({ trackingId, response: responseOf(first), result: clean ? 'correct' : 'wrong' });
         if (!clean) ctx.answer({ trackingId, response: responseOf(at), result: 'correct' });
         zones.setFeedback(clean ? { state: 'correct', verdict: '', text: screen.feedbackCorrect } : { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: screen.feedbackCorrect });
-      } else zones.setFeedback({ state: 'correct', verdict: '', text: screen.feedbackCorrect });
+      } else zones.setFeedback(final?.clean === false ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: screen.feedbackCorrect } : { state: 'correct', verdict: '', text: screen.feedbackCorrect });
       ctx.complete();
       ctx.unlockNext({ focus });
     }
@@ -298,8 +298,12 @@ export const flags = {
 
     if (ctx.revisit) {
       const keys = map ? screen.map.filter((x) => x.correct).map((x) => String(x.n)) : screen.flags.map((f) => f.target);
-      screen.flags.forEach((f, i) => place(f, targets.find((t) => t.id === keys[i]), 'right'));
-      done(false);
+      // kit 0.3.33: a place the learner did not flag right is dashed, as after the last Check ("1,4,7", or "a.3,b.5" with codes)
+      const a = ctx.firstAnswer?.(trackingId);
+      const sent = a?.result === 'wrong' ? String(a.response || '').split(',').filter(Boolean) : null;
+      const had = (f, id) => !sent || (type === 'matching' ? sent.includes(`${f.code}.${id}`) : sent.includes(String(id)));
+      screen.flags.forEach((f, i) => place(f, targets.find((t) => t.id === keys[i]), had(f, keys[i]) ? 'right' : 'shown'));
+      done(false, sent ? { clean: false } : null);
     }
     return { unmount() {} };
   },

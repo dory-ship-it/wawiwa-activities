@@ -103,7 +103,11 @@ function graded(ctx, { options, trackingId, list, was = null, text = (o) => o.fe
   });
   ready(false);
   if (was !== null && was !== undefined) settle(was, false);
-  else if (ctx.revisit) settle(right, false);
+  else if (ctx.revisit) { // (kit 0.3.33: the learner's own first pick, not the right one)
+    const a = ctx.firstAnswer?.(trackingId);
+    const w = a?.result === 'wrong' ? options.findIndex((o, i) => letter(i) === a.response) : -1;
+    settle(w >= 0 ? w : right, false);
+  }
   return { foot, settled: (was !== null && was !== undefined) || ctx.revisit };
 }
 

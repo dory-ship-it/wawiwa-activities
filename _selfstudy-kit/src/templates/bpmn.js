@@ -335,8 +335,12 @@ function labelTask(ctx) {
   sync();
   if (ctx.revisit) {
     over = true;
-    screen.labels.forEach((l) => place(l, targets.find((t) => t.id === l.target), 'right'));
-    zones.setFeedback({ state: 'correct', verdict: '', text: ui.feedback.allPlaced });
+    // kit 0.3.33: a label the learner had wrong is dashed, with its why, as after the last Check
+    const a = ctx.firstAnswer?.(trackingId);
+    const sent = a?.result === 'wrong' ? Object.fromEntries(String(a.response || '').split(',').map((x) => x.split('.'))) : {};
+    const missed = screen.labels.filter((l) => sent[l.code] && sent[l.code] !== String(l.target));
+    screen.labels.forEach((l) => place(l, targets.find((t) => t.id === l.target), missed.includes(l) ? 'shown' : 'right'));
+    zones.setFeedback(missed.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: missed[0].feedback.correct } : { state: 'correct', verdict: '', text: ui.feedback.allPlaced });
     ctx.unlockNext({ focus: false });
   }
 }
