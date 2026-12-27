@@ -10,5 +10,13 @@ All Z-Image Turbo (Hugging Face), 8 steps, shift 3, 27 Dec 2026. No readable bra
 | owner.jpg | crop of w2 | the roaster's face in the G1 messages |
 | feed-dog.jpg, feed-pasta.jpg, feed-balcony.jpg | 812315 to 812317 | the other posts in the A1 feed |
 | ad-dull.jpg, ad-strong.jpg | 812302, 812303 | the two versions of the roaster's ad in A1 |
+| hand cut-out (A1) | 812332 | a real hand holding a phone, cut out, for the feed screen |
+| w4.jpg | 812341 | a customer at home with a laptop and a coffee bag |
+| w5.jpg | 812344 | the owner at the counter, thinking |
+| w6.jpg | 812343 | a product shoot of a coffee bag |
+| product photo (F1) | 812345 | the coffee bag, wide, for the three shapes |
+| rival photos (F2) | 812351, 812352 | cooking workshops of Competitor C |
+| ad photos (F4) | 812353, 812354 | a pour, an espresso |
 
-Still to make: W4 a customer paying at a laptop, W5 the owner at the counter with a till roll and a phone, W6 a product shoot of coffee bags.
+D1 shows screenshots from the lesson's deck. E3 shows the estimate panel from the lesson's deck.
+The films' pictures and clips are listed in the film work folder (outside the repo); no film picture is reused twice.

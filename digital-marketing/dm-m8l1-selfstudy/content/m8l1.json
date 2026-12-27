@@ -9,12 +9,52 @@
     "title": "Paid Social Foundations",
     "lang": "en",
     "dir": "ltr",
-    "contentVersion": "Three new screens, 27 Dec 2026",
+    "contentVersion": "Whole lesson, 27 Dec 2026",
     "pilot": true,
     "slice": [
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "W1",
+      "V1",
       "A1",
+      "A3",
+      "A2",
+      "A4",
+      "WB1",
+      "W2",
+      "B1",
+      "B2",
+      "W3",
       "C1",
-      "G1"
+      "C2",
+      "C3",
+      "WB2",
+      "W4",
+      "V2",
+      "D1",
+      "D2",
+      "D3",
+      "W5",
+      "E1",
+      "E2",
+      "E3",
+      "G1",
+      "E4",
+      "E5",
+      "WB3",
+      "W6",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "WB4",
+      "F5",
+      "CL",
+      "HS",
+      "R",
+      "END"
     ],
     "completion": {
       "rule": "finish",
@@ -72,11 +112,11 @@
       "pickOne": "Pick one",
       "pickTwo": "Pick two"
     },
-    "header": "Lesson 3 · Instagram",
+    "header": "Lesson 1 · Paid Social Foundations",
     "moduleMap": {
       "today": "Today",
       "clickToOpen": "Click to open",
-      "label": "Module 6",
+      "label": "Module 8",
       "status": {
         "done": "done",
         "today": "today, current",
@@ -107,8 +147,8 @@
         "default": "Next, locked until you finish this screen",
         "homeStop": "Next, locked until you open the home practice",
         "last": "Next, locked: this is the last screen of the lesson",
-        "goals": "Next, locked until you open all seven goals",
-        "openTable": "Next, locked until you open every row",
+        "goals": "Next, locked until you open all six goals",
+        "openTable": "Next, locked until you open every column",
         "explorer": "Next, locked until you open every card",
         "sortDeck": "Next, locked until every card is placed",
         "stages": "Next, locked until you see every step",
@@ -117,22 +157,8 @@
         "adDeciders": "Next, locked until you open all three deciders",
         "fields": "Next, locked until every row has its card and is checked",
         "flags": "Next, locked until you place both flags and check",
-        "stepper": "Next, locked until you open all five stages",
-        "clickScene": "Next, locked until you finish the sentence",
-        "searchTabs": "Next, locked until you open every tab",
-        "factFlags": "Next, locked until every fact is placed and checked",
-        "rowTable": "Next, locked until every question is answered",
-        "quizFigure": "Next, locked until all three questions are answered",
-        "gameStage": "Next, locked until you start the game",
-        "gridLooks": "Next, locked until you open all six concepts",
-        "gridPost": "Next, locked until you post four photos",
-        "reelGame": "Next, locked until the Reel plays to the end",
-        "searchFix": "Next, locked until every part has its words and is checked",
-        "phoneTour": "Next, locked until you open every part",
-        "turnCards": "Next, locked until you turn every card",
-        "tagPick": "Next, locked until you check your tags",
-        "ganttGrow": "Next, locked until both parts are filled",
-        "quiz": "Next, locked until every Reel is answered"
+        "stepper": "Next, locked until you open all five steps",
+        "quizFigure": "Next, locked until all four questions are answered"
       },
       "need": {
         "single": "Choose an answer, then Check.",
@@ -141,18 +167,16 @@
         "openWorkbook": "Open the workbook to continue.",
         "default": "Finish this screen to continue.",
         "homeStop": "Open the home practice to continue.",
-        "goals": "Open all seven goals to continue.",
-        "openTable": "Open every row to continue.",
+        "goals": "Open all six goals to continue.",
+        "openTable": "Open every column to continue.",
         "explorer": "Open every card to continue.",
         "sortDeck": "Place every card to continue.",
         "stages": "Show every step to continue.",
         "revealGame": "Open every page, then see them all.",
-        "quiz": "Answer both questions to continue.",
         "dimensionMap": "Open all four stops to continue.",
         "adDeciders": "Open all three deciders to continue.",
         "fields": "Choose a card for every row, then Check.",
-        "flags": "Place both flags, then Check.",
-        "highlight": "Mark all three parts, then Check."
+        "flags": "Place both flags, then Check."
       },
       "needCards": "Place {n} more cards.",
       "needCards1": "Place the last card.",
@@ -258,7 +282,7 @@
     "menu": {
       "title": "Chapters",
       "close": "Close chapters menu",
-      "kicker": "Module 6 · Lesson 3",
+      "kicker": "Module 8 · Lesson 1",
       "complete": "{p}% complete",
       "progressLabel": "Lesson progress",
       "done": "Done",
@@ -376,12 +400,33 @@
     }
   },
   "links": {
-    "workbook": "",
-    "homework": ""
+    "workbook": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m8l1-class/",
+    "homework": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m8l1-home/"
   },
   "tooltips": {},
   "characters": {},
   "chapters": [
+    {
+      "id": "ch1",
+      "n": 0,
+      "title": "Opening",
+      "photo": {
+        "src": "assets/covers/dm.jpg",
+        "position": "100% 30%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "The course cover (a kit asset since 0.3.9)"
+      },
+      "minutes": 5,
+      "screens": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
     {
       "id": "ch2",
       "n": 1,
@@ -393,8 +438,35 @@
         "place": "left-middle",
         "source": "Generated for this lesson (Z-Image Turbo, seed 812312); planning/PHOTOS.md"
       },
+      "minutes": 20,
       "screens": [
-        "A1"
+        "W1",
+        "V1",
+        "A1",
+        "A3",
+        "A2",
+        "A4",
+        "WB1"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch3",
+      "n": 2,
+      "title": "The page",
+      "photo": {
+        "src": "assets/img/m8l1/w2.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812331); planning/PHOTOS.md"
+      },
+      "minutes": 10,
+      "screens": [
+        "W2",
+        "B1",
+        "B2"
       ],
       "inSlice": true,
       "pauseMarker": null
@@ -410,8 +482,35 @@
         "place": "left-middle",
         "source": "Generated for this lesson (Z-Image Turbo, seed 812313); planning/PHOTOS.md"
       },
+      "minutes": 25,
       "screens": [
-        "C1"
+        "W3",
+        "C1",
+        "C2",
+        "C3",
+        "WB2"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch5",
+      "n": 4,
+      "title": "Pixel and places",
+      "photo": {
+        "src": "assets/img/m8l1/w4.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812341); planning/PHOTOS.md"
+      },
+      "minutes": 15,
+      "screens": [
+        "W4",
+        "V2",
+        "D1",
+        "D2",
+        "D3"
       ],
       "inSlice": true,
       "pauseMarker": null
@@ -421,20 +520,467 @@
       "n": 5,
       "title": "The first budget",
       "photo": {
-        "src": "assets/img/m8l1/office.jpg",
+        "src": "assets/img/m8l1/w5.jpg",
         "position": "100% 50%",
         "temp": false,
         "place": "left-middle",
-        "source": "Generated for this lesson (Z-Image Turbo, seed 812311); planning/PHOTOS.md"
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812344); planning/PHOTOS.md"
       },
+      "minutes": 30,
       "screens": [
-        "G1"
+        "W5",
+        "E1",
+        "E2",
+        "E3",
+        "G1",
+        "E4",
+        "E5",
+        "WB3"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch7",
+      "n": 6,
+      "title": "Ads and competitors",
+      "photo": {
+        "src": "assets/img/m8l1/w6.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812343); planning/PHOTOS.md"
+      },
+      "minutes": 25,
+      "screens": [
+        "W6",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "WB4",
+        "F5",
+        "CL",
+        "HS",
+        "R",
+        "END"
       ],
       "inSlice": true,
       "pauseMarker": null
     }
   ],
   "screens": [
+    {
+      "id": "O1",
+      "chapter": "ch1",
+      "template": "title",
+      "tracking": [],
+      "step": {
+        "verb": "Start"
+      },
+      "presentation": true,
+      "instruction": "Paid Social Foundations",
+      "kicker": "Module 8 · Lesson 1",
+      "sub": "What to prepare before you pay for a single ad",
+      "quote": "“On Google the customer is looking for you. On social, you go looking for them.”",
+      "start": "startLesson",
+      "layout": "title",
+      "sources": [
+        "deck s1"
+      ],
+      "coach": {
+        "kind": "hello",
+        "tip": "Have your Facebook page from Module 7 and your market map open. You work on your own business today.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "O2",
+      "chapter": "ch1",
+      "template": "moduleMap",
+      "tracking": [],
+      "step": {
+        "verb": "Start"
+      },
+      "presentation": true,
+      "eyebrow": "Where you are",
+      "instruction": "Today you build a launch pack",
+      "line": "Everything before a paid ad. Click a lesson to see more.",
+      "cue": false,
+      "layout": "wide",
+      "ground": {
+        "kind": "dots"
+      },
+      "stations": [
+        {
+          "id": "l1",
+          "n": "01",
+          "kicker": "Launch pack",
+          "status": "today",
+          "open": true,
+          "format": "Self-study",
+          "text": "Today: a page that is ready, one audience, a first budget and a competitor sheet."
+        },
+        {
+          "id": "l2",
+          "n": "02",
+          "kicker": "Meta Ads",
+          "status": "next",
+          "text": "Next: the accounts, their security, and the goal of a campaign."
+        },
+        {
+          "id": "l3",
+          "n": "03",
+          "kicker": "Audiences",
+          "status": "next",
+          "text": "Later: today’s audience card, built in Ads Manager."
+        },
+        {
+          "id": "l4",
+          "n": "04",
+          "kicker": "Ads and copy",
+          "status": "next",
+          "text": "Later: your ads, written from today’s competitor sheet."
+        },
+        {
+          "id": "l5",
+          "n": "05",
+          "kicker": "The pixel",
+          "status": "next",
+          "text": "Later: the pixel goes on your own site."
+        },
+        {
+          "id": "l6",
+          "n": "06",
+          "kicker": "Reports",
+          "status": "next",
+          "text": "Later: A/B tests, and what the reports tell you."
+        },
+        {
+          "id": "l7",
+          "n": "07",
+          "kicker": "Other platforms",
+          "status": "next",
+          "text": "Lessons 7 to 9: TikTok, LinkedIn, and one shared plan."
+        }
+      ],
+      "sources": [
+        "deck s51"
+      ],
+      "coach": {
+        "kind": "hello",
+        "tip": "I am here on every screen. Ask me when something is not clear.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "O3",
+      "chapter": "ch1",
+      "template": "openTable",
+      "tracking": [],
+      "step": {
+        "verb": "Explore"
+      },
+      "instruction": "Where your launch pack fits",
+      "lead": "Open each column to see where today’s work goes.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "columns": [
+        {
+          "id": "have",
+          "n": 1,
+          "name": "You already have",
+          "open": true,
+          "lines": [
+            {
+              "lead": "Module 2:",
+              "text": "your market map and persona"
+            },
+            {
+              "lead": "Module 3:",
+              "text": "your landing page"
+            },
+            {
+              "lead": "Module 6:",
+              "text": "paid search, and a way to set a budget"
+            },
+            {
+              "lead": "Module 7:",
+              "text": "your Facebook page and your Gantt"
+            }
+          ]
+        },
+        {
+          "id": "adds",
+          "n": 2,
+          "name": "Today you add",
+          "count": "4 things",
+          "lines": [
+            "A page that is ready for visitors",
+            "An audience card",
+            "A first budget",
+            "A competitor sheet"
+          ]
+        },
+        {
+          "id": "feeds",
+          "n": 3,
+          "name": "Where it goes",
+          "count": "5 lessons",
+          "lines": [
+            {
+              "lead": "Lesson 2:",
+              "text": "the accounts and the goal"
+            },
+            {
+              "lead": "Lesson 3:",
+              "text": "your audience, built"
+            },
+            {
+              "lead": "Lesson 4:",
+              "text": "your ads"
+            },
+            {
+              "lead": "Lesson 5:",
+              "text": "the pixel on your site"
+            },
+            {
+              "lead": "Lesson 9:",
+              "text": "one plan for every platform"
+            }
+          ]
+        }
+      ],
+      "words": {
+        "max": 100,
+        "why": "Slide 3’s three columns, shortened; one column opens at a time"
+      },
+      "sources": [
+        "deck s3"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Which of the four pieces do you have open right now?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "O4",
+      "chapter": "ch1",
+      "template": "goals",
+      "tracking": [],
+      "styles": [
+        "six-goals"
+      ],
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "eyebrow": "What you leave with",
+      "instruction": "By the end of today you can",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "deliverable": {
+        "label": "You leave with",
+        "icon": "write",
+        "text": "Build a launch pack for your own business: a page check, an audience card, a first budget, and a competitor sheet."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "label": "Platform",
+          "text": "Say how paid social differs from paid search, and when each platform wins."
+        },
+        {
+          "id": "g2",
+          "label": "Page",
+          "text": "Check that a business page is ready before any money moves."
+        },
+        {
+          "id": "g3",
+          "label": "Audience",
+          "text": "Describe an audience with the six kinds of data Facebook uses."
+        },
+        {
+          "id": "g4",
+          "label": "Tracking",
+          "text": "Explain remarketing and conversion tracking, and choose where the ad is shown."
+        },
+        {
+          "id": "g5",
+          "label": "Budget",
+          "text": "Set a first budget, and explain the learning phase."
+        },
+        {
+          "id": "g6",
+          "label": "Your ads",
+          "text": "Prepare the pictures, and research competitors in the Ad Library."
+        }
+      ],
+      "photo": {
+        "src": "assets/img/m8l1/office.jpg",
+        "position": "50% 50%",
+        "temp": false,
+        "place": "center",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812311); planning/PHOTOS.md"
+      },
+      "sources": [
+        "deck s4"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Six goals, in the order you prepare a campaign.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "W1",
+      "chapter": "ch2",
+      "template": "opener",
+      "tracking": [],
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "1",
+      "instruction": "Search or social",
+      "lead": "How paid social differs from paid search, and which platform fits which business.",
+      "points": [
+        {
+          "icon": "search"
+        },
+        {
+          "icon": "phone"
+        },
+        {
+          "icon": "users"
+        }
+      ],
+      "sources": [
+        "deck s1",
+        "deck s2"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Think of the last ad that stopped you. Were you looking for it?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "V1",
+      "chapter": "ch2",
+      "template": "video",
+      "tracking": [],
+      "step": {
+        "verb": "Watch"
+      },
+      "instruction": "Watch: Search answers, social interrupts",
+      "title": "Search answers, social interrupts",
+      "showTitle": false,
+      "media": {
+        "src": "assets/video/v1.mp4",
+        "poster": "assets/video/v1-poster.jpg",
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/v1.en.vtt"
+          }
+        ],
+        "duration": 105.767,
+        "length": "1:46",
+        "temp": false,
+        "captionPlaces": [],
+        "cues": "assets/video/v1.cues.json"
+      },
+      "advance": "after-video-end",
+      "stops": [
+        {
+          "id": "stop1",
+          "t": 58.26,
+          "question": "A new kind of product, and nobody searches for it yet. Where would you advertise it first?",
+          "options": [
+            {
+              "id": "a",
+              "label": "On search, with a longer list of keywords",
+              "correct": false,
+              "feedback": "Not this one: a longer list does not help when nobody types the words."
+            },
+            {
+              "id": "b",
+              "label": "On social, where people can see it and want it",
+              "correct": true,
+              "feedback": "Social can show people something they would want if they saw it."
+            },
+            {
+              "id": "c",
+              "label": "Nowhere, until people start to search for it",
+              "correct": false,
+              "feedback": "Not this one: you do not have to wait. On social you can show people what they never searched for."
+            }
+          ],
+          "cueId": "stop1",
+          "tracking": {
+            "id": "M8L1_V1_1",
+            "type": "choice",
+            "description": "A new kind of product, and nobody searches for it yet. Where would you advertise it first?",
+            "correctResponse": "b",
+            "scored": true,
+            "bloom": "Apply",
+            "result": "graded",
+            "objective": "Tell paid social from paid search"
+          }
+        },
+        {
+          "id": "stop2",
+          "t": 81.24,
+          "question": "The ad reaches exactly the right people, and they scroll past it. What failed?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The audience",
+              "correct": false,
+              "feedback": "Not this one: these are the right people. What they saw did not stop them."
+            },
+            {
+              "id": "b",
+              "label": "The words they typed",
+              "correct": false,
+              "feedback": "Not this one: on social nobody typed anything. What they saw did not stop them."
+            },
+            {
+              "id": "c",
+              "label": "The picture or the video",
+              "correct": true,
+              "feedback": "Marketers call it the creative. It has to stop the scroll."
+            }
+          ],
+          "cueId": "stop2",
+          "tracking": {
+            "id": "M8L1_V1_2",
+            "type": "choice",
+            "description": "The ad reaches exactly the right people, and they scroll past it. What failed?",
+            "correctResponse": "c",
+            "scored": true,
+            "bloom": "Analyze",
+            "result": "graded",
+            "objective": "Tell paid social from paid search"
+          }
+        }
+      ],
+      "sources": [
+        "deck s1",
+        "deck s5",
+        "deck s6"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Watch what each person was doing before the ad appeared.",
+        "tipDrafted": true
+      }
+    },
     {
       "id": "A1",
       "chapter": "ch2",
@@ -443,10 +989,8 @@
         "verb": "Try"
       },
       "minutes": 2,
-      "notScored": true,
-      "context": "A specialist coffee roaster runs its first ad",
       "instruction": "What stops the thumb?",
-      "lead": "People scroll past this ad. Change one thing, and watch the thumb.",
+      "lead": "People scroll past this coffee ad. Change one thing and watch.",
       "feed": {
         "before": [
           {
@@ -526,6 +1070,555 @@
       "words": {
         "max": 50,
         "why": "Two test cards with their results, the feed ad itself and the key line"
+      },
+      "hand": {
+        "palm": "assets/img/m8l1/hand.webp",
+        "thumb": "assets/img/m8l1/thumb.webp"
+      }
+    },
+    {
+      "id": "A3",
+      "chapter": "ch2",
+      "template": "keyParts",
+      "tracking": [],
+      "step": {
+        "verb": "Learn",
+        "icon": "learn"
+      },
+      "presentation": true,
+      "instruction": "Three questions to choose a platform",
+      "text": "Facebook and Instagram fit almost anything sold to people. TikTok and LinkedIn are for special cases.",
+      "parts": [
+        {
+          "id": "who",
+          "title": "Who?",
+          "text": "Where does your customer already spend time? LinkedIn finds people by job and company.",
+          "case": "Coffee lovers in one city: Facebook and Instagram"
+        },
+        {
+          "id": "what",
+          "title": "What?",
+          "text": "What can you show? TikTok fits what looks best in a short video.",
+          "case": "Photos of fresh coffee, and one short video"
+        },
+        {
+          "id": "much",
+          "title": "How much?",
+          "text": "Ask it last. Start from the cost, and you end on a cheap platform empty of your customers.",
+          "case": "A small daily budget is enough to start"
+        }
+      ],
+      "caseToggle": "Show the roaster’s answers",
+      "caseToggleOpen": "Hide the roaster’s answers",
+      "caseLabel": "The roaster",
+      "words": {
+        "max": 100,
+        "why": "Slide 7’s three questions and three platforms, with one answer each"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "sources": [
+        "deck s7"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Which platform do you use yourself? It may not be your customer’s.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "A2",
+      "chapter": "ch2",
+      "template": "sortDeck",
+      "tracking": [
+        {
+          "id": "M8L1_A2_1",
+          "type": "matching",
+          "description": "Which platform fits each business?",
+          "correctResponse": "1.meta,2.search,3.linkedin,4.meta,5.search",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "objective": "Say when each platform wins"
+        }
+      ],
+      "step": {
+        "verb": "Sort"
+      },
+      "minutes": 3,
+      "instruction": "Where does each business belong?",
+      "band": "Drag each card to its place. Where is the customer when the need starts?",
+      "hint": "Does the person search in a hurry, scroll for pleasure, or buy for a company?",
+      "ground": {
+        "kind": "dots"
+      },
+      "layout": "sort-deck",
+      "columns": [
+        {
+          "id": "search",
+          "label": "Google Search",
+          "icon": "search"
+        },
+        {
+          "id": "meta",
+          "label": "Facebook, Instagram",
+          "icon": "users"
+        },
+        {
+          "id": "linkedin",
+          "label": "LinkedIn",
+          "icon": "document"
+        }
+      ],
+      "cards": [
+        {
+          "n": 1,
+          "text": "A specialist coffee roaster",
+          "column": "meta",
+          "tag": "People want it when they see it.",
+          "feedback": {
+            "correct": "Nobody needs it in a hurry. People want it when they see it.",
+            "wrong": "Nobody needs it in a hurry. People want it when they see it."
+          },
+          "hint": "Does anyone need this coffee in a hurry?"
+        },
+        {
+          "n": 2,
+          "text": "An emergency plumber",
+          "column": "search",
+          "tag": "A sudden need, so people search.",
+          "feedback": {
+            "correct": "A sudden need. People search, and they call the first good answer.",
+            "wrong": "A sudden need. People search, and they call the first good answer."
+          },
+          "hint": "There is water on the floor. What do people do first?"
+        },
+        {
+          "n": 3,
+          "text": "Software for compliance managers",
+          "column": "linkedin",
+          "tag": "You reach people by their job.",
+          "feedback": {
+            "correct": "Companies buy it, so you reach people by job.",
+            "wrong": "Companies buy it, so you reach people by job."
+          },
+          "hint": "Who buys this: a person at home, or a company?"
+        },
+        {
+          "n": 4,
+          "text": "A neighbourhood gym",
+          "column": "meta",
+          "tag": "A picture makes them want to join.",
+          "feedback": {
+            "correct": "People join when a picture makes them want to.",
+            "wrong": "People join when a picture makes them want to."
+          },
+          "hint": "Is this a sudden need, or a wish that a picture can wake?"
+        },
+        {
+          "n": 5,
+          "text": "A funeral director",
+          "column": "search",
+          "tag": "A sudden need, so people search.",
+          "feedback": {
+            "correct": "A sudden need, and a hard day. People search. An ad in the feed would hurt.",
+            "wrong": "A sudden need, and a hard day. People search. An ad in the feed would hurt."
+          },
+          "hint": "How would this ad feel between photos of friends?"
+        }
+      ],
+      "advance": "after-all-placed",
+      "ghost": {
+        "type": "drag",
+        "showMe": false
+      },
+      "taughtBy": "A3",
+      "sources": [
+        "deck s6",
+        "deck s7"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Imagine the minute the need starts. Is this person typing, scrolling, or at work?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "A4",
+      "chapter": "ch2",
+      "template": "stepper",
+      "tracking": [],
+      "step": {
+        "verb": "Learn"
+      },
+      "instruction": "Five steps before a campaign",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "words": {
+        "max": 60,
+        "why": "Slide 8: one step at a time"
+      },
+      "photo": {
+        "src": "assets/img/m8l1/w1.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812312); planning/PHOTOS.md"
+      },
+      "nodes": [
+        {
+          "id": "presence",
+          "n": "1",
+          "name": "Presence",
+          "icon": "flag",
+          "question": "Build a presence on Facebook.",
+          "insight": "The page: today. The accounts: Lesson 2."
+        },
+        {
+          "id": "audience",
+          "n": "2",
+          "name": "Audience",
+          "icon": "users",
+          "question": "Understand the people you want to reach.",
+          "insight": "Today."
+        },
+        {
+          "id": "goal",
+          "n": "3",
+          "name": "Business goal",
+          "icon": "target",
+          "question": "Know why you show the ad at all.",
+          "insight": "Lesson 2."
+        },
+        {
+          "id": "price",
+          "n": "4",
+          "name": "Price",
+          "icon": "coin",
+          "question": "Choose a daily or a total budget.",
+          "insight": "Today."
+        },
+        {
+          "id": "presentation",
+          "n": "5",
+          "name": "Presentation",
+          "icon": "sketch",
+          "question": "Prepare the images and the videos.",
+          "insight": "Today."
+        }
+      ],
+      "ghost": {
+        "obvious": true
+      },
+      "keyLine": "Every campaign starts with preparation, not with a budget.",
+      "labels": {
+        "step": "Step {n} of 5",
+        "left": "When",
+        "you": "Preparation",
+        "machine": "The ad goes live",
+        "next": "Next step"
+      },
+      "needLabel": "Open all five steps first",
+      "suspend": [
+        "visited steps"
+      ],
+      "sources": [
+        "deck s8"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "The next chapters follow these steps. Which one is weakest in your business?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "WB1",
+      "chapter": "ch2",
+      "template": "workbookStop",
+      "tracking": [],
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 6,
+      "instruction": "Workbook time · Part 1 of 4",
+      "line": "Which platform should your business start with? Write one line, and your reason.",
+      "part": 1,
+      "handoff": {
+        "activity": "dm-m8l1-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 45,
+        "why": "The task in one or two lines, with the class page’s own times"
+      },
+      "image": {
+        "src": "assets/img/m8l1/class-practice-page.png",
+        "alt": "The practice page of this lesson.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m8l1-class (its first page), 27 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m8l1/w1.jpg",
+        "position": "50% 50%",
+        "place": "left-middle",
+        "temp": false,
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812312); planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      },
+      "sources": [
+        "deck s9",
+        "class page part 1"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "Use the three questions in order: who, what, how much.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "W2",
+      "chapter": "ch3",
+      "template": "opener",
+      "tracking": [],
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "2",
+      "instruction": "The page comes first",
+      "lead": "Presence: a coffee roaster wants to advertise. Look at his page before he pays.",
+      "points": [
+        {
+          "icon": "flag"
+        },
+        {
+          "icon": "eye"
+        },
+        {
+          "icon": "check"
+        }
+      ],
+      "sources": [
+        "deck s10",
+        "deck s11"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "People see the ad, and then they open the page.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "B1",
+      "chapter": "ch3",
+      "template": "pageFix",
+      "tracking": [],
+      "step": {
+        "verb": "Fix",
+        "icon": "wrench"
+      },
+      "minutes": 3,
+      "instruction": "A visitor just opened this page",
+      "lead": "She tapped the roaster’s ad. Click each number, and fix what makes her leave.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "page": {
+        "url": "facebook.com",
+        "name": "The coffee roaster",
+        "kind": "Coffee roastery",
+        "avatar": "assets/img/m8l1/owner.jpg",
+        "cover": "assets/img/m8l1/w2.jpg",
+        "coverNote": "No cover photo",
+        "button": "Shop now",
+        "noButton": "No button",
+        "about": "We roast twice a week and deliver in the city.",
+        "address": {
+          "before": "Somewhere in the city",
+          "after": "12 Mill Street · Phone · Website"
+        },
+        "posts": [
+          "assets/img/m8l1/ad-dull.jpg",
+          "assets/img/m8l1/product.jpg",
+          "assets/img/m8l1/pour.jpg",
+          "assets/img/m8l1/espresso.jpg"
+        ],
+        "labels": {
+          "about": "About",
+          "posts": "Posts"
+        }
+      },
+      "fixes": [
+        {
+          "n": 1,
+          "part": "cover",
+          "short": "the cover",
+          "thought": "“Is this page real?”",
+          "text": "The top of the page is empty, so she doubts it at once.",
+          "button": "Add a cover photo",
+          "after": "Now she sees the roastery."
+        },
+        {
+          "n": 2,
+          "part": "button",
+          "short": "the button",
+          "thought": "“I want one. How do I buy it?”",
+          "text": "She has to look for the shop on her own.",
+          "button": "Add a main button",
+          "after": "One click, and she is in the shop."
+        },
+        {
+          "n": 3,
+          "part": "details",
+          "short": "the details",
+          "thought": "“Do they deliver to me?”",
+          "text": "No description, no services, no phone and half an address.",
+          "button": "Complete the details",
+          "after": "She knows what it is and where it is."
+        },
+        {
+          "n": 4,
+          "part": "posts",
+          "short": "the posts",
+          "thought": "“One post. Are they still open?”",
+          "text": "A new page needs at least four posts. Then one or two a week.",
+          "button": "Add three more posts",
+          "after": "The page looks alive."
+        }
+      ],
+      "labels": {
+        "visitor": "She thinks:",
+        "open": "{n}, {name}: see what she thinks",
+        "fixed": "{n}, {name}: fixed",
+        "count": "{i} of {n} fixed"
+      },
+      "doneTitle": "Now she stays",
+      "keyLine": "The ad brings people to the page. The page makes them stay.",
+      "needLabel": "Fix all four parts first",
+      "words": {
+        "max": 55,
+        "why": "The visitor’s thought and its reason, one at a time"
+      },
+      "sources": [
+        "deck s11",
+        "deck s12"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Look at the page as a stranger. What is the first thing you miss?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "B2",
+      "chapter": "ch3",
+      "template": "decision",
+      "tracking": [
+        {
+          "id": "M8L1_B2_1",
+          "type": "choice",
+          "description": "The page opened this morning and the ads start tomorrow: what do you say?",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "objective": "Check a page before the money"
+        }
+      ],
+      "variant": "scene",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 2,
+      "instruction": "Should his ads start tomorrow?",
+      "lead": "Choose what you tell him.",
+      "ground": {
+        "kind": "dots"
+      },
+      "speaker": {
+        "photo": {
+          "src": "assets/img/m8l1/speaker.jpg",
+          "position": "50% 20%",
+          "alt": "The roaster beside his roasting machine."
+        },
+        "name": "The roaster",
+        "role": "This morning, before the fixes",
+        "line": "The page is up, it still looks empty, and the ads start tomorrow. All right?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Yes. The ad will bring the visitors, and the posts can come later.",
+          "correct": false,
+          "feedback": "Not this one: the visitors come tomorrow, and they find an empty page. You pay for each of them."
+        },
+        {
+          "id": "b",
+          "label": "Yes, but with a small budget, so an empty page costs you less.",
+          "correct": false,
+          "feedback": "Not this one: a small budget still pays to show people an empty page."
+        },
+        {
+          "id": "c",
+          "label": "Not yet. First the details, a button, a cover and four posts.",
+          "correct": true,
+          "feedback": "The page first, then the money. A page that already runs needs one or two useful posts a week."
+        }
+      ],
+      "hint": "What does a visitor find there tomorrow?",
+      "taughtBy": "B1",
+      "sources": [
+        "deck s11",
+        "deck s12"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Remember the visitor on the last screen. What would she find tomorrow?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "W3",
+      "chapter": "ch4",
+      "template": "opener",
+      "tracking": [],
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "3",
+      "instruction": "The audience",
+      "lead": "From everyone in the city to the people who would want your coffee.",
+      "points": [
+        {
+          "icon": "users"
+        },
+        {
+          "icon": "map-pin"
+        },
+        {
+          "icon": "target"
+        }
+      ],
+      "sources": [
+        "deck s14"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "An audience is a choice of people. You also choose who stays out.",
+        "tipDrafted": true
       }
     },
     {
@@ -536,10 +1629,8 @@
         "verb": "Build"
       },
       "minutes": 5,
-      "notScored": true,
-      "context": "The coffee roaster’s first audience",
       "instruction": "From everyone to your customer",
-      "lead": "Choose one answer for each kind of data. See who lights up.",
+      "lead": "Find the people a coffee roaster should reach. Each answer changes who lights up.",
       "people": 72,
       "cardTitle": "Audience card",
       "empty": "Not chosen yet",
@@ -599,7 +1690,7 @@
           "id": "int",
           "name": "Interests",
           "question": "What are they into?",
-          "today": "options are fewer and broader, and you cannot exclude an interest.",
+          "today": "options are fewer and broader: no health, religion or politics.",
           "options": [
             {
               "id": "a",
@@ -722,6 +1813,1034 @@
       }
     },
     {
+      "id": "C2",
+      "chapter": "ch4",
+      "template": "mapMarks",
+      "tracking": [
+        {
+          "id": "M8L1_C2_1",
+          "type": "choice",
+          "description": "Which areas inside the radius cannot be served?",
+          "correctResponse": "b,d,f",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "objective": "Choose a location",
+          "multiple": true
+        }
+      ],
+      "step": {
+        "verb": "Mark",
+        "icon": "map-pin"
+      },
+      "minutes": 3,
+      "instruction": "Which areas inside the circle do you leave out?",
+      "lead": "The roaster’s ad reaches everyone in this circle. Mark three areas where nobody can order.",
+      "ground": {
+        "kind": "dots"
+      },
+      "map": {
+        "src": "assets/img/m8l1/map.svg",
+        "alt": "A city map with a circle around the roastery: a river, three neighbourhoods, a nearby town and an industrial zone.",
+        "width": 760,
+        "height": 420
+      },
+      "spots": [
+        {
+          "id": "centre",
+          "name": "City centre",
+          "x": 424,
+          "y": 226,
+          "correct": false,
+          "why": ""
+        },
+        {
+          "id": "river",
+          "name": "Hillside",
+          "x": 238,
+          "y": 126,
+          "correct": true,
+          "why": "No way across the river"
+        },
+        {
+          "id": "uni",
+          "name": "University",
+          "x": 330,
+          "y": 304,
+          "correct": false,
+          "why": ""
+        },
+        {
+          "id": "mill",
+          "name": "Milton",
+          "x": 566,
+          "y": 132,
+          "correct": true,
+          "why": "No delivery to this town"
+        },
+        {
+          "id": "station",
+          "name": "Station Road",
+          "x": 410,
+          "y": 112,
+          "correct": false,
+          "why": ""
+        },
+        {
+          "id": "ind",
+          "name": "Industrial zone",
+          "x": 522,
+          "y": 314,
+          "correct": true,
+          "why": "Nobody lives here"
+        }
+      ],
+      "card": {
+        "title": "How the roaster delivers",
+        "lines": [
+          "By bicycle, and there is no bridge.",
+          "To homes, inside the city.",
+          "Milton is a separate town."
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "City centre",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "label": "Hillside",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "label": "University",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "label": "Milton",
+          "correct": true
+        },
+        {
+          "id": "e",
+          "label": "Station Road",
+          "correct": false
+        },
+        {
+          "id": "f",
+          "label": "Industrial zone",
+          "correct": true
+        }
+      ],
+      "multiple": true,
+      "scoreTries": 2,
+      "pick": 3,
+      "countLabel": "{n} of {of} marked",
+      "lockedLabel": "Mark three areas first",
+      "hint": "Three areas are inside the circle, but nobody there can order.",
+      "retry": "Read how the roaster delivers, and look at each area again.",
+      "feedbackCorrect": "One more thing to switch off: Facebook also adds people who are only interested in the place.",
+      "words": {
+        "max": 60,
+        "why": "The delivery rules and the six names on the map are the case"
+      },
+      "taughtBy": "C1",
+      "sources": [
+        "deck s16"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Follow the bicycle. Where can it not arrive, and where does nobody live?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "C3",
+      "chapter": "ch4",
+      "template": "spotCard",
+      "tracking": [
+        {
+          "id": "M8L1_C3_1",
+          "type": "choice",
+          "description": "Which audience card would find everyone?",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "objective": "Describe an audience"
+        }
+      ],
+      "step": {
+        "verb": "Spot",
+        "icon": "eye"
+      },
+      "minutes": 2,
+      "instruction": "Which audience card is too wide?",
+      "lead": {
+        "rest": "Three audience cards. One of them leaves nobody out. Choose it, then Check."
+      },
+      "label": "",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "rowLabels": {
+        "data": "Ages",
+        "flag": "Interests",
+        "run": "Place"
+      },
+      "tags": {
+        "fit": "First gym, home workouts",
+        "all": "Every interest on the list",
+        "baby": "Pregnancy, baby sleep"
+      },
+      "options": [
+        {
+          "id": "a",
+          "who": "Card 1",
+          "label": "A gym",
+          "data": "25 to 45",
+          "flag": "fit",
+          "run": "5 km around the gym",
+          "feedback": "Not this one: every line describes one group. Card 2 leaves everyone in."
+        },
+        {
+          "id": "b",
+          "who": "Card 2",
+          "label": "A language school",
+          "data": "18 to 65",
+          "flag": "all",
+          "run": "The whole country",
+          "fix": "Better: travel, working abroad",
+          "correct": true,
+          "feedback": "Every line leaves everyone in. Choose what the student is into, not every interest."
+        },
+        {
+          "id": "c",
+          "who": "Card 3",
+          "label": "A baby shop",
+          "data": "24 to 40",
+          "flag": "baby",
+          "run": "The city it delivers to",
+          "feedback": "Not this one: it describes new parents in one city. Card 2 leaves everyone in."
+        }
+      ],
+      "hint": "Read each line and ask who it leaves out.",
+      "words": {
+        "max": 60,
+        "why": "Three finished cards to compare"
+      },
+      "taughtBy": "C1",
+      "sources": [
+        "deck s17",
+        "deck s20"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Take one line at a time and ask: who does this line leave out?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "WB2",
+      "chapter": "ch4",
+      "template": "workbookStop",
+      "tracking": [],
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 12,
+      "instruction": "Workbook time · Part 2 of 4",
+      "line": "Check your own page and fix one thing. Then fill the audience card for your business.",
+      "part": 2,
+      "handoff": {
+        "activity": "dm-m8l1-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 45,
+        "why": "The task in one or two lines, with the class page’s own times"
+      },
+      "image": {
+        "src": "assets/img/m8l1/class-practice-page.png",
+        "alt": "The practice page of this lesson.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m8l1-class (its first page), 27 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m8l1/w3.jpg",
+        "position": "50% 50%",
+        "place": "left-middle",
+        "temp": false,
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812313); planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      },
+      "sources": [
+        "deck s13",
+        "deck s20",
+        "class page part 2"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "Would your card find your persona, or everyone?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "W4",
+      "chapter": "ch5",
+      "template": "opener",
+      "tracking": [],
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "4",
+      "instruction": "The pixel and the places",
+      "lead": "A small code on your site, the pixel, remembers visitors. And you choose where they meet your ad.",
+      "points": [
+        {
+          "icon": "eye"
+        },
+        {
+          "icon": "phone"
+        },
+        {
+          "icon": "map-pin"
+        }
+      ],
+      "sources": [
+        "deck s22",
+        "deck s26"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "You met tracking in Module 6, for Google. Facebook has its own code.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "V2",
+      "chapter": "ch5",
+      "template": "video",
+      "tracking": [],
+      "step": {
+        "verb": "Watch"
+      },
+      "instruction": "Watch: One code, two jobs",
+      "title": "One code, two jobs",
+      "showTitle": false,
+      "media": {
+        "src": "assets/video/v2.mp4",
+        "poster": "assets/video/v2-poster.jpg",
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/v2.en.vtt"
+          }
+        ],
+        "duration": 105.4,
+        "length": "1:45",
+        "temp": false,
+        "captionPlaces": [],
+        "cues": "assets/video/v2.cues.json"
+      },
+      "advance": "after-video-end",
+      "stops": [
+        {
+          "id": "stop1",
+          "t": 45.32,
+          "question": "Who can the roaster reach with this list?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Everyone who likes coffee",
+              "correct": false,
+              "feedback": "Not this one: that is an interest. The list holds only people the pixel marked on the site."
+            },
+            {
+              "id": "b",
+              "label": "People who visited the site",
+              "correct": true,
+              "feedback": "The pixel marked their visit, so they are on the list."
+            },
+            {
+              "id": "c",
+              "label": "Everyone who follows the page",
+              "correct": false,
+              "feedback": "Not this one: the pixel sits on the site. It marks visitors, not followers."
+            }
+          ],
+          "cueId": "stop1",
+          "tracking": {
+            "id": "M8L1_V2_1",
+            "type": "choice",
+            "description": "Who can the roaster reach with this list?",
+            "correctResponse": "b",
+            "scored": true,
+            "bloom": "Understand",
+            "result": "graded",
+            "objective": "Explain remarketing and conversion tracking"
+          }
+        },
+        {
+          "id": "stop2",
+          "t": 74.42,
+          "question": "Why does the pixel count on the thank-you page, and not on the home page?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Only buyers and leads get there",
+              "correct": true,
+              "feedback": "So every time the page opens, it is a sale or a lead. Meta learns from it too."
+            },
+            {
+              "id": "b",
+              "label": "It loads faster than the home page",
+              "correct": false,
+              "feedback": "Not this one: speed changes nothing here. What matters is who reaches the page."
+            },
+            {
+              "id": "c",
+              "label": "More people visit it",
+              "correct": false,
+              "feedback": "Not this one: fewer people reach it, and each of them bought or left details."
+            }
+          ],
+          "cueId": "stop2",
+          "tracking": {
+            "id": "M8L1_V2_2",
+            "type": "choice",
+            "description": "Why does the pixel count on the thank-you page, and not on the home page?",
+            "correctResponse": "a",
+            "scored": true,
+            "bloom": "Understand",
+            "result": "graded",
+            "objective": "Explain remarketing and conversion tracking"
+          }
+        }
+      ],
+      "sources": [
+        "deck s23",
+        "deck s24",
+        "deck s25"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Two jobs: one brings people back, the other counts.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "D1",
+      "chapter": "ch5",
+      "template": "dayPlaces",
+      "tracking": [],
+      "step": {
+        "verb": "Explore",
+        "icon": "phone"
+      },
+      "minutes": 3,
+      "instruction": "One shop, one customer’s day",
+      "lead": "A food shop pays for one campaign. Click each hour to see where its customer meets an ad.",
+      "ground": {
+        "kind": "dots"
+      },
+      "moments": [
+        {
+          "id": "feed",
+          "time": "7:30",
+          "doing": "On the bus to work",
+          "app": "Facebook",
+          "place": "Feed",
+          "line": "Between posts from friends. The ad has to stop the scroll.",
+          "shape": {
+            "id": "v",
+            "text": "Vertical, 4:5"
+          },
+          "img": "assets/img/m8l1/d1-feed.png",
+          "alt": "An ad in the Facebook feed."
+        },
+        {
+          "id": "stories",
+          "time": "12:45",
+          "doing": "Lunch break",
+          "app": "Instagram",
+          "place": "Stories",
+          "line": "The ad fills the screen for a few seconds. Reels need the same shape.",
+          "shape": {
+            "id": "f",
+            "text": "Full screen, 9:16"
+          },
+          "img": "assets/img/m8l1/d1-stories.png",
+          "alt": "An ad in Instagram Stories."
+        },
+        {
+          "id": "market",
+          "time": "17:00",
+          "doing": "Looking for a used bike",
+          "app": "Facebook",
+          "place": "Marketplace",
+          "line": "People come here to buy. It suits a product with a price.",
+          "shape": {
+            "id": "s",
+            "text": "Square, 1:1"
+          },
+          "img": "assets/img/m8l1/d1-market.png",
+          "alt": "An ad in Facebook Marketplace."
+        },
+        {
+          "id": "explore",
+          "time": "19:30",
+          "doing": "Searching for dinner ideas",
+          "app": "Instagram",
+          "place": "Explore home",
+          "line": "Between pictures from pages the person does not follow yet.",
+          "shape": {
+            "id": "s",
+            "text": "Square, 1:1"
+          },
+          "img": "assets/img/m8l1/d1-explore.png",
+          "alt": "An ad on Instagram’s Explore page."
+        },
+        {
+          "id": "network",
+          "time": "22:00",
+          "doing": "Playing a game",
+          "app": "Audience Network",
+          "place": "Other apps and sites",
+          "line": "The person came to play. A campaign for leads often leaves this place out.",
+          "shape": {
+            "id": "f",
+            "text": "Full screen, 9:16"
+          },
+          "img": "assets/img/m8l1/d1-network.png",
+          "alt": "An ad inside another company’s app."
+        }
+      ],
+      "keyLine": "Same shop, five places, three shapes.",
+      "needLabel": "Open all five hours first",
+      "words": {
+        "max": 95,
+        "why": "The day itself is the list of places (slides 26 to 30); one place opens at a time"
+      },
+      "sources": [
+        "deck s26",
+        "deck s27",
+        "deck s28",
+        "deck s29",
+        "deck s30",
+        "deck s32"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "In which of these hours would your own customer stop for an ad?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "D2",
+      "chapter": "ch5",
+      "template": "yearSlider",
+      "tracking": [],
+      "step": {
+        "verb": "Explore"
+      },
+      "instruction": "Where ads appear: then and now",
+      "lead": "Drag the handle from the old list to today’s list.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "types": [
+        {
+          "name": "Facebook Feed",
+          "icon": "list"
+        },
+        {
+          "name": "Instant Articles",
+          "icon": "file-text",
+          "gone": 1
+        },
+        {
+          "name": "Marketplace",
+          "icon": "tag"
+        },
+        {
+          "name": "Messenger inbox",
+          "icon": "speech",
+          "gone": 1
+        },
+        {
+          "name": "Instagram feed",
+          "icon": "list"
+        },
+        {
+          "name": "Instagram Shop",
+          "icon": "coin",
+          "gone": 1
+        },
+        {
+          "name": "Right column",
+          "icon": "ruler"
+        },
+        {
+          "name": "Explore feed",
+          "icon": "explore",
+          "gone": 1
+        },
+        {
+          "name": "Stories",
+          "icon": "phone"
+        },
+        {
+          "name": "Video feeds",
+          "icon": "play",
+          "gone": 1
+        },
+        {
+          "name": "Explore home",
+          "icon": "explore"
+        },
+        {
+          "name": "Audience Network",
+          "icon": "external-link"
+        },
+        {
+          "name": "Reels",
+          "icon": "play",
+          "since": 1
+        },
+        {
+          "name": "Threads feed",
+          "icon": "speech",
+          "since": 1
+        },
+        {
+          "name": "WhatsApp Status",
+          "icon": "phone",
+          "since": 1
+        }
+      ],
+      "years": [
+        {
+          "id": "old",
+          "label": "A few years ago",
+          "say": "The places an older course would list."
+        },
+        {
+          "id": "now",
+          "label": "Today",
+          "say": "Meta now chooses the places by itself. Leave one out, and it may still get up to 5% of the budget."
+        }
+      ],
+      "labels": {
+        "slider": "From the old list to today",
+        "url": "Ads Manager · Placements",
+        "gone": "Gone",
+        "fresh": "New"
+      },
+      "keyLine": "Check the live list before you promise a client.",
+      "needLabel": "Drag the handle to today",
+      "words": {
+        "max": 80,
+        "why": "Slide 31 and the lists of slides 26 to 29 (CRS-10): the names are the content"
+      },
+      "sources": [
+        "deck s26",
+        "deck s27",
+        "deck s28",
+        "deck s29",
+        "deck s31",
+        "deck s52"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Meta’s default is called Advantage+ placements. Some accounts no longer let you choose by hand.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "D3",
+      "chapter": "ch5",
+      "template": "decision",
+      "tracking": [
+        {
+          "id": "M8L1_D3_1",
+          "type": "choice",
+          "description": "No ads inside games in a leads campaign: which reason?",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "objective": "Choose the placements"
+        },
+        {
+          "id": "M8L1_D3_2",
+          "type": "choice",
+          "description": "Only the feed, to feel safe: which reason?",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "objective": "Choose the placements"
+        },
+        {
+          "id": "M8L1_D3_3",
+          "type": "choice",
+          "description": "Retired customers who use only Facebook: which reason?",
+          "correctResponse": "a",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "objective": "Choose the placements"
+        }
+      ],
+      "variant": "rounds",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 3,
+      "instruction": "Why does this client skip the place?",
+      "lead": "Three clients leave a place out. Name the reason behind each choice.",
+      "ground": {
+        "kind": "dots"
+      },
+      "layout": "wide",
+      "hint": "Look for a fact about the people, or about what the campaign wants.",
+      "rules": {
+        "label": "Three clients leave a place out:",
+        "items": [
+          "The audience",
+          "The goal",
+          "No reason"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "The audience",
+          "icon": "users",
+          "sub": "These people are not there"
+        },
+        {
+          "id": "b",
+          "label": "The goal",
+          "icon": "target",
+          "sub": "The place does not bring this result"
+        },
+        {
+          "id": "c",
+          "label": "No reason",
+          "icon": "help-circle",
+          "sub": "Only a feeling"
+        }
+      ],
+      "rounds": [
+        {
+          "id": "r1",
+          "badge": "Client 1",
+          "line": "We want people to leave their details. No ads inside games, please.",
+          "correct": "b",
+          "trackingId": "M8L1_D3_1",
+          "feedback": {
+            "a": "Not the audience: your customers may well play games. In a game, people rarely stop to fill a form.",
+            "b": "The campaign wants details, and in a game people rarely stop to fill a form.",
+            "c": "There is a reason: the campaign wants details, and a game is a poor place to leave them."
+          }
+        },
+        {
+          "id": "r2",
+          "badge": "Client 2",
+          "line": "Only the feed, please. I feel safer that way.",
+          "correct": "c",
+          "trackingId": "M8L1_D3_2",
+          "feedback": {
+            "a": "Not the audience: this client says nothing about the people.",
+            "b": "Not the goal: this client says nothing about the result.",
+            "c": "A feeling is not a reason. A good one names the audience, the location or the goal."
+          }
+        },
+        {
+          "id": "r3",
+          "badge": "Client 3",
+          "line": "Our customers are retired, and they use only Facebook. No Instagram.",
+          "correct": "a",
+          "trackingId": "M8L1_D3_3",
+          "feedback": {
+            "a": "It names the people and where they are. That is a reason you can defend.",
+            "b": "Not the goal: the client speaks about the people, not about the result.",
+            "c": "There is a reason: the client knows where these people spend their time."
+          }
+        }
+      ],
+      "advance": "after-all-rounds",
+      "taughtBy": "D1",
+      "sources": [
+        "deck s26",
+        "deck s32"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Is it about who the people are, about what the campaign wants, or about neither?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "W5",
+      "chapter": "ch6",
+      "template": "opener",
+      "tracking": [],
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "5",
+      "instruction": "The first budget",
+      "lead": "Price: how much to spend, and how long to wait before you judge.",
+      "points": [
+        {
+          "icon": "coin"
+        },
+        {
+          "icon": "calendar"
+        },
+        {
+          "icon": "chart"
+        }
+      ],
+      "sources": [
+        "deck s33"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "The second question is harder: when can you trust the numbers?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "E1",
+      "chapter": "ch6",
+      "template": "twoRoutes",
+      "tracking": [],
+      "step": {
+        "verb": "Try"
+      },
+      "minutes": 2,
+      "instruction": "Which budget stops by itself?",
+      "lead": "Two budgets for a four-week plan, $10 a day each. The roaster starts both and goes on holiday.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "slow": {
+        "title": "A daily budget",
+        "sub": "No end date. Paid so far:",
+        "unit": "Week",
+        "count": 6,
+        "values": [
+          "$70",
+          "$140",
+          "$210",
+          "$280",
+          "$350",
+          "$420"
+        ],
+        "lines": [
+          "Nobody stopped it",
+          "It is still paying"
+        ]
+      },
+      "fast": {
+        "title": "A total budget",
+        "sub": "$280, with an end date. Paid so far:",
+        "unit": "Week",
+        "count": 4,
+        "values": [
+          "$70",
+          "$140",
+          "$210",
+          "$280"
+        ],
+        "done": "Stopped on its date",
+        "lines": [
+          "Nothing to remember"
+        ]
+      },
+      "start": "Start both",
+      "keyLine": "First campaign: a total budget with an end date.",
+      "needLabel": "Start both first",
+      "words": {
+        "max": 65,
+        "why": "Slide 34’s two budgets side by side"
+      },
+      "sources": [
+        "deck s34"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Start with about $10 a day for each ad set (one audience). Raise it slowly, after A/B tests.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "E2",
+      "chapter": "ch6",
+      "template": "payCards",
+      "tracking": [],
+      "step": {
+        "verb": "Explore",
+        "icon": "coin"
+      },
+      "minutes": 2,
+      "instruction": "Three ways to pay",
+      "lead": "What does your money buy each time? Turn each card.",
+      "ground": {
+        "kind": "dots"
+      },
+      "turn": "See what you pay for",
+      "cards": [
+        {
+          "id": "cpm",
+          "ask": "For being seen",
+          "icon": "eye",
+          "draw": "eyes",
+          "big": "1,000 views of the ad",
+          "short": "CPM",
+          "name": "cost per 1,000 impressions",
+          "line": "The most common way, by far."
+        },
+        {
+          "id": "ppc",
+          "ask": "For a click",
+          "icon": "pointer",
+          "draw": "click",
+          "big": "One click",
+          "short": "PPC",
+          "name": "pay per click",
+          "line": "Only in a campaign that wants visits to a site."
+        },
+        {
+          "id": "thru",
+          "ask": "For watching",
+          "icon": "play",
+          "draw": "time",
+          "big": "15 seconds of a video",
+          "short": "ThruPlay",
+          "name": "pay per view",
+          "line": "To the end, or 15 seconds. Older lists call it CPV."
+        }
+      ],
+      "keyLine": "However you pay, Facebook looks for the goal you chose.",
+      "needLabel": "Turn all three cards first",
+      "words": {
+        "max": 80,
+        "why": "Slide 35’s three models, one card each; the abbreviations are spelled out"
+      },
+      "sources": [
+        "deck s35"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "You will pay for impressions almost every time. The other two need special campaigns.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "E3",
+      "chapter": "ch6",
+      "template": "captureSpots",
+      "tracking": [],
+      "step": {
+        "verb": "Explore"
+      },
+      "minutes": 3,
+      "instruction": "Read the estimate",
+      "lead": "Facebook’s guess before you pay: a campaign for leads, $20 a day.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "intro": "Click each number to see what it means.",
+      "capture": {
+        "src": "assets/img/m8l1/e3-panel.png",
+        "alt": "Ads Manager’s estimate: an audience of 462,500 to 544,100, a daily reach of 441 to 1.3K and fewer than 10 leads.",
+        "url": "Ads Manager · Audience definition · Estimated daily results",
+        "ratio": "1460 / 614"
+      },
+      "spots": [
+        {
+          "n": 1,
+          "x": 45.5,
+          "y": 64,
+          "title": "Who could see it",
+          "text": "This is everyone who fits, not the people you will reach. A cold audience is usually 5% to 10% of the country.",
+          "crop": {
+            "src": "assets/img/m8l1/e3-size.png",
+            "alt": "Estimated audience size: 462,500 to 544,100."
+          }
+        },
+        {
+          "n": 2,
+          "x": 88,
+          "y": 38,
+          "title": "Who will see it today",
+          "text": "$20 a day shows the ad to about 441 to 1,300 people.",
+          "crop": {
+            "src": "assets/img/m8l1/e3-reach.png",
+            "alt": "Reach: 441 to 1.3K."
+          }
+        },
+        {
+          "n": 3,
+          "x": 88,
+          "y": 76,
+          "title": "What they will do",
+          "text": "Fewer than 10 leads a day. A new account may say “no leads” here. Do not stop because of it.",
+          "crop": {
+            "src": "assets/img/m8l1/e3-leads.png",
+            "alt": "Leads: fewer than 10."
+          }
+        },
+        {
+          "n": 4,
+          "x": 6,
+          "y": 92,
+          "title": "A guess, not a promise",
+          "text": "At $100 a day the numbers grow, and they are still a guess. Judge after a full week.",
+          "crop": {
+            "src": "assets/img/m8l1/e3-b.png",
+            "alt": "A second estimate: an audience of 5.8 to 6.8 million, a daily reach of 4.4K to 13K."
+          }
+        }
+      ],
+      "needLabel": "Open all four points first",
+      "words": {
+        "max": 60,
+        "why": "One point open at a time beside the real panel"
+      },
+      "sources": [
+        "deck s36",
+        "deck s37",
+        "deck s38"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "The first number is the size of the sea. The second is how far $20 swims in it.",
+        "tipDrafted": true
+      }
+    },
+    {
       "id": "G1",
       "chapter": "ch6",
       "template": "weekGame",
@@ -730,13 +2849,11 @@
         "icon": "flag"
       },
       "minutes": 4,
-      "notScored": true,
       "ground": {
         "kind": "darkblur"
       },
-      "context": "The coffee roaster’s first campaign, about $57 a day",
       "instruction": "Your first week: what do you do?",
-      "lead": "The bars show what one lead cost each day. The ad needs about 50 leads to learn.",
+      "lead": "You run a coffee roaster’s ads, about $57 a day. The learning phase needs about 50 leads.",
       "goal": 50,
       "quiet": 4,
       "client": {
@@ -757,8 +2874,9 @@
           "leads": 11,
           "say": [
             "Now it is $5. So yesterday was a mistake?",
-            "Should we put more money in, right now?"
-          ]
+            "Should we double the budget, right now?"
+          ],
+          "edit": "Double the budget"
         },
         {
           "cost": 11,
@@ -766,7 +2884,8 @@
           "say": [
             "And today it is $11 again.",
             "I have a new picture. Can you change the ad?"
-          ]
+          ],
+          "edit": "Change the picture"
         },
         {
           "cost": 8,
@@ -798,10 +2917,11 @@
         "other": "Play it the other way",
         "learning": "Learning",
         "again": "Learning again",
-        "learned": "Learning complete"
+        "learned": "Learning complete",
+        "chart": "Cost of one lead, each day"
       },
       "edited": {
-        "instruction": "You edited the ad. Look at the count",
+        "instruction": "You made a change. Look at the count",
         "lead": "A significant edit starts the week again: budget, audience or creative.",
         "say": [
           "Thank you! So how many leads do we have now?"
@@ -810,7 +2930,7 @@
       },
       "final": {
         "instruction": "You left it alone, and it learned",
-        "lead": "Single days mislead you. The whole week gives you the cost.",
+        "lead": "Single days mislead you. After the learning phase, you know the real cost.",
         "say": [
           "Seven days, and nobody touched it.",
           "About $8 a lead. Now I can plan!"
@@ -831,6 +2951,1147 @@
       "words": {
         "max": 50,
         "why": "The client’s messages are the game"
+      }
+    },
+    {
+      "id": "E4",
+      "chapter": "ch6",
+      "template": "weekCost",
+      "tracking": [],
+      "step": {
+        "verb": "Explore",
+        "icon": "guess"
+      },
+      "minutes": 3,
+      "instruction": "What a week of learning costs",
+      "lead": "The learning phase needs about 50 results in a week. Move the cost of one lead, and see the bill.",
+      "ground": {
+        "kind": "dots"
+      },
+      "count": 50,
+      "start": 10,
+      "cost": {
+        "min": 1,
+        "max": 30,
+        "value": 2
+      },
+      "asks": [
+        {
+          "text": "The roaster pays $8 for a lead. What does his week cost?",
+          "cost": 8,
+          "done": "The roaster: $400 a week, for one audience."
+        },
+        {
+          "text": "Now a course that pays $20 for a lead. What does its week cost?",
+          "cost": 20,
+          "done": "The course: $1,000 a week, about $143 a day."
+        }
+      ],
+      "labels": {
+        "cost": "One lead costs",
+        "times": "leads",
+        "each": "each",
+        "week": "a week",
+        "day": "A day, to learn",
+        "start": "A day, to start",
+        "about": "about",
+        "try": "Try {i} of {n}"
+      },
+      "keyLine": "$10 a day starts the test. The full week lets it learn.",
+      "needLabel": "Finish both tries first",
+      "words": {
+        "max": 75,
+        "why": "The sum itself with its labels, and one try at a time"
+      },
+      "sources": [
+        "deck s40"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Two different numbers: one starts the campaign, the other lets it learn.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "E5",
+      "chapter": "ch6",
+      "template": "quizFigure",
+      "tracking": [
+        {
+          "id": "M8L1_E5_1",
+          "type": "choice",
+          "description": "$800 a month, $25 a lead: how many leads?",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "objective": "Set a first budget"
+        },
+        {
+          "id": "M8L1_E5_2",
+          "type": "choice",
+          "description": "32 leads a month: how many a week?",
+          "correctResponse": "a",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "objective": "Set a first budget"
+        },
+        {
+          "id": "M8L1_E5_3",
+          "type": "choice",
+          "description": "Will this ad finish the learning phase?",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Evaluate",
+          "result": "graded",
+          "objective": "Set a first budget"
+        },
+        {
+          "id": "M8L1_E5_4",
+          "type": "choice",
+          "description": "What does a week of learning cost at $25 a lead?",
+          "correctResponse": "b",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "objective": "Set a first budget"
+        }
+      ],
+      "variant": "pair",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 4,
+      "instruction": "Will this budget work?",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "card": {
+        "budget": {
+          "label": "A month",
+          "value": "$800"
+        },
+        "cpc": {
+          "label": "One lead",
+          "value": "$25"
+        },
+        "conversion": {
+          "label": "To learn",
+          "value": "50 a week"
+        }
+      },
+      "labels": {
+        "progress": "Question {i} of {n}"
+      },
+      "needLabel": "Answer the four questions.",
+      "hint": "Leads are the budget divided by the cost of one lead.",
+      "ghost": {
+        "obvious": true
+      },
+      "scoreTries": "each",
+      "situations": [
+        {
+          "id": "month",
+          "trackingId": "M8L1_E5_1",
+          "text": "How many leads does this client buy in a month?",
+          "options": [
+            {
+              "id": "a",
+              "label": "20 leads",
+              "correct": false,
+              "feedback": "Not this one: 20 leads would cost $500. $800 divided by $25 is 32."
+            },
+            {
+              "id": "b",
+              "label": "32 leads",
+              "correct": true,
+              "feedback": "$800 divided by $25 is 32 leads."
+            },
+            {
+              "id": "c",
+              "label": "50 leads",
+              "correct": false,
+              "feedback": "Not this one: 50 is what the ad needs in a week. $800 divided by $25 is 32."
+            }
+          ]
+        },
+        {
+          "id": "week",
+          "trackingId": "M8L1_E5_2",
+          "text": "And about how many in one week?",
+          "options": [
+            {
+              "id": "a",
+              "label": "About 8",
+              "correct": true,
+              "feedback": "A month is a little over four weeks, so 32 leads are 7 or 8 a week."
+            },
+            {
+              "id": "b",
+              "label": "About 16",
+              "correct": false,
+              "feedback": "Not this one: 16 a week would be about 64 a month. This client buys 32."
+            },
+            {
+              "id": "c",
+              "label": "About 32",
+              "correct": false,
+              "feedback": "Not this one: 32 is the whole month. One week is about a quarter of it."
+            }
+          ]
+        },
+        {
+          "id": "learn",
+          "trackingId": "M8L1_E5_3",
+          "text": "Will the ad finish learning?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Yes, after two months of waiting",
+              "correct": false,
+              "feedback": "Not this one: the count is for seven days. Two months of 8 a week do not add up."
+            },
+            {
+              "id": "b",
+              "label": "Yes, if nobody edits the ad",
+              "correct": false,
+              "feedback": "Not this one: no edits help, but 8 a week is still far from 50."
+            },
+            {
+              "id": "c",
+              "label": "No, 8 a week is too far from 50",
+              "correct": true,
+              "feedback": "Facebook calls it “learning limited”: the numbers stay unstable, so you cannot judge by them."
+            }
+          ]
+        },
+        {
+          "id": "need",
+          "trackingId": "M8L1_E5_4",
+          "text": "What would one week of learning cost here?",
+          "options": [
+            {
+              "id": "a",
+              "label": "$400",
+              "correct": false,
+              "feedback": "Not this one: that was the roaster, at $8 a lead. Here a lead costs $25."
+            },
+            {
+              "id": "b",
+              "label": "$1,250",
+              "correct": true,
+              "feedback": "50 leads at $25 each. That is about $5,400 a month."
+            },
+            {
+              "id": "c",
+              "label": "$800",
+              "correct": false,
+              "feedback": "Not this one: that buys 32 leads. 50 leads at $25 are $1,250."
+            }
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "start",
+          "kicker": "The client’s budget",
+          "title": "Each answer is drawn here.",
+          "alt": "Each answer is drawn here."
+        },
+        {
+          "id": "month",
+          "total": 32,
+          "lit": 32,
+          "cols": 8,
+          "kicker": "One month",
+          "title": "32 leads",
+          "mark": "32 leads",
+          "caption": "One person for each lead.",
+          "alt": "32 people: the leads this budget buys in a month."
+        },
+        {
+          "id": "week",
+          "total": 50,
+          "keep": 8,
+          "cols": 10,
+          "kicker": "One week",
+          "title": "8 of the 50",
+          "mark": "About 8 leads",
+          "caption": "The ad needs all fifty.",
+          "alt": "Fifty people, eight of them lit."
+        },
+        {
+          "id": "learn",
+          "total": 50,
+          "keep": 8,
+          "cols": 10,
+          "kicker": "One week",
+          "title": "Still learning",
+          "mark": "About 8 leads",
+          "caption": "42 are missing, every week.",
+          "alt": "Fifty people, eight of them lit: the ad does not finish learning."
+        },
+        {
+          "id": "need",
+          "total": 50,
+          "lit": 50,
+          "cols": 10,
+          "kicker": "What it takes",
+          "title": "50 leads",
+          "mark": "50 leads",
+          "cost": "$1,250 a week",
+          "costNote": "about $5,400 a month",
+          "caption": "Too much? Choose a cheaper result, run one audience, or tell the client the number.",
+          "alt": "Fifty people, all lit: $1,250 a week."
+        }
+      ],
+      "taughtBy": "E4",
+      "words": {
+        "max": 60,
+        "why": "One question at a time beside its picture"
+      },
+      "sources": [
+        "deck s41",
+        "deck s42"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Start from the card on the left: what does one lead cost, and how many fit in the budget?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "WB3",
+      "chapter": "ch6",
+      "template": "workbookStop",
+      "tracking": [],
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 9,
+      "instruction": "Workbook time · Part 3 of 4",
+      "line": "Choose places for your first ad. Then write up the client from the last screen: $800 a month, $25 a lead.",
+      "part": 3,
+      "handoff": {
+        "activity": "dm-m8l1-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 45,
+        "why": "The task in one or two lines, with the class page’s own times"
+      },
+      "image": {
+        "src": "assets/img/m8l1/class-practice-page.png",
+        "alt": "The practice page of this lesson.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m8l1-class (its first page), 27 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m8l1/w5.jpg",
+        "position": "50% 50%",
+        "place": "left-middle",
+        "temp": false,
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812344); planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      },
+      "sources": [
+        "deck s32",
+        "deck s42",
+        "class page part 3"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "Every place you leave out needs a reason.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "W6",
+      "chapter": "ch7",
+      "template": "opener",
+      "tracking": [],
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "6",
+      "instruction": "Ads and competitors",
+      "lead": "Presentation: prepare the pictures, and see what your competitors run right now.",
+      "points": [
+        {
+          "icon": "sketch"
+        },
+        {
+          "icon": "search"
+        },
+        {
+          "icon": "eye"
+        }
+      ],
+      "sources": [
+        "deck s43"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Two jobs before the campaign: your own pictures, and their ads.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "F1",
+      "chapter": "ch7",
+      "template": "shapeCrop",
+      "tracking": [],
+      "step": {
+        "verb": "Explore",
+        "icon": "sketch"
+      },
+      "minutes": 3,
+      "instruction": "One photo, three shapes",
+      "lead": "The roaster took one photo. Click each shape and see what falls out of the picture.",
+      "ground": {
+        "kind": "dots"
+      },
+      "picture": {
+        "src": "assets/img/m8l1/product.jpg",
+        "alt": "A bag of coffee, a cup on the left and a glass coffee maker on the right."
+      },
+      "shapes": [
+        {
+          "id": "s",
+          "ratio": "1:1",
+          "name": "Square",
+          "size": "1080 × 1080",
+          "use": "A safe start",
+          "x": 0,
+          "w": 100,
+          "y": 0,
+          "h": 100,
+          "line": "Everything is still in the picture."
+        },
+        {
+          "id": "v",
+          "ratio": "4:5",
+          "name": "Vertical",
+          "size": "1080 × 1350",
+          "use": "For the feeds",
+          "x": 11,
+          "w": 80,
+          "y": 0,
+          "h": 100,
+          "line": "The cup touches the edge."
+        },
+        {
+          "id": "f",
+          "ratio": "9:16",
+          "name": "Full screen",
+          "size": "1080 × 1920",
+          "use": "For Stories and Reels",
+          "x": 24,
+          "w": 56.25,
+          "y": 0,
+          "h": 100,
+          "line": "Only the bag is left. Take a wider photo for the rest."
+        }
+      ],
+      "source": "Your own photos come first. No photo? Try Pixabay or Pexels, and cut the shapes in Canva.",
+      "keyLine": "Prepare every idea in three shapes, before the campaign.",
+      "needLabel": "Open all three shapes first",
+      "words": {
+        "max": 80,
+        "why": "Slide 44’s sizes and sources; one shape open at a time"
+      },
+      "sources": [
+        "deck s44"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Keep the product in the middle, with free space around it. Then every shape works.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "F2",
+      "chapter": "ch7",
+      "template": "rowFill",
+      "tracking": [
+        {
+          "id": "M8L1_F2_1",
+          "type": "matching",
+          "description": "Fill the competitor’s row from its running ads",
+          "correctResponse": "1.b,2.a,3.c,4.b",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "objective": "Research competitors in the Ad Library"
+        }
+      ],
+      "variant": "fields",
+      "cards": [
+        {
+          "n": 1,
+          "column": "b"
+        },
+        {
+          "n": 2,
+          "column": "a"
+        },
+        {
+          "n": 3,
+          "column": "c"
+        },
+        {
+          "n": 4,
+          "column": "b"
+        }
+      ],
+      "step": {
+        "verb": "Fill",
+        "icon": "write"
+      },
+      "minutes": 4,
+      "instruction": "Fill the row from the Ad Library",
+      "lead": "You run cooking workshops. Look at Competitor C’s ads, then fill the last row.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "library": {
+        "title": "facebook.com/ads/library",
+        "name": "Competitor C · Cooking workshops",
+        "results": "4 active ads"
+      },
+      "ads": [
+        {
+          "img": "assets/img/m8l1/rival-1.jpg",
+          "alt": "Three students cooking together.",
+          "since": "Since 3 December",
+          "text": "Workshops for students: cook, eat, laugh.",
+          "kind": "video"
+        },
+        {
+          "img": "assets/img/m8l1/rival-2.jpg",
+          "alt": "Hands folding fresh dough.",
+          "since": "Since 3 December",
+          "text": "Students, every Thursday.",
+          "kind": "photo",
+          "versions": "2 versions of this ad"
+        },
+        {
+          "img": "assets/img/m8l1/rival-3.jpg",
+          "alt": "Vegetables on a board.",
+          "since": "Since 10 December",
+          "text": "On leave? A workshop for soldiers.",
+          "kind": "slides"
+        },
+        {
+          "img": "assets/img/m8l1/feed-pasta.jpg",
+          "alt": "A plate of pasta.",
+          "since": "Since 10 December",
+          "text": "Soldiers and friends: one table.",
+          "kind": "photo"
+        }
+      ],
+      "head": [
+        "Competitor",
+        "Ads now",
+        "A/B test (2 versions)",
+        "Format",
+        "Main offer"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Competitor A",
+            "6",
+            "Yes",
+            "Slideshow, 4 pictures",
+            "20% off the workshop"
+          ]
+        },
+        {
+          "cells": [
+            "Competitor B",
+            "1",
+            "No",
+            "Single image",
+            "No offer, no price"
+          ]
+        }
+      ],
+      "open": {
+        "name": "Competitor C",
+        "cells": [
+          {
+            "options": [
+              "2",
+              "4",
+              "6"
+            ],
+            "correct": 1,
+            "why": "Count the ads that run now."
+          },
+          {
+            "options": [
+              "Yes",
+              "No",
+              "It pays for one"
+            ],
+            "correct": 0,
+            "why": "One ad runs in two versions. What does that tell you?"
+          },
+          {
+            "options": [
+              "Photos only",
+              "Videos only",
+              "Video, slides, photos"
+            ],
+            "correct": 2,
+            "why": "Look at the marks on the pictures: not all of them are photos."
+          },
+          {
+            "options": [
+              "20% off for everyone",
+              "For students and soldiers",
+              "No offer, no price"
+            ],
+            "correct": 1,
+            "why": "Read who each ad speaks to."
+          }
+        ]
+      },
+      "pickLabel": "Choose",
+      "lockedLabel": "Fill four cells first",
+      "feedbackCorrect": "Write only what runs now. Two versions of one ad mean a test.",
+      "words": {
+        "max": 110,
+        "why": "Slide 46’s sheet, kept whole, with the four ads it is read from (CRS-10)"
+      },
+      "taughtBy": "W6",
+      "scoreTries": 2,
+      "sources": [
+        "deck s45",
+        "deck s46"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "You met the Ad Library in Module 7: facebook.com/ads/library. Read the ads first, then the sheet.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "F3",
+      "chapter": "ch7",
+      "template": "decision",
+      "tracking": [
+        {
+          "id": "M8L1_F3_1",
+          "type": "choice",
+          "description": "Which competitor is the hardest to face?",
+          "correctResponse": "c",
+          "scored": true,
+          "bloom": "Evaluate",
+          "result": "graded",
+          "objective": "Research competitors in the Ad Library"
+        }
+      ],
+      "variant": "table",
+      "step": {
+        "verb": "Compare"
+      },
+      "minutes": 2,
+      "instruction": "Which competitor is the hardest to beat?",
+      "lead": "You run cooking workshops too. This is the sheet you just filled.",
+      "ground": {
+        "kind": "dots"
+      },
+      "table": {
+        "head": [
+          "Competitor",
+          "Ads now",
+          "A/B test",
+          "Format",
+          "Main offer"
+        ],
+        "label": "Three competitors that run cooking workshops"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Competitor A",
+          "correct": false,
+          "cells": [
+            "Competitor A",
+            "6",
+            "Yes",
+            "Slideshow",
+            "20% off the workshop"
+          ],
+          "feedback": "Not this one: it has the most ads, but anyone can copy a discount. C speaks to a clear group."
+        },
+        {
+          "id": "b",
+          "label": "Competitor B",
+          "correct": false,
+          "cells": [
+            "Competitor B",
+            "1",
+            "No",
+            "Single image",
+            "No offer, no price"
+          ],
+          "feedback": "Not this one: one picture with no offer is easy to beat. C speaks to a clear group."
+        },
+        {
+          "id": "c",
+          "label": "Competitor C",
+          "correct": true,
+          "cells": [
+            "Competitor C",
+            "4",
+            "Yes",
+            "Video, slides, photos",
+            "For students and soldiers"
+          ],
+          "feedback": "It tests, it uses three formats, and its offer speaks to a clear group."
+        }
+      ],
+      "hint": "Whose offer is the hardest to copy?",
+      "words": {
+        "max": 60,
+        "why": "The sheet of slide 46 is the question"
+      },
+      "taughtBy": "F2",
+      "sources": [
+        "deck s46"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Leave the number of ads for a moment. Whose offer speaks to someone?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "F4",
+      "chapter": "ch7",
+      "template": "adStyles",
+      "tracking": [],
+      "step": {
+        "verb": "Explore"
+      },
+      "minutes": 3,
+      "instruction": "Five ad formats",
+      "lead": "The same coffee, five formats. Choose each one and watch the preview.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "field": {
+        "title": "Format",
+        "sub": "Choose how to structure your ad."
+      },
+      "advertiser": {
+        "name": "The coffee roaster",
+        "tag": "Sponsored",
+        "initials": "CR"
+      },
+      "formats": [
+        {
+          "id": "single",
+          "kind": "single",
+          "name": "Single image or video",
+          "title": "One picture, or one video",
+          "line": "The simplest ad. A slideshow is made as a video too.",
+          "needs": "one strong picture or video.",
+          "text": "Roasted this morning. At your door tomorrow.",
+          "button": "Shop now",
+          "imgs": [
+            "assets/img/m8l1/ad-strong.jpg"
+          ]
+        },
+        {
+          "id": "carousel",
+          "kind": "carousel",
+          "name": "Carousel",
+          "title": "Several cards to swipe",
+          "line": "Each card has its own picture and its own link.",
+          "needs": "a few products.",
+          "text": "Three ways to a better morning.",
+          "button": "Shop now",
+          "imgs": [
+            "assets/img/m8l1/product.jpg",
+            "assets/img/m8l1/pour.jpg",
+            "assets/img/m8l1/espresso.jpg"
+          ],
+          "names": [
+            "House blend",
+            "Filter kit",
+            "Espresso"
+          ]
+        },
+        {
+          "id": "collection",
+          "kind": "collection",
+          "name": "Collection",
+          "title": "A cover, and products under it",
+          "line": "A tap on it opens a small shop.",
+          "needs": "a cover and a product catalog.",
+          "text": "Everything for coffee at home.",
+          "button": "See all",
+          "imgs": [
+            "assets/img/m8l1/espresso.jpg",
+            "assets/img/m8l1/product.jpg",
+            "assets/img/m8l1/pour.jpg",
+            "assets/img/m8l1/ad-strong.jpg"
+          ]
+        },
+        {
+          "id": "lead",
+          "kind": "lead",
+          "name": "Lead ad",
+          "title": "A form inside Facebook",
+          "line": "People leave their details without going to your site.",
+          "needs": "one picture and a short form.",
+          "text": "A free tasting class this Friday.",
+          "button": "Sign up",
+          "imgs": [
+            "assets/img/m8l1/pour.jpg"
+          ],
+          "form": {
+            "title": "Save my place",
+            "fields": [
+              "Name",
+              "Phone"
+            ]
+          }
+        },
+        {
+          "id": "flex",
+          "kind": "flex",
+          "name": "Flexible ad",
+          "title": "Meta mixes your pictures",
+          "line": "You upload several, and Meta chooses which ones to show.",
+          "needs": "several pictures or videos.",
+          "text": "Fresh coffee, any way you like it.",
+          "button": "Shop now",
+          "imgs": [
+            "assets/img/m8l1/product.jpg",
+            "assets/img/m8l1/espresso.jpg",
+            "assets/img/m8l1/pour.jpg",
+            "assets/img/m8l1/ad-strong.jpg"
+          ]
+        }
+      ],
+      "needsLabel": "You need",
+      "keyLine": "Choose the format by the pictures you have.",
+      "needLabel": "Open all five formats first",
+      "words": {
+        "max": 80,
+        "why": "Slide 47’s five styles; one open at a time"
+      },
+      "sources": [
+        "deck s47"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Canvas is not on the list. It became Instant Experience, a page the ad opens: Lesson 4.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "WB4",
+      "chapter": "ch7",
+      "template": "workbookStop",
+      "tracking": [],
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 7,
+      "instruction": "Workbook time · Part 4 of 4",
+      "line": "Find three competitors in the Ad Library. Then write one thing that only you can say.",
+      "part": 4,
+      "handoff": {
+        "activity": "dm-m8l1-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 45,
+        "why": "The task in one or two lines, with the class page’s own times"
+      },
+      "image": {
+        "src": "assets/img/m8l1/class-practice-page.png",
+        "alt": "The practice page of this lesson.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m8l1-class (its first page), 27 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m8l1/w6.jpg",
+        "position": "50% 50%",
+        "place": "left-middle",
+        "temp": false,
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812343); planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      },
+      "sources": [
+        "deck s48",
+        "class page part 4"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "No ads running? Write “none”. That tells you something too.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "F5",
+      "chapter": "ch7",
+      "template": "checkSheet",
+      "tracking": [],
+      "step": {
+        "verb": "Check",
+        "icon": "help-circle"
+      },
+      "minutes": 2,
+      "instruction": "Ready for Lesson 2?",
+      "lead": "Look at your own business, and set a status on each step.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "sheet": {
+        "file": "Launch pack",
+        "tab": "your business",
+        "cols": [
+          "Step",
+          "What to check",
+          "Status"
+        ]
+      },
+      "rows": [
+        {
+          "n": 1,
+          "item": "Presence",
+          "how": "About, button, cover, address, and at least four posts."
+        },
+        {
+          "n": 2,
+          "item": "Audience",
+          "how": "The card is full, and it says who to leave out."
+        },
+        {
+          "n": 3,
+          "item": "Business goal",
+          "how": "The one action that matters to you.",
+          "later": "Lesson 2"
+        },
+        {
+          "n": 4,
+          "item": "Price",
+          "how": "A budget with an end date, and the weekly sum."
+        },
+        {
+          "n": 5,
+          "item": "Presentation",
+          "how": "Pictures in three shapes, and three competitors."
+        }
+      ],
+      "statuses": {
+        "done": "Done",
+        "gap": "Not yet"
+      },
+      "closing": {
+        "keyLine": "Your launch pack is ready for Lesson 2.",
+        "keyGap": "Almost ready for Lesson 2.",
+        "ifGap": "Step {rows}: finish it in your home practice.",
+        "ifGapMany": "Steps {rows}: finish them in your home practice."
+      },
+      "needLabel": "Set a status on four steps first",
+      "finishes": true,
+      "words": {
+        "max": 80,
+        "why": "Slide 49’s checklist, kept whole"
+      },
+      "sources": [
+        "deck s49"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Be honest: a Not yet is your home practice, not a mark against you.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "CL",
+      "chapter": "ch7",
+      "template": "closing",
+      "tracking": [],
+      "variant": "quote",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "endOfChapter": true,
+      "instruction": "What to leave with",
+      "keyLine": "On social, you go and find your customer.",
+      "line": "Get the page ready, choose your people, and give the ad a full week to learn. Then the picture has to make people stop.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "sources": [
+        "deck s5",
+        "deck s52"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Which of the five steps will you do first?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "HS",
+      "chapter": "ch7",
+      "template": "homeStop",
+      "tracking": [],
+      "locked": "homeStop",
+      "step": {
+        "verb": "Homework"
+      },
+      "minutes": 2,
+      "eyebrow": "Home practice · Before Lesson 2",
+      "instruction": "Finish your launch pack at home",
+      "steps": [
+        "Finish the page check, and fix what is missing.",
+        "Finish the audience card, with the areas you leave out.",
+        "Work out your first budget: 50 results a week.",
+        "Add 3 to 5 competitors to the sheet, with screenshots.",
+        "Collect 3 pictures or videos, in the three shapes."
+      ],
+      "line": "Hand in the launch pack and the folder of pictures.",
+      "keyLine": "Lessons 2, 3 and 4 start from this pack.",
+      "image": {
+        "src": "assets/img/m8l1/home-practice-page.png",
+        "alt": "The home practice page.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m8l1-home (its first page), 27 Dec 2026",
+        "prompt": null
+      },
+      "handoff": {
+        "activity": "dm-m8l1-home",
+        "href": "@links.homework",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "Open in a new tab. When you finish, hand in the launch pack and the pictures.",
+      "words": {
+        "max": 80,
+        "why": "Slide 50’s five steps and the hand-in (BRD-21)"
+      },
+      "sources": [
+        "deck s50"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "Start with the page. It is the first thing people open.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "R",
+      "chapter": "ch7",
+      "template": "result",
+      "tracking": [],
+      "presentation": true,
+      "step": {
+        "verb": "Finish"
+      },
+      "instruction": "You got {x} of {n} right",
+      "passNote": "Your score: {p} of 100. Pass mark: 70.",
+      "passed": {
+        "chip": "Passed",
+        "text": "You can now prepare a first paid campaign, before any money moves."
+      },
+      "notPassed": {
+        "chip": "Not passed",
+        "text": "Review what you missed, then finish the lesson."
+      },
+      "reviewLabel": "Review Chapter {n}",
+      "ringAlt": "{p} of 100",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/m8l1/w6.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 812343); planning/PHOTOS.md"
+      },
+      "suspend": [
+        "attempt",
+        "lastScore",
+        "passed"
+      ],
+      "sources": [
+        "the kit’s result screen"
+      ],
+      "coach": {
+        "kind": "review",
+        "tip": "Missed one? Open its chapter from the link and read why.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "END",
+      "chapter": "ch7",
+      "template": "end",
+      "tracking": [],
+      "step": {
+        "verb": "Finish"
+      },
+      "presentation": true,
+      "instruction": "Lesson complete",
+      "accent": "complete",
+      "passed": {
+        "chip": "Passed"
+      },
+      "notPassed": {
+        "chip": "Not passed"
+      },
+      "homework": {
+        "href": "@links.homework"
+      },
+      "advance": "none",
+      "photo": {
+        "src": "assets/covers/dm.jpg",
+        "position": "100% 30%",
+        "temp": false,
+        "source": "The course cover (a kit asset since 0.3.9)"
+      },
+      "sources": [
+        "the kit’s end screen"
+      ],
+      "coach": {
+        "kind": "hello",
+        "tip": "Keep your launch pack open. Lesson 2 starts from it.",
+        "tipDrafted": true
       }
     }
   ]

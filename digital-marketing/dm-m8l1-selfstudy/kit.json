@@ -16,6 +16,20 @@
   "templates": [
     "templates/feedStop.js",
     "templates/crowdCard.js",
-    "templates/weekGame.js"
+    "templates/weekGame.js",
+    "templates/pageFix.js",
+    "templates/mapMarks.js",
+    "templates/dayPlaces.js",
+    "templates/payCards.js",
+    "templates/weekCost.js",
+    "templates/shapeCrop.js",
+    "templates/rowFill.js",
+    "templates/adStyles.js",
+    "templates/stepper.js",
+    "templates/yearSlider.js",
+    "templates/twoRoutes.js",
+    "templates/captureSpots.js",
+    "templates/quizFigure.js",
+    "templates/checkSheet.js"
   ]
 }

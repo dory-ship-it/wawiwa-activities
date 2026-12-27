@@ -3,10 +3,10 @@
 // another creative (it stops). The key line lands when both were tried (slide 5). Both can be replayed. Not scored.
 // Content: context, instruction, lead, feed { before [posts], after [posts] } (post { name, when, img, avatar }), ad { name, tag,
 // initials, dull { img, line }, strong { img, line } }, start { who }, tests [{ id, stops, creative, icon, label, line, who,
-// result }], keyLine. Look: lesson.css, m8-fs.
-import { h, reducedMotion } from '../src/util.js?v=6e61d57a';
-import { icon } from '../src/icons.js?v=6e61d57a';
-import { spot } from './hand.js?v=6e61d57a';
+// result }], keyLine, hand { palm, thumb } (one photo in two layers: only the thumb moves). Look: lesson.css, m8-fs.
+import { h, reducedMotion } from '../src/util.js?v=4c66f9ba';
+import { icon } from '../src/icons.js?v=4c66f9ba';
+import { spot } from './hand.js?v=4c66f9ba';
 
 export const feedStop = {
   mount(ctx) {
@@ -17,10 +17,10 @@ export const feedStop = {
     const adImg = h('img', { src: A.dull.img, alt: '' }), adLine = h('p', {}, A.dull.line);
     const ad = h('div', { class: 'm8-fs-post m8-fs-ad' }, h('div', { class: 'm8-fs-by' }, h('i', { dataset: { tone: 'ad' } }, A.initials), h('span', {}, h('b', {}, A.name), h('small', {}, A.tag))), adImg, adLine);
     const feed = h('div', { class: 'm8-fs-feed' }, screen.feed.before.map(post), ad, screen.feed.after.map(post));
-    const thumb = h('span', { class: 'm8-fs-thumb' });
+    const thumb = h('img', { class: 'm8-fs-hand m8-fs-thumb', src: screen.hand.thumb, alt: '' }), palm = h('img', { class: 'm8-fs-hand', src: screen.hand.palm, alt: '' });
     const who = h('p', { class: 'm8-fs-who' }, screen.start.who);
     const view = h('div', { class: 'm8-fs-view' }, feed);
-    const phone = h('div', { class: 'm8-fs-phone', 'aria-hidden': 'true', inert: true }, who, h('div', { class: 'm8-fs-frame' }, view), thumb);
+    const phone = h('div', { class: 'm8-fs-phone', 'aria-hidden': 'true', inert: true }, who, h('div', { class: 'm8-fs-frame' }, view), palm, thumb);
     const key = h('p', { class: 'm8-fs-key', 'aria-live': 'polite', dataset: { on: 'false' } }, screen.keyLine);
     const results = {};
     const btns = screen.tests.map((t) => {
@@ -31,7 +31,7 @@ export const feedStop = {
     });
     const adTop = () => -(ad.offsetTop - 14), end = () => -(feed.offsetHeight - view.clientHeight);
     const at = (y) => { feed.style.transform = `translateY(${y}px)`; };
-    const swipe = (n) => { if (!reducedMotion()) thumb.animate([{ transform: 'none' }, { transform: 'translateY(-46px) rotate(-5deg)', offset: 0.55 }, { transform: 'none' }], { duration: 620, iterations: n, easing: 'ease-in-out' }); };
+    const swipe = (n) => { if (!reducedMotion()) thumb.animate([{ transform: 'none' }, { transform: 'rotate(15deg)', offset: 0.55 }, { transform: 'none' }], { duration: 620, iterations: n, easing: 'ease-in-out' }); };
     function finish(t) {
       const b = btns.find((x) => x.dataset.id === t.id);
       b.dataset.state = t.stops ? 'stops' : 'passes'; results[t.id].textContent = t.result; seen.add(t.id);

@@ -16,7 +16,7 @@ Job: know what you buy on social, and whether your business belongs there.
 - W1 `opener`: "On Google the customer is looking for you. On social, you go looking for them" (S1, S2). full, photo: a person on a train platform, phone in hand, mid-scroll. [DM M5 L3 W1]
 - V1 `video`: "Watch: Search answers, social interrupts" (S5). 2 stops, scored 2, taught by the film. [DM M5 L3 V1]
 - A1 SPECIAL 1: "What stops the thumb?" (S5). darkblur. Introduces the roaster in one line. Not scored. SKETCH.
-- A2 `sortDeck`: where does each business belong? (S6, S7). dots. Scored 1, taught by V1. The three piles say when each platform wins. [DM M4 L1 A2]
+- A2 `sortDeck`: where does each business belong? (S6, S7). dots. Scored 1, taught by A3 (A3 stands before it since the student review, 27 Dec 2026). The three piles say when each platform wins. [DM M4 L1 A2]
 - A3 `keyParts`: three questions, in this order (S7). darkblur. [DM M6 L2 E1]
 - A4 `stepper`: five steps before a campaign (S8). darkblur, chapter photo far back. [DM M4 L1 A3]
 - WB1 `workbookStop`: practice part 1, your platform and why (S9, 6 min). [DM M5 L3 WB1]

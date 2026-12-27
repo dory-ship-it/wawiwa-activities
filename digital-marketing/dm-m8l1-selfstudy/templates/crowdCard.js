@@ -3,9 +3,9 @@
 // (the page and the lists add people, `own`, in turquoise) and writes its line on the audience card. A wrong one is answered with what it does, and can be tried again. Not scored.
 // Content: context, instruction, lead, people (count), cardTitle, empty, today, kinds [{ id, name, question, options [{ id, label,
 // keep, own, correct, line, reply }], today }], labels { next, finish }, final { instruction, title, text }. Look: lesson.css, m8-cc.
-import { h, fmt } from '../src/util.js?v=6e61d57a';
-import { glyph } from '../src/icons.js?v=6e61d57a';
-import { spot } from './hand.js?v=6e61d57a';
+import { h, fmt } from '../src/util.js?v=4c66f9ba';
+import { glyph } from '../src/icons.js?v=4c66f9ba';
+import { spot } from './hand.js?v=4c66f9ba';
 
 // a filled figure: the kit's user icon is an outline, too thin for a crowd on a photo
 const person = () => { const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path'); s.setAttribute('viewBox', '0 0 32 38'); s.setAttribute('width', '32'); s.setAttribute('height', '38'); p.setAttribute('fill', 'currentColor'); p.setAttribute('d', 'M16 1a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM2 37c0-11 5-17 14-17s14 6 14 17z'); s.append(p); return s; };

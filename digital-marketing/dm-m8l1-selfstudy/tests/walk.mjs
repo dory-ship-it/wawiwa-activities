@@ -29,7 +29,10 @@ const film = (id) => async () => {
   await fast(p, () => document.querySelector('.w-next').dataset.locked === 'false', `${id} end`);
 };
 const DO = {
-  A1: state('A1', 'both'), C1: state('C1', 'end'), G1: state('G1', 'learned'),
+  O3: state('O3', 'all open'), O4: state('O4', 'all'), V1: film('V1'), A1: state('A1', 'both'), A2: state('A2', 'right'), A4: state('A4', 'last'), WB1: () => openWorkbook(p),
+  B1: state('B1', 'done'), B2: () => pick(p, 'c'), C1: state('C1', 'end'), C2: state('C2', 'right'), C3: state('C3', 'answer b'), WB2: () => openWorkbook(p),
+  V2: film('V2'), D1: state('D1', 'all'), D2: state('D2', 'today'), D3: state('D3', 'round 3 a'), E1: state('E1', 'end'), E2: state('E2', 'all'), E3: state('E3', 'all'), G1: state('G1', 'learned'), E4: state('E4', 'end'), E5: state('E5', 'question 4 b'), WB3: () => openWorkbook(p),
+  F1: state('F1', 'full'), F2: state('F2', 'right'), F3: state('F3', 'answer c'), F4: state('F4', 'all'), WB4: () => openWorkbook(p), F5: state('F5', 'done'), HS: () => openWorkbook(p),
 };
 const slice = await p.evaluate(() => window.__l4.slice);
 const total = Object.values(S).flatMap((s) => [...(s.tracking || []), ...(s.stops || []).map((x) => x.tracking)]).filter((t) => t?.scored).length;

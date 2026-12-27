@@ -4,8 +4,8 @@
 // Content: context, instruction, lead, goal (50), client { name, img }, days [{ cost, leads, say [] }], quiet (from this day on the
 // rest of the week runs by itself), labels { count, day, leave, edit, restart, other, learning, again, learned }, edited { instruction,
 // lead, say [], line }, final { instruction, lead, say [], line, both }. Look: lesson.css, m8-wg.
-import { h, fmt, reducedMotion } from '../src/util.js?v=6e61d57a';
-import { spot } from './hand.js?v=6e61d57a';
+import { h, fmt, reducedMotion } from '../src/util.js?v=4c66f9ba';
+import { spot } from './hand.js?v=4c66f9ba';
 
 export const weekGame = {
   mount(ctx) {
@@ -35,7 +35,7 @@ export const weekGame = {
       if (n === D.length) { win(true); return; }
       if (n >= screen.quiet) { if (D[n - 1].say) say(D[n - 1].say); acts.replaceChildren(h('p', { class: 'm8-wg-line' }, screen.running)); timer = setTimeout(() => { if (!dead) show(n + 1); }, reducedMotion() ? 250 : 1100); return; }
       say(D[n - 1].say);
-      const leave = btn(L.leave, 'leave', 'm8-wg-choice', () => show(n + 1)), edit = btn(L.edit, 'edit', 'm8-wg-choice', reset);
+      const leave = btn(L.leave, 'leave', 'm8-wg-choice', () => show(n + 1)), edit = btn(D[n - 1].edit || L.edit, 'edit', 'm8-wg-choice', reset);
       acts.replaceChildren(leave, edit);
     }
     function reset() {
@@ -56,7 +56,7 @@ export const weekGame = {
     ctx.shell({ name: 'weekGame', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm8-wg', dataset: { interaction: '' } },
         h('div', { class: 'm8-wg-phone' }, h('div', { class: 'm8-wg-by' }, h('img', { src: screen.client.img, alt: '' }), h('b', {}, screen.client.name)), chat),
-        h('div', { class: 'm8-wg-board' }, h('div', { class: 'm8-wg-count' }, count, h('span', {}, L.count), tag), h('div', { class: 'm8-wg-bar', 'aria-hidden': 'true' }, fill), h('ol', { class: 'm8-wg-days' }, cols), acts))], feedback: false });
+        h('div', { class: 'm8-wg-board' }, h('div', { class: 'm8-wg-count' }, count, h('span', {}, L.count), tag), h('div', { class: 'm8-wg-bar', 'aria-hidden': 'true' }, fill), L.chart ? h('p', { class: 'm8-wg-chart' }, L.chart) : null, h('ol', { class: 'm8-wg-days' }, cols), acts))], feedback: false });
     ctx.zones.setHintVisible?.(false);
     if (ctx.revisit) { day = D.length; D.forEach((_, i) => column(i, i === day - 1 ? 'now' : 'past')); win(false); }
     else { show(1); ctx.need(screen.needLabel); }
