@@ -11,9 +11,9 @@
 // No SCORM call, nothing stored: the learner's own-case fields go to the page as they are (raw: the page
 // gates and redacts them), only on own-case screens. Never in review mode or with ?live=0 (the tests
 // that run without the network).
-import { h, chapterNo } from '../util.js?v=6c3536ad';
-import { cfg } from '../config.js?v=6c3536ad';
-import { stepOf } from '../steps.js?v=6c3536ad';
+import { h, chapterNo } from '../util.js?v=b86ce1dc';
+import { cfg } from '../config.js?v=b86ce1dc';
+import { stepOf } from '../steps.js?v=b86ce1dc';
 
 // The lesson's own coach page (kit.json coach.url, built in Practice Studio; empty = offline tips only).
 // It is framed only after the live-AI gate in wawiwa-policies is cleared for the program.
