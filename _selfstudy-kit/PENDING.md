@@ -27,6 +27,8 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
   (1) and (2) done in kit 0.3.10 (caseCard, LAY-38). EAI M2 L3 moves its card to caseCard at its next pass (its cardsPdf.js through registerCardFile, its tenCards through cardDoc from the kit);
   (3) an invisible layer over a button (M3 L1 O2) passed every test: in lib.mjs, for every visible button of a state,
   `elementFromPoint` at its centre must be the button or inside it (CRK-22).
+- **NEXT PASS, with it: "Review Chapter N" opens the first missed question of that chapter**, not the chapter's opener (student agent on EAI M4 L4,
+  27 Dec 2026). Since 0.3.33 that question shows the learner's own answer, so the link can finally lead to what they missed.
 - **NEXT PASS, with it: voices gets one button, a play or a stop icon, no word on it** (Noy on EAI M4 L3 B4, 27 Dec 2026; today the button only starts
   the line again). Model: `export const voices` in eai-m4l3-selfstudy/templates/m4l3.js, which wraps the kit's type; once the kit has it the
   lesson drops the wrap. The words in `screen.sound.play` / `.stop` go to the screen reader only.
