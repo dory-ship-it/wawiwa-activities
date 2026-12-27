@@ -211,7 +211,8 @@ export function lintContent({ ROOT, KIT, content }) {
 
   /* LAY-11 (kit 0.3.26): the grounds are the course's. The finished lessons have 0 to 2 sharp-photo screens besides the openers; EAI M3 L2 had 20 */
   const sharp = slice.filter((s) => s.ground?.kind === 'full' && !['opener', 'title', 'end'].includes(s.template)).map((s) => `${s.id} (${typeOf(s)})`);
-  if (sharp.length > 2) add('fail', 'LAY-11', `${sharp.length} screens besides the openers stand on a sharp full photo (at most 2, such as the voices scene): ${sharp.join(', ')}: use dots, or the chapter photo under darkblur`);
+  // (kit 0.3.32) more than two only where Noy approved the picture scenes themselves: lesson.fullPhotoSeen "Noy, <date>: <ids>"
+  if (sharp.length > 2) add(content.lesson.fullPhotoSeen && sharp.length <= 4 ? 'warn' : 'fail', 'LAY-11', `${sharp.length} screens besides the openers stand on a sharp full photo (at most 2, such as the voices scene): ${sharp.join(', ')}: use dots, or the chapter photo under darkblur`);
 
   /* CPY-27: "Watch: <short topic>" on every film (video, podcast stage): no question, 2 to 8 words, no full stop. A podcast
      (podcastStage, or a film screen whose step verb is Listen) may say "Listen: <short topic>" (kit 0.3.29, EAI M3 L2 G1) */

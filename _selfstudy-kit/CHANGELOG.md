@@ -1,5 +1,11 @@
 # Kit changelog
 
+## 0.3.32, 27 Dec 2026: picture scenes are not overlaps (EAI M4 L3)
+
+1. **check-overflow, test-fit, LAY-04**: a picture layer marked aria-hidden and pointer-events none, with no words in it, may run behind the nav row and under other layers. Words, buttons and anything pressable are still tested.
+2. **check, LAY-11**: three or four full-photo screens warn instead of failing when content `lesson.fullPhotoSeen` says that Noy approved them ("Noy, <date>: <ids>").
+Tools only, no screen changes. Text on a picture: give its element a solid background colour of the picture's tone, so it is read right and stays readable if the picture does not load.
+
 ## 0.3.31, 24 Dec 2026: three of Noy's notes on EAI M4 L3, fixed at the source
 
 1. **voices**: the ring and the name tags sit on the speaker's face also while the photo zooms in on arrival (it was measured during the zoom, about 7% off; shots run without motion and never showed it).
