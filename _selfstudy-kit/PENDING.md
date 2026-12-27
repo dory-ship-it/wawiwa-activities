@@ -16,7 +16,7 @@ Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, 
      option never appears (decision.js, onRight). Learners lose the reason, so this one comes first.
   2. Review after a failed lesson: a missed question reopens on its last round saying "Correct", with no way to the earlier rounds
      (decision, sortDeck, own types); the button says "Back to the check" in a lesson with no check.
-  3. End screen: "Lesson complete" stands beside "Not passed", with no review button (also seen on EAI M4 L3 END).
+  3. End screen, "Lesson complete" beside "Not passed": NOT a gap. Noy, 27 Dec 2026: "leave it as it is" (BRD-10 stands).
   4. sortDeck: after a first wrong Check the example line under each pile disappears.
   5. Goals screen: opened goals get no tick. Chapter opener: the icon discs look pressable.
 - **NEXT PASS, with it: a check that the answer does not give itself away** (6 student reports, 27 Dec 2026). check-rules warns when,
