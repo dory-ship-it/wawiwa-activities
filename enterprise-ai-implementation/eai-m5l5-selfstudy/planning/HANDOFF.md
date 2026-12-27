@@ -4,7 +4,9 @@ Lesson: Implementor M5 L5 "When to Use Agents vs Simpler Automation", hub course
 
 ## Where it stands
 - Stages 1 to 4 and the film script are done. **Noy approved the whole plan (STOP 1) on 27 Dec 2026**: board, new screens' sketches, film script. No changes asked.
-- Nothing is built: no lesson folder content, no kit copy, no film.
+- STOP 2 built, 27 Dec 2026, waits for Noy's OK: O3, C1, D1, E4 (plus O1, O2, three openers, END) on the kit, port 8170. Words: `planning/build-content.mjs`; types: `templates/m5l5.js`; states, play and walk in `tests/`. Shots: `node planning/tools/shoot-built.mjs <ids>`.
+- `check` fails on one line only until the scored screens exist (no scored question). The hub.json path line is written but not committed (the file holds other sessions' edits): commit it at STOP 3.
+- Not built: all the other screens, the film, the live coach pack.
 
 ## Read
 - `FACTS.md`, `CRACKS.md`, `BOARD.md`. Real texts and layout of every frame: `tools/frames.mjs`. Film script, coverage, additions: `tools/plan-data.mjs`. Pictures: `node tools/build-plan.mjs`, then `node tools/shoot.mjs [ids]` gives `shots/`.
