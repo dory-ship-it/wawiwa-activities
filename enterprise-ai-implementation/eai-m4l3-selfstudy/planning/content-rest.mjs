@@ -153,7 +153,7 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
         { who: 'tom', text: 'A dashboard with filters would sort this out.', role: 'product', bubble: [486, 84], tail: 330, audio: 'assets/audio/b4/b4-3-tom.mp3', feedback: { correct: 'A feature. It still does not say what the problem is.', wrong: 'A dashboard is a feature, not a moment where something goes wrong.' } },
         { who: 'lucas', text: 'Last week two of us answered the same request, and another one got no answer at all.', role: 'moment', bubble: [664, 84], tail: 360, audio: 'assets/audio/b4/b4-4-lucas.mp3', feedback: { correct: 'A real moment where something went wrong.', wrong: 'Nothing to build is named. It is a moment where something went wrong.' } },
       ],
-      roles: { product: 'Names a product', moment: 'Names what goes wrong' }, nextVoice: 'Next voice', pitchButton: 'To the problem statement',
+      roles: { product: 'Names a product', moment: 'Names what goes wrong' }, sound: { play: 'Play', stop: 'Stop' }, nextVoice: 'Next voice', pitchButton: 'To the problem statement',
       pitch: { instruction: 'Whose line goes on your page?', before: 'Goes on: what goes wrong, and why', mid: 'Stays off: only asks for an app', after: '',
         blanks: [{ id: 'page', answer: 'priya', label: 'Choose a person' }, { id: 'weak', answer: 'maya', label: 'Choose a person' }],
         feedback: { correct: 'Priya said what goes wrong and why: no single place collects the requests.', wrong: 'Priya said why requests get missed: no single place collects them. Maya only asked for an app.' } },
@@ -212,7 +212,7 @@ export function rest({ P, track, photo, TRACKER, COVER }) {
       caseToggle: 'Show one more field', caseToggleOpen: 'Hide this field', caseLabel: 'Subject', ground: { kind: 'darkblur' }, photo: PH.ch4, tracking: [],
       sources: ['M4 L3 deck slide 18 (type, required, default; the status example)'] },
     { id: 'D3', chapter: 'ch3', template: 'moments', look: 'machine', step: { verb: 'Explore', icon: 'explore' }, ...tip('idea', 'Ask of your own idea: what if it is empty, late, or something is missing?'),
-      instruction: 'What if something goes wrong?', pics: ['assets/img/d3-machine.jpg'],
+      instruction: 'What if something goes wrong?', pics: ['assets/img/d3-atm.jpg'],
       nodes: {
         start: { screen: 'Welcome', title: 'What if something goes wrong?', text: 'So far you planned the good day, when everything works. A good machine also knows what to do on a bad day. Try it on a cash machine.', asks: [['Go to the machine', 'try']] },
         try: { screen: 'Insert your card', title: 'Now make it go wrong', asks: [['Use a card that is out of date', 'late'], ['Press OK with no amount', 'blank'], ['Come when the machine is empty', 'none']], then: 'end' },

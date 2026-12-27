@@ -13,9 +13,10 @@
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. The ground is the screen's own (content): light dots or the chapter photo, dark and blurred.
 
-import { h, reducedMotion } from '../src/util.js?v=c80c6fcf';
-import { icon } from '../src/icons.js?v=c80c6fcf';
-import { frame } from '../src/templates/stage.js?v=c80c6fcf';
+import { h, reducedMotion } from '../src/util.js?v=8a8a08b2';
+import { icon } from '../src/icons.js?v=8a8a08b2';
+import { frame } from '../src/templates/stage.js?v=8a8a08b2';
+import { voices as kitVoices } from '../src/templates/voices.js?v=8a8a08b2';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
@@ -60,6 +61,24 @@ function laptop(ctx, screenEl) {
   const wrap = h('div', { class: 'm-lap' }, scr); // (no "Example screen" line: Noy, 24 Dec 2026)
   return { wrap, scr, set: (el) => scr.replaceChildren(el) };
 }
+
+// B4 (Noy, 27 Dec 2026): each voice can be played and stopped. The kit's button only starts the line again, so this puts
+// the kit's own scene under one button that says Play or Stop. Take it out when the kit has it.
+export const voices = {
+  ...kitVoices,
+  mount(ctx) {
+    let audio = null; const make = document.createElement;
+    document.createElement = function (tag, ...rest) { const el = make.call(document, tag, ...rest); if (String(tag).toLowerCase() === 'audio') audio = el; return el; };
+    let out; try { out = kitVoices.mount(ctx); } finally { document.createElement = make; }
+    const b = ctx.zones.main.querySelector('.w-vc-play'), W = ctx.screen.sound;
+    if (!b || !audio || !W) return out;
+    const paint = () => { const on = !audio.paused && !audio.ended; b.dataset.on = String(on); b.removeAttribute('aria-label'); b.textContent = on ? W.stop : W.play; };
+    ['play', 'pause', 'ended', 'emptied'].forEach((e) => audio.addEventListener(e, paint));
+    b.parentElement.addEventListener('click', (e) => { if (e.target.closest('.w-vc-play') && !audio.paused) { e.stopPropagation(); audio.pause(); audio.currentTime = 0; } }, true);
+    paint();
+    return out;
+  },
+};
 
 /* ---------------------------------------------------------------- briefBuild (O3) ---------------------------------- */
 export const briefBuild = {

@@ -7,8 +7,8 @@
 //              text, points [[lead, text]], pic, light [[cx, cy, rx, ry]], screen, asks [[label, node id]], then, thenLabel }.
 //              An ask that was used leaves its list; when none is left, `then` opens. A node with no asks and no `then` ends.
 // Noy approved the first three as sketches (24 and 27 Dec 2026). Words are all in the content. Look: lesson.css, prefix q-.
-import { h, reducedMotion } from '../src/util.js?v=c80c6fcf';
-import { layout } from '../src/templates/stage.js?v=c80c6fcf';
+import { h, reducedMotion } from '../src/util.js?v=8a8a08b2';
+import { layout } from '../src/templates/stage.js?v=8a8a08b2';
 
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
 const need = (ctx) => { if (ctx.revisit) ctx.unlockNext({ focus: false }); else ctx.need(ctx.screen.need); }; // (a second visit plays again with Next open)

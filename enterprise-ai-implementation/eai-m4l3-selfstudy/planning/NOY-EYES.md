@@ -87,3 +87,14 @@ The builder looked at each changed screen after the fixes. Items are the student
 | E3 | The date fits what the checks say |
 | F2 | Before F1; under each question, the learner's own answer |
 | F4 | One copy for the page and the prompt |
+
+
+# Fourth round, 27 Dec 2026: Noy's notes on the whole lesson
+
+| Screen | Noy's note | Done |
+|---|---|---|
+| A1 | The end is not readable on the photo | A solid white card, for the opening too |
+| B4 | Play and stop for every voice | One button, Play or Stop, for each speaker (a lesson-side wrapper until the kit has it) |
+| C5 | The right side is distorted | On a window wider than 16:9 the sky ended early; it now fills the width and the balloon stays in the centre |
+| D3 | The screen does not stand out, too much behind it | A new clean, light machine with a large screen; no second photo behind the words |
+| A5, A6, B1, B3, E6 | Same kind as D3 | The same plain ground beside the picture |

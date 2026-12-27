@@ -2009,6 +2009,10 @@
         "product": "Names a product",
         "moment": "Names what goes wrong"
       },
+      "sound": {
+        "play": "Play",
+        "stop": "Stop"
+      },
       "nextVoice": "Next voice",
       "pitchButton": "To the problem statement",
       "pitch": {
@@ -2790,7 +2794,7 @@
       "hint": "Ask of your own idea: what if it is empty, late, or something is missing?",
       "instruction": "What if something goes wrong?",
       "pics": [
-        "assets/img/d3-machine.jpg"
+        "assets/img/d3-atm.jpg"
       ],
       "nodes": {
         "start": {
