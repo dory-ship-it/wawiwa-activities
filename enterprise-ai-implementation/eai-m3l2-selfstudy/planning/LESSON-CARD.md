@@ -58,7 +58,7 @@ Written by tools/lesson-card.mjs (2026-12-27); the next lesson reads this card i
 
 ## Films, podcasts and voices
 
-- O4 video: The HR case so far (assets/video/m3l2-hr-recap-v1.mp4)
+- O4 video: The HR case so far (https://player.vimeo.com/progressive_redirect/playback/1258…)
 - D1 video: A file with a hidden line (https://player.vimeo.com/progressive_redirect/playback/1257…)
 - G1 podcastStage: The same guardrails, three other teams (https://player.vimeo.com/progressive_redirect/playback/1258…)
 

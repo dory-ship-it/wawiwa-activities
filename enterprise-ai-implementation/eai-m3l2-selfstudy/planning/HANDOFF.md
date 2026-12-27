@@ -26,7 +26,7 @@ Checked as the site serves it (a sub-folder, exact file names, only the files of
 Pass: `check`, `walk`, `walk --scorm`, `tests/adapt.mjs`, `test:review`, `test-finish`, `package`. `check:overflow` on every screen: clean, except D3, where the round seal 1 stands on the assistant's card by design. `test:fit` on the four new screens: only the earlier row on D4 is shortened, by design.
 The live coach beside the table (G3): tried with a stand-in page only; a changed cell reached it, and with no answer the self-check came up.
 Not checked: sound by ear, touch, screen readers, the real live coach, Blossom.
-**27 Dec 2026: Noy approved the whole lesson for the site, with the podcast and the coach ("כן, להעלות").** The podcast is on Vimeo (1258121114, private, Embeddable off) and `media.src` holds its link; the package is 10.4 MB. Committed with `../eai-m3l2-coach/index.html`. **Next: Noy's Push, then the real conversations of `planning/coach/GO-LIVE.md` on the live site, then propose to Noy to mark the lesson done.**
+**27 Dec 2026: Noy approved the whole lesson for the site, with the podcast and the coach ("כן, להעלות").** The podcast is on Vimeo (1258121114, private, Embeddable off) and `media.src` holds its link; the recap film O4 is there too (1258121628), so no film is packed: the package is about 3 MB. Committed with `../eai-m3l2-coach/index.html`. **Next: Noy's Push, then the real conversations of `planning/coach/GO-LIVE.md` on the live site, then propose to Noy to mark the lesson done.**
 
 ## Noy's notes of 24 Dec 2026: fixed, not committed, wait for Noy's OK
 The page Noy got: planning/shots-refresh/notes-24dec-he.html (made by film-work/eai-m3l2/ideas/notes24-page.py). New photos: film-work/eai-m3l2/ideas/build-photos-24dec.py, prompts in assets/img/prompts.
@@ -79,7 +79,7 @@ Not checked: sound by ear, the live coach, touch, screen readers.
 | Piece | State |
 |---|---|
 | D1 film (ch3) | In the lesson from Vimeo 1257330259 (private; `vimeo-films.json`). Waits for Noy's OK |
-| O4 recap film | 36 s, `assets/video/m3l2-hr-recap-v1.mp4`, source `film-work\eai-m3l2\recap`. Local file only: a Vimeo upload needs Noy's yes |
+| O4 recap film | 36 s, `assets/video/m3l2-hr-recap-v1.mp4`, source `film-work\eai-m3l2\recap`. On Vimeo since 27 Dec 2026 (1258121628, private, Embeddable off); the lesson plays the link |
 | G1 podcast (ch7) | **Assembled and in the lesson (24 Dec 2026), waits for Noy's OK.** 3:46, all 47 talking shots lip-synced, five cards. Sound -16.3 LUFS, true peak -1.8 dB (the limiter in `build.mjs` was raising the level: fixed). Seen by eye: every shot once, mouths frame by frame in eight shots; a little soft around the mouth in close-ups. Not heard by ear. The version before the sync: `film-work/eai-m3l2/podcast/out/g1-podcast-stage-before-sync.mp4` |
 | Coach | **Connected on 24 Dec 2026 on Noy's yes, not published yet.** Pack `planning/coach/COACH-PACK.md` (approved), page `../eai-m3l2-coach/index.html` from Practice Studio `activities/eai-m3l2-coach` (built by the approved text, not committed there yet). It answers only from the live site. Steps left: `planning/coach/GO-LIVE.md` |
 

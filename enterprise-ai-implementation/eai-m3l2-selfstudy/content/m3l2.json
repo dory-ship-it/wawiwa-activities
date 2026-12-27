@@ -1107,7 +1107,7 @@
       "showTitle": false,
       "ghost": null,
       "media": {
-        "src": "assets/video/m3l2-hr-recap-v1.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1258121628/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=47f059e7b80d677fb48c71bd2c4cab6449dd85d34abf2f85fa0427f8c4e61ceb",
         "poster": "assets/video/m3l2-hr-recap-v1-poster.jpg",
         "captions": [
           {
