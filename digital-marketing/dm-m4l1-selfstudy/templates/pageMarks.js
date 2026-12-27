@@ -8,8 +8,8 @@
 // Content: page { src, width, height, url, tab, alt }, spots [{ id, label, box [x, y, w, h] (page px), correct, name }],
 // ads { kicker, lines [] }, pick, checkLabel, lockedLabel, countLabel, retry, feedbackCorrect, shownLabel, note.
 // Look: lesson.css, m4-pm.
-import { h, fmt } from '../src/util.js?v=a8d5f5e1';
-import { checkButton } from '../src/templates/decision.js?v=a8d5f5e1';
+import { h, fmt } from '../src/util.js?v=7e7f63fd';
+import { checkButton } from '../src/templates/decision.js?v=7e7f63fd';
 
 export const pageMarks = {
   mount(ctx) {
@@ -98,7 +98,10 @@ export const pageMarks = {
       ctx.unlockNext({ focus: !ctx.revisit });
     }
     paint();
-    if (ctx.revisit) finish(null, true);
+    if (ctx.revisit) { // coming back: the learner's own sent places ("a,c,d"); a right place they missed is marked as shown
+      const a = ctx.firstAnswer?.(screen.tracking[0].id), sent = a?.result === 'wrong' ? String(a.response || '').split(',') : null;
+      finish(sent ? screen.options.filter((o, k) => sent.includes(String.fromCharCode(97 + k))).map((o) => o.id) : screen.spots.filter((s) => s.correct).map((s) => s.id), !sent);
+    }
     return { unmount() {} };
   },
 };

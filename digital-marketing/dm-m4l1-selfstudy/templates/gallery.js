@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=a8d5f5e1';
-import { glyph, icon } from '../src/icons.js?v=a8d5f5e1';
-import { dragDrop } from '../src/drag.js?v=a8d5f5e1';
-import { checkButton } from '../src/templates/decision.js?v=a8d5f5e1';
+import { h, fmt } from '../src/util.js?v=7e7f63fd';
+import { glyph, icon } from '../src/icons.js?v=7e7f63fd';
+import { dragDrop } from '../src/drag.js?v=7e7f63fd';
+import { checkButton } from '../src/templates/decision.js?v=7e7f63fd';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -251,7 +251,8 @@ export const gallery = {
       cur = i; checks = 0; at = {};
       const f = frameOf(i);
       scene.dataset.view = 'close';
-      if (done.has(f.id)) { showReveal(f, null); return; }
+      // (coming back: the desk says how the learner's own answers were, from the saved ones)
+      if (done.has(f.id)) { showReveal(f, ctx.revisit && f.answers.every((a) => a.id in rightAt) ? f.answers.every((a) => rightAt[a.id]) : null); return; }
       bigFrame.dataset.lit = 'false';
       if (floor) { openDesk(f); return; }
       mat.replaceChildren(challengeArt(f));

@@ -7,8 +7,8 @@
 // rows for the check's key), correct only if they are exactly the right rows.
 // Content: report { tab, crumb, title, menu [], on, columns [] }, rows [{ n, term, match, clicks, booked, cost, correct,
 // feedback }], pick, checkLabel, lockedLabel, retry, feedbackCorrect, excludedLabel, note. Look: lesson.css, m4-st.
-import { h, fmt } from '../src/util.js?v=a8d5f5e1';
-import { checkButton } from '../src/templates/decision.js?v=a8d5f5e1';
+import { h, fmt } from '../src/util.js?v=7e7f63fd';
+import { checkButton } from '../src/templates/decision.js?v=7e7f63fd';
 
 export const searchTerms = {
   mount(ctx) {
@@ -85,7 +85,10 @@ export const searchTerms = {
       ctx.unlockNext({ focus: !ctx.revisit });
     }
     sync();
-    if (ctx.revisit) finish(null, true);
+    if (ctx.revisit) { // coming back: the learner's own sent rows ("d,e"); a right row they missed is marked as shown
+      const a = ctx.firstAnswer?.(trackingId), sent = a?.result === 'wrong' ? String(a.response || '').split(',') : null;
+      finish(rows.filter((q, i) => (sent ? sent.includes(String.fromCharCode(97 + i)) : q.x.correct)).map((q) => q.x.n), !sent);
+    }
     return { unmount() {} };
   },
 };
