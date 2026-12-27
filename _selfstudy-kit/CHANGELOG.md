@@ -4,7 +4,8 @@
 
 1. **test-revisit.mjs** writes a wrong answer for every graded question, scored or not (a practice first round made the test fail a right screen), and`n   takes a picture of the types to look at by hand too.
 2. **voices**, coming back: after the last voice the focus moves on to Next (keyboard only).
-3. **check-rules**, BRD-07: fails when a module map tags a trainer lesson, warns when its heading names the lesson's format.
+3. **check-rules**, INT-16: warns when a lesson has no adaptive screens and no reason in `lesson.personalPath`.
+4. **check-rules**, BRD-07: fails when a module map tags a trainer lesson, warns when its heading names the lesson's format.
 
 ## 0.3.33, 27 Dec 2026: coming back to a missed question shows the learner's own answer (EAI M4 L3, DM M6 L2)
 

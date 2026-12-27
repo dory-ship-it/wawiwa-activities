@@ -6,6 +6,7 @@
 //   BRD-14 more than 2 screens in a row with no photo, film or podcast (warn)
 //   BRD-15 two choice screens in a row (warn)
 //   BRD-13 two screens of the same type in a row (warn)
+//   INT-16 no adaptive screens and no written reason, lesson.personalPath (warn, kit 0.3.34)
 //   BRD-07 the module map tags a trainer lesson (fail), or its heading names the lesson's format (warn, kit 0.3.34)
 //   BRD-25 the flat blue ground, and more than two "read the boxes" screens in a lesson (warn, kit 0.3.25)
 //   CPY-27 a film heading not of the form "Watch: <short topic>" (fail)
@@ -187,6 +188,10 @@ export function lintContent({ ROOT, KIT, content }) {
   }
   if (noTaught.length) add('warn', 'INT-11', `${noTaught.length} of ${scoredScreens.length} scored screens name no taughtBy (the earlier screen that taught it): ${noTaught.join(', ')}. New field: a warning until the lessons carry it`);
   if (badTaught.length) add('warn', 'INT-11', `taughtBy must name an earlier screen of the slice: ${badTaught.join('; ')}`);
+
+  /* INT-16 (Noy, 27 Dec 2026: "make sure every lesson checks whether a personal path fits it"; EAI M4 L5 had never decided) */
+  if (!JSON.stringify(content.screens).includes('"variants":') && !content.lesson.personalPath)
+    add('warn', 'INT-16', 'no personal path, and no reason written: decide it on the board, then lesson.personalPath "none: <why>"');
 
   /* BRD-07 (Noy, 20 and 27 Dec 2026: "it should not say With the trainer below, only Self-study where needed"; the heading says what the
      learner does today) */
