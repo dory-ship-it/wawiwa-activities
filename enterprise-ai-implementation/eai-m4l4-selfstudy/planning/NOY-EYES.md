@@ -51,3 +51,9 @@ Fixed by kind:
 | F5 | 5, 6 | Rebuilt on 24 Dec at Noy's request: the five steps stand over the learner's own page | A very long request shows two lines and an ellipsis; the note keeps it whole (test-fit reports it as cut) |
 | R1 | 3, 6 | | The kit's result screen |
 | END | 1 | | The kit's end screen; "Lesson complete" over "Not passed" is sent to the lessons manager |
+
+## Noy's notes of 27 Dec 2026 (O3, O5, B3, C1, C2, C3, C6) and the same faults elsewhere
+The rule taken from them: one way through each screen. The example learner (O5) finds B3, C5, E6 and F2 filled in and only writes the three requests of F1; the learner with an own tool only writes, and an example stands as grey text in the field. No button fills a screen any more.
+- O3: press Save, answer "Was your request saved?", then see what was missing next to what was there. The five checks of Lesson 3 are gone.
+- O5: the two cards are the choice. B3: no fill button, no Lesson 3 line. C1: the first change is marked, tidy list. C2: "Choose three". C3: the gap no longer looks like a field. C5: one path. C6: practice or scored, how many tries, and the eight prompts open from their own button.
+- Every scored screen says that it counts and how many tries it gives (scoreNote). Wording after a cold reader on 27 Dec: A2, A4, B2, B4, C4, D1, D2, E1, E2, E4, E5, F1, F3, F4.

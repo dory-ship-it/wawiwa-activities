@@ -14,10 +14,10 @@
 //   coachAsks   F3  the coach as the partner                      packHome   F4  the way to the home practice
 //   cycleLine   F5  the five steps on the learner's own page   firstDay   E4  write the empty screen, a colleague reacts (scored)
 // Every word comes from content/m4l4.json. The product (the tracker) has its own look: Roboto, green, warm white.
-import { icon } from '../src/icons.js?v=984c8704';
-import { h, reducedMotion } from '../src/util.js?v=984c8704';
-import { frame } from '../src/templates/stage.js?v=984c8704';
-import { checkButton } from '../src/templates/decision.js?v=984c8704';
+import { icon } from '../src/icons.js?v=a19c2ee9';
+import { h, reducedMotion } from '../src/util.js?v=a19c2ee9';
+import { frame } from '../src/templates/stage.js?v=a19c2ee9';
+import { checkButton } from '../src/templates/decision.js?v=a19c2ee9';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -33,8 +33,10 @@ const base = (words, mount) => ({ scene: () => 'focus', ground, words: (s, tools
 function stage(ctx, name, body, { fb = false, dock = null } = {}) {
   const band = fb ? h('div', { class: 'w-float w-frame-fb u-fb' }, ctx.zones.band) : null;
   if (band) band.hidden = true;
+  const tries = ctx.screen.scoreNote ? h('p', { class: 'u-tries' }, ctx.screen.scoreNote) : null;
   const f = frame(ctx, name, { kind: 'stage', head: { action: ctx.screen.lead }, body, feedback: band, extra: dock ? h('div', { class: 'w-check-dock' }, dock) : [] });
-  return { ...f, say: (o) => { band.hidden = false; ctx.zones.setFeedback(o); } };
+  if (tries) ctx.zones.main.querySelector('.w-head-action')?.after(tries);
+  return { ...f, say: (o) => { band.hidden = false; ctx.zones.setFeedback(o); }, left: () => { if (tries) tries.textContent = ctx.screen.scoreLeft; } };
 }
 const verdictOf = (ctx, ok) => (ok ? ctx.ui.feedback.correctPrefix : ctx.ui.feedback.wrongPrefix);
 // the thing to press: it carries the only turquoise glow on the screen until the first press, and the hand shows it on every screen (INT-08)
@@ -63,37 +65,29 @@ const field = (l, v, icon = '', cls = '') => `<div class="rt-f ${cls}"><span cla
 const tag = (S, kind) => `<em class="u-tag" data-k="${kind}">${kind === 'right' ? I.tick : I.cross}${esc(kind === 'right' ? S.right : S.yours)}</em>`;
 
 /* ---------------------------------------------------------------- O3 saveApp ----------------------------------------- */
-export const saveApp = base((s) => [s.after[0], s.checksTitle, s.checks, s.keyLine], (ctx) => {
+export const saveApp = base((s) => [s.lead, s.cards.map((c) => c.title), s.keyLine], (ctx) => {
   const S = ctx.screen, A = ctx.content.app;
-  let n = Number(ctx.flags.get('n') || 0);
   const body = h('div', { class: 'u u-save' });
   stage(ctx, 'saveApp', body);
   const form = () => {
     body.replaceChildren(el(`<div>${product(A, `<header class="rt-hd"><b class="rt-h">${esc(A.add)}</b></header>
       <div class="rt-form">${field(A.f.subject, S.form.subject, '', 'wide')}${field(A.f.category, S.form.category)}${field(A.f.due, S.form.due)}${field(A.f.priority, S.form.priority)}${field(A.f.notes, S.form.notes, '', 'wide')}</div>
-      <footer class="rt-foot"><span class="u-ask" aria-live="polite"></span><button type="button" class="rt-btn rt-save" data-action="save">${esc(A.save)}</button></footer>`, '')}</div>`));
+      <footer class="rt-foot"><span class="sv-ask" aria-live="polite"></span><button type="button" class="rt-btn rt-save" data-action="save">${esc(A.save)}</button></footer>`, '')}</div>`));
     ctx.need(S.need);
-    $(body, '.rt-save').addEventListener('click', () => {
-      n += 1; ctx.flags.set('n', n);
-      if (n === 1) later(ctx, 900, ask); else ask();
-    });
-    if (n) ask();
+    $(body, '.rt-save').addEventListener('click', () => { if (ctx.flags.get('pressed')) return; ctx.flags.set('pressed', true); later(ctx, 900, ask); });
+    if (ctx.flags.get('pressed')) ask();
   };
   const ask = () => {
-    const a = $(body, '.u-ask'); if (!a) return; setLead(ctx, S.pressed);
-    a.innerHTML = `<b>${esc(S.ask[n > 1 ? 1 : 0])}</b><button type="button" class="u-btn u-open">${esc(S.open)}${I.arrow}</button>`;
-    a.dataset.on = 'true';
-    $(a, '.u-open').addEventListener('click', list);
+    setLead(ctx, S.pressed);
+    $(body, '.sv-ask').dataset.on = 'true'; $(body, '.sv-ask').replaceChildren(h('b', {}, S.ask), ...S.answers.map((a) => h('button', { type: 'button', class: 'u-btn', dataset: { action: 'say', id: a.id }, onclick: () => { ctx.flags.set('said', a.id); show(); } }, a.label)));
   };
-  const list = () => {
-    ctx.flags.set('list', true);
-    setLead(ctx, S.after[n > 1 ? 1 : 0]);
-    const extra = Array.from({ length: n > 1 ? 2 : 1 }, () => ({ ...A.badge, hot: true }));
-    body.replaceChildren(el(`<div>${product(A, `<header class="rt-hd"><b class="rt-h">${esc(A.list)}</b></header>${table(A, [...extra, A.rows[0]])}`, 'list', String(Number(A.count) + extra.length))}
-      <div class="u-checks"><b>${esc(S.checksTitle)}</b><ul>${S.checks.map((t) => `<li><i>${I.tick}</i>${esc(t)}</li>`).join('')}</ul></div><p class="u-key">${esc(S.keyLine)}</p></div>`));
+  const show = () => {
+    setLead(ctx, (S.answers.find((a) => a.id === ctx.flags.get('said')) || S.answers[2]).reply);
+    const win = (c, ok) => `<figure class="sv-card" data-ok="${ok}"><figcaption>${esc(c.title)}</figcaption><div class="sv-win"><b class="rt-h">${esc(A.add)}</b>${field(A.f.subject, S.form.subject)}<div class="sv-foot">${ok ? `<span class="sv-ok">${I.tick}${esc(S.saved)}</span>` : `<span class="sv-none">${esc(S.nothing)}</span>`}<span class="sv-save">${esc(A.save)}</span></div></div></figure>`;
+    body.replaceChildren(el(`<div><div class="sv-two">${win(S.cards[0], false)}${win(S.cards[1], true)}</div><p class="u-key">${esc(S.keyLine)}</p></div>`));
     finish(ctx);
   };
-  if (ctx.flags.get('list') || ctx.revisit) list(); else { form(); if (!n) point(ctx, () => $(body, '.rt-save')); }
+  if (ctx.flags.get('said') || ctx.revisit) show(); else { form(); if (!ctx.flags.get('pressed')) point(ctx, () => $(body, '.rt-save')); }
 });
 
 /* ---------------------------------------------------------------- A1 layersApp --------------------------------------- */
@@ -252,7 +246,6 @@ export const realityNote = base((s) => [s.lead, s.tries[0].do, s.yes, s.no, s.pe
   const body = el(`<div class="u u-real"><div class="re-card" aria-live="polite"><p class="re-n"></p><p class="re-s"></p><div class="re-btns"></div><div class="re-more"></div></div>
     <div class="u-sheet re-note"><header><b>${esc(N.title)}</b><span class="re-f">${esc(N.part)}</span></header><div class="re-cols"><span>${esc(N.cols.what)}</span><span>${esc(N.cols.where)}</span></div><div class="re-rows"></div></div></div>`);
   stage(ctx, 'realityNote', body);
-  if (demo) setLead(ctx, S.exampleLead);
   const save = () => {
     ctx.flags.set('v', v);
     const f = v.map((ok, i) => (ok ? null : Q[i])).filter(Boolean);
@@ -261,7 +254,7 @@ export const realityNote = base((s) => [s.lead, s.tries[0].do, s.yes, s.no, s.pe
   const say = (ok) => { if (v.length >= Q.length) return; v = [...v, ok]; peek = demo; save(); paint(!ok); };
   function paint(fresh = false) {
     const k = v.length, end = k >= Q.length, found = v.map((ok, i) => (ok ? null : i)).filter((x) => x != null);
-    $(body, '.re-card').dataset.end = String(end);
+    $(body, '.re-card').dataset.end = String(end); setLead(ctx, end ? S.endLead : demo ? S.exampleLead : S.lead);
     $(body, '.re-n').textContent = end ? S.end : fmt(S.count, { n: k + 1, total: Q.length });
     $(body, '.re-s').textContent = end ? (found.length === 0 ? S.endNone : found.length === 1 ? S.endOne : fmt(S.endLine, { n: found.length })) : Q[k].do;
     const btns = $(body, '.re-btns'), more = $(body, '.re-more');
@@ -281,14 +274,14 @@ export const realityNote = base((s) => [s.lead, s.tries[0].do, s.yes, s.no, s.pe
 /* ---------------------------------------------------------------- C1 diffGame ----------------------------------------- */
 export const diffGame = base((s) => [s.lead, s.before, s.afterLabel, s.asked, s.changes.map((c) => c.text), s.keyLine], (ctx) => {
   const S = ctx.screen, A = ctx.content.app, C = S.changes;
-  let seq = [...(ctx.flags.get('seq') || [])];
+  let seq = [...(ctx.flags.get('seq') || [S.first])]; // the first change is marked, so the learner sees what a find looks like
   const rev = [...A.rows].reverse().slice(0, 4);
   const hs = (id, inner = '', cls = '') => `<button type="button" class="hs hs-${id} ${cls}" data-id="${id}" aria-label="${esc(C.find((c) => c.id === id).spot)}">${inner}</button>`;
   const body = el(`<div class="u u-diff"><div class="df-top"><b>${esc(S.before)}</b><b>${esc(S.afterLabel)} <q>${esc(S.asked)}</q></b></div>
     <div class="df-pair"><div class="df-win"><header class="rt-hd"><b class="rt-h">${esc(A.list)}</b><span class="rt-btn rt-save is-small">${esc(A.add)}</span></header>${table(A, A.rows, ['s', 'd', 'st'])}</div>
     <div class="df-win df-new"><header class="rt-hd"><b class="rt-h">${esc(A.list)}</b></header><div class="nw-head"><span>${esc(A.cols.s)}</span><span>${esc(A.cols.st)}</span></div><div class="nw-rows">${rev.map((r) => `<div class="nw-row"><b>${esc(r.s)}</b><span>${esc(A.st[r.st])}</span></div>`).join('')}</div><span class="nw-submit">${esc(S.submit)}</span><span class="nw-page">${esc(S.page)}</span>
       ${['place', 'order', 'date', 'colour', 'name', 'rows'].map((id) => hs(id)).join('')}</div></div>
-    <ol class="df-list">${C.map((_, i) => `<li><i>${i + 1}</i><span></span></li>`).join('')}</ol><div class="df-end" aria-live="polite"></div></div>`);
+    <div class="df-under"><ol class="df-list">${C.map((_, i) => `<li><i>${i + 1}</i><span></span></li>`).join('')}</ol><div class="df-end" aria-live="polite"></div></div></div>`);
   stage(ctx, 'diffGame', body);
   const end = $(body, '.df-end');
   const showBtn = h('button', { type: 'button', class: 'u-btn', dataset: { action: 'showOne' }, onclick: () => { const c = C.find((x) => !seq.includes(x.id)); if (c) find(c.id); } }, S.show);
@@ -322,6 +315,7 @@ export const promptCut = base((s) => [s.lead, s.paperTitle, s.lines.map((l) => l
     $(body, '.rp').dataset.ok = String(!now);
     $(body, '.rp-body').innerHTML = `<p class="rp-t">${esc(r.say)}</p>${r.rows ? `<ul>${r.rows.map(([a, b]) => `<li><span>${esc(a)}</span>${b ? `<b>${esc(b)}</b>` : ''}</li>`).join('')}</ul>` : `<p class="rp-blob">${esc(r.text)}</p>`}<p class="rp-note">${esc(r.line)}</p>`;
     $$(body, '.pr-l').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.id === now)); b.dataset.seen = String(seen.has(b.dataset.id)); });
+    if (seen.size) setLead(ctx, seen.size >= S.minSeen ? S.doneLead : fmt(S.moreLead, { n: seen.size, total: S.minSeen }));
     if (seen.size >= S.minSeen) finish(ctx); else ctx.need(S.need);
   };
   $$(body, '.pr-l').forEach((b) => b.addEventListener('click', () => { now = now === b.dataset.id ? '' : b.dataset.id; seen.add(b.dataset.id); ctx.flags.set('seen', [...seen]); paint(); }));
@@ -380,7 +374,7 @@ export const reportPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) =>
     ctx.flags.set('st', { ...st }); paint();
   }));
   function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', hit = 0, miss = D.find((d) => !d.correct && st.on.includes(d.id))) {
-    const fin = isFin(); body.dataset.fin = String(fin);
+    const fin = isFin(); if (!fin && st.checks) f.left(); body.dataset.fin = String(fin);
     $$(body, 'button.pk-row').forEach((b) => { const r = right.includes(b.dataset.id); b.dataset.result = !fin ? '' : r ? 'correct' : st.on.includes(b.dataset.id) ? 'wrong' : 'off'; $(b, '.pk-ok').innerHTML = fin && !r ? I.cross : I.tick; b.setAttribute('aria-pressed', String(st.on.includes(b.dataset.id))); b.setAttribute('aria-disabled', String(fin || (!st.on.includes(b.dataset.id) && st.on.length >= S.pick))); });
     $(body, '.pk-c').textContent = fin ? '' : fmt(S.count, { n: st.on.length, total: S.pick });
     check.disabled = st.on.length !== S.pick; check.hidden = fin;
@@ -395,8 +389,8 @@ export const reportPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) =>
 export const cardBox = base((s, { opt }) => [s.lead, s.from, s.practice[0].q, opt(s.options.map((o) => o.label)), s.box], (ctx) => {
   const S = ctx.screen, C = S.cards;
   const Q = [...S.practice.map((p) => ({ ...p })), { q: S.q, correct: S.options.find((o) => o.correct).id, scored: true }];
-  const st = ctx.revisit ? { k: 3, a: 'language' } : { k: 0, a: '', ...(ctx.flags.get('st') || {}) }; // k: the question (3 = the box is open)
-  let out = null, note = '';
+  const st = ctx.revisit ? { k: 3, a: 'language', lib: false } : { k: 0, a: '', lib: false, ...(ctx.flags.get('st') || {}) }; // k: the question (3 = the box is open)
+  let out = null, note = '', missed = [];
   const save = () => { if (!ctx.revisit) ctx.flags.set('st', { ...st }); };
   const body = h('div', { class: 'u u-box' });
   const f = stage(ctx, 'cardBox', body, { fb: true });
@@ -412,26 +406,32 @@ export const cardBox = base((s, { opt }) => [s.lead, s.from, s.practice[0].q, op
       ctx.answer({ trackingId: S.tracking[0].id, response: String.fromCharCode(97 + i), result: id === q.correct ? 'correct' : 'wrong' });
       st.k = 3; out = q.correct; save(); paint(); return;
     }
-    if (id !== q.correct) { note = id === 'polish' ? q.wrongLast : fmt(q.wrong, { card: C.find((c) => c.id === id).name }); paint(); return; }
-    out = id; note = ''; paint();
+    if (id !== q.correct) { missed.push(id); note = id === 'polish' ? q.wrongLast : fmt(q.wrong, { card: C.find((c) => c.id === id).name }); paint(); return; }
+    out = id; note = ''; missed = []; paint();
   };
   function paint() {
     const lib = st.k >= Q.length, q = Q[Math.min(st.k, Q.length - 1)];
     const left = el(`<div class="bx-left"><div class="bx-q"><span>${esc(S.from)}</span><b>${esc(q.q)}</b></div></div>`);
-    if (!lib) left.prepend(el(`<p class="bx-n">${esc(fmt(S.countLine, { n: st.k + 1, total: Q.length }))}<em data-c="${!!q.scored}">${esc(q.scored ? S.counted : S.notCounted)}</em></p>`));
+    if (!st.lib) left.prepend(el(`<p class="bx-n">${esc(fmt(S.countLine, { n: Math.min(st.k + 1, Q.length), total: Q.length }))}<em data-c="${!!q.scored}">${esc(q.scored ? S.counted : S.notCounted)}</em></p>`));
+    if (st.lib) {
+      left.replaceChildren(el(`<b class="bx-all">${esc(S.all)}</b>`), h('div', { class: 'bx-tabs', role: 'group', 'aria-label': S.all }, C.map((c) => h('button', { type: 'button', dataset: { id: c.id }, 'aria-pressed': String(c.id === out), onclick: () => { out = c.id; paint(); } }, c.name))));
+      body.replaceChildren(left, card(C.find((c) => c.id === out)));
+      body.dataset.mode = 'open'; ctx.zones.main.querySelector('h1').textContent = S.libTitle; setLead(ctx, S.libLead); finish(ctx); return;
+    }
     if (lib) {
       const ok = st.a === q.correct;
       left.append(el(`<p class="u-fbline" data-result="${ok ? 'correct' : 'wrong'}"><b>${esc(verdictOf(ctx, ok))}</b> ${esc(ok ? S.feedback.correct : S.feedback.wrong)}</p>`),
-        h('div', { class: 'bx-tabs', role: 'group', 'aria-label': S.all }, C.map((c) => h('button', { type: 'button', dataset: { id: c.id }, 'aria-pressed': String(c.id === out), onclick: () => { out = c.id; paint(); } }, c.name))));
+        h('button', { type: 'button', class: 'u-btn', dataset: { action: 'library' }, onclick: () => { st.lib = true; save(); paint(); } }, S.openAll));
       body.replaceChildren(left, card(C.find((c) => c.id === out)));
-      body.dataset.mode = 'open'; setLead(ctx, S.keyLine); finish(ctx); return;
+      body.dataset.mode = 'open'; setLead(ctx, S.endLead); finish(ctx); return;
     }
+    setLead(ctx, q.scored ? S.scoredLead : S.lead);
     if (out) {
       left.append(el(`<p class="u-fbline" data-result="correct"><b>${esc(S.rightCard)}.</b> ${esc(q.right)}</p>`), h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'nextQ' }, onclick: () => { st.k += 1; out = null; note = ''; save(); paint(); } }, S.next));
       body.replaceChildren(left, card(C.find((c) => c.id === out))); body.dataset.mode = 'open'; ctx.need(S.need); return;
     }
     if (note) left.append(el(`<p class="u-fbline" data-result="wrong">${esc(note)}</p>`));
-    const box = el(`<div class="bx"><div class="bx-back"></div>${[...C].reverse().map((c) => `<div class="bx-card" data-i="${C.indexOf(c)}"><button type="button" data-id="${c.id}">${esc(c.name)}</button></div>`).join('')}<div class="bx-front"><b>${esc(S.box)}</b></div></div>`);
+    const box = el(`<div class="bx"><div class="bx-back"></div>${[...C].reverse().map((c) => `<div class="bx-card" data-i="${C.indexOf(c)}"><button type="button" data-id="${c.id}" ${missed.includes(c.id) ? 'disabled' : ''}>${esc(c.name)}</button></div>`).join('')}<div class="bx-front"><b>${esc(S.box)}</b></div></div>`);
     $$(box, '.bx-card button').forEach((b) => b.addEventListener('click', () => draw(b.dataset.id)));
     body.replaceChildren(left, box); body.dataset.mode = 'box'; ctx.need(S.need);
   }
@@ -451,7 +451,7 @@ export const driftApp = base((s) => [s.lead, s.views[0].title, s.views[0].hit, s
   const go = () => {
     const k = T.length, v = V[k];
     const acts = `<div class="dr-act">${v.id === 'upd' ? b(v, v.hit, true) + v.others.map((t) => b(v, t)).join('') : v.id === 'sub' ? b(v, v.hit, true) + v.others.map((t) => b(v, t)).join('') : v.others.map((t) => b(v, t)).join('') + b(v, v.hit, true)}</div>`;
-    body.replaceChildren(el(`<div><div class="dr-form" data-v="${v.id}" ${v.lang ? `lang="${v.lang}"` : ''}><b class="rt-h">${esc(v.title)}</b>${v.f.map(([l, t], i) => field(l, t, '', i ? '' : 'wide')).join('')}${acts}</div><div class="dr-foot"><b>${esc(fmt(S.count, { n: k + 1, total: V.length }))}</b><span aria-live="polite"></span></div></div>`));
+    body.replaceChildren(el(`<div><div class="dr-form" data-v="${v.id}" ${v.lang ? `lang="${v.lang}"` : ''}><b class="rt-h">${esc(v.title)}</b>${v.f.map(([l, t], i) => field(l, t, '', i ? '' : 'wide')).join('')}${acts}</div><div class="dr-foot"><b>${esc(fmt(S.count, { n: k + 1, total: V.length }))}</b><span aria-live="polite">${k ? esc(S.good) : ''}</span></div></div>`));
     t0 = performance.now(); ctx.need(S.need);
     $$(body, '.dr-b').forEach((x) => x.addEventListener('click', () => {
       if (x.dataset.hit !== 'true') { $$(body, '.dr-b').forEach((y) => { delete y.dataset.no; }); x.dataset.no = 'true'; $(body, '.dr-foot span').textContent = S.wrong; return; }
@@ -508,7 +508,7 @@ export const wordsApp = base((s) => [s.lead, s.spots.map((x) => x.was)], (ctx) =
   const ours = $(body, '.wd-ours');
   const hide = () => { ours.hidden = true; delete $(body, '.wd').dataset.ours; };
   const count = () => Object.keys(mine).filter((k) => mine[k]).length;
-  const state = () => { if (count() >= S.min || ctx.revisit) finish(ctx); else ctx.need(S.need); };
+  const state = () => { if (count()) setLead(ctx, count() < S.min ? S.oneLead : fmt(S.doneLead, { n: count() })); if (count() >= S.min || ctx.revisit) finish(ctx); else ctx.need(S.need); };
   const paint = (id) => {
     const box = $(body, `.wd-spot[data-id="${id}"]`), t = mine[id];
     box.dataset.mine = String(!!t); delete box.dataset.edit;
@@ -528,7 +528,7 @@ export const wordsApp = base((s) => [s.lead, s.spots.map((x) => x.was)], (ctx) =
     mine[id] = t; ctx.flags.set('mine', { ...mine }); paint(id); open = null;
     ours.dataset.over = by[id].side === 'left' ? 'right' : 'left'; ours.hidden = false; $(body, '.wd').dataset.ours = ours.dataset.over;
     ours.replaceChildren(h('b', { class: 'wd-t' }, S.ours), ...by[id].p.map(([k, x]) => h('p', { dataset: { k } }, h('span', {}, x), h('small', {}, S.parts[k]))),
-      h('button', { type: 'button', class: 'u-btn', dataset: { action: 'closeOurs' }, onclick: () => { hide(); $(body, `.wd-spot[data-id="${id}"] button`)?.focus(); } }, S.close));
+      h('button', { type: 'button', class: 'u-btn', dataset: { action: 'closeOurs' }, onclick: () => { hide(); $(body, `.wd-spot[data-id="${id}"] button`)?.focus(); } }, count() < S.min ? S.closeMore : S.close));
     state();
   };
   S.spots.forEach((x) => paint(x.id));
@@ -588,6 +588,9 @@ const cell = (ctx, key, label, ph, on, { max = 140, rows = 2 } = {}) => {
   e.addEventListener('input', () => { ctx.store.set(key, e.value); on(); });
   return e;
 };
+// one way through a screen (Noy, 27 Dec 2026): the example learner finds the screen filled in, the learner with a tool of their own only writes
+const isDemo = (ctx) => typed(ctx, ctx.content.note.toolKey) === ctx.content.note.exampleTool;
+const seed = (ctx, key, text) => { const t = typed(ctx, key); if (isDemo(ctx)) { if (!t && text) ctx.store.set(key, text); } else if (t && t === text) ctx.store.set(key, ''); };
 const fillIn = (ctx, trackingId, text) => { if (trackingId && !ctx.revisit) ctx.answer({ trackingId, response: text.slice(0, 250), result: 'neutral' }); };
 const copyTo = (b, text, S) => { const was = b.textContent, ok = () => { b.textContent = S.copied; setTimeout(() => { if (b.isConnected) b.textContent = was; }, 2500); }; navigator.clipboard?.writeText(text).then(ok, ok) ?? ok(); };
 // every finding of the note, in order: the audit's rows first (they carry a severity), then the six situations
@@ -608,43 +611,45 @@ export const noteParts = base((s) => [s.lead, s.parts.map((p) => [p.name, p.text
 });
 
 /* ---------------------------------------------------------------- O5 toolPick: my own build, or the example ------------- */
-export const toolPick = base((s, { opt }) => [s.lead, s.own.title, s.example.title, opt([s.own.tool, s.own.flow, s.example.text])], (ctx) => {
-  const S = ctx.screen, N = ctx.content.note, [K, F] = [N.toolKey, N.flowKey];
-  let which = ctx.flags.get('which') || '', open = which === 'own';
-  const go = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'own' }, onclick: () => choose('own') }, S.own.go);
-  const sync = () => { go.disabled = a.value.trim().length < 2 || b.value.trim().length < 8; go.textContent = go.disabled ? S.own.locked : which === 'own' ? S.chosen : S.own.go; };
-  const a = cell(ctx, K, S.own.tool, S.own.toolPh, sync, { max: 60, rows: 1 }), b = cell(ctx, F, S.own.flow, S.own.flowPh, sync, { max: 140 });
-  const ex = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'example' }, onclick: () => choose('example') }, S.example.go);
-  const first = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'openOwn' }, onclick: () => { open = true; paint(); a.focus(); } }, S.own.openGo);
-  const fields = h('div', { class: 'tp-in' }, h('label', { class: 'nt-l' }, S.own.tool), a, h('label', { class: 'nt-l' }, S.own.flow), b);
-  const own = h('section', { class: 'tp-card', dataset: { k: 'own' } }, h('span', { class: 'tp-i', 'aria-hidden': 'true' }, icon('wrench', { size: 52 })), h('b', { class: 'tp-t' }, S.own.title), h('p', {}, S.own.text), fields, first, go);
-  const demo = h('section', { class: 'tp-card', dataset: { k: 'example' } }, el(`<span class="tp-i" aria-hidden="true">${I.logo}</span>`), h('b', { class: 'tp-t' }, S.example.title), h('p', {}, S.example.text), ex);
-  stage(ctx, 'toolPick', h('div', { class: 'u u-tool' }, own, demo));
+export const toolPick = base((s, { opt }) => [s.lead, s.own.title, s.example.title, opt([s.own.tool, s.own.flow, s.own.text, s.example.text])], (ctx) => {
+  const S = ctx.screen, N = ctx.content.note, K = [N.toolKey, N.flowKey];
+  let which = ctx.flags.get('which') || '';
+  const ready = () => typed(ctx, K[0]).length > 1 && typed(ctx, K[1]).length > 7;
+  const send = () => S.tracking.forEach((t, i) => { if (typed(ctx, K[i])) fillIn(ctx, t.id, typed(ctx, K[i])); });
+  const ins = [cell(ctx, K[0], S.own.tool, S.own.toolPh, () => state(), { max: 60, rows: 1 }), cell(ctx, K[1], S.own.flow, S.own.flowPh, () => state(), { max: 140, rows: 1 })];
+  ins.forEach((e) => e.addEventListener('change', send));
+  const card = (k, o, art, act) => h('button', { type: 'button', class: 'tp-card', role: 'radio', dataset: { k, action: act }, onclick: () => choose(k) }, h('i', { class: 'tp-dot', 'aria-hidden': 'true' }), h('span', {}, h('b', { class: 'tp-t' }, o.title), h('span', { class: 'tp-x' }, o.text)), art);
+  const cards = [card('own', S.own, h('span', { class: 'tp-i', 'aria-hidden': 'true' }, icon('wrench', { size: 52 })), 'openOwn'), card('example', S.example, el(`<span class="tp-i" aria-hidden="true">${I.logo}</span>`), 'example')];
+  const fields = h('div', { class: 'tp-in' }, h('label', {}, h('b', {}, S.own.tool), ins[0]), h('label', {}, h('b', {}, S.own.flow), ins[1]));
+  const note = h('p', { class: 'tp-note' }, S.example.note);
+  stage(ctx, 'toolPick', h('div', { class: 'u u-tool' }, h('div', { class: 'tp-two', role: 'radiogroup', 'aria-label': S.instruction }, cards), fields, note));
   function choose(w) {
+    if (which === w) return;
     which = w; ctx.flags.set('which', w);
-    if (w === 'example') { open = false; ctx.store.set(K, S.example.tool); ctx.store.set(F, S.example.flow); a.value = ''; b.value = ''; }
-    S.tracking.forEach((t, i) => fillIn(ctx, t.id, typed(ctx, i ? F : K))); paint();
+    const v = w === 'example' ? [S.example.tool, S.example.flow] : ['', ''];
+    K.forEach((k, i) => { ctx.store.set(k, v[i]); ins[i].value = v[i]; });
+    if (w === 'example') send();
+    paint(); if (w === 'own') ins[0].focus();
   }
+  const state = () => { if ((which && ready()) || ctx.revisit) finish(ctx); else ctx.need(which ? S.needOwn : S.need); };
   const paint = () => {
-    [own, demo].forEach((c) => { c.dataset.on = String(c.dataset.k === which); });
-    ex.textContent = which === 'example' ? S.chosen : S.example.go; fields.hidden = !open; first.hidden = open; go.hidden = !open; own.dataset.open = String(open);
-    sync(); if (which === 'example') { a.value = ''; b.value = ''; go.disabled = true; }
-    [go, ex].forEach((x) => { x.dataset.chosen = String(x.textContent === S.chosen); });
-    if (which || ctx.revisit) finish(ctx); else ctx.need(S.need);
+    cards.forEach((c) => c.setAttribute('aria-checked', String(c.dataset.k === which))); fields.hidden = which !== 'own'; note.hidden = which !== 'example';
+    setLead(ctx, which === 'own' ? S.own.lead : which ? S.example.lead : S.lead); state();
   };
   paint();
 });
 
 /* ---------------------------------------------------------------- B3 fourAsk: four questions before a pixel ------------ */
-export const fourAsk = base((s) => [s.lead, s.fields.map((f) => f.label), s.foot], (ctx) => {
+export const fourAsk = base((s) => [s.lead, s.fields.map((f) => f.label)], (ctx) => {
   const S = ctx.screen;
+  S.fields.forEach((f) => seed(ctx, f.store, f.example));
   const all = () => S.fields.every((f) => typed(ctx, f.store).length > 3);
-  const ins = S.fields.map((f) => cell(ctx, f.store, f.label, f.placeholder, () => paint(), { max: 120 }));
+  const ins = S.fields.map((f) => cell(ctx, f.store, f.label, `${S.eg} ${f.example}`, () => paint(), { max: 120 }));
   ins.forEach((e, i) => e.addEventListener('change', () => { if (e.value.trim()) fillIn(ctx, S.fields[i].trackingId, e.value.trim()); }));
-  const ex = h('button', { type: 'button', class: 'u-btn', dataset: { action: 'example' }, onclick: () => { S.fields.forEach((f, i) => { if (!typed(ctx, f.store)) { ctx.store.set(f.store, f.example); ins[i].value = f.example; fillIn(ctx, f.trackingId, f.example); } }); paint(); } }, S.useExample);
   const cards = S.fields.map((f, i) => h('section', { class: 'fa-card' }, h('span', { class: 'fa-i', 'aria-hidden': 'true' }, icon(f.icon, { size: 26 })), h('b', {}, f.label), ins[i]));
-  stage(ctx, 'fourAsk', h('div', { class: 'u u-four' }, h('div', { class: 'fa-grid' }, cards), h('div', { class: 'fa-foot' }, ex, h('p', {}, S.foot))));
-  const paint = () => { cards.forEach((c, i) => { c.dataset.on = String(typed(ctx, S.fields[i].store).length > 3); }); ex.disabled = all(); if (all() || ctx.revisit) finish(ctx); else ctx.need(S.need); };
+  stage(ctx, 'fourAsk', h('div', { class: 'u u-four' }, h('div', { class: 'fa-grid' }, cards)));
+  const paint = () => { cards.forEach((c, i) => { c.dataset.on = String(typed(ctx, S.fields[i].store).length > 3); }); if (all() || ctx.revisit) finish(ctx); else ctx.need(S.need); };
+  if (isDemo(ctx)) setLead(ctx, S.exampleLead);
   paint(); if (!all()) point(ctx, () => ins[0]);
 });
 
@@ -657,19 +662,21 @@ export const auditRun = base((s) => [s.lead, s.steps, s.reportLabel], (ctx) => {
   const saveRow = (i, r) => { ctx.store.set(N.auditKeys[i], r.what.trim() ? `${r.what.trim()}${r.where.trim() ? ` (${r.where.trim()})` : ''}` : ''); ctx.store.set(N.severityKeys[i], r.sev); };
   const rowOf = (i) => { const t = ctx.store.get(N.auditKeys[i]) || '', m = /^(.*) \((.*)\)$/.exec(t); return { what: m ? m[1] : t, where: m ? m[2] : '', sev: ctx.store.get(N.severityKeys[i]) || '' }; };
   const go = (n) => { part = n; ctx.flags.set('part', n); paint(); };
-  const demo = typed(ctx, N.toolKey) === N.exampleTool, reportText = () => S.example.map((r, i) => `${i + 1}. ${r.what} (${r.where}, ${r.sev.toLowerCase()})`).join('\n');
+  const demo = isDemo(ctx), reportText = () => S.example.map((r, i) => `${i + 1}. ${r.what} (${r.where}, ${r.sev.toLowerCase()})`).join('\n');
+  seed(ctx, N.reportKey, reportText());
+  const given = () => typed(ctx, N.reportKey) === reportText(); // the example report brings its three rows with it
   function one() {
     const copy = h('button', { type: 'button', class: 'u-btn', dataset: { action: 'copy' }, onclick: () => copyTo(copy, prompt.join('\n\n'), S) }, S.copy);
     const next = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'rows' }, onclick: () => { fillIn(ctx, S.tracking[0].id, typed(ctx, N.reportKey)); go(2); } }, S.toRows);
     const paste = cell(ctx, N.reportKey, S.reportLabel, S.reportPh, () => { next.disabled = typed(ctx, N.reportKey).length < 20; }, { max: 4000, rows: 6 });
     next.disabled = typed(ctx, N.reportKey).length < 20;
-    const ex = h('button', { type: 'button', class: 'u-link', dataset: { action: 'example' }, onclick: () => { ctx.store.set(N.reportKey, reportText()); paint(); } }, S.useExample);
-    if (demo && !typed(ctx, N.reportKey)) { ctx.store.set(N.reportKey, reportText()); paste.value = reportText(); next.disabled = false; }
-    body.replaceChildren(h('div', { class: 'u-sheet au-paper' }, h('header', {}, h('b', {}, S.promptTitle), copy), ...prompt.map((p) => h('p', {}, p))),
-      h('div', { class: 'au-do' }, h('ol', { class: 'au-steps' }, S.steps.map((s, i) => h('li', {}, h('i', {}, String(i + 1)), h('span', {}, s)))), h('label', { class: 'nt-l' }, S.reportLabel), paste, h('div', { class: 'au-act' }, next, ex)));
+    const ex = h('button', { type: 'button', class: 'u-link', dataset: { action: 'example' }, onclick: () => { ctx.store.set(N.reportKey, reportText()); go(2); } }, S.useExample);
+    body.replaceChildren(h('div', { class: 'u-sheet au-paper' }, h('header', {}, h('b', {}, S.promptTitle), demo ? null : copy), ...prompt.map((p) => h('p', {}, p))),
+      h('div', { class: 'au-do', dataset: { demo: String(demo) } }, demo ? null : h('ol', { class: 'au-steps' }, S.steps.map((s, i) => h('li', {}, h('i', {}, String(i + 1)), h('span', {}, s)))), h('label', { class: 'nt-l' }, S.reportLabel), paste, h('div', { class: 'au-act' }, next, demo ? null : ex)));
     setLead(ctx, demo ? S.exampleLead : S.lead);
   }
   function two() {
+    if (given()) S.example.filter((r) => r.first).forEach((r, i) => { if (!rowOf(i).what) saveRow(i, r); });
     const R = [0, 1, 2].map(rowOf);
     const report = h('div', { class: 'au-report', tabindex: '0', role: 'region', 'aria-label': S.reportLabel }, h('b', {}, S.reportLabel), h('p', {}, typed(ctx, N.reportKey)));
     const rows = R.map((r, i) => {
@@ -677,10 +684,9 @@ export const auditRun = base((s) => [s.lead, s.steps, s.reportLabel], (ctx) => {
       const sev = h('select', { class: 'nt-in au-s', 'aria-label': `${S.sevLabel} ${i + 1}` }, h('option', { value: '' }, S.sevLabel), S.sevs.map((s) => h('option', { value: s }, s))); sev.value = r.sev; sev.addEventListener('change', () => { r.sev = sev.value; saveRow(i, r); state(); });
       return h('li', {}, h('i', {}, String(i + 1)), inp('what', S.whatPh), inp('where', S.wherePh), sev);
     });
-    const ex = h('button', { type: 'button', class: 'u-link', dataset: { action: 'exampleRows' }, onclick: () => { S.example.filter((r) => r.first).forEach((r, i) => { if (!R[i].what) saveRow(i, r); }); paint(); } }, S.useRows);
     const back = h('button', { type: 'button', class: 'u-link', dataset: { action: 'back' }, onclick: () => go(1) }, S.back);
-    body.replaceChildren(report, h('div', { class: 'u-sheet au-rows' }, h('b', { class: 'au-t' }, S.rowsTitle), h('ol', {}, rows), h('div', { class: 'au-act' }, ex, back)));
-    setLead(ctx, S.lead2);
+    body.replaceChildren(report, h('div', { class: 'u-sheet au-rows' }, h('b', { class: 'au-t' }, S.rowsTitle), h('ol', {}, rows), h('div', { class: 'au-act' }, back)));
+    setLead(ctx, given() ? S.givenLead : S.lead2);
     const state = () => { if (R.some((r) => r.what.trim().length > 5 && r.sev)) finish(ctx); else ctx.need(S.need2); };
     state();
   }
@@ -709,7 +715,7 @@ export const dressApp = base((s, { opt }) => [s.lead, s.formTitle, opt([s.looks.
   const app = h('div', { class: 'ds-app' }, h('p', { class: 'rt-h' }, S.formTitle), h('p', { class: 'ds-sum' }, S.formText), h('div', { class: 'ds-row' }, btns));
   const f = stage(ctx, 'dressApp', h('div', { class: 'u u-dress' }, h('div', { class: 'ds-rail', role: 'group', 'aria-label': S.railLabel }, rail), app), { fb: true, dock: check });
   function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', n = 0) {
-    const fin = isFin(), used = Object.values(st.on);
+    const fin = isFin(), used = Object.values(st.on); if (!fin && st.checks) f.left();
     rail.forEach((r) => { r.setAttribute('aria-pressed', String(r.dataset.id === pick)); r.dataset.used = String(used.includes(r.dataset.id)); r.setAttribute('aria-disabled', String(fin)); });
     btns.forEach((b) => { const v = st.on[b.dataset.id] || ''; b.dataset.v = v; b.dataset.ready = String(!!pick && !fin); b.setAttribute('aria-disabled', String(fin || (!pick && !v))); b.setAttribute('aria-label', `${b.textContent}${v ? `, ${V.find((x) => x.id === v).name}` : ''}`); });
     check.disabled = used.length !== B.length; check.hidden = fin;
@@ -744,7 +750,7 @@ export const turnApp = base((s, { opt }) => [s.lead, opt(s.options.map((o) => o.
   const spots = $$(body, '.tn-s');
   spots.forEach((b) => b.addEventListener('click', () => { if (isFin()) return; const id = b.dataset.id; if (st.on.includes(id)) st.on = st.on.filter((x) => x !== id); else if (st.on.length < right.length) st.on = [...st.on, id]; else return; ctx.flags.set('st', { ...st }); paint(); }));
   function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', n = 0, miss = null) {
-    const fin = isFin(); body.dataset.fin = String(fin);
+    const fin = isFin(); if (!fin && st.checks) f.left(); body.dataset.fin = String(fin);
     spots.forEach((b) => { const id = b.dataset.id, on = st.on.includes(id); b.setAttribute('aria-pressed', String(on)); b.dataset.result = !fin ? '' : right.includes(id) ? 'correct' : on ? 'wrong' : 'off'; b.setAttribute('aria-disabled', String(fin || (!on && st.on.length >= right.length))); });
     check.disabled = st.on.length !== right.length; check.hidden = fin;
     if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: what === 'shown' && miss ? miss.off : fmt(S.feedback[what], { n, why: miss?.stay || '' }) }); else $(ctx.zones.main, '.u-fb').hidden = true;
@@ -757,7 +763,7 @@ export const turnApp = base((s, { opt }) => [s.lead, opt(s.options.map((o) => o.
 /* ---------------------------------------------------------------- E6 detailList: eight small details ------------------- */
 export const detailList = base((s, { opt }) => [s.lead, s.yes, s.no, opt(s.details.map((d) => d.text))], (ctx) => {
   const S = ctx.screen, key = ctx.content.note.detailKey;
-  const v = [...(ctx.flags.get('v') || [])];
+  const v = [...(ctx.flags.get('v') || (isDemo(ctx) ? S.exampleV : []))];
   const foot = h('p', { class: 'dt-foot', 'aria-live': 'polite' });
   const items = S.details.map(({ text: t, icon: ic }, i) => {
     const mk = (val, label) => h('button', { type: 'button', class: 'dt-b', role: 'radio', 'aria-checked': 'false', dataset: { v: val }, onclick: () => { v[i] = val; ctx.flags.set('v', [...v]); save(); paint(); } }, label);
@@ -771,22 +777,24 @@ export const detailList = base((s, { opt }) => [s.lead, s.yes, s.no, opt(s.detai
     foot.textContent = done < S.details.length ? fmt(S.count, { n: done, total: S.details.length }) : no ? fmt(no === 1 ? S.endOne : S.endMany, { n: no }) : S.endNone;
     if (done === S.details.length || ctx.revisit) finish(ctx); else ctx.need(S.need);
   };
+  if (isDemo(ctx)) { setLead(ctx, S.exampleLead); save(); }
   paint();
 });
 
 /* ---------------------------------------------------------------- F2 noteFinish: what stays, and four sentences -------- */
 export const noteFinish = base((s) => [s.lead, s.leftTitle, s.sentTitle, s.fields.slice(3).map((f) => f.label)], (ctx) => {
-  const S = ctx.screen, N = ctx.content.note, fix = chosenOf(ctx), own = fix.length ? findingsOf(ctx).filter((t) => !fix.includes(t)).slice(0, 3) : [], rest = own.length ? own : S.exampleLeft;
-  const reason = (f) => { const i = S.fields.indexOf(f); return i < 3 ? S.reasons[partsOf(rest[i]).what] || '' : f.example; };
-  const R = S.fields.slice(0, 3), Q = S.fields.slice(3), used = R.slice(0, rest.length);
-  const all = [...used, ...Q];
-  const ins = Object.fromEntries(all.map((f, i) => [f.store, cell(ctx, f.store, i < used.length ? `${S.whyLabel} ${rest[i]}` : f.label, i < used.length ? S.whyPh : f.placeholder, () => paint(), { max: 140, rows: i < used.length ? 1 : 2 })]));
+  const S = ctx.screen, N = ctx.content.note, demo = isDemo(ctx), fix = chosenOf(ctx), own = fix.length ? findingsOf(ctx).filter((t) => !fix.includes(t)).slice(0, 3) : [];
+  const none = !!fix.length && !own.length && !demo, rest = own.length ? own : none ? [] : S.exampleLeft; // everything found gets fixed: nothing to leave
+  const reason = (f) => { const i = S.fields.indexOf(f); return i < 3 ? (rest[i] && S.reasons[partsOf(rest[i]).what]) || (demo ? '' : f.example) : f.example; };
+  const R = S.fields.slice(0, 3), Q = S.fields.slice(3), used = R.slice(0, rest.length), all = [...used, ...Q];
+  all.forEach((f) => seed(ctx, f.store, reason(f)));
+  const ins = Object.fromEntries(all.map((f, i) => [f.store, cell(ctx, f.store, i < used.length ? `${S.whyLabel} ${rest[i]}` : f.label, i < used.length ? S.whyPh : `${S.eg} ${f.example}`, () => paint(), { max: 140, rows: i < used.length ? 1 : 2 })]));
   all.forEach((f) => ins[f.store].addEventListener('change', () => { const t = ins[f.store].value.trim(); if (t) fillIn(ctx, f.trackingId, t); }));
-  const ex = h('button', { type: 'button', class: 'u-link', dataset: { action: 'example' }, onclick: () => { all.forEach((f) => { const t = reason(f); if (t && !typed(ctx, f.store)) { ctx.store.set(f.store, t); ins[f.store].value = t; fillIn(ctx, f.trackingId, t); } }); paint(); } }, S.useExample);
-  const left = h('section', {}, h('b', { class: 'nf-t' }, own.length ? S.leftTitle : S.leftExample), h('ol', { class: 'nf-left' }, rest.slice(0, 3).map((t, i) => h('li', {}, h('span', {}, t), ins[R[i].store]))));
+  const left = h('section', {}, h('b', { class: 'nf-t' }, own.length || none ? S.leftTitle : S.leftExample), none ? h('p', { class: 'nf-none' }, S.leftNone) : h('ol', { class: 'nf-left' }, rest.slice(0, 3).map((t, i) => h('li', {}, h('span', {}, t), ins[R[i].store]))));
   const right = h('section', {}, h('b', { class: 'nf-t' }, S.sentTitle), h('div', { class: 'nf-four' }, Q.map((f) => h('label', {}, h('span', {}, f.label), ins[f.store]))));
-  stage(ctx, 'noteFinish', h('div', { class: 'u u-finish' }, h('div', { class: 'u-sheet nf-paper' }, h('span', { class: 'u-clip' }), left, right), h('div', { class: 'nf-foot' }, ex)));
-  const paint = () => { const ok = used.some((f) => typed(ctx, f.store).length > 5) && Q.every((f) => typed(ctx, f.store).length > 5); if (ok || ctx.revisit) finish(ctx); else ctx.need(S.need); };
+  stage(ctx, 'noteFinish', h('div', { class: 'u u-finish' }, h('div', { class: 'u-sheet nf-paper' }, h('span', { class: 'u-clip' }), left, right)));
+  setLead(ctx, demo ? S.exampleLead : none ? S.noneLead : S.lead);
+  const paint = () => { const ok = (none || used.some((f) => typed(ctx, f.store).length > 5)) && Q.every((f) => typed(ctx, f.store).length > 5); if (ok || ctx.revisit) finish(ctx); else ctx.need(S.need); };
   paint(); if (!all.some((f) => typed(ctx, f.store))) point(ctx, () => ins[all[0].store]);
 });
 

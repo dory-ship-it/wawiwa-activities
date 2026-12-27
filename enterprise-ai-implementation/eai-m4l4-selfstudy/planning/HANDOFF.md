@@ -37,3 +37,5 @@ in with the lesson. `Desktop\Wawiwa\.claude\launch.json` has the added `eai-m4l4
 
 ## Open
 Three questions for the head of field (BOARD). A human screen-reader pass. No Lesson Overview or prompt card on Drive.
+
+27 Dec 2026: Noy's notes on O3, O5, B3, C1, C2, C3, C6 fixed, and the same faults in the later screens (list in NOY-EYES.md). Known and left: E1 'cut' shows a hidden copy of the page behind the phone on purpose (test-fit reports text over text); F5 cuts very long own text at two lines. Open: her notes on the rest of the lesson, her OK on film 2, SCORM zip not rebuilt, and COACH-PACK.md / the coach pack still describe the old O3 list.

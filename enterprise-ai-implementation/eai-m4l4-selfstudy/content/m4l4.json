@@ -934,8 +934,8 @@
         "tip": "Press Save and watch the screen. What does it tell you?"
       },
       "hint": "Press Save and watch the screen. What does it tell you?",
-      "instruction": "Save this request in the tracker",
-      "lead": "Press the green Save button. Then look for a sign that it worked.",
+      "instruction": "Save this request. How do you know it worked?",
+      "lead": "Press the green Save button and watch the screen.",
       "form": {
         "subject": "Badge for the new team member",
         "category": "Access",
@@ -943,34 +943,40 @@
         "priority": "Medium",
         "notes": "Starts on Monday. Needs floor 2 and both meeting rooms."
       },
-      "pressed": "Press Save again, or open the list.",
-      "ask": [
-        "You pressed Save. Did it work?",
-        "You pressed again. And now?"
+      "pressed": "You pressed Save. Now answer the question in the dark box.",
+      "ask": "Was your request saved?",
+      "answers": [
+        {
+          "id": "yes",
+          "label": "Yes",
+          "reply": "It was saved, but you had to guess. The screen did not tell you."
+        },
+        {
+          "id": "no",
+          "label": "No",
+          "reply": "It was saved. You could not know, because the screen did not tell you."
+        },
+        {
+          "id": "unsure",
+          "label": "I cannot tell",
+          "reply": "It was saved, but the screen did not tell you."
+        }
       ],
-      "open": "Open the list",
-      "after": [
-        "Your request is in the list. The screen never said so.",
-        "Your request is in the list. Twice."
+      "cards": [
+        {
+          "title": "What you saw"
+        },
+        {
+          "title": "What you needed to see"
+        }
       ],
-      "checksTitle": "The five checks from Lesson 3",
-      "checks": [
-        "You can create a request",
-        "No save without a subject",
-        "The request appears in the list",
-        "An empty list shows a message",
-        "A past date is marked"
-      ],
-      "keyLine": "It passed every check. You still did not know.",
-      "need": "Press Save, then open the list",
-      "words": {
-        "max": 55,
-        "why": "the five checks are the list the learner ran in Lesson 3, shown together once they have all passed"
-      },
+      "saved": "Request saved",
+      "nothing": "No message",
+      "keyLine": "A tool can work and still be hard to use. Today you fix that.",
+      "need": "Press Save, then answer the question",
       "tracking": [],
       "sources": [
-        "M4 L4 deck slides 1, 2, 10 (a save with no sign; working is not usable)",
-        "The five checks: M4 L3 deck slide 19"
+        "M4 L4 deck slides 1, 2, 10 (a save with no sign; working is not usable)"
       ],
       "ghost": {
         "type": "open",
@@ -1054,27 +1060,26 @@
       },
       "hint": "Take the tool you built in Lesson 2 or 3. No build? The example works just as well.",
       "instruction": "Which tool will you check today?",
-      "lead": "Press one of the two buttons.",
+      "lead": "Click one of the two cards. You work on it for the whole lesson.",
       "own": {
         "title": "My own tool",
         "text": "The one you built in Lesson 2 or 3.",
-        "openGo": "Use my own tool",
-        "locked": "Fill in both lines first",
+        "lead": "Now write its name and its one task.",
         "tool": "Name of the tool",
         "toolPh": "What do you call it?",
         "flow": "The one task it is there for, start to finish",
-        "flowPh": "A colleague opens it, and at the end...",
-        "go": "Check my tool"
+        "flowPh": "A colleague opens it, and at the end..."
       },
       "example": {
         "title": "The example tracker",
         "text": "A ready tool, where a team keeps its requests.",
-        "go": "Use the example",
+        "lead": "You chose the example. Press Next.",
+        "note": "Questions about \"your tool\" are filled in for you. Near the end you write three short requests yourself.",
         "tool": "Request tracker (the example)",
         "flow": "A team member adds a request and sees it in the list."
       },
-      "chosen": "Chosen",
       "need": "Choose the tool you will check",
+      "needOwn": "Write its name and its task",
       "tracking": [
         {
           "id": "M4L4_O5_1",
@@ -1321,7 +1326,7 @@
       },
       "hint": "Ask: is it how it looks, how the task goes, or whether we need it at all?",
       "instruction": "Which layer is the complaint about?",
-      "band": "Six colleagues, six complaints. Drag each one to its layer.",
+      "band": "Drag each complaint to its layer. It counts in your score.",
       "columns": [
         {
           "id": "look",
@@ -1517,6 +1522,7 @@
       },
       "hint": "Ask what the colleague could not do: find, compare, or take it all in.",
       "instruction": "What is wrong with this screen?",
+      "scoreNote": "Counts in your score. One try for each complaint.",
       "lead": "Read what a colleague says, then click the word that names the problem.",
       "question": "Choose one word",
       "options": [
@@ -1695,7 +1701,8 @@
       },
       "hint": "Think of the person who just typed it. What do they need now?",
       "instruction": "The request already exists. What should the tool do?",
-      "lead": "A colleague typed it again, with a note: \"Needs a long cable\". Then pressed Save.",
+      "scoreNote": "Counts in your score. One try.",
+      "lead": "A colleague typed it again, added the note \"Needs a long cable\" and pressed Save. Click the best result.",
       "typed": "Projector for the meeting room",
       "note": "Needs a long cable",
       "noteAdded": "Your note was added",
@@ -1762,11 +1769,13 @@
       },
       "coach": {
         "kind": "own",
-        "tip": "One short line for each. Your page from Lesson 3 holds the first three."
+        "tip": "One short line for each. You answered the first three in Lesson 3 too."
       },
-      "hint": "One short line for each. Your page from Lesson 3 holds the first three.",
+      "hint": "One short line for each. You answered the first three in Lesson 3 too.",
       "instruction": "Who uses your tool, and for what?",
-      "lead": "One line in each box.",
+      "lead": "Answer about your tool: one short line in each box.",
+      "exampleLead": "Already answered for the example tracker. Read the four answers, then press Next.",
+      "eg": "For example:",
       "fields": [
         {
           "label": "Who is the user?",
@@ -1801,8 +1810,6 @@
           "example": "Save gives no sign, so they press it twice."
         }
       ],
-      "useExample": "Fill in the example",
-      "foot": "No answers? Open your Lesson 3 page.",
       "need": "Answer the four questions",
       "tracking": [
         {
@@ -1871,8 +1878,9 @@
       },
       "hint": "Do it for real in your tool. Then say only what the screen told you.",
       "instruction": "Does your tool say what happened?",
-      "lead": "Try each thing in your tool, then answer.",
-      "exampleLead": "Read what the tracker does. Does it tell you what happened?",
+      "lead": "Try it in your tool, then answer.",
+      "exampleLead": "Read what the tracker does, then answer.",
+      "endLead": "All six are done. Read your note, then press Next.",
       "count": "Situation {n} of {total}",
       "yes": "It tells me",
       "no": "It does not say",
@@ -1881,25 +1889,25 @@
       "peekLabel": "The tracker:",
       "tries": [
         {
-          "do": "Send the form with one required field empty.",
+          "do": "Send with a field empty. Does it say which one?",
           "where": "Request form",
           "finding": "It does not say which field is missing",
           "tracker": "It marks the empty field and says \"Add a subject\"."
         },
         {
-          "do": "Add a request that already exists.",
+          "do": "Add the same request twice. Does it tell you?",
           "where": "Request form",
           "finding": "It does not say the request already exists",
           "tracker": "It saves a second copy and says nothing."
         },
         {
-          "do": "Turn the connection off, then save.",
+          "do": "Go offline and save. Does it say what was kept?",
           "where": "Request form",
           "finding": "It does not say if anything was kept",
           "tracker": "It says \"Error 500\". You do not know what was kept."
         },
         {
-          "do": "Open a list with nothing in it.",
+          "do": "Open an empty list. Does it say what to do?",
           "where": "Empty list",
           "finding": "It does not say what the empty list is for",
           "tracker": "The empty Archive says \"No data\"."
@@ -1983,7 +1991,8 @@
       },
       "hint": "Compare the button, the words, the colours and the rows.",
       "instruction": "Find six things the AI changed without being asked",
-      "lead": "Compare the two lists, then click each change on the right one.",
+      "lead": "One is marked. Click five more on the right. Something is gone? Click the empty place.",
+      "first": "colour",
       "before": "Before",
       "afterLabel": "After you asked:",
       "asked": "Improve the design.",
@@ -1992,12 +2001,12 @@
       "changes": [
         {
           "id": "place",
-          "text": "The main button moved down",
+          "text": "The button moved down",
           "spot": "Top right corner"
         },
         {
           "id": "name",
-          "text": "It is now called Submit",
+          "text": "The button is called Submit",
           "spot": "The button at the bottom"
         },
         {
@@ -2007,7 +2016,7 @@
         },
         {
           "id": "order",
-          "text": "The order turned around",
+          "text": "The order is reversed",
           "spot": "The subjects"
         },
         {
@@ -2063,10 +2072,12 @@
         "tip": "Click an underlined part. The answer on the right changes."
       },
       "hint": "Click an underlined part. The answer on the right changes.",
-      "instruction": "What does each part of the audit prompt do?",
-      "lead": "Click an underlined part to cross it out, and watch the answer change. Try three.",
+      "instruction": "What goes wrong when part of the prompt is missing?",
+      "lead": "Choose three underlined parts and click them, one at a time. The answer on the right changes.",
+      "moreLead": "{n} of {total} chosen. Click another underlined part.",
+      "doneLead": "You removed three parts, and each time the AI did something you did not want.",
       "paperTitle": "UX audit",
-      "tool": "The tool answers",
+      "tool": "The AI answers",
       "lines": [
         {
           "t": "Run a UX audit of this screen. [code|Do not change any code.]"
@@ -2167,7 +2178,7 @@
               "Urgent"
             ]
           ],
-          "line": "A shadow now weighs the same as a lost save."
+          "line": "A small design detail is now as urgent as a lost request."
         },
         "minimal": {
           "say": "I suggest a new request form.",
@@ -2267,12 +2278,13 @@
       },
       "hint": "Read the request without the empty line. What would the tool do that you did not want?",
       "instruction": "What is missing from this request?",
-      "lead": "Click the line that belongs in the gap.",
-      "head": "Message to the build tool",
+      "scoreNote": "Counts in your score. One try for each request.",
+      "lead": "One line is missing. Choose it from the four on the right.",
+      "head": "Message to the AI",
       "count": "Request {n} of {total}",
       "next": "Next request",
       "need": "Complete both requests",
-      "slot": "The missing line",
+      "slot": "One line is missing here",
       "yours": "Your answer",
       "right": "Right answer",
       "options": [
@@ -2395,6 +2407,8 @@
       },
       "hint": "Take the worst first, then stay on the one thing the tool is for.",
       "instruction": "Which three problems do you fix first?",
+      "scoreNote": "Counts in your score. Two tries.",
+      "scoreLeft": "Counts in your score. One try left.",
       "lead": "You have one afternoon. The tracker has one job: add a request, then see it in the list. Click three rows.",
       "count": "{n} of {total} chosen",
       "pick": 3,
@@ -2510,9 +2524,10 @@
       },
       "hint": "Change nothing in the prompt. The report comes first, the fixes come later.",
       "instruction": "Run the audit on your tool",
-      "lead": "Copy the prompt, run it in your build tool, and paste the report here.",
-      "exampleLead": "You chose the example: the report on the tracker is already here.",
-      "lead2": "Turn the report into rows of your note. One is enough, three is better.",
+      "lead": "Copy the prompt, run it in the AI tool you built with, and paste the report here.",
+      "exampleLead": "Already run on the example tracker. Read the report, then press the turquoise button.",
+      "lead2": "Copy the worst problems from your report into the rows. One is enough, three is better.",
+      "givenLead": "The three worst problems of the tracker are in your note. Read them, then press Next.",
       "promptTitle": "UX audit",
       "prompt": [
         "Run a UX audit of this screen. Do not change any code.",
@@ -2530,8 +2545,8 @@
       ],
       "reportLabel": "The report",
       "reportPh": "Paste what the tool answered.",
-      "toRows": "Add findings to my note",
-      "useExample": "Use the example report",
+      "toRows": "Next: write the findings",
+      "useExample": "I cannot run it now: continue with an example report",
       "example": [
         {
           "what": "Save gives no sign. Requests get saved twice.",
@@ -2585,9 +2600,8 @@
         "Damaging",
         "Cosmetic"
       ],
-      "useRows": "Fill in from the example",
       "back": "Back to the prompt",
-      "need": "Paste a report, or use the example",
+      "need": "Paste the report",
       "need2": "Write one row and its severity",
       "words": {
         "max": 60,
@@ -2636,14 +2650,19 @@
       },
       "hint": "Each card checks one thing. Which one would find this problem?",
       "instruction": "Which audit would find this problem?",
-      "lead": "Read what a colleague writes, then click one of the eight cards.",
+      "lead": "Read the message, then click the card that would find the problem.",
+      "scoredLead": "This one counts in your score, and you have one try.",
+      "endLead": "You answered all three. You can open the other prompts too, or press Next.",
+      "libTitle": "Your eight audit prompts",
+      "libLead": "Click a name to read or copy its prompt, or press Next. Use User flow first and Final polish last.",
       "from": "A colleague writes:",
       "box": "Eight audits",
       "when": "When:",
       "copy": "Copy the prompt",
       "copied": "Copied",
       "next": "Next question",
-      "all": "Open any card",
+      "all": "The eight audits",
+      "openAll": "See all eight prompts",
       "rightCard": "The right card",
       "back": "Put the card back",
       "practice": [
@@ -2801,11 +2820,10 @@
         "correct": "Arabic runs from right to left. The Language card checks the words and the direction together.",
         "wrong": "Arabic runs from right to left. The Language card checks direction, icons and mixed text one by one."
       },
-      "keyLine": "Flow first. Final polish last.",
       "need": "Answer all three questions",
       "countLine": "Question {n} of {total}",
-      "notCounted": "Practice",
-      "counted": "Counts",
+      "notCounted": "Practice, try until you find it",
+      "counted": "Counts in your score, one try",
       "words": {
         "max": 170,
         "why": "the drawn card shows its full audit prompt, for the learner to copy"
@@ -2892,6 +2910,7 @@
       "lead": "Three screens of the same tool. Press the button that saves on each one.",
       "count": "Screen {n} of {total}",
       "wrong": "That button does not save. Try another one.",
+      "good": "Right, that one saves. Now this screen.",
       "views": [
         {
           "id": "save",
@@ -2999,7 +3018,9 @@
       },
       "hint": "Start with the one next step. Only one button on a screen gets that look.",
       "instruction": "Which look does each button get?",
-      "lead": "Click a look at the top, then click the button it fits.",
+      "scoreNote": "Counts in your score. Two tries.",
+      "scoreLeft": "Counts in your score. One try left.",
+      "lead": "First click a look in the top row. Then click the button below that should get it.",
       "railLabel": "The four looks",
       "looks": [
         {
@@ -3209,7 +3230,7 @@
         "notes": "The left brake sticks. Ask the store for a spare."
       },
       "cut": {
-        "lead": "The window is a phone now. The screen is not.",
+        "lead": "On a phone, part of the form is cut off. Press \"Now change the structure\".",
         "key": "Save is outside the screen.",
         "text": "Every part is there. The colleague in the corridor cannot reach it.",
         "go": "Now change the structure"
@@ -3260,6 +3281,8 @@
       },
       "hint": "You do not need Arabic. Look at where each part starts and which way it points.",
       "instruction": "Which parts of this screen still face the wrong way?",
+      "scoreNote": "Counts in your score. Two tries.",
+      "scoreLeft": "Counts in your score. One try left.",
       "lead": "Arabic reads from right to left. Click the four parts that did not turn.",
       "options": [
         {
@@ -3431,6 +3454,7 @@
       },
       "hint": "Think of the empty screen in the film. What did it say?",
       "instruction": "What should an empty list show a new colleague?",
+      "scoreNote": "Your first answer counts in your score.",
       "lead": "Choose the words for the empty screen, then see how your colleague reacts.",
       "person": {
         "src": "assets/img/e4-colleague.jpg",
@@ -3471,7 +3495,7 @@
           "line": "Add the first one to start.",
           "correct": true,
           "thought": "I know what to do here.",
-          "feedback": "It gets built last and seen first. Now it starts their work."
+          "feedback": "The words say that the list is empty and what to do first."
         }
       ],
       "need": "Find the words that help",
@@ -3511,10 +3535,13 @@
         "tip": "Say what happened, what was kept, and what to do now."
       },
       "hint": "Say what happened, what was kept, and what to do now.",
-      "instruction": "Make these messages clearer",
-      "lead": "Click a text in a turquoise frame, then write it better. Two at least.",
+      "instruction": "Make these four texts clearer",
+      "lead": "Click a text in a turquoise frame and write a clearer one. Do at least two.",
+      "oneLead": "1 of 2 done. Compare your text with this one, then go back and choose another.",
+      "doneLead": "You rewrote {n} texts. Do another one, or press Next.",
+      "closeMore": "Back, choose another text",
       "hintIn": "Type your words here",
-      "compare": "Compare",
+      "compare": "Save my text",
       "ours": "One way to say it",
       "close": "Back to the screen",
       "parts": {
@@ -3630,11 +3657,22 @@
       },
       "coach": {
         "kind": "own",
-        "tip": "Not sure, or using the example? Choose Not yet and look later."
+        "tip": "Not sure? Choose Not yet and look later."
       },
-      "hint": "Not sure, or using the example? Choose Not yet and look later.",
+      "hint": "Not sure? Choose Not yet and look later.",
       "instruction": "Does your tool have these eight details?",
       "lead": "Click Yes or Not yet on each card.",
+      "exampleLead": "Already checked for the example tracker. Read the eight cards, then press Next.",
+      "exampleV": [
+        "no",
+        "no",
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "yes",
+        "yes"
+      ],
       "details": [
         {
           "icon": "diagram",
@@ -3739,8 +3777,8 @@
         "tip": "Name one thing the user will see after the fix."
       },
       "hint": "Name one thing the user will see after the fix.",
-      "instruction": "Ask the tool to fix each problem",
-      "lead": "Write what the screen should do. One request for each problem.",
+      "instruction": "Ask the AI to fix each problem",
+      "lead": "Write one request for the problem marked on the left. The next one follows.",
       "pickLead": "First choose the three to fix. The rest you leave, with a reason.",
       "pickGo": "Fix these three",
       "pickCount": "{n} of 3 chosen",
@@ -3762,7 +3800,7 @@
           "where": "Request form"
         }
       ],
-      "box": "My requests to the build tool",
+      "box": "My requests to the AI",
       "fill": "Write the request for this problem",
       "placeholder": "When..., show...",
       "add": "Add this request",
@@ -3812,13 +3850,16 @@
       },
       "hint": "A good reason to leave a finding: it stops nobody on the way through the main task.",
       "instruction": "Give the reasons for your choices",
-      "lead": "Left: one reason to wait, or more. Right: four sentences about one fix.",
+      "lead": "Left: say why a problem can wait, in one box or more. Right: explain one fix, in all four boxes.",
+      "exampleLead": "Already written for the example tracker. Read it, then press Next.",
+      "noneLead": "Explain one of your fixes in four sentences.",
+      "leftNone": "You fix everything you found, so nothing is left.",
+      "eg": "For example:",
       "leftTitle": "Left for now, and why",
       "leftExample": "Left for now, and why (the example tracker)",
       "whyLabel": "Why you leave it:",
       "whyPh": "I leave it because...",
       "sentTitle": "One fix in four sentences",
-      "useExample": "Fill in the example",
       "need": "One reason and four sentences",
       "exampleLeft": [
         "The empty Archive says \"No data\".",
@@ -3980,14 +4021,14 @@
       },
       "hint": "Tell me what you fix first. I will ask, you decide.",
       "instruction": "Are you sure about your three fixes?",
-      "lead": "Talk to the coach, or answer the four questions yourself.",
+      "lead": "Do one of the two: talk to the coach, or answer the four questions.",
       "coachTitle": "Tell the coach what you fix first",
       "coachText": "It asks one question at a time.",
       "button": "Talk to the coach",
       "or": "Or answer for yourself:",
       "yes": "Yes",
       "no": "Not yet",
-      "someNo": "Not yet is a good answer. Go back and change your note, or ask the coach.",
+      "someNo": "You chose Not yet. Press Previous to change your note, or press Next to continue.",
       "rows": [
         {
           "id": "q1",
@@ -4083,7 +4124,7 @@
       },
       "hint": "Copy your note first, then open the home practice and paste it.",
       "instruction": "What you do in the home practice",
-      "lead": "Copy your note, then open the home practice and paste it there.",
+      "lead": "Copy your note, open the home practice and paste it there. Then Next opens.",
       "steps": [
         {
           "icon": "wrench",
@@ -4098,7 +4139,7 @@
         {
           "icon": "file-check",
           "name": "Final polish, last",
-          "text": "When every fix is in, run this prompt once."
+          "text": "When every fix is in, run the Final polish prompt once."
         }
       ],
       "take": "Take with you",

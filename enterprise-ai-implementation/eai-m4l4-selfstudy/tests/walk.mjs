@@ -34,12 +34,11 @@ const stored = (key) => page.evaluate((k) => JSON.stringify(window.__l4.state).i
 await arrive(page, 'O1');
 await act(page, a('start'));
 await present('O2', 1800);
-await task('O3', 'saved, then the list opened', async () => { await clicks([a('save')]); await sleep(1400); await clicks(['.u-open']); });
+await task('O3', 'saved, then the question answered', async () => { await clicks([a('save')]); await sleep(1400); await clicks(['[data-action="say"][data-id="unsure"]']); });
 await present('O4', 400);
 await task('O5', 'an own tool named', async () => {
   await click(page, a('openOwn'));
   await type('[data-key="M4L4_TOOL"]', 'Leave planner'); await type('[data-key="M4L4_FLOW"]', 'A colleague asks for a day off and sees the answer.');
-  await click(page, `${a('own')}:not([disabled])`);
 });
 
 /* 1 Name the fault */
