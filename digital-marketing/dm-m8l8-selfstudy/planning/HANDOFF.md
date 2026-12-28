@@ -10,7 +10,7 @@
 
 **Open**
 1. Noy's notes on the whole lesson (STOP 3).
-2. After the Push: open the lesson on the site, play both films, coach Exam B.
+2. Live since 28 Dec 2026; films and coach Exam B checked on the site (GO-LIVE.md). After the next Push: ask the coach on F0 what the Partner ID is.
 3. Blossom upload of the package with the module.
 4. "Done" is proposed to Noy when nothing is left open, never set.
 
