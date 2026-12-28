@@ -315,12 +315,26 @@ function route() {
   window.scrollTo(0, 0);
 }
 
-try {
+let raw = '';
+async function load() {
   const res = await fetch('hub.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error('HTTP ' + res.status);
-  hub = await res.json();
+  const text = await res.text();
+  if (text === raw) return false;
+  hub = JSON.parse(text);
+  raw = text;
   applyOpened();
+  return true;
+}
+
+try {
+  await load();
   addEventListener('hashchange', route);
+  // (Noy, 28 Dec 2026: pushed, and an open hub still showed the old list) coming back to the tab reads the list again
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden || document.querySelector('dialog[open]')) return;
+    try { if (await load()) render(); } catch (e) { /* offline: the page keeps what it shows */ }
+  });
   route();
 } catch (e) {
   root.replaceChildren(h('h1', {}, 'The hub could not load'),
