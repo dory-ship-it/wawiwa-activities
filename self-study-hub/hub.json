@@ -141,7 +141,7 @@
             ["Release QA, open blockers", "file", "1IPCUFFsElecHiRlVQlsTPMl97h1nw81A"],
             ["Module 5 folder", "folder", "17VXYHD_wPQbeKvp7O3ElEDXXxksB5HsC"]
           ] },
-        { "id": "m6l1", "module": 6, "lesson": 1, "title": "Testing Checklists, Evaluation Workflows & Governance Models", "status": "planned",
+        { "id": "m6l1", "module": 6, "lesson": 1, "title": "Testing Checklists, Evaluation Workflows & Governance Models", "status": "ongoing",
           "materials": [
             ["Deck", "slides", "1OWF7W1ZNYej9YjOcBubP309ptGq96iZGE3NivmxCkZs"],
             ["Source deck v2.2 (Hebrew)", "file", "1YW-MLG65Q_KrY0eDrytblovFskct_ILD"],
