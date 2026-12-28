@@ -62,6 +62,10 @@
   }
  },
  "ui": {
+  "score": {
+   "one": "1 try",
+   "of": "Try {i} of {n}"
+  },
   "buttons": {
    "check": "Check",
    "hint": "Hint",
@@ -1444,6 +1448,7 @@
    "id": "A5",
    "chapter": "ch1",
    "template": "layerPick",
+   "scoreTries": "each",
    "step": {
     "verb": "Choose",
     "icon": "pointer"
@@ -1490,7 +1495,7 @@
    "variant": "pair",
    "instruction": "Something broke. Which layer do you open?",
    "chose": "You chose {m}.",
-   "lead": "Click the layer where the repair is. One try, and it counts.",
+   "lead": "Click the layer where the repair is.",
    "onLead": "Read why. Then click Next report.",
    "count": "Report {n} of {total}",
    "next": "Next report",
@@ -1776,6 +1781,7 @@
    "id": "B2",
    "chapter": "ch2",
    "template": "typeColumns",
+   "scoreTries": 2,
    "step": {
     "verb": "Match",
     "icon": "lanes"
@@ -1813,8 +1819,8 @@
    "variant": "cases",
    "instruction": "What kind of information is in each column?",
    "lead": "Click the type that fits the column {c}. Use each type once.",
-   "checkLead": "Every column has a type. Click Check. You have two tries.",
-   "lastTry": "Click Check. This is your last try.",
+   "checkLead": "Every column has a type. Click Check.",
+   "lastTry": "Every column has a type. Click Check.",
    "asText": "type?",
    "done": "Today is 20 Feb. The table can now add, sort, warn and open files.",
    "cards": [
@@ -2979,6 +2985,7 @@
    "id": "C4",
    "chapter": "ch3",
    "template": "flagRows",
+   "scoreTries": 2,
    "step": {
     "verb": "Spot",
     "icon": "search"
@@ -3016,8 +3023,8 @@
    },
    "instruction": "Which orders can you not trust?",
    "lead": "Find three problems. Click one row for each. Marked: {n} of 3.",
-   "checkLead": "Three rows are marked. Click Check. You have two tries.",
-   "lastTry": "Click Check. This is your last try.",
+   "checkLead": "Three rows are marked. Click Check.",
+   "lastTry": "Three rows are marked. Click Check.",
    "missed": "They were in the data. The screen never warned you.",
    "cols": [
     "Order",
@@ -3165,6 +3172,7 @@
    "id": "D1",
    "chapter": "ch4",
    "template": "twoDash",
+   "scoreTries": "each",
    "step": {
     "verb": "Choose",
     "icon": "pointer"
@@ -3320,7 +3328,7 @@
     {
      "tool": 1,
      "trackingId": "M4L5_D1_1",
-     "lead": "Another tool, other names. From here each answer counts. One try.",
+     "lead": "Another tool, other names.",
      "ask": "Why did the customer get no email?",
      "right": "Run output",
      "lines": [
@@ -3332,7 +3340,7 @@
     {
      "tool": 1,
      "trackingId": "M4L5_D1_2",
-     "lead": "Click the item that answers the question. One try, and it counts.",
+     "lead": "Click the item that answers the question.",
      "ask": "How many people used the app this week?",
      "right": "Usage",
      "lines": [
@@ -3344,7 +3352,7 @@
     {
      "tool": 1,
      "trackingId": "M4L5_D1_3",
-     "lead": "Click the item that answers the question. One try, and it counts.",
+     "lead": "Click the item that answers the question.",
      "ask": "What is the web address of the app?",
      "right": "Deploy",
      "lines": [
@@ -3932,6 +3940,10 @@
    "id": "E2",
    "chapter": "ch5",
    "template": "logCase",
+   "scoreTries": [
+    2,
+    1
+   ],
    "step": {
     "verb": "Mark",
     "icon": "flag"
@@ -3970,8 +3982,8 @@
    "photo": false,
    "instruction": "Is the order form really broken?",
    "lead": "Question {n}: click the line in the log that answers it.",
-   "checkLead": "Every question has a line. Click Check. You have two tries.",
-   "lastTry": "Click Check. This is your last try.",
+   "checkLead": "Every question has a line. Click Check.",
+   "lastTry": "Every question has a line. Click Check.",
    "moreLead": "Read the result. Then click One more check.",
    "leadData": "Two orders came three seconds apart. Click Data and look at them.",
    "verdictLead": "Compare the two orders. Then click your answer.",
@@ -4151,6 +4163,7 @@
    "id": "E3",
    "chapter": "ch5",
    "template": "sendMsg",
+   "scoreTries": 1,
    "step": {
     "verb": "Choose",
     "icon": "pointer"
@@ -4186,7 +4199,7 @@
     "place": "left-middle"
    },
    "instruction": "Which message gets you a safe repair?",
-   "lead": "Read the three messages. Then send one. One try, and it counts.",
+   "lead": "Read the three messages. Then send one.",
    "send": "Send this one",
    "yours": "What you sent",
    "better": "What works better",

@@ -2,11 +2,11 @@
 // One way for every interaction (Noy, 27 Dec 2026, "very intuitive"): guide() below. At every moment one line says what to
 // do now, one thing glows, and the strip at the foot says what happened and holds the one button that goes on.
 // Every word comes from content/m4l5.json. The product (the orders app) has its own look: Roboto, in the course colours.
-import { h, reducedMotion } from '../src/util.js?v=9f176ee1';
-import { frame } from '../src/templates/stage.js?v=9f176ee1';
-import { checkButton } from '../src/templates/decision.js?v=9f176ee1';
-import { dragDrop } from '../src/drag.js?v=9f176ee1';
-import { icon } from '../src/icons.js?v=9f176ee1';
+import { h, reducedMotion } from '../src/util.js?v=4d3df9b3';
+import { frame } from '../src/templates/stage.js?v=4d3df9b3';
+import { checkButton } from '../src/templates/decision.js?v=4d3df9b3';
+import { dragDrop } from '../src/drag.js?v=4d3df9b3';
+import { icon } from '../src/icons.js?v=4d3df9b3';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -150,13 +150,14 @@ function markN(ctx, { init, need, right, draw, G, feedback, answer, same = {} })
     st.m = [...new Set(st.m.map((x) => (same[x] && !st.m.includes(same[x]) ? same[x] : x)))]; // either of two equal rows counts as the copy
     const hit = st.m.filter((x) => right.includes(x)); st.n += 1; st.ok = hit.length === right.length;
     if (fin()) { answer?.(st.m, st.ok); if (!st.ok) st.own = st.m.filter((x) => !right.includes(x)); }
-    const n = hit.length, w = st.ok ? 'correct' : fin() ? 'shown' : 'retry'; st.m = fin() ? [...right] : hit; save(); paint(w, n);
+    const n = hit.length, w = st.ok ? 'correct' : fin() ? 'shown' : 'retry'; st.m = fin() ? [...right] : hit; save(); if (w === 'retry') ctx.secondTry(); paint(w, n);
   }, feedback.why);
   const paint = (w = fin() ? (st.ok ? 'correct' : 'shown') : '', n = 0) => {
     draw(st, fin()); check.disabled = st.m.length !== need; check.hidden = fin();
     if (w) G.say(fmt(feedback[w], { n }), w === 'correct' ? 'right' : w === 'shown' ? 'wrong' : 'no'); else G.say('');
   };
   const toggle = (id) => { if (fin()) return; st.m = st.m.includes(id) ? st.m.filter((x) => x !== id) : st.m.length < need ? [...st.m, id] : [...st.m.slice(1), id]; save(); paint(); };
+  if (!ctx.revisit && st.n === 1 && !st.ok) queueMicrotask(() => ctx.secondTry()); // (back in the middle of the second try)
   return { check, paint, toggle, fin, st };
 }
 export const suspects = base((s, { opt }) => [s.said, s.saw, opt(s.options.map((x) => x.name))], (ctx) => {
@@ -236,9 +237,10 @@ export const typeColumns = base((s) => [s.cards.map((c) => c.name), s.types.map(
   const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => {
     const hit = C.filter((c, i) => st.a[i] === c.column).length; st.n += 1; st.ok = hit === C.length;
     if (st.ok || st.n >= 2) ctx.answer({ trackingId: S.tracking[0].id, response: C.map((c, i) => `${c.id}.${st.a[i]}`).join(','), result: st.ok ? 'correct' : 'wrong' });
-    const w = st.ok ? 'correct' : st.n >= 2 ? 'shown' : 'retry'; if (w === 'shown') st.own = C.map((c, i) => st.a[i] !== c.column); st.a = st.a.map((x, i) => (w !== 'retry' || x === C[i].column ? C[i].column : null)); save(); paint(w, hit);
+    const w = st.ok ? 'correct' : st.n >= 2 ? 'shown' : 'retry'; if (w === 'shown') st.own = C.map((c, i) => st.a[i] !== c.column); st.a = st.a.map((x, i) => (w !== 'retry' || x === C[i].column ? C[i].column : null)); save(); if (w === 'retry') ctx.secondTry(); paint(w, hit);
   }, S.feedback.why);
   stage(ctx, 'typeColumns', body, { dock: check }); const G = guide(ctx, body);
+  if (!ctx.revisit && st.n === 1 && !st.ok) queueMicrotask(() => ctx.secondTry()); // (back in the middle of the second try)
   function paint(w = '', hit = 0) {
     const fin = st.ok || st.n >= 2, now = st.a.findIndex((x) => x == null); body.dataset.live = String(fin); body.style.setProperty('--at', String(now));
     const rows = fin ? S.liveRows : S.rows;
@@ -496,7 +498,7 @@ export const twoDash = base((s, { opt }) => [s.asks[0].ask, opt(s.tools[0].menu)
   const S = ctx.screen, R = S.asks, [st, save] = state(ctx, { i: 0, a: [] }, { i: R.length - 1, a: R.map((r) => r.right) }, true);
   const body = el('<div class="u u-dash"><div class="da-q"></div><div class="da-w"></div></div>'); stage(ctx, 'twoDash', body); const G = guide(ctx, body);
   const paint = () => {
-    const r = R[st.i], a = st.a[st.i], t = S.tools[r.tool];
+    const r = R[st.i], a = st.a[st.i], t = S.tools[r.tool]; ctx.scoreOf(r.trackingId || null); // (only the second tool's questions are scored)
     $(body, '.da-q').innerHTML = `<small>${esc(fmt(S.count, { n: st.i + 1, total: R.length }))}</small><b>${esc(r.ask)}</b>`;
     $(body, '.da-w').dataset.tool = String(r.tool);
     $(body, '.da-w').innerHTML = `<header><b>${esc(t.name)}</b></header><nav aria-label="${esc(t.name)}">${t.menu.map((m) => b('p', m, `${t.icons ? ic(t.icons[t.menu.indexOf(m)], 26) : ''}${esc(m)}`, 'da-m', { off: !!a, r: !a ? '' : m === r.right ? 'correct' : m === a ? 'wrong' : 'off' })).join('')}</nav><div class="da-c">${a ? `<b>${esc(r.right)}</b>${r.lines.map((l) => `<code>${esc(l)}</code>`).join('')}` : `<p>${big('search')}${esc(S.closed)}</p>`}</div>`;
@@ -644,13 +646,14 @@ export const logCase = base((s, { opt }) => [s.said, s.tabs, s.log.map((l) => l.
   const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => {
     const hit = Q.filter((_, i) => good(i)).length; st.checks += 1; st.ok = hit === Q.length;
     if (fin()) { ctx.answer({ trackingId: S.tracking[0].id, response: Q.map((q, i) => String.fromCharCode(97 + (good(i) ? q.right[q.right.length - 1] : st.pin[i]))).join(','), result: st.ok ? 'correct' : 'wrong' }); if (!st.ok) { st.own = st.pin.map((x, i) => (good(i) ? null : x)); st.pin = Q.map((q) => q.right[q.right.length - 1]); } } else st.pin = st.pin.map((x, i) => (good(i) ? x : null));
-    now = st.pin.findIndex((x) => x == null); save(); paint(st.ok ? 'correct' : fin() ? 'shown' : 'retry', hit);
+    now = st.pin.findIndex((x) => x == null); save(); if (!fin()) ctx.secondTry(); paint(st.ok ? 'correct' : fin() ? 'shown' : 'retry', hit);
   }, S.whyCheck);
   stage(ctx, 'logCase', body, { dock: check }); const G = guide(ctx, body);
+  if (!ctx.revisit && !st.two && (st.checks > 1 || (st.checks === 1 && !st.ok))) queueMicrotask(() => ctx.secondTry()); // (back in the middle of the second try)
   const pinLine = (i) => { if (fin() || now < 0) return; const was = st.pin.indexOf(i); if (was >= 0) st.pin[was] = null; st.pin[now] = i; now = st.pin.findIndex((x) => x == null); save(); paint(); };
   const answer = (o, i) => { if (st.a || !st.seen) return; st.a = o.id; save(); ctx.answer({ trackingId: S.tracking[1].id, response: String.fromCharCode(97 + i), result: o.correct ? 'correct' : 'wrong' }); paint(); };
   function paint(what = '', hit = 0) {
-    body.dataset.two = String(st.two);
+    body.dataset.two = String(st.two); ctx.scoreOf(S.tracking[st.two ? 1 : 0].id); // (the pins, then the question)
     $(body, '.lc-tabs').replaceChildren(...S.tabs.map((t, i) => h('button', { type: 'button', 'aria-pressed': String(i === tab), 'aria-disabled': String(i === 1 && !st.two), dataset: { i: String(i) }, onclick: () => { if (i === 1 && !st.two) return; tab = i; if (i === 1) { st.seen = true; save(); } paint(); } }, t)));
     if (tab === 1) $(body, '.lc-in').innerHTML = table(S.dataCols, S.data.map((r) => r.map((c, i) => (c ? c : { html: `<mark>${esc(S.empty)}</mark>` }))), 'lc-data');
     else $(body, '.lc-in').replaceChildren(h('div', { class: 'lc-log' }, S.log.map((l, i) => { const at = st.pin.indexOf(i), b = el(`<button type="button" class="lc-line" data-i="${i}" data-pin="${at >= 0}" aria-pressed="${at >= 0}" aria-disabled="${fin()}"><code>${esc(l[0])}</code><span>${esc(l[1])}</span><em data-s="${l[2]}">${esc(l[2])}</em></button>`); b.addEventListener('click', () => pinLine(i)); return b; })));
