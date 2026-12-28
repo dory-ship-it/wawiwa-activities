@@ -1,6 +1,6 @@
 // EAI M6 L1: this lesson's own screen types, part two (Chapters 3, 5 and 6). Helpers and the shared way of working are in m6l1.js.
-import { cfg } from '../src/config.js?v=b3913aff';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, onPhoto, photoLayer, pathOf } from './m6l1.js?v=b3913aff';
+import { cfg } from '../src/config.js?v=bb32f689';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, onPhoto, photoLayer, pathOf } from './m6l1.js?v=bb32f689';
 
 /* ---------------------------------------------------------------- C3 lab (three scored questions, one try each) ------ */
 // the agent on one side, the target system on the other. Run a step, then click what proves it: the evidence is on the screen itself
@@ -65,7 +65,10 @@ export const committee = base((s, { opt }) => [s.members.map((m) => m.name), s.i
   // the live coach plays the committee: its button is there only when the coach can really answer
   const live = !!cfg().coach?.url && !ctx.review && !/[?&](live=0|review=1)/.test(location.search), more = lv === 'stretch'; // one more question, from the person who was not asked it
   const body = el('<div class="u u-com"><div class="cm-l"><ul class="cm-f"></ul><section class="cm-q" aria-live="polite"></section></div><section class="cm-r"></section></div>'); stage(ctx, 'committee', body); const G = guide(ctx, body), Q = $(body, '.cm-q'), R = $(body, '.cm-r'); G.strip.hidden = true;
-  const judge = (i, t) => (HONEST.test(t) ? 'open' : new RegExp(M[i].proof, 'i').test(t) ? 'yes' : 'push');
+  // evidence: numbers to compare (times), a result with an attempt or a record (also), or a role that can stop it (role: it wins over
+  // "not sure" words). One number is enough on the second answer
+  const proven = (i, t) => (t.match(new RegExp(M[i].proof, 'gi')) || []).length >= (st.a[i] ? 1 : M[i].times || 1) && (!M[i].also || new RegExp(M[i].also, 'i').test(t));
+  const judge = (i, t) => { const ok = proven(i, t); return ok && M[i].role ? 'yes' : HONEST.test(t) ? 'open' : ok ? 'yes' : 'push'; };
   const field = (label, v, ph, rows) => `<label class="cm-t"><span>${esc(label)}</span><textarea rows="${rows}" placeholder="${esc(ph)}">${esc(v)}</textarea></label>`;
   const said = (label, t) => `<div class="cm-d"><small>${esc(label)}</small><p>${esc(t)}</p></div>`;
   const ready = () => { const t = $(R, 'textarea'), go = $(R, '[data-do="send"], [data-do="meet"]'); if (!t || !go) return; const on = t.value.trim().length > 7 && (st.p !== 'agent' || st.can != null); go.setAttribute('aria-disabled', String(!on)); };
@@ -95,7 +98,7 @@ export const committee = base((s, { opt }) => [s.members.map((m) => m.name), s.i
   const move = (s) => later(body, 0, () => $(R, s)?.focus({ preventScroll: true }));
   acts(body, {
     copy: async () => {
-      const t = [`${S.agent}: ${st.line || ctx.store.get(S.lineStore) || ''}`, ...M.map((x, i) => `${x.name}\n${x.ask}\n${st.a[i]?.t2 || st.a[i]?.t || ctx.store.get(x.store) || ''}`)].join('\n\n'), e = $(Q, '[data-do="copy"]');
+      const t = [`${S.agent}: ${st.line || ctx.store.get(S.lineStore) || ''} (${S.can[st.can] || ''})`, ...M.map((x, i) => `${x.name}\n${st.a[i]?.fu ? x.follow : x.ask}\n${st.a[i]?.t2 || st.a[i]?.t || ctx.store.get(x.store) || ''}`)].join('\n\n'), e = $(Q, '[data-do="copy"]');
       let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch { const a = document.createElement('textarea'); a.value = t; a.className = 'cm-copy'; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); } // an LMS frame may block the clipboard
       e.textContent = ok ? S.copied : S.copyFail;
     },

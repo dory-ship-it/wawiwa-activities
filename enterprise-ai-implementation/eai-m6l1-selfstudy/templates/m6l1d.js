@@ -1,8 +1,8 @@
 // EAI M6 L1: this lesson's own screen types, part four (Chapters 4 and 5). Helpers and the shared way of working are in m6l1.js.
 // Every word comes from content/m6l1.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=b3913aff';
-import { dragDrop } from '../src/drag.js?v=b3913aff';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, photoLayer, pathOf } from './m6l1.js?v=b3913aff';
+import { reducedMotion } from '../src/util.js?v=bb32f689';
+import { dragDrop } from '../src/drag.js?v=bb32f689';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, photoLayer, pathOf } from './m6l1.js?v=bb32f689';
 
 /* ---------------------------------------------------------------- D1 vendorDocs: a question, a document, does it answer? (not scored) --- */
 export const vendorDocs = base((s, { opt }) => [s.docs[0].ask, s.docs[0].doc, s.docs[0].say, opt([s.yes, s.no])], (ctx) => {
@@ -88,7 +88,7 @@ export const threeMaps = base((s) => [s.maps.map((m) => m.name)], (ctx) => {
     body.dataset.sent = String(st.sent); $(body, '.tm-r').hidden = st.sent; $$(body, '.tm-g li').forEach((e, i) => { const x = $(e, 'button'); e.dataset.on = String(st.on === i); x.innerHTML = st.on === i ? `${TICK}${esc(S.mine)}` : esc(S.own); x.classList.toggle('u-main', st.on == null); x.setAttribute('aria-pressed', String(st.on === i)); });
     if (!st.sent) { G.say(''); G.now(S.lead, $(body, '.tm-r button')); return; }
     if (st.on == null) { G.say(S.point, 'no', [S.unsure, () => own(-1)]); G.now(S.ownLead, null); return; }
-    G.say(st.on < 0 ? S.unsureKept : M[st.on].kept, 'yes'); G.end(S.done);
+    G.say(st.on < 0 ? S.unsureKept : M[st.on].kept, 'yes'); G.end(st.on < 0 ? S.unsureDone : S.done);
   };
   // not sure (-1): no map is marked, and the committee of the next chapter is the central one
   const own = (v) => { if (ctx.revisit) return; st.on = +v; save(); ctx.store.set(S.store, M[Math.max(0, +v)].id); ctx.answer({ trackingId: S.tracking[0].id, response: abc(+v < 0 ? M.length : +v), result: 'neutral' }); paint(); };
@@ -101,13 +101,13 @@ export const threeMaps = base((s) => [s.maps.map((m) => m.name)], (ctx) => {
 
 /* ---------------------------------------------------------------- E6 sendBack: flag four lines of a card (scored, two Checks) ---------- */
 export const sendBack = base((s, { opt }) => [s.title, opt(s.lines.map((l) => [l.name, l.text]))], (ctx) => {
-  const S = ctx.screen, L = S.lines, bad = L.map((l, i) => (l.fix ? i : -1)).filter((i) => i >= 0), N = bad.length, [st, save] = state(ctx, { on: [], lock: [], n: 0, fin: 0, own: [] }, { fin: 1, own: bad, n: 1 });
+  const S = ctx.screen, L = S.lines, bad = L.map((l, i) => (l.fix ? i : -1)).filter((i) => i >= 0), N = bad.length, [st, save] = state(ctx, { on: [], lock: [], back: [], n: 0, fin: 0, own: [] }, { fin: 1, own: bad, n: 1 });
   const body = el(`<div class="u u-back"><section class="sb-c"><h2>${esc(S.title)}</h2><ul></ul></section></div>`); stage(ctx, 'sendBack', body); const G = guide(ctx, body), U = $(body, 'ul');
   const paint = (msg) => {
     U.innerHTML = L.map((l, i) => {
       const f = st.on.includes(i), lock = st.lock.includes(i);
-      if (st.fin) return `<li data-k="${l.fix ? 'fixed' : ''}"><b>${esc(l.name)}</b><span>${esc(l.fix || l.text)}</span>${l.fix ? `<em data-miss="${!st.own.includes(i)}">${st.own.includes(i) ? TICK : `${ic('flag', 18)}${esc(S.missed)}. `}${esc(l.why)}</em>` : ''}</li>`;
-      const inner = `<b>${esc(l.name)}</b><span>${esc(l.text)}</span><em>${f ? `${ic('flag', 20)}${esc(S.flagged)}` : ''}</em>`;
+      if (st.fin) return `<li data-k="${l.fix ? 'fixed' : ''}"><b>${esc(l.name)}</b><span>${esc(l.fix || l.text)}</span>${l.fix ? `<em data-miss="${!st.own.includes(i)}">${st.own.includes(i) ? TICK : `${ic('flag', 18)}${esc(S.missed)}. `}${esc(l.why)}</em>` : st.back?.includes(i) ? `<em class="sb-keep">${esc(l.keep)}</em>` : ''}</li>`;
+      const inner = `<b>${esc(l.name)}</b><span>${esc(l.text)}</span><em>${f ? `${ic('flag', 20)}${esc(S.flagged)}` : st.back?.includes(i) ? esc(l.keep) : ''}</em>`;
       return `<li>${lock ? `<div data-on="true" data-lock="true">${inner}</div>` : b('f', i, inner, '', { on: f })}</li>`;
     }).join('');
     if (st.fin) { const n = bad.filter((i) => st.own.includes(i)).length; G.say(n === N ? S.point : fmt(S.shown, { n }), n === N ? 'right' : 'no'); G.end(S.done); return; }
@@ -116,8 +116,8 @@ export const sendBack = base((s, { opt }) => [s.title, opt(s.lines.map((l) => [l
   };
   const check = () => {
     if (ctx.revisit || st.fin) return; const ok = st.on.filter((i) => bad.includes(i)); st.n += 1;
-    if (ok.length === N || st.n > 1) { st.own = ok; bad.forEach((i, k) => ctx.answer({ trackingId: S.tracking[k].id, response: ok.includes(i) ? 'a' : 'b', result: ok.includes(i) ? 'correct' : 'wrong' })); st.fin = 1; save(); paint(); if (!reducedMotion()) $$(U, '[data-k="fixed"]').forEach((e, i) => rise(e, i * 200)); return; }
-    st.lock = ok; st.on = [...ok]; save(); ctx.secondTry(); paint(fmt(ok.length ? S.back : S.backNone, { n: ok.length }));
+    if (ok.length === N || st.n > 1) { st.own = ok; st.back = st.on.filter((i) => !bad.includes(i)); bad.forEach((i, k) => ctx.answer({ trackingId: S.tracking[k].id, response: ok.includes(i) ? 'a' : 'b', result: ok.includes(i) ? 'correct' : 'wrong' })); st.fin = 1; save(); paint(); if (!reducedMotion()) $$(U, '[data-k="fixed"]').forEach((e, i) => rise(e, i * 200)); return; }
+    st.lock = ok; st.back = st.on.filter((i) => !bad.includes(i)); st.on = [...ok]; /* a line that can stay says why */ save(); ctx.secondTry(); paint(fmt(ok.length ? S.back : S.backNone, { n: ok.length }));
   };
   acts(body, { f: (v) => {
     if (ctx.revisit || st.fin) return; const i = +v; if (st.on.includes(i)) st.on = st.on.filter((x) => x !== i); else if (st.on.length < N) st.on.push(i); else { G.say(S.full, '', [ctx.ui.buttons.check, check]); return; } save(); paint(); $(U, `[data-v="${i}"]`)?.focus({ preventScroll: true });

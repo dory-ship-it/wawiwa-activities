@@ -5,9 +5,10 @@ Lesson: "Testing Checklists, Evaluation Workflows & Governance Models". One less
 ## Where it stands
 - STOP 1 (the plan) and STOP 2 (the new structures) passed on 28 Dec 2026, no notes.
 - Built: 39 of 40 screens, the film A2V with them. Texts: planning/screens-more.mjs (the later 23) and build-content.mjs.
-- Missing: BP, the podcast. It joins by itself when assets/video/m6l1-podcast.json exists (the fields podcastStage needs: media with src, poster, captions, cues, duration). It waits for Noy's yes on the voices (sample: planning/show/podcast-voices.mp4), then the full production.
+- Missing: BP, the podcast. It joins by itself when assets/video/m6l1-podcast.json exists (the fields podcastStage needs: media with src, poster, captions, cues, duration). Noy likes the voices, but Clara and Marcus are already in M3 L2, so the cast is new: Julia (host) and Victor (guest), other room (28 Dec 2026). A moving sample goes to Noy first (planning/show/podcast-sample.mp4), then the full production. Work: film-work\eai-m6l1\podcast (stills3, clips3, voice3).
 - The film: made in EAI film upgrade/m6l1/film (README there). Its times sit in assets/video/m6l1-nine-seconds.json.
-- Fresh eyes on every built screen: done, planning/NOY-EYES.md round 3.
+- Fresh eyes on every built screen: done, planning/NOY-EYES.md round 3. Student agent: done, both blockers and the important points fixed (Self-Study Standard\student-reviews\eai-m6l1-2026-12-28.md).
+- Live coach: built, connected, exam A passed. It answers only after the Push; then exam B (planning/GO-LIVE.md).
 
 ## Read, in this order
 1. The skill: SKILL.md, stages/05-build.md, courses/implementor.md, the NOY-PRINCIPLES sections it lists; the learning UX skill.
@@ -28,6 +29,8 @@ Lesson: "Testing Checklists, Evaluation Workflows & Governance Models". One less
 - A4 night 2 is "Cleans up records": the gate saves it, because it asks before a delete. Night 3 changes settings, so the gate never asks. (GAME-A4.md shows the earlier night 2.)
 - C3 questions: "What proves that the system refused?", with "Last change" as one more wrong option; the log keeps the earlier line; the way around is an "export tool".
 - F1: a second promise is "Still a promise", never "An honest answer"; the desk team lead's answer is marked "Clear owner".
+- F1 judges evidence: the operations manager needs two numbers (one on the second answer), IT a result with an attempt or a record, the desk lead's role wins over "not sure".
+- E6: a line that was flagged and can stay says why.
 - F5: the agent tried again and the system refused it. B5: "an approved way", not "a path".
 - E4 heading: "Four people, one approval. Who does what?"
 
@@ -41,7 +44,7 @@ Lesson: "Testing Checklists, Evaluation Workflows & Governance Models". One less
 - Personal path: silent, 10 items: A3 (1), A5 (4), B2 (5) write the store M6L1_PATH; variants on D2, E2, E4, F1 only. Visible: E5 writes M6L1_MODEL (committee / center / units), F1 reads it.
 - One meaning per limit everywhere: a gate = a person approves before a delete.
 - 02:14 belongs to Anna's log line and the podcast only. The travel agent is never called read-only (C3's agent is another one).
-- Nine tests, not ten. D2 ends with: "Stuck on the evidence? Then there is probably no control yet." E6 autonomy line: "Level 2: recommends. A person decides".
+- Nine tests, not ten. D2 ends with: "Stuck on the evidence? Then there is probably no control yet." E6 has a Task line, not an Autonomy line (the travel agent's level waits for the head of field).
 - F1 end: "Copy my answers", and "Practice with the live committee" when kit.json coach.url is set.
 - workbookStop and homeStop come from the kit; the practice pages are Dor's, link only: eai-m6l1-class/ and eai-m6l1-home/.
 - Kit 0.3.37. `scoreTries` on every scored type of the lesson's own, `ctx.secondTry()` on the first wrong Check of a two-Check one; no endless glow; iPhones only (LAY-49); marks hold on photos (LAY-47).

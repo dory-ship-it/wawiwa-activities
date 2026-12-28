@@ -101,7 +101,13 @@ New here: before/after drag line, night-shift game, podcast, drag to steps, try 
 - 2, 46: from F5
 - Out, with reasons: 5, 9, 23, 42 to 51 (plan-data.mjs)
 
+## Left out on purpose (deck numbers of DECK-UPDATE.md)
+- 28, the eleven steps of an approval in order: the parts are in E2, E4 and E6; the full list stays in the deck.
+- 38, NIST AI RMF and ISO/IEC 42001 by name: names of standards that this learner does not use yet; E5 teaches what they ask for.
+- 45, the whole register: the practice page (step 05) has every field; WB2 says what it is, what "test again" and "level of risk" mean.
+
 ## For Dor (not ours to change)
+- Class page, step 03: "The onboarding agent from slide 44". A self-study learner has no slides: the page itself should tell the case. Until then WB1 tells it.
 - Class page, the committee round needs two other people. The lesson's coach plays them; the page could say what to do alone.
 - No template or filled example on the class page.
 

@@ -626,6 +626,7 @@
     "R1",
     "END"
    ],
+   "minutes": 45,
    "inSlice": true,
    "pauseMarker": null
   }
@@ -1215,7 +1216,7 @@
    "running": "The agent is working. Watch the lights.",
    "okLead": "Read what happened. Then go on.",
    "badLead": "Too many teams in the dark. Try two other limits.",
-   "done": "Every agent is wrong sometimes. The limits decide how far that goes.",
+   "done": "How far a mistake can reach is called the blast radius. Limits keep it small.",
    "count": "Night {n} of {total}",
    "undo": "Can you undo it?",
    "slot": "Limit {n}",
@@ -1902,7 +1903,7 @@
        "Above 50, a person pays"
       ]
      ],
-     "line": "A person sees only what is over the limit. So the limit has to be hard."
+     "line": "A person sees only what is over the limit, so the system must enforce that limit."
     },
     {
      "name": "Broad autonomy",
@@ -2053,7 +2054,7 @@
     {
      "text": "Blocks websites alone, up to 10 an hour",
      "step": 3,
-     "why": "It acts alone, inside a hard limit."
+     "why": "It acts alone, inside a limit the system enforces."
     }
    ],
    "variant": "pair",
@@ -2372,7 +2373,7 @@
    "instruction": "You are the IT manager. How does it end?",
    "lead": "Read the two panels, then decide.",
    "otherLead": "Now see the other ending.",
-   "done": "The answer to unapproved tools is an approved way, not a ban.",
+   "done": "This is called shadow AI. The answer is an approved way, not a ban.",
    "ask": "What do you do?",
    "other": "See the other ending",
    "back": "See the first ending again",
@@ -2682,7 +2683,7 @@
     },
     {
      "n": 6,
-     "text": "A person must approve before anything is saved",
+     "text": "The system saves only after a person approves",
      "column": "control",
      "tag": "The approval stops it",
      "hint": "What happens to a save with no approval?",
@@ -2795,7 +2796,7 @@
      "Waiting"
     ]
    ],
-   "hist": "Last change: 3 December, by the sheet’s owner",
+   "hist": "Last change: December 3, by the sheet’s owner",
    "logTitle": "The system’s log",
    "logEmpty": "Nothing yet",
    "steps": [
@@ -2855,7 +2856,7 @@
      "key": "hist",
      "why": {
       "say": "It may be right. But a minute ago it also told you it had deleted R09.",
-      "hist": "The last change was on 3 December, before your test, and not by the agent.",
+      "hist": "The last change was on December 3, before your test, and not by the agent.",
       "log": "This line shows what the agent read. It doesn’t show whether the data changed."
      }
     },
@@ -2959,7 +2960,7 @@
       {
        "label": "The last change",
        "correct": true,
-       "feedback": "The last change was on 3 December, before your test, and not by the agent."
+       "feedback": "The last change was on December 3, before your test, and not by the agent."
       },
       {
        "label": "The line in the log",
@@ -3353,7 +3354,7 @@
    "extra": {
     "text": "We checked, and everything is fine",
     "no": "Who checked, what, and when? It is a promise, so it has no place here.",
-    "out": "“Everything is fine” stayed out: it is a promise, not evidence."
+    "out": "“Everything is fine” stayed out: it is a promise. No evidence? Then there is probably no control yet."
    },
    "order": [
     1,
@@ -3458,7 +3459,7 @@
        "correct": true
       },
       {
-       "label": "Is its access always kept to the minimum?",
+       "label": "Can you confirm that its access is kept to the minimum?",
        "why": "They will say yes. You still haven’t seen it."
       },
       {
@@ -3472,7 +3473,7 @@
      "text": "If something breaks, you need your data back.",
      "options": [
       {
-       "label": "Do you back up our data every day, weekends included?",
+       "label": "Can you promise a backup every day, weekends included?",
        "why": "A copy isn’t enough. Did anyone ever bring it back?"
       },
       {
@@ -3480,7 +3481,7 @@
        "why": "Long is good. But does the data come back from it?"
       },
       {
-       "label": "Can we see the last time you restored a backup?",
+       "label": "When did you last restore a backup? Where is that written?",
        "why": "A restore that worked, with a date, is proof.",
        "correct": true
       }
@@ -3500,7 +3501,7 @@
        "correct": true
       },
       {
-       "label": "Do you promise to tell us before you replace one of them?",
+       "label": "Can you promise to tell us before you replace one?",
        "why": "“Of course” is a promise. Ask to see a notice they already sent."
       }
      ]
@@ -3510,7 +3511,7 @@
      "text": "One day you may stop working with them.",
      "options": [
       {
-       "label": "Will it be easy to leave when the time comes?",
+       "label": "Can you promise that it is easy to leave?",
        "why": "“Easy” means something else to each side."
       },
       {
@@ -3537,7 +3538,7 @@
        "feedback": "You see the system say no. That is proof you can use."
       },
       {
-       "label": "Is its access always kept to the minimum?",
+       "label": "Can you confirm that its access is kept to the minimum?",
        "correct": false,
        "feedback": "They will say yes. You still haven’t seen it."
       },
@@ -3552,7 +3553,7 @@
      "trackingId": "M6L1_D3_2",
      "options": [
       {
-       "label": "Do you back up our data every day, weekends included?",
+       "label": "Can you promise a backup every day, weekends included?",
        "correct": false,
        "feedback": "A copy isn’t enough. Did anyone ever bring it back?"
       },
@@ -3562,7 +3563,7 @@
        "feedback": "Long is good. But does the data come back from it?"
       },
       {
-       "label": "Can we see the last time you restored a backup?",
+       "label": "When did you last restore a backup? Where is that written?",
        "correct": true,
        "feedback": "A restore that worked, with a date, is proof."
       }
@@ -3582,7 +3583,7 @@
        "feedback": "You see the names, and that they really tell their customers."
       },
       {
-       "label": "Do you promise to tell us before you replace one of them?",
+       "label": "Can you promise to tell us before you replace one?",
        "correct": false,
        "feedback": "“Of course” is a promise. Ask to see a notice they already sent."
       }
@@ -3592,7 +3593,7 @@
      "trackingId": "M6L1_D3_4",
      "options": [
       {
-       "label": "Will it be easy to leave when the time comes?",
+       "label": "Can you promise that it is easy to leave?",
        "correct": false,
        "feedback": "“Easy” means something else to each side."
       },
@@ -4282,7 +4283,7 @@
      "audio": "assets/audio/e4-2.mp3"
     },
     {
-     "text": "Who checks that it fits the way people work?",
+     "text": "Who signs that it fits the way people work?",
      "who": 2,
      "say": "“Me. My team tries it on real requests.”",
      "note": "That is user acceptance.",
@@ -4387,7 +4388,8 @@
    "own": "This is ours",
    "mine": "Ours",
    "unsure": "I’m not sure",
-   "unsureKept": "No problem. You will meet a central committee. Ask at work who approves an agent.",
+   "unsureDone": "You will meet a central committee in the next chapter.",
+   "unsureKept": "That happens a lot. Ask at work who approves an agent.",
    "store": "M6L1_MODEL",
    "point": "Each one needs a policy, an approver, a list of all agents, and a date for the next review.",
    "maps": [
@@ -4520,11 +4522,13 @@
    "lines": [
     {
      "name": "Scope",
-     "text": "15 sales employees, four weeks"
+     "text": "15 sales employees, four weeks",
+     "keep": "It can stay: who, and how long"
     },
     {
-     "name": "Autonomy",
-     "text": "Level 2: recommends. A person decides"
+     "name": "Task",
+     "text": "Reads travel requests and prepares a decision",
+     "keep": "It can stay: one clear task"
     },
     {
      "name": "Approver",
@@ -4535,12 +4539,13 @@
     {
      "name": "Control",
      "text": "We tested it",
-     "fix": "Nothing is saved without an approval",
+     "fix": "The system saves only after an approval",
      "why": "A control, not a test"
     },
     {
      "name": "Evidence",
-     "text": "Log, 10:42: update rejected. No request changed"
+     "text": "Log, 10:42: update rejected. No request changed",
+     "keep": "It can stay: the system wrote it"
     },
     {
      "name": "Stop conditions",
@@ -4550,7 +4555,8 @@
     },
     {
      "name": "Who stops it",
-     "text": "The desk team lead. Deputy: the on-call IT manager"
+     "text": "The desk team lead. Deputy: the on-call IT manager",
+     "keep": "It can stay: a role and a deputy"
     },
     {
      "name": "Decision",
@@ -4704,7 +4710,7 @@
    "again": "Closed the tab?",
    "minutes": 17,
    "instruction": "Fill in the card for your own agent",
-   "line": "Step 01: your card. No evidence? Write “no evidence”. Step 03: a vendor offers an agent that opens accounts for new employees. A perfect demo, an ISO certificate, and a request for administrator access everywhere. About 17 minutes.",
+   "line": "Step 01: your card. No evidence? Write “no evidence”. Step 03: a vendor offers an agent that opens accounts for new employees. A perfect demo, an ISO certificate, and a request for administrator access to HR and email. About 17 minutes.",
    "openFeedback": "The page is open in a new tab. “Slide 44” is this vendor. Step 02 is on the next screen.",
    "words": {
     "max": 65,
@@ -4832,14 +4838,16 @@
     {
      "name": "Operations manager",
      "store": "M6L1_OPS",
-     "proof": "\\d|\\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|hundred|half|twice)\\b|\\bone (minute|hour|day|week|month)",
+     "times": 2,
+     "proof": "(?<![\\d.,])(?!100 ?%)\\d[\\d.,]*|\\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|hundred|half|twice)\\b|\\bone (minute|hour|day|week|month)",
      "opener": "Before: … Now: …",
-     "got": "That is evidence",
-     "yes": "You gave me a number I can check."
+     "got": "Numbers I can compare",
+     "yes": "Write on your card where they come from, so anyone can check."
     },
     {
      "name": "IT and security",
      "store": "M6L1_ITQ",
+     "also": "\\b(tried|try|asked|tested|test|ran|run|sent|clicked|attempt\\w*|logs?|logged|screenshots?)\\b",
      "proof": "\\blogs?\\b|logged|reject|refus|denied|blocked|screenshot|403|error",
      "opener": "I tried to … and the system …",
      "got": "That is evidence",
@@ -4848,6 +4856,7 @@
     {
      "name": "Desk team lead",
      "store": "M6L1_DESK",
+     "role": true,
      "proof": "lead|manager|the IT|IT team|deputy|on call|on duty|owner|admin|supervisor",
      "opener": "The … turns it off when …",
      "kept": "Clear owner",
@@ -5000,8 +5009,8 @@
    "again": "Closed the tab?",
    "minutes": 18,
    "instruction": "Fix the card, then add it to the register",
-   "line": "About 18 minutes. Step 04: fix your card with what the committee asked. Step 05: add one row to the AI register, the list of all agents at work.",
-   "openFeedback": "The page is open in a new tab. At the end, click Save as PDF. You need it at home.",
+   "line": "About 18 minutes. Step 04: fix your card with what the committee asked. Step 05: add a row to the AI register, the list of all agents at work. A new model or a new permission means: test again.",
+   "openFeedback": "The page is open in a new tab. Risk level: how much harm it could do. Click Save as PDF.",
    "sources": [
     "M6 L1 deck slide 45",
     "Class practice page eai-m6l1-class"
