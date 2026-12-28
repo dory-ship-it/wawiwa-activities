@@ -3,6 +3,10 @@
 Kept by the lessons manager, the only kit writer since 13 Dec 2026. Apply them, then delete the line.
 (Kit 0.3.6, 13 Dec 2026, applied the seven gaps EAI M3 L1 reported: see CHANGELOG 0.3.6.)
 
+- **NEXT PASS: gaps DM M7 L3 reported** (kit 0.3.36, 28 Dec 2026; confirm each in the code first): (1) the decision types and dimensionMap ignore `lead` (no line under the heading), so a
+  screen without the small tag warns CPY-03; (2) the opener's big number is one lower than "Chapter N of 8" in the bar (the Opening counts as chapter 1): a learner sees two numberings;
+  (3) spotCard's feedback arrow points at card 1 whichever card was chosen; (4) decision `fields` gives one reason only, after the second wrong Check; (5) questionTiles has no closing line for "no yes at all".
+
 - Left from the 0.3.36 pass (27 Dec 2026; the rest of the "NEXT PASS" gaps are done, see CHANGELOG 0.3.36):
   1. Chapter opener: the turquoise icon discs look pressable (DM M6 L2). A design decision: they are the approved look of every opener.
   2. The menu estimate gave 105 minutes where 65 is right (EAI M4 L3 set its own chapter minutes): not looked into yet.
