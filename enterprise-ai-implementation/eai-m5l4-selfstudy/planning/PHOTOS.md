@@ -5,10 +5,10 @@ All made for the lesson with FLUX.1 Krea (1344 x 768), except the course cover. 
 | File | Seed | What it shows | Where |
 |---|---|---|---|
 | ch1 to ch6 | 5411 to 5416 | one place per chapter | openers, blurred grounds, D3, F2, F6, A3 |
-| desk | 5431 | an empty dark desk from above | C1 (full), O3 |
+| desk | 5431 | an empty dark desk from above | C1 (full, cropped above the light: desk-top.jpg), O3 |
 | nursery | 5441 | a crib, a lamp, a phone | A1 |
 | lisbon | 5442 | rooftops and the river at night | C3 |
-| wall | 5443 | an empty support office with a wall screen | B5 (full) |
+| wall | 5443 | an empty support office with a wall screen | not used since 28 Dec 2026 |
 | bench | 5444 | repair tools under a lamp (crop) | C2 |
 | archive | 5445 | a folder pulled out of a shelf (crop) | B3, F4 |
 | reader | 5447 | a blank card at a door reader (crop) | C2, C4, F4 |

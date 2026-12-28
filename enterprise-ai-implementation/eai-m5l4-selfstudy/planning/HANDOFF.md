@@ -1,12 +1,14 @@
 # EAI M5 L4 self-study: handoff
 
-**State (28 Dec 2026):** the whole lesson is built: 36 screens, 13 scored items, pass mark 70, a silent personal path, two films, a coach page. Kit 0.3.36. Noy approved the plan (STOP 1) and the design direction (after the redesign round). Screen 3 was rewritten and the pointer hand replaced after her first notes. Waiting for Noy: STOP 3, all notes on the whole lesson at once.
+**State (28 Dec 2026):** the whole lesson is built: 36 screens, 13 scored items, pass mark 70, a silent personal path, two films, a coach page. Kit 0.3.36. Noy approved the plan (STOP 1) and the design direction (after the redesign round). Screen 3 was rewritten and the pointer hand replaced after her first notes. STOP 3: Noy's notes on the whole lesson came on 28 Dec 2026 and were fixed in one round (below). Next: Noy looks again on the site, then "done" is proposed, never set.
 
 **Read:** BOARD.md, LESSON-CARD.md, NOY-EYES.md (what the fresh-eyes review found and what was left). The content is written by `planning/build-content.mjs`: edit there, run it, then `npm run stamp`. Never edit `content/m5l4.json` or `index.html` by hand.
 
 **Tests:** `npm run check`, `node tests/walk.mjs` (and `--wrong`), `tests/adapt.mjs`, `tests/hands.mjs mouse|keys|touch`, the kit's coach, review, revisit, scorm, fit and overflow tests. The kit's `walk-wrong.mjs` does not know this lesson's own screen types; use `tests/walk.mjs --wrong`. Run overflow in groups with `--only`.
 
 **Coach:** on, by Noy's standing decision (skill, `agents/coach-rules.md`); live, exams A and B passed on 28 Dec 2026, see `GO-LIVE.md`. If the pack changes, rebuild the page in Practice Studio (`activities/eai-m5l4-coach`, config `center.coach-live.json`) and copy it to `eai-m5l4-coach`. Then run both exams again on what changed.
+
+**The round of 28 Dec 2026 (Noy's notes):** no icon in the line under the heading; no "not scored" tag; the score line shows only the tries (`ui.score.counts` is empty). B3 question left, run right. B5 asks "did the employees get help?" beside two numbers, no glow. C1 two buttons, the run is a panel with a quiet link, photo cropped (`desk-top.jpg`). D1 keeps the case numbers (known from Lessons 2 and 3) and adds each request; a final feedback was added. The turquoise glow on the next target is gone from every screen; the demo hand shows it. D3, F2, F5 show a picture of the real page (`page-*.jpg`, shots of Dor's pages: take them again if the pages change); F2 continues the page left open; F5 is five steps in order. E3 has six cases, only the four fixes are buttons. F1 shows what was tested instead of a photo. F3, F4 mark "Saved"; F3's first answer returns on F6. `wall.jpg` is no longer used. Kit gap sent to the lessons manager: the menu draws the chapter of the first unfinished screen as if it were the open one.
 
 **Films:** one-world method (MED-33), voice Wawiwa Rise. Film 2 says "New colleague", the lamp on E3 says "New employee" (minor, left).
 

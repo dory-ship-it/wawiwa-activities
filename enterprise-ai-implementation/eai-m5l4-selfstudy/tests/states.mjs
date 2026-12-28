@@ -35,9 +35,9 @@ export const KNOWN = {
   D2: one('D2', ['zero', clicks(P(0))], ['end', clicks(P(2))]), D3: one('D3'), E1V: one('E1V'),
   E2: one('E2', ['picked', clicks('.pf-c[data-n="1"]')], ['placed', clicks(...FLOW)], ['checked once', clicks(...FLOWX, ON)], ['shown', clicks(...FLOWX, ON, ...D(1, 'instruction'), ...D(4, 'order'), ON)], ['end', clicks(...FLOW, ON)]),
   W6: one('W6'), F1: one('F1', ['three', clicks(P(0), P(1), P(2))], ['checked once', clicks(P(0), P(1), P(2), ON)], ['shown', clicks(P(0), P(1), P(2), ON, P(0), P(2), ON)], ['end', clicks(P(1), P(3), P(5), ON)]),
-  F2: one('F2'), F3: one('F3', ['written', fills(WR)], ['end', fills(WR, ON)]),
+  F2: one('F2', ['end', clicks(d('fin'))]), F3: one('F3', ['written', fills(WR)], ['end', fills(WR, ON)]),
   F4: one('F4', ['one', fills(TW.slice(0, 1))], ['end', fills(TW)], ['support arrival', lvl('F4', 'support', arrive)], ['stretch arrival', lvl('F4', 'stretch', arrive)]),
-  F5: one('F5'), F6: one('F6'), R1: one('R1'),
+  F5: one('F5', ['copied', clicks(d('copy'))]), F6: one('F6'), R1: one('R1'),
 };const BASE = [
   ['O1', 'arrival', arrive], ['O2', 'arrival', arrive], ['W1', 'arrival', arrive],
   ...page('A2', [['arrival', arrive], ['one line', clicks(d('e', 1))], ['ready', clicks(d('e', 2), d('n', 1))], ['sealed', async (p) => { await clicks(...SEAL(1, 1))(p); await sleep(1200); }], ['reply back', async (p) => { await clicks(...RUN(1, 1))(p); await p.waitForSelector('.en-re'); await sleep(600); }], ['opened', async (p) => { await clicks(...OPEN(1, 1))(p); await sleep(900); }],

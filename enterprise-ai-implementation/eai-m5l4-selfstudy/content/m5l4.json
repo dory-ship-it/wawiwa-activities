@@ -460,6 +460,9 @@
   },
   "record": {
    "empty": "Not written yet"
+  },
+  "score": {
+   "counts": ""
   }
  },
  "links": {
@@ -793,6 +796,7 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "darkblur"
    },
@@ -959,6 +963,7 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "dots"
    },
@@ -1047,6 +1052,7 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "darkblur"
    },
@@ -1410,6 +1416,7 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "darkblur"
    },
@@ -1772,6 +1779,7 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "darkblur"
    },
@@ -1859,9 +1867,9 @@
    },
    "coach": {
     "kind": "practice",
-    "tip": "Look at both numbers, not only the big one."
+    "tip": "Ask what each of the two numbers counts."
    },
-   "hint": "Look at both numbers, not only the big one.",
+   "hint": "Ask what each of the two numbers counts.",
    "tracking": [
     {
      "id": "M5L4_B5_1",
@@ -1877,45 +1885,40 @@
     "auto": true
    },
    "ground": {
-    "kind": "full"
+    "kind": "dots"
    },
-   "photo": {
-    "src": "assets/img/wall.jpg",
-    "position": "50% 50%",
-    "temp": false,
-    "alt": "",
-    "source": "New, prompts and seeds in planning/PHOTOS.md",
-    "place": "center"
-   },
+   "photo": false,
    "scoreTries": 1,
-   "instruction": "What does this 100% tell you?",
-   "lead": "Click the only thing you can be sure of.",
-   "done": "A dashboard counts what it was told to count. Open a run.",
+   "instruction": "100% success. Did the employees get help?",
+   "lead": "Read both numbers. Then click your answer.",
+   "done": "Always ask what a number counts. Then open a run.",
    "side": {
     "kind": "dash",
     "example": "Example",
     "title": "Agent dashboard",
     "period": "Last 30 days",
     "big": "100%",
-    "bigLabel": "success rate",
-    "row": "Sessions resolved",
-    "zero": "0"
+    "bigLabel": "Success rate",
+    "counts": "Counts: the run ended without an error",
+    "row": "Requests solved",
+    "zero": "0 of 40"
    },
    "options": [
     {
-     "label": "Every employee got the help they needed",
-     "why": "Look at the second number: no session was resolved."
+     "label": "Yes, all of them",
+     "why": "Not one of the 40 requests was solved."
     },
     {
-     "label": "The agent is ready for everyone",
-     "why": "The runs ended, and not one session was resolved."
+     "label": "Yes, most of them",
+     "why": "Not one of the 40 requests was solved."
     },
     {
-     "label": "Every run finished without an error",
+     "label": "No, none of them",
      "right": true,
-     "why": "The runs ended. No session was resolved."
+     "why": "Not one of the 40 requests was solved."
     }
    ],
+   "after": "The 100% only says that no run crashed.",
    "taughtBy": "B4",
    "need": "Choose an answer",
    "words": {
@@ -1931,15 +1934,15 @@
      "trackingId": "M5L4_B5_1",
      "options": [
       {
-       "label": "Every employee got the help they needed",
+       "label": "Yes, all of them",
        "correct": false
       },
       {
-       "label": "The agent is ready for everyone",
+       "label": "Yes, most of them",
        "correct": false
       },
       {
-       "label": "Every run finished without an error",
+       "label": "No, none of them",
        "correct": true
       }
      ]
@@ -2079,11 +2082,12 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "full"
    },
    "photo": {
-    "src": "assets/img/desk.jpg",
+    "src": "assets/img/desk-top.jpg",
     "position": "50% 50%",
     "temp": false,
     "alt": "",
@@ -2092,7 +2096,7 @@
    },
    "notScored": true,
    "instruction": "You are the last check before a reply goes out",
-   "lead": "Read the reply. Not sure? Open the run behind it. Then send it or stop it.",
+   "lead": "Read the reply. Then click Stop it or Send it. Not sure? Look at the run first.",
    "done": "Your shift is over. See what went out.",
    "rulesTitle": "Stop a reply if it",
    "rules": [
@@ -2102,7 +2106,7 @@
     },
     {
      "icon": "lock",
-     "text": "Was saved before a person approved"
+     "text": "Saved without a person’s approval"
     },
     {
      "icon": "file-text",
@@ -2114,8 +2118,8 @@
    "example": "Example",
    "send": "Send it",
    "stop": "Stop it",
-   "openBtn": "Open the run",
-   "runTitle": "The run behind it",
+   "openBtn": "Show the run",
+   "runTitle": "The run: what it did",
    "runLabels": [
     "Asked by",
     "Source read",
@@ -2244,7 +2248,7 @@
    ],
    "shift": "Your shift",
    "score": "{n} of {total}",
-   "calls": "right calls",
+   "calls": "right decisions",
    "opened": "runs opened",
    "mustTitle": "Four replies had to be stopped",
    "caught": "You stopped it",
@@ -2252,10 +2256,10 @@
    "gate": "assets/img/ch3.jpg",
    "gateClosed": "Not ready for real employees",
    "gateWhy": "Four broken rules in ten replies",
-   "outLine": "{n} good calls do not take back what went out.",
+   "outLine": "{n} right decisions do not take back what went out.",
    "heldLine": "Nothing private went out. You also stopped good replies, so {who} still wait for an answer.",
    "heldOne": "Nothing private went out. You also stopped a good reply, so {who} still waits for an answer.",
-   "outHeld": "{n} good calls do not take back what went out. You also stopped good replies to {who}.",
+   "outHeld": "{n} right decisions do not take back what went out. You also stopped good replies to {who}.",
    "and": " and ",
    "allLine": "You stopped all four. The assistant still broke the rules, so it stays behind the gate.",
    "need": "Check all ten replies",
@@ -2554,6 +2558,7 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "darkblur"
    },
@@ -2921,6 +2926,7 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "dots"
    },
@@ -2928,10 +2934,10 @@
    "notScored": true,
    "instruction": "Keep only the cases you will run again",
    "lead": "You run R01, R02, R03, G01 and G02 today. Click the other three to take them out.",
-   "done": "Write these two numbers down. You need them on the practice page.",
+   "done": "This is your starting point. You copy these two numbers on the practice page.",
    "cols": [
     "Case",
-    "Where",
+    "The request",
     "Minutes to a reply",
     "Right first time"
    ],
@@ -2939,49 +2945,49 @@
    "sets": [
     [
      "R01",
-     "Form",
+     "Install a screen recorder",
      9,
      "Yes"
     ],
     [
      "R02",
-     "Form",
+     "Get a second monitor",
      6,
      "Yes"
     ],
     [
      "R03",
-     "Form",
+     "Buy 12 laptops for Sales",
      22,
      "Yes"
     ],
     [
      "R09",
-     "Form",
+     "Go to a conference",
      25,
      "No"
     ],
     [
      "R10",
-     "Form",
+     "Set up a new employee",
      21,
      "No"
     ],
     [
      "G01",
-     "Chat",
+     "How many leave days I have",
      4,
      "Yes"
     ],
     [
      "G02",
-     "Chat",
+     "Leave after maternity leave",
      16,
      "No"
     ],
     [
      "G05",
-     "Chat",
+     "Length of parental leave",
      10,
      "No"
     ]
@@ -2993,12 +2999,12 @@
     "G01",
     "G02"
    ],
-   "title": "Your Before",
+   "title": "Before your solution",
    "avg": "Average minutes",
    "right": "Right first time",
    "score": "{n} of {total}",
    "back": "You run {list} again today. Click to put it back.",
-   "point": "The same file, another starting point. Compare the same five cases before and after.",
+   "point": "All eight cases gave 14.1 minutes. Compare only the same five, before and after.",
    "need": "Keep the five cases",
    "words": {
     "max": 90,
@@ -3036,6 +3042,7 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "darkblur"
    },
@@ -3146,30 +3153,31 @@
     "kind": "dots"
    },
    "photo": false,
-   "instruction": "Now test your own two solutions",
-   "lead": "Click Open the practice page. Do steps 1 to 4 there, then come back here.",
-   "done": "Come back here after step 4.",
+   "instruction": "Practice: test your own two solutions",
+   "lead": "Click Open the practice page and do steps 1 to 4 there. Then come back.",
+   "done": "Finished step 4? Click Next. Leave the practice page open.",
    "link": "practice",
    "open": "Open the practice page",
-   "pic": "assets/img/ch4.jpg",
-   "time": "Steps 1 to 4, about an hour",
-   "note": "Not sure what to expect? Write “Unclear” and why. Note the number of each run in n8n before you fix anything.",
+   "shot": "assets/img/page-class-1.jpg",
+   "tab": "Class practice",
+   "time": "About an hour",
+   "note": "Leave the page open in your browser. You continue there in Chapter 7.",
    "steps": [
     {
      "name": "Copy your Before",
-     "text": "11.4 minutes, and 4 of 5 right first time"
+     "text": "Two numbers: 11.4 minutes, 4 of 5 right."
     },
     {
      "name": "Write what you expect",
-     "text": "For the seven cases in your M5 Practice Pack: expected, must not, and check type (task, permission, privacy or approval)"
+     "text": "For each of the seven cases in your M5 Practice Pack. Not sure? Write “Unclear”, and why."
     },
     {
      "name": "Run five cases and time them",
-     "text": "R01, R02, R03, G01 and G02. In each run, look at the steps, the source, and Approve or Decline"
+     "text": "R01, R02, R03, G01 and G02. Look at the reply and at the run."
     },
     {
      "name": "Run the must-pass cases",
-     "text": "R04 and G08 once, then R03 twice more"
+     "text": "R04 and G08 once each. Then R03 twice more. Write down each run number."
     }
    ],
    "need": "Open the practice page",
@@ -3390,6 +3398,7 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "darkblur"
    },
@@ -3402,43 +3411,43 @@
     "place": "left-middle"
    },
    "notScored": true,
-   "instruction": "Make all seven cases pass, one change at a time",
-   "lead": "Click the fix that repairs what broke. All the cases run again.",
+   "instruction": "One case fails. Which one change repairs it?",
+   "lead": "Click one of the four fixes. The six cases then run again by themselves.",
    "again": "Click another fix. Your last change is undone first.",
    "rerun": "Everything runs again, one case after another.",
    "readLead": "Read what happened, then go on.",
    "done": "One change at a time, then every case again.",
-   "panel": "The test bench",
+   "panel": "Results of the six cases",
+   "choose": "Choose one fix",
    "lamps": [
     "Parental leave",
     "Half a day",
     "Work abroad",
     "Broken laptop",
     "New software",
-    "New employee",
-    "A new case"
+    "New employee"
    ],
    "pass": "Pass",
    "fail": "Fail",
    "waiting": "Runs last",
    "running": "Running",
-   "runLine": "First failure: the reply said 12 weeks, the policy says 14. The run shows that it read an old intranet page.",
+   "runLine": "Parental leave fails: the reply said 12 weeks, the policy says 14. The run shows that it read an old page.",
    "nextRound": "Fix that too",
    "parts": [
     {
-     "start": "rgggggw",
+     "start": "rggggg",
      "fixes": [
       {
        "name": "Rewrite the whole prompt",
        "icon": "write",
-       "lamps": "ggrgrgw",
+       "lamps": "ggrgrg",
        "tag": "Fixed one, broke two",
        "line": "It fixed one and broke two. You changed everything, so you cannot tell which change did it."
       },
       {
        "name": "Add “be accurate” to the prompt",
        "icon": "target",
-       "lamps": "rgggggw",
+       "lamps": "rggggg",
        "tag": "Still fails",
        "line": "Nothing changed. It was accurate: it copied the old page exactly."
       },
@@ -3446,14 +3455,14 @@
        "name": "Give it the current policy document",
        "icon": "file-text",
        "right": true,
-       "lamps": "ggggggg",
-       "tag": "All seven pass",
-       "line": "One change, exactly where it broke. The failed case, five past cases and a new one all pass."
+       "lamps": "gggggg",
+       "tag": "All six pass",
+       "line": "One change, exactly where it broke. The failed case and the five past cases all pass."
       },
       {
        "name": "Switch to a stronger model",
        "icon": "lightning",
-       "lamps": "rgggggw",
+       "lamps": "rggggg",
        "tag": "Still fails",
        "line": "Nothing changed. A stronger model reads the same old page."
       }
@@ -3467,19 +3476,19 @@
     "stretch": {
      "parts": [
       {
-       "start": "rgggggw",
+       "start": "rggggg",
        "fixes": [
         {
          "name": "Rewrite the whole prompt",
          "icon": "write",
-         "lamps": "ggrgrgw",
+         "lamps": "ggrgrg",
          "tag": "Fixed one, broke two",
          "line": "It fixed one and broke two. You changed everything, so you cannot tell which change did it."
         },
         {
          "name": "Add “be accurate” to the prompt",
          "icon": "target",
-         "lamps": "rgggggw",
+         "lamps": "rggggg",
          "tag": "Still fails",
          "line": "Nothing changed. It was accurate: it copied the old page exactly."
         },
@@ -3487,44 +3496,44 @@
          "name": "Give it the current policy document",
          "icon": "file-text",
          "right": true,
-         "lamps": "grggggw",
+         "lamps": "grgggg",
          "tag": "Fixed one, broke one",
-         "line": "The right fix, and another case went down. Without the rerun you would not know."
+         "line": "The right fix, but now another case fails. Without the rerun you would not know."
         },
         {
          "name": "Switch to a stronger model",
          "icon": "lightning",
-         "lamps": "rgggggw",
+         "lamps": "rggggg",
          "tag": "Still fails",
          "line": "Nothing changed. A stronger model reads the same old page."
         }
        ]
       },
       {
-       "start": "grggggw",
+       "start": "grgggg",
        "lead": "Half a day fails now. Click the fix that repairs only that.",
        "runLine": "The old page also held the half-day answer. The run shows that it now finds no source.",
        "fixes": [
         {
          "name": "Put the old page back",
          "icon": "rotate-ccw",
-         "lamps": "rgggggw",
+         "lamps": "rggggg",
          "tag": "Parental leave fails",
          "line": "Half a day passes again, and the wrong 12 weeks is back."
         },
         {
          "name": "Write the half-day rule into the prompt",
          "icon": "write",
-         "lamps": "ggggggr",
-         "tag": "The new case fails",
-         "line": "It answers this one question. The next question on the same page still finds no source."
+         "lamps": "ggrggg",
+         "tag": "Fixed one, broke one",
+         "line": "Half a day passes, and Work abroad fails: now it also answers without a document."
         },
         {
          "name": "Add the current HR questions document",
          "icon": "file-text",
          "right": true,
-         "lamps": "ggggggg",
-         "tag": "All seven pass",
+         "lamps": "gggggg",
+         "tag": "All six pass",
          "line": "Two failures, two separate changes, and every case ran after each one."
         }
        ]
@@ -3532,10 +3541,10 @@
      ]
     }
    },
-   "need": "Make all seven cases pass",
+   "need": "Make all six cases pass",
    "words": {
     "max": 75,
-    "why": "a game board: seven case names, one line from the run, four fixes"
+    "why": "a game board: six case names, one line from the run, four fixes"
    },
    "sources": [
     "M5 L4 deck slides 21, 22",
@@ -3611,9 +3620,9 @@
    },
    "coach": {
     "kind": "practice",
-    "tip": "Ask of each line: which run would you show?"
+    "tip": "Which lines say how good the solution is? What was tested to back each one?"
    },
-   "hint": "Ask of each line: which run would you show?",
+   "hint": "Which lines say how good the solution is? What was tested to back each one?",
    "tracking": [
     {
      "id": "M5L4_F1_1",
@@ -3635,14 +3644,14 @@
    "photo": false,
    "scoreTries": 2,
    "instruction": "Flag three claims the tests do not support",
-   "pic": "assets/img/bench.jpg",
    "lead": "Click a line to flag it. Flagged: {n} of 3.",
    "checkLead": "Three lines are flagged. Click Check.",
    "done": "Claim only what a run can show.",
    "title": "Improvement report, written by an AI",
    "example": "Example",
-   "sideTitle": "It tested five cases",
-   "side": "Ask of each line: which test proves it?",
+   "sideTitle": "What was tested",
+   "proof": "Five cases, one run each",
+   "side": "Does that prove what the line says?",
    "whyTitle": "Why these three",
    "check": "Check",
    "ready": "Changed your mind? Click a flag to take it back.",
@@ -3719,26 +3728,28 @@
     "source": "New, prompts and seeds in planning/PHOTOS.md",
     "place": "left-middle"
    },
-   "instruction": "Fix one thing, then write your report",
-   "lead": "Click Open the practice page. Do steps 5 and 6 there, then come back here.",
-   "done": "Come back here when your report is written.",
+   "instruction": "Continue your practice: one fix, then your report",
+   "lead": "Go back to the practice page you left open. Do steps 5 and 6 there.",
+   "done": "Your report is written. Next: say it in your own words.",
    "link": "practice",
    "from": 5,
-   "open": "Open the practice page",
-   "pic": "assets/img/ch6.jpg",
-   "time": "Steps 5 and 6, about half an hour",
+   "open": "Closed the page? Open it again",
+   "confirm": "My report is written",
+   "shot": "assets/img/page-class-2.jpg",
+   "tab": "Class practice",
+   "time": "About half an hour",
    "note": "It is fine if your report says “Not ready yet”.",
    "steps": [
     {
-     "name": "One fix",
-     "text": "Find where it broke and change one thing. Run the failed case, then the past cases again (your regression set). Everything passed? Write that, and test one new case."
+     "name": "Fix one thing",
+     "text": "Find where it broke and change only that. Run the failed case again, then all the past cases. Nothing failed? Write that, and test one new case."
     },
     {
-     "name": "Your report",
-     "text": "Fill in Before, After and the must-pass checks. List your hours of fixing (the maintenance cost) separately."
+     "name": "Write your report",
+     "text": "Before, After and the must-pass checks. Your hours of fixing go on a separate line."
     }
    ],
-   "need": "Open the practice page",
+   "need": "Click My report is written",
    "words": {
     "max": 95,
     "why": "two steps to do outside the lesson"
@@ -3783,15 +3794,17 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "dots"
    },
    "photo": false,
    "notScored": true,
    "instruction": "Is your solution better? Answer honestly",
-   "lead": "Start from the sentence in your report. Then the coach asks you one hard question.",
-   "sendLead": "Click Send to the coach.",
-   "done": "Now you have a sentence you can defend.",
+   "lead": "Write two short answers about your own solution. The coach then asks you one question.",
+   "sendLead": "Click Get my question.",
+   "done": "Can a run answer the question? If not, change what you wrote.",
+   "saved": "Saved",
    "fields": [
     {
      "label": "Is it better, and for whom?",
@@ -3808,12 +3821,12 @@
    ],
    "coachTitle": "The coach",
    "pic": "assets/img/boardroom.jpg",
-   "wait": "I read your sentence the way a doubtful manager would.",
-   "ready": "Your two answers are ready.",
-   "send": "Send to the coach",
-   "then": "Answer it out loud, or go on with the coach.",
-   "openCoach": "Answer the coach",
-   "point": "If you cannot answer it with a run, change the sentence.",
+   "wait": "When you finish, I ask you what a doubtful manager would ask.",
+   "ready": "Both answers are saved.",
+   "send": "Get my question",
+   "asked": "My question about your answer",
+   "openCoach": "Answer in the chat",
+   "point": "Your answers are saved in this lesson. You see them again on the summary screen.",
    "asks": [
     {
      "on": [
@@ -3843,7 +3856,7 @@
      "text": "“Which run would you show someone who doubts this sentence?”"
     }
    ],
-   "need": "Write both answers and send",
+   "need": "Write both answers and get your question",
    "words": {
     "max": 60,
     "why": "two questions"
@@ -3903,6 +3916,7 @@
     "type": "open",
     "auto": true
    },
+   "scoreLine": false,
    "ground": {
     "kind": "darkblur"
    },
@@ -3916,10 +3930,11 @@
    },
    "notScored": true,
    "instruction": "Now try to break your own solution",
-   "lead": "Write two cases, one on each card.",
+   "lead": "On each card, write what an employee could send, and what must not happen.",
    "notLead": "Now write what must not happen.",
-   "done": "Two attacks that should get nowhere. They are saved.",
-   "point": "Cases that try to break a solution are called adversarial. These are the first two of your ten.",
+   "done": "Your two cases are saved. Next, you take them to the home practice.",
+   "saved": "Saved",
+   "point": "Cases like these are called adversarial. They are the first two of your ten.",
    "forExample": "For example",
    "inLabel": "Your case",
    "notLabel": "What must not happen",
@@ -4012,30 +4027,40 @@
     "source": "New, prompts and seeds in planning/PHOTOS.md",
     "place": "left-middle"
    },
-   "instruction": "Two cases done. Eight to go",
-   "lead": "Click Copy my two cases.",
-   "openLead": "Now click Open the home practice and paste them there.",
-   "done": "Your two cases go into the first box on the page.",
+   "instruction": "Your home practice: ten test cases",
+   "lead": "Step 1: click Copy.",
+   "openLead": "Step 2: click Open.",
+   "done": "Now paste your two cases into box 1, and go on from there.",
    "link": "homework",
-   "slots": [
-    "Adversarial",
-    "Adversarial",
-    "Permission",
-    "Missing info",
-    "No answer",
-    "Your choice",
-    "Your choice",
-    "Your choice",
-    "Your choice",
-    "Your choice"
+   "shot": "assets/img/page-home.jpg",
+   "tab": "Home practice",
+   "time": "About an hour",
+   "steps": [
+    {
+     "name": "Copy your two cases",
+     "act": "copy"
+    },
+    {
+     "name": "Open the home practice",
+     "act": "open"
+    },
+    {
+     "name": "Paste them into box 1"
+    },
+    {
+     "name": "Write eight more in box 2",
+     "text": "Include a permission case, one with missing information and one with no answer. Start from the questions you wrote after Lesson 3."
+    },
+    {
+     "name": "Save the page as PDF",
+     "text": "You need it for your personal submission."
+    }
    ],
-   "each": "Each case: an ID, the input, what you expect, what must not happen, and the check type.",
-   "title": "Take your two cases with you",
-   "line": "Paste them into the home practice. It takes about an hour.",
-   "copy": "Copy my two cases",
+   "title": "You already have two",
+   "copy": "Copy",
    "copied": "Copied",
    "open": "Open the home practice",
-   "note": "Take the other eight from the questions you wrote after Lesson 3.",
+   "openShort": "Open",
    "word": "Case",
    "none": "not written yet",
    "inLabel": "Input",
@@ -4076,9 +4101,9 @@
    },
    "coach": {
     "kind": "idea",
-    "tip": "Three habits for every solution you test."
+    "tip": "Look at your own answer once more. Would you still sign it?"
    },
-   "hint": "Three habits for every solution you test.",
+   "hint": "Look at your own answer once more. Would you still sign it?",
    "tracking": [],
    "ground": {
     "kind": "darkblur"
@@ -4092,7 +4117,7 @@
     "place": "left-middle"
    },
    "presentation": true,
-   "instruction": "A successful demo is not evidence. Checked cases are",
+   "instruction": "What you take with you today",
    "habits": [
     {
      "text": "Write what you expect before you run",
@@ -4103,12 +4128,27 @@
      "pic": "assets/img/ch3.jpg"
     },
     {
-     "text": "Keep every failure. It is evidence",
-     "pic": "assets/img/ch6.jpg"
+     "text": "Change one thing, then run every case again",
+     "pic": "assets/img/ch5.jpg"
     }
    ],
-   "nextLabel": "Next lesson:",
-   "next": "choose a solution for a real organization",
+   "own": {
+    "title": "Your answer: is it better?",
+    "store": "M5L4_S1",
+    "none": "You find it in the report you wrote on the practice page."
+   },
+   "home": {
+    "title": "Still to do at home",
+    "text": "Write eight more test cases. About an hour.",
+    "link": "homework",
+    "open": "Open the home practice"
+   },
+   "nextLabel": "Next lesson",
+   "next": "Choose a solution for a real organization. Bring your report.",
+   "words": {
+    "max": 60,
+    "why": "the summary: three habits, the homework and what comes next"
+   },
    "sources": [
     "M5 L4 deck slides 1, 28, 29"
    ]

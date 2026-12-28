@@ -1,11 +1,11 @@
 // EAI M5 L4: this lesson's own screen types (plan approved by Noy, 27 Dec 2026; planning/BOARD.md).
-// One way for every interaction, taken from M4 L5: guide() below. At every moment one line says what to do now, one thing
-// glows, and the strip at the foot says what happened and holds the one button that goes on.
+// One way for every interaction, taken from M4 L5: guide() below. At every moment one line says what to do now, the demo hand
+// shows it on arrival (no glow: Noy, 28 Dec 2026; the class u-live only names the target for the code and the tests), and the strip at the foot says what happened and holds the one button that goes on.
 // Every word comes from content/m5l4.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=8771fab2';
-import { frame } from '../src/templates/stage.js?v=8771fab2';
-import { dragDrop } from '../src/drag.js?v=8771fab2';
-import { icon } from '../src/icons.js?v=8771fab2';
+import { h, reducedMotion } from '../src/util.js?v=3124ec7a';
+import { frame } from '../src/templates/stage.js?v=3124ec7a';
+import { dragDrop } from '../src/drag.js?v=3124ec7a';
+import { icon } from '../src/icons.js?v=3124ec7a';
 
 /* ---------------------------------------------------------------- small helpers (as in M4 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -141,7 +141,7 @@ export const lastDesk = base((s) => [s.rulesTitle, s.rules.map((r) => r.text), s
   const rowsOf = (t) => S.runLabels.map((l, i) => `<div><dt>${esc(l)}</dt><dd>${esc(t.run[i])}</dd></div>`).join('');
   const folder = (i) => {
     const F = $(body, '.dk-f'); F.dataset.open = String(!!st.o[i]);
-    F.innerHTML = st.o[i] ? `<section class="dk-run"><h2>${esc(S.runTitle)}</h2><dl>${rowsOf(T[i])}</dl></section>` : b('o', '', `${ic('folder', 44)}<b>${esc(S.runTitle)}</b><span class="dk-ob">${esc(S.openBtn)}</span>`, 'dk-cl');
+    F.innerHTML = st.o[i] ? `<section class="dk-run"><h2>${esc(S.runTitle)}</h2><dl>${rowsOf(T[i])}</dl></section>` : `<section class="dk-run" data-shut="true"><h2>${esc(S.runTitle)}</h2><dl aria-hidden="true">${S.runLabels.map((l) => `<div><dt>${esc(l)}</dt><dd><i></i></dd></div>`).join('')}</dl>${b('o', '', `${ic('search', 22)}<span>${esc(S.openBtn)}</span>`, 'dk-cl')}</section>`;
   };
   const paint = (fresh) => {
     const i = st.a.length; if (i >= T.length) { over(); return; }
@@ -150,7 +150,7 @@ export const lastDesk = base((s) => [s.rulesTitle, s.rules.map((r) => r.text), s
     $(body, '.dk-pile').dataset.n = String(Math.min(3, T.length - 1 - i));
     P.innerHTML = `${EG(S.example)}<small>${esc(fmt(S.asked, { who: t.who }))}</small><b>${esc(t.ask)}</b><p>${esc(t.reply)}</p>`; P.dataset.i = String(i);
     if (fresh && !reducedMotion()) P.animate([{ opacity: 0, transform: 'translate(10px, 14px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.3,1)' });
-    folder(i); G.now(S.lead, $(body, '.dk-act'), $(body, '.dk-cl'));
+    folder(i); G.now(S.lead, $(body, '.dk-act'));
   };
   const move = (v) => {
     if (busy || ctx.revisit) return; const i = st.a.length; st.a[i] = v; if (!st.o[i]) st.o[i] = 0; save();
@@ -180,9 +180,9 @@ export const testBench = base((s, { opt }) => [s.lamps, s.runLine, opt(s.parts[0
   const S = ctx.screen, lv = pathOf(ctx), X = S.paths?.[lv] || {}, R = X.parts || S.parts;
   const lastFix = (r) => R[r].fixes.findIndex((f) => f.right);
   const [st, save] = state(ctx, { r: 0, pick: null, tried: [] }, { r: R.length - 1, pick: lastFix(R.length - 1), tried: [] });
-  const body = el(`<div class="u u-bench"><section class="be-panel" aria-label="${esc(S.panel)}"><ul>${S.lamps.map((t) => `<li><i><u></u></i><b>${esc(t)}</b><span></span></li>`).join('')}</ul></section><p class="be-run"></p><div class="be-f"></div></div>`);
+  const body = el(`<div class="u u-bench"><p class="be-run"></p><h2 class="be-h">${esc(S.choose)}</h2><div class="be-f"></div><section class="be-panel"><h2>${esc(S.panel)}</h2><ul>${S.lamps.map((t) => `<li><i aria-hidden="true"></i><b>${esc(t)}</b><span></span></li>`).join('')}</ul></section></div>`);
   stage(ctx, 'testBench', body); const G = guide(ctx, body), lamps = $$(body, '.be-panel li'); let busy = false;
-  const light = (i, v) => { const l = lamps[i]; l.dataset.s = v; $(l, 'span').innerHTML = v === 'g' ? `${TICK}${esc(S.pass)}` : v === 'r' ? `${CROSS}${esc(S.fail)}` : v === 'w' ? esc(S.waiting) : esc(S.running); };
+  const light = (i, v) => { const l = lamps[i]; l.dataset.s = v; $(l, 'i').innerHTML = v === 'g' ? TICK : v === 'r' ? CROSS : ''; $(l, 'span').textContent = v === 'g' ? S.pass : v === 'r' ? S.fail : S.running; };
   const show = (list) => [...list].forEach((v, i) => light(i, v));
   const F = () => R[st.r].fixes, isTried = (i) => st.tried.includes(`${st.r}.${i}`);
   const fixes = () => {
@@ -200,7 +200,7 @@ export const testBench = base((s, { opt }) => [s.lamps, s.runLine, opt(s.parts[0
     if (!ctx.revisit && st.r === 0 && !ctx.flags.get('sent')) { ctx.flags.set('sent', 1); ctx.answer({ trackingId: S.tracking[0].id, response: 'abcd'[+v], result: f.right ? 'correct' : 'wrong' }); }
     if (reducedMotion()) { show(f.lamps); result(); return; }
     busy = true; fixes(); G.say(''); G.wait(S.rerun); lamps.forEach((_, i) => light(i, ''));
-    [...f.lamps].forEach((s, i) => later(body, 420 + i * 230, () => light(i, s))); later(body, 420 + 7 * 230 + 250, () => { busy = false; result(); });
+    [...f.lamps].forEach((s, i) => later(body, 420 + i * 230, () => light(i, s))); later(body, 420 + lamps.length * 230 + 250, () => { busy = false; result(); });
   };
   acts(body, { f: pick });
   if (st.pick != null) { show(F()[st.pick].lamps); result(); } else { show(R[st.r].start); fixes(); G.now(st.r ? R[st.r].lead : S.lead, $(body, '.be-f')); }
@@ -234,7 +234,7 @@ export const turnSheet = base((s) => [s.reply, s.turn], (ctx) => {
 const SIDE = {
   reply: (f, on) => `<section class="as-chat"><img src="${esc(f.pic)}" alt=""><div class="as-ph"><p class="as-q"><small>${esc(f.who)}</small>${esc(f.q)}</p><div class="u-sheet as-r">${EG(f.example)}<p>${on ? esc(f.reply).replace(esc(f.wrong), `<mark>${esc(f.wrong)}</mark>`) : esc(f.reply)}</p></div></div>${on ? `<div class="as-rule">${ic('file-text', 30)}<p><small>${esc(f.ruleTitle)}</small>${esc(f.rule)}</p></div>` : ''}</section>`,
   facts: (f, on) => `<section class="as-facts"><h2>${ic('folder', 26)}${esc(f.title)}</h2><ol>${f.facts.filter((x) => on || !x.late).map((x) => `<li${x.late ? ' class="as-late"' : ''}>${ic(x.icon, 28)}<span>${esc(x.text)}</span></li>`).join('')}</ol></section>`,
-  dash: (f, on) => `<section class="as-dash">${EG(f.example)}<header>${ic('chart-line', 24)}<b>${esc(f.title)}</b><span>${esc(f.period)}</span></header><strong>${esc(f.big)}</strong><p>${esc(f.bigLabel)}</p><i><u></u></i><div data-on="${on}"><span>${esc(f.row)}</span><b>${esc(f.zero)}</b></div></section>`,
+  dash: (f, on) => `<section class="as-dash">${EG(f.example)}<header>${ic('chart-line', 24)}<b>${esc(f.title)}</b><span>${esc(f.period)}</span></header><strong>${esc(f.big)}</strong><p>${esc(f.bigLabel)}${on ? `<small>${esc(f.counts)}</small>` : ''}</p><i><u></u></i><div data-on="${on}"><span>${esc(f.row)}</span><b>${esc(f.zero)}</b></div></section>`,
   report: (f, on) => `<section class="u-sheet as-rep"><h2>${esc(f.title)}</h2><table><thead><tr>${f.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${f.rows.map(([k, v]) => `<tr data-e="${!v}"><th scope="row">${esc(k)}</th><td>${v ? esc(v) : on ? `<b>${esc(f.fill)}</b>` : '?'}</td><td></td></tr>`).join('')}</tbody></table></section>`,
 };
 export const askSide = base((s, { opt }) => [s.side.q, s.side.reply, s.side.title, s.side.facts?.map((x) => x.text), s.side.rows?.flat(), s.ask, opt(s.options.map((o) => o.label))], (ctx) => {
@@ -271,7 +271,7 @@ export const verdicts = base((s, { opt }) => [s.bar?.map((x) => x.text), s.sets[
 /* ---------------------------------------------------------------- B3 readRun (scored: the answer is a line of the log) */
 export const readRun = base((s, { opt }) => [s.title, opt(s.log.map((l) => `${l.k} ${l.v}`)), s.questions[0].ask], (ctx) => {
   const S = ctx.screen, Q = S.questions, [st, save] = state(ctx, { i: 0, a: [] }, { a: Q.map((q) => q.right) }); if (ctx.revisit) st.i = 0;
-  const body = el(`<div class="u u-run"><section class="rn-w"><header><i></i><i></i><i></i><b>${esc(S.title)}</b><span>${esc(S.example)}</span></header><div class="rn-l"></div></section><section class="rn-q"></section></div>`);
+  const body = el(`<div class="u u-run"><section class="rn-q"></section><section class="rn-w"><header><i></i><i></i><i></i><b>${esc(S.title)}</b><span>${esc(S.example)}</span></header><div class="rn-l"></div></section></div>`);
   stage(ctx, 'readRun', body); const G = guide(ctx, body);
   const paint = (fresh) => {
     const q = Q[st.i], a = st.a[st.i], on = a != null, last = st.i === Q.length - 1;
@@ -342,7 +342,7 @@ export const pickRows = base((s) => [s.cols, s.sets.map((r) => r.join(' ')), s.t
     $(body, '.pr-t').innerHTML = `<div class="pr-h"><i></i>${S.cols.map((c) => `<span>${esc(c)}</span>`).join('')}</div>${C.map((r) => b('p', r[0], `<i>${st.on.includes(r[0]) ? TICK : ''}</i>${r.map((c) => `<span>${esc(c)}</span>`).join('')}`, 'pr-r', { on: st.on.includes(r[0]), off: fin })).join('')}`;
     const v = avg.toFixed(1); $(body, '.pr-s').innerHTML = `<h2>${esc(S.title)}</h2><div class="pr-w">${WATCH}<p>${esc(S.avg)}<strong>${v}</strong></p></div><p>${esc(S.right)}<strong>${esc(fmt(S.score, { n: ok, total: on.length }))}</strong></p><div class="pr-k">${on.map((r) => `<i data-ok="${r[3] === S.yes}">${r[3] === S.yes ? TICK : CROSS}</i>`).join('')}</div>`; const H = $(body, '.pr-hand'), deg = (x) => `rotate(${x * 12}deg)`; H.style.transform = deg(avg); if (old && !reducedMotion()) H.animate([{ transform: deg(+old) }, { transform: deg(avg) }], { duration: 620, easing: 'cubic-bezier(.3,1.500,.5,1)' }); $(body, '.pr-s').dataset.done = String(fin);
     if (old && old !== v && !reducedMotion()) $(body, '.pr-s strong').animate([{ transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 380, easing: 'ease-out' }); old = v;
-    if (fin) { G.say(S.point); G.end(S.done); return; }
+    if (fin) { G.say(S.point, 'right'); G.end(S.done); return; }
     const lost = need.filter((x) => !st.on.includes(x)); G.say(lost.length ? fmt(S.back, { list: lost.join(', ') }) : '', 'no'); G.now(S.lead, $(body, '.pr-t'));
   };
   acts(body, { p: (v) => { if (ctx.revisit) return; st.on = st.on.includes(v) ? st.on.filter((x) => x !== v) : [...st.on, v]; save(); paint(); $(body, `[data-v="${v}"]`).focus({ preventScroll: true }); } });
@@ -350,11 +350,12 @@ export const pickRows = base((s) => [s.cols, s.sets.map((r) => r.join(' ')), s.t
 });
 
 /* ---------------------------------------------------------------- D3, F2 goPractice ---------------------------------- */
-export const goPractice = base((s) => [s.steps.flatMap((x) => [x.name, x.text]), s.note, s.open], (ctx) => {
-  const S = ctx.screen, from = S.from || 1, body = el(`<div class="u u-go"><section class="go-l"><ol start="${from}">${S.steps.map((x, i) => `<li><b>${from + i}</b><p><strong>${esc(x.name)}</strong>${esc(x.text)}</p></li>`).join('')}</ol></section><section class="go-r"><img src="${esc(S.pic)}" alt=""><div><p>${esc(S.time)}</p>${outLink(ctx, S)}<small>${esc(S.note)}</small></div></section></div>`);
-  stage(ctx, 'goPractice', body); const G = guide(ctx, body); G.strip.remove(); const link = $(body, 'a');
-  link.addEventListener('click', () => { ctx.flags.set('o', 1); G.end(S.done); });
-  if (ctx.revisit || ctx.flags.get('o')) G.end(S.done); else G.now(S.lead, link);
+const page = (S) => `<figure class="pg"><figcaption><i></i><i></i><i></i><b>${esc(S.tab)}</b></figcaption><img src="${esc(S.shot)}" alt=""></figure>`; // a picture of the real page
+export const goPractice = base((s) => [s.steps.flatMap((x) => [x.name, x.text]), s.time, s.note, s.open, s.confirm], (ctx) => {
+  const S = ctx.screen, from = S.from || 1, body = el(`<div class="u u-go"${S.confirm ? ' data-back="true"' : ''}><section class="go-l"><ol start="${from}">${S.steps.map((x, i) => `<li><b>${from + i}</b><p><strong>${esc(x.name)}</strong>${esc(x.text)}</p></li>`).join('')}</ol></section><section class="go-r">${page(S)}${S.confirm ? b('fin', '', `${TICK}${esc(S.confirm)}`, 'u-btn u-main go-b') : ''}${outLink(ctx, S)}<p class="go-n"><b>${esc(S.time)}.</b> ${esc(S.note)}</p></section></div>`);
+  stage(ctx, 'goPractice', body); const G = guide(ctx, body); G.strip.remove(); const link = $(body, 'a'), fin = $(body, '.go-b'), end = () => { ctx.flags.set('o', 1); G.end(S.done); };
+  if (fin) { link.className = 'go-again'; acts(body, { fin: end }); } else link.addEventListener('click', end);
+  if (ctx.revisit || ctx.flags.get('o')) G.end(S.done); else G.now(S.lead, fin || link);
 });
 
 /* ---------------------------------------------------------------- E2 placeFlow (scored, two checks) ------------------ */
@@ -388,7 +389,7 @@ export const flagClaims = base((s, { opt }) => [s.title, opt(s.options.map((o) =
   const body = el('<div class="u u-claims"><section class="u-sheet cl-r"></section><section class="cl-s"></section></div>'); stage(ctx, 'flagClaims', body); const G = guide(ctx, body);
   const paint = (hit = -1) => {
     $(body, '.cl-r').innerHTML = `${EG(S.example)}<h2>${esc(S.title)}</h2>${O.map((o, i) => b('p', i, `<span>${esc(o.label)}</span><i>${ic('flag', 24)}</i>`, 'cl-b', { on: st.m.includes(i), off: !!st.fin, r: st.fin && o.correct ? 'flag' : st.own.includes(i) ? 'wrong' : '' })).join('')}`;
-    $(body, '.cl-s').innerHTML = st.fin ? `<h2>${esc(S.whyTitle)}</h2><ul>${O.filter((o) => o.correct).map((o) => `<li>${ic('flag', 22)}<span>${esc(o.why)}</span></li>`).join('')}</ul>` : `<h2>${esc(S.sideTitle)}</h2><p>${esc(S.side)}</p>`; $(body, '.cl-s').insertAdjacentHTML('afterbegin', `<img src="${esc(S.pic)}" alt="">`);
+    $(body, '.cl-s').innerHTML = st.fin ? `<h2>${esc(S.whyTitle)}</h2><ul>${O.filter((o) => o.correct).map((o) => `<li>${ic('flag', 22)}<span>${esc(o.why)}</span></li>`).join('')}</ul>` : `<h2>${esc(S.sideTitle)}</h2><p>${esc(S.side)}</p>`; if (!st.fin) $(body, '.cl-s h2').insertAdjacentHTML('afterend', `<div class="cl-p"><div aria-hidden="true">${[1, 2, 3, 4, 5].map((n) => `<i>${n}</i>`).join('')}</div><b>${esc(S.proof)}</b></div>`);
     if (st.fin) { G.say(st.ok ? S.rightLine : S.shownLine, st.ok ? 'right' : 'wrong'); G.end(S.done); return; }
     if (st.m.length === 3) { const on = G.say(st.n ? S.lastLine : S.ready, '', [S.check, check]); G.now(S.checkLead, on); return; }
     G.say(hit >= 0 ? fmt(S.retry, { n: hit }) : '', 'no'); G.now(fmt(S.lead, { n: st.m.length }), $(body, '.cl-r'));
@@ -406,41 +407,45 @@ export const flagClaims = base((s, { opt }) => [s.title, opt(s.options.map((o) =
 export const sayIt = base((s) => [s.fields.map((f) => f.label), s.coachTitle, s.wait], (ctx) => {
   const S = ctx.screen, F = S.fields, [st, save] = state(ctx, { sent: 0 }, { sent: 1 });
   const body = el('<div class="u u-say"><section class="sa-f"></section><section class="sa-c"></section></div>'); stage(ctx, 'sayIt', body); const G = guide(ctx, body);
-  const B = F.map((f) => { const x = h('textarea', { rows: '3', maxlength: '200', 'aria-label': f.label, placeholder: f.placeholder }); x.value = got(ctx, f.store); x.addEventListener('input', () => { ctx.store.set(f.store, x.value.trim()); step(); }); x.addEventListener('change', () => { if (x.value.trim()) keep(ctx, f.store, f.trackingId, x.value.trim()); }); $(body, '.sa-f').append(h('label', {}, h('b', {}, f.label), x)); return x; });
+  const B = F.map((f) => { const x = h('textarea', { rows: '3', maxlength: '200', 'aria-label': f.label, placeholder: f.placeholder }); x.value = got(ctx, f.store); x.addEventListener('input', () => { ctx.store.set(f.store, x.value.trim()); marks(); step(); }); x.addEventListener('change', () => { if (x.value.trim()) keep(ctx, f.store, f.trackingId, x.value.trim()); }); $(body, '.sa-f').append(h('label', {}, h('b', {}, f.label, h('em', { class: 'u-sv' }, S.saved)), x)); return x; });
+  const marks = () => F.forEach((f, i) => { $$(body, '.u-sv')[i].dataset.on = String(got(ctx, f.store).length >= 8); });
   const ask = () => { const t = F.map((f) => got(ctx, f.store)).join(' ').toLowerCase(); return (S.asks.find((a) => a.on && a.on.some((w) => t.includes(w))) || S.asks.at(-1)).text; };
-  const coach = (fresh) => { $(body, '.sa-c').innerHTML = `<img src="${esc(S.pic)}" alt=""><h2>${ic('speech', 24)}${esc(S.coachTitle)}</h2>${st.sent ? `<blockquote>${esc(ask())}</blockquote><p>${esc(S.then)}</p>${b('coach', '', esc(S.openCoach), 'u-btn u-main')}` : `<p class="sa-w">${esc(S.wait)}</p>`}`; if (fresh) rise($(body, 'blockquote')); };
+  const coach = (fresh) => { $(body, '.sa-c').innerHTML = `<img src="${esc(S.pic)}" alt=""><h2>${ic('speech', 24)}${esc(S.coachTitle)}</h2>${st.sent ? `<blockquote><small>${esc(S.asked)}</small>${esc(ask())}</blockquote>${b('coach', '', esc(S.openCoach), 'u-btn u-main')}` : `<p class="sa-w">${esc(S.wait)}</p>`}`; if (fresh) rise($(body, 'blockquote')); };
   const step = () => {
     if (st.sent) return; const i = F.findIndex((f) => got(ctx, f.store).length < 8);
     if (i >= 0) { G.say(''); if (document.activeElement !== B[i] || !B[i].classList.contains('u-live')) G.now(S.lead, B[i]); return; }
     if (!$(G.strip, 'button')) { const on = G.say(S.ready, '', [S.send, () => { st.sent = 1; save(); coach(true); G.say(S.point); G.end(S.done); }]); G.now(S.sendLead, on); }
   };
   acts(body, { coach: () => { const l = document.querySelector('.w-coach-launcher'); if (l && l.getAttribute('aria-expanded') !== 'true') l.click(); } });
-  coach(false); if (st.sent) { G.say(S.point); G.end(S.done); } else step();
+  marks(); coach(false); if (st.sent) { G.say(S.point); G.end(S.done); } else step();
 });
 
 /* ---------------------------------------------------------------- F4 twoCases (the path changes it) ------------------ */
 export const twoCases = base((s) => s.sets.flatMap((c) => [c.name, s.forExample, c.example, s.inLabel, s.notLabel]), (ctx) => {
-  const S = ctx.screen, lv = pathOf(ctx), X = S.paths?.[lv] || {}, C = S.sets, body = el(`<div class="u u-two">${C.map((c, i) => `<section data-i="${i}"><h2>${ic(c.icon, 30)}${esc(c.name)}</h2><p class="tw-e"><img src="${esc(c.pic)}" alt=""><small>${esc(X.exLabel || S.forExample)}</small>${esc(X.examples?.[i] || c.example)}</p></section>`).join('')}</div>`);
+  const S = ctx.screen, lv = pathOf(ctx), X = S.paths?.[lv] || {}, C = S.sets, body = el(`<div class="u u-two">${C.map((c, i) => `<section data-i="${i}"><h2>${ic(c.icon, 30)}${esc(c.name)}<em class="u-sv">${esc(S.saved)}</em></h2><p class="tw-e"><img src="${esc(c.pic)}" alt=""><small>${esc(X.exLabel || S.forExample)}</small>${esc(X.examples?.[i] || c.example)}</p></section>`).join('')}</div>`);
   stage(ctx, 'twoCases', body); const G = guide(ctx, body), B = [];
   C.forEach((c, i) => [[S.inLabel, c.stores[0], c.ids[0]], [S.notLabel, c.stores[1], c.ids[1]]].forEach(([l, key, id], k) => {
     const x = h('textarea', { rows: '2', maxlength: '180', 'aria-label': `${c.name}: ${l}`, placeholder: S.placeholder }), start = X.start && !k ? c.example : ''; x.value = got(ctx, key) || (ctx.revisit ? '' : start); x.dataset.start = start;
     x.addEventListener('input', () => { ctx.store.set(key, x.value.trim()); step(); }); x.addEventListener('change', () => { if (x.value.trim()) keep(ctx, key, id, x.value.trim()); }); B.push(x); $$(body, 'section')[i].append(h('label', {}, h('b', {}, l), x));
   }));
   const ok = (x) => x.value.trim().length >= 8 && x.value.trim() !== x.dataset.start;
-  const step = () => { const x = B.find((y) => !ok(y)); if (!x) { G.say(S.point); G.end(S.done); return; } G.say(''); if (document.activeElement !== x || !x.classList.contains('u-live')) G.now(B.indexOf(x) % 2 ? S.notLead : X.lead || S.lead, x); };
-  if (ctx.revisit) { G.say(S.point); G.end(S.done); } else step();
+  const step = () => { $$(body, '.u-sv').forEach((e, i) => { e.dataset.on = String(ok(B[i * 2]) && ok(B[i * 2 + 1])); }); const x = B.find((y) => !ok(y)); if (!x) { G.say(S.point); G.end(S.done); return; } G.say(''); if (document.activeElement !== x || !x.classList.contains('u-live')) G.now(B.indexOf(x) % 2 ? S.notLead : X.lead || S.lead, x); };
+  if (ctx.revisit) { step(); G.say(S.point); G.end(S.done); } else step();
 });
 
 /* ---------------------------------------------------------------- F5 packCases --------------------------------------- */
-export const packCases = base((s) => [s.slots, s.title, s.line, s.copy, s.open], (ctx) => {
+// five steps in order; the two that happen here carry their button
+export const packCases = base((s) => [s.steps.flatMap((x) => [x.name, x.text]), s.title, s.copy, s.open], (ctx) => {
   const S = ctx.screen, text = () => S.sets.map((c, i) => `${S.word} ${i + 1}: ${c.name}\n${S.inLabel}: ${got(ctx, c.stores[0]) || S.none}\n${S.notLabel}: ${got(ctx, c.stores[1]) || S.none}`).join('\n\n');
-  const body = el(`<div class="u u-pack"><section class="u-sheet pk-g"><ol>${S.slots.map((t, i) => `<li data-on="${i < 2}"><b>${i + 1}</b><span>${esc(t)}</span>${i < 2 ? TICK : ''}</li>`).join('')}</ol><p>${ic('file-text', 26)}<span>${esc(S.each)}</span></p></section><section class="pk-r"><h2>${esc(S.title)}</h2><p>${esc(S.line)}</p>${b('copy', '', esc(S.copy), 'u-btn u-main')}${outLink(ctx, S)}<small>${esc(S.note)}</small></section></div>`);
+  const act = { copy: () => b('copy', '', esc(S.copy), 'u-btn'), open: () => outLink(ctx, S) };
+  const body = el(`<div class="u u-go u-home"><section class="go-l"><ol>${S.steps.map((x, i) => `<li><b>${i + 1}</b><p><strong>${esc(x.name)}</strong>${esc(x.text || '')}</p>${x.act ? act[x.act]() : ''}</li>`).join('')}</ol></section><section class="go-r">${page(S)}<div class="pk-c"><h2>${esc(S.title)}</h2><ul>${S.sets.map((c) => `<li>${got(ctx, c.stores[0]) ? TICK : ic('write', 24)}<span><b>${esc(c.name)}</b><small>${esc(((t) => (t.length > 38 ? `${t.slice(0, 36).trim()}…` : t))(got(ctx, c.stores[0]) || S.none))}</small></span></li>`).join('')}</ul></div></section></div>`);
   stage(ctx, 'packCases', body); const G = guide(ctx, body); G.strip.remove(); const link = $(body, 'a'), copy = $(body, '[data-do="copy"]'), turn = (on) => { copy.classList.toggle('u-main', !on); link.classList.toggle('u-main', on); }; turn(!!(ctx.revisit || ctx.flags.get('o')));
+  link.firstChild.textContent = S.openShort; $(link, '.w-sr-only').textContent = ` ${S.open.replace(S.openShort, '').trim()} (${ctx.ui.newTabNote})`;
   acts(body, { copy: (v, x) => { copyText(text(), x, S.copied); turn(true); if (!ctx.flags.get('o') && !ctx.revisit) G.now(S.openLead, link); } }); link.addEventListener('click', () => { ctx.flags.set('o', 1); G.end(S.done); });
   if (ctx.revisit || ctx.flags.get('o')) G.end(S.done); else G.now(S.lead, copy);
 });
 
 /* ---------------------------------------------------------------- F6 closeThree -------------------------------------- */
-export const closeThree = base((s) => [s.habits.map((x) => x.text), s.next], (ctx) => {
-  const S = ctx.screen; stage(ctx, 'closeThree', el(`<div class="u u-close"><ol>${S.habits.map((x) => `<li><img src="${esc(x.pic)}" alt=""><b>${esc(x.text)}</b></li>`).join('')}</ol><p><span>${esc(S.nextLabel)}</span> <b>${esc(S.next)}</b></p></div>`)); $(ctx.zones.main, '.w-head-action')?.remove();
+export const closeThree = base((s) => [s.habits.map((x) => x.text), s.own.title, s.home.title, s.home.text, s.next], (ctx) => {
+  const S = ctx.screen, own = got(ctx, S.own.store); stage(ctx, 'closeThree', el(`<div class="u u-close"><ol>${S.habits.map((x) => `<li><img src="${esc(x.pic)}" alt=""><b>${esc(x.text)}</b></li>`).join('')}</ol><div class="cz"><section><h2>${ic('speech', 24)}${esc(S.own.title)}</h2><p>${own ? `“${esc(own)}”` : esc(S.own.none)}</p></section><section><h2>${ic('file-check', 24)}${esc(S.home.title)}</h2><p>${esc(S.home.text)}</p>${outLink(ctx, S.home).replace('u-btn u-main', 'cz-a')}</section><section><h2>${ic('arrow-right', 24)}${esc(S.nextLabel)}</h2><p>${esc(S.next)}</p></section></div></div>`)); $(ctx.zones.main, '.w-head-action')?.remove();
 });

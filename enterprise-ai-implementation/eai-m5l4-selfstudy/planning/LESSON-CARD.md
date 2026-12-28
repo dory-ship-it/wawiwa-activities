@@ -1,14 +1,14 @@
 # Lesson card: M5L4 "Monitoring & Evaluation of Agent Outputs"
 
 Enterprise AI Implementation Specialist, Module 5. Kit 0.3.36, profile eai. Content content/m5l4.json.
-Written by tools/lesson-card.mjs (2026-12-27); the next lesson reads this card instead of the content.
+Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card instead of the content.
 
 ## Chapters and screens
 
 - **Opening** (photo o1-course-cover.jpg)
   - O1 title: Monitoring & Evaluation of Agent Outputs
   - O2 moduleMap: Today you test the two solutions you built
-  - O3 turnSheet: Would you send this reply? Look behind it first
+  - O3 turnSheet: The reply looks good. What really happened?
   - O4 deliverable: You leave with a report and ten test cases
 - **Expect first** (photo ch1.jpg)
   - W1 opener: Write what you expect first
@@ -21,7 +21,7 @@ Written by tools/lesson-card.mjs (2026-12-27); the next lesson reads this card i
   - B2V video: Watch: one answer, two roads
   - B3 readRun.pair: Find each answer in the run [scored 3]
   - B4 openFour.pair: Where can you find the run?
-  - B5 askSide.pair: What does this 100% tell you? [scored 1]
+  - B5 askSide.pair: 100% success. Did the employees get help? [scored 1]
 - **Must pass** (photo ch3.jpg)
   - W3 opener: Some checks must always pass
   - C1 lastDesk.pair: You are the last check before a reply goes out
@@ -32,20 +32,20 @@ Written by tools/lesson-card.mjs (2026-12-27); the next lesson reads this card i
   - W4 opener: Know where you started
   - D1 pickRows: Keep only the cases you will run again
   - D2 askSide.pair: Two rows were never checked. What goes under Before?
-  - D3 goPractice: Now test your own two solutions
+  - D3 goPractice: Practice: test your own two solutions
 - **One fix** (photo ch5.jpg)
   - W5 opener: Fix one thing at a time
   - E1V video: Watch: change one thing
   - E2 placeFlow.fields: Drag each failure to the place that broke [scored 1]
-  - E3 testBench.pair: Make all seven cases pass, one change at a time
+  - E3 testBench.pair: One case fails. Which one change repairs it?
 - **Your report** (photo ch6.jpg)
   - W6 opener: Your report
   - F1 flagClaims: Flag three claims the tests do not support [scored 1]
-  - F2 goPractice: Fix one thing, then write your report
+  - F2 goPractice: Continue your practice: one fix, then your report
   - F3 sayIt: Is your solution better? Answer honestly
   - F4 twoCases: Now try to break your own solution
-  - F5 packCases: Two cases done. Eight to go
-  - F6 closeThree: A successful demo is not evidence. Checked cases are
+  - F5 packCases: Your home practice: ten test cases
+  - F6 closeThree: What you take with you today
   - R1 result: You got {x} of {n} right
   - END end: Lesson complete
 
@@ -68,4 +68,4 @@ Scored items: 13; pass mark 70.
 - **Terms as taught:** run, expected result, must not, result and path, must-pass check, key case (three runs), Before, right first time, one fix at a time, run the past cases again, adversarial case.
 - **Films:** one answer, two roads (same reply, two different runs); change one thing (rewriting the prompt breaks passed cases, one change does not).
 - **Handed in:** on the class practice page, the tests and the report; on the home practice page, ten cases.
-- **The next lesson should not repeat:** the 100% dashboard that resolved nothing, the sealed expected result, the seven lights that go out when too much changes.
+- **The next lesson should not repeat:** the 100% dashboard that resolved nothing, the sealed expected result, the six cases that run again after each fix.

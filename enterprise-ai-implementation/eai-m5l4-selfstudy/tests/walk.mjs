@@ -33,8 +33,8 @@ for (const id of C.lesson.slice) {
   else if (S[id].template === 'goPractice' || S[id].template === 'packCases') {
     const links = await page.evaluate(() => { const a = [...document.querySelectorAll('.w-main a[href]')]; a.forEach((x) => x.addEventListener('click', (e) => e.preventDefault(), { capture: true })); return a.map((x) => [x.href, x.target, x.rel]); });
     expect(links.length && links.every(([h, t, r]) => h === C.links[S[id].link] && t === '_blank' && /noopener/.test(r)), `${id}: the link opens ${links[0]?.[0]} in a new tab`);
-    if (id === 'F5') await page.evaluate(() => [...document.querySelectorAll('.w-main button')].find((b) => /Copy my two/.test(b.textContent))?.click());
-    await sleep(300); await page.evaluate(() => document.querySelector('.w-main a[href]').click());
+    if (id === 'F5') await page.evaluate(() => document.querySelector('.w-main [data-do="copy"]').click());
+    await sleep(300); await page.evaluate(() => (document.querySelector('.w-main .go-b') || document.querySelector('.w-main a[href]')).click());
   } else if (typeof plan[id] === 'string') await state(id, plan[id]); else await plan[id]();
   await page.waitForFunction(() => document.querySelector('.w-next').dataset.locked === 'false', { timeout: 8000 }).catch(() => {});
   expect(!(await locked()), `${id}: done, Next opens`);
