@@ -880,7 +880,7 @@
       "title": "Search answers, social interrupts",
       "showTitle": false,
       "media": {
-        "src": "assets/video/v1.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1258280697/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=afed1c9fbb8c81d4a453f46d65e8cb3511906d7f1e9c450a926f581bfb94d729",
         "poster": "assets/video/v1-poster.jpg",
         "captions": [
           {
@@ -893,7 +893,8 @@
         "length": "1:57",
         "temp": false,
         "captionPlaces": [],
-        "cues": "assets/video/v1.cues.json"
+        "cues": "assets/video/v1.cues.json",
+        "vimeo": 1258280697
       },
       "advance": "after-video-end",
       "stops": [
@@ -2142,7 +2143,7 @@
       "title": "One code, two jobs",
       "showTitle": false,
       "media": {
-        "src": "assets/video/v2.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1258280699/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=5982201d670a2128711fd466f5a8bd972c5d9204f9baa74f0d844333fbca4653",
         "poster": "assets/video/v2-poster.jpg",
         "captions": [
           {
@@ -2155,7 +2156,8 @@
         "length": "2:00",
         "temp": false,
         "captionPlaces": [],
-        "cues": "assets/video/v2.cues.json"
+        "cues": "assets/video/v2.cues.json",
+        "vimeo": 1258280699
       },
       "advance": "after-video-end",
       "stops": [
