@@ -35,13 +35,12 @@
 .ap-ok { display: flex; align-items: center; gap: 8px; padding: 9px 14px !important; border-radius: 8px; background: var(--m5-p-ok); color: var(--m5-p-deep); font: 500 17px/1.25 var(--rob); } .ap-ok svg { width: 20px; height: 20px; }
 
 /* ---------- one way for every interaction (Noy, 27 Dec 2026) ----------
-   the head's line says what to do now (a hand, then a tick when done); one thing glows; the strip says what happened */
-.w-main:has(.u) .w-head-action.w-head-action { position: relative; max-width: none; padding-left: 38px; font: 700 21px/1.35 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; }
+   the head's line says what to do now (a tick when done; no fixed hand beside it, Noy, 28 Dec 2026); one thing glows; the strip says what happened */
+.w-main:has(.u) .w-head-action.w-head-action { position: relative; max-width: none; padding-left: 0; font: 700 21px/1.35 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; }
 .w-stage[data-ground="darkblur"] .w-main:has(.u):is([data-frame]) > .w-head .w-head-action { color: var(--wl-white); }
-.w-main:has(.u) .w-head-action::before { content: ""; position: absolute; left: 0; top: 0; width: 28px; height: 28px; background: var(--wl-teal-ink); -webkit-mask: var(--go) center / contain no-repeat; mask: var(--go) center / contain no-repeat;
-  --go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 12V4.500a1.500 1.500 0 0 1 3 0V11l.5-.1V9.500a1.400 1.400 0 0 1 2.800 0v1.700a1.400 1.400 0 0 1 2.600.6v.7a1.300 1.300 0 0 1 2.300.8V16c0 3.500-2.200 6-5.700 6-3 0-4.400-1.300-5.800-3.600l-2.900-4.600c-.9-1.500 1-2.700 2.100-1.500z'/%3E%3C/svg%3E"); }
-.w-main:has(.u) .w-head-action[data-done="true"]::before { --go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round' d='m4 12.500 5 5L20 6.500'/%3E%3C/svg%3E"); }
-.w-stage[data-ground="darkblur"] .w-main:has(.u) .w-head-action::before { background: var(--wl-turquoise); }
+.w-main:has(.u) .w-head-action.w-head-action[data-done="true"] { padding-left: 38px; }
+.w-main:has(.u) .w-head-action[data-done="true"]::before { content: ""; position: absolute; left: 0; top: 0; width: 28px; height: 28px; background: var(--wl-teal-ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round' d='m4 12.500 5 5L20 6.500'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round' d='m4 12.500 5 5L20 6.500'/%3E%3C/svg%3E") center / contain no-repeat; }
+.w-stage[data-ground="darkblur"] .w-main:has(.u) .w-head-action[data-done="true"]::before { background: var(--wl-turquoise); }
 .u:focus { outline: 0; }
 .u-res { display: flex; align-items: center; justify-content: space-between; gap: 20px; box-sizing: border-box; min-height: 54px; margin-top: 12px; padding: 4px 6px 4px 20px; border-radius: 10px; border-left: 7px solid var(--wl-teal); background: var(--wl-white); box-shadow: var(--u-shadow); color: var(--wl-ink); font: 600 19px/1.3 var(--wl-font-ui); } .u-res[data-on="false"] { visibility: hidden; }
 .u-res[data-k="right"] { background: var(--wl-correct-bg); border-color: var(--wl-teal-ink); } .u-res[data-k="right"] b { color: var(--wl-teal-ink); } .u-res[data-k="wrong"] { border-color: var(--wl-error); } .u-res[data-k="wrong"] b { color: var(--wl-error); } .u-res[data-k="no"] { border-color: var(--m5-hi-line); }
@@ -266,8 +265,7 @@
 
 .lc-q { position: relative; } .lc-own { position: absolute; right: 14px; top: 13px; margin: 0; }
 
-/* ---------- the kit's own hand, everywhere; B3: connect with lines (Noy, 27 Dec 2026) ---------- */
-.w-main:has(.u) .w-head-action:not([data-done="true"])::before, .w-stage[data-ground="darkblur"] .w-main:has(.u) .w-head-action:not([data-done="true"])::before { left: -3px; top: -4px; width: 36px; height: 36px; -webkit-mask: none; mask: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' stroke='%2316293A' stroke-width='1.500' stroke-linejoin='round' d='M9 11V4.6a1.6 1.6 0 0 1 3.2 0V10m0-1.2a1.6 1.6 0 0 1 3.2 0V10m0-.6a1.6 1.6 0 0 1 3.2 0v1.2m0 0a1.4 1.4 0 0 1 2.8 0V15a6.3 6.3 0 0 1-6.3 6.3h-1.8a6.3 6.3 0 0 1-4.9-2.3L4.4 15.4a1.5 1.5 0 0 1 2.3-2L9 15.5V11'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
+/* ---------- B3: connect with lines (Noy, 27 Dec 2026) ---------- */
 .w-main:has(.u) .w-head { position: relative; } .w-main .w-head .u-how { position: absolute; right: 0; bottom: -4px; background: var(--wl-white); color: var(--wl-navy); }
 .ti-d.w-dragging { transform: none !important; rotate: none; z-index: 4; } .ti-x .ti-n { position: relative; }
 .ti-o { position: absolute; right: -16px; top: 50%; z-index: 3; width: 26px; height: 26px; margin-top: -13px; box-sizing: border-box; border: 5px solid var(--wl-navy); border-radius: 50%; background: var(--wl-white); } .ti-o[data-on="true"] { background: var(--wl-turquoise); }
