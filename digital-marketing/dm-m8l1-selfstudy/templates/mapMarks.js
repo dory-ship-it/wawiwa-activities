@@ -4,9 +4,9 @@
 // One graded multiple choice (letters in content order; screen.options mirror the spots for the check's key).
 // Content: lead, map { src, alt, width, height }, spots [{ id, name, x, y (pin, map units), correct, why }], card { title, lines },
 // pick, countLabel, lockedLabel, retry, feedbackCorrect. Look: lesson.css, m8-mm.
-import { h, fmt } from '../src/util.js?v=77821c77';
-import { checkButton } from '../src/templates/decision.js?v=77821c77';
-import { spot } from './hand.js?v=77821c77';
+import { h, fmt } from '../src/util.js?v=bb734da1';
+import { checkButton } from '../src/templates/decision.js?v=bb734da1';
+import { spot } from './hand.js?v=bb734da1';
 
 export const mapMarks = {
   mount(ctx) {
@@ -47,7 +47,7 @@ export const mapMarks = {
       marked.filter((id) => !wrong.includes(id)).forEach((id) => { spots.find((x) => x.s.id === id).b.dataset.state = 'right'; });
       if (wrong.length && checks < 2) {
         marked = marked.filter((id) => !wrong.includes(id));
-        ctx.triesLeft?.();
+        ctx.secondTry?.();
         zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.retry });
         paint(); return;
       }

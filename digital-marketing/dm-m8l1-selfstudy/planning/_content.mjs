@@ -14,12 +14,12 @@ const shot = (file, alt, of) => ({ src: I + file, alt, temp: false, position: '0
 /* ---------------- opening ---------------- */
 add('O1', 'ch1', 'title', { step: { verb: 'Start' }, presentation: true, instruction: 'Paid Social Foundations', kicker: 'Module 8 · Lesson 1', sub: 'What to prepare before you pay for a single ad', quote: '“On Google the customer is looking for you. On social, you go looking for them.”', start: 'startLesson', layout: 'title', sources: src(1), coach: coach('hello', 'Have your Facebook page from Module 7 and your market map open. You work on your own business today.') });
 add('O2', 'ch1', 'moduleMap', { step: { verb: 'Start' }, presentation: true, eyebrow: 'Where you are', instruction: 'Today you build a launch pack', line: 'Everything before a paid ad. Click a lesson to see more.', cue: false, layout: 'wide', ground: dots, stations: [
-  { id: 'l1', n: '01', kicker: 'Launch pack', status: 'today', open: true, format: 'Self-study', text: 'Today: a page that is ready, one audience, a first budget and a competitor sheet.' },
-  { id: 'l2', n: '02', kicker: 'Meta Ads', status: 'next', text: 'Next: the accounts, their security, and the goal of a campaign.' },
-  { id: 'l3', n: '03', kicker: 'Audiences', status: 'next', text: 'Later: today’s audience card, built in Ads Manager.' },
-  { id: 'l4', n: '04', kicker: 'Ads and copy', status: 'next', text: 'Later: your ads, written from today’s competitor sheet.' },
-  { id: 'l5', n: '05', kicker: 'The pixel', status: 'next', text: 'Later: the pixel goes on your own site.' },
-  { id: 'l6', n: '06', kicker: 'Reports', status: 'next', text: 'Later: A/B tests, and what the reports tell you.' },
+  { id: 'l1', n: '01', kicker: 'Launch pack', status: 'today', open: true, format: 'Self-study', text: 'A page that is ready, one audience, a first budget and a competitor sheet.' },
+  { id: 'l2', n: '02', kicker: 'Meta Ads', status: 'next', text: 'The accounts, their security, and the goal of a campaign.' },
+  { id: 'l3', n: '03', kicker: 'Audiences', status: 'next', text: 'Today’s audience card, built in Ads Manager.' },
+  { id: 'l4', n: '04', kicker: 'Ads and copy', status: 'next', text: 'Your ads, written from today’s competitor sheet.' },
+  { id: 'l5', n: '05', kicker: 'The pixel', status: 'next', text: 'The pixel goes on your own site.' },
+  { id: 'l6', n: '06', kicker: 'Reports', status: 'next', text: 'A/B tests, and what the reports tell you.' },
   { id: 'l7', n: '07', kicker: 'Other platforms', status: 'next', text: 'Lessons 7 to 9: TikTok, LinkedIn, and one shared plan.' }], sources: src(51), coach: coach('hello', 'I am here on every screen. Ask me when something is not clear.') });
 add('O3', 'ch1', 'openTable', { step: { verb: 'Explore' }, instruction: 'Where your launch pack fits', lead: 'Open each column to see where today’s work goes.', ground: dark, columns: [
   { id: 'have', n: 1, name: 'You already have', open: true, lines: [{ lead: 'Module 2:', text: 'your market map and persona' }, { lead: 'Module 3:', text: 'your landing page' }, { lead: 'Module 6:', text: 'paid search, and a way to set a budget' }, { lead: 'Module 7:', text: 'your Facebook page and your Gantt' }] },
@@ -168,8 +168,7 @@ c.chapters = C.map(([id, n, title, photo]) => ({ id, n, title, photo, minutes: [
 c.lesson.slice = S.map((s) => s.id); c.lesson.contentVersion = 'Whole lesson, 28 Dec 2026'; c.lesson.ownTypesSeen = 'Noy, 28 Dec 2026';
 const base = 'https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/';
 c.links = { workbook: base + 'dm-m8l1-class/', homework: base + 'dm-m8l1-home/' };
-c.ui.score = { ...(c.ui.score || {}), counts: '', partOne: '', part: '' }; // (Noy, 28 Dec 2026: the word "Counts" goes; kit 0.3.37 drops it by itself)
-c.ui.header = 'Lesson 1 · Paid Social Foundations'; c.ui.menu.kicker = 'Module 8 · Lesson 1'; c.ui.moduleMap.label = 'Module 8';
+delete c.ui.score; c.ui.header = 'Lesson 1 · Paid Social Foundations'; c.ui.menu.kicker = 'Module 8 · Lesson 1'; c.ui.moduleMap.label = 'Module 8';
 Object.assign(c.ui.footer.locked, { goals: 'Next, locked until you open all six goals', openTable: 'Next, locked until you open every column', stepper: 'Next, locked until you open all five steps', quizFigure: 'Next, locked until all four questions are answered' });
 Object.assign(c.ui.footer.need, { goals: 'Open all six goals to continue.', openTable: 'Open every column to continue.' });
 for (const k of ['clickScene', 'searchTabs', 'factFlags', 'rowTable', 'gameStage', 'gridLooks', 'gridPost', 'reelGame', 'searchFix', 'phoneTour', 'turnCards', 'tagPick', 'ganttGrow', 'quiz']) delete c.ui.footer.locked[k];

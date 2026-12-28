@@ -1,7 +1,7 @@
 // DM M8 L1: every phone screen of this lesson looks like one iPhone (Noy, 28 Dec 2026): the metal edge, the side buttons, the island,
 // the status bar and the home line. iphone(content, { cls, time }) returns { el, set({ time, bar, ink, foot }) }: bar and ink are the
 // colours behind and of the status bar, so a picture of an app runs on into it; foot is the colour under it. Its width is --w (lesson.css, m8-ip).
-import { h } from '../src/util.js?v=77821c77';
+import { h } from '../src/util.js?v=bb734da1';
 
 const NS = 'http://www.w3.org/2000/svg';
 // the frame, the status bar and its icons are DM M7 L3's (its templates/iphone.js), so the phones look the same in both lessons; here they grow with --w

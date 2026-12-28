@@ -5,10 +5,10 @@
 // Content: lead, library { url, name, results, status }, ads [{ img, text, since, kind, play }], versions (the line on an ad with several
 // versions), file, head [], rows [{ cells [] }], open { name, cells [{ options [3], correct (index) }] }, pickLabel, lockedLabel, retry,
 // feedbackCorrect, keyLine. Look: lesson.css, m8-rf.
-import { h, fmt } from '../src/util.js?v=77821c77';
-import { icon } from '../src/icons.js?v=77821c77';
-import { checkButton } from '../src/templates/decision.js?v=77821c77';
-import { spot } from './hand.js?v=77821c77';
+import { h, fmt } from '../src/util.js?v=bb734da1';
+import { icon } from '../src/icons.js?v=bb734da1';
+import { checkButton } from '../src/templates/decision.js?v=bb734da1';
+import { spot } from './hand.js?v=bb734da1';
 
 export const rowFill = {
   mount(ctx) {
@@ -43,7 +43,7 @@ export const rowFill = {
       checks += 1;
       const wrong = O.map((c, i) => i).filter((i) => pick[i] !== c0(i));
       O.forEach((c, i) => { if (!wrong.includes(i)) locked[i] = true; });
-      if (wrong.length && checks < 2) { wrong.forEach((i) => { pick[i] = -1; }); ctx.triesLeft?.(); paint(); zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: wrong.slice(0, 2).map((i) => O[i].why).join(' ') }); return; }
+      if (wrong.length && checks < 2) { wrong.forEach((i) => { pick[i] = -1; }); ctx.secondTry?.(); paint(); zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: wrong.slice(0, 2).map((i) => O[i].why).join(' ') }); return; }
       const r = response(); wrong.forEach((i) => { pick[i] = c0(i); }); finish(!wrong.length, r);
     }
     const c0 = (i) => O[i].correct;

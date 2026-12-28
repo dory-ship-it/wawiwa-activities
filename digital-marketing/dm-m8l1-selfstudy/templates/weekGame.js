@@ -4,9 +4,9 @@
 // Content: context, instruction, lead, goal (50), client { name, img }, days [{ cost, leads, say [] }], quiet (from this day on the
 // rest of the week runs by itself), labels { count, day, leave, edit, restart, other, learning, again, learned }, edited { instruction,
 // lead, say [], line }, final { instruction, lead, say [], line, both }. Look: lesson.css, m8-wg.
-import { h, fmt, reducedMotion } from '../src/util.js?v=77821c77';
-import { spot } from './hand.js?v=77821c77';
-import { iphone } from './iphone.js?v=77821c77';
+import { h, fmt, reducedMotion } from '../src/util.js?v=bb734da1';
+import { spot } from './hand.js?v=bb734da1';
+import { iphone } from './iphone.js?v=bb734da1';
 
 export const weekGame = {
   mount(ctx) {

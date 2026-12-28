@@ -3,8 +3,8 @@
 // of the picture. All three: the key line, Next. Not tracked.
 // Content: lead, picture { src, alt }, shapes [{ id, ratio, name, size, use, x (left of the crop, percent of the photo), w, y, h, line }],
 // source, keyLine, needLabel. Look: lesson.css, m8-sc.
-import { h, reducedMotion } from '../src/util.js?v=77821c77';
-import { spot } from './hand.js?v=77821c77';
+import { h, reducedMotion } from '../src/util.js?v=bb734da1';
+import { spot } from './hand.js?v=bb734da1';
 
 export const shapeCrop = {
   mount(ctx) {

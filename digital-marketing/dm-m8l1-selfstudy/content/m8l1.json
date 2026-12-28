@@ -398,11 +398,6 @@
       "mute": "Mute sounds",
       "unmute": "Sound on",
       "$comment": "pilotCopy (Noy, 26 Nov 2026): the bar's sound button on a screen with a sound effect (the CALL ring). Its name is \"mute\" with aria-pressed; the tooltip says what a click does now."
-    },
-    "score": {
-      "counts": "",
-      "partOne": "",
-      "part": ""
     }
   },
   "links": {
@@ -625,42 +620,42 @@
           "status": "today",
           "open": true,
           "format": "Self-study",
-          "text": "Today: a page that is ready, one audience, a first budget and a competitor sheet."
+          "text": "A page that is ready, one audience, a first budget and a competitor sheet."
         },
         {
           "id": "l2",
           "n": "02",
           "kicker": "Meta Ads",
           "status": "next",
-          "text": "Next: the accounts, their security, and the goal of a campaign."
+          "text": "The accounts, their security, and the goal of a campaign."
         },
         {
           "id": "l3",
           "n": "03",
           "kicker": "Audiences",
           "status": "next",
-          "text": "Later: today’s audience card, built in Ads Manager."
+          "text": "Today’s audience card, built in Ads Manager."
         },
         {
           "id": "l4",
           "n": "04",
           "kicker": "Ads and copy",
           "status": "next",
-          "text": "Later: your ads, written from today’s competitor sheet."
+          "text": "Your ads, written from today’s competitor sheet."
         },
         {
           "id": "l5",
           "n": "05",
           "kicker": "The pixel",
           "status": "next",
-          "text": "Later: the pixel goes on your own site."
+          "text": "The pixel goes on your own site."
         },
         {
           "id": "l6",
           "n": "06",
           "kicker": "Reports",
           "status": "next",
-          "text": "Later: A/B tests, and what the reports tell you."
+          "text": "A/B tests, and what the reports tell you."
         },
         {
           "id": "l7",
