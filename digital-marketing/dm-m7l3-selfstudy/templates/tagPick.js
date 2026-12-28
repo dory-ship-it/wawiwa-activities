@@ -4,11 +4,11 @@
 // Right = every chosen tag is a right one (none is right too). Tracking: one choice, the FINAL tags as letters ("a,c").
 // Content: post { photo, position, alt, name, caption, label }, options [{ id, label, correct, none, feedback }], max, trayLabel,
 // countLabel, checkLabel, lockedLabel, retry, feedbackCorrect, feedbackShown. Look: lesson.css, m7-tp.
-import { h, fmt } from '../src/util.js?v=b6fa0daa';
-import { letter } from '../src/tracking/index.js?v=b6fa0daa';
-import { checkButton } from '../src/templates/decision.js?v=b6fa0daa';
+import { h, fmt } from '../src/util.js?v=70cdebb1';
+import { letter } from '../src/tracking/index.js?v=70cdebb1';
+import { checkButton } from '../src/templates/decision.js?v=70cdebb1';
 
-import { img } from './phoneViews.js?v=b6fa0daa';
+import { img } from './phoneViews.js?v=70cdebb1';
 
 export const tagPick = {
   mount(ctx) {
@@ -47,7 +47,7 @@ export const tagPick = {
       const bad = chips.filter((c) => on.has(c.t.id) && !c.t.correct && !c.t.none);
       if (bad.length && checks < 2) {
         bad.forEach((c) => { on.delete(c.t.id); c.b.dataset.state = 'out'; c.b.setAttribute('aria-disabled', 'true'); c.why.hidden = false; });
-        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.retry });
+        ctx.triesLeft?.(); zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.retry });
         sync();
         chips.find((c) => !c.b.dataset.state)?.b.focus({ preventScroll: true });
         return;

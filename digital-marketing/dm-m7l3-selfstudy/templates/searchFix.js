@@ -5,10 +5,10 @@
 // Content: context, instruction, lead, search { query, results [{ name, handle, tone }], hit, missing, found }, slots [{ id, label,
 // accept [chip ids] , answer (chip id shown at the end), why }], chips [{ id, n, text, why }], copy { slots, chips, left, left1, need,
 // check, empty }, feedbackCorrect, hint. Model: DM M6 L2 factFlags. Look: lesson.css, m7-sf.
-import { h, fmt, reducedMotion } from '../src/util.js?v=b6fa0daa';
-import { icon } from '../src/icons.js?v=b6fa0daa';
-import { dragDrop } from '../src/drag.js?v=b6fa0daa';
-import { checkButton } from '../src/templates/decision.js?v=b6fa0daa';
+import { h, fmt, reducedMotion } from '../src/util.js?v=70cdebb1';
+import { icon } from '../src/icons.js?v=70cdebb1';
+import { dragDrop } from '../src/drag.js?v=70cdebb1';
+import { checkButton } from '../src/templates/decision.js?v=70cdebb1';
 
 export const searchFix = {
   mount(ctx) {
@@ -70,7 +70,7 @@ export const searchFix = {
         const first = chip(at[wrong[0].id]), why = `“${first.text}”: ${first.why}`; // the line it is about, by name
         wrong.forEach((s) => { delete at[s.id]; });
         paint();
-        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: why });
+        ctx.triesLeft?.(); zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: why });
         cards.find((c) => c.dataset.used !== 'true').focus({ preventScroll: true });
         return;
       }

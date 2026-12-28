@@ -78,7 +78,22 @@ const measure = (page) => page.evaluate(() => {
     const a = boxOf(blocks[i]), b = boxOf(blocks[j]);
     if (blocks[i].contains(blocks[j]) || blocks[j].contains(blocks[i])) continue;
     const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    // (kit 0.3.36: the score line may stand whole inside a tall panel's or the film screen's empty corner: 1c tests it there)
+    const within = (p, q) => p.left >= q.left - 1 && p.right <= q.right + 1 && p.top >= q.top - 1 && p.bottom <= q.bottom + 1;
+    if ((blocks[i].matches('.w-score-line') && within(a, b)) || (blocks[j].matches('.w-score-line') && within(b, a))) continue;
     if (w > 4 * k && h > 0.5 * k) out.push(`overlap: ${name(blocks[i])} / ${name(blocks[j])}`); // (DM: any vertical overlap counts; S06's closing card once sat 3 px on the cards)
+  }
+  // 1c. (kit 0.3.36) the score line never lies on words, a picture or a control
+  const line = main.querySelector('.w-score-line');
+  if (line && vis(line)) {
+    const L = line.getBoundingClientRect(), hits = (r) => r.width > 0 && Math.min(L.right, r.right) - Math.max(L.left, r.left) > 2 * k && Math.min(L.bottom, r.bottom) - Math.max(L.top, r.top) > 2 * k;
+    const words = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+    for (let n = words.nextNode(); n; n = words.nextNode()) {
+      if (!n.nodeValue.trim() || line.contains(n) || !vis(n.parentElement)) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      if ([...rg.getClientRects()].some(hits)) out.push(`score line over "${n.nodeValue.trim().slice(0, 30)}"`);
+    }
+    for (const el of main.querySelectorAll('button, select, input, textarea, a[href], video')) if (vis(el) && hits(el.getBoundingClientRect())) out.push(`score line over ${name(el)}`);
   }
   // (the video player's box is full width, its film sits between Previous and Next: skip the box)
   for (const el of [...main.children].filter((e) => vis(e) && !e.matches('.w-player'))) {

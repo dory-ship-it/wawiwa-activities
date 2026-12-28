@@ -5,8 +5,8 @@
 // viewers (count), length (seconds), moments [{ id: opening | text | clip | caption, label, at (seconds), leave [viewer
 // indexes], title, options [{ id, label, correct, reply }], fixed }], captions { bad, good }, labels { play, again, watching,
 // end }, final { stay [gone indexes], send [indexes], title, line }. Look: lesson.css, m7-rg.
-import { h, fmt, reducedMotion } from '../src/util.js?v=b6fa0daa';
-import { glyph, icon } from '../src/icons.js?v=b6fa0daa';
+import { h, fmt, reducedMotion } from '../src/util.js?v=70cdebb1';
+import { glyph, icon } from '../src/icons.js?v=70cdebb1';
 
 // the Reel's own buttons (like, comment, send), drawn: the kit has no such icons
 const line = (d) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); Object.entries({ viewBox: '0 0 24 24', width: '27', height: '27', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linejoin': 'round' }).forEach(([k, v]) => s.setAttribute(k, v)); p.setAttribute('d', d); s.append(p); return s; };

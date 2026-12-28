@@ -244,3 +244,6 @@
 .w-stage[data-styles~="two-columns"] .w-ot .w-ot-lines li { font-size: 18.5px; }
 .w-stage[data-styles~="five-tiles"] .d-qt[data-open=""] .d-tile:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
 .w-stage[data-styles~="seven-goals"] .w-goal { justify-content: flex-start; }
+
+/* one readable line under the heading, no small tag above it (Noy, 27 Dec 2026) */
+.w-main:is([data-layout="ganttGrow"], [data-layout="phoneTour"], [data-layout="turnCards"], [data-layout="reelGame"], [data-layout="gridLooks"], [data-layout="gridPost"], [data-layout="searchFix"], [data-layout="tagPick"], [data-layout="spotcard"], [data-layout="open-rows"], [data-layout="highlight"]) > .w-head .w-head-action { font-size: 22px; line-height: 1.35; }

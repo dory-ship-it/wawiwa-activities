@@ -209,7 +209,8 @@
           "path": "../digital-marketing/dm-m5l3-selfstudy/", "content": "content/m5l3.json", "materials": "dm" },
         { "id": "m6l2", "module": 6, "lesson": 2, "title": "Keywords and Structure", "status": "done",
           "path": "../digital-marketing/dm-m6l2-selfstudy/", "content": "content/m6l2.json", "materials": "dm" },
-        { "id": "m7l3", "module": 7, "lesson": 3, "title": "Instagram", "status": "ongoing", "materials": "dm" },
+        { "id": "m7l3", "module": 7, "lesson": 3, "title": "Instagram", "status": "ongoing",
+          "path": "../digital-marketing/dm-m7l3-selfstudy/", "content": "content/m7l3.json", "materials": "dm" },
         { "id": "m8l1", "module": 8, "lesson": 1, "title": "Paid Social Foundations", "status": "ongoing", "materials": "dm" },
         { "id": "m8l8", "module": 8, "lesson": 8, "title": "LinkedIn Ads", "status": "ongoing", "materials": "dm" }
       ]

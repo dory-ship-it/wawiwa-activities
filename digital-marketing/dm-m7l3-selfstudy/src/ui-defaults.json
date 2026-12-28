@@ -126,6 +126,9 @@
   "keyParts": {
     "hide": "Hide the examples"
   },
+  "voices": {
+    "stop": "Stop"
+  },
   "result": {
     "chapterRow": "Chapter {c} · {title}",
     "missed": "{n} missed",
@@ -156,6 +159,16 @@
     "frameTitle": "Wawiwa AI Coach chat"
   },
   "notScored": "Practice, not scored",
+  "score": {
+    "counts": "Counts",
+    "partOne": "Question {n} counts",
+    "part": "{x} of {n} count",
+    "one": "1 try",
+    "each": "1 try each",
+    "line": "1 try each",
+    "two": "2 tries",
+    "left": "1 try left"
+  },
   "progress": {
     "caseOf": "Case {i} of {n}"
   }

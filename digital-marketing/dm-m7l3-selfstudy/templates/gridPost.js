@@ -4,8 +4,8 @@
 // Content: context, instruction, lead, grids [{ id, name, cells (nine), queue (the posts, first posted first), whole [bool per
 // step, step 0 first] }], months [{ name, days, posts [day] }], labels { post, next, whole, broken, tally and tallyBroken ({n} posts of {t} that left the pattern whole, or broken) },
 // lines [one per step], keyLine. Look: lesson.css, m7-gp.
-import { h, fmt, reducedMotion } from '../src/util.js?v=b6fa0daa';
-import { tile } from './photoGrid.js?v=b6fa0daa';
+import { h, fmt, reducedMotion } from '../src/util.js?v=70cdebb1';
+import { tile } from './photoGrid.js?v=70cdebb1';
 
 export const gridPost = {
   mount(ctx) {

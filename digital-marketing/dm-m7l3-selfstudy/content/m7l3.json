@@ -685,9 +685,8 @@
    "step": {
     "verb": "Explore"
    },
-   "context": "Where today sits",
    "instruction": "Your Gantt is about to grow",
-   "lead": "Click each empty part to fill it.",
+   "lead": "Today’s work has a place in your plan. Click each empty part to fill it.",
    "needLabel": "Fill both empty parts first",
    "words": {
     "max": 120,
@@ -958,9 +957,8 @@
     "verb": "Explore"
    },
    "minutes": 3,
-   "context": "Instagram today",
    "instruction": "Tap around the app",
-   "lead": "Use the phone’s own buttons.",
+   "lead": "This is Instagram today. Use the phone’s own buttons.",
    "needLabel": "Tap all five places and the +.",
    "tracking": [],
    "ghost": {
@@ -1129,7 +1127,7 @@
    "title": "Who gets recommended",
    "showTitle": false,
    "media": {
-    "src": "assets/video/v1.mp4",
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258275896/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=cfbbd76c0aeeb829a87013f943def695f5ad47a2884309055ac0645480afba4f",
     "poster": "assets/video/v1-poster.jpg",
     "captions": [
      {
@@ -1142,7 +1140,8 @@
     "length": "1:41",
     "temp": false,
     "captionPlaces": [],
-    "cues": "assets/video/v1.cues.json"
+    "cues": "assets/video/v1.cues.json",
+    "vimeo": 1258275896
    },
    "stops": [
     {
@@ -1237,10 +1236,9 @@
     "icon": "eye"
    },
    "minutes": 2,
-   "label": "Three small bakeries, last 30 days",
    "instruction": "Which account will strangers stop seeing?",
    "lead": {
-    "rest": "Choose one account, then Check."
+    "rest": "Three small bakeries, last 30 days. Choose one account, then Check."
    },
    "rowLabels": {
     "data": "Posts",
@@ -1360,7 +1358,6 @@
     "verb": "Read"
    },
    "presentation": true,
-   "pill": "The example business",
    "instruction": "Meet Sweet Treats",
    "note": "A small online bakery. It comes back in most of the chapters ahead.",
    "facts": [
@@ -1409,9 +1406,8 @@
     "verb": "Explore"
    },
    "minutes": 3,
-   "context": "Sweet Treats posts a Story",
    "instruction": "One Story, eight stickers",
-   "lead": "Click each sticker to see it on the Story.",
+   "lead": "Sweet Treats posts a Story. Click each sticker to see it.",
    "phone": {
     "photo": "assets/img/m7l3/b0.jpg",
     "position": "78% 50%",
@@ -1540,7 +1536,6 @@
     "icon": "decide"
    },
    "minutes": 2,
-   "context": "Four aims for one week of Stories",
    "instruction": "Which sticker does the job?",
    "header": "What the bakery wants",
    "join": "use",
@@ -1656,7 +1651,6 @@
     "verb": "Explore"
    },
    "minutes": 3,
-   "context": "Four kinds of Reel",
    "instruction": "Same bakery, four Reels",
    "lead": "Turn all four, then keep the one that fits your business.",
    "labels": {
@@ -1783,10 +1777,8 @@
     "icon": "flag"
    },
    "minutes": 5,
-   "notScored": true,
-   "context": "A Reel for Sweet Treats, a small bakery",
    "instruction": "Keep them watching",
-   "lead": "When people leave, choose the fix.",
+   "lead": "You post for Sweet Treats, a small bakery. When people leave, choose the fix.",
    "start": "Press play, and see how many of these sixteen people stay.",
    "viewers": 16,
    "length": 7,
@@ -1991,7 +1983,6 @@
     "icon": "eye"
    },
    "minutes": 3,
-   "context": "The owner reads her Insights",
    "instruction": "What held this Reel back?",
    "hint": "Ask when people left, and who never saw it.",
    "layout": "wide",
@@ -2218,7 +2209,6 @@
     "icon": "decide"
    },
    "minutes": 2,
-   "context": "A guess, before you read on",
    "stage": {
     "top": {
      "text": "A guess, before you read on"
@@ -2302,9 +2292,8 @@
     "verb": "Explore"
    },
    "minutes": 3,
-   "context": "A fitness instructor’s profile",
    "instruction": "Six things a visitor looks for",
-   "lead": "Click each number.",
+   "lead": "This is a fitness instructor’s profile. Click each number.",
    "start": "A visitor decides in a moment. What do they look for?",
    "phone": {
     "handle": "fitness_instructor",
@@ -2455,8 +2444,8 @@
    },
    "minutes": 2,
    "context": {
-    "lead": "Sweet Treats, the bakery",
-    "rest": "Take a marker, then mark its part of the bio."
+    "lead": "",
+    "rest": "This is Sweet Treats, the bakery. Take a marker, then mark its part of the bio."
    },
    "instruction": "Mark the three parts of this bio",
    "notesLabel": "@sweet_treats_bakery",
@@ -2611,9 +2600,8 @@
     "verb": "Explore"
    },
    "minutes": 3,
-   "context": "Sweet Treats, the example bakery",
    "instruction": "Nine photos. Would you follow?",
-   "lead": "Click a design concept and watch the grid change.",
+   "lead": "This is Sweet Treats, the example bakery. Click a design concept and watch the grid change.",
    "profile": {
     "initials": "ST",
     "name": "sweet_treats_bakery",
@@ -2964,10 +2952,8 @@
     "icon": "flag"
    },
    "minutes": 2,
-   "notScored": true,
-   "context": "The bakery posts twice a month",
    "instruction": "Keep posting. Which grid still looks good?",
-   "lead": "One new photo at a time. It goes first, and pushes the others along.",
+   "lead": "The bakery adds one photo at a time. It goes first, and pushes the others along.",
    "grids": [
     {
      "id": "filter",
@@ -3240,7 +3226,6 @@
     "icon": "decide"
    },
    "minutes": 2,
-   "eyebrow": "Both can be right",
    "instruction": "Your phone, or a photographer?",
    "options": [
     {
@@ -3379,7 +3364,7 @@
    "title": "Found by the words they type",
    "showTitle": false,
    "media": {
-    "src": "assets/video/v2.mp4",
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258275897/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=50a1661412ccbbfd89a110cbad3f617abf44ceaa03770929806685e4792e5a7d",
     "poster": "assets/video/v2-poster.jpg",
     "captions": [
      {
@@ -3392,7 +3377,8 @@
     "length": "1:40",
     "temp": false,
     "captionPlaces": [],
-    "cues": "assets/video/v2.cues.json"
+    "cues": "assets/video/v2.cues.json",
+    "vimeo": 1258275897
    },
    "stops": [
     {
@@ -3487,9 +3473,8 @@
     "icon": "flag"
    },
    "minutes": 3,
-   "context": "A customer looks for a cake",
    "instruction": "She searched, and the bakery is missing",
-   "lead": "Drag in the words she would type, one line for each part.",
+   "lead": "A customer wants a cake. Drag in the words she would type, one line for each part.",
    "search": {
     "query": "red velvet cupcakes london",
     "missing": "Sweet Treats is not here.",
@@ -3639,7 +3624,8 @@
    },
    "ground": {
     "kind": "dots"
-   }
+   },
+   "scoreTries": 2
   },
   {
    "id": "E3",
@@ -3650,9 +3636,8 @@
     "icon": "decide"
    },
    "minutes": 2,
-   "context": "The red velvet Reel is ready to post",
    "instruction": "Keep three tags at most",
-   "lead": "Which tags say what this Reel is about?",
+   "lead": "The red velvet Reel is ready to post. Which tags say what it is about?",
    "post": {
     "label": "A new Reel",
     "photo": "assets/img/m7l3/reel-frosting.jpg",
@@ -3760,7 +3745,8 @@
     }
    ],
    "feedbackNone": "Zero is fine. Tags do not add reach; the words in the caption do the work.",
-   "shownVerdict": "Here are the tags that fit."
+   "shownVerdict": "Here are the tags that fit.",
+   "scoreTries": 2
   },
   {
    "id": "W6",
@@ -3801,9 +3787,8 @@
     "verb": "Explore"
    },
    "minutes": 3,
-   "context": "Three collaborations that worked",
    "instruction": "Turn the cards: what did all three do?",
-   "lead": "Look for what they share.",
+   "lead": "Three collaborations that worked. Look for what they share.",
    "labels": {
     "turn": "Turn the card"
    },
@@ -3899,7 +3884,6 @@
     "icon": "decide"
    },
    "minutes": 2,
-   "context": "Three people want to work with Sweet Treats, London",
    "instruction": "Who should the bakery choose?",
    "stage": {
     "top": {
@@ -4006,7 +3990,6 @@
     "icon": "write"
    },
    "minutes": 2,
-   "context": "One line is missing",
    "instruction": "Finish the bakery’s proposal",
    "situation": {
     "icon": "write",
@@ -4194,7 +4177,6 @@
    },
    "minutes": 3,
    "instruction": "Open all four: what do your numbers say?",
-   "context": "The number at each stop",
    "dimensions": [
     {
      "id": "saw",
@@ -4288,7 +4270,6 @@
     "icon": "chart"
    },
    "minutes": 4,
-   "context": "A real dashboard, last 30 days",
    "instruction": "Read this dashboard",
    "labels": {
     "progress": "Question {i} of {n}"
@@ -4458,7 +4439,8 @@
     "temp": false,
     "place": "left-middle",
     "source": "Generated for this lesson (Z-Image Turbo, seed 733209); planning/PHOTOS.md"
-   }
+   },
+   "scoreTries": "each"
   },
   {
    "id": "G3",
@@ -4469,9 +4451,8 @@
     "verb": "Learn"
    },
    "minutes": 3,
-   "context": "AI helps, you decide",
    "instruction": "Six jobs for AI, one check each",
-   "lead": "Open each job.",
+   "lead": "AI helps, you decide. Open each job.",
    "rows": [
     {
      "id": "ideas",
@@ -4601,8 +4582,7 @@
     "icon": "check"
    },
    "minutes": 3,
-   "instruction": "Does your account do this?",
-   "eyebrow": "Open each question and answer it",
+   "instruction": "Does your account do this? Answer all five.",
    "hint": "Answer for the account you work on.",
    "tiles": [
     {

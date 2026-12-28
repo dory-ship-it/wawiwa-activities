@@ -45,3 +45,9 @@
 - The mp4 files are ignored by git: do not call a Push before the Vimeo links are in.
 - Coach pack written, not approved, not committed (planning/COACH-PACK.md, GO-LIVE.md, ../dm-m7l3-coach). kit.json has no coach address until Noy approves.
 - Kit gaps for the lessons manager, in one message: the UX skill's working name; no "scored / tries" tag; the feedback arrow of spotCard points at card 1; fields shows one reason only; questionTiles has no line for no "yes".
+
+## State, 28 Dec 2026: films on Vimeo, ready for the site
+- Noy approved the upload. V1 = Vimeo 1258275896 (Lesson_M7L3_Get_Recommended), V2 = 1258275897 (Lesson_M7L3_Found_By_Words); private, embedding off; both in vimeo-films.json. This replaces "Waiting for Noy's OK on the two films" above.
+- No small tag above a heading and no "Practice, not scored" mark on practice screens (Noy, 27 Dec, DM M8 L1): the tag's words moved into the one line under the heading, 22 px (lesson.css, last rule). The kit's decision screens (B2, B5, C1, F2, F3) and dimensionMap (G1) show no such line.
+- Kit 0.3.36 with the score line; the live coach is on (Noy's standing decision of 28 Dec 2026, planning/GO-LIVE.md).
+- Next: Push, exam B of the coach on the site, STOP 3 (Noy's notes on the whole lesson).

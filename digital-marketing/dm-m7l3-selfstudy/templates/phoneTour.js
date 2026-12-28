@@ -6,10 +6,10 @@
 // Next opens when every stop was seen. Not tracked.
 // Content: places [{ id, name, line, more, icon, view | sticker | at { x, y } }], phone (around, spots), start (spots),
 // needLabel. Look: lesson.css, m7-pt, m7-pv, m7-st.
-import { h, reducedMotion } from '../src/util.js?v=b6fa0daa';
-import { icon, glyph } from '../src/icons.js?v=b6fa0daa';
-import { spot } from './hand.js?v=b6fa0daa';
-import { barIcon, img, phoneView, sticker } from './phoneViews.js?v=b6fa0daa';
+import { h, reducedMotion } from '../src/util.js?v=70cdebb1';
+import { icon, glyph } from '../src/icons.js?v=70cdebb1';
+import { spot } from './hand.js?v=70cdebb1';
+import { barIcon, img, phoneView, sticker } from './phoneViews.js?v=70cdebb1';
 
 export const phoneTour = {
   mount(ctx) {

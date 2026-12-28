@@ -3,9 +3,9 @@
 // opens when all six were seen. Not tracked.
 // Content: context, instruction, lead, profile { initials, name, line, follow, highlights [] }, start { cells, line },
 // looks [{ id, name, line, mini (nine 0/1/2, '' = the circles), cells, covers }]. Look: lesson.css, m7-gl.
-import { h, reducedMotion } from '../src/util.js?v=b6fa0daa';
-import { glyph } from '../src/icons.js?v=b6fa0daa';
-import { fillGrid } from './photoGrid.js?v=b6fa0daa';
+import { h, reducedMotion } from '../src/util.js?v=70cdebb1';
+import { glyph } from '../src/icons.js?v=70cdebb1';
+import { fillGrid } from './photoGrid.js?v=70cdebb1';
 
 const mini = (m) => h('span', { class: 'm7-mini', dataset: { kind: m ? 'grid' : 'dots' }, 'aria-hidden': 'true' }, [...(m || '111')].map((x) => h('i', { dataset: { on: x } })));
 

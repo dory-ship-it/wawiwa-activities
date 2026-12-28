@@ -1,8 +1,8 @@
 // DM M7 L3: what the drawn phone shows, for phoneTour (A1, B1, C2). phoneView(v) draws one view by v.kind:
 // capture (the deck's own blurred capture), reels, messages, search, profile, create (the sheet under the +).
 // sticker(s) draws one Story sticker by s.kind. All of it is a picture (aria-hidden); the controls live in phoneTour.
-import { h } from '../src/util.js?v=b6fa0daa';
-import { icon } from '../src/icons.js?v=b6fa0daa';
+import { h } from '../src/util.js?v=70cdebb1';
+import { icon } from '../src/icons.js?v=70cdebb1';
 
 const NS = 'http://www.w3.org/2000/svg';
 // the kit has no house icon; Home (a place with no icon name) needs one
