@@ -140,8 +140,24 @@
             ["Release QA, open blockers", "file", "1IPCUFFsElecHiRlVQlsTPMl97h1nw81A"],
             ["Module 5 folder", "folder", "17VXYHD_wPQbeKvp7O3ElEDXXxksB5HsC"]
           ] },
-        { "id": "m6l1", "module": 6, "lesson": 1, "title": "Testing Checklists, Evaluation Workflows & Governance Models", "status": "planned", "note": "Provisional. Not on Drive yet." },
-        { "id": "m6l2", "module": 6, "lesson": 2, "title": "Operational Stability: Monitoring, Incident Basics & Maintenance", "status": "planned", "note": "Provisional. Not on Drive yet." }
+        { "id": "m6l1", "module": 6, "lesson": 1, "title": "Testing Checklists, Evaluation Workflows & Governance Models", "status": "planned",
+          "materials": [
+            ["Deck", "slides", "1OWF7W1ZNYej9YjOcBubP309ptGq96iZGE3NivmxCkZs"],
+            ["Source deck v2.2 (Hebrew)", "file", "1YW-MLG65Q_KrY0eDrytblovFskct_ILD"],
+            ["Learner practice pack v1.2 (whole module, Hebrew)", "file", "1CQ9Cj_aG8APNSO9jrYai6XyysVsKLsBc", "students"],
+            ["Trainer practice pack v1.2 (whole module, Hebrew)", "file", "1wcHDBWlLli31ZjIcaPMo6_GVjb20lkcW"],
+            ["Syllabus match and changes v2.2 (Hebrew)", "file", "18fcGTv1I7CYiebHyc7dod_8bNHNpF3e4"],
+            ["Module 6 folder", "folder", "1e-uXTdBw1f4-Lb650dVClz67PxsEZ6VE"]
+          ] },
+        { "id": "m6l2", "module": 6, "lesson": 2, "title": "Operational Stability: Monitoring, Incident Basics & Maintenance", "status": "planned",
+          "materials": [
+            ["Deck", "slides", "12lnk4DS8DWKJFp2rYJQlqttdR2K8dkCIbGssz8ORNqM"],
+            ["Source deck v2.2 (Hebrew)", "file", "1GN0FLE6BYU3kDvDdU19dByUWW7Eq6ctA"],
+            ["Learner practice pack v1.2 (whole module, Hebrew)", "file", "1CQ9Cj_aG8APNSO9jrYai6XyysVsKLsBc", "students"],
+            ["Trainer practice pack v1.2 (whole module, Hebrew)", "file", "1wcHDBWlLli31ZjIcaPMo6_GVjb20lkcW"],
+            ["Syllabus match and changes v2.2 (Hebrew)", "file", "18fcGTv1I7CYiebHyc7dod_8bNHNpF3e4"],
+            ["Module 6 folder", "folder", "1e-uXTdBw1f4-Lb650dVClz67PxsEZ6VE"]
+          ] }
       ]
     },
     {
