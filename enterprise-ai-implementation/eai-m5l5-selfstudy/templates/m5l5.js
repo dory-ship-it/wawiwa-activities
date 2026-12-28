@@ -2,9 +2,9 @@
 // One way for every interaction, the family of M4 L5 and M5 L4: guide() below. At every moment one line says what to do now,
 // one thing glows, and the strip at the foot says what happened and holds the button that goes on.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=a6b57834';
-import { frame } from '../src/templates/stage.js?v=a6b57834';
-import { icon } from '../src/icons.js?v=a6b57834';
+import { h, reducedMotion } from '../src/util.js?v=f47c2ba5';
+import { frame } from '../src/templates/stage.js?v=f47c2ba5';
+import { icon } from '../src/icons.js?v=f47c2ba5';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L4) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -246,34 +246,35 @@ export const pathGame = base((s) => [s.order.ask, s.order.steps, s.order.first, 
 });
 
 /* ---------------------------------------------------------------- E4 takeAway --------------------------------------- */
-// the solution is a tower of parts: take the top one off, see if a real request still gets through, and the bill gets shorter;
-// one part too many, and it goes back. k = parts taken away; back = the last one was put back; g = the stretch prediction
-export const takeAway = base((s) => [s.parts.map((p) => p.text), s.take, s.names[0], s.testTitle, s.works, s.request, s.tests, s.billTitle, s.steps[0].bill, s.steps[0].total], (ctx) => {
+// a request goes in, the solution is a tower of parts, a filled form comes out: take the top part off and see if the form is still right;
+// the bill gets shorter; one part too many, and it goes back. k = parts taken off; back = the last one was put back; g = the stretch prediction
+export const takeAway = base((s) => [s.from, s.request, s.parts.map((p) => p.text), s.take, s.formTitle, s.right, s.filled, s.approve, s.billTitle, s.steps[0].bill, s.steps[0].total], (ctx) => {
   const S = ctx.screen, lv = pathOf(ctx), V = S.paths?.[lv] || {}, last = S.steps.length - 1, [st, save] = state(ctx, { k: 0, back: 0, g: null }, { k: last - 1, back: 1, g: last - 1 });
-  const body = el('<div class="u u-tower"><section class="tw-t"><h2></h2><ol></ol></section><section class="tw-m"></section><div class="tw-b"></div></div>'); stage(ctx, 'takeAway', body); const G = guide(ctx, body); let busy = false;
+  const body = el(`<div class="u u-tower"><section class="tw-q"><small>${esc(S.from)}</small><p>${esc(S.request)}</p></section><ol class="tw-t"></ol><i class="tw-a" aria-hidden="true">${ic('arrow-right', 38)}</i><section class="tw-m"></section><div class="tw-b"></div></div>`); stage(ctx, 'takeAway', body); const G = guide(ctx, body); let busy = false;
   const move = (e, frames, o) => (e && !reducedMotion() ? e.animate(frames, { fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1)', ...o }) : null);
+  const say = (name, text, kind) => { G.say(text, kind); $(G.strip, 'p').prepend(h('b', {}, `${name}: `)); }; // the version's name first
   const paint = (fresh) => {
-    const { k } = st, X = S.steps[k], asking = V.guess && st.g == null, good = X.ok.every(Boolean);
-    $(body, 'h2').textContent = S.names[k];
-    $(body, 'ol').innerHTML = S.parts.map((p, i) => {
-      const inner = `${ic(p.icon, 28)}<b>${esc(p.text)}</b>`;
+    const { k } = st, X = S.steps[k], asking = V.guess && st.g == null;
+    $(body, '.tw-t').innerHTML = S.parts.map((p, i) => {
+      const inner = `${ic(p.icon, 26)}<b>${esc(p.text)}</b>`;
       if (i < k) return `<li data-s="off">${i === last - 1 ? b('back', i, `${inner}<span>${esc(S.putBack)}</span>`, 'tw-p') : `<div class="tw-p">${inner}</div>`}</li>`;
       if (asking && i < last) return `<li data-s="on" data-i="${i}">${b('g', i, inner, 'tw-p')}</li>`;
       if (i === k && !st.back && i < last) return `<li data-s="on" data-i="${i}">${b('take', i, `${inner}<span>${esc(S.take)}</span>`, 'tw-p')}</li>`;
-      return `<li data-s="on" data-i="${i}"><div class="tw-p">${inner}${st.back && i === k ? `<em>${TICK}${esc(S.needed)}</em>` : ''}</div></li>`;
+      return `<li data-s="on" data-i="${i}"><div class="tw-p">${inner}${st.back ? `<em>${TICK}${esc(S.needed)}</em>` : ''}</div></li>`;
     }).join('');
-    $(body, '.tw-m').dataset.ok = String(good);
-    $(body, '.tw-m').innerHTML = `<h2>${esc(S.testTitle)}<strong>${good ? TICK : CROSS}${esc(good ? S.works : S.broken)}</strong></h2><blockquote><small>${esc(S.from)}</small>${esc(S.request)}</blockquote><ul>${S.tests.map((x, i) => `<li data-ok="${!!X.ok[i]}"><i>${X.ok[i] ? TICK : CROSS}</i><span>${esc(x)}</span></li>`).join('')}</ul>`;
+    const M = $(body, '.tw-m'); M.dataset.ok = String(!!X.ok);
+    M.innerHTML = `<h2>${esc(S.formTitle)}<strong>${X.ok ? TICK : CROSS}${esc(X.ok ? S.right : S.empty)}</strong></h2><dl>${S.filled.map(([a, z]) => `<div><dt>${esc(a)}</dt><dd>${X.ok ? `<span>${esc(z)}</span>` : '<span>?</span>'}</dd></div>`).join('')}</dl><p>${ic('person', 24)}${esc(X.ok ? S.approve : S.stuck)}</p>`;
     $(body, '.tw-b').innerHTML = receipt(S, S.billFor, X.bill, X.total);
-    if (fresh) { // the request goes through again, then the new bill is printed
-      move($(body, 'blockquote'), [{ transform: 'translateX(-46px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420 });
-      $$(body, '.tw-m li i').forEach((e, i) => move(e, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.25)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 360, delay: 420 + i * 230 }));
-      move($(body, 'h2 strong'), [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.2)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 400, delay: 1150 }); $(body, '.rc').dataset.fresh = 'true';
+    if (fresh) { // the request goes in, passes the parts that are left, and the form fills in; the new bill is printed
+      move($(body, '.tw-q p'), [{ transform: 'translateX(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380 });
+      $$(body, '[data-s="on"] .tw-p').forEach((e, i) => move(e, [{ filter: 'none' }, { filter: 'brightness(1.16) drop-shadow(0 0 10px rgba(90,179,170,.9))' }, { filter: 'none' }], { duration: 420, delay: 380 + i * 200 }));
+      $$(M, 'dd span').forEach((e, i) => move(e, [{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 1000 + i * 260 }));
+      move($(M, 'strong'), [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.2)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 400, delay: 1800 }); $(body, '.rc').dataset.fresh = 'true';
     }
-    if (st.back) { G.say(S.point, 'yes'); G.end(S.done); return; }
-    if (asking) { G.say(V.guess); G.now(V.guessLead, $(body, 'ol'), $(body, '[data-i="0"] button')); return; }
-    if (k === last) { G.say(!V.guess ? X.say : st.g === last - 1 ? V.guessRight + X.say : V.guessWrong, 'no'); G.now(S.failLead, $(body, '[data-do="back"]')); return; }
-    G.say(V.hint && k === last - 1 ? V.hint : X.say, k ? 'yes' : ''); G.now(k ? S.moreLead : S.lead, $(body, '[data-do="take"]'));
+    if (st.back) { say(X.name, S.point, 'yes'); G.end(S.done); return; }
+    if (asking) { G.say(V.guess); G.now(V.guessLead, $(body, '.tw-t'), $(body, '[data-i="0"] button')); return; }
+    if (k === last) { say(X.name, !V.guess || st.g === last - 1 ? X.say : V.guessWrong, 'no'); if (V.guess && st.g === last - 1) $(G.strip, 'p').prepend(V.guessRight); G.now(S.failLead, $(body, '[data-do="back"]')); return; }
+    say(X.name, V.hint && k === last - 1 ? V.hint : X.say, k ? 'yes' : ''); G.now(k ? S.moreLead : S.lead, $(body, '[data-do="take"]'));
   };
   acts(body, {
     take: async (v, e) => { // the part is lifted off the tower

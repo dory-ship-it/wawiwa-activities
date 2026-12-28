@@ -1104,9 +1104,9 @@
    },
    "coach": {
     "kind": "practice",
-    "tip": "Look at the request itself: who has to understand it?"
+    "tip": "Read the request again: who has to understand it?"
    },
-   "hint": "Look at the request itself: who has to understand it?",
+   "hint": "Read the request again: who has to understand it?",
    "tracking": [],
    "ghost": {
     "type": "open",
@@ -1123,58 +1123,59 @@
     "source": "New, made for this lesson; originals in planning/img-src",
     "place": "left-middle"
    },
-   "instruction": "How simple can the Service Desk be?",
-   "lead": "It works, but it costs a lot. Take away the top part and see what happens.",
-   "moreLead": "It still works, and the bill is shorter. Take away the next part.",
-   "failLead": "Now it stopped working. Put the last part back.",
-   "done": "This is the simplest version that still works, so this is the one to choose.",
+   "instruction": "Which parts does the Service Desk really need?",
+   "lead": "It turns a request into a form. Take off the top part: is the form still right?",
+   "moreLead": "The form is still right, and the bill is shorter. Take off the next part.",
+   "failLead": "Now the form is empty. Put the last part back.",
+   "done": "It needs only two parts: fixed steps, and AI that reads the request.",
+   "from": "An employee writes",
+   "request": "“Two people join us on Monday. Can they get laptops?”",
    "parts": [
     {
      "icon": "settings",
-     "text": "Its own code"
+     "text": "Code written just for it"
     },
     {
      "icon": "fork",
-     "text": "An agent that chooses the steps"
+     "text": "An agent picks the steps"
     },
     {
      "icon": "spark",
-     "text": "AI that reads the request"
+     "text": "AI reads the request"
     },
     {
      "icon": "list",
-     "text": "Fixed steps"
+     "text": "Fixed steps, in order"
     }
    ],
-   "take": "Take away",
+   "take": "Take off",
    "putBack": "Put it back",
    "needed": "Needed",
-   "names": [
-    "Custom agent",
-    "Configured agent",
-    "Automation with an AI step",
-    "Automation without AI"
+   "formTitle": "The form",
+   "right": "Right",
+   "empty": "Empty",
+   "filled": [
+    [
+     "Type",
+     "Equipment"
+    ],
+    [
+     "What",
+     "2 laptops"
+    ],
+    [
+     "When",
+     "Monday"
+    ]
    ],
-   "testTitle": "Does it still work?",
-   "works": "Yes",
-   "broken": "No",
-   "from": "New request",
-   "request": "“Two people join us on Monday. Can they get laptops?”",
-   "tests": [
-    "Understands the request",
-    "Sorts at least 4 of 5 right",
-    "A person approves it"
-   ],
+   "approve": "Next: a person approves it",
+   "stuck": "Nothing to approve",
    "billTitle": "The bill",
    "billFor": "Service Desk",
    "totalLabel": "Cost",
    "steps": [
     {
-     "ok": [
-      1,
-      1,
-      1
-     ],
+     "ok": 1,
      "total": "High",
      "bill": [
       "Model calls|several",
@@ -1183,14 +1184,11 @@
       "Tests|often",
       "Code|to maintain"
      ],
-     "say": "Imagine your Service Desk was built like this, with every part."
+     "name": "Custom agent",
+     "say": "all four parts. It works, but look at the bill."
     },
     {
-     "ok": [
-      1,
-      1,
-      1
-     ],
+     "ok": 1,
      "total": "Lower",
      "bill": [
       "Model calls|several",
@@ -1198,50 +1196,45 @@
       "Tool log|to read",
       "Tests|often"
      ],
-     "say": "Nobody has to maintain code now. A ready-made agent does the same job."
+     "name": "Configured agent",
+     "say": "a ready-made agent does the same, with no code to maintain."
     },
     {
-     "ok": [
-      1,
-      1,
-      1
-     ],
+     "ok": 1,
      "total": "Low",
      "bill": [
       "Model calls|one or two",
       "Tests|often"
      ],
-     "say": "Every request goes through the same steps, so nobody has to choose them."
+     "name": "Automation with an AI step",
+     "say": "every request takes the same steps, so nobody has to pick them."
     },
     {
-     "ok": [
-      0,
-      0,
-      1
-     ],
+     "ok": 0,
      "total": "Lowest",
      "bill": [
       "Model calls|none"
      ],
-     "say": "People write in their own words. A fixed rule can’t understand them."
+     "name": "Automation without AI",
+     "say": "people write in their own words, and a fixed rule can’t read them."
     }
    ],
-   "point": "Complexity is a cost, not a medal. Ask the same about your own solution.",
+   "point": "the simplest option that still works. That is the one to choose.",
    "paths": {
     "support": {
-     "hint": "Look at the request first: who understands it without this part?"
+     "hint": "before you take this one off: who will read the request?"
     },
     "stretch": {
-     "guessLead": "Predict first: which part can’t you take away? Click it.",
+     "guessLead": "Predict first: which part can’t you take off? Click it.",
      "guess": "One of the top three parts is really needed.",
-     "guessRight": "You predicted this part. ",
-     "guessWrong": "You predicted another part, but this is the one it needs: only AI understands free text."
+     "guessRight": "As you predicted: ",
+     "guessWrong": "you predicted another part. This is the one it needs: only AI can read free text."
     }
    },
-   "need": "Take parts away until it stops working, then put the last one back",
+   "need": "Take parts off until the form is empty, then put the last one back",
    "words": {
     "max": 95,
-    "why": "the parts, the test and the bill are the material"
+    "why": "the request, the parts, the form and the bill are the material"
    },
    "sources": [
     "M5 L5 deck slides 9, 24",

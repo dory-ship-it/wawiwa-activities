@@ -35,3 +35,8 @@ Lesson: Implementor M5 L5 "When to Use Agents vs Simpler Automation", hub course
 
 ## Open, waits for nobody
 Three questions for the head of field, at the end of FACTS.md and on the plan page.
+
+## From the lessons manager, 28 Dec 2026 (relayed, check at the source before acting)
+- The live coach: built and turned on by this session once the screens are final, before STOP 3. Rules and the two exams: the skill's `agents\coach-rules.md` (read it first).
+- Before building the rest: `npm run kit:sync`, then `scoreTries` on our own scored types and a hint on each sort card (kit CHANGELOG, top entry).
+- Noy's notes at STOP 2 are fixed (receipts, E4 as a tower of parts); still waiting for the OK to build the rest.
