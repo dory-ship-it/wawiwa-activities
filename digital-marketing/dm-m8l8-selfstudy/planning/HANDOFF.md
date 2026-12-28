@@ -6,10 +6,9 @@
 
 **Content is generated:** edit `_rest-screens.mjs`, `_new-screens.mjs`, `_content.mjs`, `_coach.mjs`; then `node planning/_content.mjs; node planning/_coach.mjs; npm run stamp`. After a change in the coach notes the coach page is rebuilt in Practice-Studio.
 
-**Films:** approved by Noy and on Vimeo (28 Dec 2026), private, Embeddable off; links in `_films.json` and in the register. The mp4 files stay on this computer only.
+**Films:** approved by Noy and on Vimeo (28 Dec 2026), private, Embeddable off; links in `_films.json` and in the register. The mp4 files stay on this computer only. The drawn phone in both films stays as it is (Noy, 28 Dec 2026).
 
 **Open**
-0. The drawn phone in both films is too short (1.46 and 1.63 to 1; LAY-41 asks about 2 to 1). Noy decides whether to redo it; a redo needs a new upload.
 1. Noy's notes on the whole lesson (STOP 3).
 2. After the Push: open the lesson on the site, play both films, coach Exam B.
 3. Blossom upload of the package with the module.
