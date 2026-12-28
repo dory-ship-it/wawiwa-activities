@@ -2173,7 +2173,6 @@
       "id": "F1",
       "chapter": "ch6",
       "template": "whys",
-      "scoreTries": 1,
       "step": {
         "verb": "5-Whys",
         "icon": "stairs"
@@ -2336,7 +2335,6 @@
       "id": "F3",
       "chapter": "ch6",
       "template": "fishbone",
-      "scoreTries": 2,
       "variant": "learn",
       "step": {
         "verb": "Fishbone",
