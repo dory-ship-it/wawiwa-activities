@@ -1,12 +1,12 @@
 # EAI M5 L4 self-study: handoff
 
-**State (27 Dec 2026):** the whole lesson is built: 36 screens, 13 scored items, pass mark 70, a silent personal path, two films, a coach page. Kit 0.3.36. Noy approved the plan (STOP 1) and the design direction (after the redesign round). Waiting for Noy: STOP 3, all notes on the whole lesson at once.
+**State (28 Dec 2026):** the whole lesson is built: 36 screens, 13 scored items, pass mark 70, a silent personal path, two films, a coach page. Kit 0.3.36. Noy approved the plan (STOP 1) and the design direction (after the redesign round). Screen 3 was rewritten and the pointer hand replaced after her first notes. Waiting for Noy: STOP 3, all notes on the whole lesson at once.
 
 **Read:** BOARD.md, LESSON-CARD.md, NOY-EYES.md (what the fresh-eyes review found and what was left). The content is written by `planning/build-content.mjs`: edit there, run it, then `npm run stamp`. Never edit `content/m5l4.json` or `index.html` by hand.
 
 **Tests:** `npm run check`, `node tests/walk.mjs` (and `--wrong`), `tests/adapt.mjs`, `tests/hands.mjs mouse|keys|touch`, the kit's coach, review, revisit, scorm, fit and overflow tests. The kit's `walk-wrong.mjs` does not know this lesson's own screen types; use `tests/walk.mjs --wrong`. Run overflow in groups with `--only`.
 
-**Coach:** `COACH-PACK.md` waits for Noy's OK. The page `eai-m5l4-coach` is not committed until then, and the lesson shows offline tips meanwhile. If the pack changes, rebuild the page in Practice Studio (`activities/eai-m5l4-coach`, config `center.coach-live.json`). After the OK and the push: one real conversation, then `COACH-GO-LIVE.md` (model: M4 L5).
+**Coach:** on, by Noy's standing decision (skill, `agents/coach-rules.md`); exam A is clean, see `GO-LIVE.md`. If the pack changes, rebuild the page in Practice Studio (`activities/eai-m5l4-coach`, config `center.coach-live.json`) and copy it to `eai-m5l4-coach`. After the Push: exam B, one real conversation, then fill in `GO-LIVE.md`.
 
 **Films:** one-world method (MED-33), voice Wawiwa Rise. Film 2 says "New colleague", the lamp on E3 says "New employee" (minor, left).
 

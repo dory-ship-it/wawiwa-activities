@@ -2,10 +2,10 @@
 // One way for every interaction, taken from M4 L5: guide() below. At every moment one line says what to do now, one thing
 // glows, and the strip at the foot says what happened and holds the one button that goes on.
 // Every word comes from content/m5l4.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=c8ff1e68';
-import { frame } from '../src/templates/stage.js?v=c8ff1e68';
-import { dragDrop } from '../src/drag.js?v=c8ff1e68';
-import { icon } from '../src/icons.js?v=c8ff1e68';
+import { h, reducedMotion } from '../src/util.js?v=8771fab2';
+import { frame } from '../src/templates/stage.js?v=8771fab2';
+import { dragDrop } from '../src/drag.js?v=8771fab2';
+import { icon } from '../src/icons.js?v=8771fab2';
 
 /* ---------------------------------------------------------------- small helpers (as in M4 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -18,7 +18,6 @@ const ground = (screen) => ({ kind: screen?.ground?.kind || 'dots' });
 const base = (words, mount) => ({ scene: () => 'focus', ground, words: (s, tools) => words(s, tools).flat(3).filter((x) => typeof x === 'string' && x), mount });
 const stage = (ctx, name, body) => {
   const f = frame(ctx, name, { kind: 'stage', head: { action: ctx.screen.lead || ' ' }, body, feedback: null });
-  if (ctx.screen.scoreNote) $(f.main, '.w-head-tools')?.append(h('span', { class: 'u-count' }, ctx.screen.scoreNote));
   return f;
 };
 const ic = (name, size = 24, cls = '') => icon(name, { size, className: cls }).outerHTML; // the kit's own icons
@@ -377,7 +376,7 @@ export const placeFlow = base((s, { opt }) => [s.places.flatMap((p) => [p.name, 
   };
   const check = () => {
     const right = C.filter((c) => st.at[c.n] === c.column).map((c) => c.n); st.n += 1; st.ok = right.length === C.length ? 1 : 0;
-    if (st.ok || st.n >= 2) { ctx.answer({ trackingId: S.tracking[0].id, response: C.map((c) => `${c.n}.${st.at[c.n]}`).join(','), result: st.ok ? 'correct' : 'wrong' }); st.fin = 1; st.at = Object.fromEntries(C.map((c) => [c.n, c.column])); } else { st.lock = right; st.at = Object.fromEntries(right.map((n) => [n, st.at[n]])); }
+    if (st.ok || st.n >= 2) { ctx.answer({ trackingId: S.tracking[0].id, response: C.map((c) => `${c.n}.${st.at[c.n]}`).join(','), result: st.ok ? 'correct' : 'wrong' }); st.fin = 1; st.at = Object.fromEntries(C.map((c) => [c.n, c.column])); } else { ctx.triesLeft?.(); st.lock = right; st.at = Object.fromEntries(right.map((n) => [n, st.at[n]])); }
     save(); paint(fmt(S.backLine, { n: right.length }));
   };
   paint(st.n && !st.fin ? fmt(S.backLine, { n: st.lock.length }) : '');
@@ -396,7 +395,7 @@ export const flagClaims = base((s, { opt }) => [s.title, opt(s.options.map((o) =
   };
   const check = () => {
     const hit = st.m.filter((i) => O[i].correct).length; st.n += 1; st.ok = hit === 3 ? 1 : 0;
-    if (st.ok || st.n >= 2) { ctx.answer({ trackingId: S.tracking[0].id, response: st.m.slice().sort().map(abc).join(','), result: st.ok ? 'correct' : 'wrong' }); st.fin = 1; st.own = st.m.filter((i) => !O[i].correct); st.m = key; } else st.m = st.m.filter((i) => O[i].correct);
+    if (st.ok || st.n >= 2) { ctx.answer({ trackingId: S.tracking[0].id, response: st.m.slice().sort().map(abc).join(','), result: st.ok ? 'correct' : 'wrong' }); st.fin = 1; st.own = st.m.filter((i) => !O[i].correct); st.m = key; } else { ctx.triesLeft?.(); st.m = st.m.filter((i) => O[i].correct); }
     save(); paint(hit);
   };
   acts(body, { p: (v) => { if (ctx.revisit) return; const i = +v; if (st.m.includes(i)) st.m = st.m.filter((x) => x !== i); else if (st.m.length < 3) st.m.push(i); else return; save(); paint(); $(body, `[data-v="${v}"]`).focus({ preventScroll: true }); } });

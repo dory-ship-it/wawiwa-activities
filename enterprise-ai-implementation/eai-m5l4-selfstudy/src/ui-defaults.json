@@ -160,14 +160,14 @@
   },
   "notScored": "Practice, not scored",
   "score": {
-    "counts": "Counts in your score.",
-    "partOne": "Question {n} counts in your score.",
-    "part": "{x} of {n} questions count in your score.",
-    "one": "One try.",
-    "each": "One try for each question.",
-    "line": "One try each.",
-    "two": "Two tries.",
-    "left": "One try left."
+    "counts": "Counts",
+    "partOne": "Question {n} counts",
+    "part": "{x} of {n} count",
+    "one": "1 try",
+    "each": "1 try each",
+    "line": "1 try each",
+    "two": "2 tries",
+    "left": "1 try left"
   },
   "progress": {
     "caseOf": "Case {i} of {n}"

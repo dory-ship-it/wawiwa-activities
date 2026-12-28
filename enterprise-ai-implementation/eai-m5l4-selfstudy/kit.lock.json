@@ -19,7 +19,7 @@
   "index.html": "eef10f536e3b",
   "review.html": "c01eb92d92f2",
   "src/adapt.js": "ed5eed42626e",
-  "src/base.css": "57a99528f4dd",
+  "src/base.css": "075876bd5497",
   "src/coach/coach.js": "da8dd1a7c734",
   "src/coach/live.js": "4cb9b3ab91de",
   "src/coach/transport.js": "c55af6b780cf",
@@ -42,7 +42,7 @@
   "src/review/review.css": "bf7a91535de9",
   "src/review/toolbar.js": "33973495353c",
   "src/review/words.js": "439dffb55b2f",
-  "src/scoreline.js": "4a174dbfb78d",
+  "src/scoreline.js": "ab80c40c7633",
   "src/sfx.js": "948459c84970",
   "src/speeds.js": "4e2809ae7c07",
   "src/state.js": "5e31fb45559c",
@@ -76,7 +76,7 @@
   "src/tracking/index.js": "32d227483a94",
   "src/tracking/local.js": "ce994906933a",
   "src/tracking/scorm12.js": "1b31e64d6408",
-  "src/ui-defaults.json": "bbcce640f619",
+  "src/ui-defaults.json": "555434560334",
   "src/util.js": "f5bfa2f78c20",
   "src/zones.js": "844ee031b1dc",
   "tools/blossom-frame.css": "4a0c009ba65a",
@@ -116,7 +116,7 @@
   "tools/test-review.mjs": "a181c7e1a6fb",
   "tools/test-revisit.mjs": "78c126abe41e",
   "tools/walk-lib.mjs": "bf216e041ff5",
-  "tools/walk-wrong.mjs": "e64591cfa2a1",
+  "tools/walk-wrong.mjs": "29b25486eb17",
   "tools/walk.mjs": "63e058cf5f3f"
  }
 }

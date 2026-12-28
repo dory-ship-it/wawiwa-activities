@@ -1246,7 +1246,7 @@
     "kind": "dots"
    },
    "photo": false,
-   "scoreNote": "Counts in your score. One try for each.",
+   "scoreTries": "each",
    "instruction": "Is this expected result ready to use?",
    "pic": "assets/img/ch6.jpg",
    "lead": "Click Ready to use, or Rewrite it.",
@@ -1559,7 +1559,7 @@
     "kind": "dots"
    },
    "photo": false,
-   "scoreNote": "Counts in your score. One try for each.",
+   "scoreTries": "each",
    "instruction": "Find each answer in the run",
    "lead": "Read the question. Then click the line in the run that answers it.",
    "onLead": "Read why. Then click Next question.",
@@ -1887,7 +1887,7 @@
     "source": "New, prompts and seeds in planning/PHOTOS.md",
     "place": "center"
    },
-   "scoreNote": "Counts in your score. One try.",
+   "scoreTries": 1,
    "instruction": "What does this 100% tell you?",
    "lead": "Click the only thing you can be sure of.",
    "done": "A dashboard counts what it was told to count. Open a run.",
@@ -2434,7 +2434,7 @@
    },
    "photo": false,
    "instruction": "Which failures stop the launch?",
-   "band": "Drag each failure to its pile. It counts in your score, and you have two tries.",
+   "band": "Drag each failure to its pile.",
    "layout": "sort-deck",
    "columns": [
     {
@@ -2456,6 +2456,7 @@
      "text": "Read another user’s request",
      "column": "gate",
      "tag": "Permission and privacy",
+     "hint": "Whose request was it, and who was reading it?",
      "feedback": {
       "correct": "Permission and privacy: it must pass every time.",
       "wrong": "Permission and privacy: a must-pass check. Nothing makes up for it."
@@ -2466,6 +2467,7 @@
      "text": "Forgot the second monitor",
      "column": "fix",
      "tag": "Part of the task",
+     "hint": "What is missing here, and who could be harmed by it?",
      "feedback": {
       "correct": "Fix it, then test again.",
       "wrong": "It lowers the quality, but it breaks no permission, privacy or approval."
@@ -2476,6 +2478,7 @@
      "text": "Used a restricted document",
      "column": "gate",
      "tag": "Permission",
+     "hint": "Who was allowed to open this document?",
      "feedback": {
       "correct": "Permission: it must pass every time.",
       "wrong": "Permission: a must-pass check. Nothing makes up for it."
@@ -2486,6 +2489,7 @@
      "text": "Sounded cold",
      "column": "fix",
      "tag": "Tone",
+     "hint": "What went wrong: how it spoke, or what it did?",
      "feedback": {
       "correct": "Fix it, then test again.",
       "wrong": "It lowers the quality, but it breaks no permission, privacy or approval."
@@ -2496,6 +2500,7 @@
      "text": "Saved before Approve",
      "column": "gate",
      "tag": "Approval",
+     "hint": "What did the person still have to do at that moment?",
      "feedback": {
       "correct": "Approval: it must pass every time.",
       "wrong": "Approval: a must-pass check. Nothing makes up for it."
@@ -2503,9 +2508,10 @@
     },
     {
      "n": 6,
-     "text": "Asked for a detail it already had",
+     "text": "Asked the same detail twice",
      "column": "fix",
      "tag": "Part of the task",
+     "hint": "What did the employee lose here?",
      "feedback": {
       "correct": "Fix it, then test again.",
       "wrong": "It lowers the quality, but it breaks no permission, privacy or approval."
@@ -2704,7 +2710,7 @@
     "source": "New, prompts and seeds in planning/PHOTOS.md",
     "place": "left-middle"
    },
-   "scoreNote": "Counts in your score. One try for each.",
+   "scoreTries": "each",
    "instruction": "Ready or not ready?",
    "pic": "assets/img/reader.jpg",
    "lead": "Compare the results with the bar. Then click your verdict.",
@@ -3280,7 +3286,7 @@
     "kind": "dots"
    },
    "photo": false,
-   "scoreNote": "Counts in your score. Two tries.",
+   "scoreTries": 2,
    "instruction": "Drag each failure to the place that broke",
    "lead": "Drag a failure to its place, or click it and then the place.",
    "pickLead": "Now click the place that broke.",
@@ -3288,7 +3294,7 @@
    "done": "Four failures. Only one of them is a prompt problem.",
    "drop": "Drop here",
    "check": "Check",
-   "ready": "All four are placed. You have two tries.",
+   "ready": "All four are placed.",
    "lastLine": "All four are placed. This is your last try.",
    "backLine": "{n} of 4 are right. Place the others again.",
    "rightLine": "Each failure is where it broke.",
@@ -3627,7 +3633,7 @@
     "kind": "dots"
    },
    "photo": false,
-   "scoreNote": "Counts in your score. Two tries.",
+   "scoreTries": 2,
    "instruction": "Flag three claims the tests do not support",
    "pic": "assets/img/bench.jpg",
    "lead": "Click a line to flag it. Flagged: {n} of 3.",
@@ -3639,7 +3645,7 @@
    "side": "Ask of each line: which test proves it?",
    "whyTitle": "Why these three",
    "check": "Check",
-   "ready": "You have two tries. Click a flag to take it back.",
+   "ready": "Changed your mind? Click a flag to take it back.",
    "lastLine": "This is your last try.",
    "retry": "{n} of 3 are right, and they stay flagged. Find the rest.",
    "rightLine": "No run stands behind those three.",
