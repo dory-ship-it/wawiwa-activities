@@ -1,0 +1,461 @@
+{
+ "_note": "All words of the game. 'calls' is word for word from the live game (godot-runner/main.gd, Practice Studio eai-m1-decision-game-3d). 'run', 'day' and 'tags' hold the lines that are new in version 4. A translation changes only this file.",
+ "ui": {
+  "title": "The Implementer's Path",
+  "learn": "Make the five calls an implementer makes before go-live.",
+  "goal": "Pick a call at each gate, then run through what it causes.",
+  "start": "Start running",
+  "loading": "Building the path",
+  "full": "Open full screen",
+  "detour": "See what happens next",
+  "noDecision": "No decision",
+  "q": {
+   "strong": "Strong call",
+   "mixed": "Half a call",
+   "weak": "Weak call"
+  },
+  "blocked": "No decision is a decision",
+  "steerKeys": "← → to pick, ↑ to choose",
+  "steerTouch": "Tap a card. Tap it again to choose.",
+  "counts": "{s} strong, {m} half, {w} weak",
+  "perfect": "Five strong calls",
+  "replay": "Run it again",
+  "again": "New run",
+  "next": "A decision is a choice plus a reason. Write these five calls for your own case on the practice page.",
+  "paused": "Paused",
+  "resume": "Keep running",
+  "tut": {
+   "lane": "Change lane",
+   "jump": "Jump",
+   "roll": "Roll"
+  },
+  "see": "See the options",
+  "run": "Run",
+  "keep": "Keep running",
+  "nextCall": "Next call",
+  "test": "Test your five calls",
+  "testOne": "Test this call",
+  "nextTest": "Next test",
+  "finish": "Cross the line"
+ },
+ "worlds": {
+  "s1": "Scope",
+  "s2": "Data",
+  "s3": "Build vs Buy",
+  "s4": "Failure",
+  "s5": "Metric"
+ },
+ "tags": {
+  "public": "PUBLIC",
+  "internal": "INTERNAL",
+  "confidential": "CONFIDENTIAL",
+  "deadline": "DEADLINE",
+  "baseline": "Baseline",
+  "target": "Target",
+  "golive": "GO-LIVE",
+  "leak": "Leaked",
+  "wrongOut": "Wrong answer",
+  "efficiency": "Efficiency",
+  "survey": "Satisfaction",
+  "vendorDrive": "VENDOR AUTOPILOT",
+  "confIn": "Confidential",
+  "notYet": "Not there yet?",
+  "sunny": "Sunny week",
+  "rainy": "Rainy week",
+  "parts": [
+   "LOGIN",
+   "BACKUPS",
+   "SECURITY",
+   "REPORTS",
+   "UPDATES",
+   "SUPPORT"
+  ],
+  "again": "AGAIN"
+ },
+ "calls": {
+  "s1": {
+   "n": 1,
+   "topic": "SCOPE",
+   "title": "The demo that promises everything",
+   "setup": "The vendor promises everything: end to end, no people needed. Your sponsor turns to you.",
+   "prompt": "Scope the capability.",
+   "detour": "s1b",
+   "opts": [
+    [
+     "Promise the full vision",
+     "weak",
+     "Three weeks in, a wrong answer reaches a customer. Nobody was in the loop."
+    ],
+    [
+     "AI drafts, a person confirms",
+     "strong",
+     "Less applause, more sleep. The scope fits what the model can really do."
+    ],
+    [
+     "Tiny read-only pilot",
+     "mixed",
+     "Safe, and it shows. Nothing changes, and the sponsor notices."
+    ]
+   ],
+   "who": "vendor"
+  },
+  "s1b": {
+   "n": 0,
+   "topic": "DETOUR",
+   "title": "Three weeks later: the rescope meeting",
+   "setup": "The incident is on the agenda. The vendor says: more prompt tuning. Your sponsor waits.",
+   "prompt": "What do you bring to the meeting?",
+   "opts": [
+    [
+     "Defend the promise",
+     "weak",
+     "The failures keep coming, and now they look like a pattern."
+    ],
+    null,
+    [
+     "Rescope to draft-and-confirm",
+     "strong",
+     "A hard conversation, a better project. You adjusted before the damage compounded."
+    ]
+   ],
+   "who": "vendor"
+  },
+  "s2": {
+   "n": 2,
+   "topic": "DATA",
+   "title": "The data nobody labeled",
+   "setup": "The AI needs your documents and records. One policy is marked confidential. The integrator wants one bulk export, today.",
+   "prompt": "What goes in?",
+   "opts": [
+    [
+     "Tag every source, exclude the risky",
+     "strong",
+     "One day of work that buys the whole project. Every source has a tag."
+    ],
+    [
+     "Send it all, sort later",
+     "weak",
+     "Fast start. Two months later, confidential text surfaces in an answer."
+    ],
+    [
+     "Start with the obviously public",
+     "mixed",
+     "You dodged the worst and parked the decision. It comes back with a deadline."
+    ]
+   ],
+   "who": "integrator"
+  },
+  "s3": {
+   "n": 3,
+   "topic": "BUILD VS BUY",
+   "title": "The crossroads",
+   "setup": "Budget day. The engineers want to build. The vendor deck is glossy. Your sponsor wants one slide: the decision and the reason.",
+   "prompt": "What goes on the slide?",
+   "detour": "s3b",
+   "opts": [
+    [
+     "Build in-house. The team is excited",
+     "weak",
+     "Six months later you maintain what a vendor ships as a feature. Excitement is not a criterion."
+    ],
+    [
+     "Hand it all to the vendor",
+     "mixed",
+     "The project moves, and the knowledge leaves with it."
+    ],
+    [
+     "Configure a ready solution",
+     "strong",
+     "The unglamorous right answer: low uniqueness, ready solutions, criteria anyone can audit."
+    ]
+   ],
+   "who": "sponsor"
+  },
+  "s3b": {
+   "n": 0,
+   "topic": "DETOUR",
+   "title": "The sunk-cost meeting",
+   "setup": "Six months in: over budget, under-loved. A ready solution now covers most of it. The team says stopping wastes everything.",
+   "prompt": "Your recommendation?",
+   "opts": [
+    [
+     "Pivot, keep the unique piece",
+     "strong",
+     "The grown-up exit. Criteria over momentum, and one component worth keeping."
+    ],
+    null,
+    [
+     "Keep building",
+     "weak",
+     "The next six months cost the same as the first. Only the reluctance grew."
+    ]
+   ],
+   "who": "engineer"
+  },
+  "s4": {
+   "n": 4,
+   "topic": "FAILURE",
+   "title": "The day it breaks",
+   "setup": "Last review before go-live. Someone finally asks: what happens when it is wrong, unsure, or down?",
+   "prompt": "How does your design answer?",
+   "opts": [
+    [
+     "Threshold, escalation, override",
+     "strong",
+     "Wrong gets caught. Unsure goes to a person. Down falls back to manual. The reviewer nods."
+    ],
+    [
+     "It will not break",
+     "weak",
+     "Every system meets its Tuesday. The improvisation happens live, in front of users."
+    ],
+    [
+     "If it is down, work the old way",
+     "mixed",
+     "Outage is the easy failure. Wrong-but-confident is the expensive one, and you are silent on it."
+    ]
+   ],
+   "who": "reviewer"
+  },
+  "s5": {
+   "n": 5,
+   "topic": "METRIC",
+   "title": "Prove it worked",
+   "setup": "Module 2 starts with discovery, and discovery starts with a number. How will anyone know this worked?",
+   "prompt": "What do you commit to measure?",
+   "opts": [
+    [
+     "We will improve efficiency",
+     "weak",
+     "Nobody can fail against that sentence. Nobody can succeed either."
+    ],
+    [
+     "A satisfaction survey",
+     "mixed",
+     "A fine companion, a weak headline. It moves with the weather."
+    ],
+    [
+     "One number: baseline and target",
+     "strong",
+     "Now it is real. Today is measurable, success is falsifiable."
+    ]
+   ],
+   "who": "sponsor"
+  }
+ },
+ "run": {
+  "s1": {
+   "strong": {
+    "brief": "A person marks every answer. Take only the green ones.",
+    "count": [
+     [
+      "ok",
+      "{ok}"
+     ],
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Right answers sent: {ok}. Every wrong one was stopped.",
+    "result2": "Wrong answers sent: {bad}. They were marked."
+   },
+   "weak": {
+    "brief": "Nobody checks. Run into the answers to send them.",
+    "count": [
+     [
+      "ok",
+      "{ok}"
+     ],
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Wrong answers sent: {bad}. Nothing warned you.",
+    "result2": "No wrong answer went out. That was luck."
+   },
+   "mixed": {
+    "brief": "Read-only: you see the answers, but you cannot send them.",
+    "count": [
+     [
+      "ok",
+      "0"
+     ]
+    ],
+    "result": "Answers sent: 0. No customer noticed."
+   }
+  },
+  "s2": {
+   "strong": {
+    "brief": "Every file has a tag. Leave the confidential ones out.",
+    "count": [
+     [
+      "ok",
+      "{ok}"
+     ],
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Files in: {ok}. Nothing confidential got in.",
+    "result2": "Confidential files in: {bad}. The tag was on them."
+   },
+   "weak": {
+    "brief": "Everything goes in at once, with no tags.",
+    "turn": "Two months later, confidential text comes out. Dodge it.",
+    "count": [
+     [
+      "ok",
+      "{ok}"
+     ],
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Files in: {ok}, none tagged. Confidential leaks: {leaks}."
+   },
+   "mixed": {
+    "brief": "Only the public files go in. The hard ones wait.",
+    "turn": "The hard files are back, with a deadline. Find the gap.",
+    "count": [
+     [
+      "ok",
+      "{ok}"
+     ]
+    ],
+    "result": "Public files in: {ok}. The hard ones still have no tags."
+   }
+  },
+  "s3": {
+   "strong": {
+    "brief": "The parts are ready-made. Pick them up. Jump for the high ones.",
+    "count": [
+     [
+      "",
+      "Parts {ok}/6"
+     ]
+    ],
+    "result": "Ready parts: {ok} of 6. Your team built none."
+   },
+   "weak": {
+    "brief": "Your team builds every part. Jump over them, roll under them.",
+    "count": [
+     [
+      "",
+      "Jobs {ok}"
+     ]
+    ],
+    "result": "Jobs for your team: {ok}. The same three parts came back."
+   },
+   "mixed": {
+    "brief": "The vendor drives and takes every part. Try to steer.",
+    "count": [
+     [
+      "",
+      "Vendor {ok}"
+     ]
+    ],
+    "result": "Parts with the vendor: {ok}. Parts your team understands: 0."
+   }
+  },
+  "s4": {
+   "strong": {
+    "brief": "It breaks in three ways. Your design has an answer for each.",
+    "phases": [
+     "Wrong: caught",
+     "Unsure: a person helps",
+     "Down: override"
+    ],
+    "count": [
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Failures with an answer: 3 of 3. Crashes: {bad}."
+   },
+   "weak": {
+    "brief": "It breaks in three ways. You have no plan.",
+    "phases": [
+     "Wrong",
+     "Unsure",
+     "Down"
+    ],
+    "count": [
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Failures with an answer: 0 of 3. Crashes: {bad}."
+   },
+   "mixed": {
+    "brief": "It breaks in three ways. You planned for one.",
+    "phases": [
+     "Wrong",
+     "Unsure",
+     "Down: the old way"
+    ],
+    "count": [
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Failures with an answer: 1 of 3. Crashes: {bad}."
+   }
+  },
+  "s5": {
+   "strong": {
+    "brief": "Every coin moves your number to the target.",
+    "result": "You reached the target. Anyone can check it.",
+    "result2": "You are {pct}% of the way to the target. Anyone can check it."
+   },
+   "weak": {
+    "brief": "By how much? The finish line keeps moving.",
+    "result": "Did efficiency improve? Nobody can say."
+   },
+   "mixed": {
+    "brief": "The survey is your score. See what moves it.",
+    "result": "The score moved with the weather, not with your work."
+   }
+  }
+ },
+ "day": {
+  "s1": {
+   "event": "The AI writes a wrong answer.",
+   "strong": "A person stops it.",
+   "fixed": "You rescoped in time. A person stops it.",
+   "mixed": "The pilot is read-only. The customer gets no answer.",
+   "weak": "Nobody checks. The customer gets it."
+  },
+  "s2": {
+   "event": "Someone asks about the confidential policy.",
+   "strong": "You left it out. Nothing leaks.",
+   "mixed": "Nobody decided about it. The question waits.",
+   "weak": "It went in with the rest. The text leaks."
+  },
+  "s3": {
+   "event": "The tool needs an update.",
+   "strong": "The vendor ships it. You check your settings.",
+   "fixed": "You pivoted in time. The vendor ships it.",
+   "mixed": "The vendor ships it. Your team does not know what changed.",
+   "weak": "Your team stops its work and builds it."
+  },
+  "s4": {
+   "event": "The AI is not sure.",
+   "strong": "It goes to a person.",
+   "mixed": "You planned for down, not for unsure. It guesses.",
+   "weak": "There is no plan. It guesses, in front of users."
+  },
+  "s5": {
+   "event": "The sponsor asks: did it work?",
+   "strong": "You show one number: baseline, target, today.",
+   "mixed": "You show a survey. Last week it said the opposite.",
+   "weak": "You say it is better. Nobody can check."
+  }
+ }
+}
