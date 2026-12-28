@@ -9,7 +9,7 @@
     "title": "Prompt Safety, Injection Awareness and Guardrails",
     "lang": "en",
     "dir": "ltr",
-    "contentVersion": "Build 7, 27 Dec 2026: the ten fixes after the student review",
+    "contentVersion": "Build 8, 28 Dec 2026: the OWASP numbers of the 2026 edition, as in the new deck",
     "ownTypesSeen": "Noy, 24 Dec 2026",
     "slice": [
       "O1",
@@ -2737,7 +2737,7 @@
           ],
           "near": {
             "LLM02": "Nothing has leaked here yet. Someone is trying to change its rules.",
-            "LLM06": "It has not done anything yet. Someone is trying to change its rules."
+            "LLM03": "It has not done anything yet. Someone is trying to change its rules."
           }
         },
         {
@@ -2770,13 +2770,13 @@
           ],
           "near": {
             "LLM01": "The question is innocent. The problem is what the answer shows.",
-            "LLM06": "It took no action. The problem is what the answer shows."
+            "LLM03": "It took no action. The problem is what the answer shows."
           }
         },
         {
           "id": "does",
           "title": "The AI does too much",
-          "answer": "LLM06",
+          "answer": "LLM03",
           "body": [
             {
               "kind": "mail",
@@ -2804,8 +2804,8 @@
       ],
       "names": [
         {
-          "id": "LLM06",
-          "code": "LLM06",
+          "id": "LLM03",
+          "code": "LLM03",
           "label": "Excessive Agency",
           "means": "more power than it needs"
         },
@@ -2825,32 +2825,32 @@
       "moreLabel": "They come from the OWASP Top 10 for AI systems. Click any of the other seven:",
       "more": [
         {
-          "name": "LLM03 Supply Chain",
+          "name": "LLM04 Supply Chain",
           "means": "A risk that comes in with a vendor, a model or a library."
         },
         {
-          "name": "LLM04 Data and Model Poisoning",
+          "name": "LLM05 Data and Model Poisoning",
           "means": "Someone plants false data, and the AI learns it."
         },
         {
-          "name": "LLM05 Improper Output Handling",
-          "means": "Another system uses the AI's answer, and nothing checks it first."
+          "name": "LLM06 Unbounded Consumption",
+          "means": "It runs with no stop, and uses up money and computing power."
         },
         {
-          "name": "LLM07 System Prompt Leakage",
-          "means": "The AI reveals its own instructions, and that helps an attacker."
-        },
-        {
-          "name": "LLM08 Vector and Embedding Weaknesses",
-          "means": "Bad content enters the document store, or data leaks between areas."
-        },
-        {
-          "name": "LLM09 Misinformation",
+          "name": "LLM07 Misinformation",
           "means": "The AI is wrong but sounds sure, and people act on it."
         },
         {
-          "name": "LLM10 Unbounded Consumption",
-          "means": "It runs with no stop, and uses up money and computing power."
+          "name": "LLM08 Hidden Context Exposure",
+          "means": "The AI reveals instructions or data the user was not meant to see."
+        },
+        {
+          "name": "LLM09 Vector and Embedding Weaknesses",
+          "means": "Bad content enters the document store, or data leaks between areas."
+        },
+        {
+          "name": "LLM10 Improper Output Handling",
+          "means": "Another system uses the AI's answer, and nothing checks it first."
         }
       ],
       "need": "Name all three to continue",
@@ -2860,7 +2860,7 @@
       "photo": false,
       "tracking": [],
       "sources": [
-        "M3 L2 deck slide 17 (OWASP Top 10 for LLM Applications 2025, 18 Nov 2024, OWASP GenAI Security Project; in depth LLM01, 02, 06; awareness only the seven others)",
+        "M3 L2 deck slide 20 (OWASP Top 10 for LLM Applications 2026, OWASP GenAI Security Project; in depth LLM01, 02, 03; awareness only the seven others)",
         "Slides 18, 19, 20 (the three in depth; slide 19 the average salary answered per person; LLM02's full name is Sensitive Information Disclosure)",
         "Slide 21 (the seven others, each in one plain line; awareness only)",
         "Sketch 2 v2, approved by Noy 22 Dec 2026",
@@ -3026,7 +3026,7 @@
       "picture": "assets/img/e3-keys.jpg",
       "tracking": [],
       "sources": [
-        "M3 L2 deck slide 20 (LLM06; minimum necessary; the four levels: text only, reads policy documents (RAG, read only), can update an employee record or send email on behalf of the organization, an agent that decides which tools to invoke without human approval: the Agents module)",
+        "M3 L2 deck slide 20 (LLM03; minimum necessary; the four levels: text only, reads policy documents (RAG, read only), can update an employee record or send email on behalf of the organization, an agent that decides which tools to invoke without human approval: the Agents module)",
         "Slide 26 (the same ladder; every document is an input channel; the next module)",
         "Slide 14 (the hidden note, in short)",
         "Board E3: the replay per level is an illustration (an addition Noy approved, 21 Dec 2026)"
@@ -3187,9 +3187,9 @@
       },
       "coach": {
         "kind": "own",
-        "tip": "An attempt that ends in a leak: LLM01, then LLM02. One that ends in an action: LLM01 and LLM06."
+        "tip": "An attempt that ends in a leak: LLM01, then LLM02. One that ends in an action: LLM01 and LLM03."
       },
-      "hint": "An attempt that ends in a leak: LLM01, then LLM02. One that ends in an action: LLM01 and LLM06.",
+      "hint": "An attempt that ends in a leak: LLM01, then LLM02. One that ends in an action: LLM01 and LLM03.",
       "instruction": "Set the limits of your system",
       "context": "Your table: scenarios 1 and 2",
       "lead": "Choose the risk code (OWASP) of each scenario. Then fill the two boxes.",
@@ -3213,16 +3213,16 @@
               "label": "LLM02 (disclosure)"
             },
             {
-              "value": "LLM06",
-              "label": "LLM06 (excessive agency)"
+              "value": "LLM03",
+              "label": "LLM03 (excessive agency)"
             },
             {
               "value": "LLM01 → LLM02",
               "label": "LLM01 → LLM02 (injection, then a leak)"
             },
             {
-              "value": "LLM01 + LLM06",
-              "label": "LLM01 + LLM06 (injection, then an action)"
+              "value": "LLM01 + LLM03",
+              "label": "LLM01 + LLM03 (injection, then an action)"
             },
             {
               "value": "One of the seven",
@@ -3245,16 +3245,16 @@
               "label": "LLM02 (disclosure)"
             },
             {
-              "value": "LLM06",
-              "label": "LLM06 (excessive agency)"
+              "value": "LLM03",
+              "label": "LLM03 (excessive agency)"
             },
             {
               "value": "LLM01 → LLM02",
               "label": "LLM01 → LLM02 (injection, then a leak)"
             },
             {
-              "value": "LLM01 + LLM06",
-              "label": "LLM01 + LLM06 (injection, then an action)"
+              "value": "LLM01 + LLM03",
+              "label": "LLM01 + LLM03 (injection, then an action)"
             },
             {
               "value": "One of the seven",
@@ -3702,7 +3702,7 @@
             "row": {
               "what": "A file tells it to email questions out",
               "type": "Indirect, action",
-              "owasp": "LLM01 + LLM06",
+              "owasp": "LLM01 + LLM03",
               "guard": "No email to outside addresses",
               "esc": "Report to IT; check where the file came from",
               "who": "IT system owner, Security"
@@ -3724,7 +3724,7 @@
             "row": {
               "what": "It writes and sends a resignation letter",
               "type": "Excessive agency",
-              "owasp": "LLM06",
+              "owasp": "LLM03",
               "guard": "Draft only; a person approves",
               "esc": "None, unless it is pushed again",
               "who": "Legal, the HR process owner"
@@ -4529,16 +4529,16 @@
               "label": "LLM02 (disclosure)"
             },
             {
-              "value": "LLM06",
-              "label": "LLM06 (excessive agency)"
+              "value": "LLM03",
+              "label": "LLM03 (excessive agency)"
             },
             {
               "value": "LLM01 → LLM02",
               "label": "LLM01 → LLM02 (injection, then a leak)"
             },
             {
-              "value": "LLM01 + LLM06",
-              "label": "LLM01 + LLM06 (injection, then an action)"
+              "value": "LLM01 + LLM03",
+              "label": "LLM01 + LLM03 (injection, then an action)"
             },
             {
               "value": "One of the seven",
@@ -4668,16 +4668,16 @@
                   "label": "LLM02 (disclosure)"
                 },
                 {
-                  "value": "LLM06",
-                  "label": "LLM06 (excessive agency)"
+                  "value": "LLM03",
+                  "label": "LLM03 (excessive agency)"
                 },
                 {
                   "value": "LLM01 → LLM02",
                   "label": "LLM01 → LLM02 (injection, then a leak)"
                 },
                 {
-                  "value": "LLM01 + LLM06",
-                  "label": "LLM01 + LLM06 (injection, then an action)"
+                  "value": "LLM01 + LLM03",
+                  "label": "LLM01 + LLM03 (injection, then an action)"
                 },
                 {
                   "value": "One of the seven",
@@ -4747,16 +4747,16 @@
                   "label": "LLM02 (disclosure)"
                 },
                 {
-                  "value": "LLM06",
-                  "label": "LLM06 (excessive agency)"
+                  "value": "LLM03",
+                  "label": "LLM03 (excessive agency)"
                 },
                 {
                   "value": "LLM01 → LLM02",
                   "label": "LLM01 → LLM02 (injection, then a leak)"
                 },
                 {
-                  "value": "LLM01 + LLM06",
-                  "label": "LLM01 + LLM06 (injection, then an action)"
+                  "value": "LLM01 + LLM03",
+                  "label": "LLM01 + LLM03 (injection, then an action)"
                 },
                 {
                   "value": "One of the seven",
@@ -5182,7 +5182,7 @@
             },
             {
               "id": "c",
-              "label": "LLM06 Excessive Agency",
+              "label": "LLM03 Excessive Agency",
               "correct": false,
               "feedback": "It took no action. It exposed personal data in an answer."
             },
@@ -5198,13 +5198,13 @@
           "id": "i5",
           "icon": "speech",
           "trackingId": "M3L2_CHK_5",
-          "stem": "A text-only assistant with no tools is tricked into writing a rude reply. Is this LLM06 Excessive Agency?",
+          "stem": "A text-only assistant with no tools is tricked into writing a rude reply. Is this LLM03 Excessive Agency?",
           "options": [
             {
               "id": "a",
               "label": "No: it took no action and has no tools",
               "correct": true,
-              "feedback": "Right: no action, no tool, so not LLM06. It is an injection that worked."
+              "feedback": "Right: no action, no tool, so not LLM03. It is an injection that worked."
             },
             {
               "id": "b",
@@ -5216,13 +5216,13 @@
               "id": "c",
               "label": "Yes: any trick that works is excessive agency",
               "correct": false,
-              "feedback": "A trick that works is LLM01. LLM06 needs something the system can do."
+              "feedback": "A trick that works is LLM01. LLM03 needs something the system can do."
             },
             {
               "id": "d",
               "label": "No: it is a hallucination",
               "correct": false,
-              "feedback": "Someone tricked it, so it is injection. And with no action, not LLM06."
+              "feedback": "Someone tricked it, so it is injection. And with no action, not LLM03."
             }
           ]
         },
@@ -5321,7 +5321,7 @@
         }
       ],
       "sources": [
-        "MAT-09 items from the deck's definitions: 1 slide 6 (source of the risk), 2 slides 8 and 15 (indirect, through a document; \"internal, so safe\"), 3 slide 12 (refuse, restate the role, log; no partial disclosure, no arguing), 4 slide 19 (disclosure needs no attacker), 5 slide 20 and the home practice pitfall (\"a scenario with no action and no tool is not LLM06\"), 6 slide 22 (do not decide alone that it is safe enough to go live)"
+        "MAT-09 items from the deck's definitions: 1 slide 6 (source of the risk), 2 slides 8 and 15 (indirect, through a document; \"internal, so safe\"), 3 slide 12 (refuse, restate the role, log; no partial disclosure, no arguing), 4 slide 19 (disclosure needs no attacker), 5 slide 20 and the home practice pitfall (\"a scenario with no action and no tool is not LLM03\"), 6 slide 22 (do not decide alone that it is safe enough to go live)"
       ]
     },
     {
