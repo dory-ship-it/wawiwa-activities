@@ -1,7 +1,7 @@
 // EAI M5 L5: the rest of the lesson's own screens (plan approved by Noy, 27 Dec 2026). One way for every interaction: guide() in m5l5.js.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=207629c9';
-import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=207629c9';
+import { h, reducedMotion } from '../src/util.js?v=f33cfad0';
+import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=f33cfad0';
 
 const got = (ctx, k) => (ctx.store.get(k) || '').trim();
 const abc = (i) => 'abcdefghij'[i];
@@ -93,7 +93,7 @@ export const ownLines = base((s) => [s.title, s.lines.map((f) => f.label), s.res
   const S = ctx.screen, F = S.lines, [st, save] = state(ctx, { ok: 0 }, { ok: 1 }); let t = 0;
   const body = el(`<div class="u u-own" data-look="${S.rest ? 'card' : 'lines'}"><section class="ow-c">${S.pic ? `<img src="${esc(S.pic)}" alt="">` : ''}<div class="ow-f">${S.title ? `<h2>${ic('file-text', 26)}${esc(S.title)}</h2>` : ''}<div class="ow-l"></div>${S.rest ? `<div class="ow-r"><b>${esc(S.restTitle)}</b><ul>${S.rest.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div></section></div>`); stage(ctx, 'ownLines', body); const G = guide(ctx, body);
   if (S.quiet) $(ctx.zones.main, '.w-head-action')?.classList.add('u-quiet');
-  const full = (x) => x.value.trim().length > 2, all = () => B.every(full), mark = (x) => { x.parentElement.dataset.full = String(full(x)); };
+  const full = (x) => x.value.trim().length > 1, all = () => B.every(full), mark = (x) => { x.parentElement.dataset.full = String(full(x)); };
   const B = F.map((f) => {
     const x = h('textarea', { rows: '1', maxlength: '180', 'aria-label': f.label, placeholder: f.placeholder }); x.value = got(ctx, f.store);
     x.addEventListener('input', () => { ctx.store.set(f.store, x.value.trim()); if (!full(x)) mark(x); clearTimeout(t); t = setTimeout(() => { if (!body.isConnected) return; mark(x); step(); }, 1000); });
@@ -263,7 +263,7 @@ export const markNotes = base((s) => [s.notesTitle, s.lines.slice(0, 6).map((l) 
 export const defend = base((s) => [s.routeTitle, s.routes.map((r) => r.name), s.fields.map((f) => f.label), s.coachTitle, s.wait], (ctx) => {
   const S = ctx.screen, F = S.fields, [st, save] = state(ctx, { sent: 0 }, { sent: 1 }); let t = 0, reading = false;
   const body = el(`<div class="u u-def"><section class="df-f"><h2>${esc(S.routeTitle)}</h2><div class="df-r" role="group" aria-label="${esc(S.routeTitle)}">${S.routes.map((r, i) => b('r', i, `${esc(r.name)}<small>${esc(r.sub || '')}</small>`, 'u-btn')).join('')}</div></section><section class="df-c" aria-live="polite"></section></div>`); stage(ctx, 'defend', body); const G = guide(ctx, body);
-  const route = () => S.routes.findIndex((r) => r.name === got(ctx, S.store)), full = (x) => x.value.trim().length > 2, mark = (x) => { x.parentElement.dataset.full = String(full(x)); };
+  const route = () => S.routes.findIndex((r) => r.name === got(ctx, S.store)), full = (x) => x.value.trim().length > 1, mark = (x) => { x.parentElement.dataset.full = String(full(x)); };
   const B = F.map((f) => {
     const x = h('textarea', { rows: '2', maxlength: '200', 'aria-label': f.label, placeholder: f.placeholder }); x.value = got(ctx, f.store);
     x.addEventListener('input', () => { ctx.store.set(f.store, x.value.trim()); if (!full(x)) mark(x); clearTimeout(t); t = setTimeout(() => { if (!body.isConnected) return; mark(x); step(); }, 1200); });

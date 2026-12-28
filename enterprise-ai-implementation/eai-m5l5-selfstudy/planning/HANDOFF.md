@@ -32,3 +32,6 @@ Lesson: Implementor M5 L5 "When to Use Agents vs Simpler Automation", hub course
 Fixed: A2, A3, A4, W2, B1, B4, B5, C3, D1, D2, E2, E5, F2 (and the coach's notes for B5, E2, F2). Left: E3 to the kit's workbookStop and F4 to homeStop, once kit 0.3.37 is ready to sync (the learner's lines are now copied from F2). Then: check, both walks, SCORM, overflow and fit on E3 and F4, the coach note of F4.
 The content of E3 and F4 is written: scratchpad handoff-apply.mjs, run after the sync.
 Done, 28 Dec: kit 0.3.37, E3 workbookStop, F4 homeStop, tries line from the kit. Dor's M5 L5 pages (f3f6f818) changed only slide numbers and grounding text; the learner's text and times are the same, so nothing in the lesson changed.
+
+## 28 Dec 2026, student agent
+Report: Standard\student-reviews\eai-m5l5-2026-12-28.md. Fixed: findings 1, 2, 4, 5, 6, 10, 11, 14, 15, 16; in words only 3, 7, 18. Open: the deck's Microsoft prices (9), a link to the matrix on F4 and a second copy button (3, 17), the menu time (8, kit), B5 with nothing to decide (12), the demo hand ends on the right answer on C3 and D2 (13, kit), the film's label at 1:11 (19), 'same rubric for all three routes' (deck slide 22).

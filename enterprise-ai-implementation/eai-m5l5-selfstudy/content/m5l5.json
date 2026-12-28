@@ -1360,7 +1360,7 @@
    "instruction": "Now look at your own organization",
    "lead": "We chose n8n for learning. What fits your work is a separate choice. Write a line in each box.",
    "quiet": true,
-   "done": "Keep these lines in mind when you fill in your matrix.",
+   "done": "You need these lines in Chapter 6, when you fill in your matrix.",
    "point": "Not sure about one of them? Ask before you choose a tool.",
    "pic": "assets/img/ch1.jpg",
    "lines": [
@@ -1468,8 +1468,8 @@
    "point": "Read the first row again: it explains all the others.",
    "ways": [
     {
-     "name": "Configured process",
-     "sub": "Automation with an AI step, from Lesson 2",
+     "name": "Automation with an AI step",
+     "sub": "Your Service Desk from Lesson 2",
      "steps": [
       "Sort",
       "Draft",
@@ -1489,7 +1489,7 @@
     },
     {
      "name": "Copilot Studio agent",
-     "sub": "With an agent flow",
+     "sub": "With an agent flow (fixed steps)",
      "steps": [
       "Choose a step",
       "Start a flow",
@@ -1576,7 +1576,7 @@
    "columns": [
     {
      "id": "flow",
-     "label": "Configured process",
+     "label": "Automation with an AI step",
      "sub": "You built it in Lesson 2",
      "icon": "route"
     },
@@ -1721,7 +1721,7 @@
      "when": "you need your own sources, rules and audience."
     },
     {
-     "name": "Automation, with an AI step",
+     "name": "Automation with an AI step",
      "icon": "route",
      "eg": "Power Automate, n8n, Zapier",
      "when": "the path is known in advance, like your Service Desk from Lesson 2."
@@ -1825,7 +1825,7 @@
        "why": "It could answer questions about invoices. Here the same steps must run each time."
       },
       {
-       "label": "Automation, with an AI step",
+       "label": "Automation with an AI step",
        "icon": "route",
        "why": "The path is known, and AI does the one step that needs reading.",
        "correct": true
@@ -1853,7 +1853,7 @@
        "correct": true
       },
       {
-       "label": "Automation, with an AI step",
+       "label": "Automation with an AI step",
        "icon": "route",
        "why": "A flow can answer one known question. Here people ask anything, in any order."
       },
@@ -1880,7 +1880,7 @@
        "why": "There are no sources, rules or audience of your own to set."
       },
       {
-       "label": "Automation, with an AI step",
+       "label": "Automation with an AI step",
        "icon": "route",
        "why": "It happens now and then, and each time in a different way."
       },
@@ -1906,7 +1906,7 @@
        "why": "You set what the product lets you set. That is not enough here."
       },
       {
-       "label": "Automation, with an AI step",
+       "label": "Automation with an AI step",
        "icon": "route",
        "why": "It has fixed steps, but the control stays inside the tool’s own limits."
       },
@@ -1935,7 +1935,7 @@
        "feedback": "It could answer questions about invoices. Here the same steps must run each time."
       },
       {
-       "label": "Automation, with an AI step",
+       "label": "Automation with an AI step",
        "correct": true,
        "feedback": "The path is known, and AI does the one step that needs reading."
       },
@@ -1960,7 +1960,7 @@
        "feedback": "Its own sources, its own rules, its own audience."
       },
       {
-       "label": "Automation, with an AI step",
+       "label": "Automation with an AI step",
        "correct": false,
        "feedback": "A flow can answer one known question. Here people ask anything, in any order."
       },
@@ -1985,7 +1985,7 @@
        "feedback": "There are no sources, rules or audience of your own to set."
       },
       {
-       "label": "Automation, with an AI step",
+       "label": "Automation with an AI step",
        "correct": false,
        "feedback": "It happens now and then, and each time in a different way."
       },
@@ -2010,7 +2010,7 @@
        "feedback": "You set what the product lets you set. That is not enough here."
       },
       {
-       "label": "Automation, with an AI step",
+       "label": "Automation with an AI step",
        "correct": false,
        "feedback": "It has fixed steps, but the control stays inside the tool’s own limits."
       },
@@ -2066,8 +2066,8 @@
    "run": "Run the flow",
    "waitLead": "Watch where it stops.",
    "stopLead": "It waits for you. Click Approve.",
-   "goLead": "Now it goes on.",
-   "nextLead": "It went on only after you. Click Next tool.",
+   "goLead": "Approved.",
+   "nextLead": "It waited until you approved. Click Next tool.",
    "done": "Every tool can wait for a person. Check which plan includes that step.",
    "ask": "We need 12 laptops",
    "approve": "Approve",
@@ -2334,7 +2334,7 @@
    },
    "photo": false,
    "instruction": "How far may the agent go?",
-   "lead": "Click how far you would let it go, one action after the other.",
+   "lead": "Click how far you would let it go, one action after the other. You can change your mind.",
    "done": "You drew the line. In your own work, write down why.",
    "marks": [
     "Decides",
@@ -2482,7 +2482,7 @@
        "why": "Two recommendations are still only recommendations."
       },
       {
-       "icon": "person",
+       "icon": "file-text",
        "sign": "The budget owner",
        "label": "The budget owner reads it and decides",
        "correct": true,
@@ -2495,7 +2495,7 @@
      "text": "The agent recommends a written warning. An employee came late three times this month.",
      "options": [
       {
-       "icon": "person",
+       "icon": "file-text",
        "sign": "The manager",
        "label": "The manager checks the facts and decides",
        "correct": true,
@@ -2772,7 +2772,7 @@
      "The flexibility is worth its price"
     ],
     "note": "Only a few kinds of question? A few written paths are a good choice too.",
-    "point": "It chose a different way for each question. Nobody wrote those paths."
+    "point": "It chose a different way for each question. This time nobody wrote a path."
    },
    "need": "Play to the end",
    "words": {
@@ -3129,7 +3129,7 @@
    "check": "Check",
    "ready": "All four are chosen.",
    "lastLine": "All four are chosen. This is your last try.",
-   "back": "{n} of 4 are right, and they stay. Choose the others again.",
+   "back": "{n} of 4 are right, and they stay. For the others, ask: is the path known? Choose again.",
    "point": "Each one gets the simplest thing that does the job.",
    "shown": "You had {n} of 4. Here is the simplest solution for each one.",
    "scoreTries": 2,
@@ -3150,7 +3150,7 @@
      "why": "The same message, every week"
     },
     {
-     "name": "Send a request to the right queue",
+     "name": "Send a free-text request to the right queue",
      "right": 1,
      "why": "AI reads it, the path is known"
     },
@@ -3500,7 +3500,7 @@
    },
    "instruction": "Which answer is only a guess?",
    "lead": "Three cells from one filled-in matrix. Choose one.",
-   "done": "Every cell holds something somebody saw, or “Unclear”, with the reason.",
+   "done": "A cell may stay empty. But what you write is something somebody saw, or “Unclear” with the reason.",
    "look": "cells",
    "taughtBy": [
     "E1",
@@ -3595,7 +3595,7 @@
    },
    "minutes": 50,
    "instruction": "Now fill in your own matrix",
-   "line": "Do steps 1 to 3, about 50 minutes. No custom build yet? “Unclear, because I have not built one” is a right answer.",
+   "line": "Do steps 1 to 3, about 50 minutes. Your route is one of three: adopt and configure, automate, or build. “Unclear, because I have not built one” is a right answer.",
    "image": {
     "src": "assets/img/class-practice-page.png",
     "alt": "The class practice page of this lesson.",
@@ -3611,7 +3611,7 @@
     "rel": "noopener noreferrer"
    },
    "openLabel": "Open the practice page",
-   "openFeedback": "The page is open in a new tab. Come back when you know which option you prefer.",
+   "openFeedback": "The page is open in a new tab. At the end, click Save as PDF. You need it at home.",
    "again": "Closed the tab?",
    "sources": [
     "M5 L5 deck slides 16 to 21",
@@ -4174,7 +4174,7 @@
    "minutes": 2,
    "instruction": "Finish your decision at home",
    "steps": [
-    "Finish your Decision Matrix.",
+    "Finish your Decision Matrix, on the practice page from Chapter 6.",
     "Write your recommendation, and the simpler option you looked at.",
     "Fill in all nine lines of the inventory card. Three are ready.",
     "Complete your ten test cases from Lesson 4."
