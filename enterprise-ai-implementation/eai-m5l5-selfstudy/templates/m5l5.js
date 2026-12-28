@@ -2,9 +2,9 @@
 // One way for every interaction, the family of M4 L5 and M5 L4: guide() below. At every moment one line says what to do now,
 // one thing glows, and the strip at the foot says what happened and holds the button that goes on.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=9a5ca485';
-import { frame } from '../src/templates/stage.js?v=9a5ca485';
-import { icon } from '../src/icons.js?v=9a5ca485';
+import { h, reducedMotion } from '../src/util.js?v=f7cfb88e';
+import { frame } from '../src/templates/stage.js?v=f7cfb88e';
+import { icon } from '../src/icons.js?v=f7cfb88e';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L4) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -30,7 +30,7 @@ const later = (body, ms, fn) => setTimeout(() => { if (body.isConnected) fn(); }
 // guide(): now() = what to do now and the one thing that glows; say() = the strip at the foot; end() = done
 function guide(ctx, body) {
   let live = null, first = true, hand = null;
-  const steps = () => (!live?.isConnected ? [] : live.matches('button, a, input, textarea') ? [{ el: live, tap: () => {}, hold: 700 }]
+  const steps = () => (!live?.isConnected ? [] : live.type === 'range' ? [{ point: () => mid(live, 0.03), hold: 60 }, { point: () => mid(live, 0.97), sweep: true, slow: true, hold: 500 }] : live.matches('button, a, input, textarea') ? [{ el: live, tap: () => {}, hold: 700 }]
     : [{ point: () => mid(live, 0.06, 1), sweep: true, hold: 60 }, { point: () => mid(live, 0.94, 1), sweep: true, slow: true, hold: 500 }]);
   const showHand = () => { if (hand || ctx.revisit) return; hand = ctx.ghost({ type: 'open', steps, restore: () => {} }); $(ctx.zones.main, '.w-head-tools')?.append(hand.button); };
   const noHand = () => { hand?.cancel(); hand?.button.remove(); hand = null; };
@@ -69,11 +69,13 @@ const alt = (G, label, fn) => { const x = h('button', { type: 'button', class: '
 const place = (root) => $$(root, '[data-css]').forEach((e) => { e.style.cssText = e.dataset.css; e.removeAttribute('data-css'); });
 const rise = (e, d = 0) => { if (e && !reducedMotion()) e.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: d, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }); };
 
+export { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt };
+
 /* ---------- the personal path (INT-16): silent, set by the eight items of A3 and B4, read by C2, E1 and E4 ----------
    store M5L5_PATH = how many of the eight were right */
 export const PATH = 'M5L5_PATH';
 export function levelOf(text) { const n = Number(text); return text == null || text === '' || Number.isNaN(n) ? 'core' : n <= 4 ? 'support' : n >= 8 ? 'stretch' : 'core'; }
-const pathOf = (ctx) => { // ?level= only with ?review=1 or ?debug=1 (as the kit's own switch)
+export const pathOf = (ctx) => { // ?level= only with ?review=1 or ?debug=1 (as the kit's own switch)
   const q = new URLSearchParams(location.search), f = (q.has('review') || q.has('debug')) && q.get('level');
   const kept = ctx.flags.get('lv'), lv = f || kept || levelOf(ctx.store.get(PATH)); if (!f && !kept) ctx.flags.set('lv', lv); return lv;
 };

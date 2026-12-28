@@ -21,6 +21,7 @@
     "coachScreen": "O2"
   },
   "templates": [
-    "templates/m5l5.js"
+    "templates/m5l5.js",
+    "templates/m5l5b.js"
   ]
 }
