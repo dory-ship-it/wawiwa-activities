@@ -889,8 +889,8 @@
             "src": "assets/video/v1.en.vtt"
           }
         ],
-        "duration": 105.767,
-        "length": "1:46",
+        "duration": 116.867,
+        "length": "1:57",
         "temp": false,
         "captionPlaces": [],
         "cues": "assets/video/v1.cues.json"
@@ -899,7 +899,7 @@
       "stops": [
         {
           "id": "stop1",
-          "t": 58.26,
+          "t": 69.38,
           "question": "A new kind of product, and nobody searches for it yet. Where would you advertise it first?",
           "options": [
             {
@@ -935,7 +935,7 @@
         },
         {
           "id": "stop2",
-          "t": 81.24,
+          "t": 92.36,
           "question": "The ad reaches exactly the right people, and they scroll past it. What failed?",
           "options": [
             {
@@ -2151,8 +2151,8 @@
             "src": "assets/video/v2.en.vtt"
           }
         ],
-        "duration": 105.4,
-        "length": "1:45",
+        "duration": 120.3,
+        "length": "2:00",
         "temp": false,
         "captionPlaces": [],
         "cues": "assets/video/v2.cues.json"
@@ -2161,26 +2161,26 @@
       "stops": [
         {
           "id": "stop1",
-          "t": 45.32,
+          "t": 57.08,
           "question": "Who can the roaster reach with this list?",
           "options": [
             {
               "id": "a",
               "label": "Everyone who likes coffee",
               "correct": false,
-              "feedback": "Not this one: that is an interest. The list holds only people the pixel marked on the site."
+              "feedback": "Not this one: that is an interest. The list holds only people who visited the site."
             },
             {
               "id": "b",
               "label": "People who visited the site",
               "correct": true,
-              "feedback": "The pixel marked their visit, so they are on the list."
+              "feedback": "The pixel told Facebook about their visit, so they are on the list."
             },
             {
               "id": "c",
               "label": "Everyone who follows the page",
               "correct": false,
-              "feedback": "Not this one: the pixel sits on the site. It marks visitors, not followers."
+              "feedback": "Not this one: the pixel sits on the site. It knows visitors, not followers."
             }
           ],
           "cueId": "stop1",
@@ -2197,7 +2197,7 @@
         },
         {
           "id": "stop2",
-          "t": 74.42,
+          "t": 84.02,
           "question": "Why does the pixel count on the thank-you page, and not on the home page?",
           "options": [
             {

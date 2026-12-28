@@ -6,9 +6,9 @@
 // key line. Not tracked.
 // Content: nodes [{ id, n, name, short, icon, question (what the machine does), insight (what it left for you) }], instruction,
 // keyLine, labels { left, you, machine, next }. Look: lesson.css, m4-sp.
-import { h } from '../src/util.js?v=4c66f9ba';
-import { icon } from '../src/icons.js?v=4c66f9ba';
-import { glyph } from '../src/icons.js?v=4c66f9ba';
+import { h } from '../src/util.js?v=d4185aec';
+import { icon } from '../src/icons.js?v=d4185aec';
+import { glyph } from '../src/icons.js?v=d4185aec';
 
 export const stepper = {
   mount(ctx) {

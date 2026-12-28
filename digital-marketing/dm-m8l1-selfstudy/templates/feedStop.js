@@ -4,9 +4,9 @@
 // Content: context, instruction, lead, feed { before [posts], after [posts] } (post { name, when, img, avatar }), ad { name, tag,
 // initials, dull { img, line }, strong { img, line } }, start { who }, tests [{ id, stops, creative, icon, label, line, who,
 // result }], keyLine, hand { palm, thumb } (one photo in two layers: only the thumb moves). Look: lesson.css, m8-fs.
-import { h, reducedMotion } from '../src/util.js?v=4c66f9ba';
-import { icon } from '../src/icons.js?v=4c66f9ba';
-import { spot } from './hand.js?v=4c66f9ba';
+import { h, reducedMotion } from '../src/util.js?v=d4185aec';
+import { icon } from '../src/icons.js?v=d4185aec';
+import { spot } from './hand.js?v=d4185aec';
 
 export const feedStop = {
   mount(ctx) {

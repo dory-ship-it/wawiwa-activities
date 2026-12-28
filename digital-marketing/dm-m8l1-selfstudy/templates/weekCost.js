@@ -3,8 +3,8 @@
 // each closes with its own line; then the key line, Next. Not tracked.
 // Content: lead, count (50), start (10), cost { min, max, value }, asks [{ text, cost, done }], labels { cost, times, week, day, start,
 // about, try }, keyLine, needLabel. Look: lesson.css, m8-wk.
-import { h, fmt } from '../src/util.js?v=4c66f9ba';
-import { slide } from './hand.js?v=4c66f9ba';
+import { h, fmt } from '../src/util.js?v=d4185aec';
+import { slide } from './hand.js?v=d4185aec';
 
 const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
 

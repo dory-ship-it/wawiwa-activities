@@ -43,3 +43,18 @@ Source: S23 to S25.
 14. END CARD
 
 Invented for the film: the visitor and the evening. How long a mark lasts, consent and the Conversions API are Lesson 5.
+
+## Second version, 28 Dec 2026 (after Noy's notes; this is what the films say now)
+V1: the plumber story is out; the same coffee roaster has an ad in search and an ad in the feed, and only the person changes. V2: the two questions and the word pixel come before the title; the pixel is shown working (a page opens, it tells Facebook); the end says what to do.
+
+### V1, 1:57, stops at 1:09 and 1:32 (third version: one roaster, two ads, two people; the plumber is out)
+- A small coffee roaster puts two ads online, and this morning two people see them. The first person has no coffee left at home. They take their phone and they type, fresh coffee beans. The roaster's ad comes up, and it is just what they were looking for. The second person is on a train, on Facebook. They are not looking for coffee, they are only passing the time. But between a friend's holiday and a birthday cake, they see the roaster's other ad, and they stop.
+- It is the same roaster and the same coffee, but the two ads did very different work. The first one answered a question, because the person had already typed it. So on search you buy a place in an answer, and what decides it is how well your ad fits the words they used. On social nobody asked. The person was doing something else, so what you buy there is a moment of their attention. And since there are no words to go by, the platform goes by the people themselves, who they are and what they do.
+- You would start on social. Search works when the demand is already there, and it fails when nobody is looking. Social can show people something they would want if they saw it. But social has its own way to fail. If the ad is boring, the thumb keeps moving, and it does not matter how well you chose the audience.
+- It was the creative, the picture or the video itself. That is what has to stop the scroll. So when you plan an ad, start with one question. Is the customer looking for you, or are you going to look for them?
+
+### V2, 2:00, stops at 0:57 and 1:24
+- A coffee roaster pays for an ad, and someone clicks on it. They look at one bag of coffee on his site, they think about it, and then they close the page. Now the roaster has two questions. How can he reach this person again? And did his ad sell anything? One small piece of code answers both. It is called a pixel.
+- You get the pixel from Facebook, and you put it in your site once. Visitors never see it. But each time someone opens a page, the pixel tells Facebook that this person was here. So Facebook keeps a list of the people who visited, and the roaster can show an ad only to them. This is called remarketing. That evening, when the same person opens Facebook, the same coffee is there again. That is the pixel's first job. It brings your visitors back.
+- Only the people who visited his site, because they are the only ones on the list. Now this person comes back, and they buy. After they pay, they see one more page, the one that says thank you. Nobody sees that page without buying or leaving their details. So each time it opens, the pixel counts one more sale, and it shows which ad the buyer came from.
+- Because everyone sees the home page, and only a buyer or a lead reaches the thank-you page. That is the pixel's second job. It tells you which ad sold. So before you pay for your first ad, make sure your site has a pixel. Without it, your visitors leave and you cannot bring them back, and you pay for ads without knowing which one works. In Lesson 5, you put a pixel on your own site.

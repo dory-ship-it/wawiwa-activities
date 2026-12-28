@@ -1,0 +1,15 @@
+# DM M8 L1: the live AI coach, go-live record
+
+**Approved by: Noy's standing decision, 28 Dec 2026, no approval per lesson.** Not live yet: it goes live with the Push that publishes this lesson.
+
+| Field | Value |
+|---|---|
+| Activity | `dm-m8l1-coach`, the in-lesson chat coach of `dm-m8l1-selfstudy` ("Paid Social Foundations", Digital Marketing Specialist, Module 8, Lesson 1) |
+| Coach page | https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m8l1-coach/ (after the Push) |
+| Built from | Practice Studio `activities/dm-m8l1-coach`, config `center.coach-live.json`: shared chat engine, pre-send gate, `redact()`. Offline build in `dist/dm-m8l1-coach__coach`. |
+| Pack | `planning/COACH-PACK.md`: 43 screen notes, at most 700 characters each, no answer keys. |
+| Program and center | Digital Marketing Specialist. Live AI approved for all Wawiwa deliveries since 2026-08-13 (`wawiwa-policies`). |
+| Lesson side | `kit.json` coach.url set; caseKeys empty (no free text of the learner is sent). Offline tips stay as the fallback. Kit 0.3.36. |
+| Exam A | 28 Dec 2026, a fresh reader, all 43 screens. Round 1: 7 findings (B2 clue named the answer; F5 had no clues; E5 clue misled; the grounding pack gave E4's result; O3 missed a lesson; two small ones in V1), all fixed. Round 2: clean. V1 changed again with the remade film: checked again, clean. |
+| Exam B | Not run yet: after the Push, at least 12 questions on 8 screens. |
+| Off switch | Rebuild with `center.coach.json`, or set coach.url empty and run kit:sync. |

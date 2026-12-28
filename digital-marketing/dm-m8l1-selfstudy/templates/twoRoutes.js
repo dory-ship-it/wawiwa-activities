@@ -5,8 +5,8 @@
 // DM M8 L1: a lane may carry `values` (what its calendar shows on each step, for example the money paid so far); then no chart.
 // Content: slow { title, sub, unit, count, lines [] }, fast { title, sub, unit, count, done, lines [] }, start, keyLine,
 // needLabel. Look: lesson.css, m5-tr.
-import { h, reducedMotion } from '../src/util.js?v=4c66f9ba';
-import { spot } from './hand.js?v=4c66f9ba';
+import { h, reducedMotion } from '../src/util.js?v=d4185aec';
+import { spot } from './hand.js?v=d4185aec';
 
 export const twoRoutes = {
   mount(ctx) {
