@@ -20,7 +20,7 @@ const G = (window.G = { state: 'load', D: 0, v: 0, t: 0, picks: {}, key: null, s
 // ---------- boot ----------
 const bar = (p) => { $('#load b i').style.width = p * 100 + '%'; };
 async function boot() {
-  const lang = (location.hash.match(/lang=(\w+)/) || [])[1] === 'es' ? 'es' : 'en'; document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en';
+  const lang = ((location.hash.match(/lang=(\w+)/) || [])[1] || document.documentElement.lang) === 'es' ? 'es' : 'en'; document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en';
   W = await (await fetch(`content/${lang}.json`)).json(); T = W.ui;
   $('#load span').textContent = T.loading; W.lang = lang; bar(0.12);
   await document.fonts.load('800 40px Inter'); await document.fonts.load('900 40px Inter');

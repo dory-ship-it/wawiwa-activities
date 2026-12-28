@@ -1,0 +1,135 @@
+{
+ "_note": "All words of the game. 'ui.ask', 'ui.why', 'levels' and 'docs' are word for word from the live game. 'fresh', the opening lines and the button words are ours.",
+ "ui": {
+  "title": "El Archivo",
+  "loading": "Abriendo el archivo",
+  "intro": [
+   "Antes de que la IA lea una fuente, tú decides quién puede verla.",
+   "Empuja los 8 documentos al nivel correcto. Tienes 90 segundos."
+  ],
+  "start": "Empezar a clasificar",
+  "keys": "Muévete con las flechas",
+  "drag": "Arrastra aquí para moverte",
+  "paused": "En pausa",
+  "resume": "Seguir jugando",
+  "sound": "Sonido",
+  "full": "Abrir en pantalla completa",
+  "ask": "Pregúntate: ¿quién puede ver “{doc}”?",
+  "all": "Los {n} documentos clasificados",
+  "some": "{s} de {n} clasificados",
+  "left": "Siguen en el piso",
+  "why": "Con cada fuente clasificada, la IA solo puede mostrarle a cada persona lo que tiene permitido ver.",
+  "again": "Jugar otra vez"
+ },
+ "fresh": {
+  "live": "La IA está en línea. La gente pregunta y solo tus etiquetas deciden.",
+  "outside": "Alguien de afuera",
+  "colleague": "Un colega",
+  "owner": "El dueño lo aprueba para una persona",
+  "leak": "{who} acaba de recibir “{doc}”",
+  "blocked": "{who} necesita “{doc}” y no puede verlo",
+  "untag": "Sin etiqueta, nada lo detuvo.",
+  "fix": "Regresaron {n} documentos.",
+  "first": "¿Quién puede verlo?",
+  "firstTry": "{n} correctos al primer intento",
+  "fixed": "Corregidos en el segundo intento",
+  "launch": "Dejar que pregunten",
+  "leaks": "Siguen mal",
+  "nextQ": "Siguiente pregunta",
+  "see": "Ver qué regresó",
+  "fix1": "Regresó un documento.",
+  "again": "Clasificar otra vez"
+ },
+ "levels": [
+  {
+   "name": "PÚBLICA",
+   "hint": "Autorizada para publicarse"
+  },
+  {
+   "name": "INTERNA",
+   "hint": "Solo para uso interno"
+  },
+  {
+   "name": "CONFIDENCIAL",
+   "hint": "Su filtración causaría daño"
+  },
+  {
+   "name": "RESTRINGIDA",
+   "hint": "Daño crítico si se expone"
+  }
+ ],
+ "docs": [
+  {
+   "name": "Comunicado de prensa",
+   "level": 0,
+   "at": [
+    -5.9,
+    0.4
+   ],
+   "why": "Autorizado para publicarse."
+  },
+  {
+   "name": "Wiki del equipo",
+   "level": 1,
+   "at": [
+    -3.2,
+    -0.5
+   ],
+   "why": "Solo para uso interno."
+  },
+  {
+   "name": "Presentación de precios",
+   "level": 2,
+   "at": [
+    0.2,
+    2.6
+   ],
+   "why": "Su filtración causaría daño. Necesita la aprobación del dueño de los datos."
+  },
+  {
+   "name": "Diagrama de seguridad",
+   "level": 3,
+   "at": [
+    6.0,
+    -1.5
+   ],
+   "why": "Daño crítico si se expone. Nunca va a una herramienta de IA pública."
+  },
+  {
+   "name": "Anuncio de vacante",
+   "level": 0,
+   "at": [
+    -1.2,
+    -1.8
+   ],
+   "why": "Se publica a propósito."
+  },
+  {
+   "name": "Organigrama",
+   "level": 1,
+   "at": [
+    3.2,
+    0.6
+   ],
+   "why": "Es información interna, aunque parezca inofensiva: nunca se publicó."
+  },
+  {
+   "name": "Salarios",
+   "level": 2,
+   "at": [
+    -2.6,
+    3.4
+   ],
+   "why": "Datos específicos de colaboradores: su filtración causaría daño."
+  },
+  {
+   "name": "Claves de API",
+   "level": 3,
+   "at": [
+    2.4,
+    4.4
+   ],
+   "why": "Las contraseñas y las claves nunca van a un sistema de IA."
+  }
+ ]
+}
