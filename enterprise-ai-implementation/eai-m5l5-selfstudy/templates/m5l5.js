@@ -2,9 +2,9 @@
 // One way for every interaction, the family of M4 L5 and M5 L4: guide() below. At every moment one line says what to do now,
 // one thing glows, and the strip at the foot says what happened and holds the button that goes on.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=84c9101d';
-import { frame } from '../src/templates/stage.js?v=84c9101d';
-import { icon } from '../src/icons.js?v=84c9101d';
+import { h, reducedMotion } from '../src/util.js?v=a6b57834';
+import { frame } from '../src/templates/stage.js?v=a6b57834';
+import { icon } from '../src/icons.js?v=a6b57834';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L4) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -81,6 +81,9 @@ const pathOf = (ctx) => { // ?level= only with ?review=1 or ?debug=1 (as the kit
   const kept = ctx.flags.get('lv'), lv = f || kept || levelOf(ctx.store.get(PATH)); if (!f && !kept) ctx.flags.set('lv', lv); return lv;
 };
 
+// the bill: a printed shop receipt that comes out of a slot (O3, E4). A line is 'what | how much'
+const receipt = (S, title, rows, total) => `<section class="rc"><div class="rc-p"><h3>${esc(S.billTitle)}</h3><p class="rc-n">${esc(title)}</p><ul>${rows.map((x) => { const [a, z] = x.split('|'); return `<li><span>${esc(a)}</span><i></i><span>${esc(z)}</span></li>`; }).join('')}</ul><p class="rc-t"><b>${esc(S.totalLabel)}</b><b>${esc(total)}</b></p><div class="rc-c" aria-hidden="true"></div></div></section>`;
+
 /* ---------------------------------------------------------------- O3 twoBills --------------------------------------- */
 // one reminder, sent by a fixed rule and by an agent: the same result, then each one's bill prints line by line
 const WAY = {
@@ -92,9 +95,9 @@ export const twoBills = base((s) => [s.message, s.ready, s.ways.map((w) => [w.ti
   const body = el('<div class="u u-bills"><div class="tb-c"></div></div>'); stage(ctx, 'twoBills', body); const G = guide(ctx, body), C = $(body, '.tb-c');
   const before = (run) => { C.innerHTML = S.ways.map((w) => `<section class="tb-w" data-k="${w.kind}" data-run="${!!run}"><h2>${esc(w.title)}</h2>${WAY[w.kind]}<p>${esc(S.message)}</p></section>`).join(''); };
   const after = (fresh) => {
-    C.innerHTML = S.ways.map((w) => `<div class="tb-o" data-fresh="${!!fresh}"><section class="tb-s"><h2>${esc(w.title)}</h2><p>${TICK}${esc(S.sent)}</p></section><div class="tb-f"><section class="tb-b"><h3>${esc(S.billTitle)}</h3><ul>${w.bill.map((x, i) => `<li>${esc(x)}</li>`).join('')}</ul></section></div></div>`).join('');
-    const end = () => { G.say(S.point); G.end(S.done); };
-    if (fresh) { G.say(''); G.wait(S.point); later(body, 2700, end); } else end();
+    C.innerHTML = S.ways.map((w) => `<div class="tb-o" data-fresh="${!!fresh}"><section class="tb-s"><h2>${esc(w.title)}</h2><p>${TICK}${esc(S.sent)}</p></section>${receipt(S, S.billFor, w.bill, w.total)}</div>`).join('');
+    const end = () => { G.say(''); G.end(S.done); };
+    if (fresh) { G.say(''); G.wait(S.point); later(body, 2500, end); } else end();
   };
   const send = () => { if (st.on || ctx.revisit) return; st.on = 1; save(); if (still(ctx)) { after(false); return; } before(true); G.say(''); G.wait(S.waitLead); later(body, 2100, () => after(true)); };
   if (st.on) { after(false); return; }
@@ -243,22 +246,43 @@ export const pathGame = base((s) => [s.order.ask, s.order.steps, s.order.first, 
 });
 
 /* ---------------------------------------------------------------- E4 takeAway --------------------------------------- */
-// go down one option at a time; the measure is checked and the bill gets shorter; one step too far, then back one
-export const takeAway = base((s) => [s.options, s.measure, s.steps[0].bill], (ctx) => {
-  const S = ctx.screen, lv = pathOf(ctx), V = S.paths?.[lv] || {}, last = S.steps.length - 1, [st, save] = state(ctx, { k: 0, back: 0, g: null }, { k: last - 1, back: 1, g: last });
-  const body = el('<div class="u u-less"><ol class="le-o"></ol><section class="le-m"></section><div class="le-f"><section class="le-b"></section></div></div>'); stage(ctx, 'takeAway', body); const G = guide(ctx, body);
-  const swing = (e) => { if (!reducedMotion()) e.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.2)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' }); };
-  const paint = (fresh) => { // fresh: true = one down, 'back' = one up
-    const { k } = st, X = S.steps[k], asking = V.guess && st.g == null;
-    $(body, '.le-o').innerHTML = S.options.map((o, i) => { const s = st.back && i === last ? 'fail' : i < k ? 'gone' : i === k ? (k === last ? 'fail' : 'now') : ''; const tag = s === 'fail' ? S.tooSimple : s === 'now' ? (st.back ? S.wins : S.here) : ''; const inner = `<b>${esc(o)}</b>${tag ? `<span>${s === 'fail' ? CROSS : st.back ? TICK : ''}${esc(tag)}</span>` : ''}`; return `<li data-s="${s}">${asking && i ? b('g', i, inner, 'le-g') : `<div class="le-g">${inner}</div>`}</li>`; }).join('');
-    $(body, '.le-m').innerHTML = `<h2>${esc(S.measureTitle)}</h2><ul>${S.measure.map((m, i) => `<li data-ok="${!!X.ok[i]}"><i>${X.ok[i] ? TICK : CROSS}</i><span>${esc(m)}</span><em>${esc(X.ok[i] ? S.yes : S.no)}</em></li>`).join('')}</ul>${V.hint && !st.back && k < last ? `<p>${esc(V.hint)}</p>` : ''}`;
-    $(body, '.le-b').innerHTML = `<h3>${esc(S.billTitle)}</h3><ul>${X.bill.map((t) => `<li data-k="${t[0] === '-' ? 'cut' : t[0] === '>' ? 'new' : ''}">${t[0] === '-' ? `<s>${esc(t.slice(1))}</s>` : esc(t.replace(/^>/, ''))}</li>`).join('')}</ul>`;
-    if (fresh) { $$(body, '.le-m li').forEach((li, i) => { if (S.steps[k].ok[i] !== S.steps[fresh === 'back' ? last : k - 1].ok[i]) swing($(li, 'i')); }); $$(body, '.le-b li').forEach((li, i) => { if (li.dataset.k && !reducedMotion() && X.bill[i] !== S.steps[fresh === 'back' ? last : k - 1].bill[i]) li.animate([{ background: 'rgba(90,179,170,.55)' }, { background: 'rgba(90,179,170,0)' }], { duration: 1300, easing: 'ease-out' }); }); }
+// the solution is a tower of parts: take the top one off, see if a real request still gets through, and the bill gets shorter;
+// one part too many, and it goes back. k = parts taken away; back = the last one was put back; g = the stretch prediction
+export const takeAway = base((s) => [s.parts.map((p) => p.text), s.take, s.names[0], s.testTitle, s.works, s.request, s.tests, s.billTitle, s.steps[0].bill, s.steps[0].total], (ctx) => {
+  const S = ctx.screen, lv = pathOf(ctx), V = S.paths?.[lv] || {}, last = S.steps.length - 1, [st, save] = state(ctx, { k: 0, back: 0, g: null }, { k: last - 1, back: 1, g: last - 1 });
+  const body = el('<div class="u u-tower"><section class="tw-t"><h2></h2><ol></ol></section><section class="tw-m"></section><div class="tw-b"></div></div>'); stage(ctx, 'takeAway', body); const G = guide(ctx, body); let busy = false;
+  const move = (e, frames, o) => (e && !reducedMotion() ? e.animate(frames, { fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1)', ...o }) : null);
+  const paint = (fresh) => {
+    const { k } = st, X = S.steps[k], asking = V.guess && st.g == null, good = X.ok.every(Boolean);
+    $(body, 'h2').textContent = S.names[k];
+    $(body, 'ol').innerHTML = S.parts.map((p, i) => {
+      const inner = `${ic(p.icon, 28)}<b>${esc(p.text)}</b>`;
+      if (i < k) return `<li data-s="off">${i === last - 1 ? b('back', i, `${inner}<span>${esc(S.putBack)}</span>`, 'tw-p') : `<div class="tw-p">${inner}</div>`}</li>`;
+      if (asking && i < last) return `<li data-s="on" data-i="${i}">${b('g', i, inner, 'tw-p')}</li>`;
+      if (i === k && !st.back && i < last) return `<li data-s="on" data-i="${i}">${b('take', i, `${inner}<span>${esc(S.take)}</span>`, 'tw-p')}</li>`;
+      return `<li data-s="on" data-i="${i}"><div class="tw-p">${inner}${st.back && i === k ? `<em>${TICK}${esc(S.needed)}</em>` : ''}</div></li>`;
+    }).join('');
+    $(body, '.tw-m').dataset.ok = String(good);
+    $(body, '.tw-m').innerHTML = `<h2>${esc(S.testTitle)}<strong>${good ? TICK : CROSS}${esc(good ? S.works : S.broken)}</strong></h2><blockquote><small>${esc(S.from)}</small>${esc(S.request)}</blockquote><ul>${S.tests.map((x, i) => `<li data-ok="${!!X.ok[i]}"><i>${X.ok[i] ? TICK : CROSS}</i><span>${esc(x)}</span></li>`).join('')}</ul>`;
+    $(body, '.tw-b').innerHTML = receipt(S, S.billFor, X.bill, X.total);
+    if (fresh) { // the request goes through again, then the new bill is printed
+      move($(body, 'blockquote'), [{ transform: 'translateX(-46px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420 });
+      $$(body, '.tw-m li i').forEach((e, i) => move(e, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.25)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 360, delay: 420 + i * 230 }));
+      move($(body, 'h2 strong'), [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.2)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 400, delay: 1150 }); $(body, '.rc').dataset.fresh = 'true';
+    }
     if (st.back) { G.say(S.point, 'yes'); G.end(S.done); return; }
-    if (asking) { G.say(V.guess); G.now(V.guessLead, $(body, '.le-o')); return; }
-    if (k === last) { const on = G.say(!V.guess ? X.say : st.g === last ? V.guessRight + X.say : fmt(V.guessWrong, { name: S.options[st.g] }), 'no', [S.back, () => { if (ctx.revisit) return; st.k = last - 1; st.back = 1; save(); paint('back'); }]); G.now(S.failLead, on); return; }
-    const on = G.say(k ? X.say : S.start, k ? 'yes' : '', [S.simpler, () => { if (ctx.revisit) return; st.k += 1; save(); paint(true); }]); G.now(k ? S.moreLead : S.lead, on);
+    if (asking) { G.say(V.guess); G.now(V.guessLead, $(body, 'ol'), $(body, '[data-i="0"] button')); return; }
+    if (k === last) { G.say(!V.guess ? X.say : st.g === last - 1 ? V.guessRight + X.say : V.guessWrong, 'no'); G.now(S.failLead, $(body, '[data-do="back"]')); return; }
+    G.say(V.hint && k === last - 1 ? V.hint : X.say, k ? 'yes' : ''); G.now(k ? S.moreLead : S.lead, $(body, '[data-do="take"]'));
   };
-  acts(body, { g: (v) => { if (ctx.revisit) return; st.g = +v; save(); paint(false); } });
+  acts(body, {
+    take: async (v, e) => { // the part is lifted off the tower
+      if (busy || ctx.revisit) return; busy = true;
+      await move(e, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-26px) rotate(-2deg)', opacity: 1, offset: 0.4 }, { transform: 'translate(-90px, -70px) rotate(-9deg)', opacity: 0 }], { duration: 520, fill: 'forwards' })?.finished.catch(() => {});
+      busy = false; if (!body.isConnected) return; st.k += 1; save(); paint(true);
+    },
+    back: () => { if (busy || ctx.revisit) return; st.k = last - 1; st.back = 1; save(); paint(true); move($(body, `[data-i="${last - 1}"] .tw-p`), [{ transform: 'translateY(-60px)', opacity: 0 }, { transform: 'translateY(5px)', opacity: 1, offset: 0.75 }, { transform: 'none' }], { duration: 480 }); },
+    g: (v) => { if (ctx.revisit) return; st.g = +v; save(); paint(false); },
+  });
   paint(false);
 });

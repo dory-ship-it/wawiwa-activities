@@ -16,9 +16,9 @@
 // registerCardFile(fn: ctx -> object URL)). cardDoc() and folder() are exported for a lesson's own screens (EAI M2 L3's
 // tenCards). Look: base.css, the w-oc- block (kit 0.3.10): the head in the flow and the card 32 px under it (CPY-08),
 // whatever the heading's length; the step column carries no block of its own (LAY-36, Noy 13 Dec 2026).
-import { h, fmt, reducedMotion } from '../util.js?v=84c9101d';
-import { glyph, icon } from '../icons.js?v=84c9101d';
-import { layout } from './stage.js?v=84c9101d';
+import { h, fmt, reducedMotion } from '../util.js?v=a6b57834';
+import { glyph, icon } from '../icons.js?v=a6b57834';
+import { layout } from './stage.js?v=a6b57834';
 
 let cardFile = null;
 // a lesson's own module hands the kit its file maker (EAI M2 L3: templates/cardsPdf.js downloadCards)

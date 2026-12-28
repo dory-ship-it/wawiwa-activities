@@ -29,14 +29,16 @@ const screens = [
     { id: 'l5', n: '05', kicker: 'Agent or not', status: 'today', open: true, format: 'Self-study', text: 'Today: decide what fits an organization.' },
     { id: 'l6', n: '06', kicker: 'Your own agent', status: 'next', text: 'Next: you build and test one agent.' },
     { id: 'l7', n: '07', kicker: 'One agent or two', status: 'next', text: 'Later: compare two ways to build.' }], sources: ['M5 L5 deck slide 2', 'M5 lesson titles'] }),
-  scr('O3', 'ch0', 'twoBills', 'Try', 'Watch what is the same on both sides, and what is not.', { ...dots, notScored: true, instruction: 'Send the same reminder two ways', lead: 'One is a fixed rule, the other is an AI agent. Click Send both.', waitLead: 'Both are sending the same message.', done: 'An agent costs more, so it needs a good reason. You look for it today.',
+  scr('O3', 'ch0', 'twoBills', 'Try', 'Watch what is the same on both sides, and what is not.', { ...dark('ch0'), instruction: 'Send the same reminder two ways', lead: 'One is a fixed rule, the other is an AI agent. Click Send both.', waitLead: 'Both are sending the same message.', done: 'The same reminder, a longer bill. So an agent needs a good reason.',
     message: '“Every Friday: please log your hours.”', sent: 'Reminder sent', billTitle: 'The bill', send: 'Send both', ready: 'Same message, same Friday, same people.', point: 'The same reminder. A longer bill.',
-    ways: [{ kind: 'rule', title: 'A fixed rule', bill: ['Steps that people set once, in advance', 'No model call', 'One flow to look after'] },
-      { kind: 'agent', title: 'An agent', bill: ['Several model calls, every time', 'Limits and permissions to set', 'A log to read: every tool it chose', 'Tests to run again and again', 'Someone who owns prompts and tools'] }],
+    billFor: 'Friday reminder', totalLabel: 'Cost',
+    // a bill's line: what you pay for | how much
+    ways: [{ kind: 'rule', title: 'A fixed rule', total: 'Low', bill: ['Steps|set once', 'Model calls|none', 'Flow|one to look after'] },
+      { kind: 'agent', title: 'An agent', total: 'High', bill: ['Model calls|several, every time', 'Permissions|to set', 'Tool log|to read', 'Tests|again and again', 'Prompts, tools|need an owner'] }],
     need: 'Click Send both', words: { max: 75, why: 'the two bills are what the screen compares' }, sources: ['M5 L5 deck slide 3', 'Slide 8, the cost and maintenance rows'] }),
 
   opener(3, 'Who decides', 'Delegate the task, not the responsibility.', ['M5 L5 deck slide 15']),
-  scr('C1', 'ch3', 'comic', 'Guess', 'Look for the moment the lab asked, and what came after it.', { ...dark('ch3'), notScored: true, instruction: 'Luna, the AI that managed people', lead: 'You met Luna in Lesson 1. Click Next panel to read what happened.', askLead: 'Before the last panel: who has the last word? Take a guess.', done: 'Luna recommended. People decided, and people told the employee.', next: 'Next panel', count: 'Panel {n} of {total}',
+  scr('C1', 'ch3', 'comic', 'Guess', 'Look for the moment the lab asked, and what came after it.', { ...dark('ch3'), instruction: 'Luna, the AI that managed people', lead: 'You met Luna in Lesson 1. Click Next panel to read what happened.', askLead: 'Before the last panel: who has the last word? Take a guess.', done: 'Luna recommended. People decided, and people told the employee.', next: 'Next panel', count: 'Panel {n} of {total}',
     panels: [
       { img: 'assets/img/c1.jpg', at: '50% 14%', text: '2026, an experiment: Luna, an AI agent, manages a lab’s real employees.' },
       { img: 'assets/img/c2.jpg', at: '50% 34%', text: 'Luna, the software, ran hiring, shifts and time off.' },
@@ -48,7 +50,7 @@ const screens = [
     need: 'Open all the panels', words: { max: 95, why: 'five picture captions tell the case' }, tracking: [neutral('C1_1', 'Understand')], sources: ['M5 L5 deck slides 14, 15'] }),
 
   opener(4, 'Worth the price', 'You pay for an agent when the path can’t be set in advance.', ['M5 L5 deck slides 3, 18']),
-  scr('D1', 'ch4', 'pathGame', 'Practice', 'Ask what this question needs before it can be answered.', { ...dots, notScored: true, instruction: 'Write the path before the request arrives', done: 'When no path can be set in advance, an agent is worth its price.',
+  scr('D1', 'ch4', 'pathGame', 'Practice', 'Ask what this question needs before it can be answered.', { ...dots, instruction: 'Write the path before the request arrives', done: 'When no path can be set in advance, an agent is worth its price.',
     order: { lead: 'The Service Desk first. Click the steps in the order they should run.', ask: 'We need 12 laptops', first: 'Sort', steps: ['Draft', 'Approval', 'Save'], tray: ['Save', 'Draft', 'Approval'], trayTitle: 'Steps',
       full: 'Your path is written. See if it works.', runLead: 'Run the request through your path.', run: 'Run the request', wait: 'The request is on its way.', fixLead: 'Put the steps in another order.',
       wrong: { Approval: 'It stopped at Approval. There is no draft to approve yet.', Save: 'It stopped at Save. There is no draft to save yet.', 'Draft,Save': 'It stopped at Save. Nobody has approved it yet.' }, back: 'Try another order',
@@ -68,19 +70,22 @@ const screens = [
     need: 'Play to the end', words: { max: 80, why: 'a game: the requests and the steps are its pieces' }, sources: ['M5 L5 deck slide 18', 'The Service Desk of M5 L2 and the HR questions of M5 L3; the questions are examples written for the lesson'] }),
 
   opener(5, 'Your decision', 'Decide by evidence, not by gut feeling.', ['M5 L5 deck slide 20']),
-  scr('E4', 'ch5', 'takeAway', 'Try', 'Look at the measure each time, not at the name of the solution.', { ...dots, notScored: true, instruction: 'Take away until it stops working', lead: 'The Service Desk form again. Click Try something simpler.', moreLead: 'The measure still holds. Can it be simpler?', failLead: 'Now it fails the measure. Go back one step.', done: 'What is the simplest thing that still works? Ask it about your own solution.',
-    options: ['Custom agent', 'Configured agent', 'Automation with an AI step', 'Automation without AI'], here: 'Here now', tooSimple: 'Too simple', wins: 'Wins',
-    measureTitle: 'The measure', measure: ['Free text gets sorted', 'At least 4 of 5 are right', 'A person approves before saving'], billTitle: 'The bill', yes: 'Holds', no: 'Fails',
-    start: 'It works. But look at the bill.', simpler: 'Try something simpler', back: 'Go back one',
-    // one entry for each option: did each measure hold; the bill's five lines ('-' = struck out, '>' = replaced by); what happened
+  scr('E4', 'ch5', 'takeAway', 'Try', 'Look at the request itself: who has to understand it?', { ...dark('ch5'), instruction: 'How simple can the Service Desk be?', lead: 'It works, but it costs a lot. Take away the top part and see what happens.', moreLead: 'It still works, and the bill is shorter. Take away the next part.', failLead: 'Now it stopped working. Put the last part back.', done: 'This is the simplest version that still works, so this is the one to choose.',
+    // the tower, top part first; the base always stays
+    parts: [{ icon: 'settings', text: 'Its own code' }, { icon: 'fork', text: 'An agent that chooses the steps' }, { icon: 'spark', text: 'AI that reads the request' }, { icon: 'list', text: 'Fixed steps' }], take: 'Take away', putBack: 'Put it back', needed: 'Needed',
+    names: ['Custom agent', 'Configured agent', 'Automation with an AI step', 'Automation without AI'],
+    testTitle: 'Does it still work?', works: 'Yes', broken: 'No', from: 'New request', request: '“Two people join us on Monday. Can they get laptops?”',
+    tests: ['Understands the request', 'Sorts at least 4 of 5 right', 'A person approves it'],
+    billTitle: 'The bill', billFor: 'Service Desk', totalLabel: 'Cost',
+    // one entry for each version: did each test pass, the bill, what happened
     steps: [
-      { ok: [1, 1, 1], bill: ['Several model calls, every time', 'Limits and permissions to set', 'A log to read: every tool it chose', 'Tests to run again and again', 'Someone who writes and owns its code'] },
-      { ok: [1, 1, 1], bill: ['Several model calls, every time', 'Limits and permissions to set', 'A log to read: every tool it chose', 'Tests to run again and again', '>Someone who owns its settings'], say: 'Nobody has to write code now. Everything still works.' },
-      { ok: [1, 1, 1], bill: ['>One or two model calls', '-Limits and permissions to set', '-A log to read: every tool it chose', 'Tests to run again and again', '>One flow to look after'], say: 'Fixed steps, and AI only where the text is free. It still works.' },
-      { ok: [0, 0, 1], bill: ['>No model call', '-Limits and permissions to set', '-A log to read: every tool it chose', '-Tests to run again and again', 'One flow to look after'], say: 'The shortest bill, but no rule can read a free text request.' }],
-    point: 'The simplest option that meets the measure wins.',
-    paths: { support: { hint: 'Check first: does free text still get sorted?' }, stretch: { guessLead: 'Predict first: at which one will the measure fail?', guess: 'Click the option where you think it breaks.', guessRight: 'You predicted this one. ', guessWrong: 'You predicted {name}, but that one held. It breaks here: no rule can read free text.' } },
-    need: 'Go down until it fails, then go back one', words: { max: 95, why: 'the four options, the measure and the bill are the material' }, sources: ['M5 L5 deck slides 9, 24', 'The Service Desk form of M5 L2'] }),
+      { ok: [1, 1, 1], total: 'High', bill: ['Model calls|several', 'Permissions|to set', 'Tool log|to read', 'Tests|often', 'Code|to maintain'], say: 'Imagine your Service Desk was built like this, with every part.' },
+      { ok: [1, 1, 1], total: 'Lower', bill: ['Model calls|several', 'Permissions|to set', 'Tool log|to read', 'Tests|often'], say: 'Nobody has to maintain code now. A ready-made agent does the same job.' },
+      { ok: [1, 1, 1], total: 'Low', bill: ['Model calls|one or two', 'Tests|often'], say: 'Every request goes through the same steps, so nobody has to choose them.' },
+      { ok: [0, 0, 1], total: 'Lowest', bill: ['Model calls|none'], say: 'People write in their own words. A fixed rule can’t understand them.' }],
+    point: 'Complexity is a cost, not a medal. Ask the same about your own solution.',
+    paths: { support: { hint: 'Look at the request first: who understands it without this part?' }, stretch: { guessLead: 'Predict first: which part can’t you take away? Click it.', guess: 'One of the top three parts is really needed.', guessRight: 'You predicted this part. ', guessWrong: 'You predicted another part, but this is the one it needs: only AI understands free text.' } },
+    need: 'Take parts away until it stops working, then put the last one back', words: { max: 95, why: 'the parts, the test and the bill are the material' }, sources: ['M5 L5 deck slides 9, 24', 'The Service Desk form of M5 L2; the request is an example written for the lesson'] }),
 
   { ...scr('END', 'ch5', 'end', 'Finish', 'Finish your decision in the home practice.', { presentation: true, photo: COVER, instruction: 'Lesson complete', accent: 'complete', passed: { chip: 'Passed' }, notPassed: { chip: 'Not passed' }, advance: 'none', homework: { href: '@links.homework' }, sources: ['BRD-10', 'M5 L5 deck slide 28'] }), ghost: undefined },
 ];

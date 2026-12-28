@@ -663,39 +663,48 @@
     "auto": true
    },
    "ground": {
-    "kind": "dots"
+    "kind": "darkblur"
    },
-   "photo": false,
-   "notScored": true,
+   "photo": {
+    "src": "assets/img/o1-course-cover.jpg",
+    "position": "70% 40%",
+    "temp": false,
+    "alt": "",
+    "source": "Implementor course cover, copied from EAI M5 L4 (its O1)"
+   },
    "instruction": "Send the same reminder two ways",
    "lead": "One is a fixed rule, the other is an AI agent. Click Send both.",
    "waitLead": "Both are sending the same message.",
-   "done": "An agent costs more, so it needs a good reason. You look for it today.",
+   "done": "The same reminder, a longer bill. So an agent needs a good reason.",
    "message": "“Every Friday: please log your hours.”",
    "sent": "Reminder sent",
    "billTitle": "The bill",
    "send": "Send both",
    "ready": "Same message, same Friday, same people.",
    "point": "The same reminder. A longer bill.",
+   "billFor": "Friday reminder",
+   "totalLabel": "Cost",
    "ways": [
     {
      "kind": "rule",
      "title": "A fixed rule",
+     "total": "Low",
      "bill": [
-      "Steps that people set once, in advance",
-      "No model call",
-      "One flow to look after"
+      "Steps|set once",
+      "Model calls|none",
+      "Flow|one to look after"
      ]
     },
     {
      "kind": "agent",
      "title": "An agent",
+     "total": "High",
      "bill": [
-      "Several model calls, every time",
-      "Limits and permissions to set",
-      "A log to read: every tool it chose",
-      "Tests to run again and again",
-      "Someone who owns prompts and tools"
+      "Model calls|several, every time",
+      "Permissions|to set",
+      "Tool log|to read",
+      "Tests|again and again",
+      "Prompts, tools|need an owner"
      ]
     }
    ],
@@ -781,7 +790,6 @@
     "source": "New, made for this lesson; originals in planning/img-src",
     "place": "left-middle"
    },
-   "notScored": true,
    "instruction": "Luna, the AI that managed people",
    "lead": "You met Luna in Lesson 1. Click Next panel to read what happened.",
    "askLead": "Before the last panel: who has the last word? Take a guess.",
@@ -893,7 +901,6 @@
     "kind": "dots"
    },
    "photo": false,
-   "notScored": true,
    "instruction": "Write the path before the request arrives",
    "done": "When no path can be set in advance, an agent is worth its price.",
    "order": {
@@ -1097,45 +1104,70 @@
    },
    "coach": {
     "kind": "practice",
-    "tip": "Look at the measure each time, not at the name of the solution."
+    "tip": "Look at the request itself: who has to understand it?"
    },
-   "hint": "Look at the measure each time, not at the name of the solution.",
+   "hint": "Look at the request itself: who has to understand it?",
    "tracking": [],
    "ghost": {
     "type": "open",
     "auto": true
    },
    "ground": {
-    "kind": "dots"
+    "kind": "darkblur"
    },
-   "photo": false,
-   "notScored": true,
-   "instruction": "Take away until it stops working",
-   "lead": "The Service Desk form again. Click Try something simpler.",
-   "moreLead": "The measure still holds. Can it be simpler?",
-   "failLead": "Now it fails the measure. Go back one step.",
-   "done": "What is the simplest thing that still works? Ask it about your own solution.",
-   "options": [
+   "photo": {
+    "src": "assets/img/ch5.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img-src",
+    "place": "left-middle"
+   },
+   "instruction": "How simple can the Service Desk be?",
+   "lead": "It works, but it costs a lot. Take away the top part and see what happens.",
+   "moreLead": "It still works, and the bill is shorter. Take away the next part.",
+   "failLead": "Now it stopped working. Put the last part back.",
+   "done": "This is the simplest version that still works, so this is the one to choose.",
+   "parts": [
+    {
+     "icon": "settings",
+     "text": "Its own code"
+    },
+    {
+     "icon": "fork",
+     "text": "An agent that chooses the steps"
+    },
+    {
+     "icon": "spark",
+     "text": "AI that reads the request"
+    },
+    {
+     "icon": "list",
+     "text": "Fixed steps"
+    }
+   ],
+   "take": "Take away",
+   "putBack": "Put it back",
+   "needed": "Needed",
+   "names": [
     "Custom agent",
     "Configured agent",
     "Automation with an AI step",
     "Automation without AI"
    ],
-   "here": "Here now",
-   "tooSimple": "Too simple",
-   "wins": "Wins",
-   "measureTitle": "The measure",
-   "measure": [
-    "Free text gets sorted",
-    "At least 4 of 5 are right",
-    "A person approves before saving"
+   "testTitle": "Does it still work?",
+   "works": "Yes",
+   "broken": "No",
+   "from": "New request",
+   "request": "“Two people join us on Monday. Can they get laptops?”",
+   "tests": [
+    "Understands the request",
+    "Sorts at least 4 of 5 right",
+    "A person approves it"
    ],
    "billTitle": "The bill",
-   "yes": "Holds",
-   "no": "Fails",
-   "start": "It works. But look at the bill.",
-   "simpler": "Try something simpler",
-   "back": "Go back one",
+   "billFor": "Service Desk",
+   "totalLabel": "Cost",
    "steps": [
     {
      "ok": [
@@ -1143,13 +1175,15 @@
       1,
       1
      ],
+     "total": "High",
      "bill": [
-      "Several model calls, every time",
-      "Limits and permissions to set",
-      "A log to read: every tool it chose",
-      "Tests to run again and again",
-      "Someone who writes and owns its code"
-     ]
+      "Model calls|several",
+      "Permissions|to set",
+      "Tool log|to read",
+      "Tests|often",
+      "Code|to maintain"
+     ],
+     "say": "Imagine your Service Desk was built like this, with every part."
     },
     {
      "ok": [
@@ -1157,14 +1191,14 @@
       1,
       1
      ],
+     "total": "Lower",
      "bill": [
-      "Several model calls, every time",
-      "Limits and permissions to set",
-      "A log to read: every tool it chose",
-      "Tests to run again and again",
-      ">Someone who owns its settings"
+      "Model calls|several",
+      "Permissions|to set",
+      "Tool log|to read",
+      "Tests|often"
      ],
-     "say": "Nobody has to write code now. Everything still works."
+     "say": "Nobody has to maintain code now. A ready-made agent does the same job."
     },
     {
      "ok": [
@@ -1172,14 +1206,12 @@
       1,
       1
      ],
+     "total": "Low",
      "bill": [
-      ">One or two model calls",
-      "-Limits and permissions to set",
-      "-A log to read: every tool it chose",
-      "Tests to run again and again",
-      ">One flow to look after"
+      "Model calls|one or two",
+      "Tests|often"
      ],
-     "say": "Fixed steps, and AI only where the text is free. It still works."
+     "say": "Every request goes through the same steps, so nobody has to choose them."
     },
     {
      "ok": [
@@ -1187,36 +1219,33 @@
       0,
       1
      ],
+     "total": "Lowest",
      "bill": [
-      ">No model call",
-      "-Limits and permissions to set",
-      "-A log to read: every tool it chose",
-      "-Tests to run again and again",
-      "One flow to look after"
+      "Model calls|none"
      ],
-     "say": "The shortest bill, but no rule can read a free text request."
+     "say": "People write in their own words. A fixed rule can’t understand them."
     }
    ],
-   "point": "The simplest option that meets the measure wins.",
+   "point": "Complexity is a cost, not a medal. Ask the same about your own solution.",
    "paths": {
     "support": {
-     "hint": "Check first: does free text still get sorted?"
+     "hint": "Look at the request first: who understands it without this part?"
     },
     "stretch": {
-     "guessLead": "Predict first: at which one will the measure fail?",
-     "guess": "Click the option where you think it breaks.",
-     "guessRight": "You predicted this one. ",
-     "guessWrong": "You predicted {name}, but that one held. It breaks here: no rule can read free text."
+     "guessLead": "Predict first: which part can’t you take away? Click it.",
+     "guess": "One of the top three parts is really needed.",
+     "guessRight": "You predicted this part. ",
+     "guessWrong": "You predicted another part, but this is the one it needs: only AI understands free text."
     }
    },
-   "need": "Go down until it fails, then go back one",
+   "need": "Take parts away until it stops working, then put the last one back",
    "words": {
     "max": 95,
-    "why": "the four options, the measure and the bill are the material"
+    "why": "the parts, the test and the bill are the material"
    },
    "sources": [
     "M5 L5 deck slides 9, 24",
-    "The Service Desk form of M5 L2"
+    "The Service Desk form of M5 L2; the request is an example written for the lesson"
    ]
   },
   {

@@ -19,9 +19,9 @@
 // Shared parts: keyLine() (one sentence of the trainer's, in the quote style: a turquoise rule and larger
 // type; at most one per screen) and boardEl() (the four components).
 // Nothing here is graded or sent to the LMS: answers live in the screen's flags (suspend data) only.
-import { h, fmt, resolveLink, reducedMotion } from '../util.js?v=84c9101d';
-import { glyph, icon } from '../icons.js?v=84c9101d';
-import { layout, sheet, picture, arrowNav, head, frame, placedSide } from './stage.js?v=84c9101d';
+import { h, fmt, resolveLink, reducedMotion } from '../util.js?v=a6b57834';
+import { glyph, icon } from '../icons.js?v=a6b57834';
+import { layout, sheet, picture, arrowNav, head, frame, placedSide } from './stage.js?v=a6b57834';
 
 /* ---------- shared parts ---------- */
 // fill(el, ...children): replaceChildren without the empty ones (replaceChildren(null) would print "null")
