@@ -1,6 +1,6 @@
 # EAI M5 L4 self-study: handoff
 
-**State (28 Dec 2026):** the whole lesson is built: 36 screens, 13 scored items, pass mark 70, a silent personal path, two films, a coach page. Kit 0.3.37. Noy approved the plan (STOP 1) and the design direction (after the redesign round). Screen 3 was rewritten and the pointer hand replaced after her first notes. STOP 3: Noy's notes on the whole lesson came on 28 Dec 2026 and were fixed in one round (below). Next: Noy looks again on the site, then "done" is proposed, never set.
+**State (28 Dec 2026):** the whole lesson is built: 36 screens, 13 scored items, pass mark 70, a silent personal path, two films, a coach page. Kit 0.3.37. Noy approved the plan (STOP 1) and the design direction (after the redesign round). Screen 3 was rewritten and the pointer hand replaced after her first notes. STOP 3: Noy's notes on the whole lesson came on 28 Dec 2026 and were fixed in one round (below). **Done:** Noy looked again on the site and said the lesson is finished (28 Dec 2026). Left: the coach page of 99b9eaa5 goes up with the next Push; the SCORM zip is made again when the module goes to Blossom; the films by ear; the three questions for the head of field.
 
 **Read:** BOARD.md, LESSON-CARD.md, NOY-EYES.md (what the fresh-eyes review found and what was left). The content is written by `planning/build-content.mjs`: edit there, run it, then `npm run stamp`. Never edit `content/m5l4.json` or `index.html` by hand.
 
