@@ -4,10 +4,10 @@
 // Personal answers: never marked, never sent; only the picks are kept in the lesson's own state for a second visit.
 // Content: instruction, lead, checks [{ id, question, scene { kind: last | photo | comments | nameless | bought, ... }, fix, weeks [4 of 0/1] }],
 // labels { count, yes, no, plan, weeks [4], empty }, closing, closingNone, needLabel. Look: lesson.css, m7-ac.
-import { h, fmt, reducedMotion } from '../src/util.js?v=fc21b1c8';
-import { icon } from '../src/icons.js?v=fc21b1c8';
-import { iphone, svg } from './iphone.js?v=fc21b1c8';
-import { img } from './phoneViews.js?v=fc21b1c8';
+import { h, fmt, reducedMotion } from '../src/util.js?v=84c467bd';
+import { icon } from '../src/icons.js?v=84c467bd';
+import { iphone, svg } from './iphone.js?v=84c467bd';
+import { img } from './phoneViews.js?v=84c467bd';
 
 const SCENE = {
   last: (s) => [h('div', { class: 'm7-pv-by' }, h('i', {}, s.initials), h('span', {}, h('b', {}, s.name), h('small', { class: 'm7-ac-hot' }, s.ago))), img(s.src, s.position, 'm7-pv-post'), h('div', { class: 'm7-pv-acts' }, svg('heart', 25), svg('talk', 25), svg('send', 25), svg('save', 25)), h('p', { class: 'm7-ac-cap' }, h('b', {}, s.name), ' ' + s.caption)],

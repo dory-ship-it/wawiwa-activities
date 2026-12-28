@@ -22,8 +22,8 @@
 /* ---------- shared: the head, the key line, the band ---------- */
 /* (--d-edge, the side margin of the DM layouts: in the kit's base from 0.2.0) */
 .d-head { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 30px; }
-/* the eyebrow over a heading: A's pill (kit 0.2.0, K4; DECISIONS.md: a pill, never a box, never uppercase) */
-.d-eyebrow { display: inline-flex; align-items: center; gap: 8.96px; margin: 0 0 8px; padding: 6.4px 15.36px; border-radius: 25.6px; background: var(--wl-keypill-bg); font: 700 16.64px/normal var(--wl-font-ui); color: var(--wl-teal-ink); }
+/* (kit 0.3.37: .d-eyebrow, .d-keyline, .d2-small, .d2-panel, the workbook stop, the home practice and the done check are in the
+   kit's base: every course uses them) */
 /* kit 0.2.2: the pill is 5.5px taller than 0.1.0's box (34.8 against 29.3), and every heading under it had moved
    down onto what follows (DM M2 L2's report table: the heading touched it). Over a heading at the top of a screen
    the pill grows up into the free space instead, so the heading and the content keep their 0.1.0 places on every
@@ -32,16 +32,8 @@
 .d-head > .d-eyebrow { margin-top: -5.5px; }
 .d-head .w-instruction { margin: 0; font: 800 38px/1.1 var(--wl-font-ui); letter-spacing: -.8px; color: var(--wl-ink); }
 .w-stage[data-ground="darkblur"] .d-head .w-instruction { color: var(--wl-white); }
-.w-stage[data-ground="darkblur"] .d-eyebrow { color: var(--wl-aqua-text); background: rgba(255, 255, 255, .1); }
 .d-band-line { margin: 8px 0 0; font: 400 19px/1.4 var(--wl-font-ui); color: var(--wl-text-2); }
 
-/* the key line: one sentence of the trainer's, in the template's quote style (a turquoise rule, larger type) */
-.d-keyline { margin: 0; padding: 3px 0 3px 20px; border-left: 5px solid var(--wl-turquoise); }
-.d-keyline p { margin: 0; font: 700 24px/1.3 var(--wl-font-ui); letter-spacing: -.2px; color: var(--wl-ink); }
-.d-keyline-s p { font-size: 19px; letter-spacing: 0; }
-.d-keyline-xl { padding-left: 30px; border-left-width: 7px; }
-.d-keyline-xl p { font-size: 46px; line-height: 1.14; letter-spacing: -1.1px; }
-.w-stage[data-ground="darkblur"]:not([data-tone="soft"]) .d-keyline p { color: var(--wl-white); }
 
 /* the band: the hint for screen readers; a feedback card when the screen has one */
 .d-float { left: 50%; bottom: 18px; width: min(700px, calc(100% - 420px)); transform: translateX(-50%); }
@@ -79,18 +71,6 @@
 .d-bring-out .d-keyline { padding: 0; border-left: 0; }
 .d-bring-out .d-keyline p { font: 400 20px/1.4 var(--wl-font-ui); letter-spacing: 0; color: var(--wl-body-ink); }
 
-/* ---------- workbook stop (WB0 to WB3): the same panel every time ---------- */
-.w-sheet-wb { width: min(1060px, calc(100% - 120px)); padding: 30px 32px; } /* kit 0.2.11 (Noy, 6 Dec 2026): a heading never leaves one word alone on its second line ("Part N of 4"); the card widens a little */
-.d-wb-grid { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 36px; align-items: center; }
-.d-wb-shot { margin: 0; overflow: hidden; border: 1px solid var(--wl-line); border-radius: 14px; background: var(--wl-white); }
-.d-wb-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.d-wb-body { display: flex; flex-direction: column; align-items: flex-start; }
-.w-sheet-wb .w-instruction { margin: 0 0 14px; font-size: 36px; line-height: 1.12; letter-spacing: -.7px; }
-.d-wb-line { margin: 0 0 26px; font: 400 20.5px/1.45 var(--wl-font-ui); color: var(--wl-text-2); }
-.d-wb-open { min-height: 54px; padding: 10px 28px; gap: 10px; font-size: 19.5px; }
-/* (Noy, 15 Nov 2026) WB1 to WB3: the workbook is already open; the link is small, for a closed tab */
-.d-wb-again { margin: 0; display: flex; align-items: center; gap: 12px; font: 400 16.5px/1.3 var(--wl-font-ui); color: var(--wl-muted); }
-.d-wb-open-s { min-height: 44px; padding: 6px 16px; gap: 8px; font-size: 16px; }
 
 /* ---------- S05: four question tiles ---------- */
 .d-qt { position: absolute; left: var(--d-edge); right: var(--d-edge); top: 134px; height: 404px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -310,10 +290,8 @@
 .d2 [hidden] { display: none !important; }
 /* screens that end in a feedback card stay clear of a two-line card */
 .w-main[data-layout="dm2-checklist"] .d2, .w-main[data-layout="dm2-quiz"] .d2, .w-main[data-layout="dm2-client"] .d2, .w-main[data-layout="dm2-case"] .d2, .w-main[data-layout="dm2-data"] .d2, .w-main[data-layout="dm2-poll"] .d2, .w-main[data-layout="dm2-home"] .d2 { bottom: 114px; }
-.d2-small { margin: 0; font: 400 16px/1.4 var(--wl-font-ui); color: var(--wl-text-2); }
 .d2-box-label { margin: 0; font: 700 15px/normal var(--wl-font-label); color: var(--wl-teal-ink); } /* (K5: never uppercase) */
-.d2-panel { padding: 26px 30px; border: 1px solid var(--wl-line); border-radius: var(--wl-radius-panel); background: var(--wl-white); box-shadow: var(--wl-panel-shadow); }
-.d2 .d2-panel .w-instruction, .d2-case-ask .w-instruction, .d2-poll-ask .w-instruction { margin: 0; color: var(--wl-ink); }
+.d2-case-ask .w-instruction, .d2-poll-ask .w-instruction { margin: 0; color: var(--wl-ink); }
 .d2-center { display: grid; justify-items: center; align-content: start; }
 .d2-prog { margin: 0; font: 700 14.5px/normal var(--wl-font-label); letter-spacing: .04em; color: var(--wl-teal-ink); }
 .d2-q { margin: 0; font: 700 25px/1.25 var(--wl-font-ui); letter-spacing: -.3px; color: var(--wl-ink); outline: none; }
@@ -500,7 +478,6 @@
 .d2-poll .d2-panel { width: min(860px, 100%); }
 .d2-poll-ask { display: grid; gap: 18px; }
 .d2-poll-ask .d-eyebrow { margin: 0; }
-.w-stage[data-ground="darkblur"] .d2-panel .d-eyebrow { color: var(--wl-teal-ink); background: var(--wl-keypill-bg); }
 .d2-quote { margin: 0; padding: 3px 0 3px 20px; border-left: 5px solid var(--wl-turquoise); font: 600 23px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
 .d2-poll-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .d2-poll-opts[data-n="2"] { grid-template-columns: 1fr 1fr; }
@@ -603,25 +580,10 @@
 .d2-ig-cap-title { font: 700 16px/1.25 var(--wl-font-ui); color: var(--wl-ink); }
 .d2-ig-cap-text { margin: 0; font: 400 18px/1.38 var(--wl-font-ui); color: var(--wl-body-ink); }
 
-/* ---------- S36: the home practice ---------- */
-.d2-home.d2-panel, .d2 > .d2-home { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 30px; align-items: center; }
-.d2.d2-home { top: 26px; display: grid; align-content: center; }
-.d2-home-shot { margin: 0; height: 330px; border-radius: var(--wl-radius-card); overflow: hidden; }
-.d2-home-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.d2-home-body { display: grid; gap: 12px; }
-.d2-home-body .d-eyebrow { margin: 0; }
-.d2-home-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.d2-home-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; font: 400 16.5px/1.38 var(--wl-font-ui); color: var(--wl-body-ink); }
-.d2-home-n { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: var(--wl-navy); font: 800 14px/1 var(--wl-font-ui); color: var(--wl-white); }
-.d2-home-body > .d-keyline { margin-left: 38px; }
-.d2-home-foot { display: flex; align-items: center; gap: 22px; margin-top: 4px; }
 
-/* the number of a done component stays on its disc; a small check says it is done (O2, the four-node board) */
-.w-map-disc, .d-board-disc { position: relative; }
-.d-done-badge { position: absolute; right: 0; top: 0; width: 28px; height: 28px; display: grid; place-items: center; border: 2.5px solid var(--wl-white); border-radius: 50%; background: var(--wl-turquoise); color: var(--wl-o1-ground); }
+/* the number of a done component stays on its disc; a small check says it is done (the four-node board; the map's: base.css) */
+.d-board-disc { position: relative; }
 .d-board-disc .d-done-badge { width: 23px; height: 23px; border-width: 2px; }
-/* the workbook stops show the workbook's own first page, from its top left */
-.d-wb-img[src$=".png"] { object-position: 0 0; }
 /* K6: the closing quote alone */
 .d-close-quote { gap: 26px; }
 .d-close-quote .d-close-line { width: min(900px, 100%); padding-left: 37px; font-size: 24px; }
@@ -630,17 +592,10 @@
 /* HS1 (review, 16 Nov 2026): one heading. Every action or question heading is 38px / 800, by layout and never by
    screen id. Not these: the case screen with a context line (S11B), the chapter openers, the video screens, the
    title (O1), the map (O2), the closing key-line screens (their heading is a label) and END. */
-.w-stage .w-main .w-sheet-wb .w-instruction, .w-stage .w-main .d2 .w-instruction, .w-stage .w-main[data-layout="sort-deck"] .w-instruction,
+.w-stage .w-main .d2 .w-instruction, .w-stage .w-main[data-layout="sort-deck"] .w-instruction,
 .w-stage .w-main .w-result-grid .w-instruction, .w-stage .w-main .w-sheet-fields .w-instruction { font: 800 38px/1.12 var(--wl-font-ui); letter-spacing: -.8px; }
 /* one heading position: a heading without an eyebrow starts where a heading under an eyebrow starts */
 .w-main > .d-head:not(:has(.d-eyebrow)):not(.d-dim-head) { padding-top: 28.6px; }
-/* (Noy, 16 Nov 2026) the workbook's own page inside a laptop, at every workbook stop and on the home practice: the
-   template's S19A frame (a dark bezel rounded at the top, the base under it) */
-.d-wb-grid { grid-template-columns: 430px minmax(0, 1fr); }
-.d-wb-shot, .d2-home-shot { position: relative; overflow: visible; height: auto; margin: 0 26px 18px; padding: 12px 12px 0; border: 0; border-radius: 16px 16px 0 0; background: var(--wl-coach-head); }
-.d-wb-shot .d-wb-img, .d2-home-shot .d-wb-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 0; border-radius: 4px 4px 0 0; }
-.d-wb-shot::after, .d2-home-shot::after { content: ""; position: absolute; left: -26px; right: -26px; bottom: -18px; height: 18px; border-radius: 0 0 20px 20px; background: var(--wl-line-strong); box-shadow: var(--wl-card-shadow); }
-.d2-home.d2-panel, .d2 > .d2-home { grid-template-columns: 340px minmax(0, 1fr); }
 /* EM1 (Noy, 16 Nov 2026: "empty, a little boring"; and: not one photo behind many screens). What fills a screen is
    its own graphics, the template's answer for its S03: an icon in a turquoise disc on each row, a line that joins the
    steps, and a faint turquoise edge on the white panel of a light screen. By block, never by screen id. */
@@ -776,8 +731,6 @@
 .d2-pod-side[hidden] { display: none; }
 .d2-podcast[data-tr="closed"] { grid-template-columns: minmax(0, 560px); justify-content: center; }
 .d2-podcast[data-tr="closed"] .d2-pod-cover { height: 240px; }
-/* the context tag hugs its words (in a grid it would stretch) */
-.d-eyebrow { justify-self: start; width: fit-content; }
 /* a three-way stand (agree, not sure, disagree) is one row, also on a placed panel */
 .w-stage:is([data-place^="left"], [data-place^="right"]) .d2-poll:not(.d2-poll-list) .d2-poll-opts[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* ---------- DIM1 (Noy, 20 Nov 2026): one dimension of K1 as one flow ---------- */
@@ -964,10 +917,6 @@
 .d2-poll-ask > .w-instruction + .d2-poll-opts { margin-top: 14px; }
 .d2-case-ask > .d2-slot { margin-top: 14px; }
 .d2-case[data-view="answer"] .d2-case-ask > .d2-slot { margin-top: 20px; }
-.d2-home-body > .w-instruction + .d2-home-steps { margin-top: 20px; }
-/* homeStop (Nofar's review, 7 Dec 2026): the steps at the body text size (below: 18 px) */
-/* the workbook stop: 32 px from the heading to its line (CPY-08) */
-.d-wb-body > .w-instruction + .d-wb-line { margin-top: 32px; }
 /* the closing key line and quote (their own centred column, a hero frame like the opener): 32 px under the small h1 */
 .d-close-key, .d-close-quote, .w-stage:is([data-place^="left"], [data-place^="right"]) .d-close-key { gap: 32px; }
 /* the poll, the quiz: the feedback card in the panel, under the answers, at the panel's width (INT-19) */
@@ -997,11 +946,6 @@
 /* the infographic (S32) and the work plan (S17): tighter rows */
 .w-main[data-frame][data-layout="dm2-info"] .d2-ig-els { gap: 4px; }
 .w-main[data-frame][data-layout="dm2-builder"] :is(.d2-b th, .d2-b td) { padding-top: 4px; padding-bottom: 4px; }
-/* the home practice (S36): the steps at 18 px; the panel's gaps tighter so it keeps inside the region */
-.d2-home-steps li { font-size: 18px; line-height: 1.36; }
-.d2-home-steps { gap: 6px; }
-.d2-home-body { gap: 10px; }
-.d2-home.d2-panel { padding-top: 18px; padding-bottom: 18px; }/* (kit 0.3.1, second pass) */
 .w-main[data-frame][data-layout="dm-cards"]:has(.d-closing:not([hidden])) .d-qc { padding: 10px 16px; gap: 6px; }
 .w-main[data-frame][data-layout="dm-cards"] > .w-body > .d-closing { padding: 12px 24px; gap: 4px; }
 .d2-client .d2-msg p { padding: 8px 14px; }
@@ -1011,16 +955,10 @@
 .d2-poll-duel:has([aria-checked="true"]) .d2-panel { width: 100%; padding-top: 20px; padding-bottom: 20px; }
 .d2-poll-duel .d2-poll-ask:has([aria-checked="true"]) > .w-instruction + .d2-poll-opts { margin-top: 18px; }
 .d2-poll-duel .d2-poll-after { gap: 10px; }
-.d2-home-body > .w-instruction + .d2-home-steps { margin-top: 24px; }
-/* the home practice: once opened, its notice takes the place of the line beside the button, in the same row */
-.d2-home-foot .d2-fb-in { flex: 1 1 auto; min-width: 0; }
-.d2-home-foot:has(.d2-fb-in .w-band:not([data-empty="true"])) > .d2-small { display: none; }
 /* text on a placed photo keeps 4.5:1 (ACC-01): the two columns' glass is darker; the case answer's last line on the
    light wash gets its own light surface */
 .w-stage[data-ground="darkblur"]:is([data-place^="left"], [data-place^="right"]) .d2-cols .d2-col { background: rgba(10, 26, 38, .62); }
-.d2-case[data-view="answer"] > .d2-answer-more > .d2-small { padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .92); color: var(--wl-text-2); }.d2-home-steps { gap: 4px; }
-.d2-home-steps li { line-height: 1.3; }
-.d2-home-body { gap: 8px; }
+.d2-case[data-view="answer"] > .d2-answer-more > .d2-small { padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .92); color: var(--wl-text-2); }
 .w-main[data-frame][data-layout="dm2-data"] :is(.d2-dt th, .d2-dt td):not(thead th) { height: 43px; }
 .w-main[data-frame][data-layout="dm-tiles"] .d-qt:not([data-open=""]) .d-tile-body { padding-bottom: 12px; }
 .w-main[data-frame][data-layout="dm2-case"] .d2-file { padding: 24px 30px; }/* the table that opens (S15): nine cards share the region under a two-row head, so their own air is tighter (their

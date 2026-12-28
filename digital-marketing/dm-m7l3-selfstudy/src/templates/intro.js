@@ -6,7 +6,8 @@
 //   moduleMap  (O2)  Focus: "Where we are" and h1; five lesson stations on a line (ARIA tabs: arrow
 //                    keys move, Enter or Space opens, roving tabindex), each a disc (done = navy check,
 //                    today = turquoise ring with its number and a "Today" chip, to come = outline) with
-//                    its lesson and title; the open lesson's line in a card whose caret follows it.
+//                    its lesson and title; the open lesson's line in a card whose caret follows it, after its status in one bold
+//                    word, which the kit writes (Done, Today, Next, Later: util.js stationLine, kit 0.3.37).
 //                    Today's lesson is open on arrival. Ghost hand type "tabs" (the station the content
 //                    names, once).
 //   goals      (O3)  Focus: the deliverable in a figure card, five numbered goal tiles; the full goal in
@@ -24,12 +25,12 @@
 //                    term in bold, its line after it) with a check or a cross mark.
 // Title, module map, goals and key idea are presentation screens (screen.presentation): the engine
 // marks them done on arrival, so Next never locks. All text comes from the content.
-import { h } from '../util.js?v=fc21b1c8';
-import { glyph, icon } from '../icons.js?v=fc21b1c8';
-import { scaleOf } from '../ghost.js?v=fc21b1c8';
-import { letter } from '../tracking/index.js?v=fc21b1c8';
-import { layout, frame, sheet, glassKicker, arrowNav, splitFirst, buildUp } from './stage.js?v=fc21b1c8';
-import { figureCard, guessFlow } from './decision.js?v=fc21b1c8';
+import { h, stationLine } from '../util.js?v=84c467bd';
+import { glyph, icon } from '../icons.js?v=84c467bd';
+import { scaleOf } from '../ghost.js?v=84c467bd';
+import { letter } from '../tracking/index.js?v=84c467bd';
+import { layout, frame, sheet, glassKicker, arrowNav, splitFirst, buildUp } from './stage.js?v=84c467bd';
+import { figureCard, guessFlow } from './decision.js?v=84c467bd';
 
 /* ---------- title (O1) ---------- */
 export const title = {
@@ -74,6 +75,10 @@ export const moduleMap = {
     const panelText = h('p', { class: 'w-map-panel-text' });
     const panel = h('section', { class: 'w-map-panel', id: panelId, role: 'tabpanel', tabindex: '0' }, caret, panelText);
 
+    // kit 0.3.37: the status word (Done, Today, Next, Later) comes from the station's status and place, in the text and for a
+    // screen reader alike
+    const lines = stations.map((st, i) => stationLine(stations, i, mm));
+    const srStatus = (st, i) => (['next', 'later'].includes(lines[i].key) ? lines[i].word.toLowerCase() + ', ' + mm.status.next : mm.status[st.status] || mm.status.next);
     const tabs = stations.map((st, i) => {
       const isToday = st.status === 'today';
       // (Noy, 16 Nov 2026: the numbers 1 and 2 are the components, they stay; done = a small check on the disc)
@@ -86,7 +91,7 @@ export const moduleMap = {
         h('span', { class: 'w-map-labels' }, h('b', { class: 'w-map-kicker' }, st.kicker), st.title ? h('span', { class: 'w-map-title' }, st.title) : null,
           // kit 0.3.1: the station's format in the course's own word ("Self-study", "With the trainer"), a small tag
           st.format ? h('span', { class: 'w-map-format' }, st.format) : null),
-        h('span', { class: 'w-sr-only' }, ', ' + (mm.status[st.status] || mm.status.next))); // (kit 0.3.36: a status the ui does not name, such as "later", was read as "undefined")
+        h('span', { class: 'w-sr-only' }, ', ' + srStatus(st, i))); // (kit 0.3.36: a status the ui does not name, such as "later", was read as "undefined")
       tab.style.left = i * PITCH + 'px';
       tab.style.width = STATION_W + 'px';
       return { st, tab, disc };
@@ -107,7 +112,7 @@ export const moduleMap = {
       const st = stations[i];
       panel.setAttribute('aria-labelledby', tabs[i].tab.id);
       panel.dataset.station = st.id;
-      panelText.textContent = st.text;
+      panelText.replaceChildren(...(lines[i].word ? [h('b', { class: 'w-map-word' }, lines[i].word + '.'), ' '] : []), lines[i].text);
       // the caret sits under the open station (the card is up to 10.24 px wider than the line of stations, centred)
       caret.style.left = centre(i) + (G.card - G.list) / 2 - 11.52 + 'px';
       if (focus) tabs[i].tab.focus();

@@ -1,6 +1,6 @@
 # Lesson card: M7L3 "Instagram"
 
-Digital Marketing Specialist, Module 7. Kit 0.3.36, profile dm. Content content/m7l3.json.
+Digital Marketing Specialist, Module 7. Kit 0.3.37, profile dm. Content content/m7l3.json.
 Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card instead of the content.
 
 ## Chapters and screens
@@ -38,7 +38,7 @@ Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card i
 - **The words they type** (photo w5.jpg)
   - W5 opener: The words customers type
   - V2 video: Watch: Found by the words they type [scored 2]
-  - E2 searchFix.fields: Help her find the bakery [scored 1]
+  - E2 searchFix.fields: Can she find you? [scored 1]
   - E3 tagPick: Keep three tags at most [scored 1]
 - **The right influencer** (photo w6-r.jpg)
   - W6 opener: The right influencer

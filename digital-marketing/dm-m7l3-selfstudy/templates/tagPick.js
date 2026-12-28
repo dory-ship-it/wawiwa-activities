@@ -4,11 +4,11 @@
 // Right = every chosen tag is a right one (none is right too). Tracking: one choice, the FINAL tags as letters ("a,c").
 // Content: post { photo, position, alt, name, caption, label }, options [{ id, label, correct, none, feedback }], max, trayLabel,
 // countLabel, checkLabel, lockedLabel, retry, feedbackCorrect, feedbackShown. Look: lesson.css, m7-tp.
-import { h, fmt } from '../src/util.js?v=fc21b1c8';
-import { letter } from '../src/tracking/index.js?v=fc21b1c8';
-import { checkButton } from '../src/templates/decision.js?v=fc21b1c8';
+import { h, fmt } from '../src/util.js?v=84c467bd';
+import { letter } from '../src/tracking/index.js?v=84c467bd';
+import { checkButton } from '../src/templates/decision.js?v=84c467bd';
 
-import { img } from './phoneViews.js?v=fc21b1c8';
+import { img } from './phoneViews.js?v=84c467bd';
 
 export const tagPick = {
   mount(ctx) {

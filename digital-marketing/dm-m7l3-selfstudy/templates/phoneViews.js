@@ -1,9 +1,9 @@
 // DM M7 L3: what the drawn iPhone shows, for phoneTour (A1, B1, C2). phoneView(v) draws one view by v.kind:
 // home (the feed: stories, a post), reels, messages, search, profile, create (the sheet under the +, over Home).
 // sticker(s) draws one Story sticker by s.kind. All of it is a picture (aria-hidden); the controls live in phoneTour.
-import { h } from '../src/util.js?v=fc21b1c8';
-import { icon } from '../src/icons.js?v=fc21b1c8';
-import { svg } from './iphone.js?v=fc21b1c8';
+import { h } from '../src/util.js?v=84c467bd';
+import { icon } from '../src/icons.js?v=84c467bd';
+import { svg } from './iphone.js?v=84c467bd';
 
 // a place's icon in the app's bar: the app's own outline where the kit has none
 export const barIcon = (name, size) => (['home', 'reels', 'send', 'camera'].includes(name) ? svg(name, size) : icon(name, { size }));

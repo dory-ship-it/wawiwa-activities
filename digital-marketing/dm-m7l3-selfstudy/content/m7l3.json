@@ -3487,8 +3487,8 @@
     "icon": "flag"
    },
    "minutes": 3,
-   "instruction": "Help her find the bakery",
-   "lead": "Choose the line she would find, for each part.",
+   "instruction": "Can she find you?",
+   "lead": "Choose one line for each part.",
    "search": {
     "label": "She searches",
     "query": "red velvet cupcakes london",
