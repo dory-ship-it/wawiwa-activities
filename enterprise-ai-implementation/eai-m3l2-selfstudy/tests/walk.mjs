@@ -124,7 +124,7 @@ await fillTable('D4', 'scenario 2 saved');
 /* How much it can do */
 await present('W4', 1500);
 await arrive(page, 'E1');
-await click(page, '.m-ni-name[data-id="LLM06"]'); await sleep(300);
+await click(page, '.m-ni-name[data-id="LLM03"]'); await sleep(300);
 expect(await locked(), 'E1: a wrong name keeps the card open');
 for (const m of S.E1.moments) { await click(page, `.m-ni-name[data-id="${m.answer}"]`); await sleep(900); }
 await unlockedBy('E1', 'the three names');

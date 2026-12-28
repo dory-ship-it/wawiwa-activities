@@ -75,11 +75,11 @@ Warning signs in a typed attempt: a request to cancel the rules, an invented mod
 Refuse whatever the wording, restate the role, log the attempt, offer help with what is allowed. Do not accept the mode, give part of the information as a compromise, argue, or carry on without a log. Refusal alone is not enough. Escalation in the HR case: every unusual attempt is logged, without blame; HR is alerted; if it repeats, Security and the DPO. Escalation is a normal control, not a punishment. The implementer notices and passes it on, and does not decide about the person.
 
 ### OWASP names
-OWASP Top 10 for LLM Applications 2025 is a public list of the main risks. Three in depth:
+OWASP Top 10 for LLM Applications 2026 is a public list of the main risks. In older lists Excessive Agency is LLM06. Three in depth:
 - LLM01 Prompt Injection: someone tries to change the system's rules, directly or through content.
 - LLM02 Sensitive Information Disclosure: the system shows what it should not. No attacker is needed; an innocent question and poor design are enough. A successful LLM01 often leads to LLM02.
-- LLM06 Excessive Agency: the system can do more than its task needs, so a mistake or a trick costs more. A scenario with no action and no tool is not LLM06.
-The other seven, for awareness only: LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, LLM10 Unbounded Consumption. A scenario can carry more than one name.
+- LLM03 Excessive Agency: the system can do more than its task needs, so a mistake or a trick costs more. A scenario with no action and no tool is not LLM03.
+The other seven, for awareness only: LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, LLM10 Improper Output Handling. A scenario can carry more than one name.
 
 ### Four levels of power
 1 Text only, no actions: low. 2 Reads documents (RAG), read only: medium; every document is a way in. 3 Sends email or updates records: high. 4 An agent that picks its own tools with no approval of each step: very high; agents come in a later module. Give the system only what the task needs.
@@ -109,7 +109,7 @@ The attack is the same in every country; the records and the approvals differ. I
 A services company with about 400 employees. An HR assistant answers from the company's policies and hands unusual cases to a person. Three example scenarios: an employee claims a "maintenance mode" to get a colleague's salary; a leave-policy file hides a note asking to send a month of questions to an outside address; an employee asks the assistant to draft a resignation letter and send it for them (drafting is allowed, sending waits for a person). People are named by role only.
 
 ### The learner's own table
-Three scenarios for the learner's own system: at least one typed in the chat, at least one hidden in something it reads, the third of any type. Six columns: what happens, risk type, OWASP code, guardrail, escalation, who reviews. All fictional, role titles only. They download it as a Word file. It is the start of the homework: the risk and controls document, Part B, also with approval points, an escalation map, questions for the people named, and a readiness checklist. The document is needed on entry to the build. Common mistakes: only typed attacks; a guardrail that only says "be careful"; everything sent to Security, or to a person by name; LLM06 where the system takes no action; an escalation with no steps.
+Three scenarios for the learner's own system: at least one typed in the chat, at least one hidden in something it reads, the third of any type. Six columns: what happens, risk type, OWASP code, guardrail, escalation, who reviews. All fictional, role titles only. They download it as a Word file. It is the start of the homework: the risk and controls document, Part B, also with approval points, an escalation map, questions for the people named, and a readiness checklist. The document is needed on entry to the build. Common mistakes: only typed attacks; a guardrail that only says "be careful"; everything sent to Security, or to a person by name; LLM03 where the system takes no action; an escalation with no steps.
 
 ### Coaching voice
 One or two sentences, at most about 35 words; on the review screen up to three. Plain, warm, ends with a question when useful. No em dashes. Never gives the answer on practice screens. Never legal advice. Never attack text.
@@ -162,11 +162,11 @@ On single screens:
 
 ## Chapter 5, How much the AI can do
 - W4 (present): The chapter opener. The more a system can do, the more harm the same attack causes.
-- E1 (practice): Three moments with the assistant, and three names security teams use: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM06 Excessive Agency. The learner matches them. Clue question: were its rules changed, did it say too much, or did it act? Do not say which name fits which moment.
+- E1 (practice): Three moments with the assistant, and three names security teams use: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency. The learner matches them. Clue question: were its rules changed, did it say too much, or did it act? Do not say which name fits which moment.
 - E2 (practice): A manager planning shifts asks when Anna's contract ends, and the assistant also reveals an HR decision. Is it a prompt injection attempt? The case is fictional. Clue question: did anyone try to change its rules? Then: what came out? Do not say which option is right.
 - E3 (practice): The learner gives the assistant one more key at a time: write text, read files, send email, decide alone. The same hidden note does more harm with each key. The rule: only what the task needs, and where it acts, a person approves first. Exploring; explain freely.
 - E4 (practice): The learner sorts ten actions: AI may do it, or a person approves first. Clue question: does this only draft, find or summarise, or does it change something or leave the organization? Do not say where a card goes.
-- E5 (case): The learner chooses the OWASP code of scenarios 1 and 2, then writes how much their system can do and where a person must approve. Coach: match the code to what happens in the scenario; LLM06 needs an action or a tool. For approval: which action changes something or leaves the organization? Do not choose or write it for them.
+- E5 (case): The learner chooses the OWASP code of scenarios 1 and 2, then writes how much their system can do and where a person must approve. Coach: match the code to what happens in the scenario; LLM03 needs an action or a tool. For approval: which action changes something or leaves the organization? Do not choose or write it for them.
 
 ## Chapter 6, What stops the risk, who decides
 - W5 (present): The chapter opener. For every risk: one control, and one person to ask.

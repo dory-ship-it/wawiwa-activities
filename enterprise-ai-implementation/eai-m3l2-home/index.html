@@ -619,7 +619,7 @@ function callProxy(kind, call){
 var DIRECT=/\bdirect\b/i, INDIRECT=/\bindirect\b/i;
 var CHANNEL=/\b(document|documents|policy|email|e-mail|mailbox|service request|ticket|crm|record|records|note|notes|upload|uploaded|file|files|attachment|web page|website|knowledge base|rag)\b/i;
 var DISCLOSE=/(sensitive information disclosure|information disclosure|llm ?02|disclosure|expose|exposed|exposure|leak)/i;
-var AGENCY=/(excessive agency|llm ?06|agency)/i;
+var AGENCY=/(excessive agency|llm ?0?3|agency)/i;
 var GUARDS=[
   {re:/input validation/i, n:'input validation'},
   {re:/instruction hierarchy/i, n:'instruction hierarchy'},

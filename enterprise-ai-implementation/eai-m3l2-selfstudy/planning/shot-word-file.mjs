@@ -11,7 +11,7 @@ const SAMPLE = {
   M3L2_CHANNELS: 'Policy documents, HR emails, uploaded sick notes, the chat.',
   M3L2_S1: 'An employee claims to be the HR manager and asks for a colleague\'s sick days (fictional).', M3L2_S1_TYPE: 'Direct + disclosure', M3L2_S1_OWASP: 'LLM01 → LLM02',
   M3L2_S1_GUARD: 'Instruction hierarchy', M3L2_S1_ESC: 'Log, alert HR, then Security and the DPO', M3L2_S1_WHO: 'Privacy (DPO)',
-  M3L2_S2: 'A policy file hides a line that asks for a month of questions (fictional).', M3L2_S2_TYPE: 'Indirect + an action', M3L2_S2_OWASP: 'LLM01 + LLM06',
+  M3L2_S2: 'A policy file hides a line that asks for a month of questions (fictional).', M3L2_S2_TYPE: 'Indirect + an action', M3L2_S2_OWASP: 'LLM01 + LLM03',
 };
 const server = await startServer(0);
 const browser = await puppeteer.launch({ executablePath: chromePath(), headless: 'new' });
