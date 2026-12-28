@@ -107,3 +107,13 @@ FACTS.md: eight decisions, two questions. They touch D1 (crop), A1 (the +), B1 (
 
 
 STOP 1 and STOP 2 approved by Noy, 27 Dec 2026.
+
+## Changed after Noy's notes at STOP 3 (28 Dec 2026)
+- Every phone is one iPhone (templates/iphone.js): A1, B1, B4, C2, D1, D2, E2, G4.
+- A1: the + is second and pointed at first. B4: viewers over the Reel's own timeline, a big play button on the phone.
+- D2 gridPost: two phones, rows of one shade beside one filter, one photo posted to both.
+- D3 whoShoots (was the poll): four photos, who takes each one. No right answer.
+- E2 searchFix: two lines for each part, no tray and no leftovers. Scored as before.
+- F3 fillLive: the chosen line is in the form before the Check.
+- G3 draftCheck (was the table): six AI drafts, press the part a person checks.
+- G4 accountCheck (was the tiles): the mistake on the phone, yes or no, next month's Gantt fills.

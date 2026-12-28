@@ -1,27 +1,29 @@
-// DM M7 L3: what the drawn phone shows, for phoneTour (A1, B1, C2). phoneView(v) draws one view by v.kind:
-// capture (the deck's own blurred capture), reels, messages, search, profile, create (the sheet under the +).
+// DM M7 L3: what the drawn iPhone shows, for phoneTour (A1, B1, C2). phoneView(v) draws one view by v.kind:
+// home (the feed: stories, a post), reels, messages, search, profile, create (the sheet under the +, over Home).
 // sticker(s) draws one Story sticker by s.kind. All of it is a picture (aria-hidden); the controls live in phoneTour.
-import { h } from '../src/util.js?v=70cdebb1';
-import { icon } from '../src/icons.js?v=70cdebb1';
+import { h } from '../src/util.js?v=6c7e4d8d';
+import { icon } from '../src/icons.js?v=6c7e4d8d';
+import { svg } from './iphone.js?v=6c7e4d8d';
 
-const NS = 'http://www.w3.org/2000/svg';
-// the kit has no house icon; Home (a place with no icon name) needs one
-export const barIcon = (name, size) => {
-  if (name) return icon(name, { size });
-  const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
-  for (const [k, x] of Object.entries({ viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, x);
-  p.setAttribute('d', 'M4 11 12 4l8 7v9h-5v-6H9v6H4z'); s.append(p); return s;
-};
+// a place's icon in the app's bar: the app's own outline where the kit has none
+export const barIcon = (name, size) => (['home', 'reels', 'send', 'camera'].includes(name) ? svg(name, size) : icon(name, { size }));
 // styles go through the DOM: the page's CSP blocks a style attribute
 export const css = (el, o) => { for (const [k, v] of Object.entries(o)) if (v) el.style.setProperty(k, v); return el; };
 export const img = (src, pos, cls = '', alt = '') => css(h('img', { class: cls, src, alt }), { 'object-position': pos });
+const home = (v) => [
+  h('div', { class: 'm7-pv-top' }, h('img', { src: v.wordmark, alt: '' }), svg('heart', 26)),
+  h('div', { class: 'm7-pv-stories' }, v.stories.map((s) => h('span', {}, h('i', {}, img(s.src, s.position)), s.name))),
+  h('div', { class: 'm7-pv-by' }, h('i', {}, v.post.initials), h('span', {}, h('b', {}, v.post.name), h('small', {}, v.post.note))),
+  img(v.post.src, v.post.position, 'm7-pv-post'),
+  h('div', { class: 'm7-pv-acts' }, svg('heart', 25), svg('talk', 25), svg('send', 25), svg('save', 25)),
+];
 const VIEWS = {
-  capture: (v) => [img(v.src, '50% 0%', 'm7-pv-full')],
-  reels: (v) => [img(v.src, v.position, 'm7-pv-full'), h('p', { class: 'm7-pv-tabs' }, v.tabs.map((t, i) => h('b', { dataset: { on: String(!i) } }, t)))],
+  home,
+  reels: (v) => [img(v.src, v.position, 'm7-pv-full'), h('p', { class: 'm7-pv-tabs' }, v.tabs.map((t, i) => h('b', { dataset: { on: String(!i) } }, t))), h('div', { class: 'm7-pv-side' }, svg('heart', 28), svg('talk', 28), svg('send', 28)), h('p', { class: 'm7-pv-cap' }, h('b', {}, v.name), v.caption)],
   messages: (v) => [h('p', { class: 'm7-pv-title' }, v.title), h('ul', { class: 'm7-pv-chats' }, v.chats.map((c) => h('li', {}, h('i', {}, c.name[0]), h('span', {}, h('b', {}, c.name), h('small', {}, c.text)))))],
   search: (v) => [h('p', { class: 'm7-pv-search' }, icon('search', { size: 18 }), v.label), h('div', { class: 'm7-pv-grid' }, v.photos.map((p) => img(p)))],
   profile: (v) => [h('p', { class: 'm7-pv-title' }, v.title), h('div', { class: 'm7-pv-me' }, h('i', {}, v.initials), h('span', {}, v.stats.map((s) => h('small', {}, h('b', {}, s[0]), s[1])))), h('p', { class: 'm7-pv-dash' }, v.dash), h('div', { class: 'm7-pv-grid' }, v.photos.map((p) => img(p)))],
-  create: (v) => [img(v.src, '50% 0%', 'm7-pv-full m7-pv-dim'), h('div', { class: 'm7-pv-sheet' }, h('b', {}, v.title), h('ul', {}, v.items.map((t) => h('li', {}, icon('plus', { size: 18 }), t))))],
+  create: (v) => [h('div', { class: 'm7-pv-dim' }, home(v.home)), h('div', { class: 'm7-pv-sheet' }, h('b', {}, v.title), h('ul', {}, v.items.map((t) => h('li', {}, icon('plus', { size: 18 }), t))))],
 };
 export const phoneView = (v) => VIEWS[v.kind](v);
 

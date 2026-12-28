@@ -23,7 +23,11 @@
     "templates/turnCards.js",
     "templates/tagPick.js",
     "templates/factCard.js",
-    "templates/quizFigure.js"
+    "templates/quizFigure.js",
+    "templates/whoShoots.js",
+    "templates/draftCheck.js",
+    "templates/accountCheck.js",
+    "templates/fillLive.js"
   ],
   "coach": {
     "url": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m7l3-coach/",

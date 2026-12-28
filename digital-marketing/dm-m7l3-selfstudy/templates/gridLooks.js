@@ -3,9 +3,10 @@
 // opens when all six were seen. Not tracked.
 // Content: context, instruction, lead, profile { initials, name, line, follow, highlights [] }, start { cells, line },
 // looks [{ id, name, line, mini (nine 0/1/2, '' = the circles), cells, covers }]. Look: lesson.css, m7-gl.
-import { h, reducedMotion } from '../src/util.js?v=70cdebb1';
-import { glyph } from '../src/icons.js?v=70cdebb1';
-import { fillGrid } from './photoGrid.js?v=70cdebb1';
+import { h, reducedMotion } from '../src/util.js?v=6c7e4d8d';
+import { glyph } from '../src/icons.js?v=6c7e4d8d';
+import { iphone } from './iphone.js?v=6c7e4d8d';
+import { fillGrid } from './photoGrid.js?v=6c7e4d8d';
 
 const mini = (m) => h('span', { class: 'm7-mini', dataset: { kind: m ? 'grid' : 'dots' }, 'aria-hidden': 'true' }, [...(m || '111')].map((x) => h('i', { dataset: { on: x } })));
 
@@ -17,8 +18,8 @@ export const gridLooks = {
     const covers = P.highlights.map((t) => h('span', { class: 'm7-hl' }, h('i', {}, t[0]), t));
     const hl = h('div', { class: 'm7-hls' }, covers);
     const grid = h('div', { class: 'm7-grid' });
-    const phone = h('div', { class: 'm7-phone', 'aria-hidden': 'true' },
-      h('div', { class: 'm7-ph' }, h('span', { class: 'm7-ava' }, P.initials), h('div', {}, h('b', {}, P.name), h('small', {}, P.line)), h('em', {}, P.follow)), hl, grid);
+    const phone = iphone('m7-gl-phone', [h('div', { class: 'm7-gl-app' },
+      h('div', { class: 'm7-ph' }, h('span', { class: 'm7-ava' }, P.initials), h('div', {}, h('b', {}, P.name), h('small', {}, P.line)), h('em', {}, P.follow)), hl, grid)], { attrs: { 'aria-hidden': 'true' } });
     const say = h('p', { class: 'm7-gl-say', 'aria-live': 'polite' }, screen.start.line);
     const btns = screen.looks.map((l) => {
       const b = h('button', { class: 'm7-look', type: 'button', 'aria-pressed': 'false', dataset: { id: l.id } }, mini(l.mini),

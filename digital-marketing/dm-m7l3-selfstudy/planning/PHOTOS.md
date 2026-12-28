@@ -28,3 +28,8 @@ All Z-Image Turbo (Hugging Face), 8 steps, shift 3. Palette: navy and teal tiles
 Small blurs over false lettering: w3, w6, w7, owner.
 
 Film V1 plates (film-work/dm-m7l3/v1): 734101 to 734113, one clip each (k1 to k13, Wan 2.2, seeds 11 to 22 and 24). 734114 (box over the counter) is kept for V2.
+
+## 28 Dec 2026, Noy's round
+- w4-r.jpg, w6-r.jpg: w4 and w6 moved right (400 and 190 px, the left side filled), so the person shows beside the chapter card.
+- ig-wordmark.png: the wordmark cropped from the approved deck capture of the app's Home.
+- insights-capture.png: "See all" painted out (it looked pressable).

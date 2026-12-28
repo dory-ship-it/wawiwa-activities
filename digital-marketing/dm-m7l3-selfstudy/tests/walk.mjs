@@ -31,9 +31,9 @@ const film = (id) => async () => {
 const DO = {
   O3: state('O3', 'all filled'), O4: async () => { for (const g of S.O4.goals) await click(p, `.w-goal[data-goal="${g.id}"]`); },
   A1: state('A1', 'all seen'), V1: film('V1'), A2: state('A2', 'right'), B1: state('B1', 'all seen'), B2: state('B2', 'right'), B3: state('B3', 'one kept'), B4: state('B4', 'end'), B5: state('B5', 'all answered'),
-  C1: state('C1', 'answered'), C2: state('C2', 'all seen'), C3: state('C3', 'right'), D1: state('D1', 'highlights'), D2: state('D2', 'post 4'), D3: state('D3', 'phone'),
+  C1: state('C1', 'answered'), C2: state('C2', 'all seen'), C3: state('C3', 'right'), D1: state('D1', 'highlights'), D2: state('D2', 'post 4'), D3: state('D3', 'end'),
   V2: film('V2'), E2: state('E2', 'right'), E3: state('E3', 'right'), F1: state('F1', 'all turned'), F2: state('F2', 'right'), F3: state('F3', 'right'),
-  G1: state('G1', 'all open'), G2: state('G2', 'question 3 right'), G3: state('G3', 'all open'), G4: state('G4', 'all answered'),
+  G1: state('G1', 'all open'), G2: state('G2', 'question 3 right'), G3: state('G3', 'end'), G4: state('G4', 'all yes'),
   WB1: () => openWorkbook(p), WB2: () => openWorkbook(p), WB3: () => openWorkbook(p), WB4: () => openWorkbook(p), HS: () => openWorkbook(p),
 };
 const slice = await p.evaluate(() => window.__l4.slice);

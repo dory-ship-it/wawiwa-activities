@@ -130,7 +130,7 @@
    "wrongPrefix": "Not quite.",
    "oneOfTwo": "One of two.",
    "revealed": "Not quite. Here is the right answer.",
-   "revealedPlaces": "Here are the right places.",
+   "revealedPlaces": "Here are the right answers.",
    "allPlaced": "Each sticker does its job.",
    "allPlacedNow": "Each sticker has its job now.",
    "changeRed": "Change the red ones, then Check.",
@@ -513,7 +513,7 @@
    "n": 4,
    "title": "The grid",
    "photo": {
-    "src": "assets/img/m7l3/w4.jpg",
+    "src": "assets/img/m7l3/w4-r.jpg",
     "position": "100% 50%",
     "temp": false,
     "place": "left-middle",
@@ -554,7 +554,7 @@
    "n": 6,
    "title": "The right influencer",
    "photo": {
-    "src": "assets/img/m7l3/w6.jpg",
+    "src": "assets/img/m7l3/w6-r.jpg",
     "position": "100% 50%",
     "temp": false,
     "place": "left-middle",
@@ -958,8 +958,8 @@
    },
    "minutes": 3,
    "instruction": "Tap around the app",
-   "lead": "This is Instagram today. Use the phone’s own buttons.",
-   "needLabel": "Tap all five places and the +.",
+   "lead": "This is Instagram today. Start with the +, then the buttons at the bottom.",
+   "needLabel": "Tap the + and all five buttons.",
    "tracking": [],
    "ghost": {
     "auto": true,
@@ -986,16 +986,87 @@
      "id": "home",
      "name": "Home",
      "line": "Stories on top, then posts and suggestions.",
-     "more": "The + is at the top of the phone, next to the heart. Tap it too.",
+     "more": "Now tap the + at the top, beside the heart.",
      "view": {
-      "kind": "capture",
-      "src": "assets/img/m7l3/home-capture.jpg"
-     }
+      "kind": "home",
+      "wordmark": "assets/img/m7l3/ig-wordmark.png",
+      "stories": [
+       {
+        "name": "Your story",
+        "src": "assets/img/m7l3/g5.jpg"
+       },
+       {
+        "name": "Anna",
+        "src": "assets/img/m7l3/p-nina.jpg"
+       },
+       {
+        "name": "Ben",
+        "src": "assets/img/m7l3/p-leo.jpg"
+       },
+       {
+        "name": "Clara",
+        "src": "assets/img/m7l3/p-maya.jpg"
+       }
+      ],
+      "post": {
+       "initials": "ST",
+       "name": "sweet_treats_bakery",
+       "note": "Suggested for you",
+       "src": "assets/img/m7l3/reel-cupcake.jpg",
+       "position": "50% 72%"
+      }
+     },
+     "pic": "home"
+    },
+    {
+     "id": "plus",
+     "name": "The + button",
+     "line": "Make a post, a Story, a Reel or a Live.",
+     "more": "A carousel takes up to 20 pictures. Live needs 1,000 followers. You can also schedule.",
+     "view": {
+      "kind": "create",
+      "home": {
+       "kind": "home",
+       "wordmark": "assets/img/m7l3/ig-wordmark.png",
+       "stories": [
+        {
+         "name": "Your story",
+         "src": "assets/img/m7l3/g5.jpg"
+        },
+        {
+         "name": "Anna",
+         "src": "assets/img/m7l3/p-nina.jpg"
+        },
+        {
+         "name": "Ben",
+         "src": "assets/img/m7l3/p-leo.jpg"
+        },
+        {
+         "name": "Clara",
+         "src": "assets/img/m7l3/p-maya.jpg"
+        }
+       ],
+       "post": {
+        "initials": "ST",
+        "name": "sweet_treats_bakery",
+        "note": "Suggested for you",
+        "src": "assets/img/m7l3/reel-cupcake.jpg",
+        "position": "50% 72%"
+       }
+      },
+      "title": "Create",
+      "items": [
+       "Post",
+       "Story",
+       "Reel",
+       "Live"
+      ]
+     },
+     "pic": "plus"
     },
     {
      "id": "reels",
      "name": "Reels",
-     "icon": "play",
      "line": "The short-video feed, with a Friends tab.",
      "more": "This is where most new people meet a business.",
      "view": {
@@ -1005,13 +1076,15 @@
       "tabs": [
        "Reels",
        "Friends"
-      ]
-     }
+      ],
+      "name": "sweet_treats_bakery",
+      "caption": "Red velvet, baked today"
+     },
+     "pic": "reels"
     },
     {
      "id": "messages",
      "name": "Messages",
-     "icon": "speech",
      "line": "The middle button, your inbox.",
      "more": "A Reel sent to a friend arrives here.",
      "view": {
@@ -1035,12 +1108,12 @@
         "text": "Thank you"
        }
       ]
-     }
+     },
+     "pic": "send"
     },
     {
      "id": "search",
      "name": "Search",
-     "icon": "search",
      "line": "The search bar, with Explore’s grid below it.",
      "more": "Explore shows original content only, chosen for each person.",
      "view": {
@@ -1060,12 +1133,12 @@
        "assets/img/m7l3/g1.jpg",
        "assets/img/m7l3/g4.jpg"
       ]
-     }
+     },
+     "pic": "search"
     },
     {
      "id": "profile",
      "name": "Profile",
-     "icon": "user",
      "line": "Your space, settings and the professional dashboard.",
      "more": "Account Status, in the settings, says whether you can be recommended.",
      "view": {
@@ -1094,27 +1167,11 @@
        "assets/img/m7l3/g8.jpg",
        "assets/img/m7l3/g9.jpg"
       ]
-     }
-    },
-    {
-     "id": "plus",
-     "name": "The + button",
-     "icon": "plus",
-     "line": "Post, Story, Reel or Live. It sits at the top of Home.",
-     "more": "A carousel takes up to 20 pictures. Live needs 1,000 followers. You can also schedule.",
-     "view": {
-      "kind": "create",
-      "src": "assets/img/m7l3/home-capture.jpg",
-      "title": "Create",
-      "items": [
-       "Post",
-       "Story",
-       "Reel",
-       "Live"
-      ]
-     }
+     },
+     "pic": "user"
     }
-   ]
+   ],
+   "needPlus": "Only the + is left. Tap Home, then the + at the top."
   },
   {
    "id": "V1",
@@ -1406,13 +1463,14 @@
     "verb": "Explore"
    },
    "minutes": 3,
-   "instruction": "One Story, eight stickers",
+   "instruction": "Eight Story stickers worth knowing",
    "lead": "Sweet Treats posts a Story. Click each sticker to see it.",
    "phone": {
     "photo": "assets/img/m7l3/b0.jpg",
     "position": "78% 50%",
     "initials": "ST",
-    "name": "sweet_treats_bakery"
+    "name": "sweet_treats_bakery",
+    "reply": "Send message"
    },
    "needLabel": "Click all eight stickers.",
    "tracking": [],
@@ -1777,9 +1835,9 @@
     "icon": "flag"
    },
    "minutes": 5,
-   "instruction": "Keep them watching",
-   "lead": "You post for Sweet Treats, a small bakery. When people leave, choose the fix.",
-   "start": "Press play, and see how many of these sixteen people stay.",
+   "instruction": "Keep all sixteen people watching",
+   "lead": "Your Reel has four weak moments. Fix each one.",
+   "start": "Press play. The Reel stops where people leave.",
    "viewers": 16,
    "length": 7,
    "textAt": 1.3,
@@ -1802,10 +1860,12 @@
    },
    "labels": {
     "play": "Play the Reel",
-    "playing": "Playing…",
+    "playing": "Watch the people…",
     "again": "Play it again",
     "watching": "{n} of {t} are watching",
-    "sent": "{n} of {t} watched to the end, and {s} sent it to a friend"
+    "sent": "{n} of {t} watched to the end, and {s} sent it to a friend",
+    "start": "0 seconds",
+    "end": "7 seconds"
    },
    "captions": {
     "bad": "Our bakery",
@@ -2125,7 +2185,7 @@
    },
    "minutes": 16,
    "instruction": "Workbook time · Part 1 of 4",
-   "line": "Secure your account, then make a Story with stickers and a Reel of 15 to 30 seconds. Save both as drafts. Nothing goes live today.",
+   "line": "Secure your account, then make a Story with stickers and a Reel of 15 to 30 seconds. Save both as drafts. Nothing goes live today. Keep the workbook open: we work in it all through the lesson.",
    "part": 1,
    "handoff": {
     "activity": "dm-m7l3-class",
@@ -2133,10 +2193,10 @@
     "newTab": true,
     "rel": "noopener noreferrer"
    },
-   "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+   "openFeedback": "The workbook is open in a new tab. Leave that tab open: you will need it again.",
    "again": "Closed the tab?",
    "words": {
-    "max": 60,
+    "max": 75,
     "why": "three tasks and the promise that nothing is published"
    },
    "sources": [
@@ -2375,8 +2435,8 @@
      "name": "First impression",
      "line": "The picture and the name are the first thing a visitor sees.",
      "at": {
-      "x": 58,
-      "y": 60
+      "x": 50,
+      "y": 98
      }
     },
     {
@@ -2384,8 +2444,8 @@
      "name": "Clear message",
      "line": "Who you are, what you do, and why they should care.",
      "at": {
-      "x": 258,
-      "y": 112
+      "x": 262,
+      "y": 170
      }
     },
     {
@@ -2393,8 +2453,8 @@
      "name": "Keywords",
      "line": "The words people search for. Instagram reads the name, the username and the bio.",
      "at": {
-      "x": 258,
-      "y": 160
+      "x": 262,
+      "y": 204
      }
     },
     {
@@ -2402,8 +2462,8 @@
      "name": "Emojis",
      "line": "A little personality, one for each idea.",
      "at": {
-      "x": 258,
-      "y": 196
+      "x": 262,
+      "y": 236
      }
     },
     {
@@ -2412,8 +2472,8 @@
      "line": "What to do next: visit, message or book. The bio holds up to five links.",
      "more": "Your Module 3 landing page goes first.",
      "at": {
-      "x": 258,
-      "y": 236
+      "x": 262,
+      "y": 268
      }
     },
     {
@@ -2421,8 +2481,8 @@
      "name": "Contact",
      "line": "A button for the way customers reach you: book, order or call.",
      "at": {
-      "x": 258,
-      "y": 276
+      "x": 262,
+      "y": 302
      }
     }
    ],
@@ -2601,7 +2661,6 @@
    },
    "minutes": 3,
    "instruction": "Nine photos. Would you follow?",
-   "lead": "This is Sweet Treats, the example bakery. Click a design concept and watch the grid change.",
    "profile": {
     "initials": "ST",
     "name": "sweet_treats_bakery",
@@ -2952,79 +3011,19 @@
     "icon": "flag"
    },
    "minutes": 2,
-   "instruction": "Keep posting. Which grid still looks good?",
-   "lead": "The bakery adds one photo at a time. It goes first, and pushes the others along.",
+   "instruction": "Post a photo and watch your grid",
+   "lead": "This bakery posts twice a month.",
    "grids": [
     {
-     "id": "filter",
-     "name": "Consistent filter",
-     "cells": [
-      {
-       "img": "assets/img/m7l3/g1.jpg",
-       "tone": "pink"
-      },
-      {
-       "img": "assets/img/m7l3/g2.jpg",
-       "tone": "pink"
-      },
-      {
-       "img": "assets/img/m7l3/g3.jpg",
-       "tone": "pink"
-      },
-      {
-       "img": "assets/img/m7l3/g4.jpg",
-       "tone": "pink"
-      },
-      {
-       "img": "assets/img/m7l3/g5.jpg",
-       "tone": "pink"
-      },
-      {
-       "img": "assets/img/m7l3/g6.jpg",
-       "tone": "pink"
-      },
-      {
-       "img": "assets/img/m7l3/g7.jpg",
-       "tone": "pink"
-      },
-      {
-       "img": "assets/img/m7l3/g8.jpg",
-       "tone": "pink"
-      },
-      {
-       "img": "assets/img/m7l3/g9.jpg",
-       "tone": "pink"
-      }
-     ],
-     "queue": [
-      {
-       "img": "assets/img/m7l3/g4.jpg",
-       "tone": "pink"
-      },
-      {
-       "img": "assets/img/m7l3/g7.jpg",
-       "tone": "pink"
-      },
-      {
-       "img": "assets/img/m7l3/g1.jpg",
-       "tone": "pink"
-      },
-      {
-       "img": "assets/img/m7l3/g5.jpg",
-       "tone": "pink"
-      }
-     ],
-     "whole": [
-      true,
-      true,
-      true,
-      true,
-      true
-     ]
-    },
-    {
      "id": "rows",
-     "name": "Rows",
+     "name": "Rows of one shade",
+     "rows": true,
+     "tones": [
+      "blue",
+      "blue",
+      "blue",
+      "pink"
+     ],
      "cells": [
       {
        "img": "assets/img/m7l3/g1.jpg",
@@ -3063,135 +3062,83 @@
        "tone": "sand"
       }
      ],
-     "queue": [
+     "say": [
+      "Looks good",
+      "Broken",
+      "Still broken",
+      "Good again",
+      "Broken again"
+     ]
+    },
+    {
+     "id": "filter",
+     "name": "One filter",
+     "tones": [
+      "pink",
+      "pink",
+      "pink",
+      "pink"
+     ],
+     "cells": [
       {
-       "img": "assets/img/m7l3/g8.jpg",
-       "tone": "blue"
+       "img": "assets/img/m7l3/g1.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g2.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g3.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g4.jpg",
+       "tone": "pink"
       },
       {
        "img": "assets/img/m7l3/g5.jpg",
-       "tone": "blue"
+       "tone": "pink"
       },
       {
-       "img": "assets/img/m7l3/g1.jpg",
-       "tone": "blue"
+       "img": "assets/img/m7l3/g6.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g7.jpg",
+       "tone": "pink"
+      },
+      {
+       "img": "assets/img/m7l3/g8.jpg",
+       "tone": "pink"
       },
       {
        "img": "assets/img/m7l3/g9.jpg",
        "tone": "pink"
       }
      ],
-     "whole": [
-      true,
-      false,
-      false,
-      true,
-      false
-     ]
-    },
-    {
-     "id": "diagonals",
-     "name": "Diagonals",
-     "cells": [
-      {
-       "img": "assets/img/m7l3/red.jpg",
-       "tone": "own"
-      },
-      {
-       "img": "assets/img/m7l3/g2.jpg",
-       "tone": "sand"
-      },
-      {
-       "img": "assets/img/m7l3/g3.jpg",
-       "tone": "sand"
-      },
-      {
-       "img": "assets/img/m7l3/g4.jpg",
-       "tone": "sand"
-      },
-      {
-       "img": "assets/img/m7l3/red.jpg",
-       "tone": "own"
-      },
-      {
-       "img": "assets/img/m7l3/g6.jpg",
-       "tone": "sand"
-      },
-      {
-       "img": "assets/img/m7l3/g7.jpg",
-       "tone": "sand"
-      },
-      {
-       "img": "assets/img/m7l3/g8.jpg",
-       "tone": "sand"
-      },
-      {
-       "img": "assets/img/m7l3/red.jpg",
-       "tone": "own"
-      }
-     ],
-     "queue": [
-      {
-       "img": "assets/img/m7l3/g4.jpg",
-       "tone": "sand"
-      },
-      {
-       "img": "assets/img/m7l3/g7.jpg",
-       "tone": "sand"
-      },
-      {
-       "img": "assets/img/m7l3/g1.jpg",
-       "tone": "sand"
-      },
-      {
-       "img": "assets/img/m7l3/red.jpg",
-       "tone": "own"
-      }
-     ],
-     "whole": [
-      true,
-      false,
-      false,
-      false,
-      true
-     ]
-    }
-   ],
-   "months": [
-    {
-     "name": "January",
-     "days": 28,
-     "posts": [
-      6,
-      20
-     ]
-    },
-    {
-     "name": "February",
-     "days": 28,
-     "posts": [
-      6,
-      20
+     "say": [
+      "Looks good",
+      "Looks good",
+      "Looks good",
+      "Looks good",
+      "Looks good"
      ]
     }
    ],
    "labels": {
-    "post": "Post a photo",
-    "next": "Post the next photo",
-    "whole": "Whole",
-    "broken": "Broken",
-    "tally": "Whole {n} times out of {t}",
-    "tallyBroken": "Broken {n} times out of {t}"
+    "next": "The next photo",
+    "post": "Post it"
    },
    "lines": [
-    "Three grids, all finished today.",
-    "Two weeks pass before the next photo. Until then, every visitor sees this.",
-    "Two weeks later, both patterns are still broken.",
-    "The third photo fills the row, a month after the first one.",
+    "A new photo goes first and pushes all the others one place.",
+    "A row needs three photos. For two weeks, visitors see it like this.",
+    "Two weeks later, the rows still do not match.",
+    "It took a month to fill one row.",
     ""
    ],
-   "keyLine": "The best concept is one you can keep up for a year, with no budget.",
-   "needLabel": "Post four photos to continue.",
+   "keyLine": "Choose a concept you can keep up for a year, with no budget.",
+   "needLabel": "Post all four photos.",
    "tracking": [],
    "ghost": {
     "auto": true
@@ -3213,61 +3160,140 @@
    },
    "ground": {
     "kind": "dots"
-   }
+   },
+   "profile": {
+    "initials": "ST",
+    "name": "sweet_treats"
+   },
+   "posts": [
+    {
+     "img": "assets/img/m7l3/g4.jpg",
+     "date": "6 January"
+    },
+    {
+     "img": "assets/img/m7l3/g7.jpg",
+     "date": "20 January"
+    },
+    {
+     "img": "assets/img/m7l3/g1.jpg",
+     "date": "3 February"
+    },
+    {
+     "img": "assets/img/m7l3/g5.jpg",
+     "date": "17 February"
+    }
+   ]
   },
   {
    "id": "D3",
    "chapter": "ch5",
-   "template": "poll",
-   "variant": "plain",
-   "duel": true,
+   "template": "whoShoots",
    "step": {
     "verb": "Choose",
     "icon": "decide"
    },
    "minutes": 2,
-   "instruction": "Your phone, or a photographer?",
-   "options": [
-    {
-     "id": "phone",
-     "label": "My phone",
-     "icon": "phone",
-     "feedback": "Real and quick, and it is yours. HelloFresh and Glossier work this way. Watch the light, and keep one style."
-    },
-    {
-     "id": "pro",
-     "label": "A photographer",
-     "icon": "user",
-     "feedback": "High quality and one look, as Airbnb and Anthropologie do. It costs more, and you work by their schedule."
-    }
-   ],
+   "instruction": "Who should take this photo?",
    "keyLine": "Most small businesses need both: a professional sometimes, the phone every week.",
    "tracking": [],
-   "hint": "Think of your next three posts.",
    "words": {
     "max": 60,
-    "why": "the answer and the closing line"
+    "why": "one photo at a time, two answers and one line why"
    },
    "sources": [
     "deck s48, s49 and notes"
    ],
    "coach": {
     "kind": "idea",
-    "tip": "Count the photos you need in a month. How many of them need a professional?",
+    "tip": "How long will the bakery use this photo, and who is there at that moment?",
     "tipDrafted": true
    },
    "ground": {
     "kind": "darkblur"
    },
    "photo": {
-    "src": "assets/img/m7l3/w4.jpg",
+    "src": "assets/img/m7l3/w4-r.jpg",
     "position": "100% 50%",
     "temp": false,
     "place": "left-middle",
     "source": "Generated for this lesson (Z-Image Turbo, seed 733206); planning/PHOTOS.md"
    },
-   "styles": [
-    "ink-key"
+   "lead": "Four photos for the bakery. Choose for each one.",
+   "sides": [
+    {
+     "id": "phone",
+     "name": "My phone",
+     "line": "Quick, real, free",
+     "like": "Like HelloFresh and Glossier",
+     "pic": "phone"
+    },
+    {
+     "id": "pro",
+     "name": "A photographer",
+     "line": "High quality, one look, costs more",
+     "like": "Like Airbnb and Anthropologie",
+     "pic": "camera"
+    }
+   ],
+   "photos": [
+    {
+     "id": "menu",
+     "src": "assets/img/m7l3/red.jpg",
+     "position": "50% 62%",
+     "title": "The red velvet, for the menu",
+     "best": "pro",
+     "replies": {
+      "pro": "Good for a product. You use this photo for months, so it is worth the cost.",
+      "phone": "It can work in good light. For a photo you use for months, many pay a professional."
+     }
+    },
+    {
+     "id": "dawn",
+     "src": "assets/img/m7l3/r-dawn.jpg",
+     "position": "60% 50%",
+     "title": "The baker at the oven, 5 in the morning",
+     "best": "phone",
+     "replies": {
+      "phone": "Good for behind the scenes. It is quick, real, and you are already there.",
+      "pro": "A photographer works by their own schedule. At 5 in the morning, your phone is there."
+     }
+    },
+    {
+     "id": "customer",
+     "src": "assets/img/m7l3/r-ugc.jpg",
+     "position": "55% 50%",
+     "title": "A customer’s birthday at home",
+     "best": "phone",
+     "replies": {
+      "phone": "Good for a real moment. Ask the customer before you share it.",
+      "pro": "It would look too polished here. People trust a real moment more."
+     }
+    },
+    {
+     "id": "opening",
+     "src": "assets/img/m7l3/bakery.jpg",
+     "position": "50% 50%",
+     "title": "The new shop, on opening day",
+     "best": "pro",
+     "replies": {
+      "pro": "Good for a launch. It happens once, and the photos stay on your profile.",
+      "phone": "Keep the phone for Stories. A launch happens once, so many book a professional."
+     }
+    }
+   ],
+   "labels": {
+    "ask": "Who takes it?",
+    "next": "Next photo",
+    "last": "See both",
+    "count": "Photo {i} of {n}"
+   },
+   "needLabel": "Choose for all four photos.",
+   "ghost": {
+    "auto": true,
+    "act": false
+   },
+   "pilotCopy": [
+    "the four photos and the replies (from the notes of slides 48 and 49; Noy asked for a new screen, 28 Dec 2026)"
    ]
   },
   {
@@ -3288,7 +3314,7 @@
     "newTab": true,
     "rel": "noopener noreferrer"
    },
-   "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+   "openFeedback": "The workbook is open in a new tab. Leave that tab open: you will need it again.",
    "again": "Closed the tab?",
    "words": {
     "max": 60,
@@ -3312,7 +3338,7 @@
     "prompt": null
    },
    "photo": {
-    "src": "assets/img/m7l3/w4.jpg",
+    "src": "assets/img/m7l3/w4-r.jpg",
     "position": "100% 50%",
     "temp": false,
     "place": "left-middle",
@@ -3473,64 +3499,150 @@
     "icon": "flag"
    },
    "minutes": 3,
-   "instruction": "She searched, and the bakery is missing",
-   "lead": "A customer wants a cake. Drag in the words she would type, one line for each part.",
+   "instruction": "Help her find the bakery",
+   "lead": "Choose the line she would find, for each part.",
    "search": {
+    "label": "She searches",
     "query": "red velvet cupcakes london",
     "missing": "Sweet Treats is not here.",
-    "found": "A new customer found Sweet Treats.",
+    "found": "She found Sweet Treats!",
     "hit": {
      "name": "Sweet Treats · Cupcakes · London",
      "handle": "sweet_treats_bakery",
-     "tone": "rose"
+     "src": "assets/img/m7l3/red.jpg",
+     "position": "50% 60%"
     },
     "results": [
      {
       "name": "Crumb Corner · Cupcakes London",
       "handle": "crumbcorner",
-      "tone": "teal"
+      "src": "assets/img/m7l3/g8.jpg",
+      "position": "50% 60%"
      },
      {
       "name": "Velvet & Rye · London Bakery",
       "handle": "velvetandrye",
-      "tone": "brown"
+      "src": "assets/img/m7l3/a-collab.jpg",
+      "position": "50% 50%"
      },
      {
       "name": "Cake Post · Cupcakes Delivered",
       "handle": "cakepost",
-      "tone": "navy"
+      "src": "assets/img/m7l3/g3.jpg",
+      "position": "50% 50%"
      }
     ]
    },
-   "slots": [
+   "copy": {
+    "left": "Choose {n} more lines.",
+    "left1": "Choose one more line.",
+    "need": "Choose three lines",
+    "check": "Search again"
+   },
+   "hint": "She types what she wants, and often where.",
+   "feedbackCorrect": "People type the product and the place. Now your profile uses the same words.",
+   "taughtBy": "V2",
+   "ghost": {
+    "auto": true,
+    "act": false
+   },
+   "tracking": [
+    {
+     "id": "M7L3_E2_1",
+     "type": "matching",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded",
+     "description": "Give each part of the bakery’s profile the words a customer would type",
+     "correctResponse": "1.c3,2.c5,3.c1",
+     "objective": "Put search words in a profile"
+    }
+   ],
+   "words": {
+    "max": 90,
+    "why": "two phones, and two lines for each of three parts"
+   },
+   "pilotCopy": [
+    "the customer’s search, the other bakeries, the lines (approved by Noy with the plan, 27 Dec 2026)"
+   ],
+   "sources": [
+    "deck s58, s59, s60 and notes"
+   ],
+   "coach": {
+    "kind": "practice",
+    "tip": "Read each line and ask: would someone who does not know this bakery type it?",
+    "tipDrafted": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "scoreTries": 2,
+   "profile": {
+    "label": "Your profile",
+    "handle": "sweet_treats_bakery",
+    "src": "assets/img/m7l3/red.jpg",
+    "position": "50% 60%",
+    "photos": [
+     "assets/img/m7l3/g5.jpg",
+     "assets/img/m7l3/g9.jpg",
+     "assets/img/m7l3/g7.jpg"
+    ],
+    "post": {
+     "src": "assets/img/m7l3/reel-cupcake.jpg",
+     "position": "50% 74%"
+    }
+   },
+   "parts": [
     {
      "id": "name",
-     "label": "Name field",
-     "accept": [
-      "c3"
-     ],
+     "label": "Name",
+     "now": "Name",
      "answer": "c3",
-     "why": "The name field needs what you sell and where, next to the brand name."
+     "why": "Add what you sell and where, next to the brand name.",
+     "options": [
+      {
+       "id": "c6",
+       "text": "Sweet Treats, the home of happy cakes"
+      },
+      {
+       "id": "c3",
+       "text": "Sweet Treats · Cupcakes · London"
+      }
+     ]
     },
     {
      "id": "bio",
      "label": "Bio",
-     "accept": [
-      "c5",
-      "c1"
-     ],
+     "now": "Bio",
      "answer": "c5",
-     "why": "The bio needs the words a customer types, not a slogan."
+     "why": "Nobody types a slogan. Use the product and the place.",
+     "options": [
+      {
+       "id": "c5",
+       "text": "Cupcakes delivered across London"
+      },
+      {
+       "id": "c2",
+       "text": "A taste of happiness in every bite"
+      }
+     ]
     },
     {
      "id": "caption",
      "label": "First line of the caption",
-     "accept": [
-      "c1",
-      "c5"
-     ],
+     "now": "First line of the caption",
      "answer": "c1",
-     "why": "The first line needs the words a customer types, not a slogan."
+     "why": "Nobody types “premium”. Use the name of the cake.",
+     "options": [
+      {
+       "id": "c4",
+       "text": "A premium artisanal experience, made for you"
+      },
+      {
+       "id": "c1",
+       "text": "Red velvet cupcakes, baked to order"
+      }
+     ]
     }
    ],
    "variant": "fields",
@@ -3547,85 +3659,7 @@
      "n": 3,
      "column": "c1"
     }
-   ],
-   "chips": [
-    {
-     "id": "c1",
-     "text": "Red velvet cupcakes, baked to order",
-     "why": "These are good words, but the name field needs the brand, the product and the city."
-    },
-    {
-     "id": "c2",
-     "text": "A taste of happiness",
-     "why": "Nobody types a slogan. Look for the product and the place."
-    },
-    {
-     "id": "c3",
-     "text": "Sweet Treats · Cupcakes · London",
-     "why": "This line works as a name. Which part of the profile holds the name?"
-    },
-    {
-     "id": "c4",
-     "text": "Premium artisanal experience",
-     "why": "A customer would not type this. Look for the product and the place."
-    },
-    {
-     "id": "c5",
-     "text": "Cupcakes delivered across London",
-     "why": "These are good words, but the name field needs the brand, the product and the city."
-    },
-    {
-     "id": "c6",
-     "text": "Sweet Treats",
-     "why": "The brand name alone helps only people who already know it."
-    }
-   ],
-   "copy": {
-    "slots": "Profile and post",
-    "chips": "Words to place",
-    "left": "Fill {n} more parts.",
-    "left1": "Fill the last part.",
-    "need": "Fill every part first",
-    "check": "Search again",
-    "empty": "Put the words here"
-   },
-   "hint": "She types what she wants, and often where.",
-   "feedbackCorrect": "Nobody types a slogan, and the brand name alone helps only people who already know it.",
-   "taughtBy": "V2",
-   "ghost": {
-    "auto": true
-   },
-   "tracking": [
-    {
-     "id": "M7L3_E2_1",
-     "type": "matching",
-     "scored": true,
-     "bloom": "Apply",
-     "result": "graded",
-     "description": "Give each part of the bakery’s profile the words a customer would type",
-     "correctResponse": "1.c3,2.c5,3.c1",
-     "objective": "Put search words in a profile"
-    }
-   ],
-   "words": {
-    "max": 85,
-    "why": "a phone with search results beside the profile and the words"
-   },
-   "pilotCopy": [
-    "the customer’s search, the other bakeries, the lines (approved by Noy with the plan, 27 Dec 2026)"
-   ],
-   "sources": [
-    "deck s58, s59, s60 and notes"
-   ],
-   "coach": {
-    "kind": "practice",
-    "tip": "Read each line and ask: would someone who does not know this bakery type it?",
-    "tipDrafted": true
-   },
-   "ground": {
-    "kind": "dots"
-   },
-   "scoreTries": 2
+   ]
   },
   {
    "id": "E3",
@@ -3970,7 +4004,7 @@
     "kind": "darkblur"
    },
    "photo": {
-    "src": "assets/img/m7l3/w6.jpg",
+    "src": "assets/img/m7l3/w6-r.jpg",
     "position": "100% 50%",
     "temp": false,
     "place": "left-middle",
@@ -3983,7 +4017,7 @@
   {
    "id": "F3",
    "chapter": "ch7",
-   "template": "decision",
+   "template": "fillLive",
    "variant": "fill",
    "step": {
     "verb": "Choose",
@@ -4078,11 +4112,15 @@
     "proposal"
    ],
    "photo": {
-    "src": "assets/img/m7l3/w6.jpg",
+    "src": "assets/img/m7l3/w6-r.jpg",
     "position": "100% 50%",
     "temp": false,
     "place": "left-middle",
     "source": "Generated for this lesson (Z-Image Turbo, seed 733208); planning/PHOTOS.md"
+   },
+   "scoreTries": 1,
+   "ghost": {
+    "obvious": true
    }
   },
   {
@@ -4103,7 +4141,7 @@
     "newTab": true,
     "rel": "noopener noreferrer"
    },
-   "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+   "openFeedback": "The workbook is open in a new tab. Leave that tab open: you will need it again.",
    "again": "Closed the tab?",
    "words": {
     "max": 60,
@@ -4127,7 +4165,7 @@
     "prompt": null
    },
    "photo": {
-    "src": "assets/img/m7l3/w6.jpg",
+    "src": "assets/img/m7l3/w6-r.jpg",
     "position": "100% 50%",
     "temp": false,
     "place": "left-middle",
@@ -4445,106 +4483,13 @@
   {
    "id": "G3",
    "chapter": "ch8",
-   "template": "openTable",
-   "variant": "rows",
+   "template": "draftCheck",
    "step": {
     "verb": "Learn"
    },
    "minutes": 3,
-   "instruction": "Six jobs for AI, one check each",
-   "lead": "AI helps, you decide. Open each job.",
-   "rows": [
-    {
-     "id": "ideas",
-     "n": 1,
-     "name": "Ideas and captions",
-     "lines": [
-      {
-       "lead": "AI:",
-       "text": "ten hooks, from ChatGPT or Claude"
-      },
-      {
-       "lead": "You check:",
-       "text": "does it sound like your brand?"
-      }
-     ]
-    },
-    {
-     "id": "replies",
-     "n": 2,
-     "name": "Replies",
-     "lines": [
-      {
-       "lead": "AI:",
-       "text": "drafts answers, within your limits"
-      },
-      {
-       "lead": "You check:",
-       "text": "a person reads before it goes out"
-      }
-     ]
-    },
-    {
-     "id": "times",
-     "n": 3,
-     "name": "Posting times",
-     "lines": [
-      {
-       "lead": "AI:",
-       "text": "finds patterns in your Insights export"
-      },
-      {
-       "lead": "You check:",
-       "text": "can you keep that rhythm?"
-      }
-     ]
-    },
-    {
-     "id": "images",
-     "n": 4,
-     "name": "Images and Reels",
-     "lines": [
-      {
-       "lead": "AI:",
-       "text": "pictures, captions, a first cut"
-      },
-      {
-       "lead": "You check:",
-       "text": "is it your real product?"
-      }
-     ]
-    },
-    {
-     "id": "rivals",
-     "n": 5,
-     "name": "Competitors",
-     "lines": [
-      {
-       "lead": "AI:",
-       "text": "lists their keywords and hooks"
-      },
-      {
-       "lead": "You check:",
-       "text": "open their profile and see"
-      }
-     ]
-    },
-    {
-     "id": "crisis",
-     "n": 6,
-     "name": "A crisis",
-     "lines": [
-      {
-       "lead": "AI:",
-       "text": "drafts, ready before you need them"
-      },
-      {
-       "lead": "You check:",
-       "text": "the facts of the day"
-      }
-     ]
-    }
-   ],
+   "instruction": "AI writes the draft, you check it",
+   "lead": "Click the part you would check before it goes out.",
    "keyLine": "Nothing goes out without a human check.",
    "tracking": [],
    "ghost": {
@@ -4552,83 +4497,151 @@
     "act": false
    },
    "words": {
-    "max": 120,
-    "why": "slide 85’s six jobs, opened one by one"
+    "max": 85,
+    "why": "slide 85’s six jobs, one draft at a time"
    },
    "sources": [
     "deck s26, s27, s84, s85 and notes"
    ],
    "pilotCopy": [
-    "the check of each job (the slide says: a person checks)"
+    "the six drafts and what is wrong in each (Noy asked for a new screen, 28 Dec 2026; the slide says: a person checks)"
    ],
    "coach": {
     "kind": "idea",
-    "tip": "Which of the six takes most of your time today?",
+    "tip": "Read each part and ask: what happens to the bakery if this is wrong?",
     "tipDrafted": true
    },
    "ground": {
     "kind": "dots"
    },
-   "styles": [
-    "two-columns"
-   ]
+   "label": "AI assistant · your drafts",
+   "jobs": [
+    {
+     "id": "ideas",
+     "name": "Ideas and captions",
+     "ask": "Write hooks for Friday’s Reel",
+     "lines": [
+      "Red velvet, baked this morning",
+      "Elevate your premium cupcake journey",
+      "Watch us fill the birthday box"
+     ],
+     "flag": 1,
+     "check": "Does it sound like your brand?",
+     "why": "A small bakery does not talk like this.",
+     "pic": "lightbulb"
+    },
+    {
+     "id": "replies",
+     "name": "Replies",
+     "ask": "Answer Clara: “Do you deliver on Sunday?”",
+     "lines": [
+      "Hi Clara, thank you for writing!",
+      "Would you like to see our cakes?",
+      "Yes, we deliver every day of the week."
+     ],
+     "flag": 2,
+     "check": "Is the answer true?",
+     "why": "A person reads every reply before it goes out.",
+     "pic": "speech"
+    },
+    {
+     "id": "times",
+     "name": "Posting times",
+     "ask": "When should we post? Here is our Insights export",
+     "lines": [
+      "Post twice a day, every day.",
+      "Your followers are online in the evening.",
+      "Friday is your strongest day."
+     ],
+     "flag": 0,
+     "check": "Can you keep that rhythm?",
+     "why": "Take the pattern it found, and choose a pace you can keep.",
+     "pic": "clock"
+    },
+    {
+     "id": "images",
+     "name": "Images and Reels",
+     "ask": "Make three covers for our red velvet Reel",
+     "lines": [
+      {
+       "src": "assets/img/m7l3/red.jpg",
+       "position": "50% 60%",
+       "name": "Cover 1"
+      },
+      {
+       "src": "assets/img/m7l3/reel-cupcake.jpg",
+       "position": "50% 74%",
+       "name": "Cover 2"
+      },
+      {
+       "src": "assets/img/m7l3/g8.jpg",
+       "position": "50% 60%",
+       "name": "Cover 3"
+      }
+     ],
+     "flag": 2,
+     "check": "Is it your real product?",
+     "why": "The bakery does not sell this one.",
+     "pic": "camera"
+    },
+    {
+     "id": "rivals",
+     "name": "Competitors",
+     "ask": "What does Crumb Corner do well?",
+     "lines": [
+      "Its name says “Cupcakes London”.",
+      "It posts fourteen Reels a week.",
+      "Its captions open with a question."
+     ],
+     "flag": 1,
+     "check": "Open their profile and see.",
+     "why": "AI can get a number like this wrong.",
+     "pic": "search"
+    },
+    {
+     "id": "crisis",
+     "name": "A crisis",
+     "ask": "Our oven broke. Write a post for customers",
+     "lines": [
+      "We are sorry about today’s orders.",
+      "Write to us, and we will find an answer.",
+      "Everything is fixed and open again."
+     ],
+     "flag": 2,
+     "check": "Is this what happened today?",
+     "why": "Prepare the draft early, and check the facts of the day.",
+     "pic": "shield"
+    }
+   ],
+   "labels": {
+    "you": "You check:",
+    "fine": "This part is fine. Look for the one that could go wrong.",
+    "next": "Next draft",
+    "last": "Finish"
+   },
+   "needLabel": "Check all six drafts."
   },
   {
    "id": "G4",
    "chapter": "ch8",
-   "template": "questionTiles",
+   "template": "accountCheck",
    "step": {
     "verb": "Check",
     "icon": "check"
    },
    "minutes": 3,
-   "instruction": "Does your account do this? Answer all five.",
-   "hint": "Answer for the account you work on.",
-   "tiles": [
-    {
-     "n": 1,
-     "question": "Do weeks go by with no post?",
-     "kind": "yesno",
-     "icon": "calendar"
-    },
-    {
-     "n": 2,
-     "question": "Are some photos dark or blurry?",
-     "kind": "yesno",
-     "icon": "eye"
-    },
-    {
-     "n": 3,
-     "question": "Do comments wait for an answer?",
-     "kind": "yesno",
-     "icon": "speech"
-    },
-    {
-     "n": 4,
-     "question": "Is it hard to see who posted it?",
-     "kind": "yesno",
-     "icon": "help-circle"
-    },
-    {
-     "n": 5,
-     "question": "Were any followers bought?",
-     "kind": "yesno",
-     "icon": "users"
-    }
-   ],
-   "closing": {
-    "keyLine": "Each “yes” is one line for next month’s Gantt. All “no”? Keep going."
-   },
+   "instruction": "Is this your account?",
+   "closing": "This is what to fix next month. Copy these lines into your Gantt.",
    "tracking": [],
    "words": {
-    "max": 60,
-    "why": "five questions, one open at a time"
+    "max": 70,
+    "why": "one question at a time beside the Gantt"
    },
    "sources": [
     "deck s73, s83 and notes"
    ],
    "pilotCopy": [
-    "the five questions (slide 83’s mistakes, asked)"
+    "the five questions, the lines they add, and what the phone shows (slide 83’s mistakes; Noy asked for a new screen, 28 Dec 2026)"
    ],
    "coach": {
     "kind": "practice",
@@ -4645,9 +4658,162 @@
     "place": "left-middle",
     "source": "Generated for this lesson (Z-Image Turbo, seed 733209); planning/PHOTOS.md"
    },
-   "styles": [
-    "five-tiles"
-   ]
+   "lead": "Each “yes” writes a line into next month’s Gantt.",
+   "checks": [
+    {
+     "id": "rhythm",
+     "question": "Do weeks go by with no post?",
+     "fix": "Two posts a week, on fixed days",
+     "weeks": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "scene": {
+      "kind": "last",
+      "initials": "ST",
+      "name": "sweet_treats",
+      "ago": "Last post: 9 weeks ago",
+      "src": "assets/img/m7l3/g5.jpg",
+      "position": "50% 60%",
+      "caption": "Happy New Year!"
+     }
+    },
+    {
+     "id": "photos",
+     "question": "Are some photos dark or blurry?",
+     "fix": "New photos, near a window",
+     "weeks": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "scene": {
+      "kind": "photo",
+      "initials": "ST",
+      "name": "sweet_treats",
+      "ago": "Today",
+      "src": "assets/img/m7l3/g2.jpg",
+      "position": "50% 50%"
+     }
+    },
+    {
+     "id": "comments",
+     "question": "Do comments wait for an answer?",
+     "fix": "Ten minutes a day for comments",
+     "weeks": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "scene": {
+      "kind": "comments",
+      "title": "Comments",
+      "items": [
+       {
+        "name": "Clara",
+        "ago": "3 weeks",
+        "text": "Do you deliver on Sunday?"
+       },
+       {
+        "name": "David",
+        "ago": "2 weeks",
+        "text": "How much is the big box?"
+       },
+       {
+        "name": "Emma",
+        "ago": "9 days",
+        "text": "Is it gluten free?"
+       },
+       {
+        "name": "Clara",
+        "ago": "2 days",
+        "text": "Hello? Is anyone there?"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brand",
+     "question": "Is it hard to see whose account it is?",
+     "fix": "One name, logo and colour",
+     "weeks": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "scene": {
+      "kind": "nameless",
+      "handle": "user_48210",
+      "stats": [
+       [
+        "48",
+        "posts"
+       ],
+       [
+        "312",
+        "followers"
+       ]
+      ],
+      "bio": "No name, no logo, no bio",
+      "photos": [
+       "assets/img/m7l3/i-run.jpg",
+       "assets/img/m7l3/g4.jpg",
+       "assets/img/m7l3/i-watch.jpg",
+       "assets/img/m7l3/g8.jpg",
+       "assets/img/m7l3/w5.jpg",
+       "assets/img/m7l3/g2.jpg"
+      ]
+     }
+    },
+    {
+     "id": "bought",
+     "question": "Were any followers bought?",
+     "fix": "Stop buying, answer real people",
+     "weeks": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "scene": {
+      "kind": "bought",
+      "title": "Followers",
+      "note": "No photo, no posts",
+      "items": [
+       "xk_29481",
+       "free.win.7702",
+       "user900418",
+       "qwe_rt_55",
+       "follow4_1183",
+       "anna_8827361"
+      ]
+     }
+    }
+   ],
+   "labels": {
+    "count": "Question {i} of {n}",
+    "yes": "Yes",
+    "no": "No",
+    "plan": "Next month’s Gantt",
+    "weeks": [
+     "Week 1",
+     "Week 2",
+     "Week 3",
+     "Week 4"
+    ],
+    "empty": "Nothing here yet."
+   },
+   "closingNone": "Nothing to fix. Keep doing what you do.",
+   "needLabel": "Answer all five questions.",
+   "ghost": {
+    "auto": true,
+    "act": false
+   }
   },
   {
    "id": "WB4",
@@ -4711,7 +4877,7 @@
    },
    "presentation": true,
    "endOfChapter": true,
-   "instruction": "What to remember",
+   "instruction": "Today’s takeaway",
    "keyLine": "Instagram moves its buttons often. The ideas stay.",
    "line": "Make your content your own, and worth sending to a friend. Say what you do in the words people type. Keep a rhythm, and let the numbers change the plan.",
    "sources": [

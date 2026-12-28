@@ -39,3 +39,6 @@ Three reviewers, pictures only, all 44 screens. V2 was reviewed with a stand-in 
 | HS, R, END | density, small text, photo | left: the kit's and the course's shared screens |
 
 Left everywhere: the round icons on the chapter openers (the course's look).
+
+## 28 Dec 2026, Noy's notes on the whole lesson
+All sixteen fixed in one round (list in BOARD.md, last section), looked at in every state and pressed with a real mouse. Her general notes: a phone looks like a real iPhone; nothing is left over in a tray without a reason; a chosen answer shows at once; the question stands above its answers; nothing static looks pressable; no big empty cards.

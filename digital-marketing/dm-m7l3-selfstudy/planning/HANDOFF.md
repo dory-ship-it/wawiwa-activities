@@ -1,5 +1,8 @@
 # HANDOFF, DM M7 L3 Instagram (27 Dec 2026)
 
+## Update, 28 Dec 2026
+- Live since 10:32. STOP 3: Noy's sixteen notes fixed in one round, coach notes rebuilt for A1, B4, D2, D3, E2, G3, G4, CL. Next: her Push, ask the live coach again on those and on A2, F1, then propose "done" when her rounds feel finished.
+
 ## Update, 27 Dec 2026, later
 - Noy chose to go on in the same session. The sketches, scripts, strip and plan page are made and shown (STOP 1). The Next list below is done, except the full CATALOG entries, which are read at the build. **She approved it all on 27 Dec 2026**, captures included. Now: stage 5, the special screens B4, D1, D2, E2 built for STOP 2, and films V1, V2 started (stage 6).
 

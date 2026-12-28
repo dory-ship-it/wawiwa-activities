@@ -18,10 +18,10 @@ Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card i
 - **Stories and Reels** (photo w2.jpg)
   - W2 opener: Stories and Reels
   - B0 factCard: Meet Sweet Treats
-  - B1 phoneTour.around: One Story, eight stickers
+  - B1 phoneTour.around: Eight Story stickers worth knowing
   - B2 decision.fields: Which sticker does the job? [scored 1]
   - B3 turnCards: Same bakery, four Reels
-  - B4 reelGame: Keep them watching
+  - B4 reelGame: Keep all sixteen people watching
   - B5 decision.rounds: What held this Reel back? [scored 3]
   - WB1 workbookStop: Workbook time · Part 1 of 4
 - **The profile** (photo w3.jpg)
@@ -29,31 +29,31 @@ Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card i
   - C1 decision.scene: Should the bakery switch to a Creator account?
   - C2 phoneTour.spots: Six things a visitor looks for
   - C3 highlight: Mark the three parts of this bio [scored 1]
-- **The grid** (photo w4.jpg)
+- **The grid** (photo w4-r.jpg)
   - W4 opener: A grid people follow
   - D1 gridLooks: Nine photos. Would you follow?
-  - D2 gridPost: Keep posting. Which grid still looks good?
-  - D3 poll.plain: Your phone, or a photographer?
+  - D2 gridPost: Post a photo and watch your grid
+  - D3 whoShoots: Who should take this photo?
   - WB2 workbookStop: Workbook time · Part 2 of 4
 - **The words they type** (photo w5.jpg)
   - W5 opener: The words customers type
   - V2 video: Watch: Found by the words they type [scored 2]
-  - E2 searchFix.fields: She searched, and the bakery is missing [scored 1]
+  - E2 searchFix.fields: Help her find the bakery [scored 1]
   - E3 tagPick: Keep three tags at most [scored 1]
-- **The right influencer** (photo w6.jpg)
+- **The right influencer** (photo w6-r.jpg)
   - W6 opener: The right influencer
   - F1 turnCards: Turn the cards: what did all three do?
   - F2 decision.table: Who should the bakery choose? [scored 1]
-  - F3 decision.fill: Finish the bakery’s proposal [scored 1]
+  - F3 fillLive.fill: Finish the bakery’s proposal [scored 1]
   - WB3 workbookStop: Workbook time · Part 3 of 4
 - **A month, measured** (photo w7.jpg)
   - W7 opener: Plan and measure a month
   - G1 dimensionMap: Open all four: what do your numbers say?
   - G2 quizFigure.pair: Read this dashboard [scored 3]
-  - G3 openTable.rows: Six jobs for AI, one check each
-  - G4 questionTiles: Does your account do this? Answer all five.
+  - G3 draftCheck: AI writes the draft, you check it
+  - G4 accountCheck: Is this your account?
   - WB4 workbookStop: Workbook time · Part 4 of 4
-  - CL closing.quote: What to remember
+  - CL closing.quote: Today’s takeaway
   - HS homeStop: Finish the month
   - R result: You got {x} of {n} right
   - END end: Lesson complete
@@ -65,7 +65,7 @@ Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card i
 
 ## Interaction mix
 
-opener 7, workbookStop 4, video 2, turnCards 2, title 1, moduleMap 1, ganttGrow 1, goals 1, phoneTour.bar 1, spotCard 1, factCard 1, phoneTour.around 1, decision.fields 1, reelGame 1, decision.rounds 1, decision.scene 1, phoneTour.spots 1, highlight 1, gridLooks 1, gridPost 1, poll.plain 1, searchFix.fields 1, tagPick 1, decision.table 1, decision.fill 1, dimensionMap 1, quizFigure.pair 1, openTable.rows 1, questionTiles 1, closing.quote 1, homeStop 1, result 1, end 1
+opener 7, workbookStop 4, video 2, turnCards 2, title 1, moduleMap 1, ganttGrow 1, goals 1, phoneTour.bar 1, spotCard 1, factCard 1, phoneTour.around 1, decision.fields 1, reelGame 1, decision.rounds 1, decision.scene 1, phoneTour.spots 1, highlight 1, gridLooks 1, gridPost 1, whoShoots 1, searchFix.fields 1, tagPick 1, decision.table 1, fillLive.fill 1, dimensionMap 1, quizFigure.pair 1, draftCheck 1, accountCheck 1, closing.quote 1, homeStop 1, result 1, end 1
 
 Scored items: 17; pass mark 70.
 
