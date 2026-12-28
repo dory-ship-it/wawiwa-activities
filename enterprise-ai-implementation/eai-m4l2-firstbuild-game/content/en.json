@@ -1,0 +1,555 @@
+{
+ "_note": "The eight gates and the 'next' line are word for word from the live game (check_text.py). The other words are ours: short, and read in a pause. The Japanese and Spanish have not been read by a native speaker.",
+ "ui": {
+  "title": "The First Build",
+  "intro": [
+   "Take a first internal app from idea to published.",
+   "At each gate, steer into the strongest move. Every move adds a part to the rocket."
+  ],
+  "loading": "Getting the launch pad ready",
+  "start": "Start building",
+  "paused": "Paused",
+  "resume": "Keep going",
+  "sound": "Sound",
+  "full": "Full screen",
+  "steerKeys": "← → to pick, ↑ to choose",
+  "steerTouch": "Tap a card. Tap it again to choose.",
+  "tut": {
+   "lane": "Change lane",
+   "jump": "Jump",
+   "roll": "Roll under"
+  },
+  "res": {
+   "good": "It holds. Published.",
+   "half": "It flies, but not far.",
+   "bad": "Back on the pad."
+  },
+  "fix": "Fix it",
+  "over": "Start over",
+  "bug": "An empty form still saves",
+  "twice": "Again, from the start",
+  "guess": "Wrong guess",
+  "q": {
+   "strong": "Strong move",
+   "mixed": "Half a move",
+   "weak": "Weak move"
+  },
+  "idea": "IDEA",
+  "published": "PUBLISHED",
+  "next": "The cycle to remember: need, brief, first version, test, one change at a time, publish. Next, build the tracker yourself in the class practice.",
+  "see": "See the options",
+  "go": "Run",
+  "nextMove": "Next move",
+  "toLaunch": "Launch the rocket"
+ },
+ "gates": {
+  "g1": {
+   "n": 1,
+   "topic": "BRIEF",
+   "setup": "The team needs one place for its requests. The build platform is open and the prompt box is empty.",
+   "prompt": "What do you do first?",
+   "opts": [
+    [
+     "Type the idea and send it",
+     "weak",
+     "The platform will fill in anything you leave out, using its own judgement, and it will do so silently."
+    ],
+    [
+     "Write the brief in five parts",
+     "strong",
+     "Interface, data, logic, user, feel. Ten minutes on the brief saves an hour of repair."
+    ],
+    [
+     "List every feature you can think of",
+     "mixed",
+     "Write enough to steer. Not so much that you block a better idea than yours."
+    ]
+   ]
+  },
+  "g2": {
+   "n": 2,
+   "topic": "PLAN",
+   "setup": "The brief is ready. The platform offers two ways in: a straight build, or a planning conversation first.",
+   "prompt": "Which do you take?",
+   "opts": [
+    [
+     "Ask for a plan, approve it first",
+     "strong",
+     "You approve or correct the plan before any code exists. Usually cheaper, because there is less to undo."
+    ],
+    [
+     "Build now, fix as you go",
+     "mixed",
+     "Fastest way to see something running. You carry the risk that it guessed wrong."
+    ],
+    [
+     "Build it twice, keep the better one",
+     "weak",
+     "Each round consumes the platform’s credits, and your time. Rework is the expensive part, not the build."
+    ]
+   ]
+  },
+  "g3": {
+   "n": 3,
+   "topic": "DATA",
+   "setup": "The tracker needs requests in it. Last month’s real team requests are sitting in a spreadsheet.",
+   "prompt": "What goes into the prototype?",
+   "opts": [
+    [
+     "Paste the real requests",
+     "weak",
+     "No personal data, no confidential material. A published prototype with real data in it is an incident, not a demo."
+    ],
+    [
+     "Real requests, names removed",
+     "mixed",
+     "Removing names is not enough: no internal reports, nothing under an agreement. Dummy data only."
+    ],
+    [
+     "Invented records, right shape",
+     "strong",
+     "Dummy data only: invented records that have the right shape, and no real meaning."
+    ]
+   ]
+  },
+  "g4": {
+   "n": 4,
+   "topic": "TEST",
+   "setup": "The first version is on screen. The home screen looks clean and the dummy requests are showing.",
+   "prompt": "How do you check it?",
+   "opts": [
+    [
+     "Use it: add, change, filter, break",
+     "strong",
+     "The preview is a test lab, not a look. Try the ordinary path, and then the case where something is missing or wrong."
+    ],
+    [
+     "It looks right. Move on",
+     "weak",
+     "Do not stop at the appearance. Click, add a request, change a status, filter."
+    ],
+    [
+     "Add one request, find it in the list",
+     "mixed",
+     "That is the ordinary path. A good test also tries the case where something is missing or wrong."
+    ]
+   ]
+  },
+  "g5": {
+   "n": 5,
+   "topic": "ROUNDS",
+   "setup": "Testing found three gaps: late requests are not first, nothing marks them, and an empty form still saves.",
+   "prompt": "What is your next request?",
+   "opts": [
+    [
+     "All three fixes in one request",
+     "weak",
+     "One change per round. It is the only way to know which request caused which result."
+    ],
+    [
+     "Name one gap, ask for that change",
+     "strong",
+     "Rounds, not one leap. Name one of the gaps, ask for that one change, then test."
+    ],
+    [
+     "Rewrite the brief, build again",
+     "mixed",
+     "The first prompt is a starting point, not a finishing line. You continue in conversation, one version at a time."
+    ]
+   ]
+  },
+  "g6": {
+   "n": 6,
+   "topic": "IMPROVE",
+   "setup": "You picked one gap: a request with an empty required field still gets saved. Now word the request.",
+   "prompt": "What do you type?",
+   "opts": [
+    [
+     "“It does not work”",
+     "weak",
+     "The platform cannot act on a judgement. It can act on a described behaviour."
+    ],
+    [
+     "“Block empty saves, and mark late in red”",
+     "mixed",
+     "Both are described behaviours, but that is two changes. A good improvement changes one clear thing."
+    ],
+    [
+     "“Block the save, say which field”",
+     "strong",
+     "A described behaviour: when a required field is empty, block the save and say which field it was."
+    ]
+   ]
+  },
+  "g7": {
+   "n": 7,
+   "topic": "ACCEPTANCE",
+   "setup": "Two rounds done, each one tested. The tracker works in the editor and a colleague is waiting for the link.",
+   "prompt": "What comes before publishing?",
+   "opts": [
+    [
+     "Run the acceptance check, all ten",
+     "strong",
+     "Ten lines, and the same ten every time. This is the gate. Working is not ready."
+    ],
+    [
+     "It passed every test. Publish",
+     "weak",
+     "A working application is not the same as a ready one. One gate comes before the link goes out."
+    ],
+    [
+     "Check that the core works",
+     "mixed",
+     "That is five of the ten. The other five ask: is it fit to hand over?"
+    ]
+   ]
+  },
+  "g8": {
+   "n": 8,
+   "topic": "PUBLISH",
+   "setup": "The check passed. The publish step shows a link and an access setting, still on its default.",
+   "prompt": "How do you publish?",
+   "opts": [
+    [
+     "Keep the default, send the link",
+     "weak",
+     "Access is a setting, and its default is not necessarily the one you want. Publishing is a decision about people."
+    ],
+    [
+     "Choose restricted, send the link",
+     "mixed",
+     "The access is deliberate. Now open the link yourself, in a private window or another device."
+    ],
+    [
+     "Choose the access, open it yourself",
+     "strong",
+     "Choose open or restricted deliberately, then open the link yourself, in a private window or another device."
+    ]
+   ]
+  }
+ },
+ "runs": {
+  "g1": {
+   "strong": {
+    "cap": "Five parts make the brief. Take only those.",
+    "rule": "Not in the brief",
+    "rows": [
+     [
+      [
+       "Interface"
+      ],
+      [
+       "Logo",
+       "Slogan"
+      ]
+     ],
+     [
+      [
+       "Data"
+      ],
+      [
+       "Price",
+       "Hashtag"
+      ]
+     ],
+     [
+      [
+       "Logic"
+      ],
+      [
+       "Server",
+       "Logo"
+      ]
+     ],
+     [
+      [
+       "User"
+      ],
+      [
+       "Budget",
+       "Slogan"
+      ]
+     ],
+     [
+      [
+       "Feel"
+      ],
+      [
+       "Price",
+       "Server"
+      ]
+     ]
+    ]
+   },
+   "mixed": {
+    "cap": "Every feature you listed is now in your way.",
+    "words": [
+     "Chat",
+     "Points",
+     "Maps",
+     "Stickers",
+     "Dark mode",
+     "Badges"
+    ]
+   },
+   "weak": {
+    "cap": "You left it out, so the platform guesses. So do you."
+   }
+  },
+  "g2": {
+   "strong": {
+    "cap": "The plan shows the way. One step is wrong: correct it."
+   },
+   "mixed": {
+    "cap": "No plan. You see each problem only when it is here."
+   },
+   "weak": {
+    "cap": "The same road, twice. The same credits, twice."
+   }
+  },
+  "g3": {
+   "strong": {
+    "cap": "Only invented records may enter.",
+    "rule": "Real data",
+    "rows": [
+     [
+      [
+       "Sample User 1"
+      ],
+      [
+       "Real email",
+       "Client contract"
+      ]
+     ],
+     [
+      [
+       "Test request 07"
+      ],
+      [
+       "Salary list",
+       "Phone number"
+      ]
+     ],
+     [
+      [
+       "Demo printer"
+      ],
+      [
+       "Internal report",
+       "Home address"
+      ]
+     ],
+     [
+      [
+       "Example order"
+      ],
+      [
+       "Client contract",
+       "Real email"
+      ]
+     ],
+     [
+      [
+       "Invented date"
+      ],
+      [
+       "Salary list",
+       "Internal report"
+      ]
+     ]
+    ]
+   },
+   "mixed": {
+    "cap": "The names are gone. What is still inside?",
+    "rule": "Still confidential",
+    "rows": [
+     [
+      [
+       "Sample order"
+      ],
+      [
+       "Internal report",
+       "Client contract"
+      ]
+     ],
+     [
+      [
+       "Test request 07"
+      ],
+      [
+       "Salary list",
+       "Client contract"
+      ]
+     ],
+     [
+      [
+       "Demo printer"
+      ],
+      [
+       "Internal report",
+       "Salary list"
+      ]
+     ]
+    ]
+   },
+   "weak": {
+    "cap": "Real data is out. This is an incident."
+   }
+  },
+  "g4": {
+   "strong": {
+    "cap": "Four tests. Do each one, and nothing twice.",
+    "rule": "Already tested",
+    "set": [
+     "Add",
+     "Change",
+     "Filter",
+     "Break"
+    ]
+   },
+   "mixed": {
+    "cap": "The ordinary path works. And after it?"
+   },
+   "weak": {
+    "cap": "It looked right. The problems were just not visible."
+   }
+  },
+  "g5": {
+   "strong": {
+    "cap": "One change, then a test. One change, then a test.",
+    "rule": "Test first",
+    "rule2": "Nothing new to test",
+    "changes": [
+     "Late first",
+     "Mark late",
+     "Block empty"
+    ],
+    "test": "Test"
+   },
+   "mixed": {
+    "cap": "Back to the first version. All of it, once more."
+   },
+   "weak": {
+    "cap": "Three changes at once. Something flipped. Which one did it?"
+   }
+  },
+  "g6": {
+   "strong": {
+    "cap": "Take the requests that describe a behaviour.",
+    "rule": "A judgement",
+    "rows": [
+     [
+      [
+       "Sort by due date"
+      ],
+      [
+       "It looks bad",
+       "Make it better"
+      ]
+     ],
+     [
+      [
+       "Show the total"
+      ],
+      [
+       "Not good",
+       "Fix it"
+      ]
+     ],
+     [
+      [
+       "Ask before delete"
+      ],
+      [
+       "Too ugly",
+       "It is broken"
+      ]
+     ],
+     [
+      [
+       "Hide closed requests"
+      ],
+      [
+       "I do not like it",
+       "Make it better"
+      ]
+     ]
+    ]
+   },
+   "mixed": {
+    "cap": "Two changes went in. Which one worked?"
+   },
+   "weak": {
+    "cap": "“It does not work.” What does not? The platform guesses."
+   }
+  },
+  "g7": {
+   "strong": {
+    "cap": "Ten lines, in order, none skipped.",
+    "rule": "You skipped a line"
+   },
+   "mixed": {
+    "cap": "Five lines checked. The other five are still ahead."
+   },
+   "weak": {
+    "cap": "The link is out, and the gaps went with it."
+   }
+  },
+  "g8": {
+   "strong": {
+    "cap": "An internal tracker. Who may open it?",
+    "rule": "Not for them",
+    "rows": [
+     [
+      [
+       "My team"
+      ],
+      [
+       "Anyone online",
+       "Old supplier"
+      ]
+     ],
+     [
+      [
+       "The team lead"
+      ],
+      [
+       "Search engines",
+       "Everyone"
+      ]
+     ],
+     [
+      [
+       "A new colleague"
+      ],
+      [
+       "Old supplier",
+       "Anyone online"
+      ]
+     ],
+     [
+      [
+       "Open it myself"
+      ],
+      [
+       "Just send it",
+       "Keep the default"
+      ]
+     ]
+    ]
+   },
+   "mixed": {
+    "cap": "Restricted, good. But does the link open?"
+   },
+   "weak": {
+    "cap": "The default was open. Now everyone is in.",
+    "words": [
+     "Anyone",
+     "Old supplier",
+     "Search engine",
+     "A stranger"
+    ]
+   }
+  }
+ }
+}

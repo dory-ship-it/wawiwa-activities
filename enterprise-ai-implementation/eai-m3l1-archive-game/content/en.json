@@ -1,0 +1,135 @@
+{
+ "_note": "All words of the game. 'ui.ask', 'ui.why', 'levels' and 'docs' are word for word from the live game. 'fresh', the opening lines and the button words are ours.",
+ "ui": {
+  "title": "The Archive",
+  "loading": "Opening the archive",
+  "intro": [
+   "Before the AI reads a source, you decide who may see it.",
+   "Push all 8 documents onto the right level. You have 90 seconds."
+  ],
+  "start": "Start tagging",
+  "keys": "Move with the arrows",
+  "drag": "Drag here to move",
+  "paused": "Paused",
+  "resume": "Keep playing",
+  "sound": "Sound",
+  "full": "Open full screen",
+  "ask": "Ask: who is allowed to see \"{doc}\"?",
+  "all": "All {n} documents tagged",
+  "some": "{s} of {n} tagged",
+  "left": "Still on the floor",
+  "why": "With every source tagged, the AI can only show each person what they are allowed to see.",
+  "again": "Play again"
+ },
+ "fresh": {
+  "live": "The AI is live. People ask, and only your tags decide.",
+  "outside": "Someone outside",
+  "colleague": "A colleague",
+  "owner": "The owner approves it for one person",
+  "leak": "{who} just got \"{doc}\"",
+  "blocked": "{who} needs \"{doc}\" and cannot see it",
+  "untag": "No tag, so nothing stopped it.",
+  "fix": "{n} documents came back.",
+  "first": "Who is allowed to see it?",
+  "firstTry": "{n} right the first time",
+  "fixed": "Fixed on the second try",
+  "launch": "Let people ask",
+  "leaks": "Still wrong",
+  "nextQ": "Next question",
+  "see": "See what came back",
+  "fix1": "One document came back.",
+  "again": "Tag again"
+ },
+ "levels": [
+  {
+   "name": "PUBLIC",
+   "hint": "Authorized for external release"
+  },
+  {
+   "name": "INTERNAL",
+   "hint": "Internal use only"
+  },
+  {
+   "name": "CONFIDENTIAL",
+   "hint": "Leak would cause harm"
+  },
+  {
+   "name": "RESTRICTED",
+   "hint": "Critical damage if exposed"
+  }
+ ],
+ "docs": [
+  {
+   "name": "Press release",
+   "level": 0,
+   "at": [
+    -5.9,
+    0.4
+   ],
+   "why": "Authorized for external release."
+  },
+  {
+   "name": "Team wiki",
+   "level": 1,
+   "at": [
+    -3.2,
+    -0.5
+   ],
+   "why": "For internal use only."
+  },
+  {
+   "name": "Pricing deck",
+   "level": 2,
+   "at": [
+    0.2,
+    2.6
+   ],
+   "why": "A leak would cause harm. Needs the data owner's approval."
+  },
+  {
+   "name": "Security diagram",
+   "level": 3,
+   "at": [
+    6.0,
+    -1.5
+   ],
+   "why": "Critical damage if exposed. Never goes into a public AI tool."
+  },
+  {
+   "name": "Job ad",
+   "level": 0,
+   "at": [
+    -1.2,
+    -1.8
+   ],
+   "why": "It is published on purpose."
+  },
+  {
+   "name": "Org chart",
+   "level": 1,
+   "at": [
+    3.2,
+    0.6
+   ],
+   "why": "Internal, even if it looks harmless: it was never published."
+  },
+  {
+   "name": "Salaries",
+   "level": 2,
+   "at": [
+    -2.6,
+    3.4
+   ],
+   "why": "Specific employee data: a leak would cause harm."
+  },
+  {
+   "name": "API keys",
+   "level": 3,
+   "at": [
+    2.4,
+    4.4
+   ],
+   "why": "Passwords and keys never go into an AI system."
+  }
+ ]
+}
