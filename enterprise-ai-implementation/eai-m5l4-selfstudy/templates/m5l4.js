@@ -2,10 +2,10 @@
 // One way for every interaction, taken from M4 L5: guide() below. At every moment one line says what to do now, the demo hand
 // shows it on arrival (no glow: Noy, 28 Dec 2026; the class u-live only names the target for the code and the tests), and the strip at the foot says what happened and holds the one button that goes on.
 // Every word comes from content/m5l4.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=f0755c2e';
-import { frame } from '../src/templates/stage.js?v=f0755c2e';
-import { dragDrop } from '../src/drag.js?v=f0755c2e';
-import { icon } from '../src/icons.js?v=f0755c2e';
+import { h, reducedMotion } from '../src/util.js?v=2ef6fd58';
+import { frame } from '../src/templates/stage.js?v=2ef6fd58';
+import { dragDrop } from '../src/drag.js?v=2ef6fd58';
+import { icon } from '../src/icons.js?v=2ef6fd58';
 
 /* ---------------------------------------------------------------- small helpers (as in M4 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -187,7 +187,7 @@ export const testBench = base((s, { opt }) => [s.lamps, s.runLine, opt(s.parts[0
   const F = () => R[st.r].fixes, isTried = (i) => st.tried.includes(`${st.r}.${i}`);
   const fixes = () => {
     $(body, '.be-run').innerHTML = `${ic('search', 24)}<span>${esc(R[st.r].runLine || S.runLine)}</span>${X.place && !st.r ? `<b>${esc(X.place)}</b>` : ''}`;
-    $(body, '.be-f').innerHTML = F().map((f, i) => b('f', i, `${ic(f.icon, 30)}<b>${esc(f.name)}</b>${isTried(i) && !(busy && st.pick === i) ? `<small data-ok="${!!f.right}">${esc(f.tag)}</small>` : ''}`, 'be-c', { on: st.pick === i, off: busy || (st.pick != null && F()[st.pick].right) || isTried(i) })).join('');
+    $(body, '.be-f').innerHTML = F().map((f, i) => b('f', i, `${ic(f.icon, 30)}<b>${esc(f.name)}</b>${isTried(i) && !(busy && st.pick === i) ? `<small data-ok="${!f.lamps.includes('r')}">${esc(f.tag)}</small>` : ''}`, 'be-c', { on: st.pick === i, off: busy || (st.pick != null && F()[st.pick].right) || isTried(i) })).join('');
   };
   const result = () => { // what the rerun showed
     const f = F()[st.pick]; fixes();
@@ -379,7 +379,7 @@ export const flagClaims = base((s, { opt }) => [s.title, opt(s.options.map((o) =
   const S = ctx.screen, O = S.options, key = O.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0), [st, save] = state(ctx, { m: [], n: 0, fin: 0, ok: 0, own: [] }, { m: key, fin: 1, ok: 1 });
   const body = el('<div class="u u-claims"><section class="u-sheet cl-r"></section><section class="cl-s"></section></div>'); stage(ctx, 'flagClaims', body); const G = guide(ctx, body);
   const paint = (hit = -1) => {
-    $(body, '.cl-r').innerHTML = `${EG(S.example)}<h2>${esc(S.title)}</h2>${O.map((o, i) => b('p', i, `<span>${esc(o.label)}</span><i>${ic('flag', 24)}</i>`, 'cl-b', { on: st.m.includes(i), off: !!st.fin, r: st.fin && o.correct ? 'flag' : st.own.includes(i) ? 'wrong' : '' })).join('')}`;
+    $(body, '.cl-r').innerHTML = `${EG(S.example)}<h2>${esc(S.title)}</h2>${O.map((o, i) => b('p', i, `<span>${esc(o.label)}</span>${st.fin && st.own.includes(i) ? `<small>${esc(o.why)}</small>` : ''}<i>${ic('flag', 24)}</i>`, 'cl-b', { on: st.m.includes(i), off: !!st.fin, r: st.fin && o.correct ? 'flag' : st.own.includes(i) ? 'wrong' : '' })).join('')}`;
     $(body, '.cl-s').innerHTML = st.fin ? `<h2>${esc(S.whyTitle)}</h2><ul>${O.filter((o) => o.correct).map((o) => `<li>${ic('flag', 22)}<span>${esc(o.why)}</span></li>`).join('')}</ul>` : `<h2>${esc(S.sideTitle)}</h2><p>${esc(S.side)}</p>`; if (!st.fin) $(body, '.cl-s h2').insertAdjacentHTML('afterend', `<div class="cl-p"><div aria-hidden="true">${[1, 2, 3, 4, 5].map((n) => `<i>${n}</i>`).join('')}</div><b>${esc(S.proof)}</b></div>`);
     if (st.fin) { G.say(st.ok ? S.rightLine : S.shownLine, st.ok ? 'right' : 'wrong'); G.end(S.done); return; }
     if (st.m.length === 3) { const on = G.say(st.n ? S.lastLine : S.ready, '', [S.check, check]); G.now(S.checkLead, on); return; }
@@ -400,7 +400,7 @@ export const sayIt = base((s) => [s.fields.map((f) => f.label), s.coachTitle, s.
   const body = el('<div class="u u-say"><section class="sa-f"></section><section class="sa-c"></section></div>'); stage(ctx, 'sayIt', body); const G = guide(ctx, body);
   const B = F.map((f) => { const x = h('textarea', { rows: '3', maxlength: '200', 'aria-label': f.label, placeholder: f.placeholder }); x.value = got(ctx, f.store); x.addEventListener('input', () => { ctx.store.set(f.store, x.value.trim()); marks(); step(); }); x.addEventListener('change', () => { if (x.value.trim()) keep(ctx, f.store, f.trackingId, x.value.trim()); }); $(body, '.sa-f').append(h('label', {}, h('b', {}, f.label, h('em', { class: 'u-sv' }, S.saved)), x)); return x; });
   const marks = () => F.forEach((f, i) => { $$(body, '.u-sv')[i].dataset.on = String(got(ctx, f.store).length >= 8); });
-  const ask = () => { const t = F.map((f) => got(ctx, f.store)).join(' ').toLowerCase(); return (S.asks.find((a) => a.on && a.on.some((w) => t.includes(w))) || S.asks.at(-1)).text; };
+  const ask = () => { const t = F.map((f) => got(ctx, f.store)).join(' ').toLowerCase(); return (S.asks.find((a) => a.on && a.on.some((w) => (/^\w/.test(w) ? new RegExp(`\\b${w}\\b`).test(t) : t.includes(w)))) /* whole words: small is not all */ || S.asks.at(-1)).text; };
   const coach = (fresh) => { $(body, '.sa-c').innerHTML = `<img src="${esc(S.pic)}" alt=""><h2>${ic('speech', 24)}${esc(S.coachTitle)}</h2>${st.sent ? `<blockquote><small>${esc(S.asked)}</small>${esc(ask())}</blockquote>${b('coach', '', esc(S.openCoach), 'u-btn u-main')}` : `<p class="sa-w">${esc(S.wait)}</p>`}`; if (fresh) rise($(body, 'blockquote')); };
   const step = () => {
     if (st.sent) return; const i = F.findIndex((f) => got(ctx, f.store).length < 8);
@@ -421,7 +421,7 @@ export const twoCases = base((s) => s.sets.flatMap((c) => [c.name, s.forExample,
   }));
   const ok = (x) => x.value.trim().length >= 8 && x.value.trim() !== x.dataset.start;
   // the two cases go with the learner to the home practice, its box 1
-  const text = () => C.map((c, i) => `${S.word} ${i + 1}: ${c.name}\n${S.copyIn}: ${got(ctx, c.stores[0]) || S.none}\n${S.copyNot}: ${got(ctx, c.stores[1]) || S.none}`).join('\n\n');
+  const text = () => C.map((c, i) => `${S.word} ${i + 1}: ${c.name}\n${S.copyIn}: ${got(ctx, c.stores[0]) || S.none}\n${S.copyNot}: ${got(ctx, c.stores[1]) || S.none}\n${S.copyLeft.map((x) => `${x}: `).join('\n')}`).join('\n\n');
   const close = () => { const x = G.say(S.point, '', [S.copy, () => copyText(text(), x, S.copied)]); G.end(S.done); };
   const step = () => { $$(body, '.u-sv').forEach((e, i) => { e.dataset.on = String(ok(B[i * 2]) && ok(B[i * 2 + 1])); }); const x = B.find((y) => !ok(y)); if (!x) { close(); return; } G.say(''); if (document.activeElement !== x || !x.classList.contains('u-live')) G.now(B.indexOf(x) % 2 ? S.notLead : X.lead || S.lead, x); };
   if (ctx.revisit) { step(); close(); } else step();

@@ -10,6 +10,8 @@
 
 **The round of 28 Dec 2026 (Noy's notes):** no icon in the line under the heading; no "not scored" tag; the kit draws the tries line ("Try 1 of 2", "1 try"); no sentence of ours speaks of tries. B3 question left, run right. B5 asks "did the employees get help?" beside two numbers, no glow. C1 two buttons, the run is a panel with a quiet link, photo cropped (`desk-top.jpg`). D1 keeps the case numbers (known from Lessons 2 and 3) and adds each request; a final feedback was added. The turquoise glow on the next target is gone from every screen; the demo hand shows it. D3 and F2 are the kit's workbookStop (F2 the return visit), F5 is homeStop, with a shot of the first page of Dor's pages in the laptop (`class-practice-page.jpg`, `home-practice-page.jpg`: take them again if the pages change). The button that copies the two cases is on F4, where they are written. E3 has six cases, only the four fixes are buttons. F1 shows what was tested instead of a photo. F3, F4 mark "Saved"; F3's first answer returns on F6. `wall.jpg` and `page-*.jpg` are no longer used (ask Noy before deleting). Kit gap sent to the lessons manager: the menu draws the chapter of the first unfinished screen as if it were the open one.
 
+**Second student review, 28 Dec 2026:** ready with fixes, all made (report in the Standard's student-reviews, same file as the first run). D3 must keep saying where the seven cases are and the two Before numbers; F2 must keep "save the page as PDF". Chapter 5 is called Starting point.
+
 **Films:** one-world method (MED-33), voice Wawiwa Rise. Film 2 says "New colleague", the lamp on E3 says "New employee" (minor, left).
 
 **Watch out**

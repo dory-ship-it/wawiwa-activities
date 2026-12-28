@@ -14,12 +14,12 @@
 // Content (CATALOG.md): mechanic, items [{ id, n, name, icon, text, media, ...part keys }], parts, summary, backdrop,
 // slots | rail, labels, keyLine, hint. Strings: ui.revealGame (+ ui.revealGame.<mechanic>, ui.media), under
 // screen.labels. Look: base.css, the w-rg- block; colours: the --wl-rg-* tokens.
-import { h, fmt, nextId, reducedMotion } from '../util.js?v=f0755c2e';
-import { icon } from '../icons.js?v=f0755c2e';
-import { frame as frameOf } from './stage.js?v=f0755c2e';
-import { renderMedia } from '../media.js?v=f0755c2e';
-import { bottles } from '../reveal/bottles.js?v=f0755c2e';
-import { memory } from '../reveal/memory.js?v=f0755c2e';
+import { h, fmt, nextId, reducedMotion } from '../util.js?v=2ef6fd58';
+import { icon } from '../icons.js?v=2ef6fd58';
+import { frame as frameOf } from './stage.js?v=2ef6fd58';
+import { renderMedia } from '../media.js?v=2ef6fd58';
+import { bottles } from '../reveal/bottles.js?v=2ef6fd58';
+import { memory } from '../reveal/memory.js?v=2ef6fd58';
 
 // kit 0.3.7: a mechanic with mount(ctx, base) is a DOM mechanic that owns the whole screen (memory: the cards are buttons,
 // the head row is the frame's); the canvas mechanics (bottles) keep the shared canvas, keys, card and summary below
