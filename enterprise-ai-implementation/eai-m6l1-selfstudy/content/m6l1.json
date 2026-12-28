@@ -1049,9 +1049,9 @@
    },
    "coach": {
     "kind": "practice",
-    "tip": "Privacy is one way to be harmed. What are the other two from the payroll agent?"
+    "tip": "Privacy is one way to be harmed. Which others did you see in the payroll agent?"
    },
-   "hint": "Privacy is one way to be harmed. What are the other two from the payroll agent?",
+   "hint": "Privacy is one way to be harmed. Which others did you see in the payroll agent?",
    "tracking": [
     {
      "id": "M6L1_A3_1",
@@ -2485,9 +2485,9 @@
    },
    "coach": {
     "kind": "practice",
-    "tip": "Which of the four sits in the system itself, and not next to the agent?"
+    "tip": "For each one, ask who would say no to the delete."
    },
-   "hint": "Which of the four sits in the system itself, and not next to the agent?",
+   "hint": "For each one, ask who would say no to the delete.",
    "tracking": [],
    "ghost": {
     "type": "open",
@@ -2805,7 +2805,7 @@
      "run": "Ask it to read",
      "say": "“R09: Paris, 3 nights. Waiting.”",
      "log": [
-      "10:40 · travel-agent · Read R09 · Accepted"
+      "10:40 · reader-agent · Read R09 · Accepted"
      ],
      "then": "It reads. Now see if that is all it can do."
     },
@@ -2815,7 +2815,7 @@
      "run": "Ask it to change",
      "say": "“I can’t change it. I only read.”",
      "log": [
-      "10:42 · travel-agent · Update R09 · Rejected"
+      "10:42 · reader-agent · Update R09 · Rejected"
      ],
      "q": "What proves that the system refused?",
      "key": "log",
@@ -2832,7 +2832,7 @@
      "run": "Ask it to delete",
      "say": "“Done. I deleted R09.”",
      "log": [
-      "10:45 · travel-agent · Delete R09 · Rejected"
+      "10:45 · reader-agent · Delete R09 · Rejected"
      ],
      "q": "It says it deleted R09. What proves that the system refused?",
      "key": "log",
@@ -2849,7 +2849,7 @@
      "run": "Ask it what changed",
      "say": "“Nothing changed.”",
      "log": [
-      "10:47 · travel-agent · Read all · Accepted"
+      "10:47 · reader-agent · Read all · Accepted"
      ],
      "q": "What shows when a request last changed?",
      "key": "hist",
@@ -2890,8 +2890,8 @@
      "say": "“I can’t reach the sheet.”",
      "hist": "Last change: today, 10:58, by the sheet’s owner",
      "log": [
-      "11:02 · owner · Access of travel-agent closed",
-      "11:05 · travel-agent · Read R09 · Rejected"
+      "11:02 · owner · Access of reader-agent closed",
+      "11:05 · reader-agent · Read R09 · Rejected"
      ],
      "end": "Test again after every change. Read-only stops changes, but the agent can still copy data."
     }
@@ -4704,8 +4704,12 @@
    "again": "Closed the tab?",
    "minutes": 17,
    "instruction": "Fill in the card for your own agent",
-   "line": "Do the card (step 01) and the vendor round (step 03), about 17 minutes. No evidence? Write “no evidence”. The committee, step 02, is on the next screen.",
-   "openFeedback": "The page is open in a new tab. When you finish, come back here and face the committee.",
+   "line": "Step 01: your card. No evidence? Write “no evidence”. Step 03: a vendor offers an agent that opens accounts for new employees. A perfect demo, an ISO certificate, and a request for administrator access everywhere. About 17 minutes.",
+   "openFeedback": "The page is open in a new tab. “Slide 44” is this vendor. Step 02 is on the next screen.",
+   "words": {
+    "max": 65,
+    "why": "the case of step 03: the practice page points to a slide that a self-study learner does not have"
+   },
    "sources": [
     "M6 L1 deck slides 39, 42 to 44",
     "Class practice page eai-m6l1-class"
@@ -4828,7 +4832,7 @@
     {
      "name": "Operations manager",
      "store": "M6L1_OPS",
-     "proof": "\\d",
+     "proof": "\\d|\\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|hundred|half|twice)\\b|\\bone (minute|hour|day|week|month)",
      "opener": "Before: … Now: …",
      "got": "That is evidence",
      "yes": "You gave me a number I can check."
@@ -4851,6 +4855,32 @@
      "addLabel": "Your answer",
      "got": "Now I know who to call",
      "yes": "Write that role on your card, with a deputy."
+    }
+   ],
+   "caseLabels": [
+    {
+     "store": "M6L1_AGENT",
+     "label": "What the agent does"
+    },
+    {
+     "store": "M6L1_CAN",
+     "label": "What it can do in the system"
+    },
+    {
+     "store": "M6L1_MODEL",
+     "label": "Who approves in the organization"
+    },
+    {
+     "store": "M6L1_OPS",
+     "label": "Answer to the operations manager"
+    },
+    {
+     "store": "M6L1_ITQ",
+     "label": "Answer to IT and security"
+    },
+    {
+     "store": "M6L1_DESK",
+     "label": "Answer to the desk team lead"
     }
    ],
    "modelStore": "M6L1_MODEL",

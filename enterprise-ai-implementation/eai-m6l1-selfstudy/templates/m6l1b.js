@@ -1,6 +1,6 @@
 // EAI M6 L1: this lesson's own screen types, part two (Chapters 3, 5 and 6). Helpers and the shared way of working are in m6l1.js.
-import { cfg } from '../src/config.js?v=35227209';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, onPhoto, photoLayer, pathOf } from './m6l1.js?v=35227209';
+import { cfg } from '../src/config.js?v=b3913aff';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, onPhoto, photoLayer, pathOf } from './m6l1.js?v=b3913aff';
 
 /* ---------------------------------------------------------------- C3 lab (three scored questions, one try each) ------ */
 // the agent on one side, the target system on the other. Run a step, then click what proves it: the evidence is on the screen itself
@@ -61,7 +61,7 @@ export const fourPeople = base((s, { opt }) => [s.jobs[0].text, opt(s.people.map
 // The page reads the words with simple rules and says only what is true for every answer of that kind
 const HONEST = /no evidence|not (yet )?test|n[o']t yet|haven.?t|have not|did(n.?t| not) (test|try|check|measure)|don.?t know|not sure|never (tried|tested|checked)/i;
 export const committee = base((s, { opt }) => [s.members.map((m) => m.name), s.intro, s.lineLabel, s.canLabel, opt(s.can)], (ctx) => {
-  const S = ctx.screen, lv = pathOf(ctx), model = S.models[ctx.store.get(S.modelStore)] || S.models.committee, M = S.members.map((m, i) => ({ ...m, ...model[i] })), [st, save] = state(ctx, { p: 'agent', i: 0, a: [], line: ctx.store.get(S.lineStore) || '', can: ctx.store.get(S.canStore) ?? null }, { p: 'end', i: 2 });
+  const S = ctx.screen, lv = pathOf(ctx), model = S.models[ctx.store.get(S.modelStore)] || S.models.committee, M = S.members.map((m, i) => ({ ...m, ...model[i] })), [st, save] = state(ctx, { p: 'agent', i: 0, a: [], line: ctx.store.get(S.lineStore) || '', can: ((k) => (k < 0 ? null : k))(S.can.indexOf(ctx.store.get(S.canStore))) }, { p: 'end', i: 2 });
   // the live coach plays the committee: its button is there only when the coach can really answer
   const live = !!cfg().coach?.url && !ctx.review && !/[?&](live=0|review=1)/.test(location.search), more = lv === 'stretch'; // one more question, from the person who was not asked it
   const body = el('<div class="u u-com"><div class="cm-l"><ul class="cm-f"></ul><section class="cm-q" aria-live="polite"></section></div><section class="cm-r"></section></div>'); stage(ctx, 'committee', body); const G = guide(ctx, body), Q = $(body, '.cm-q'), R = $(body, '.cm-r'); G.strip.hidden = true;
@@ -101,7 +101,7 @@ export const committee = base((s, { opt }) => [s.members.map((m) => m.name), s.i
     },
     coach: () => { const l = document.querySelector('.w-coach-launcher'); if (l && l.getAttribute('aria-expanded') !== 'true') l.click(); },
     can: (v) => { if (ctx.revisit) return; st.can = +v; st.line = $(R, 'textarea').value; save(); $$(R, '.cm-c').forEach((e, i) => e.setAttribute('aria-pressed', String(i === st.can))); ready(); },
-    meet: () => { if (ctx.revisit) return; st.line = st.line.trim(); st.p = 'ask'; ctx.store.set(S.lineStore, st.line); ctx.store.set(S.canStore, st.can); ctx.answer({ trackingId: S.tracking[0].id, response: st.line, result: 'neutral' }); save(); paint(true); move('textarea'); },
+    meet: () => { if (ctx.revisit) return; st.line = st.line.trim(); st.p = 'ask'; ctx.store.set(S.lineStore, st.line); ctx.store.set(S.canStore, S.can[st.can]); /* in words: the coach reads it */ ctx.answer({ trackingId: S.tracking[0].id, response: st.line, result: 'neutral' }); save(); paint(true); move('textarea'); },
     send: () => {
       if (ctx.revisit) return; const t = $(R, 'textarea').value.trim(), k = judge(st.i, t), a = st.a[st.i]; if (!t) return;
       if (!a) st.a[st.i] = k === 'push' ? { t, fu: 1 } : { t, k, fin: 1 }; else Object.assign(a, { t2: t, k: k === 'yes' ? 'yes' : 'open', vague: k === 'push', fin: 1 });

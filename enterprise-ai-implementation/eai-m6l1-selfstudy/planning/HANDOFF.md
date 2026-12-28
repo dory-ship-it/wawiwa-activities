@@ -1,13 +1,13 @@
-# HANDOFF: EAI M6 L1, in the middle of the build (28 Dec 2026)
+# HANDOFF: EAI M6 L1 (28 Dec 2026)
 
 Lesson: "Testing Checklists, Evaluation Workflows & Governance Models". One lesson, one session: the next session replaces this one.
 
 ## Where it stands
-- STOP 1 passed on 28 Dec 2026 (the plan).
-- **STOP 2 passed on 28 Dec 2026** (Noy: approved, continue; no notes). The new structures are built on real content: O3 + F5 (Friday, then Monday), A4 (night shift game), B4 + B5 (comic, two endings), C3 (the lab), E4 (four people), F1 (committee). What they saw: planning/show/new-screens-1.jpg and -2.jpg, and the lesson itself.
-- Built: 17 of 40 screens: O1 O2 O3 | W1 A4 | W2 B4 B5 | W3 C3 | W5 E4 | W6 F1 F5 R1 END.
-- Left, 23 screens of known structures: O4 | A1 A2V A3 A5 | B1 B2 B3 BP | C1 C2 | W4 D0 D1 D2 D3 | E2 E3 E5 E6 | WB1 WB2 HS. BP joins only with the real podcast; A2V may use the plain poster until the film is ready.
-- Then: film (A2V), podcast (BP: one short yes on Clara and Marcus' voices first), tests, live coach on, STOP 3.
+- STOP 1 (the plan) and STOP 2 (the new structures) passed on 28 Dec 2026, no notes.
+- Built: 39 of 40 screens, the film A2V with them. Texts: planning/screens-more.mjs (the later 23) and build-content.mjs.
+- Missing: BP, the podcast. It joins by itself when assets/video/m6l1-podcast.json exists (the fields podcastStage needs: media with src, poster, captions, cues, duration). It waits for Noy's yes on the voices (sample: planning/show/podcast-voices.mp4), then the full production.
+- The film: made in EAI film upgrade/m6l1/film (README there). Its times sit in assets/video/m6l1-nine-seconds.json.
+- Fresh eyes on every built screen: done, planning/NOY-EYES.md round 3.
 
 ## Read, in this order
 1. The skill: SKILL.md, stages/05-build.md, courses/implementor.md, the NOY-PRINCIPLES sections it lists; the learning UX skill.
@@ -31,21 +31,21 @@ Lesson: "Testing Checklists, Evaluation Workflows & Governance Models". One less
 - F5: the agent tried again and the system refused it. B5: "an approved way", not "a path".
 - E4 heading: "Four people, one approval. Who does what?"
 
-## Test state
-- check passed; play passed on all special screens, keyboard included.
-- check:overflow clean on O3, F5, A4, B5, C3, E4, F1. B4, O2, openers, R1, END: not run on the final files.
-- Not run at all yet: test:fit, walk, scorm, review, the 1600 look on the last changes. tests/walk.mjs does not exist yet (model: M5 L5's).
+## Test state (28 Dec 2026)
+- check, play (real mouse and keyboard, every special screen), walk (right answers: 26 of 26; other answers: does not pass) passed.
+- check:overflow: planning/tools/overflow-all.ps1 runs it on groups, two processes at a time, in the background.
+- A real lesson-long listen to the film and the podcast: nobody has done it yet.
 
 ## Decisions to keep
-- 31 points, pass 70. Choice = 1 try, drag and flag = 2 Checks. The kit writes the try line; write nothing about tries or scoring on screens.
+- 26 points (A3 1, A5 4, B2 5, C2 1, C3 3, D3 4, E3 4, E6 4), pass 70. The board counted 31; the kit gives the six cards of C2 one point together. Choice = 1 try, drag and flag = 2 Checks. The kit writes the try line; write nothing about tries or scoring on screens.
 - Personal path: silent, 10 items: A3 (1), A5 (4), B2 (5) write the store M6L1_PATH; variants on D2, E2, E4, F1 only. Visible: E5 writes M6L1_MODEL (committee / center / units), F1 reads it.
 - One meaning per limit everywhere: a gate = a person approves before a delete.
 - 02:14 belongs to Anna's log line and the podcast only. The travel agent is never called read-only (C3's agent is another one).
 - Nine tests, not ten. D2 ends with: "Stuck on the evidence? Then there is probably no control yet." E6 autonomy line: "Level 2: recommends. A person decides".
-- F1 still needs the button that opens the live coach as the committee: add it with the coach (model: eai-m3l2-selfstudy, coachReview).
+- F1 end: "Copy my answers", and "Practice with the live committee" when kit.json coach.url is set.
 - workbookStop and homeStop come from the kit; the practice pages are Dor's, link only: eai-m6l1-class/ and eai-m6l1-home/.
 - Kit 0.3.37. `scoreTries` on every scored type of the lesson's own, `ctx.secondTry()` on the first wrong Check of a two-Check one; no endless glow; iPhones only (LAY-49); marks hold on photos (LAY-47).
-- Hub: path and content are in. The deck link still has to change to 1QoN6mNkel-XjWMNmL02dw1AIbGyosxY6LpOsGCELUPA.
+- Hub: path, content and the deck link are in.
 - Trainer-only answers stay out of the repo: Self- Study\EAI\M6L1-trainer-notes.md.
 
 ## Rules from Noy for this work
