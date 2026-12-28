@@ -4,9 +4,9 @@
 // One graded multiple choice (letters in content order; screen.options mirror the spots for the check's key).
 // Content: lead, map { src, alt, width, height }, spots [{ id, name, x, y (pin, map units), correct, why }], card { title, lines },
 // pick, countLabel, lockedLabel, retry, feedbackCorrect. Look: lesson.css, m8-mm.
-import { h, fmt } from '../src/util.js?v=bb734da1';
-import { checkButton } from '../src/templates/decision.js?v=bb734da1';
-import { spot } from './hand.js?v=bb734da1';
+import { h, fmt } from '../src/util.js?v=47e47b20';
+import { checkButton } from '../src/templates/decision.js?v=47e47b20';
+import { spot } from './hand.js?v=47e47b20';
 
 export const mapMarks = {
   mount(ctx) {
@@ -31,7 +31,7 @@ export const mapMarks = {
     zones.setHintVisible?.(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
     function paint() {
-      spots.forEach((x) => { const on = marked.includes(x.s.id); x.b.setAttribute('aria-pressed', String(on)); if (!over) x.mark.textContent = on ? '✕' : ''; });
+      spots.forEach((x) => { const on = marked.includes(x.s.id); x.b.setAttribute('aria-pressed', String(on)); if (!over) x.mark.textContent = on ? (x.b.dataset.state === 'right' ? '✓' : '✕') : ''; });
       count.textContent = fmt(screen.countLabel, { n: marked.length, of: pick });
       check.disabled = over || marked.length !== pick;
     }
@@ -44,7 +44,7 @@ export const mapMarks = {
     function doCheck() {
       checks += 1;
       const wrong = marked.filter((id) => !screen.spots.find((s) => s.id === id).correct);
-      marked.filter((id) => !wrong.includes(id)).forEach((id) => { spots.find((x) => x.s.id === id).b.dataset.state = 'right'; });
+      marked.filter((id) => !wrong.includes(id)).forEach((id) => { const x = spots.find((y) => y.s.id === id); x.b.dataset.state = 'right'; });
       if (wrong.length && checks < 2) {
         marked = marked.filter((id) => !wrong.includes(id));
         ctx.secondTry?.();
@@ -55,7 +55,7 @@ export const mapMarks = {
     }
     function finish(picked, clean, live) {
       over = true;
-      spots.forEach((x) => { const ok = x.s.correct; x.b.dataset.state = ok ? (picked.includes(x.s.id) ? 'right' : 'shown') : 'plain'; x.b.disabled = true; x.mark.textContent = ok ? '✕' : ''; x.why.hidden = !ok; });
+      spots.forEach((x) => { const ok = x.s.correct; x.b.dataset.state = ok ? (picked.includes(x.s.id) ? 'right' : 'shown') : 'plain'; const bad = !ok && picked.includes(x.s.id); if (bad) x.b.dataset.state = 'missed'; x.b.disabled = true; x.mark.textContent = ok ? '✓' : bad ? '✕' : ''; x.why.hidden = !ok && !bad; });
       check.hidden = true; count.hidden = true;
       if (live) ctx.answer({ trackingId: tid, response: [...picked].map(letterOf).sort().join(','), result: clean ? 'correct' : 'wrong' });
       zones.setFeedback(clean ? { state: 'correct', text: screen.feedbackCorrect } : { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: screen.feedbackCorrect });

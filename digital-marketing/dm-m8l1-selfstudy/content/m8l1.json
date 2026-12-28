@@ -853,7 +853,7 @@
           "icon": "search"
         },
         {
-          "icon": "phone"
+          "icon": "list"
         },
         {
           "icon": "users"
@@ -1106,7 +1106,7 @@
         {
           "id": "much",
           "title": "How much?",
-          "text": "Ask it last. Start from the cost, and you end on a cheap platform empty of your customers.",
+          "text": "Ask it last: is a customer worth the cost? Start here, and you end on a cheap platform without your customers.",
           "case": "A small daily budget is enough to start"
         }
       ],
@@ -1487,7 +1487,7 @@
           "thought": "“Do they deliver to me?”",
           "text": "No description, no services, no phone and half an address.",
           "button": "Complete the details",
-          "after": "She knows what it is and where it is."
+          "after": "She knows what it is and where it is. Many products? Add a catalog too."
         },
         {
           "n": 4,
@@ -1635,13 +1635,13 @@
       "instruction": "Which settings find this customer?",
       "lead": "Read what the customer says. Then choose the setting that finds more people like him.",
       "people": 72,
-      "today": "Today:",
+      "today": "Good to know:",
       "kinds": [
         {
           "id": "demo",
           "name": "Demographics",
           "question": "Which ages do you choose?",
-          "today": "teenagers can be reached by age and location only.",
+          "today": "you can also choose parents, life events and education. Teenagers: only age and location.",
           "options": [
             {
               "id": "a",
@@ -1753,7 +1753,7 @@
               "keep": 14,
               "correct": true,
               "line": "People who engaged with the page",
-              "reply": "They commented, saved or sent a message. In turquoise: they already know you.",
+              "reply": "Now you add people, in turquoise. They wrote to the page, so they already know you.",
               "own": 4
             },
             {
@@ -1785,7 +1785,7 @@
               "keep": 14,
               "correct": true,
               "line": "Later: site visitors, newsletter",
-              "reply": "More people who know you, once the site has a pixel and the list is ready.",
+              "reply": "These people are added too. They already know the roaster.",
               "own": 9
             }
           ],
@@ -1864,9 +1864,9 @@
           "id": "centre",
           "name": "City centre",
           "x": 424,
-          "y": 226,
+          "y": 220,
           "correct": false,
-          "why": ""
+          "why": "Can order"
         },
         {
           "id": "river",
@@ -1879,10 +1879,10 @@
         {
           "id": "uni",
           "name": "University",
-          "x": 330,
-          "y": 304,
+          "x": 322,
+          "y": 320,
           "correct": false,
-          "why": ""
+          "why": "Can order"
         },
         {
           "id": "mill",
@@ -1898,13 +1898,13 @@
           "x": 410,
           "y": 112,
           "correct": false,
-          "why": ""
+          "why": "Can order"
         },
         {
           "id": "ind",
           "name": "Industrial zone",
-          "x": 522,
-          "y": 314,
+          "x": 526,
+          "y": 320,
           "correct": true,
           "why": "Nobody lives here"
         }
@@ -2128,7 +2128,7 @@
           "icon": "eye"
         },
         {
-          "icon": "phone"
+          "icon": "world-www"
         },
         {
           "icon": "map-pin"
@@ -2434,7 +2434,7 @@
         },
         {
           "name": "Stories",
-          "icon": "phone"
+          "icon": "clock"
         },
         {
           "name": "Video feeds",
@@ -2461,7 +2461,7 @@
         },
         {
           "name": "WhatsApp Status",
-          "icon": "phone",
+          "icon": "user",
           "since": 1
         }
       ],
@@ -2479,11 +2479,11 @@
       ],
       "labels": {
         "slider": "From the old list to today",
-        "url": "Ads Manager · Placements",
+        "url": "Ads Manager · The main placements",
         "gone": "Gone",
         "fresh": "New"
       },
-      "keyLine": "Check the live list before you promise a client.",
+      "keyLine": "There are smaller places too. Check the live list before you promise a client.",
       "needLabel": "Drag the handle to today",
       "words": {
         "max": 80,
@@ -2602,7 +2602,7 @@
           "feedback": {
             "a": "Not the audience: this client says nothing about the people.",
             "b": "Not the goal: this client says nothing about the result.",
-            "c": "A feeling is not a reason. A good one names the audience, the location or the goal."
+            "c": "A feeling is not a reason. A good one names the audience, the goal or the place you serve."
           }
         },
         {
@@ -2717,7 +2717,7 @@
         "right": "Right. It had an end date, so it stopped after four weeks.",
         "wrong": "Not this one. It has no end date, so in week 6 it was still paying."
       },
-      "keyLine": "First campaign: a total budget with an end date.",
+      "keyLine": "First campaign: a total budget with an end date. Raise it slowly.",
       "needLabel": "Choose a budget first",
       "words": {
         "max": 80,
@@ -2825,7 +2825,7 @@
           "x": 45.4,
           "y": 63,
           "title": "Who could see it",
-          "text": "This is everyone who fits, not the people you will reach. A cold audience is usually 5% to 10% of the country.",
+          "text": "Everyone who fits. People who do not know you yet are a “cold audience”: usually 5% to 10% of the country.",
           "crop": {
             "src": "assets/img/m8l1/e3-size.png",
             "alt": "Estimated audience size: 462,500 to 544,100."
@@ -2858,7 +2858,7 @@
           "x": 45.4,
           "y": 81,
           "title": "A guess, not a promise",
-          "text": "At $100 a day the numbers grow, and they are still a guess. Judge after a full week.",
+          "text": "This is another campaign, at $100 a day. The numbers grow, and they are still a guess. Judge after a full week.",
           "crop": {
             "src": "assets/img/m8l1/e3-b.png",
             "alt": "A second estimate: an audience of 5.8 to 6.8 million, a daily reach of 4.4K to 13K."
@@ -2894,7 +2894,7 @@
         "kind": "darkblur"
       },
       "instruction": "Your first week: what do you do?",
-      "lead": "You run a coffee roaster’s ads, about $57 a day. The learning phase needs about 50 leads.",
+      "lead": "The learning phase: Facebook finds out who answers your ad. It needs about 50 leads.",
       "goal": 50,
       "quiet": 4,
       "client": {
@@ -2959,7 +2959,7 @@
         "learning": "Learning",
         "again": "Learning again",
         "learned": "Learning complete",
-        "chart": "Cost of one lead, each day"
+        "chart": "Cost of one lead, each day. You pay about $57 a day"
       },
       "edited": {
         "instruction": "You made a change. Look at the count",
@@ -3005,7 +3005,7 @@
       },
       "minutes": 3,
       "instruction": "What does a week of learning cost?",
-      "lead": "Facebook learns from about 50 leads in one week. Guess the daily budget for two clients.",
+      "lead": "Guess the daily budget. Facebook learns from about 50 results a week: here, leads.",
       "ground": {
         "kind": "dots"
       },
@@ -3042,7 +3042,7 @@
         "mine": "Your guess",
         "needs": "Needed a day",
         "day": "a day",
-        "start": "A day, to start",
+        "start": "Usual start",
         "about": "about",
         "hidden": "?"
       },
@@ -3051,7 +3051,7 @@
         "high": "More than you need. About {need} a day pays for 50 leads.",
         "near": "Very close. It takes about {need} a day."
       },
-      "keyLine": "$10 a day starts the test. The full week lets it learn.",
+      "keyLine": "$10 a day only starts the test. Learning takes 50 leads a week.",
       "needLabel": "Check both guesses first",
       "words": {
         "max": 85,
@@ -3327,7 +3327,7 @@
       },
       "minutes": 9,
       "instruction": "Workbook time · Part 3 of 4",
-      "line": "Choose places for your first ad. Then write up the client from the last screen: $800 a month, $25 a lead.",
+      "line": "Choose places for your first ad. Then write up the client from the last screen: $800 a month, $25 a lead. An “optimization event” there is the result you pay for.",
       "part": 3,
       "handoff": {
         "activity": "dm-m8l1-class",
@@ -3444,7 +3444,7 @@
           "w": 80,
           "y": 0,
           "h": 100,
-          "line": "The cup touches the edge."
+          "line": "The cup touches the edge, and the glass jug is cut."
         },
         {
           "id": "f",
@@ -3545,7 +3545,7 @@
           "img": "assets/img/m8l1/rival-3.jpg",
           "alt": "Vegetables on a board.",
           "since": "Since 10 December",
-          "text": "On leave? A workshop for soldiers.",
+          "text": "A free weekend? A workshop for soldiers.",
           "kind": "slides"
         },
         {
@@ -3778,7 +3778,7 @@
           "name": "Carousel",
           "title": "Several cards to swipe",
           "line": "Each card has its own picture and its own link.",
-          "needs": "a few products.",
+          "needs": "a few pictures, one for each card.",
           "text": "Three ways to a better morning.",
           "button": "Shop now",
           "imgs": [
@@ -3930,7 +3930,7 @@
         "kind": "darkblur"
       },
       "sheet": {
-        "file": "Launch pack",
+        "file": "Launch pack ",
         "tab": "your business",
         "cols": [
           "Step",
@@ -4004,7 +4004,7 @@
       "endOfChapter": true,
       "instruction": "What to leave with",
       "keyLine": "On social, you go and find your customer.",
-      "line": "Get the page ready, choose your people, and give the ad a full week to learn. Then the picture has to make people stop.",
+      "line": "Get the page ready, choose your people, and show them a picture that makes them stop. Then give the ad a full week to learn.",
       "ground": {
         "kind": "darkblur"
       },
@@ -4037,7 +4037,7 @@
         "Add 3 to 5 competitors to the sheet, with screenshots.",
         "Collect 3 pictures or videos, in the three shapes."
       ],
-      "line": "Hand in the launch pack and the folder of pictures.",
+      "line": "Hand in the launch pack and the folder of pictures, where your trainer asked.",
       "keyLine": "Lessons 2, 3 and 4 start from this pack.",
       "image": {
         "src": "assets/img/m8l1/home-practice-page.png",

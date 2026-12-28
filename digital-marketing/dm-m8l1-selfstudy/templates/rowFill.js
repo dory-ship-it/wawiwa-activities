@@ -5,10 +5,10 @@
 // Content: lead, library { url, name, results, status }, ads [{ img, text, since, kind, play }], versions (the line on an ad with several
 // versions), file, head [], rows [{ cells [] }], open { name, cells [{ options [3], correct (index) }] }, pickLabel, lockedLabel, retry,
 // feedbackCorrect, keyLine. Look: lesson.css, m8-rf.
-import { h, fmt } from '../src/util.js?v=bb734da1';
-import { icon } from '../src/icons.js?v=bb734da1';
-import { checkButton } from '../src/templates/decision.js?v=bb734da1';
-import { spot } from './hand.js?v=bb734da1';
+import { h, fmt } from '../src/util.js?v=47e47b20';
+import { icon } from '../src/icons.js?v=47e47b20';
+import { checkButton } from '../src/templates/decision.js?v=47e47b20';
+import { spot } from './hand.js?v=47e47b20';
 
 export const rowFill = {
   mount(ctx) {

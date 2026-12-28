@@ -1,7 +1,7 @@
 # Lesson card: M8L1 "Paid Social Foundations"
 
-Digital Marketing Specialist, Module 8. Kit 0.3.36, profile dm. Content content/m8l1.json.
-Written by tools/lesson-card.mjs (2026-12-27); the next lesson reads this card instead of the content.
+Digital Marketing Specialist, Module 8. Kit 0.3.37, profile dm. Content content/m8l1.json.
+Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card instead of the content.
 
 ## Chapters and screens
 
@@ -13,7 +13,7 @@ Written by tools/lesson-card.mjs (2026-12-27); the next lesson reads this card i
 - **Search or social** (photo w1.jpg)
   - W1 opener: Search or social
   - V1 video: Watch: Search answers, social interrupts [scored 2]
-  - A1 feedStop: What stops the thumb?
+  - A1 feedStop: What makes people stop at an ad?
   - A3 keyParts: Three questions to choose a platform
   - A2 sortDeck: Where does each business belong? [scored 1]
   - A4 stepper: Five steps before a campaign
@@ -24,7 +24,7 @@ Written by tools/lesson-card.mjs (2026-12-27); the next lesson reads this card i
   - B2 decision.scene: Should his ads start tomorrow? [scored 1]
 - **The audience** (photo w3.jpg)
   - W3 opener: The audience
-  - C1 crowdCard: From everyone to your customer
+  - C1 crowdCard: Which settings find this customer?
   - C2 mapMarks: Which areas inside the circle do you leave out? [scored 1]
   - C3 spotCard: Which audience card is too wide? [scored 1]
   - WB2 workbookStop: Workbook time · Part 2 of 4
@@ -40,7 +40,7 @@ Written by tools/lesson-card.mjs (2026-12-27); the next lesson reads this card i
   - E2 payCards: Three ways to pay
   - E3 captureSpots: Read the estimate
   - G1 weekGame: Your first week: what do you do?
-  - E4 weekCost: What a week of learning costs
+  - E4 weekCost: What does a week of learning cost?
   - E5 quizFigure.pair: Will this budget work? [scored 4]
   - WB3 workbookStop: Workbook time · Part 3 of 4
 - **Ads and competitors** (photo w6.jpg)
@@ -58,8 +58,8 @@ Written by tools/lesson-card.mjs (2026-12-27); the next lesson reads this card i
 
 ## Films, podcasts and voices
 
-- V1 video: Search answers, social interrupts (assets/video/v1.mp4)
-- V2 video: One code, two jobs (assets/video/v2.mp4)
+- V1 video: Search answers, social interrupts (1258280697)
+- V2 video: One code, two jobs (1258280699)
 
 ## Interaction mix
 

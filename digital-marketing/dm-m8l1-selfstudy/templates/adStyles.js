@@ -4,10 +4,10 @@
 // Content: lead, field { title, sub }, advertiser { name, tag, initials }, formats [{ id, kind (single | carousel | collection | lead |
 // flex), name, title, line, needs, text, button, imgs [], names [], form { title, fields [] } }], needsLabel, keyLine, needLabel.
 // Look: lesson.css, m8-as.
-import { h, reducedMotion } from '../src/util.js?v=bb734da1';
-import { icon, glyph } from '../src/icons.js?v=bb734da1';
-import { spot } from './hand.js?v=bb734da1';
-import { iphone } from './iphone.js?v=bb734da1';
+import { h, reducedMotion } from '../src/util.js?v=47e47b20';
+import { icon, glyph } from '../src/icons.js?v=47e47b20';
+import { spot } from './hand.js?v=47e47b20';
+import { iphone } from './iphone.js?v=47e47b20';
 
 const pic = (src, cls = '') => h('img', { src, alt: '', class: cls });
 const DRAW = {
@@ -15,7 +15,8 @@ const DRAW = {
   carousel: (s) => h('div', { class: 'm8-as-car' }, s.imgs.map((x, i) => h('div', {}, pic(x), h('b', {}, s.names[i])))),
   collection: (s) => h('div', { class: 'm8-as-col' }, pic(s.imgs[0], 'big'), h('div', {}, s.imgs.slice(1).map((x) => pic(x)))),
   lead: (s) => h('div', { class: 'm8-as-lead' }, pic(s.imgs[0]), h('div', { class: 'm8-as-form' }, h('b', {}, s.form.title), s.form.fields.map((f) => h('span', {}, f)))),
-  flex: (s) => h('div', { class: 'm8-as-flex' }, s.imgs.map((x) => pic(x))),
+  // one picture at a time, as a person sees it: it changes by itself a few times, then rests (INT-26)
+  flex: (s) => { const x = pic(s.imgs[0]); x.dataset.flex = 'true'; return h('div', { class: 'm8-as-flex' }, x); },
 };
 
 export const adStyles = {
@@ -33,10 +34,12 @@ export const adStyles = {
       return b;
     });
     const key = h('p', { class: 'm8-key', dataset: { on: String(!!ctx.revisit) } }, screen.keyLine);
+    let turn = 0;
     function show(i, user) {
-      const s = S[i];
+      const s = S[i]; clearInterval(turn);
       btns.forEach((b, j) => { b.setAttribute('aria-checked', String(i === j)); b.tabIndex = i === j ? 0 : -1; if (i === j) b.dataset.seen = 'true'; });
       text.textContent = s.text; art.replaceChildren(DRAW[s.kind](s)); cta.textContent = s.button; title.textContent = s.title; line.textContent = s.line;
+      if (s.kind === 'flex' && !reducedMotion()) { let n = 0; const x = art.querySelector('img'); turn = setInterval(() => { n += 1; x.src = s.imgs[n % s.imgs.length]; x.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 350 }); if (n >= s.imgs.length * 2) clearInterval(turn); }, 1300); }
       needs.replaceChildren(h('b', {}, screen.needsLabel), ' ' + s.needs);
       if (user && !reducedMotion()) art.animate([{ opacity: 0.2, transform: 'translateX(18px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
       if (user) seen.add(s.id);
@@ -48,7 +51,7 @@ export const adStyles = {
     ctx.zones.setHintVisible?.(false);
     show(0, true);
     if (ctx.revisit) { btns.forEach((b) => { b.dataset.seen = 'true'; }); ctx.unlockNext({ focus: false }); } else ctx.need(screen.needLabel || ui.footer.need?.default);
-    return { unmount() {} };
+    return { unmount() { clearInterval(turn); } };
   },
   words(screen) { const s = screen.formats[1]; return [['style', [screen.lead, screen.field.title, screen.field.sub, ...screen.formats.map((x) => x.name), s.text, ...(s.names || []), s.button, s.title, s.line, screen.needsLabel, s.needs, screen.keyLine]]]; },
 };
