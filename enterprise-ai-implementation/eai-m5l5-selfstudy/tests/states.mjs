@@ -10,7 +10,6 @@ const level = (lv, f) => async (p) => { await p.evaluate((x) => { window.__l4.st
 const ORD = [d('step', 'Draft'), d('step', 'Approval'), d('step', 'Save')], RAN = [...ORD, ON], TWO = [...RAN, ON], HR = [...TWO, ON], OK = [...HR, ON], S2 = [...OK, ON];
 const Q2 = [...S2, d('need', 'parental'), d('need', 'balance')], S3 = [...Q2, ON], Q3 = [...S3, d('need', 'balance')], S4 = [...Q3, ON], Q4 = [...S4, d('need', 'rep')];
 const YES = '.u-res[data-on="true"][data-k="yes"]', NO = '.u-res[data-on="true"][data-k="no"]';
-const TAKE = d('take'), BACK = d('back');
 const PANELS = [d('next'), d('next'), d('next')];
 export const STATES = [
   ['O1', 'arrival', arrive], ['O2', 'arrival', arrive],
@@ -23,6 +22,6 @@ export const STATES = [
     ['stuck 2', then(clicks(...S2), NO)], ['stuck 2 extra', clicks(...S2, d('need', 'rep'))], ['stuck 2 more', clicks(...S2, d('need', 'parental'))], ['built 2', then(clicks(...Q2), ON, 2600)], ['stuck 3', then(clicks(...S3), NO)], ['built 3', then(clicks(...Q3), ON, 1800)],
     ['stuck 4', then(clicks(...S4), NO)], ['choice', then(clicks(...Q4), ON, 1800)], ['path 5', then(clicks(...Q4, ALT), ON, 3000)], ['path 6', then(clicks(...Q4, ALT, ALT), ON, 3000)], ['agent chooses', async (p) => { await clicks(...Q4, ON)(p); await sleep(2600); }], ['end', then(clicks(...Q4, ON), '.pg-w', 900)]]),
   ['W5', 'arrival', arrive],
-  ...page('E4', [['arrival', arrive], ['one off', clicks(TAKE)], ['two off', clicks(TAKE, TAKE)], ['too simple', clicks(TAKE, TAKE, TAKE)], ['end', clicks(TAKE, TAKE, TAKE, BACK)], ['support hint', level('support', clicks(TAKE, TAKE))], ['stretch arrival', level('stretch', arrive)], ['stretch other', level('stretch', clicks(d('g', 0), TAKE, TAKE, TAKE))], ['stretch right', level('stretch', clicks(d('g', 2), TAKE, TAKE, TAKE))]]),
+  ...page('E4', [['arrival', arrive], ['one down', clicks(ON)], ['two down', clicks(ON, ON)], ['stopped working', clicks(ON, ON, ON)], ['end', clicks(ON, ON, ON, ON)], ['support hint', level('support', clicks(ON, ON))], ['stretch arrival', level('stretch', arrive)], ['stretch other', level('stretch', clicks(d('g', 1), ON, ON, ON))], ['stretch right', level('stretch', clicks(d('g', 3), ON, ON, ON))]]),
   ['END', 'arrival', arrive],
 ];

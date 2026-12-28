@@ -70,21 +70,18 @@ const screens = [
     need: 'Play to the end', words: { max: 80, why: 'a game: the requests and the steps are its pieces' }, sources: ['M5 L5 deck slide 18', 'The Service Desk of M5 L2 and the HR questions of M5 L3; the questions are examples written for the lesson'] }),
 
   opener(5, 'Your decision', 'Decide by evidence, not by gut feeling.', ['M5 L5 deck slide 20']),
-  scr('E4', 'ch5', 'takeAway', 'Try', 'Read the request again: who has to understand it?', { ...dark('ch5'), instruction: 'Which parts does the Service Desk really need?', lead: 'It turns a request into a form. Take off the top part: is the form still right?', moreLead: 'The form is still right, and the bill is shorter. Take off the next part.', failLead: 'Now the form is empty. Put the last part back.', done: 'It needs only two parts: fixed steps, and AI that reads the request.',
-    from: 'An employee writes', request: '“Two people join us on Monday. Can they get laptops?”',
-    // the tower, top part first; the base always stays
-    parts: [{ icon: 'settings', text: 'Code written just for it' }, { icon: 'fork', text: 'An agent picks the steps' }, { icon: 'spark', text: 'AI reads the request' }, { icon: 'list', text: 'Fixed steps, in order' }], take: 'Take off', putBack: 'Put it back', needed: 'Needed',
-    formTitle: 'The form', right: 'Right', empty: 'Empty', filled: [['Type', 'Equipment'], ['What', '2 laptops'], ['When', 'Monday']], approve: 'Next: a person approves it', stuck: 'Nothing to approve',
-    billTitle: 'The bill', billFor: 'Service Desk', totalLabel: 'Cost',
-    // one entry for each version: is the form right, the bill, the version's name and what happened
+  scr('E4', 'ch5', 'takeAway', 'Try', 'Employees write in their own words. Who can read that?', { ...dark('ch5'), instruction: 'Find the simplest Service Desk that still works', lead: 'It sorts employees’ requests. Click Try something simpler until it stops working.', moreLead: 'It still works, and the bill is shorter. Can it be simpler?', failLead: 'This one doesn’t work. Go back one.', done: 'Automation with an AI step is enough here. No agent needed.',
+    options: ['Custom agent', 'Configured agent', 'Automation with an AI step', 'Automation without AI'], works: 'Works', fails: 'Doesn’t work', wins: 'Simplest that works',
+    billTitle: 'The bill', billFor: 'Service Desk', totalLabel: 'Cost', simpler: 'Try something simpler', back: 'Go back one',
+    // one entry for each option: the bill, and what happened
     steps: [
-      { ok: 1, total: 'High', bill: ['Model calls|several', 'Permissions|to set', 'Tool log|to read', 'Tests|often', 'Code|to maintain'], name: 'Custom agent', say: 'all four parts. It works, but look at the bill.' },
-      { ok: 1, total: 'Lower', bill: ['Model calls|several', 'Permissions|to set', 'Tool log|to read', 'Tests|often'], name: 'Configured agent', say: 'a ready-made agent does the same, with no code to maintain.' },
-      { ok: 1, total: 'Low', bill: ['Model calls|one or two', 'Tests|often'], name: 'Automation with an AI step', say: 'every request takes the same steps, so nobody has to pick them.' },
-      { ok: 0, total: 'Lowest', bill: ['Model calls|none'], name: 'Automation without AI', say: 'people write in their own words, and a fixed rule can’t read them.' }],
-    point: 'the simplest option that still works. That is the one to choose.',
-    paths: { support: { hint: 'before you take this one off: who will read the request?' }, stretch: { guessLead: 'Predict first: which part can’t you take off? Click it.', guess: 'One of the top three parts is really needed.', guessRight: 'As you predicted: ', guessWrong: 'you predicted another part. This is the one it needs: only AI can read free text.' } },
-    need: 'Take parts off until the form is empty, then put the last one back', words: { max: 95, why: 'the request, the parts, the form and the bill are the material' }, sources: ['M5 L5 deck slides 9, 24', 'The Service Desk form of M5 L2; the request is an example written for the lesson'] }),
+      { total: 'High', bill: ['Model calls|several', 'Permissions|to set', 'Tool log|to read', 'Tests|often', 'Code|to maintain'], say: 'It works, but look at the bill.' },
+      { total: 'Lower', bill: ['Model calls|several', 'Permissions|to set', 'Tool log|to read', 'Tests|often'], say: 'A ready-made agent does the same. No code to maintain.' },
+      { total: 'Low', bill: ['Model calls|one or two', 'Tests|often'], say: 'The steps are always the same, so no agent has to choose them.' },
+      { total: 'Lowest', bill: ['Model calls|none'], say: 'Employees write in their own words. Without AI, nothing can read them.' }],
+    point: 'Complexity is a cost, not a medal. Ask the same about your own solution.',
+    paths: { support: { hint: 'Before you go on: who reads the request if there is no AI?' }, stretch: { guessLead: 'It sorts employees’ requests. Predict: which one is too simple to work?', guess: 'Click the one you think will stop working.', guessRight: 'As you predicted. ', guessWrong: 'You predicted {name}, but this is the one: without AI, nothing can read free text.' } },
+    need: 'Go down until it stops working, then go back one', words: { max: 80, why: 'the four options and the bill are the material' }, sources: ['M5 L5 deck slides 9, 24', 'The Service Desk form of M5 L2'] }),
 
   { ...scr('END', 'ch5', 'end', 'Finish', 'Finish your decision in the home practice.', { presentation: true, photo: COVER, instruction: 'Lesson complete', accent: 'complete', passed: { chip: 'Passed' }, notPassed: { chip: 'Not passed' }, advance: 'none', homework: { href: '@links.homework' }, sources: ['BRD-10', 'M5 L5 deck slide 28'] }), ghost: undefined },
 ];

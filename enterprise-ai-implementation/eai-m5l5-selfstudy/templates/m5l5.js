@@ -2,9 +2,9 @@
 // One way for every interaction, the family of M4 L5 and M5 L4: guide() below. At every moment one line says what to do now,
 // one thing glows, and the strip at the foot says what happened and holds the button that goes on.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=f47c2ba5';
-import { frame } from '../src/templates/stage.js?v=f47c2ba5';
-import { icon } from '../src/icons.js?v=f47c2ba5';
+import { h, reducedMotion } from '../src/util.js?v=9a5ca485';
+import { frame } from '../src/templates/stage.js?v=9a5ca485';
+import { icon } from '../src/icons.js?v=9a5ca485';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L4) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -29,33 +29,30 @@ const later = (body, ms, fn) => setTimeout(() => { if (body.isConnected) fn(); }
 
 // guide(): now() = what to do now and the one thing that glows; say() = the strip at the foot; end() = done
 function guide(ctx, body) {
-  let hand = null, first = true;
-  const show = (e) => {
-    hand?.cancel(); hand?.button.remove(); hand = null; if (ctx.revisit) return;
-    const steps = () => (!e.isConnected ? [] : e.matches('button, a, input, textarea') ? [{ el: e, tap: () => {}, hold: 900 }]
-      : [{ point: () => mid(e, 0.08, 0.92), sweep: true, hold: 60 }, { point: () => mid(e, 0.92, 0.92), sweep: true, slow: true, hold: 500 }]);
-    hand = ctx.ghost({ type: 'open', steps, restore: () => {} });
-  };
+  let live = null, first = true, hand = null;
+  const steps = () => (!live?.isConnected ? [] : live.matches('button, a, input, textarea') ? [{ el: live, tap: () => {}, hold: 700 }]
+    : [{ point: () => mid(live, 0.06, 1), sweep: true, hold: 60 }, { point: () => mid(live, 0.94, 1), sweep: true, slow: true, hold: 500 }]);
+  const showHand = () => { if (hand || ctx.revisit) return; hand = ctx.ghost({ type: 'open', steps, restore: () => {} }); $(ctx.zones.main, '.w-head-tools')?.append(hand.button); };
+  const noHand = () => { hand?.cancel(); hand?.button.remove(); hand = null; };
   const strip = h('div', { class: 'u-res', 'aria-live': 'polite', dataset: { on: 'false' } }); body.append(strip); body.tabIndex = -1;
   // a button that was just redrawn never leaves the keyboard nowhere
   body.addEventListener('click', () => setTimeout(() => { if (body.isConnected && (!document.activeElement || document.activeElement === document.body)) body.focus({ preventScroll: true }); }, 0));
   const dim = () => $$(ctx.zones.main, '.u-live').forEach((e) => e.classList.remove('u-live'));
   const lead = (t, done) => { const p = $(ctx.zones.main, '.w-head-action'); if (!p) return; if (p.textContent !== t) { p.textContent = t; if (!first && !reducedMotion()) p.animate([{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' }); } p.dataset.done = String(!!done); };
   return {
-    // point: the element the hand shows on arrival, when it is not the one that glows
+    // point: the element the hand shows, when it is not the one that glows
     now(text, on = null, point = null) {
       dim(); lead(text, false); const els = [].concat(on || []).filter(Boolean); if (ctx.revisit) return; els.forEach((e) => e.classList.add('u-live'));
-      if (hand && !first) { hand.cancel(); hand.button.remove(); hand = null; } if (first && (point || els[0]) && !reducedMotion()) show(point || els[0]);
-      first = false; ctx.need(ctx.screen.need);
+      live = point || els[0]; if (live) showHand(); if (hand) hand.button.disabled = false; first = false; ctx.need(ctx.screen.need);
     },
-    wait(text) { dim(); hand?.cancel(); hand?.button.remove(); hand = null; lead(text, false); first = false; },
+    wait(text) { dim(); live = null; if (hand) hand.button.disabled = true; lead(text, false); first = false; },
     say(text, kind = '', next = null) {
       strip.dataset.on = String(!!text); strip.dataset.k = kind;
       const v = kind === 'right' ? ctx.ui.feedback.correctPrefix : kind === 'wrong' ? ctx.ui.feedback.wrongPrefix : '';
       strip.replaceChildren(h('p', {}, v ? h('b', {}, `${v} `) : null, text || ''), next ? h('button', { type: 'button', class: 'u-btn u-main', dataset: { do: 'on' }, onclick: next[1] }, next[0]) : '');
       return $(strip, 'button');
     },
-    end(text) { hand?.cancel(); hand?.button.remove(); hand = null; dim(); lead(text, true); first = false; finish(ctx); },
+    end(text) { noHand(); dim(); lead(text, true); first = false; finish(ctx); },
     strip,
   };
 }
@@ -246,44 +243,29 @@ export const pathGame = base((s) => [s.order.ask, s.order.steps, s.order.first, 
 });
 
 /* ---------------------------------------------------------------- E4 takeAway --------------------------------------- */
-// a request goes in, the solution is a tower of parts, a filled form comes out: take the top part off and see if the form is still right;
-// the bill gets shorter; one part too many, and it goes back. k = parts taken off; back = the last one was put back; g = the stretch prediction
-export const takeAway = base((s) => [s.from, s.request, s.parts.map((p) => p.text), s.take, s.formTitle, s.right, s.filled, s.approve, s.billTitle, s.steps[0].bill, s.steps[0].total], (ctx) => {
-  const S = ctx.screen, lv = pathOf(ctx), V = S.paths?.[lv] || {}, last = S.steps.length - 1, [st, save] = state(ctx, { k: 0, back: 0, g: null }, { k: last - 1, back: 1, g: last - 1 });
-  const body = el(`<div class="u u-tower"><section class="tw-q"><small>${esc(S.from)}</small><p>${esc(S.request)}</p></section><ol class="tw-t"></ol><i class="tw-a" aria-hidden="true">${ic('arrow-right', 38)}</i><section class="tw-m"></section><div class="tw-b"></div></div>`); stage(ctx, 'takeAway', body); const G = guide(ctx, body); let busy = false;
-  const move = (e, frames, o) => (e && !reducedMotion() ? e.animate(frames, { fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1)', ...o }) : null);
-  const say = (name, text, kind) => { G.say(text, kind); $(G.strip, 'p').prepend(h('b', {}, `${name}: `)); }; // the version's name first
+// four options from the dearest to the simplest, and the bill: go down one at a time; the last one stops working, so go back one
+// k = the option on trial; back = went back; g = the stretch prediction
+export const takeAway = base((s) => [s.options, s.works, s.billTitle, s.steps[0].bill, s.steps[0].total], (ctx) => {
+  const S = ctx.screen, lv = pathOf(ctx), V = S.paths?.[lv] || {}, last = S.steps.length - 1, [st, save] = state(ctx, { k: 0, back: 0, g: null }, { k: last - 1, back: 1, g: last });
+  const body = el('<div class="u u-less"><ol class="le-o"></ol><div class="le-b"></div></div>'); stage(ctx, 'takeAway', body); const G = guide(ctx, body);
   const paint = (fresh) => {
     const { k } = st, X = S.steps[k], asking = V.guess && st.g == null;
-    $(body, '.tw-t').innerHTML = S.parts.map((p, i) => {
-      const inner = `${ic(p.icon, 26)}<b>${esc(p.text)}</b>`;
-      if (i < k) return `<li data-s="off">${i === last - 1 ? b('back', i, `${inner}<span>${esc(S.putBack)}</span>`, 'tw-p') : `<div class="tw-p">${inner}</div>`}</li>`;
-      if (asking && i < last) return `<li data-s="on" data-i="${i}">${b('g', i, inner, 'tw-p')}</li>`;
-      if (i === k && !st.back && i < last) return `<li data-s="on" data-i="${i}">${b('take', i, `${inner}<span>${esc(S.take)}</span>`, 'tw-p')}</li>`;
-      return `<li data-s="on" data-i="${i}"><div class="tw-p">${inner}${st.back ? `<em>${TICK}${esc(S.needed)}</em>` : ''}</div></li>`;
+    $(body, '.le-o').innerHTML = S.options.map((o, i) => {
+      const bad = i === last && (k === last || st.back), s = bad ? (st.back ? 'out' : 'fail') : i === k ? (st.back ? 'win' : 'now') : i < k ? 'was' : '';
+      const tag = asking ? '' : bad ? S.fails : s === 'win' ? S.wins : s ? S.works : '', inner = `<b>${esc(o)}</b>${tag ? `<span>${bad ? CROSS : TICK}${esc(tag)}</span>` : ''}`;
+      return `<li data-s="${asking ? 'ask' : s}">${asking ? b('g', i, inner, 'le-g') : `<div class="le-g">${inner}</div>`}</li>`;
     }).join('');
-    const M = $(body, '.tw-m'); M.dataset.ok = String(!!X.ok);
-    M.innerHTML = `<h2>${esc(S.formTitle)}<strong>${X.ok ? TICK : CROSS}${esc(X.ok ? S.right : S.empty)}</strong></h2><dl>${S.filled.map(([a, z]) => `<div><dt>${esc(a)}</dt><dd>${X.ok ? `<span>${esc(z)}</span>` : '<span>?</span>'}</dd></div>`).join('')}</dl><p>${ic('person', 24)}${esc(X.ok ? S.approve : S.stuck)}</p>`;
-    $(body, '.tw-b').innerHTML = receipt(S, S.billFor, X.bill, X.total);
-    if (fresh) { // the request goes in, passes the parts that are left, and the form fills in; the new bill is printed
-      move($(body, '.tw-q p'), [{ transform: 'translateX(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380 });
-      $$(body, '[data-s="on"] .tw-p').forEach((e, i) => move(e, [{ filter: 'none' }, { filter: 'brightness(1.16) drop-shadow(0 0 10px rgba(90,179,170,.9))' }, { filter: 'none' }], { duration: 420, delay: 380 + i * 200 }));
-      $$(M, 'dd span').forEach((e, i) => move(e, [{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 1000 + i * 260 }));
-      move($(M, 'strong'), [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.2)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 400, delay: 1800 }); $(body, '.rc').dataset.fresh = 'true';
+    $(body, '.le-b').innerHTML = receipt(S, S.billFor, X.bill, X.total);
+    if (fresh && !reducedMotion()) {
+      $(body, '.rc').dataset.fresh = 'true'; const li = $$(body, '.le-o li')[k];
+      $(li, '.le-g').animate([{ transform: `translateY(${st.back ? 40 : -40}px)`, opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.8,.3,1)' });
+      $(li, 'span').animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.2)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 420, delay: 420, fill: 'backwards' });
     }
-    if (st.back) { say(X.name, S.point, 'yes'); G.end(S.done); return; }
-    if (asking) { G.say(V.guess); G.now(V.guessLead, $(body, '.tw-t'), $(body, '[data-i="0"] button')); return; }
-    if (k === last) { say(X.name, !V.guess || st.g === last - 1 ? X.say : V.guessWrong, 'no'); if (V.guess && st.g === last - 1) $(G.strip, 'p').prepend(V.guessRight); G.now(S.failLead, $(body, '[data-do="back"]')); return; }
-    say(X.name, V.hint && k === last - 1 ? V.hint : X.say, k ? 'yes' : ''); G.now(k ? S.moreLead : S.lead, $(body, '[data-do="take"]'));
+    if (st.back) { G.say(S.point, 'yes'); G.end(S.done); return; }
+    if (asking) { G.say(V.guess); G.now(V.guessLead, $(body, '.le-o')); return; }
+    if (k === last) { const said = !V.guess ? X.say : st.g === last ? V.guessRight + X.say : fmt(V.guessWrong, { name: S.options[st.g] }); const on = G.say(said, 'no', [S.back, () => { if (ctx.revisit) return; st.k = last - 1; st.back = 1; save(); paint(true); }]); G.now(S.failLead, on); return; }
+    const on = G.say(V.hint && k === last - 1 ? V.hint : X.say, k ? 'yes' : '', [S.simpler, () => { if (ctx.revisit) return; st.k += 1; save(); paint(true); }]); G.now(k ? S.moreLead : S.lead, on);
   };
-  acts(body, {
-    take: async (v, e) => { // the part is lifted off the tower
-      if (busy || ctx.revisit) return; busy = true;
-      await move(e, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-26px) rotate(-2deg)', opacity: 1, offset: 0.4 }, { transform: 'translate(-90px, -70px) rotate(-9deg)', opacity: 0 }], { duration: 520, fill: 'forwards' })?.finished.catch(() => {});
-      busy = false; if (!body.isConnected) return; st.k += 1; save(); paint(true);
-    },
-    back: () => { if (busy || ctx.revisit) return; st.k = last - 1; st.back = 1; save(); paint(true); move($(body, `[data-i="${last - 1}"] .tw-p`), [{ transform: 'translateY(-60px)', opacity: 0 }, { transform: 'translateY(5px)', opacity: 1, offset: 0.75 }, { transform: 'none' }], { duration: 480 }); },
-    g: (v) => { if (ctx.revisit) return; st.g = +v; save(); paint(false); },
-  });
+  acts(body, { g: (v) => { if (ctx.revisit) return; st.g = +v; save(); paint(false); } });
   paint(false);
 });
