@@ -12,6 +12,12 @@ Lesson: "Operational Stability: Monitoring, Incident Basics & Maintenance". One 
 2. Here: BOARD.md, FACTS.md, CRACKS.md, `_neighbours-notes.md`; tools/frames.mjs holds the real text of every screen and tools/plan-data.mjs the film script. Look: show/1-all-screens.jpg, show/2-special-screens.jpg.
 3. M6 L1 as built, never its drawings: eai-m6l1-selfstudy/planning/HANDOFF.md ("How the lesson is built"), content/m6l1.json (the final approval card and wording), templates/m6l1.js.
 
+## Standards come from the kit, never from the drawings (Noy, 28 Dec 2026)
+Noy, with the approval to build: "take the standard principles from the kit and don't invent things. It is strange that you did not know these from the start." The plan had drawn "Where you are" by hand and lost its label, its tags and what came before. So:
+- Every screen whose model is "kit", and every kit type inside another screen, is built from the kit's type and its CATALOG entry, copied from the newest built lesson of the course (M6 L1), whole: label, tags, status words, footer, buttons, hand, feedback, tries. This holds for O1, O2, O4, W1 to W6, A2V, C2, WB1, WB2, HS, R1 and END. The drawing gives only the content; where the two differ, the kit wins.
+- Before writing a type of the lesson's own, check CATALOG-INDEX and the album of approved screens again. The three special screens and the new structures keep the kit's frame, grounds, fonts, colours, buttons, hand and feedback strip too.
+- Before STOP 2, put each kit screen next to the same screen in M6 L1 and look for what is missing.
+
 ## New structures for STOP 2
 O3 (the window and the board, four seasons), C3 (the service desk game, the moment to remember), C4 (the video call), B3 (drag two lines, then play the weeks), D4 (run the day, stop the clock), D1 with D2 (switches on a map), B5 (take four keys), E3 (choose a stage), D6 (messages one at a time). Models for the others: the "model" of each screen in BOARD.md.
 
