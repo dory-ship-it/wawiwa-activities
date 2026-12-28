@@ -2,9 +2,9 @@
 // same advertiser's ad in the phone, as it looks in that place (the deck's captures, slides 27 to 29), and names the place and the
 // picture shape it needs. All moments seen: the key line, Next. Not tracked.
 // Content: lead, moments [{ id, time, doing, app, place, shape, line, img, alt, bar, ink (the status bar's colours), cut (the picture's own old status bar is hidden) }], keyLine, needLabel. Look: lesson.css, m8-dp.
-import { h, reducedMotion } from '../src/util.js?v=0e4fa840';
-import { spot } from './hand.js?v=0e4fa840';
-import { iphone } from './iphone.js?v=0e4fa840';
+import { h, reducedMotion } from '../src/util.js?v=77821c77';
+import { spot } from './hand.js?v=77821c77';
+import { iphone } from './iphone.js?v=77821c77';
 
 export const dayPlaces = {
   mount(ctx) {

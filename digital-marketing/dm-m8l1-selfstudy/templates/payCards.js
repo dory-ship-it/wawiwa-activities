@@ -2,9 +2,9 @@
 // charges. The back draws what one payment buys (a thousand eyes, one click, fifteen seconds of a video) with its one use line.
 // A turned card stays turned; all three: the key line, Next. Not tracked.
 // Content: lead, cards [{ id, ask, img (the front's photo, Noy, 28 Dec 2026: "the fronts are boring"), icon, name, short, draw (eyes | click | time), big, line }], turn, keyLine. Look: lesson.css, m8-py.
-import { h } from '../src/util.js?v=0e4fa840';
-import { icon, glyph } from '../src/icons.js?v=0e4fa840';
-import { spot } from './hand.js?v=0e4fa840';
+import { h } from '../src/util.js?v=77821c77';
+import { icon, glyph } from '../src/icons.js?v=77821c77';
+import { spot } from './hand.js?v=77821c77';
 
 const DRAW = {
   eyes: () => h('span', { class: 'm8-py-eyes', 'aria-hidden': 'true' }),

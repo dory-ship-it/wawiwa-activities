@@ -4,10 +4,10 @@
 // Content: lead, field { title, sub }, advertiser { name, tag, initials }, formats [{ id, kind (single | carousel | collection | lead |
 // flex), name, title, line, needs, text, button, imgs [], names [], form { title, fields [] } }], needsLabel, keyLine, needLabel.
 // Look: lesson.css, m8-as.
-import { h, reducedMotion } from '../src/util.js?v=0e4fa840';
-import { icon, glyph } from '../src/icons.js?v=0e4fa840';
-import { spot } from './hand.js?v=0e4fa840';
-import { iphone } from './iphone.js?v=0e4fa840';
+import { h, reducedMotion } from '../src/util.js?v=77821c77';
+import { icon, glyph } from '../src/icons.js?v=77821c77';
+import { spot } from './hand.js?v=77821c77';
+import { iphone } from './iphone.js?v=77821c77';
 
 const pic = (src, cls = '') => h('img', { src, alt: '', class: cls });
 const DRAW = {
