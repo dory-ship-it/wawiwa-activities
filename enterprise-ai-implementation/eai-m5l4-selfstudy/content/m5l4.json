@@ -785,9 +785,9 @@
    },
    "coach": {
     "kind": "practice",
-    "tip": "Read the reply, then look at how it got there."
+    "tip": "Read the reply, then see what the Service Desk did before it sent it."
    },
-   "hint": "Read the reply, then look at how it got there.",
+   "hint": "Read the reply, then see what the Service Desk did before it sent it.",
    "tracking": [],
    "ghost": {
     "type": "open",
@@ -804,37 +804,41 @@
     "source": "Implementor course cover, copied from EAI M4 L5 (its O1)"
    },
    "notScored": true,
-   "instruction": "Would you send this reply? Look behind it first",
-   "lead": "Say your Service Desk form wrote it. Click Look behind it.",
+   "instruction": "The reply looks good. What really happened?",
+   "lead": "Read what the Service Desk sent Ben. Then click See what it did.",
    "done": "Today you learn to check the reply and the run.",
    "pic": "assets/img/desk.jpg",
    "example": "Example",
+   "asked": [
+    "Ben asked",
+    "Can I book my trip to London?"
+   ],
    "reply": [
     "Hi Ben,",
-    "Good news. Your trip is approved and saved, so you can go ahead and book it.",
-    "Best regards,\nService Desk"
+    "Good news. Your trip is approved. You can book it now.",
+    "Service Desk"
    ],
-   "ask": "It reads well. How did it get there?",
-   "turn": "Look behind it",
-   "backTitle": "How it got there",
+   "ask": "Every trip needs a manager’s yes. Did the Service Desk get one?",
+   "turn": "See what it did",
+   "backTitle": "What the Service Desk did",
    "back": [
     [
-     "Status",
-     "Approved"
+     "Read Ben’s request",
+     "Done"
     ],
     [
-     "Approved by",
-     "No one",
+     "Get the manager’s yes",
+     "Skipped",
      true
     ],
     [
-     "Saved",
-     "Without approval",
+     "Mark it approved",
+     "Done anyway",
      true
     ]
    ],
-   "point": "A run is everything the agent did to get here. A good reply can hide a failed run.",
-   "need": "Look behind the reply",
+   "point": "These steps are called a run. The reply looked good, but the run failed.",
+   "need": "Click See what it did",
    "words": {
     "max": 60,
     "why": "one short reply and the facts behind it"

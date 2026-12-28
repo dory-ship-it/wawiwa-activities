@@ -2,10 +2,10 @@
 // One way for every interaction, taken from M4 L5: guide() below. At every moment one line says what to do now, one thing
 // glows, and the strip at the foot says what happened and holds the one button that goes on.
 // Every word comes from content/m5l4.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=5f76a3f0';
-import { frame } from '../src/templates/stage.js?v=5f76a3f0';
-import { dragDrop } from '../src/drag.js?v=5f76a3f0';
-import { icon } from '../src/icons.js?v=5f76a3f0';
+import { h, reducedMotion } from '../src/util.js?v=c8ff1e68';
+import { frame } from '../src/templates/stage.js?v=c8ff1e68';
+import { dragDrop } from '../src/drag.js?v=c8ff1e68';
+import { icon } from '../src/icons.js?v=c8ff1e68';
 
 /* ---------------------------------------------------------------- small helpers (as in M4 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -219,7 +219,7 @@ const rise = (e, d = 0) => { if (e && !reducedMotion()) e.animate([{ opacity: 0,
 /* ---------------------------------------------------------------- O3 turnSheet -------------------------------------- */
 export const turnSheet = base((s) => [s.reply, s.turn], (ctx) => {
   const S = ctx.screen, [st, save] = state(ctx, { on: 0 }, { on: 1 });
-  const body = el(`<div class="u u-turn"><div class="tu-c"><img class="tu-d" src="${esc(S.pic)}" alt=""><section class="u-sheet tu-a">${EG(S.example)}${S.reply.map((p) => `<p>${esc(p)}</p>`).join('')}</section><section class="u-sheet tu-b">${EG(S.example)}<h2>${esc(S.backTitle)}</h2><dl>${S.back.map(([k, v, no]) => `<div data-no="${!!no}"><dt>${esc(k)}</dt><dd>${no ? CROSS : TICK}${esc(v)}</dd></div>`).join('')}</dl></section></div></div>`);
+  const body = el(`<div class="u u-turn"><div class="tu-c"><img class="tu-d" src="${esc(S.pic)}" alt=""><section class="u-sheet tu-a">${EG(S.example)}<p class="tu-q"><small>${esc(S.asked[0])}</small>${esc(S.asked[1])}</p>${S.reply.map((p) => `<p>${esc(p)}</p>`).join('')}</section><section class="u-sheet tu-b">${EG(S.example)}<h2>${esc(S.backTitle)}</h2><dl>${S.back.map(([k, v, no]) => `<div data-no="${!!no}"><dt>${esc(k)}</dt><dd>${no ? CROSS : TICK}${esc(v)}</dd></div>`).join('')}</dl></section></div></div>`);
   stage(ctx, 'turnSheet', body); const G = guide(ctx, body), B = $(body, '.tu-b');
   const paint = (fresh) => {
     body.dataset.on = String(!!st.on); B.hidden = !st.on;

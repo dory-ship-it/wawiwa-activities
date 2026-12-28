@@ -65,7 +65,7 @@ Screen openings: O1: "Hi, I'm here if you need me." (What will I learn?). END: t
 ### Opening
 - O1 (present): The opener. "A successful demo is not evidence." Today: prove that your solution works, before anyone relies on it.
 - O2 (present): Where the lesson sits in Module 5. Done: what an agent is, the Service Desk form, the Knowledge assistant. Today: test both. Next: agent or not, then the learner's own agent, then one agent or two.
-- O3 (practice): A polite reply from the Service Desk. The learner looks behind it to see how it got there. Concept: a reply has two sides, what it says and what happened in the run. Before they look, do not say what is behind it.
+- O3 (practice): Ben asks to book a trip, and the Service Desk sends a polite reply. Every trip needs a manager’s yes. The learner clicks to see what the Service Desk did before it replied. Concept: a reply has two sides, what it says and what happened in the run. Before they look, do not say what is behind it.
 - O4 (present): The learner leaves with two things: an improvement report, before and after, on their own two solutions, and ten test cases of their own. They write the first two in the lesson. Both are needed for the personal submission.
 
 ### 2 Expect first
