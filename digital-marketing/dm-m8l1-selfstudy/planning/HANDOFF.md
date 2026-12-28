@@ -8,9 +8,9 @@ Where it stands: STOP 1 approved by Noy. The whole lesson is built (43 screens, 
 
 ## Next
 0. Both films are approved and on Vimeo (V1 1258280697, V2 1258280699; private, embedding off), linked in the lesson and recorded in `vimeo-films.json`. The local mp4 files stay until Noy says yes to deleting them.
-1. Noy's Push, then exam B of the coach on the site.
+1. Live since 28 Dec 2026, the coach passed exam B. Noy goes through the whole lesson and sends all her notes together: fix in one round, with kit 0.3.37 once the lessons manager says it is ready.
 2. `lesson.ownTypesSeen` once she has seen the screens (the one rule `check` still fails, CRK-03).
-3. The coach is built (`dm-m8l1-coach`), connected and past exam A; it goes live with the Push. After the Push: exam B, then fill `planning\GO-LIVE.md`. If a screen changes, change its note in the pack and rebuild.
+3. The coach is built (`dm-m8l1-coach`), connected and past exam A; live, past exams A and B (`planning\GO-LIVE.md`). If a screen changes, change its note in the pack and rebuild.
 4. The LMS upload waits for the whole module.
 5. Propose "done" to Noy; never set it alone.
 
