@@ -117,3 +117,8 @@ STOP 1 and STOP 2 approved by Noy, 27 Dec 2026.
 - F3 fillLive: the chosen line is in the form before the Check.
 - G3 draftCheck (was the table): six AI drafts, press the part a person checks.
 - G4 accountCheck (was the tiles): the mistake on the phone, yes or no, next month's Gantt fills.
+
+### Changed after the student agent (28 Dec 2026)
+- Left out on purpose: Threads (s8), the weekly series Tip Tuesday (s71, only in the coach's tip and D1's grid), Your Algorithm and translation (s26), five example accounts (s47). They are in the class deck.
+- Now on screen: the switch steps (WB2, s33), the four decisions of a look (D1, s42), Trial (WB1, s26), AI tools and the rule on AI footage (G3's end, s27), Business Suite (WB4, s74).
+- E2 has one Check, because each part has two lines. G4 asks about the learner's own account.

@@ -3,10 +3,10 @@
 // the card that fits you (no right answer; not tracked).
 // Content: cards [{ id, name, photo { src, position }, lines [{ lead, text }], reply }], labels { turn }, keyLine,
 // pick { ask, need, button, kept }, needLabel. Look: lesson.css, m7-tc.
-import { h } from '../src/util.js?v=84c467bd';
-import { glyph } from '../src/icons.js?v=84c467bd';
-import { img } from './phoneViews.js?v=84c467bd';
-import { spot } from './hand.js?v=84c467bd';
+import { h } from '../src/util.js?v=e7c07936';
+import { glyph } from '../src/icons.js?v=e7c07936';
+import { img } from './phoneViews.js?v=e7c07936';
+import { spot } from './hand.js?v=e7c07936';
 
 export const turnCards = {
   mount(ctx) {

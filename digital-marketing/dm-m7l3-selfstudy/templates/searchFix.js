@@ -1,23 +1,23 @@
 // DM M7 L3's own screen type searchFix (E2; sketch E2 approved by Noy, 27 Dec 2026; redrawn after her note of 28 Dec 2026: no
 // tray, so no words are left over). Two iPhones: what the customer sees when she searches, and the bakery's own profile. For
 // each part of the profile the learner chooses one of two lines, and the profile changes at once; then the same search runs
-// again (slides 58 to 60). Two Checks (INT-02): right parts stay, a wrong one opens again with its reason. One matching
-// interaction, sent once.
+// again (slides 58 to 60). One Check: with two lines to choose from, a second try would give the answer away (student agent,
+// 28 Dec 2026). Every wrong part then shows its own reason. One matching interaction, sent once.
 // Content: instruction, lead, search { label, query, results [{ name, handle, src, position }], hit, missing, found }, profile { label,
 // handle, src, position, photos [], post { src, position } }, parts [{ id, label, now (the line on the profile today), options [{ id, text }],
-// answer, why }], copy { left, left1, need, check }, feedbackCorrect, hint. Look: lesson.css, m7-sf.
-import { h, fmt, reducedMotion } from '../src/util.js?v=84c467bd';
-import { icon } from '../src/icons.js?v=84c467bd';
-import { checkButton } from '../src/templates/decision.js?v=84c467bd';
-import { iphone } from './iphone.js?v=84c467bd';
-import { img } from './phoneViews.js?v=84c467bd';
+// answer, why }], copy { left, left1, need, check }, feedbackCorrect, feedbackShown, hint. Look: lesson.css, m7-sf.
+import { h, fmt, reducedMotion } from '../src/util.js?v=e7c07936';
+import { icon } from '../src/icons.js?v=e7c07936';
+import { checkButton } from '../src/templates/decision.js?v=e7c07936';
+import { iphone } from './iphone.js?v=e7c07936';
+import { img } from './phoneViews.js?v=e7c07936';
 
 export const searchFix = {
   mount(ctx) {
     const { screen, ui, zones } = ctx;
     const S = screen.parts, Q = screen.search, P = screen.profile, T = screen.copy;
     const at = {}, fixed = new Set(); // part id -> option id
-    let checks = 0, over = false, timer = 0;
+    let over = false, timer = 0;
     const text = (s, id) => s.options.find((o) => o.id === id)?.text;
 
     /* her search */
@@ -51,7 +51,7 @@ export const searchFix = {
         at[s.id] = b.dataset.id; paint();
         if (!reducedMotion()) v[s.id].animate([{ backgroundColor: 'rgba(90, 179, 170, .7)' }, { backgroundColor: 'rgba(90, 179, 170, 0)' }], { duration: 900 });
       }));
-      return { s, btns, el: h('div', { class: 'm7-sf-part', role: 'group', 'aria-label': s.label, dataset: { id: s.id } }, h('b', {}, `${k + 1}. ${s.label}`), h('div', {}, btns)) };
+      return { s, btns, el: h('div', { class: 'm7-sf-part', role: 'group', 'aria-label': s.label, dataset: { id: s.id } }, h('b', {}, `${k + 1}. ${s.label}`, h('small', {})), h('div', {}, btns)) };
     });
     const check = checkButton(ui, T.check, () => judge(), T.need);
     check.classList.add('m7-sf-check');
@@ -60,6 +60,7 @@ export const searchFix = {
       parts.forEach(({ s, btns, el }) => {
         v[s.id].textContent = text(s, at[s.id]) || s.now; v[s.id].dataset.set = String(!!at[s.id]);
         el.dataset.state = shown.includes(s.id) ? 'shown' : fixed.has(s.id) ? 'right' : '';
+        el.querySelector('small').textContent = shown.includes(s.id) ? s.why : '';
         btns.forEach((b) => { b.setAttribute('aria-pressed', String(at[s.id] === b.dataset.id)); b.setAttribute('aria-disabled', String(over || fixed.has(s.id))); });
       });
       const left = S.length - Object.keys(at).length;
@@ -68,17 +69,8 @@ export const searchFix = {
     }
     function judge() {
       if (over || check.disabled) return;
-      checks += 1;
       const wrong = S.filter((s) => at[s.id] !== s.answer);
       S.filter((s) => !wrong.includes(s)).forEach((s) => fixed.add(s.id));
-      if (wrong.length && checks < 2) {
-        const said = wrong[0]; // the part it is about, by name
-        wrong.forEach((s) => { delete at[s.id]; });
-        paint(); searchAgain(false);
-        ctx.triesLeft?.(); zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: `${said.label}: ${said.why}` });
-        parts.find((p) => p.s === said).btns[0].focus({ preventScroll: true });
-        return;
-      }
       ctx.answer({ trackingId: screen.tracking[0].id, response: S.map((s, i) => `${i + 1}.${at[s.id]}`).join(','), result: wrong.length ? 'wrong' : 'correct' });
       ctx.flags.set('w', wrong.map((s) => s.id));
       end(wrong, true);
@@ -88,7 +80,7 @@ export const searchFix = {
       S.forEach((s) => { at[s.id] = s.answer; fixed.add(s.id); });
       paint(wrong.map((s) => s.id));
       check.hidden = true; searchAgain(true);
-      zones.setFeedback(wrong.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: `${wrong[0].label}: ${wrong[0].why}` } : { state: 'correct', text: screen.feedbackCorrect });
+      zones.setFeedback(wrong.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: screen.feedbackShown } : { state: 'correct', text: screen.feedbackCorrect });
       ctx.complete(); ctx.unlockNext({ focus });
     }
 

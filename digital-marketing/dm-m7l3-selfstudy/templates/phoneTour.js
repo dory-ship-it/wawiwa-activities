@@ -1,16 +1,16 @@
 // DM M7 L3's own screen type phoneTour (A1, B1, C2; board approved by Noy, 27 Dec 2026; from DM M4 L1's toolTabs and
 // adDeciders and DM M5 L3's captureSpots). One iPhone (iphone.js), three ways to walk around it:
 //   bar     A1: the phone's own bottom bar and the + at the top of Home are the controls; the card beside it explains
-//   around  B1: the phone in the middle, the stickers' names around it; a click puts the sticker on the Story
+//   around  B1: the stickers' names in two columns beside the phone; a click puts the sticker on the Story
 //   spots   C2: numbered points on a profile; the card beside it explains the open one
 // Next opens when every stop was seen. Not tracked.
 // Content: places [{ id, name, line, more, icon, view | sticker | at { x, y } }], phone (around, spots), start (spots),
 // needLabel, needPlus (bar: when only the + is left, where it is). Look: lesson.css, m7-pt, m7-pv, m7-st.
-import { h, reducedMotion } from '../src/util.js?v=84c467bd';
-import { icon, glyph } from '../src/icons.js?v=84c467bd';
-import { spot } from './hand.js?v=84c467bd';
-import { iphone, svg } from './iphone.js?v=84c467bd';
-import { barIcon, img, phoneView, sticker } from './phoneViews.js?v=84c467bd';
+import { h, reducedMotion } from '../src/util.js?v=e7c07936';
+import { icon, glyph } from '../src/icons.js?v=e7c07936';
+import { spot } from './hand.js?v=e7c07936';
+import { iphone, svg } from './iphone.js?v=e7c07936';
+import { barIcon, img, phoneView, sticker } from './phoneViews.js?v=e7c07936';
 
 export const phoneTour = {
   mount(ctx) {
@@ -56,17 +56,19 @@ export const phoneTour = {
       glass.append(h('p', { class: 'm7-pv-title' }, P.handle), h('div', { class: 'm7-pv-me' }, h('img', { src: P.photo, alt: '' }), h('span', {}, P.stats.map((x) => h('small', {}, h('b', {}, x[0]), x[1])))),
         h('div', { class: 'm7-pt-bio' }, h('b', {}, P.name), P.bio.map((l) => h('span', {}, l)), h('em', {}, icon('external-link', { size: 15 }), P.link)), h('div', { class: 'm7-pt-acts' }, P.actions.map((a) => h('span', {}, a))),
         h('div', { class: 'm7-pv-grid' }, P.photos.map((p) => img(p.src, p.position))));
-      phone = iphone('m7-pt-phone', [glass, btns], { attrs: group });
+      phone = iphone('m7-pt-phone', [glass]);
+      phone.append(h('div', { class: 'm7-pt-spots', ...group }, btns)); // the numbers sit on the phone's edge, outside its screen
     } else {
       btns = stops.map((s) => btn(s, 'm7-pt-side', h('b', {}, s.name, tick()), h('span', {}, s.line)));
       const P = screen.phone;
+      phone = iphone('m7-pt-phone m7-pt-mini', [glass], { tone: 'dark' });
       glass.append(img(P.photo, P.position, 'm7-pv-full'), h('span', { class: 'm7-pt-seg' }, h('i'), h('i'), h('i')), h('p', { class: 'm7-pt-story' }, h('i', {}, P.initials), P.name), h('p', { class: 'm7-pt-reply' }, h('span', {}, P.reply), svg('heart', 21), svg('send', 21)));
     }
     const body = V === 'around'
-      ? h('div', { class: 'm7-pt-around', dataset: { interaction: '' } }, h('div', {}, btns.slice(0, 4)), iphone('m7-pt-mini', [glass], { tone: 'dark' }), h('div', {}, btns.slice(4)))
+      ? h('div', { class: 'm7-pt-around', dataset: { interaction: '' } }, h('div', {}, btns.slice(0, 4)), h('div', {}, btns.slice(4)))
       : h('div', { class: 'm7-pt', dataset: { interaction: '' } }, card, list);
     const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => [spot(btns[V === 'bar' ? 1 : 0])] }) : null; // A1: the + first, the one that is hard to find
-    ctx.shell({ name: 'phoneTour', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [body], feedback: false, extra: phone ? [phone] : [] });
+    ctx.shell({ name: 'phoneTour', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [body], feedback: false, extra: [phone] });
     ctx.zones.main.dataset.tour = V;
     ctx.zones.setHintVisible?.(false);
     if (V === 'bar' || ctx.revisit) show(stops[0]);

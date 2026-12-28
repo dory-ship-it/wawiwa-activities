@@ -3,10 +3,10 @@
 // window. In each draft one part must be checked by a person before it goes out: the learner presses it, a marker runs over
 // it and the check is named. Another part answers "this part is fine" and stays open. Not scored, not tracked.
 // Content: instruction, lead, label (the window's title), jobs [{ id, name, pic, ask, lines [text | { src, position, name }], flag (index), check,
-// why }], labels { you, fine, next, last }, keyLine, needLabel. Look: lesson.css, m7-dc.
-import { h, reducedMotion } from '../src/util.js?v=84c467bd';
-import { glyph, icon } from '../src/icons.js?v=84c467bd';
-import { barIcon, img } from './phoneViews.js?v=84c467bd';
+// why }], labels { you, fine, next, last }, keyLine, more (the tools and the rule on AI footage), needLabel. Look: lesson.css, m7-dc.
+import { h, reducedMotion } from '../src/util.js?v=e7c07936';
+import { glyph, icon } from '../src/icons.js?v=e7c07936';
+import { barIcon, img } from './phoneViews.js?v=e7c07936';
 
 export const draftCheck = {
   mount(ctx) {
@@ -43,7 +43,7 @@ export const draftCheck = {
       paint(J.length); win.dataset.end = 'true'; next.hidden = true;
       ask.textContent = ''; say.replaceChildren();
       lines.dataset.kind = 'end';
-      lines.replaceChildren(h('p', { class: 'm7-dc-key' }, screen.keyLine), h('ul', {}, J.map((j) => h('li', {}, barIcon(j.pic, 20), h('span', {}, j.check)))));
+      lines.replaceChildren(h('p', { class: 'm7-dc-key' }, screen.keyLine), h('ul', {}, J.map((j) => h('li', {}, barIcon(j.pic, 20), h('span', {}, j.check)))), h('p', { class: 'm7-dc-more' }, screen.more));
       if (live) ctx.complete();
       ctx.unlockNext({ focus: live });
     }
@@ -53,5 +53,5 @@ export const draftCheck = {
     ctx.zones.setHintVisible?.(false);
     if (ctx.revisit) { k = J.length; end(false); } else show(false);
   },
-  words(screen) { const all = [screen.lead, screen.label, ...screen.jobs.map((j) => j.name)]; return [...screen.jobs.map((j) => [j.id, [...all, j.ask, ...j.lines.map((l) => l.name || l), screen.labels.you, j.check, j.why]]), ['end', [...all, screen.keyLine, ...screen.jobs.map((j) => j.check)]]]; },
+  words(screen) { const all = [screen.lead, screen.label, ...screen.jobs.map((j) => j.name)]; return [...screen.jobs.map((j) => [j.id, [...all, j.ask, ...j.lines.map((l) => l.name || l), screen.labels.you, j.check, j.why]]), ['end', [...all, screen.keyLine, screen.more, ...screen.jobs.map((j) => j.check)]]]; },
 };

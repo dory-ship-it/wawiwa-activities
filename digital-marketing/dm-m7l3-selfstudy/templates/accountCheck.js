@@ -3,14 +3,14 @@
 // for the account they work on; every "yes" writes one line into next month's Gantt, the page the lesson hands in (slide 73).
 // Personal answers: never marked, never sent; only the picks are kept in the lesson's own state for a second visit.
 // Content: instruction, lead, checks [{ id, question, scene { kind: last | photo | comments | nameless | bought, ... }, fix, weeks [4 of 0/1] }],
-// labels { count, yes, no, plan, weeks [4], empty }, closing, closingNone, needLabel. Look: lesson.css, m7-ac.
-import { h, fmt, reducedMotion } from '../src/util.js?v=84c467bd';
-import { icon } from '../src/icons.js?v=84c467bd';
-import { iphone, svg } from './iphone.js?v=84c467bd';
-import { img } from './phoneViews.js?v=84c467bd';
+// labels { count, yes, no, plan, weeks [4], empty }, good (the account at the end), closing, closingNone, needLabel. Look: lesson.css, m7-ac.
+import { h, fmt, reducedMotion } from '../src/util.js?v=e7c07936';
+import { icon } from '../src/icons.js?v=e7c07936';
+import { iphone, svg } from './iphone.js?v=e7c07936';
+import { img } from './phoneViews.js?v=e7c07936';
 
 const SCENE = {
-  last: (s) => [h('div', { class: 'm7-pv-by' }, h('i', {}, s.initials), h('span', {}, h('b', {}, s.name), h('small', { class: 'm7-ac-hot' }, s.ago))), img(s.src, s.position, 'm7-pv-post'), h('div', { class: 'm7-pv-acts' }, svg('heart', 25), svg('talk', 25), svg('send', 25), svg('save', 25)), h('p', { class: 'm7-ac-cap' }, h('b', {}, s.name), ' ' + s.caption)],
+  last: (s) => [h('div', { class: 'm7-pv-by' }, h('i', {}, s.initials), h('span', {}, h('b', {}, s.name), h('small', { class: s.good ? '' : 'm7-ac-hot' }, s.ago))), img(s.src, s.position, 'm7-pv-post'), h('div', { class: 'm7-pv-acts' }, svg('heart', 25), svg('talk', 25), svg('send', 25), svg('save', 25)), h('p', { class: 'm7-ac-cap' }, h('b', {}, s.name), ' ' + s.caption)],
   photo: (s) => [h('div', { class: 'm7-pv-by' }, h('i', {}, s.initials), h('span', {}, h('b', {}, s.name), h('small', {}, s.ago))), h('div', { class: 'm7-ac-blur' }, img(s.src, s.position)), h('div', { class: 'm7-pv-acts' }, svg('heart', 25), svg('talk', 25), svg('send', 25), svg('save', 25))],
   comments: (s) => [h('p', { class: 'm7-pv-title' }, s.title), h('ul', { class: 'm7-pv-chats' }, s.items.map((c) => h('li', {}, h('i', {}, c.name[0]), h('span', {}, h('b', {}, c.name, h('em', { class: 'm7-ac-hot' }, c.ago)), h('small', {}, c.text)))))],
   nameless: (s) => [h('p', { class: 'm7-pv-title' }, s.handle), h('div', { class: 'm7-pv-me' }, h('i', { class: 'm7-ac-nobody' }, icon('user', { size: 34 })), h('span', {}, s.stats.map((x) => h('small', {}, h('b', {}, x[0]), x[1])))), h('p', { class: 'm7-ac-nobio m7-ac-hot' }, s.bio), h('div', { class: 'm7-pv-grid' }, s.photos.map((p) => img(p)))],
@@ -47,7 +47,7 @@ export const accountCheck = {
       if (k < C.length) show(true); else end(true);
     }
     function end(live) {
-      if (!glass.children.length) glass.replaceChildren(...SCENE[C.at(-1).scene.kind](C.at(-1).scene));
+      glass.replaceChildren(...SCENE[screen.good.kind](screen.good)); // the last mistake leaves the phone: an account that is fine
       const yes = drawRows();
       ask.dataset.end = 'true';
       ask.replaceChildren(h('p', { class: 'm7-ac-key' }, yes.length ? screen.closing : screen.closingNone));

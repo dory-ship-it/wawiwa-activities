@@ -85,7 +85,7 @@ export const STATES = [
   ...[1, 2, 3, 4].map((n) => ['D2', `post ${n}`, (p) => post(p, n)]),
   ['E2', 'arrival', shift],
   ['E2', 'all placed', (p) => place(p, RIGHT)],
-  ['E2', 'first check wrong', async (p) => { await place(p, [['c6', 'name'], ['c5', 'bio'], ['c4', 'caption']]); await check(p); }],
+  ['E2', 'all wrong', async (p) => { await place(p, [['c6', 'name'], ['c2', 'bio'], ['c4', 'caption']]); await check(p); await sleep(2200); }],
   ['E2', 'right', async (p) => { await place(p, RIGHT); await check(p); await sleep(2200); }],
-  ['E2', 'shown', async (p) => { await place(p, [['c6', 'name'], ['c5', 'bio'], ['c4', 'caption']]); await check(p); await place(p, [['c6', 'name'], ['c4', 'caption']]); await check(p); await sleep(2200); }],
+  ['E2', 'shown', async (p) => { await place(p, [['c6', 'name'], ['c5', 'bio'], ['c4', 'caption']]); await check(p); await sleep(2200); }],
 ];

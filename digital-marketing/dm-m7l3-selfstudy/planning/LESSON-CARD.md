@@ -26,7 +26,7 @@ Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card i
   - WB1 workbookStop: Workbook time · Part 1 of 4
 - **The profile** (photo w3.jpg)
   - W3 opener: The profile
-  - C1 decision.scene: Should the bakery switch to a Creator account?
+  - C1 decision.scene: Your guess: should the bakery switch to a Creator account?
   - C2 phoneTour.spots: Six things a visitor looks for
   - C3 highlight: Mark the three parts of this bio [scored 1]
 - **The grid** (photo w4-r.jpg)
@@ -51,7 +51,7 @@ Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card i
   - G1 dimensionMap: Open all four: what do your numbers say?
   - G2 quizFigure.pair: Read this dashboard [scored 3]
   - G3 draftCheck: AI writes the draft, you check it
-  - G4 accountCheck: Is this your account?
+  - G4 accountCheck: Does this happen on your account?
   - WB4 workbookStop: Workbook time · Part 4 of 4
   - CL closing.quote: Today’s takeaway
   - HS homeStop: Finish the month

@@ -1997,9 +1997,7 @@
     }
    ],
    "final": {
-    "gone": [
-     5
-    ],
+    "gone": [],
     "send": [
      2,
      7,
@@ -2185,7 +2183,7 @@
    },
    "minutes": 16,
    "instruction": "Workbook time · Part 1 of 4",
-   "line": "Secure your account, then make a Story with stickers and a Reel of 15 to 30 seconds. Save both as drafts. Nothing goes live today. Keep the workbook open: we work in it all through the lesson.",
+   "line": "Secure your account. Make a Story with stickers and a Reel of 15 to 30 seconds. If you see “Trial”, it shows the Reel to non-followers first. Save both as drafts: nothing goes live today. Keep the workbook open through the lesson.",
    "part": 1,
    "handoff": {
     "activity": "dm-m7l3-class",
@@ -2274,7 +2272,7 @@
      "text": "A guess, before you read on"
     }
    },
-   "instruction": "Should the bakery switch to a Creator account?",
+   "instruction": "Your guess: should the bakery switch to a Creator account?",
    "speaker": {
     "photo": {
      "src": "assets/img/m7l3/owner.jpg",
@@ -2303,7 +2301,7 @@
     }
    ],
    "feedback": {
-    "verdict": "Business, for a shop.",
+    "verdict": "Keep the Business account.",
     "text": "It brings ads, shopping and full analytics. Switching only for music can mute your videos, and later suspend the account."
    },
    "tracking": [
@@ -2423,17 +2421,8 @@
      "name": "First impression",
      "line": "The picture and the name are the first thing a visitor sees.",
      "at": {
-      "x": 44,
-      "y": 92
-     }
-    },
-    {
-     "id": "clear",
-     "name": "Clear message",
-     "line": "Who you are, what you do, and why they should care.",
-     "at": {
-      "x": 257,
-      "y": 138
+      "x": 62,
+      "y": 106
      }
     },
     {
@@ -2441,8 +2430,17 @@
      "name": "Keywords",
      "line": "The words people search for. Instagram reads the name, the username and the bio.",
      "at": {
-      "x": 257,
-      "y": 182
+      "x": 246,
+      "y": 144
+     }
+    },
+    {
+     "id": "clear",
+     "name": "Clear message",
+     "line": "Who you are, what you do, and why they should care.",
+     "at": {
+      "x": 246,
+      "y": 188
      }
     },
     {
@@ -2450,8 +2448,8 @@
      "name": "Emojis",
      "line": "A little personality, one for each idea.",
      "at": {
-      "x": 257,
-      "y": 226
+      "x": 246,
+      "y": 232
      }
     },
     {
@@ -2460,8 +2458,8 @@
      "line": "What to do next: visit, message or book. The bio holds up to five links.",
      "more": "Your Module 3 landing page goes first.",
      "at": {
-      "x": 257,
-      "y": 270
+      "x": 246,
+      "y": 290
      }
     },
     {
@@ -2469,8 +2467,8 @@
      "name": "Contact",
      "line": "A button for the way customers reach you: book, order or call.",
      "at": {
-      "x": 257,
-      "y": 314
+      "x": 246,
+      "y": 350
      }
     }
    ],
@@ -2988,7 +2986,9 @@
    },
    "ground": {
     "kind": "darkblur"
-   }
+   },
+   "lead": "Click each concept and watch the same nine photos change.",
+   "keyLine": "Your look is four decisions: colours, layout, content mix and one editing style."
   },
   {
    "id": "D2",
@@ -3151,7 +3151,7 @@
    },
    "profile": {
     "initials": "ST",
-    "name": "sweet_treats"
+    "name": "sweet_treats_bakery"
    },
    "posts": [
     {
@@ -3213,14 +3213,16 @@
      "name": "My phone",
      "line": "Quick, real, free",
      "like": "Like HelloFresh and Glossier",
-     "pic": "phone"
+     "pic": "phone",
+     "fits": "Your phone fits better here."
     },
     {
      "id": "pro",
      "name": "A photographer",
      "line": "High quality, one look, costs more",
      "like": "Like Airbnb and Anthropologie",
-     "pic": "camera"
+     "pic": "camera",
+     "fits": "A photographer fits better here."
     }
    ],
    "photos": [
@@ -3270,10 +3272,10 @@
     }
    ],
    "labels": {
-    "ask": "Who takes it?",
     "next": "Next photo",
     "last": "See both",
-    "count": "Photo {i} of {n}"
+    "count": "Photo {i} of {n}",
+    "good": "Good choice."
    },
    "needLabel": "Choose for all four photos.",
    "ghost": {
@@ -3294,7 +3296,7 @@
    },
    "minutes": 24,
    "instruction": "Workbook time · Part 2 of 4",
-   "line": "With the owner’s permission, set up the business profile. Write the bio, choose a design concept you can keep up for a year, and design Highlights covers.",
+   "line": "With the owner’s permission: Settings, Account type and tools, Switch to professional, then Business. Write the bio, choose your colours, content mix and a design concept, and design Highlights covers.",
    "part": 2,
    "handoff": {
     "activity": "dm-m7l3-class",
@@ -3488,7 +3490,7 @@
    },
    "minutes": 3,
    "instruction": "Can she find you?",
-   "lead": "Choose one line for each part.",
+   "lead": "Choose the lines a customer would find.",
    "search": {
     "label": "She searches",
     "query": "red velvet cupcakes london",
@@ -3564,7 +3566,7 @@
    "ground": {
     "kind": "dots"
    },
-   "scoreTries": 2,
+   "scoreTries": 1,
    "profile": {
     "label": "Your profile",
     "handle": "sweet_treats_bakery",
@@ -3647,7 +3649,8 @@
      "n": 3,
      "column": "c1"
     }
-   ]
+   ],
+   "feedbackShown": "People type the product and the place, not a slogan."
   },
   {
    "id": "E3",
@@ -3659,7 +3662,7 @@
    },
    "minutes": 2,
    "instruction": "Keep three tags at most",
-   "lead": "The red velvet Reel is ready to post. Which tags say what it is about?",
+   "lead": "The red velvet Reel is ready to post. Which tags say what it is about, or who made it?",
    "post": {
     "label": "A new Reel",
     "photo": "assets/img/m7l3/reel-frosting.jpg",
@@ -3870,7 +3873,7 @@
      ]
     }
    ],
-   "keyLine": "Followers were people the brand sells to, and the content was good without the ad.",
+   "keyLine": "Their followers were the brand’s customers, and the content was good without the ad.",
    "needLabel": "Turn all three cards.",
    "tracking": [],
    "ghost": {
@@ -4477,7 +4480,7 @@
    },
    "minutes": 3,
    "instruction": "AI writes the draft, you check it",
-   "lead": "Click the part you would check before it goes out.",
+   "lead": "In each draft, one part needs your check most. Click it.",
    "keyLine": "Nothing goes out without a human check.",
    "tracking": [],
    "ghost": {
@@ -4509,7 +4512,7 @@
      "name": "Ideas and captions",
      "ask": "Write hooks for Friday’s Reel",
      "lines": [
-      "Red velvet, baked this morning",
+      "Red velvet lovers, this is for you",
       "Elevate your premium cupcake journey",
       "Watch us fill the birthday box"
      ],
@@ -4603,11 +4606,12 @@
    ],
    "labels": {
     "you": "You check:",
-    "fine": "This part is fine. Look for the one that could go wrong.",
+    "fine": "Less risky. Look for the part that needs you most.",
     "next": "Next draft",
     "last": "Finish"
    },
-   "needLabel": "Check all six drafts."
+   "needLabel": "Check all six drafts.",
+   "more": "ChatGPT or Claude write the words. Edits and CapCut cut the Reel. AI footage never shows a fake product as real."
   },
   {
    "id": "G4",
@@ -4618,7 +4622,7 @@
     "icon": "check"
    },
    "minutes": 3,
-   "instruction": "Is this your account?",
+   "instruction": "Does this happen on your account?",
    "closing": "This is what to fix next month. Copy these lines into your Gantt.",
    "tracking": [],
    "words": {
@@ -4646,11 +4650,11 @@
     "place": "left-middle",
     "source": "Generated for this lesson (Z-Image Turbo, seed 733209); planning/PHOTOS.md"
    },
-   "lead": "Each “yes” writes a line into next month’s Gantt.",
+   "lead": "The phone shows the mistake. Each “yes” goes into next month’s Gantt.",
    "checks": [
     {
      "id": "rhythm",
-     "question": "Do weeks go by with no post?",
+     "question": "Do you go weeks without a post?",
      "fix": "Two posts a week, on fixed days",
      "weeks": [
       1,
@@ -4661,7 +4665,7 @@
      "scene": {
       "kind": "last",
       "initials": "ST",
-      "name": "sweet_treats",
+      "name": "sweet_treats_bakery",
       "ago": "Last post: 9 weeks ago",
       "src": "assets/img/m7l3/g5.jpg",
       "position": "50% 60%",
@@ -4670,7 +4674,7 @@
     },
     {
      "id": "photos",
-     "question": "Are some photos dark or blurry?",
+     "question": "Are some of your photos dark or blurry?",
      "fix": "New photos, near a window",
      "weeks": [
       1,
@@ -4681,7 +4685,7 @@
      "scene": {
       "kind": "photo",
       "initials": "ST",
-      "name": "sweet_treats",
+      "name": "sweet_treats_bakery",
       "ago": "Today",
       "src": "assets/img/m7l3/g2.jpg",
       "position": "50% 50%"
@@ -4689,7 +4693,7 @@
     },
     {
      "id": "comments",
-     "question": "Do comments wait for an answer?",
+     "question": "Do comments wait for your answer?",
      "fix": "Ten minutes a day for comments",
      "weeks": [
       1,
@@ -4760,7 +4764,7 @@
     },
     {
      "id": "bought",
-     "question": "Were any followers bought?",
+     "question": "Did you ever buy followers?",
      "fix": "Stop buying, answer real people",
      "weeks": [
       1,
@@ -4801,6 +4805,16 @@
    "ghost": {
     "auto": true,
     "act": false
+   },
+   "good": {
+    "kind": "last",
+    "good": true,
+    "initials": "YB",
+    "name": "your_business",
+    "ago": "Today",
+    "src": "assets/img/m7l3/red.jpg",
+    "position": "50% 60%",
+    "caption": "Baked this morning."
    }
   },
   {
@@ -4813,7 +4827,7 @@
    },
    "minutes": 28,
    "instruction": "Workbook time · Part 4 of 4",
-   "line": "Make one post in 4:5 size, with the subject in the middle, and save it as a draft. Read a dashboard, then add a month of Instagram to your Gantt, with week one in detail.",
+   "line": "Make one post in 4:5 size, with the subject in the middle, and save it as a draft. Read a dashboard, then plan a month of Instagram in your Gantt, with week one in detail. You can schedule the posts in Meta Business Suite.",
    "part": 4,
    "handoff": {
     "activity": "dm-m7l3-class",
