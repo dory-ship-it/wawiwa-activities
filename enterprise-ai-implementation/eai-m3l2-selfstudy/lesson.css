@@ -968,3 +968,10 @@ select.m-st-in { padding: 7px 2px 7px 6px; font-size: 14px; text-overflow: ellip
 .m-gt-tag[data-first="true"], .m-rm-tag[data-first="true"] { display: block; width: max-content; max-width: none; white-space: nowrap; }
 .m-gt-tag[data-first="true"] svg, .m-rm-tag[data-first="true"] svg { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin: 0 -2px 0 -5px; }
 .m-rm-top p[data-first="true"] { font-weight: 800; color: var(--wl-ink); }
+
+/* the tries line of a scored screen, the head's top right (the kit's own rules, src/scoreline.js) */
+.w-main > .w-score-line { position: absolute; z-index: 5; top: 28px; right: max(64px, calc((100% - 1152px) / 2)); display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0 12px; border-radius: 999px; background: var(--wl-chip-bg); font: 600 16px/1.2 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; pointer-events: none; }
+.w-main > .w-score-line[hidden] { display: none; }
+.w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }
+/* the check: the line stands on the row of the six dots, to their left */
+.w-stage[data-template="check"] .w-main > .w-score-line { margin: 6px 134px 0 0; }

@@ -98,6 +98,10 @@
     }
   },
   "ui": {
+    "score": {
+      "one": "1 try",
+      "of": "Try {i} of {n}"
+    },
     "buttons": {
       "check": "Check",
       "hint": "Hint",
@@ -1471,6 +1475,7 @@
       "id": "A3",
       "chapter": "ch1",
       "template": "stampIt",
+      "scoreTries": "each",
       "variant": "pair",
       "step": {
         "verb": "Choose",
@@ -2002,6 +2007,7 @@
       "id": "C2",
       "chapter": "ch2",
       "template": "liveChat",
+      "scoreTries": 1,
       "step": {
         "verb": "Choose",
         "icon": "pointer"
@@ -2407,7 +2413,6 @@
       "lead": "Open each possibility. Marked lines changed.",
       "file": "Leave policy (draft)",
       "history": "Three possibilities",
-      "notScored": "Practice, not scored",
       "need": "Open all three possibilities to continue",
       "page": [
         {
@@ -3625,6 +3630,7 @@
       "id": "F4",
       "chapter": "ch5",
       "template": "gates",
+      "scoreTries": "first",
       "variant": "cases",
       "step": {
         "verb": "Play",
@@ -4009,6 +4015,7 @@
       "id": "F5",
       "chapter": "ch5",
       "template": "room",
+      "scoreTries": "first",
       "variant": "fields",
       "step": {
         "verb": "Match",

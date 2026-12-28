@@ -11,8 +11,8 @@
 // On a photo everything stands on photo points (1280 x 720, the photo covering the stage), placed on the photo as it is
 // drawn now, so a ring stays on a face in any window (the kit's voices does the same).
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h, reducedMotion } from '../src/util.js?v=f6f5e152';
-import { icon, glyph } from '../src/icons.js?v=f6f5e152';
+import { h, reducedMotion } from '../src/util.js?v=c9da107e';
+import { icon, glyph } from '../src/icons.js?v=c9da107e';
 
 export const still = (ctx) => reducedMotion() || ctx.revisit;
 export const wait = (ctx, ms) => (still(ctx) ? 0 : ms);
@@ -325,7 +325,7 @@ export const gates = {
       if (busy || stopped || k >= total) return;
       const R = rounds[k], id = S.options[i].id, ok = id === R.gate;
       busy = ok; // (a gate that does not stop it can be changed at once: a new flight stops the one before)
-      if (!R.hr && !picks[R.id]) { picks[R.id] = id; if (!ctx.revisit) ctx.flags.set('picks', picks); }
+      if (!R.hr && !picks[R.id]) { picks[R.id] = id; if (!ctx.revisit) ctx.flags.set('picks', picks); ctx.scoreOf(null); } // (the first answer is the one scored)
       escaped.hidden = true; trail.replaceChildren(); put([...START], 1); fb.replaceChildren(); delete fb.dataset.state;
       glass.forEach((g, j) => { g.dataset.shut = String(j === i); g.dataset.ok = ''; });
       btns.forEach((b, j) => { b.tag.dataset.shut = String(j === i); b.tag.dataset.ok = ''; });
@@ -354,7 +354,7 @@ export const gates = {
       if (user) next.focus({ preventScroll: true });
     }
     function show() {
-      const R = rounds[k];
+      const R = rounds[k]; ctx.scoreOf(R.hr || picks[R.id] ? null : S.tracking[0].id); // (the incidents of the lesson's case are practice)
       stopped = false; run++;
       paper.dataset.state = 'new'; escaped.hidden = true; trail.replaceChildren(); put([...START], 1);
       glass.forEach((g) => { g.dataset.shut = 'false'; g.dataset.ok = ''; }); btns.forEach((b) => { b.tag.dataset.shut = 'false'; b.tag.dataset.ok = ''; });
@@ -423,7 +423,7 @@ export const room = {
     function ask(i) {
       if (solved || k >= n) return;
       const L = S.cards[k], p = S.people[i], ok = p.id === L.who;
-      if (!picks[L.column]) { picks[L.column] = p.n; if (!ctx.revisit) ctx.flags.set('picks', picks); }
+      if (!picks[L.column]) { picks[L.column] = p.n; if (!ctx.revisit) ctx.flags.set('picks', picks); ctx.scoreOf(null); } // (the first answer is the one scored)
       seats.forEach((x, j) => { x.dataset.state = j === i ? (ok ? 'right' : 'no') : ''; });
       if (!ok) { says(i, S.notMe.replace('{about}', p.about), 'no'); return; }
       solved = true;
@@ -440,6 +440,7 @@ export const room = {
       foot.replaceChildren(next); next.focus({ preventScroll: true });
     }
     function show() {
+      ctx.scoreOf(picks[S.cards[k].column] ? null : S.tracking[0].id);
       solved = false; bubble.hidden = true; seats.forEach((x) => { x.dataset.state = ''; });
       line.textContent = S.cards[k].text;
       foot.replaceChildren(h('span', { class: 'm-rm-count' }, S.count.replace('{i}', k + 1).replace('{n}', n)));

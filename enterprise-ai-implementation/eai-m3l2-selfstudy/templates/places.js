@@ -11,9 +11,9 @@
 //   signForm (F1)     the approval form that stops a lone signature.
 // They stand on the shared parts of templates/scenes.js (the heading, the photo points, the picture in a card). Every drag has a key and a click way.
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h } from '../src/util.js?v=f6f5e152';
-import { icon } from '../src/icons.js?v=f6f5e152';
-import { scene, button, still_, still, wait, goOn, sweepSteps, ghostSweep, ghostPoint, svg as s } from './scenes.js?v=f6f5e152';
+import { h } from '../src/util.js?v=c9da107e';
+import { icon } from '../src/icons.js?v=c9da107e';
+import { scene, button, still_, still, wait, goOn, sweepSteps, ghostSweep, ghostPoint, svg as s } from './scenes.js?v=c9da107e';
 
 const letter = (i) => 'abcdefgh'[i];
 const later = (ctx, user, ms, fn) => setTimeout(fn, user ? wait(ctx, ms) : 0);
@@ -142,7 +142,7 @@ export const stampIt = {
       if (last) Z.finish(user); else if (user) next.focus({ preventScroll: true });
     }
     function show(user, e = null) {
-      const x = S.situations[k];
+      const x = S.situations[k]; ctx.scoreOf(x.trackingId || null); // (only one of the four is scored)
       solved = false; pick = -1; dock.hidden = false; fb.hidden = true; fb.replaceChildren(); ink.hidden = true; old.hidden = true; phone.dataset.done = 'false'; go.disabled = true;
       count.textContent = ui.progress.situation.replace('{i}', k + 1).replace('{n}', n);
       page.replaceChildren(count, h('h2', {}, x.page.title), h('p', { class: 'w-sr-only' }, x.text), ...pageLines(x.page.lines), old, ink);
@@ -253,7 +253,7 @@ export const monitors = {
 // a guess, not scored (one neutral answer, the first version opened): each version marks on the page what changed in it
 export const versions = {
   ...on('dots'),
-  words: (S, { opt }) => [S.instruction, S.lead, S.notScored, S.feedback.verdict, S.feedback.text, ...opt([S.file, ...S.page.map((p) => p.text), S.history, ...S.options.flatMap((o) => [o.version, o.label, o.mark])])],
+  words: (S, { opt }) => [S.instruction, S.lead, S.feedback.verdict, S.feedback.text, ...opt([S.file, ...S.page.map((p) => p.text), S.history, ...S.options.flatMap((o) => [o.version, o.label, o.mark])])],
   mount(ctx) {
     const S = ctx.screen;
     const Z = scene(ctx, 'versions', { action: S.lead });
@@ -264,7 +264,7 @@ export const versions = {
     const win = h('section', { class: 'm-vh-win m-win', 'aria-live': 'polite' }, h('header', { class: 'm-win-bar' }, h('i'), h('i'), h('i'), title), sheet);
     const btns = S.options.map((o, i) => { const b = h('button', { class: 'm-vh-ver', type: 'button', 'aria-pressed': 'false', dataset: { id: o.id } }, h('b', {}, o.version, icon('check', { size: 18 })), h('span', {}, o.label)); b.addEventListener('click', () => open(i, true)); return b; });
     const end = h('div', { class: 'm-vh-end', role: 'status', hidden: true }, h('b', {}, S.feedback.verdict), h('span', {}, S.feedback.text));
-    Z.root.append(win, h('section', { class: 'm-vh-side' }, h('div', { class: 'm-vh-top' }, h('h2', {}, icon('history', { size: 22 }), h('span', {}, S.history)), h('p', { class: 'm-vh-chip' }, S.notScored)), h('div', { class: 'm-vh-list' }, btns)), end);
+    Z.root.append(win, h('section', { class: 'm-vh-side' }, h('div', { class: 'm-vh-top' }, h('h2', {}, icon('history', { size: 22 }), h('span', {}, S.history))), h('div', { class: 'm-vh-list' }, btns)), end);
     function open(i, user) {
       const o = S.options[i];
       if (user && !seen.size) ctx.answer({ trackingId: S.tracking[0].id, response: letter(i), result: 'neutral' });
