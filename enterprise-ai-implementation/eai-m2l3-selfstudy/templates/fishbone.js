@@ -7,11 +7,11 @@
 //          interaction, the final placements ("1.people,2.process").
 // Content: head, bones [{ id, name, hint }] (top three first), cards [{ n, text, bone, feedback: { correct, wrong } }],
 // closing (the line after the last card), label (the key pill).
-import { h, reducedMotion } from '../src/util.js?v=b86ce1dc';
-import { glyph } from '../src/icons.js?v=b86ce1dc';
-import { layout } from '../src/templates/stage.js?v=b86ce1dc';
-import { dragDrop } from '../src/drag.js?v=b86ce1dc';
-import { checkButton } from '../src/templates/decision.js?v=b86ce1dc';
+import { h, reducedMotion } from '../src/util.js?v=f96fb1e0';
+import { glyph } from '../src/icons.js?v=f96fb1e0';
+import { layout } from '../src/templates/stage.js?v=f96fb1e0';
+import { dragDrop } from '../src/drag.js?v=f96fb1e0';
+import { checkButton } from '../src/templates/decision.js?v=f96fb1e0';
 
 const W = 1000, H = 300, SPINE = 150;
 // the bones' outer ends (label boxes) and where they meet the spine
@@ -139,6 +139,7 @@ export const fishbone = {
       // Noy, 30 Nov 2026: the right ones stay on their bones, the wrong ones go back to the tray (marked, without their bone)
       wrong.forEach((y) => { takeBack(y); y.b.dataset.back = 'true'; y.b.setAttribute('aria-label', `${y.c.text}. ${ui.feedback.wrongPrefix}`); });
       zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
+      ctx.secondTry();
       sync();
       wrong[0].b.focus(); // the first cause that went back, for the keyboard
     }

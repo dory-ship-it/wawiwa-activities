@@ -1714,32 +1714,9 @@
 
  /* a 44 px tall target; the marker stays the text's height */
 
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
+/* the tries line of a scored screen, the head's top right (the kit's own rules, src/scoreline.js) */
+.w-main > .w-score-line { position: absolute; z-index: 5; top: 28px; right: max(64px, calc((100% - 1152px) / 2)); display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0 12px; border-radius: 999px; background: var(--wl-chip-bg); font: 600 16px/1.2 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; pointer-events: none; }
+.w-main > .w-score-line[hidden] { display: none; }
+.w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }
+/* F5, J1: the line stands on the row of the Show me how button, to its left */
+.w-stage:is([data-template="fishbone"], [data-template="aiFlags"]):not([data-done="true"]):has(.w-main .w-showme:not([hidden])) .w-main > .w-score-line { margin: 20px 182px 0 0; }

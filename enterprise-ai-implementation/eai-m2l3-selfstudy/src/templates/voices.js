@@ -9,9 +9,9 @@
 // Content: people [{ id, name, role, tag: [x, y], head: [x, y] }] (stage px), lines [{ who, text, audio, role,
 // bubble: [x, y], tail, feedback: { correct, wrong } }], roles { <roleId>: label } (two or more; lines[].role names one), nextVoice, pitch { before, mid, after,
 // blanks: [{ id, answer, label }], check, feedback: { correct, wrong } }.
-import { h, reducedMotion } from '../util.js?v=b86ce1dc';
-import { layout } from '../templates/stage.js?v=b86ce1dc';
-import { checkButton } from '../templates/decision.js?v=b86ce1dc';
+import { h, reducedMotion } from '../util.js?v=f96fb1e0';
+import { layout } from '../templates/stage.js?v=f96fb1e0';
+import { checkButton } from '../templates/decision.js?v=f96fb1e0';
 
 // The content positions are points on the meeting photo, measured in a 1280 x 720 window where the photo covers the
 // whole stage. (Noy, 30 Nov 2026: "the ring does not find the speaker again") In a window that is not 16:9 the photo
@@ -123,6 +123,7 @@ export const voices = {
       i = screen.lines.length; paintDots();
       bubble.hidden = true; ring.hidden = true; roles.hidden = true; dots.hidden = true;
       const pc = screen.pitch;
+      if (screen.tracking[1]) ctx.scoreOf?.(screen.tracking[1].id); // (the sentence may be a practice when the lines count)
       const sel = (b) => h('select', { class: 'w-vc-select', 'aria-label': b.label, dataset: { blank: b.id } }, h('option', { value: '' }, b.label), screen.people.map((p) => h('option', { value: p.id }, p.name)));
       const s1 = sel(pc.blanks[0]), s2 = sel(pc.blanks[1]);
       const sentence = h('p', { class: 'w-vc-pitch' }, pc.before, ' ', s1, ' ', pc.mid, ' ', s2, pc.after);
@@ -156,6 +157,7 @@ export const voices = {
 
     // the hand, on arrival: it points at the two choices (it presses nothing)
     if (!ctx.revisit) ctx.ghost({ type: 'choice', steps: () => [{ el: roles, hold: 900 }] });
+    ctx.scoreOf?.(screen.tracking[0].id);
     if (ctx.revisit) { speak(); again(false); ctx.unlockNext({ focus: false }); }
     else { speak(); ctx.need(ui.footer.need.voices); }
     return { unmount() { audio.pause(); window.removeEventListener('resize', measure); placed.clear(); photoBox = null; } };
