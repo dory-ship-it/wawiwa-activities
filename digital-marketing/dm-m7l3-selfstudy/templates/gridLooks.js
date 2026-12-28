@@ -3,10 +3,10 @@
 // opens when all six were seen. Not tracked.
 // Content: context, instruction, lead, profile { initials, name, line, follow, highlights [] }, start { cells, line },
 // looks [{ id, name, line, mini (nine 0/1/2, '' = the circles), cells, covers }]. Look: lesson.css, m7-gl.
-import { h, reducedMotion } from '../src/util.js?v=6c7e4d8d';
-import { glyph } from '../src/icons.js?v=6c7e4d8d';
-import { iphone } from './iphone.js?v=6c7e4d8d';
-import { fillGrid } from './photoGrid.js?v=6c7e4d8d';
+import { h, reducedMotion } from '../src/util.js?v=fc21b1c8';
+import { glyph } from '../src/icons.js?v=fc21b1c8';
+import { iphone } from './iphone.js?v=fc21b1c8';
+import { fillGrid } from './photoGrid.js?v=fc21b1c8';
 
 const mini = (m) => h('span', { class: 'm7-mini', dataset: { kind: m ? 'grid' : 'dots' }, 'aria-hidden': 'true' }, [...(m || '111')].map((x) => h('i', { dataset: { on: x } })));
 
@@ -15,7 +15,7 @@ export const gridLooks = {
     const { screen, ui } = ctx;
     const P = screen.profile, seen = new Set();
     let done = false;
-    const covers = P.highlights.map((t) => h('span', { class: 'm7-hl' }, h('i', {}, t[0]), t));
+    const covers = P.highlights.map((t) => h('span', { class: 'm7-hl' }, h('i', {}, h('span', {}, t[0])), t));
     const hl = h('div', { class: 'm7-hls' }, covers);
     const grid = h('div', { class: 'm7-grid' });
     const phone = iphone('m7-gl-phone', [h('div', { class: 'm7-gl-app' },

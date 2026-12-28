@@ -2393,18 +2393,6 @@
      {
       "src": "assets/img/m7l3/i-run.jpg",
       "position": "50% 30%"
-     },
-     {
-      "src": "assets/img/m7l3/i-gym.jpg",
-      "position": "88% 50%"
-     },
-     {
-      "src": "assets/img/m7l3/i-gym.jpg",
-      "position": "60% 50%"
-     },
-     {
-      "src": "assets/img/m7l3/i-weights.jpg",
-      "position": "0% 90%"
      }
     ]
    },
@@ -2435,8 +2423,8 @@
      "name": "First impression",
      "line": "The picture and the name are the first thing a visitor sees.",
      "at": {
-      "x": 50,
-      "y": 98
+      "x": 44,
+      "y": 92
      }
     },
     {
@@ -2444,8 +2432,8 @@
      "name": "Clear message",
      "line": "Who you are, what you do, and why they should care.",
      "at": {
-      "x": 262,
-      "y": 170
+      "x": 257,
+      "y": 138
      }
     },
     {
@@ -2453,8 +2441,8 @@
      "name": "Keywords",
      "line": "The words people search for. Instagram reads the name, the username and the bio.",
      "at": {
-      "x": 262,
-      "y": 204
+      "x": 257,
+      "y": 182
      }
     },
     {
@@ -2462,8 +2450,8 @@
      "name": "Emojis",
      "line": "A little personality, one for each idea.",
      "at": {
-      "x": 262,
-      "y": 236
+      "x": 257,
+      "y": 226
      }
     },
     {
@@ -2472,8 +2460,8 @@
      "line": "What to do next: visit, message or book. The bio holds up to five links.",
      "more": "Your Module 3 landing page goes first.",
      "at": {
-      "x": 262,
-      "y": 268
+      "x": 257,
+      "y": 270
      }
     },
     {
@@ -2481,8 +2469,8 @@
      "name": "Contact",
      "line": "A button for the way customers reach you: book, order or call.",
      "at": {
-      "x": 262,
-      "y": 302
+      "x": 257,
+      "y": 314
      }
     }
    ],

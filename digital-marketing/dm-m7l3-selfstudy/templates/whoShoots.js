@@ -4,9 +4,9 @@
 // answer: most small businesses need both (slides 48, 49). A choice, never marked right or wrong. Not tracked.
 // Content: instruction, lead, sides [two: { id, pic (iphone.js svg), name, line, like }], photos [{ id, src, position, title,
 // replies { side id: line } }], labels { ask, next, last, count ({i} of {n}) }, keyLine, needLabel. Look: lesson.css, m7-ws.
-import { h, fmt, reducedMotion } from '../src/util.js?v=6c7e4d8d';
-import { img } from './phoneViews.js?v=6c7e4d8d';
-import { svg } from './iphone.js?v=6c7e4d8d';
+import { h, fmt, reducedMotion } from '../src/util.js?v=fc21b1c8';
+import { img } from './phoneViews.js?v=fc21b1c8';
+import { svg } from './iphone.js?v=fc21b1c8';
 
 export const whoShoots = {
   mount(ctx) {

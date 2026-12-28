@@ -42,3 +42,9 @@ Left everywhere: the round icons on the chapter openers (the course's look).
 
 ## 28 Dec 2026, Noy's notes on the whole lesson
 All sixteen fixed in one round (list in BOARD.md, last section), looked at in every state and pressed with a real mouse. Her general notes: a phone looks like a real iPhone; nothing is left over in a tray without a reason; a chosen answer shows at once; the question stands above its answers; nothing static looks pressable; no big empty cards.
+
+### What test:fit still reports, and why it stays (28 Dec 2026)
+- A1 Search and Profile: the last row of photos runs under the app's bottom bar, as a feed does on a phone. Nothing the learner needs is in it.
+- B4: the Reel's picture zooms a little and is clipped by the phone's screen, as a video is. At the second weak moment the caption covers the text on purpose: that is the mistake to fix.
+- C3: the kit's own highlight lines are 40 px high.
+- C2's numbers now have a 44 px press area (the drawn mark is 32 px); D1's letters and B4's text are really hidden until shown.

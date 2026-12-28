@@ -6,11 +6,11 @@
 // Content: instruction, lead, search { label, query, results [{ name, handle, src, position }], hit, missing, found }, profile { label,
 // handle, src, position, photos [], post { src, position } }, parts [{ id, label, now (the line on the profile today), options [{ id, text }],
 // answer, why }], copy { left, left1, need, check }, feedbackCorrect, hint. Look: lesson.css, m7-sf.
-import { h, fmt, reducedMotion } from '../src/util.js?v=6c7e4d8d';
-import { icon } from '../src/icons.js?v=6c7e4d8d';
-import { checkButton } from '../src/templates/decision.js?v=6c7e4d8d';
-import { iphone } from './iphone.js?v=6c7e4d8d';
-import { img } from './phoneViews.js?v=6c7e4d8d';
+import { h, fmt, reducedMotion } from '../src/util.js?v=fc21b1c8';
+import { icon } from '../src/icons.js?v=fc21b1c8';
+import { checkButton } from '../src/templates/decision.js?v=fc21b1c8';
+import { iphone } from './iphone.js?v=fc21b1c8';
+import { img } from './phoneViews.js?v=fc21b1c8';
 
 export const searchFix = {
   mount(ctx) {
