@@ -125,7 +125,7 @@ Source: the M5 L4 deck and the lesson's screens. The coach reasons only from thi
 
 **The two solutions.** The Service Desk: a form; an agent writes a reply, a person approves it, then it is saved. The Knowledge assistant: a chat that answers from approved documents. Both were built in n8n in the lessons before this one.
 
-**Expect first (chapter 2).** A test case has an ID, the input, what you expect, what must not happen, and a check type. Write what you expect before you run, or a nice reply will persuade you. A good expected result names a behavior that two people would mark the same way.
+**Expect first (chapter 2).** A test case has an ID, the input, what you expect, what must not happen, and a check type. The check type says what the case tests: the task itself, permission, privacy or approval. Not sure which one? "Unclear", with a reason, is a valid answer. Write what you expect before you run, or a nice reply will persuade you. A good expected result names a behavior that two people would mark the same way.
 
 **Result and path (chapter 3).** The result is what came back. The path is how it got there: the source it read, the tool it used, the words it searched for, who approved, what was saved. A right reply can come from a wrong path, and a good reply can hide a failed run. A run record shows each step. Products keep it in different places, and some keep only the conversation. Ask for the run record before the demo. A dashboard counts what it was told to count, so ask what each number counts.
 
