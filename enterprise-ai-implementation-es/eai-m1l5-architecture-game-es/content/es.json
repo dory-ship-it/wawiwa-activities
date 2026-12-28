@@ -1,0 +1,169 @@
+{
+ "_note": "All words of the game. 'reqs', 'miss', 'debrief', 'fails', 'layers', 'questions', 'verdict' and 'ui.rule' carry the live game's words (dashes became colons); {click} is the control verb. 'hints', 'status.src', 'fresh' and the second opening line are ours.",
+ "ui": {
+  "title": "Las siete capas",
+  "loading": "Preparando el tablero",
+  "intro": [
+   "Una solución de IA tiene siete capas, y el modelo es solo una caja de siete.",
+   "Construye tu arquitectura y luego recórrela en cinco fallas.",
+   "Ten a la mano tu mapa de proceso de la Lección 4: es tu capa de proceso de negocio."
+  ],
+  "start": "Empezar a construir",
+  "keys": "Haz clic en una capa, o camina con las flechas y presiona Espacio.",
+  "drag": "Arrastra aquí para moverte",
+  "paused": "En pausa",
+  "resume": "Seguir construyendo",
+  "sound": "Sonido",
+  "full": "Abrir en pantalla completa",
+  "run": "EJECUTAR",
+  "undo": "Deshacer",
+  "na": "N/A",
+  "gate": "APROBACIÓN HUMANA",
+  "rule": "Un escenario se supera solo si colocaste la ruta de falla correspondiente (o, para información sensible, un punto de aprobación).",
+  "oq": "Preguntas para interesados",
+  "own": "O escribe la tuya",
+  "pin": "Fijar",
+  "yours": "Tu arquitectura",
+  "theRun": "La simulación",
+  "saved": "Nada se guarda. Antes de salir, toma una captura de pantalla de esta tarjeta y de tu tablero.",
+  "back": "Volver al tablero y corregir",
+  "over": "Empezar de nuevo",
+  "skip": "Saltar el recorrido",
+  "space": "Espacio",
+  "close": "Cerrar",
+  "debrief": "Retroalimentación",
+  "verbs": [
+   "haz clic en",
+   "toca"
+  ]
+ },
+ "tools": [
+  "Capas",
+  "Flecha",
+  "Aprobación",
+  "Etiqueta",
+  "Ruta de falla",
+  "Preguntas"
+ ],
+ "hints": [
+  "{click} una base para agregar una capa",
+  "{click} el origen y luego el destino",
+  "{click} el número de una flecha o un bloque",
+  "{click} una fuente para cambiar su nivel",
+  "Elige un tipo y {click} el bloque que lo atiende",
+  ""
+ ],
+ "layers": [
+  "Usuarios e interfaces",
+  "Proceso de negocio",
+  "Fuentes de datos",
+  "Fuentes de conocimiento",
+  "Recuperación y anclaje en fuentes",
+  "Modelo",
+  "Prompt e instrucciones del sistema"
+ ],
+ "fails": [
+  [
+   "source-down",
+   "Fuente no disponible"
+  ],
+  [
+   "sensitive",
+   "Información sensible"
+  ],
+  [
+   "ungrounded",
+   "Respuesta sin fuente"
+  ],
+  [
+   "system-down",
+   "Sistema no disponible"
+  ],
+  [
+   "out-of-scope",
+   "Fuera de alcance"
+  ]
+ ],
+ "sens": [
+  "pública",
+  "interna",
+  "confidencial",
+  "restringida"
+ ],
+ "questions": [
+  "¿Quién es dueño de la base de conocimiento?",
+  "¿Cuál es el costo real de un error?",
+  "¿Se almacena o se registra, y por cuánto tiempo?",
+  "¿Cruza los límites de la organización?"
+ ],
+ "reqs": [
+  "Las 7 capas colocadas o marcadas como N/A",
+  "Al menos 5 flechas numeradas de flujo de datos",
+  "Al menos 1 punto de aprobación humana",
+  "Al menos 1 ruta de falla (de preferencia 3)",
+  "Etiqueta de sensibilidad en cada fuente de datos y de conocimiento",
+  "Al menos 1 pregunta abierta escrita"
+ ],
+ "miss": {
+  "layers": "Falta: capa {l}",
+  "arrows": "{n} de 5 dibujadas.",
+  "gate": "Todavía no hay ningún punto de aprobación.",
+  "fail": "Todavía no hay rutas de falla.",
+  "src": "Primero agrega tus capas de fuentes.",
+  "tag": "Sin etiqueta: capa {l}",
+  "q": "Fija una en el tablero de interesados."
+ },
+ "status": {
+  "src": "Ahora {click} el destino",
+  "wrongTag": "Las etiquetas de sensibilidad van en Fuentes de datos o en Fuentes de conocimiento.",
+  "almost": "Ya casi: coloca al menos dos bloques, dibuja una flecha entre ellos y luego ejecuta."
+ },
+ "debrief": [
+  [
+   "El modelo es solo una caja de siete.",
+   "Tomaste en cuenta todas las capas: el modelo es solo un componente entre siete.",
+   "Hay capas sin colocar ni marcar como N/A. En la Lección 5: una arquitectura que solo muestra el modelo no es una arquitectura."
+  ],
+  [
+   "Cada flecha es una pregunta.",
+   "Dibujaste {n} flechas. Cada una es una pregunta que hay que hacer: ¿qué datos circulan por aquí, quién los ve, qué puede salir mal?",
+   "No dibujaste flechas: sin flujos no hay nada que cuestionar."
+  ],
+  [
+   "Al menos un punto de aprobación humana.",
+   "Una persona aprueba antes de que haya impacto: esto es lo que hace que el diseño sea seguro para la organización.",
+   "Sin aprobación humana, el sistema puede actuar sobre los usuarios sin que nadie intervenga."
+  ],
+  [
+   "Las rutas de falla son obligatorias.",
+   "Planeaste {n} rutas de falla: las fallas se diseñan, no se espera que no ocurran.",
+   "Solo {n} ruta(s) de falla; la Lección 5 pide las tres principales: fuente no disponible, información sensible y respuesta sin fuente.",
+   "No hay ninguna ruta de falla: todos los escenarios llegarán al usuario sin filtro."
+  ],
+  [
+   "Sensibilidad de los datos.",
+   "Cada fuente tiene una etiqueta de sensibilidad, así que los controles pueden seguir a los datos.",
+   "Hay fuentes sin etiqueta: no puedes proteger datos que no has clasificado."
+  ],
+  [
+   "Preguntas abiertas.",
+   "Sales de la Lección 5 con preguntas reales para las partes interesadas: ese es el objetivo del canvas.",
+   "No escribiste ninguna; tanta certeza tan pronto es una señal de alerta."
+  ]
+ ],
+ "verdict": {
+  "ok": "{t} se desvió a una persona.",
+  "bad": "{t} no tenía control ni ruta de falla.",
+  "badH": "Llegó al usuario:"
+ },
+ "fresh": {
+  "predict": "Mira tu tablero. ¿Qué va a pasar?",
+  "holds": "Mi diseño lo detiene",
+  "breaks": "Le llega al usuario",
+  "right": "Lo anticipaste",
+  "wrong": "No era lo que esperabas",
+  "score": "Anticipaste {n} de 5",
+  "next": "Siguiente falla",
+  "end": "Ver la retroalimentación"
+ }
+}
