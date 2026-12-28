@@ -2954,15 +2954,12 @@ a.w-btn { text-decoration: none; }
 /* a decision beside a person (scene): the photo card and the question card one height */
 .w-main[data-frame="panel"][data-layout="decision-scene"] > .w-body:has(> .w-body-aside) { align-items: stretch; }
 .w-main[data-frame="panel"][data-layout="decision-scene"] > .w-body:has(> .w-body-aside) > .w-sheet { align-self: stretch; box-sizing: border-box; display: flex; flex-direction: column; justify-content: safe center; }
-/* the practice mark (screen.notScored) */
-.w-notscored { flex: none; display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px; border-radius: 999px; background: var(--wl-chip-bg); font: 600 19.2px/1.2 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; } /* the size of a head's action line, full ink: never small print */
-/* kit 0.3.36 (INT-23): the score line, "Counts · 2 tries" (src/scoreline.js): one fixed place on every
-   graded screen, the head's top right, on the ground: it takes no room, so no layout moves. The "Practice, not scored" mark
-   is the same line. "Show me how" stands under it; a heading that would run under it wraps */
-.w-main > .w-score-line { position: absolute; z-index: 5; top: 28px; right: max(64px, calc((100% - 1152px) / 2)); min-height: 28px; margin: 0; pointer-events: none; }
+/* kit 0.3.36, 0.3.37 (INT-23): the score line, "Try 1 of 2" (src/scoreline.js): one fixed place on every scored screen, the head's
+   top right, on the ground: it takes no room, so no layout moves. Small, quiet and still (Noy, 28 Dec 2026). "Show me how" stands
+   under it; a heading that would run under it wraps */
+.w-main > .w-score-line { position: absolute; z-index: 5; top: 28px; right: max(64px, calc((100% - 1152px) / 2)); display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0 12px; border-radius: 999px; background: var(--wl-chip-bg); font: 600 16px/1.2 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; pointer-events: none; }
 .w-main > .w-score-line[hidden] { display: none; }
-.w-main:has(> .w-score-line:not([hidden])) .w-head > .w-head-tools:not(:empty) { margin-top: 32px; } /* (32 + the button's 48 = a head of two lines: it keeps its height) */
-.w-main[data-score-tight="true"] .w-head .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }
+.w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }
 /* a goal the learner has opened (kit 0.3.36) */
 .w-goal-num { position: relative; }
 .w-goal-tick { display: none; position: absolute; right: 0; top: 0; width: 16px; height: 16px; place-items: center; border-radius: 50%; background: var(--wl-teal-ink); color: var(--wl-white); }

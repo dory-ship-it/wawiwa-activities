@@ -1,7 +1,7 @@
 // DM M8 L8: the states of every screen (the kit's tools/test-fit.mjs, check-overflow.mjs and shots.mjs read this list through
 // tools/states.mjs). STATES: [screen id, state name, async (page) => {}], each from a fresh ?reset=1&screen=ID load. The
 // first state of a screen is its arrival. Helpers: tools/state-helpers.mjs.
-import { click, sleep, shift, pick } from '../tools/state-helpers.mjs';
+import { click, sleep, shift, pick, pick2, deck } from '../tools/state-helpers.mjs';
 
 const chk = async (p) => { await click(p, '[data-action="check"]:not([disabled])'); await sleep(500); };
 export const doors = async (p, ids) => { for (const id of ids) { await click(p, `[data-move="${id}"]:not([disabled])`); await sleep(750); } };
@@ -18,6 +18,27 @@ export const judge = async (p, vs) => { for (const [i, v] of vs.entries()) if (v
 const by = (id) => async (p) => { await click(p, `.l8-bd-tab[data-id="${id}"]`); await sleep(500); };
 const G = 'good', B = 'pushy';
 
+const all = async (p, sel, ms = 60) => { const n = await p.$$eval(sel, (x) => x.length); for (let i = 0; i < n; i++) { await p.evaluate((s, k) => document.querySelectorAll(s)[k].click(), sel, i); await sleep(ms); } await sleep(600); };
+const to = async (p, v) => { await p.evaluate((x) => { const r = document.querySelector('.l8-range'); r.value = x; r.dispatchEvent(new Event('input', { bubbles: true })); }, String(v)); await sleep(500); };
+export const WAY = ['currency', 'create', 'group', 'different', 'job'], TRAP = ['page', 'campaigns', 'campaign', 'new', 'company'];
+export const walkTo = async (p, n, last) => { for (let k = 0; k < n; k++) { await click(p, `.l8-cw-spot[data-id="${WAY[k]}"]`); await sleep(80); await click(p, '[data-action="nextStep"]'); await sleep(80); } if (last) await click(p, `.l8-cw-spot[data-id="${last}"]`); await sleep(350); };
+export const TAGWAY = ['insight', 'gtm', 'pid', 'field', 'on'], TAGTRAP = ['conv', 'self', 'go', 'type', 'off'];
+export const tagTo = async (p, n, last) => { for (let k = 0; k < n; k++) { await click(p, `.l8-cw-spot[data-id="${TAGWAY[k]}"]`); await sleep(80); await click(p, '[data-action="nextStep"]'); await sleep(80); } if (last) await click(p, `.l8-cw-spot[data-id="${last}"]`); await sleep(350); };
+export const fillForm = async (p, vs) => { for (const [i, v] of vs.entries()) if (v) await click(p, `.l8-fo-row[data-n="${i + 1}"] [data-v="${v}"]:not([disabled])`); await sleep(200); };
+const sw = async (p, ids) => { for (const id of ids) await click(p, `.l8-os-sw[data-id="${id}"]`); await click(p, '[data-action="run"]'); await sleep(300); };
+const plain = (id) => [id, 'arrival', shift];
+const MORE = [plain('O1'), plain('O2'), plain('O3'), ['O3', 'filled', async (p) => { await click(p, '[data-action="fill"]'); await sleep(500); }], ['O3', 'sent', async (p) => { await click(p, '[data-action="fill"]'); await click(p, '[data-action="send"]'); await sleep(500); }], plain('O4'),
+  ...['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'V1', 'V2', 'WB1', 'WB2', 'WB3', 'WB4', 'CL', 'HS', 'R', 'END'].map(plain),
+  plain('A1'), ...[1, 2, 3, 4].map((n) => ['A1', 'worth ' + n, (p) => to(p, n)]), plain('A2'), ...['a', 'b', 'c'].map((x) => ['A2', 'reply ' + x, async (p) => { await pick2(p, x); await sleep(500); }]), plain('A3'), ['A3', 'both turned', (p) => all(p, '.l8-tp-card .l8-btn')],
+  plain('B1'), ['B1', 'split', async (p) => { await click(p, '[data-action="add"]'); await sleep(700); }], plain('B2'), ['B2', 'question', (p) => all(p, '.w-tile', 120)], ['B2', 'wrong', async (p) => { await all(p, '.w-tile', 120); await click(p, '.w-tile[data-n="5"]'); await chk(p); }], ['B2', 'right', async (p) => { await all(p, '.w-tile', 120); await click(p, '.w-tile[data-n="6"]'); await chk(p); }],
+  plain('B3'), ...WAY.flatMap((w, k) => [['B3', `screen ${k + 1} wrong`, (p) => walkTo(p, k, TRAP[k])], ['B3', `screen ${k + 1} right`, (p) => walkTo(p, k, w)]]), plain('B4'), ...['a', 'b', 'c'].map((x) => ['B4', 'answer ' + x, async (p) => { await pick(p, x); await sleep(500); }]),
+  plain('C1'), ['C1', 'right', async (p) => { await deck(p, ['demo', 'company', 'edu', 'job', 'int']); await chk(p); }], ['C1', 'second check wrong', async (p) => { await deck(p, ['job', 'int', 'edu', 'job', 'int']); await chk(p); }], plain('C3'), ...[1, 3, 4, 5, 6, 7].map((n) => ['C3', n + ' filters', async (p) => { for (let i = 0; i < n; i++) { await p.evaluate((k) => document.querySelectorAll('.l8-ff-chip')[k].click(), i); await sleep(40); } await sleep(750); }]), plain('C4'), ['C4', 'wrong', (p) => walkTo(p, 0, 'ret')], ['C4', 'found', (p) => walkTo(p, 0, 'look')], plain('C6'), ...['a', 'b', 'c'].map((x) => ['C6', 'round 1 ' + x, async (p) => { await pick(p, x); await sleep(500); }]),
+  plain('C7'), ['C7', 'all', (p) => all(p, '.w-ot-open', 150)], plain('E0'), ['E0', 'all', (p) => all(p, '.w-ot-open', 150)], plain('F0'), ...TAGWAY.flatMap((w, k) => [['F0', `screen ${k + 1} wrong`, (p) => tagTo(p, k, TAGTRAP[k])], ['F0', `screen ${k + 1} right`, (p) => tagTo(p, k, w)]]),
+  plain('D2'), ['D2', 'right', async (p) => { await fillForm(p, ['event', 'document', 'message', 'follower']); await chk(p); }], ['D2', 'first check wrong', async (p) => { await fillForm(p, ['event', 'follower', 'message', 'document']); await chk(p); }], plain('E1'), ...['cap', 'man'].map((x) => ['E1', x, async (p) => { await click(p, `.l8-bs-tab[data-id="${x}"]`); await sleep(1300); }]), ['E1', 'all', async (p) => { await all(p, '.l8-bs-tab'); await sleep(900); }], plain('E2'), ...['intro', 'creative', 'cta'].map((x) => ['E2', x, async (p) => { await click(p, `.l8-ap-part[data-id="${x}"]`); await sleep(300); }]), ['E2', 'all', (p) => all(p, '.l8-ap-part')],
+  plain('E4'), ['E4', 'one change', (p) => sw(p, ['picture'])], ['E4', 'three changes', (p) => sw(p, ['picture', 'headline', 'button'])], ['E4', 'both runs', async (p) => { await sw(p, ['picture']); await sw(p, ['headline']); }],
+  plain('F1'), ['F1', 'first check wrong', async (p) => { await fillForm(p, ['b', 'a', 'a', 'a']); await chk(p); }], ['F1', 'second check wrong', async (p) => { await fillForm(p, ['b', 'a', 'a', 'a']); await chk(p); await fillForm(p, [null, null, 'b', 'b']); await chk(p); }], ['F1', 'right', async (p) => { await fillForm(p, ['b', 'a', 'c', 'b']); await chk(p); }],
+  plain('F3'), ...['a', 'b', 'c'].map((x) => ['F3', 'round 1 ' + x, async (p) => { await pick(p, x); await sleep(500); }]), plain('P1'), ...['main', 'no'].map((x) => ['P1', x, async (p) => { await click(p, `[data-id="${x}"]`); await sleep(500); }])];
+
 // the demo hand stops at the learner's first press (pointerdown), as with a real mouse
 // STATES_PART=2/5 runs every fifth state from the second: long checks split into parts that run side by side
 const [part, of] = (process.env.STATES_PART || '1/1').split('/').map(Number);
@@ -28,5 +49,6 @@ export const STATES = real([
   ['D1', 'arrival', shift], ...[1, 2, 3, 5, 8, 11].map((n) => ['D1', n === 11 ? 'all' : `${n} placed`, (p) => ads(p, n)]),
   ['E3', 'arrival', shift], ['E3', 'half', (p) => judge(p, [B, G])], ['E3', 'first check wrong', async (p) => { await judge(p, [B, B, G, G]); await chk(p); }], ['E3', 'second check wrong', async (p) => { await judge(p, [B, B, G, G]); await chk(p); await judge(p, [null, B, null, G]); await chk(p); }], ['E3', 'right', async (p) => { await judge(p, [B, G, G, B]); await chk(p); }],
   ['E5', 'arrival', shift], ...['a', 'b', 'c', 'd'].map((x) => ['E5', 'answer ' + x, async (p) => { await pick(p, x); await sleep(500); }]),
+  ...MORE,
   ['F2', 'arrival', shift], ['F2', 'size', by('size')], ['F2', 'function', by('fn')], ['F2', 'seniority', by('level')],
 ]);

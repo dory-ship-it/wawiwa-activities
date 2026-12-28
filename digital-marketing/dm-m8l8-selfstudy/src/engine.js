@@ -9,50 +9,50 @@
 // screen of every chapter in order, nothing is tracked or saved (no SCORM calls, no localStorage
 // writes; the state lives in memory and starts empty), and a slim review toolbar (src/review/) shows
 // the screen's id, template, chapter and word count. Works with ?screen=ID.
-import { h, fmt, chapterNo, resolveChapterRefs, mergeDefaults } from './util.js?v=e80c63b7';
-import { createZones } from './zones.js?v=e80c63b7';
-import { createMenu, openDialog } from './menu.js?v=e80c63b7';
-import { initTooltips, applyTerms } from './tooltip.js?v=e80c63b7';
-import { loadState, saveState, clearState, emptyState, decode } from './state.js?v=e80c63b7';
-import { decision } from './templates/decision.js?v=e80c63b7';
-import { input } from './templates/input.js?v=e80c63b7';
-import { sortDeck } from './templates/sortdeck.js?v=e80c63b7';
-import { bpmn } from './templates/bpmn.js?v=e80c63b7';
-import { flags } from './templates/flags.js?v=e80c63b7';
-import { explorer } from './templates/explorer.js?v=e80c63b7';
-import { video } from './templates/video.js?v=e80c63b7';
-import { handoff } from './templates/handoff.js?v=e80c63b7';
-import { check } from './templates/check.js?v=e80c63b7';
-import { result } from './templates/result.js?v=e80c63b7';
-import { end } from './templates/end.js?v=e80c63b7';
-import { title, moduleMap, goals, warmup, opener, deliverable, concept, keyParts, keyColumns } from './templates/intro.js?v=e80c63b7';
-import { createGhost, stopGhost } from './ghost.js?v=e80c63b7';
-import { createTracking } from './tracking/index.js?v=e80c63b7';
-import { describe } from './tracking/describe.js?v=e80c63b7';
-import { createCoach } from './coach/coach.js?v=e80c63b7';
-import { LEVELS, JOURNEYS, tally, levelAt, variantOf } from './adapt.js?v=e80c63b7';
-import { bring, workbookStop, questionTiles, questionCards, dimensionMap, goalCards, closing } from './templates/dm.js?v=e80c63b7';
-import { checklist, revealTable, quiz, client, stages, builder, caseFile, twoCols, podcast, poll, funnelCalc, dataTable, infographic, homeStop, call } from './templates/dm2.js?v=e80c63b7';
+import { h, fmt, chapterNo, resolveChapterRefs, mergeDefaults } from './util.js?v=9acb0f6f';
+import { createZones } from './zones.js?v=9acb0f6f';
+import { createMenu, openDialog } from './menu.js?v=9acb0f6f';
+import { initTooltips, applyTerms } from './tooltip.js?v=9acb0f6f';
+import { loadState, saveState, clearState, emptyState, decode } from './state.js?v=9acb0f6f';
+import { decision } from './templates/decision.js?v=9acb0f6f';
+import { input } from './templates/input.js?v=9acb0f6f';
+import { sortDeck } from './templates/sortdeck.js?v=9acb0f6f';
+import { bpmn } from './templates/bpmn.js?v=9acb0f6f';
+import { flags } from './templates/flags.js?v=9acb0f6f';
+import { explorer } from './templates/explorer.js?v=9acb0f6f';
+import { video } from './templates/video.js?v=9acb0f6f';
+import { handoff } from './templates/handoff.js?v=9acb0f6f';
+import { check } from './templates/check.js?v=9acb0f6f';
+import { result } from './templates/result.js?v=9acb0f6f';
+import { end } from './templates/end.js?v=9acb0f6f';
+import { title, moduleMap, goals, warmup, opener, deliverable, concept, keyParts, keyColumns } from './templates/intro.js?v=9acb0f6f';
+import { createGhost, stopGhost } from './ghost.js?v=9acb0f6f';
+import { createTracking } from './tracking/index.js?v=9acb0f6f';
+import { describe } from './tracking/describe.js?v=9acb0f6f';
+import { createCoach } from './coach/coach.js?v=9acb0f6f';
+import { LEVELS, JOURNEYS, tally, levelAt, variantOf } from './adapt.js?v=9acb0f6f';
+import { bring, workbookStop, questionTiles, questionCards, dimensionMap, goalCards, closing } from './templates/dm.js?v=9acb0f6f';
+import { checklist, revealTable, quiz, client, stages, builder, caseFile, twoCols, podcast, poll, funnelCalc, dataTable, infographic, homeStop, call } from './templates/dm2.js?v=9acb0f6f';
 // kit 0.2.9: four types first built for EAI M2 L3 (CATALOG.md: highlight, spotCard, voices, gauge)
-import { highlight } from './templates/highlight.js?v=e80c63b7';
-import { spotCard } from './templates/spotcard.js?v=e80c63b7';
-import { voices } from './templates/voices.js?v=e80c63b7';
-import { gauge } from './templates/gauge.js?v=e80c63b7';
+import { highlight } from './templates/highlight.js?v=9acb0f6f';
+import { spotCard } from './templates/spotcard.js?v=9acb0f6f';
+import { voices } from './templates/voices.js?v=9acb0f6f';
+import { gauge } from './templates/gauge.js?v=9acb0f6f';
 // kit 0.2.10: the podcast stage (CATALOG.md: podcastStage)
-import { podcastStage } from './templates/podcastStage.js?v=e80c63b7';
+import { podcastStage } from './templates/podcastStage.js?v=9acb0f6f';
 // kit 0.2.11: the reveal game (CATALOG.md: revealGame)
-import { revealGame } from './templates/revealGame.js?v=e80c63b7';
+import { revealGame } from './templates/revealGame.js?v=9acb0f6f';
 // kit 0.3.7: the table that opens, new look (CATALOG.md: openTable)
-import { openTable } from './templates/openTable.js?v=e80c63b7';
+import { openTable } from './templates/openTable.js?v=9acb0f6f';
 // kit 0.3.10: the learner's case card (CATALOG.md: caseCard; CRK-21)
-import { caseCard } from './templates/caseCard.js?v=e80c63b7';
-import { loadConfig, cfg } from './config.js?v=e80c63b7';
-import { shell } from './templates/stage.js?v=e80c63b7';
-import { registerWords } from './review/words.js?v=e80c63b7';
-import { createSfx } from './sfx.js?v=e80c63b7';
-import { chapterMinutes } from './estimate.js?v=e80c63b7';
-import { stepOf } from './steps.js?v=e80c63b7';
-import { showScore } from './scoreline.js?v=e80c63b7';
+import { caseCard } from './templates/caseCard.js?v=9acb0f6f';
+import { loadConfig, cfg } from './config.js?v=9acb0f6f';
+import { shell } from './templates/stage.js?v=9acb0f6f';
+import { registerWords } from './review/words.js?v=9acb0f6f';
+import { createSfx } from './sfx.js?v=9acb0f6f';
+import { chapterMinutes } from './estimate.js?v=9acb0f6f';
+import { stepOf } from './steps.js?v=9acb0f6f';
+import { showScore } from './scoreline.js?v=9acb0f6f';
 
 const STAGE_W = 1280, STAGE_H = 720;
 // kit 0.3.9: where each course's cover photo is framed on the title screen (the approved DM M2 L2 and EAI M2 L3 titles)
@@ -298,7 +298,7 @@ class Lesson {
       // The toolbar is a dynamic import: src/review/ stays out of the SCORM package (no toolbar there).
       const jump = q.get('screen');
       this.go(jump && this.screens[jump] ? jump : this.order[0]);
-      import('./review/toolbar.js?v=e80c63b7').then((m) => { this.toolbar = m.createToolbar(this); this.toolbar.show(this.current); }).catch(() => {});
+      import('./review/toolbar.js?v=9acb0f6f').then((m) => { this.toolbar = m.createToolbar(this); this.toolbar.show(this.current); }).catch(() => {});
       return;
     }
     if (q.get('reset') === '1') { clearState(); this.state = emptyState(); }
@@ -395,9 +395,11 @@ class Lesson {
       need: (line) => { if (!this.review && this.zones.nextBtn.dataset.locked === 'true') this.zones.setNeed(line); },
       answer: (a) => this.answer(id, a),
       firstAnswer: (trackingId) => this.firstAnswer(trackingId),
-      // kit 0.3.36 (INT-23): the score line after a first wrong Check says "One try left" (src/scoreline.js)
-      triesLeft: () => this.scoreLine?.left(),
-      scoreOf: (trackingId) => this.scoreLine?.only(trackingId), // (a second part of the screen, its own interaction)
+      // kit 0.3.37 (INT-23): the score line, "Try 1 of 2" (src/scoreline.js). secondTry(): the first Check was wrong, the second
+      // try starts now (triesLeft: its name in 0.3.36). scoreOf(trackingId): the screen moved on to this interaction (null: none)
+      secondTry: () => this.scoreLine?.second(),
+      triesLeft: () => this.scoreLine?.second(),
+      scoreOf: (trackingId) => { this.scoreItem = trackingId; this.scoreLine?.item(trackingId); },
       store: { get: (key) => this.state.f[key] ?? '', set: (key, value) => { this.state.f[key] = value; } },
       // small per-screen flags kept in suspend data (handoff opened / back, checkbox, chosen chip, ...)
       flags: { get: (key) => this.state.g[id]?.[key], set: (key, value) => { (this.state.g[id] ||= {})[key] = value; this.persist(); } },
@@ -426,9 +428,12 @@ class Lesson {
     // kit 0.3.0: the one frame for a lesson's own templates (src/templates/stage.js shell): ctx.shell({ head, body, aside,
     // panel, feedback, extra })
     ctx.shell = (opts) => shell(ctx, opts);
+    this.scoreItem = undefined;
     this.mounted = tpl.mount(ctx);
-    // kit 0.3.36 (INT-23): does this screen count, and how many tries (src/scoreline.js); gone once it is answered
-    if (!ctx.revisit) { const on = new Set(this.scoredIds()); this.scoreLine = showScore({ zones: this.zones, screen, ui: this.ui, counts: (t) => on.has(t), own: OWN_TYPES.has(screen.template) }); }
+    // kit 0.3.36 (INT-23): which try a scored screen is on (src/scoreline.js); _t in the screen's flags = the tries used
+    const on = new Set(this.scoredIds());
+    this.scoreLine = showScore({ zones: this.zones, screen, ui: this.ui, counts: (t) => on.has(t), own: OWN_TYPES.has(screen.template), revisit: ctx.revisit, item: this.scoreItem,
+      first: (t) => this.firstAnswer(t), saved: this.state.g[id]?._t, save: (t) => { (this.state.g[id] ||= {})._t = t; } });
     // FX8 (Noy, 8 Nov 2026: "go back to my design in Artifacts"): the FX7 composer is retired; every screen
     // is laid out by its template on its scene, as in the boards (L4 Screens Intro to Ch2, planning/fx8-board)
     // the screen id is for tests and the review tools only: no stylesheet may use it (tools/check.mjs). A
@@ -610,6 +615,7 @@ class Lesson {
       this.tracking.emit({ kind: 'answer', trackingId, type, response, result, latencyMs, correctResponse, scored: !!meta?.scored,
         lms: !this.lmsSkip.has(trackingId), report: describe(this.view(screenId), trackingId, { type, response, correctResponse }, this.ui) });
       this.persist();
+      if (screenId === this.current) this.scoreLine?.answered(); // (scoreTries "first": the line goes away)
       return 'answer';
     }
     const attempt = (this.state.x[trackingId] || 1) + 1;
@@ -739,19 +745,18 @@ class Lesson {
   // never re-reported to SCORM).
   complete(id) {
     if (!this.state.d.includes(id)) this.state.d.push(id);
-    if (id === this.current) this.scoreLine?.done();
+    if (id === this.current) this.scoreLine?.finish(); // (keeps the try that was used: src/scoreline.js)
     this.persist();
     this.renderBar();
   }
 
-  // A completed chapter opens at its first screen; the chapter in progress opens where the learner is.
+  // A completed chapter opens at its first screen; a chapter in progress opens at the first screen still to do in it.
   goChapter(n) {
     const c = this.chapters.find((x) => x.n === n);
     if (!c || !c.screens.length) return;
     if (this.review) { this.go(c.screens[0]); return; }
-    const fi = this.frontierIndex();
-    const here = fi < this.slice.length && c.screens.includes(this.slice[fi]) ? this.slice[fi] : c.screens[0];
-    this.go(here);
+    const ids = this.lessonScreens(c), done = this.doneSet();
+    this.go(ids.find((id) => !done.has(id)) || ids[0]);
   }
 
   startOver() {
@@ -793,11 +798,18 @@ class Lesson {
     return i < 0 ? this.slice.length : i;
   }
 
-  chapterStatus(c, done, frontierChapter) {
-    if (!c.inSlice || !c.screens.length) return 'notInPilot';
-    if (c.screens.every((id) => done.has(id)) || done.has(c.screens[c.screens.length - 1])) return 'done';
-    if (c.id === frontierChapter) return 'current';
-    return 'locked';
+  // the chapter's screens that this lesson shows (a chapter may list one that is out of the lesson: nobody can finish it)
+  lessonScreens(c) { return c.screens.filter((id) => this.slice.includes(id)); }
+
+  // kit 0.3.37: a chapter is done only when every screen of it is done (doneSet: what a personal path skipped counts as done).
+  // It was done with its last screen alone, while frontierIndex() still found an earlier one to do: done and current at once.
+  // A learner whose saved progress has such a gap (a newer version added a screen) keeps every chapter they had reached open:
+  // reached = the screen after the furthest one done, which is the frontier itself when there is no gap
+  chapterStatus(c, done, reached) {
+    const ids = this.lessonScreens(c);
+    if (!c.inSlice || !ids.length) return 'notInPilot';
+    if (ids.every((id) => done.has(id))) return 'done';
+    return this.slice.indexOf(ids[0]) <= reached ? 'current' : 'locked';
   }
 
   progress() {
@@ -806,8 +818,9 @@ class Lesson {
     const frontierChapter = fi < this.slice.length ? this.screens[this.slice[fi]].chapter : null;
     const minutesDone = [...done].reduce((sum, id) => sum + (this.screens[id]?.minutes || 0), 0);
     const percent = Math.min(100, Math.round((100 * minutesDone) / this.totalMinutes));
+    const reached = this.slice.reduce((last, id, i) => (done.has(id) ? i + 1 : last), 0);
     const chapters = this.chapters.map((c) => {
-      const status = this.chapterStatus(c, done, frontierChapter);
+      const status = this.chapterStatus(c, done, reached);
       // review mode: every chapter with screens opens from the menu
       return { c, status, clickable: this.review ? c.screens.length > 0 : status === 'done' || status === 'current' };
     });
@@ -861,7 +874,7 @@ class Lesson {
         const now = '';
         const min = c.screens.length ? chapterMinutes(c, this.screens) : 0;
         return {
-          n: c.n, no: chapterNo(this.content, c.id), title: c.title, status, clickable, current: c.id === p.frontierChapter, here, now,
+          n: c.n, no: chapterNo(this.content, c.id), title: c.title, status, clickable, current: status === 'current', here, now,
           minutes: min ? fmt(m.minutes, { n: min }) : '',
           label: fmt(m.chapterLabel, { title: c.title, status: this.ui.rail.status[status] }) + (min ? ', ' + fmt(m.minutesLabel, { n: min }) : '') + (here ? ', ' + m.here + (now ? ', ' + now : '') : ''),
         };

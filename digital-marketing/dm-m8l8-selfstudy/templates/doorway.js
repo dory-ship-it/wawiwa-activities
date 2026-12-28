@@ -4,8 +4,8 @@
 // Content: doors [{ name, values }], people [{ img, name, note, has: { door name: value } }], moves [{ id, label, done, door,
 // value, add }], lines { "size": line, "size,software": line } (by the order of presses), labels { out, in, or, and }, keyLine.
 // Look: lesson.css, l8-dw.
-import { h, reducedMotion } from '../src/util.js?v=e80c63b7';
-import { spot } from './hand.js?v=e80c63b7';
+import { h, reducedMotion } from '../src/util.js?v=9acb0f6f';
+import { spot } from './hand.js?v=9acb0f6f';
 
 export const doorway = {
   mount(ctx) {

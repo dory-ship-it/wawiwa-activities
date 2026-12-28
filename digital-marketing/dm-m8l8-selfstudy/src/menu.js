@@ -1,7 +1,7 @@
 // The chapters menu (createMenu, below) and the in-page dialog used for Help, the Start over confirm
 // and the resume prompt (never window.confirm).
-import { h, trapTab, focusables } from './util.js?v=e80c63b7';
-import { glyph } from './icons.js?v=e80c63b7';
+import { h, trapTab, focusables } from './util.js?v=9acb0f6f';
+import { glyph } from './icons.js?v=9acb0f6f';
 
 // In-page modal dialog. actions: [{ id, label, primary, cancel, onClick(close) }].
 // body: optional extra node under the text. inert: elements made inert while open. Returns { close, root }.
@@ -74,7 +74,7 @@ export function createMenu(stage, content, { zones, getMenu, onChapter, onStartO
     list.replaceChildren(...model.chapters.map((c) => h('li', {},
       // kit 0.3.1: the chapter being viewed (c.here) is marked: a turquoise edge, "You are here" and the step being viewed.
       // kit 0.3.37 (Noy, 28 Dec 2026: "if I am on one chapter, why is another one marked too?"): only it is aria-current; the
-      // furthest chapter reached (c.current) is an open row like the others, its label says "in progress", its number disc has
+      // chapter in progress (c.current) is an open row like the others, its label says "in progress", its number disc has
       // a teal edge (data-reached)
       h('button', { class: 'w-chapter', type: 'button', dataset: { status: c.status, chapter: String(c.n), ...(c.here ? { here: 'true' } : c.current ? { reached: 'true' } : {}) }, 'aria-label': c.label,
         'aria-current': c.here ? 'location' : null, 'aria-disabled': c.clickable ? null : 'true',

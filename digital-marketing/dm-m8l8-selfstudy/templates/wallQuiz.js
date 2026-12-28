@@ -3,10 +3,10 @@
 // and pictures only (CRK-03).
 // Content: wall { cols, rows, open [cols, rows], click [cols, rows], alt, legend [{ kind, text }] }, options [{ id, label, correct,
 // feedback }], verdictWrong, keyLine, hint, needLabel. Look: lesson.css, l8-wq.
-import { h } from '../src/util.js?v=e80c63b7';
-import { letter } from '../src/tracking/index.js?v=e80c63b7';
-import { arrowNav, paintAnswer } from '../src/templates/stage.js?v=e80c63b7';
-import { checkButton } from '../src/templates/decision.js?v=e80c63b7';
+import { h } from '../src/util.js?v=9acb0f6f';
+import { letter } from '../src/tracking/index.js?v=9acb0f6f';
+import { arrowNav, paintAnswer } from '../src/templates/stage.js?v=9acb0f6f';
+import { checkButton } from '../src/templates/decision.js?v=9acb0f6f';
 
 export const wallQuiz = {
   mount(ctx) {

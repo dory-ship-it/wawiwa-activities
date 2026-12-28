@@ -4,7 +4,7 @@ import puppeteer from 'puppeteer-core';
 import { chromePath } from '../tools/lib.mjs';
 import { startServer } from '../tools/serve.mjs';
 import { sleep } from '../tools/state-helpers.mjs';
-import { OUT, FIX } from './states.mjs';
+import { OUT, FIX, WAY, TRAP, TAGWAY, TAGTRAP } from './states.mjs';
 
 const server = await startServer(0), base = `http://127.0.0.1:${server.address().port}/index.html`;
 const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true, args: ['--no-first-run', '--mute-audio'] });
@@ -18,6 +18,22 @@ const plays = {
   E3: [async (t) => { for (const [n, v] of [[1, 'pushy'], [2, 'good'], [3, 'good'], [4, 'pushy']]) await t(`.l8-tf-post[data-n="${n}"] [data-v="${v}"]`); await t('[data-action="check"]'); },
     async (t) => { for (const n of [1, 2, 3, 4]) await t(`.l8-tf-post[data-n="${n}"] [data-v="good"]`); await t('[data-action="check"]'); await t('.l8-tf-post[data-n="1"] [data-v="pushy"]'); await t('.l8-tf-post[data-n="4"] [data-v="good"]'); await t('[data-action="check"]'); }],
   E5: [async (t) => { await t('.w-opt[data-id="c"]'); await t('[data-action="check"]'); }, async (t) => { await t('.w-opt[data-id="a"]'); await t('[data-action="check"]'); }],
+  O3: [async (t) => { await t('[data-action="fill"]'); await t('[data-action="send"]'); }],
+  A1: [async (t, p) => { await t('.l8-range'); await p.keyboard.press('Home'); for (let i = 0; i < 4; i++) { await p.keyboard.press('ArrowRight'); await sleep(150); } }],
+  A3: [async (t) => { await t('.l8-tp-card:nth-child(1) .l8-btn'); await t('.l8-tp-card:nth-child(2) .l8-btn'); }],
+  B1: [async (t) => { await t('[data-action="add"]'); }],
+  B3: [async (t) => { for (const [k, w] of WAY.entries()) { await t(`.l8-cw-spot[data-id="${TRAP[k]}"]`); await t(`.l8-cw-spot[data-id="${w}"]`); if (k < 4) await t('[data-action="nextStep"]'); } }],
+  F0: [async (t) => { for (const [k, w] of TAGWAY.entries()) { await t(`.l8-cw-spot[data-id="${TAGTRAP[k]}"]`); await t(`.l8-cw-spot[data-id="${w}"]`); if (k < 4) await t('[data-action="nextStep"]'); } }],
+  E0: [async (t) => { for (const n of [1, 2, 3]) await t(`.w-ot-open[data-col="b${n}"]`); }],
+  C7: [async (t) => { for (let n = 1; n <= 7; n++) await t(`.w-ot-open[data-col="d${n}"]`); }],
+  C3: [async (t) => { for (let i = 1; i <= 7; i++) await t(`.l8-ff-chip:nth-child(${i})`); }],
+  C4: [async (t) => { await t('.l8-cw-spot[data-id="list"]'); await t('.l8-cw-spot[data-id="look"]'); }],
+  E1: [async (t) => { for (const x of ['cap', 'man']) await t(`.l8-bs-tab[data-id="${x}"]`); }],
+  E2: [async (t) => { for (const x of ['intro', 'creative', 'headline', 'description', 'cta']) await t(`.l8-ap-part[data-id="${x}"]`); }],
+  E4: [async (t) => { await t('.l8-os-sw[data-id="button"]'); await t('[data-action="run"]'); await t('.l8-os-sw[data-id="headline"]'); await t('[data-action="run"]'); }],
+  D2: [async (t) => { for (const [n, v] of [[1, 'event'], [2, 'document'], [3, 'message'], [4, 'follower']]) await t(`.l8-fo-row[data-n="${n}"] [data-v="${v}"]`); await t('[data-action="check"]'); }],
+  F1: [async (t) => { for (const [n, v] of [[1, 'b'], [2, 'a'], [3, 'c'], [4, 'b']]) await t(`.l8-fo-row[data-n="${n}"] [data-v="${v}"]`); await t('[data-action="check"]'); },
+    async (t) => { for (const n of [1, 2, 3, 4]) await t(`.l8-fo-row[data-n="${n}"] [data-v="a"]`); await t('[data-action="check"]'); for (const n of [1, 3, 4]) await t(`.l8-fo-row[data-n="${n}"] [data-v="c"]`); await t('[data-action="check"]'); }],
   F2: [async (t) => { await t('.l8-bd-tab[data-id="size"]'); await t('.l8-bd-tab[data-id="fn"]'); await t('.l8-bd-tab[data-id="level"]'); }],
 };
 await Promise.all(Object.entries(plays).filter(([id]) => !only.length || only.includes(id)).flatMap(([id, ways]) => ways.map(async (play, w) => {
@@ -32,7 +48,7 @@ await Promise.all(Object.entries(plays).filter(([id]) => !only.length || only.in
     if (typeof at === 'string') { bad.push(`${name}: ${sel} ${at}`); return; }
     await p.mouse.click(...at); await sleep(700);
   };
-  await play(press); await sleep(700);
+  await play(press, p); await sleep(700);
   if (!(await nextOpen(p))) bad.push(`${name}: Next is still locked at the end`);
   console.log(name, 'ends with:', await lead(p));
 })));

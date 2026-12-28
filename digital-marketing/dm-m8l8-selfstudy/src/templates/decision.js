@@ -37,12 +37,12 @@
 //                     steps: three takeaway cards (any one), then the homework line with Open homework
 //                     (new tab), Download my lesson record and Finish lesson.
 // State is never colour alone: a check or cross mark with a label, the verdict word in the strip.
-import { h, fmt, resolveLink } from '../util.js?v=e80c63b7';
-import { glyph, icon } from '../icons.js?v=e80c63b7';
-import { attachTip } from '../tooltip.js?v=e80c63b7';
-import { letter } from '../tracking/index.js?v=e80c63b7';
-import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=e80c63b7';
-import { targetSteps } from '../ghost.js?v=e80c63b7';
+import { h, fmt, resolveLink } from '../util.js?v=9acb0f6f';
+import { glyph, icon } from '../icons.js?v=9acb0f6f';
+import { attachTip } from '../tooltip.js?v=9acb0f6f';
+import { letter } from '../tracking/index.js?v=9acb0f6f';
+import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=9acb0f6f';
+import { targetSteps } from '../ghost.js?v=9acb0f6f';
 
 const isStage = (screen) => screen.variant === 'single' && screen.stage?.top?.kind === 'character';
 const isCase = (screen) => screen.variant === 'single' && screen.scene === 'stage' && !isStage(screen);
@@ -311,6 +311,7 @@ function rowQuestion(ctx, btns, list, { trackingId, isRight, feedbackOf, onRight
   const { ui, zones } = ctx;
   const max = ctx.revisit ? 0 : 1; // FX5 (Noy): one try on a choice question, then the right answer and why
   let solved = false, chosen = -1, tries = 0, pick = -1;
+  ctx.scoreOf?.(trackingId());
   const show = (i) => btns.forEach((b, j) => paint(b, j === i ? (isRight(list[i]) ? 'correct' : 'wrong') : '', ui));
   const unpress = () => btns.forEach((b) => b.removeAttribute('aria-pressed'));
   const solve = (i, focus) => { solved = true; chosen = i; unpress(); show(i); lock(btns); zones.setTool(); onChoose(i, true); onRight(i, focus, false); };
@@ -358,7 +359,7 @@ function rowQuestion(ctx, btns, list, { trackingId, isRight, feedbackOf, onRight
   return {
     solve,
     replay,
-    reset() { solved = false; chosen = -1; tries = 0; if (max) zones.setAttempts(1, max); unpress(); btns.forEach((b) => { paint(b, '', ui); b.removeAttribute('aria-disabled'); }); if (!ctx.revisit) arm(); },
+    reset() { ctx.scoreOf?.(trackingId()); solved = false; chosen = -1; tries = 0; if (max) zones.setAttempts(1, max); unpress(); btns.forEach((b) => { paint(b, '', ui); b.removeAttribute('aria-disabled'); }); if (!ctx.revisit) arm(); },
   };
 }
 
@@ -866,7 +867,7 @@ function fields(ctx) {
       return;
     }
     zones.setAttempts(tries + 1, max);
-    ctx.triesLeft?.();
+    ctx.secondTry?.();
     // kit 0.2.3 (Noy, 30 Nov 2026: "the right answers stay, the mistakes go back to their place"): the right rows
     // stay and lock; the wrong rows are emptied, with no red mark left (FX4 kept it); Check locks until each has a
     // card again, and the strip says what to do (nothing says which card belongs where)

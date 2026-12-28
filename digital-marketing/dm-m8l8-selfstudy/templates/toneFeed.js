@@ -3,9 +3,9 @@
 // right ones and gives the others back; at the end the reader answers every ad. One graded matching.
 // Content: cards [{ n, by, tone, text, column: good or pushy, reply }], promoted, says { good, pushy, right, shown }, retry, final { lead,
 // leadShown }, needLabel. Look: lesson.css, l8-tf.
-import { h } from '../src/util.js?v=e80c63b7';
-import { glyph } from '../src/icons.js?v=e80c63b7';
-import { checkButton } from '../src/templates/decision.js?v=e80c63b7';
+import { h } from '../src/util.js?v=9acb0f6f';
+import { glyph } from '../src/icons.js?v=9acb0f6f';
+import { checkButton } from '../src/templates/decision.js?v=9acb0f6f';
 
 const NS = 'http://www.w3.org/2000/svg';
 const thumb = () => {
@@ -49,7 +49,7 @@ export const toneFeed = {
       if (wrong.length && checks < 2) {
         P.filter((p) => !wrong.includes(p.n)).forEach((p) => { kept.add(p.n); tag(p.n, true); });
         wrong.forEach((n) => { delete set[n]; });
-        ctx.triesLeft?.(); say(screen.retry); paint(); return;
+        ctx.secondTry?.(); say(screen.retry); paint(); return;
       }
       finish(wrong, true);
     }

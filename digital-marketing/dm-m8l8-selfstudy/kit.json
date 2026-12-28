@@ -1,5 +1,5 @@
 {
-  "$comment": "DM M8 L8 self-study lesson (LinkedIn Ads) on the shared self-study kit (_selfstudy-kit). Own templates: sketches of 28 Dec 2026 (planning/BOARD.md).",
+  "$comment": "DM M8 L8 self-study lesson (LinkedIn Ads) on the shared self-study kit (_selfstudy-kit). Own templates: planning/BOARD.md.",
   "kit": "0.3.37",
   "profile": "dm",
   "id": "dm-m8l8-selfstudy",
@@ -13,12 +13,29 @@
     "course": "dm",
     "lesson": "m8l8"
   },
+  "coach": {
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m8l8-coach/",
+    "caseKeys": []
+  },
+  "review": {
+    "coachScreen": "O2"
+  },
   "templates": [
     "templates/doorway.js",
     "templates/slippedIn.js",
     "templates/pageFill.js",
     "templates/toneFeed.js",
     "templates/wallQuiz.js",
-    "templates/breakDown.js"
+    "templates/breakDown.js",
+    "templates/thirdDraft.js",
+    "templates/worthSlider.js",
+    "templates/turnPair.js",
+    "templates/treeSplit.js",
+    "templates/captureWalk.js",
+    "templates/filterFall.js",
+    "templates/bidSettings.js",
+    "templates/adParts.js",
+    "templates/oneSwitch.js",
+    "templates/formFill.js"
   ]
 }

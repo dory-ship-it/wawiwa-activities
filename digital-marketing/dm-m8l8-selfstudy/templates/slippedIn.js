@@ -5,8 +5,8 @@
 // how { instruction, lead }, fixes [{ id, label, boxes (after the change), reply, right }], done { instruction, lead, stopped } }],
 // labels { settings, round, next, and, or, not, lost }, keyLine. `has` holds every value the person's profile matches; the rules
 // are checked by planning/_content.mjs. Look: lesson.css, l8-sl.
-import { h, fmt, reducedMotion } from '../src/util.js?v=e80c63b7';
-import { spot } from './hand.js?v=e80c63b7';
+import { h, fmt, reducedMotion } from '../src/util.js?v=9acb0f6f';
+import { spot } from './hand.js?v=9acb0f6f';
 
 const hits = (p, b) => b.values.some((v) => p.has.includes(v));
 const getsIn = (p, boxes) => boxes.every((b) => (b.not ? !hits(p, b) : hits(p, b)));

@@ -215,7 +215,8 @@
           "path": "../digital-marketing/dm-m7l3-selfstudy/", "content": "content/m7l3.json", "materials": "dm" },
         { "id": "m8l1", "module": 8, "lesson": 1, "title": "Paid Social Foundations", "status": "ongoing",
           "path": "../digital-marketing/dm-m8l1-selfstudy/", "content": "content/m8l1.json", "materials": "dm" },
-        { "id": "m8l8", "module": 8, "lesson": 8, "title": "LinkedIn Ads", "status": "ongoing", "materials": "dm" }
+        { "id": "m8l8", "module": 8, "lesson": 8, "title": "LinkedIn Ads", "status": "ongoing",
+          "path": "../digital-marketing/dm-m8l8-selfstudy/", "content": "content/m8l8.json", "materials": "dm" }
       ]
     }
   ]
