@@ -1,0 +1,34 @@
+{
+  "$comment": "EAI M6 L1 self-study (Testing Checklists, Evaluation Workflows & Governance Models) on the shared self-study kit.",
+  "kit": "0.3.37",
+  "profile": "eai",
+  "id": "eai-m6l1-selfstudy",
+  "scormId": "eai-m6l1-selfstudy",
+  "code": "M6L1",
+  "content": "content/m6l1.json",
+  "storageKey": "wawiwa.eai.m6l1.selfstudy",
+  "idPrefix": "M6L1_",
+  "port": 8171,
+  "hub": {
+    "course": "eai",
+    "lesson": "m6l1"
+  },
+  "coach": {
+    "url": "",
+    "caseKeys": [
+      "M6L1_AGENT",
+      "M6L1_CAN",
+      "M6L1_MODEL",
+      "M6L1_OPS",
+      "M6L1_ITQ",
+      "M6L1_DESK"
+    ]
+  },
+  "review": {
+    "coachScreen": "O2"
+  },
+  "templates": [
+    "templates/m6l1.js",
+    "templates/m6l1b.js"
+  ]
+}

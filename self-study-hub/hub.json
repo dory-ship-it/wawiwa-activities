@@ -142,6 +142,7 @@
             ["Module 5 folder", "folder", "17VXYHD_wPQbeKvp7O3ElEDXXxksB5HsC"]
           ] },
         { "id": "m6l1", "module": 6, "lesson": 1, "title": "Testing Checklists, Evaluation Workflows & Governance Models", "status": "ongoing",
+          "path": "../enterprise-ai-implementation/eai-m6l1-selfstudy/", "content": "content/m6l1.json",
           "materials": [
             ["Deck", "slides", "1OWF7W1ZNYej9YjOcBubP309ptGq96iZGE3NivmxCkZs"],
             ["Source deck v2.2 (Hebrew)", "file", "1YW-MLG65Q_KrY0eDrytblovFskct_ILD"],
