@@ -8,7 +8,7 @@ Where it stands: STOP 1 approved by Noy. The whole lesson is built (43 screens, 
 
 ## Next
 0. Noy's notes on the whole lesson (28 Dec) are in: iPhone frame on every phone (A1, D1, F4, G1), C1, E1, E2 and E4 rebuilt, E3 sharp, the hand on D2, the word "Counts" gone (kit 0.3.37 is synced; it writes the tries and the map's Today / Next / Later). The phone frame is DM M7 L3's. Waiting for her look.
-1. V1 has a new version with an iPhone in the feed scene: `film-work\dm-m8l1\v1c\work\render\v1c-iphone.mp4` (same sound and times). NOT in the lesson or on Vimeo until she says yes.
+1. V1 has a new version with an iPhone in the feed scene: `film-work\dm-m8l1\v1c\work\render\v1c-iphone.mp4` (same sound and times). Noy decided on 28 Dec to keep the current film (V1 on Vimeo stays); do not offer it again.
 2. The coach page is rebuilt with new notes for A1, C1, E1, E4. The local mp4 files stay until Noy says yes to deleting them.
 3. The LMS upload waits for the whole module. Propose "done" to Noy; never set it alone.
 
