@@ -4,9 +4,9 @@ Lesson: "Testing Checklists, Evaluation Workflows & Governance Models". One less
 
 ## Where it stands
 - STOP 1 passed on 28 Dec 2026 (the plan).
-- **STOP 2 shown to Noy on 28 Dec 2026, their answer is not in yet.** The new structures are built on real content: O3 + F5 (Friday, then Monday), A4 (night shift game), B4 + B5 (comic, two endings), C3 (the lab), E4 (four people), F1 (committee). What they saw: planning/show/new-screens-1.jpg and -2.jpg, and the lesson itself.
+- **STOP 2 passed on 28 Dec 2026** (Noy: approved, continue; no notes). The new structures are built on real content: O3 + F5 (Friday, then Monday), A4 (night shift game), B4 + B5 (comic, two endings), C3 (the lab), E4 (four people), F1 (committee). What they saw: planning/show/new-screens-1.jpg and -2.jpg, and the lesson itself.
 - Built: 17 of 40 screens: O1 O2 O3 | W1 A4 | W2 B4 B5 | W3 C3 | W5 E4 | W6 F1 F5 R1 END.
-- Left, 23 screens of known structures (may be built before the answer): O4 | A1 A2V A3 A5 | B1 B2 B3 BP | C1 C2 | W4 D0 D1 D2 D3 | E2 E3 E5 E6 | WB1 WB2 HS. BP joins only with the real podcast; A2V may use the plain poster until the film is ready.
+- Left, 23 screens of known structures: O4 | A1 A2V A3 A5 | B1 B2 B3 BP | C1 C2 | W4 D0 D1 D2 D3 | E2 E3 E5 E6 | WB1 WB2 HS. BP joins only with the real podcast; A2V may use the plain poster until the film is ready.
 - Then: film (A2V), podcast (BP: one short yes on Clara and Marcus' voices first), tests, live coach on, STOP 3.
 
 ## Read, in this order
