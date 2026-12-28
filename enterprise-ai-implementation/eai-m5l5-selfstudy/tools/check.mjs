@@ -564,7 +564,7 @@ for (const s of content.screens.filter((x) => x.template === 'caseCard')) {
 // types first built for DM M2 L2 (src/templates/dm.js, dm2.js) are styled in profiles/dm.css only; on another profile
 // they show unstyled. Warn, with the screens, until the type gets that profile's look.
 {
-  const DM_ONLY = ['bring', 'workbookStop', 'questionTiles', 'questionCards', 'dimensionMap', 'goalCards', 'closing', 'checklist', 'revealTable', 'quiz', 'client', 'stages', 'builder', 'caseFile', 'twoCols', 'podcast', 'poll', 'funnelCalc', 'dataTable', 'infographic', 'homeStop', 'call'];
+  const DM_ONLY = ['bring', 'questionTiles', 'questionCards', 'dimensionMap', 'goalCards', 'closing', 'checklist', 'revealTable', 'quiz', 'client', 'stages', 'builder', 'caseFile', 'twoCols', 'podcast', 'poll', 'funnelCalc', 'dataTable', 'infographic', 'call']; // (kit 0.3.37: workbookStop and homeStop are in the base)
   const own = new Set((KIT.templates || []).flatMap((p) => existsSync(join(ROOT, p)) ? [...read(join(ROOT, p)).matchAll(/export const (\w+)\s*=/g)].map((m) => m[1]) : []));
   const off = KIT.profile === 'dm' ? [] : content.screens.filter((s) => DM_ONLY.includes(s.template) && !own.has(s.template)).map((s) => `${s.id} (${s.template})`);
   off.length ? console.log(`  WARNING LAY-33 types styled only for Digital Marketing, used on the ${KIT.profile} profile (they show unstyled): ${off.join(', ')}`)

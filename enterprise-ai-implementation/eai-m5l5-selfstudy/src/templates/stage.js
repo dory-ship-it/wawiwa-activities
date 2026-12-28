@@ -10,8 +10,8 @@
 //                multi-select), and paint() for their selected / correct / wrong states
 //   showMe       the "Show me" outline button with the hand
 // Each template builds its own layout inside zones.main from these parts; layout() names it.
-import { h, nextId } from '../util.js?v=33b2c0c8';
-import { glyph } from '../icons.js?v=33b2c0c8';
+import { h, nextId } from '../util.js?v=207629c9';
+import { glyph } from '../icons.js?v=207629c9';
 
 // layout(ctx, name, ...children): set main's layout and fill it
 export function layout(ctx, name, ...children) {
@@ -31,7 +31,7 @@ export function head(ctx, { eyebrow = null, icon = 'learn', eyebrowClass = 'w-ey
   return h('header', { class: ('w-head w-focus-head ' + className).trim() },
     h('div', { class: 'w-head-text' }, pill, context ? h('p', { class: 'w-context' }, context) : null, ctx.zones.instruction,
       action ? h('p', { class: 'w-head-action' }, action) : null),
-    // (kit 0.3.36: the "Practice, not scored" mark of screen.notScored is the engine's score line now, src/scoreline.js)
+    // (the "Practice, not scored" mark of screen.notScored is gone: kit 0.3.37, src/scoreline.js)
     h('div', { class: 'w-head-tools' }, flat(tools)));
 }
 

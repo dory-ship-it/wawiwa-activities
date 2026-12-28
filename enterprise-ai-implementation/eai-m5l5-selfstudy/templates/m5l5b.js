@@ -1,12 +1,11 @@
 // EAI M5 L5: the rest of the lesson's own screens (plan approved by Noy, 27 Dec 2026). One way for every interaction: guide() in m5l5.js.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=33b2c0c8';
-import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=33b2c0c8';
+import { h, reducedMotion } from '../src/util.js?v=207629c9';
+import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=207629c9';
 
 const got = (ctx, k) => (ctx.store.get(k) || '').trim();
 const abc = (i) => 'abcdefghij'[i];
 const keep = (ctx, key, trackingId, t) => { ctx.store.set(key, t); if (!ctx.revisit) ctx.answer({ trackingId, response: t.slice(0, 250) || '-', result: 'neutral' }); };
-const outLink = (ctx, S) => `<a class="u-btn u-main" href="${esc(ctx.content.links[S.link])}" target="_blank" rel="noopener noreferrer" data-action="open">${esc(S.open)}<span class="w-sr-only"> (${esc(ctx.ui.newTabNote)})</span></a>`;
 const copyText = (t, btn, done) => {
   const ok = () => { const was = btn.textContent; btn.textContent = done; setTimeout(() => { if (btn.isConnected) btn.textContent = was; }, 1800); };
   const old = () => { const a = h('textarea', { class: 'w-sr-only' }); a.value = t; document.body.append(a); a.select(); try { document.execCommand('copy'); } catch { /* no clipboard */ } a.remove(); ok(); };
@@ -257,15 +256,6 @@ export const markNotes = base((s) => [s.notesTitle, s.lines.slice(0, 6).map((l) 
   };
   acts(body, { m: (v, x) => { if (ctx.revisit) return; const l = N[+v]; if (l.row !== R[st.n].id) { G.say(l.no || S.no, 'no'); shake(x); return; } st.n += 1; save(); G.say(R[st.n - 1].yes, 'yes'); paint(true); $(body, '.mk-n button:not([aria-disabled="true"])')?.focus({ preventScroll: true }); } });
   paint(false);
-});
-
-/* ---------------------------------------------------------------- E3, F4 goOut (to Dor's pages) ---------------------- */
-export const goOut = base((s) => [s.steps.map((x) => [x.name, x.text]), s.time, s.open, s.note], (ctx) => {
-  const S = ctx.screen, body = el(`<div class="u u-go"><section class="go-l"><ol>${S.steps.map((x, i) => `<li><b>${i + 1}</b><p><strong>${esc(x.name)}</strong>${esc(x.text)}</p></li>`).join('')}</ol></section><section class="go-r"><img src="${esc(S.pic)}" alt=""><div><p>${esc(S.time)}</p>${S.copy ? b('copy', '', esc(S.copy.label), 'u-btn u-main') : ''}${outLink(ctx, S)}<small>${esc(S.note)}</small></div></section></div>`); stage(ctx, 'goOut', body);
-  const G = guide(ctx, body); G.strip.remove(); const link = $(body, 'a'), copy = $(body, '[data-do="copy"]'), opened = () => ctx.revisit || ctx.flags.get('o'), turn = (on) => { if (!copy) return; copy.classList.toggle('u-main', !on); link.classList.toggle('u-main', on); }; turn(!!opened());
-  acts(body, { copy: (v, x) => { copyText(S.copy.parts.map((p) => `${p.label}: ${got(ctx, p.store) || S.copy.none}`).join('\n'), x, S.copy.done); turn(true); if (!opened()) G.now(S.openLead, link); } });
-  link.addEventListener('click', () => { ctx.flags.set('o', 1); turn(true); G.end(S.done); });
-  if (opened()) G.end(S.done); else G.now(S.lead, copy || link);
 });
 
 /* ---------------------------------------------------------------- E5 defend (the coach takes the partner's seat) ------ */

@@ -78,7 +78,7 @@
    "yes": "Yes",
    "startLesson": "Start the lesson",
    "showMe": "Show me how",
-   "openWorkbook": "Open the home practice",
+   "openWorkbook": "Open the practice page",
    "explore": "Explore",
    "done": "Done",
    "canAnswer": "I can answer",
@@ -462,9 +462,6 @@
   },
   "record": {
    "empty": "Not written yet"
-  },
-  "score": {
-   "counts": ""
   }
  },
  "links": {
@@ -3574,7 +3571,7 @@
   {
    "id": "E3",
    "chapter": "ch5",
-   "template": "goOut",
+   "template": "workbookStop",
    "step": {
     "verb": "Practice",
     "icon": "hand"
@@ -3585,41 +3582,37 @@
    },
    "hint": "Start with the rows you have numbers for.",
    "tracking": [],
-   "ghost": {
-    "type": "open",
-    "auto": true
-   },
    "ground": {
-    "kind": "dots"
+    "kind": "darkblur"
    },
-   "photo": false,
+   "photo": {
+    "src": "assets/img/ch5.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img-src",
+    "place": "left-middle"
+   },
+   "minutes": 50,
    "instruction": "Now fill in your own matrix",
-   "lead": "Click Open the practice page. Do its three steps, then come back here.",
-   "done": "Come back when you know which option you prefer.",
-   "link": "practice",
-   "open": "Open the practice page",
-   "pic": "assets/img/ch5.jpg",
-   "time": "Steps 1 to 3, about 50 minutes",
-   "note": "No custom build yet? “Unclear, because I have not built one” is the right answer.",
-   "steps": [
-    {
-     "name": "Four actions",
-     "text": "How far may the agent go, and why"
-    },
-    {
-     "name": "Evidence sheet",
-     "text": "What you saw, and what you still don’t know"
-    },
-    {
-     "name": "Decision Matrix",
-     "text": "Seven rows and four options. Then your route: adopt and configure, automate, or build"
-    }
-   ],
-   "need": "Open the practice page",
-   "words": {
-    "max": 80,
-    "why": "three steps to do outside the lesson"
+   "line": "Do steps 1 to 3, about 50 minutes. No custom build yet? “Unclear, because I have not built one” is a right answer.",
+   "image": {
+    "src": "assets/img/class-practice-page.png",
+    "alt": "The class practice page of this lesson.",
+    "temp": false,
+    "position": "0% 0%",
+    "source": "Screenshot of eai-m5l5-class (its top), 28 Dec 2026",
+    "prompt": null
    },
+   "handoff": {
+    "activity": "eai-m5l5-class",
+    "href": "@links.practice",
+    "newTab": true,
+    "rel": "noopener noreferrer"
+   },
+   "openLabel": "Open the practice page",
+   "openFeedback": "The page is open in a new tab. Come back when you know which option you prefer.",
+   "again": "Closed the tab?",
    "sources": [
     "M5 L5 deck slides 16 to 21",
     "Class practice page eai-m5l5-class"
@@ -4155,83 +4148,57 @@
   {
    "id": "F4",
    "chapter": "ch6",
-   "template": "goOut",
+   "template": "homeStop",
    "step": {
     "verb": "Homework",
     "icon": "file-check"
    },
    "coach": {
     "kind": "own",
-    "tip": "Copy your lines first, so you don’t write them twice."
+    "tip": "Paste the lines you copied from your inventory card, so you don’t write them twice."
    },
-   "hint": "Copy your lines first, so you don’t write them twice.",
+   "hint": "Paste the lines you copied from your inventory card, so you don’t write them twice.",
    "tracking": [],
-   "ghost": {
-    "type": "open",
-    "auto": true
-   },
    "ground": {
-    "kind": "dots"
+    "kind": "darkblur"
    },
-   "photo": false,
+   "photo": {
+    "src": "assets/img/ch6.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img-src",
+    "place": "left-middle"
+   },
+   "locked": "homeStop",
+   "minutes": 2,
    "instruction": "Finish your decision at home",
-   "lead": "Click Copy my lines.",
-   "openLead": "Open the home practice. Paste the first three lines in part 1 and the last three in part 2.",
-   "done": "Your lines go into the home practice. Bring it to the next lesson.",
-   "link": "homework",
-   "open": "Open the home practice",
-   "pic": "assets/img/ch6.jpg",
-   "time": "About an hour",
-   "note": "You need it for the next lesson.",
-   "copy": {
-    "label": "Copy my lines",
-    "done": "Copied",
-    "none": "not written yet",
-    "parts": [
-     {
-      "label": "My choice",
-      "store": "M5L5_ROUTE"
-     },
-     {
-      "label": "The simpler option I looked at",
-      "store": "M5L5_SIMPLER"
-     },
-     {
-      "label": "Why I still chose this one",
-      "store": "M5L5_WHY"
-     },
-     {
-      "label": "Owner",
-      "store": "M5L5_I1"
-     },
-     {
-      "label": "Purpose and measure",
-      "store": "M5L5_I2"
-     },
-     {
-      "label": "Who pays",
-      "store": "M5L5_I3"
-     }
-    ]
-   },
    "steps": [
-    {
-     "name": "Your recommendation",
-     "text": "Finish your matrix. Then the option you chose, and the simpler one"
-    },
-    {
-     "name": "Your inventory card",
-     "text": "All nine lines. Three are ready"
-    },
-    {
-     "name": "Ten test cases",
-     "text": "The set you started in Lesson 4"
-    }
+    "Finish your Decision Matrix.",
+    "Write your recommendation, and the simpler option you looked at.",
+    "Fill in all nine lines of the inventory card. Three are ready.",
+    "Complete your ten test cases from Lesson 4."
    ],
-   "need": "Open the home practice",
+   "keyLine": "Bring your ten test cases to Lesson 6.",
+   "image": {
+    "src": "assets/img/home-practice-page.png",
+    "alt": "The home practice page of this lesson.",
+    "temp": false,
+    "position": "0% 0%",
+    "source": "Screenshot of eai-m5l5-home (its top), 28 Dec 2026",
+    "prompt": null
+   },
+   "handoff": {
+    "activity": "eai-m5l5-home",
+    "href": "@links.homework",
+    "newTab": true,
+    "rel": "noopener noreferrer"
+   },
+   "openLabel": "Open the home practice",
+   "openFeedback": "The page is open in a new tab. Paste the lines you copied, and finish the rest there.",
    "words": {
-    "max": 85,
-    "why": "three things to finish at home"
+    "max": 80,
+    "why": "four things to finish, and what to bring"
    },
    "sources": [
     "M5 L5 deck slide 28",

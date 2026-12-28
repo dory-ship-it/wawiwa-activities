@@ -2,9 +2,9 @@
 // One way for every interaction, the family of M4 L5 and M5 L4: guide() below. At every moment one line says what to do now,
 // one thing glows, and the strip at the foot says what happened and holds the button that goes on.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=33b2c0c8';
-import { frame } from '../src/templates/stage.js?v=33b2c0c8';
-import { icon } from '../src/icons.js?v=33b2c0c8';
+import { h, reducedMotion } from '../src/util.js?v=207629c9';
+import { frame } from '../src/templates/stage.js?v=207629c9';
+import { icon } from '../src/icons.js?v=207629c9';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L4) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -17,7 +17,6 @@ const ground = (screen) => ({ kind: screen?.ground?.kind || 'dots' });
 const base = (words, mount) => ({ scene: () => 'focus', ground, words: (s, tools) => words(s, tools).flat(3).filter((x) => typeof x === 'string' && x), mount });
 const stage = (ctx, name, body) => {
   const f = frame(ctx, name, { kind: 'stage', head: { action: ctx.screen.lead || ' ' }, body, feedback: null });
-  if (ctx.screen.scoreNote) $(f.main, '.w-head-tools')?.append(h('span', { class: 'u-count' }, ctx.screen.scoreNote));
   return f;
 };
 const ic = (name, size = 24, cls = '') => icon(name, { size, className: cls }).outerHTML; // the kit's own icons

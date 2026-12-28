@@ -18,15 +18,16 @@
 //   funnelCalc   (S28)  the slide's four-stage funnel, counted backwards from the sales the learner sets.
 //   dataTable    (S30)  the slide's report table; three rounds answered by clicking a row.
 //   infographic  (S32)  research blocks left, plan elements right, connector lines between them.
-//   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
+//   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab). For every course
+//                       (kit 0.3.37, its look in src/base.css).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=33b2c0c8';
-import { glyph, icon } from '../icons.js?v=33b2c0c8';
-import { letter } from '../tracking/index.js?v=33b2c0c8';
-import { layout, picture, arrowNav, placedSide } from './stage.js?v=33b2c0c8';
-import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=33b2c0c8';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=33b2c0c8';
+import { h, fmt, resolveLink } from '../util.js?v=207629c9';
+import { glyph, icon } from '../icons.js?v=207629c9';
+import { letter } from '../tracking/index.js?v=207629c9';
+import { layout, picture, arrowNav, placedSide } from './stage.js?v=207629c9';
+import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=207629c9';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=207629c9';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -78,6 +79,7 @@ function optionList(ctx, options, name) {
 //   list: an option list (optionList's shape); text(o, right): the feedback line; onAnswer(i): the learner's answer
 function graded(ctx, { options, trackingId, list, was = null, text = (o) => o.feedback, onAnswer = () => {}, next = null }) {
   const { ui, zones } = ctx;
+  ctx.scoreOf?.(trackingId);
   const label = h('span', {});
   const check = btn('w-btn w-btn-action d2-check', 'check', glyph('g-lock', { size: 20.48, className: 'w-btn-lock' }), label);
   const foot = h('div', { class: 'd2-foot' }, check);
@@ -833,13 +835,13 @@ export const homeStop = {
   mount(ctx) {
     const { screen, ui, zones, content } = ctx;
     const open = h('a', { class: 'w-btn w-btn-primary d-wb-open', href: resolveLink(content, screen.handoff.href), target: '_blank', rel: screen.handoff.rel, dataset: { action: 'open' } },
-      h('span', {}, ui.buttons.openHomework), icon('external-link', { size: 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')'));
+      h('span', {}, screen.openLabel || ui.buttons.openHomework), icon('external-link', { size: 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')'));
     const steps = screen.steps.map((s, i) => h('li', {}, h('span', { class: 'd2-home-n', 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, s)));
     dmFrame(ctx, 'dm2-home', { head: false, band: false, body: body('home', h('section', { class: 'd2-panel d2-home' },
       h('figure', { class: 'd2-home-shot' }, picture(screen.image, 'd-wb-img')),
-      h('div', { class: 'd2-home-body' }, h('p', { class: 'd-eyebrow' }, screen.eyebrow), zones.instruction, h('ol', { class: 'd2-home-steps' }, steps), screen.keyLine ? keyLine(screen.keyLine, 'd-keyline-s') : null, // (kit 0.3.18: no key line, no stray turquoise rule; Noy, DM M4 L1 HS)
+      h('div', { class: 'd2-home-body' }, screen.eyebrow ? h('p', { class: 'd-eyebrow' }, screen.eyebrow) : null, zones.instruction, h('ol', { class: 'd2-home-steps' }, steps), screen.keyLine ? keyLine(screen.keyLine, 'd-keyline-s') : null, // (kit 0.3.18: no key line, no stray turquoise rule; Noy, DM M4 L1 HS)
         // (kit 0.3.1: the notice after Open sits in the foot row, in place of the line beside the button: the panel keeps its height)
-        h('div', { class: 'd2-home-foot' }, open, h('p', { class: 'd2-small' }, screen.line), bandIn(ctx))))) });
+        h('div', { class: 'd2-home-foot' }, open, screen.line ? h('p', { class: 'd2-small' }, screen.line) : null, bandIn(ctx))))) });
     zones.setFeedback({ state: 'hint', text: '' });
     const opened = (live) => { finish(ctx, false); if (live) zones.setFeedback({ state: 'notice', text: screen.openFeedback }); };
     open.addEventListener('click', () => { ctx.flags.set('o', 1); opened(true); });

@@ -1,7 +1,7 @@
 // The chapters menu (createMenu, below) and the in-page dialog used for Help, the Start over confirm
 // and the resume prompt (never window.confirm).
-import { h, trapTab, focusables } from './util.js?v=33b2c0c8';
-import { glyph } from './icons.js?v=33b2c0c8';
+import { h, trapTab, focusables } from './util.js?v=207629c9';
+import { glyph } from './icons.js?v=207629c9';
 
 // In-page modal dialog. actions: [{ id, label, primary, cancel, onClick(close) }].
 // body: optional extra node under the text. inert: elements made inert while open. Returns { close, root }.
@@ -39,7 +39,7 @@ export function openDialog(stage, { text, note = null, body = null, actions = []
 // Side menu (NL1, frame "O2 Side menu open"): a 358 px ivory panel from the left over a navy scrim,
 // role dialog, aria-modal, focus trapped, Escape closes, focus returns to the bar's menu button.
 // Panel: logo and close, the lesson title, the seven chapters with their status only (done = navy
-// disc and check, current = numbered turquoise ring on a white row, to come = numbered outline). No
+// disc and check, the one the learner is in = a white row with a turquoise edge, to come = numbered outline). No
 // resources, no step lists. Kit 0.3.2: each chapter's time ("65 min") at the row's end, the only place a chapter's time
 // shows (the chapter's own minutes or the kit's estimate, src/estimate.js). Help and Start over stay as two small links at
 // the foot.
@@ -72,9 +72,12 @@ export function createMenu(stage, content, { zones, getMenu, onChapter, onStartO
   function render() {
     const model = getMenu();
     list.replaceChildren(...model.chapters.map((c) => h('li', {},
-      // kit 0.3.1: the chapter being viewed (c.here) is marked: a turquoise edge, "You are here" and the step being viewed
-      h('button', { class: 'w-chapter', type: 'button', dataset: { status: c.status, chapter: String(c.n), ...(c.here ? { here: 'true' } : {}) }, 'aria-label': c.label,
-        'aria-current': c.here ? 'location' : c.current ? 'step' : null, 'aria-disabled': c.clickable ? null : 'true',
+      // kit 0.3.1: the chapter being viewed (c.here) is marked: a turquoise edge, "You are here" and the step being viewed.
+      // kit 0.3.37 (Noy, 28 Dec 2026: "if I am on one chapter, why is another one marked too?"): only it is aria-current; the
+      // chapter in progress (c.current) is an open row like the others, its label says "in progress", its number disc has
+      // a teal edge (data-reached)
+      h('button', { class: 'w-chapter', type: 'button', dataset: { status: c.status, chapter: String(c.n), ...(c.here ? { here: 'true' } : c.current ? { reached: 'true' } : {}) }, 'aria-label': c.label,
+        'aria-current': c.here ? 'location' : null, 'aria-disabled': c.clickable ? null : 'true',
         onclick: () => { if (c.clickable) { close(false); onChapter(c.n); } } },
       h('span', { class: 'w-menu-disc', 'aria-hidden': 'true' }, c.status === 'done' ? glyph('g-check', { size: 16.64 }) : String(c.no)),
       h('span', { class: 'w-chapter-text' }, h('span', { class: 'w-chapter-title' }, c.title),
