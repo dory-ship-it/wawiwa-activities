@@ -121,7 +121,7 @@
             ["Lecture summaries (whole module, Hebrew)", "file", "1qcAH3zCGDSawfsywpjHFXppWdMPtJB2X"],
             ["Module 4 folder", "folder", "1yHu_HOp6iEvDGfd2ffSlyWmu4FGxOkNf"]
           ] },
-        { "id": "m5l4", "module": 5, "lesson": 4, "title": "Monitoring & Evaluation of Agent Outputs", "status": "ongoing",
+        { "id": "m5l4", "module": 5, "lesson": 4, "title": "Monitoring & Evaluation of Agent Outputs", "status": "done",
           "path": "../enterprise-ai-implementation/eai-m5l4-selfstudy/", "content": "content/m5l4.json",
           "materials": [
             ["Deck", "slides", "14Z9yY1zTllqmkfWlrvbakhXXX48Pj69BJSW73k99s3s"],
