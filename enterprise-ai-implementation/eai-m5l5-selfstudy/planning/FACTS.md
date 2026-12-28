@@ -71,3 +71,4 @@ the four options (ready-made agent, configured agent, automation with an AI step
 1. M5 L5, slide 25: the three dates (1 Nov, 30 Nov, 1 Dec 2026) have passed. Did each product close as announced, and should the slide change to past tense?
 2. M5 L5: Lesson 1, slide 3 tells learners "Keep your answers. We come back to them in Lesson 5", but no Lesson 5 slide returns to that vote. Is the role-play on slides 16 and 17 meant to be that return?
 3. M5 L5, slide 21: is there any run cost figure learners may use (tokens or price per run)? No file in the practice pack has one, so the cost row stays "Unclear" for everyone.
+4. M5 L5, slide 12: Microsoft's options and prices (Copilot Chat, Microsoft 365 Copilot at 30 USD per user a month, Copilot Studio at 200 USD for 25,000 credits) are taught in class and left out of the self-study lesson, because prices change. Should they be in it too?
