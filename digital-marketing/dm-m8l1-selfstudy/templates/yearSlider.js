@@ -4,9 +4,9 @@
 // DM M8 L1: a type may carry `since` (the stop it appears at): its place is empty before, and it is stamped labels.fresh then.
 // Content: years [{ id, label, say }], types [{ name, icon, gone (index of the stop it is gone from, or none) }],
 // labels { slider, url, gone ("Stopped {when}") }, keyLine, needLabel. Look: lesson.css, m5-ys.
-import { h, fmt } from '../src/util.js?v=d4185aec';
-import { slide } from './hand.js?v=d4185aec';
-import { icon } from '../src/icons.js?v=d4185aec';
+import { h, fmt } from '../src/util.js?v=0e4fa840';
+import { drag } from './hand.js?v=0e4fa840';
+import { icon } from '../src/icons.js?v=0e4fa840';
 
 export const yearSlider = {
   mount(ctx) {
@@ -20,17 +20,19 @@ export const yearSlider = {
       return { t, stamp, el: h('li', { class: 'm5-ys-tile' }, icon(t.icon, { size: 26 }), h('b', {}, t.name), stamp) };
     });
     const key = h('p', { class: 'm5-key', hidden: true }, screen.keyLine);
-    function paint() {
-      const v = Number(range.value);
-      range.style.setProperty('--p', `${(v / last) * 100}%`);
+    function paint(demo) { // demo: the hand is pulling the handle; the screen follows, and nothing is counted
+      const x = Number(range.value), v = Math.round(x);
+      range.style.setProperty('--p', `${(x / last) * 100}%`);
       range.setAttribute('aria-valuetext', S[v].label);
       labels.forEach((b, i) => { b.dataset.on = String(i === v); });
       say.textContent = S[v].say;
       tiles.forEach(({ t, el, stamp }) => { const gone = t.gone !== undefined && v >= t.gone; el.dataset.gone = String(gone); stamp.textContent = gone ? fmt(L.gone, { when: S[t.gone].label }) : t.since !== undefined ? L.fresh : ''; el.dataset.fresh = t.since === undefined ? '' : String(v >= t.since); el.setAttribute('aria-hidden', String(t.since !== undefined && v < t.since)); });
+      if (demo === true) return;
       if (v === last && key.hidden) { key.hidden = false; if (!ctx.revisit) ctx.complete(); ctx.unlockNext({ focus: false }); }
     }
-    range.addEventListener('input', paint);
-    const g = !ctx.revisit ? ctx.ghost({ type: 'year', steps: () => slide(range) }) : null;
+    range.addEventListener('input', () => paint());
+    const pull = drag(range, last, () => paint(true));
+    const g = !ctx.revisit ? ctx.ghost({ type: 'year', steps: pull.steps, restore: pull.restore }) : null;
     ctx.shell({ name: 'yearSlider', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm5-ys', dataset: { interaction: '' } },
         h('div', { class: 'm5-ys-line' }, range, h('div', { class: 'm5-ys-stops' }, labels)),

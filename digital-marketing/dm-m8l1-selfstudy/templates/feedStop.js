@@ -4,9 +4,10 @@
 // Content: context, instruction, lead, feed { before [posts], after [posts] } (post { name, when, img, avatar }), ad { name, tag,
 // initials, dull { img, line }, strong { img, line } }, start { who }, tests [{ id, stops, creative, icon, label, line, who,
 // result }], keyLine, hand { palm, thumb } (one photo in two layers: only the thumb moves). Look: lesson.css, m8-fs.
-import { h, reducedMotion } from '../src/util.js?v=d4185aec';
-import { icon } from '../src/icons.js?v=d4185aec';
-import { spot } from './hand.js?v=d4185aec';
+import { h, reducedMotion } from '../src/util.js?v=0e4fa840';
+import { icon } from '../src/icons.js?v=0e4fa840';
+import { spot } from './hand.js?v=0e4fa840';
+import { iphone } from './iphone.js?v=0e4fa840';
 
 export const feedStop = {
   mount(ctx) {
@@ -18,9 +19,9 @@ export const feedStop = {
     const ad = h('div', { class: 'm8-fs-post m8-fs-ad' }, h('div', { class: 'm8-fs-by' }, h('i', { dataset: { tone: 'ad' } }, A.initials), h('span', {}, h('b', {}, A.name), h('small', {}, A.tag))), adImg, adLine);
     const feed = h('div', { class: 'm8-fs-feed' }, screen.feed.before.map(post), ad, screen.feed.after.map(post));
     const thumb = h('img', { class: 'm8-fs-hand m8-fs-thumb', src: screen.hand.thumb, alt: '' }), palm = h('img', { class: 'm8-fs-hand', src: screen.hand.palm, alt: '' });
-    const who = h('p', { class: 'm8-fs-who' }, screen.start.who);
+    const whoT = h('b', {}, screen.start.who), who = h('p', { class: 'm8-fs-who' }, icon('person', { size: 20 }), whoT);
     const view = h('div', { class: 'm8-fs-view' }, feed);
-    const phone = h('div', { class: 'm8-fs-phone', 'aria-hidden': 'true', inert: true }, who, h('div', { class: 'm8-fs-frame' }, view), palm, thumb);
+    const phone = h('div', { class: 'm8-fs-phone', 'aria-hidden': 'true', inert: true }, who, iphone(view, { cls: 'm8-fs-frame' }).el, palm, thumb);
     const key = h('p', { class: 'm8-fs-key', 'aria-live': 'polite', dataset: { on: 'false' } }, screen.keyLine);
     const results = {};
     const btns = screen.tests.map((t) => {
@@ -55,7 +56,7 @@ export const feedStop = {
       btns.forEach((x) => { x.disabled = true; });
       view.dataset.stopped = 'false';
       const c = t.creative ? A.strong : A.dull;
-      adImg.src = c.img; adLine.textContent = c.line; who.textContent = t.who;
+      adImg.src = c.img; adLine.textContent = c.line; whoT.textContent = t.who;
       if (!reducedMotion() && t.who !== screen.start.who) who.animate([{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 500 });
       roll(t.stops, () => finish(t));
     }

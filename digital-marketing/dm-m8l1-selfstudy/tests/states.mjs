@@ -29,8 +29,10 @@ const nth = (sel, i) => async (p) => { await p.evaluate((q, k) => document.query
 export const slideTo = async (p, sel, v) => { await p.evaluate((q, x) => { const r = document.querySelector(q); r.value = String(x); r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); }, sel, v); await sleep(500); };
 export const cells = async (p, ks) => { await click(p, '.m8-rf-gap'); for (const k of ks) await click(p, `.m8-rf-opt[data-k="${k}"]`); };
 const steps = async (p, n) => { for (let i = 0; i < n; i++) await click(p, '.m4-sp-next'); await sleep(450); };
-const race = async (p) => { await click(p, '[data-action="race"]'); await p.waitForFunction(() => document.querySelector('.w-next').dataset.locked === 'false', { timeout: 9000 }); await sleep(500); };
+const race = async (p, id = 'fast') => { await click(p, `[data-action="race"][data-id="${id}"]`); await p.waitForFunction(() => document.querySelector('.w-next').dataset.locked === 'false', { timeout: 9000 }); await sleep(500); };
 export const answers = async (p, ids) => { for (let i = 0; i < ids.length; i++) { await pick(p, ids[i]); await sleep(300); if (i < ids.length - 1) { const n = await p.$('[data-action="nextRound"], [data-action="nextQuestion"]'); if (n) { await p.evaluate((e) => e.click(), n); await sleep(200); } } } await sleep(700); };
+// E4: one guess for each client in turn
+const guess = async (p, vs) => { for (const [i, v] of vs.entries()) { if (i) await click(p, '[data-action="nextClient"]'); await slideTo(p, '.m5-range', v); await click(p, '[data-action="check"]:not([disabled])'); await sleep(700); } };
 const sheet = async (p, v) => { await clickAll(p, `.m5-cs-chip[data-v="${v}"]`); await sleep(400); };
 const A2OK = ['meta', 'search', 'linkedin', 'meta', 'search'];
 const vid = (id, n, right, wrongs) => [[id, 'poster', shift], [id, 'stop 1', toStop], ...wrongs.map((w) => [id, 'stop 1 ' + w, (p) => stop(p, w)]), [id, 'stop 2', async (p) => { await stop(p, right); await resume(p); await toStop(p); }]];
@@ -51,10 +53,10 @@ const ALL = [
   ['D1', 'arrival', shift], ...[1, 2, 3, 4].map((i) => ['D1', 'moment ' + (i + 1), nth('.m8-dp-when', i)]), ['D1', 'all', each('.m8-dp-when')],
   ['D2', 'arrival', shift], ['D2', 'today', (p) => slideTo(p, '.m5-range', 1)],
   ['D3', 'arrival', shift], ...['a', 'b', 'c'].map((o) => ['D3', 'round 1 ' + o, async (p) => { await rounds(p, [o]); await sleep(300); }]), ...['a', 'b', 'c'].map((o) => ['D3', 'round 2 ' + o, async (p) => { await rounds(p, ['b', o]); await sleep(300); }]), ...['a', 'b', 'c'].map((o) => ['D3', 'round 3 ' + o, async (p) => { await rounds(p, ['b', 'c', o]); await sleep(300); }]),
-  ['E1', 'arrival', shift], ['E1', 'end', race],
+  ['E1', 'arrival', shift], ['E1', 'end', (p) => race(p)], ['E1', 'end wrong', (p) => race(p, 'slow')],
   ['E2', 'arrival', shift], ['E2', 'one', nth('.m8-py-front', 0)], ['E2', 'all', each('.m8-py-front')],
   ['E3', 'arrival', shift], ...[0, 1, 2, 3].map((i) => ['E3', 'point ' + (i + 1), nth('.m5-cp-spot', i)]), ['E3', 'all', each('.m5-cp-spot')],
-  ['E4', 'arrival', shift], ['E4', 'try 1', (p) => slideTo(p, '.m5-range', 8)], ['E4', 'end', async (p) => { await slideTo(p, '.m5-range', 8); await slideTo(p, '.m5-range', 20); }], ['E4', 'top', (p) => slideTo(p, '.m5-range', 30)],
+  ['E4', 'arrival', shift], ['E4', 'low', (p) => guess(p, [10])], ['E4', 'high', (p) => guess(p, [150])], ['E4', 'near', (p) => guess(p, [55])], ['E4', 'client 2', async (p) => { await guess(p, [55]); await click(p, '[data-action="nextClient"]'); await sleep(300); }], ['E4', 'end low', (p) => guess(p, [55, 30])], ['E4', 'end', (p) => guess(p, [55, 145])],
   ['E5', 'arrival', shift], ...['bacb'].flatMap((k) => [0, 1, 2, 3].flatMap((i) => ['a', 'b', 'c'].map((o) => ['E5', `question ${i + 1} ${o}`, (p) => answers(p, [...k.slice(0, i), o])]))),
   ['F1', 'arrival', shift], ['F1', 'vertical', nth('.m8-sc-btn', 1)], ['F1', 'full', each('.m8-sc-btn')],
   ['F2', 'arrival', shift], ['F2', 'cell open', async (p) => { await click(p, '.m8-rf-gap'); await sleep(300); }], ['F2', 'last cell', async (p) => { await cells(p, [1, 0, 2]); await sleep(300); }], ['F2', 'filled', (p) => cells(p, [1, 0, 2, 1])], ['F2', 'right', async (p) => { await cells(p, [1, 0, 2, 1]); await chk(p); await sleep(400); }], ...[[0, 0, 2, 1], [1, 1, 2, 1], [1, 0, 0, 1], [1, 0, 2, 0]].map((k, i) => ['F2', 'wrong ' + (i + 1), async (p) => { await cells(p, k); await chk(p); await sleep(400); }]), ['F2', 'wrong twice', async (p) => { await cells(p, [0, 1, 0, 0]); await chk(p); await cells(p, [0, 1, 0, 0]); await chk(p); await sleep(400); }],

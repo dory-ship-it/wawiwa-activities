@@ -4,8 +4,9 @@
 // Content: context, instruction, lead, goal (50), client { name, img }, days [{ cost, leads, say [] }], quiet (from this day on the
 // rest of the week runs by itself), labels { count, day, leave, edit, restart, other, learning, again, learned }, edited { instruction,
 // lead, say [], line }, final { instruction, lead, say [], line, both }. Look: lesson.css, m8-wg.
-import { h, fmt, reducedMotion } from '../src/util.js?v=d4185aec';
-import { spot } from './hand.js?v=d4185aec';
+import { h, fmt, reducedMotion } from '../src/util.js?v=0e4fa840';
+import { spot } from './hand.js?v=0e4fa840';
+import { iphone } from './iphone.js?v=0e4fa840';
 
 export const weekGame = {
   mount(ctx) {
@@ -55,7 +56,7 @@ export const weekGame = {
     const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => [...acts.querySelectorAll('button')].map((b) => spot(b)) }) : null;
     ctx.shell({ name: 'weekGame', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm8-wg', dataset: { interaction: '' } },
-        h('div', { class: 'm8-wg-phone' }, h('div', { class: 'm8-wg-by' }, h('img', { src: screen.client.img, alt: '' }), h('b', {}, screen.client.name)), chat),
+        iphone([h('div', { class: 'm8-wg-by' }, h('img', { src: screen.client.img, alt: '' }), h('b', {}, screen.client.name)), chat], { cls: 'm8-wg-phone' }).el,
         h('div', { class: 'm8-wg-board' }, h('div', { class: 'm8-wg-count' }, count, h('span', {}, L.count), tag), h('div', { class: 'm8-wg-bar', 'aria-hidden': 'true' }, fill), L.chart ? h('p', { class: 'm8-wg-chart' }, L.chart) : null, h('ol', { class: 'm8-wg-days' }, cols), acts))], feedback: false });
     ctx.zones.setHintVisible?.(false);
     if (ctx.revisit) { day = D.length; D.forEach((_, i) => column(i, i === day - 1 ? 'now' : 'past')); win(false); }

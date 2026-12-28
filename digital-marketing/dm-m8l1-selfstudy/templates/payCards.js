@@ -1,10 +1,10 @@
 // DM M8 L1's own screen type payCards (E2; on valueCards, EAI M2 L5 D1): three cards that turn over, one for each way Facebook
 // charges. The back draws what one payment buys (a thousand eyes, one click, fifteen seconds of a video) with its one use line.
 // A turned card stays turned; all three: the key line, Next. Not tracked.
-// Content: lead, cards [{ id, ask, name, short, draw (eyes | click | time), big, line }], turn, keyLine. Look: lesson.css, m8-py.
-import { h } from '../src/util.js?v=d4185aec';
-import { icon, glyph } from '../src/icons.js?v=d4185aec';
-import { spot } from './hand.js?v=d4185aec';
+// Content: lead, cards [{ id, ask, img (the front's photo, Noy, 28 Dec 2026: "the fronts are boring"), icon, name, short, draw (eyes | click | time), big, line }], turn, keyLine. Look: lesson.css, m8-py.
+import { h } from '../src/util.js?v=0e4fa840';
+import { icon, glyph } from '../src/icons.js?v=0e4fa840';
+import { spot } from './hand.js?v=0e4fa840';
 
 const DRAW = {
   eyes: () => h('span', { class: 'm8-py-eyes', 'aria-hidden': 'true' }),
@@ -19,7 +19,7 @@ export const payCards = {
     const key = h('p', { class: 'm8-key', dataset: { on: 'false' } }, screen.keyLine);
     const cards = screen.cards.map((c) => {
       const back = h('div', { class: 'm8-py-back', hidden: true }, DRAW[c.draw](), h('b', { class: 'm8-py-big' }, c.big), h('p', { class: 'm8-py-name' }, h('b', {}, c.short), ' ', c.name), h('p', { class: 'm8-py-line' }, c.line));
-      const front = h('button', { class: 'm8-py-front', type: 'button', dataset: { id: c.id }, 'aria-label': `${c.ask}. ${screen.turn}` }, icon(c.icon, { size: 64 }), h('b', {}, c.ask), h('span', {}, screen.turn, ' ', glyph('g-arrow', { size: 16 })));
+      const front = h('button', { class: 'm8-py-front', type: 'button', dataset: { id: c.id }, 'aria-label': `${c.ask}. ${screen.turn}` }, h('img', { src: c.img, alt: '' }), h('span', { class: 'm8-py-ic', 'aria-hidden': 'true' }, icon(c.icon, { size: 34 })), h('b', {}, c.ask), h('span', { class: 'm8-py-turn' }, screen.turn, ' ', glyph('g-arrow', { size: 16 })));
       const el = h('div', { class: 'm8-py-card', dataset: { id: c.id, open: 'false' } }, front, back);
       const open = (user) => { if (seen.has(c.id)) return; seen.add(c.id); el.dataset.open = 'true'; front.hidden = true; back.hidden = false;
         if (seen.size === screen.cards.length) { key.dataset.on = 'true'; ctx.complete(); ctx.unlockNext({ focus: false }); }

@@ -17,6 +17,7 @@ All Z-Image Turbo (Hugging Face), 8 steps, shift 3, 27 Dec 2026. No readable bra
 | product photo (F1) | 812345 | the coffee bag, wide, for the three shapes |
 | rival photos (F2) | 812351, 812352 | cooking workshops of Competitor C |
 | ad photos (F4) | 812353, 812354 | a pour, an espresso |
+| c1-customer.jpg, e2-seen.jpg, e2-click.jpg, e2-watch.jpg | stills from V1 and V2 | the customer in C1; the fronts of the three cards in E2 |
 
-D1 shows screenshots from the lesson's deck. E3 shows the estimate panel from the lesson's deck.
-The films' pictures and clips are listed in the film work folder (outside the repo); no film picture is reused twice.
+D1 shows screenshots from the lesson's deck. E3 shows the estimate panel from the lesson's deck, drawn again in code so it is sharp.
+The films' pictures and clips are listed in the film work folder (outside the repo); no film picture is used twice inside the films.

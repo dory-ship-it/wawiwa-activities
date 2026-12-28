@@ -9,7 +9,7 @@
     "title": "Paid Social Foundations",
     "lang": "en",
     "dir": "ltr",
-    "contentVersion": "Whole lesson, 27 Dec 2026",
+    "contentVersion": "Whole lesson, 28 Dec 2026",
     "pilot": true,
     "slice": [
       "O1",
@@ -63,7 +63,8 @@
     "lmsReport": {
       "skip": []
     },
-    "personalPath": "None. Only five scored items come before the later practice, and they test other skills."
+    "personalPath": "None. Only five scored items come before the later practice, and they test other skills.",
+    "ownTypesSeen": "Noy, 28 Dec 2026"
   },
   "ui": {
     "pilotCopy": true,
@@ -397,6 +398,11 @@
       "mute": "Mute sounds",
       "unmute": "Sound on",
       "$comment": "pilotCopy (Noy, 26 Nov 2026): the bar's sound button on a screen with a sound effect (the CALL ring). Its name is \"mute\" with aria-pressed; the tooltip says what a click does now."
+    },
+    "score": {
+      "counts": "",
+      "partOne": "",
+      "part": ""
     }
   },
   "links": {
@@ -990,8 +996,8 @@
         "verb": "Try"
       },
       "minutes": 2,
-      "instruction": "What stops the thumb?",
-      "lead": "People scroll past this coffee ad. Change one thing and watch.",
+      "instruction": "What makes people stop at an ad?",
+      "lead": "A coffee roaster pays for this ad, and people scroll past it. Press each change, then watch the phone.",
       "feed": {
         "before": [
           {
@@ -1030,7 +1036,7 @@
         }
       },
       "start": {
-        "who": "Shown to everyone in the city"
+        "who": "Everyone in the city"
       },
       "tests": [
         {
@@ -1038,9 +1044,9 @@
           "stops": false,
           "creative": false,
           "icon": "users",
-          "label": "Change the audience",
-          "line": "Same ad, shown to people who love coffee",
-          "who": "Shown to people who love coffee",
+          "label": "Change who sees it",
+          "line": "The same ad, shown to coffee lovers",
+          "who": "Coffee lovers",
           "result": "Coffee lovers scrolled past it too"
         },
         {
@@ -1048,13 +1054,13 @@
           "stops": true,
           "creative": true,
           "icon": "sketch",
-          "label": "Change the creative",
-          "line": "Same people, shown another picture",
-          "who": "Shown to everyone in the city",
+          "label": "Change the picture and the words",
+          "line": "A new ad, shown to everyone again",
+          "who": "Everyone in the city",
           "result": "They stopped to look"
         }
       ],
-      "keyLine": "No audience setting rescues a boring ad.",
+      "keyLine": "A better ad stops people. A new audience does not save a boring one.",
       "needLabel": "Try both changes first",
       "tracking": [],
       "sources": [
@@ -1069,7 +1075,7 @@
         "kind": "darkblur"
       },
       "words": {
-        "max": 50,
+        "max": 65,
         "why": "Two test cards with their results, the feed ad itself and the key line"
       },
       "hand": {
@@ -1627,27 +1633,26 @@
       "chapter": "ch4",
       "template": "crowdCard",
       "step": {
-        "verb": "Build"
+        "verb": "Choose",
+        "icon": "target"
       },
       "minutes": 5,
-      "instruction": "From everyone to your customer",
-      "lead": "Find the people a coffee roaster should reach. Each answer changes who lights up.",
+      "instruction": "Which settings find this customer?",
+      "lead": "Read what the customer says. Then choose the setting that finds more people like him.",
       "people": 72,
-      "cardTitle": "Audience card",
-      "empty": "Not chosen yet",
       "today": "Today:",
       "kinds": [
         {
           "id": "demo",
           "name": "Demographics",
-          "question": "Which ages?",
+          "question": "Which ages do you choose?",
           "today": "teenagers can be reached by age and location only.",
           "options": [
             {
               "id": "a",
               "label": "18 to 65",
               "keep": 68,
-              "reply": "Too wide. Who buys this coffee?"
+              "reply": "Too wide. You pay to reach people who do not buy this coffee."
             },
             {
               "id": "b",
@@ -1655,20 +1660,21 @@
               "keep": 50,
               "correct": true,
               "line": "Ages 25 to 55",
-              "reply": "The people who buy this coffee for home."
+              "reply": "These are the ages of the people who buy it."
             },
             {
               "id": "c",
               "label": "13 to 17",
               "keep": 7,
-              "reply": "A small group, and they do not buy the coffee at home."
+              "reply": "Nobody he meets there is that young."
             }
-          ]
+          ],
+          "says": "I am 38. The other customers I meet there are between 27 and 52."
         },
         {
           "id": "place",
           "name": "Location",
-          "question": "Where do they live?",
+          "question": "Which place do you choose?",
           "today": "a box that is on by default also reaches people interested in the place.",
           "options": [
             {
@@ -1683,27 +1689,28 @@
               "id": "a",
               "label": "The whole country",
               "keep": 50,
-              "reply": "Nobody goes dark. The roaster delivers in one city."
+              "reply": "Too wide. Most of these people cannot get a delivery."
             }
-          ]
+          ],
+          "says": "My coffee comes by bicycle. They deliver only in this city."
         },
         {
           "id": "int",
           "name": "Interests",
-          "question": "What are they into?",
+          "question": "Which interest finds people like him?",
           "today": "options are fewer and broader: no health, religion or politics.",
           "options": [
             {
               "id": "a",
               "label": "Coffee",
               "keep": 32,
-              "reply": "That is what you sell. Almost everyone here likes coffee."
+              "reply": "Almost everyone likes coffee. Look at what he bought."
             },
             {
               "id": "c",
               "label": "Food and drink",
               "keep": 33,
-              "reply": "Even wider. Think of what they do with the coffee at home."
+              "reply": "Even wider. Look at what he bought."
             },
             {
               "id": "b",
@@ -1711,21 +1718,22 @@
               "keep": 21,
               "correct": true,
               "line": "Home espresso, barista courses",
-              "reply": "That is what your customer is into. They care about good beans."
+              "reply": "People who make espresso at home care about good beans."
             }
-          ]
+          ],
+          "says": "I bought an espresso machine, and I watch videos about it."
         },
         {
           "id": "beh",
           "name": "Behavior",
-          "question": "What do they do?",
+          "question": "Which behavior finds people like him?",
           "today": "this comes from what people do, not from what they say they like.",
           "options": [
             {
               "id": "a",
               "label": "Travel often",
               "keep": 6,
-              "reply": "It is a real option, but it says nothing about buying coffee."
+              "reply": "It is a real option, but he said nothing about trips."
             },
             {
               "id": "b",
@@ -1735,12 +1743,13 @@
               "line": "Engaged shoppers",
               "reply": "Facebook calls them engaged shoppers."
             }
-          ]
+          ],
+          "says": "When an ad shows me something good, I often buy it."
         },
         {
           "id": "page",
           "name": "Your page",
-          "question": "Who already knows you?",
+          "question": "Which people from the page can you choose?",
           "today": "you can no longer choose “people who like my page”.",
           "options": [
             {
@@ -1749,7 +1758,7 @@
               "keep": 14,
               "correct": true,
               "line": "People who engaged with the page",
-              "reply": "They commented, saved or sent a message. These people, in turquoise, are a custom audience.",
+              "reply": "They commented, saved or sent a message. In turquoise: they already know you.",
               "own": 4
             },
             {
@@ -1759,12 +1768,13 @@
               "reply": "That option has ended. Choose people by what they did on the page.",
               "own": 0
             }
-          ]
+          ],
+          "says": "Last week I asked a question on the roaster’s page."
         },
         {
           "id": "lists",
           "name": "Your lists",
-          "question": "Which list can you add later?",
+          "question": "Which list do you add later?",
           "today": "a lookalike audience finds new people who are similar to your list.",
           "options": [
             {
@@ -1783,35 +1793,43 @@
               "reply": "More people who know you, once the site has a pixel and the list is ready.",
               "own": 9
             }
-          ]
+          ],
+          "says": "I read the roaster’s newsletter every Friday."
         }
       ],
       "labels": {
-        "next": "Next: {name}",
-        "finish": "See your audience"
+        "step": "{name}, {i} of {n}",
+        "next": "Next",
+        "finish": "See the audience"
       },
       "final": {
         "title": "This is an audience",
-        "text": "Four choices narrowed everyone down. Two more added people who already know this coffee, in turquoise.",
+        "text": "In turquoise: people who already know this coffee, from the page and the lists.",
         "next": "You build one like it in Lesson 3."
       },
-      "needLabel": "Fill the audience card first",
+      "needLabel": "Choose all six settings first",
       "tracking": [],
       "sources": [
         "deck s14 to s20"
       ],
       "coach": {
         "kind": "practice",
-        "tip": "Ask what the customer does or loves, not what the roaster sells.",
+        "tip": "Read the customer’s line again. Which answer fits what he said, and nothing wider?",
         "tipDrafted": true
       },
       "ground": {
         "kind": "darkblur"
       },
       "words": {
-        "max": 45,
-        "why": "One question at a time, with what changed on the platform"
-      }
+        "max": 80,
+        "why": "One line of the customer, one question with its answers, and what changed on the platform"
+      },
+      "customer": {
+        "img": "assets/img/m8l1/c1-customer.jpg",
+        "alt": "A man at his kitchen table with a bag of coffee.",
+        "label": "A customer of the coffee roaster"
+      },
+      "crowd": "people see the ad"
     },
     {
       "id": "C2",
@@ -2273,6 +2291,9 @@
             "text": "Vertical, 4:5"
           },
           "img": "assets/img/m8l1/d1-feed.png",
+          "bar": "#3B5998",
+          "ink": "#fff",
+          "cut": true,
           "alt": "An ad in the Facebook feed."
         },
         {
@@ -2287,6 +2308,9 @@
             "text": "Full screen, 9:16"
           },
           "img": "assets/img/m8l1/d1-stories.png",
+          "bar": "#000",
+          "foot": "#000",
+          "ink": "#fff",
           "alt": "An ad in Instagram Stories."
         },
         {
@@ -2301,6 +2325,9 @@
             "text": "Square, 1:1"
           },
           "img": "assets/img/m8l1/d1-market.png",
+          "bar": "#3B5998",
+          "ink": "#fff",
+          "cut": true,
           "alt": "An ad in Facebook Marketplace."
         },
         {
@@ -2315,6 +2342,8 @@
             "text": "Square, 1:1"
           },
           "img": "assets/img/m8l1/d1-explore.png",
+          "bar": "#fff",
+          "ink": "#0B1D2B",
           "alt": "An ad on Instagram’s Explore page."
         },
         {
@@ -2329,6 +2358,9 @@
             "text": "Full screen, 9:16"
           },
           "img": "assets/img/m8l1/d1-network.png",
+          "bar": "#000",
+          "foot": "#000",
+          "ink": "#fff",
           "alt": "An ad inside another company’s app."
         }
       ],
@@ -2359,6 +2391,9 @@
       "tracking": [],
       "step": {
         "verb": "Explore"
+      },
+      "ghost": {
+        "auto": true
       },
       "instruction": "Where ads appear: then and now",
       "lead": "Drag the handle from the old list to today’s list.",
@@ -2638,11 +2673,12 @@
       "template": "twoRoutes",
       "tracking": [],
       "step": {
-        "verb": "Try"
+        "verb": "Choose",
+        "icon": "guess"
       },
       "minutes": 2,
       "instruction": "Which budget stops by itself?",
-      "lead": "Two budgets for a four-week plan, $10 a day each. The roaster starts both and goes on holiday.",
+      "lead": "Four weeks, $10 a day, and the roaster goes on holiday. Choose the one that will stop.",
       "ground": {
         "kind": "darkblur"
       },
@@ -2680,19 +2716,24 @@
           "Nothing to remember"
         ]
       },
-      "start": "Start both",
+      "choose": "This one stops",
+      "right": "fast",
+      "replies": {
+        "right": "Right. It had an end date, so it stopped after four weeks.",
+        "wrong": "Not this one. It has no end date, so in week 6 it was still paying."
+      },
       "keyLine": "First campaign: a total budget with an end date.",
-      "needLabel": "Start both first",
+      "needLabel": "Choose a budget first",
       "words": {
-        "max": 65,
+        "max": 80,
         "why": "Slide 34’s two budgets side by side"
       },
       "sources": [
         "deck s34"
       ],
       "coach": {
-        "kind": "idea",
-        "tip": "Start with about $10 a day for each ad set (one audience). Raise it slowly, after A/B tests.",
+        "kind": "practice",
+        "tip": "Read the small line beside each name. Who tells this budget to stop when nobody is there?",
         "tipDrafted": true
       }
     },
@@ -2716,6 +2757,7 @@
         {
           "id": "cpm",
           "ask": "For being seen",
+          "img": "assets/img/m8l1/e2-seen.jpg",
           "icon": "eye",
           "draw": "eyes",
           "big": "1,000 views of the ad",
@@ -2726,6 +2768,7 @@
         {
           "id": "ppc",
           "ask": "For a click",
+          "img": "assets/img/m8l1/e2-click.jpg",
           "icon": "pointer",
           "draw": "click",
           "big": "One click",
@@ -2736,6 +2779,7 @@
         {
           "id": "thru",
           "ask": "For watching",
+          "img": "assets/img/m8l1/e2-watch.jpg",
           "icon": "play",
           "draw": "time",
           "big": "15 seconds of a video",
@@ -2778,13 +2822,13 @@
         "src": "assets/img/m8l1/e3-panel.png",
         "alt": "Ads Manager’s estimate: an audience of 462,500 to 544,100, a daily reach of 441 to 1.3K and fewer than 10 leads.",
         "url": "Ads Manager · Audience definition · Estimated daily results",
-        "ratio": "1460 / 614"
+        "ratio": "1460 / 660"
       },
       "spots": [
         {
           "n": 1,
-          "x": 45.5,
-          "y": 64,
+          "x": 45.4,
+          "y": 63,
           "title": "Who could see it",
           "text": "This is everyone who fits, not the people you will reach. A cold audience is usually 5% to 10% of the country.",
           "crop": {
@@ -2794,7 +2838,7 @@
         },
         {
           "n": 2,
-          "x": 88,
+          "x": 92.5,
           "y": 38,
           "title": "Who will see it today",
           "text": "$20 a day shows the ad to about 441 to 1,300 people.",
@@ -2805,8 +2849,8 @@
         },
         {
           "n": 3,
-          "x": 88,
-          "y": 76,
+          "x": 92.5,
+          "y": 68,
           "title": "What they will do",
           "text": "Fewer than 10 leads a day. A new account may say “no leads” here. Do not stop because of it.",
           "crop": {
@@ -2816,8 +2860,8 @@
         },
         {
           "n": 4,
-          "x": 6,
-          "y": 92,
+          "x": 45.4,
+          "y": 81,
           "title": "A guess, not a promise",
           "text": "At $100 a day the numbers grow, and they are still a guess. Judge after a full week.",
           "crop": {
@@ -2961,56 +3005,69 @@
       "template": "weekCost",
       "tracking": [],
       "step": {
-        "verb": "Explore",
+        "verb": "Guess",
         "icon": "guess"
       },
       "minutes": 3,
-      "instruction": "What a week of learning costs",
-      "lead": "The learning phase needs about 50 results in a week. Move the cost of one lead, and see the bill.",
+      "instruction": "What does a week of learning cost?",
+      "lead": "Facebook learns from about 50 leads in one week. Guess the daily budget for two clients.",
       "ground": {
         "kind": "dots"
       },
       "count": 50,
       "start": 10,
-      "cost": {
-        "min": 1,
-        "max": 30,
-        "value": 2
+      "guess": {
+        "min": 5,
+        "max": 200,
+        "step": 5,
+        "value": 10,
+        "near": 0.15
       },
-      "asks": [
+      "clients": [
         {
-          "text": "The roaster pays $8 for a lead. What does his week cost?",
-          "cost": 8,
-          "done": "The roaster: $400 a week, for one audience."
+          "name": "the coffee roaster",
+          "text": "One lead costs the roaster $8. How much a day pays for 50 leads in a week?",
+          "cost": 8
         },
         {
-          "text": "Now a course that pays $20 for a lead. What does its week cost?",
-          "cost": 20,
-          "done": "The course: $1,000 a week, about $143 a day."
+          "name": "an online course",
+          "text": "One lead costs the course $20. How much a day pays for 50 leads in a week?",
+          "cost": 20
         }
       ],
       "labels": {
-        "cost": "One lead costs",
+        "client": "Client {i} of {n}: {name}",
+        "guess": "Your guess, a day:",
+        "check": "Check",
+        "move": "Move the handle first",
+        "next": "Next client",
         "times": "leads",
         "each": "each",
         "week": "a week",
-        "day": "A day, to learn",
+        "mine": "Your guess",
+        "needs": "Needed a day",
+        "day": "a day",
         "start": "A day, to start",
         "about": "about",
-        "try": "Try {i} of {n}"
+        "hidden": "?"
+      },
+      "replies": {
+        "low": "Too low. {g} a day buys about {n} leads in a week. It takes about {need} a day.",
+        "high": "More than you need. About {need} a day pays for 50 leads.",
+        "near": "Very close. It takes about {need} a day."
       },
       "keyLine": "$10 a day starts the test. The full week lets it learn.",
-      "needLabel": "Finish both tries first",
+      "needLabel": "Check both guesses first",
       "words": {
-        "max": 75,
-        "why": "The sum itself with its labels, and one try at a time"
+        "max": 85,
+        "why": "One question at a time, and the sum itself with its labels"
       },
       "sources": [
         "deck s40"
       ],
       "coach": {
-        "kind": "idea",
-        "tip": "Two different numbers: one starts the campaign, the other lets it learn.",
+        "kind": "practice",
+        "tip": "Start with the whole week: 50 leads, each at this price. Then divide it by seven days.",
         "tipDrafted": true
       }
     },

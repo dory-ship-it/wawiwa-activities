@@ -4,9 +4,10 @@
 // Content: lead, field { title, sub }, advertiser { name, tag, initials }, formats [{ id, kind (single | carousel | collection | lead |
 // flex), name, title, line, needs, text, button, imgs [], names [], form { title, fields [] } }], needsLabel, keyLine, needLabel.
 // Look: lesson.css, m8-as.
-import { h, reducedMotion } from '../src/util.js?v=d4185aec';
-import { icon, glyph } from '../src/icons.js?v=d4185aec';
-import { spot } from './hand.js?v=d4185aec';
+import { h, reducedMotion } from '../src/util.js?v=0e4fa840';
+import { icon, glyph } from '../src/icons.js?v=0e4fa840';
+import { spot } from './hand.js?v=0e4fa840';
+import { iphone } from './iphone.js?v=0e4fa840';
 
 const pic = (src, cls = '') => h('img', { src, alt: '', class: cls });
 const DRAW = {
@@ -22,7 +23,7 @@ export const adStyles = {
     const { screen, ui } = ctx;
     const S = screen.formats, A = screen.advertiser, seen = new Set(ctx.revisit ? S.map((s) => s.id) : []);
     const text = h('p', { class: 'm8-as-text' }), art = h('div', { class: 'm8-as-art' }), cta = h('span', { class: 'm8-as-cta' });
-    const phone = h('div', { class: 'm8-as-phone' }, h('div', { class: 'm8-fs-by' }, h('i', { dataset: { tone: 'ad' } }, A.initials), h('div', {}, h('b', {}, A.name), h('small', {}, A.tag))), text, art, cta);
+    const phone = iphone([h('div', { class: 'm8-fs-by' }, h('i', { dataset: { tone: 'ad' } }, A.initials), h('div', {}, h('b', {}, A.name), h('small', {}, A.tag))), text, art, cta], { cls: 'm8-as-phone' }).el;
     const title = h('h2', {}), line = h('p', {}), needs = h('p', { class: 'm8-as-needs' });
     const card = h('section', { class: 'm8-as-card', 'aria-live': 'polite' }, title, line, needs);
     const btns = S.map((s, i) => {

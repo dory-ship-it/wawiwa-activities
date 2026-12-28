@@ -4,8 +4,8 @@
 // Content: lead, page { url, name, kind, avatar, cover, coverNote, button, noButton, about, address { before, after }, posts [src],
 // post, postsNote, labels { about, posts } }, fixes [{ n, part (cover | button | details | posts), short, thought, text, button }],
 // labels { visitor, open, fixed, count }, doneTitle, keyLine, needLabel. Look: lesson.css, m8-pf.
-import { h, fmt, reducedMotion } from '../src/util.js?v=d4185aec';
-import { spot } from './hand.js?v=d4185aec';
+import { h, fmt, reducedMotion } from '../src/util.js?v=0e4fa840';
+import { spot } from './hand.js?v=0e4fa840';
 
 export const pageFix = {
   mount(ctx) {

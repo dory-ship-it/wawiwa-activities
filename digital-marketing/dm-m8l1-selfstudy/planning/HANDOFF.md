@@ -7,12 +7,10 @@ Where it stands: STOP 1 approved by Noy. The whole lesson is built (43 screens, 
 - They play from Vimeo; a new version is uploaded again and its link goes into `planning\_films.json`.
 
 ## Next
-0. Both films are approved and on Vimeo (V1 1258280697, V2 1258280699; private, embedding off), linked in the lesson and recorded in `vimeo-films.json`. The local mp4 files stay until Noy says yes to deleting them.
-1. Live since 28 Dec 2026, the coach passed exam B. Noy goes through the whole lesson and sends all her notes together: fix in one round, with kit 0.3.37 once the lessons manager says it is ready.
-2. `lesson.ownTypesSeen` once she has seen the screens (the one rule `check` still fails, CRK-03).
-3. The coach is built (`dm-m8l1-coach`), connected and past exam A; live, past exams A and B (`planning\GO-LIVE.md`). If a screen changes, change its note in the pack and rebuild.
-4. The LMS upload waits for the whole module.
-5. Propose "done" to Noy; never set it alone.
+0. Noy's notes on the whole lesson (28 Dec) are in: iPhone frame on every phone (A1, D1, F4, G1), C1, E1, E2 and E4 rebuilt, E3 sharp, the hand on D2, the word "Counts" gone (`c.ui.score` in `_content.mjs`; drop that line when kit 0.3.37 is synced, it does it by itself). Waiting for her look.
+1. V1 has a new version with an iPhone in the feed scene: `film-work\dm-m8l1\v1c\work\render\v1c-iphone.mp4` (same sound and times). NOT in the lesson or on Vimeo until she says yes.
+2. The coach page is rebuilt with new notes for A1, C1, E1, E4. The local mp4 files stay until Noy says yes to deleting them.
+3. The LMS upload waits for the whole module. Propose "done" to Noy; never set it alone.
 
 ## Know
 - All content comes from `planning\_content.mjs`: edit there, run it, then `npm run stamp`. Do not re-run the other `_*.py` and `_*.mjs` files in planning: they were one-time steps.
