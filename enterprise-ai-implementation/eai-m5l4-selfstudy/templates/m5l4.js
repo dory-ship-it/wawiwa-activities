@@ -2,10 +2,10 @@
 // One way for every interaction, taken from M4 L5: guide() below. At every moment one line says what to do now, the demo hand
 // shows it on arrival (no glow: Noy, 28 Dec 2026; the class u-live only names the target for the code and the tests), and the strip at the foot says what happened and holds the one button that goes on.
 // Every word comes from content/m5l4.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=3124ec7a';
-import { frame } from '../src/templates/stage.js?v=3124ec7a';
-import { dragDrop } from '../src/drag.js?v=3124ec7a';
-import { icon } from '../src/icons.js?v=3124ec7a';
+import { h, reducedMotion } from '../src/util.js?v=f0755c2e';
+import { frame } from '../src/templates/stage.js?v=f0755c2e';
+import { dragDrop } from '../src/drag.js?v=f0755c2e';
+import { icon } from '../src/icons.js?v=f0755c2e';
 
 /* ---------------------------------------------------------------- small helpers (as in M4 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -349,15 +349,6 @@ export const pickRows = base((s) => [s.cols, s.sets.map((r) => r.join(' ')), s.t
   paint();
 });
 
-/* ---------------------------------------------------------------- D3, F2 goPractice ---------------------------------- */
-const page = (S) => `<figure class="pg"><figcaption><i></i><i></i><i></i><b>${esc(S.tab)}</b></figcaption><img src="${esc(S.shot)}" alt=""></figure>`; // a picture of the real page
-export const goPractice = base((s) => [s.steps.flatMap((x) => [x.name, x.text]), s.time, s.note, s.open, s.confirm], (ctx) => {
-  const S = ctx.screen, from = S.from || 1, body = el(`<div class="u u-go"${S.confirm ? ' data-back="true"' : ''}><section class="go-l"><ol start="${from}">${S.steps.map((x, i) => `<li><b>${from + i}</b><p><strong>${esc(x.name)}</strong>${esc(x.text)}</p></li>`).join('')}</ol></section><section class="go-r">${page(S)}${S.confirm ? b('fin', '', `${TICK}${esc(S.confirm)}`, 'u-btn u-main go-b') : ''}${outLink(ctx, S)}<p class="go-n"><b>${esc(S.time)}.</b> ${esc(S.note)}</p></section></div>`);
-  stage(ctx, 'goPractice', body); const G = guide(ctx, body); G.strip.remove(); const link = $(body, 'a'), fin = $(body, '.go-b'), end = () => { ctx.flags.set('o', 1); G.end(S.done); };
-  if (fin) { link.className = 'go-again'; acts(body, { fin: end }); } else link.addEventListener('click', end);
-  if (ctx.revisit || ctx.flags.get('o')) G.end(S.done); else G.now(S.lead, fin || link);
-});
-
 /* ---------------------------------------------------------------- E2 placeFlow (scored, two checks) ------------------ */
 export const placeFlow = base((s, { opt }) => [s.places.flatMap((p) => [p.name, p.sub]), opt(s.cards.map((c) => c.text))], (ctx) => {
   const S = ctx.screen, P = S.places, C = S.cards, [st, save] = state(ctx, { at: {}, n: 0, fin: 0, ok: 0, lock: [] }, { at: Object.fromEntries(C.map((c) => [c.n, c.column])), fin: 1, ok: 1 });
@@ -377,7 +368,7 @@ export const placeFlow = base((s, { opt }) => [s.places.flatMap((p) => [p.name, 
   };
   const check = () => {
     const right = C.filter((c) => st.at[c.n] === c.column).map((c) => c.n); st.n += 1; st.ok = right.length === C.length ? 1 : 0;
-    if (st.ok || st.n >= 2) { ctx.answer({ trackingId: S.tracking[0].id, response: C.map((c) => `${c.n}.${st.at[c.n]}`).join(','), result: st.ok ? 'correct' : 'wrong' }); st.fin = 1; st.at = Object.fromEntries(C.map((c) => [c.n, c.column])); } else { ctx.triesLeft?.(); st.lock = right; st.at = Object.fromEntries(right.map((n) => [n, st.at[n]])); }
+    if (st.ok || st.n >= 2) { ctx.answer({ trackingId: S.tracking[0].id, response: C.map((c) => `${c.n}.${st.at[c.n]}`).join(','), result: st.ok ? 'correct' : 'wrong' }); st.fin = 1; st.at = Object.fromEntries(C.map((c) => [c.n, c.column])); } else { ctx.secondTry?.(); st.lock = right; st.at = Object.fromEntries(right.map((n) => [n, st.at[n]])); }
     save(); paint(fmt(S.backLine, { n: right.length }));
   };
   paint(st.n && !st.fin ? fmt(S.backLine, { n: st.lock.length }) : '');
@@ -396,7 +387,7 @@ export const flagClaims = base((s, { opt }) => [s.title, opt(s.options.map((o) =
   };
   const check = () => {
     const hit = st.m.filter((i) => O[i].correct).length; st.n += 1; st.ok = hit === 3 ? 1 : 0;
-    if (st.ok || st.n >= 2) { ctx.answer({ trackingId: S.tracking[0].id, response: st.m.slice().sort().map(abc).join(','), result: st.ok ? 'correct' : 'wrong' }); st.fin = 1; st.own = st.m.filter((i) => !O[i].correct); st.m = key; } else { ctx.triesLeft?.(); st.m = st.m.filter((i) => O[i].correct); }
+    if (st.ok || st.n >= 2) { ctx.answer({ trackingId: S.tracking[0].id, response: st.m.slice().sort().map(abc).join(','), result: st.ok ? 'correct' : 'wrong' }); st.fin = 1; st.own = st.m.filter((i) => !O[i].correct); st.m = key; } else { ctx.secondTry?.(); st.m = st.m.filter((i) => O[i].correct); }
     save(); paint(hit);
   };
   acts(body, { p: (v) => { if (ctx.revisit) return; const i = +v; if (st.m.includes(i)) st.m = st.m.filter((x) => x !== i); else if (st.m.length < 3) st.m.push(i); else return; save(); paint(); $(body, `[data-v="${v}"]`).focus({ preventScroll: true }); } });
@@ -429,20 +420,11 @@ export const twoCases = base((s) => s.sets.flatMap((c) => [c.name, s.forExample,
     x.addEventListener('input', () => { ctx.store.set(key, x.value.trim()); step(); }); x.addEventListener('change', () => { if (x.value.trim()) keep(ctx, key, id, x.value.trim()); }); B.push(x); $$(body, 'section')[i].append(h('label', {}, h('b', {}, l), x));
   }));
   const ok = (x) => x.value.trim().length >= 8 && x.value.trim() !== x.dataset.start;
-  const step = () => { $$(body, '.u-sv').forEach((e, i) => { e.dataset.on = String(ok(B[i * 2]) && ok(B[i * 2 + 1])); }); const x = B.find((y) => !ok(y)); if (!x) { G.say(S.point); G.end(S.done); return; } G.say(''); if (document.activeElement !== x || !x.classList.contains('u-live')) G.now(B.indexOf(x) % 2 ? S.notLead : X.lead || S.lead, x); };
-  if (ctx.revisit) { step(); G.say(S.point); G.end(S.done); } else step();
-});
-
-/* ---------------------------------------------------------------- F5 packCases --------------------------------------- */
-// five steps in order; the two that happen here carry their button
-export const packCases = base((s) => [s.steps.flatMap((x) => [x.name, x.text]), s.title, s.copy, s.open], (ctx) => {
-  const S = ctx.screen, text = () => S.sets.map((c, i) => `${S.word} ${i + 1}: ${c.name}\n${S.inLabel}: ${got(ctx, c.stores[0]) || S.none}\n${S.notLabel}: ${got(ctx, c.stores[1]) || S.none}`).join('\n\n');
-  const act = { copy: () => b('copy', '', esc(S.copy), 'u-btn'), open: () => outLink(ctx, S) };
-  const body = el(`<div class="u u-go u-home"><section class="go-l"><ol>${S.steps.map((x, i) => `<li><b>${i + 1}</b><p><strong>${esc(x.name)}</strong>${esc(x.text || '')}</p>${x.act ? act[x.act]() : ''}</li>`).join('')}</ol></section><section class="go-r">${page(S)}<div class="pk-c"><h2>${esc(S.title)}</h2><ul>${S.sets.map((c) => `<li>${got(ctx, c.stores[0]) ? TICK : ic('write', 24)}<span><b>${esc(c.name)}</b><small>${esc(((t) => (t.length > 38 ? `${t.slice(0, 36).trim()}…` : t))(got(ctx, c.stores[0]) || S.none))}</small></span></li>`).join('')}</ul></div></section></div>`);
-  stage(ctx, 'packCases', body); const G = guide(ctx, body); G.strip.remove(); const link = $(body, 'a'), copy = $(body, '[data-do="copy"]'), turn = (on) => { copy.classList.toggle('u-main', !on); link.classList.toggle('u-main', on); }; turn(!!(ctx.revisit || ctx.flags.get('o')));
-  link.firstChild.textContent = S.openShort; $(link, '.w-sr-only').textContent = ` ${S.open.replace(S.openShort, '').trim()} (${ctx.ui.newTabNote})`;
-  acts(body, { copy: (v, x) => { copyText(text(), x, S.copied); turn(true); if (!ctx.flags.get('o') && !ctx.revisit) G.now(S.openLead, link); } }); link.addEventListener('click', () => { ctx.flags.set('o', 1); G.end(S.done); });
-  if (ctx.revisit || ctx.flags.get('o')) G.end(S.done); else G.now(S.lead, copy);
+  // the two cases go with the learner to the home practice, its box 1
+  const text = () => C.map((c, i) => `${S.word} ${i + 1}: ${c.name}\n${S.copyIn}: ${got(ctx, c.stores[0]) || S.none}\n${S.copyNot}: ${got(ctx, c.stores[1]) || S.none}`).join('\n\n');
+  const close = () => { const x = G.say(S.point, '', [S.copy, () => copyText(text(), x, S.copied)]); G.end(S.done); };
+  const step = () => { $$(body, '.u-sv').forEach((e, i) => { e.dataset.on = String(ok(B[i * 2]) && ok(B[i * 2 + 1])); }); const x = B.find((y) => !ok(y)); if (!x) { close(); return; } G.say(''); if (document.activeElement !== x || !x.classList.contains('u-live')) G.now(B.indexOf(x) % 2 ? S.notLead : X.lead || S.lead, x); };
+  if (ctx.revisit) { step(); close(); } else step();
 });
 
 /* ---------------------------------------------------------------- F6 closeThree -------------------------------------- */

@@ -1,6 +1,6 @@
 # Lesson card: M5L4 "Monitoring & Evaluation of Agent Outputs"
 
-Enterprise AI Implementation Specialist, Module 5. Kit 0.3.36, profile eai. Content content/m5l4.json.
+Enterprise AI Implementation Specialist, Module 5. Kit 0.3.37, profile eai. Content content/m5l4.json.
 Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card instead of the content.
 
 ## Chapters and screens
@@ -32,7 +32,7 @@ Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card i
   - W4 opener: Know where you started
   - D1 pickRows: Keep only the cases you will run again
   - D2 askSide.pair: Two rows were never checked. What goes under Before?
-  - D3 goPractice: Practice: test your own two solutions
+  - D3 workbookStop: Practice: test your own two solutions
 - **One fix** (photo ch5.jpg)
   - W5 opener: Fix one thing at a time
   - E1V video: Watch: change one thing
@@ -41,10 +41,10 @@ Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card i
 - **Your report** (photo ch6.jpg)
   - W6 opener: Your report
   - F1 flagClaims: Flag three claims the tests do not support [scored 1]
-  - F2 goPractice: Continue your practice: one fix, then your report
+  - F2 workbookStop: Continue your practice: one fix, then your report
   - F3 sayIt: Is your solution better? Answer honestly
   - F4 twoCases: Now try to break your own solution
-  - F5 packCases: Your home practice: ten test cases
+  - F5 homeStop: Finish your ten test cases
   - F6 closeThree: What you take with you today
   - R1 result: You got {x} of {n} right
   - END end: Lesson complete

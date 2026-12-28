@@ -16,7 +16,7 @@ page.on('pageerror', (e) => ok(false, `page error: ${e.message}`));
 page.on('console', (m) => { if (m.type() === 'error') ok(false, `console: ${m.text()}`); });
 await page.setViewport(how === 'touch' ? { width: 1180, height: 820, hasTouch: true, isMobile: true, deviceScaleFactor: 1 } : { width: 1280, height: 720 });
 const base = `http://127.0.0.1:${server.address().port}/index.html`;
-const goTo = async (id) => { await page.goto(`${base}?reset=1&live=0&screen=${id}`, { waitUntil: 'load' }); await page.waitForFunction(() => window.__l4 && document.querySelector('.u')); await sleep(600); };
+const goTo = async (id) => { await page.goto(`${base}?reset=1&live=0&screen=${id}`, { waitUntil: 'load' }); await page.waitForFunction(() => window.__l4 && document.querySelector('.u, .w-main .d-wb-open')); await sleep(600); };
 const isOpen = () => page.evaluate(() => document.querySelector('.w-next').dataset.locked === 'false');
 const mark = (fn, ...a) => page.evaluate(fn, ...a); // puts data-robot on the thing to press
 const press = async () => {
@@ -34,7 +34,7 @@ async function followGlow(id) {
       const held = document.querySelector('.u [aria-pressed="true"].pf-c');
       if (held) { window.rt = (window.rt || 0) + 1; const t = [...document.querySelectorAll('.pf-p section')]; const e = t[window.rt % t.length]; e.setAttribute('data-robot', ''); return `target ${window.rt % t.length + 1} of ${t.length}`; }
       const check = document.querySelector('[data-action="check"]'); if (check && !check.hidden && seen(check)) { window.tried = null; check.setAttribute('data-robot', ''); return 'check'; }
-      const live = [...document.querySelectorAll('.u .u-live')].find((e) => e.offsetParent); if (!live) return 'none';
+      const live = [...document.querySelectorAll('.u .u-live')].find((e) => e.offsetParent) || document.querySelector('.w-main .d-wb-open') /* the kit's hand-off screens: their one button */; if (!live) return 'none';
       if (live.matches('textarea, input')) { live.setAttribute('data-robot', ''); return 'field'; }
       if (live.matches('button, a')) { live.setAttribute('data-robot', ''); return 'button'; }
       const lead = document.querySelector('.w-head-action').textContent; if (window.lead !== lead) { window.lead = lead; window.tried = []; } window.tried = window.tried || [];

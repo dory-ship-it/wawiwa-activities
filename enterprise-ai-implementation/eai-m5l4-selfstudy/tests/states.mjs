@@ -3,6 +3,7 @@ import { shift, click, sleep } from '../tools/state-helpers.mjs';
 const arrive = async (p) => { await shift(p); await sleep(300); };
 const clicks = (...sels) => async (p) => { await arrive(p); for (const s of sels) { await p.waitForSelector(s, { timeout: 9000 }); await click(p, s); await sleep(160); } await sleep(700); };
 const d = (x, v) => `[data-do="${x}"]${v == null ? '' : `[data-v="${v}"]`}:not([aria-disabled="true"])`, ON = '.u-res button';
+const opened = async (p) => { await arrive(p); await p.evaluate(() => { const a = document.querySelector('.w-main a[data-action="open"]'); a.addEventListener('click', (e) => e.preventDefault()); a.click(); }); await sleep(700); }; // the hand-off screens: the link pressed, no new tab
 const page = (id, list) => list.map(([s, f]) => [id, s, f]);
 const SEAL = (e, n) => [d('e', e), d('n', n), ON], RUN = (e, n) => [...SEAL(e, n), ON], OPEN = (e, n) => [...RUN(e, n), '.en-re', ON]; // the open button waits for the reply
 // the desk: 'ststttssst' style strings; a capital letter opens the run first
@@ -32,12 +33,12 @@ export const KNOWN = {
   C3: one('C3', ['enough', clicks(d('enough'))], ['two', clicks(d('again'))], ['end', clicks(d('again'), ON)], ['support end', lvl('C3', 'support', clicks(d('again'), ON))], ['stretch arrival', lvl('C3', 'stretch', arrive)], ['stretch end', lvl('C3', 'stretch', clicks(d('again'), ON))]),
   C4: one('C4', ['1 wrong', clicks(P('not'))], ['2 wrong', clicks(P('ready'), ON, P('ready'))], ['3 wrong', clicks(P('ready'), ON, P('not'), ON, P('ready'))], ['end', clicks(P('ready'), ON, P('not'), ON, P('not'))]),
   W4: one('W4'), D1: one('D1', ['one off', clicks(P('R09'))], ['wrong off', clicks(P('R01'))], ['end', clicks(P('R09'), P('R10'), P('G05'))]),
-  D2: one('D2', ['zero', clicks(P(0))], ['end', clicks(P(2))]), D3: one('D3'), E1V: one('E1V'),
+  D2: one('D2', ['zero', clicks(P(0))], ['end', clicks(P(2))]), D3: one('D3', ['opened', opened]), E1V: one('E1V'),
   E2: one('E2', ['picked', clicks('.pf-c[data-n="1"]')], ['placed', clicks(...FLOW)], ['checked once', clicks(...FLOWX, ON)], ['shown', clicks(...FLOWX, ON, ...D(1, 'instruction'), ...D(4, 'order'), ON)], ['end', clicks(...FLOW, ON)]),
   W6: one('W6'), F1: one('F1', ['three', clicks(P(0), P(1), P(2))], ['checked once', clicks(P(0), P(1), P(2), ON)], ['shown', clicks(P(0), P(1), P(2), ON, P(0), P(2), ON)], ['end', clicks(P(1), P(3), P(5), ON)]),
-  F2: one('F2', ['end', clicks(d('fin'))]), F3: one('F3', ['written', fills(WR)], ['end', fills(WR, ON)]),
-  F4: one('F4', ['one', fills(TW.slice(0, 1))], ['end', fills(TW)], ['support arrival', lvl('F4', 'support', arrive)], ['stretch arrival', lvl('F4', 'stretch', arrive)]),
-  F5: one('F5', ['copied', clicks(d('copy'))]), F6: one('F6'), R1: one('R1'),
+  F2: one('F2'), F3: one('F3', ['written', fills(WR)], ['end', fills(WR, ON)]),
+  F4: one('F4', ['one', fills(TW.slice(0, 1))], ['end', fills(TW)], ['copied', fills(TW, ON)], ['support arrival', lvl('F4', 'support', arrive)], ['stretch arrival', lvl('F4', 'stretch', arrive)]),
+  F5: one('F5', ['opened', opened]), F6: one('F6'), R1: one('R1'),
 };const BASE = [
   ['O1', 'arrival', arrive], ['O2', 'arrival', arrive], ['W1', 'arrival', arrive],
   ...page('A2', [['arrival', arrive], ['one line', clicks(d('e', 1))], ['ready', clicks(d('e', 2), d('n', 1))], ['sealed', async (p) => { await clicks(...SEAL(1, 1))(p); await sleep(1200); }], ['reply back', async (p) => { await clicks(...RUN(1, 1))(p); await p.waitForSelector('.en-re'); await sleep(600); }], ['opened', async (p) => { await clicks(...OPEN(1, 1))(p); await sleep(900); }],

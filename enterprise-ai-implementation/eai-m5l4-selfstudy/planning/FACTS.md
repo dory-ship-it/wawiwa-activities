@@ -1,6 +1,8 @@
 # M5 L4 facts: Monitoring & Evaluation of Agent Outputs
 
 Deck: 14Z9yY1zTllqmkfWlrvbakhXXX48Pj69BJSW73k99s3s, 29 slides, title "Prove the improvement". Full slide text: `_deck-text.txt`. The speaker notes hold only times and sources.
+
+**Slide numbers (28 Dec 2026):** the practice pages on origin/main (f3f6f818) now cite a newer deck with more slides; that deck is not in the Drive folder yet (the file above still has 29). The slide numbers in this lesson's `sources` are the 29-slide deck's. In the newer one: 2 to 9 are +1, 10 to 27 are +3. Nothing else in the two pages changed: the steps, cases, times and the first page are the same.
 Everything else (trainer material, data pack, QA, neighbours, practice pages): `_neighbours-notes.md`.
 
 ## Goals (slide 4)

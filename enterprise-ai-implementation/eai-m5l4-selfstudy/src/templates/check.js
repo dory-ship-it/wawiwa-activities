@@ -15,11 +15,11 @@
 // shuffled option reports the same letter as before. A revisit shows the review from the first item;
 // a reload in the middle of an attempt goes on from the first item not answered yet.
 // FX3: version b of every item on a retake (its own interaction ids, L4_S21_1b ...), a again after that.
-import { h, fmt } from '../util.js?v=3124ec7a';
-import { glyph } from '../icons.js?v=3124ec7a';
-import { checkButton } from './decision.js?v=3124ec7a';
-import { letter } from '../tracking/index.js?v=3124ec7a';
-import { layout, sheet, progressDots, arrowNav } from './stage.js?v=3124ec7a';
+import { h, fmt } from '../util.js?v=f0755c2e';
+import { glyph } from '../icons.js?v=f0755c2e';
+import { checkButton } from './decision.js?v=f0755c2e';
+import { letter } from '../tracking/index.js?v=f0755c2e';
+import { layout, sheet, progressDots, arrowNav } from './stage.js?v=f0755c2e';
 
 export const check = {
   mount(ctx) {
@@ -62,6 +62,7 @@ export const check = {
     /* ---- the attempt: one answer per item, no feedback ---- */
     function show(k) {
       const it = items[k];
+      ctx.scoreOf?.(it.trackingId);
       dots.set(k, k);
       ask.textContent = it.hint || screen.instruction; // the tiles item says its own: select two
       zones.instruction.textContent = it.stem || it.instruction;
@@ -121,6 +122,7 @@ export const check = {
     function review(k, focus) {
       const it = items[k];
       const a = ctx.firstAnswer(it.trackingId);
+      ctx.scoreOf?.(it.trackingId);
       dots.set(k, items.length);
       ask.textContent = screen.reviewInstruction;
       zones.instruction.textContent = it.stem || it.instruction;

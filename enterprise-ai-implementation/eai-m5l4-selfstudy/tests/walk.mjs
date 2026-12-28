@@ -27,15 +27,18 @@ for (const id of C.lesson.slice) {
   if (id === 'END') continue;
   await arrive(page, id);
   if (id === 'O1') { await act(page, '[data-action="start"]'); continue; }
+  if (S[id].handoff) {
+    const links = await page.evaluate(() => { const a = [...document.querySelectorAll('.w-main a[href]')]; a.forEach((x) => x.addEventListener('click', (e) => e.preventDefault(), { capture: true })); return a.map((x) => [x.href, x.target, x.rel]); });
+    const to = C.links[S[id].handoff.href.replace('@links.', '')];
+    expect(links.length === 1 && links.every(([h, t, r]) => h === to && t === '_blank' && /noopener/.test(r)), `${id}: the link opens ${links[0]?.[0]} in a new tab`);
+    expect((await locked()) === !S[id].presentation, `${id}: Next ${S[id].presentation ? 'open on the return visit' : 'locked until the page is opened'}`);
+    if (!S[id].presentation) { await page.evaluate(() => document.querySelector('.w-main a[href]').click()); await page.waitForFunction(() => document.querySelector('.w-next').dataset.locked === 'false', { timeout: 8000 }).catch(() => {}); expect(!(await locked()), `${id}: opened, Next opens`); }
+    await goNext(page); continue;
+  }
   if (S[id].presentation) { await sleep(700); await goNext(page); continue; }
   expect(await locked(), `${id}: Next locked on arrival`);
   if (S[id].template === 'video') { await page.evaluate(() => { document.querySelector('video').muted = true; }); await fast(page, () => document.querySelector('.w-next').dataset.locked === 'false', `${id} to its end`); }
-  else if (S[id].template === 'goPractice' || S[id].template === 'packCases') {
-    const links = await page.evaluate(() => { const a = [...document.querySelectorAll('.w-main a[href]')]; a.forEach((x) => x.addEventListener('click', (e) => e.preventDefault(), { capture: true })); return a.map((x) => [x.href, x.target, x.rel]); });
-    expect(links.length && links.every(([h, t, r]) => h === C.links[S[id].link] && t === '_blank' && /noopener/.test(r)), `${id}: the link opens ${links[0]?.[0]} in a new tab`);
-    if (id === 'F5') await page.evaluate(() => document.querySelector('.w-main [data-do="copy"]').click());
-    await sleep(300); await page.evaluate(() => (document.querySelector('.w-main .go-b') || document.querySelector('.w-main a[href]')).click());
-  } else if (typeof plan[id] === 'string') await state(id, plan[id]); else await plan[id]();
+  else if (typeof plan[id] === 'string') await state(id, plan[id]); else await plan[id]();
   await page.waitForFunction(() => document.querySelector('.w-next').dataset.locked === 'false', { timeout: 8000 }).catch(() => {});
   expect(!(await locked()), `${id}: done, Next opens`);
   await goNext(page);
