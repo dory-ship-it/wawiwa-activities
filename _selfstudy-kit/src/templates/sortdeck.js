@@ -280,7 +280,7 @@ export const sortDeck = {
         fitColumns();
         sync();
         sayHint();
-        ctx.triesLeft?.();
+        ctx.secondTry?.();
         card.focus({ preventScroll: true });
         return;
       }

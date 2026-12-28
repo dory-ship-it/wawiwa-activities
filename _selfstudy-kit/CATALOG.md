@@ -93,20 +93,23 @@ A `neutral` entry never counts (`tools/check.mjs` fails if one is marked scored)
 least one scored question. Older options the EAI pilot still uses: `completion.scoredScreens` (count only
 those screens), `completion.pointsPerItem` (points per right answer, capped at 100), `completion.retake`.
 
-### The score line (kit 0.3.36, `src/scoreline.js`, INT-23)
+### The score line (kit 0.3.36, 0.3.37, `src/scoreline.js`, INT-23)
 
-Every graded screen says before the first answer whether it counts and how many tries it gives, in one place: the head's top
-right ("Counts · 2 tries", "Practice, not scored"), one short line at a readable size. The engine draws it from `tracking` and the lesson's score; there is nothing to
-write. It turns to "1 try left" after a first wrong Check and goes once the screen is answered; a return has none.
-- Write no small label that says the same ("Practice", "Scored", "Not scored"): the kit takes it out where it draws the line. Keep one small label at most
-  in the head, the example's name.
-- A placement type (sortDeck, flags, highlight, bpmn `label`, decision `fields`) says 2 tries, every other graded type 1 try,
-  for each question it asks. Neutral screens have no line. `notScored: true` says "Practice, not scored" on any screen.
-- `scoreNote`, `scoreLeft`: the screen's own words instead of the kit's. `scoreLine: false`: no line.
-- A type of the lesson's own: give the screen `scoreTries` (1, 2 or "each") and the kit draws the same line; a two-Check type
-  calls `ctx.triesLeft?.()` in its first wrong Check. `check` warns when a scored one has nothing (INT-23).
-- A screen whose own text already says it ("in your score", "not scored", "one try"...) never gets a second line.
-- The words: `ui.score`, `ui.notScored`.
+Every scored screen says which try the learner is on, in one place, the head's top right: "Try 1 of 2", and after a first wrong
+Check "Try 2 of 2"; "1 try" where there is one. Small, quiet and still. It stays on the try that was used, and a revisit shows
+the same. A heading that stands in a panel: the panel's top right corner. "Show me how", a tag or a counter
+at the head's right end: on its row, to its left. A screen outside the score has none. The engine draws it from `tracking` and the lesson's score; there is nothing to write.
+- No sentence about the score or the tries anywhere else on the screen, and no small label ("Practice", "Scored", "Not
+  scored": the kit takes those out). `check` names a screen that has one. Keep one small label at most in the head, the example's name.
+- A placement type (sortDeck, flags, highlight, bpmn `label`, decision `fields`) gives 2 tries, every other graded type 1, for
+  each question it asks. On a film the line shows while a question stands open. Neutral screens have no line.
+- A type of the lesson's own: `scoreTries` in the content: 1, 2, "each" (one try for each question) or "first" (the learner may
+  go on trying, the first answer is scored: "1 try" until it, then no line). **A type with two Checks
+  calls `ctx.secondTry()` in its first wrong Check**: "the second try starts now" (`ctx.triesLeft()`, its name in 0.3.36, still
+  works). `check` warns when a scored one has no `scoreTries`.
+- A type that asks several interactions one after another calls `ctx.scoreOf(trackingId)` when each one comes on screen: the
+  line is that interaction's own, with its own tries, and goes away on one that is not scored. `ctx.scoreOf(null)`: none on screen now.
+- `scoreLine: false`: no line. The words: `ui.score.one`, `ui.score.of` ("Try {i} of {n}"). `scoreNote` and `scoreLeft` (0.3.36) are gone.
 
 ### Word budgets (`src/review/words.js`)
 
@@ -207,6 +210,11 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   sentence, six stations, then a prep field). The heading says what the learner does today ("Today you choose which searches to pay for"),
   never which lesson or format this is ("Lesson 2 of Module 6 is a self-study lesson"; Noy, 27 Dec 2026). DM M5 L3 still has the old wording: do not copy it. Choose by how much it matters to see where we stand, and whether the lesson
   continues something from another lesson or a process across lessons.
+- Kit 0.3.37: **the status word is the kit's.** The open lesson's text starts with one bold word, from the station's status and
+  place: "Done.", "Today.", "Next." (the first station after today), "Later." (the ones after it). Write `text` without it: a
+  sentence of its own ("Your business page on Facebook."). An older text that starts with one of these words and ":", "." or
+  "," loses it. Words: `ui.moduleMap.words` `{ done, next, later }` and `ui.moduleMap.today`. A done lesson keeps its number, a
+  check on the disc's corner, in every course.
 - Kit 0.3.1 (KIT-FIX-PLAN A5): the stations, their width, the done and to-come lines and the caret are computed from the
   number of stations and today's (`intro.js` mapGeometry): up to 215 px apart; more stations share the card's 1075 px.
   No lesson CSS for six stations. `station.format`: "Self-study" on the self-study lessons only (BRD-07), a small tag under the
@@ -401,7 +409,7 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   `enterprise-ai-implementation/eai-m1l4-selfstudy-kit/index.html?screen=S14&review=1`
 
 #### warmup
-- For: a warm-up guess (W1), in the decision's one centred panel (kit 0.3.1), "Not scored"; any pick is fine
+- For: a warm-up guess (W1), in the decision's one centred panel (kit 0.3.1); any pick is fine
   and can change. Next after a pick.
 - Crack: a personal view or a guess, not scored > warmup.
 - Profiles: eai, dm.
@@ -966,9 +974,15 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   tab). First visit: Next after the button (honour system). Return visits (`presentation: true`): Next open,
   the button small with its own line.
 - Crack: the learner writes about their own case in the workbook > workbookStop.
-- Profiles: dm.
-- Fields: `image`*, `line`*, `handoff`* `{ href, rel }`, `openFeedback`, `again` (the return visit's line),
-  `presentation`.
+- Profiles: eai, dm.
+- When to choose it: every time the lesson sends the learner to the class workbook or the class practice page, in every
+  course (LAY-21). One screen per part ("Workbook time · Part 2 of 4"); `presentation: true` when the page is already open.
+  More to do than one or two sentences can say: the steps are on the page itself, not here. A lesson never builds its own
+  hand-off screen for the class workbook or the home practice (kit 0.3.37; `check` warns).
+- Fields: `image`* (a screenshot of the page's top: it stands inside the laptop), `line`*, `handoff`* `{ href, rel }`,
+  `openFeedback`, `again` (the return visit's line), `presentation`, `openLabel` (the button's own words, "Open the practice
+  page"; default `ui.buttons.openWorkbook`).
+- Grounds: any of the course's: darkblur (soft or not), blur (DM), dots.
 - Kind: Not tracked. Words: 35, or 45 with `presentation: true`.
 - Used: DM WB0 (first), WB1 to WB4 (return).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=WB0&review=1`
@@ -977,8 +991,14 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - For: the home practice: a picture, the slide's instructions, a key line, the link (new tab). Next after
   the link was opened.
 - Crack: the home practice > homeStop.
-- Profiles: dm.
-- Fields: `image`*, `steps`*, `handoff`* `{ href, rel }`, `eyebrow`, `keyLine`, `line`, `openFeedback`.
+- Profiles: eai, dm.
+- When to choose it: the one screen near the lesson's end that sends the learner to the home practice, in every course
+  (LAY-21): what to do there, in three to five short steps, and what to bring to the next lesson (`keyLine`). For the class
+  workbook choose workbookStop. A lesson never builds its own hand-off screen for either (kit 0.3.37; `check` warns).
+- Fields: `image`* (a screenshot of the page's top), `steps`*, `handoff`* `{ href, rel }`, `eyebrow`, `keyLine`, `line`,
+  `openFeedback`, `openLabel` (the button's own words; default `ui.buttons.openHomework`), `locked: "homeStop"` (the line of
+  the locked Next).
+- Grounds: any of the course's: darkblur (soft or not), blur (DM), dots.
 - Kind: Not tracked. Words: 35.
 - Used: DM S36.
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S36&review=1`

@@ -226,7 +226,7 @@ export const flags = {
         aim(pick[wrong[0].id]);
         // (kit 0.3.36: on the map a card is clicked, nothing "goes back": the screen says it in its own wrongBack)
         zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.wrongBack || ui.feedback.wrongBack });
-        ctx.triesLeft?.();
+        ctx.secondTry?.();
         sync();
         targets.find((t) => !t.el.inert && !t.el.dataset.placed)?.el.focus({ preventScroll: true });
         return;

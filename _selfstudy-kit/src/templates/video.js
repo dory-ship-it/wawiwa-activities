@@ -280,6 +280,7 @@ export const video = {
       const i = stops.indexOf(s);
       kicker.replaceChildren(glassKicker('watch', fmt(v.stopKicker, { i: i + 1, n: stops.length }), mmss(s.t)));
       stopQ.textContent = s.question;
+      ctx.scoreOf?.(s.tracking?.id);
       let chosen = -1, right = false, tries = 0;
       const max = 1; // FX5 (Noy): one try on a choice question, then the right answer and why
       const btns = s.options.map((o, k) => h('button', { class: 'w-opt w-ans', type: 'button', dataset: { id: o.id, letter: letter(k) } },

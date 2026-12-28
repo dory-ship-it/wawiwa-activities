@@ -1,5 +1,35 @@
 # Kit changelog
 
+## 0.3.37, 28 Dec 2026: the general screens look the same in both courses (LAY-21)
+
+Noy, 28 Dec 2026: Implementor and Digital Marketing "look a bit different, even in the smallest things".
+
+1. **workbookStop, homeStop**: their look moved from `profiles/dm.css` to `src/base.css`, with the parts they stand on (the tag, the key line, the
+   white panel, the small line). They were unstyled in an Implementor lesson, so each lesson drew its own hand-off screen. DM looks as before, with one
+   repair: homeStop's key line on a dark photo was white on its white panel; it is ink now. New field `openLabel`: the button's own words. homeStop
+   without `eyebrow` or `line` draws nothing in their place. **A lesson never builds its own screen for the class workbook or the home practice.**
+2. **moduleMap**: the check of a done lesson sits on the disc's corner in every course (in EAI it fell under the number). The open lesson's text starts with
+   its status in one bold word, written by the kit: "Done.", "Today.", "Next." (the first after today), "Later.". Texts that start with the word and
+   ":", "." or "," lose it; new texts are written without it. A screen reader hears the same word.
+3. **The chapters menu** (Noy: "if I am on one chapter, why is another one marked too?"): only the chapter the learner is in is white, with the turquoise
+   edge and the bold. The furthest chapter reached is an ordinary open row; its number disc has a thin teal edge. Only the chapter the learner is in is
+   `aria-current`; the other's label says "in progress". **A chapter is done only when all its screens are done** (its last screen was enough, so a chapter
+   could be done and in progress at once). What a personal path skipped, and a screen the chapter lists but the lesson does not show, never hold it. A learner
+   whose saved progress has a gap, because a newer version added a screen, keeps every chapter they had reached open; the chapter opens at the screen to do.
+4. **check**, INT-26: warns on an endless animation in `lesson.css`: the hand shows the press; no endless glow. A spinner, a writing caret and a
+   loading or playing-sound sign are left out where the CSS is sure about them; anything else is named, and the session judges.
+5. **check**, LAY-21: warns when a screen of the lesson's own type sends the learner to the class workbook or the home practice, and when a workbookStop's
+   button would say "Open the home practice" (several EAI lessons have that in `ui.buttons.openWorkbook`). LAY-33 no longer calls the two types unstyled in an EAI lesson.
+6. **The score line** (INT-23; Noy, 28 Dec 2026): it says which try the learner is on: "Try 1 of 2", after the first wrong Check "Try 2 of 2"; "1 try" where
+   there is one. Smaller, still, always at the heading's own top right (a heading in a panel: the panel's corner; next to "Show me how", a tag or a counter: on its row, to its left). It no longer goes away with the answer: it stays on the try that was used, and a revisit shows the same (kept in the screen's
+   flags, `_t`). On a screen with several interactions it belongs to the one on screen; on a film it shows while a question is open. A screen reader hears the change
+   once. "Counts", "Practice, not scored" and a warm-up's "Not scored" chip are gone: a screen outside the score says nothing. A lesson's own type:
+   `scoreTries` (new: "first", no limit and the first answer scored), `ctx.secondTry()`, `ctx.scoreOf(id)`. Gone: `scoreNote`, `scoreLeft`, `ui.notScored`, `ui.score.counts` and its other words. A sentence of
+   the lesson that says it too no longer stops the line: `check` names it, take it out.
+A lesson in work: `npm run kit:sync`; drop its own hand-off screen and its own glow; look at the map's texts once: "Done in Lesson 1." has no mark after the
+word, so it reads "Done. Done in Lesson 1." (DM M2 L2). A walk that compares `.w-map-panel-text` with the station's text (EAI M2 L3) needs the word too.
+Finished lessons stay on their version.
+
 ## 0.3.36, 27 Dec 2026: every scored screen says that it counts and how many tries it gives
 
 1. **The score line** (INT-23; Noy on EAI M4 L4: "tries? counted?"). Every graded screen says at the head's top right, before the first

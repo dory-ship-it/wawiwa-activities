@@ -129,7 +129,7 @@ export const voices = {
       i = screen.lines.length; paintDots();
       bubble.hidden = true; ring.hidden = true; roles.hidden = true; dots.hidden = true;
       const pc = screen.pitch;
-      if (screen.tracking[1]) ctx.scoreOf?.(screen.tracking[1].id); // (kit 0.3.36: the sentence may be a practice when the lines count)
+      if (screen.tracking[1]) ctx.scoreOf?.(screen.tracking[1].id); // (the sentence may be a practice when the lines count)
       const sel = (b) => h('select', { class: 'w-vc-select', 'aria-label': b.label, dataset: { blank: b.id } }, h('option', { value: '' }, b.label), screen.people.map((p) => h('option', { value: p.id }, p.name)));
       const s1 = sel(pc.blanks[0]), s2 = sel(pc.blanks[1]);
       const sentence = h('p', { class: 'w-vc-pitch' }, pc.before, ' ', s1, ' ', pc.mid, ' ', s2, pc.after);
@@ -163,6 +163,7 @@ export const voices = {
 
     // the hand, on arrival: it points at the two choices (it presses nothing)
     if (!ctx.revisit) ctx.ghost({ type: 'choice', steps: () => [{ el: roles, hold: 900 }] });
+    ctx.scoreOf?.(screen.tracking[0].id);
     if (ctx.revisit) { speak(); again(false); ctx.unlockNext({ focus: false }); }
     else { speak(); ctx.need(ui.footer.need.voices); }
     return { unmount() { audio.pause(); window.removeEventListener('resize', measure); placed.clear(); photoBox = null; } };

@@ -311,6 +311,7 @@ function rowQuestion(ctx, btns, list, { trackingId, isRight, feedbackOf, onRight
   const { ui, zones } = ctx;
   const max = ctx.revisit ? 0 : 1; // FX5 (Noy): one try on a choice question, then the right answer and why
   let solved = false, chosen = -1, tries = 0, pick = -1;
+  ctx.scoreOf?.(trackingId());
   const show = (i) => btns.forEach((b, j) => paint(b, j === i ? (isRight(list[i]) ? 'correct' : 'wrong') : '', ui));
   const unpress = () => btns.forEach((b) => b.removeAttribute('aria-pressed'));
   const solve = (i, focus) => { solved = true; chosen = i; unpress(); show(i); lock(btns); zones.setTool(); onChoose(i, true); onRight(i, focus, false); };
@@ -358,7 +359,7 @@ function rowQuestion(ctx, btns, list, { trackingId, isRight, feedbackOf, onRight
   return {
     solve,
     replay,
-    reset() { solved = false; chosen = -1; tries = 0; if (max) zones.setAttempts(1, max); unpress(); btns.forEach((b) => { paint(b, '', ui); b.removeAttribute('aria-disabled'); }); if (!ctx.revisit) arm(); },
+    reset() { ctx.scoreOf?.(trackingId()); solved = false; chosen = -1; tries = 0; if (max) zones.setAttempts(1, max); unpress(); btns.forEach((b) => { paint(b, '', ui); b.removeAttribute('aria-disabled'); }); if (!ctx.revisit) arm(); },
   };
 }
 
@@ -866,7 +867,7 @@ function fields(ctx) {
       return;
     }
     zones.setAttempts(tries + 1, max);
-    ctx.triesLeft?.();
+    ctx.secondTry?.();
     // kit 0.2.3 (Noy, 30 Nov 2026: "the right answers stay, the mistakes go back to their place"): the right rows
     // stay and lock; the wrong rows are emptied, with no red mark left (FX4 kept it); Check locks until each has a
     // card again, and the strip says what to do (nothing says which card belongs where)
