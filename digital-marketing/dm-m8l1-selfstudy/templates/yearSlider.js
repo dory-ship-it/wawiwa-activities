@@ -4,9 +4,9 @@
 // DM M8 L1: a type may carry `since` (the stop it appears at): its place is empty before, and it is stamped labels.fresh then.
 // Content: years [{ id, label, say }], types [{ name, icon, gone (index of the stop it is gone from, or none) }],
 // labels { slider, url, gone ("Stopped {when}") }, keyLine, needLabel. Look: lesson.css, m5-ys.
-import { h, fmt } from '../src/util.js?v=47e47b20';
-import { drag } from './hand.js?v=47e47b20';
-import { icon } from '../src/icons.js?v=47e47b20';
+import { h, fmt } from '../src/util.js?v=0889d8bb';
+import { drag } from './hand.js?v=0889d8bb';
+import { icon } from '../src/icons.js?v=0889d8bb';
 
 export const yearSlider = {
   mount(ctx) {
