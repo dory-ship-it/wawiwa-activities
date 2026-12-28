@@ -19,7 +19,9 @@ const by = (id) => async (p) => { await click(p, `.l8-bd-tab[data-id="${id}"]`);
 const G = 'good', B = 'pushy';
 
 // the demo hand stops at the learner's first press (pointerdown), as with a real mouse
-const real = (list) => list.map(([id, name, act]) => [id, name, name === 'arrival' ? act : async (p) => { await p.evaluate(() => document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))); await act(p); }]);
+// STATES_PART=2/5 runs every fifth state from the second: long checks split into parts that run side by side
+const [part, of] = (process.env.STATES_PART || '1/1').split('/').map(Number);
+const real = (list) => list.filter((_, i) => i % of === part - 1).map(([id, name, act]) => [id, name, name === 'arrival' ? act : async (p) => { await p.evaluate(() => document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))); await act(p); }]);
 export const STATES = real([
   ['C2', 'arrival', shift], ['C2', 'size', (p) => doors(p, ['size'])], ['C2', 'software', (p) => doors(p, ['software'])], ['C2', 'size, software', (p) => doors(p, ['size', 'software'])], ['C2', 'software, size', (p) => doors(p, ['software', 'size'])],
   ...OUT.flatMap((_, k) => [['C5', k ? `round ${k + 1}` : 'arrival', (p) => game(p, k)], ['C5', `round ${k + 1} miss`, (p) => game(p, k, 'miss')], ['C5', `round ${k + 1} who`, (p) => game(p, k, 'who')], ...['a', 'b', 'c'].map((f) => ['C5', `round ${k + 1} fix ${f}${f === FIX[k] ? ' right' : ''}`, (p) => game(p, k, f)])]),
