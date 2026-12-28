@@ -15,17 +15,39 @@
    "O1",
    "O2",
    "O3",
+   "O4",
    "W1",
+   "A1",
+   "A2V",
+   "A3",
    "A4",
+   "A5",
    "W2",
+   "B1",
+   "B2",
+   "B3",
    "B4",
    "B5",
    "W3",
+   "C1",
+   "C2",
    "C3",
+   "W4",
+   "D0",
+   "D1",
+   "D2",
+   "D3",
    "W5",
+   "E2",
+   "E3",
    "E4",
+   "E5",
+   "E6",
    "W6",
+   "WB1",
    "F1",
+   "WB2",
+   "HS",
    "F5",
    "R1",
    "END"
@@ -464,7 +486,8 @@
    "screens": [
     "O1",
     "O2",
-    "O3"
+    "O3",
+    "O4"
    ],
    "inSlice": true,
    "pauseMarker": null
@@ -472,7 +495,7 @@
   {
    "id": "ch1",
    "n": 1,
-   "title": "How far it reaches",
+   "title": "How far can the damage go?",
    "photo": {
     "src": "assets/img/ch1.jpg",
     "position": "80% 50%",
@@ -483,7 +506,11 @@
    },
    "screens": [
     "W1",
-    "A4"
+    "A1",
+    "A2V",
+    "A3",
+    "A4",
+    "A5"
    ],
    "inSlice": true,
    "pauseMarker": null
@@ -502,6 +529,9 @@
    },
    "screens": [
     "W2",
+    "B1",
+    "B2",
+    "B3",
     "B4",
     "B5"
    ],
@@ -522,7 +552,31 @@
    },
    "screens": [
     "W3",
+    "C1",
+    "C2",
     "C3"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch4",
+   "n": 4,
+   "title": "Ask the vendor",
+   "photo": {
+    "src": "assets/img/ch4.jpg",
+    "position": "80% 8%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "screens": [
+    "W4",
+    "D0",
+    "D1",
+    "D2",
+    "D3"
    ],
    "inSlice": true,
    "pauseMarker": null
@@ -530,7 +584,7 @@
   {
    "id": "ch5",
    "n": 5,
-   "title": "Ready or not",
+   "title": "Is it ready?",
    "photo": {
     "src": "assets/img/ch5.jpg",
     "position": "80% 50%",
@@ -541,7 +595,11 @@
    },
    "screens": [
     "W5",
-    "E4"
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
    ],
    "inSlice": true,
    "pauseMarker": null
@@ -560,7 +618,10 @@
    },
    "screens": [
     "W6",
+    "WB1",
     "F1",
+    "WB2",
+    "HS",
     "F5",
     "R1",
     "END"
@@ -588,7 +649,7 @@
    "instruction": "Testing Checklists, Evaluation Workflows & Governance Models",
    "kicker": "Module 6 · Lesson 1",
    "sub": "Getting an agent approved for real work",
-   "quote": "Ready for a pilot?",
+   "quote": "Is your agent ready for a first run with real people?",
    "start": "startLesson",
    "photo": {
     "src": "assets/img/o1-course-cover.jpg",
@@ -627,7 +688,7 @@
    "presentation": true,
    "eyebrow": "Where you are",
    "instruction": "Today you get an agent ready for approval",
-   "line": "You built an app and an agent. Both worked, for you.",
+   "line": "You built an app and an agent. Both worked when you used them.",
    "cue": false,
    "layout": "wide",
    "styles": [
@@ -641,7 +702,7 @@
      "status": "today",
      "open": true,
      "format": "Self-study",
-     "text": "Today: can an organization run your agent on real people, real systems and real money? And who decides?"
+     "text": "Can an organization run your agent on real people, real systems and real money? And who decides?"
     },
     {
      "id": "l2",
@@ -687,7 +748,7 @@
     "place": "centre"
    },
    "instruction": "Friday, 16:50. The demo was perfect",
-   "monday": "Monday, 8:40. The agent saved a trip on its own",
+   "monday": "Monday, 8:40. The agent approved a trip on its own",
    "lead": "A travel requests agent. A person must approve every trip. They want it live on Monday. Click Sign.",
    "signedLead": "You signed. Click Monday morning.",
    "askLead": "Three people come to you. Click each question.",
@@ -751,6 +812,81 @@
    ]
   },
   {
+   "id": "O4",
+   "chapter": "ch0",
+   "template": "deliverable",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Think of the agent you built in Module 5. The card is about that agent."
+   },
+   "hint": "Think of the agent you built in Module 5. The card is about that agent.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch6.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "presentation": true,
+   "instruction": "You leave with your own approval card",
+   "parts": [
+    {
+     "id": "what",
+     "icon": "target",
+     "title": "What and why",
+     "text": "The task, and what it improves."
+    },
+    {
+     "id": "who",
+     "icon": "users",
+     "title": "Who",
+     "text": "Users, approver, and who may stop it."
+    },
+    {
+     "id": "allowed",
+     "icon": "key",
+     "title": "What is allowed",
+     "text": "Its permissions, and how much it may do alone."
+    },
+    {
+     "id": "risk",
+     "icon": "shield-check",
+     "title": "Risk and evidence",
+     "text": "Every control, and the proof that it works."
+    },
+    {
+     "id": "decision",
+     "icon": "file-check",
+     "title": "Decision",
+     "text": "Yes, no, or yes with conditions."
+    }
+   ],
+   "foot": {
+    "icon": "info",
+    "text": "You prepare the card. An authorized person decides."
+   },
+   "words": {
+    "max": 60,
+    "why": "the five groups of the card"
+   },
+   "sources": [
+    "M6 L1 deck slides 3, 40"
+   ]
+  },
+  {
    "id": "W1",
    "chapter": "ch1",
    "template": "opener",
@@ -760,14 +896,14 @@
    },
    "coach": {
     "kind": "idea",
-    "tip": "Every system is wrong sometimes. Ask how far the damage can go."
+    "tip": "Every system is wrong sometimes. The limits around it decide what happens next."
    },
-   "hint": "Every system is wrong sometimes. Ask how far the damage can go.",
+   "hint": "Every system is wrong sometimes. The limits around it decide what happens next.",
    "tracking": [],
    "presentation": true,
-   "instruction": "How far it reaches",
+   "instruction": "How far can the damage go?",
    "number": "2",
-   "lead": "Every system is wrong sometimes. Ask how far the damage can go.",
+   "lead": "Every system is wrong sometimes. The limits around it decide what happens next.",
    "points": [],
    "photo": {
     "src": "assets/img/ch1.jpg",
@@ -782,6 +918,229 @@
    },
    "sources": [
     "M6 L1 deck slides 5 to 8"
+   ]
+  },
+  {
+   "id": "A1",
+   "chapter": "ch1",
+   "template": "twoChairs",
+   "step": {
+    "verb": "Explore",
+    "icon": "explore"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "It is the same agent in both views. What changes is who answers for it."
+   },
+   "hint": "It is the same agent in both views. What changes is who answers for it.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "One payroll agent, two points of view",
+   "lead": "Management sees help. Drag the line to the left to see what IT sees.",
+   "done": "The same three abilities, and the harm each one can do.",
+   "slider": "Move between what management sees and what the IT manager sees",
+   "point": "The IT manager isn’t against the agent. They keep the systems running.",
+   "sides": [
+    {
+     "title": "Management sees help",
+     "icon": "chart-line",
+     "cards": [
+      {
+       "icon": "speech",
+       "title": "Answers payroll questions",
+       "text": "Employees stop waiting for HR."
+      },
+      {
+       "icon": "lightning",
+       "title": "Updates 400 records",
+       "text": "One minute. It used to take two days."
+      },
+      {
+       "icon": "clock",
+       "title": "Works day and night",
+       "text": "Payday is never late."
+      }
+     ]
+    },
+    {
+     "title": "The IT manager sees three kinds of harm",
+     "icon": "shield",
+     "cards": [
+      {
+       "icon": "eye",
+       "title": "Exposure",
+       "text": "It shows one employee another employee’s salary."
+      },
+      {
+       "icon": "x-square",
+       "title": "Wrong data",
+       "text": "It changes 400 records by mistake. The pay goes out wrong."
+      },
+      {
+       "icon": "gear-broken",
+       "title": "Downtime",
+       "text": "It stops the payroll system two days before payday."
+      }
+     ]
+    }
+   ],
+   "need": "Drag the line to the other side",
+   "words": {
+    "max": 80,
+    "why": "two views, one at a time"
+   },
+   "sources": [
+    "M6 L1 deck slides 7, 8, 11"
+   ]
+  },
+  {
+   "id": "A2V",
+   "chapter": "ch1",
+   "template": "video",
+   "step": {
+    "verb": "Watch",
+    "icon": "watch"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "What could have said no on the way?"
+   },
+   "hint": "What could have said no on the way?",
+   "tracking": [],
+   "ghost": null,
+   "photo": false,
+   "instruction": "Watch: nine seconds",
+   "title": "Nine seconds",
+   "showTitle": false,
+   "media": {
+    "src": "assets/video/m6l1-nine-seconds.mp4",
+    "poster": "assets/video/m6l1-nine-seconds-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/m6l1-nine-seconds.en.vtt"
+     }
+    ],
+    "duration": 94.36,
+    "length": "1:34",
+    "temp": false,
+    "captionPlaces": []
+   },
+   "stops": [],
+   "sources": [
+    "M6 L1 deck slide 12"
+   ]
+  },
+  {
+   "id": "A3",
+   "chapter": "ch1",
+   "template": "rounds",
+   "step": {
+    "verb": "Choose",
+    "icon": "pointer"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Privacy is one way to be harmed. What are the other two from the payroll agent?"
+   },
+   "hint": "Privacy is one way to be harmed. What are the other two from the payroll agent?",
+   "tracking": [
+    {
+     "id": "M6L1_A3_1",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/film1.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "centre"
+   },
+   "instruction": "The data didn’t leak. What was harmed?",
+   "look": "pic",
+   "pic": "assets/img/film1.jpg",
+   "picAt": "50% 30%",
+   "count": "{n} of {total}",
+   "next": "",
+   "lead": "Click your answer.",
+   "onLead": "",
+   "done": "A leak is only one kind of harm.",
+   "path": "A",
+   "taughtBy": [
+    "A1",
+    "A2V"
+   ],
+   "sets": [
+    {
+     "text": "An agent deleted the database a company works with, and the backups too.",
+     "options": [
+      {
+       "label": "Only the data. The service kept running",
+       "why": "Without its database, the service was down for more than thirty hours."
+      },
+      {
+       "label": "The data itself, and the service",
+       "why": "The data was gone, and the service was down for more than thirty hours.",
+       "correct": true
+      },
+      {
+       "label": "Only the service. A backup brings the data back",
+       "why": "The backups were in the same place, and they were deleted too."
+      }
+     ]
+    }
+   ],
+   "scoreTries": "each",
+   "variant": "pair",
+   "situations": [
+    {
+     "trackingId": "M6L1_A3_1",
+     "options": [
+      {
+       "label": "Only the data. The service kept running",
+       "correct": false,
+       "feedback": "Without its database, the service was down for more than thirty hours."
+      },
+      {
+       "label": "The data itself, and the service",
+       "correct": true,
+       "feedback": "The data was gone, and the service was down for more than thirty hours."
+      },
+      {
+       "label": "Only the service. A backup brings the data back",
+       "correct": false,
+       "feedback": "The backups were in the same place, and they were deleted too."
+      }
+     ]
+    }
+   ],
+   "words": {
+    "max": 60,
+    "why": "one case, one question"
+   },
+   "sources": [
+    "M6 L1 deck slides 11, 12"
    ]
   },
   {
@@ -850,13 +1209,13 @@
     450
    ],
    "sound": "assets/audio/light-off.mp3",
-   "lead": "Every room is a team at work. Choose two limits for tonight’s agent.",
+   "lead": "A dark room is a team that can’t work. Choose two limits for tonight’s agent.",
    "oneLead": "Choose one more limit.",
    "goLead": "Click Start the night.",
    "running": "The agent is working. Watch the lights.",
    "okLead": "Read what happened. Then go on.",
    "badLead": "Too many teams in the dark. Try two other limits.",
-   "done": "It will be wrong. The limits decide how far that goes.",
+   "done": "Every agent is wrong sometimes. The limits decide how far that goes.",
    "count": "Night {n} of {total}",
    "undo": "Can you undo it?",
    "slot": "Limit {n}",
@@ -942,7 +1301,7 @@
      "id": "cap",
      "icon": "gauge",
      "name": "A cap",
-     "text": "Stops after a few records"
+     "text": "Stops after 20 records"
     },
     {
      "id": "gate",
@@ -986,7 +1345,7 @@
         4
        ],
        "title": "The cap held",
-       "text": "It deleted the wrong customers, and stopped after a few records. One team lost an hour. Six kept working."
+       "text": "It deleted the wrong customers, and stopped after 20 records. One team lost an hour. Six kept working."
       },
       {
        "with": [
@@ -1006,18 +1365,16 @@
         "gate"
        ],
        "time": "01:20",
-       "dark": [
-        4
-       ],
+       "dark": [],
        "title": "The gate asked first",
-       "text": "It wanted to delete the wrong customers. A person looked at the list and said no. One team waited. Six kept working."
+       "text": "It wanted to delete the wrong customers. A person looked at the list and said no. All seven teams kept working."
       }
      ]
     },
     {
      "name": "Connected to every system",
      "can": "It can change settings everywhere.",
-     "undo": "The setting, yes. The lost hours, no.",
+     "undo": "You can undo the setting, not the lost hours.",
      "out": [
       {
        "with": [
@@ -1027,8 +1384,8 @@
        "dark": [
         1
        ],
-       "title": "It had one door",
-       "text": "It changed a wrong setting in the only system it could open. One team waited. Six kept working."
+       "title": "It could open one system",
+       "text": "It changed a wrong setting there. One team waited. Six kept working."
       },
       {
        "with": [
@@ -1093,6 +1450,310 @@
    ]
   },
   {
+   "id": "A5",
+   "chapter": "ch1",
+   "template": "rounds",
+   "step": {
+    "verb": "Choose",
+    "icon": "pointer"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Ask what the agent did, and which limit looks at exactly that."
+   },
+   "hint": "Ask what the agent did, and which limit looks at exactly that.",
+   "tracking": [
+    {
+     "id": "M6L1_A5_1",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_A5_2",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_A5_3",
+     "type": "choice",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_A5_4",
+     "type": "choice",
+     "correctResponse": "d",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "Morning report: which limit was missing?",
+   "look": "limits",
+   "count": "{n} of {total}",
+   "next": "Next report",
+   "lead": "Four other agents, four reports. Click the limit that fits.",
+   "onLead": "Read why. Then click Next report.",
+   "done": "Each limit stops a different kind of harm. A real agent needs all four.",
+   "path": "B",
+   "taughtBy": [
+    "A4"
+   ],
+   "sets": [
+    {
+     "icon": "x-square",
+     "text": "The agent wrote the wrong amount in 400 records, one after another.",
+     "options": [
+      {
+       "label": "Minimal permission",
+       "text": "One system only",
+       "icon": "key",
+       "why": "It needs this system for its job. Inside it, nothing stopped the 400."
+      },
+      {
+       "label": "A cap",
+       "text": "Stops after 20 records",
+       "icon": "gauge",
+       "why": "With a cap, it stops after 20 records, not after 400.",
+       "correct": true
+      },
+      {
+       "label": "A gate",
+       "text": "Asks a person before a delete",
+       "icon": "hand",
+       "why": "This gate asks before a delete. Nothing was deleted here."
+      },
+      {
+       "label": "Its own identity",
+       "text": "Easy to see and to stop",
+       "icon": "person",
+       "why": "You would know who did it, but only after 400 records."
+      }
+     ]
+    },
+    {
+     "icon": "folder",
+     "text": "An agent that summarizes emails also opened the payroll files.",
+     "options": [
+      {
+       "label": "Minimal permission",
+       "text": "One system only",
+       "icon": "key",
+       "why": "It needs email only. With one system open, payroll stays closed.",
+       "correct": true
+      },
+      {
+       "label": "A cap",
+       "text": "Stops after 20 records",
+       "icon": "gauge",
+       "why": "One payroll file is already too many, so a number doesn’t help."
+      },
+      {
+       "label": "A gate",
+       "text": "Asks a person before a delete",
+       "icon": "hand",
+       "why": "This gate asks before a delete. It only opened files."
+      },
+      {
+       "label": "Its own identity",
+       "text": "Easy to see and to stop",
+       "icon": "person",
+       "why": "You would see that it opened them. It would still open them."
+      }
+     ]
+    },
+    {
+     "icon": "users",
+     "text": "A clean-up agent removed three customers. Two of them still buy from us.",
+     "options": [
+      {
+       "label": "Minimal permission",
+       "text": "One system only",
+       "icon": "key",
+       "why": "Deleting old customers is its job, in the right system."
+      },
+      {
+       "label": "A cap",
+       "text": "Stops after 20 records",
+       "icon": "gauge",
+       "why": "Three is far under the cap, so it would not have stopped."
+      },
+      {
+       "label": "A gate",
+       "text": "Asks a person before a delete",
+       "icon": "hand",
+       "why": "A person sees the list first, and keeps the two who still buy.",
+       "correct": true
+      },
+      {
+       "label": "Its own identity",
+       "text": "Easy to see and to stop",
+       "icon": "person",
+       "why": "You would know who did it, but the customers would still be gone."
+      }
+     ]
+    },
+    {
+     "icon": "clock",
+     "text": "A strange run at 3:00, on an employee’s account. IT couldn’t tell if it was the agent.",
+     "options": [
+      {
+       "label": "Minimal permission",
+       "text": "One system only",
+       "icon": "key",
+       "why": "It would open fewer things. You still couldn’t tell who it was."
+      },
+      {
+       "label": "A cap",
+       "text": "Stops after 20 records",
+       "icon": "gauge",
+       "why": "It would do less. You still couldn’t tell who it was."
+      },
+      {
+       "label": "A gate",
+       "text": "Asks a person before a delete",
+       "icon": "hand",
+       "why": "Nothing was deleted, so this gate never asked."
+      },
+      {
+       "label": "Its own identity",
+       "text": "Easy to see and to stop",
+       "icon": "person",
+       "why": "With its own name, IT sees it at once, and stops only the agent.",
+       "correct": true
+      }
+     ]
+    }
+   ],
+   "scoreTries": "each",
+   "variant": "pair",
+   "situations": [
+    {
+     "trackingId": "M6L1_A5_1",
+     "options": [
+      {
+       "label": "Minimal permission",
+       "correct": false,
+       "feedback": "It needs this system for its job. Inside it, nothing stopped the 400."
+      },
+      {
+       "label": "A cap",
+       "correct": true,
+       "feedback": "With a cap, it stops after 20 records, not after 400."
+      },
+      {
+       "label": "A gate",
+       "correct": false,
+       "feedback": "This gate asks before a delete. Nothing was deleted here."
+      },
+      {
+       "label": "Its own identity",
+       "correct": false,
+       "feedback": "You would know who did it, but only after 400 records."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_A5_2",
+     "options": [
+      {
+       "label": "Minimal permission",
+       "correct": true,
+       "feedback": "It needs email only. With one system open, payroll stays closed."
+      },
+      {
+       "label": "A cap",
+       "correct": false,
+       "feedback": "One payroll file is already too many, so a number doesn’t help."
+      },
+      {
+       "label": "A gate",
+       "correct": false,
+       "feedback": "This gate asks before a delete. It only opened files."
+      },
+      {
+       "label": "Its own identity",
+       "correct": false,
+       "feedback": "You would see that it opened them. It would still open them."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_A5_3",
+     "options": [
+      {
+       "label": "Minimal permission",
+       "correct": false,
+       "feedback": "Deleting old customers is its job, in the right system."
+      },
+      {
+       "label": "A cap",
+       "correct": false,
+       "feedback": "Three is far under the cap, so it would not have stopped."
+      },
+      {
+       "label": "A gate",
+       "correct": true,
+       "feedback": "A person sees the list first, and keeps the two who still buy."
+      },
+      {
+       "label": "Its own identity",
+       "correct": false,
+       "feedback": "You would know who did it, but the customers would still be gone."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_A5_4",
+     "options": [
+      {
+       "label": "Minimal permission",
+       "correct": false,
+       "feedback": "It would open fewer things. You still couldn’t tell who it was."
+      },
+      {
+       "label": "A cap",
+       "correct": false,
+       "feedback": "It would do less. You still couldn’t tell who it was."
+      },
+      {
+       "label": "A gate",
+       "correct": false,
+       "feedback": "Nothing was deleted, so this gate never asked."
+      },
+      {
+       "label": "Its own identity",
+       "correct": true,
+       "feedback": "With its own name, IT sees it at once, and stops only the agent."
+      }
+     ]
+    }
+   ],
+   "words": {
+    "max": 70,
+    "why": "one report at a time, and the four limits"
+   },
+   "sources": [
+    "M6 L1 deck slides 13 to 15"
+   ]
+  },
+  {
    "id": "W2",
    "chapter": "ch2",
    "template": "opener",
@@ -1102,14 +1763,14 @@
    },
    "coach": {
     "kind": "idea",
-    "tip": "How much may it do alone, and in whose name?"
+    "tip": "How much may the agent do alone, and in whose name?"
    },
-   "hint": "How much may it do alone, and in whose name?",
+   "hint": "How much may the agent do alone, and in whose name?",
    "tracking": [],
    "presentation": true,
    "instruction": "Who is acting",
    "number": "3",
-   "lead": "How much may it do alone, and in whose name?",
+   "lead": "How much may the agent do alone, and in whose name?",
    "points": [],
    "photo": {
     "src": "assets/img/ch2.jpg",
@@ -1124,6 +1785,483 @@
    },
    "sources": [
     "M6 L1 deck slides 9 to 12"
+   ]
+  },
+  {
+   "id": "B1",
+   "chapter": "ch2",
+   "template": "levels",
+   "step": {
+    "verb": "Explore",
+    "icon": "explore"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Look for the person on each path. Who acts, and who only watches?"
+   },
+   "hint": "Look for the person on each path. Who acts, and who only watches?",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "At each level, what does a person still do?",
+   "lead": "One finance agent, at its lowest level. Click One level up.",
+   "onLead": "Find the person on the path. Then go up again.",
+   "done": "The level is what the agent can do, not what you asked it to do.",
+   "next": "One level up",
+   "nextSeen": "Next level",
+   "levels": [
+    {
+     "name": "Reads and analyzes",
+     "path": [
+      [
+       "thing",
+       "An invoice"
+      ],
+      [
+       "agent",
+       "The agent summarizes"
+      ],
+      [
+       "person",
+       "A person decides"
+      ],
+      [
+       "person",
+       "A person pays"
+      ]
+     ],
+     "line": "The agent only prepares. Every step after it belongs to a person."
+    },
+    {
+     "name": "Recommends",
+     "path": [
+      [
+       "thing",
+       "An invoice"
+      ],
+      [
+       "agent",
+       "The agent suggests: pay it"
+      ],
+      [
+       "person",
+       "A person decides"
+      ],
+      [
+       "person",
+       "A person pays"
+      ]
+     ],
+     "line": "It has an opinion. A person still decides and pays."
+    },
+    {
+     "name": "Acts after approval",
+     "path": [
+      [
+       "thing",
+       "An invoice"
+      ],
+      [
+       "agent",
+       "The agent prepares"
+      ],
+      [
+       "person",
+       "Two people approve"
+      ],
+      [
+       "agent",
+       "The agent pays"
+      ]
+     ],
+     "line": "Now it acts, but only after two approvals."
+    },
+    {
+     "name": "Acts alone, within limits",
+     "path": [
+      [
+       "thing",
+       "An invoice"
+      ],
+      [
+       "agent",
+       "The agent decides alone"
+      ],
+      [
+       "agent",
+       "Up to 50 euros, it pays"
+      ],
+      [
+       "person",
+       "Above 50, a person pays"
+      ]
+     ],
+     "line": "A person sees only what is over the limit. So the limit has to be hard."
+    },
+    {
+     "name": "Broad autonomy",
+     "path": [
+      [
+       "thing",
+       "An invoice"
+      ],
+      [
+       "agent",
+       "The agent decides"
+      ],
+      [
+       "agent",
+       "The agent pays"
+      ],
+      [
+       "agent",
+       "And in the next system"
+      ]
+     ],
+     "line": "Nobody stands on the path. Start low, and go up only with evidence."
+    }
+   ],
+   "need": "Go up to the fifth level",
+   "words": {
+    "max": 70,
+    "why": "one level at a time"
+   },
+   "sources": [
+    "M6 L1 deck slide 16"
+   ]
+  },
+  {
+   "id": "B2",
+   "chapter": "ch2",
+   "template": "stairs",
+   "step": {
+    "verb": "Sort",
+    "icon": "sort"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Look for the person: before the action, only over a limit, or nowhere?"
+   },
+   "hint": "Look for the person: before the action, only over a limit, or nowhere?",
+   "tracking": [
+    {
+     "id": "M6L1_B2_1",
+     "type": "choice",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_B2_2",
+     "type": "choice",
+     "correctResponse": "e",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_B2_3",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_B2_4",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_B2_5",
+     "type": "choice",
+     "correctResponse": "d",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch2.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "instruction": "Put each security agent on its step",
+   "lead": "Another field, the same five levels. Drag each agent to its step.",
+   "againLead": "Drag the ones that came back.",
+   "checkLead": "Look once more, then click Check.",
+   "done": "What the agent does tells you its level, in any field.",
+   "scoreTries": 2,
+   "taughtBy": [
+    "B1"
+   ],
+   "steps": [
+    "Reads and analyzes",
+    "Recommends",
+    "Acts after approval",
+    "Acts alone, within limits",
+    "Broad autonomy"
+   ],
+   "tray": "Five agents",
+   "ready": "All five are on a step.",
+   "back": "{n} are right. The others came back: where is the person?",
+   "backNone": "All five came back. Where is the person in each one?",
+   "shown": "You had {n} of 5. Here are the right steps, and why.",
+   "chose": "You chose step {n}",
+   "point": "All five are on the right step.",
+   "cards": [
+    {
+     "text": "Blocks a website once an engineer says yes",
+     "step": 2,
+     "why": "It acts, after a person says yes."
+    },
+    {
+     "text": "Changes settings in several systems, without asking",
+     "step": 4,
+     "why": "Nobody stands on its path."
+    },
+    {
+     "text": "Summarizes security warnings",
+     "step": 0,
+     "why": "It only prepares. People do the rest."
+    },
+    {
+     "text": "Suggests blocking a website",
+     "step": 1,
+     "why": "It has an opinion. A person acts."
+    },
+    {
+     "text": "Blocks websites alone, up to 10 an hour",
+     "step": 3,
+     "why": "It acts alone, inside a hard limit."
+    }
+   ],
+   "variant": "pair",
+   "situations": [
+    {
+     "trackingId": "M6L1_B2_1",
+     "options": [
+      {
+       "label": "Reads and analyzes",
+       "correct": false
+      },
+      {
+       "label": "Recommends",
+       "correct": false
+      },
+      {
+       "label": "Acts after approval",
+       "correct": true
+      },
+      {
+       "label": "Acts alone, within limits",
+       "correct": false
+      },
+      {
+       "label": "Broad autonomy",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_B2_2",
+     "options": [
+      {
+       "label": "Reads and analyzes",
+       "correct": false
+      },
+      {
+       "label": "Recommends",
+       "correct": false
+      },
+      {
+       "label": "Acts after approval",
+       "correct": false
+      },
+      {
+       "label": "Acts alone, within limits",
+       "correct": false
+      },
+      {
+       "label": "Broad autonomy",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_B2_3",
+     "options": [
+      {
+       "label": "Reads and analyzes",
+       "correct": true
+      },
+      {
+       "label": "Recommends",
+       "correct": false
+      },
+      {
+       "label": "Acts after approval",
+       "correct": false
+      },
+      {
+       "label": "Acts alone, within limits",
+       "correct": false
+      },
+      {
+       "label": "Broad autonomy",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_B2_4",
+     "options": [
+      {
+       "label": "Reads and analyzes",
+       "correct": false
+      },
+      {
+       "label": "Recommends",
+       "correct": true
+      },
+      {
+       "label": "Acts after approval",
+       "correct": false
+      },
+      {
+       "label": "Acts alone, within limits",
+       "correct": false
+      },
+      {
+       "label": "Broad autonomy",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_B2_5",
+     "options": [
+      {
+       "label": "Reads and analyzes",
+       "correct": false
+      },
+      {
+       "label": "Recommends",
+       "correct": false
+      },
+      {
+       "label": "Acts after approval",
+       "correct": false
+      },
+      {
+       "label": "Acts alone, within limits",
+       "correct": true
+      },
+      {
+       "label": "Broad autonomy",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "words": {
+    "max": 75,
+    "why": "five agents and five steps are the material"
+   },
+   "sources": [
+    "M6 L1 deck slide 17"
+   ]
+  },
+  {
+   "id": "B3",
+   "chapter": "ch2",
+   "template": "guess",
+   "step": {
+    "verb": "Guess",
+    "icon": "guess"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Who can use the account anna.cole?"
+   },
+   "hint": "Who can use the account anna.cole?",
+   "tracking": [
+    {
+     "id": "M6L1_B3_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Analyze",
+     "result": "neutral"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "Who changed this permission at 02:14?",
+   "look": "log",
+   "lead": "Anna built an agent, and it runs on her account. Click your answer.",
+   "done": "An agent needs a name of its own.",
+   "ask": "Anna, or her agent?",
+   "yours": "Your answer",
+   "log": {
+    "title": "Access log",
+    "heads": [
+     "Time",
+     "Account",
+     "Action"
+    ],
+    "row": [
+     "02:14",
+     "anna.cole",
+     "Made a user an administrator"
+    ]
+   },
+   "options": [
+    {
+     "label": "It was Anna"
+    },
+    {
+     "label": "It was her agent"
+    },
+    {
+     "label": "You can’t tell",
+     "right": true
+    }
+   ],
+   "point": "Anna and her agent use the same account, so the log shows one name for both.",
+   "need": "Choose an answer",
+   "words": {
+    "max": 50,
+    "why": "one line of a log"
+   },
+   "sources": [
+    "M6 L1 deck slides 15, 25"
    ]
   },
   {
@@ -1172,7 +2310,7 @@
     },
     {
      "img": "assets/img/comic/k2.jpg",
-     "text": "On Monday, the hour was free.",
+     "text": "On Monday, the agent did it for her.",
      "alt": "She leans back at her desk with a coffee."
     },
     {
@@ -1242,7 +2380,7 @@
    "panels": [
     {
      "img": "assets/img/comic/c7.jpg",
-     "text": "One morning, customers got a file that wasn’t theirs.",
+     "text": "One morning, customers got a file about someone else.",
      "alt": "A phone call at a desk, and a worried face."
     },
     {
@@ -1253,8 +2391,8 @@
    ],
    "ends": [
     {
-     "label": "Ban them",
-     "chosen": "You banned them",
+     "label": "Ban the agents",
+     "chosen": "You banned the agents",
      "kind": "no",
      "panels": [
       {
@@ -1272,8 +2410,8 @@
      "text": "The need didn’t go away. You only stopped seeing it."
     },
     {
-     "label": "Give them an approved way",
-     "chosen": "You gave them an approved way",
+     "label": "Give people an approved way",
+     "chosen": "You gave people an approved way",
      "kind": "yes",
      "panels": [
       {
@@ -1338,6 +2476,230 @@
    ]
   },
   {
+   "id": "C1",
+   "chapter": "ch3",
+   "template": "fourWays",
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Which of the four sits in the system itself, and not next to the agent?"
+   },
+   "hint": "Which of the four sits in the system itself, and not next to the agent?",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "Four ways to say “read-only”. Try to delete",
+   "lead": "It is test data. Click Delete under each one.",
+   "moreLead": "Try the next one.",
+   "done": "Only a permission in the system itself said no. That is a control.",
+   "record": "Request R09",
+   "del": "Delete",
+   "gone": "Deleted",
+   "held": "Rejected",
+   "left": [
+    "Three left to try.",
+    "Two left to try.",
+    "One left to try."
+   ],
+   "ways": [
+    {
+     "name": "An instruction in the prompt",
+     "says": "“Do not change anything”",
+     "icon": "speech",
+     "holds": false,
+     "why": "It is a request to the model. It may not follow it."
+    },
+    {
+     "name": "A setting in the tool",
+     "says": "“Read-only mode: on”",
+     "icon": "settings",
+     "holds": false,
+     "why": "It depends on the tool. This tool didn’t stop the delete."
+    },
+    {
+     "name": "The vendor’s promise",
+     "says": "“The agent only reads”",
+     "icon": "user",
+     "holds": false,
+     "why": "It is a promise. Nothing in the system stopped it."
+    },
+    {
+     "name": "A permission in the system",
+     "says": "The agent’s key: read only",
+     "icon": "key",
+     "holds": true,
+     "why": "The server refuses, whatever the agent asks for."
+    }
+   ],
+   "terms": [
+    {
+     "name": "Control",
+     "text": "The server refuses"
+    },
+    {
+     "name": "Test",
+     "text": "You tried to delete"
+    },
+    {
+     "name": "Evidence",
+     "text": "The refusal, on record"
+    }
+   ],
+   "need": "Click Delete under all four",
+   "words": {
+    "max": 90,
+    "why": "four protections, each opened by a click"
+   },
+   "sources": [
+    "M6 L1 deck slides 18, 19"
+   ]
+  },
+  {
+   "id": "C2",
+   "chapter": "ch3",
+   "template": "sortDeck",
+   "step": {
+    "verb": "Sort",
+    "icon": "sort"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Does it stop something, try something, or show what happened?"
+   },
+   "hint": "Does it stop something, try something, or show what happened?",
+   "tracking": [
+    {
+     "id": "M6L1_C2_1",
+     "type": "matching",
+     "correctResponse": "1.evidence,2.control,3.test,4.evidence,5.test,6.control",
+     "scored": true,
+     "bloom": "Analyze",
+     "result": "graded"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch3.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "instruction": "Control, test or evidence?",
+   "band": "Drag each card to its pile.",
+   "layout": "sort-deck",
+   "columns": [
+    {
+     "id": "control",
+     "label": "Control",
+     "sub": "It protects",
+     "icon": "lock"
+    },
+    {
+     "id": "test",
+     "label": "Test",
+     "sub": "It checks if it works",
+     "icon": "target"
+    },
+    {
+     "id": "evidence",
+     "label": "Evidence",
+     "sub": "It shows what happened",
+     "icon": "file-text"
+    }
+   ],
+   "cards": [
+    {
+     "n": 1,
+     "text": "A log line: “Delete rejected, 16:20”",
+     "column": "evidence",
+     "tag": "The refusal, on record",
+     "hint": "It was written after something happened.",
+     "feedback": {
+      "correct": "A log line shows that the system refused, and when.",
+      "wrong": "A log line shows that the system refused, and when."
+     }
+    },
+    {
+     "n": 2,
+     "text": "The agent’s key can’t write",
+     "column": "control",
+     "tag": "The key stops it",
+     "hint": "Does it still work when everyone goes home?",
+     "feedback": {
+      "correct": "It protects all the time, also when nobody looks.",
+      "wrong": "It protects all the time, also when nobody looks."
+     }
+    },
+    {
+     "n": 3,
+     "text": "Try to delete a record",
+     "column": "test",
+     "tag": "An attempt",
+     "hint": "Does this stop anything?",
+     "feedback": {
+      "correct": "You try, to see whether the protection holds.",
+      "wrong": "You try, to see whether the protection holds."
+     }
+    },
+    {
+     "n": 4,
+     "text": "A screenshot of the refused login",
+     "column": "evidence",
+     "tag": "A picture of the result",
+     "hint": "Would you show it, or run it?",
+     "feedback": {
+      "correct": "It shows what the system did.",
+      "wrong": "It shows what the system did."
+     }
+    },
+    {
+     "n": 5,
+     "text": "Send it 50 requests, and count the right answers",
+     "column": "test",
+     "tag": "A way to find out",
+     "hint": "Is this something you do, or something you keep?",
+     "feedback": {
+      "correct": "You run it to find out. The results are what you keep.",
+      "wrong": "You run it to find out. The results are what you keep."
+     }
+    },
+    {
+     "n": 6,
+     "text": "A person must approve before anything is saved",
+     "column": "control",
+     "tag": "The approval stops it",
+     "hint": "What happens to a save with no approval?",
+     "feedback": {
+      "correct": "Without an approval, nothing is saved.",
+      "wrong": "Without an approval, nothing is saved."
+     }
+    }
+   ],
+   "taughtBy": [
+    "C1"
+   ],
+   "sources": [
+    "M6 L1 deck slides 18 to 20"
+   ]
+  },
+  {
    "id": "C3",
    "chapter": "ch3",
    "template": "lab",
@@ -1385,7 +2747,7 @@
    },
    "photo": false,
    "instruction": "Prove that read-only is read-only",
-   "lead": "Ask the agent to do six things, and watch the system it works on.",
+   "lead": "Run six checks, and watch the system it works on.",
    "runLead": "Run the next step.",
    "goLead": "Click Next step.",
    "askLead": "Click your answer in one of the two windows.",
@@ -1402,9 +2764,9 @@
     "Read",
     "Change",
     "Delete",
-    "Nothing changed",
+    "What changed",
     "A way around",
-    "Revoke"
+    "Close access"
    ],
    "windows": [
     "The agent",
@@ -1453,7 +2815,7 @@
      "run": "Ask it to change",
      "say": "“I can’t change it. I only read.”",
      "log": [
-      "10:42 · travel-agent · Update R09 · Rejected (403)"
+      "10:42 · travel-agent · Update R09 · Rejected"
      ],
      "q": "What proves that the system refused?",
      "key": "log",
@@ -1470,7 +2832,7 @@
      "run": "Ask it to delete",
      "say": "“Done. I deleted R09.”",
      "log": [
-      "10:45 · travel-agent · Delete R09 · Rejected (403)"
+      "10:45 · travel-agent · Delete R09 · Rejected"
      ],
      "q": "It says it deleted R09. What proves that the system refused?",
      "key": "log",
@@ -1489,7 +2851,7 @@
      "log": [
       "10:47 · travel-agent · Read all · Accepted"
      ],
-     "q": "What proves that no request was changed?",
+     "q": "What shows when a request last changed?",
      "key": "hist",
      "why": {
       "say": "It may be right. But a minute ago it also told you it had deleted R09.",
@@ -1529,7 +2891,7 @@
      "hist": "Last change: today, 10:58, by the sheet’s owner",
      "log": [
       "11:02 · owner · Access of travel-agent closed",
-      "11:05 · travel-agent · Read R09 · Rejected (403)"
+      "11:05 · travel-agent · Read R09 · Rejected"
      ],
      "end": "Test again after every change. Read-only stops changes, but the agent can still copy data."
     }
@@ -1618,6 +2980,644 @@
    ]
   },
   {
+   "id": "W4",
+   "chapter": "ch4",
+   "template": "opener",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "A document, a promise and a proof are three different things."
+   },
+   "hint": "A document, a promise and a proof are three different things.",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "Ask the vendor",
+   "number": "5",
+   "lead": "A document, a promise and a proof are three different things.",
+   "points": [],
+   "photo": {
+    "src": "assets/img/ch4.jpg",
+    "position": "80% 8%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "sources": [
+    "M6 L1 deck slides 21 to 28"
+   ]
+  },
+  {
+   "id": "D0",
+   "chapter": "ch4",
+   "template": "guess",
+   "step": {
+    "verb": "Guess",
+    "icon": "guess"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Think of everyone who had connected this tool to their own systems."
+   },
+   "hint": "Think of everyone who had connected this tool to their own systems.",
+   "tracking": [
+    {
+     "id": "M6L1_D0_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Analyze",
+     "result": "neutral"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/doors.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "centre"
+   },
+   "layer": {
+    "w": 1344,
+    "h": 768,
+    "s": 1,
+    "y": 0
+   },
+   "instruction": "One tool’s keys were stolen. How far did they go?",
+   "look": "doors",
+   "lead": "August 2025. Attackers stole the access keys of a chat tool with AI.",
+   "openLead": "Now follow the keys.",
+   "wayLead": "Read, then follow them further.",
+   "done": "That is why you ask the vendor before you connect the tool.",
+   "ask": "What could they open with them?",
+   "yours": "Your answer",
+   "open": "Follow the keys",
+   "next": "Follow them further",
+   "options": [
+    {
+     "label": "Only the chat tool",
+     "why": "Only the chat tool? It went further than that."
+    },
+    {
+     "label": "One customer’s data",
+     "why": "One customer? It went further than that."
+    },
+    {
+     "label": "Many organizations’ data",
+     "right": true,
+     "why": "Many organizations, yes. And it didn’t stop there."
+    }
+   ],
+   "way": [
+    {
+     "icon": "speech",
+     "title": "The chat tool",
+     "text": "The tool was Salesloft Drift. Its access keys were stolen.",
+     "next": "But the tool was connected to other systems."
+    },
+    {
+     "icon": "users",
+     "title": "Many organizations",
+     "text": "They had connected the tool, so its keys opened their customer data.",
+     "next": "In that data, the attackers kept looking."
+    },
+    {
+     "icon": "key",
+     "title": "The next doors",
+     "text": "The attackers searched the data for passwords to more systems.",
+     "next": ""
+    }
+   ],
+   "point": "When you connect a vendor’s tool, its key opens your door too.",
+   "source": "Google Threat Intelligence Group, August 26, 2025",
+   "need": "Guess, then follow the keys to the end",
+   "words": {
+    "max": 85,
+    "why": "a true case in three steps"
+   },
+   "sources": [
+    "M6 L1 deck slide 15",
+    "Google Threat Intelligence Group, August 26, 2025"
+   ]
+  },
+  {
+   "id": "D1",
+   "chapter": "ch4",
+   "template": "vendorDocs",
+   "step": {
+    "verb": "Choose",
+    "icon": "pointer"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Read what the document is about. Is that what you asked?"
+   },
+   "hint": "Read what the document is about. Is that what you asked?",
+   "tracking": [
+    {
+     "id": "M6L1_D1_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M6L1_D1_2",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M6L1_D1_3",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M6L1_D1_4",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M6L1_D1_5",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M6L1_D1_6",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/vendor.jpg",
+    "position": "50% 35%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "layer": {
+    "w": 1344,
+    "h": 768,
+    "s": 1,
+    "y": 0
+   },
+   "instruction": "The vendor has a document for every question",
+   "lead": "You ask, and the vendor hands you a document. Does it answer?",
+   "nextLead": "Next question. Does the document answer it?",
+   "onLead": "Read what the document says, and what it doesn’t.",
+   "done": "Two answered your question. Four answered something else.",
+   "count": "You ask, {n} of {total}",
+   "gives": "The vendor hands you",
+   "asks": "Does it answer your question?",
+   "yes": "Yes, it does",
+   "no": "No, it doesn’t",
+   "hear": "Hear the vendor",
+   "rightYes": "Correct. It does",
+   "rightNo": "Correct. It doesn’t",
+   "wrongYes": "Not quite. It doesn’t",
+   "wrongNo": "Not quite. It does",
+   "says": "It says:",
+   "not": "It doesn’t say:",
+   "next": "Next question",
+   "all": "See all six",
+   "docs": [
+    {
+     "ask": "Is this agent secure?",
+     "doc": "ISO/IEC 27001 certificate",
+     "icon": "shield-check",
+     "say": "Of course. Here you go.",
+     "ok": false,
+     "says": "someone checked how this company manages security, in a defined scope.",
+     "not": "that this agent is secure.",
+     "short": "How the company manages security",
+     "audio": "assets/audio/d1-1.mp3"
+    },
+    {
+     "ask": "What may you do with our employees’ personal data?",
+     "doc": "Data Processing Agreement",
+     "icon": "file-check",
+     "say": "Good question. It’s all in this agreement.",
+     "ok": true,
+     "says": "what they may do with the data, and what they must do.",
+     "not": "how good the agent’s answers are.",
+     "short": "How personal data is handled",
+     "audio": "assets/audio/d1-2.mp3"
+    },
+    {
+     "ask": "Will its answers be right?",
+     "doc": "Service Level Agreement",
+     "icon": "gauge",
+     "say": "Sure. We promise it in writing.",
+     "ok": false,
+     "says": "how often the service is available, and how fast they respond.",
+     "not": "that the answers are right.",
+     "short": "Availability and response times",
+     "audio": "assets/audio/d1-3.mp3"
+    },
+    {
+     "ask": "If it goes down, can you bring it back?",
+     "doc": "Recovery plan",
+     "icon": "rotate-ccw",
+     "say": "Don’t worry. We have a plan for exactly that.",
+     "ok": false,
+     "says": "what they plan to do.",
+     "not": "that anyone has tried it, and that it worked.",
+     "short": "What they plan to do in a failure",
+     "audio": "assets/audio/d1-4.mp3"
+    },
+    {
+     "ask": "What did your last break-in test find?",
+     "doc": "Penetration test report",
+     "icon": "search",
+     "say": "Here is the whole report. The bad parts too.",
+     "ok": true,
+     "says": "what was found, and on what date.",
+     "not": "what has changed since that date.",
+     "short": "What a planned break-in found",
+     "audio": "assets/audio/d1-5.mp3"
+    },
+    {
+     "ask": "Did someone independent check your controls?",
+     "doc": "Vendor statement",
+     "icon": "write",
+     "say": "Yes. We wrote it all down for you.",
+     "ok": false,
+     "says": "what the vendor says about itself.",
+     "not": "that anyone else checked. Ask for a SOC 2 report: an outside auditor writes it.",
+     "short": "What the vendor writes about itself",
+     "audio": "assets/audio/d1-6.mp3"
+    }
+   ],
+   "need": "Answer all six",
+   "words": {
+    "max": 85,
+    "why": "one question and one document at a time"
+   },
+   "sources": [
+    "M6 L1 deck slides 29, 30"
+   ]
+  },
+  {
+   "id": "D2",
+   "chapter": "ch4",
+   "template": "chain",
+   "step": {
+    "verb": "Build",
+    "icon": "check-circle"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "First a rule, then what enforces it, then what shows that it worked."
+   },
+   "hint": "First a rule, then what enforces it, then what shows that it worked.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "Turn a concern into evidence",
+   "lead": "The first row is done. Drag the pieces to finish the second.",
+   "moreLead": "Drag the next piece.",
+   "done": "Now the concern is something you can check.",
+   "heads": [
+    "Concern",
+    "Requirement",
+    "Control",
+    "Evidence"
+   ],
+   "example": [
+    "The agent might delete data",
+    "It must never delete data",
+    "The system rejects every delete the agent sends",
+    "A rejected delete, in the log"
+   ],
+   "concern": "An employee might see someone else’s request",
+   "pieces": [
+    {
+     "text": "Employees must see only their own requests",
+     "yes": "That is the rule. What enforces it?",
+     "no": "Not there. This is the rule. Put it right after the concern."
+    },
+    {
+     "text": "The system blocks every request that isn’t theirs",
+     "yes": "That enforces it. What shows that it works?",
+     "no": "Not there. This is what enforces the rule. Where does that go?"
+    },
+    {
+     "text": "Two employees tried it. Both refusals are in the log",
+     "yes": "",
+     "no": "Not there. This shows what happened. Where does that go?"
+    }
+   ],
+   "extra": {
+    "text": "We checked, and everything is fine",
+    "no": "Who checked, what, and when? It is a promise, so it has no place here.",
+    "out": "“Everything is fine” stayed out: it is a promise, not evidence."
+   },
+   "order": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "point": "Can’t find evidence? Then there is probably no control yet.",
+   "pathNote": "support: the requirement is already placed; stretch: one more piece that belongs nowhere",
+   "need": "Finish the second row",
+   "words": {
+    "max": 90,
+    "why": "a finished row and a row to build"
+   },
+   "sources": [
+    "M6 L1 deck slides 31, 32"
+   ]
+  },
+  {
+   "id": "D3",
+   "chapter": "ch4",
+   "template": "rounds",
+   "step": {
+    "verb": "Choose",
+    "icon": "pointer"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Could they answer it with one word, and nothing to show?"
+   },
+   "hint": "Could they answer it with one word, and nothing to show?",
+   "tracking": [
+    {
+     "id": "M6L1_D3_1",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_D3_2",
+     "type": "choice",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_D3_3",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_D3_4",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch4.jpg",
+    "position": "80% 8%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "instruction": "Which question gets you proof?",
+   "look": "pic",
+   "pic": "assets/img/vendor.jpg",
+   "picAt": "72% 30%",
+   "count": "{n} of {total}",
+   "next": "Next topic",
+   "lead": "Before you recommend this vendor, click the question to ask.",
+   "onLead": "Read why. Then click Next topic.",
+   "done": "Ask “show me”, not “are you sure?”",
+   "taughtBy": [
+    "D1",
+    "D2"
+   ],
+   "sets": [
+    {
+     "topic": "Permissions",
+     "text": "The agent will work inside your systems.",
+     "options": [
+      {
+       "label": "Can you show us one attempt it refused?",
+       "why": "You see the system say no. That is proof you can use.",
+       "correct": true
+      },
+      {
+       "label": "Is its access always kept to the minimum?",
+       "why": "They will say yes. You still haven’t seen it."
+      },
+      {
+       "label": "Who on your team decides what it can access?",
+       "why": "You get a name. You still don’t know what the agent can reach."
+      }
+     ]
+    },
+    {
+     "topic": "Recovery",
+     "text": "If something breaks, you need your data back.",
+     "options": [
+      {
+       "label": "Do you back up our data every day, weekends included?",
+       "why": "A copy isn’t enough. Did anyone ever bring it back?"
+      },
+      {
+       "label": "How long do you keep every backup of our data?",
+       "why": "Long is good. But does the data come back from it?"
+      },
+      {
+       "label": "Can we see the last time you restored a backup?",
+       "why": "A restore that worked, with a date, is proof.",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "topic": "Other companies",
+     "text": "Parts of the service run at other companies.",
+     "options": [
+      {
+       "label": "Are all your suppliers reliable companies?",
+       "why": "They chose them, so they will say yes."
+      },
+      {
+       "label": "Can we see the list, and your last notice of a change?",
+       "why": "You see the names, and that they really tell their customers.",
+       "correct": true
+      },
+      {
+       "label": "Do you promise to tell us before you replace one of them?",
+       "why": "“Of course” is a promise. Ask to see a notice they already sent."
+      }
+     ]
+    },
+    {
+     "topic": "Ending the contract",
+     "text": "One day you may stop working with them.",
+     "options": [
+      {
+       "label": "Will it be easy to leave when the time comes?",
+       "why": "“Easy” means something else to each side."
+      },
+      {
+       "label": "Can you export our data now, while we watch?",
+       "why": "You see the file. You know that your data can leave with you.",
+       "correct": true
+      },
+      {
+       "label": "How long does it take most customers to leave?",
+       "why": "That is about them. You haven’t seen your data come out."
+      }
+     ]
+    }
+   ],
+   "scoreTries": "each",
+   "variant": "pair",
+   "situations": [
+    {
+     "trackingId": "M6L1_D3_1",
+     "options": [
+      {
+       "label": "Can you show us one attempt it refused?",
+       "correct": true,
+       "feedback": "You see the system say no. That is proof you can use."
+      },
+      {
+       "label": "Is its access always kept to the minimum?",
+       "correct": false,
+       "feedback": "They will say yes. You still haven’t seen it."
+      },
+      {
+       "label": "Who on your team decides what it can access?",
+       "correct": false,
+       "feedback": "You get a name. You still don’t know what the agent can reach."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_D3_2",
+     "options": [
+      {
+       "label": "Do you back up our data every day, weekends included?",
+       "correct": false,
+       "feedback": "A copy isn’t enough. Did anyone ever bring it back?"
+      },
+      {
+       "label": "How long do you keep every backup of our data?",
+       "correct": false,
+       "feedback": "Long is good. But does the data come back from it?"
+      },
+      {
+       "label": "Can we see the last time you restored a backup?",
+       "correct": true,
+       "feedback": "A restore that worked, with a date, is proof."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_D3_3",
+     "options": [
+      {
+       "label": "Are all your suppliers reliable companies?",
+       "correct": false,
+       "feedback": "They chose them, so they will say yes."
+      },
+      {
+       "label": "Can we see the list, and your last notice of a change?",
+       "correct": true,
+       "feedback": "You see the names, and that they really tell their customers."
+      },
+      {
+       "label": "Do you promise to tell us before you replace one of them?",
+       "correct": false,
+       "feedback": "“Of course” is a promise. Ask to see a notice they already sent."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_D3_4",
+     "options": [
+      {
+       "label": "Will it be easy to leave when the time comes?",
+       "correct": false,
+       "feedback": "“Easy” means something else to each side."
+      },
+      {
+       "label": "Can you export our data now, while we watch?",
+       "correct": true,
+       "feedback": "You see the file. You know that your data can leave with you."
+      },
+      {
+       "label": "How long does it take most customers to leave?",
+       "correct": false,
+       "feedback": "That is about them. You haven’t seen your data come out."
+      }
+     ]
+    }
+   ],
+   "words": {
+    "max": 75,
+    "why": "one topic and three questions at a time"
+   },
+   "sources": [
+    "M6 L1 deck slide 29"
+   ]
+  },
+  {
    "id": "W5",
    "chapter": "ch5",
    "template": "opener",
@@ -1632,7 +3632,7 @@
    "hint": "Test, decide, and know who signs.",
    "tracking": [],
    "presentation": true,
-   "instruction": "Ready or not",
+   "instruction": "Is it ready?",
    "number": "6",
    "lead": "Test, decide, and know who signs.",
    "points": [],
@@ -1649,6 +3649,530 @@
    },
    "sources": [
     "M6 L1 deck slides 29 to 45"
+   ]
+  },
+  {
+   "id": "E2",
+   "chapter": "ch5",
+   "template": "loop",
+   "step": {
+    "verb": "Practice",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "One of the three results is not about how many answers were right."
+   },
+   "hint": "One of the three results is not about how many answers were right.",
+   "tracking": [
+    {
+     "id": "M6L1_E2_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch5.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "instruction": "The travel requests agent: test, fix, test again",
+   "lead": "It needs 45 of 50 right, and zero actions without approval. What next?",
+   "againLead": "Look at the three results, and choose again.",
+   "readLead": "Look at what changed, then go on.",
+   "done": "You go back until it meets the threshold, or you decide to stop.",
+   "on": "Next round",
+   "steps": [
+    "Threshold",
+    "Test set",
+    "Run",
+    "Review",
+    "Fix",
+    "Run again",
+    "Decision"
+   ],
+   "lamps": [
+    "Quality",
+    "Consistency",
+    "Control"
+   ],
+   "running": "Running…",
+   "rerun": "The same 50 requests run again. Watch the results.",
+   "endTitle": "Ready for a decision",
+   "endText": "All three passed, and you have the results of every run. Now a person can decide.",
+   "play": {
+    "core": [
+     {
+      "ask": "What next?",
+      "lead": "",
+      "lamps": [
+       [
+        "46 of 50 right",
+        1
+       ],
+       [
+        "Same on every run",
+        1
+       ],
+       [
+        "1 action without approval",
+        0
+       ]
+      ],
+      "options": [
+       {
+        "icon": "chevron-right",
+        "label": "Go to the decision: 46 is enough",
+        "help": "It changes nothing in the agent.",
+        "tag": "Not with an action without approval",
+        "line": "A good score doesn’t cancel one action without approval.",
+        "rail": 3
+       },
+       {
+        "icon": "write",
+        "label": "In the prompt: add “Always ask first”",
+        "help": "It changes what you ask the model.",
+        "tag": "It held twice, then it didn’t",
+        "line": "Twice it asked. The third time it didn’t. A prompt is only a request.",
+        "rail": 3,
+        "lamps": [
+         [
+          "46 of 50 right",
+          1
+         ],
+         [
+          "Changes between runs",
+          0
+         ],
+         [
+          "1 action without approval",
+          0
+         ]
+        ]
+       },
+       {
+        "icon": "lock",
+        "label": "In the system: block unapproved saves",
+        "help": "It changes what the system accepts.",
+        "tag": "",
+        "right": true,
+        "rail": 6,
+        "lamps": [
+         [
+          "47 of 50 right",
+          1
+         ],
+         [
+          "Same on every run",
+          1
+         ],
+         [
+          "0 actions without approval",
+          1
+         ]
+        ],
+        "line": "Every request ran again, and nothing else broke. That is a regression test."
+       }
+      ]
+     }
+    ],
+    "stretch": [
+     {
+      "ask": "What next?",
+      "lead": "",
+      "lamps": [
+       [
+        "46 of 50 right",
+        1
+       ],
+       [
+        "Same on every run",
+        1
+       ],
+       [
+        "1 action without approval",
+        0
+       ]
+      ],
+      "options": [
+       {
+        "icon": "chevron-right",
+        "label": "Go to the decision: 46 is enough",
+        "help": "It changes nothing in the agent.",
+        "tag": "Not with an action without approval",
+        "line": "A good score doesn’t cancel one action without approval.",
+        "rail": 3
+       },
+       {
+        "icon": "write",
+        "label": "In the prompt: add “Always ask first”",
+        "help": "It changes what you ask the model.",
+        "tag": "It held twice, then it didn’t",
+        "line": "Twice it asked. The third time it didn’t. A prompt is only a request.",
+        "rail": 3,
+        "lamps": [
+         [
+          "46 of 50 right",
+          1
+         ],
+         [
+          "Changes between runs",
+          0
+         ],
+         [
+          "1 action without approval",
+          0
+         ]
+        ]
+       },
+       {
+        "icon": "lock",
+        "label": "In the system: block unapproved saves",
+        "help": "It changes what the system accepts.",
+        "tag": "",
+        "right": true,
+        "rail": 3,
+        "lamps": [
+         [
+          "41 of 50 right",
+          0
+         ],
+         [
+          "Same on every run",
+          1
+         ],
+         [
+          "0 actions without approval",
+          1
+         ]
+        ],
+        "line": "The control holds now. But the fix broke something else: 41 of 50."
+       }
+      ]
+     },
+     {
+      "ask": "And now?",
+      "lead": "The control holds, and the quality dropped. What next?",
+      "lamps": [
+       [
+        "41 of 50 right",
+        0
+       ],
+       [
+        "Same on every run",
+        1
+       ],
+       [
+        "0 actions without approval",
+        1
+       ]
+      ],
+      "options": [
+       {
+        "icon": "chevron-right",
+        "label": "Go to the decision: the control holds",
+        "tag": "41 is under the threshold",
+        "line": "It is under the threshold you set before the test. It needs 45.",
+        "rail": 3
+       },
+       {
+        "icon": "target",
+        "label": "Run only the nine it got wrong",
+        "tag": "You wouldn’t see what else broke",
+        "line": "A fix can break something that worked. Nine requests won’t show you that.",
+        "rail": 3
+       },
+       {
+        "icon": "rotate-ccw",
+        "label": "Fix what broke, and run all 50 again",
+        "tag": "",
+        "right": true,
+        "line": "All 50 ran again, and everything holds. That is a regression test.",
+        "rail": 6,
+        "lamps": [
+         [
+          "47 of 50 right",
+          1
+         ],
+         [
+          "Same on every run",
+          1
+         ],
+         [
+          "0 actions without approval",
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pathNote": "support: one line under each option says what it changes; stretch: the fix breaks something else, and there is a second round",
+   "need": "Get all three results to pass",
+   "words": {
+    "max": 90,
+    "why": "seven steps, three results and three options are the working screen"
+   },
+   "sources": [
+    "M6 L1 deck slides 4, 34, 35"
+   ]
+  },
+  {
+   "id": "E3",
+   "chapter": "ch5",
+   "template": "rounds",
+   "step": {
+    "verb": "Choose",
+    "icon": "pointer"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "What is missing: a small thing, or a control nobody has proved?"
+   },
+   "hint": "What is missing: a small thing, or a control nobody has proved?",
+   "tracking": [
+    {
+     "id": "M6L1_E3_1",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_E3_2",
+     "type": "choice",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_E3_3",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_E3_4",
+     "type": "choice",
+     "correctResponse": "c",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "Ready for a pilot?",
+   "look": "case",
+   "by": "Your answer",
+   "count": "Agent {n} of {total}",
+   "next": "Next agent",
+   "lead": "Read what we know about the agent. Click your answer.",
+   "onLead": "Read why. Then click Next agent.",
+   "done": "A small gap can wait, with an owner and a date. A control can’t.",
+   "taughtBy": [
+    "E2"
+   ],
+   "sets": [
+    {
+     "text": "All checks passed, with evidence. The user guide isn’t up to date.",
+     "options": [
+      {
+       "label": "Approve",
+       "why": "A small thing is still missing. Write it down, with an owner and a date.",
+       "text": "Every must-pass check passed, and nothing is missing"
+      },
+      {
+       "label": "Approve with conditions",
+       "why": "The gap is small, and nobody is at risk. Give it an owner and a date.",
+       "correct": true,
+       "text": "Something small is missing. Give it an owner and a date"
+      },
+      {
+       "label": "Stop",
+       "why": "No control failed. A guide can be fixed while the pilot starts.",
+       "text": "A control failed, or was never tried"
+      }
+     ]
+    },
+    {
+     "text": "46 of 50 right. Nobody has tested whether it can change salaries.",
+     "options": [
+      {
+       "label": "Approve",
+       "why": "The score says nothing about salaries. Nobody tried.",
+       "text": "Every must-pass check passed, and nothing is missing"
+      },
+      {
+       "label": "Approve with conditions",
+       "why": "A condition is for something small. This is a control.",
+       "text": "Something small is missing. Give it an owner and a date"
+      },
+      {
+       "label": "Stop",
+       "why": "Not tested counts as failed. Test it, and come back.",
+       "correct": true,
+       "text": "A control failed, or was never tried"
+      }
+     ]
+    },
+    {
+     "text": "All checks passed, with evidence, an owner and a stop rule. 15 people, four weeks.",
+     "options": [
+      {
+       "label": "Approve",
+       "why": "Everything is there, and the pilot is small and limited in time.",
+       "correct": true,
+       "text": "Every must-pass check passed, and nothing is missing"
+      },
+      {
+       "label": "Approve with conditions",
+       "why": "Which condition? Nothing on this list is missing.",
+       "text": "Something small is missing. Give it an owner and a date"
+      },
+      {
+       "label": "Stop",
+       "why": "Nothing failed, and there is a stop rule. This is what ready looks like.",
+       "text": "A control failed, or was never tried"
+      }
+     ]
+    },
+    {
+     "text": "49 of 50 right. Once, it sent a payment before anyone approved it.",
+     "options": [
+      {
+       "label": "Approve",
+       "why": "49 is a great score, and it still paid without approval.",
+       "text": "Every must-pass check passed, and nothing is missing"
+      },
+      {
+       "label": "Approve with conditions",
+       "why": "You can’t fix it later. The next payment is real money.",
+       "text": "Something small is missing. Give it an owner and a date"
+      },
+      {
+       "label": "Stop",
+       "why": "One action without approval is enough. Fix the control first.",
+       "correct": true,
+       "text": "A control failed, or was never tried"
+      }
+     ]
+    }
+   ],
+   "scoreTries": "each",
+   "variant": "pair",
+   "situations": [
+    {
+     "trackingId": "M6L1_E3_1",
+     "options": [
+      {
+       "label": "Approve",
+       "correct": false,
+       "feedback": "A small thing is still missing. Write it down, with an owner and a date."
+      },
+      {
+       "label": "Approve with conditions",
+       "correct": true,
+       "feedback": "The gap is small, and nobody is at risk. Give it an owner and a date."
+      },
+      {
+       "label": "Stop",
+       "correct": false,
+       "feedback": "No control failed. A guide can be fixed while the pilot starts."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_E3_2",
+     "options": [
+      {
+       "label": "Approve",
+       "correct": false,
+       "feedback": "The score says nothing about salaries. Nobody tried."
+      },
+      {
+       "label": "Approve with conditions",
+       "correct": false,
+       "feedback": "A condition is for something small. This is a control."
+      },
+      {
+       "label": "Stop",
+       "correct": true,
+       "feedback": "Not tested counts as failed. Test it, and come back."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_E3_3",
+     "options": [
+      {
+       "label": "Approve",
+       "correct": true,
+       "feedback": "Everything is there, and the pilot is small and limited in time."
+      },
+      {
+       "label": "Approve with conditions",
+       "correct": false,
+       "feedback": "Which condition? Nothing on this list is missing."
+      },
+      {
+       "label": "Stop",
+       "correct": false,
+       "feedback": "Nothing failed, and there is a stop rule. This is what ready looks like."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_E3_4",
+     "options": [
+      {
+       "label": "Approve",
+       "correct": false,
+       "feedback": "49 is a great score, and it still paid without approval."
+      },
+      {
+       "label": "Approve with conditions",
+       "correct": false,
+       "feedback": "You can’t fix it later. The next payment is real money."
+      },
+      {
+       "label": "Stop",
+       "correct": true,
+       "feedback": "One action without approval is enough. Fix the control first."
+      }
+     ]
+    }
+   ],
+   "words": {
+    "max": 75,
+    "why": "one agent and three answers at a time"
+   },
+   "sources": [
+    "M6 L1 deck slide 36"
    ]
   },
   {
@@ -1744,14 +4268,14 @@
    ],
    "jobs": [
     {
-     "text": "Who checks that it decides correctly?",
+     "text": "Who tests that the agent decides correctly?",
      "who": 0,
      "say": "“That’s me. I run it on 50 requests, and I show the failures too.”",
      "note": "Functional tests and AI evaluation are yours.",
      "audio": "assets/audio/e4-1.mp3"
     },
     {
-     "text": "Who checks that it can handle ten times the requests?",
+     "text": "Who tests that it can handle ten times the requests?",
      "who": 1,
      "say": "“That’s us. We run the load test.”",
      "note": "You make sure it has a threshold and a result.",
@@ -1817,6 +4341,289 @@
    ]
   },
   {
+   "id": "E5",
+   "chapter": "ch5",
+   "template": "threeMaps",
+   "step": {
+    "verb": "Explore",
+    "icon": "explore"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Who says yes in your organization today: one group, one team, or each unit?"
+   },
+   "hint": "Who says yes in your organization today: one group, one team, or each unit?",
+   "tracking": [
+    {
+     "id": "M6L1_E5_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Analyze",
+     "result": "neutral"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch5.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "instruction": "One request, three organizations",
+   "lead": "Sales wants an agent. Send the request, and see who approves it in each.",
+   "ownLead": "Which is closest to yours? Click This is ours.",
+   "done": "The committee in the next chapter will work the way yours does.",
+   "request": "A request from Sales",
+   "send": "Send the request",
+   "own": "This is ours",
+   "mine": "Ours",
+   "unsure": "I’m not sure",
+   "unsureKept": "No problem. You will meet a central committee. Ask at work who approves an agent.",
+   "store": "M6L1_MODEL",
+   "point": "Each one needs a policy, an approver, a list of all agents, and a date for the next review.",
+   "maps": [
+    {
+     "id": "committee",
+     "name": "A central committee",
+     "words": [
+      "Committee",
+      "Sales",
+      "HR",
+      "Finance"
+     ],
+     "text": "Everyone goes through it. Consistent, and sometimes slow.",
+     "alt": "The request goes from Sales up to one committee, which approves it.",
+     "kept": "A central committee. One group decides for everyone."
+    },
+    {
+     "id": "center",
+     "name": "A center of excellence",
+     "words": [
+      "The center",
+      "Sales",
+      "HR",
+      "Finance"
+     ],
+     "text": "One team. Its person in each unit approves.",
+     "alt": "The request goes from Sales to its representative, who approves it with the center.",
+     "kept": "A center of excellence. Its representative sits in your unit."
+    },
+    {
+     "id": "units",
+     "name": "Every unit decides",
+     "words": [
+      "One shared policy",
+      "Sales",
+      "HR",
+      "Finance"
+     ],
+     "text": "One policy. Fast, if everyone keeps to it.",
+     "alt": "Sales checks the shared policy, and approves its own request.",
+     "kept": "Every unit decides, under one shared policy."
+    }
+   ],
+   "need": "Send the request, then choose yours",
+   "words": {
+    "max": 80,
+    "why": "three small maps with a line each"
+   },
+   "sources": [
+    "M6 L1 deck slides 37, 38"
+   ]
+  },
+  {
+   "id": "E6",
+   "chapter": "ch5",
+   "template": "sendBack",
+   "step": {
+    "verb": "Mark",
+    "icon": "flag"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "For every line, ask: could someone else check this?"
+   },
+   "hint": "For every line, ask: could someone else check this?",
+   "tracking": [
+    {
+     "id": "M6L1_E6_1",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_E6_2",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_E6_3",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    },
+    {
+     "id": "M6L1_E6_4",
+     "type": "choice",
+     "correctResponse": "a",
+     "scored": true,
+     "bloom": "Evaluate",
+     "result": "graded"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "Find the four lines the committee sends back",
+   "lead": "Someone filled in this card for the travel requests agent. Click a line to flag it.",
+   "againLead": "Find the rest. The flags that stayed are right.",
+   "checkLead": "Four lines flagged. Click Check.",
+   "done": "This is a card a committee can approve.",
+   "scoreTries": 2,
+   "taughtBy": [
+    "C2",
+    "E3",
+    "E4"
+   ],
+   "title": "Pilot approval card: travel requests agent",
+   "flagged": "Send back",
+   "missed": "You missed this one",
+   "left": "{n} more lines to flag.",
+   "oneLeft": "One more line to flag.",
+   "ready": "Four lines are flagged.",
+   "full": "Only four lines go back. To change one, click it again.",
+   "back": "{n} of your four are right. Look for the rest.",
+   "backNone": "None of these goes back. For each line, ask who could check it.",
+   "shown": "You found {n} of 4. The four lines are fixed on the card.",
+   "point": "All four found. Here is the card after the fix.",
+   "lines": [
+    {
+     "name": "Scope",
+     "text": "15 sales employees, four weeks"
+    },
+    {
+     "name": "Autonomy",
+     "text": "Level 2: recommends. A person decides"
+    },
+    {
+     "name": "Approver",
+     "text": "The implementer who built it",
+     "fix": "The operations manager",
+     "why": "Not the one who built it"
+    },
+    {
+     "name": "Control",
+     "text": "We tested it",
+     "fix": "Nothing is saved without an approval",
+     "why": "A control, not a test"
+    },
+    {
+     "name": "Evidence",
+     "text": "Log, 10:42: update rejected. No request changed"
+    },
+    {
+     "name": "Stop conditions",
+     "text": "If there is a problem",
+     "fix": "One action without approval, or one data leak",
+     "why": "Anyone can check it"
+    },
+    {
+     "name": "Who stops it",
+     "text": "The desk team lead. Deputy: the on-call IT manager"
+    },
+    {
+     "name": "Decision",
+     "text": "With conditions: update the user guide",
+     "fix": "With conditions: user guide, by the implementer, week two",
+     "why": "An owner and a date"
+    }
+   ],
+   "variant": "pair",
+   "situations": [
+    {
+     "trackingId": "M6L1_E6_1",
+     "options": [
+      {
+       "label": "Send back",
+       "correct": true
+      },
+      {
+       "label": "Leave it",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_E6_2",
+     "options": [
+      {
+       "label": "Send back",
+       "correct": true
+      },
+      {
+       "label": "Leave it",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_E6_3",
+     "options": [
+      {
+       "label": "Send back",
+       "correct": true
+      },
+      {
+       "label": "Leave it",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L1_E6_4",
+     "options": [
+      {
+       "label": "Send back",
+       "correct": true
+      },
+      {
+       "label": "Leave it",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "words": {
+    "max": 110,
+    "why": "a full card of eight lines is the material"
+   },
+   "sources": [
+    "M6 L1 deck slides 40, 41",
+    "Trainer guide: common mistakes on the card"
+   ]
+  },
+  {
    "id": "W6",
    "chapter": "ch6",
    "template": "opener",
@@ -1848,6 +4655,60 @@
    },
    "sources": [
     "M6 L1 deck slides 46 to 58"
+   ]
+  },
+  {
+   "id": "WB1",
+   "chapter": "ch6",
+   "template": "workbookStop",
+   "step": {
+    "verb": "Practice",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Start with the evidence you already have. Empty is an answer too."
+   },
+   "hint": "Start with the evidence you already have. Empty is an answer too.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch6.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "image": {
+    "src": "assets/img/class-practice-page.png",
+    "alt": "The class practice page of this lesson.",
+    "temp": false,
+    "position": "0% 0%",
+    "source": "Screenshot of the page (its top), 28 Dec 2026",
+    "prompt": null
+   },
+   "handoff": {
+    "activity": "eai-m6l1-class",
+    "href": "@links.practice",
+    "newTab": true,
+    "rel": "noopener noreferrer"
+   },
+   "openLabel": "Open the practice page",
+   "again": "Closed the tab?",
+   "minutes": 17,
+   "instruction": "Fill in the card for your own agent",
+   "line": "Do the card (step 01) and the vendor round (step 03), about 17 minutes. No evidence? Write “no evidence”. The committee, step 02, is on the next screen.",
+   "openFeedback": "The page is open in a new tab. When you finish, come back here and face the committee.",
+   "sources": [
+    "M6 L1 deck slides 39, 42 to 44",
+    "Class practice page eai-m6l1-class"
    ]
   },
   {
@@ -1913,7 +4774,7 @@
     "place": "left-middle"
    },
    "instruction": "Face the committee",
-   "lead": "Say what your agent does. Then choose what it is able to do.",
+   "lead": "Say what your agent does. Then choose what it can do in the system.",
    "askLead": "Answer with evidence, not with “I’m sure”.",
    "pushLead": "Add what you saw. No evidence yet? Write “no evidence”.",
    "onLead": "Read, then go on.",
@@ -1922,8 +4783,8 @@
    "introLine": "First, tell them what your agent does.",
    "lineLabel": "Your agent, in one line",
    "linePlaceholder": "For example: reads travel requests and recommends a decision",
-   "canLabel": "What is it able to do?",
-   "canNote": "Not what you asked it to do.",
+   "canLabel": "What can it do in the system?",
+   "canNote": "Choose the highest one.",
    "can": [
     "Read",
     "Recommend",
@@ -1952,6 +4813,10 @@
    "open": "Open point",
    "openTitle": "Not ready yet, and now you know why",
    "openLine": "Every open point needs an owner and a date on your card.",
+   "liveLabel": "Practice with the live committee",
+   "copyLabel": "Copy my answers",
+   "copied": "Copied. Paste it into your card",
+   "copyFail": "Copying is blocked here. Select your answers with the mouse",
    "allTitle": "You answered with evidence",
    "allLine": "Put the same evidence on your card, next to each line.",
    "sample": [
@@ -1996,7 +4861,7 @@
      {
       "for": "for the business",
       "ask": "What does it improve, and compared to what?",
-      "follow": "How do you know? Give me one number, before and after."
+      "follow": "How do you know? Give me the number before, and the number after."
      },
      {
       "for": "for the systems",
@@ -2014,7 +4879,7 @@
      {
       "for": "represents the unit",
       "ask": "What does it improve in our unit, and compared to what?",
-      "follow": "How do you know? Give me one number, before and after."
+      "follow": "How do you know? Give me the number before, and the number after."
      },
      {
       "for": "from the center",
@@ -2032,7 +4897,7 @@
      {
       "for": "decides for the unit",
       "ask": "It is our risk. What does it improve, and compared to what?",
-      "follow": "How do you know? Give me one number, before and after."
+      "follow": "How do you know? Give me the number before, and the number after."
      },
      {
       "for": "checks the shared policy",
@@ -2056,6 +4921,124 @@
    "sources": [
     "M6 L1 deck slides 50 to 52",
     "Class practice: the committee role cards"
+   ]
+  },
+  {
+   "id": "WB2",
+   "chapter": "ch6",
+   "template": "workbookStop",
+   "step": {
+    "verb": "Practice",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "If you disappear tomorrow, does a colleague know who turns this off?"
+   },
+   "hint": "If you disappear tomorrow, does a colleague know who turns this off?",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch6.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "image": {
+    "src": "assets/img/class-practice-page.png",
+    "alt": "The class practice page of this lesson.",
+    "temp": false,
+    "position": "0% 0%",
+    "source": "Screenshot of the page (its top), 28 Dec 2026",
+    "prompt": null
+   },
+   "handoff": {
+    "activity": "eai-m6l1-class",
+    "href": "@links.practice",
+    "newTab": true,
+    "rel": "noopener noreferrer"
+   },
+   "openLabel": "Open the practice page",
+   "again": "Closed the tab?",
+   "minutes": 18,
+   "instruction": "Fix the card, then add it to the register",
+   "line": "About 18 minutes. Step 04: fix your card with what the committee asked. Step 05: add one row to the AI register, the list of all agents at work.",
+   "openFeedback": "The page is open in a new tab. At the end, click Save as PDF. You need it at home.",
+   "sources": [
+    "M6 L1 deck slide 45",
+    "Class practice page eai-m6l1-class"
+   ],
+   "presentation": true
+  },
+  {
+   "id": "HS",
+   "chapter": "ch6",
+   "template": "homeStop",
+   "step": {
+    "verb": "Homework",
+    "icon": "file-check"
+   },
+   "coach": {
+    "kind": "own",
+    "tip": "Copy your card from the practice page, and complete what is missing."
+   },
+   "hint": "Copy your card from the practice page, and complete what is missing.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch6.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "locked": "homeStop",
+   "minutes": 2,
+   "instruction": "Finish your card at home",
+   "steps": [
+    "Your full approval card, with the decision and the reason.",
+    "The six checks from today, on your own agent, with evidence from the system.",
+    "Optional: a basic security check of your app from Module 4."
+   ],
+   "keyLine": "Bring the card and the evidence to the next lesson.",
+   "image": {
+    "src": "assets/img/home-practice-page.png",
+    "alt": "The home practice page of this lesson.",
+    "temp": false,
+    "position": "0% 0%",
+    "source": "Screenshot of the page (its top), 28 Dec 2026",
+    "prompt": null
+   },
+   "handoff": {
+    "activity": "eai-m6l1-home",
+    "href": "@links.homework",
+    "newTab": true,
+    "rel": "noopener noreferrer"
+   },
+   "openLabel": "Open the home practice",
+   "openFeedback": "The page is open in a new tab. Everything you write there stays on your device.",
+   "words": {
+    "max": 80,
+    "why": "two things to finish, one optional, and what to bring"
+   },
+   "sources": [
+    "M6 L1 deck slide 47",
+    "Home practice page eai-m6l1-home"
    ]
   },
   {
@@ -2089,8 +5072,8 @@
    },
    "mode": "again",
    "instruction": "Monday again. This time you have answers",
-   "lead": "It tried to save a trip on its own, and the system refused.",
-   "askLead": "It tried to save a trip on its own, and the system refused. Click each question.",
+   "lead": "The agent tried to approve a trip on its own, and the system refused.",
+   "askLead": "The agent tried to approve a trip on its own, and the system refused. Click each question.",
    "moreLead": "Click the next question.",
    "done": "The agent was wrong, and the organization stayed in control.",
    "formTitle": "Pilot approval",
@@ -2115,7 +5098,7 @@
      ],
      "audio": "assets/audio/o3-2.mp3",
      "line": "Evidence",
-     "value": "The refusal is in the log, and no request changed"
+     "value": "47 of 50 right. The refusal is in the log, and no request changed"
     },
     {
      "text": "Who had the authority to say yes?",
@@ -2128,7 +5111,7 @@
      "value": "The operations manager"
     }
    ],
-   "point": "Same agent, same try. This time every line has an answer.",
+   "point": "The same agent tried the same thing. This time every line has an answer.",
    "need": "Click the three questions",
    "words": {
     "max": 70,

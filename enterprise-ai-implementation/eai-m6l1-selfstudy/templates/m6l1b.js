@@ -1,5 +1,6 @@
 // EAI M6 L1: this lesson's own screen types, part two (Chapters 3, 5 and 6). Helpers and the shared way of working are in m6l1.js.
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, onPhoto, photoLayer, pathOf } from './m6l1.js?v=1bb52054';
+import { cfg } from '../src/config.js?v=35227209';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, onPhoto, photoLayer, pathOf } from './m6l1.js?v=35227209';
 
 /* ---------------------------------------------------------------- C3 lab (three scored questions, one try each) ------ */
 // the agent on one side, the target system on the other. Run a step, then click what proves it: the evidence is on the screen itself
@@ -61,7 +62,8 @@ export const fourPeople = base((s, { opt }) => [s.jobs[0].text, opt(s.people.map
 const HONEST = /no evidence|not (yet )?test|n[o']t yet|haven.?t|have not|did(n.?t| not) (test|try|check|measure)|don.?t know|not sure|never (tried|tested|checked)/i;
 export const committee = base((s, { opt }) => [s.members.map((m) => m.name), s.intro, s.lineLabel, s.canLabel, opt(s.can)], (ctx) => {
   const S = ctx.screen, lv = pathOf(ctx), model = S.models[ctx.store.get(S.modelStore)] || S.models.committee, M = S.members.map((m, i) => ({ ...m, ...model[i] })), [st, save] = state(ctx, { p: 'agent', i: 0, a: [], line: ctx.store.get(S.lineStore) || '', can: ctx.store.get(S.canStore) ?? null }, { p: 'end', i: 2 });
-  const more = lv === 'stretch'; // one more question, from the person who was not asked it
+  // the live coach plays the committee: its button is there only when the coach can really answer
+  const live = !!cfg().coach?.url && !ctx.review && !/[?&](live=0|review=1)/.test(location.search), more = lv === 'stretch'; // one more question, from the person who was not asked it
   const body = el('<div class="u u-com"><div class="cm-l"><ul class="cm-f"></ul><section class="cm-q" aria-live="polite"></section></div><section class="cm-r"></section></div>'); stage(ctx, 'committee', body); const G = guide(ctx, body), Q = $(body, '.cm-q'), R = $(body, '.cm-r'); G.strip.hidden = true;
   const judge = (i, t) => (HONEST.test(t) ? 'open' : new RegExp(M[i].proof, 'i').test(t) ? 'yes' : 'push');
   const field = (label, v, ph, rows) => `<label class="cm-t"><span>${esc(label)}</span><textarea rows="${rows}" placeholder="${esc(ph)}">${esc(v)}</textarea></label>`;
@@ -76,7 +78,7 @@ export const committee = base((s, { opt }) => [s.members.map((m) => m.name), s.i
     }
     if (end) {
       const open = M.map((x, i) => [x, st.a[i]]).filter(([, y]) => y && y.k !== 'yes');
-      Q.innerHTML = `<h2>${esc(open.length ? S.openTitle : S.allTitle)}</h2><p>${esc(open.length ? S.openLine : S.allLine)}</p>`;
+      Q.innerHTML = `<h2>${esc(open.length ? S.openTitle : S.allTitle)}</h2><p>${esc(open.length ? S.openLine : S.allLine)}</p>${live ? b('coach', '', `${ic('coach', 24)}${esc(S.liveLabel)}`, 'u-btn') : ''}${b('copy', '', esc(S.copyLabel), 'u-btn')}`;
       R.innerHTML = `<h2>${esc(S.sumTitle)}</h2><ul class="cm-s">${M.map((x, i) => { const y = st.a[i] || { k: 'yes', t: S.sample[i] }; return `<li data-k="${y.k}">${y.k === 'yes' ? TICK : ic('flag', 22)}<span><b>${esc(x.name)}</b><small>${esc(y.k === 'yes' ? x.kept || S.kept : S.open)}</small><q>${esc(y.t2 || y.t)}</q></span></li>`; }).join('')}</ul>`;
       if (fresh) { rise(Q); $$(R, 'li').forEach((e, i) => rise(e, 150 + i * 130)); } G.end(S.done); return;
     }
@@ -92,6 +94,12 @@ export const committee = base((s, { opt }) => [s.members.map((m) => m.name), s.i
   body.addEventListener('input', () => { if (st.p === 'agent') { st.line = $(R, 'textarea').value; save(); } ready(); });
   const move = (s) => later(body, 0, () => $(R, s)?.focus({ preventScroll: true }));
   acts(body, {
+    copy: async () => {
+      const t = [`${S.agent}: ${st.line || ctx.store.get(S.lineStore) || ''}`, ...M.map((x, i) => `${x.name}\n${x.ask}\n${st.a[i]?.t2 || st.a[i]?.t || ctx.store.get(x.store) || ''}`)].join('\n\n'), e = $(Q, '[data-do="copy"]');
+      let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch { const a = document.createElement('textarea'); a.value = t; a.className = 'cm-copy'; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); } // an LMS frame may block the clipboard
+      e.textContent = ok ? S.copied : S.copyFail;
+    },
+    coach: () => { const l = document.querySelector('.w-coach-launcher'); if (l && l.getAttribute('aria-expanded') !== 'true') l.click(); },
     can: (v) => { if (ctx.revisit) return; st.can = +v; st.line = $(R, 'textarea').value; save(); $$(R, '.cm-c').forEach((e, i) => e.setAttribute('aria-pressed', String(i === st.can))); ready(); },
     meet: () => { if (ctx.revisit) return; st.line = st.line.trim(); st.p = 'ask'; ctx.store.set(S.lineStore, st.line); ctx.store.set(S.canStore, st.can); ctx.answer({ trackingId: S.tracking[0].id, response: st.line, result: 'neutral' }); save(); paint(true); move('textarea'); },
     send: () => {

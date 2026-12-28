@@ -34,3 +34,41 @@ Left as is: the learner cannot refuse to sign on Friday (that is the point of th
 ## Round 2, 28 Dec 2026 (after Noy's notes)
 Her notes: stations too far apart (fixed, 216 px, light dots), odd chapter picture (both openers replaced), be creative (podcast, two-ending comic, night-shift game, visible path from E5 to F1).
 Fresh eyes on O2 W1 W2 A4 A5 B3 BP B4 E4 E5 F1: 12 findings, all fixed: game outcomes follow the choice (GAME-A4.md), one meaning of the gate in A4 and A5, same heroine in every comic panel, W2 picture clear of the card, heads free in E4 and the operations manager recast, F1 order + 1 of 3 + accepted state, no 'read-only' for the travel agent, same people and jobs in E4 and F1, Marcus is a security lead as in M3 L2, 02:14 only for Anna's story, both endings reachable, the guess stays in B3.
+
+
+## Round 3, 28 Dec 2026: the built lesson, every screen
+Three fresh reviewers looked at arrival, middle and end of all 38 screens (the film and the podcast are looked at when they join). The next column says what changed.
+
+| Screen | Found | What was done |
+|---|---|---|
+| O1 | "Ready for a pilot?" does not say what a pilot is | "Is your agent ready for a first run with real people?" |
+| O2 | "Both worked, for you." reads as broken | "Both worked when you used them." |
+| O3, F5 | "saved a trip" can mean rescued; F5's proof covered half | "approved a trip on its own"; 47 of 50 joined the evidence |
+| O4 | A small tag above the heading; "level of autonomy" before it is taught | Tag removed, plain words. The five cards stay (kit type) |
+| W1, W5 | Titles that need a guess | "How far can the damage go?", "Is it ready?" |
+| W2, W3, W4 | Picture edges and covers | Left: seen again at 1280 and 1600, the subject is clear |
+| A1 | Idioms, "Downtime" without a cause | Plain words; the agent stops the payroll system |
+| A3 | Wrong options too weak | Two believable wrong options |
+| A4 | A dark room was not explained; gate and cap looked the same | "A dark room is a team that can't work"; with the gate every room stays lit |
+| A5 | The cap was right in A4 and wrong here on the same kind of case; heading did not fit report 4 | The cap has a number (20) everywhere; "which limit was missing?"; the building joined the report card |
+| B1 | Heading, and level 4 changed the case | A question as the heading; one invoice through all five levels |
+| B2 | Firewall words | A security agent that blocks websites |
+| B3 | Two questions in one | One question; "Made a user an administrator" |
+| B4, B5 | "the hour was free"; "them" had two meanings | Rewritten |
+| C1 | Uneven rows, "didn't enforce it" | Rows aligned, plain words |
+| C2 | "Try" sat on the pile "It tries"; one card answered C3 | Pile line and two cards rewritten |
+| C3 | The log was a fair answer in step 4; codes | "What shows when a request last changed?"; codes removed; step names |
+| D0 | The guess disappeared; doors that do not open | The answer repeats the guess; "Follow the keys" |
+| D1 | No clear right or wrong; documents nobody explained | "Correct" / "Not quite"; every paper says what it is about |
+| D2 | The finished row mixed a rule and a control; a wrong drop was silent | Row rewritten; "Not there." first |
+| D3 | A promise counted as proof; right answers easy to spot | Every right answer is something you see; even lengths |
+| E2 | "Travel agent", lights that are not there, answer given away | Rewritten |
+| E3 | "owner and date" read as missing | "Give it an owner and a date" |
+| E4 | "it" without a name | "the agent"; "tests" instead of "checks" |
+| E5 | No way out for a learner who does not know | "I'm not sure" |
+| E6 | The missed line was not shown | "You missed this one" on that line |
+| WB1, WB2, HS | Step numbers without names; "register", "five doors" | Steps named; words explained |
+| F1 | "one number, before and after"; answers had to be typed again | Rewritten; a button copies the answers |
+| R1, END | Kit screens | Left: decided for all lessons |
+
+Left as is, on purpose: A1, C1, C3, D2, E3, E6 are light work screens between dark ones; the vendor is one person in D1 and D3; the idiom "keep the lights on" is explained by the line under it.

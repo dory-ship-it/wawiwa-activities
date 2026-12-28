@@ -29,6 +29,8 @@
   },
   "templates": [
     "templates/m6l1.js",
-    "templates/m6l1b.js"
+    "templates/m6l1b.js",
+    "templates/m6l1c.js",
+    "templates/m6l1d.js"
   ]
 }

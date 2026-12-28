@@ -53,11 +53,11 @@ Status: round 2 (28 Dec 2026) after her notes: map stations close, chapter pictu
 - **WB2** workbookStop (model: kit) | Fix the card, then add it to the register | ground: dots
 - **HS** homeStop (model: kit) | Finish it at home | ground: darkblur, ch6
 - **F5** special: Monday again (model: O3, second mode) | special: Monday again | ground: sharp photo, monday
-- **R1** result (model: kit) | You got 26 of 31 right | ground: dots
+- **R1** result (model: kit) | You got 22 of 26 right | ground: dots
 - **END** end (model: kit) | end | ground: cover
 
 ## Score
-31 points, pass 70, one attempt.
+26 points, pass 70, one attempt. (The board counted 31; the kit gives the six cards of C2 one point together.)
 
 ## Personal path
 Yes, silent. Checkpoint after B2: 10 separate items (A3 one, A5 four, B2 five). Variants only on unscored D2, E2, E4, F1. A visible path too: the model chosen in E5 sets who sits on the committee in F1.

@@ -27,7 +27,7 @@ const worker = async () => {
 await Promise.all(Array.from({ length: 7 }, worker)); await browser.close(); server.close();
 const per = cols * 3;
 for (let k = 0; k * per < files.length; k++) {
-  const part = files.slice(k * per, k * per + per), txt = join(out, 'l.txt'), sheet = join(out, `_sheet-${ids.join('') || 'all'}-${k + 1}.jpg`);
+  const part = files.slice(k * per, k * per + per), txt = join(out, `l-${process.pid}.txt`), sheet = join(out, `_sheet-${ids.join('') || 'all'}-${k + 1}.jpg`);
   writeFileSync(txt, part.map((f) => `file '${f.replaceAll('\\', '/')}'`).join('\n'));
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', txt, '-vf', `scale=${Math.round(1920 / cols)}:-2,tile=${cols}x${Math.ceil(part.length / cols)}:padding=6:color=white`, '-frames:v', '1', '-q:v', '3', sheet]); console.log(sheet, part.length);
 }
