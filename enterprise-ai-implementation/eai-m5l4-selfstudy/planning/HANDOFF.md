@@ -6,7 +6,7 @@
 
 **Tests:** `npm run check`, `node tests/walk.mjs` (and `--wrong`), `tests/adapt.mjs`, `tests/hands.mjs mouse|keys|touch`, the kit's coach, review, revisit, scorm, fit and overflow tests. The kit's `walk-wrong.mjs` does not know this lesson's own screen types; use `tests/walk.mjs --wrong`. Run overflow in groups with `--only`.
 
-**Coach:** on, by Noy's standing decision (skill, `agents/coach-rules.md`); exam A is clean, see `GO-LIVE.md`. If the pack changes, rebuild the page in Practice Studio (`activities/eai-m5l4-coach`, config `center.coach-live.json`) and copy it to `eai-m5l4-coach`. After the Push: exam B, one real conversation, then fill in `GO-LIVE.md`.
+**Coach:** on, by Noy's standing decision (skill, `agents/coach-rules.md`); live, exams A and B passed on 28 Dec 2026, see `GO-LIVE.md`. If the pack changes, rebuild the page in Practice Studio (`activities/eai-m5l4-coach`, config `center.coach-live.json`) and copy it to `eai-m5l4-coach`. Then run both exams again on what changed.
 
 **Films:** one-world method (MED-33), voice Wawiwa Rise. Film 2 says "New colleague", the lamp on E3 says "New employee" (minor, left).
 
