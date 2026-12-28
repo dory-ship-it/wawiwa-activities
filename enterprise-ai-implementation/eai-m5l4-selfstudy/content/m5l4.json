@@ -3826,7 +3826,7 @@
    "send": "Get my question",
    "asked": "My question about your answer",
    "openCoach": "Answer in the chat",
-   "point": "Your answers are saved in this lesson. You see them again on the summary screen.",
+   "point": "Your answers are saved in this lesson. The first one shows again on the summary screen.",
    "asks": [
     {
      "on": [
