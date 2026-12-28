@@ -19,13 +19,13 @@
 // media.duration, stops[].t. Swapping the real film in is a change of those paths and times only.
 // Seeking forward never passes the part already watched or the next unanswered stop (the slider
 // clamps, a polite note says why).
-import { h, fmt, nextId } from '../util.js?v=7846781c';
-import { glyph, icon } from '../icons.js?v=7846781c';
-import { letter } from '../tracking/index.js?v=7846781c';
-import { layout, sheet, glassKicker, arrowNav, paintAnswer } from './stage.js?v=7846781c';
-import { targetSteps } from '../ghost.js?v=7846781c';
-import { checkButton } from './decision.js?v=7846781c';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=7846781c';
+import { h, fmt, nextId } from '../util.js?v=33b2c0c8';
+import { glyph, icon } from '../icons.js?v=33b2c0c8';
+import { letter } from '../tracking/index.js?v=33b2c0c8';
+import { layout, sheet, glassKicker, arrowNav, paintAnswer } from './stage.js?v=33b2c0c8';
+import { targetSteps } from '../ghost.js?v=33b2c0c8';
+import { checkButton } from './decision.js?v=33b2c0c8';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=33b2c0c8';
 
 const SEEK_STEP = 5, SEEK_PAGE = 15, AT_STOP = 0.05, AT_END = 0.3;
 // FX4 (Dor): playback speed in the player bar, kept for the session (src/speeds.js: 0.5 to 2, Noy 23 Nov

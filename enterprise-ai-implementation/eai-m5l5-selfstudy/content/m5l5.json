@@ -1028,7 +1028,7 @@
    "lead": "A big vendor offers these six. Move the magnifier over each one.",
    "moreLead": "Move the magnifier over the next one.",
    "done": "A vendor gives you controls. Setting and testing them is your job.",
-   "count": "{n} of {total} read",
+   "count": "{n} of {total}",
    "point": "None of this makes a big vendor a bad choice. It tells you what to ask.",
    "promises": [
     {
@@ -1362,10 +1362,8 @@
    "photo": false,
    "instruction": "Now look at your own organization",
    "lead": "We chose n8n for learning. What fits your work is a separate choice. Write a line in each box.",
-   "saveLead": "Click Save.",
-   "done": "Saved. Keep these lines in mind when you fill in your matrix.",
-   "save": "Save",
-   "ready": "All three lines are written.",
+   "quiet": true,
+   "done": "Keep these lines in mind when you fill in your matrix.",
    "point": "Not sure about one of them? Ask before you choose a tool.",
    "pic": "assets/img/ch1.jpg",
    "lines": [
@@ -1388,7 +1386,7 @@
      "trackingId": "M5L5_A4_3"
     }
    ],
-   "need": "Write all three lines and save",
+   "need": "Write all three lines",
    "words": {
     "max": 60,
     "why": "three questions about their own work"
@@ -1810,7 +1808,6 @@
    "taughtBy": [
     "B3"
    ],
-   "pic": "assets/img/ch2.jpg",
    "scoreTries": "each",
    "count": "{n} of {total}",
    "next": "Next need",
@@ -1818,6 +1815,7 @@
    "sets": [
     {
      "text": "Every invoice goes through the same five steps. Only one of them means reading free text.",
+     "art": "steps",
      "options": [
       {
        "label": "Ready-made agent",
@@ -1844,6 +1842,7 @@
     },
     {
      "text": "HR wants a chat where only its own employees can ask anything about its policies.",
+     "art": "chat",
      "options": [
       {
        "label": "Ready-made agent",
@@ -1870,6 +1869,7 @@
     },
     {
      "text": "An analyst wants a summary of public market news now and then.",
+     "art": "news",
      "options": [
       {
        "label": "Ready-made agent",
@@ -1896,6 +1896,7 @@
     },
     {
      "text": "A bank must control every single tool call itself. No product on its list allows that.",
+     "art": "gate",
      "options": [
       {
        "label": "Ready-made agent",
@@ -2039,14 +2040,14 @@
    "chapter": "ch2",
    "template": "waitStep",
    "step": {
-    "verb": "Spot",
-    "icon": "search"
+    "verb": "Try",
+    "icon": "hand"
    },
    "coach": {
     "kind": "practice",
-    "tip": "Which step can’t go on without a person?"
+    "tip": "Follow the light. Where does it stop?"
    },
-   "hint": "Which step can’t go on without a person?",
+   "hint": "Follow the light. Where does it stop?",
    "tracking": [],
    "ghost": {
     "type": "open",
@@ -2064,18 +2065,18 @@
     "place": "left-middle"
    },
    "instruction": "Where does the flow wait for a person?",
-   "lead": "Five tools. Click the step that waits for a person.",
-   "nextLead": "Click Next tool.",
+   "lead": "One request, five tools. Click Run the flow.",
+   "run": "Run the flow",
+   "waitLead": "Watch where it stops.",
+   "stopLead": "It waits for you. Click Approve.",
+   "goLead": "Now it goes on.",
+   "nextLead": "It went on only after you. Click Next tool.",
    "done": "Every tool can wait for a person. Check which plan includes that step.",
-   "find": "Which step waits for a person?",
-   "here": "Here the flow waits",
-   "holds": "The flow goes no further until a person answers.",
-   "plan": "Which plan?",
-   "vary": "Prices and features vary by plan, region and release.",
-   "no": "This step runs by itself. Look for the one that needs a person.",
+   "ask": "We need 12 laptops",
+   "approve": "Approve",
+   "head": "What it is called, and in which plan",
    "next": "Next tool",
-   "count": "{n} of {total} tools",
-   "point": "The same idea in all five: the flow stops until a person decides.",
+   "point": "The same idea in all five. Prices and features vary by plan, region and release.",
    "tools": [
     {
      "name": "n8n",
@@ -2111,7 +2112,7 @@
       "database"
      ],
      "wait": 2,
-     "plan": "Standard. It comes with Office 365 licences."
+     "plan": "Standard, with Office 365 licences."
     },
     {
      "name": "Zapier",
@@ -2165,13 +2166,13 @@
       "database"
      ],
      "wait": 2,
-     "plan": "Uses credits. This approval is still in preview."
+     "plan": "Uses credits. Still in preview."
     }
    ],
-   "need": "Find the step in all five tools",
+   "need": "Approve the request in all five tools",
    "words": {
-    "max": 70,
-    "why": "one tool window at a time"
+    "max": 75,
+    "why": "one tool at a time, with its own words"
    },
    "sources": [
     "M5 L5 deck slides 10 to 13"
@@ -2457,7 +2458,7 @@
    "lead": "Two situations at work. Click what should happen next.",
    "done": "You can hand over the task. The responsibility stays with people.",
    "look": "case",
-   "pic": "assets/img/ch3.jpg",
+   "by": "Decided by",
    "taughtBy": [
     "C1",
     "C2"
@@ -2468,17 +2469,24 @@
    "onLead": "Read why. Then click Next situation.",
    "sets": [
     {
+     "paper": "Budget exception",
      "text": "The agent recommends approving a budget exception. It gathered the evidence, and nothing is missing.",
      "options": [
       {
+       "icon": "lightning",
+       "sign": "Nobody",
        "label": "Approve it automatically: the evidence is complete",
        "why": "Good evidence helps a person decide. It does not decide."
       },
       {
+       "icon": "spark",
+       "sign": "Two agents",
        "label": "Ask a second agent to confirm it",
        "why": "Two recommendations are still only recommendations."
       },
       {
+       "icon": "person",
+       "sign": "The budget owner",
        "label": "The budget owner reads it and decides",
        "correct": true,
        "why": "The agent prepared it. The person who owns the budget decides."
@@ -2486,18 +2494,25 @@
      ]
     },
     {
+     "paper": "Written warning",
      "text": "The agent recommends a written warning. An employee came late three times this month.",
      "options": [
       {
+       "icon": "person",
+       "sign": "The manager",
        "label": "The manager checks the facts and decides",
        "correct": true,
        "why": "It touches a person’s job, so a person checks and decides."
       },
       {
+       "icon": "lightning",
+       "sign": "Nobody",
        "label": "Send it: the employee can always object",
        "why": "A warning nobody checked has already done harm."
       },
       {
+       "icon": "spark",
+       "sign": "The agent",
        "label": "Let the agent send a softer version",
        "why": "Softer words do not change who decided."
       }
@@ -2872,12 +2887,11 @@
      "text": "There are several sources to read.",
      "right": 1,
      "face": [
-      164,
-      134,
-      190
+      204,
+      372,
+      208
      ],
-     "bubble": 260,
-     "tail": 24,
+     "side": "right",
      "why": [
       "Many sources sound complex. But a written path can read ten, in a known order.",
       "A written path can read ten sources, as long as the order is known."
@@ -2888,12 +2902,11 @@
      "text": "There’s AI in the process, so it has to be an agent.",
      "right": 1,
      "face": [
-      250,
-      211,
-      126
+      320,
+      456,
+      150
      ],
-     "bubble": 260,
-     "tail": 24,
+     "side": "start",
      "why": [
       "Many flows have AI in them. One AI step in a fixed path is still automation.",
       "One AI step inside a fixed path is still automation."
@@ -2904,12 +2917,11 @@
      "text": "Every case needs different checks. We only find out which ones while we work on it.",
      "right": 0,
      "face": [
-      370,
-      203,
-      124
+      450,
+      440,
+      134
      ],
-     "bubble": 270,
-     "tail": 90,
+     "side": "start",
      "why": [
       "The steps are chosen as it runs. That is what an agent is for.",
       "Here nobody can set the steps in advance. They are chosen as it runs."
@@ -2920,12 +2932,10 @@
      "text": "An agent looks more advanced to our customers.",
      "right": 1,
      "face": [
-      600,
-      227,
-      120
+      698,
+      468,
+      144
      ],
-     "bubble": 380,
-     "tail": 210,
      "why": [
       "Customers may like it. But nothing here needs a choice as it runs.",
       "Looks don’t pay the bill. Nothing here needs a choice as it runs."
@@ -2936,12 +2946,11 @@
      "text": "We tried to write down every path. People still ask things we never thought of.",
      "right": 0,
      "face": [
-      826,
-      191,
-      130
+      938,
+      430,
+      152
      ],
-     "bubble": 280,
-     "tail": 500,
+     "side": "end",
      "why": [
       "Writing every path is impossible here, or not worth it.",
       "They tried the simple way first. Here it is impossible, or not worth it."
@@ -2952,12 +2961,11 @@
      "text": "It costs more. But we tested, and nothing simpler could handle these cases.",
      "right": 0,
      "face": [
-      1026,
-      134,
-      190
+      1146,
+      380,
+      226
      ],
-     "bubble": 250,
-     "tail": 590,
+     "side": "left",
      "why": [
       "They know the price, and they tested that it is worth it.",
       "The price is known, and tests show it is worth it."
@@ -3493,8 +3501,8 @@
     "source": "New, made for this lesson; originals in planning/img-src",
     "place": "left-middle"
    },
-   "instruction": "Which cell can’t stay like this?",
-   "lead": "Three cells from one matrix. Click the one that is only a hope.",
+   "instruction": "Which answer is only a guess?",
+   "lead": "Three cells from one filled-in matrix. Choose one.",
    "done": "Every cell holds something somebody saw, or “Unclear”, with the reason.",
    "look": "cells",
    "taughtBy": [
@@ -3554,7 +3562,7 @@
      ]
     }
    ],
-   "need": "Click one cell",
+   "need": "Choose one cell",
    "words": {
     "max": 70,
     "why": "three cells of a matrix are the options"
@@ -3773,9 +3781,9 @@
    },
    "photo": false,
    "instruction": "Defend your choice",
-   "lead": "Write a line in each box. Then the coach asks you one question.",
+   "lead": "Write a line in each box. The coach answers when both are written.",
    "routeLead": "Which way do you go for your process? Click one.",
-   "sendLead": "Click Get my question.",
+   "typing": "The coach is reading your lines",
    "done": "If the simpler option does the job, choose it. If not, now you can say why.",
    "routeTitle": "Your choice",
    "store": "M5L5_ROUTE",
@@ -3811,10 +3819,10 @@
     }
    ],
    "coachTitle": "The coach",
-   "wait": "When you finish, I will suggest something simpler. You tell me what would break.",
+   "wait": "Choose a way and write both lines. Then I ask you one question, right here.",
    "ready": "Your choice is written.",
    "send": "Get my question",
-   "then": "Answer it out loud, or go on with the coach.",
+   "then": "Answer me in the chat, and I react to what you write.",
    "openCoach": "Answer the coach",
    "point": "No case that shows it? Then try the simpler option first.",
    "need": "Choose, write both lines and get your question",
@@ -3983,11 +3991,39 @@
    "photo": false,
    "instruction": "Start your inventory card",
    "lead": "Every solution needs a card, so it never stays without an owner. Write three lines.",
-   "saveLead": "Click Save.",
-   "done": "Saved. You finish the other six lines at home.",
-   "save": "Save",
-   "ready": "Your three lines are written.",
-   "point": "The card moves on with you: Module 6 starts from it.",
+   "done": "Your card has started. You finish the other six lines at home.",
+   "point": "These lines go into your home practice. Copy them now, and paste them there.",
+   "copy": {
+    "label": "Copy my lines",
+    "done": "Copied",
+    "none": "not written yet",
+    "parts": [
+     {
+      "label": "My choice",
+      "store": "M5L5_ROUTE"
+     },
+     {
+      "label": "The simpler option I looked at",
+      "store": "M5L5_SIMPLER"
+     },
+     {
+      "label": "Why I still chose this one",
+      "store": "M5L5_WHY"
+     },
+     {
+      "label": "Owner",
+      "store": "M5L5_I1"
+     },
+     {
+      "label": "Purpose and measure",
+      "store": "M5L5_I2"
+     },
+     {
+      "label": "Who pays",
+      "store": "M5L5_I3"
+     }
+    ]
+   },
    "title": "Inventory card",
    "restTitle": "At home",
    "rest": [
@@ -4018,7 +4054,7 @@
      "trackingId": "M5L5_F2_3"
     }
    ],
-   "need": "Write three lines and save",
+   "need": "Write three lines",
    "words": {
     "max": 70,
     "why": "nine lines of one card"

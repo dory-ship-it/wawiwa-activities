@@ -1,7 +1,7 @@
 // EAI M5 L5: the rest of the lesson's own screens (plan approved by Noy, 27 Dec 2026). One way for every interaction: guide() in m5l5.js.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=7846781c';
-import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=7846781c';
+import { h, reducedMotion } from '../src/util.js?v=33b2c0c8';
+import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=33b2c0c8';
 
 const got = (ctx, k) => (ctx.store.get(k) || '').trim();
 const abc = (i) => 'abcdefghij'[i];
@@ -45,7 +45,7 @@ export const smallPrint = base((s) => s.promises.map((x) => [x.name, x.gives]), 
   const paint = () => {
     C.forEach((c, i) => { const on = st.seen.includes(i); c.dataset.seen = String(on); $(c, '.sp-n').innerHTML = on ? `${CROSS}<span>${esc(I[i].not)}</span>` : '<i></i><i></i>'; });
     if (st.seen.length === I.length) { L.hidden = true; G.say(S.point, 'yes'); G.end(S.done); return; }
-    G.say(st.seen.length ? fmt(S.count, { n: st.seen.length, total: I.length }) : ''); G.now(st.seen.length ? S.moreLead : S.lead, C.find((_, i) => !st.seen.includes(i)));
+    G.say(st.seen.length ? fmt(S.count, { n: st.seen.length, total: I.length }) : '', 'count'); G.now(st.seen.length ? S.moreLead : S.lead, C.find((_, i) => !st.seen.includes(i)));
   };
   const read = (i) => { if (ctx.revisit || st.seen.includes(i)) return; st.seen.push(i); save(); paint(); pop($(C[i], '.sp-n')); };
   const lens = (x, y) => { L.dataset.on = 'true'; L.style.transform = `translate(${x - 74}px, ${y - 74}px)`; };
@@ -58,6 +58,13 @@ export const smallPrint = base((s) => s.promises.map((x) => [x.name, x.gives]), 
   lens(1090, 300); paint();
 });
 
+// B4: a small drawing of each need, in the course's colours
+const ART = {
+  steps: '<path class="l" d="M52 64h396"/>' + [0, 1, 2, 3, 4].map((i) => (i === 2 ? '<circle class="h" cx="250" cy="64" r="34"/><path class="w" d="M234 54h32M234 64h32M234 74h18"/>' : `<circle class="d" cx="${52 + i * 99}" cy="64" r="22"/><path class="w" d="m${43 + i * 99} 65 6 6 12-13"/>`)).join(''),
+  chat: '<rect class="p" x="70" y="22" width="150" height="38" rx="19"/><rect class="h" x="250" y="40" width="180" height="38" rx="19"/><rect class="p" x="70" y="78" width="110" height="34" rx="17"/><path class="n" d="M92 41h106M92 95h66"/><path class="w" d="M272 59h136"/>',
+  news: '<rect class="p" x="96" y="16" width="78" height="96" rx="6"/><rect class="p" x="132" y="24" width="78" height="96" rx="6"/><path class="n" d="M146 46h50M146 62h50M146 78h50M146 94h34"/><path class="l" d="M232 66h52m-13-13 13 13-13 13"/><rect class="h" x="306" y="34" width="112" height="64" rx="10"/><path class="w" d="M324 56h76M324 74h48"/>',
+  gate: '<path class="l" d="M40 30h130M40 64h130M40 98h130M330 64h130"/><path class="l" d="M40 30h1M40 64h1M40 98h1"/><rect class="h" x="186" y="14" width="128" height="100" rx="14"/><path class="w" d="M234 62V50a16 16 0 0 1 32 0v12"/><rect class="f" x="226" y="60" width="48" height="34" rx="6"/>',
+};
 /* ---------------------------------------------------------------- A3, B4, C3, E2 rounds (scored, one try each) ------- */
 // one situation at a time and its answers. look: face (a person says it), need (a card), case (a card with its picture), cells (three cells of a table)
 export const rounds = base((s, { opt }) => [s.sets[0].text, opt((s.sets[0].options).map((o) => [o.kicker, o.label, o.text]))], (ctx) => {
@@ -65,8 +72,8 @@ export const rounds = base((s, { opt }) => [s.sets[0].text, opt((s.sets[0].optio
   const body = el(`<div class="u u-rounds" data-look="${S.look}">${S.look === 'cells' ? '' : '<section class="ro-q"></section>'}<div class="ro-o"></div></div>`); stage(ctx, 'rounds', body); const G = guide(ctx, body);
   const paint = (fresh) => {
     const q = Q[st.i], a = st.a[st.i], did = a != null, last = st.i === Q.length - 1, P = $(body, '.ro-q');
-    if (P) { P.innerHTML = `${S.pic ? `<img src="${esc(S.pic)}" alt="">` : ''}<div>${Q.length > 1 ? `<small>${esc(fmt(S.count, { n: st.i + 1, total: Q.length }))}</small>` : ''}<p>${esc(q.text)}</p></div>`; if (fresh) rise($(P, 'div')); }
-    $(body, '.ro-o').innerHTML = q.options.map((o, i) => b('p', i, `${o.icon ? ic(o.icon, 28) : ''}<span>${o.kicker ? `<small>${esc(o.kicker)}</small>` : ''}<b>${esc(o.label)}</b>${o.text ? `<em>${esc(o.text)}</em>` : ''}</span>${did && (o.correct || i === a) ? `<i>${o.correct ? TICK : CROSS}</i>` : ''}`, 'ro-b', { off: did, on: did ? i === a : null, r: !did ? '' : o.correct ? 'correct' : i === a ? 'wrong' : 'off' })).join('');
+    if (P) { P.innerHTML = q.paper ? `<div><h2>${ic('file-text', 26)}${esc(q.paper)}<small>${esc(fmt(S.count, { n: st.i + 1, total: Q.length }))}</small></h2><p>${esc(q.text)}</p></div><div class="cs-s" data-k="${!did ? '' : q.options[a].correct ? 'ok' : 'no'}"><small>${esc(S.by)}</small><b>${did ? esc(q.options[a].sign) : ''}</b></div>` : `${q.art ? `<svg viewBox="0 0 500 128" aria-hidden="true">${ART[q.art]}</svg>` : ''}${S.pic ? `<img src="${esc(S.pic)}" alt="">` : ''}<div>${Q.length > 1 ? `<small>${esc(fmt(S.count, { n: st.i + 1, total: Q.length }))}</small>` : ''}<p>${esc(q.text)}</p></div>`; if (fresh) rise($(P, 'div')); if (did && q.paper && !ctx.revisit) pop($(P, '.cs-s b')); }
+    $(body, '.ro-o').innerHTML = q.options.map((o, i) => b('p', i, `${o.icon ? ic(o.icon, 28) : ''}<span>${o.kicker ? `<small>${esc(o.kicker)}</small>` : ''}<b>${esc(o.label)}</b>${o.text ? `<em>${esc(o.text)}</em>` : ''}</span><i${did ? '' : ' class="ro-r"'}>${did && (o.correct || i === a) ? (o.correct ? TICK : CROSS) : ''}</i>`, 'ro-b', { off: did, on: did ? i === a : null, r: !did ? '' : o.correct ? 'correct' : i === a ? 'wrong' : 'off' })).join('');
     if (!did) { G.say(''); G.now(S.lead, $(body, '.ro-o')); return; }
     const o = q.options[a], on = G.say(o.why, o.correct ? 'right' : 'wrong', last ? null : [S.next, () => { st.i += 1; if (!ctx.revisit) save(); paint(true); }]);
     if (last) G.end(S.done); else G.now(S.onLead, on);
@@ -81,16 +88,24 @@ export const rounds = base((s, { opt }) => [s.sets[0].text, opt((s.sets[0].optio
 });
 
 /* ---------------------------------------------------------------- A4, F2 ownLines (the learner writes) --------------- */
-// the open lines, and (F2) the lines that wait for the home practice
+// no Save button: a line is kept as it is written (a tick beside its name); after the third one the screen answers by itself.
+// F2: the lines that wait for the home practice, and one button that copies everything the learner takes there
 export const ownLines = base((s) => [s.title, s.lines.map((f) => f.label), s.rest], (ctx) => {
-  const S = ctx.screen, F = S.lines, [st, save] = state(ctx, { ok: 0 }, { ok: 1 });
+  const S = ctx.screen, F = S.lines, [st, save] = state(ctx, { ok: 0 }, { ok: 1 }); let t = 0;
   const body = el(`<div class="u u-own" data-look="${S.rest ? 'card' : 'lines'}"><section class="ow-c">${S.pic ? `<img src="${esc(S.pic)}" alt="">` : ''}<div class="ow-f">${S.title ? `<h2>${ic('file-text', 26)}${esc(S.title)}</h2>` : ''}<div class="ow-l"></div>${S.rest ? `<div class="ow-r"><b>${esc(S.restTitle)}</b><ul>${S.rest.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div></section></div>`); stage(ctx, 'ownLines', body); const G = guide(ctx, body);
-  const B = F.map((f) => { const x = h('textarea', { rows: '1', maxlength: '180', 'aria-label': f.label, placeholder: f.placeholder }); x.value = got(ctx, f.store); x.addEventListener('input', () => { ctx.store.set(f.store, x.value.trim()); if (st.ok && !ctx.revisit) { st.ok = 0; save(); } step(); }); $(body, '.ow-l').append(h('label', {}, h('b', {}, f.label), x)); return x; });
-  const done = () => { body.dataset.ok = 'true'; G.say(S.point, 'yes'); G.end(S.done); };
+  if (S.quiet) $(ctx.zones.main, '.w-head-action')?.classList.add('u-quiet');
+  const full = (x) => x.value.trim().length > 2, all = () => B.every(full), mark = (x) => { x.parentElement.dataset.full = String(full(x)); };
+  const B = F.map((f) => {
+    const x = h('textarea', { rows: '1', maxlength: '180', 'aria-label': f.label, placeholder: f.placeholder }); x.value = got(ctx, f.store);
+    x.addEventListener('input', () => { ctx.store.set(f.store, x.value.trim()); if (!full(x)) mark(x); clearTimeout(t); t = setTimeout(() => { if (!body.isConnected) return; mark(x); step(); }, 1000); });
+    x.addEventListener('change', () => { clearTimeout(t); mark(x); if (full(x)) keep(ctx, f.store, f.trackingId, x.value.trim()); step(); });
+    $(body, '.ow-l').append(h('label', {}, h('b', {}, f.label, el(`<i class="ow-t">${TICK}</i>`)), x)); mark(x); return x;
+  });
+  const copy = () => { const x = $(G.strip, 'button'); copyText(S.copy.parts.map((p) => `${p.label}: ${got(ctx, p.store) || S.copy.none}`).join('\n'), x, S.copy.done); };
+  const done = () => { G.say(S.point, 'yes', S.copy ? [S.copy.label, copy] : null); G.end(S.done); };
   const step = () => {
-    if (st.ok) return; body.dataset.ok = 'false'; const x = B.find((y) => y.value.trim().length < 3);
-    if (x) { G.say(''); if (!x.classList.contains('u-live')) G.now(S.lead, x); return; }
-    if ($(G.strip, 'button') && G.strip.dataset.on === 'true') return; const on = G.say(S.ready, '', [S.save, () => { F.forEach((f, i) => keep(ctx, f.store, f.trackingId, B[i].value.trim())); st.ok = 1; save(); done(); }]); G.now(S.saveLead, on);
+    if (st.ok) return; const x = B.find((y) => !full(y)); if (x) { G.now(S.lead, x); return; }
+    F.forEach((f, i) => keep(ctx, f.store, f.trackingId, B[i].value.trim())); st.ok = 1; save(); done();
   };
   if (st.ok) done(); else step();
 });
@@ -100,12 +115,12 @@ export const ownLines = base((s) => [s.title, s.lines.map((f) => f.label), s.res
 export const threeSame = base((s) => [s.ways.map((w) => [w.name, w.sub, w.steps]), s.req], (ctx) => {
   const S = ctx.screen, [st, save] = state(ctx, { p: 0 }, { p: 2 });
   const body = el('<div class="u u-same"><div class="sm-c"></div></div>'); stage(ctx, 'threeSame', body); const G = guide(ctx, body), C = $(body, '.sm-c');
-  const lanes = (k) => { C.innerHTML = `<ol class="sm-w">${S.ways.map((w) => `<li><p><b>${esc(w.name)}</b><small>${esc(w.sub)}</small></p><i class="sm-q">${esc(S.req)}</i>${w.steps.map((x, i) => `<i class="sm-n" data-k="${k ? (i < 2 ? 'ok' : i === 2 ? 'wait' : '') : ''}">${i === 2 ? ic('person', 22) : ''}<span>${esc(x)}</span></i>`).join('')}</li>`).join('')}</ol>`; };
+  const lanes = (k) => { C.innerHTML = `<ol class="sm-w">${S.ways.map((w) => `<li><p><b>${esc(w.name)}</b><small>${esc(w.sub)}</small></p><i class="sm-q">${ic('speech', 22)}<span>“${esc(S.req)}”</span></i>${w.steps.map((x, i) => `<i class="sm-n" data-k="${k ? (i < 2 ? 'ok' : i === 2 ? 'wait' : '') : ''}"><u>${i === 2 ? ic('person', 22) : ''}</u><span>${esc(x)}</span></i>`).join('')}</li>`).join('')}</ol>`; };
   const table = (fresh) => { C.innerHTML = `<table class="sm-t"><thead><tr><td></td>${S.ways.map((w) => `<th scope="col">${esc(w.name)}</th>`).join('')}</tr></thead><tbody>${S.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; if (fresh) $$(C, 'tbody tr').forEach((r, i) => rise(r, i * 170)); G.say(S.point, 'yes'); G.end(S.done); };
   const stopped = () => { lanes(1); const on = G.say(S.stopped, 'yes', [S.compare, () => { if (ctx.revisit) return; st.p = 2; save(); table(true); }]); G.now(S.compareLead, on); };
   const send = async () => {
     if (st.p || ctx.revisit) return; st.p = 1; save(); if (reducedMotion()) { stopped(); return; } lanes(0); G.say(''); G.wait(S.waitLead); const L = $$(C, 'li');
-    for (let i = 0; i < 3; i += 1) { await new Promise((r) => setTimeout(r, i ? 750 : 300)); if (!body.isConnected) return; L.forEach((l) => { const n = $$(l, '.sm-n')[i]; n.dataset.k = i === 2 ? 'wait' : 'ok'; n.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 320 }); }); }
+    for (let i = 0; i < 3; i += 1) { await new Promise((r) => setTimeout(r, i ? 750 : 300)); if (!body.isConnected) return; L.forEach((l) => { const n = $$(l, '.sm-n')[i]; n.dataset.k = i === 2 ? 'wait' : 'ok'; $(n, 'u').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 320 }); }); }
     later(body, 900, stopped);
   };
   if (st.p === 2) { table(false); return; } if (st.p === 1) { stopped(); return; }
@@ -128,24 +143,32 @@ export const buildScale = base((s) => [s.from, s.to, s.points[0].name, s.points[
   paint(false);
 });
 
-/* ---------------------------------------------------------------- B5 waitStep --------------------------------------- */
-// five tools, each in its own window: click the step where the flow waits for a person
-export const waitStep = base((s) => [s.tools.map((t) => t.name), s.tools[0].steps], (ctx) => {
-  const S = ctx.screen, T = S.tools, [st, save] = state(ctx, { i: 0, top: 0, hit: 0 }, { i: T.length - 1, top: T.length - 1, hit: 1 });
-  const body = el('<div class="u u-wait"><section class="wa-w"></section><section class="wa-s" aria-live="polite"></section></div>'); stage(ctx, 'waitStep', body); const G = guide(ctx, body);
-  const paint = (fresh) => {
-    const t = T[st.i], hit = st.i < st.top || st.hit;
-    $(body, '.wa-w').innerHTML = `<div class="wa-t">${T.map((x, i) => b('t', i, esc(x.name), '', { on: i === st.i, off: i > st.top })).join('')}</div><ol class="wa-f" data-way="${t.way}">${t.steps.map((s, i) => `<li>${b('s', i, `${ic(t.icons[i], 24)}<span>${esc(s)}</span>`, 'wa-n', { off: !!hit, r: hit && i === t.wait ? 'correct' : '' })}</li>`).join('')}</ol>`;
-    $(body, '.wa-s').innerHTML = hit ? `<h2>${esc(S.here)}</h2><p>${esc(S.holds)}</p><p class="wa-p"><b>${esc(S.plan)}</b> ${esc(t.plan)}</p><small>${esc(S.vary)}</small>` : `<h2>${esc(t.name)}</h2><p>${esc(S.find)}</p>`; if (fresh) rise($(body, '.wa-f'));
-    if (st.top === T.length - 1 && st.hit) { G.say(S.point, 'yes'); G.end(S.done); return; }
-    if (!hit) { G.say(''); G.now(S.lead, $(body, '.wa-f')); return; }
-    const on = G.say(fmt(S.count, { n: st.top + st.hit, total: T.length }), 'yes', [S.next, () => { if (ctx.revisit) return; if (st.hit) { st.top += 1; st.hit = 0; } st.i = st.top; save(); paint(true); }]); G.now(S.nextLead, on);
+/* ---------------------------------------------------------------- B5 waitStep ---------------------------------------- */
+// one request runs through five tools. In each it stops at the step that waits for a person, and the learner is that person:
+// only the Approve button lets it go on. The step's own name and its plan land in the list beside it.
+export const waitStep = base((s) => [s.tools[0].name, s.tools[0].steps, s.head, s.tools.map((t) => t.name)], (ctx) => {
+  const S = ctx.screen, T = S.tools, [st, save] = state(ctx, { i: 0, p: 0 }, { i: T.length - 1, p: 2 }); let busy = false; // p: 0 ready, 1 stopped, 2 went on
+  const body = el('<div class="u u-wait"><section class="wa-w"></section><section class="wa-s"></section></div>'); stage(ctx, 'waitStep', body); const G = guide(ctx, body), W = $(body, '.wa-w');
+  const rest = (ms) => new Promise((r) => setTimeout(r, reducedMotion() ? 0 : ms));
+  const list = (fresh) => {
+    $(body, '.wa-s').innerHTML = `<h2>${esc(S.head)}</h2><ul>${T.map((t, i) => { const on = i < st.i || (i === st.i && st.p === 2); return `<li data-on="${on}" data-now="${i === st.i}"><b>${esc(t.name)}</b>${on ? `<span>${esc(t.steps[t.wait])}<small>${esc(t.plan)}</small></span>` : ''}</li>`; }).join('')}</ul>`; if (fresh) rise($(body, `.wa-s li:nth-child(${st.i + 1}) span`));
+  };
+  // k: how far the light is: every step before k is done; the step k is waiting when it is the person's
+  const flow = (k) => { const t = T[st.i]; W.innerHTML = `<h2>${esc(t.name)}</h2><ol>${t.steps.map((s, i) => `<li data-k="${i < k ? 'ok' : i === k && i === t.wait ? 'wait' : ''}"><i>${i < k ? TICK : ic(t.icons[i], 34)}</i><span>${esc(s)}</span></li>`).join('')}</ol><div class="wa-a" data-at="${t.wait}">${k === t.wait ? `<p>${esc(S.ask)}</p>${b('yes', '', esc(S.approve), 'u-btn u-main')}` : ''}</div>`; };
+  const lit = (i, k) => { const x = $$(W, 'li')[i]; x.dataset.k = k; if (k === 'ok') $(x, 'i').innerHTML = TICK; if (!reducedMotion()) $(x, 'i').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'none' }], { duration: 320 }); };
+  const ready = () => { flow(-1); list(); const on = $(W, '.wa-a'); on.innerHTML = b('run', '', esc(S.run), 'u-btn u-main'); on.dataset.at = '0'; G.say(''); G.now(S.lead, $(on, 'button')); };
+  const stopped = (fresh) => { flow(T[st.i].wait); list(); if (fresh) pop($(W, '.wa-a')); G.say(''); G.now(S.stopLead, $(W, '.wa-a button')); if (fresh) $(W, '.wa-a button').focus({ preventScroll: true }); };
+  const gone = (fresh) => { flow(9); list(fresh); if (st.i === T.length - 1) { G.say(S.point, 'yes'); G.end(S.done); return; } G.say(''); $(W, '.wa-a').innerHTML = b('next', '', esc(S.next), 'u-btn u-main'); $(W, '.wa-a').dataset.at = '3'; G.now(S.nextLead, $(W, '.wa-a button')); if (fresh) $(W, '.wa-a button').focus({ preventScroll: true }); };
+  const run = async () => {
+    if (busy || ctx.revisit) return; busy = true; flow(-1); list(); G.wait(S.waitLead);
+    for (let i = 0; i < T[st.i].wait; i += 1) { await rest(i ? 620 : 350); if (!body.isConnected) return; lit(i, 'ok'); } await rest(620); if (!body.isConnected) return;
+    busy = false; st.p = 1; save(); stopped(true);
   };
   acts(body, {
-    t: (v) => { st.i = +v; if (!ctx.revisit) save(); paint(true); $(body, `.wa-t [data-v="${v}"]`).focus({ preventScroll: true }); },
-    s: (v, x) => { if (ctx.revisit) return; if (+v !== T[st.i].wait) { G.say(S.no, 'no'); shake(x); return; } st.hit = 1; save(); paint(false); pop($(body, '.wa-s')); },
+    run, next: () => { if (busy || ctx.revisit) return; st.i += 1; st.p = 0; save(); run(); },
+    yes: async () => { if (busy || ctx.revisit) return; busy = true; const t = T[st.i]; $(W, '.wa-a').innerHTML = ''; G.wait(S.goLead); for (let i = t.wait; i < t.steps.length; i += 1) { lit(i, 'ok'); await rest(480); if (!body.isConnected) return; } busy = false; st.p = 2; save(); gone(true); },
   });
-  paint(false);
+  if (st.p === 2) gone(); else if (st.p === 1) stopped(); else ready();
 });
 
 /* ---------------------------------------------------------------- C2 howFar (the path changes it) -------------------- */
@@ -170,16 +193,27 @@ export const sixVoices = base((s, { opt }) => [s.voices[0].text, s.ask, opt(s.an
   const body = el('<div class="u u-six"><i class="sv-r" aria-hidden="true"></i><blockquote class="sv-b"></blockquote><section class="sv-a"></section></div>'); stage(ctx, 'sixVoices', body); const G = guide(ctx, body), sound = new Audio(); sound.preload = 'none';
   const B = $(body, '.sv-b'), R = $(body, '.sv-r'), play = () => { sound.currentTime = 0; sound.play().catch(() => {}); };
   ['play', 'pause', 'ended'].forEach((e) => sound.addEventListener(e, () => { const x = $(B, 'button'); if (!x) return; const on = !sound.paused && !sound.ended; x.innerHTML = ic(on ? 'pause' : 'volume', 24); x.setAttribute('aria-label', on ? S.stop : S.hear); }));
+  // faces are measured on the photo (its own pixels). The photo covers the window, and the window has many shapes, so the place
+  // is worked out from where the photo really is, again on every frame in which it moved
+  const ground = () => [...document.querySelectorAll('.w-g-full')].reverse().find((e) => getComputedStyle(e).backgroundImage.includes('meet-room')); let at = '', bg = null, raf = 0;
+  const put = () => {
+    if (!bg?.isConnected) bg = ground(); if (!bg) return; const g = bg.getBoundingClientRect(), r = body.getBoundingClientRect(), key = [g.left, g.top, g.width, g.height, r.left, r.top, r.width].map((n) => n.toFixed(1)).join(); if (key === at || !r.width) return; at = key;
+    const k = r.width / body.offsetWidth, s = Math.max(g.width / 1344, g.height / 768) / k, f = V[st.i].face, side = V[st.i].side, w = f[2] * s, X = (g.left + g.width / 2 - r.left) / k + (f[0] - 672) * s, Y = (g.top + g.height / 2 - r.top) / k + (f[1] - 384) * s;
+    R.style.cssText = `left:${X}px;top:${Y}px;width:${w}px;height:${w}px`; B.style.cssText = ''; const bw = B.offsetWidth, bh = B.offsetHeight;
+    const L = side === 'right' ? X + w / 2 + 26 : side === 'left' ? X - w / 2 - 26 - bw : Math.max(0, Math.min(1152 - bw, side === 'start' ? X - 60 : side === 'end' ? X - bw + 60 : X - bw / 2)), t = side === 'right' || side === 'left' ? Y - w * 0.5 : Y - w / 2 - bh - 24;
+    B.style.cssText = `left:${L}px;top:${Math.max(-6, t)}px;--tail:${Math.max(20, Math.min(bw - 40, X - L - 10))}px`;
+  };
+  const follow = () => { if (!body.isConnected && at) return; put(); raf = requestAnimationFrame(follow); };
   const paint = (fresh) => {
     const x = V[st.i], a = st.a[st.i], did = a != null, last = st.i === V.length - 1;
-    if (B.dataset.i !== String(st.i)) { B.dataset.i = String(st.i); B.innerHTML = `${b('hear', '', ic('volume', 24), '', { label: S.hear })}<p>“${esc(x.text)}”</p>`; B.dataset.css = `left:${x.bubble}px;--tail:${x.tail}px`; R.dataset.css = `left:${x.face[0]}px;top:${x.face[1]}px;width:${x.face[2]}px;height:${x.face[2]}px`; place(body); sound.src = x.audio; if (fresh) { pop(B); if (!reducedMotion()) play(); } }
+    if (B.dataset.i !== String(st.i)) { B.dataset.i = String(st.i); B.dataset.side = x.side || ''; B.innerHTML = `${b('hear', '', ic('volume', 24), '', { label: S.hear })}<p>“${esc(x.text)}”</p>`; at = ''; put(); pop(R); sound.src = x.audio; if (fresh) { pop(B); if (!reducedMotion()) play(); } }
     $(body, '.sv-a').innerHTML = `<h2>${esc(S.ask)}</h2><div>${S.answers.map((t, k) => b('p', k, `${did && (k === x.right || k === a) ? (k === x.right ? TICK : CROSS) : ''}${esc(t)}`, 'u-btn', { off: did, on: did ? k === a : null, r: !did ? '' : k === x.right ? 'correct' : k === a ? 'wrong' : 'off' })).join('')}</div><small>${esc(fmt(S.count, { n: st.i + 1, total: V.length }))}</small>`;
     if (!did) { G.say(''); G.now(S.lead, $(body, '.sv-a > div')); return; }
     const on = G.say(x.why[a], a === x.right ? 'right' : 'wrong', last ? null : [S.next, () => { sound.pause(); st.i += 1; if (!ctx.revisit) save(); paint(true); }]); if (last) G.end(S.done); else G.now(S.onLead, on);
   };
   acts(body, { hear: () => { if (sound.paused || sound.ended) play(); else sound.pause(); }, p: (v) => { if (ctx.revisit) return; st.a[st.i] = +v; save(); ctx.answer({ trackingId: S.tracking[st.i].id, response: abc(+v), result: +v === V[st.i].right ? 'correct' : 'wrong' }); paint(false); } });
-  paint(false); if (ctx.revisit) finish(ctx);
-  return { unmount() { sound.pause(); } };
+  paint(false); follow(); if (ctx.revisit) finish(ctx);
+  return { unmount() { sound.pause(); cancelAnimationFrame(raf); } };
 });
 
 /* ---------------------------------------------------------------- D3 fillTable (scored, two checks) ------------------ */
@@ -235,20 +269,27 @@ export const goOut = base((s) => [s.steps.map((x) => [x.name, x.text]), s.time, 
 });
 
 /* ---------------------------------------------------------------- E5 defend (the coach takes the partner's seat) ------ */
+// nothing to press: when a way is chosen and both lines are written, the coach reads them and asks its question
 export const defend = base((s) => [s.routeTitle, s.routes.map((r) => r.name), s.fields.map((f) => f.label), s.coachTitle, s.wait], (ctx) => {
-  const S = ctx.screen, F = S.fields, [st, save] = state(ctx, { sent: 0 }, { sent: 1 });
-  const body = el(`<div class="u u-def"><section class="df-f"><h2>${esc(S.routeTitle)}</h2><div class="df-r" role="group" aria-label="${esc(S.routeTitle)}">${S.routes.map((r, i) => b('r', i, `${esc(r.name)}<small>${esc(r.sub || '')}</small>`, 'u-btn')).join('')}</div></section><section class="df-c"></section></div>`); stage(ctx, 'defend', body); const G = guide(ctx, body);
-  const route = () => S.routes.findIndex((r) => r.name === got(ctx, S.store));
-  const B = F.map((f) => { const x = h('textarea', { rows: '2', maxlength: '200', 'aria-label': f.label, placeholder: f.placeholder }); x.value = got(ctx, f.store); x.addEventListener('input', () => { ctx.store.set(f.store, x.value.trim()); step(); }); x.addEventListener('change', () => { if (x.value.trim()) keep(ctx, f.store, f.trackingId, x.value.trim()); }); $(body, '.df-f').append(h('label', {}, h('b', {}, f.label), x)); return x; });
+  const S = ctx.screen, F = S.fields, [st, save] = state(ctx, { sent: 0 }, { sent: 1 }); let t = 0, reading = false;
+  const body = el(`<div class="u u-def"><section class="df-f"><h2>${esc(S.routeTitle)}</h2><div class="df-r" role="group" aria-label="${esc(S.routeTitle)}">${S.routes.map((r, i) => b('r', i, `${esc(r.name)}<small>${esc(r.sub || '')}</small>`, 'u-btn')).join('')}</div></section><section class="df-c" aria-live="polite"></section></div>`); stage(ctx, 'defend', body); const G = guide(ctx, body);
+  const route = () => S.routes.findIndex((r) => r.name === got(ctx, S.store)), full = (x) => x.value.trim().length > 2, mark = (x) => { x.parentElement.dataset.full = String(full(x)); };
+  const B = F.map((f) => {
+    const x = h('textarea', { rows: '2', maxlength: '200', 'aria-label': f.label, placeholder: f.placeholder }); x.value = got(ctx, f.store);
+    x.addEventListener('input', () => { ctx.store.set(f.store, x.value.trim()); if (!full(x)) mark(x); clearTimeout(t); t = setTimeout(() => { if (!body.isConnected) return; mark(x); step(); }, 1200); });
+    x.addEventListener('change', () => { clearTimeout(t); mark(x); if (full(x)) keep(ctx, f.store, f.trackingId, x.value.trim()); step(); });
+    $(body, '.df-f').append(h('label', {}, h('b', {}, f.label, el(`<i class="ow-t">${TICK}</i>`)), x)); mark(x); return x;
+  });
   const marks = () => $$(body, '.df-r button').forEach((x, i) => x.setAttribute('aria-pressed', String(i === route())));
-  const coach = (fresh) => { $(body, '.df-c').innerHTML = `<h2>${ic('speech', 24)}${esc(S.coachTitle)}</h2>${st.sent ? `<blockquote>${esc((S.routes[route()] || S.routes[1]).ask)}</blockquote><p>${esc(S.then)}</p>${b('coach', '', esc(S.openCoach), 'u-btn u-main')}` : `<p>${esc(S.wait)}</p>`}`; if (fresh) rise($(body, 'blockquote')); };
+  const coach = (fresh) => { $(body, '.df-c').innerHTML = `<h2>${ic('speech', 24)}${esc(S.coachTitle)}</h2>${reading ? `<div class="df-d" aria-label="${esc(S.typing)}"><i></i><i></i><i></i></div>` : st.sent ? `<blockquote>${esc((S.routes[route()] || S.routes[1]).ask)}</blockquote><p>${esc(S.then)}</p>${b('coach', '', esc(S.openCoach), 'u-btn u-main')}` : `<p>${esc(S.wait)}</p><div class="df-e" aria-hidden="true">${ic('speech', 110)}</div>`}`; if (fresh) pop($(body, 'blockquote')); };
+  const end = (fresh) => { coach(fresh); G.say(S.point); G.end(S.done); };
   const step = () => {
-    marks(); if (st.sent) return; if (route() < 0) { G.say(''); G.now(S.routeLead, $(body, '.df-r')); return; }
-    const x = B.find((y) => y.value.trim().length < 8); if (x) { G.say(''); if (!x.classList.contains('u-live')) G.now(S.lead, x); return; }
-    if (G.strip.dataset.on === 'true') return; const on = G.say(S.ready, '', [S.send, () => { st.sent = 1; save(); coach(true); G.say(S.point); G.end(S.done); }]); G.now(S.sendLead, on);
+    marks(); if (st.sent || reading) return; if (route() < 0) { G.now(S.routeLead, $(body, '.df-r')); return; }
+    const x = B.find((y) => !full(y)); if (x) { G.now(S.lead, x); return; }
+    reading = true; coach(); G.wait(S.typing); later(body, reducedMotion() ? 0 : 1300, () => { reading = false; st.sent = 1; save(); end(true); });
   };
-  acts(body, { r: (v) => { if (ctx.revisit) return; keep(ctx, S.store, S.tracking[0].id, S.routes[+v].name); if (st.sent) { coach(true); marks(); } else step(); }, coach: () => { const l = document.querySelector('.w-coach-launcher'); if (l && l.getAttribute('aria-expanded') !== 'true') l.click(); } });
-  coach(false); marks(); if (st.sent) { G.say(S.point); G.end(S.done); } else step();
+  acts(body, { r: (v) => { if (ctx.revisit || reading) return; keep(ctx, S.store, S.tracking[0].id, S.routes[+v].name); if (st.sent) { coach(true); marks(); } else step(); }, coach: () => { const l = document.querySelector('.w-coach-launcher'); if (l && l.getAttribute('aria-expanded') !== 'true') l.click(); } });
+  coach(false); marks(); if (st.sent) end(); else step();
 });
 
 /* ---------------------------------------------------------------- F1 switchOff -------------------------------------- */

@@ -22,7 +22,7 @@ const B2 = [['each tool it chose', 1], ['credits for each action', 2], ['One or 
 const OWN = lines('.ow-l', ['Requests come by email and are logged in the IT service desk', 'The team lead, in the HR system', 'Where the data is stored. I will ask the IT team']), CARD = lines('.ow-l', ['The operations lead', 'Sorts requests. 4 of 5 right the first time', 'The operations budget']), WHY = [['.df-f label:nth-of-type(1) textarea', 'The same flow, without the AI step'], ['.df-f label:nth-of-type(2) textarea', 'Because employees write in their own words, and case R04 failed without it']];
 const sel = (r, v) => [`select[data-i="${r}"]`, String(v)], D3 = [sel(0, 3), sel(1, 1), sel(3, 2), sel(4, 0)];
 const far = (list) => clicks(...list.map((k, i) => d('m', `${i}.${k}`)));
-const MARK = [d('m', 0), d('m', 2), d('m', 3), d('m', 5)], MARK2 = [d('m', 0), d('m', 1), d('m', 3), d('m', 5)], TOOL = [d('s', 2), ON, d('s', 2), ON, d('s', 1), ON, d('s', 3), ON, d('s', 2)];
+const MARK = [d('m', 0), d('m', 2), d('m', 3), d('m', 5)], MARK2 = [d('m', 0), d('m', 1), d('m', 3), d('m', 5)], TOOL = [d('run'), d('yes'), ...[2, 3, 4, 5].flatMap(() => [d('next'), d('yes')])];
 const slide = (v) => async (p) => { await arrive(p); await fill(p, '.u input[type="range"]', String(v)); await sleep(700); };
 const stay = (sel) => async (p) => { await arrive(p); await p.evaluate((s) => { const a = document.querySelector(s); a.addEventListener('click', (e) => e.preventDefault()); }, sel); await click(p, sel); await sleep(500); };
 export const STATES = [
@@ -32,12 +32,12 @@ export const STATES = [
   ...page('A1', [['arrival', arrive], ...[0, 1, 2, 3, 4, 5].map((i) => [i === 5 ? 'end' : `place ${i + 1}`, clicks(...Array.from({ length: i + 1 }, (_, k) => d('s', k)))])]),
   ...page('A2', [['arrival', arrive], ['one read', clicks(d('r', 0))], ['five read', clicks(...[0, 1, 2, 3, 4].map((i) => d('r', i)))], ['end', clicks(...[0, 1, 2, 3, 4, 5].map((i) => d('r', i)))]]),
   ...page('A3', [['arrival', arrive], ...each([1, 0, 2, 1], ['r1', 'r2', 'r3', 'end']), ...each([2, 1, 0, 0], ['w1', 'w2', 'w3', 'end wrong']), ...each([0, 2, 1, 2], ['x1', 'x2', 'x3', 'x4'])]),
-  ...page('A4', [['arrival', arrive], ['written', fills(OWN)], ['end', fills(OWN, ON)]]), ['W2', 'arrival', arrive],
+  ...page('A4', [['arrival', arrive], ['two written', fills(OWN.slice(0, 2))], ['end', then(fills(OWN), YES)]]), ['W2', 'arrival', arrive],
   ...page('B1', [['arrival', arrive], ['stopped', then(clicks(ON), YES)], ['end', then(clicks(ON, `${YES} button`), '.sm-t', 1500)]]),
   ...page('B2', [['arrival', arrive], ['placed', sort(B2)], ['checked once', async (p) => { await sort(B2.map(([a, b], i) => [a, i < 2 ? (b + 1) % 3 : b]))(p); await chk(p); }], ['end', async (p) => { await sort(B2)(p); await chk(p); }]]),
   ...page('B3', [['arrival', arrive], ['two', clicks(ON)], ['three', clicks(ON, ON)], ['end', clicks(ON, ON, ON)]]),
   ...page('B4', [['arrival', arrive], ...each([2, 1, 0, 3], ['r1', 'r2', 'r3', 'end']), ...each([0, 0, 1, 0], ['w1', 'w2', 'w3', 'end wrong']), ...each([1, 2, 2, 1], ['x1', 'x2', 'x3', 'x4']), ...each([3, 3, 3, 2], ['y1', 'y2', 'y3', 'y4'])]),
-  ...page('B5', [['arrival', arrive], ['wrong step', clicks(d('s', 0))], ...[1, 2, 3, 4, 5].flatMap((n) => [...(n > 1 ? [[`tool ${n}`, clicks(...TOOL.slice(0, n * 2 - 2))]] : []), [n === 5 ? 'end' : `found ${n}`, clicks(...TOOL.slice(0, n * 2 - 1))]])]),
+  ...page('B5', [['arrival', arrive], ...[1, 2, 3, 4, 5].flatMap((n) => [[`stopped ${n}`, then(clicks(...TOOL.slice(0, n * 2 - 1)), d('yes'))], [n === 5 ? 'end' : `went on ${n}`, then(clicks(...TOOL.slice(0, n * 2)), n === 5 ? YES : d('next'))]])]),
   ['W3', 'arrival', arrive],
   ...page('C1', [['arrival', arrive], ['panel 2', clicks(d('next'))], ['question', clicks(...PANELS)], ['end luna', then(clicks(...PANELS, d('guess', 0)), '.co-s', 900)], ['end', then(clicks(...PANELS, d('guess', 1)), '.co-s', 900)]]),
   ...page('C2', [['arrival', arrive], ['one', far([0])], ['end', far([0, 1, 1, 2])], ['all decide', far([0, 0, 0, 0])], ['all recommend', far([1, 1, 1, 1])], ['no touch', far([2, 2, 2, 2])], ['support arrival', level('support', arrive)], ['support end', level('support', clicks(d('m', '1.1'), d('m', '2.1'), d('m', '3.2')))], ['stretch end', level('stretch', far([0, 0, 0, 0, 0]))], ['stretch other', level('stretch', far([0, 1, 1, 1, 1]))]]),
@@ -55,10 +55,10 @@ export const STATES = [
   ...page('E2', [['arrival', arrive], ['end', clicks(d('p', 1))], ['end wrong', clicks(d('p', 0))], ['other', clicks(d('p', 2))]]),
   ...page('E3', [['arrival', arrive], ['end', stay('.go-r a')]]),
   ...page('E4', [['arrival', arrive], ['one down', clicks(ON)], ['two down', clicks(ON, ON)], ['stopped working', clicks(ON, ON, ON)], ['end', clicks(ON, ON, ON, ON)], ['support hint', level('support', clicks(ON, ON))], ['stretch arrival', level('stretch', arrive)], ['stretch other', level('stretch', clicks(d('g', 1), ON, ON, ON))], ['stretch right', level('stretch', clicks(d('g', 3), ON, ON, ON))], ['stretch end', level('stretch', clicks(d('g', 3), ON, ON, ON, ON))]]),
-  ...page('E5', [['arrival', arrive], ['chosen', clicks(d('r', 1))], ['written', async (p) => { await clicks(d('r', 1))(p); for (const [s, v] of WHY) await fill(p, s, v); await sleep(500); }], ...[0, 1, 2].map((r) => [r === 1 ? 'end' : `end ${r}`, async (p) => { await clicks(d('r', r))(p); for (const [s, v] of WHY) await fill(p, s, v); await click(p, ON); await sleep(800); }])]),
+  ...page('E5', [['arrival', arrive], ['chosen', clicks(d('r', 1))], ['one line', async (p) => { await clicks(d('r', 1))(p); await fill(p, ...WHY[0]); await sleep(500); }], ...[0, 1, 2].map((r) => [r === 1 ? 'end' : `end ${r}`, async (p) => { await clicks(d('r', r))(p); for (const [s, v] of WHY) await fill(p, s, v); await p.waitForSelector('.df-c blockquote', { timeout: 6000 }); await sleep(600); }])]),
   ['W6', 'arrival', arrive],
   ...page('F1', [['arrival', arrive], ['1 November', slide(31)], ['30 November', slide(60)], ['end', slide(66)]]),
-  ...page('F2', [['arrival', arrive], ['written', fills(CARD)], ['end', fills(CARD, ON)]]),
+  ...page('F2', [['arrival', arrive], ['two written', fills(CARD.slice(0, 2))], ['end', then(fills(CARD), YES)]]),
   ...page('F3', [['arrival', arrive], ['end', async (p) => { await clicks(d('g', 0))(p); await sleep(1600); }]]),
   ...page('F4', [['arrival', arrive], ['copied', clicks(d('copy'))], ['end', stay('.go-r a')]]),
   ['F5', 'arrival', async (p) => { await arrive(p); await sleep(2600); }], ['R1', 'arrival', async (p) => { await arrive(p); await sleep(900); }],

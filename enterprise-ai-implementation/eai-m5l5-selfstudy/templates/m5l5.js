@@ -2,9 +2,9 @@
 // One way for every interaction, the family of M4 L5 and M5 L4: guide() below. At every moment one line says what to do now,
 // one thing glows, and the strip at the foot says what happened and holds the button that goes on.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=7846781c';
-import { frame } from '../src/templates/stage.js?v=7846781c';
-import { icon } from '../src/icons.js?v=7846781c';
+import { h, reducedMotion } from '../src/util.js?v=33b2c0c8';
+import { frame } from '../src/templates/stage.js?v=33b2c0c8';
+import { icon } from '../src/icons.js?v=33b2c0c8';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L4) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -136,7 +136,8 @@ export const pathGame = base((s) => [s.order.ask, s.order.steps, s.order.first, 
   const body = el('<div class="u u-path"><section class="pg-c"><svg class="pg-l" viewBox="0 0 1152 346" aria-hidden="true"></svg><div class="pg-n"></div><div class="pg-t"></div></section></div>'); stage(ctx, 'pathGame', body);
   const G = guide(ctx, body), C = $(body, '.pg-c'), L = $(body, '.pg-l'), N = $(body, '.pg-n'), T = $(body, '.pg-t'); let busy = false, trip = 0;
   const go = (p) => { st.p = p; save(); };
-  const node = (id, x, y, w, hh, text, k = '') => `<div class="pg-b" data-id="${id}" data-k="${k}" data-css="left:${x}px;top:${y}px;width:${w}px;height:${hh}px"><span>${esc(text)}</span></div>`;
+  const ICONS = { [O.first]: 'sort', Draft: 'write', Approval: 'person', Save: 'database', [A.name]: 'fork', [R.answer]: 'check' };
+  const node = (id, x, y, w, hh, text, k = '') => `<div class="pg-b" data-id="${id}" data-k="${k}" data-css="left:${x}px;top:${y}px;width:${w}px;height:${hh}px">${k === 'q' && hh > 44 ? ic('speech', 20) : ICONS[text] ? ic(ICONS[text], k === 'ag' ? 40 : 22) : ''}<span>${esc(text)}</span></div>`;
   const line = (id, d, k = '') => `<path data-id="${id}" data-k="${k}" d="${d}"/>`;
   const nodeOf = (id) => $(N, `[data-id="${id}"]`), lineOf = (id) => $(L, `[data-id="${id}"]`);
   // a light travels along the lines; every step it reaches lights up
@@ -162,7 +163,7 @@ export const pathGame = base((s) => [s.order.ask, s.order.steps, s.order.first, 
   };
   const order = () => {
     orderBoard(128, [O.ask], 'set');
-    T.hidden = false; T.innerHTML = `<b>${esc(O.trayTitle)}</b><div>${O.tray.map((s) => b('step', s, esc(s), 'pg-s', { off: st.ord.includes(s) })).join('')}</div>`;
+    T.hidden = false; T.innerHTML = `<b>${esc(O.trayTitle)}</b><div>${O.tray.map((s) => b('step', s, `${ic(ICONS[s], 22)}${esc(s)}`, 'pg-s', { off: st.ord.includes(s) })).join('')}</div>`;
     if (st.ord.length < 3) { G.say(''); G.now(O.lead, $(T, 'div')); return; }
     const on = G.say(O.full, '', [O.run, runOne]); G.now(O.runLead, on);
   };

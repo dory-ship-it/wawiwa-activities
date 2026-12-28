@@ -27,3 +27,6 @@ Lesson: Implementor M5 L5 "When to Use Agents vs Simpler Automation", hub course
 - O2 (Where you are) gets Done / Today / Next / Later from the kit by itself.
 - The pulsing turquoise outline (`.u-live`) is gone from `lesson.css`: the hand and the line under the heading show the next step.
 - The film (E2V) was remade on Noy's note, 28 Dec 2026: daylight, filmed office scenes between the table passages, louder sound (-12.6 LUFS). Source: `EAI film upgrade\m5l5\film2`.
+
+## 28 Dec 2026, after Noy's notes on the whole lesson
+Fixed: A2, A3, A4, W2, B1, B4, B5, C3, D1, D2, E2, E5, F2 (and the coach's notes for B5, E2, F2). Left: E3 to the kit's workbookStop and F4 to homeStop, once kit 0.3.37 is ready to sync (the learner's lines are now copied from F2). Then: check, both walks, SCORM, overflow and fit on E3 and F4, the coach note of F4.
