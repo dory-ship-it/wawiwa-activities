@@ -1,7 +1,7 @@
 // EAI M5 L5: the rest of the lesson's own screens (plan approved by Noy, 27 Dec 2026). One way for every interaction: guide() in m5l5.js.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=f7cfb88e';
-import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=f7cfb88e';
+import { h, reducedMotion } from '../src/util.js?v=7846781c';
+import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=7846781c';
 
 const got = (ctx, k) => (ctx.store.get(k) || '').trim();
 const abc = (i) => 'abcdefghij'[i];
@@ -189,7 +189,7 @@ export const fillTable = base((s, { opt }) => [s.heads, s.rows.map((r) => [r.nam
   const paint = (back) => {
     $(body, 'table').innerHTML = `<thead><tr>${S.heads.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${R.map((r, i) => {
       const lock = st.fin || st.lock.includes(i), v = st.at[i], miss = st.fin && !r.given && st.own[i] !== r.right;
-      return `<tr data-i="${i}"><th scope="row">${esc(r.name)}</th><td>${r.given ? `<span class="ft-g">${esc(r.given)}</span>` : lock ? `<span class="ft-k" data-miss="${miss}">${TICK}${esc(S.options[r.right])}</span>` : `<select aria-label="${esc(r.name)}" data-i="${i}"><option value="">${esc(S.choose)}</option>${S.options.map((o, k) => `<option value="${k}"${v === k ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`}</td><td class="ft-w">${r.given || lock ? esc(r.why) : ''}</td></tr>`;
+      return `<tr data-i="${i}"><th scope="row">${esc(r.name)}</th><td>${r.given ? `<span class="ft-g">${esc(r.given)}</span>` : lock ? `<span class="ft-k" data-miss="${miss}">${TICK}<span>${esc(S.options[r.right])}${miss && st.own[i] != null ? `<small>You chose: ${esc(S.options[st.own[i]])}</small>` : ''}</span></span>` : `<select aria-label="${esc(r.name)}" data-i="${i}"><option value="">${esc(S.choose)}</option>${S.options.map((o, k) => `<option value="${k}"${v === k ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`}</td><td class="ft-w">${r.given || lock ? esc(r.why) : ''}</td></tr>`;
     }).join('')}</tbody>`;
     if (st.fin) { const n = Q.filter((i) => st.own[i] === R[i].right).length; G.say(n === Q.length ? S.point : fmt(S.shown, { n }), n === Q.length ? 'right' : 'no'); G.end(S.done); return; }
     ask(back);
@@ -237,7 +237,7 @@ export const goOut = base((s) => [s.steps.map((x) => [x.name, x.text]), s.time, 
 /* ---------------------------------------------------------------- E5 defend (the coach takes the partner's seat) ------ */
 export const defend = base((s) => [s.routeTitle, s.routes.map((r) => r.name), s.fields.map((f) => f.label), s.coachTitle, s.wait], (ctx) => {
   const S = ctx.screen, F = S.fields, [st, save] = state(ctx, { sent: 0 }, { sent: 1 });
-  const body = el(`<div class="u u-def"><section class="df-f"><h2>${esc(S.routeTitle)}</h2><div class="df-r" role="group" aria-label="${esc(S.routeTitle)}">${S.routes.map((r, i) => b('r', i, esc(r.name), 'u-btn')).join('')}</div></section><section class="df-c"></section></div>`); stage(ctx, 'defend', body); const G = guide(ctx, body);
+  const body = el(`<div class="u u-def"><section class="df-f"><h2>${esc(S.routeTitle)}</h2><div class="df-r" role="group" aria-label="${esc(S.routeTitle)}">${S.routes.map((r, i) => b('r', i, `${esc(r.name)}<small>${esc(r.sub || '')}</small>`, 'u-btn')).join('')}</div></section><section class="df-c"></section></div>`); stage(ctx, 'defend', body); const G = guide(ctx, body);
   const route = () => S.routes.findIndex((r) => r.name === got(ctx, S.store));
   const B = F.map((f) => { const x = h('textarea', { rows: '2', maxlength: '200', 'aria-label': f.label, placeholder: f.placeholder }); x.value = got(ctx, f.store); x.addEventListener('input', () => { ctx.store.set(f.store, x.value.trim()); step(); }); x.addEventListener('change', () => { if (x.value.trim()) keep(ctx, f.store, f.trackingId, x.value.trim()); }); $(body, '.df-f').append(h('label', {}, h('b', {}, f.label), x)); return x; });
   const marks = () => $$(body, '.df-r button').forEach((x, i) => x.setAttribute('aria-pressed', String(i === route())));

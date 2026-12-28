@@ -462,6 +462,9 @@
   },
   "record": {
    "empty": "Not written yet"
+  },
+  "score": {
+   "counts": ""
   }
  },
  "links": {
@@ -889,7 +892,7 @@
    "tracking": [],
    "presentation": true,
    "instruction": "Already there",
-   "number": "1",
+   "number": "2",
    "lead": "Look at the organization before you look at tools.",
    "points": [],
    "photo": {
@@ -1360,7 +1363,7 @@
    "instruction": "Now look at your own organization",
    "lead": "We chose n8n for learning. What fits your work is a separate choice. Write a line in each box.",
    "saveLead": "Click Save.",
-   "done": "Saved. You will use these lines when you decide.",
+   "done": "Saved. Keep these lines in mind when you fill in your matrix.",
    "save": "Save",
    "ready": "All three lines are written.",
    "point": "Not sure about one of them? Ask before you choose a tool.",
@@ -1410,7 +1413,7 @@
    "tracking": [],
    "presentation": true,
    "instruction": "Four options",
-   "number": "2",
+   "number": "3",
    "lead": "From ready to use, to yours to build.",
    "points": [],
    "photo": {
@@ -1471,7 +1474,7 @@
    "ways": [
     {
      "name": "Configured process",
-     "sub": "You built it in Lesson 2",
+     "sub": "Automation with an AI step, from Lesson 2",
      "steps": [
       "Sort",
       "Draft",
@@ -1481,7 +1484,7 @@
     },
     {
      "name": "Custom agent",
-     "sub": "You may build one in Lesson 6",
+     "sub": "You build one in Lesson 6",
      "steps": [
       "Choose a tool",
       "Choose again",
@@ -1529,7 +1532,7 @@
      "Who looks after it?",
      "The flow owner",
      "The owner of prompts and tools",
-     "A maker in Power Platform"
+     "The person who built it, in Power Platform"
     ]
    ],
    "need": "Send the request and compare",
@@ -1579,13 +1582,13 @@
     {
      "id": "flow",
      "label": "Configured process",
-     "sub": "People set the steps",
+     "sub": "You built it in Lesson 2",
      "icon": "route"
     },
     {
      "id": "agent",
      "label": "Custom agent",
-     "sub": "Built in code",
+     "sub": "You choose its prompts and tools",
      "icon": "wrench"
     },
     {
@@ -1653,13 +1656,13 @@
     },
     {
      "n": 6,
-     "text": "A maker in Power Platform looks after it",
+     "text": "The person who built it in Power Platform looks after it",
      "column": "studio",
      "tag": "Inside Power Platform",
      "hint": "Which one lives inside a Microsoft platform?",
      "feedback": {
-      "correct": "It lives in Power Platform, so its maker looks after it.",
-      "wrong": "It lives in Power Platform, so its maker looks after it."
+      "correct": "It lives in Power Platform, so the person who built it looks after it.",
+      "wrong": "It lives in Power Platform, so the person who built it looks after it."
      }
     }
    ],
@@ -1708,7 +1711,7 @@
    "when": "Choose it when",
    "next": "Next option",
    "count": "{n} of {total}",
-   "point": "The simplest option that does the job wins. Click any point to go back to it.",
+   "point": "This line shows how much you build. Choose the simplest option that does the job, and that is not always the first one.",
    "points": [
     {
      "name": "Ready-made agent",
@@ -1719,14 +1722,14 @@
     {
      "name": "Configured agent",
      "icon": "settings",
-     "eg": "Agent Builder, Copilot Studio, Agentforce",
+     "eg": "Agent Builder in Microsoft 365, Copilot Studio, Agentforce",
      "when": "you need your own sources, rules and audience."
     },
     {
      "name": "Automation, with an AI step",
      "icon": "route",
      "eg": "Power Automate, n8n, Zapier",
-     "when": "the path is known in advance."
+     "when": "the path is known in advance, like your Service Desk from Lesson 2."
     },
     {
      "name": "Custom build",
@@ -1840,7 +1843,7 @@
      ]
     },
     {
-     "text": "HR wants answers from its own policies, and only for its own employees.",
+     "text": "HR wants a chat where only its own employees can ask anything about its policies.",
      "options": [
       {
        "label": "Ready-made agent",
@@ -1856,7 +1859,7 @@
       {
        "label": "Automation, with an AI step",
        "icon": "route",
-       "why": "Questions come in every form. No list of steps covers them."
+       "why": "A flow can answer one known question. Here people ask anything, in any order."
       },
       {
        "label": "Custom build",
@@ -1961,7 +1964,7 @@
       {
        "label": "Automation, with an AI step",
        "correct": false,
-       "feedback": "Questions come in every form. No list of steps covers them."
+       "feedback": "A flow can answer one known question. Here people ask anything, in any order."
       },
       {
        "label": "Custom build",
@@ -2061,18 +2064,18 @@
     "place": "left-middle"
    },
    "instruction": "Where does the flow wait for a person?",
-   "lead": "Five tools, the same process. Click the step that waits for a person.",
+   "lead": "Five tools. Click the step that waits for a person.",
    "nextLead": "Click Next tool.",
    "done": "Every tool can wait for a person. Check which plan includes that step.",
    "find": "Which step waits for a person?",
    "here": "Here the flow waits",
-   "holds": "Nothing is saved until a person answers.",
+   "holds": "The flow goes no further until a person answers.",
    "plan": "Which plan?",
    "vary": "Prices and features vary by plan, region and release.",
    "no": "This step runs by itself. Look for the one that needs a person.",
    "next": "Next tool",
    "count": "{n} of {total} tools",
-   "point": "The same idea in all five: AI prepares, then a person decides.",
+   "point": "The same idea in all five: the flow stops until a person decides.",
    "tools": [
     {
      "name": "n8n",
@@ -2190,7 +2193,7 @@
    "tracking": [],
    "presentation": true,
    "instruction": "Who decides",
-   "number": "3",
+   "number": "4",
    "lead": "Delegate the task, not the responsibility.",
    "points": [],
    "photo": {
@@ -2256,17 +2259,17 @@
     {
      "img": "assets/img/c1.jpg",
      "at": "50% 14%",
-     "text": "2026, an experiment: Luna, an AI agent, manages a lab’s real employees."
+     "text": "An experiment: Luna, an AI agent, manages a lab’s real employees."
     },
     {
      "img": "assets/img/c2.jpg",
      "at": "50% 34%",
-     "text": "Luna, the software, ran hiring, shifts and time off."
+     "text": "Luna is only software. The people had real jobs, and the lab employed them."
     },
     {
      "img": "assets/img/c3.jpg",
      "at": "50% 40%",
-     "text": "Then one employee kept coming late."
+     "text": "Then a question came up: should one employee keep the job?"
     },
     {
      "img": "assets/img/c4.jpg",
@@ -2356,9 +2359,9 @@
     {
      "name": "Save a response draft",
      "model": 1,
-     "min": 1,
+     "min": 0,
      "say": [
-      "Too far. Saving waits for a person.",
+      "Possible, if its permissions allow it. But nobody checks before it is saved.",
       "It drafts freely. A person approves the save.",
       "Possible. Then a person saves every draft."
      ]
@@ -2570,7 +2573,7 @@
    "tracking": [],
    "presentation": true,
    "instruction": "Worth the price",
-   "number": "4",
+   "number": "5",
    "lead": "You pay for an agent when the path can’t be set in advance.",
    "points": [],
    "photo": {
@@ -3147,7 +3150,7 @@
      "why": "AI reads it, the path is known"
     },
     {
-     "name": "Answer a question the policy covers",
+     "name": "Answer one known question from a policy",
      "given": "A knowledge agent, or a flow with an AI step",
      "why": "Both can work"
     },
@@ -3280,7 +3283,7 @@
    "tracking": [],
    "presentation": true,
    "instruction": "Your decision",
-   "number": "5",
+   "number": "6",
    "lead": "Decide by evidence, not by gut feeling.",
    "points": [],
    "photo": {
@@ -3442,8 +3445,8 @@
       "src": "assets/video/m5l5-matrix.en.vtt"
      }
     ],
-    "duration": 96,
-    "length": "1:36",
+    "duration": 101,
+    "length": "1:41",
     "temp": false,
     "captionPlaces": []
    },
@@ -3601,7 +3604,7 @@
     },
     {
      "name": "Decision Matrix",
-     "text": "Seven rows and four options, from your own tests"
+     "text": "Seven rows and four options. Then your route: adopt and configure, automate, or build"
     }
    ],
    "need": "Open the practice page",
@@ -3670,7 +3673,7 @@
       "Permissions|to set",
       "Tool log|to read",
       "Tests|often",
-      "Code|to maintain"
+      "Prompts, tools|to look after"
      ],
      "say": "It works, but look at the bill."
     },
@@ -3682,7 +3685,7 @@
       "Tool log|to read",
       "Tests|often"
      ],
-     "say": "A ready-made agent does the same. No code to maintain."
+     "say": "A configured agent does the same, and there is less to look after."
     },
     {
      "total": "Low",
@@ -3772,22 +3775,25 @@
    "instruction": "Defend your choice",
    "lead": "Write a line in each box. Then the coach asks you one question.",
    "routeLead": "Which way do you go for your process? Click one.",
-   "sendLead": "Click Ask the coach.",
+   "sendLead": "Click Get my question.",
    "done": "If the simpler option does the job, choose it. If not, now you can say why.",
    "routeTitle": "Your choice",
    "store": "M5L5_ROUTE",
    "routes": [
     {
      "name": "Adopt and configure",
+     "sub": "Ready-made or configured",
      "ask": "“What would you lose if you used the product as it comes, with nothing configured?”"
     },
     {
      "name": "Automate",
+     "sub": "With or without AI",
      "ask": "“What would break if you took the AI step out? Which of your cases shows it?”"
     },
     {
      "name": "Build",
-     "ask": "“Which of your cases can’t follow a written path? Which run shows it?”"
+     "sub": "A custom build",
+     "ask": "“What if you used a configured agent? What control would you lose, and which of your cases shows it?”"
     }
    ],
    "fields": [
@@ -3807,11 +3813,11 @@
    "coachTitle": "The coach",
    "wait": "When you finish, I will suggest something simpler. You tell me what would break.",
    "ready": "Your choice is written.",
-   "send": "Ask the coach",
+   "send": "Get my question",
    "then": "Answer it out loud, or go on with the coach.",
    "openCoach": "Answer the coach",
    "point": "No case that shows it? Then try the simpler option first.",
-   "need": "Choose, write both lines and ask the coach",
+   "need": "Choose, write both lines and get your question",
    "words": {
     "max": 60,
     "why": "one choice and two lines"
@@ -3836,7 +3842,7 @@
    "tracking": [],
    "presentation": true,
    "instruction": "Who owns it",
-   "number": "6",
+   "number": "7",
    "lead": "A solution without an owner is the next problem.",
    "points": [],
    "photo": {
@@ -3938,9 +3944,9 @@
    },
    "coach": {
     "kind": "own",
-    "tip": "A person’s name is better than a team’s name."
+    "tip": "One role is better than a whole team."
    },
-   "hint": "A person’s name is better than a team’s name.",
+   "hint": "One role is better than a whole team.",
    "tracking": [
     {
      "id": "M5L5_F2_1",
@@ -3995,7 +4001,7 @@
    "lines": [
     {
      "label": "Owner",
-     "placeholder": "One person, by name",
+     "placeholder": "One role, for example: the operations lead",
      "store": "M5L5_I1",
      "trackingId": "M5L5_F2_1"
     },
@@ -4060,7 +4066,7 @@
     "place": "left-middle"
    },
    "instruction": "How many large companies are scaling agents?",
-   "lead": "Imagine 100 large companies. Take a guess.",
+   "lead": "Scaling means going from a trial to wide use. Imagine 100 large companies and take a guess.",
    "done": "The trend is real. Clear value is still rare.",
    "real": 40,
    "options": [
@@ -4082,7 +4088,7 @@
     }
    ],
    "yours": "You said {label}.",
-   "point": "More companies use agents, so choosing well matters more.",
+   "point": "More large companies use agents, so choosing well matters more.",
    "facts": [
     {
      "n": "40%",
@@ -4096,7 +4102,8 @@
     },
     {
      "n": "6%",
-     "text": "get 5% or more of their profit from AI"
+     "text": "of all those asked get 5% or more of their profit from AI",
+     "sub": "An approximate figure"
     }
    ],
    "source": "McKinsey, 2026 survey, 1,719 respondents",
@@ -4133,7 +4140,7 @@
    "photo": false,
    "instruction": "Finish your decision at home",
    "lead": "Click Copy my lines.",
-   "openLead": "Now click Open the home practice and paste them there.",
+   "openLead": "Open the home practice. Paste the first three lines in part 1 and the last three in part 2.",
    "done": "Your lines go into the home practice. Bring it to the next lesson.",
    "link": "homework",
    "open": "Open the home practice",
@@ -4174,7 +4181,7 @@
    "steps": [
     {
      "name": "Your recommendation",
-     "text": "The option you chose, and the simpler one you looked at"
+     "text": "Finish your matrix. Then the option you chose, and the simpler one"
     },
     {
      "name": "Your inventory card",
@@ -4226,7 +4233,7 @@
     "An agent is not the next stage of automation.",
     "It’s a price you pay when the path can’t be set in advance."
    ],
-   "next": "Next lesson: you build a custom agent, if your decision says so.",
+   "next": "Next lesson: you build a custom agent, and see when it is worth it.",
    "sources": [
     "M5 L5 deck slide 30"
    ]

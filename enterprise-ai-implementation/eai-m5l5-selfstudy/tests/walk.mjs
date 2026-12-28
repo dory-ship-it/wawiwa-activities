@@ -19,7 +19,7 @@ for (const id of C.lesson.slice) {
   if (id === 'R1') { await page.waitForFunction(() => window.__l4.current === 'R1', { timeout: 5000 }); await sleep(900); expect(/^You got \d+ of 22 right$/.test(await page.evaluate(() => document.activeElement?.textContent || '')), 'R1: focus on the heading with the score'); } else await arrive(page, id);
   if (id === 'O1') { await act(page, '[data-action="start"]'); continue; }
   if (id === 'R1') { await sleep(900); const sc = await page.evaluate(() => window.__l4.score()); expect(sc.n === 22, `R1: 22 points (${sc.n})`); if (WRONG) console.log(`  info R1 after wrong answers: ${sc.x} of ${sc.n}`); else expect(sc.x === 22, `R1: all right (${sc.x})`); await goNext(page); continue; }
-  if (S[id].template === 'video') { await page.evaluate(() => { const v = document.querySelector('video'); v.muted = true; v.currentTime = Math.max(0, v.duration - 1); v.play(); }); await page.waitForFunction(() => document.querySelector('.w-next').dataset.locked === 'false', { timeout: 20000 }).catch(() => {}); expect(!(await locked()), `${id}: film watched, Next opens`); await goNext(page); continue; }
+  if (S[id].template === 'video') { await page.evaluate(() => { const v = document.querySelector('video'); v.muted = true; v.playbackRate = 12; v.play(); }); /* the player never lets a learner skip ahead, so the film is played through, fast */ await page.waitForFunction(() => document.querySelector('.w-next').dataset.locked === 'false', { timeout: 60000 }).catch(() => {}); expect(!(await locked()), `${id}: film watched, Next opens`); await goNext(page); continue; }
   if (S[id].presentation) { await sleep(700); await goNext(page); continue; }
   expect(await locked(), `${id}: Next locked on arrival`);
   await state(id, plan[id]);

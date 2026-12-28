@@ -14,8 +14,17 @@
     "lesson": "m5l5"
   },
   "coach": {
-    "url": "",
-    "caseKeys": []
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m5l5-coach/",
+    "caseKeys": [
+      "M5L5_O1",
+      "M5L5_O2",
+      "M5L5_O3",
+      "M5L5_ROUTE",
+      "M5L5_SIMPLER",
+      "M5L5_WHY",
+      "M5L5_I2",
+      "M5L5_I3"
+    ]
   },
   "review": {
     "coachScreen": "O2"

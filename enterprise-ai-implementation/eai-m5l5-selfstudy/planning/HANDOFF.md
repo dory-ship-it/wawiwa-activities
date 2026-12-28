@@ -1,42 +1,29 @@
-# M5 L5 handoff: plan approved, build next
+# M5 L5 handoff: the whole lesson is built, STOP 3
 
-Lesson: Implementor M5 L5 "When to Use Agents vs Simpler Automation", hub course `eai`, lesson `m5l5` (status already `ongoing`, committed). Works under the lessons manager 5 ("מנהל שיעורים 5").
+Lesson: Implementor M5 L5 "When to Use Agents vs Simpler Automation", hub course `eai`, lesson `m5l5` (status `ongoing`). Works under the lessons manager 5 ("מנהל שיעורים 5").
 
-## Where it stands
-- Stages 1 to 4 and the film script are done. **Noy approved the whole plan (STOP 1) on 27 Dec 2026**: board, new screens' sketches, film script. No changes asked.
-- STOP 2 built, 27 Dec 2026, waits for Noy's OK: O3, C1, D1, E4 (plus O1, O2, three openers, END) on the kit, port 8170. Words: `planning/build-content.mjs`; types: `templates/m5l5.js`; states, play and walk in `tests/`. Shots: `node planning/tools/shoot-built.mjs <ids>`.
-- `check` fails on one line only until the scored screens exist (no scored question). The hub.json path line is written but not committed (the file holds other sessions' edits): commit it at STOP 3.
-- Not built: all the other screens, the film, the live coach pack.
+## Where it stands, 28 Dec 2026
+- STOP 1 and STOP 2 approved by Noy. All 38 screens, the film (1:41) and the live coach pack are built. Noy sees the whole lesson next (STOP 3) and gives her notes on all of it.
+- A fresh reviewer read every screen: `NOY-EYES.md`. Items 1 to 19 and 21 are fixed; 20 is a keyboard focus ring that shows only in the test.
+- The coach answers only after the Push. Then: Exam B on the site (`GO-LIVE.md`).
 
-## Read
-- `FACTS.md`, `CRACKS.md`, `BOARD.md`. Real texts and layout of every frame: `tools/frames.mjs`. Film script, coverage, additions: `tools/plan-data.mjs`. Pictures: `node tools/build-plan.mjs`, then `node tools/shoot.mjs [ids]` gives `shots/`.
-- `_neighbours-notes.md` and `_teaching-cases.md` hold trainer-only keys. The repo is public: never commit these two.
-
-## Next (skill stage 5)
-1. Build first the four special screens on their real content, for STOP 2: O3 (the bill), C1 (comic), D1 (path game, the moment to remember), E4 (the bill, second mode). Compare each with its sketch (`sketch-*.jpg`). Then stop and show Noy.
-2. Then everything else straight through to STOP 3. No approval per chapter.
-3. In parallel after the approval: the film E2V (stage 6, §3a one-world film; first test that Wan clips download) and the live coach pack for E5. The film never holds the screens.
-
-## Settle while building
-- The frames show one round of each multi-round screen. Still to write from FACTS and the deck: A1's six cards are written; A2's six "not guaranteed" lines (slide 5); A3's four rounds (slide 6); B2's six lines (slide 8); B4's four needs (slide 9); B5's five tools with their plans (slides 10 to 13, prices with "vary by plan, region and release", never scored); C3's second situation; D2's six voices (three justifications of slide 18, three that do not justify).
-- Every wrong option gets its own reason. Shuffle so the right option is not always first or longest.
-- D2: record six voices; the text also shows on screen.
-- E1's example numbers (6 minutes, 1 of 3 runs, Decline) are mine; the 11.4 minutes is from the materials. E1, the film and E2 must use one version. E2 must not repeat the film's "feels safe" slip.
-- Personal path: checkpoint after B4 (8 items); variants only on C2, E1, E4.
-- Slide 25's dates: "announced", never "closed".
-- Light text sits only on the dark band over the photo in A1 and D2 (contrast).
-- Film key picture `img/film1.jpg` has garbled grid headings: clean them in production.
-- Photos: originals in `img-src/`, used crops in `img/`.
+## Where things are
+- Words: `planning/build-content.mjs` (writes `content/m5l5.json`). Screen types: `templates/m5l5.js` (O3, C1, D1, E4 and the shared helpers), `templates/m5l5b.js` (the rest). Style: `lesson.css`.
+- After a change: `node planning/build-content.mjs`, `node tools/stamp.mjs`, `npm run check`. Shots: `node planning/tools/shoot-built.mjs <ids>`. Tests: `tests/walk.mjs` (and `--wrong`), `tests/play.mjs`, `check:overflow`, `test:fit`, `test:scorm`, `test:review`. `index.html` and `src/` come from the kit: only `npm run kit:sync` writes them.
+- Film sources, outside the repo: `EAI film upgrade\m5l5\film1\` (`tl.mjs`, `assets.py`, `film.html`, `render.mjs`, `sound.py`, `finish.ps1`). The lesson's copy is encoded smaller (crf 25).
+- Coach: Practice Studio `activities/eai-m5l5-coach`, page `../eai-m5l5-coach/`. `M5L5_I1` (owner) is never sent to it.
 
 ## Rules that are easy to forget
 - Noy sees only Hebrew, short and plain. Commit own files by name, never push. Never set the hub to `done`: propose it.
-- Drive course folders are view only. Dor's practice pages are linked, never edited.
-- Kit gaps go to the lessons manager, never edited from here.
+- `_neighbours-notes.md` and `_teaching-cases.md` hold trainer-only keys, and the repo is public: both are in `.gitignore`.
+- Drive course folders are view only. Dor's practice pages are linked, never edited. Kit gaps go to the lessons manager.
 
 ## Open, waits for nobody
-Three questions for the head of field, at the end of FACTS.md and on the plan page.
+- Three questions for the head of field, at the end of `FACTS.md`.
+- C1 now tells only the four facts of deck slide 14; "hiring, shifts and time off" and "kept coming late" had no source and were removed.
 
-## From the lessons manager, 28 Dec 2026 (relayed, check at the source before acting)
-- The live coach: built and turned on by this session once the screens are final, before STOP 3. Rules and the two exams: the skill's `agents\coach-rules.md` (read it first).
-- Before building the rest: `npm run kit:sync`, then `scoreTries` on our own scored types and a hint on each sort card (kit CHANGELOG, top entry).
-- Noy's notes at STOP 2 are fixed (receipts, E4 as a tower of parts); still waiting for the OK to build the rest.
+## Waits for kit 0.3.37 (lessons manager 5, 28 Dec 2026)
+- E3 (class practice) and F4 (home practice) move from our own `goOut` to the kit's `workbookStop` and `homeStop` once the manager says to sync. Model: DM M7 L3, WB1 and HS. Until then they work with `goOut`. Do not copy dm.css.
+- O2 (Where you are) gets Done / Today / Next / Later from the kit by itself.
+- The pulsing turquoise outline (`.u-live`) is gone from `lesson.css`: the hand and the line under the heading show the next step.
+- The film (E2V) was remade on Noy's note, 28 Dec 2026: daylight, filmed office scenes between the table passages, louder sound (-12.6 LUFS). Source: `EAI film upgrade\m5l5\film2`.

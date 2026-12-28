@@ -132,6 +132,7 @@
             ["Module 5 folder", "folder", "17VXYHD_wPQbeKvp7O3ElEDXXxksB5HsC"]
           ] },
         { "id": "m5l5", "module": 5, "lesson": 5, "title": "When to Use Agents vs Simpler Automation", "status": "ongoing",
+          "path": "../enterprise-ai-implementation/eai-m5l5-selfstudy/", "content": "content/m5l5.json",
           "materials": [
             ["Deck", "slides", "1NVS4WjDZgVn9E3RKcGDvenUDAZ9DnS4KCdJS5Si6LjE"],
             ["Source deck (FINAL)", "file", "1vfEkHwp_QkJLuNCJi08_OERoOj3ednz8"],
