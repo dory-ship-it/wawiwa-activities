@@ -1,4 +1,4 @@
-﻿/*
+/*
  * DM M2 L2's own look, on top of the kit (src/base.css) and the DM profile (src/profiles/dm.css).
  * Options this lesson's content chooses by name (screen.styles); never a screen id.
  *   cover-fade   (the title screen) the deck's cover photo is nearly square: it sits at the right, fading into
@@ -15,3 +15,10 @@
 .w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-bring-n { background: var(--wl-teal-ink); } /* white on teal-ink passes 4.5:1 */
 .w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child[data-open="true"] .d-bring-out { border-left-color: var(--wl-turquoise); }
 .w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-keyline p, .w-stage[data-styles~="bring-lesson"] .d-bring-row:last-child .d-bring-becomes { font-weight: 700; }
+
+/* the tries line of a scored screen, the head's top right (the kit's own rules, src/scoreline.js) */
+.w-main > .w-score-line { position: absolute; z-index: 5; top: 28px; right: max(64px, calc((100% - 1152px) / 2)); display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0 12px; border-radius: 999px; background: var(--wl-chip-bg); font: 600 16px/1.2 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; pointer-events: none; }
+.w-main > .w-score-line[hidden] { display: none; }
+.w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }
+/* S11B: closer to the panel corner, clear of the first words; the check: on the row of the dots, to their left */
+.w-main:has(.w-sheet-right .w-context) > .w-score-line { margin: -12px -18px 0 0; } .w-stage[data-template="check"] .w-main > .w-score-line { margin: 6px 113px 0 0; }

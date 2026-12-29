@@ -73,6 +73,10 @@
     }
   },
   "ui": {
+    "score": {
+      "one": "1 try",
+      "of": "Try {i} of {n}"
+    },
     "pilotCopy": true,
     "buttons": {
       "check": "Check",
@@ -3744,7 +3748,7 @@
         "the three answers",
         "the feedback line"
       ],
-      "hint": "Choose one. Nothing here is scored.",
+      "hint": "Choose one.",
       "options": [
         {
           "id": "agree",
@@ -4631,7 +4635,7 @@
         "hint",
         "instruction (Noy, 20 Nov 2026: a choice between two cards; the slide question is the tag over it)"
       ],
-      "hint": "Choose one. Nothing here is scored.",
+      "hint": "Choose one.",
       "list": [
         "A more complex goal needs more time and more resources, and measuring it gets harder and more sophisticated.",
         "Immediate goals and simple analytics, against long-term goals and CRM or ERP systems.",
@@ -5208,7 +5212,7 @@
         "hint",
         "the coach line"
       ],
-      "hint": "Choose one. Nothing here is scored.",
+      "hint": "Choose one.",
       "options": [
         {
           "id": "c1",
