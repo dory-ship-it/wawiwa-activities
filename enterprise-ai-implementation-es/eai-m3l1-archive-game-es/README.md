@@ -1,13 +1,9 @@
-# eai-m3l1-archive-game-es · El Archivo (Spanish copy of The Archive)
+# eai-m3l1-archive-game-es · El Archivo, Module 3 Lesson 1
 
-Mexican Spanish (es-MX) copy of The Archive for the Spanish EAI Module 3 Lesson 1. The English game
-(`../../enterprise-ai-implementation/eai-m3l1-archive-game/`) is unchanged.
+Version 4 of the EAI game, live since 28 Dec 2026 at the same address, so the Rise embeds did not change. Every course that embeds this address shows it. The English game's README describes the game.
 
-Do not edit these files by hand: the source is `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-games/godot-warehouse-es`
-(a copy of `godot-warehouse`; the strings are applied by
-`/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-content-os/localization/eai-m03-es-mx/game/archive_es.py`).
-Export: `godot --headless --path godot-warehouse-es --export-release "Web" ../exports/web-es/index.html`, then copy
-`exports/web-es/*` here.
+The lines that are new in version 4 have not been read by a native speaker.
 
-Levels as in the Spanish decks (glossary_m3.txt): PÚBLICA / INTERNA / CONFIDENCIAL / RESTRINGIDA.
-Built 6 Dec 2026.
+Do not edit these files by hand. Source: `wawiwa-games/web-games/archive/` (branch `claude/project-thread-iwd1tv` until it is merged). Build: `python3 web-games/pack.py archive es`, then copy the folder here.
+
+Way back to the Godot version: revert the commit that brought version 4 here. Its source was `godot-warehouse-es`.

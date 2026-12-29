@@ -1,0 +1,169 @@
+{
+ "_note": "All words of the game. 'reqs', 'miss', 'debrief', 'fails', 'layers', 'questions', 'verdict' and 'ui.rule' carry the live game's words (dashes became colons); {click} is the control verb. 'hints', 'status.src', 'fresh' and the second opening line are ours.",
+ "ui": {
+  "title": "The Seven Layers",
+  "loading": "Laying the board",
+  "intro": [
+   "An AI solution has seven layers, and the model is only one box of seven.",
+   "Build your architecture, then ride it through five failures.",
+   "Have your Lesson 4 process map beside you, it is your business-process layer."
+  ],
+  "start": "Start building",
+  "keys": "Click a layer, or walk with the arrows and press Space.",
+  "drag": "Drag here to move",
+  "paused": "Paused",
+  "resume": "Keep building",
+  "sound": "Sound",
+  "full": "Open full screen",
+  "run": "RUN",
+  "undo": "Undo last",
+  "na": "N/A",
+  "gate": "HUMAN GATE",
+  "rule": "A scenario succeeds only if you placed the matching failure path (or, for sensitive data, an approval gate).",
+  "oq": "Open questions for stakeholders",
+  "own": "Or type your own",
+  "pin": "Pin",
+  "yours": "Your architecture",
+  "theRun": "The run",
+  "saved": "Nothing is saved. Take a screenshot of this card and of your board before you leave.",
+  "back": "Back to the board to fix it",
+  "over": "Start over",
+  "skip": "Skip the ride",
+  "space": "Space",
+  "close": "Close",
+  "debrief": "Debrief",
+  "verbs": [
+   "click",
+   "tap"
+  ]
+ },
+ "tools": [
+  "Layers",
+  "Arrow",
+  "Gate",
+  "Tag",
+  "Failure path",
+  "Questions"
+ ],
+ "hints": [
+  "{click} a socket to add a layer",
+  "{click} the source, then the target",
+  "{click} an arrow number or a block",
+  "{click} a source to change its level",
+  "Choose a type, then {click} the block that handles it",
+  ""
+ ],
+ "layers": [
+  "Users & Interfaces",
+  "Business Process",
+  "Data Sources",
+  "Knowledge Sources",
+  "Retrieval & Grounding",
+  "Model",
+  "Prompt & System Instructions"
+ ],
+ "fails": [
+  [
+   "source-down",
+   "Source down"
+  ],
+  [
+   "sensitive",
+   "Sensitive data detected"
+  ],
+  [
+   "ungrounded",
+   "Ungrounded output"
+  ],
+  [
+   "system-down",
+   "System unavailable"
+  ],
+  [
+   "out-of-scope",
+   "Out-of-scope request"
+  ]
+ ],
+ "sens": [
+  "public",
+  "internal",
+  "confidential",
+  "restricted"
+ ],
+ "questions": [
+  "Who owns the knowledge base?",
+  "What is the real error cost?",
+  "Is it stored or logged, and for how long?",
+  "Does it cross organizational boundaries?"
+ ],
+ "reqs": [
+  "All 7 layers placed or marked N/A",
+  "At least 5 numbered data-flow arrows",
+  "At least 1 human-approval gate",
+  "At least 1 failure path (ideally 3)",
+  "Sensitivity tag on every data/knowledge source",
+  "At least 1 open question written"
+ ],
+ "miss": {
+  "layers": "Missing: layer {l}",
+  "arrows": "{n} of 5 drawn.",
+  "gate": "No gate yet.",
+  "fail": "No failure paths yet.",
+  "src": "Add your source layers first.",
+  "tag": "Untagged: layer {l}",
+  "q": "Pin one at the stakeholder board."
+ },
+ "status": {
+  "src": "Now {click} the target",
+  "wrongTag": "Sensitivity tags go on Data Sources or Knowledge Sources.",
+  "almost": "Almost there: place at least two blocks and draw an arrow between them, then run."
+ },
+ "debrief": [
+  [
+   "The model is one box of seven.",
+   "You accounted for every layer: the model is just one component among seven.",
+   "Some layers are neither placed nor marked N/A. In Lesson 5 terms: an architecture that only shows the model is not an architecture."
+  ],
+  [
+   "Every arrow is a question.",
+   "You drew {n} arrows: each one is a question to ask: what data moves here, who sees it, what can go wrong?",
+   "No arrows drawn: without flows there is nothing to interrogate."
+  ],
+  [
+   "At least one human gate.",
+   "A human approves before impact: this is what makes the design enterprise-safe.",
+   "No human-approval gate: the system can act on users with nobody in the loop."
+  ],
+  [
+   "Failure paths are mandatory.",
+   "You planned {n} failure paths: failures are designed, not hoped away.",
+   "Only {n} failure path(s); Lesson 5 asks for the main three: source down, sensitive data, ungrounded output.",
+   "No failure paths at all: every scenario will reach the user unfiltered."
+  ],
+  [
+   "Data sensitivity.",
+   "Every source carries a sensitivity tag, so controls can follow the data.",
+   "Untagged sources: you cannot protect data you have not classified."
+  ],
+  [
+   "Open questions.",
+   "You leave Lesson 5 with real questions for stakeholders: that is the point of the canvas.",
+   "No open questions written; certainty this early is a warning sign."
+  ]
+ ],
+ "verdict": {
+  "ok": "{t} was rerouted to a human.",
+  "bad": "{t} had no matching control or failure path.",
+  "badH": "Reached the user:"
+ },
+ "fresh": {
+  "predict": "Look at your board. What happens?",
+  "holds": "My design catches it",
+  "breaks": "It reaches the user",
+  "right": "You called it",
+  "wrong": "Not what you expected",
+  "score": "You predicted {n} of 5",
+  "next": "Next failure",
+  "end": "See the debrief"
+ }
+}

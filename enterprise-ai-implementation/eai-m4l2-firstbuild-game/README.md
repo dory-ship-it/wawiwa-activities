@@ -1,11 +1,11 @@
 # eai-m4l2-firstbuild-game · The First Build
 
-Lane-runner for EAI Module 4, Lesson 2 ("The First App: Building It in Practice"). Pilot, 10 Dec 2026. Wawi the robot runs down a street from the IDEA arch to the PUBLISHED arch, building the lesson's worked example, the internal request tracker. Eight gates, one per teaching point of the deck (brief, plan, data, test, rounds, improve, acceptance, publish); at each gate the three answers stand on the road as cards, one per lane, and the student runs into the strongest move. Every result shows one line of why, in the lesson's words. No coach, chat or PDF inside the game, no platform name, no drawn product interface.
+Game for EAI Module 4 Lesson 2. Version 4, live since 28 Dec 2026 at the same address, so the Rise embed did not change.
 
-Same engine and mechanics as The Implementer's Path (`eai-m1-implementers-path-game`): arrow keys or swipes to change lane, Space or swipe up to jump, the round Slow time button (5 seconds, 8 to recharge), decision zone at 3.2 m/s. No detours in this game.
+Eight gates from the brief to publishing. Each move is a part of a rocket; weak parts break off at launch and are fixed. The gates are word for word from the earlier game.
 
-Built in Godot 4.7 (web export, no threads, so no special server headers). Do not edit these files by hand: the source is `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-games/godot-firstbuild` (text and slide numbers in its `PRD.md`); re-export there with the "Web" preset and copy `exports/firstbuild-web/*` here.
+Plain web page on three.js, no Godot, about 3 MB before gzip. Reading happens only while the game stands still. No coach, chat, PDF or network call inside. Embed at 1000:560.
 
-Fixed 16:9 stage. Download about 14.6 MB with gzip (wasm 10.05 MB, data 4.53 MB), measured 10 Dec 2026.
+Do not edit these files by hand. Source: `wawiwa-games/web-games/firstbuild/` (branch `claude/project-thread-iwd1tv` until it is merged). Build: `python3 web-games/pack.py firstbuild en`, then copy the folder here.
 
-Japanese build of the same project: `enterprise-ai-implementation-ja/eai-m4l2-firstbuild-game-ja`.
+Way back to the Godot version: revert the commit that brought version 4 here. Its source is `wawiwa-games/godot-firstbuild`.
