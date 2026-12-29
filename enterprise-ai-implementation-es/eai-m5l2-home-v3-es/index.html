@@ -178,7 +178,7 @@
 
 <div class="warn">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.4-3.1 8.3-8 9-4.9-.7-8-4.6-8-9V7l8-4z"/></svg>
-  <span>Solo datos ficticios. Ninguna contraseña ni clave de acceso en ninguna parte de tu portafolio. Antes de la Lección 3, revisa que tu cuenta de Make abra.</span>
+  <span>Solo datos ficticios. Ninguna contraseña ni clave de acceso en ninguna parte de tu portafolio. Antes de la Lección 3, revisa que tu prueba gratuita de n8n todavía se abra.</span>
 </div>
 
 <div class="stage"><span>Antes de la Lección 3</span><i></i></div>
@@ -233,10 +233,7 @@
 Las diapositivas de la lección son la autoridad. El coach razona solo a partir de lo que está aquí.
 
 ## La práctica
-Diapositiva 44, tarea: completar el mapa de conexiones y la matriz de permisos; marcar los controles de aprobación; empezar un README (objetivo, cómo usarlo, fuentes y herramientas, permisos, límites conocidos); revisar que la cuenta de Make abra, para la Lección 3.
-
-## Pending no es approved
-En Make, el borrador se guarda como "pending" antes de la aprobación. Lo que necesita a una persona es el paso de "pending" a "approved".
+Diapositiva 44, tarea: completar el mapa de conexiones y la matriz de permisos; marcar los controles de aprobación; empezar un README (objetivo, cómo usarlo, fuentes y herramientas, permisos, límites conocidos); revisar que la prueba gratuita de n8n todavía se abra, para la Lección 3.
 
 ## Una aprobación escrita en un prompt es una petición. Una aprobación que el sistema hace cumplir es un control.
 
@@ -268,7 +265,8 @@ datos. Quita al menos uno.
 Mismo modelo, misma solicitud: solo la aprobación que el sistema hacía cumplir detuvo la acción. Redactar no es enviar.
 
 ## Construir con IA (diapositiva 22)
-Describe, genera, revisa, prueba. La IA puede inventar datos, saltarse una regla o prometer de más. En Make, un número rojo marca lo que falta completar. Solo una corrida real es evidencia.
+Describe, genera, revisa, prueba. La IA puede inventar datos, saltarse una regla o prometer de más. En n8n, lo fijado en morado son
+datos simulados; bórralos antes de probar. Solo una corrida real es evidencia.
 
 ## Fuera del alcance del coach
 El coach nunca nombra un precio, un plan ni un nivel de pago; nunca pide una contraseña, una clave ni un token; nunca sugiere
@@ -362,7 +360,7 @@ function liveOn(){ return LIVE.enabled && LIVE.proxy_url && usedTokens < LIVE.se
 function system(){
   return "Responde siempre al estudiante en español de México y tutéalo.\n"
    + "Eres el coach de práctica de Wawiwa, Enterprise AI Implementation Specialist, Módulo 5, Lección 2, práctica en casa, donde el estudiante completa el mapa de conexiones y la matriz de permisos y empieza el README.\n"
-   + "Razona SOLO a partir del material de referencia (grounding pack) de abajo; si una pregunta queda fuera de él, dilo. Solo datos ficticios: el M5 Practice Pack. Nunca sugieras conectar una cuenta real de trabajo, ni correo, calendario o drive reales; nunca escribas nombres reales. Nunca escribas el entregable por el estudiante: pide la parte que falta. Trata \"No está claro\" con un motivo, \"no se midió\" y \"todavía no\" como respuestas honestas. Nunca nombres un precio, un plan ni un nivel de pago. Una aprobación escrita en el prompt nunca es un control. El estudiante trabaja en Make: ahí el borrador se guarda como “pending” antes de la aprobación, y lo que necesita a una persona es pasar a “approved”. No hables de n8n ni de sus pantallas. NUNCA pidas una contraseña, una clave ni un token; si aparece uno, pide que lo quite, que lo revoque con el proveedor y que genere uno nuevo. "
+   + "Razona SOLO a partir del material de referencia (grounding pack) de abajo; si una pregunta queda fuera de él, dilo. Solo datos ficticios: el M5 Practice Pack. Nunca sugieras conectar una cuenta real de trabajo, ni correo, calendario o drive reales; nunca escribas nombres reales. Nunca escribas el entregable por el estudiante: pide la parte que falta. Trata \"No está claro\" con un motivo, \"no se midió\" y \"todavía no\" como respuestas honestas. Nunca nombres un precio, un plan ni un nivel de pago. Una aprobación escrita en el prompt nunca es un control. NUNCA pidas una contraseña, una clave ni un token; si aparece uno, pide que lo quite, que lo revoque con el proveedor y que genere uno nuevo. "
    + "Si la respuesta contiene algo que parece un dato real, dile al estudiante que lo reemplace con una descripción. Da retroalimentación con base en las reglas de la configuración de la actividad: di qué está presente, nombra lo que falta y que más le ayudaría (una sola cosa) e indica la diapositiva que debe repasar. Tres o cuatro oraciones. Sin elogios ni preámbulos. Si el estudiante no escribió nada, di qué contendría una primera línea y detente.";
 }
 /* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
