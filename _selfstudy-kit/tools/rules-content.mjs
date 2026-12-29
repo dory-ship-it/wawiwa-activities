@@ -386,6 +386,8 @@ export function lintContent({ ROOT, KIT, content }) {
   /* INT-26 (kit 0.3.37; Noy, 28 Dec 2026, on EAI M5 L4 and L5: a blinking mark around whatever must be clicked) */
   const endless = endlessGlow(readFileSync(cssPath, 'utf8'));
   if (endless.length) add('warn', 'INT-26', `${endless.length} endless animation(s) in lesson.css: ${endless.map((x) => `"${x.length > 90 ? x.slice(0, 89) + '…' : x}"`).join(', ')}: the hand shows the press; no endless glow (INT-26)`);
+  /* LAY-21 (kit 0.3.39; Noy, 29 Dec 2026, on EAI M6 L1 and L2: a small V beside the line under the heading, copied from lesson to lesson) */
+  if (/\.w-head-action[^{},]*\[data-done[^{},]*::(?:before|after)/.test(readFileSync(cssPath, 'utf8'))) add('warn', 'LAY-21', 'lesson.css draws a mark beside the line under the heading when a screen is done: no other lesson has it, take it out (LAY-21)');
   const noHand = ownScreens.filter((s) => isInteractive(s) && !s.ghost && !codeWithHand.has(s.template)).map((s) => `${s.id} (${s.template})`);
   if (noHand.length) add('fail', 'INT-08', `${noHand.length} working screen(s) on the lesson's own types have no demo hand: ${noHand.join(', ')}: give each a ghost, or ghost.obvious true where the first move is plain at a glance`);
     const loadedTemplates = new Set([...(KIT.templates || []).map((p) => basename(p).replace(/\.m?js$/, '')), ...files(join(ROOT, 'templates')),

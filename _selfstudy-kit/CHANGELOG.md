@@ -1,5 +1,9 @@
 # Kit changelog
 
+## 0.3.39, 29 Dec 2026: no small V beside the line under the heading
+
+1. **check**, LAY-21: warns when lesson.css draws a mark beside the line under the heading on a done screen. It was copied from EAI M4 L5 into four more lessons. Only the check changed: a lesson on 0.3.38 needs nothing.
+
 ## 0.3.38, 29 Dec 2026: Where you are always spreads along the screen
 
 Noy, 29 Dec 2026, on EAI M6 L1 and M6 L2: the map stood in the middle instead of along the screen, unlike the other lessons.
