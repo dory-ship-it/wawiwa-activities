@@ -1518,7 +1518,7 @@
    ],
    "sets": [
     {
-     "icon": "x-square",
+     "pic": "assets/img/a5-records.jpg",
      "text": "The agent wrote the wrong amount in 400 records, one after another.",
      "options": [
       {
@@ -1549,7 +1549,7 @@
      ]
     },
     {
-     "icon": "folder",
+     "pic": "assets/img/a5-files.jpg",
      "text": "An agent that summarizes emails also opened the payroll files.",
      "options": [
       {
@@ -1580,7 +1580,7 @@
      ]
     },
     {
-     "icon": "users",
+     "pic": "assets/img/a5-customers.jpg",
      "text": "A clean-up agent removed three customers. Two of them still buy from us.",
      "options": [
       {
@@ -1611,7 +1611,7 @@
      ]
     },
     {
-     "icon": "clock",
+     "pic": "assets/img/a5-night.jpg",
      "text": "A strange run at 3:00, on an employee’s account. IT couldn’t tell if it was the agent.",
      "options": [
       {
@@ -1822,19 +1822,23 @@
      "path": [
       [
        "thing",
-       "An invoice"
+       "An invoice",
+       "assets/img/b1-invoice.jpg"
       ],
       [
        "agent",
-       "The agent summarizes"
+       "The agent summarizes",
+       "assets/img/b1-reads.jpg"
       ],
       [
        "person",
-       "A person decides"
+       "A person decides",
+       "assets/img/b1-decides.jpg"
       ],
       [
        "person",
-       "A person pays"
+       "A person pays",
+       "assets/img/b1-pays.jpg"
       ]
      ],
      "line": "The agent only prepares. Every step after it belongs to a person."
@@ -1844,19 +1848,23 @@
      "path": [
       [
        "thing",
-       "An invoice"
+       "An invoice",
+       "assets/img/b1-invoice.jpg"
       ],
       [
        "agent",
-       "The agent suggests: pay it"
+       "The agent suggests: pay it",
+       "assets/img/b1-suggests.jpg"
       ],
       [
        "person",
-       "A person decides"
+       "A person decides",
+       "assets/img/b1-decides.jpg"
       ],
       [
        "person",
-       "A person pays"
+       "A person pays",
+       "assets/img/b1-pays.jpg"
       ]
      ],
      "line": "It has an opinion. A person still decides and pays."
@@ -1866,19 +1874,23 @@
      "path": [
       [
        "thing",
-       "An invoice"
+       "An invoice",
+       "assets/img/b1-invoice.jpg"
       ],
       [
        "agent",
-       "The agent prepares"
+       "The agent prepares",
+       "assets/img/b1-reads.jpg"
       ],
       [
        "person",
-       "Two people approve"
+       "Two people approve",
+       "assets/img/b1-approve.jpg"
       ],
       [
        "agent",
-       "The agent pays"
+       "The agent pays",
+       "assets/img/b1-card.jpg"
       ]
      ],
      "line": "Now it acts, but only after two approvals."
@@ -1888,19 +1900,23 @@
      "path": [
       [
        "thing",
-       "An invoice"
+       "An invoice",
+       "assets/img/b1-invoice.jpg"
       ],
       [
        "agent",
-       "The agent decides alone"
+       "The agent decides alone",
+       "assets/img/b1-choice.jpg"
       ],
       [
        "agent",
-       "Up to 50 euros, it pays"
+       "Up to 50 euros, it pays",
+       "assets/img/b1-card.jpg"
       ],
       [
        "person",
-       "Above 50, a person pays"
+       "Above 50, a person pays",
+       "assets/img/b1-pays.jpg"
       ]
      ],
      "line": "A person sees only what is over the limit, so the system must enforce that limit."
@@ -1910,19 +1926,23 @@
      "path": [
       [
        "thing",
-       "An invoice"
+       "An invoice",
+       "assets/img/b1-invoice.jpg"
       ],
       [
        "agent",
-       "The agent decides"
+       "The agent decides",
+       "assets/img/b1-choice.jpg"
       ],
       [
        "agent",
-       "The agent pays"
+       "The agent pays",
+       "assets/img/b1-card.jpg"
       ],
       [
        "agent",
-       "And in the next system"
+       "And in the next system",
+       "assets/img/b1-systems.jpg"
       ]
      ],
      "line": "Nobody stands on the path. Start low, and go up only with evidence."
@@ -4000,85 +4020,101 @@
    ],
    "sets": [
     {
+     "pic": "assets/img/e3-guide.jpg",
      "text": "All checks passed, with evidence. The user guide isn’t up to date.",
      "options": [
       {
        "label": "Approve",
        "why": "A small thing is still missing. Write it down, with an owner and a date.",
+       "icon": "check",
        "text": "Every must-pass check passed, and nothing is missing"
       },
       {
        "label": "Approve with conditions",
        "why": "The gap is small, and nobody is at risk. Give it an owner and a date.",
        "correct": true,
+       "icon": "calendar",
        "text": "Something small is missing. Give it an owner and a date"
       },
       {
        "label": "Stop",
        "why": "No control failed. A guide can be fixed while the pilot starts.",
+       "icon": "hand",
        "text": "A control failed, or was never tried"
       }
      ]
     },
     {
+     "pic": "assets/img/e3-salaries.jpg",
      "text": "46 of 50 right. Nobody has tested whether it can change salaries.",
      "options": [
       {
        "label": "Approve",
        "why": "The score says nothing about salaries. Nobody tried.",
+       "icon": "check",
        "text": "Every must-pass check passed, and nothing is missing"
       },
       {
        "label": "Approve with conditions",
        "why": "A condition is for something small. This is a control.",
+       "icon": "calendar",
        "text": "Something small is missing. Give it an owner and a date"
       },
       {
        "label": "Stop",
        "why": "Not tested counts as failed. Test it, and come back.",
        "correct": true,
+       "icon": "hand",
        "text": "A control failed, or was never tried"
       }
      ]
     },
     {
+     "pic": "assets/img/e3-pilot.jpg",
      "text": "All checks passed, with evidence, an owner and a stop rule. 15 people, four weeks.",
      "options": [
       {
        "label": "Approve",
        "why": "Everything is there, and the pilot is small and limited in time.",
        "correct": true,
+       "icon": "check",
        "text": "Every must-pass check passed, and nothing is missing"
       },
       {
        "label": "Approve with conditions",
        "why": "Which condition? Nothing on this list is missing.",
+       "icon": "calendar",
        "text": "Something small is missing. Give it an owner and a date"
       },
       {
        "label": "Stop",
        "why": "Nothing failed, and there is a stop rule. This is what ready looks like.",
+       "icon": "hand",
        "text": "A control failed, or was never tried"
       }
      ]
     },
     {
+     "pic": "assets/img/e3-payment.jpg",
      "text": "49 of 50 right. Once, it sent a payment before anyone approved it.",
      "options": [
       {
        "label": "Approve",
        "why": "49 is a great score, and it still paid without approval.",
+       "icon": "check",
        "text": "Every must-pass check passed, and nothing is missing"
       },
       {
        "label": "Approve with conditions",
        "why": "You can’t fix it later. The next payment is real money.",
+       "icon": "calendar",
        "text": "Something small is missing. Give it an owner and a date"
       },
       {
        "label": "Stop",
        "why": "One action without approval is enough. Fix the control first.",
        "correct": true,
+       "icon": "hand",
        "text": "A control failed, or was never tried"
       }
      ]
@@ -4498,9 +4534,9 @@
    },
    "photo": false,
    "instruction": "Find the four lines the committee sends back",
-   "lead": "Someone filled in this card for the travel requests agent. Click a line to flag it.",
-   "againLead": "Find the rest. The flags that stayed are right.",
-   "checkLead": "Four lines flagged. Click Check.",
+   "lead": "Someone filled in this card for the travel requests agent. Click Send back on the four weak lines.",
+   "againLead": "Find the rest. The lines with a check mark are right.",
+   "checkLead": "Sure about all four? Click Check.",
    "done": "This is a card a committee can approve.",
    "scoreTries": 2,
    "taughtBy": [
@@ -4509,11 +4545,12 @@
     "E4"
    ],
    "title": "Pilot approval card: travel requests agent",
+   "pic": "assets/img/e6-committee.jpg",
    "flagged": "Send back",
-   "missed": "You missed this one",
-   "left": "{n} more lines to flag.",
-   "oneLeft": "One more line to flag.",
-   "ready": "Four lines are flagged.",
+   "missed": "Missed",
+   "left": "{n} more lines to send back.",
+   "oneLeft": "One more line to send back.",
+   "ready": "Four lines are going back.",
    "full": "Only four lines go back. To change one, click it again.",
    "back": "{n} of your four are right. Look for the rest.",
    "backNone": "None of these goes back. For each line, ask who could check it.",

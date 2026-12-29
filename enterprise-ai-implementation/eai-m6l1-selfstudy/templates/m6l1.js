@@ -2,9 +2,9 @@
 // One way for every interaction, the family of M5 L4 and M5 L5: guide() below. At every moment one line says what to do now,
 // and the strip at the foot says what happened and holds the button that goes on.
 // Every word comes from content/m6l1.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=bb32f689';
-import { frame } from '../src/templates/stage.js?v=bb32f689';
-import { icon } from '../src/icons.js?v=bb32f689';
+import { h, reducedMotion } from '../src/util.js?v=7fa3c08c';
+import { frame } from '../src/templates/stage.js?v=7fa3c08c';
+import { icon } from '../src/icons.js?v=7fa3c08c';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -28,7 +28,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 function guide(ctx, body) {
   let live = null, first = true, hand = null;
   // a thing to drag: { carry: element, to: (point) => point }; the hand stops before any place, so it never shows an answer
-  const steps = () => (live?.carry ? (live.carry.isConnected ? [{ point: () => mid(live.carry), carry: live.carry, hold: 200 }, { point: () => live.to(mid(live.carry)), sweep: true, slow: true, hold: 500 }] : []) : !live?.isConnected ? [] : live.matches('button, a, input, textarea') ? [{ el: live, tap: () => {}, hold: 700 }]
+  const steps = () => (live?.carry ? (live.carry.isConnected ? [{ point: () => mid(live.carry), carry: live.carry, hold: 200 }, { point: () => live.to(mid(live.carry)), sweep: true, slow: true, hold: 500 }] : []) : live?.press ? (live.press.isConnected ? [{ el: live.press, tap: () => {}, hold: 700 }] : []) : !live?.isConnected ? [] : live.matches('button, a, input, textarea') ? [{ el: live, tap: () => {}, hold: 700 }]
     : [{ point: () => mid(live, 0.06, 1), sweep: true, hold: 60 }, { point: () => mid(live, 0.94, 1), sweep: true, slow: true, hold: 500 }]);
   const showHand = () => { if (hand || ctx.revisit) return; hand = ctx.ghost({ type: 'open', steps, restore: () => {} }); $(ctx.zones.main, '.w-head-tools')?.append(hand.button); };
   const noHand = () => { hand?.cancel(); hand?.button.remove(); hand = null; };

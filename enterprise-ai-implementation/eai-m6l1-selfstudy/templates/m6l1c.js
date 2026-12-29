@@ -1,8 +1,8 @@
 // EAI M6 L1: this lesson's own screen types, part three (Chapters 1 to 4). Helpers and the shared way of working are in m6l1.js.
 // Every word comes from content/m6l1.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=bb32f689';
-import { dragDrop } from '../src/drag.js?v=bb32f689';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, photoLayer, PATH } from './m6l1.js?v=bb32f689';
+import { reducedMotion } from '../src/util.js?v=7fa3c08c';
+import { dragDrop } from '../src/drag.js?v=7fa3c08c';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, still, later, guide, acts, b, state, rise, pop, abc, photoLayer, PATH } from './m6l1.js?v=7fa3c08c';
 
 export const ROBOT = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3.500" fill="currentColor"/><path d="M12 8V4M1.800 12v4M22.200 12v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3.200" r="1.900" fill="currentColor"/><circle class="e" cx="9" cy="13.500" r="1.700"/><circle class="e" cx="15" cy="13.500" r="1.700"/></svg>';
 const PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.200" r="4.500" fill="currentColor"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z" fill="currentColor"/></svg>';
@@ -16,9 +16,9 @@ export const rounds = base((s, { opt }) => [s.sets[0].text, opt(s.sets[0].option
   const paint = (fresh) => {
     const q = Q[st.i], a = st.a[st.i], did = a != null, last = st.i === Q.length - 1, n = Q.length > 1 ? `<small>${q.topic ? `${esc(q.topic)} · ` : ''}${esc(fmt(S.count, { n: st.i + 1, total: Q.length }))}</small>` : '';
     P.innerHTML = S.look === 'pic' ? `<img src="${esc(S.pic)}" alt=""><div>${n}<p>${esc(q.text)}</p></div>`
-      : `<div>${n}<p>${esc(q.text)}</p></div>${S.by ? `<div class="cs-s" data-k="${!did ? '' : q.options[a].correct ? 'ok' : 'no'}"><small>${esc(S.by)}</small><b>${did ? esc(q.options[a].label) : ''}</b></div>` : `<i>${ic(q.icon, 54)}</i>`}`;
+      : `${S.by ? `<img src="${esc(q.pic)}" alt="">` : ''}<div>${n}<p>${esc(q.text)}</p></div>${S.by ? `<div class="cs-s" data-k="${!did ? '' : q.options[a].correct ? 'ok' : 'no'}"><small>${esc(S.by)}</small><b>${did ? esc(q.options[a].label) : ''}</b></div>` : `<img src="${esc(q.pic)}" alt="">`}`;
     if (S.look === 'pic' && S.picAt) $(P, 'img').style.objectPosition = S.picAt;
-    if (fresh) rise($(P, 'div')); if (did && S.by && !ctx.revisit) pop($(P, '.cs-s b'));
+    if (fresh) rise($(P, 'div')); if (did && S.by && !still(ctx)) $(P, '.cs-s').animate([{ transform: 'rotate(-14deg) scale(1.9)', opacity: 0 }, { transform: 'rotate(-3deg) scale(.95)', opacity: 1, offset: 0.7 }, { transform: 'rotate(-4deg)' }], { duration: 380, easing: 'ease-in' }); // the answer lands on the file like a stamp
     $(body, '.ro-o').innerHTML = q.options.map((o, i) => b('p', i, `${o.icon ? ic(o.icon, 30) : ''}<span><b>${esc(o.label)}</b>${o.text ? `<em>${esc(o.text)}</em>` : ''}</span><i${did ? '' : ' class="ro-r"'}>${did && (o.correct || i === a) ? (o.correct ? TICK : CROSS) : ''}</i>`, 'ro-b', { off: did, on: did ? i === a : null, r: !did ? '' : o.correct ? 'correct' : i === a ? 'wrong' : 'off' })).join('');
     if (!did) { G.say(''); G.now(S.lead, $(body, '.ro-o')); return; }
     const o = q.options[a], on = G.say(o.why, o.correct ? 'right' : 'wrong', last ? null : [S.next, () => { st.i += 1; if (!ctx.revisit) save(); paint(true); }]);
@@ -57,7 +57,7 @@ export const levels = base((s) => [s.levels.map((l) => l.name), s.levels[0].path
   const paint = (fresh) => {
     const x = L[st.i];
     $(body, '.lv-r').innerHTML = L.map((l, i) => `<li data-on="${i === st.i}"${i === st.i ? ' aria-current="step"' : ''}>${i <= st.max && i !== st.i ? b('go', i, `<b>${i + 1}</b><span>${esc(l.name)}</span>`) : `<div><b>${i + 1}</b><span>${esc(l.name)}</span></div>`}</li>`).join('');
-    $(body, '.lv-p').innerHTML = `<h2>${esc(x.name)}</h2><ol>${x.path.map(([who, t]) => `<li data-who="${who}">${who === 'agent' ? ROBOT : who === 'person' ? PERSON : ic('file-text', 40)}<span>${esc(t)}</span></li>`).join('')}</ol>`;
+    $(body, '.lv-p').innerHTML = `<h2 class="w-sr-only">${esc(x.name)}</h2><ol>${x.path.map(([who, t, pic]) => `<li data-who="${who}"><img src="${esc(pic)}" alt=""><span>${who === 'agent' ? ROBOT : who === 'person' ? PERSON : ic('file-text', 26)}${esc(t)}</span></li>`).join('')}</ol>`;
     if (fresh) $$(body, '.lv-p li').forEach((e, i) => rise(e, i * 170));
     const done = st.max === last, on = G.say(x.line, '', st.i < last ? [st.i < st.max ? S.nextSeen : S.next, () => { st.i += 1; st.max = Math.max(st.max, st.i); if (!ctx.revisit) save(); paint(true); $(G.strip, 'button')?.focus({ preventScroll: true }); }] : null);
     if (done) G.end(S.done); else G.now(st.i ? S.onLead : S.lead, on);

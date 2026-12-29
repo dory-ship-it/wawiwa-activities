@@ -5,7 +5,7 @@ Lesson: "Testing Checklists, Evaluation Workflows & Governance Models". One less
 ## Where it stands
 - STOP 1 (the plan) and STOP 2 (the new structures) passed on 28 Dec 2026, no notes.
 - Built: 39 of 40 screens, the film A2V with them. Texts: planning/screens-more.mjs (the later 23) and build-content.mjs.
-- Missing: BP, the podcast. It joins by itself when assets/video/m6l1-podcast.json exists (the fields podcastStage needs: media with src, poster, captions, cues, duration). Noy likes the voices, but Clara and Marcus are already in M3 L2, so the cast is new: Julia (host) and Victor (guest), other room (28 Dec 2026). A moving sample goes to Noy first (planning/show/podcast-sample.mp4), then the full production. Work: film-work\eai-m6l1\podcast (stills3, clips3, voice3). 29 Dec 2026: Noy approved Julia and Victor. Full production runs for lines 1 to 11; lines 12 to 18 wait for ElevenLabs credits (the workspace is at its limit). Status: film-work\eai-m6l1\podcast\prompts.md, last note.
+- Missing: BP, the podcast. It joins by itself when assets/video/m6l1-podcast.json exists (the fields podcastStage needs: media with src, poster, captions, cues, duration). Noy likes the voices, but Clara and Marcus are already in M3 L2, so the cast is new: Julia (host) and Victor (guest), other room (28 Dec 2026). A moving sample goes to Noy first (planning/show/podcast-sample.mp4), then the full production. Work: film-work\eai-m6l1\podcast (stills3, clips3, voice3). 29 Dec 2026: Noy approved Julia and Victor. Lines 1 to 11 are finished (planning/show/podcast-draft.mp4). Lines 12 to 18 (about 1,000 credits) wait for the monthly renewal of the ElevenLabs credits: Noy chose to wait, 29 Dec 2026. Never press Generate while the site says the workspace limit is reached; check the balance first. Then: prompts.md, "How to finish"; then assets/video/m6l1-podcast.json, build, the coach note of BP against the recording, tests. Status: film-work\eai-m6l1\podcast\prompts.md, last note.
 - The film: made in EAI film upgrade/m6l1/film (README there). Its times sit in assets/video/m6l1-nine-seconds.json.
 - Fresh eyes on every built screen: done, planning/NOY-EYES.md round 3. Student agent: done, both blockers and the important points fixed (Self-Study Standard\student-reviews\eai-m6l1-2026-12-28.md).
 - Live coach: built, connected, exam A passed. It answers only after the Push; then exam B (planning/GO-LIVE.md).
@@ -60,3 +60,6 @@ Lesson: "Testing Checklists, Evaluation Workflows & Governance Models". One less
 
 ## Open
 - For the head of field and for Dor: the lists in BOARD.md and tools/plan-data.mjs. The lesson does not wait for them.
+
+## Round 1 of Noy's notes (29 Dec 2026)
+A5: a photo per report. B1: photos instead of icons. E3: the agent's file with a photo and the decision as a stamp. E6: a Send back button on every line, four places that fill, the committee's photo. Photos: PHOTOS-ROUND-1.md. Coach note of E6 follows the new action.

@@ -1,8 +1,8 @@
 // EAI M6 L1: this lesson's own screen types, part four (Chapters 4 and 5). Helpers and the shared way of working are in m6l1.js.
 // Every word comes from content/m6l1.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=bb32f689';
-import { dragDrop } from '../src/drag.js?v=bb32f689';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, photoLayer, pathOf } from './m6l1.js?v=bb32f689';
+import { reducedMotion } from '../src/util.js?v=7fa3c08c';
+import { dragDrop } from '../src/drag.js?v=7fa3c08c';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, photoLayer, pathOf } from './m6l1.js?v=7fa3c08c';
 
 /* ---------------------------------------------------------------- D1 vendorDocs: a question, a document, does it answer? (not scored) --- */
 export const vendorDocs = base((s, { opt }) => [s.docs[0].ask, s.docs[0].doc, s.docs[0].say, opt([s.yes, s.no])], (ctx) => {
@@ -102,17 +102,20 @@ export const threeMaps = base((s) => [s.maps.map((m) => m.name)], (ctx) => {
 /* ---------------------------------------------------------------- E6 sendBack: flag four lines of a card (scored, two Checks) ---------- */
 export const sendBack = base((s, { opt }) => [s.title, opt(s.lines.map((l) => [l.name, l.text]))], (ctx) => {
   const S = ctx.screen, L = S.lines, bad = L.map((l, i) => (l.fix ? i : -1)).filter((i) => i >= 0), N = bad.length, [st, save] = state(ctx, { on: [], lock: [], back: [], n: 0, fin: 0, own: [] }, { fin: 1, own: bad, n: 1 });
-  const body = el(`<div class="u u-back"><section class="sb-c"><h2>${esc(S.title)}</h2><ul></ul></section></div>`); stage(ctx, 'sendBack', body); const G = guide(ctx, body), U = $(body, 'ul');
+  const body = el(`<div class="u u-back"><aside class="sb-p"><img src="${esc(S.pic)}" alt=""><div aria-hidden="true"><b>${esc(S.flagged)}</b><p></p></div></aside><section class="sb-c"><h2>${esc(S.title)}</h2><ul></ul></section></div>`); stage(ctx, 'sendBack', body); const G = guide(ctx, body), U = $(body, 'ul'); let had = -1;
+  // four places beside the card: every line that goes back fills one
+  const slots = () => { const on = st.fin ? bad.map((i) => st.own.includes(i)).sort((x, y) => y - x) : bad.map((_, k) => k < st.on.length), n = on.filter(Boolean).length; $(body, '.sb-p p').innerHTML = on.map((x, k) => `<i data-on="${x}" data-lock="${!!st.fin || k < st.lock.length}">${x && (st.fin || k < st.lock.length) ? TICK : ic('flag', 26)}</i>`).join(''); if (had >= 0 && n > had) pop($$(body, '.sb-p i')[n - 1]); had = n; };
   const paint = (msg) => {
+    slots();
     U.innerHTML = L.map((l, i) => {
       const f = st.on.includes(i), lock = st.lock.includes(i);
       if (st.fin) return `<li data-k="${l.fix ? 'fixed' : ''}"><b>${esc(l.name)}</b><span>${esc(l.fix || l.text)}</span>${l.fix ? `<em data-miss="${!st.own.includes(i)}">${st.own.includes(i) ? TICK : `${ic('flag', 18)}${esc(S.missed)}. `}${esc(l.why)}</em>` : st.back?.includes(i) ? `<em class="sb-keep">${esc(l.keep)}</em>` : ''}</li>`;
-      const inner = `<b>${esc(l.name)}</b><span>${esc(l.text)}</span><em>${f ? `${ic('flag', 20)}${esc(S.flagged)}` : st.back?.includes(i) ? esc(l.keep) : ''}</em>`;
+      const inner = `<b>${esc(l.name)}</b><span>${esc(l.text)}</span>${!f && st.back?.includes(i) ? `<em class="sb-keep">${esc(l.keep)}</em>` : `<em class="sb-b">${lock ? TICK : ic('flag', 20)}${esc(S.flagged)}</em>`}`;
       return `<li>${lock ? `<div data-on="true" data-lock="true">${inner}</div>` : b('f', i, inner, '', { on: f })}</li>`;
     }).join('');
     if (st.fin) { const n = bad.filter((i) => st.own.includes(i)).length; G.say(n === N ? S.point : fmt(S.shown, { n }), n === N ? 'right' : 'no'); G.end(S.done); return; }
     const left = N - st.on.length;
-    if (left) { G.say(msg || (st.on.length ? fmt(left === 1 ? S.oneLeft : S.left, { n: left }) : ''), 'no'); G.now(st.n ? S.againLead : S.lead, !st.n && !st.on.length ? U : null); } else G.now(S.checkLead, G.say(S.ready, '', [ctx.ui.buttons.check, check]));
+    if (left) { G.say(msg || (st.on.length ? fmt(left === 1 ? S.oneLeft : S.left, { n: left }) : ''), 'no'); G.now(st.n ? S.againLead : S.lead, !st.n && !st.on.length ? { press: $(U, '.sb-b') } : null); } else G.now(S.checkLead, G.say(S.ready, '', [ctx.ui.buttons.check, check]));
   };
   const check = () => {
     if (ctx.revisit || st.fin) return; const ok = st.on.filter((i) => bad.includes(i)); st.n += 1;
