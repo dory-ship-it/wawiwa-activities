@@ -1,5 +1,9 @@
 # Kit changelog
 
+## 0.3.45, 29 Dec 2026: test-fit at 1024x576
+
+1. **test-fit** no longer says "band text overflows the band" for a feedback foot at sizes other than 1280x720 (its box was read in screen pixels, the text in stage units). Only the test changed, no screen.
+
 ## 0.3.44, 29 Dec 2026: the coach's "Stuck? Ask me." off the heading
 
 1. **"Stuck? Ask me."** opens in the top bar, right of the robot, not under it: with no small tag above the heading it lay on the heading (EAI M3 L2 O2). In a chapter with very many steps the first step fades out until "Got it".
