@@ -725,3 +725,8 @@
 .m5-ws-meters { grid-template-columns: repeat(4, 1fr); }
 .m5-wl-body { padding: 10px 24px 6px; gap: 20px; } .m5-wl-body .m5-shoe { height: 106px; width: 138px; } .m5-wl-ptext { gap: 6px; } .m5-wl-title { font-size: 26px; } .m5-wl-buy { padding: 6px 18px; }
 .m5-dl { display: inline-flex; align-items: center; min-height: 44px; } .m5-cs-rib:has(.m5-dl) { height: 44px; } .m5-lz-media figcaption { line-height: 44px; }
+
+/* the tries line of a scored screen, the head's top right (the kit's own rules, src/scoreline.js) */
+.w-main > .w-score-line { position: absolute; z-index: 5; top: 28px; right: max(64px, calc((100% - 1152px) / 2)); display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0 12px; border-radius: 999px; background: var(--wl-chip-bg); font: 600 16px/1.2 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; pointer-events: none; }
+.w-main > .w-score-line[hidden] { display: none; }
+.w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }

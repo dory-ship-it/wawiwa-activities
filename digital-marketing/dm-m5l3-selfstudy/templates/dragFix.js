@@ -5,9 +5,9 @@
 // Tracking: the same one matching interaction as before ("1.title,2.rank,3.markup"), sent once at the deciding Check.
 // Content: cards [{ n, text, column, feedback { correct, wrong } }], columns [{ id, n, label }], finds { id: { kind (title |
 // rank | code), before, after, note, noteAfter } }, strings { url, fixes, drop, placed, slot }, hint, needLabel. Look: lesson.css, m5-df.
-import { h, fmt } from '../src/util.js?v=91c6400e';
-import { spot } from './hand.js?v=91c6400e';
-import { checkButton } from '../src/templates/decision.js?v=91c6400e';
+import { h, fmt } from '../src/util.js?v=3577f646';
+import { spot } from './hand.js?v=3577f646';
+import { checkButton } from '../src/templates/decision.js?v=3577f646';
 
 export const dragFix = {
   mount(ctx) {
@@ -64,7 +64,7 @@ export const dragFix = {
         zones.setFeedback({ state: 'neutral', verdict: ui.feedback.revealedPlaces, text: first.feedback.correct }); finish(true); return;
       }
       wrong.forEach((f) => { delete placed[f.col.id]; });
-      zones.setFeedback({ state: 'wrong', text: first.feedback.wrong }); paint();
+      zones.setFeedback({ state: 'wrong', text: first.feedback.wrong }); paint(); ctx.secondTry();
     }
 
     // the tiles: a click holds one (the next click on a problem places it), or a drag
