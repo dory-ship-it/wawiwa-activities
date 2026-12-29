@@ -37,12 +37,12 @@
 //                     steps: three takeaway cards (any one), then the homework line with Open homework
 //                     (new tab), Download my lesson record and Finish lesson.
 // State is never colour alone: a check or cross mark with a label, the verdict word in the strip.
-import { h, fmt, resolveLink } from '../util.js?v=5a4bbccf';
-import { glyph, icon } from '../icons.js?v=5a4bbccf';
-import { attachTip } from '../tooltip.js?v=5a4bbccf';
-import { letter } from '../tracking/index.js?v=5a4bbccf';
-import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=5a4bbccf';
-import { targetSteps } from '../ghost.js?v=5a4bbccf';
+import { h, fmt, resolveLink } from '../util.js?v=65ffac8d';
+import { glyph, icon } from '../icons.js?v=65ffac8d';
+import { attachTip } from '../tooltip.js?v=65ffac8d';
+import { letter } from '../tracking/index.js?v=65ffac8d';
+import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=65ffac8d';
+import { targetSteps } from '../ghost.js?v=65ffac8d';
 
 const isStage = (screen) => screen.variant === 'single' && screen.stage?.top?.kind === 'character';
 const isCase = (screen) => screen.variant === 'single' && screen.scene === 'stage' && !isStage(screen);
@@ -311,6 +311,7 @@ function rowQuestion(ctx, btns, list, { trackingId, isRight, feedbackOf, onRight
   const { ui, zones } = ctx;
   const max = ctx.revisit ? 0 : 1; // FX5 (Noy): one try on a choice question, then the right answer and why
   let solved = false, chosen = -1, tries = 0, pick = -1;
+  ctx.scoreOf?.(trackingId());
   const show = (i) => btns.forEach((b, j) => paint(b, j === i ? (isRight(list[i]) ? 'correct' : 'wrong') : '', ui));
   const unpress = () => btns.forEach((b) => b.removeAttribute('aria-pressed'));
   const solve = (i, focus) => { solved = true; chosen = i; unpress(); show(i); lock(btns); zones.setTool(); onChoose(i, true); onRight(i, focus, false); };
@@ -358,7 +359,7 @@ function rowQuestion(ctx, btns, list, { trackingId, isRight, feedbackOf, onRight
   return {
     solve,
     replay,
-    reset() { solved = false; chosen = -1; tries = 0; if (max) zones.setAttempts(1, max); unpress(); btns.forEach((b) => { paint(b, '', ui); b.removeAttribute('aria-disabled'); }); if (!ctx.revisit) arm(); },
+    reset() { ctx.scoreOf?.(trackingId()); solved = false; chosen = -1; tries = 0; if (max) zones.setAttempts(1, max); unpress(); btns.forEach((b) => { paint(b, '', ui); b.removeAttribute('aria-disabled'); }); if (!ctx.revisit) arm(); },
   };
 }
 

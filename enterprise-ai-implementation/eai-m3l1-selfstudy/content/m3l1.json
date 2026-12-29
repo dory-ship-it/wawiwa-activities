@@ -65,6 +65,10 @@
   }
  },
  "ui": {
+  "score": {
+   "one": "1 try",
+   "of": "Try {i} of {n}"
+  },
   "buttons": {
    "check": "Check",
    "hint": "Hint",
@@ -1196,13 +1200,12 @@
    },
    "coach": {
     "kind": "idea",
-    "tip": "Any answer is fine. It is not scored."
+    "tip": "Any answer is fine."
    },
-   "hint": "Any answer is fine. It is not scored.",
+   "hint": "Any answer is fine.",
    "instruction": "Have you ever pasted something from your case into a public AI tool without thinking twice?",
    "panel": {
-    "title": "Be honest",
-    "chip": "Not scored"
+    "title": "Be honest"
    },
    "options": [
     {
