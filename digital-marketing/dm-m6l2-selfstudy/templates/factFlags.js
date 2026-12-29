@@ -5,9 +5,9 @@
 // Model: EAI M3 L1 G2 (flags, map). One matching interaction, once, with the final places ("1.b,2.d,...").
 // Content: context, instruction, lead, variant "fields", cards [{ n, text, flag (its short name on the row), column (row id), why }],
 // targets [{ id, text }], hint, copy { head, left, left1, back, need }. A row may take two facts. Look: lesson.css, m6-ff.
-import { h, fmt } from '../src/util.js?v=69a796fc';
-import { dragDrop } from '../src/drag.js?v=69a796fc';
-import { checkButton } from '../src/templates/decision.js?v=69a796fc';
+import { h, fmt } from '../src/util.js?v=71a93d50';
+import { dragDrop } from '../src/drag.js?v=71a93d50';
+import { checkButton } from '../src/templates/decision.js?v=71a93d50';
 
 export const factFlags = {
   mount(ctx) {
@@ -58,6 +58,7 @@ export const factFlags = {
         wrong.forEach((f) => { delete at[f.n]; });
         paint();
         zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.copy.back });
+        ctx.secondTry();
         cards[F.indexOf(wrong[0])].focus({ preventScroll: true });
         return;
       }

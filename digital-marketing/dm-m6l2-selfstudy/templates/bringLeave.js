@@ -4,9 +4,9 @@
 // Content: bring { title, items [{ label, tag, lit }] }, sheet { title, cols [3], rows [[keyword, category, context]] },
 // leave { title, items }, question { trackingId, text, options }. Motion stops with prefers-reduced-motion and on a
 // revisit. Look: lesson.css, m6-bl.
-import { h, reducedMotion } from '../src/util.js?v=69a796fc';
-import { icon } from '../src/icons.js?v=69a796fc';
-import { frame } from '../src/templates/stage.js?v=69a796fc';
+import { h, reducedMotion } from '../src/util.js?v=71a93d50';
+import { icon } from '../src/icons.js?v=71a93d50';
+import { frame } from '../src/templates/stage.js?v=71a93d50';
 
 export const bringLeave = {
   mount(ctx) {

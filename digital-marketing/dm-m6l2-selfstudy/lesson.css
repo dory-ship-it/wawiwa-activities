@@ -377,3 +377,8 @@
 .m6-st[data-look="photo"] .m6-st-phrases[data-many="true"] { grid-template: repeat(6, 32px) / 1fr 1.18fr; gap: 5px 12px; font-size: 16px; }
 .m6-st[data-look="photo"] .m6-st-phrases[data-many="max"] { grid-template: repeat(7, 28px) / 1fr 1fr 1.12fr; gap: 4px 8px; font-size: 16px; }
 .m6-st[data-look="photo"] .m6-st-phrases[data-many] li::before { flex: none; } .m6-st[data-look="photo"] .m6-st-phrases:not([data-many="false"]) li { padding: 0 6px 0 5px; gap: 7px; } .m6-st[data-look="photo"] .m6-st-phrases:not([data-many="false"]) li::before { width: 22px; height: 22px; font-size: 14px; }
+
+/* the tries line of a scored screen, the head's top right (the kit's own rules, src/scoreline.js) */
+.w-main > .w-score-line { position: absolute; z-index: 5; top: 28px; right: max(64px, calc((100% - 1152px) / 2)); display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0 12px; border-radius: 999px; background: var(--wl-chip-bg); font: 600 16px/1.2 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; pointer-events: none; }
+.w-main > .w-score-line[hidden] { display: none; }
+.w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }

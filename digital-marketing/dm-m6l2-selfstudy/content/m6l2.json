@@ -112,6 +112,10 @@
     "ownTypesSeen": "Noy, 27 Dec 2026"
   },
   "ui": {
+    "score": {
+      "one": "1 try",
+      "of": "Try {i} of {n}"
+    },
     "pilotCopy": true,
     "buttons": {
       "check": "Check",
@@ -2166,8 +2170,7 @@
       },
       "instruction": "One keyword fits two of your ad groups. Where does it go?",
       "panel": {
-        "title": "Back in your own account",
-        "chip": "Not scored"
+        "title": "Back in your own account"
       },
       "options": [
         {
@@ -3273,6 +3276,7 @@
       "id": "G2",
       "chapter": "ch7",
       "template": "factFlags",
+      "scoreTries": 2,
       "step": {
         "verb": "Mark",
         "icon": "flag"
@@ -3730,6 +3734,7 @@
       "id": "F1",
       "chapter": "ch8",
       "template": "rowTable",
+      "scoreTries": "each",
       "variant": "rounds",
       "options": [
         {
@@ -3982,6 +3987,7 @@
       "id": "F3",
       "chapter": "ch8",
       "template": "quizFigure",
+      "scoreTries": "each",
       "variant": "pair",
       "step": {
         "verb": "Decide",
