@@ -4,8 +4,8 @@
 // Content: card { tag, title }, labels { by, saw, clicked, ask }, views [{ id, label, saw [{ name, w, tone, img }], clicked [same],
 // line, answer }], final { instruction }, keyLine, needLabel. A part too narrow for its name is named under the bar.
 // Look: lesson.css, l8-bd.
-import { h } from '../src/util.js?v=9acb0f6f';
-import { spot } from './hand.js?v=9acb0f6f';
+import { h } from '../src/util.js?v=37ee31f9';
+import { spot } from './hand.js?v=37ee31f9';
 
 export const breakDown = {
   mount(ctx) {

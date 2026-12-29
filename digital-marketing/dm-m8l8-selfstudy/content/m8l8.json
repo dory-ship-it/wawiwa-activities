@@ -68,7 +68,7 @@
       "skip": []
     },
     "personalPath": "None. The first scored points test different skills, so they do not predict the later practice.",
-    "ownTypesSeen": "Noy, 28 Dec 2026: the six new ones (doorway, slippedIn, pageFill, toneFeed, wallQuiz, breakDown). The other ten follow types approved in earlier lessons (each file names its model); Noy sees them in the whole lesson."
+    "ownTypesSeen": "Noy, 28 Dec 2026: slippedIn, pageFill, breakDown as sketches; audienceBoxes, objectiveLab, goneCard, draftCheck, budgetPanel, toneAds, shareQuiz replace screens after Noy’s notes on the whole lesson, 28 Dec 2026. The other ten follow types approved in earlier lessons (each file names its model)."
   },
   "ui": {
     "pilotCopy": true,
@@ -748,9 +748,9 @@
       "titleDone": "Your LinkedIn draft has all its parts",
       "fill": "Fill it with what I have",
       "send": "Where do they go next?",
-      "plan": "Lesson 9: one plan and one budget for all three",
+      "plan": "In the next lesson: one plan and one budget for all three",
       "sayFilled": "You already have the parts. Today you put them together.",
-      "saySent": "All three drafts go into the same plan.",
+      "saySent": "All three drafts go into one plan, and you build it in the next lesson.",
       "needLabel": "Fill the third draft first",
       "words": {
         "max": 70,
@@ -1388,7 +1388,7 @@
     {
       "id": "B2",
       "chapter": "ch3",
-      "template": "explorer",
+      "template": "objectiveLab",
       "tracking": [
         {
           "id": "M8L8_B2_1",
@@ -1401,11 +1401,10 @@
           "objective": "Choose an objective"
         }
       ],
-      "styles": [
-        "plain-tiles"
-      ],
       "variant": "tiles",
-      "layout": "tiles",
+      "ghost": {
+        "type": "choice"
+      },
       "scoreTries": 1,
       "step": {
         "verb": "Explore",
@@ -1413,15 +1412,70 @@
       },
       "minutes": 3,
       "instruction": "What counts as a result?",
-      "lead": "In every campaign you choose an objective. Open each one and see what it counts.",
-      "hint": "Open all seven objectives.",
+      "lead": "In every campaign you choose an objective. Press each one and see what it counts.",
       "ground": {
         "kind": "dots"
       },
-      "ghost": {
-        "type": "open"
+      "families": [
+        {
+          "name": "Awareness",
+          "items": [
+            1
+          ]
+        },
+        {
+          "name": "Consideration",
+          "items": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "Conversions",
+          "items": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "scene": {
+        "by": "A software company",
+        "promoted": "Promoted",
+        "text": "Finish every project on time.",
+        "img": "assets/img/m8l8/software.jpg",
+        "button": "Learn more",
+        "social": [
+          "Like",
+          "Comment",
+          "Follow"
+        ],
+        "site": "yourcompany.com",
+        "home": "Welcome to our site",
+        "inside": "Inside LinkedIn",
+        "formTitle": "Ask for a demo",
+        "fields": [
+          "Name",
+          "Email"
+        ],
+        "send": "Send",
+        "job": "Software Engineer",
+        "apply": "Apply"
       },
-      "advance": "after-answer",
+      "empty": "Press an objective, and see the moment it counts.",
+      "counts": "One result:",
+      "toQuestion": "I’m ready for a question",
+      "ask": {
+        "site": "yourcollege.com",
+        "title": "Apply to our college",
+        "fields": [
+          "Name",
+          "Course"
+        ],
+        "send": "Send application"
+      },
+      "verdictWrong": "Not quite. It is Website conversions",
       "tiles": [
         {
           "n": 1,
@@ -1474,11 +1528,12 @@
           "feedback": "Those are people who want to work there. The college is looking for students."
         }
       ],
-      "question": "A college wants applications on its own site. Which one?",
-      "questionHint": "Where is the form: inside LinkedIn, or on the site?",
+      "question": "A college wants applications on its own site",
+      "questionLead": "Which objective should it choose?",
+      "needLabel": "Choose one first",
       "words": {
         "max": 60,
-        "why": "The names of seven objectives; one opens at a time"
+        "why": "The names of seven objectives beside one ad"
       },
       "taughtBy": "B1",
       "sources": [
@@ -1505,8 +1560,9 @@
         "verb": "Practice"
       },
       "minutes": 3,
+      "pressLabel": "Click one of the marked places on the screen.",
       "instruction": "Find your way to a draft",
-      "lead": "These are LinkedIn’s own screens. Click the place you need in each one.",
+      "lead": "These are LinkedIn’s own screens. In each one, only one marked place is right.",
       "ground": {
         "kind": "darkblur"
       },
@@ -1767,7 +1823,7 @@
       "keyLine": "Account, group, campaign. The ads come last. Now save the draft.",
       "needLabel": "Find the place in all five screens",
       "words": {
-        "max": 60,
+        "max": 70,
         "why": "One task and one answer at a time beside the real screen"
       },
       "sources": [
@@ -2102,7 +2158,10 @@
     {
       "id": "C2",
       "chapter": "ch4",
-      "template": "doorway",
+      "template": "audienceBoxes",
+      "ghost": {
+        "type": "choice"
+      },
       "step": {
         "verb": "Try"
       },
@@ -2114,14 +2173,18 @@
         "kind": "dots"
       },
       "instruction": "What makes your audience bigger or smaller?",
-      "lead": "Each box in LinkedIn’s audience step works like a door. Make a change and see who gets in.",
+      "lead": "Press the two plus buttons, one after the other. Watch how many people are in.",
       "labels": {
-        "out": "Left outside",
-        "in": "Your audience",
+        "panel": "Your audience settings",
+        "people": "Who sees the ad",
+        "count": "{n} of {all}",
+        "bigger": "Bigger",
+        "smaller": "Smaller",
+        "stopped": "Out: {box}",
         "or": "or",
         "and": "and"
       },
-      "doors": [
+      "boxes": [
         {
           "name": "Job function",
           "values": [
@@ -2200,31 +2263,29 @@
       "moves": [
         {
           "id": "size",
-          "door": "Company size",
+          "box": "Company size",
           "value": "201 to 500",
-          "label": "Add 201 to 500 to the size door",
-          "done": "201 to 500 added"
+          "label": "201 to 500"
         },
         {
           "id": "software",
           "add": true,
-          "door": "Industry",
+          "box": "Industry",
           "value": "Software",
-          "label": "Add a door for software companies",
-          "done": "Software door added"
+          "label": "Industry: Software"
         }
       ],
       "lines": {
-        "size": "Bigger. The size door now accepts two sizes, and either one is enough.",
-        "software": "Smaller. Now people must pass three doors, so the retailer stays outside.",
-        "size,software": "Smaller. Now people must pass all three doors, so the retailer and the bank stay outside.",
-        "software,size": "Bigger. The size door now accepts two sizes, so a larger software company gets in."
+        "size": "Bigger. The box now takes two sizes, and either one is enough.",
+        "software": "Smaller. There is one more box to match, so the retailer is out.",
+        "size,software": "Smaller. There is one more box to match, so the retailer and the bank are out.",
+        "software,size": "Bigger. The box now takes two sizes, so a larger software company is in."
       },
-      "keyLine": "Another value on a door lets more people in. Another door keeps people out.",
-      "needLabel": "Make both changes first",
+      "keyLine": "More values in a box: more people. More boxes: fewer people.",
+      "needLabel": "Press both plus buttons first",
       "words": {
         "max": 60,
-        "why": "Six short profiles (two words and a number each): the learner watches who moves"
+        "why": "Six short profiles (two words and a number each): the learner watches who is in"
       },
       "sources": [
         "deck s24",
@@ -2373,7 +2434,7 @@
     {
       "id": "C4",
       "chapter": "ch4",
-      "template": "captureWalk",
+      "template": "goneCard",
       "tracking": [],
       "notScored": true,
       "scoreLine": false,
@@ -2386,91 +2447,103 @@
       },
       "minutes": 1,
       "instruction": "Which of these audiences is gone today?",
-      "lead": "You can also use lists of your own. This menu is from an old guide. Click your guess.",
+      "lead": "Four ways to start from people you already know. Click the one that is gone.",
       "ground": {
         "kind": "darkblur"
       },
-      "dead": true,
-      "steps": [
+      "labels": {
+        "here": "Still here",
+        "gone": "Gone",
+        "again": "This one still works. Try another card."
+      },
+      "cards": [
         {
-          "img": "assets/img/m8l8/cm-lists.png",
-          "alt": "The Audiences menu: List upload, Lookalike, Retargeting, Third party, Other.",
-          "w": 1173,
-          "h": 426,
-          "crop": {
-            "x": 9.5,
-            "y": 0,
-            "w": 89,
-            "h": 100
-          },
-          "url": "From an old guide",
-          "task": "One of the marked lines is gone. Which one?",
-          "spots": [
-            {
-              "id": "list",
-              "label": "List upload",
-              "x": 51,
-              "y": 5,
-              "w": 46,
-              "h": 14,
-              "line": "Still here: you upload your own contacts or companies."
-            },
-            {
-              "id": "look",
-              "label": "Lookalike",
-              "x": 51,
-              "y": 20.5,
-              "w": 46,
-              "h": 14,
-              "line": "LinkedIn retired lookalike audiences.",
-              "ok": true
-            },
-            {
-              "id": "ret",
-              "label": "Retargeting",
-              "x": 51,
-              "y": 36,
-              "w": 46,
-              "h": 14,
-              "line": "Still here: people who visited your site or your page."
-            },
-            {
-              "id": "third",
-              "label": "Third party",
-              "x": 51,
-              "y": 52,
-              "w": 46,
-              "h": 14,
-              "line": "Still here: lists from other companies."
-            }
+          "id": "list",
+          "name": "List upload",
+          "text": "You upload your own contacts.",
+          "line": "You upload your own contacts or companies.",
+          "pic": "list",
+          "faces": [
+            "assets/img/m8l8/face-0.jpg",
+            "assets/img/m8l8/face-4.jpg",
+            "assets/img/m8l8/face-7.jpg"
+          ]
+        },
+        {
+          "id": "look",
+          "name": "Lookalike",
+          "text": "New people who look like your customers.",
+          "line": "LinkedIn retired lookalike audiences.",
+          "gone": true,
+          "pic": "like",
+          "faces": [
+            "assets/img/m8l8/face-5.jpg",
+            "assets/img/m8l8/face-0.jpg",
+            "assets/img/m8l8/face-3.jpg",
+            "assets/img/m8l8/face-2.jpg"
+          ]
+        },
+        {
+          "id": "ret",
+          "name": "Retargeting",
+          "text": "People who visited your site.",
+          "line": "People who visited your site or your page.",
+          "pic": "site",
+          "faces": [
+            "assets/img/m8l8/face-1.jpg",
+            "assets/img/m8l8/face-6.jpg"
+          ]
+        },
+        {
+          "id": "third",
+          "name": "Third party",
+          "text": "A list from another company.",
+          "line": "Lists that come from other companies.",
+          "pic": "other",
+          "faces": [
+            "assets/img/m8l8/face-6.jpg",
+            "assets/img/m8l8/face-2.jpg",
+            "assets/img/m8l8/face-1.jpg"
           ]
         }
       ],
+      "titleDone": "Lookalike audiences are gone",
+      "sayDone": "Two newer tools do that job today.",
       "instead": {
-        "title": "Today, instead:",
+        "title": "Today, instead",
         "items": [
           {
             "name": "Predictive audiences",
-            "text": "LinkedIn’s AI looks for people like your list."
+            "text": "LinkedIn’s AI looks for people like your list.",
+            "faces": [
+              "assets/img/m8l8/face-5.jpg",
+              "assets/img/m8l8/face-0.jpg",
+              "assets/img/m8l8/face-3.jpg"
+            ]
           },
           {
             "name": "Audience expansion",
-            "text": "LinkedIn adds similar people to your audience."
+            "text": "LinkedIn adds similar people to your audience.",
+            "faces": [
+              "assets/img/m8l8/face-4.jpg",
+              "assets/img/m8l8/face-7.jpg",
+              "assets/img/m8l8/face-1.jpg"
+            ]
           }
         ]
       },
       "keyLine": "If a guide tells you to build a lookalike, the guide is old.",
-      "needLabel": "Find the line that is gone",
+      "needLabel": "Find the one that is gone",
       "words": {
         "max": 60,
-        "why": "One task beside the real menu"
+        "why": "Four cards with one line each"
       },
       "sources": [
         "deck s25"
       ],
       "coach": {
         "kind": "idea",
-        "tip": "Three of the lines still work. Guess, then look at what replaced the old one.",
+        "tip": "Three of the four still work. Guess, then look at what replaced the old one.",
         "tipDrafted": true
       }
     },
@@ -2537,139 +2610,257 @@
     {
       "id": "C7",
       "chapter": "ch4",
-      "template": "openTable",
+      "template": "draftCheck",
       "tracking": [],
-      "variant": "rows",
+      "notScored": true,
+      "scoreLine": false,
+      "ghost": {
+        "obvious": true
+      },
       "step": {
         "verb": "Compare",
         "icon": "explore"
       },
       "minutes": 4,
-      "instruction": "Compare your seven audiences",
-      "lead": "Open each brief beside your draft. Yours may differ: check that every must has its own box.",
+      "instruction": "Check your seven audiences",
+      "lead": "Open your draft beside this screen. Yours may look different, but the must has to be there.",
       "ground": {
         "kind": "darkblur"
       },
-      "rows": [
+      "briefs": [
         {
-          "id": "d1",
-          "n": "1",
           "name": "AI conference",
-          "count": "See one way to build it",
-          "lines": [
+          "brief": "Guests for a conference about AI",
+          "ask": "Do you ask for AI in the skills?",
+          "boxes": [
             {
-              "lead": "Who:",
-              "text": "AI titles in the US"
+              "name": "Location",
+              "values": [
+                "United States"
+              ]
             },
             {
-              "lead": "And:",
-              "text": "tech industries, AI skills"
+              "name": "Job title",
+              "values": [
+                "AI Engineer",
+                "Head of AI"
+              ]
+            },
+            {
+              "name": "Industry",
+              "values": [
+                "Tech"
+              ]
+            },
+            {
+              "name": "Skills",
+              "values": [
+                "AI"
+              ],
+              "must": true
             }
           ]
         },
         {
-          "id": "d2",
-          "n": "2",
-          "name": "Workshops, Italy",
-          "count": "See one way to build it",
-          "lines": [
+          "name": "Workshops in Italy",
+          "brief": "Firms that must run a workshop by law",
+          "ask": "Did you leave out the small firms?",
+          "boxes": [
             {
-              "lead": "Who:",
-              "text": "owners, HR, legal"
+              "name": "Location",
+              "values": [
+                "Italy"
+              ]
             },
             {
-              "lead": "And:",
-              "text": "companies of 51 people or more"
+              "name": "Job title",
+              "values": [
+                "Owner",
+                "HR Manager"
+              ]
+            },
+            {
+              "name": "Company size",
+              "values": [
+                "51 and above"
+              ],
+              "must": true
             }
           ]
         },
         {
-          "id": "d3",
-          "n": "3",
           "name": "PHP programmer",
-          "count": "See one way to build it",
-          "lines": [
+          "brief": "A programmer, but not from Apple",
+          "ask": "Did you leave out Apple?",
+          "boxes": [
             {
-              "lead": "Who:",
-              "text": "PHP titles, 3 years or more"
+              "name": "Location",
+              "values": [
+                "United States"
+              ]
             },
             {
-              "lead": "Leave out:",
-              "text": "Apple"
+              "name": "Job title",
+              "values": [
+                "PHP Developer"
+              ]
+            },
+            {
+              "name": "Experience",
+              "values": [
+                "3 years or more"
+              ]
+            },
+            {
+              "name": "Company",
+              "values": [
+                "Apple"
+              ],
+              "not": true,
+              "must": true
             }
           ]
         },
         {
-          "id": "d4",
-          "n": "4",
-          "name": "Real estate, Excel",
-          "count": "See one way to build it",
-          "lines": [
+          "name": "Real estate software",
+          "brief": "Salespeople who have to know Excel",
+          "ask": "Is Excel in a box of its own?",
+          "boxes": [
             {
-              "lead": "Who:",
-              "text": "agents and brokers"
+              "name": "Job title",
+              "values": [
+                "Agent",
+                "Broker"
+              ]
             },
             {
-              "lead": "And:",
-              "text": "Excel, in a box of its own"
+              "name": "Industry",
+              "values": [
+                "Real estate"
+              ]
+            },
+            {
+              "name": "Skills",
+              "values": [
+                "Excel"
+              ],
+              "must": true
             }
           ]
         },
         {
-          "id": "d5",
-          "n": "5",
           "name": "Encryption software",
-          "count": "See one way to build it",
-          "lines": [
+          "brief": "Smaller firms that worry about security",
+          "ask": "Did you ask for security, not only for a job?",
+          "boxes": [
             {
-              "lead": "Who:",
-              "text": "IT managers, up to 1,000 people"
+              "name": "Company size",
+              "values": [
+                "Up to 1,000"
+              ]
             },
             {
-              "lead": "And:",
-              "text": "security skills or groups"
+              "name": "Job title",
+              "values": [
+                "IT Manager",
+                "CTO"
+              ]
+            },
+            {
+              "name": "Skills",
+              "values": [
+                "Data security"
+              ],
+              "must": true
             }
           ]
         },
         {
-          "id": "d6",
-          "n": "6",
           "name": "Online MBA",
-          "count": "See one way to build it",
-          "lines": [
+          "brief": "Managers in any industry",
+          "ask": "Did you let LinkedIn add similar people?",
+          "boxes": [
             {
-              "lead": "Who:",
-              "text": "managers, any industry"
+              "name": "Location",
+              "values": [
+                "United States"
+              ]
             },
             {
-              "lead": "And:",
-              "text": "audience expansion on"
+              "name": "Job title",
+              "values": [
+                "Manager",
+                "Team Lead"
+              ]
+            },
+            {
+              "name": "Audience expansion",
+              "values": [
+                "On"
+              ],
+              "must": true
             }
           ]
         },
         {
-          "id": "d7",
-          "n": "7",
           "name": "Career changers",
-          "count": "See one way to build it",
-          "lines": [
+          "brief": "Working people who want to move into tech",
+          "ask": "Do the years keep students out?",
+          "boxes": [
             {
-              "lead": "Who:",
-              "text": "non-technical jobs, 3 to 5 years"
+              "name": "Location",
+              "values": [
+                "England"
+              ]
             },
             {
-              "lead": "Leave out:",
-              "text": "IT, Java, Python"
+              "name": "Job function",
+              "values": [
+                "HR",
+                "Sales"
+              ]
+            },
+            {
+              "name": "Experience",
+              "values": [
+                "3 to 5 years"
+              ],
+              "must": true
+            },
+            {
+              "name": "Job function",
+              "values": [
+                "IT"
+              ],
+              "not": true
             }
           ]
         }
       ],
-      "words": {
-        "max": 130,
-        "why": "The deck’s seven solutions, opened one at a time after the workbook (slides 29 to 43)"
+      "labels": {
+        "list": "The seven briefs",
+        "build": "One way to build it",
+        "must": "The must",
+        "and": "and",
+        "or": "or",
+        "not": "Exclude:",
+        "yes": "Yes, it is there",
+        "fix": "No, I will fix it",
+        "kept": "{n} of {all}",
+        "keptLine": "have the must in your draft",
+        "toFix": "Add the must to",
+        "allMusts": "The seven musts",
+        "endFix": "{n} drafts to fix",
+        "endOne": "One draft to fix",
+        "endAll": "All seven have the must",
+        "sayFix": "Add what is missing now, while the draft is open.",
+        "sayAll": "Nobody gets in without the one thing you need."
       },
-      "ghost": {
-        "obvious": true
+      "keyLine": "Find the must in the brief, and give it a box.",
+      "needLabel": "Check all seven drafts",
+      "words": {
+        "max": 80,
+        "why": "One brief at a time beside the names of the seven"
       },
       "sources": [
         "deck s29",
@@ -2709,11 +2900,11 @@
         "source": "Generated for this lesson (Z-Image Turbo)"
       },
       "instruction": "Who slipped in?",
-      "lead": "The software is for real estate salespeople who use Excel. Click the person it is not for.",
+      "lead": "Your settings let these four people see the ad. One of them should not.",
       "briefs": [
         {
           "name": "real estate",
-          "brief": "The software is for real estate salespeople who use Excel. Click the person it is not for.",
+          "brief": "Real estate salespeople who use Excel.",
           "boxes": [
             {
               "name": "Job title",
@@ -2886,7 +3077,7 @@
         },
         {
           "name": "workshops in Italy",
-          "brief": "By law, firms in Italy with over 50 employees need our workshops. Click the odd one out.",
+          "brief": "Firms in Italy with over 50 employees. By law, they need our workshops.",
           "boxes": [
             {
               "name": "Location",
@@ -3028,7 +3219,7 @@
         },
         {
           "name": "a hard-to-find programmer",
-          "brief": "We want PHP programmers with 3 years or more, but not from Apple. Click the odd one out.",
+          "brief": "PHP programmers with 3 years or more, but not from Apple.",
           "boxes": [
             {
               "name": "Job title",
@@ -3201,7 +3392,7 @@
         },
         {
           "name": "worried small firms",
-          "brief": "The software is for small firms that care about data security. Click the odd one out.",
+          "brief": "Small firms that care about data security.",
           "boxes": [
             {
               "name": "Company size",
@@ -3343,7 +3534,7 @@
         },
         {
           "name": "career changers",
-          "brief": "The course is for working people in England who want a new career. Click the odd one out.",
+          "brief": "Working people in England who want a new career.",
           "boxes": [
             {
               "name": "Location",
@@ -3485,6 +3676,9 @@
         }
       ],
       "labels": {
+        "for": "The ad is for",
+        "find": "Click the person who should not see the ad.",
+        "change": "Choose the change that keeps this person out.",
         "settings": "Your audience settings",
         "round": "Round {i} of {n}",
         "next": "Round {i}: {name}",
@@ -4026,10 +4220,11 @@
           ]
         }
       ],
-      "retry": "The green ones are right. What should the other people do: join, read, answer or follow?",
+      "notThis": "Not this one. Choose again.",
+      "retry": "Green is right, a cross is wrong. What should that person do: join, read, answer or follow?",
       "final": {
         "lead": "All four are right. Each format was made for one job.",
-        "leadShown": "These are the answers. Each format was made for one job."
+        "leadShown": "Green is the right ad, a cross is what you chose. Each format was made for one job."
       },
       "keyLine": "First the job, then the format.",
       "needLabel": "Choose an ad for all four",
@@ -4093,87 +4288,114 @@
     {
       "id": "E0",
       "chapter": "ch6",
-      "template": "openTable",
+      "template": "budgetPanel",
       "tracking": [],
-      "variant": "columns",
+      "notScored": true,
+      "scoreLine": false,
+      "ghost": {
+        "type": "choice"
+      },
       "step": {
         "verb": "Explore"
       },
       "minutes": 2,
       "instruction": "How much, how long, and for what?",
-      "lead": "Three things to set before the bid. Open each one.",
+      "lead": "Choose one in each row, and see what it does to your month.",
       "ground": {
         "kind": "dots"
       },
-      "columns": [
+      "rows": [
         {
-          "id": "b1",
-          "n": "1",
+          "id": "much",
           "name": "How much",
-          "count": "Open",
-          "lines": [
+          "start": "Your budget: for a day, or for everything.",
+          "options": [
             {
-              "lead": "Daily budget:",
-              "text": "the most you spend in a day."
+              "id": "daily",
+              "label": "Daily budget",
+              "line": "The most you spend in a day."
             },
             {
-              "lead": "Total budget:",
-              "text": "the most for the whole campaign."
+              "id": "total",
+              "label": "Total budget",
+              "line": "The most for the whole campaign."
             },
             {
-              "lead": "Both:",
-              "text": "a limit for the day and for the end."
+              "id": "both",
+              "label": "Both",
+              "line": "A limit for the day and for the end."
             }
           ]
         },
         {
-          "id": "b2",
-          "n": "2",
+          "id": "long",
           "name": "How long",
-          "count": "Open",
-          "lines": [
+          "start": "When the ads run.",
+          "options": [
             {
-              "lead": "No end date:",
-              "text": "it runs until you stop it."
+              "id": "open",
+              "label": "No end date",
+              "line": "It runs until you stop it."
             },
             {
-              "lead": "Two dates:",
-              "text": "good for an event."
+              "id": "dates",
+              "label": "Two dates",
+              "line": "Good for an event."
             },
             {
-              "lead": "The group:",
-              "text": "it can hold one budget and dates for all its campaigns."
+              "id": "group",
+              "label": "From the group",
+              "line": "One budget and dates for all its campaigns."
             }
           ]
         },
         {
-          "id": "b3",
-          "n": "3",
+          "id": "pay",
           "name": "What you pay for",
-          "count": "Open",
-          "lines": [
+          "start": "It depends on your objective.",
+          "options": [
             {
-              "lead": "A click:",
-              "text": "when you want visits."
+              "id": "click",
+              "label": "A click",
+              "line": "When you want visits.",
+              "icon": "pointer",
+              "what": "every click"
             },
             {
-              "lead": "1,000 views:",
-              "text": "when you want to be seen."
+              "id": "views",
+              "label": "1,000 views",
+              "line": "When you want to be seen.",
+              "icon": "eye",
+              "what": "every 1,000 views"
             },
             {
-              "lead": "A message sent, or a video watched:",
-              "text": "in those two formats."
+              "id": "sent",
+              "label": "A message or a video",
+              "line": "A message sent, or a video watched.",
+              "icon": "speech",
+              "what": "every message, or every video watched"
             }
           ]
         }
       ],
-      "keyLine": "The smallest budget is $10 a day. In your draft, use a daily budget.",
-      "words": {
-        "max": 120,
-        "why": "The settings of slides 53, 54 and 17, opened one column at a time"
+      "labels": {
+        "month": "What you spend, day by day",
+        "alt": "A bar for each day of the month.",
+        "day": "Limit for a day",
+        "whole": "Limit for the whole campaign",
+        "today": "Today",
+        "monthEnd": "A month later",
+        "open": "It keeps running",
+        "start": "First date",
+        "end": "Last date",
+        "pay": "You pay for"
       },
-      "ghost": {
-        "obvious": true
+      "sayDone": "You can change any of them and look again.",
+      "keyLine": "The smallest budget is $10 a day. In your draft, use a daily budget.",
+      "needLabel": "Choose one in each row",
+      "words": {
+        "max": 80,
+        "why": "The labels of the settings beside one picture"
       },
       "sources": [
         "deck s17",
@@ -4447,7 +4669,7 @@
     {
       "id": "E3",
       "chapter": "ch6",
-      "template": "toneFeed",
+      "template": "toneAds",
       "variant": "cases",
       "scoreTries": 2,
       "step": {
@@ -4465,13 +4687,18 @@
         "source": "Course photo, from DM M4 L1"
       },
       "instruction": "Which ads are too pushy for work?",
-      "lead": "Your reader is between two meetings. Judge all four ads, then press Check.",
+      "lead": "Four ads, one at a time. Your reader is between two meetings.",
       "promoted": "Promoted",
+      "ask": "How does this ad sound at work?",
+      "reader": "assets/img/m8l8/face-4.jpg",
       "says": {
         "good": "Good",
         "pushy": "Too pushy",
-        "right": "Right",
-        "shown": "The answer"
+        "ads": "The four ads",
+        "ad": "Ad {n}",
+        "right": "You were right",
+        "wrong": "Not “{x}”. Read it again.",
+        "shown": "You chose “{x}”. The green one is the answer."
       },
       "cards": [
         {
@@ -4479,7 +4706,10 @@
           "by": "A training company",
           "tone": "a",
           "column": "pushy",
+          "img": "assets/img/m8l8/tone-training.jpg",
+          "at": "50% 40%",
           "text": "Want to become a successful leader? Our course is the only way. Sign up now and become a boss!",
+          "push": "Our course is the only way.",
           "reply": "The only way? No, thanks."
         },
         {
@@ -4487,6 +4717,8 @@
           "by": "A consulting firm",
           "tone": "b",
           "column": "good",
+          "img": "assets/img/m8l8/tone-firm.jpg",
+          "at": "50% 35%",
           "text": "Need expert advice to drive your business forward? Our seasoned consultants are here to help. Let’s talk.",
           "reply": "I need help with that now."
         },
@@ -4495,6 +4727,8 @@
           "by": "A training company",
           "tone": "a",
           "column": "good",
+          "img": "assets/img/m8l8/team.jpg",
+          "at": "50% 40%",
           "text": "Sharpen your leadership skills with our professional training course. Start your journey to success today.",
           "reply": "I know what I would get."
         },
@@ -4503,14 +4737,18 @@
           "by": "A consulting firm",
           "tone": "b",
           "column": "pushy",
+          "img": "assets/img/m8l8/tone-call.jpg",
+          "at": "50% 35%",
           "text": "Running a business without our consulting services? Big mistake! Contact us now, before it’s too late!",
+          "push": "Big mistake!",
           "reply": "Are they threatening me?"
         }
       ],
-      "retry": "The marked ones are right. Read the others again: does the ad offer something, or push?",
+      "retry": "The ones with a cross came back. Does the ad offer something, or push?",
       "final": {
-        "lead": "All four right. At work, shouting sounds desperate.",
-        "leadShown": "These are the answers. At work, shouting sounds desperate."
+        "title": "What your reader says to each ad",
+        "lead": "All four right. At work, shouting sounds desperate. Open each ad again.",
+        "leadShown": "At work, shouting sounds desperate. Open each ad and see the answer."
       },
       "needLabel": "Judge all four ads first",
       "tracking": [
@@ -4530,8 +4768,8 @@
         "obvious": true
       },
       "words": {
-        "max": 110,
-        "why": "Slide 58’s four ads, word for word: the task is to read them"
+        "max": 60,
+        "why": "One of slide 58’s ads at a time, word for word"
       },
       "sources": [
         "deck s57",
@@ -4558,16 +4796,19 @@
       },
       "minutes": 3,
       "instruction": "What happens if you change one thing?",
-      "lead": "Change one thing in Ad B, then run the test.",
+      "lead": "Now the two ads are the same. Change one thing in Ad B, then run the test.",
       "ground": {
         "kind": "darkblur"
       },
       "labels": {
         "a": "Ad A",
         "b": "Ad B",
-        "change": "Change in Ad B",
+        "change": "What do you change in Ad B?",
         "run": "Run the test",
-        "won": "Won"
+        "won": "Won",
+        "changed": "Changed",
+        "because": "This is why",
+        "maybe": "Was it this?"
       },
       "ads": {
         "a": {
@@ -4580,8 +4821,8 @@
         },
         "b": {
           "picture": {
-            "src": "assets/img/m8l8/software.svg",
-            "alt": "A screen of the software."
+            "src": "assets/img/m8l8/software.jpg",
+            "alt": "The software on a laptop."
           },
           "headline": "See all your projects in one place",
           "button": "Try a free demo"
@@ -4614,7 +4855,7 @@
       "keyLine": "Same campaign, same time, one difference.",
       "needLabel": "Run the test with one change, and with two",
       "words": {
-        "max": 60,
+        "max": 65,
         "why": "Two small ads side by side"
       },
       "sources": [
@@ -4630,7 +4871,7 @@
     {
       "id": "E5",
       "chapter": "ch6",
-      "template": "wallQuiz",
+      "template": "shareQuiz",
       "scoreTries": 1,
       "step": {
         "verb": "Choose"
@@ -4641,53 +4882,59 @@
       },
       "instruction": "1,000 messages went out",
       "lead": "A company invited people to its webinar by message ad. Of those who opened it, what share clicked?",
+      "steps": [
+        {
+          "icon": "speech",
+          "n": "1,000",
+          "text": "got the message"
+        },
+        {
+          "icon": "eye",
+          "n": "150",
+          "text": "opened it"
+        },
+        {
+          "icon": "pointer",
+          "n": "30",
+          "text": "clicked"
+        }
+      ],
       "wall": {
-        "cols": 50,
-        "rows": 20,
-        "open": [
-          15,
-          10
-        ],
-        "click": [
-          15,
-          2
-        ],
-        "alt": "A wall of 1,000 squares, one for each message. 150 were opened, and 30 of those were clicked.",
-        "legend": [
-          {
-            "kind": "sent",
-            "text": "1,000 sent"
-          },
-          {
-            "kind": "open",
-            "text": "150 of them opened"
-          },
-          {
-            "kind": "click",
-            "text": "30 of those clicked"
-          }
-        ]
+        "n": 150,
+        "title": "The 150 people who opened it",
+        "alt": "150 small people, one for each person who opened the message. The share you choose is coloured.",
+        "start": "Choose an answer, and see how many of them it is.",
+        "tryLine": "{x} of the people who opened it.",
+        "doneLine": "These are the 30 who clicked: 20%."
       },
       "options": [
         {
           "id": "a",
           "label": "3%",
+          "share": 0.03,
+          "count": "3% is only about 5 people.",
           "feedback": "You divided by all 1,000. Only the 150 who opened it could click."
         },
         {
           "id": "b",
           "label": "15%",
+          "share": 0.15,
+          "count": "15% is about 23 people.",
           "feedback": "That is the share who opened it. The question is who clicked, out of those 150."
         },
         {
           "id": "c",
           "label": "20%",
+          "share": 0.2,
           "correct": true,
+          "count": "",
           "feedback": "30 ÷ 150 = 20%. You counted only the people who opened it."
         },
         {
           "id": "d",
           "label": "50%",
+          "share": 0.5,
+          "count": "50% is 75 people.",
           "feedback": "Half of 150 is 75, and only 30 clicked."
         }
       ],
@@ -4710,7 +4957,7 @@
       "ghost": {
         "obvious": true
       },
-      "taughtBy": "this screen’s wall and its line",
+      "taughtBy": "this screen’s three steps and its picture",
       "sources": [
         "deck s61",
         "deck s62"
@@ -4933,8 +5180,23 @@
         "verb": "Practice"
       },
       "minutes": 3,
+      "pressLabel": "Click one of the marked places on the screen.",
+      "way": [
+        {
+          "name": "LinkedIn: get the tag",
+          "steps": 3
+        },
+        {
+          "name": "Google Tag Manager: put it on your site",
+          "steps": 1
+        },
+        {
+          "name": "LinkedIn: count a lead",
+          "steps": 1
+        }
+      ],
       "instruction": "Put the tag on your site",
-      "lead": "You start in LinkedIn and end in Google Tag Manager. Click the place you need.",
+      "lead": "Five screens, from LinkedIn to your site and back. In each one, only one marked place is right.",
       "ground": {
         "kind": "darkblur"
       },
@@ -4952,29 +5214,29 @@
             {
               "id": "insight",
               "label": "Insight tag",
-              "x": 2.9,
-              "y": 17.3,
-              "w": 41.9,
-              "h": 14.6,
+              "x": 2,
+              "y": 44.1,
+              "w": 32.6,
+              "h": 15.5,
               "line": "One tag counts leads, and remembers who visited your site.",
               "ok": true
             },
             {
               "id": "demo",
               "label": "Website demographics",
-              "x": 2.9,
-              "y": 31.9,
-              "w": 41.9,
-              "h": 14.6,
+              "x": 2,
+              "y": 59.6,
+              "w": 32.6,
+              "h": 15.5,
               "line": "This shows who visited, but only after the tag works."
             },
             {
               "id": "conv",
               "label": "Conversion tracking",
-              "x": 2.9,
-              "y": 46.5,
-              "w": 41.9,
-              "h": 14.6,
+              "x": 2,
+              "y": 75.1,
+              "w": 32.6,
+              "h": 15.5,
               "line": "You come here later. It counts nothing without the tag."
             }
           ]
@@ -4990,28 +5252,28 @@
             {
               "id": "self",
               "label": "I will install the tag myself",
-              "x": 0,
-              "y": 16.1,
-              "w": 100,
-              "h": 26,
+              "x": 1,
+              "y": 17.5,
+              "w": 98,
+              "h": 23,
               "line": "Then you change the code of the site. You have an easier way."
             },
             {
               "id": "dev",
               "label": "I will send the tag to a developer",
-              "x": 0,
-              "y": 42.1,
-              "w": 100,
-              "h": 26,
+              "x": 1,
+              "y": 43.5,
+              "w": 98,
+              "h": 23,
               "line": "Good when somebody else runs the site. This one is yours."
             },
             {
               "id": "gtm",
               "label": "I will use a tag manager",
-              "x": 0,
-              "y": 68.1,
-              "w": 100,
-              "h": 26,
+              "x": 1,
+              "y": 69.5,
+              "w": 98,
+              "h": 23,
               "line": "You use the same tag manager as for the Meta pixel.",
               "ok": true
             }
@@ -5076,9 +5338,9 @@
               "id": "field",
               "label": "Insight Tag ID",
               "x": 4.6,
-              "y": 51.3,
+              "y": 48.8,
               "w": 48.4,
-              "h": 18.3,
+              "h": 20.8,
               "line": "Paste it here. Choose the trigger All Pages, then save and submit.",
               "ok": true
             },
@@ -5126,7 +5388,7 @@
       "keyLine": "One tag on every page. It can take a day to show as active.",
       "needLabel": "Find the place in all five screens",
       "words": {
-        "max": 65,
+        "max": 70,
         "why": "One task and one answer at a time beside the screen"
       },
       "ghost": {
@@ -5264,10 +5526,11 @@
           ]
         }
       ],
-      "retry": "The green ones are right. Look at the other fields again.",
+      "notThis": "Not this one",
+      "retry": "Green is right, a cross is wrong. Choose again in those fields.",
       "final": {
         "lead": "All four are right. On your own site, copy the real address of the page.",
-        "leadShown": "These are the answers. On your own site, copy the real address of the page."
+        "leadShown": "Green is right, a cross is what you chose. On your own site, copy the real address."
       },
       "keyLine": "One page and one meaning of “lead”, on every platform.",
       "needLabel": "Fill all four fields first",
@@ -5738,7 +6001,7 @@
         "verb": "Homework"
       },
       "minutes": 1,
-      "eyebrow": "Home practice · Before Lesson 9",
+      "eyebrow": "Home practice · Before the next lesson",
       "instruction": "Finish your LinkedIn draft at home",
       "steps": [
         "Fill every field of the draft, with two ads. Do not launch it.",
@@ -5747,7 +6010,7 @@
         "Add to it: does LinkedIn belong in your mix? If not, where does the money go?"
       ],
       "line": "Hand in a screenshot of the draft and the paragraph.",
-      "keyLine": "Lesson 9 starts from your draft and your paragraph.",
+      "keyLine": "The next lesson starts from your draft and your paragraph.",
       "image": {
         "src": "assets/img/m8l8/home-practice-page.png",
         "alt": "The home practice page.",
@@ -5853,7 +6116,7 @@
       ],
       "coach": {
         "kind": "hello",
-        "tip": "Keep your draft. Lesson 9 puts it beside Meta and TikTok.",
+        "tip": "Keep your draft. The next lesson puts it beside Meta and TikTok.",
         "tipDrafted": true
       }
     }

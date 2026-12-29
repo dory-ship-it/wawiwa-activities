@@ -1,7 +1,7 @@
 # Lesson card: M8L8 "LinkedIn Ads"
 
 Digital Marketing Specialist, Module 8. Kit 0.3.37, profile dm. Content content/m8l8.json.
-Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card instead of the content.
+Written by tools/lesson-card.mjs (2026-12-29); the next lesson reads this card instead of the content.
 
 ## Chapters and screens
 
@@ -19,18 +19,18 @@ Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card i
 - **Campaign Manager** (photo w2.jpg)
   - W2 opener: Campaign Manager
   - B1 treeSplit: Two audiences: how many campaigns?
-  - B2 explorer.tiles: What counts as a result? [scored 1]
+  - B2 objectiveLab.tiles: What counts as a result? [scored 1]
   - B3 captureWalk: Find your way to a draft
   - B4 decision.figure: What do you check first? [scored 1]
   - WB1 workbookStop: Workbook time · Part 1 of 4
 - **Who sees your ad** (photo w3.jpg)
   - W3 opener: Who sees your ad
   - C1 sortDeck: Which group does each detail belong to? [scored 1]
-  - C2 doorway: What makes your audience bigger or smaller?
+  - C2 audienceBoxes: What makes your audience bigger or smaller?
   - C3 filterFall: How many filters are too many?
-  - C4 captureWalk: Which of these audiences is gone today?
+  - C4 goneCard: Which of these audiences is gone today?
   - WB2 workbookStop: Workbook time · Part 2 of 4
-  - C7 openTable.rows: Compare your seven audiences
+  - C7 draftCheck: Check your seven audiences
   - C5 slippedIn: Who slipped in?
   - C6 decision.rounds: What do you do with this forecast? [scored 4]
 - **The formats** (photo w4.jpg)
@@ -39,12 +39,12 @@ Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card i
   - D2 formFill.cases: Which ad fits each client? [scored 1]
 - **The ad and the bid** (photo w5.jpg)
   - W5 opener: The ad and the bid
-  - E0 openTable.columns: How much, how long, and for what?
+  - E0 budgetPanel: How much, how long, and for what?
   - E1 bidSettings: Who decides what you pay?
   - E2 adParts: What does each part of an ad do?
-  - E3 toneFeed.cases: Which ads are too pushy for work? [scored 1]
+  - E3 toneAds.cases: Which ads are too pushy for work? [scored 1]
   - E4 oneSwitch: What happens if you change one thing?
-  - E5 wallQuiz: 1,000 messages went out [scored 1]
+  - E5 shareQuiz: 1,000 messages went out [scored 1]
   - WB3 workbookStop: Workbook time · Part 3 of 4
 - **Did it work?** (photo w6.jpg)
   - W6 opener: Did it work?
@@ -67,7 +67,7 @@ Written by tools/lesson-card.mjs (2026-12-28); the next lesson reads this card i
 
 ## Interaction mix
 
-opener 6, workbookStop 4, captureWalk 3, video 2, decision.rounds 2, formFill.cases 2, title 1, moduleMap 1, thirdDraft 1, goals 1, worthSlider 1, client.pair 1, turnPair 1, treeSplit 1, explorer.tiles 1, decision.figure 1, sortDeck 1, doorway 1, filterFall 1, openTable.rows 1, slippedIn 1, pageFill 1, openTable.columns 1, bidSettings 1, adParts 1, toneFeed.cases 1, oneSwitch 1, wallQuiz 1, breakDown 1, poll.plain 1, closing.quote 1, homeStop 1, result 1, end 1
+opener 6, workbookStop 4, video 2, captureWalk 2, decision.rounds 2, formFill.cases 2, title 1, moduleMap 1, thirdDraft 1, goals 1, worthSlider 1, client.pair 1, turnPair 1, treeSplit 1, objectiveLab.tiles 1, decision.figure 1, sortDeck 1, audienceBoxes 1, filterFall 1, goneCard 1, draftCheck 1, slippedIn 1, pageFill 1, budgetPanel 1, bidSettings 1, adParts 1, toneAds.cases 1, oneSwitch 1, shareQuiz 1, breakDown 1, poll.plain 1, closing.quote 1, homeStop 1, result 1, end 1
 
 Scored items: 21; pass mark 70.
 

@@ -2,9 +2,9 @@
 // the audience past three marked lines; only the lines carry numbers. Next when nothing is left to run.
 // Content: filters [{ id, name }], levels [100, ...] (height in percent after each press), marks [{ at, value, text }], states [{ from
 // (presses), say, light: steady | slow | off, text }], startOver, keyLine, needLabel. Look: lesson.css, l8-ff.
-import { h } from '../src/util.js?v=9acb0f6f';
-import { stage8, key8, btn8 } from './stage8.js?v=9acb0f6f';
-import { spot } from './hand.js?v=9acb0f6f';
+import { h } from '../src/util.js?v=37ee31f9';
+import { stage8, key8, btn8 } from './stage8.js?v=37ee31f9';
+import { spot } from './hand.js?v=37ee31f9';
 
 export const filterFall = {
   mount(ctx) {

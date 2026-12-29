@@ -1,9 +1,9 @@
 // DM M8 L8's own screen type thirdDraft (O3; follows DM M5 L3's siteGrow, approved there): three campaign drafts on a desk. Two are
 // filled, LinkedIn is an outline; one press fills it with what the learner already has, the next shows where all three go.
 // Content: drafts [{ id, name, lesson, lines [] }], fill, send, plan, sayFilled, saySent, needLabel. Look: lesson.css, l8-td.
-import { h } from '../src/util.js?v=9acb0f6f';
-import { stage8, key8, btn8 } from './stage8.js?v=9acb0f6f';
-import { spot } from './hand.js?v=9acb0f6f';
+import { h } from '../src/util.js?v=37ee31f9';
+import { stage8, key8, btn8 } from './stage8.js?v=37ee31f9';
+import { spot } from './hand.js?v=37ee31f9';
 
 export const thirdDraft = {
   mount(ctx) {
@@ -11,7 +11,7 @@ export const thirdDraft = {
     const last = screen.drafts.length - 1;
     const go = btn8(screen.fill, 'l8-go', { action: 'fill' }), send = btn8(screen.send, 'l8-go', { action: 'send' });
     const cards = screen.drafts.map((d, i) => h('section', { class: 'l8-td-card', dataset: { id: d.id, on: String(i < last) } },
-      h('header', {}, h('small', {}, d.lesson), h('h2', {}, d.name)), h('ul', {}, d.lines.map((l) => h('li', {}, l)))));
+      h('header', {}, h('span', { class: 'l8-td-logo', dataset: { id: d.id }, 'aria-hidden': 'true' }), h('div', {}, h('small', {}, d.lesson), h('h2', {}, d.name))), h('ul', {}, d.lines.map((l) => h('li', {}, l)))));
     cards[last].append(go);
     const plan = h('p', { class: 'l8-td-plan', dataset: { on: 'false' } }, screen.plan);
     const s = stage8(ctx, 'thirdDraft', h('div', { class: 'l8-td', dataset: { interaction: '' } }, h('div', { class: 'l8-td-row' }, cards), h('div', { class: 'l8-td-foot' }, send, plan)), { steps: () => [spot(go)] });
