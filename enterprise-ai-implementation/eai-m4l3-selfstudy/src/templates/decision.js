@@ -37,12 +37,12 @@
 //                     steps: three takeaway cards (any one), then the homework line with Open homework
 //                     (new tab), Download my lesson record and Finish lesson.
 // State is never colour alone: a check or cross mark with a label, the verdict word in the strip.
-import { h, fmt, resolveLink } from '../util.js?v=61166f23';
-import { glyph, icon } from '../icons.js?v=61166f23';
-import { attachTip } from '../tooltip.js?v=61166f23';
-import { letter } from '../tracking/index.js?v=61166f23';
-import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=61166f23';
-import { targetSteps } from '../ghost.js?v=61166f23';
+import { h, fmt, resolveLink } from '../util.js?v=d2f96a4b';
+import { glyph, icon } from '../icons.js?v=d2f96a4b';
+import { attachTip } from '../tooltip.js?v=d2f96a4b';
+import { letter } from '../tracking/index.js?v=d2f96a4b';
+import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=d2f96a4b';
+import { targetSteps } from '../ghost.js?v=d2f96a4b';
 
 const isStage = (screen) => screen.variant === 'single' && screen.stage?.top?.kind === 'character';
 const isCase = (screen) => screen.variant === 'single' && screen.scene === 'stage' && !isStage(screen);

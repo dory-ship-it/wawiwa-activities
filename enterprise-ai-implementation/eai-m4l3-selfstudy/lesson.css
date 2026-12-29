@@ -354,3 +354,8 @@
 .w-stage[data-styles~="clear-roles"] .w-vc-play::after { position: static; margin-left: 4px; }
 .w-stage[data-styles~="clear-roles"] .w-vc-play[data-on="true"] { background: var(--wl-teal-ink); }
 .w-stage[data-styles~="clear-roles"] .w-vc-play[data-on="true"]::after { width: 16px; height: 16px; margin: 0; border: 0; border-radius: 2px; background: var(--wl-white); }
+
+/* the tries line of a scored screen, the head's top right (the kit's own rules, src/scoreline.js) */
+.w-main > .w-score-line { position: absolute; z-index: 5; top: 28px; right: max(64px, calc((100% - 1152px) / 2)); display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0 12px; border-radius: 999px; background: var(--wl-chip-bg); font: 600 16px/1.2 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; pointer-events: none; }
+.w-main > .w-score-line[hidden] { display: none; }
+.w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }

@@ -64,6 +64,10 @@
     "ownTypesSeen": "Noy, 27 Dec 2026 (sameHouse, talk, balloon approved as sketches; the older ones seen 22 and 24 Dec; tower and moments not seen yet)"
   },
   "ui": {
+    "score": {
+      "one": "1 try",
+      "of": "Try {i} of {n}"
+    },
     "buttons": {
       "check": "Check",
       "hint": "Hint",
@@ -1316,7 +1320,7 @@
         "tip": "Ask: will this line still be true after the next prompt?"
       },
       "hint": "Ask: will this line still be true after the next prompt?",
-      "instruction": "Scored: in the specification, or in a prompt?",
+      "instruction": "In the specification, or in a prompt?",
       "context": "Three lines about the request tracker",
       "rules": {
         "label": "Where does each line belong?",
@@ -1871,7 +1875,7 @@
         "tip": "Does the line name a thing to build, or a moment where something goes wrong?"
       },
       "hint": "Does the line name a thing to build, or a moment where something goes wrong?",
-      "instruction": "Scored: does the line name a product, or what goes wrong?",
+      "instruction": "Does the line name a product, or what goes wrong?",
       "styles": [
         "clear-roles"
       ],
@@ -2267,15 +2271,15 @@
       },
       "coach": {
         "kind": "practice",
-        "tip": "Read all the answers before you choose. You get one try."
+        "tip": "Read all the answers before you choose."
       },
-      "hint": "Read all the answers before you choose. You get one try.",
+      "hint": "Read all the answers before you choose.",
       "instruction": "Which one scenario would you keep?",
       "layout": "stage-decision",
       "stage": {
         "top": {
           "kind": "line",
-          "text": "Scored, one try · A room-booking tool. Only one of these three can be built."
+          "text": "A room-booking tool. Only one of these three can be built."
         },
         "bottom": {
           "kind": "options",
@@ -2513,6 +2517,7 @@
       "id": "C2",
       "chapter": "ch2",
       "template": "trackerName",
+      "scoreTries": "each",
       "variant": "rounds",
       "step": {
         "verb": "Choose",
@@ -2524,7 +2529,6 @@
       },
       "hint": "A whole screen, one part of it, or something the user does?",
       "instruction": "View, component or action?",
-      "context": "Scored, one try each",
       "lead": "View: a whole screen. Component: one part of it. Action: what the user does.",
       "roundLine": "Round {n} of {total}.",
       "next": "Next round",
@@ -2895,7 +2899,7 @@
         "flag-clear"
       ],
       "lead": "Click a card to flag it. Click again to undo.",
-      "context": "Scored, two tries · Someone else's page: an inquiry tracker",
+      "context": "Someone else's page: an inquiry tracker",
       "dragHelp": "helpFields",
       "flagLabel": "Rewrite",
       "flags": [
@@ -3462,11 +3466,11 @@
       },
       "coach": {
         "kind": "practice",
-        "tip": "Read all the answers before you choose. You get one try."
+        "tip": "Read all the answers before you choose."
       },
-      "hint": "Read all the answers before you choose. You get one try.",
+      "hint": "Read all the answers before you choose.",
       "instruction": "What do you tell your teammate?",
-      "context": "Scored, one try · A check on the build fails",
+      "context": "A check on the build fails",
       "speaker": {
         "photo": {
           "src": "assets/img/e4-stuck.jpg",
