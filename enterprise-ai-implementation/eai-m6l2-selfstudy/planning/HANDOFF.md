@@ -6,7 +6,7 @@ Lesson: "Operational Stability: Monitoring, Incident Basics & Maintenance". One 
 - STOP 1 passed: Noy approved the plan on 28 Dec 2026, one note, fixed in the plan (O2, see BOARD.md).
 - Built for STOP 2 (28 Dec 2026): the opening (O1 to O4), the six chapter openers, and one working sample of every new structure: O3, C3, C4, B3, D4, D1, D2, B5, E3, D6. Shown to Noy; wait for the OK before STOP 3 work on them.
 - After the OK: the other screens, from tools/frames.mjs. planning/screens-more.mjs already holds the texts of A3, B4, C2 and E5 and the final ORDER (not wired in yet); the looks "phone" and "chat" of `rounds` still have to be drawn.
-- The film A2V: made in "EAI film upgrade\m6l2\film", never in this folder. It never holds the screens.
+- The film A2V is finished (29 Dec 2026, 1:22): "EAI film upgrade\m6l2\film\lesson" holds the film, captions and poster. Shown to Noy in the chat; still to upload to Vimeo and to wire into the lesson.
 
 ## How the lesson is built
 - Every word: planning/build-content.mjs writes content/m6l2.json. Types: templates/m6l2.js (helpers, O3, C3, C4), m6l2b.js (B3, D4, B5, E3), m6l2c.js (D1, rounds, D6). Looks: lesson.css.
