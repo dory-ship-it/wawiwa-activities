@@ -1,5 +1,9 @@
 # Kit changelog
 
+## 0.3.41, 29 Dec 2026: the final score's words are in ui-defaults
+
+1. **result**: `ui.result.finalScore` ("This score is final.") moved from the template to `src/ui-defaults.json`; the kit's own check failed on it in 0.3.40. Skip 0.3.40.
+
 ## 0.3.40, 29 Dec 2026: the score is final, no Start over
 
 Noy, 29 Dec 2026: there should be no option to do the lesson again; "yes, a final score".
