@@ -1,5 +1,9 @@
 # Kit changelog
 
+## 0.3.44, 29 Dec 2026: the coach's "Stuck? Ask me." off the heading
+
+1. **"Stuck? Ask me."** opens in the top bar, right of the robot, not under it: with no small tag above the heading it lay on the heading (EAI M3 L2 O2). In a chapter with very many steps the first step fades out until "Got it".
+
 ## 0.3.43, 29 Dec 2026: one feedback look, a hand that never shows the answer
 
 From the uniformity report (Self-Study Standard, `UNIFORMITY-REPORT.md`, section 5) and Noy's yes on the sketches, 29 Dec 2026.

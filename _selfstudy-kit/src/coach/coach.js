@@ -225,10 +225,14 @@ export function createCoach(stage, content, { zones, review = false, thumb = fal
 
   /* ---- "Stuck? Ask me." and the demo ---- */
   function showHint() {
-    hint.style.left = launcher.offsetLeft + 'px';
+    hint.style.left = launcher.offsetLeft + launcher.offsetWidth + 14 + 'px'; // (kit 0.3.44: in the bar, never on the screen's heading)
     hint.hidden = false;
+    // a chapter with many steps: a step the bubble would lie on fades out whole until the bubble goes
+    const end = hint.getBoundingClientRect().right;
+    for (const s of steps()) s.style.opacity = (s.querySelector('.w-step-disc') || s).getBoundingClientRect().left < end ? '0' : '';
   }
-  function hideHint() { hint.hidden = true; }
+  const steps = () => zones.bar.querySelectorAll('.w-step');
+  function hideHint() { hint.hidden = true; for (const s of steps()) s.style.opacity = ''; }
 
   // the goals screen, once: pulse, the panel opens by itself with one line, closes; then the hint stays.
   // The learner's first key or click ends it at once (the hint stays).

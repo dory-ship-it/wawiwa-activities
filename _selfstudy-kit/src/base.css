@@ -1249,12 +1249,12 @@ a.w-btn { text-decoration: none; }
 .w-coach-privacy { display: flex; align-items: center; gap: 6px; margin: 8px 4px 0; font: 400 12px/1.3 var(--wl-font-label); color: var(--wl-coach-meta); }
 .w-coach-privacy .w-glyph { flex: none; }
 
-/* the first-use hint: under the launcher, its arrow pointing up at it */
-.w-coach-hint { position: absolute; top: 90px; z-index: 10; display: flex; align-items: center; gap: 6px; padding: 2px 4px 2px 16px;
+/* the first-use hint: in the top bar, right of the launcher, its arrow pointing at it (kit 0.3.44: under the bar it lay on the heading) */
+.w-coach-hint { position: absolute; top: 14px; z-index: 10; display: flex; align-items: center; gap: 6px; padding: 2px 4px 2px 16px;
   border: 2px solid var(--wl-turquoise); border-radius: 14px; background: var(--wl-white); box-shadow: var(--wl-card-shadow); }
 .w-coach-hint[hidden] { display: none; }
-.w-coach-hint::before { content: ""; position: absolute; left: 21px; top: -8px; width: 12px; height: 12px; transform: rotate(45deg);
-  border-left: 2px solid var(--wl-turquoise); border-top: 2px solid var(--wl-turquoise); background: var(--wl-white); }
+.w-coach-hint::before { content: ""; position: absolute; left: -8px; top: 50%; width: 12px; height: 12px; transform: translateY(-50%) rotate(45deg);
+  border-left: 2px solid var(--wl-turquoise); border-bottom: 2px solid var(--wl-turquoise); background: var(--wl-white); }
 .w-coach-hint p { margin: 0; font: 600 16px/1.3 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; }
 .w-coach-gotit { min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; font: 700 15px/1.2 var(--wl-font-ui); color: var(--wl-navy);
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
