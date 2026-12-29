@@ -2320,3 +2320,10 @@
 .m-pr-text { padding-top: 8px; padding-bottom: 6px; }/* E0 (Noy, 13 Dec 2026): the room and the panel the same height, side by side, as before the frame */
 .w-main[data-layout="cfoRoom"] > .w-body { align-items: stretch; }
 .w-main[data-layout="cfoRoom"] > .w-body > .w-sheet { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+
+/* the tries line of a scored screen, the head's top right (the kit's own rules, src/scoreline.js) */
+.w-main > .w-score-line { position: absolute; z-index: 5; top: 28px; right: max(64px, calc((100% - 1152px) / 2)); display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0 12px; border-radius: 999px; background: var(--wl-chip-bg); font: 600 16px/1.2 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; pointer-events: none; }
+.w-main > .w-score-line[hidden] { display: none; }
+.w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }
+/* E0: the question panel fills up after an answer, so the line stands closer to its corner, clear of the two lines beside it */
+.w-stage[data-template="cfoRoom"] .w-main > .w-score-line { margin: -12px -18px 0 0; }
