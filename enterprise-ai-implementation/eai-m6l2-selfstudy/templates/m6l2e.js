@@ -1,9 +1,9 @@
 // EAI M6 L2: this lesson's own screen types, part five (Chapters 3 to 6). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=99b14e4a';
-import { cfg } from '../src/config.js?v=99b14e4a';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, pathOf } from './m6l2.js?v=99b14e4a';
-import { copy } from './m6l2d.js?v=99b14e4a';
+import { reducedMotion } from '../src/util.js?v=8dda0acf';
+import { cfg } from '../src/config.js?v=8dda0acf';
+import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, pathOf } from './m6l2.js?v=8dda0acf';
+import { copy } from './m6l2d.js?v=8dda0acf';
 
 /* ---------------------------------------------------------------- C1 stopStory: one story, three places to stop it ---- */
 export const stopStory = base((s, { opt }) => [s.start, opt(s.points.map(() => s.stop))], (ctx) => {
@@ -168,4 +168,10 @@ export const onCall = base((s, { opt }) => [s.name, s.intro, s.label, opt([s.han
     copy: (_, e) => copy(e, text(), S), coach: () => { const l = document.querySelector('.w-coach-launcher'); if (l && l.getAttribute('aria-expanded') !== 'true') l.click(); },
   });
   paint();
+});
+
+/* ---------------------------------------------------------------- A2V caseStory: the case in three sentences, until its film is ready -- */
+export const caseStory = base((s) => [s.lead, s.story, s.soon], (ctx) => {
+  const S = ctx.screen, body = el(`<div class="u u-case"><section class="cs-c u-card"><img src="${esc(S.image.src)}" alt="${esc(S.image.alt)}"><div>${S.story.map((p) => `<p>${esc(p)}</p>`).join('')}</div></section></div>`); stage(ctx, 'caseStory', body);
+  const G = guide(ctx, body); G.say(S.soon); finish(ctx); if (!ctx.revisit) $$(body, '.cs-c p').forEach((e, i) => rise(e, 250 + i * 350));
 });

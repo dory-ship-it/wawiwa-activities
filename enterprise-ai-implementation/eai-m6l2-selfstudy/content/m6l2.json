@@ -589,7 +589,8 @@
     "D6"
    ],
    "inSlice": true,
-   "pauseMarker": null
+   "pauseMarker": null,
+   "minutes": 40
   },
   {
    "id": "ch5",
@@ -637,7 +638,8 @@
     "END"
    ],
    "inSlice": true,
-   "pauseMarker": null
+   "pauseMarker": null,
+   "minutes": 35
   }
  ],
  "screens": [
@@ -1097,10 +1099,10 @@
   {
    "id": "A2V",
    "chapter": "ch1",
-   "template": "video",
+   "template": "caseStory",
    "step": {
-    "verb": "Watch",
-    "icon": "watch"
+    "verb": "Read",
+    "icon": "learn"
    },
    "coach": {
     "kind": "idea",
@@ -1109,29 +1111,40 @@
    "hint": "Was the service down at any moment?",
    "tracking": [],
    "ghost": null,
-   "photo": false,
-   "instruction": "Watch: an answer from Sam",
-   "title": "An answer from Sam",
-   "showTitle": false,
-   "media": {
-    "src": "assets/video/m6l2-answer-from-sam.mp4",
-    "poster": "assets/video/m6l2-answer-from-sam-poster.jpg",
-    "captions": [
-     {
-      "lang": "en",
-      "label": "English",
-      "src": "assets/video/m6l2-answer-from-sam.en.vtt"
-     }
-    ],
-    "duration": 82.77,
-    "length": "1:23",
-    "temp": false,
-    "captionPlaces": []
+   "ground": {
+    "kind": "darkblur"
    },
-   "stops": [],
+   "photo": {
+    "src": "assets/img/film1.jpg",
+    "position": "50% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "centre"
+   },
+   "instruction": "A real case: an answer from Sam",
+   "lead": "April 2025. Read what happened, then go on.",
+   "image": {
+    "src": "assets/img/film-sam.jpg",
+    "alt": "A small robot behind a service desk with the name Sam on it.",
+    "prompt": "a frame of the lesson film (3D scene, no text)",
+    "temp": false,
+    "source": "EAI M6 L2 film, 29 Dec 2026"
+   },
+   "story": [
+    "Users of Cursor, a coding tool, moved to another computer and were logged out. They asked support why.",
+    "Sam answered quickly and politely: one device for each user, and that is the new policy.",
+    "There was no such policy. Sam was a bot, and it made the policy up. Users began to cancel."
+   ],
+   "soon": "This story will also be a short film. It will be here soon.",
+   "words": {
+    "max": 80,
+    "why": "the case in three sentences, until the film is ready"
+   },
    "sources": [
     "M6 L2 deck slides 10, 56"
-   ]
+   ],
+   "presentation": true
   },
   {
    "id": "A3",
@@ -1186,11 +1199,11 @@
    ],
    "sets": [
     {
-     "text": "Users asked why they were logged out. Sam answered at once.",
+     "text": "Users asked why they were logged out. Sam answered quickly.",
      "options": [
       {
        "label": "The service was slow, so the answer came late",
-       "why": "It came at once. The run itself worked."
+       "why": "It came quickly. The run itself worked."
       },
       {
        "label": "The answer was clear and polite, but not true",
@@ -1213,7 +1226,7 @@
       {
        "label": "The service was slow, so the answer came late",
        "correct": false,
-       "feedback": "It came at once. The run itself worked."
+       "feedback": "It came quickly. The run itself worked."
       },
       {
        "label": "The answer was clear and polite, but not true",
@@ -1309,7 +1322,7 @@
        "why": "The run worked. A failed run already rings by itself."
       },
       {
-       "label": "it is about pay, and the team isn’t HR",
+       "label": "it is about pay, and the team isn’t Human Resources",
        "why": "It knows which team is right. The alarm didn’t.",
        "correct": true
       },
@@ -1342,7 +1355,7 @@
      "options": [
       {
        "label": "the answer took longer than usual",
-       "why": "Sam answered at once, and the answer was invented."
+       "why": "Sam answered quickly, and the answer was invented."
       },
       {
        "label": "a user says that the answer is rude",
@@ -1368,7 +1381,7 @@
        "feedback": "The run worked. A failed run already rings by itself."
       },
       {
-       "label": "it is about pay, and the team isn’t HR",
+       "label": "it is about pay, and the team isn’t Human Resources",
        "correct": true,
        "feedback": "It knows which team is right. The alarm didn’t."
       },
@@ -1405,7 +1418,7 @@
       {
        "label": "the answer took longer than usual",
        "correct": false,
-       "feedback": "Sam answered at once, and the answer was invented."
+       "feedback": "Sam answered quickly, and the answer was invented."
       },
       {
        "label": "a user says that the answer is rude",
@@ -1683,7 +1696,7 @@
     {
      "ask": "What was counted?",
      "a": "A person corrected ",
-     "b": "6",
+     "b": "5",
      "why": "“Accurate” is an opinion. A correction is something you can count."
     },
     {
@@ -2142,7 +2155,7 @@
     "place": "left-middle"
    },
    "instruction": "Take four keys away from the agent",
-   "lead": "In October 2026 an agent turned off its own alerts. Click the four keys that let it hide things.",
+   "lead": "In October 2026 OpenAI reported that an agent switched off security alerts. Click the four keys that let it hide things.",
    "kept": "It keeps this one",
    "moreLead": "Good. {n} more to take away.",
    "done": "Now the agent can’t hide what it does.",
@@ -2187,7 +2200,8 @@
     "why": "six short keys"
    },
    "sources": [
-    "M6 L2 deck slides 14, 15"
+    "M6 L2 deck slides 14, 15",
+    "SecurityWeek, October 2026: OpenAI agents silenced security team alerts"
    ]
   },
   {
@@ -2451,9 +2465,9 @@
    "cards": [
     {
      "n": 1,
-     "text": "Every employee can ask it about any other employee’s file",
+     "text": "Everyone can ask it for a colleague’s file. Nobody has yet",
      "column": "hazard",
-     "tag": "Nobody asked yet",
+     "tag": "The door is open",
      "hint": "Did anyone read a file that isn’t theirs?",
      "feedback": {
       "correct": "The door is open, but nobody went in yet. Close it today.",
@@ -2484,13 +2498,13 @@
     },
     {
      "n": 4,
-     "text": "It reads a draft procedure, not the approved one",
+     "text": "It reads a draft procedure. No answer was wrong so far",
      "column": "hazard",
-     "tag": "No wrong answer yet",
+     "tag": "It can still go wrong",
      "hint": "Did it already give a wrong answer?",
      "feedback": {
-      "correct": "The next answer could be wrong. So far, none was.",
-      "wrong": "The next answer could be wrong. So far, none was."
+      "correct": "The next answer could be wrong. Take the draft out today.",
+      "wrong": "The next answer could be wrong. Take the draft out today."
      }
     },
     {
@@ -4303,7 +4317,7 @@
    },
    "instruction": "You roll back. Is the sheet right again?",
    "lead": "At 09:16 version 1.4 moved two pay requests to IT. Guess what a rollback does.",
-   "leadFree": "At 09:16 version 1.4 sent three pay requests to IT. You have two tools.",
+   "leadFree": "Version 1.4 sent three pay requests to IT. You have two tools.",
    "thenLead": {
     "back": "Look at the sheet. Then restore the backup.",
     "roll": "Look at the sheet. Then roll back."
@@ -4330,21 +4344,21 @@
     {
      "id": "R32",
      "text": "Payslip missing",
-     "team": "HR",
+     "team": "Human Resources",
      "time": "Yesterday",
      "moved": true
     },
     {
      "id": "R33",
      "text": "Salary question",
-     "team": "HR",
+     "team": "Human Resources",
      "time": "Yesterday",
      "moved": true
     },
     {
      "id": "R34",
      "text": "Payslip copy",
-     "team": "HR",
+     "team": "Human Resources",
      "time": "09:31",
      "late": true
     }
@@ -4358,7 +4372,7 @@
    ],
    "hit": "You guessed it.",
    "miss": "No, they stay wrong.",
-   "help": "Until 09:16 both rows said HR. Then version 1.4 changed them to IT.",
+   "help": "Until 09:16 both rows said Human Resources. Then version 1.4 changed them to IT.",
    "askFree": "The last backup is from 09:00. What do you use first?",
    "then": {
     "back": "Restore the 09:00 backup",
@@ -4524,7 +4538,7 @@
      "time": "17:45",
      "text": "Managers plan shifts again",
      "state": "full",
-     "ask": "The shifts are back, and managers plan again. Is it over?"
+     "ask": "Managers plan shifts again. Is it over?"
     }
    ],
    "go": "Start the clock",
@@ -4733,7 +4747,7 @@
    "again": "Closed the tab?",
    "minutes": 20,
    "instruction": "Now you run a whole incident",
-   "line": "Open the page and keep it beside this lesson. You read each message on the next screen, and write your step on the page. About 20 minutes.",
+   "line": "Keep the page beside this lesson. Classes use it too: its “card 1” is the first message on the next screen. Read here, write there. About 20 minutes.",
    "openFeedback": "The page is open in a new tab. Your answers stay in this browser until you save them.",
    "sources": [
     "M6 L2 deck slides 32 to 39",
@@ -4773,7 +4787,7 @@
    "lead": "You are in charge today. Read the message, and write your step on the practice page.",
    "moreLead": "A new message. Write your next step, and why.",
    "backLead": "You can read an earlier message again.",
-   "done": "Now fill in the incident log on the practice page. You need it for your homework.",
+   "done": "Now fill in the incident log on the page. You need it for your homework.",
    "window": "Travel requests team",
    "locked": "Not open yet",
    "write": "Write your step on the practice page. Only then open the next message.",
@@ -4786,7 +4800,38 @@
    },
    "next": "I wrote it. Next message",
    "finish": "I wrote it",
-   "point": "Six decisions, and a reason for each one. That is what an incident log holds.",
+   "point": "After the log, the page asks what was missing: to prevent it, to find it, to stop it and to come back.",
+   "log": {
+    "time": "The log",
+    "title": "The log asks how severe it was. A sample scale:",
+    "note": "There is no standard scale. Each company sets its own, before anything happens.",
+    "levels": [
+     [
+      "1",
+      "Critical",
+      "An unapproved action, exposed information, money paid out",
+      "Stop at once. Involve security"
+     ],
+     [
+      "2",
+      "High",
+      "Wrong information reaches many people",
+      "Contain it the same day"
+     ],
+     [
+      "3",
+      "Medium",
+      "Quality dropped, and a person catches it before harm",
+      "Plan a fix this week"
+     ],
+     [
+      "4",
+      "Low",
+      "Wording, design or inconvenience",
+      "Put it on the improvements list"
+     ]
+    ]
+   },
    "messages": [
     {
      "time": "08:40",
@@ -4833,11 +4878,11 @@
    ],
    "need": "Read the six messages",
    "words": {
-    "max": 80,
-    "why": "one message and its question are the material"
+    "max": 95,
+    "why": "one message and its question, then the severity scale"
    },
    "sources": [
-    "M6 L2 deck slides 33 to 38",
+    "M6 L2 deck slides 21, 33 to 38, 41",
     "Class practice: the six cards"
    ]
   },
@@ -4856,7 +4901,7 @@
    "hint": "Your changes and the vendor’s: each one gets a test, and sometimes a new approval.",
    "tracking": [],
    "presentation": true,
-   "instruction": "Test every change",
+   "instruction": "Test every change",
    "number": "6",
    "lead": "Your changes and the vendor’s: each one gets a test, and sometimes a new approval.",
    "points": [],
@@ -5047,7 +5092,7 @@
    "instruction": "Your vendor is closing the tool. What do you save?",
    "lead": "It is June 3, and you have almost six months. Save four copies.",
    "moreLead": "Saved. {n} more.",
-   "testLead": "It is all with you now. Test the new model before you move.",
+   "testLead": "It is all with you now. Test the new tool before you move.",
    "askLead": "Look at the two results. Then decide.",
    "againLead": "Read why. Then choose again.",
    "done": "What is saved only at the vendor disappears with it.",
@@ -5094,8 +5139,8 @@
    "test": "Run the frozen set",
    "setTitle": "The frozen set: 50 requests",
    "models": [
-    "Today’s model",
-    "The new model"
+    "Today’s tool",
+    "The new tool"
    ],
    "scores": [
     47,
@@ -5110,7 +5155,7 @@
    "notYet": "Not yet",
    "point": "Fix what dropped, and switch when the tests pass.",
    "pin": "Then write the exact model version in your file.",
-   "need": "Save four copies and test the new model",
+   "need": "Save four copies and test the new tool",
    "words": {
     "max": 70,
     "why": "an email, four stages and four copies"
@@ -5130,9 +5175,9 @@
    },
    "coach": {
     "kind": "practice",
-    "tip": "At which stage does nobody get a wrong answer?"
+    "tip": "At which stages does nobody get a wrong answer?"
    },
-   "hint": "At which stage does nobody get a wrong answer?",
+   "hint": "At which stages does nobody get a wrong answer?",
    "tracking": [
     {
      "id": "M6L2_E3_1",
@@ -5371,12 +5416,12 @@
      "text": "“I moved two steps in the instructions. Nothing new in there.”",
      "options": [
       {
-       "label": "Run the frozen set, and write it in the log",
+       "label": "Test it, and the process owner signs the log",
        "why": "Small change, small test. The frozen set shows if something else moved.",
        "correct": true
       },
       {
-       "label": "Back to approval first",
+       "label": "A new approval, as in the last lesson",
        "why": "It does the same thing, for the same people. A test is enough."
       },
       {
@@ -5390,11 +5435,11 @@
      "text": "“The finance team loves it. I’m adding them this afternoon.”",
      "options": [
       {
-       "label": "Run the frozen set, and write it in the log",
+       "label": "Test it, and the process owner signs the log",
        "why": "The set tests the answers. It doesn’t ask who may use it."
       },
       {
-       "label": "Back to approval first",
+       "label": "A new approval, as in the last lesson",
        "why": "More people is more risk, even with the same agent.",
        "correct": true
       },
@@ -5409,11 +5454,11 @@
      "text": "“It can now save the trip by itself. It saves us so much time.”",
      "options": [
       {
-       "label": "Run the frozen set, and write it in the log",
+       "label": "Test it, and the process owner signs the log",
        "why": "It will pass, and it will still do something nobody approved."
       },
       {
-       "label": "Back to approval first",
+       "label": "A new approval, as in the last lesson",
        "why": "A new permission is a new decision. Someone has to say yes.",
        "correct": true
       },
@@ -5428,12 +5473,12 @@
      "text": "“We moved to the new model. It’s newer, so it’s better.”",
      "options": [
       {
-       "label": "Run the frozen set, and write it in the log",
-       "why": "Newer isn’t always better for your task. The set will show you.",
+       "label": "Test it, and the process owner signs the log",
+       "why": "The frozen set and a shadow run show if it’s better for your task.",
        "correct": true
       },
       {
-       "label": "Back to approval first",
+       "label": "A new approval, as in the last lesson",
        "why": "It may do the same as before, so first see if it still works."
       },
       {
@@ -5450,12 +5495,12 @@
      "trackingId": "M6L2_E5_1",
      "options": [
       {
-       "label": "Run the frozen set, and write it in the log",
+       "label": "Test it, and the process owner signs the log",
        "correct": true,
        "feedback": "Small change, small test. The frozen set shows if something else moved."
       },
       {
-       "label": "Back to approval first",
+       "label": "A new approval, as in the last lesson",
        "correct": false,
        "feedback": "It does the same thing, for the same people. A test is enough."
       },
@@ -5470,12 +5515,12 @@
      "trackingId": "M6L2_E5_2",
      "options": [
       {
-       "label": "Run the frozen set, and write it in the log",
+       "label": "Test it, and the process owner signs the log",
        "correct": false,
        "feedback": "The set tests the answers. It doesn’t ask who may use it."
       },
       {
-       "label": "Back to approval first",
+       "label": "A new approval, as in the last lesson",
        "correct": true,
        "feedback": "More people is more risk, even with the same agent."
       },
@@ -5490,12 +5535,12 @@
      "trackingId": "M6L2_E5_3",
      "options": [
       {
-       "label": "Run the frozen set, and write it in the log",
+       "label": "Test it, and the process owner signs the log",
        "correct": false,
        "feedback": "It will pass, and it will still do something nobody approved."
       },
       {
-       "label": "Back to approval first",
+       "label": "A new approval, as in the last lesson",
        "correct": true,
        "feedback": "A new permission is a new decision. Someone has to say yes."
       },
@@ -5510,12 +5555,12 @@
      "trackingId": "M6L2_E5_4",
      "options": [
       {
-       "label": "Run the frozen set, and write it in the log",
+       "label": "Test it, and the process owner signs the log",
        "correct": true,
-       "feedback": "Newer isn’t always better for your task. The set will show you."
+       "feedback": "The frozen set and a shadow run show if it’s better for your task."
       },
       {
-       "label": "Back to approval first",
+       "label": "A new approval, as in the last lesson",
        "correct": false,
        "feedback": "It may do the same as before, so first see if it still works."
       },
@@ -5573,7 +5618,7 @@
     "source": "New, made for this lesson; originals in planning/img",
     "place": "left-middle"
    },
-   "instruction": "July 8: someone changed the model. When do you test?",
+   "instruction": "July 8: the vendor changed the model. When do you test?",
    "lead": "The regular checks are in the calendar already. Click the day of your test.",
    "againLead": "Click another day.",
    "done": "Regular checks are one thing. A test after a change is another.",
@@ -5745,7 +5790,7 @@
    "rows": [
     {
      "name": "Owners",
-     "text": "Owner: the operations manager. Stops it: the desk team lead. Deputy: the on-call IT manager",
+     "text": "Owner: the operations manager. Stops it: the desk team lead. Deputy: the IT manager",
      "about": "This part has names, not limits or steps."
     },
     {
@@ -5788,7 +5833,7 @@
     {
      "text": "The desk team lead doesn’t answer. Who else may stop it?",
      "at": 0,
-     "why": "The deputy may: the on-call IT manager."
+     "why": "The deputy may: the IT manager."
     },
     {
      "text": "11 of 40 were corrected this week. Do you stop it?",
@@ -6040,8 +6085,8 @@
    "minutes": 18,
    "presentation": true,
    "instruction": "Write the file for your agent",
-   "line": "Start with the four parts someone needs in an emergency: owners, thresholds, stop and fallback, backup. The other four are for home. About 18 minutes.",
-   "openFeedback": "It is the same page, below the incident. Use your three numbers from Chapter 2.",
+   "line": "Start with the four parts someone needs in an emergency: owners, thresholds, stop and fallback, backup. The other four are for home. Then save the page as a PDF. About 18 minutes.",
+   "openFeedback": "It is the same page, below the incident. Use your three numbers from “Numbers that act”.",
    "sources": [
     "M6 L2 deck slides 49, 51",
     "Class practice page eai-m6l2-class"
@@ -6133,7 +6178,7 @@
     {
      "ask": "“Am I allowed to turn it off, or do I have to wait for someone?”",
      "add": "Who may stop it, and the deputy",
-     "example": "The desk team lead, or the on-call IT manager."
+     "example": "The desk team lead, or the IT manager."
     },
     {
      "ask": "“It’s off. A new request just came in. Who takes it, and where?”",
@@ -6172,9 +6217,9 @@
    },
    "coach": {
     "kind": "own",
-    "tip": "Start with what is missing. You have the two PDFs already."
+    "tip": "Start with the parts that are still empty."
    },
-   "hint": "Start with what is missing. You have the two PDFs already.",
+   "hint": "Start with the parts that are still empty.",
    "tracking": [],
    "ghost": {
     "type": "open",

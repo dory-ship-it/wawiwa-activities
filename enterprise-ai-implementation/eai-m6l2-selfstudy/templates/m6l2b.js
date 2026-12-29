@@ -1,7 +1,7 @@
 // EAI M6 L2: this lesson's own screen types, part two (Chapters 2, 4 and 5). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=99b14e4a';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, wait, guide, acts, b, state, place, rise, pop, abc, pathOf } from './m6l2.js?v=99b14e4a';
+import { reducedMotion } from '../src/util.js?v=8dda0acf';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, wait, guide, acts, b, state, place, rise, pop, abc, pathOf } from './m6l2.js?v=8dda0acf';
 
 const shake = (e) => { if (e && !reducedMotion()) e.animate([{ transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 280 }); };
 const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200"><rect x="4" y="10.500" width="16" height="10.500" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500"/></svg>';
@@ -15,7 +15,7 @@ export const twoLines = base((s) => [s.axis, s.lines.map((l) => l.name), s.weeks
   const body = el(`<div class="u u-lines"><section class="tl-c u-card"><p class="tl-y">${esc(S.axis)}</p><div class="tl-g">${[0, 5, 10, 15, 20].map((n) => `<i data-css="top:${FLOOR - n * PX}px"><b>${n}</b></i>`).join('')}<ol>${W.map((w) => `<li><div class="tl-b"><b></b></div><span>${esc(w.name)}</span></li>`).join('')}</ol></div>${S.lines.map((l, i) => `<div class="tl-l" data-l="${i}"><button type="button" role="slider" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="${MAX}" aria-label="${esc(l.name)}" data-l="${i}">${ic('chevron-right', 20)}<span></span></button></div>`).join('')}${S.lines.map((l, i) => `<div class="tl-k" data-l="${i}" data-css="top:${FLOOR - l.at * PX}px" hidden><span>${esc(l.set)}</span></div>`).join('')}<div class="tl-o" hidden></div></section></div>`); place(body); stage(ctx, 'twoLines', body);
   const G = guide(ctx, body), L = $$(body, '.tl-l'), H = $$(body, '.tl-l button'), B = $$(body, '.tl-b'), box = $(body, '.tl-c'), moved = (i) => st.v[i] < MAX;
   const line = (i) => { const v = st.v[i]; L[i].style.top = `${FLOOR - (i === 0 && !moved(0) ? REST : v) * PX}px`; L[i].dataset.set = String(moved(i)); $(H[i], 'span').textContent = moved(i) ? fmt(S.lines[i].above, { n: v }) : S.lines[i].name; H[i].setAttribute('aria-valuenow', v); H[i].setAttribute('aria-valuetext', $(H[i], 'span').textContent); };
-  const bar = (i, v, on) => { B[i].style.height = `${v * PX}px`; B[i].dataset.on = String(on); $(B[i], 'b').textContent = on ? v : ''; const [a, s] = st.v; B[i].dataset.k = st.p === 'one' && on ? 'stop' : v > s ? 'stop' : v > a ? 'alert' : ''; };
+  const bar = (i, v, on) => { B[i].style.height = `${v * PX}px`; B[i].dataset.on = String(on); $(B[i], 'b').textContent = on ? v : ''; const [a, s] = st.p === 'company' ? S.lines.map((l) => l.at) : st.v; B[i].dataset.k = st.p === 'one' && on ? 'stop' : v > s ? 'stop' : v > a ? 'alert' : ''; };
   const verdict = () => { const [a, s] = st.v, top = Math.max(...W.map((w) => w.v)); return a < S.normal ? S.said.early : a >= top ? S.said.never : a >= W[W.length - 2].v ? S.said.late : s < W[W.length - 2].v ? S.said.soon : s >= top ? S.said.open : S.said.good; };
   const paint = (fresh) => {
     body.dataset.p = st.p; L.forEach((_, i) => line(i)); const ran = st.p !== 'set', one = st.p === 'one';

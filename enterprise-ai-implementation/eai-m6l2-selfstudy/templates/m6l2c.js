@@ -1,8 +1,8 @@
 // EAI M6 L2: this lesson's own screen types, part three (Chapter 4, and the scored rounds). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion, resolveLink } from '../src/util.js?v=99b14e4a';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, guide, acts, b, state, place, rise, pop, abc, PATH } from './m6l2.js?v=99b14e4a';
-import { BELL } from './m6l2d.js?v=99b14e4a';
+import { reducedMotion, resolveLink } from '../src/util.js?v=8dda0acf';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, guide, acts, b, state, place, rise, pop, abc, PATH } from './m6l2.js?v=8dda0acf';
+import { BELL } from './m6l2d.js?v=8dda0acf';
 
 const ROBOT = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3.500" fill="currentColor"/><path d="M12 8V4M1.800 12v4M22.200 12v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3.200" r="1.900" fill="currentColor"/><circle class="e" cx="9" cy="13.500" r="1.700"/><circle class="e" cx="15" cy="13.500" r="1.700"/></svg>';
 
@@ -69,17 +69,18 @@ export const rounds = base((s, { opt }) => [s.sets[0].text, opt(s.sets[0].option
 /* ---------------------------------------------------------------- D6 morning: six messages, one at a time -------------- */
 // the learner writes each step on the practice page; the next message opens only then. No answer is ever shown here
 export const morning = base((s) => [s.window, s.messages[0].text, s.messages[0].ask], (ctx) => {
-  const S = ctx.screen, Q = S.messages, last = Q.length - 1, [st, save] = state(ctx, { i: 0, max: 0, end: false }, { i: 0, max: last, end: true }); if (ctx.revisit) st.i = 0;
+  const S = ctx.screen, Q = [...S.messages, S.log], last = Q.length - 2, [st, save] = state(ctx, { i: 0, max: 0, end: false }, { i: 0, max: last + 1, end: true }); if (ctx.revisit) st.i = 0;
   const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200"><rect x="4" y="10.500" width="16" height="10.500" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500"/></svg>';
   const body = el(`<div class="u u-morning" data-open="${!!st.open}"><ol class="mo-r"></ol><section class="mo-w u-card"><header><i></i><i></i><i></i><h2>${esc(S.window)}</h2><a class="mo-p" href="${esc(resolveLink(ctx.content, S.page.href))}" target="_blank" rel="noopener noreferrer">${esc(S.page.label)}${ic('external-link', 20)}</a></header><div class="mo-m" aria-live="polite"></div></section></div>`); stage(ctx, 'morning', body); const G = guide(ctx, body);
   const paint = (fresh) => {
     const m = Q[st.i];
     $(body, '.mo-r').innerHTML = Q.map((q, i) => `<li>${i > st.max ? `<div>${LOCK}<span class="w-sr-only">${esc(S.locked)}</span></div>` : b('go', i, `${esc(q.time)}${i < st.max || st.end ? TICK : ''}`, '', { on: i === st.i })}</li>`).join('');
-    $(body, '.mo-m').innerHTML = `<div class="mo-b">${m.img ? `<img src="${esc(m.img)}" alt="">` : `<i>${ic(m.icon, 34)}</i>`}<div><small>${esc(m.time)} · ${esc(m.from)}</small><p>${esc(m.text)}</p></div></div><p class="mo-q">${esc(m.ask)}</p>`;
-    if (fresh) { rise($(body, '.mo-b')); rise($(body, '.mo-q'), 350); }
+    // the seventh entry: before the learner fills in the log, the scale it asks for
+    $(body, '.mo-m').innerHTML = m.levels ? `<table class="mo-l"><caption>${esc(m.title)}</caption><tbody>${m.levels.map(([n, name, what, act]) => `<tr><th scope="row"><b>${esc(n)}</b>${esc(name)}</th><td>${esc(what)}</td><td>${esc(act)}</td></tr>`).join('')}</tbody></table><p class="mo-n">${esc(m.note)}</p>` : `<div class="mo-b">${m.img ? `<img src="${esc(m.img)}" alt="">` : `<i>${ic(m.icon, 34)}</i>`}<div><small>${esc(m.time)} · ${esc(m.from)}</small><p>${esc(m.text)}</p></div></div><p class="mo-q">${esc(m.ask)}</p>`;
+    if (fresh && m.levels) $$(body, '.mo-l tr').forEach((e, i) => rise(e, i * 220)); else if (fresh) { rise($(body, '.mo-b')); rise($(body, '.mo-q'), 350); }
     if (st.end) { G.say(S.point, 'yes'); G.end(S.done); return; }
     if (st.i < st.max) { G.now(S.backLead, G.say(S.back, '', [fmt(S.toLast, { t: Q[st.max].time }), () => { st.i = st.max; save(); paint(true); }])); return; }
-    G.now(st.i ? S.moreLead : S.lead, G.say(st.i === last ? S.writeLast : S.write, '', [st.i === last ? S.finish : S.next, () => { if (ctx.revisit) return; if (st.i === last) st.end = true; else { st.i += 1; st.max = st.i; } save(); paint(!st.end); $(G.strip, 'button')?.focus({ preventScroll: true }); }]) && (st.open || st.i ? $(G.strip, 'button') : $(body, '.mo-p')));
+    G.now(st.i ? S.moreLead : S.lead, G.say(st.i === last ? S.writeLast : S.write, '', [st.i === last ? S.finish : S.next, () => { if (ctx.revisit) return; if (st.i === last) st.end = true; st.i += 1; st.max = st.i; save(); paint(true); $(G.strip, 'button')?.focus({ preventScroll: true }); }]) && (st.open || st.i ? $(G.strip, 'button') : $(body, '.mo-p')));
   };
   $(body, '.mo-p').addEventListener('click', () => { st.open = true; body.dataset.open = 'true'; if (!ctx.revisit) save(); });
   acts(body, { go: (v) => { st.i = +v; if (!ctx.revisit) save(); paint(true); $$(body, '.mo-r li')[+v].firstChild.focus({ preventScroll: true }); } });

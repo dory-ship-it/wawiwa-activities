@@ -1,9 +1,9 @@
 // EAI M6 L2: this lesson's own screen types (plan approved by Noy, 28 Dec 2026; planning/BOARD.md).
 // The shared way of working is M6 L1's: at every moment one line says what to do now (guide), the strip at the foot says what happened.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=99b14e4a';
-import { frame } from '../src/templates/stage.js?v=99b14e4a';
-import { icon } from '../src/icons.js?v=99b14e4a';
+import { h, reducedMotion } from '../src/util.js?v=8dda0acf';
+import { frame } from '../src/templates/stage.js?v=8dda0acf';
+import { icon } from '../src/icons.js?v=8dda0acf';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -57,11 +57,11 @@ Status: Noy approved the plan on 28 Dec 2026 with one note, in: O2 is the full s
 - **WB2** workbookStop (model: kit) | Write the file for your agent | ground: dots
 - **F3** coach in the partner’s seat (model: EAI M6 L1 F1 (committee)) | Can a colleague stop your agent without you? | ground: darkblur, ch6 | personal path: weak and strong forms
 - **HS** homeStop (model: kit) | Close your Module 6 file | ground: dots
-- **R1** result (model: kit) | You got 25 of 29 right | ground: darkblur, ch6
+- **R1** result (model: kit) | You got 21 of 25 right | ground: darkblur, ch6
 - **END** end (model: kit) | end | ground: cover
 
 ## Score
-29 points, pass 70, one attempt.
+25 points, pass 70, one attempt.
 
 ## Personal path
 Yes, one, silent. Checkpoint after B4: 9 separate items (A3 one, A4 three, B4 five). Variants only on unscored C3, D3, E3, F3.
