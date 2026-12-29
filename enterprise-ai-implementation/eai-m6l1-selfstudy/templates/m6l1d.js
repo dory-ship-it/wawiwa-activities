@@ -1,8 +1,8 @@
 // EAI M6 L1: this lesson's own screen types, part four (Chapters 4 and 5). Helpers and the shared way of working are in m6l1.js.
 // Every word comes from content/m6l1.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=7fa3c08c';
-import { dragDrop } from '../src/drag.js?v=7fa3c08c';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, photoLayer, pathOf } from './m6l1.js?v=7fa3c08c';
+import { reducedMotion } from '../src/util.js?v=44cfca03';
+import { dragDrop } from '../src/drag.js?v=44cfca03';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, photoLayer, pathOf } from './m6l1.js?v=44cfca03';
 
 /* ---------------------------------------------------------------- D1 vendorDocs: a question, a document, does it answer? (not scored) --- */
 export const vendorDocs = base((s, { opt }) => [s.docs[0].ask, s.docs[0].doc, s.docs[0].say, opt([s.yes, s.no])], (ctx) => {
@@ -102,7 +102,7 @@ export const threeMaps = base((s) => [s.maps.map((m) => m.name)], (ctx) => {
 /* ---------------------------------------------------------------- E6 sendBack: flag four lines of a card (scored, two Checks) ---------- */
 export const sendBack = base((s, { opt }) => [s.title, opt(s.lines.map((l) => [l.name, l.text]))], (ctx) => {
   const S = ctx.screen, L = S.lines, bad = L.map((l, i) => (l.fix ? i : -1)).filter((i) => i >= 0), N = bad.length, [st, save] = state(ctx, { on: [], lock: [], back: [], n: 0, fin: 0, own: [] }, { fin: 1, own: bad, n: 1 });
-  const body = el(`<div class="u u-back"><aside class="sb-p"><img src="${esc(S.pic)}" alt=""><div aria-hidden="true"><b>${esc(S.flagged)}</b><p></p></div></aside><section class="sb-c"><h2>${esc(S.title)}</h2><ul></ul></section></div>`); stage(ctx, 'sendBack', body); const G = guide(ctx, body), U = $(body, 'ul'); let had = -1;
+  const body = el(`<div class="u u-back"><aside class="sb-p"><h2 id="sb-t">${esc(S.title)}</h2><img src="${esc(S.pic)}" alt=""><div aria-hidden="true"><b>${esc(S.flagged)}</b><p></p></div></aside><section class="sb-c" aria-labelledby="sb-t"><ul></ul></section></div>`); stage(ctx, 'sendBack', body); const G = guide(ctx, body), U = $(body, 'ul'); let had = -1;
   // four places beside the card: every line that goes back fills one
   const slots = () => { const on = st.fin ? bad.map((i) => st.own.includes(i)).sort((x, y) => y - x) : bad.map((_, k) => k < st.on.length), n = on.filter(Boolean).length; $(body, '.sb-p p').innerHTML = on.map((x, k) => `<i data-on="${x}" data-lock="${!!st.fin || k < st.lock.length}">${x && (st.fin || k < st.lock.length) ? TICK : ic('flag', 26)}</i>`).join(''); if (had >= 0 && n > had) pop($$(body, '.sb-p i')[n - 1]); had = n; };
   const paint = (msg) => {
