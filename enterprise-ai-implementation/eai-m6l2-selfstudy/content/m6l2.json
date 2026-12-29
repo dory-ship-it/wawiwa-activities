@@ -5790,27 +5790,27 @@
    "rows": [
     {
      "name": "Owners",
-     "text": "Owner: the operations manager. Stops it: the desk team lead. Deputy: the IT manager",
+     "text": "Owner: operations manager. Stops it: desk team lead. Deputy: IT manager",
      "about": "This part has names, not limits or steps."
     },
     {
      "name": "Metrics",
-     "text": "Failed runs a day. Corrections out of 40 a week. Actions without approval",
+     "text": "Failed runs a day. Corrections out of 40. Actions without approval",
      "about": "This part says what you count."
     },
     {
      "name": "Thresholds",
-     "text": "Corrections: alert above 8, stop above 15. One action without approval: stop at once",
+     "text": "Corrections: alert above 8, stop above 15. No approval: stop at once",
      "about": "This part has the two lines."
     },
     {
      "name": "Stop and fallback",
-     "text": "A flag stops only the recommendation. Full stop: turn off the trigger. Then a form, and people",
+     "text": "Full stop: turn off the trigger. New requests go to a form, and to people",
      "about": "This part says how to stop, and where the work goes."
     },
     {
      "name": "Backup",
-     "text": "Every night. May lose up to 24 hours, back within 4. Restore last tried: December 3",
+     "text": "Every night. May lose 24 hours, back within 4. Last restore: December 3",
      "about": "This part is about lost data and time."
     },
     {
@@ -5820,12 +5820,12 @@
     },
     {
      "name": "Changes",
-     "text": "New permission: approval again. New model: the frozen set and a shadow run",
+     "text": "New permission: approval. New model: the frozen set and a shadow run",
      "about": "This part is about changes you plan."
     },
     {
      "name": "Review",
-     "text": "Weekly: 20 requests. Monthly: metrics and cost. Quarterly: the frozen set",
+     "text": "Weekly: 20 requests. Monthly: the cost. Quarterly: the frozen set",
      "about": "This part has the regular checks."
     }
    ],

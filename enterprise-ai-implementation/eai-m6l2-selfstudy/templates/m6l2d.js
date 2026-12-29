@@ -1,7 +1,7 @@
 // EAI M6 L2: this lesson's own screen types, part four (Chapters 1 and 2). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=8dda0acf';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, later, guide, acts, b, state, rise, pop, abc } from './m6l2.js?v=8dda0acf';
+import { reducedMotion } from '../src/util.js?v=fe1bf25e';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, later, guide, acts, b, state, rise, pop, abc } from './m6l2.js?v=fe1bf25e';
 
 export const BELL = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a4 4 0 0 1 4 4v1.200c6 1.800 10 7 10 13.800v7l4 6v2H6v-2l4-6v-7c0-6.800 4-12 10-13.800V9a4 4 0 0 1 4-4z" fill="currentColor"/><path d="M18.500 41h11a5.500 5.500 0 0 1-11 0z" fill="currentColor"/></svg>';
 

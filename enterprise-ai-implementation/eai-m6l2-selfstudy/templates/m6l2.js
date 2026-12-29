@@ -1,9 +1,9 @@
 // EAI M6 L2: this lesson's own screen types (plan approved by Noy, 28 Dec 2026; planning/BOARD.md).
 // The shared way of working is M6 L1's: at every moment one line says what to do now (guide), the strip at the foot says what happened.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=8dda0acf';
-import { frame } from '../src/templates/stage.js?v=8dda0acf';
-import { icon } from '../src/icons.js?v=8dda0acf';
+import { h, reducedMotion } from '../src/util.js?v=fe1bf25e';
+import { frame } from '../src/templates/stage.js?v=fe1bf25e';
+import { icon } from '../src/icons.js?v=fe1bf25e';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -27,14 +27,15 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 function guide(ctx, body) {
   let live = null, first = true, hand = null;
   // a thing to drag: { carry: element, to: (point) => point }; the hand stops before any place, so it never shows an answer
-  const steps = () => (live?.carry ? (live.carry.isConnected ? [{ point: () => mid(live.carry), carry: live.carry, hold: 200 }, { point: () => live.to(mid(live.carry)), sweep: true, slow: true, hold: 500 }] : []) : !live?.isConnected ? [] : live.matches('button, a, input, textarea') ? [{ el: live, tap: () => {}, hold: 700 }]
+  // { over: element, y } = along the middle of it, not its lower edge (the calendar has its legend there)
+  const steps = () => (live?.over ? (live.over.isConnected ? [{ point: () => mid(live.over, 0.06, live.y), sweep: true, hold: 60 }, { point: () => mid(live.over, 0.94, live.y), sweep: true, slow: true, hold: 500 }] : []) : live?.carry ? (live.carry.isConnected ? [{ point: () => mid(live.carry), carry: live.carry, hold: 200 }, { point: () => live.to(mid(live.carry)), sweep: true, slow: true, hold: 500 }] : []) : !live?.isConnected ? [] : live.matches('button, a, input, textarea') ? [{ el: live, tap: () => {}, hold: 700 }]
     : [{ point: () => mid(live, 0.06, 1), sweep: true, hold: 60 }, { point: () => mid(live, 0.94, 1), sweep: true, slow: true, hold: 500 }]);
   const showHand = () => { if (hand || ctx.revisit) return; hand = ctx.ghost({ type: 'open', steps, restore: () => {} }); $(ctx.zones.main, '.w-head-tools')?.append(hand.button); };
   const noHand = () => { hand?.cancel(); hand?.button.remove(); hand = null; };
   const strip = h('div', { class: 'u-res', 'aria-live': 'polite', dataset: { on: 'false' } }); body.append(strip); body.tabIndex = -1;
   // a button that was just redrawn never leaves the keyboard nowhere
   body.addEventListener('click', () => setTimeout(() => { if (body.isConnected && (!document.activeElement || document.activeElement === document.body)) body.focus({ preventScroll: true }); }, 0));
-  const lead = (t, done) => { const p = $(ctx.zones.main, '.w-head-action'); if (!p) return; if (p.textContent !== t) { p.textContent = t; if (!first && !reducedMotion()) p.animate([{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' }); } p.dataset.done = String(!!done); };
+  const lead = (t, done) => { const p = $(ctx.zones.main, '.w-head-action'); if (!p) return; if (p.textContent !== t) { p.textContent = t; if (!first && !reducedMotion()) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' }); } p.dataset.done = String(!!done); };
   return {
     now(text, on = null) { lead(text, false); if (ctx.revisit) return; live = on; if (live) showHand(); if (hand) hand.button.disabled = !live; first = false; ctx.need(ctx.screen.need); },
     wait(text) { live = null; if (hand) hand.button.disabled = true; lead(text, false); first = false; },

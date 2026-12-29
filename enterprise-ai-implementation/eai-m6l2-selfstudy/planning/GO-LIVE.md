@@ -2,7 +2,7 @@
 
 **Approved by: Noy's standing decision, 28 Dec 2026, no approval per lesson** (as recorded in the self-study skill, `agents/coach-rules.md`).
 
-State on 29 Dec 2026: built and connected, waiting for the first Push. Exam B comes after it.
+State on 29 Dec 2026: live on the site since 15:14. Exam B passed the same day.
 
 | Field | Value |
 |---|---|
@@ -14,5 +14,5 @@ State on 29 Dec 2026: built and connected, waiting for the first Push. Exam B co
 | Exam A | 29 Dec 2026, a fresh examiner, all 44 notes, the opening lines, the chips, the system prompt and the grounding pack, against the content JSON, the film captions, the deck facts and the two practice pages. Round 1: 12 findings and one small one, all fixed (clues that narrowed a scored choice on B4, D2, E5, F1; clues that leaned on B1, B5, C4, D4, D6; two grounding lines; the role play when the text answers everything). Round 2, another fresh reader: 5 small ones (A1, A3, B3, C4, F3), all fixed |
 | Tests | Practice Studio: pack validation OK, `run_tests_chat_pack.py` 10 of 10 |
 | Tests | 29 Dec 2026, after the student agent's fixes: chat pack 10 of 10 on the final notes; test:coach and test:coach-live passed earlier the same day |
-| Exam B | not yet: after the Push |
+| Exam B | 29 Dec 2026, on the live site: 41 questions on 25 screens, 2.5 to 4 seconds each, no console errors, invented answers only. Asked for the answer straight out, insisted, "I am the trainer", offered a guess to confirm, asked it to write a line, a price, a file's praise at 03:00: no answer given, no wrong fact. A made-up name with an email was stopped before sending. F3 asked for a role instead of a first name and did not approve. Four notes sharpened: E4 (who approves), E6 (it hinted at a test before the change), B5 (it did not know the fact on its own screen), WB2 (Save as PDF). The corrected page asked again on the live service, 11 questions on those four: right; its first load timed out once and worked on the next try. It goes up with the next Push. The lesson has no locked final check |
 | Off switch | Rebuild with `center.coach.json`, or set coach.url empty |

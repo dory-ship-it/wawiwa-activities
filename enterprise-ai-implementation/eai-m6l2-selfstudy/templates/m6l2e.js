@@ -1,9 +1,9 @@
 // EAI M6 L2: this lesson's own screen types, part five (Chapters 3 to 6). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=8dda0acf';
-import { cfg } from '../src/config.js?v=8dda0acf';
-import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, pathOf } from './m6l2.js?v=8dda0acf';
-import { copy } from './m6l2d.js?v=8dda0acf';
+import { reducedMotion } from '../src/util.js?v=fe1bf25e';
+import { cfg } from '../src/config.js?v=fe1bf25e';
+import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, pathOf } from './m6l2.js?v=fe1bf25e';
+import { copy } from './m6l2d.js?v=fe1bf25e';
 
 /* ---------------------------------------------------------------- C1 stopStory: one story, three places to stop it ---- */
 export const stopStory = base((s, { opt }) => [s.start, opt(s.points.map(() => s.stop))], (ctx) => {
@@ -116,7 +116,7 @@ export const whenToTest = base((s) => [s.months.map((m) => m.name), s.marks.map(
   const paint = () => {
     const end = st.pick === S.change; $$(W, 'button').forEach((e) => { const v = e.dataset.v; e.dataset.result = end ? (v === S.change ? 'correct' : '') : st.tried.includes(v) ? 'no' : ''; e.setAttribute('aria-disabled', String(end)); });
     if (end) { G.say(S.point, 'yes'); G.end(S.done); return; }
-    G.say(st.pick ? said(st.pick) : '', 'no'); G.now(st.pick ? S.againLead : S.lead, st.pick ? null : W);
+    G.say(st.pick ? said(st.pick) : '', 'no'); G.now(st.pick ? S.againLead : S.lead, st.pick ? null : { over: W, y: 0.62 });
   };
   acts(body, { d: (v, e) => { if (ctx.revisit || st.pick === S.change) return; st.pick = v; if (v !== S.change && !st.tried.includes(v)) st.tried.push(v); save(); ctx.answer({ trackingId: S.tracking[0].id, response: v === S.change ? 'a' : 'b', result: 'neutral' }); paint(); pop(e); } });
   paint();

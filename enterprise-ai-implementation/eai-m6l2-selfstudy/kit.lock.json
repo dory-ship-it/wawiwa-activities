@@ -1,6 +1,6 @@
 {
  "$comment": "Written by npm run kit:sync. Every file below is a copy of _selfstudy-kit: never edit it here (npm run check fails).",
- "kit": "0.3.37",
+ "kit": "0.3.38",
  "profile": "eai",
  "files": {
   "assets/covers/eai.jpg": "f4aaae213445",
@@ -60,7 +60,7 @@
   "src/templates/handoff.js": "627a2a097e76",
   "src/templates/highlight.js": "365b02a1a8fb",
   "src/templates/input.js": "4daf25aff176",
-  "src/templates/intro.js": "b28ea5cfe194",
+  "src/templates/intro.js": "394fc6af211f",
   "src/templates/openTable.js": "7dc73199cfd1",
   "src/templates/podcastStage.js": "ad51b60a994d",
   "src/templates/result.js": "64a94b431d3f",
