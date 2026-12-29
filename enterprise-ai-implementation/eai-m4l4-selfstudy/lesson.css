@@ -443,7 +443,6 @@
 .au-do[data-demo="true"] textarea { height: 300px; }
 .rq-lines:not(:has(li[data-on="true"])) { display: none; } .rq-box:not(:has(li[data-on="true"])) .rq-in { margin-top: 0; }
 /* every scored screen says so, and how many tries it gives, in one place */
-.w-main :has(> .u-tries) { position: relative; } .w-main .u-tries { position: absolute; right: 0; top: 10px; margin: 0; font: 700 17px/1.2 var(--wl-font-ui); color: var(--wl-text-2); } .w-stage[data-ground="darkblur"] .u-tries { color: var(--wl-white); }
 /* the student agent's round, 27 Dec 2026 */
 .pk-paper { margin-top: 0; padding: 7px 34px 3px; } .w-main:has(.u-pick) .u-fb { margin-top: -7px; }
 .u .pk-key { display: flex; gap: 30px; margin: 0; padding: 5px 4px 2px 52px; border-top: 1px solid var(--wl-line-strong); font: 400 17px/1.2 var(--wl-font-ui); color: var(--wl-ink); }
@@ -455,3 +454,8 @@
 /* Noy, 27 Dec 2026: the reason beside the action (O3, B4) */
 .sv-card > p { margin: 2px 0 0; min-height: 54px; } .sv-win { gap: 10px; padding: 14px 24px 14px; }
 .u-real { height: 410px; } .re-card { height: 226px; padding: 8px 40px 4px; } .re-note { top: 238px; height: 172px; padding-top: 10px; } .u .re-s { margin: 2px 0 3px; font-size: 29px; } .re-q { font: 600 21px/1.25 var(--wl-font-ui); margin-bottom: 9px !important; } .re-peek { margin-bottom: 3px !important; } .re-peek:empty, .re-q:empty { display: none; } .re-more { min-height: 40px; } .re-more:empty { display: none; }
+
+/* the tries line of a scored screen, the head's top right (the kit's own rules, src/scoreline.js) */
+.w-main > .w-score-line { position: absolute; z-index: 5; top: 28px; right: max(64px, calc((100% - 1152px) / 2)); display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0 12px; border-radius: 999px; background: var(--wl-chip-bg); font: 600 16px/1.2 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; pointer-events: none; }
+.w-main > .w-score-line[hidden] { display: none; }
+.w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }

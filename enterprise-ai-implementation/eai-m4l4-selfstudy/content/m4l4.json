@@ -64,6 +64,10 @@
     }
   },
   "ui": {
+    "score": {
+      "one": "1 try",
+      "of": "Try {i} of {n}"
+    },
     "buttons": {
       "check": "Check",
       "hint": "Hint",
@@ -1356,7 +1360,7 @@
       },
       "hint": "Ask: is it how it looks, how the task goes, or whether we need it at all?",
       "instruction": "Which layer is the complaint about?",
-      "band": "Drag each complaint to its layer. It counts in your score, with two tries.",
+      "band": "Drag each complaint to its layer.",
       "columns": [
         {
           "id": "look",
@@ -1537,6 +1541,7 @@
       "id": "A4",
       "chapter": "ch1",
       "template": "wordPin",
+      "scoreTries": "each",
       "variant": "rounds",
       "step": {
         "verb": "Choose",
@@ -1552,7 +1557,6 @@
       },
       "hint": "Ask what the colleague could not do: find, compare, or take it all in.",
       "instruction": "What is wrong with this screen?",
-      "scoreNote": "Counts in your score. One try for each complaint.",
       "lead": "Read what a colleague says, then click the word that names the problem.",
       "question": "Choose one word",
       "options": [
@@ -1717,6 +1721,7 @@
       "id": "B2",
       "chapter": "ch2",
       "template": "windowPick",
+      "scoreTries": 1,
       "step": {
         "verb": "Choose",
         "icon": "pointer"
@@ -1731,7 +1736,6 @@
       },
       "hint": "Think of the person who just typed it. What do they need now?",
       "instruction": "The request already exists. What should the tool do?",
-      "scoreNote": "Counts in your score. One try.",
       "lead": "A colleague typed it again, added the note \"Needs a long cable\" and pressed Save. Click the best result.",
       "typed": "Projector for the meeting room",
       "note": "Needs a long cable",
@@ -2305,6 +2309,7 @@
       "id": "C3",
       "chapter": "ch3",
       "template": "slipGap",
+      "scoreTries": "each",
       "variant": "rounds",
       "step": {
         "verb": "Choose",
@@ -2320,7 +2325,6 @@
       },
       "hint": "Read the request without the empty line. What would the tool do that you did not want?",
       "instruction": "What is missing from this request?",
-      "scoreNote": "Counts in your score. One try for each request.",
       "lead": "One line is missing. Choose it from the four on the right.",
       "head": "Message to the AI",
       "count": "Request {n} of {total}",
@@ -2428,6 +2432,7 @@
       "id": "C4",
       "chapter": "ch3",
       "template": "reportPick",
+      "scoreTries": 2,
       "step": {
         "verb": "Choose",
         "icon": "pointer"
@@ -2449,9 +2454,6 @@
       },
       "hint": "Take the worst first, then stay on the one thing the tool is for.",
       "instruction": "Which three problems do you fix first?",
-      "scoreNote": "Counts in your score. Two tries.",
-      "scoreLeft": "Counts in your score. One try left.",
-      "scoreDone": "Counts in your score.",
       "lead": "You have one afternoon. The tracker has one job: add a request, then see it in the list. Click three rows.",
       "count": "{n} of {total} chosen",
       "pick": 3,
@@ -2688,6 +2690,7 @@
       "id": "C6",
       "chapter": "ch3",
       "template": "cardBox",
+      "scoreTries": 1,
       "step": {
         "verb": "Choose",
         "icon": "pointer"
@@ -2710,7 +2713,6 @@
       "hint": "Each card checks one thing. Which one would find this problem?",
       "instruction": "Which audit would find this problem?",
       "lead": "Read the message, then click the card that would find the problem.",
-      "scoredLead": "This one counts in your score, and you have one try.",
       "endLead": "You answered all three. You can open the other prompts too, or press Next.",
       "libTitle": "Your eight audit prompts",
       "libLead": "Click a name to read or copy its prompt, or press Next. Use User flow first and Final polish last.",
@@ -2882,8 +2884,6 @@
       "need": "Answer all three questions",
       "countLine": "Question {n} of {total}",
       "chose": "You chose {card}.",
-      "notCounted": "Practice, try until you find it",
-      "counted": "Counts in your score, one try",
       "words": {
         "max": 170,
         "why": "the drawn card shows its full audit prompt, for the learner to copy"
@@ -3063,6 +3063,7 @@
       "id": "D2",
       "chapter": "ch4",
       "template": "dressApp",
+      "scoreTries": 2,
       "variant": "cases",
       "step": {
         "verb": "Match",
@@ -3078,9 +3079,6 @@
       },
       "hint": "Start with the one next step. Only one button on a screen gets that look.",
       "instruction": "Which look does each button get?",
-      "scoreNote": "Counts in your score. Two tries.",
-      "scoreLeft": "Counts in your score. One try left.",
-      "scoreDone": "Counts in your score.",
       "lead": "First click a look in the top row. Then click the button below that should get it.",
       "railLabel": "The four looks",
       "pickFirst": "Choose a look in the top row first. Then click this button.",
@@ -3188,7 +3186,7 @@
       "stage": {
         "top": {
           "kind": "line",
-          "text": "It looks right, and the site lets you download it. (Practice: not in your score.)"
+          "text": "It looks right, and the site lets you download it."
         },
         "bottom": {
           "kind": "options",
@@ -3323,6 +3321,7 @@
       "id": "E2",
       "chapter": "ch5",
       "template": "turnApp",
+      "scoreTries": 2,
       "step": {
         "verb": "Mark",
         "icon": "flag"
@@ -3344,9 +3343,6 @@
       },
       "hint": "You do not need Arabic. Look at where each part starts and which way it points.",
       "instruction": "Which parts of this screen still face the wrong way?",
-      "scoreNote": "Counts in your score. Two tries.",
-      "scoreLeft": "Counts in your score. One try left.",
-      "scoreDone": "Counts in your score.",
       "lead": "Arabic reads from right to left. Click the four parts that did not turn.",
       "options": [
         {
@@ -3497,6 +3493,7 @@
       "id": "E4",
       "chapter": "ch5",
       "template": "firstDay",
+      "scoreTries": "first",
       "step": {
         "verb": "Choose",
         "icon": "pointer"
@@ -3518,7 +3515,6 @@
       },
       "hint": "Think of the empty screen in the film. What did it say?",
       "instruction": "What should an empty list show a new colleague?",
-      "scoreNote": "Your first answer counts in your score.",
       "lead": "Choose the words for the empty screen, then see how your colleague reacts.",
       "person": {
         "src": "assets/img/e4-colleague.jpg",
@@ -4086,7 +4082,7 @@
       },
       "hint": "Tell me what you fix first. I will ask, you decide.",
       "instruction": "Are you sure about your three fixes?",
-      "lead": "Think of your note, and answer the four questions. There is no score.",
+      "lead": "Think of your note, and answer the four questions.",
       "coachText": "Not sure about one of them? Talk it through.",
       "button": "Ask the coach",
       "allYes": "Four times yes. Your note is ready, press Next.",

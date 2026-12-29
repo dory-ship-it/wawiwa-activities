@@ -14,10 +14,10 @@
 //   coachAsks   F3  the coach as the partner                      packHome   F4  the way to the home practice
 //   cycleLine   F5  the five steps on the learner's own page   firstDay   E4  write the empty screen, a colleague reacts (scored)
 // Every word comes from content/m4l4.json. The product (the tracker) has its own look: Roboto, green, warm white.
-import { icon } from '../src/icons.js?v=8121f21b';
-import { h, reducedMotion } from '../src/util.js?v=8121f21b';
-import { frame } from '../src/templates/stage.js?v=8121f21b';
-import { checkButton } from '../src/templates/decision.js?v=8121f21b';
+import { icon } from '../src/icons.js?v=f352a601';
+import { h, reducedMotion } from '../src/util.js?v=f352a601';
+import { frame } from '../src/templates/stage.js?v=f352a601';
+import { checkButton } from '../src/templates/decision.js?v=f352a601';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -35,10 +35,8 @@ const base = (words, mount) => ({ scene: () => 'focus', ground, words: (s, tools
 function stage(ctx, name, body, { fb = false, dock = null } = {}) {
   const band = fb ? h('div', { class: 'w-float w-frame-fb u-fb' }, ctx.zones.band) : null;
   if (band) band.hidden = true;
-  const tries = ctx.screen.scoreNote ? h('p', { class: 'u-tries' }, ctx.screen.scoreNote) : null;
   const f = frame(ctx, name, { kind: 'stage', head: { action: ctx.screen.lead }, body, feedback: band, extra: dock ? h('div', { class: 'w-check-dock' }, dock) : [] });
-  if (tries) ctx.zones.main.querySelector('.w-head-action')?.after(tries);
-  return { ...f, say: (o) => { band.hidden = false; ctx.zones.setFeedback(o); }, left: (fin) => { if (tries) tries.textContent = fin ? ctx.screen.scoreDone : ctx.screen.scoreLeft; } };
+  return { ...f, say: (o) => { band.hidden = false; ctx.zones.setFeedback(o); } };
 }
 const verdictOf = (ctx, ok) => (ok ? ctx.ui.feedback.correctPrefix : ctx.ui.feedback.wrongPrefix);
 // the thing to press: it carries the only turquoise glow on the screen until the first press, and the hand shows it on every screen (INT-08)
@@ -369,16 +367,17 @@ export const reportPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) =>
     st.checks += 1; st.ok = ok; const last = isFin(), miss = D.find((d) => !d.correct && st.on.includes(d.id));
     if (last) { ctx.answer({ trackingId: S.tracking[0].id, response: st.on.map((id) => D.findIndex((d) => d.id === id)).sort().map((i) => String.fromCharCode(97 + i)).join(','), result: ok ? 'correct' : 'wrong' }); }
     if (!last) st.on = st.on.filter((x) => right.includes(x));
-    ctx.flags.set('st', { ...st }); paint(ok ? 'correct' : last ? 'shown' : 'retry', hit, miss);
+    ctx.flags.set('st', { ...st }); if (!last) ctx.secondTry(); paint(ok ? 'correct' : last ? 'shown' : 'retry', hit, miss);
   }, S.whyCheck);
   const f = stage(ctx, 'reportPick', body, { fb: true, dock: check });
+  if (!ctx.revisit && st.checks === 1 && !st.ok) queueMicrotask(() => ctx.secondTry()); // (back in the middle of the second try)
   $$(body, 'button.pk-row').forEach((b) => b.addEventListener('click', () => {
     if (isFin()) return; const id = b.dataset.id;
     if (st.on.includes(id)) st.on = st.on.filter((x) => x !== id); else if (st.on.length < S.pick) st.on = [...st.on, id]; else return;
     ctx.flags.set('st', { ...st }); paint();
   }));
   function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', hit = 0, miss = D.find((d) => !d.correct && st.on.includes(d.id))) {
-    const fin = isFin(); if (st.checks) f.left(fin); body.dataset.fin = String(fin);
+    const fin = isFin(); body.dataset.fin = String(fin);
     $$(body, 'button.pk-row').forEach((b) => { const r = right.includes(b.dataset.id); b.dataset.result = !fin ? '' : r ? 'correct' : st.on.includes(b.dataset.id) ? 'wrong' : 'off'; $(b, '.pk-ok').innerHTML = fin && !r ? I.cross : I.tick; b.setAttribute('aria-pressed', String(st.on.includes(b.dataset.id))); b.setAttribute('aria-disabled', String(fin || (!st.on.includes(b.dataset.id) && st.on.length >= S.pick))); });
     $(body, '.pk-c').textContent = fin ? '' : fmt(S.count, { n: st.on.length, total: S.pick });
     check.disabled = st.on.length !== S.pick; check.hidden = fin;
@@ -414,9 +413,9 @@ export const cardBox = base((s, { opt }) => [s.lead, s.from, s.practice[0].q, op
     out = id; note = ''; missed = []; paint();
   };
   function paint() {
-    const lib = st.k >= Q.length, q = Q[Math.min(st.k, Q.length - 1)];
+    const lib = st.k >= Q.length, q = Q[Math.min(st.k, Q.length - 1)]; ctx.scoreOf(q.scored && !st.lib ? S.tracking[0].id : null); // (only the last question is scored)
     const left = el(`<div class="bx-left"><div class="bx-q"><span>${esc(S.from)}</span><b>${esc(q.q)}</b></div></div>`);
-    if (!st.lib) left.prepend(el(`<p class="bx-n">${esc(fmt(S.countLine, { n: Math.min(st.k + 1, Q.length), total: Q.length }))}<em data-c="${!!q.scored}">${esc(q.scored ? S.counted : S.notCounted)}</em></p>`));
+    if (!st.lib) left.prepend(el(`<p class="bx-n">${esc(fmt(S.countLine, { n: Math.min(st.k + 1, Q.length), total: Q.length }))}</p>`));
     if (st.lib) {
       left.replaceChildren(el(`<b class="bx-all">${esc(S.all)}</b>`), h('div', { class: 'bx-tabs', role: 'group', 'aria-label': S.all }, C.map((c) => h('button', { type: 'button', dataset: { id: c.id }, 'aria-pressed': String(c.id === out), onclick: () => { out = c.id; paint(); } }, c.name))));
       body.replaceChildren(left, card(C.find((c) => c.id === out)));
@@ -429,7 +428,7 @@ export const cardBox = base((s, { opt }) => [s.lead, s.from, s.practice[0].q, op
       body.replaceChildren(left, card(C.find((c) => c.id === out)));
       body.dataset.mode = 'open'; setLead(ctx, S.endLead); finish(ctx); return;
     }
-    setLead(ctx, q.scored ? S.scoredLead : S.lead);
+    setLead(ctx, S.lead);
     if (out) {
       left.append(el(`<p class="u-fbline" data-result="correct"><b>${esc(S.rightCard)}.</b> ${esc(q.right)}</p>`), h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'nextQ' }, onclick: () => { st.k += 1; out = null; note = ''; save(); paint(); } }, S.next));
       body.replaceChildren(left, card(C.find((c) => c.id === out))); body.dataset.mode = 'open'; ctx.need(S.need); return;
@@ -719,12 +718,13 @@ export const dressApp = base((s, { opt }) => [s.lead, s.formTitle, opt([s.looks.
     const bad = B.filter((b) => st.on[b.id] !== b.column), n = B.length - bad.length;
     st.checks += 1; st.ok = !bad.length;
     if (isFin()) { ctx.answer({ trackingId: S.tracking[0].id, response: B.map((b) => `${b.id}.${st.on[b.id]}`).join(','), result: st.ok ? 'correct' : 'wrong' }); st.bad = bad.map((b) => b.id); B.forEach((b) => { st.on[b.id] = b.column; }); } else bad.forEach((b) => delete st.on[b.id]);
-    ctx.flags.set('st', { ...st, on: { ...st.on } }); paint(st.ok ? 'correct' : isFin() ? 'shown' : 'retry', n);
+    ctx.flags.set('st', { ...st, on: { ...st.on } }); if (!isFin()) ctx.secondTry(); paint(st.ok ? 'correct' : isFin() ? 'shown' : 'retry', n);
   }, S.whyCheck);
   const app = h('div', { class: 'ds-app' }, h('p', { class: 'rt-h' }, S.formTitle), h('p', { class: 'ds-sum' }, S.formText), h('div', { class: 'ds-row' }, btns));
   const f = stage(ctx, 'dressApp', h('div', { class: 'u u-dress' }, h('div', { class: 'ds-rail', role: 'group', 'aria-label': S.railLabel }, rail), app), { fb: true, dock: check });
+  if (!ctx.revisit && st.checks === 1 && !st.ok) queueMicrotask(() => ctx.secondTry()); // (back in the middle of the second try)
   function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', n = 0) {
-    const fin = isFin(), used = Object.values(st.on); if (st.checks) f.left(fin);
+    const fin = isFin(), used = Object.values(st.on);
     rail.forEach((r) => { r.setAttribute('aria-pressed', String(r.dataset.id === pick)); r.dataset.used = String(used.includes(r.dataset.id)); r.setAttribute('aria-disabled', String(fin)); });
     btns.forEach((b) => { const v = st.on[b.dataset.id] || ''; b.dataset.v = v; b.dataset.ready = String(!!pick && !fin); if (fin && st.bad?.includes(b.dataset.id)) b.dataset.tag = S.right; b.setAttribute('aria-disabled', String(fin || (!pick && !v))); b.setAttribute('aria-label', `${b.textContent}${v ? `, ${V.find((x) => x.id === v).name}` : ''}`); });
     check.disabled = used.length !== B.length; check.hidden = fin;
@@ -753,13 +753,14 @@ export const turnApp = base((s, { opt }) => [s.lead, opt(s.options.map((o) => o.
     st.checks += 1; st.ok = hit === right.length; const fin = isFin(), miss = D.find((d) => !d.correct && st.on.includes(d.id));
     if (fin) ctx.answer({ trackingId: S.tracking[0].id, response: st.on.map((id) => D.findIndex((d) => d.id === id)).sort().map((i) => String.fromCharCode(97 + i)).join(','), result: st.ok ? 'correct' : 'wrong' });
     else st.on = st.on.filter((x) => right.includes(x));
-    ctx.flags.set('st', { ...st }); paint(st.ok ? 'correct' : fin ? 'shown' : 'retry', hit, miss);
+    ctx.flags.set('st', { ...st }); if (!fin) ctx.secondTry(); paint(st.ok ? 'correct' : fin ? 'shown' : 'retry', hit, miss);
   }, S.whyCheck);
   const f = stage(ctx, 'turnApp', body, { fb: true, dock: check });
+  if (!ctx.revisit && st.checks === 1 && !st.ok) queueMicrotask(() => ctx.secondTry()); // (back in the middle of the second try)
   const spots = $$(body, '.tn-s');
   spots.forEach((b) => b.addEventListener('click', () => { if (isFin()) return; const id = b.dataset.id; if (st.on.includes(id)) st.on = st.on.filter((x) => x !== id); else if (st.on.length < right.length) st.on = [...st.on, id]; else return; ctx.flags.set('st', { ...st }); paint(); }));
   function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', n = 0, miss = null) {
-    const fin = isFin(); if (st.checks) f.left(fin); body.dataset.fin = String(fin);
+    const fin = isFin(); body.dataset.fin = String(fin);
     spots.forEach((b) => { const id = b.dataset.id, on = st.on.includes(id); b.setAttribute('aria-pressed', String(on)); b.dataset.result = !fin ? '' : right.includes(id) ? 'correct' : on ? 'wrong' : 'off'; b.setAttribute('aria-disabled', String(fin || (!on && st.on.length >= right.length))); });
     check.disabled = st.on.length !== right.length; check.hidden = fin;
     if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: what === 'shown' && miss ? miss.off : fmt(S.feedback[what], { n, why: miss?.stay || '' }) }); else $(ctx.zones.main, '.u-fb').hidden = true;
