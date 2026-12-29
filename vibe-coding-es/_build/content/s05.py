@@ -11,7 +11,7 @@ Matriz: [pega tu tabla con acción, rol y alcance]. Todo lo que no aparece queda
 
 Regla adicional: un [rol] puede [acción] un [registro] solo si [condición].
 
-Aplica cada regla en los datos o en el servidor, no solo ocultando botones. Incluye la búsqueda, los archivos y la exportación.
+Aplica cada regla en los datos o en el servidor, no solo ocultando botones. Incluye la búsqueda, los archivos y la exportación, si ya existen. No agregues funciones nuevas.
 
 Al terminar dime qué cambió, dónde se aplica cada regla y qué no pudiste verificar.'''
 P_AUDITA = '''Audita los permisos de esta app. No cambies nada.
