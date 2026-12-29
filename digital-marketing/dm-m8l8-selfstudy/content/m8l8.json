@@ -4358,7 +4358,7 @@
               "id": "click",
               "label": "A click",
               "line": "When you want visits.",
-              "icon": "pointer",
+              "icon": "external-link",
               "what": "every click"
             },
             {
@@ -4894,7 +4894,7 @@
           "text": "opened it"
         },
         {
-          "icon": "pointer",
+          "icon": "external-link",
           "n": "30",
           "text": "clicked"
         }

@@ -5,10 +5,9 @@
 // A step may show only part of its capture (`crop` { x, y, w, h } in percent), and every place is at least 44 px high and wide.
 // Content: steps [{ img, alt, w, h, url, task, done, spots [{ id, label, x, y, w, h (percent), ok, line }] }], next, stepLabel, way [{ name, steps }],
 // pressLabel, keyLine, needLabel. Look: lesson.css, l8-cw. Not scored.
-import { h } from '../src/util.js?v=37ee31f9';
-import { glyph } from '../src/icons.js?v=37ee31f9';
-import { stage8, key8, btn8 } from './stage8.js?v=37ee31f9';
-import { spot } from './hand.js?v=37ee31f9';
+import { h } from '../src/util.js?v=e6908a2f';
+import { stage8, key8, btn8 } from './stage8.js?v=e6908a2f';
+import { spot } from './hand.js?v=e6908a2f';
 
 export const captureWalk = {
   mount(ctx) {
@@ -16,7 +15,7 @@ export const captureWalk = {
     let i = ctx.revisit ? last : 0, ok = false;
     const img = h('div', { class: 'l8-cw-img', role: 'img' }), view = h('div', { class: 'l8-cw-view' }), url = h('span', {});
     const count = h('small', {}), task = h('h2', { tabindex: '-1' }), say = h('p', { class: 'l8-cw-say', 'aria-live': 'polite' }), next = btn8(screen.next || '', 'l8-go', { action: 'nextStep' });
-    const press = h('p', { class: 'l8-cw-press' }, glyph('g-hand', { size: 26 }), screen.pressLabel);
+    const press = h('p', { class: 'l8-cw-press' }, screen.pressLabel);
     const way = screen.way ? h('ol', { class: 'l8-cw-way' }, screen.way.map((w) => h('li', {}, w.name))) : null;
     const key = key8(screen.keyLine);
     const el = h('div', { class: 'l8-cw', dataset: { way: String(!!way) } }, way, h('div', { class: 'l8-cw-win' }, h('div', { class: 'l8-cw-bar', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), url), h('div', { class: 'l8-cw-mat' }, view)), h('section', { class: 'l8-cw-card' }, count, task, press, say, next), key);

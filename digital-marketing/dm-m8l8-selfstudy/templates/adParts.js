@@ -2,9 +2,9 @@
 // clicks each part on the ad itself; it lights up and its job opens beside it. Next when all five were opened.
 // Content: ad { by, tag, intro, img, alt, over, headline, description, button }, parts [{ id, name, job, tip }], first, keyLine, needLabel.
 // Look: lesson.css, l8-ap. Not scored.
-import { h } from '../src/util.js?v=37ee31f9';
-import { stage8, key8, btn8 } from './stage8.js?v=37ee31f9';
-import { spot } from './hand.js?v=37ee31f9';
+import { h } from '../src/util.js?v=e6908a2f';
+import { stage8, key8, btn8 } from './stage8.js?v=e6908a2f';
+import { spot } from './hand.js?v=e6908a2f';
 
 export const adParts = {
   mount(ctx) {

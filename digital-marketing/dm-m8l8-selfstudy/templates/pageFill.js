@@ -3,8 +3,8 @@
 // with one line on what it is for. Once all are placed, any ad can be read again. Not scored.
 // Content: ads [{ id, label, zone, slot, by, img, title, small, buttons, text }], zones [{ id, name, slots }], leads { zone: line },
 // final { instruction, lead }, sheet { href, label } (a page to keep, shown at the end). The pictures are LinkedIn's own examples from the lesson's deck. Look: lesson.css, l8-pf.
-import { h, reducedMotion } from '../src/util.js?v=37ee31f9';
-import { spot } from './hand.js?v=37ee31f9';
+import { h, reducedMotion } from '../src/util.js?v=e6908a2f';
+import { spot } from './hand.js?v=e6908a2f';
 
 export const pageFill = {
   mount(ctx) {

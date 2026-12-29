@@ -1,9 +1,9 @@
 // DM M8 L8's own screen type turnPair (A3; follows DM M4 L1's photo cards, approved there): the same business, another buyer. A press
 // turns the photo and the offer; it can be turned back. Next when each card was turned.
 // Content: cards [{ id, name, before { img, alt, text, note }, after { ... } }], turn, back, keyLine, needLabel. Look: lesson.css, l8-tp.
-import { h } from '../src/util.js?v=37ee31f9';
-import { stage8, key8, btn8 } from './stage8.js?v=37ee31f9';
-import { spot } from './hand.js?v=37ee31f9';
+import { h } from '../src/util.js?v=e6908a2f';
+import { stage8, key8, btn8 } from './stage8.js?v=e6908a2f';
+import { spot } from './hand.js?v=e6908a2f';
 
 export const turnPair = {
   mount(ctx) {
