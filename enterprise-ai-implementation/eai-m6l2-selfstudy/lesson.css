@@ -56,8 +56,6 @@
 [data-look="case"] .ro-o { grid-template-columns: repeat(3, 1fr); gap: 20px; height: 160px; margin-top: 24px; } .u-rounds[data-look="case"] .ro-b { padding: 12px 22px; }
 
 
-/* ---------- O4 the kit's deliverable, four parts ---------- */
-.w-stage .w-dlv-pair { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } .w-stage .w-dlv-card { grid-template-columns: 1fr; row-gap: 16px; align-items: start; align-content: start; min-height: 236px; padding: 24px 22px; } .w-stage .w-dlv-body { gap: 8px; } .w-stage .w-dlv-body b { font-size: 24px; } .w-stage .w-dlv-body span { font-size: 19px; } .w-stage .w-dlv-foot { top: 508px; }
 
 /* ---------- O3 seasons: the window and the board ---------- */
 .u-seasons { height: 411px; } .u-seasons .u-res { position: absolute; left: 126px; right: 126px; bottom: -8px; margin: 0; }

@@ -14,7 +14,7 @@
 
 ## Next
 1. Live since 29 Dec 2026, 15:14. Noy goes over the whole lesson and gives all notes at once: fix them in one round, test, commit.
-2. 29 Dec, after the first Push: kit 0.3.38 (O2 along the whole width), no tick before the line under the heading, F1's text at 19 px, E6's hand off the legend, four sharpened coach notes after exam B. Committed, waiting for the next Push. Start over comes through the kit later. When nothing is open: propose "done" to Noy. In `self-study-hub/hub.json` replace the old deck link with V3's at release.
+2. 29 Dec, after the first Push: kit 0.3.38 (O2 along the whole width), no tick before the line under the heading, F1's text at 19 px, E6's hand off the legend, four sharpened coach notes after exam B. Committed, waiting for the next Push. Then kit 0.3.42: the score is final, no Start over; O4 is the kit's goals screen (five goals from deck slide 6, the fourth split in two). When nothing is open: propose "done" to Noy. In `self-study-hub/hub.json` replace the old deck link with V3's at release.
 3. The film: the films session ("סרטי השיעור: מודול 6 שיעור 2") delivers to `EAI film upgrade\m6l2\film-2\lesson\`. Put the film, poster and captions in `assets/video`, set `film = true` in `planning/screens-rest.mjs` (check the length and that the captions still say the case is real or fictional), rebuild, look at A3, update the coach's A2V and A3 notes. The files there now are the old film, not committed.
 
 ## Not in this repo

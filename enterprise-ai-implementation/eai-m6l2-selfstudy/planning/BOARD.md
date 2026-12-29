@@ -6,7 +6,7 @@ Status: Noy approved the plan on 28 Dec 2026 with one note, in: O2 is the full s
 - **O1** title (model: kit) | title | ground: cover
 - **O2** moduleMap (model: kit) | Today you keep your agent under control | ground: dots
 - **O3** special: the window and the board (model: special) | Your agent went live in June. Watch its board | ground: sharp photo scene, jun
-- **O4** deliverable (model: EAI M2 L5 O4) | You leave with an operations file | ground: darkblur, ch6
+- **O4** goals (kit type, as DM M8 L1 O4; Noy, 29 Dec 2026: every lesson has a goals screen) | By the end of today you can | ground: darkblur, ch6
 
 ## 2. Green is not right
 - **W1** opener (model: kit) | opener | ground: full, ch1
@@ -70,7 +70,7 @@ Yes, one, silent. Checkpoint after B4: 9 separate items (A3 one, A4 three, B4 fi
 One film (A2V, one-world, the real Cursor support-bot case), one game (C3, the moment to remember), two more special screens (O3, C4), live coach (F3, offline fallback: three self-check questions). No podcast and no comic: both are in M6 L1.
 
 ## Strip check (BRD-25)
-Press and watch a diagram: D1, A1 (2). Question beside white panels: D3, D5 (2, D5 is a two-row decision). Reading in boxes: O4 only. No three headings in a row open the same way. Rounds with a phone, a map of switches, a chat and a file: four different scenes. Grounds alternate; never two light screens in a row except across an opener.
+Press and watch a diagram: D1, A1 (2). Question beside white panels: D3, D5 (2, D5 is a two-row decision). Goals: O4 only. No three headings in a row open the same way. Rounds with a phone, a map of switches, a chat and a file: four different scenes. Grounds alternate; never two light screens in a row except across an opener.
 
 ## Five student-agent faults, checked on the board
 1. Asked before taught: see "taught by". 2. Right learner marked wrong: blocked attempts and "2 of 40" cases stay out of B4; D2 uses only cases with one matching switch. 3. The game does not name the next step: the track says "Your move" until the step is done. Option order and length are set at build. 4. Every wrong option gets its own reason; in C3 it shows its cost. 5. Practice links on WB1, WB2, HS and END; the coach plays the colleague.

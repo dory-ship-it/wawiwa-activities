@@ -41,7 +41,7 @@ const HAND = d('hand'), YES = d('yes'), LINE = ['Requests go to the paper form. 
 export const STATES = [
   ['O1', 'arrival', arrive], ['O2', 'arrival', arrive],
   ...page('O3', [['arrival', arrive], ['october', TIME], ['december', WINTER], ['end', then(async (p) => { await WINTER(p); await click(p, 'button.se-i'); }, '.se-w', 1300)]]),
-  ['O4', 'arrival', arrive], ['W1', 'arrival', arrive],
+  ['O4', 'arrival', arrive], ['O4', 'goal 2', clicks('[role="tab"]:nth-of-type(2)')], ['O4', 'goal 5', clicks('[role="tab"]:nth-of-type(5)')], ['W1', 'arrival', arrive],
   ...page('A1', [['arrival', arrive], ['ring', clicks(d('g', 0))], ['missed', clicks(d('g', 1))], ['second', clicks(d('g', 0), GO)], ['second rings', clicks(d('g', 0), GO, d('g', 0))], ['third', clicks(d('g', 0), GO, d('g', 0), GO)], ['silence', clicks(d('g', 0), GO, d('g', 0), GO, d('g', 1))], ['end', clicks(d('g', 0), GO, d('g', 0), GO, d('g', 0), GO)]]),
   ['A2V', 'arrival', arrive],
   ...page('A3', [['arrival', arrive], ['wrong', rounds(0)], ['wrong 2', rounds(2)], ['end', rounds(1)]]),

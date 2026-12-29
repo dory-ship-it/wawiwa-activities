@@ -6,6 +6,7 @@ import { more, ORDER } from './screens-more.mjs';
 import { rest } from './screens-rest.mjs';
 const at = (p) => new URL(p, import.meta.url);
 const ui = JSON.parse(readFileSync(at('../../eai-m6l1-selfstudy/content/m6l1.json'), 'utf8')).ui;
+delete ui.buttons.startOver; delete ui.startOverConfirm; delete ui.startOverLmsNote; delete ui.menu.startOver; // the score is final (Noy, 29 Dec 2026; kit 0.3.40)
 ui.header = 'Module 6 · Lesson 2 · Staying in control';
 
 const P = 'M6L2_', MINE = 'New, made for this lesson; originals in planning/img';
@@ -97,9 +98,9 @@ const built = [
     days: [['June', '3', 42, 0, 1, 0], ['July', '1', 44, 0, 6, 0], ['August', '3', 39, 0, 9, 0], ['September', '1', 47, 0, 13, 0], ['October', '1', 45, 0, 17, 1], ['November', '2', 43, 0, 24, 1], ['December', '1', 38, 38, 31, 2]].map(([month, day, runs, failed, mail, sky]) => ({ month, day, runs, failed, mail, sky })), halts: [4, 6],
     email: { count: '1 of 31', from: 'June 3, 2026 · From your vendor', title: 'We are closing Agent Builder.', text: 'It stops working on November 30, 2026.', waited: 'Unread for six months' }, point: 'Nobody broke in, and nothing broke. The vendor closed the platform, and the first to notice were the users.',
     need: 'Let the time pass, then open the inbox', words: { max: 60, why: 'the board on the desk is part of the scene' }, sources: ['M6 L2 deck slides 3, 4', 'OpenAI: Agent Builder shutdown notice, June 3, 2026'] }),
-  scr('O4', 'ch0', 'deliverable', 'Read', 'Think of the agent on your approval card. The file is about that agent.', { ...dark('ch6'), presentation: true, instruction: 'You leave with an operations file',
-    parts: [['know', 'eye', 'How you notice', 'Metrics, and a limit for each one.'], ['stop', 'hand', 'How you stop', 'Who stops it, how, and where the work goes.'], ['back', 'rotate-ccw', 'How you come back', 'Backup, restore, and a list of versions.'], ['keep', 'calendar', 'How you maintain it', 'What you test after a change, and when you check.']].map(([id, icon, title, text]) => ({ id, icon, title, text })),
-    foot: { icon: 'info', text: 'No approval card from the last lesson? Work on the travel requests agent.' }, words: { max: 65, why: 'the four groups of the file' }, sources: ['M6 L2 deck slide 49'] }),
+  scr('O4', 'ch0', 'goals', 'Read', 'Think of the agent on your approval card. The file is about that agent.', { ...dark('ch6'), presentation: true, eyebrow: 'What you leave with', instruction: 'By the end of today you can',
+    deliverable: { label: 'You leave with', icon: 'write', text: 'An operations file for your own agent. No approval card from the last lesson? Use the travel requests agent.' },
+    goals: [['Monitoring', 'Plan monitoring in three layers, with limits that end in an action.'], ['Incident', 'Manage a basic incident: name it, choose the right stop, and come back without making it worse.'], ['Recovery', 'Plan recovery: what you back up, how long you may be down, and how much data you may lose.'], ['Changes', 'Say which changes need a test, and which ones need a new approval.'], ['Your file', 'Write an operations file that a colleague can use when you are not there.']].map(([label, text], i) => ({ id: `g${i + 1}`, label, text })), sources: ['M6 L2 deck slide 6 (lesson objectives)', 'M6 L2 deck slide 49'] }),
 
   opener(1, 'Green is not right', 'The board shows that it runs. It doesn’t show that it’s right.', ['M6 L2 deck slides 5 to 8']),
 

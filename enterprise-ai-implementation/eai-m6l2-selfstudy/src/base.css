@@ -2590,7 +2590,7 @@ a.w-btn { text-decoration: none; }
 /* module map and goals: the stations' "Today" chip and cue sit above the discs, inside the map's box */
 .w-main[data-frame][data-layout="map"] .w-body > .w-map { box-sizing: content-box; padding-top: 48px; margin-bottom: 20px; }
 .w-main[data-frame] .w-body > :is(.w-map-panel, .w-goal-panel) { align-self: center; width: min(1075.2px, 100%); box-sizing: border-box; }
-.w-main[data-frame] .w-body > .w-goal-panel { width: 100%; }
+.w-main[data-frame] .w-body > :is(.w-goal-panel, .w-goals, .w-deliverable) { width: 100%; box-sizing: border-box; } /* kit 0.3.42: the three share both edges */
 .w-main[data-frame] .w-body > .w-goals { margin-top: 24px; }
 .w-main[data-frame] .w-body > .w-parts-wrap { width: 100%; }
 /* bpmn: the board's own columns keep their places */

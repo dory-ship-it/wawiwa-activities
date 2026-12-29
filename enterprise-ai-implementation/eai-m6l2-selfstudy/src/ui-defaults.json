@@ -145,7 +145,8 @@
     "review": "Review Chapter {n}",
     "notPassed": "Not passed",
     "passed": "Passed",
-    "andMore": "and {n} more"
+    "andMore": "and {n} more",
+    "finalScore": "This score is final."
   },
   "highlight": {
     "kept": "{n} right and kept.",
