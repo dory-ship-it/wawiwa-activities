@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { more, ORDER } from './screens-more.mjs';
 const at = (p) => new URL(p, import.meta.url);
 const ui = JSON.parse(readFileSync(at('../../eai-m5l5-selfstudy/content/m5l5.json'), 'utf8')).ui;
-ui.moduleMap.label = 'The two lessons of Module 6';
+ui.moduleMap.label = 'Module 5, and the two lessons of Module 6';
 delete ui.score; ui.buttons.openWorkbook = 'Open the practice page';
 ui.header = 'Module 6 · Lesson 1 · Getting approval';
 
@@ -29,7 +29,8 @@ const LIMITS = [{ id: 'min', icon: 'key', name: 'Minimal permission', text: 'One
 
 const built = [
   { ...scr('O1', 'ch0', 'title', 'Start', 'You bring the agent. Today you bring the evidence too.', { presentation: true, instruction: 'Testing Checklists, Evaluation Workflows & Governance Models', kicker: 'Module 6 · Lesson 1', sub: 'Getting an agent approved for real work', quote: 'Is your agent ready for a first run with real people?', start: 'startLesson', photo: COVER, sources: ['M6 L1 deck slide 1'] }), ghost: undefined },
-  scr('O2', 'ch0', 'moduleMap', 'Map', 'Two lessons: first the approval, then the daily control.', { ghost: { type: 'tabs', target: 'l2', delay: 1200 }, ...dots, presentation: true, eyebrow: 'Where you are', instruction: 'Today you get an agent ready for approval', line: 'You built an app and an agent. Both worked when you used them.', cue: false, layout: 'wide', styles: ['calm'], stations: [
+  scr('O2', 'ch0', 'moduleMap', 'Map', 'Two lessons: first the approval, then the daily control.', { ghost: { type: 'tabs', target: 'l2', delay: 1200 }, ...dots, presentation: true, eyebrow: 'Where you are', instruction: 'Today you get an agent ready for approval', line: 'Your app and your agent worked when you used them.', cue: false, layout: 'wide', styles: ['calm'], stations: [
+    { id: 'm5', n: 'M5', kicker: 'The agent you built', status: 'done', text: 'You tested it on a frozen set: the same examples every time.' },
     { id: 'l1', n: '01', kicker: 'Getting approval', status: 'today', open: true, format: 'Self-study', text: 'Can an organization run your agent on real people, real systems and real money? And who decides?' },
     { id: 'l2', n: '02', kicker: 'Staying in control', status: 'next', format: 'Self-study', text: 'Next: what happens after the approval, when the agent works every day.' }], sources: ['M6 L1 deck slides 1, 2', 'M6 lesson titles'] }),
   scr('O3', 'ch0', 'fridayMonday', 'Try', 'Read the form again. What is missing on it?', { ...dark(MONDAY), instruction: 'Friday, 16:50. The demo was perfect', monday: 'Monday, 8:40. The agent approved a trip on its own',
@@ -116,7 +117,7 @@ const built = [
   scr('F5', 'ch6', 'fridayMonday', 'Read', 'Compare the form with the one you signed on Friday.', { ...dark(MONDAY), mode: 'again', instruction: 'Monday again. This time you have answers', lead: 'The agent tried to approve a trip on its own, and the system refused.', askLead: 'The agent tried to approve a trip on its own, and the system refused. Click each question.', moreLead: 'Click the next question.', done: 'The agent was wrong, and the organization stayed in control.', formTitle: 'Pilot approval', friday: [], signature: 'Signature',
     asks: ASKS.map((a, i) => ({ ...a, line: ['Requirements, set in advance', 'Evidence', 'An authorized person'][i], value: ['90% correct in 50 requests, zero actions without approval', '47 of 50 right. The refusal is in the log, and no request changed', 'The operations manager'][i] })), point: 'The same agent tried the same thing. This time every line has an answer.',
     need: 'Click the three questions', words: { max: 70, why: 'a form and three short questions' }, sources: ['M6 L1 deck slide 57'] }),
-  { ...scr('R1', 'ch6', 'result', 'Finish', 'Your score comes from the scored questions along the lesson. Review any chapter listed here.', { ...dots, presentation: true, instruction: 'You got {x} of {n} right', passNote: 'Your score: {p} of 100. Pass mark: {pass}.', ringAlt: 'Your score: {p} of 100', reviewLabel: 'Review Chapter {n}', passed: { chip: 'Passed', text: 'You can prepare an approval that holds on Monday.' }, notPassed: { chip: 'Not passed', text: 'Review what you missed. For a new score, choose Start over in the menu.' }, sources: ['SCO-01 to SCO-03'] }), coach: { kind: 'review', tip: 'Your score comes from the scored questions along the lesson. Review any chapter listed here.' }, ghost: undefined },
+  { ...scr('R1', 'ch6', 'result', 'Finish', 'Your score comes from the scored questions along the lesson. Review any chapter listed here.', { ...dots, presentation: true, instruction: 'You got {x} of {n} right', passNote: 'Your score: {p} of 100. Pass mark: {pass}.', ringAlt: 'Your score: {p} of 100', reviewLabel: 'Review Chapter {n}', passed: { chip: 'Passed', text: 'You can prepare an approval that holds on Monday.' }, notPassed: { chip: 'Not passed', text: 'Review what you missed, then finish the lesson.' }, sources: ['SCO-01 to SCO-03'] }), coach: { kind: 'review', tip: 'Your score comes from the scored questions along the lesson. Review any chapter listed here.' }, ghost: undefined },
   { ...scr('END', 'ch6', 'end', 'Finish', 'Finish your card in the home practice.', { presentation: true, photo: COVER, instruction: 'Lesson complete', accent: 'complete', passed: { chip: 'Passed' }, notPassed: { chip: 'Not passed' }, advance: 'none', homework: { href: '@links.homework' }, sources: ['BRD-10', 'M6 L1 deck slide 58'] }), ghost: undefined },
 ];
 

@@ -1,6 +1,6 @@
 // EAI M6 L1: this lesson's own screen types, part two (Chapters 3, 5 and 6). Helpers and the shared way of working are in m6l1.js.
-import { cfg } from '../src/config.js?v=44cfca03';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, onPhoto, photoLayer, pathOf } from './m6l1.js?v=44cfca03';
+import { cfg } from '../src/config.js?v=80c75bef';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, onPhoto, photoLayer, pathOf } from './m6l1.js?v=80c75bef';
 
 /* ---------------------------------------------------------------- C3 lab (three scored questions, one try each) ------ */
 // the agent on one side, the target system on the other. Run a step, then click what proves it: the evidence is on the screen itself

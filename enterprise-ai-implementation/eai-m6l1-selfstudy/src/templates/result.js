@@ -11,9 +11,9 @@
 // Passed = the score at or over the pass mark (or passed for good already: state.k.p, sticky).
 // Next is open either way (a presentation screen). Nothing is tracked here.
 // ("Retake now" only when the content still sets completion.retake: the EAI pilot's older rule.)
-import { h, fmt, chapterNo } from '../util.js?v=44cfca03';
-import { glyph, icon } from '../icons.js?v=44cfca03';
-import { layout, sheet } from './stage.js?v=44cfca03';
+import { h, fmt, chapterNo } from '../util.js?v=80c75bef';
+import { glyph, icon } from '../icons.js?v=80c75bef';
+import { layout, sheet } from './stage.js?v=80c75bef';
 
 const R = 64, C = 2 * Math.PI * R; // the ring, in its 160 x 160 box
 
@@ -43,7 +43,10 @@ export const result = {
     const verdict = (passed ? screen.passed : screen.notPassed) || {};
     const chip = h('p', { class: 'w-result-chip', dataset: { passed: String(passed) } },
       passed ? icon('check-circle', { size: 19.2 }) : null, h('span', {}, verdict.chip || (passed ? t.passed : t.notPassed)));
-    const parts = [h('div', { class: 'w-result-verdict' }, chip, verdict.text ? h('p', { class: 'w-result-line' }, fmt(verdict.text, vars)) : null)];
+    // kit 0.3.40 (Noy, 29 Dec 2026: "yes, a final score"): under "Not passed" one line says so, unless the content already does
+    const said = verdict.text ? fmt(verdict.text, vars) : '';
+    const line = passed || ctx.canRetake() || /\bfinal\b/i.test(said) ? said : [t.finalScore, said].filter(Boolean).join(' ');
+    const parts = [h('div', { class: 'w-result-verdict' }, chip, line ? h('p', { class: 'w-result-line' }, line) : null)];
 
     // one row per chapter with missed scored questions, in lesson order (a question not answered counts as missed)
     const byChapter = [];

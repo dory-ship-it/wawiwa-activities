@@ -2,9 +2,9 @@
 // One way for every interaction, the family of M5 L4 and M5 L5: guide() below. At every moment one line says what to do now,
 // and the strip at the foot says what happened and holds the button that goes on.
 // Every word comes from content/m6l1.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=44cfca03';
-import { frame } from '../src/templates/stage.js?v=44cfca03';
-import { icon } from '../src/icons.js?v=44cfca03';
+import { h, reducedMotion } from '../src/util.js?v=80c75bef';
+import { frame } from '../src/templates/stage.js?v=80c75bef';
+import { icon } from '../src/icons.js?v=80c75bef';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -35,7 +35,7 @@ function guide(ctx, body) {
   const strip = h('div', { class: 'u-res', 'aria-live': 'polite', dataset: { on: 'false' } }); body.append(strip); body.tabIndex = -1;
   // a button that was just redrawn never leaves the keyboard nowhere
   body.addEventListener('click', () => setTimeout(() => { if (body.isConnected && (!document.activeElement || document.activeElement === document.body)) body.focus({ preventScroll: true }); }, 0));
-  const lead = (t, done) => { const p = $(ctx.zones.main, '.w-head-action'); if (!p) return; if (p.textContent !== t) { p.textContent = t; if (!first && !reducedMotion()) p.animate([{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' }); } p.dataset.done = String(!!done); };
+  const lead = (t, done) => { const p = $(ctx.zones.main, '.w-head-action'); if (!p) return; if (p.textContent !== t) { p.textContent = t; if (!first && !reducedMotion()) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' }); } p.dataset.done = String(!!done); };
   return {
     now(text, on = null) { lead(text, false); if (ctx.revisit) return; live = on; if (live) showHand(); if (hand) hand.button.disabled = !live; first = false; ctx.need(ctx.screen.need); },
     wait(text) { live = null; if (hand) hand.button.disabled = true; lead(text, false); first = false; },

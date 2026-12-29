@@ -125,7 +125,7 @@
   "moduleMap": {
    "today": "Today",
    "clickToOpen": "Click to open",
-   "label": "The two lessons of Module 6",
+   "label": "Module 5, and the two lessons of Module 6",
    "status": {
     "done": "done",
     "today": "today, current",
@@ -689,13 +689,20 @@
    "presentation": true,
    "eyebrow": "Where you are",
    "instruction": "Today you get an agent ready for approval",
-   "line": "You built an app and an agent. Both worked when you used them.",
+   "line": "Your app and your agent worked when you used them.",
    "cue": false,
    "layout": "wide",
    "styles": [
     "calm"
    ],
    "stations": [
+    {
+     "id": "m5",
+     "n": "M5",
+     "kicker": "The agent you built",
+     "status": "done",
+     "text": "You tested it on a frozen set: the same examples every time."
+    },
     {
      "id": "l1",
      "n": "01",
@@ -815,7 +822,7 @@
   {
    "id": "O4",
    "chapter": "ch0",
-   "template": "deliverable",
+   "template": "goals",
    "step": {
     "verb": "Read",
     "icon": "learn"
@@ -842,49 +849,44 @@
     "place": "left-middle"
    },
    "presentation": true,
-   "instruction": "You leave with your own approval card",
-   "parts": [
-    {
-     "id": "what",
-     "icon": "target",
-     "title": "What and why",
-     "text": "The task, and what it improves."
-    },
-    {
-     "id": "who",
-     "icon": "users",
-     "title": "Who",
-     "text": "Users, approver, and who may stop it."
-    },
-    {
-     "id": "allowed",
-     "icon": "key",
-     "title": "What is allowed",
-     "text": "Its permissions, and how much it may do alone."
-    },
+   "eyebrow": "What you leave with",
+   "instruction": "By the end of today you can",
+   "deliverable": {
+    "label": "You leave with",
+    "icon": "write",
+    "text": "An approval card for your own agent. You prepare it, and an authorized person decides."
+   },
+   "goals": [
     {
      "id": "risk",
-     "icon": "shield-check",
-     "title": "Risk and evidence",
-     "text": "Every control, and the proof that it works."
+     "label": "The risk",
+     "text": "Say how far a mistake can reach, how much the agent may do alone, and what it can open."
+    },
+    {
+     "id": "proof",
+     "label": "The proof",
+     "text": "Show that a limit really works: tell a control, a test and evidence apart."
+    },
+    {
+     "id": "vendor",
+     "label": "The vendor",
+     "text": "Check a vendor: link every concern to a control and to evidence."
     },
     {
      "id": "decision",
-     "icon": "file-check",
-     "title": "Decision",
-     "text": "Yes, no, or yes with conditions."
+     "label": "The decision",
+     "text": "Decide if an agent is ready for a pilot, and say who may approve it."
+    },
+    {
+     "id": "card",
+     "label": "The card",
+     "text": "Fill in an approval card, and add your agent to the list of AI systems at work."
     }
    ],
-   "foot": {
-    "icon": "info",
-    "text": "You prepare the card. An authorized person decides."
-   },
-   "words": {
-    "max": 60,
-    "why": "the five groups of the card"
-   },
    "sources": [
-    "M6 L1 deck slides 3, 40"
+    "M6 L1 deck slide 3: the four goals",
+    "M6 L1 deck slides 36, 37: the decision, and who approves",
+    "M6 L1 deck slides 40, 45: the card and the register"
    ]
   },
   {
@@ -5226,7 +5228,7 @@
    },
    "notPassed": {
     "chip": "Not passed",
-    "text": "Review what you missed. For a new score, choose Start over in the menu."
+    "text": "Review what you missed, then finish the lesson."
    },
    "sources": [
     "SCO-01 to SCO-03"

@@ -6,7 +6,7 @@ Status: round 2 (28 Dec 2026) after her notes: map stations close, chapter pictu
 - **O1** title (model: kit) | title | ground: cover
 - **O2** moduleMap (model: kit) | Today you get an agent ready for approval | ground: dots
 - **O3** special: Friday, then Monday (model: special) | special: Friday, then Monday | ground: sharp photo, monday
-- **O4** deliverable (model: kit) | You leave with your own approval card | ground: darkblur, cover
+- **O4** goals (model: kit; Noy, 29 Dec 2026: a goals screen in every lesson) | By the end of today you can | ground: darkblur, cover
 
 ## 2. How far it reaches
 - **W1** opener (model: kit) | opener | ground: full, bld
