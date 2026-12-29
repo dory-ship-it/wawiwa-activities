@@ -61,6 +61,10 @@
     }
   },
   "ui": {
+    "score": {
+      "one": "1 try",
+      "of": "Try {i} of {n}"
+    },
     "pilotCopy": true,
     "buttons": {
       "check": "Check",
@@ -2564,6 +2568,7 @@
       "id": "D2",
       "chapter": "ch5",
       "template": "searchTerms",
+      "scoreTries": 2,
       "step": {
         "verb": "Mark"
       },
@@ -3091,6 +3096,7 @@
       "id": "G1",
       "chapter": "ch6",
       "template": "gallery",
+      "scoreTries": 2,
       "variant": "floor",
       "step": {
         "verb": "Play"
@@ -4008,6 +4014,7 @@
       "id": "E3",
       "chapter": "ch6",
       "template": "pageMarks",
+      "scoreTries": 2,
       "step": {
         "verb": "Mark"
       },
