@@ -11,7 +11,7 @@ const floor = (position) => ({ src: I + 'office-floor.jpg', position, place: 'ce
 
 /* C2 */
 const co = (img, fn, ind, n) => ({ img: face(img), name: `${fn}, ${ind.toLowerCase()}`, note: `${n} employees`, has: { 'Job function': fn, Industry: ind, 'Company size': n <= 200 ? '51 to 200' : '201 to 500' } });
-const C2 = { id: 'C2', chapter: 'ch3', template: 'audienceBoxes', ghost: { type: 'choice' }, step: { verb: 'Try' }, minutes: 2, notScored: true, scoreLine: false, tracking: [], ground: dots,
+const C2 = { id: 'C2', chapter: 'ch3', template: 'audienceBoxes', ghost: { type: 'choice', auto: true }, step: { verb: 'Try' }, minutes: 2, notScored: true, scoreLine: false, tracking: [], ground: dots,
   instruction: 'What makes your audience bigger or smaller?', lead: 'Press the two plus buttons, one after the other. Watch how many people are in.',
   labels: { panel: 'Your audience settings', people: 'Who sees the ad', count: '{n} of {all}', bigger: 'Bigger', smaller: 'Smaller', stopped: 'Out: {box}', or: 'or', and: 'and' },
   boxes: [{ name: 'Job function', values: ['IT'] }, { name: 'Company size', values: ['51 to 200'] }],

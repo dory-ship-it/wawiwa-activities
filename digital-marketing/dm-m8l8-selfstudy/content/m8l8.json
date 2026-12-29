@@ -1411,8 +1411,12 @@
         "icon": "explore"
       },
       "minutes": 3,
-      "instruction": "What counts as a result?",
-      "lead": "In every campaign you choose an objective. Press each one and see what it counts.",
+      "instruction": "What do you want people to do?",
+      "lead": "LinkedIn asks this in every campaign, and calls it the objective. Press each wish and see its name.",
+      "wishTitle": "I want people to…",
+      "namesTitle": "The objective",
+      "nameLabel": "In LinkedIn choose:",
+      "result": "1 result",
       "ground": {
         "kind": "dots"
       },
@@ -1463,8 +1467,8 @@
         "job": "Software Engineer",
         "apply": "Apply"
       },
-      "empty": "Press an objective, and see the moment it counts.",
-      "counts": "One result:",
+      "empty": "Press what you want on the left.",
+      "counts": "It counts:",
       "toQuestion": "I’m ready for a question",
       "ask": {
         "site": "yourcollege.com",
@@ -1482,35 +1486,40 @@
           "icon": "eye",
           "title": "Brand awareness",
           "back": "Someone saw the ad.",
-          "feedback": "It counts views. The college wants applications on its own site."
+          "feedback": "It counts views. The college wants applications on its own site.",
+          "wish": "See my ad"
         },
         {
           "n": 2,
           "icon": "world-www",
           "title": "Website visits",
           "back": "Someone clicked and came to your site.",
-          "feedback": "It counts visits. The college wants the form at the end."
+          "feedback": "It counts visits. The college wants the form at the end.",
+          "wish": "Visit my site"
         },
         {
           "n": 3,
           "icon": "speech",
           "title": "Engagement",
           "back": "Someone liked, commented or followed.",
-          "feedback": "It counts likes and comments. The college wants applications."
+          "feedback": "It counts likes and comments. The college wants applications.",
+          "wish": "Like or comment"
         },
         {
           "n": 4,
           "icon": "play",
           "title": "Video views",
           "back": "Someone watched your video.",
-          "feedback": "It counts views of a video. The college wants applications."
+          "feedback": "It counts views of a video. The college wants applications.",
+          "wish": "Watch my video"
         },
         {
           "n": 5,
           "icon": "forms",
           "title": "Lead generation",
           "back": "Someone filled a form inside LinkedIn.",
-          "feedback": "Close, but this form opens inside LinkedIn. The college uses its own site."
+          "feedback": "Close, but this form opens inside LinkedIn. The college uses its own site.",
+          "wish": "Leave details inside LinkedIn"
         },
         {
           "n": 6,
@@ -1518,14 +1527,16 @@
           "title": "Website conversions",
           "back": "Someone filled a form on your site.",
           "feedback": "It counts the form on the college’s own site.",
-          "correct": true
+          "correct": true,
+          "wish": "Fill a form on my site"
         },
         {
           "n": 7,
           "icon": "users",
           "title": "Job applicants",
           "back": "Someone applied for a job.",
-          "feedback": "Those are people who want to work there. The college is looking for students."
+          "feedback": "Those are people who want to work there. The college is looking for students.",
+          "wish": "Apply for a job"
         }
       ],
       "question": "A college wants applications on its own site",
@@ -1533,7 +1544,7 @@
       "needLabel": "Choose one first",
       "words": {
         "max": 60,
-        "why": "The names of seven objectives beside one ad"
+        "why": "Seven short wishes beside one ad"
       },
       "taughtBy": "B1",
       "sources": [
@@ -1844,7 +1855,7 @@
     {
       "id": "B4",
       "chapter": "ch3",
-      "template": "decision",
+      "template": "crowdPick",
       "tracking": [
         {
           "id": "M8L8_B4_1",
@@ -1858,6 +1869,9 @@
         }
       ],
       "variant": "figure",
+      "ghost": {
+        "obvious": true
+      },
       "scoreTries": 1,
       "step": {
         "verb": "Decide",
@@ -1876,7 +1890,7 @@
         "total": 60,
         "keep": 2,
         "cols": 12,
-        "caption": "Every figure is many people.",
+        "caption": "Choose an answer, and see who the ad reaches.",
         "after": {
           "title": "Only a few of them buy this tool",
           "caption": "An example, not a count."
@@ -1887,18 +1901,24 @@
         {
           "id": "a",
           "label": "The budget for so many",
+          "lit": 40,
+          "look": "More money: the ad reaches more of these people.",
           "correct": false,
           "feedback": "More money would show the ad to more of the wrong people. First check who is in the audience."
         },
         {
           "id": "b",
           "label": "The jobs of these people",
+          "lit": 2,
+          "look": "By job: the ad reaches only people with that job.",
           "correct": true,
           "feedback": "Only a few people buy this tool. In your draft, choose Classic and set the audience yourself."
         },
         {
           "id": "c",
           "label": "Nothing: more is better",
+          "lit": 60,
+          "look": "No check: the ad can reach all of them.",
           "correct": false,
           "feedback": "Most of these people would never buy it. Check who is in the audience."
         }
@@ -2160,7 +2180,8 @@
       "chapter": "ch4",
       "template": "audienceBoxes",
       "ghost": {
-        "type": "choice"
+        "type": "choice",
+        "auto": true
       },
       "step": {
         "verb": "Try"
@@ -4807,6 +4828,10 @@
         "run": "Run the test",
         "won": "Won",
         "changed": "Changed",
+        "parts": {
+          "headline": "Headline",
+          "button": "Button text"
+        },
         "because": "This is why",
         "maybe": "Was it this?"
       },
@@ -5438,7 +5463,10 @@
         "url": "yoursite.com/thankyou",
         "title": "Thank you!",
         "text": "We got your details, and we will call you soon.",
-        "note": "This page opens after the form"
+        "note": "After the form, a person sees this:",
+        "photo": "assets/img/m8l8/laptop.jpg",
+        "logo": "assets/img/m8l8/logo-linkedin.svg",
+        "counted": "LinkedIn now counts 1 lead"
       },
       "cards": [
         {

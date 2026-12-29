@@ -3,10 +3,10 @@
 // wrong one stays, crossed out and marked, until another is chosen; at the end it stands beside the right one.
 // One graded matching. Content: variant 'cases', file, cards [{ n, name, ask, choices [{ id, label }], column (the right id), why }],
 // retry, final { lead, leadShown }, keyLine, needLabel. Look: lesson.css, l8-fo.
-import { h } from '../src/util.js?v=e6908a2f';
-import { glyph } from '../src/icons.js?v=e6908a2f';
-import { checkButton } from '../src/templates/decision.js?v=e6908a2f';
-import { stage8, key8, btn8 } from './stage8.js?v=e6908a2f';
+import { h } from '../src/util.js?v=17b0e9d4';
+import { glyph } from '../src/icons.js?v=17b0e9d4';
+import { checkButton } from '../src/templates/decision.js?v=17b0e9d4';
+import { stage8, key8, btn8 } from './stage8.js?v=17b0e9d4';
 
 export const formFill = {
   mount(ctx) {
@@ -17,7 +17,7 @@ export const formFill = {
       return { p, val, why, chips, el: h('div', { class: 'l8-fo-row', dataset: { n: String(p.n) } }, p.img ? h('img', { src: p.img, alt: '' }) : null, h('div', {}, h('h2', {}, p.name), p.ask ? h('span', {}, p.ask) : null), h('div', { class: 'l8-fo-chips', role: 'group', 'aria-label': p.name }, chips), why) };
     });
     const check = checkButton(ui, ui.buttons.check, () => doCheck(), screen.needLabel);
-    const G = screen.page, page = G ? h('aside', { class: 'l8-fo-page' }, h('p', {}, G.note), h('div', {}, h('small', {}, G.url), h('i', { 'aria-hidden': 'true' }, glyph('g-check', { size: 34 })), h('b', {}, G.title), h('span', {}, G.text))) : null;
+    const G = screen.page, page = G ? h('aside', { class: 'l8-fo-page' }, h('p', {}, G.note), h('div', { class: 'l8-fo-photo' }, h('img', { src: G.photo, alt: '' }), h('div', {}, h('small', {}, G.url), h('i', { 'aria-hidden': 'true' }, glyph('g-check', { size: 26 })), h('b', {}, G.title), h('span', {}, G.text))), h('p', { class: 'l8-fo-lead', dataset: { on: 'false' }, 'aria-live': 'polite' })) : null;
     const s = stage8(ctx, 'formFill', h('div', { class: 'l8-fo', dataset: { look: screen.look || 'form' } }, h('section', { class: 'l8-fo-form', dataset: { interaction: '' } }, screen.file ? h('header', {}, screen.file) : null, rows.map((x) => x.el)), page, h('div', { class: 'l8-foot' }, zones.band, key)));
     function paint() {
       rows.forEach((x) => { const locked = over || kept.has(x.p.n); const w = wrongOf[x.p.n], missed = over && w && !kept.has(x.p.n);
@@ -35,6 +35,7 @@ export const formFill = {
       over = true; const response = P.map((p) => `${p.n}.${set[p.n]}`).join(',');
       P.forEach((p) => { if (wrong.includes(p.n)) wrongOf[p.n] = set[p.n]; else kept.add(p.n); set[p.n] = p.column; }); paint(); zones.setTool();
       if (user) ctx.answer({ trackingId: tid, response, result: wrong.length ? 'wrong' : 'correct' });
+      if (page) { page.lastChild.dataset.on = 'true'; page.lastChild.replaceChildren(h('img', { src: G.logo, alt: '' }), G.counted); }
       s.say(wrong.length ? screen.final.leadShown : screen.final.lead); key.dataset.on = 'true'; s.finish(user, user);
     }
     if (ctx.revisit) { P.forEach((p) => { set[p.n] = p.column; }); finish([], false); } else { zones.setTool(check); paint(); }

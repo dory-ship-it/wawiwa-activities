@@ -3,9 +3,9 @@
 // (fewer are); who is in, how many, and which box stopped the others are worked out from the boxes, never written by hand. Not scored.
 // Content: boxes [{ name, values }], people [{ img, name, note, has: { box name: value } }], moves [{ id, box, value, add, label }],
 // lines { "size": line, "size,software": line } (by the order of presses), labels, keyLine. Look: lesson.css, l8-ab.
-import { h, reducedMotion } from '../src/util.js?v=e6908a2f';
-import { stage8, key8 } from './stage8.js?v=e6908a2f';
-import { spot } from './hand.js?v=e6908a2f';
+import { h, reducedMotion } from '../src/util.js?v=17b0e9d4';
+import { stage8, key8 } from './stage8.js?v=17b0e9d4';
+import { spot } from './hand.js?v=17b0e9d4';
 
 export const audienceBoxes = {
   mount(ctx) {
@@ -18,7 +18,7 @@ export const audienceBoxes = {
     const cards = screen.people.map((p) => { const why = h('small', {}); return { p, why, el: h('li', { class: 'l8-ab-p' }, h('img', { src: p.img, alt: '' }), h('div', {}, h('b', {}, p.name), why)) }; });
     const s = stage8(ctx, 'audienceBoxes', h('div', { class: 'l8-ab' }, h('div', { class: 'l8-ab-row' },
       h('section', { class: 'l8-ab-panel', dataset: { interaction: '' } }, h('h2', {}, L.panel), list),
-      h('section', { class: 'l8-ab-out' }, h('header', {}, h('h2', {}, L.people), num, trend), h('ul', {}, cards.map((c) => c.el)))), key), { steps: () => [spot(adds[screen.moves[0].id])] });
+      h('section', { class: 'l8-ab-out' }, h('header', {}, h('h2', {}, L.people), num, trend), h('ul', {}, cards.map((c) => c.el)))), key), { steps: () => screen.moves.map((m) => spot(adds[m.id], 0.5, 0.5, { sweep: false })) });
     function paint(fresh) {
       const left = screen.moves.filter((m) => !order.includes(m.id));
       list.replaceChildren(...boxes.flatMap((d, i) => {

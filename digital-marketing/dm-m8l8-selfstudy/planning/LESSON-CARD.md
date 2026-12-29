@@ -19,9 +19,9 @@ Written by tools/lesson-card.mjs (2026-12-29); the next lesson reads this card i
 - **Campaign Manager** (photo w2.jpg)
   - W2 opener: Campaign Manager
   - B1 treeSplit: Two audiences: how many campaigns?
-  - B2 objectiveLab.tiles: What counts as a result? [scored 1]
+  - B2 objectiveLab.tiles: What do you want people to do? [scored 1]
   - B3 captureWalk: Find your way to a draft
-  - B4 decision.figure: What do you check first? [scored 1]
+  - B4 crowdPick.figure: What do you check first? [scored 1]
   - WB1 workbookStop: Workbook time · Part 1 of 4
 - **Who sees your ad** (photo w3.jpg)
   - W3 opener: Who sees your ad
@@ -67,7 +67,7 @@ Written by tools/lesson-card.mjs (2026-12-29); the next lesson reads this card i
 
 ## Interaction mix
 
-opener 6, workbookStop 4, video 2, captureWalk 2, decision.rounds 2, formFill.cases 2, title 1, moduleMap 1, thirdDraft 1, goals 1, worthSlider 1, client.pair 1, turnPair 1, treeSplit 1, objectiveLab.tiles 1, decision.figure 1, sortDeck 1, audienceBoxes 1, filterFall 1, goneCard 1, draftCheck 1, slippedIn 1, pageFill 1, budgetPanel 1, bidSettings 1, adParts 1, toneAds.cases 1, oneSwitch 1, shareQuiz 1, breakDown 1, poll.plain 1, closing.quote 1, homeStop 1, result 1, end 1
+opener 6, workbookStop 4, video 2, captureWalk 2, decision.rounds 2, formFill.cases 2, title 1, moduleMap 1, thirdDraft 1, goals 1, worthSlider 1, client.pair 1, turnPair 1, treeSplit 1, objectiveLab.tiles 1, crowdPick.figure 1, sortDeck 1, audienceBoxes 1, filterFall 1, goneCard 1, draftCheck 1, slippedIn 1, pageFill 1, budgetPanel 1, bidSettings 1, adParts 1, toneAds.cases 1, oneSwitch 1, shareQuiz 1, breakDown 1, poll.plain 1, closing.quote 1, homeStop 1, result 1, end 1
 
 Scored items: 21; pass mark 70.
 

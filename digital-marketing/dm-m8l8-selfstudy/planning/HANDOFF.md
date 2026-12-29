@@ -11,6 +11,7 @@
 **Open**
 1. Noy's first round of notes on the whole lesson (28 Dec 2026) is in: O3 real logos and "the next lesson", B2, C2, C4, C7, E0, E3 and E5 rebuilt, C5 steps, wrong answers stay marked (D2, F1), E4 marks what changed, F0 and B3 show the places to click and the tag screens have icons. Waiting for her look.
    Her note "delete this screen type from the kit" (openTable, was C7 and E0) is for the lessons manager; the lesson no longer uses it.
+   Second round (29 Dec 2026): B2 starts from the learner's wish and shows LinkedIn's name for it; B4 is crowdPick, the people light up with the chosen answer; C2 has the hand on both plus buttons; E3 a check on each judged ad; E4 the parts are named, no button look; F1 a real laptop with the thank-you page. Waiting for Noy's look.
 2. Live since 28 Dec 2026; films and coach Exam B checked on the site (GO-LIVE.md). After the next Push: ask the coach on F0 what the Partner ID is, and one question on B2, C2 and E5 (new notes).
 3. Blossom upload of the package with the module.
 4. "Done" is proposed to Noy when nothing is left open, never set.

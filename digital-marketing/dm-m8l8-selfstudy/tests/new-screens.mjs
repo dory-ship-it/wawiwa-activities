@@ -16,6 +16,7 @@ const plays = {
   C5: [async (t) => { for (const k of OUT.keys()) { await t(`.l8-sl-p[data-i="${(OUT[k] + 1) % 4}"]`); await t(`.l8-sl-p[data-i="${OUT[k]}"]`); await t(`[data-fix="${'abc'.split('').find((x) => x !== FIX[k])}"]`); await t(`[data-fix="${FIX[k]}"]`); if (k < 4) await t('[data-action="nextRound"]'); } }],
   D1: [async (t) => { for (let i = 1; i <= 11; i++) await t(`.l8-pf-item:nth-child(${i})`); }],
   B2: [async (t) => { for (let n = 1; n <= 7; n++) await t(`.l8-ob-item[data-n="${n}"]`); await t('[data-action="ask"]'); await t('.l8-ob-item[data-n="2"]'); await t('[data-action="check"]'); }],
+  B4: [async (t, p) => { for (const [x, n] of [['a', 40], ['c', 60], ['b', 2]]) { await t(`.w-opt[data-id="${x}"]`); const got = await p.evaluate(() => document.querySelectorAll('.w-dfig-p[data-reach="true"]').length); if (got !== n) bad.push(`B4: ${x} lights ${got}`); } await t('[data-action="check"]'); }],
   E3: [async (t) => { for (const v of ['pushy', 'good', 'good', 'pushy']) await t(`.l8-tf-chip[data-v="${v}"]`); await t('[data-action="check"]'); },
     async (t) => { for (let i = 0; i < 4; i++) await t('.l8-tf-chip[data-v="good"]'); await t('[data-action="check"]'); await t('.l8-tf-chip[data-v="pushy"]'); await t('.l8-tf-chip[data-v="good"]'); await t('[data-action="check"]'); }],
   E5: [async (t) => { await t('.w-opt[data-id="c"]'); await t('[data-action="check"]'); }, async (t) => { await t('.w-opt[data-id="a"]'); await t('[data-action="check"]'); }],

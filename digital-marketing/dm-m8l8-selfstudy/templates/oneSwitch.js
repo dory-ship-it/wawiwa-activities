@@ -4,15 +4,15 @@
 // 2026: it was not clear what changed). Next after both were tried.
 // Content: ads { a, b { img, alt, headline, button } }, parts [{ id, name }], labels { a, b, change, run, won, again }, says { start, one
 // ({x}), two ({x}, {y}, {z}?), nextOne, nextTwo }, keyLine, needLabel. Look: lesson.css, l8-os. Not scored.
-import { h } from '../src/util.js?v=e6908a2f';
-import { stage8, key8, btn8 } from './stage8.js?v=e6908a2f';
-import { spot } from './hand.js?v=e6908a2f';
+import { h } from '../src/util.js?v=17b0e9d4';
+import { stage8, key8, btn8 } from './stage8.js?v=17b0e9d4';
+import { spot } from './hand.js?v=17b0e9d4';
 
 export const oneSwitch = {
   mount(ctx) {
     const { screen } = ctx, L = screen.labels, on = new Set(), tried = new Set(), key = key8(screen.keyLine);
     const make = (who, base) => { const img = h('img', { alt: '' }), head = h('b', {}), cta = h('span', {}), won = h('em', { hidden: true }, L.won);
-      return { img, head, cta, won, el: h('section', { class: 'l8-os-ad', dataset: { who } }, h('header', {}, h('h2', {}, base), won), h('div', { class: 'l8-os-pic', dataset: { part: 'picture' } }, img), h('div', { class: 'l8-os-line', dataset: { part: 'headline' } }, head), h('div', { class: 'l8-os-line', dataset: { part: 'button' } }, cta)) }; };
+      return { img, head, cta, won, el: h('section', { class: 'l8-os-ad', dataset: { who } }, h('header', {}, h('h2', {}, base), won), h('div', { class: 'l8-os-pic', dataset: { part: 'picture' } }, img), h('div', { class: 'l8-os-line', dataset: { part: 'headline' } }, h('small', {}, L.parts.headline), head), h('div', { class: 'l8-os-line', dataset: { part: 'button' } }, h('small', {}, L.parts.button), cta)) }; };
     const A = make('a', L.a), B = make('b', L.b), run = btn8(L.run, 'l8-go', { action: 'run' }), say = h('p', { class: 'l8-os-say', 'aria-live': 'polite' });
     const sw = screen.parts.map((p) => { const b = h('button', { class: 'l8-os-sw', type: 'button', role: 'switch', 'aria-checked': 'false', dataset: { id: p.id } }, h('i', { 'aria-hidden': 'true' }), p.name); b.addEventListener('click', () => { if (on.has(p.id)) on.delete(p.id); else on.add(p.id); B.won.hidden = true; say.textContent = ''; delete say.dataset.sure; paint(); }); return b; });
     const fill = (x, d, base) => { const v = (k) => (d.has(k) ? screen.ads.b[k] : screen.ads.a[k]); x.img.src = v('picture').src; x.img.alt = v('picture').alt; x.head.textContent = v('headline'); x.cta.textContent = v('button');

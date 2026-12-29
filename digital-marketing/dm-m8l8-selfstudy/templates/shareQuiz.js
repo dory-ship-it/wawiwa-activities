@@ -3,12 +3,12 @@
 // share of them; after Check the picture says how many people that is. One scored choice, one try.
 // Content: steps [{ icon, n, text }], wall { n, title, alt, start, tryLine, doneLine }, options [{ id, label, share, correct, feedback, count }],
 // verdictWrong, keyLine, hint, needLabel. Look: lesson.css, l8-wq.
-import { h } from '../src/util.js?v=e6908a2f';
-import { icon } from '../src/icons.js?v=e6908a2f';
-import { letter } from '../src/tracking/index.js?v=e6908a2f';
-import { arrowNav, paintAnswer } from '../src/templates/stage.js?v=e6908a2f';
-import { checkButton } from '../src/templates/decision.js?v=e6908a2f';
-import { stage8, key8 } from './stage8.js?v=e6908a2f';
+import { h } from '../src/util.js?v=17b0e9d4';
+import { icon } from '../src/icons.js?v=17b0e9d4';
+import { letter } from '../src/tracking/index.js?v=17b0e9d4';
+import { arrowNav, paintAnswer } from '../src/templates/stage.js?v=17b0e9d4';
+import { checkButton } from '../src/templates/decision.js?v=17b0e9d4';
+import { stage8, key8 } from './stage8.js?v=17b0e9d4';
 
 export const shareQuiz = {
   mount(ctx) {

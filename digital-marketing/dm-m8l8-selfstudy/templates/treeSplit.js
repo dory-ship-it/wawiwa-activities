@@ -2,9 +2,9 @@
 // Meta's tree, each with one audience tag. "Add a second audience" splits each at the level that holds the tag.
 // Content: trees [{ id, name, levels [{ name, tag? }], split (index), line }], audiences [2], add, keyLine, sayDone, needLabel.
 // Look: lesson.css, l8-ts.
-import { h } from '../src/util.js?v=e6908a2f';
-import { stage8, key8, btn8 } from './stage8.js?v=e6908a2f';
-import { spot } from './hand.js?v=e6908a2f';
+import { h } from '../src/util.js?v=17b0e9d4';
+import { stage8, key8, btn8 } from './stage8.js?v=17b0e9d4';
+import { spot } from './hand.js?v=17b0e9d4';
 
 export const treeSplit = {
   mount(ctx) {

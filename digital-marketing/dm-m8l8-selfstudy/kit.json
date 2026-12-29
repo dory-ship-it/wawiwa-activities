@@ -26,6 +26,7 @@
     "templates/pageFill.js",
     "templates/toneAds.js",
     "templates/shareQuiz.js",
+    "templates/crowdPick.js",
     "templates/breakDown.js",
     "templates/objectiveLab.js",
     "templates/goneCard.js",

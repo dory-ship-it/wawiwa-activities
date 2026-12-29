@@ -3,10 +3,10 @@
 // marked as wrong, and only those ads come back; at the end each ad shows what the reader says. One graded matching.
 // Content: cards [{ n, by, tone, text, push (the words that push), img, at, column: good or pushy, reply }], promoted, ask, says, retry,
 // final { title, lead, leadShown }, reader, needLabel. Look: lesson.css, l8-tf.
-import { h, reducedMotion } from '../src/util.js?v=e6908a2f';
-import { glyph } from '../src/icons.js?v=e6908a2f';
-import { checkButton } from '../src/templates/decision.js?v=e6908a2f';
-import { stage8 } from './stage8.js?v=e6908a2f';
+import { h, reducedMotion } from '../src/util.js?v=17b0e9d4';
+import { glyph } from '../src/icons.js?v=17b0e9d4';
+import { checkButton } from '../src/templates/decision.js?v=17b0e9d4';
+import { stage8 } from './stage8.js?v=17b0e9d4';
 
 const NS = 'http://www.w3.org/2000/svg';
 const thumb = () => {
@@ -29,7 +29,7 @@ export const toneAds = {
     const s = stage8(ctx, 'toneAds', h('div', { class: 'l8-tf' }, post, h('section', { class: 'l8-tf-side', dataset: { interaction: '' } }, h('nav', { 'aria-label': L.ads }, tabs), h('h2', {}, screen.ask), h('div', { class: 'l8-tf-chips', role: 'group', 'aria-label': screen.ask }, chips), mark, reply, zones.band)));
     function paint() {
       const p = P[at], locked = over || !!done[p.n], good = !!done[p.n], w = wrong[p.n];
-      tabs.forEach((b, i) => { const n = P[i].n, st = done[n] ? 'yes' : wrong[n] && !set[n] || over ? 'no' : set[n] ? 'set' : ''; b.dataset.state = st; b.setAttribute('aria-current', String(i === at)); b.lastChild.replaceChildren(...(st === 'yes' ? [glyph('g-check', { size: 15 })] : st === 'no' ? [glyph('g-cross', { size: 13 })] : [])); });
+      tabs.forEach((b, i) => { const n = P[i].n, st = done[n] ? 'yes' : wrong[n] && !set[n] || over ? 'no' : set[n] ? 'set' : ''; b.dataset.state = st; b.setAttribute('aria-current', String(i === at)); b.lastChild.replaceChildren(...(st === 'yes' || st === 'set' ? [glyph('g-check', { size: 15 })] : st === 'no' ? [glyph('g-cross', { size: 13 })] : [])); });
       by.textContent = p.by; logo.dataset.tone = p.tone; if (!img.src.endsWith(p.img)) img.src = p.img; img.style.objectPosition = p.at;
       const k = over && p.push ? p.text.indexOf(p.push) : -1;
       text.replaceChildren(...(k < 0 ? [p.text] : [p.text.slice(0, k), h('mark', {}, p.push), p.text.slice(k + p.push.length)]));
@@ -44,7 +44,7 @@ export const toneAds = {
       const p = P[at]; if (over || done[p.n]) return;
       set[p.n] = v; paint(); clearTimeout(wait);
       const next = P.findIndex((x) => !done[x.n] && !set[x.n]);
-      if (next >= 0) wait = setTimeout(() => show(next, true), 420);
+      if (next >= 0) wait = setTimeout(() => show(next, true), 650);
     }
     function doCheck() {
       checks += 1; clearTimeout(wait);
