@@ -1,5 +1,9 @@
 # Kit changelog
 
+## 0.3.42, 29 Dec 2026: the goals screen's cards share both edges
+
+1. **goals**: the "You leave with" card and the row of goals were 1024 px wide over a 1152 px text card (EAI M6 L1 O4, DM M8 L1 O4). All three are the full 1152 now. DM M6 L2 and DM M8 L8 had repaired it in lesson.css; their lines may stay.
+
 ## 0.3.41, 29 Dec 2026: the final score's words are in ui-defaults
 
 1. **result**: `ui.result.finalScore` ("This score is final.") moved from the template to `src/ui-defaults.json`; the kit's own check failed on it in 0.3.40. Skip 0.3.40.
