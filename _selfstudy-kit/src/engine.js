@@ -26,7 +26,7 @@ import { check } from './templates/check.js?v=c6cd176a';
 import { result } from './templates/result.js?v=c6cd176a';
 import { end } from './templates/end.js?v=c6cd176a';
 import { title, moduleMap, goals, warmup, opener, deliverable, concept, keyParts, keyColumns } from './templates/intro.js?v=c6cd176a';
-import { createGhost, stopGhost } from './ghost.js?v=c6cd176a';
+import { createGhost, stopGhost, rightWords } from './ghost.js?v=c6cd176a';
 import { createTracking } from './tracking/index.js?v=c6cd176a';
 import { describe } from './tracking/describe.js?v=c6cd176a';
 import { createCoach } from './coach/coach.js?v=c6cd176a';
@@ -192,7 +192,8 @@ class Lesson {
     // CO2: live (Dor's coach page framed in the panel) except in review mode and with ?live=0 (the tests
     // that run without the network)
     this.coach = createCoach(this.stage, content, { zones: this.zones, review: this.review, thumb: this.thumb, preview: q.get('coach'),
-      demoScreen: content.ui.coach.demoOn, live: !this.review && q.get('live') !== '0', getState: () => this.state }); // DM: live since 18 Nov 2026 (Noy)
+      demoScreen: content.ui.coach.demoOn, live: !this.review && q.get('live') !== '0', getState: () => this.state,
+      handBusy: () => this.ghosts.some((g) => g.busy()) }); // (kit 0.3.43: the coach's window opens after the demo hand is done) // DM: live since 18 Nov 2026 (Noy)
 
     // SCORM 1.2: the LMS holds the state (suspend_data, lesson_location); local mode: localStorage
     const lms = this.tracking.init();
@@ -340,6 +341,7 @@ class Lesson {
     // footer; the chip stays while the learner looks around and goes once they are back at the check
     if (this.backTo && (id === this.backTo || id === this.content.screens.find((s) => s.id === this.backTo)?.from)) this.backTo = null;
     this.zones.setBack(this.backTo ? this.ui.buttons.backToCheck : null, () => this.go(this.backTo));
+    this.zones.setLook(screen.feedbackLook); // kit 0.3.43: 'foot' | 'card'; none = chosen by the card it sits in (zones.js)
     const tpl = TEMPLATES[screen.template];
     if (!tpl) throw new Error('no template ' + screen.template + ' for ' + id);
     // the scene: Stage (the chapter photo under the bar), Focus (the photo wash) or O1's dark title
@@ -421,6 +423,7 @@ class Lesson {
     ctx.shell = (opts) => shell(ctx, opts);
     this.scoreItem = undefined;
     this.mounted = tpl.mount(ctx);
+    this.placeShowMe();
     // kit 0.3.36 (INT-23): which try a scored screen is on (src/scoreline.js); _t in the screen's flags = the tries used
     const on = new Set(this.scoredIds());
     this.scoreLine = showScore({ zones: this.zones, screen, ui: this.ui, counts: (t) => on.has(t), own: OWN_TYPES.has(screen.template), revisit: ctx.revisit, item: this.scoreItem,
@@ -553,12 +556,13 @@ class Lesson {
     this.go(checks[0]);
   }
 
-  // The screen that finishes the lesson on arrival: the result (unless a later screen finishes it itself: the EAI
-  // pilot's closing, or screen.finishes), and always the end screen.
+  // The screen that finishes the lesson on arrival: the result, also when a later screen says finishes (kit
+  // 0.3.43: DM M2 L2, who left at the result stayed "incomplete"), unless a later screen is the closing kind (the EAI
+  // pilot's), and always the end screen.
   endsLesson(screen) {
     if (screen.template === 'end') return true;
     if (screen.template !== 'result') return false;
-    return !this.slice.slice(this.slice.indexOf(screen.id) + 1).some((sid) => this.screens[sid].variant === 'close' || this.screens[sid].finishes);
+    return !this.slice.slice(this.slice.indexOf(screen.id) + 1).some((sid) => this.screens[sid].variant === 'close');
   }
 
   // Finish: passed once the score reached the pass mark (sticky), failed otherwise (one attempt; never
@@ -693,9 +697,33 @@ class Lesson {
     (this.ghostSeen ||= {})[type] ??= this.current;
     // kit 0.3.20: screen.ghost.act false = the hand only points on this screen (Noy's DM M4 L1 note); elsewhere it acts
     const g = createGhost(this.stage, { ui: this.ui, steps, restore, auto, chip, delay, pointOnly: screen?.ghost?.act === false,
+      how: this.howWords(screen, type), choice: type === 'choice', rights: rightWords(screen),
       onPlay: () => { if (!(this.state.h || '').includes(code)) { this.state.h = (this.state.h || '') + code; this.persist(); } } });
     this.ghosts.push(g);
     return g;
+  }
+
+  // the line "Show me how" opens with reduced motion: the screen's own (ghost.how), else by what the kit's type does (a sort says
+  // "drag" also when the content calls its hand "open"); a lesson's own type gets words only for a choice or a drag
+  howWords(screen, type) {
+    const own = OWN_TYPES.has(screen?.template), kind = { sortDeck: 'drag', flags: 'flag', bpmn: 'label' }[screen?.template] || type;
+    return screen?.ghost?.how || (own && !['choice', 'drag'].includes(kind) ? null : this.ui.ghost?.how?.[kind]) || null;
+  }
+
+  // kit 0.3.43: "Show me how" wherever a hand plays: a template that made a hand and placed no button gets it in the head's
+  // right slot (shown once the hand has played). Where the button would push the heading onto one more line it stays away.
+  placeShowMe() {
+    const slot = this.zones.main.querySelector('.w-head > .w-head-tools');
+    const g = this.ghosts.find((x) => !x.button.isConnected);
+    if (!slot || !g || slot.querySelector('.w-showme')) return;
+    slot.append(g.button);
+    const was = g.button.hidden, title = this.zones.instruction;
+    g.button.hidden = true;
+    const h0 = title.offsetHeight;
+    g.button.hidden = false;
+    const fits = title.offsetHeight <= h0;
+    g.button.hidden = was;
+    if (!fits) g.button.remove();
   }
 
   // the demo types a screen uses, from its content (the templates' defaults: src/templates/*.js ctx.ghost calls)

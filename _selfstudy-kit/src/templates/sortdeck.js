@@ -197,7 +197,7 @@ export const sortDeck = {
       const r = colRow.parentElement;
       if (!r) return;
       const over = () => r.scrollHeight > r.clientHeight + 1 || colRow.offsetTop + colRow.offsetHeight > r.clientHeight + 1;
-      cols.forEach((x) => { delete x.el.dataset.dense; delete x.el.dataset.tight; delete x.el.dataset.packed; delete x.el.dataset.bare; });
+      cols.forEach((x) => { delete x.el.dataset.dense; delete x.el.dataset.tight; delete x.el.dataset.packed; delete x.el.dataset.bare; delete x.el.dataset.clip; });
       deck.style.minHeight = deckMin;
       // (kit 0.3.4) the feedback card's kept place, also once the deck is empty (as 0.2.10: the piles do not move when
       // the last card goes down, nor when the Check fills the place)
@@ -216,6 +216,8 @@ export const sortDeck = {
       if (over()) cols.forEach((x) => { x.el.dataset.packed = 'true'; });
       // kit 0.3.36 (DM M6 L2): the example line under a pile's name stays, smaller; it goes only when nothing else is left to give
       if (over()) cols.forEach((x) => { x.el.dataset.bare = 'true'; });
+      // kit 0.3.43: a card's text is cut to one line only when nothing else is left (it was the first thing to go)
+      if (over()) cols.forEach((x) => { x.el.dataset.clip = 'true'; });
     }
 
     function show() {

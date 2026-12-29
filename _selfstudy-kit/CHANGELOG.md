@@ -1,5 +1,20 @@
 # Kit changelog
 
+## 0.3.43, 29 Dec 2026: one feedback look, a hand that never shows the answer
+
+From the uniformity report (Self-Study Standard, `UNIFORMITY-REPORT.md`, section 5) and Noy's yes on the sketches, 29 Dec 2026.
+
+1. **Feedback, one look** (`src/zones.js` placeLook, `src/base.css`). The grey card with its round icon, the title, the reason under it. When the answers are inside a white card the feedback is the **foot** of that card: edge to edge, a line over it, no corners or pointer of its own. Where they stand free on the ground it stays a separate card. Chosen by itself: the nearest light card with round corners around `zones.band`. If something of that card is under or beside the feedback it stays a small card inside it (`data-look="inset"`): move that part (a "Next round" button goes into the feedback: `setFeedback({ actions: [{ id, label, onClick }] })`). `screen.feedbackLook: "foot" | "card"` overrides; in a lesson's own template `data-fb-foot` on an element names the card, `data-fb-foot="off"` refuses it. A lesson's own feedback bar gets the look by using `zones.band` and `zones.setFeedback`.
+2. **The hand never ends on an answer** (`src/ghost.js` safeEnd). When its last stop is one of a group of answers (a pass, any choice screen, or a press on a right one) it makes one pass over the whole group instead, with no press, and ends just under it. The lessons' own hands get this with no change. `groupSteps(el or list)`, exported: a pass from over the first answer to under the last, for a lesson's own template.
+3. **prefers-reduced-motion: no hand.** "Show me how" opens one line of text: `screen.ghost.how`, or `ui.ghost.how` by type; no words, no button.
+4. **The coach's window waits for the hand** (`handBusy`), then opens as before.
+5. **"Show me how" wherever a hand plays**: a template that placed no button gets it in the head's right slot after the hand has played, unless it would push the heading onto one more line.
+6. **No yellow**: the first marker is light blue (200, 222, 236 with #255777); no yellow, orange or pink among the six; `--wl-acc-amber` is #255777.
+7. **sortDeck**: the heading at the size of the other task screens; a placed card keeps three lines while there is room, two in a full column, one only when nothing else is left to give.
+8. **dataTable**: the round icon and "Your answer" / "Right answer" on the row.
+9. **result**: every missed chapter is listed (`andMore` is gone). `ui.buttons.backToCheck` has a default, "Back to my result"; a lesson's own words still win.
+10. **The tries line** takes the corner when "Show me how" goes.
+11. **The result finishes the lesson**, also when a later screen carries `finishes` (DM M2 L2: who left at the result stayed "incomplete" in the LMS).
 ## 0.3.42, 29 Dec 2026: the goals screen's cards share both edges
 
 1. **goals**: the "You leave with" card and the row of goals were 1024 px wide over a 1152 px text card (EAI M6 L1 O4, DM M8 L1 O4). All three are the full 1152 now. DM M6 L2 and DM M8 L8 had repaired it in lesson.css; their lines may stay.

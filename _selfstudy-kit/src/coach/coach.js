@@ -34,7 +34,7 @@ const HINT_CODE = 'a';
 const TOP = 96, BOTTOM = 632; // the panel's box in stage px
 const DEMO = { wait: 900, pulse: 1100, shown: 2600 }; // ms: before the pulse, pulse to open, open to close
 
-export function createCoach(stage, content, { zones, review = false, thumb = false, preview = null, demoScreen = null, live: liveOn = false, getState }) {
+export function createCoach(stage, content, { zones, review = false, thumb = false, preview = null, demoScreen = null, live: liveOn = false, getState, handBusy = () => false }) {
   const ui = content.ui.coach;
   let screen = null;
   let open = false;
@@ -246,6 +246,9 @@ export function createCoach(stage, content, { zones, review = false, thumb = fal
     demo = { timers, stop };
     document.addEventListener('keydown', stop, true);
     document.addEventListener('pointerdown', stop, true);
+    // kit 0.3.43: the window opened over the demo hand; it waits until the hand is done, then its own beat
+    const start = () => {
+      if (handBusy()) { at(250, start); return; }
     at(DEMO.wait, () => { launcher.dataset.demo = 'pulse'; });
     at(DEMO.wait + DEMO.pulse, () => {
       delete launcher.dataset.demo;
@@ -256,6 +259,8 @@ export function createCoach(stage, content, { zones, review = false, thumb = fal
       fill('demo');
     });
     at(DEMO.wait + DEMO.pulse + DEMO.shown, () => { stopDemo(); close(false); showHint(); });
+    };
+    start();
   }
   function stopDemo() {
     if (!demo) return;
