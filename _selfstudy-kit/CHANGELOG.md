@@ -1,5 +1,11 @@
 # Kit changelog
 
+## 0.3.38, 29 Dec 2026: Where you are always spreads along the screen
+
+Noy, 29 Dec 2026, on EAI M6 L1 and M6 L2: the map stood in the middle instead of along the screen, unlike the other lessons.
+
+1. **moduleMap**: two, three or four stations spread along the whole line, and the text card keeps its full width. Five or more look as before. Nothing to change in a lesson's content.
+
 ## 0.3.37, 28 Dec 2026: the general screens look the same in both courses (LAY-21)
 
 Noy, 28 Dec 2026: Implementor and Digital Marketing "look a bit different, even in the smallest things".

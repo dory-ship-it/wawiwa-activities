@@ -58,6 +58,8 @@ export const title = {
 // (five stations, 16.8cqw and 16cqw at 1280); more stations share the card's width (1075.2), 11.04 apart at their edges.
 const PITCH_MAX = 215.04, STATION_MAX = 204.8, CARD_W = 1075.2, STATION_GAP = 11.04;
 export const mapGeometry = (n) => {
+  // kit 0.3.38 (Noy, 29 Dec 2026): two to four stations spread along the whole line too; they stood close together in the middle
+  if (n > 1 && n < 5) return { pitch: (CARD_W - STATION_MAX) / (n - 1), station: STATION_MAX, list: CARD_W, card: CARD_W };
   const pitch = Math.min(PITCH_MAX, (CARD_W + STATION_GAP) / Math.max(1, n));
   const station = Math.min(STATION_MAX, pitch - STATION_GAP);
   const list = (n - 1) * pitch + station;
