@@ -47,7 +47,7 @@ Status: Noy approved the plan on 28 Dec 2026 with one note, in: O2 is the full s
 - **E1** two doors (model: EAI M2 L3 C2 (pairPlus)) | Something broke. Whose is it? | ground: dots
 - **E2** save, then switch (model: EAI M2 L5 B1 (wishCard)) | The same email. This time you open it | ground: darkblur, oct
 - **E3** choose a stage (model: EAI M2 L5 C1b (breakEven)) | Version 1.5 has a mistake. Where do you want to find it? | ground: dots | personal path: weak and strong forms
-- **E4** open one at a time (model: DM M4 L1 C4 (openTable.rows)) | “It’s only a small change” | ground: darkblur, ch5
+- **E4** a chat: click a message, and its answer opens beside it (the window of D6; no open table, Noy 28 Dec 2026) | “It’s only a small change” | ground: darkblur, ch5
 - **E5** decision.rounds in a chat (model: DM M4 L1 D5) | Answer four colleagues | ground: dots | scored 4, taught by E3, E4
 - **E6** click a day (model: DM M4 L1 D2 (searchTerms)) | July 8: someone changed the model. When do you test? | ground: darkblur, ch5
 

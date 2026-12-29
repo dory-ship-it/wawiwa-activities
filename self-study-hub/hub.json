@@ -152,6 +152,7 @@
             ["Module 6 folder", "folder", "1e-uXTdBw1f4-Lb650dVClz67PxsEZ6VE"]
           ] },
         { "id": "m6l2", "module": 6, "lesson": 2, "title": "Operational Stability: Monitoring, Incident Basics & Maintenance", "status": "ongoing",
+          "path": "../enterprise-ai-implementation/eai-m6l2-selfstudy/", "content": "content/m6l2.json",
           "materials": [
             ["Deck", "slides", "12lnk4DS8DWKJFp2rYJQlqttdR2K8dkCIbGssz8ORNqM"],
             ["Source deck v2.2 (Hebrew)", "file", "1GN0FLE6BYU3kDvDdU19dByUWW7Eq6ctA"],

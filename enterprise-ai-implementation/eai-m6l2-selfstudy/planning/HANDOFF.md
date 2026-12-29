@@ -4,8 +4,15 @@ Lesson: "Operational Stability: Monitoring, Incident Basics & Maintenance". One 
 
 ## Where it stands
 - STOP 1 passed: Noy approved the plan on 28 Dec 2026, one note, fixed in the plan (O2, see BOARD.md).
-- The lessons manager gave the word to build. Nothing is built yet: no kit copy, no content, no film.
-- Next: stage 5, up to STOP 2: one built, working sample of each new structure on real content. Then the rest straight through to STOP 3.
+- Built for STOP 2 (28 Dec 2026): the opening (O1 to O4), the six chapter openers, and one working sample of every new structure: O3, C3, C4, B3, D4, D1, D2, B5, E3, D6. Shown to Noy; wait for the OK before STOP 3 work on them.
+- After the OK: the other screens, from tools/frames.mjs. planning/screens-more.mjs already holds the texts of A3, B4, C2 and E5 and the final ORDER (not wired in yet); the looks "phone" and "chat" of `rounds` still have to be drawn.
+- The film A2V: made in "EAI film upgrade\m6l2\film", never in this folder. It never holds the screens.
+
+## How the lesson is built
+- Every word: planning/build-content.mjs writes content/m6l2.json. Types: templates/m6l2.js (helpers, O3, C3, C4), m6l2b.js (B3, D4, B5, E3), m6l2c.js (D1, rounds, D6). Looks: lesson.css.
+- After a change: `node planning/build-content.mjs`, `npm run stamp`, `npm run check` (read stderr too: a crash in the check once looked like a pass). Until R1 or END exists the check fails on "completion" only.
+- Look: `node planning/tools/look.mjs C3 D4`; beside M6 L1: `node planning/tools/side.mjs O1 O2`; overflow in shares, in the background: `powershell -File planning\tools\overflow-all.ps1 "C3,D4" 9` (always name the screens); mouse: `node tests/play.mjs --only=C3`; walk: `node tests/walk.mjs`.
+- Field names the kit reads for itself, so never use them for something else: stops, rounds, options, cards, map, tiles, flags, legend.
 
 ## Read, in this order
 1. The skill: SKILL.md, stages/05-build.md, courses/implementor.md, the NOY-PRINCIPLES sections it lists; the learning UX skill.
@@ -24,6 +31,7 @@ O3 (the window and the board, four seasons), C3 (the service desk game, the mome
 ## Decisions to keep
 - 29 points (A3 1, A4 3, B4 5, C2 5, D2 5, D5 2, E5 4, F1 4), pass 70. Check the count against the kit: M6 L1's sortDeck counts as one point.
 - One silent personal path: checkpoint after B4 (9 items); variants only on C3, D3, E3, F3.
+- E4 was planned on the kit's open table. Noy (28 Dec 2026) wants it gone from new lessons, so E4 is a chat window like D6: the messages on the left, the answer of the clicked one beside them.
 - C3: the track never names the next step ("Your move") before it is done. It must stay possible to go back to 09:18.
 - D3: requests came in yesterday, backup at 09:00, version 1.4 changed two of them at 09:16, one more came at 09:31. That order is what makes the restore right.
 - D6 shows what happened, one card at a time (slides 33 to 38), and never a solution. The questions and the log are on Dor's page.
@@ -43,5 +51,5 @@ O3 (the window and the board, four seasons), C3 (the service desk game, the mome
 
 ## Open
 - The hub still links the older deck: replace the link at release (FACTS.md, line 3).
-- Check that the travel agent's approval card is on Dor's practice page (O4 sends the learner there).
+- The travel agent's approval card is on none of Dor's practice pages, so O4 only says: use the travel requests agent.
 - For the head of field and for Dor: the lists in BOARD.md. The lesson does not wait for them.

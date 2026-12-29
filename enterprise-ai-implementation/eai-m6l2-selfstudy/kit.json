@@ -1,0 +1,21 @@
+{
+  "$comment": "EAI M6 L2 self-study (Operational Stability: Monitoring, Incident Basics & Maintenance) on the shared self-study kit.",
+  "kit": "0.3.37",
+  "profile": "eai",
+  "id": "eai-m6l2-selfstudy",
+  "scormId": "eai-m6l2-selfstudy",
+  "code": "M6L2",
+  "content": "content/m6l2.json",
+  "storageKey": "wawiwa.eai.m6l2.selfstudy",
+  "idPrefix": "M6L2_",
+  "port": 8172,
+  "hub": {
+    "course": "eai",
+    "lesson": "m6l2"
+  },
+  "coach": { "caseKeys": ["M6L2_METRICS"] },
+  "review": {
+    "coachScreen": "O2"
+  },
+  "templates": ["templates/m6l2.js", "templates/m6l2b.js", "templates/m6l2c.js"]
+}
