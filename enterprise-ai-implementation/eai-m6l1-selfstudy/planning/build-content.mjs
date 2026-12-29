@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { more, ORDER } from './screens-more.mjs';
 const at = (p) => new URL(p, import.meta.url);
 const ui = JSON.parse(readFileSync(at('../../eai-m5l5-selfstudy/content/m5l5.json'), 'utf8')).ui;
+ui.moduleMap.label = 'The two lessons of Module 6';
 delete ui.score; ui.buttons.openWorkbook = 'Open the practice page';
 ui.header = 'Module 6 · Lesson 1 · Getting approval';
 
