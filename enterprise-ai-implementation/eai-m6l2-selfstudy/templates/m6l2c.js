@@ -1,7 +1,8 @@
 // EAI M6 L2: this lesson's own screen types, part three (Chapter 4, and the scored rounds). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion, resolveLink } from '../src/util.js?v=d0a0b15d';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, guide, acts, b, state, place, rise, pop, abc } from './m6l2.js?v=d0a0b15d';
+import { reducedMotion, resolveLink } from '../src/util.js?v=99b14e4a';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, guide, acts, b, state, place, rise, pop, abc, PATH } from './m6l2.js?v=99b14e4a';
+import { BELL } from './m6l2d.js?v=99b14e4a';
 
 const ROBOT = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3.500" fill="currentColor"/><path d="M12 8V4M1.800 12v4M22.200 12v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3.200" r="1.900" fill="currentColor"/><circle class="e" cx="9" cy="13.500" r="1.700"/><circle class="e" cx="15" cy="13.500" r="1.700"/></svg>';
 
@@ -32,24 +33,34 @@ export const agentMap = base((s) => [s.nodes.map((n) => [n.name, n.small]), s.sw
   paint(); return { unmount() { runs.forEach((r) => r.cancel()); } };
 });
 
-/* ---------------------------------------------------------------- A3, D2 rounds (scored, one try each; as in M6 L1) ---- */
-// look: pic (a picture with the question on it), case (a paper that gets a decision), switch (a wall of switches)
+/* ---------------------------------------------------------------- A3, A4, B4, D2, D5, E5 rounds (scored, one try each; as in M6 L1) */
+// look: pic (a picture with the question on it), rule (a sentence with a gap), phone (alerts on a phone), chat (a colleague's message),
+// day (a morning on a line, two targets), switch (a wall of switches)
+const LOOK = {
+  pic: ({ S, q, n }) => `<img src="${esc(S.pic)}" alt=""><div>${n}<p>${esc(q.text)}</p></div>`,
+  rule: ({ S, q, a, n }) => `<div class="al-b" data-k="${a == null ? '' : q.options[a].correct ? 'ring' : 'quiet'}">${BELL}<b>${esc(a == null ? S.alarm : q.options[a].correct ? S.rang : S.quiet)}</b></div><div>${n}<p>${esc(q.text)}</p></div><p class="rl-s">${esc(S.before)} <span data-k="${a == null ? '' : q.options[a].correct ? 'ok' : 'no'}">${a == null ? `<span class="w-sr-only">${esc(S.gap)}</span>` : esc(q.options[a].label)}</span>${esc(S.after)}</p>`,
+  phone: ({ S, Q, i, q, n, st }) => `<div class="ph-t"><span>${esc(S.clock)}</span>${n}</div><p class="ph-r">${esc(S.rule)}</p><div class="ph-n"><small>${esc(S.app)} · ${esc(q.time)}</small><p>${esc(q.text)}</p></div>${i ? `<div class="ph-o"><small>${esc(S.app)} · ${esc(Q[i - 1].time)}</small><b>${esc(Q[i - 1].options.find((o) => o.correct).label)}</b></div>` : ''}`,
+  chat: ({ S, q, a, n }) => `<div class="ct-h"><b>${esc(S.app)}</b>${n}</div><div class="ct-m"><img src="${esc(q.face)}" alt=""><p>${esc(q.text)}</p></div>${a == null ? '' : `<div class="ct-m ct-y"><p>${esc(q.options[a].label)}</p></div>`}`,
+  day: ({ S, q, a, n }) => `<div class="dy-q">${n}<p>${esc(q.text)}</p></div><h2>${esc(S.system)}</h2><ol class="dy-e">${S.day.map((e) => `<li><b>${esc(e.time)}</b><span>${esc(e.text)}</span></li>`).join('')}${a == null ? '' : `<li class="dy-s" data-seg="${q.seg}" aria-hidden="true"><b>${esc(q.span)}</b></li>`}</ol>`,
+  switch: ({ q, n }) => `<i class="sw-i">${ic(q.icon, 48)}</i><div>${n}<p>${esc(q.text)}</p></div>`,
+};
+// the silent path: A3, A4 and B4 are nine items; the level is set only when all of them were answered
+const keepPath = (ctx, part, right) => { const k = (p) => `${PATH}_${p}`; ctx.store.set(k(part), String(right)); const all = ['A', 'R', 'B'].map((p) => ctx.store.get(k(p))); if (all.every((x) => x != null && x !== '')) ctx.store.set(PATH, String(all.reduce((x, y) => x + Number(y), 0))); };
 export const rounds = base((s, { opt }) => [s.sets[0].text, opt(s.sets[0].options.map((o) => [o.label, o.text]))], (ctx) => {
   const S = ctx.screen, Q = S.sets, right = (q) => q.options.findIndex((o) => o.correct), [st, save] = state(ctx, { i: 0, a: [] }, { i: 0, a: Q.map(right) }); if (ctx.revisit) st.i = 0;
   const body = el(`<div class="u u-rounds" data-look="${S.look}"><section class="ro-q"></section><div class="ro-o"></div></div>`); stage(ctx, 'rounds', body); const G = guide(ctx, body), P = $(body, '.ro-q');
   const paint = (fresh) => {
     const q = Q[st.i], a = st.a[st.i], did = a != null, last = st.i === Q.length - 1, n = Q.length > 1 ? `<small>${q.topic ? `${esc(q.topic)} · ` : ''}${esc(fmt(S.count, { n: st.i + 1, total: Q.length }))}</small>` : '';
-    P.innerHTML = S.look === 'pic' ? `<img src="${esc(S.pic)}" alt=""><div>${n}<p>${esc(q.text)}</p></div>`
-      : `<div>${n}<p>${esc(q.text)}</p></div>${S.by ? `<div class="cs-s" data-k="${!did ? '' : q.options[a].correct ? 'ok' : 'no'}"><small>${esc(S.by)}</small><b>${did ? esc(q.options[a].label) : ''}</b></div>` : `<i>${ic(q.icon, 54)}</i>`}`;
+    P.innerHTML = LOOK[S.look]({ S, Q, i: st.i, q, a, n, st });
     if (S.look === 'pic' && S.picAt) $(P, 'img').style.objectPosition = S.picAt;
-    if (fresh) rise($(P, 'div')); if (did && S.by && !ctx.revisit) pop($(P, '.cs-s b'));
+    if (fresh) rise($(P, { phone: '.ph-n', chat: '.ct-m', day: '.dy-q' }[S.look] || 'div')); if (did && !ctx.revisit && !fresh) pop($(P, '.ct-y, .rl-s span'));
     $(body, '.ro-o').innerHTML = q.options.map((o, i) => b('p', i, `${o.icon ? ic(o.icon, 30) : ''}<span><b>${esc(o.label)}</b>${o.text ? `<em>${esc(o.text)}</em>` : ''}</span><i${did ? '' : ' class="ro-r"'}>${did && (o.correct || i === a) ? (o.correct ? TICK : CROSS) : ''}</i>`, 'ro-b', { off: did, on: did ? i === a : null, r: !did ? '' : o.correct ? 'correct' : i === a ? 'wrong' : 'off' })).join('');
     if (!did) { G.say(''); G.now(S.lead, $(body, S.look === 'switch' ? '.ro-b' : '.ro-o')); return; }
     const o = q.options[a], on = G.say(o.why, o.correct ? 'right' : 'wrong', last ? null : [S.next, () => { st.i += 1; if (!ctx.revisit) save(); paint(true); }]);
     if (last) G.end(S.done); else G.now(S.onLead, on);
   };
   acts(body, { p: (v) => {
-    if (ctx.revisit) return; const q = Q[st.i], o = q.options[+v]; if (st.a[st.i] != null) return; st.a[st.i] = +v; save(); ctx.answer({ trackingId: S.tracking[st.i].id, response: abc(+v), result: o.correct ? 'correct' : 'wrong' });
+    if (ctx.revisit) return; const q = Q[st.i], o = q.options[+v]; if (st.a[st.i] != null) return; st.a[st.i] = +v; save(); if (S.path && st.a.filter((x) => x != null).length === Q.length) keepPath(ctx, S.path, Q.filter((x, i) => x.options[st.a[i]].correct).length); ctx.answer({ trackingId: S.tracking[st.i].id, response: abc(+v), result: o.correct ? 'correct' : 'wrong' });
     paint(false);
   } });
   paint(false); if (ctx.revisit) G.end(S.done);
@@ -60,7 +71,7 @@ export const rounds = base((s, { opt }) => [s.sets[0].text, opt(s.sets[0].option
 export const morning = base((s) => [s.window, s.messages[0].text, s.messages[0].ask], (ctx) => {
   const S = ctx.screen, Q = S.messages, last = Q.length - 1, [st, save] = state(ctx, { i: 0, max: 0, end: false }, { i: 0, max: last, end: true }); if (ctx.revisit) st.i = 0;
   const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200"><rect x="4" y="10.500" width="16" height="10.500" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500"/></svg>';
-  const body = el(`<div class="u u-morning"><ol class="mo-r"></ol><section class="mo-w u-card"><header><i></i><i></i><i></i><h2>${esc(S.window)}</h2><a class="mo-p" href="${esc(resolveLink(ctx.content, S.page.href))}" target="_blank" rel="noopener noreferrer">${esc(S.page.label)}${ic('external-link', 20)}</a></header><div class="mo-m" aria-live="polite"></div></section></div>`); stage(ctx, 'morning', body); const G = guide(ctx, body);
+  const body = el(`<div class="u u-morning" data-open="${!!st.open}"><ol class="mo-r"></ol><section class="mo-w u-card"><header><i></i><i></i><i></i><h2>${esc(S.window)}</h2><a class="mo-p" href="${esc(resolveLink(ctx.content, S.page.href))}" target="_blank" rel="noopener noreferrer">${esc(S.page.label)}${ic('external-link', 20)}</a></header><div class="mo-m" aria-live="polite"></div></section></div>`); stage(ctx, 'morning', body); const G = guide(ctx, body);
   const paint = (fresh) => {
     const m = Q[st.i];
     $(body, '.mo-r').innerHTML = Q.map((q, i) => `<li>${i > st.max ? `<div>${LOCK}<span class="w-sr-only">${esc(S.locked)}</span></div>` : b('go', i, `${esc(q.time)}${i < st.max || st.end ? TICK : ''}`, '', { on: i === st.i })}</li>`).join('');
@@ -68,8 +79,9 @@ export const morning = base((s) => [s.window, s.messages[0].text, s.messages[0].
     if (fresh) { rise($(body, '.mo-b')); rise($(body, '.mo-q'), 350); }
     if (st.end) { G.say(S.point, 'yes'); G.end(S.done); return; }
     if (st.i < st.max) { G.now(S.backLead, G.say(S.back, '', [fmt(S.toLast, { t: Q[st.max].time }), () => { st.i = st.max; save(); paint(true); }])); return; }
-    G.now(st.i ? S.moreLead : S.lead, G.say(st.i === last ? S.writeLast : S.write, '', [st.i === last ? S.finish : S.next, () => { if (ctx.revisit) return; if (st.i === last) st.end = true; else { st.i += 1; st.max = st.i; } save(); paint(!st.end); $(G.strip, 'button')?.focus({ preventScroll: true }); }]));
+    G.now(st.i ? S.moreLead : S.lead, G.say(st.i === last ? S.writeLast : S.write, '', [st.i === last ? S.finish : S.next, () => { if (ctx.revisit) return; if (st.i === last) st.end = true; else { st.i += 1; st.max = st.i; } save(); paint(!st.end); $(G.strip, 'button')?.focus({ preventScroll: true }); }]) && (st.open || st.i ? $(G.strip, 'button') : $(body, '.mo-p')));
   };
+  $(body, '.mo-p').addEventListener('click', () => { st.open = true; body.dataset.open = 'true'; if (!ctx.revisit) save(); });
   acts(body, { go: (v) => { st.i = +v; if (!ctx.revisit) save(); paint(true); $$(body, '.mo-r li')[+v].firstChild.focus({ preventScroll: true }); } });
   paint();
 });

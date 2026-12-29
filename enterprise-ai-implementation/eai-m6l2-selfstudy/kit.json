@@ -13,9 +13,21 @@
     "course": "eai",
     "lesson": "m6l2"
   },
-  "coach": { "caseKeys": ["M6L2_METRICS"] },
+  "coach": {
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m6l2-coach/",
+    "caseKeys": [
+      "M6L2_METRICS",
+      "M6L2_STOP"
+    ]
+  },
   "review": {
     "coachScreen": "O2"
   },
-  "templates": ["templates/m6l2.js", "templates/m6l2b.js", "templates/m6l2c.js"]
+  "templates": [
+    "templates/m6l2.js",
+    "templates/m6l2b.js",
+    "templates/m6l2c.js",
+    "templates/m6l2d.js",
+    "templates/m6l2e.js"
+  ]
 }

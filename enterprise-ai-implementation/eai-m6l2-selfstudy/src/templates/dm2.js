@@ -22,12 +22,12 @@
 //                       (kit 0.3.37, its look in src/base.css).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=d0a0b15d';
-import { glyph, icon } from '../icons.js?v=d0a0b15d';
-import { letter } from '../tracking/index.js?v=d0a0b15d';
-import { layout, picture, arrowNav, placedSide } from './stage.js?v=d0a0b15d';
-import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=d0a0b15d';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=d0a0b15d';
+import { h, fmt, resolveLink } from '../util.js?v=99b14e4a';
+import { glyph, icon } from '../icons.js?v=99b14e4a';
+import { letter } from '../tracking/index.js?v=99b14e4a';
+import { layout, picture, arrowNav, placedSide } from './stage.js?v=99b14e4a';
+import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=99b14e4a';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=99b14e4a';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';

@@ -1,19 +1,20 @@
 // EAI M6 L2: this lesson's own screen types, part two (Chapters 2, 4 and 5). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=d0a0b15d';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, wait, guide, acts, b, state, place, rise, pop, abc, pathOf } from './m6l2.js?v=d0a0b15d';
+import { reducedMotion } from '../src/util.js?v=99b14e4a';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, wait, guide, acts, b, state, place, rise, pop, abc, pathOf } from './m6l2.js?v=99b14e4a';
 
 const shake = (e) => { if (e && !reducedMotion()) e.animate([{ transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 280 }); };
 const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200"><rect x="4" y="10.500" width="16" height="10.500" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500"/></svg>';
 
 /* ---------------------------------------------------------------- B3 twoLines: two lines before the weeks begin ------- */
 // the learner pulls the lines down on an empty chart (mouse, touch, arrow keys, or a click on the chart), and only then the weeks run
+const REST = 17; // where the alert waits, so that the two lines never lie on top of each other
 const PX = 13.5, FLOOR = 318; // one correction = 13.5 px; the chart's floor in the card
 export const twoLines = base((s) => [s.axis, s.lines.map((l) => l.name), s.weeks.map((w) => w.name)], (ctx) => {
   const S = ctx.screen, W = S.weeks, MAX = S.max, [st, save] = state(ctx, { v: [MAX, MAX], p: 'set' }, { v: S.lines.map((l) => l.at), p: 'one' }); let busy = false;
   const body = el(`<div class="u u-lines"><section class="tl-c u-card"><p class="tl-y">${esc(S.axis)}</p><div class="tl-g">${[0, 5, 10, 15, 20].map((n) => `<i data-css="top:${FLOOR - n * PX}px"><b>${n}</b></i>`).join('')}<ol>${W.map((w) => `<li><div class="tl-b"><b></b></div><span>${esc(w.name)}</span></li>`).join('')}</ol></div>${S.lines.map((l, i) => `<div class="tl-l" data-l="${i}"><button type="button" role="slider" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="${MAX}" aria-label="${esc(l.name)}" data-l="${i}">${ic('chevron-right', 20)}<span></span></button></div>`).join('')}${S.lines.map((l, i) => `<div class="tl-k" data-l="${i}" data-css="top:${FLOOR - l.at * PX}px" hidden><span>${esc(l.set)}</span></div>`).join('')}<div class="tl-o" hidden></div></section></div>`); place(body); stage(ctx, 'twoLines', body);
   const G = guide(ctx, body), L = $$(body, '.tl-l'), H = $$(body, '.tl-l button'), B = $$(body, '.tl-b'), box = $(body, '.tl-c'), moved = (i) => st.v[i] < MAX;
-  const line = (i) => { const v = st.v[i]; L[i].style.top = `${FLOOR - v * PX + (i === 0 && !moved(0) ? 5 : 0)}px`; L[i].dataset.set = String(moved(i)); $(H[i], 'span').textContent = moved(i) ? fmt(S.lines[i].above, { n: v }) : S.lines[i].name; H[i].setAttribute('aria-valuenow', v); H[i].setAttribute('aria-valuetext', $(H[i], 'span').textContent); };
+  const line = (i) => { const v = st.v[i]; L[i].style.top = `${FLOOR - (i === 0 && !moved(0) ? REST : v) * PX}px`; L[i].dataset.set = String(moved(i)); $(H[i], 'span').textContent = moved(i) ? fmt(S.lines[i].above, { n: v }) : S.lines[i].name; H[i].setAttribute('aria-valuenow', v); H[i].setAttribute('aria-valuetext', $(H[i], 'span').textContent); };
   const bar = (i, v, on) => { B[i].style.height = `${v * PX}px`; B[i].dataset.on = String(on); $(B[i], 'b').textContent = on ? v : ''; const [a, s] = st.v; B[i].dataset.k = st.p === 'one' && on ? 'stop' : v > s ? 'stop' : v > a ? 'alert' : ''; };
   const verdict = () => { const [a, s] = st.v, top = Math.max(...W.map((w) => w.v)); return a < S.normal ? S.said.early : a >= top ? S.said.never : a >= W[W.length - 2].v ? S.said.late : s < W[W.length - 2].v ? S.said.soon : s >= top ? S.said.open : S.said.good; };
   const paint = (fresh) => {
@@ -35,8 +36,8 @@ export const twoLines = base((s) => [s.axis, s.lines.map((l) => l.name), s.weeks
   const set = (i, v) => { if (ctx.revisit || busy || st.p !== 'set') return; const lo = i === 1 ? (moved(0) ? st.v[0] + 1 : 2) : 1, hi = i === 0 && moved(1) ? st.v[1] - 1 : MAX - 1, x = Math.max(lo, Math.min(hi, Math.round(v))); if (x === st.v[i]) return; const was = [0, 1].filter(moved).length; st.v[i] = x; save(); if ([0, 1].filter(moved).length !== was) paint(); else line(i); };
   const at = (e) => { const r = box.getBoundingClientRect(), k = r.width / box.offsetWidth; return (FLOOR - (e.clientY - r.top) / k) / PX; };
   H.forEach((e, i) => {
-    e.addEventListener('pointerdown', (x) => { if (st.p !== 'set') return; x.preventDefault(); e.focus({ preventScroll: true }); e.setPointerCapture(x.pointerId); e.dataset.drag = 'true'; const off = at(x) - st.v[i], mv = (y) => set(i, at(y) - off), up = () => { e.removeEventListener('pointermove', mv); delete e.dataset.drag; }; e.addEventListener('pointermove', mv); e.addEventListener('pointerup', up, { once: true }); e.addEventListener('pointercancel', up, { once: true }); });
-    e.addEventListener('keydown', (x) => { const d = { ArrowDown: -1, ArrowLeft: -1, ArrowUp: 1, ArrowRight: 1, PageDown: -5, PageUp: 5 }[x.key]; if (!d) return; x.preventDefault(); set(i, st.v[i] + d); });
+    e.addEventListener('pointerdown', (x) => { if (st.p !== 'set') return; x.preventDefault(); e.focus({ preventScroll: true }); e.setPointerCapture(x.pointerId); e.dataset.drag = 'true'; const off = at(x) - (i === 0 && !moved(0) ? REST : st.v[i]), mv = (y) => set(i, at(y) - off), up = () => { e.removeEventListener('pointermove', mv); delete e.dataset.drag; }; e.addEventListener('pointermove', mv); e.addEventListener('pointerup', up, { once: true }); e.addEventListener('pointercancel', up, { once: true }); });
+    e.addEventListener('keydown', (x) => { const d = { ArrowDown: -1, ArrowLeft: -1, ArrowUp: 1, ArrowRight: 1, PageDown: -5, PageUp: 5 }[x.key]; if (!d) return; x.preventDefault(); set(i, (i === 0 && !moved(0) && d < 0 ? REST : st.v[i]) + d); });
   });
   // a click on the chart puts there the line that still waits, or the nearer one
   $(body, '.tl-g').addEventListener('click', (x) => { if (st.p !== 'set') return; const v = at(x), i = !moved(0) ? 0 : !moved(1) ? 1 : Math.abs(v - st.v[0]) <= Math.abs(v - st.v[1]) ? 0 : 1; set(i, v); });
@@ -57,9 +58,9 @@ export const stopClock = base((s) => [s.system, s.down, s.targets.map((t) => [t.
     win(); day(E[st.i].at); const e = E[st.i], T = S.targets; $(body, '.ck-l').hidden = !st.end; if (st.end) { $(body, '.ck-l').style.left = `${x(E[0].at)}%`; $(body, '.ck-l').style.width = `${x(t0) - x(E[0].at)}%`; }
     R.dataset.end = String(st.end);
     if (st.end) { R.innerHTML = T.map((t) => `<div data-ok="${t.ok}"><small>${esc(t.name)}</small><b>${esc(t.got)}</b><span>${esc(t.max)}</span><p>${t.ok ? TICK : CROSS}${esc(t.said)}</p></div>`).join(''); if (fresh) $$(R, ':scope > div').forEach((y, i) => rise(y, i * 500)); G.say(S.point, 'yes'); if (fresh) rise(G.strip, 1200); G.end(S.done); return; }
-    const ask = st.i > D && !st.no;
-    R.innerHTML = `<div class="ck-t"><small>${esc(S.clock)}</small><b role="timer" aria-live="off">${clock(e.at - t0)}</b><span>${T.map((t) => esc(t.limit)).join('<br>')}</span></div><div class="ck-q">${ask ? `<p>${esc(e.ask)}</p>${b('stop', '', esc(S.stop), 'u-btn')}${b('run', '', esc(S.run), 'u-btn')}` : ''}</div>`;
-    if (st.i === D) { G.now(S.lead, G.say(e.said, '', [S.go, () => go()])); return; }
+    const ask = st.i > D && !st.no, start = st.i === D;
+    R.innerHTML = `<div class="ck-t"><small>${esc(S.clock)}</small><b role="timer" aria-live="off">${clock(e.at - t0)}</b><span>${T.map((t) => esc(t.limit)).join('<br>')}</span></div><div class="ck-q">${ask ? `<p>${esc(e.ask)}</p>${b('stop', '', esc(S.stop), 'u-btn')}${b('run', '', esc(S.run), 'u-btn')}` : start ? `<p>${esc(e.said)}</p>${b('on', '', esc(S.go), 'u-btn u-main')}` : ''}</div>`;
+    if (start) { G.say(''); G.now(S.lead, $(R, '.ck-q button')); return; }
     if (st.no) { G.now(S.noLead, G.say(e.no, 'no', [S.on, () => go()])); return; }
     if (fresh) { rise($(R, '.ck-q')); G.say(''); } G.now(S.askLead, $(R, '.ck-q'));
   };
@@ -69,6 +70,7 @@ export const stopClock = base((s) => [s.system, s.down, s.targets.map((t) => [t.
     busy = false; if (!body.isConnected) return; paint(true); $(R, 'button')?.focus({ preventScroll: true });
   };
   acts(body, {
+    on: (_, e) => { if (R.contains(e)) go(); },
     stop: () => { if (ctx.revisit || busy) return; ctx.answer({ trackingId: S.tracking[0].id, response: abc(st.i - D - 1), result: 'neutral' }); if (st.i === last) st.end = true; else st.no = true; save(); paint(true); $(G.strip, 'button')?.focus({ preventScroll: true }); },
     run: () => { if (st.i === last) { G.say(S.over, 'no'); shake($(R, '.ck-t')); return; } go(); },
   });
@@ -77,17 +79,17 @@ export const stopClock = base((s) => [s.system, s.down, s.targets.map((t) => [t.
 
 /* ---------------------------------------------------------------- B5 takeKeys: keys that turn into locks --------------- */
 export const takeKeys = base((s, { opt }) => opt(s.keys.map((k) => k.can)), (ctx) => {
-  const S = ctx.screen, K = S.keys, need = K.filter((k) => k.lock).length, [st, save] = state(ctx, { did: [] }, { did: K.flatMap((k, i) => (k.lock ? [i] : [])) });
+  const S = ctx.screen, K = S.keys, need = K.filter((k) => k.lock).length, [st, save] = state(ctx, { did: [], kept: [] }, { did: K.flatMap((k, i) => (k.lock ? [i] : [])), kept: [] }); st.kept ||= [];
   const body = el('<div class="u u-keys"><ul></ul></div>'); stage(ctx, 'takeKeys', body); const G = guide(ctx, body), U = $(body, 'ul');
   const paint = (now) => {
-    U.innerHTML = K.map((k, i) => (st.did.includes(i) ? `<li data-k="lock"><i>${LOCK}</i><span><b>${esc(k.lock)}</b><em>${esc(k.text)}</em></span></li>` : `<li>${b('take', i, `<i>${ic('key', 34)}</i><span><b>${esc(k.can)}</b></span>`, 'ky-b', { off: st.did.length === need })}</li>`)).join('');
+    U.innerHTML = K.map((k, i) => (st.did.includes(i) ? `<li data-k="lock"><i>${LOCK}</i><span><b>${esc(k.lock)}</b><em>${esc(k.text)}</em></span></li>` : `<li>${b('take', i, `<i>${ic('key', 34)}</i><span><b>${esc(k.can)}</b>${st.kept.includes(i) || st.did.length === need ? `<em>${TICK}${esc(S.kept)}</em>` : ''}</span>`, 'ky-b', { off: st.did.length === need || st.kept.includes(i) })}</li>`)).join('');
     if (now != null) { const li = U.children[now]; if (!reducedMotion()) li.animate([{ transform: 'rotateX(80deg)' }, { transform: 'none' }], { duration: 360, easing: 'ease-out' }); }
     if (st.did.length === need) { G.say(S.point, 'yes'); if (now != null) rise(G.strip, 500); G.end(S.done); return; }
     G.now(st.did.length ? fmt(S.moreLead, { n: need - st.did.length }) : S.lead, st.did.length ? null : U);
   };
   acts(body, { take: (v, e) => {
     const k = K[+v]; if (ctx.revisit) return; ctx.answer({ trackingId: S.tracking[0].id, response: abc(+v), result: 'neutral' });
-    if (!k.lock) { shake(e); G.say(k.no, 'no'); return; }
+    if (!k.lock) { if (!st.kept.includes(+v)) st.kept.push(+v); save(); G.say(k.no, 'no'); paint(); shake(U.children[+v]); $(U, 'button:not([aria-disabled="true"])')?.focus({ preventScroll: true }); return; }
     st.did.push(+v); save(); G.say(st.did.length < need ? k.why : '', 'no'); paint(+v); U.querySelector('button')?.focus({ preventScroll: true });
   } });
   paint();

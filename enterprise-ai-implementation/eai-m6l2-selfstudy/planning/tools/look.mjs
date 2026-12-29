@@ -9,7 +9,8 @@ import { startServer, ROOT } from '../../tools/serve.mjs';
 import { STATES } from '../../tests/states.mjs';
 const args = process.argv.slice(2), opt = (k, v) => (args.find((a) => a.startsWith(`--${k}=`)) || `--${k}=${v}`).split('=').slice(1).join('='), ids = args.filter((a) => !a.startsWith('--'));
 const W = +opt('w', 1280), H = +opt('h', 720), cols = +opt('cols', 3), only = opt('only', ''), out = join(ROOT, 'planning/shots-look'); mkdirSync(out, { recursive: true });
-const list = STATES.filter(([id, s]) => (!ids.length || ids.includes(id)) && (!only || only.split(',').some((x) => s.includes(x))));
+const seen = {}, first = args.includes('--first'); // --first: how each screen arrives, and its first state after that
+const list = STATES.filter(([id, s]) => (!ids.length || ids.includes(id)) && (first ? (seen[id] = (seen[id] || 0) + 1) <= 2 : !only || only.split(',').some((x) => s.includes(x))));
 const server = await startServer(0), base = `http://127.0.0.1:${server.address().port}/index.html`;
 const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true, args: ['--no-first-run', '--hide-scrollbars', '--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
 const files = [], errors = []; let next = 0;
