@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.key
+planning/shots*/
+
+# trainer material (public repo), and pages made for review
+planning/_teaching-cases.md
+planning/_neighbours-notes.md
+planning/reference/
+planning/plan-he.html

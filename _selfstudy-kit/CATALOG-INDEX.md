@@ -13,6 +13,8 @@ only once you consider it (fields, conditions, rules). Section headings are CATA
 
 ### The scoring rule
 
+### The score line (kit 0.3.36, 0.3.37, `src/scoreline.js`, INT-23)
+
 ### Word budgets (`src/review/words.js`)
 
 ### The frame every type shares (kit 0.3.0, finished in 0.3.1)
@@ -38,7 +40,7 @@ only once you consider it (fields, conditions, rules). Section headings are CATA
 ### Choice and decision
 
 - **decision** (eai, dm): the kit's main choice type. Graded variants: select, then Check; one try, then the right answer and why. Neutral variants (selfcheck, risk, close): a click answers. Variants: - `single`: one right answer. Three layouts:…
-- **warmup** (eai, dm): a warm-up guess (W1), in the decision's one centred panel (kit 0.3.1), "Not scored"; any pick is fine and can change. Next after a pick.
+- **warmup** (eai, dm): a warm-up guess (W1), in the decision's one centred panel (kit 0.3.1); any pick is fine and can change. Next after a pick.
 - **quiz** (dm): a few rounds, each its own question and options; pick, Check, one try (DM S15B).
 - **client** (dm): a client asks, the learner picks a reply, as a chat. A wrong reply gets the client's pushback and the right reply in the strip (DM S17C).
 - **caseFile** (dm): the case as a file on the left, the question and answers on the right; after Check the answer slide takes the answers' place (the case folds to its title, a button shows it again).
@@ -57,7 +59,7 @@ only once you consider it (fields, conditions, rules). Section headings are CATA
 - **bring** (dm): a two-column table, "what you bring" and "what it becomes"; each right cell opens on click. Next after all.
 - **revealTable** (dm): a slide's three-column table; the middle cell of a row opens on click. Next after all rows.
 - **caseCard** (eai (dm: possible, not yet styled for its light grounds)): the learner's own case, built step by step through the lesson on one card (CRK-21): each step's screen opens the card where it was left, adds that step's fields, Save; the last step files it (kit 0.3.10; from EAI M2 L3'…
-- **openTable** (dm, eai): "the table that opens", the new look (kit 0.3.7; DM M4 L1 O3, D4, F1; sketch t1 to t3 approved by Noy, 13 Dec 2026). The merge of bring and revealTable (CRK-09) for NEW lessons; the built lessons keep theirs.
+- **openTable** (dm, eai): RETIRED for new lessons (Noy, 28 Dec 2026: "delete this kind of screen from the kit"); the code stays only for the finished lessons that use it. "the table that opens", the new look (kit 0.3.7; DM M4 L1 O3, D4, F1; sketch t1 to t3 approved by Noy, 13 Dec 2026). The merge of bring and revealTable (CRK-09) for NEW lessons; the built lessons keep theirs.
 - **goalCards** (dm): coloured cards in a row; a click opens the card's line under the row. Next after all.
 - **dimensionMap** (dm): a map of icon nodes on a line with a card under the selected one, and a detail view per node (question, values as chips, insight). Next after all are explored.
 - **questionTiles** (dm): question tiles, one open at a time; each answered with Yes / No, chips, or read only; a closing line after all.
@@ -79,8 +81,8 @@ only once you consider it (fields, conditions, rules). Section headings are CATA
 
 - **input** (eai, dm): the learner writes in labelled fields with a counter, then Save. Values are kept under store keys for later screens (copy cards, the lesson record).
 - **handoff** (eai, dm): sending the learner to the workbook. Variants: - `brief`: what the workbook is, three steps, one screenshot. - (none, "open"): Open workbook (new tab), copy cards of what the learner wrote earlier (Copy, or select
-- **workbookStop** (dm): the same workbook panel each time: the workbook picture, the h1, one line, "Open the workbook" (new tab). First visit: Next after the button (honour system). Return visits (`presentation: true`): Next open, the button s…
-- **homeStop** (dm): the home practice: a picture, the slide's instructions, a key line, the link (new tab). Next after the link was opened.
+- **workbookStop** (eai, dm): the same workbook panel each time: the workbook picture, the h1, one line, "Open the workbook" (new tab). First visit: Next after the button (honour system). Return visits (`presentation: true`): Next open, the button s…
+- **homeStop** (eai, dm): the home practice: a picture, the slide's instructions, a key line, the link (new tab). Next after the link was opened.
 
 ### From EAI M2 L3 (kit 0.2.9)
 

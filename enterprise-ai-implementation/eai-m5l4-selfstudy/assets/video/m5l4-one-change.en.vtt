@@ -1,0 +1,107 @@
+WEBVTT
+
+1
+00:00:05.000 --> 00:00:07.710
+Six cases passed and one failed.
+
+2
+00:00:08.060 --> 00:00:12.720
+A manager had asked for a laptop, a
+monitor and access to the expenses
+
+3
+00:00:12.760 --> 00:00:16.850
+tool for a new colleague, and
+the reply forgot the access.
+
+4
+00:00:17.240 --> 00:00:21.370
+The tempting thing is to open the
+prompt and rewrite all of it.
+
+5
+00:00:21.480 --> 00:00:22.850
+It feels thorough.
+
+6
+00:00:23.040 --> 00:00:26.550
+But if you change ten
+things and the case passes,
+
+7
+00:00:26.700 --> 00:00:30.630
+you won’t know which one helped, and
+you won’t notice what you broke.
+
+8
+00:00:32.001 --> 00:00:36.971
+So before you touch anything, read
+the run and ask where it went wrong.
+
+9
+00:00:37.201 --> 00:00:40.591
+Was it the source, because
+it read the wrong document?
+
+10
+00:00:40.961 --> 00:00:44.011
+Was it permission, because
+it could see too much?
+
+11
+00:00:44.261 --> 00:00:48.831
+Was it orchestration, because a
+step ran too early or never ran?
+
+12
+00:00:49.041 --> 00:00:52.951
+Or was it the instruction, because
+nobody told it what to do?
+
+13
+00:00:54.192 --> 00:00:57.362
+Here the source was right
+and every step ran.
+
+14
+00:00:57.472 --> 00:01:01.392
+But nobody had told it that one
+request can have several parts.
+
+15
+00:01:01.432 --> 00:01:05.522
+So it’s the instruction, and
+the fix is a single sentence.
+
+16
+00:01:07.122 --> 00:01:10.172
+Now you run the same case
+again, and it passes.
+
+17
+00:01:10.422 --> 00:01:14.792
+That’s only the beginning, because a
+fix can break something that worked.
+
+18
+00:01:14.922 --> 00:01:19.522
+So you run the six past cases too,
+with the expected results you
+
+19
+00:01:19.562 --> 00:01:23.832
+wrote before, and then one
+new case it has never seen.
+
+20
+00:01:25.163 --> 00:01:28.873
+And you keep the failure, the
+reason and the fix together.
+
+21
+00:01:29.243 --> 00:01:31.483
+The failure isn’t something to hide.
+
+22
+00:01:31.523 --> 00:01:33.013
+It’s part of your evidence.

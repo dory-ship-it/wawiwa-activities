@@ -1,0 +1,34 @@
+{
+  "$comment": "DM M6 L2 self-study lesson (Keywords and Structure) on the shared self-study kit (_selfstudy-kit). Own templates are copies of approved screens (CRK-27), named on planning/BOARD.md. Coach (COA-03): the live coach page dm-m6l2-coach (Practice Studio pack, planning/COACH-PACK.md; go-live record planning/GO-LIVE.md); caseKeys empty because the lesson stores no free text of the learner; the offline tips stay on every screen as the fallback.",
+  "kit": "0.3.35",
+  "profile": "dm",
+  "id": "dm-m6l2-selfstudy",
+  "scormId": "dm-m6l2-selfstudy",
+  "code": "M6L2",
+  "content": "content/m6l2.json",
+  "storageKey": "wawiwa.dm.m6l2.selfstudy",
+  "idPrefix": "M6L2_",
+  "port": 8148,
+  "hub": {
+    "course": "dm",
+    "lesson": "m6l2"
+  },
+  "coach": {
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m6l2-coach/",
+    "caseKeys": []
+  },
+  "review": {
+    "coachScreen": "O2"
+  },
+  "templates": [
+    "templates/gameStage.js",
+    "templates/rowTable.js",
+    "templates/stepper.js",
+    "templates/searchTabs.js",
+    "templates/bringLeave.js",
+    "templates/clickScene.js",
+    "templates/factFlags.js",
+    "templates/factCard.js",
+    "templates/quizFigure.js"
+  ]
+}

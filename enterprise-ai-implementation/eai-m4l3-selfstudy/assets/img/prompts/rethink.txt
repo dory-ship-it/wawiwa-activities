@@ -1,0 +1,14 @@
+The photos of the rethink, 24 to 27 Dec 2026 (five chapters; Noy approved the houses, the chat and the balloon as sketches).
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev), steps 24, guidance 4.5, randomize off. No readable words, no text in the image.
+
+a1-cabin.jpg (seed 8101), a1-villa.jpg (8102), a1-boat.jpg (8103): the same family house at dusk as a wooden cabin, a white modern villa and a wooden houseboat
+c5-balloon.png (seed 8104; post: cut out, the person in the basket removed), c5-sky.jpg (8105): a navy and teal striped hot air balloon; a wide sky over misty hills at dawn
+b1-phone.jpg (seed 9101; post: straightened, the screen painted dark), c5-sack.png (9102; post: cut out), b1-maya-face.jpg (6101, face crop): a phone on a wooden desk; a tied burlap sack; a smiling team member
+b3-crowd.jpg (seed 9301, cropped): office colleagues in a lobby from above, one woman in a mustard sweater in the centre holding a laptop
+a5-plan.jpg (seed 9302; post: the made-up words on the drawing rubbed out): a hand rubbing out one line on a house floor plan, lamp light
+a5-wall.jpg (seed 9303): a brick wall half broken down in a room under renovation, a hammer beside it
+d3-machine.jpg (seed 9304; post: straightened, brightened, an embossed made-up word covered): a cash machine seen from the front, blank screen
+e6-soup.jpg (seed 9305; post: cropped, black added above): a pot of vegetable soup, salt, a lemon and a chili beside it, black background
+a6-block.jpg (seed 9306; post: the front face cropped): one light wooden block; a6-table.jpg (seed 9307; post: brightened): an empty dark table before a teal wall
+
+d3-atm.jpg (27 Dec 2026, FLUX.1 Krea-dev, seed 2002572688, 1024 x 1024; post: cropped to 139,40 to 879,780, a small sticker with made-up letters covered): Straight-on front view photo of one modern white cash machine in a plain light grey wall, perfectly symmetrical and level. One very large blank bright white rectangular screen in the upper centre, a simple steel keypad and one card slot below with a soft teal light. Minimal clean product photography, bright even daylight, empty wall around, no people, no text, no logos.

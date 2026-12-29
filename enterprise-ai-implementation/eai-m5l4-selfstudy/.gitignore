@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.key
+planning/shots*/
+
+# trainer material and raw deck text (public repo), and heavy sources
+planning/_teaching-cases.md
+planning/_deck-text.txt
+planning/reference/
+planning/img-src/
+planning/_neighbours-notes.md

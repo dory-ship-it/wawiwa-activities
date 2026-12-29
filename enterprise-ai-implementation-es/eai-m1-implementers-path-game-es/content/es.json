@@ -1,0 +1,461 @@
+{
+ "_note": "Spanish (neutral Latin American). 'calls' is word for word the published Spanish of the earlier game (24 Dec 2026). 'run', 'day', 'tags' and part of 'ui' are new and need a native reader.",
+ "ui": {
+  "title": "El camino de la implementación",
+  "learn": "Toma las cinco decisiones de quien implementa antes de salir a producción.",
+  "goal": "Elige en cada puerta y luego corre por lo que provoca.",
+  "start": "Empezar a correr",
+  "loading": "Construyendo el camino",
+  "full": "Abrir en pantalla completa",
+  "detour": "Ver qué pasa después",
+  "noDecision": "Sin decisión",
+  "q": {
+   "strong": "Decisión fuerte",
+   "mixed": "Decisión a medias",
+   "weak": "Decisión débil"
+  },
+  "blocked": "No decidir también es decidir",
+  "steerKeys": "← → para elegir, ↑ para confirmar",
+  "steerTouch": "Toca una tarjeta. Tócala otra vez para elegirla.",
+  "counts": "{s} fuertes, {m} a medias, {w} débiles",
+  "perfect": "Cinco decisiones fuertes",
+  "replay": "Repetirla",
+  "again": "Correr de nuevo",
+  "next": "Una decisión es una elección más una razón. Escribe estas cinco decisiones para tu propio caso en la página de práctica.",
+  "paused": "En pausa",
+  "resume": "Seguir corriendo",
+  "tut": {
+   "lane": "Cambia de carril",
+   "jump": "Salta",
+   "roll": "Agáchate"
+  },
+  "see": "Ver las opciones",
+  "run": "Correr",
+  "keep": "Seguir corriendo",
+  "nextCall": "Siguiente decisión",
+  "test": "Poner a prueba las cinco",
+  "testOne": "Poner a prueba esta",
+  "nextTest": "Siguiente prueba",
+  "finish": "Cruzar la meta"
+ },
+ "worlds": {
+  "s1": "Alcance",
+  "s2": "Datos",
+  "s3": "Construir vs. comprar",
+  "s4": "Falla",
+  "s5": "Métrica"
+ },
+ "tags": {
+  "public": "PÚBLICA",
+  "internal": "INTERNA",
+  "confidential": "CONFIDENCIAL",
+  "deadline": "FECHA LÍMITE",
+  "baseline": "Línea base",
+  "target": "Meta",
+  "golive": "PRODUCCIÓN",
+  "leak": "Filtración",
+  "wrongOut": "Equivocada",
+  "efficiency": "Eficiencia",
+  "survey": "Satisfacción",
+  "vendorDrive": "PILOTO DEL PROVEEDOR",
+  "confIn": "Confidencial",
+  "notYet": "¿Todavía no?",
+  "sunny": "Semana de sol",
+  "rainy": "Semana de lluvia",
+  "parts": [
+   "ACCESO",
+   "RESPALDOS",
+   "SEGURIDAD",
+   "REPORTES",
+   "VERSIONES",
+   "SOPORTE"
+  ],
+  "again": "OTRA VEZ"
+ },
+ "calls": {
+  "s1": {
+   "n": 1,
+   "topic": "ALCANCE",
+   "title": "La demostración que lo promete todo",
+   "setup": "El proveedor lo promete todo: de principio a fin y sin necesidad de personas. Tu patrocinador te mira.",
+   "prompt": "Define el alcance de la capacidad.",
+   "detour": "s1b",
+   "opts": [
+    [
+     "Promete la visión completa",
+     "weak",
+     "A las tres semanas, una respuesta equivocada llega a un cliente. Ninguna persona la había revisado."
+    ],
+    [
+     "La IA redacta, una persona confirma",
+     "strong",
+     "Menos aplausos, más tranquilidad. El alcance corresponde a lo que el modelo de verdad puede hacer."
+    ],
+    [
+     "Un piloto mínimo, de solo lectura",
+     "mixed",
+     "Es seguro, y se nota. Nada cambia, y el patrocinador se da cuenta."
+    ]
+   ],
+   "who": "vendor"
+  },
+  "s1b": {
+   "n": 0,
+   "topic": "DESVÍO",
+   "title": "Tres semanas después: la reunión para redefinir el alcance",
+   "setup": "El incidente está en la agenda. El proveedor dice: hay que ajustar más el prompt. Tu patrocinador espera.",
+   "prompt": "¿Qué llevas a la reunión?",
+   "opts": [
+    [
+     "Defiende la promesa",
+     "weak",
+     "Las fallas siguen llegando, y ahora parecen un patrón."
+    ],
+    null,
+    [
+     "Reduce el alcance: redactar y confirmar",
+     "strong",
+     "Una conversación difícil, un mejor proyecto. Ajustaste antes de que el daño creciera."
+    ]
+   ],
+   "who": "vendor"
+  },
+  "s2": {
+   "n": 2,
+   "topic": "DATOS",
+   "title": "Los datos que nadie etiquetó",
+   "setup": "La IA necesita tus documentos y registros. Una política está marcada como confidencial. El integrador quiere una sola exportación masiva, hoy.",
+   "prompt": "¿Qué entra?",
+   "opts": [
+    [
+     "Etiqueta cada fuente, excluye lo riesgoso",
+     "strong",
+     "Un día de trabajo que asegura todo el proyecto. Cada fuente tiene su etiqueta."
+    ],
+    [
+     "Envía todo, clasifica después",
+     "weak",
+     "Arranque rápido. Dos meses después, un texto confidencial aparece en una respuesta."
+    ],
+    [
+     "Empieza por lo claramente público",
+     "mixed",
+     "Evitaste lo peor y aplazaste la decisión. Va a volver, y con fecha límite."
+    ]
+   ],
+   "who": "integrator"
+  },
+  "s3": {
+   "n": 3,
+   "topic": "CONSTRUIR VS. COMPRAR",
+   "title": "La encrucijada",
+   "setup": "Día de presupuesto. El equipo técnico quiere construir. La presentación del proveedor brilla. Tu patrocinador quiere una diapositiva: la decisión y la razón.",
+   "prompt": "¿Qué va en la diapositiva?",
+   "detour": "s3b",
+   "opts": [
+    [
+     "Construye en casa. El equipo tiene ganas",
+     "weak",
+     "Seis meses después, mantienes algo que un proveedor ya incluye como función. El entusiasmo no es un criterio."
+    ],
+    [
+     "Déjale todo al proveedor",
+     "mixed",
+     "El proyecto avanza, y el conocimiento se va con él."
+    ],
+    [
+     "Configura una solución lista",
+     "strong",
+     "La respuesta correcta, aunque no luzca: baja singularidad, soluciones listas y criterios que cualquiera puede auditar."
+    ]
+   ],
+   "who": "sponsor"
+  },
+  "s3b": {
+   "n": 0,
+   "topic": "DESVÍO",
+   "title": "La reunión del costo hundido",
+   "setup": "A los seis meses: por encima del presupuesto y con poca aceptación. Una solución lista ya cubre la mayor parte. El equipo dice que parar es desperdiciarlo todo.",
+   "prompt": "¿Qué recomiendas?",
+   "opts": [
+    [
+     "Cambia de rumbo, conserva lo único",
+     "strong",
+     "La salida madura. Criterios antes que inercia, y un componente que vale la pena conservar."
+    ],
+    null,
+    [
+     "Sigue construyendo",
+     "weak",
+     "Los próximos seis meses cuestan lo mismo que los primeros. Lo único que creció fue la resistencia."
+    ]
+   ],
+   "who": "engineer"
+  },
+  "s4": {
+   "n": 4,
+   "topic": "FALLA",
+   "title": "El día que falla",
+   "setup": "Última revisión antes de salir a producción. Alguien por fin pregunta: ¿qué pasa cuando el sistema se equivoca, duda o se cae?",
+   "prompt": "¿Cómo responde tu diseño?",
+   "opts": [
+    [
+     "Umbral, escalamiento, control manual",
+     "strong",
+     "El error se detecta. La duda pasa a una persona. Si se cae, se vuelve al proceso manual. Quien revisa asiente."
+    ],
+    [
+     "No va a fallar",
+     "weak",
+     "A todo sistema le llega su mal día. Se improvisa en vivo, frente a los usuarios."
+    ],
+    [
+     "Si se cae, trabaja como antes",
+     "mixed",
+     "La caída es la falla fácil. La cara es equivocarse con total seguridad, y de esa no dices nada."
+    ]
+   ],
+   "who": "reviewer"
+  },
+  "s5": {
+   "n": 5,
+   "topic": "MÉTRICA",
+   "title": "Demuestra que funcionó",
+   "setup": "El Módulo 2 empieza con el descubrimiento, y el descubrimiento empieza con un número. ¿Cómo se va a saber que esto funcionó?",
+   "prompt": "¿Qué te comprometes a medir?",
+   "opts": [
+    [
+     "Vamos a mejorar la eficiencia",
+     "weak",
+     "Con esa frase nadie puede fallar. Tampoco nadie puede lograrlo."
+    ],
+    [
+     "Una encuesta de satisfacción",
+     "mixed",
+     "Buen complemento, pero débil como medida principal. Cambia según el ánimo del día."
+    ],
+    [
+     "Un número: línea base y meta",
+     "strong",
+     "Ahora sí es real. El punto de partida se puede medir y el éxito se puede poner a prueba."
+    ]
+   ],
+   "who": "sponsor"
+  }
+ },
+ "run": {
+  "s1": {
+   "strong": {
+    "brief": "Una persona marca cada respuesta. Toma solo las verdes.",
+    "count": [
+     [
+      "ok",
+      "{ok}"
+     ],
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Respuestas correctas enviadas: {ok}. Todas las equivocadas se detuvieron.",
+    "result2": "Respuestas equivocadas enviadas: {bad}. Estaban marcadas."
+   },
+   "weak": {
+    "brief": "Nadie revisa. Corre hacia las respuestas para enviarlas.",
+    "count": [
+     [
+      "ok",
+      "{ok}"
+     ],
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Respuestas equivocadas enviadas: {bad}. Nada te avisó.",
+    "result2": "No salió ninguna respuesta equivocada. Fue suerte."
+   },
+   "mixed": {
+    "brief": "Solo lectura: ves las respuestas, pero no puedes enviarlas.",
+    "count": [
+     [
+      "ok",
+      "0"
+     ]
+    ],
+    "result": "Respuestas enviadas: 0. Ningún cliente lo notó."
+   }
+  },
+  "s2": {
+   "strong": {
+    "brief": "Cada archivo tiene su etiqueta. Deja fuera los confidenciales.",
+    "count": [
+     [
+      "ok",
+      "{ok}"
+     ],
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Archivos que entraron: {ok}. No entró nada confidencial.",
+    "result2": "Archivos confidenciales que entraron: {bad}. Tenían la etiqueta puesta."
+   },
+   "weak": {
+    "brief": "Todo entra de una vez, sin etiquetas.",
+    "turn": "Dos meses después sale texto confidencial. Esquívalo.",
+    "count": [
+     [
+      "ok",
+      "{ok}"
+     ],
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Archivos que entraron: {ok}, ninguno con etiqueta. Filtraciones: {leaks}."
+   },
+   "mixed": {
+    "brief": "Solo entran los archivos públicos. Los difíciles esperan.",
+    "turn": "Los archivos difíciles volvieron, con fecha límite. Encuentra el hueco.",
+    "count": [
+     [
+      "ok",
+      "{ok}"
+     ]
+    ],
+    "result": "Archivos públicos que entraron: {ok}. Los difíciles siguen sin etiqueta."
+   }
+  },
+  "s3": {
+   "strong": {
+    "brief": "Las piezas vienen listas. Recógelas. Salta para alcanzar las altas.",
+    "count": [
+     [
+      "",
+      "Piezas {ok}/6"
+     ]
+    ],
+    "result": "Piezas listas: {ok} de 6. Tu equipo no construyó ninguna."
+   },
+   "weak": {
+    "brief": "Tu equipo construye cada pieza. Salta por encima o agáchate.",
+    "count": [
+     [
+      "",
+      "Trabajos {ok}"
+     ]
+    ],
+    "result": "Trabajos para tu equipo: {ok}. Las mismas tres piezas volvieron."
+   },
+   "mixed": {
+    "brief": "El proveedor conduce y se queda con cada pieza. Intenta cambiar de carril.",
+    "count": [
+     [
+      "",
+      "Proveedor {ok}"
+     ]
+    ],
+    "result": "Piezas con el proveedor: {ok}. Piezas que tu equipo entiende: 0."
+   }
+  },
+  "s4": {
+   "strong": {
+    "brief": "Falla de tres maneras. Tu diseño tiene una respuesta para cada una.",
+    "phases": [
+     "Se equivoca: detectado",
+     "Duda: ayuda una persona",
+     "Se cae: control manual"
+    ],
+    "count": [
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Fallas con respuesta: 3 de 3. Choques: {bad}."
+   },
+   "weak": {
+    "brief": "Falla de tres maneras. No tienes plan.",
+    "phases": [
+     "Se equivoca",
+     "Duda",
+     "Se cae"
+    ],
+    "count": [
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Fallas con respuesta: 0 de 3. Choques: {bad}."
+   },
+   "mixed": {
+    "brief": "Falla de tres maneras. Planeaste una.",
+    "phases": [
+     "Se equivoca",
+     "Duda",
+     "Se cae: como antes"
+    ],
+    "count": [
+     [
+      "bad",
+      "{bad}"
+     ]
+    ],
+    "result": "Fallas con respuesta: 1 de 3. Choques: {bad}."
+   }
+  },
+  "s5": {
+   "strong": {
+    "brief": "Cada moneda acerca tu número a la meta.",
+    "result": "Llegaste a la meta. Cualquiera puede comprobarlo.",
+    "result2": "Llevas el {pct}% del camino a la meta. Cualquiera puede comprobarlo."
+   },
+   "weak": {
+    "brief": "¿Cuánto? La línea de llegada se mueve todo el tiempo.",
+    "result": "¿Mejoró la eficiencia? Nadie puede decirlo."
+   },
+   "mixed": {
+    "brief": "La encuesta es tu puntaje. Mira qué lo mueve.",
+    "result": "El puntaje cambió con el clima, no con tu trabajo."
+   }
+  }
+ },
+ "day": {
+  "s1": {
+   "event": "La IA escribe una respuesta equivocada.",
+   "strong": "Una persona la detiene.",
+   "fixed": "Redefiniste el alcance a tiempo. Una persona la detiene.",
+   "mixed": "El piloto es de solo lectura. El cliente no recibe respuesta.",
+   "weak": "Nadie revisa. Le llega al cliente."
+  },
+  "s2": {
+   "event": "Alguien pregunta por la política confidencial.",
+   "strong": "La dejaste fuera. No se filtra nada.",
+   "mixed": "Nadie decidió sobre ella. La pregunta espera.",
+   "weak": "Entró con todo lo demás. El texto se filtra."
+  },
+  "s3": {
+   "event": "La herramienta necesita una actualización.",
+   "strong": "El proveedor la entrega. Tú revisas tu configuración.",
+   "fixed": "Cambiaste de rumbo a tiempo. El proveedor la entrega.",
+   "mixed": "El proveedor la entrega. Tu equipo no sabe qué cambió.",
+   "weak": "Tu equipo detiene su trabajo y la construye."
+  },
+  "s4": {
+   "event": "La IA no está segura.",
+   "strong": "El caso pasa a una persona.",
+   "mixed": "Planeaste la caída, no la duda. La IA adivina.",
+   "weak": "No hay plan. La IA adivina, frente a los usuarios."
+  },
+  "s5": {
+   "event": "El patrocinador pregunta: ¿funcionó?",
+   "strong": "Muestras un número: línea base, meta y hoy.",
+   "mixed": "Muestras una encuesta. La semana pasada decía lo contrario.",
+   "weak": "Dices que está mejor. Nadie puede comprobarlo."
+  }
+ }
+}

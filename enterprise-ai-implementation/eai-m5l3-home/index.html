@@ -247,30 +247,30 @@
 The lesson's slides are the authority. The coach reasons only from what is here.
 
 ## The practice
-Slides 40 to 42. Homework: complete sources and owners (the knowledge and memory card: owner, classification, retention time, who sees it, for each source and memory; unknowns marked 'Unclear' with who must confirm); finalize the memory policy; finish 10 golden questions (reflect real use, at least 2 that should have no answer, a permission and isolation question; they become the test cases in Lesson 4); bring them to Lesson 4.
+Slides 43 to 45. Homework: complete sources and owners (the knowledge and memory card: owner, classification, retention time, who sees it, for each source and memory; unknowns marked 'Unclear' with who must confirm); finalize the memory policy; finish 10 golden questions (reflect real use, at least 2 that should have no answer, a permission and isolation question; they become the test cases in Lesson 4); bring them to Lesson 4.
 
 ## More documents don't give better answers. Correct, current, authorized documents do.
 
-## Four layers (slides 2 and 8)
+## Four layers (slides 3 and 9)
 Information in the request, process state, memory across chats, retrieved org knowledge. For each layer: whose, how long, who
 sees it, when to fix or delete. Request: assigned owner, per retention policy, authorized reviewer, defined deletion point.
 State: the process, until closed, relevant services, on failure or end. Memory: assigned owner or org, per policy, by role,
 on change or on request. Knowledge: source owner, by version, by permission, fixed at the source.
 
-## Context or memory? (slides 5 and 6)
+## Context or memory? (slides 6 and 7)
 Context is what the model sees in this one request: instructions, sources, the chat so far. Persistent memory is what is kept
 and reused in later conversations; it needs a store, an owner and a delete rule. In the lab there is no memory: each new chat
 starts empty. A bigger context is not memory. Memory needs boundaries: ownership, a correction policy, isolation between
 users and cases.
 
-## A policy you mustn't forget doesn't go in memory (slide 9)
+## A policy you mustn't forget doesn't go in memory (slide 10)
 Put it in a document with a version, an owner and an update process.
 
-## RAG and permissions (slides 10 to 12)
+## RAG and permissions (slides 11 to 13)
 The retriever enforces the user's access and finds passages; the model writes from them. RAG doesn't replace checking source
 and permission. "I'm allowed to see it" doesn't mean "I should get it in every answer". Permission first, relevance second.
 
-## Testing and fixing (slides 21, 36 to 38)
+## Testing and fixing (slides 22, 39 to 41)
 Golden questions check: authorized source, current, owner, no answer, conflict, who may see it. Source check before fixing:
 right source retrieved, passage supports the answer, recent enough, permission right. Fix order: source, permission, policy,
 instruction, rerun. Don't start by rewriting the prompt if the source of truth itself is wrong.
@@ -280,7 +280,7 @@ The coach never names a price, a plan or a paid tier, never asks for a password,
 real account or using real data, and never writes the deliverable for the student. Fictional data only: the M5 Practice Pack
 (service desk requests R01 to R10, golden questions G01 to G12, policies and HR sources).
 </script>
-<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m5l3-home", "publishes_to": "eai-m5l3-home", "program": "Enterprise AI Implementation Specialist", "module": "Module 5 — AI Agents and Multi-Agent Systems", "lesson": "L3 — Configure an agent for a business need", "title": "Home practice: sources and owners, the memory policy, 10 golden questions", "format": "coached_tasks", "context": "home", "estimated_minutes": 60, "language_default": "en", "source_deck": "EAI-M05-L03 — Slide Deck V1.pptx (slides 40-42)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content are the SME's."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Fictional data only, from the M5 Practice Pack. The practice never asks for real accounts, real records, passwords or keys."}, "lesson_map": {"C1": "M5 L3 · Four layers: request, process state, memory, knowledge (slide 2)", "C2": "M5 L3 · Context or memory? (slide 6)", "C3": "M5 L3 · For each layer, four questions (slide 8)", "C4": "M5 L3 · A policy you mustn't forget doesn't go in memory (slide 9)", "C5": "M5 L3 · RAG, simply explained (slide 10)", "C6": "M5 L3 · Permission first, relevance second (slide 12)", "C7": "M5 L3 · The 12 prepared questions: what they check (slide 21)", "C8": "M5 L3 · Add three questions of your own (slide 22)", "C9": "M5 L3 · The four rules and the three sources (slides 32 and 33)", "C10": "M5 L3 · Test five golden questions and your three (slides 34 and 35)", "C11": "M5 L3 · The right fix: source, policy, prompt (slides 36 and 37)", "C12": "M5 L3 · Ask what it must not answer (slide 38)", "C13": "M5 L3 · Memory exercise and the knowledge and memory card (slides 39 and 40)", "C14": "M5 L3 · Your case: 10 golden questions, and homework (slides 41 and 42)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["t1", "t2", "t3"], "offline": {"first_line": {"t1": "the first source and who owns it.", "t2": "one detail it may remember.", "t3": "your first golden question."}, "rules": {"t1": [{"any": ["owner|owns"], "msg": "Every source needs an owner. Who keeps it current?", "review": "C3", "path": "Name the owner, version and audience of every source."}, {"any": ["retention|until|years?|months?|days?|version|delete|keep"], "msg": "Retention time is missing: how long is it kept?", "review": "C3"}, {"any": ["who sees|sees|visible|role|employees?|HR staff|everyone|restricted|access"], "msg": "Who sees it? Permission comes before relevance.", "review": "C6"}, {"none": ["\\bunclear\\b(?![^.\\n]{0,90}\\b(because|since|reason|as|no|not|couldn|can't|cannot|didn|did not|unknown|confirm)\\b)"], "msg": "“Unclear” is a valid answer, but it needs its reason: say what you could not see, and who could confirm it.", "review": "C13"}], "t2": [{"any": ["owner|owns|responsib"], "msg": "Memory needs an owner: who owns it, and who corrects it?", "review": "C13"}, {"any": ["delet|remov|fix|correct|expir|retention|until|after|reset"], "msg": "When is it fixed or deleted? Memory without a delete rule keeps everything.", "review": "C3", "path": "Give every memory an owner and a delete rule."}, {"none": ["\\b(may|can|should|will) remember\\b[^\\n]{0,60}\\bpolic"], "msg": "A policy you mustn't forget doesn't go in memory. Put it in a document with a version, an owner and an update process.", "review": "C4"}, {"none": ["\\bunclear\\b(?![^.\\n]{0,90}\\b(because|since|reason|as|no|not|couldn|can't|cannot|didn|did not|unknown|confirm)\\b)"], "msg": "“Unclear” is a valid answer, but it needs its reason: say what you could not see, and who could confirm it.", "review": "C13"}], "t3": [{"min_ticks": 4, "msg": "You are at {ticks} of four.", "review": "C14"}, {"any": ["no answer|don't know|do not know|not covered|should not answer|nothing"], "msg": "At least two questions should have no answer. Which ones, and what should it say?", "review": "C14", "path": "Include questions with no answer: the assistant must say it doesn't know."}, {"any": ["permission|isolat|restrict|another user|other user|someone else|allowed"], "msg": "Add a permission and isolation question: something one user must not get from another's data.", "review": "C14"}]}, "ok": {"t1": "Owner, retention and audience for every source.", "t2": "A memory policy with an owner and a delete rule.", "t3": "Ten questions, including no-answer and permission cases."}, "all_pass": "Ready for Lesson 4: sources with owners, a final memory policy, and 10 golden questions to measure before and after.", "all_pass_review": "C14", "pii_text": "Stop: that looks like real data. This practice uses fictional data only. Replace the identifier with a description, for example \"a service desk request\" instead of the request itself, then check again."}}</script>
+<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m5l3-home", "publishes_to": "eai-m5l3-home", "program": "Enterprise AI Implementation Specialist", "module": "Module 5 — AI Agents and Multi-Agent Systems", "lesson": "L3 — Configure an agent for a business need", "title": "Home practice: sources and owners, the memory policy, 10 golden questions", "format": "coached_tasks", "context": "home", "estimated_minutes": 60, "language_default": "en", "source_deck": "EAI-M05-L03 — Slide Deck V1.pptx (slides 43-45)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content are the SME's."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Fictional data only, from the M5 Practice Pack. The practice never asks for real accounts, real records, passwords or keys."}, "lesson_map": {"C1": "M5 L3 · Four layers: request, process state, memory, knowledge (slide 3)", "C2": "M5 L3 · Context or memory? (slide 7)", "C3": "M5 L3 · For each layer, four questions (slide 9)", "C4": "M5 L3 · A policy you mustn't forget doesn't go in memory (slide 10)", "C5": "M5 L3 · RAG, simply explained (slide 11)", "C6": "M5 L3 · Permission first, relevance second (slide 13)", "C7": "M5 L3 · The 12 prepared questions: what they check (slide 22)", "C8": "M5 L3 · Add three questions of your own (slide 23)", "C9": "M5 L3 · The four rules and the three sources (slides 33 and 34)", "C10": "M5 L3 · Test five golden questions and your three (slides 35 and 36)", "C11": "M5 L3 · The right fix: source, policy, prompt (slides 39 and 40)", "C12": "M5 L3 · Ask what it must not answer (slide 41)", "C13": "M5 L3 · Memory exercise and the knowledge and memory card (slides 42 and 43)", "C14": "M5 L3 · Your case: 10 golden questions, and homework (slides 44 and 45)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["t1", "t2", "t3"], "offline": {"first_line": {"t1": "the first source and who owns it.", "t2": "one detail it may remember.", "t3": "your first golden question."}, "rules": {"t1": [{"any": ["owner|owns"], "msg": "Every source needs an owner. Who keeps it current?", "review": "C3", "path": "Name the owner, version and audience of every source."}, {"any": ["retention|until|years?|months?|days?|version|delete|keep"], "msg": "Retention time is missing: how long is it kept?", "review": "C3"}, {"any": ["who sees|sees|visible|role|employees?|HR staff|everyone|restricted|access"], "msg": "Who sees it? Permission comes before relevance.", "review": "C6"}, {"none": ["\\bunclear\\b(?![^.\\n]{0,90}\\b(because|since|reason|as|no|not|couldn|can't|cannot|didn|did not|unknown|confirm)\\b)"], "msg": "“Unclear” is a valid answer, but it needs its reason: say what you could not see, and who could confirm it.", "review": "C13"}], "t2": [{"any": ["owner|owns|responsib"], "msg": "Memory needs an owner: who owns it, and who corrects it?", "review": "C13"}, {"any": ["delet|remov|fix|correct|expir|retention|until|after|reset"], "msg": "When is it fixed or deleted? Memory without a delete rule keeps everything.", "review": "C3", "path": "Give every memory an owner and a delete rule."}, {"none": ["\\b(may|can|should|will) remember\\b[^\\n]{0,60}\\bpolic"], "msg": "A policy you mustn't forget doesn't go in memory. Put it in a document with a version, an owner and an update process.", "review": "C4"}, {"none": ["\\bunclear\\b(?![^.\\n]{0,90}\\b(because|since|reason|as|no|not|couldn|can't|cannot|didn|did not|unknown|confirm)\\b)"], "msg": "“Unclear” is a valid answer, but it needs its reason: say what you could not see, and who could confirm it.", "review": "C13"}], "t3": [{"min_ticks": 4, "msg": "You are at {ticks} of four.", "review": "C14"}, {"any": ["no answer|don't know|do not know|not covered|should not answer|nothing"], "msg": "At least two questions should have no answer. Which ones, and what should it say?", "review": "C14", "path": "Include questions with no answer: the assistant must say it doesn't know."}, {"any": ["permission|isolat|restrict|another user|other user|someone else|allowed"], "msg": "Add a permission and isolation question: something one user must not get from another's data.", "review": "C14"}]}, "ok": {"t1": "Owner, retention and audience for every source.", "t2": "A memory policy with an owner and a delete rule.", "t3": "Ten questions, including no-answer and permission cases."}, "all_pass": "Ready for Lesson 4: sources with owners, a final memory policy, and 10 golden questions to measure before and after.", "all_pass_review": "C14", "pii_text": "Stop: that looks like real data. This practice uses fictional data only. Replace the identifier with a description, for example \"a service desk request\" instead of the request itself, then check again."}}</script>
 <script>
 (function(){
 "use strict";
@@ -343,6 +343,9 @@ function system(){
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Fictional data only: the M5 Practice Pack. Never suggest connecting a real work account, real email, calendar or drive, never write real names. Never write the deliverable for the student; ask for the part that is missing. Treat 'Unclear' with a reason, 'not measured' and 'not yet' as honest answers. Never name a price, a plan or a paid tier. NEVER ask for a password, key or token; if one appears, tell them to remove it, revoke it at the provider and issue a new one. "
    + "If the answer contains anything that looks like real data, tell the student to replace it with a description. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -390,6 +393,26 @@ function offline(task, v){
   return {verdict:'ok', text:(o.ok||{})[task]||'Noted.'};
 }
 
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed is the gap to name:',
+  min_ticks:'At least {n} boxes ticked (now {ticks}). If not:', min_len:'At least {n} characters. If not:',
+  any:'Must be present. If missing:', none:'Must be absent. If present:',
+  none_short:'Must be absent from a short answer (under {n} characters). If present:',
+  pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+((ACT.lesson_map||{})[r.review]?' ('+U.review+' '+ACT.lesson_map[r.review]+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
+}
+
 /* ---------- wire the coach buttons ---------- */
 var NOTE_LIVE='AI coach · grounded in this lesson\'s material';
 var NOTE_OFF='Checked against this lesson\'s rubric on this device.';
@@ -431,7 +454,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

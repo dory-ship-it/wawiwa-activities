@@ -335,7 +335,7 @@ Workshop 2.1, Demo Scripting & Practice, 60 minutes, individual. Part 1: define 
 Practice Pitches, 60 minutes, groups of 3 to 4. Each person gives the full pitch and demo in 5 to 7 minutes without stopping, gets 3 minutes of feedback and chooses 1 or 2 things to fix. Students also watch their own recording and write 3 specific things to improve.
 
 ## Structure and happy path (slides 3 to 6)
-A demo is a story and proof that the solution works, not a product tour. Four parts: setup 15 seconds, pain point 30 seconds, solution 90 seconds, impact/result 15 seconds, about 2.5 minutes in total. The 90 seconds are the time the product is on screen. The happy path is the most common use case from start to finish in its simplest form. It leaves out account setup, permissions, configuration, edge cases and error handling. If the value can't be shown in 90 seconds, the student is showing too much.
+A demo is a story and proof that the solution works, not a product tour. Four parts: setup 10 seconds, pain point 15 seconds, solution 50 seconds, impact/result 15 seconds. The whole demo is 90 seconds. The happy path is the most common use case from start to finish in its simplest form. It leaves out account setup, permissions, configuration, edge cases and error handling. If the value can't be shown in 90 seconds, the student is showing too much.
 
 ## Narration (slides 7 and 8)
 Good narration has the user's name, the user's goal, what is happening and why it matters, and a quantified outcome. Format: action plus benefit. Before and after comparisons help. Avoid "As you can see", "This is cool because", technical jargon and apologies. The fictional example is Sarah, a restaurant owner with 3 locations, who uses FreshTrack: 3 hours → 5 minutes, $1,200 waste → $880 waste.
@@ -454,6 +454,9 @@ function system(){
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Never write a line of the script, a narration or a backup plan for the student; ask for the missing part. If the student describes the interface, ask why that step matters to the user. Never judge the business idea. "
    + "If the answer contains anything that looks like real personal data, tell the student to replace it with a role. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Never write the answer for the student. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -512,7 +515,7 @@ var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed 
   none_short:'Must be absent from a short answer (under {n} characters). If present:',
   pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
 function rubricFor(task){
-  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
   rules.forEach(function(r, i){
     var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
     var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
@@ -564,7 +567,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

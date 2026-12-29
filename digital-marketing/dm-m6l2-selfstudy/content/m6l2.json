@@ -1,0 +1,4381 @@
+{
+  "$comment": "DM Module 6 Lesson 2 self-study lesson (Keywords and Structure). ALL learner-facing text. Board approved by Noy 24 Dec 2026 (planning/BOARD.md).",
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "dm-m6l2-selfstudy",
+    "code": "M6L2",
+    "program": "Digital Marketing Specialist",
+    "module": "Module 6",
+    "title": "Keywords and Structure",
+    "lang": "en",
+    "dir": "ltr",
+    "contentVersion": "First build, 24 Dec 2026, kit 0.3.30",
+    "pilot": true,
+    "slice": [
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "W1",
+      "A1",
+      "A2",
+      "A3",
+      "W2",
+      "B1",
+      "B2",
+      "W3",
+      "V1",
+      "C1",
+      "WB1",
+      "W4",
+      "V2",
+      "D1",
+      "D2",
+      "WB2",
+      "W5",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "WB3",
+      "W6",
+      "G1",
+      "G2",
+      "W7",
+      "V3",
+      "F2",
+      "F1",
+      "F3",
+      "WB4",
+      "CL",
+      "HS",
+      "R",
+      "END"
+    ],
+    "completion": {
+      "rule": "finish",
+      "passMark": 70
+    },
+    "lmsReport": {
+      "skip": []
+    },
+    "adapt": {
+      "$comment": "The personal path (BOARD.md): one set of seven answers, at the end of chapter 3, sets the level for the three adaptive chapters. Silent.",
+      "checkpoints": [
+        {
+          "key": "c4",
+          "chapter": "ch6",
+          "trackingId": "M6L2_PATH_C4",
+          "minAnswered": 5,
+          "items": [
+            "M6L2_B2_1",
+            "M6L2_B2_2",
+            "M6L2_B2_3",
+            "M6L2_V1_1",
+            "M6L2_V1_2",
+            "M6L2_C1_1",
+            "M6L2_C1_2"
+          ]
+        },
+        {
+          "key": "c5",
+          "chapter": "ch7",
+          "trackingId": "M6L2_PATH_C5",
+          "minAnswered": 5,
+          "items": [
+            "M6L2_B2_1",
+            "M6L2_B2_2",
+            "M6L2_B2_3",
+            "M6L2_V1_1",
+            "M6L2_V1_2",
+            "M6L2_C1_1",
+            "M6L2_C1_2"
+          ]
+        },
+        {
+          "key": "c6",
+          "chapter": "ch8",
+          "trackingId": "M6L2_PATH_C6",
+          "minAnswered": 5,
+          "items": [
+            "M6L2_B2_1",
+            "M6L2_B2_2",
+            "M6L2_B2_3",
+            "M6L2_V1_1",
+            "M6L2_V1_2",
+            "M6L2_C1_1",
+            "M6L2_C1_2"
+          ]
+        }
+      ]
+    },
+    "ownTypesSeen": "Noy, 27 Dec 2026"
+  },
+  "ui": {
+    "score": {
+      "one": "1 try",
+      "of": "Try {i} of {n}"
+    },
+    "pilotCopy": true,
+    "buttons": {
+      "check": "Check",
+      "hint": "Hint",
+      "continue": "Continue",
+      "open": "Open the workbook",
+      "play": "Play video",
+      "replay": "Replay segment",
+      "close": "Close",
+      "resume": "Resume",
+      "startOver": "Start over",
+      "cancel": "Cancel",
+      "captionsOn": "Captions on",
+      "captionsOff": "Captions off",
+      "transcript": "Transcript",
+      "yes": "Yes",
+      "startLesson": "Start the lesson",
+      "showMe": "Show me how",
+      "openWorkbook": "Open the workbook",
+      "explore": "Explore",
+      "done": "Done",
+      "canAnswer": "Done",
+      "gap": "Not yet",
+      "allDimensions": "All dimensions",
+      "nextItem": "Next: {name}",
+      "no": "No",
+      "nextQuestion": "Next question",
+      "finishCheck": "Finish the check",
+      "nextAnswer": "Next answer",
+      "retake": "Retake now",
+      "backToCheck": "Back to where you were",
+      "openHomework": "Open the home practice",
+      "nextRound": "Next round",
+      "nextStage": "Show the next stage",
+      "nextSentence": "Show the next sentence",
+      "send": "Send",
+      "fillColumn": "Fill this column",
+      "notYet": "Not yet"
+    },
+    "attempts": {
+      "label": "Attempt {i} of {n}"
+    },
+    "ghost": {
+      "pickOne": "Pick one",
+      "pickTwo": "Pick two"
+    },
+    "header": "Lesson 2 · Keywords and Structure",
+    "moduleMap": {
+      "today": "Today",
+      "clickToOpen": "Click to open",
+      "label": "Module 6",
+      "status": {
+        "done": "done",
+        "today": "today, current",
+        "next": "to come"
+      }
+    },
+    "feedback": {
+      "correctPrefix": "Correct.",
+      "wrongPrefix": "Not quite.",
+      "oneOfTwo": "One of two.",
+      "revealed": "Not quite. Here is the right answer.",
+      "revealedPlaces": "Here are the right places.",
+      "allPlaced": "Every card is in its place.",
+      "allPlacedNow": "Every card is in its place now.",
+      "changeRed": "Change the red ones, then Check.",
+      "srCorrect": "Correct answer.",
+      "srWrong": "Incorrect answer.",
+      "srWrongFinal": "Incorrect answer.",
+      "srNeutral": "Answer recorded."
+    },
+    "footer": {
+      "previous": "Previous",
+      "next": "Next",
+      "locked": {
+        "single": "Next, locked until you check your answer",
+        "video": "Next, locked until the video ends and every stop is answered",
+        "openWorkbook": "Next, locked until you open the workbook",
+        "default": "Next, locked until you finish this screen",
+        "homeStop": "Next, locked until you open the home practice",
+        "last": "Next, locked: this is the last screen of the lesson",
+        "goals": "Next, locked until you open all six goals",
+        "openTable": "Next, locked until you open every column",
+        "explorer": "Next, locked until you open every card",
+        "sortDeck": "Next, locked until every card is placed",
+        "stages": "Next, locked until you see every step",
+        "revealGame": "Next, locked until you open every page and see them all",
+        "quiz": "Next, locked until every sentence is answered",
+        "dimensionMap": "Next, locked until you open all six steps",
+        "adDeciders": "Next, locked until you open all three deciders",
+        "fields": "Next, locked until every row has its card and is checked",
+        "flags": "Next, locked until you place both flags and check",
+        "stepper": "Next, locked until you open all five stages",
+        "clickScene": "Next, locked until you finish the sentence",
+        "searchTabs": "Next, locked until you open every tab",
+        "factFlags": "Next, locked until every fact is placed and checked",
+        "rowTable": "Next, locked until every question is answered",
+        "quizFigure": "Next, locked until both questions are answered",
+        "gameStage": "Next, locked until you start the game"
+      },
+      "need": {
+        "single": "Choose an answer, then Check.",
+        "video": "Watch to the end to continue.",
+        "stop": "Answer the question to go on.",
+        "openWorkbook": "Open the workbook to continue.",
+        "default": "Finish this screen to continue.",
+        "homeStop": "Open the home practice to continue.",
+        "goals": "Open all six goals to continue.",
+        "openTable": "Open every column to continue.",
+        "explorer": "Open every card to continue.",
+        "sortDeck": "Place every card to continue.",
+        "stages": "Show every step to continue.",
+        "revealGame": "Open every page, then see them all.",
+        "quiz": "Answer both questions to continue.",
+        "dimensionMap": "Open all six steps to continue.",
+        "adDeciders": "Open all three deciders to continue.",
+        "fields": "Choose a card for every row, then Check.",
+        "flags": "Place both flags, then Check."
+      },
+      "needCards": "Place {n} more cards.",
+      "needCards1": "Place the last card.",
+      "upNext": "Up next: {what}",
+      "upNextChapter": "Up next: Chapter {n}, {title}",
+      "needLeft": "{n} more to go.",
+      "needLeft1": "One more to go.",
+      "needTiles": "Open {n} more cards.",
+      "needTiles1": "Open the last card.",
+      "needTabs": "Open every tab first"
+    },
+    "marks": {
+      "yours": "Your answer",
+      "right": "Right answer"
+    },
+    "checkWhy": {
+      "pick": "Pick {n} first",
+      "one": "Choose one first",
+      "fields": "Fill every row first",
+      "red": "Change the red ones first",
+      "reply": "Choose a reply first",
+      "row": "Click a row first"
+    },
+    "progress": {
+      "card": "Card {i} of {n}",
+      "deck": "{i} of {n}",
+      "deckDone": "All {n} cards placed.",
+      "opened": "{i} of {n} opened",
+      "item": "{i} of {n}",
+      "question": "Question {i} of {n}",
+      "round": "Round {i} of {n}",
+      "turn": "Question {i} of {n}"
+    },
+    "drag": {
+      "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+      "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+      "chosen": "{target} chosen. Press Enter to drop.",
+      "cancelled": "Cancelled."
+    },
+    "video": {
+      "kicker": "Video",
+      "stopKicker": "Stop {i} of {n}",
+      "ccChip": "CC",
+      "guiding": "Guiding question:",
+      "play": "Play",
+      "pause": "Pause",
+      "controls": "Video controls",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "stopMarker": "Stop {i} at {t}",
+      "captions": "Captions",
+      "mute": "Mute",
+      "transcript": "Transcript",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "stopLabel": "Stop {i} of {n} · {title}",
+      "pausedAt": "Paused at {t}",
+      "resume": "Resume video",
+      "resumeLocked": "Resume video, locked until the answer is correct",
+      "seekLimit": "Answer the stop first. The video continues after the right answer.",
+      "seekAhead": "You can move ahead only to the part you have already watched.",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "speedMenu": "Playback speed",
+      "speedNormal": "Normal"
+    },
+    "rail": {
+      "label": "Chapters",
+      "openMenu": "Open chapters menu",
+      "steps": "Chapter steps",
+      "chapterOf": "Chapter {n} of {total}",
+      "stepStatus": {
+        "done": "done",
+        "current": "current step",
+        "next": "to come"
+      },
+      "dot": "{title}, {status}",
+      "status": {
+        "done": "complete",
+        "current": "in progress",
+        "locked": "not started",
+        "notInPilot": "coming in a later part"
+      },
+      "percent": "{p}%",
+      "done": "done",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen"
+    },
+    "saved": "Saved",
+    "notSaved": "Not saved",
+    "resumePrompt": "Welcome back. Pick up where you left off?",
+    "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+    "startOverLmsNote": "Answers already sent to your course record stay there.",
+    "videoResumeNote": "The video continues after the right answer.",
+    "sliceEnd": "End of the lesson.",
+    "newTabNote": "Opens in a new tab",
+    "smallScreenNote": "This lesson works best on a computer.",
+    "logoAlt": "Wawiwa",
+    "boot": {
+      "error": "The lesson could not load.",
+      "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+    },
+    "menu": {
+      "title": "Chapters",
+      "close": "Close chapters menu",
+      "kicker": "Module 6 · Lesson 2",
+      "complete": "{p}% complete",
+      "progressLabel": "Lesson progress",
+      "done": "Done",
+      "chapterLabel": "{title}, {status}",
+      "help": "Help",
+      "startOver": "Start over"
+    },
+    "coach": {
+      "open": "Open the coach",
+      "title": "Wawiwa AI Coach",
+      "close": "Close the coach",
+      "grip": "Move the coach. Arrow keys switch sides.",
+      "dockedLeft": "Coach on the left.",
+      "dockedRight": "Coach on the right.",
+      "lines": {
+        "idea": "Questions about this idea? Ask me.",
+        "practice": "Stuck? Ask me.",
+        "workbook": "Fill this part in the workbook, then come back here.",
+        "hello": "Hi, I'm here if you need me.",
+        "review": "Want to go over a question? Ask me.",
+        "locked": "No hints during the check."
+      },
+      "offlinePlaceholder": "Tips only for now",
+      "inputLabel": "Ask the coach",
+      "send": "Send",
+      "privacy": "Don't share personal info. The coach can make mistakes.",
+      "thinking": "The coach is thinking",
+      "cap": "That was your last live question for now.",
+      "hint": "Stuck? Ask me.",
+      "gotIt": "Got it",
+      "tipChip": "What do I do here?",
+      "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+      "demoOn": "O2",
+      "reviewQuestion": "Where do I start with this one?",
+      "locked": "No hints during the check. I'm back after you finish it.",
+      "openLocked": "Open the coach. Paused during the check.",
+      "frameTitle": "Wawiwa AI Coach chat"
+    },
+    "help": [
+      "Read the heading on each screen: it tells you what to do.",
+      "Feedback appears in a card under each task.",
+      "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+      "The videos and the audio stop for questions or have a transcript beside them.",
+      "Your place is saved. You can leave and come back."
+    ],
+    "dm": {
+      "$comment": "New UI copy for the DM lesson templates (pilotCopy, listed in planning/REPORT-P1.md).",
+      "rowClosed": "Click to see",
+      "rowOpen": "open",
+      "tileDone": "answered",
+      "tileLater": "In the workbook",
+      "chooseFirst": "Choose one first",
+      "boardLabel": "The four components",
+      "boardDone": "done",
+      "boardNow": "in progress",
+      "boardNext": "to come",
+      "visited": "explored",
+      "question": "The machine",
+      "values": "Possible values",
+      "insight": "What it left for you",
+      "dimensions": "Steps",
+      "mapHint": "Pick a step",
+      "opened": "opened",
+      "where": "Where the answer lives",
+      "newTab": "Opens in a new tab",
+      "seen": "I have seen this",
+      "example": "Example",
+      "youReply": "You",
+      "client": "Client",
+      "rightReply": "The right reply",
+      "caseFile": "Case file",
+      "yourAnswer": "Your answer",
+      "salesNeeded": "Sales you need",
+      "fewer": "One sale fewer",
+      "more": "One sale more",
+      "noCost": "no media cost",
+      "research": "Your research",
+      "plan": "The work plan",
+      "comesFrom": "Where it comes from",
+      "yourView": "Your view",
+      "filled": "filled",
+      "hiddenCell": "Click to see",
+      "showCase": "Show the case",
+      "backToAnswer": "Back to the answer",
+      "done": "done"
+    },
+    "chooseCard": "Choose a card",
+    "audio": {
+      "play": "Play",
+      "pause": "Pause",
+      "seek": "Seek",
+      "seekText": "{t} of {d}",
+      "speed": "Playback speed {x} times. Press to change.",
+      "speedChip": "{x}×",
+      "transcript": "Transcript",
+      "captions": "Captions",
+      "now": "Now",
+      "voiceA": "Voice one",
+      "voiceB": "Voice two",
+      "controls": "Audio controls",
+      "seekAhead": "You can move ahead only to the part you have already heard."
+    },
+    "call": {
+      "answer": "Answer",
+      "ringing": "Incoming call",
+      "talking": "On the call",
+      "ended": "Call ended",
+      "again": "Listen again",
+      "transcript": "What the client says"
+    },
+    "sound": {
+      "mute": "Mute sounds",
+      "unmute": "Sound on",
+      "$comment": "pilotCopy (Noy, 26 Nov 2026): the bar's sound button on a screen with a sound effect (the CALL ring). Its name is \"mute\" with aria-pressed; the tooltip says what a click does now."
+    }
+  },
+  "links": {
+    "workbook": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m6l2-class/",
+    "homework": "https://dory-ship-it.github.io/wawiwa-activities/digital-marketing/dm-m6l2-home/"
+  },
+  "tooltips": {},
+  "characters": {},
+  "chapters": [
+    {
+      "id": "ch1",
+      "n": 0,
+      "title": "Opening",
+      "photo": {
+        "src": "assets/covers/dm.jpg",
+        "position": "100% 30%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "The course cover (a kit asset since 0.3.9)"
+      },
+      "screens": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch2",
+      "n": 1,
+      "title": "Every click costs",
+      "photo": {
+        "src": "assets/img/m6l2/w1-repair-soft.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612201); planning/PHOTOS.md"
+      },
+      "screens": [
+        "W1",
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch3",
+      "n": 2,
+      "title": "Keyword sources",
+      "photo": {
+        "src": "assets/img/m6l2/w2-market-soft.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612203); planning/PHOTOS.md"
+      },
+      "screens": [
+        "W2",
+        "B1",
+        "B2"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch4",
+      "n": 3,
+      "title": "Buying intent",
+      "photo": {
+        "src": "assets/img/m6l2/w3-watches-soft.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612104); planning/PHOTOS.md"
+      },
+      "screens": [
+        "W3",
+        "V1",
+        "C1",
+        "WB1"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch5",
+      "n": 4,
+      "title": "The one-ad test",
+      "photo": {
+        "src": "assets/img/m6l2/w4-showroom-soft.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612105); planning/PHOTOS.md"
+      },
+      "screens": [
+        "W4",
+        "V2",
+        "D1",
+        "D2",
+        "WB2"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch6",
+      "n": 5,
+      "title": "Does it fit?",
+      "photo": {
+        "src": "assets/img/m6l2/w5-shop-soft.jpg",
+        "position": "0% 50%",
+        "temp": false,
+        "place": "right-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 599148); planning/PHOTOS.md"
+      },
+      "screens": [
+        "W5",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "WB3"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch7",
+      "n": 6,
+      "title": "Meet Sam",
+      "photo": {
+        "src": "assets/img/m6l2/w6-madrid-soft.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612106); planning/PHOTOS.md"
+      },
+      "screens": [
+        "W6",
+        "G1",
+        "G2"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch8",
+      "n": 7,
+      "title": "Keyword Planner",
+      "photo": {
+        "src": "assets/img/m6l2/w7-sam-soft.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612311); planning/PHOTOS.md"
+      },
+      "screens": [
+        "W7",
+        "V3",
+        "F2",
+        "F1",
+        "F3",
+        "WB4",
+        "CL",
+        "HS",
+        "R",
+        "END"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    }
+  ],
+  "screens": [
+    {
+      "id": "O1",
+      "chapter": "ch1",
+      "template": "title",
+      "step": {
+        "verb": "Start"
+      },
+      "presentation": true,
+      "instruction": "Keywords and Structure",
+      "kicker": "Module 6 · Lesson 2",
+      "sub": "Keyword research, campaigns and ad groups",
+      "quote": "“When in doubt, split. Over-splitting is better than overcrowding a group.”",
+      "start": "startLesson",
+      "layout": "title",
+      "sources": [
+        "deck s1"
+      ],
+      "coach": {
+        "kind": "hello",
+        "tip": "Have your Module 2 keyword sheet and your Lesson 1 budget open. Today works on both.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "O2",
+      "chapter": "ch1",
+      "template": "moduleMap",
+      "step": {
+        "verb": "Start"
+      },
+      "presentation": true,
+      "eyebrow": "Where you are",
+      "instruction": "Today you choose which searches to pay for",
+      "layout": "wide",
+      "stations": [
+        {
+          "id": "l1",
+          "n": "01",
+          "kicker": "Google Ads",
+          "status": "done",
+          "text": "Lesson 1. Your account and a first budget."
+        },
+        {
+          "id": "l2",
+          "n": "02",
+          "kicker": "Keywords",
+          "status": "today",
+          "open": true,
+          "format": "Self-study",
+          "text": "Lesson 2, today. Which keywords are worth money, and how to group them."
+        },
+        {
+          "id": "l3",
+          "n": "03",
+          "kicker": "The build",
+          "status": "next",
+          "text": "Lesson 3. Your first campaign is built from today’s sheet."
+        },
+        {
+          "id": "l4",
+          "n": "04",
+          "kicker": "Ads",
+          "status": "next",
+          "text": "Lesson 4. An ad for every ad group you make today."
+        },
+        {
+          "id": "l5",
+          "n": "05",
+          "kicker": "Tracking",
+          "status": "next",
+          "text": "Lesson 5. The search terms report checks today’s choices."
+        },
+        {
+          "id": "l6",
+          "n": "06",
+          "kicker": "Beyond Search",
+          "status": "next",
+          "text": "Lesson 6. Campaigns outside the search page."
+        }
+      ],
+      "sources": [
+        "deck s3",
+        "M6 L1 and L3 to L6 deck titles"
+      ],
+      "coach": {
+        "kind": "hello",
+        "tip": "Lesson 3 builds a campaign from the sheet you make today.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      }
+    },
+    {
+      "id": "O3",
+      "chapter": "ch1",
+      "template": "bringLeave",
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "presentation": true,
+      "instruction": "Your keyword sheet becomes a campaign plan",
+      "bring": {
+        "title": "You bring",
+        "items": [
+          {
+            "label": "Keyword sheet",
+            "tag": "Module 2"
+          },
+          {
+            "label": "Landing page",
+            "tag": "Module 3"
+          },
+          {
+            "label": "First budget",
+            "tag": "Lesson 1"
+          }
+        ]
+      },
+      "sheet": {
+        "title": "Your sheet today",
+        "cols": [
+          "Keyword",
+          "Category",
+          "Context"
+        ],
+        "rows": [
+          [
+            "buy running shoes",
+            "Transactional",
+            "Transactional"
+          ],
+          [
+            "shoe shop in Lisbon",
+            "Place",
+            "Product"
+          ],
+          [
+            "how to clean shoes",
+            "Question",
+            "Information"
+          ]
+        ]
+      },
+      "leave": {
+        "title": "You leave with",
+        "items": [
+          {
+            "label": "Ad groups",
+            "tag": "for Lesson 3"
+          },
+          {
+            "label": "Sam’s research",
+            "tag": "for Lesson 3"
+          },
+          {
+            "label": "A real budget",
+            "tag": "from planner bids"
+          }
+        ]
+      },
+      "question": {
+        "trackingId": "M6L2_O3_1",
+        "text": "Are your keyword sheet and your first budget open?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes"
+          },
+          {
+            "id": "b",
+            "label": "Opening them"
+          },
+          {
+            "id": "c",
+            "label": "I can’t find them",
+            "reply": "No sheet? Start with ten keywords you remember."
+          }
+        ]
+      },
+      "words": {
+        "max": 75,
+        "why": "slide 3’s three columns: what you bring, what today adds, what it feeds"
+      },
+      "tracking": [
+        {
+          "id": "M6L2_O3_1",
+          "type": "choice",
+          "description": "Are the sheet and the budget open?",
+          "scored": false,
+          "bloom": "Remember",
+          "result": "neutral",
+          "correctResponse": null
+        }
+      ],
+      "pilotCopy": [
+        "sheet.rows (ADDITION: three sample rows)"
+      ],
+      "sources": [
+        "deck s3 and notes",
+        "deck s19"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Watch the two new columns. You fill them for your own keywords later.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/m6l2/w7-sam.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612311); planning/PHOTOS.md"
+      }
+    },
+    {
+      "id": "O4",
+      "chapter": "ch1",
+      "template": "goals",
+      "styles": [
+        "six-goals"
+      ],
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "eyebrow": "What you leave with",
+      "instruction": "By the end of today you can",
+      "deliverable": {
+        "label": "You leave with",
+        "icon": "write",
+        "text": "A plan for your first campaign. Keywords in ad groups, Sam’s research and a budget. 18 answers are scored, 70 of 100 to pass."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "label": "Life cycle",
+          "text": "Place keyword research in the life cycle of a Search campaign."
+        },
+        {
+          "id": "g2",
+          "label": "Relevance",
+          "text": "Choose keywords by relevance, with eight categories and the search context."
+        },
+        {
+          "id": "g3",
+          "label": "Price",
+          "text": "Explain why buying keywords cost more, and when “price” helps or hurts."
+        },
+        {
+          "id": "g4",
+          "label": "Structure",
+          "text": "Split a keyword list into campaigns and ad groups by five rules."
+        },
+        {
+          "id": "g5",
+          "label": "Planner",
+          "text": "Use the Keyword Planner to find, read, group and price keywords."
+        },
+        {
+          "id": "g6",
+          "label": "Real business",
+          "text": "Research a real business: Sam’s cooking workshop, then a second one."
+        }
+      ],
+      "sources": [
+        "deck s4"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Six goals, in the order you use them when you build a campaign.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/m6l2/w7-sam.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612311); planning/PHOTOS.md"
+      }
+    },
+    {
+      "id": "W1",
+      "chapter": "ch2",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "2",
+      "instruction": "Every click costs",
+      "lead": "Search campaigns are popular and competitive. You pay for each visitor, so research comes first.",
+      "points": [
+        {
+          "icon": "search"
+        },
+        {
+          "icon": "coin"
+        },
+        {
+          "icon": "person"
+        }
+      ],
+      "sources": [
+        "deck s2, s6"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "A visitor who was never going to buy costs nothing in organic search. Here you pay.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "A1",
+      "chapter": "ch2",
+      "template": "stepper",
+      "step": {
+        "verb": "Learn"
+      },
+      "context": "The life cycle of a Search campaign",
+      "instruction": "Today you are at stage two: research",
+      "nodes": [
+        {
+          "id": "prep",
+          "n": "01",
+          "name": "Preparation",
+          "short": "Preparation",
+          "icon": "map",
+          "question": "The market, the audience, the landing page.",
+          "insight": "Modules 2 and 3"
+        },
+        {
+          "id": "research",
+          "n": "02",
+          "name": "Research",
+          "short": "Research",
+          "icon": "search",
+          "today": true,
+          "question": "Choose keywords, arrange them into ad groups, build a budget from forecasts, save the plan.",
+          "insight": "Today"
+        },
+        {
+          "id": "exec",
+          "n": "03",
+          "name": "Execution",
+          "short": "Execution",
+          "icon": "wrench",
+          "question": "Build and publish: settings, match types, a responsive search ad.",
+          "insight": "Lessons 3 and 4"
+        },
+        {
+          "id": "measure",
+          "n": "04",
+          "name": "Measurement",
+          "short": "Measurement",
+          "icon": "chart",
+          "question": "Tracking and reports.",
+          "insight": "Lesson 5"
+        },
+        {
+          "id": "improve",
+          "n": "05",
+          "name": "Improvement",
+          "short": "Improvement",
+          "icon": "chart-line",
+          "question": "Ongoing management, and optimisation from the data.",
+          "insight": "Lessons 5 and 6"
+        }
+      ],
+      "labels": {
+        "step": "Stage {n}",
+        "today": "You are here",
+        "left": "When",
+        "next": "Next stage"
+      },
+      "keyLine": "The ad comes later. Without research, there is nothing for it to answer.",
+      "needLabel": "Open all five stages to continue.",
+      "words": {
+        "max": 60,
+        "why": "slides 5 and 7, one stage at a time"
+      },
+      "tracking": [],
+      "ghost": {
+        "obvious": true
+      },
+      "sources": [
+        "deck s5, s7 and notes"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Look at what research hands to the stage after it.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/m6l2/w1-repair.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612201); planning/PHOTOS.md"
+      }
+    },
+    {
+      "id": "A2",
+      "chapter": "ch2",
+      "template": "clickScene",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 2,
+      "context": "You run the ads for an appliance repair business",
+      "instruction": "Which of these clicks would you pay for?",
+      "lead": "Four people have just typed a search. Each click on your ad costs you money.",
+      "people": [
+        {
+          "id": "p1",
+          "name": "Person 1",
+          "tag": [
+            84,
+            548
+          ],
+          "head": [
+            83,
+            304
+          ],
+          "ring": 104,
+          "search": "appliances",
+          "worth": false,
+          "pay": "Too broad. Buying, comparing, just looking: you pay for them all.",
+          "pass": "Right to skip. One word tells you nothing about what they need."
+        },
+        {
+          "id": "p2",
+          "name": "Person 2",
+          "tag": [
+            268,
+            548
+          ],
+          "head": [
+            266,
+            372
+          ],
+          "ring": 118,
+          "search": "appliance repair service",
+          "worth": true,
+          "pay": "Worth the click. This is exactly what you sell.",
+          "pass": "You let a customer go. This is exactly what you sell."
+        },
+        {
+          "id": "p3",
+          "name": "Person 3",
+          "tag": [
+            470,
+            548
+          ],
+          "head": [
+            467,
+            314
+          ],
+          "ring": 104,
+          "search": "oven repair guide at home",
+          "worth": false,
+          "pay": "You paid for a reader. This person plans to fix it alone.",
+          "pass": "Right to skip. This person plans to fix it alone."
+        },
+        {
+          "id": "p4",
+          "name": "Person 4",
+          "tag": [
+            698,
+            548
+          ],
+          "head": [
+            697,
+            368
+          ],
+          "ring": 122,
+          "search": "appliance repair near me",
+          "worth": true,
+          "pay": "Worth the click: a broken machine, today.",
+          "pass": "You let this one go: a broken machine, today."
+        }
+      ],
+      "card": [
+        872,
+        268
+      ],
+      "labels": {
+        "pay": "Pay for it",
+        "pass": "Skip it",
+        "next": "Next person",
+        "finish": "Finish the sentence",
+        "sentence": "Finish the sentence"
+      },
+      "closing": {
+        "text": "I pay for a search when it tells me…",
+        "options": [
+          {
+            "id": "a",
+            "label": "this person wants to hire someone"
+          },
+          {
+            "id": "b",
+            "label": "many people type it",
+            "reply": "Many people type “appliances” too, and you would pay for all of them."
+          }
+        ],
+        "keyLine": "A how-to search is good for an article. A repair search is worth the click."
+      },
+      "needLabel": "Decide for all four people to continue.",
+      "words": {
+        "max": 55,
+        "why": "four people, one card open at a time"
+      },
+      "tracking": [
+        {
+          "id": "M6L2_A2_1",
+          "type": "choice",
+          "description": "I pay for a search when it tells me…",
+          "scored": false,
+          "bloom": "Remember",
+          "result": "neutral",
+          "correctResponse": null
+        }
+      ],
+      "ghost": {
+        "obvious": true
+      },
+      "pilotCopy": [
+        "people’s verdicts, the closing sentence (from slide 17 and 42 notes)"
+      ],
+      "sources": [
+        "deck s17, s42 and notes"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Read the words around “appliance”. What does this person want to happen next?",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "photo": {
+        "src": "assets/img/m6l2/a2-street.jpg",
+        "position": "0% 50%",
+        "temp": false,
+        "place": "right-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612202); planning/PHOTOS.md"
+      }
+    },
+    {
+      "id": "A3",
+      "chapter": "ch2",
+      "template": "openTable",
+      "step": {
+        "verb": "Compare"
+      },
+      "context": "Your Module 2 keyword sheet",
+      "instruction": "In paid search, you ask new questions about each keyword",
+      "lead": "Click each column.",
+      "columns": [
+        {
+          "id": "organic",
+          "n": 1,
+          "name": "Organic, Module 5",
+          "open": true,
+          "lines": [
+            {
+              "lead": "Question:",
+              "text": "can I rank for this?"
+            },
+            {
+              "lead": "Volume:",
+              "text": "bigger is a bigger prize"
+            },
+            {
+              "lead": "Competition:",
+              "text": "how hard it is to outrank"
+            },
+            {
+              "lead": "Result in:",
+              "text": "months"
+            }
+          ]
+        },
+        {
+          "id": "paid",
+          "n": 2,
+          "name": "Paid, Module 6",
+          "count": "4 answers",
+          "lines": [
+            {
+              "lead": "Question:",
+              "text": "will this search bring a customer?"
+            },
+            {
+              "lead": "Volume:",
+              "text": "very high can be too broad and eat the budget"
+            },
+            {
+              "lead": "Competition:",
+              "text": "how much each click costs"
+            },
+            {
+              "lead": "Result in:",
+              "text": "hours"
+            }
+          ]
+        },
+        {
+          "id": "yours",
+          "n": 3,
+          "name": "On your sheet",
+          "count": "2 checks",
+          "lines": [
+            {
+              "lead": "First:",
+              "text": "does the keyword relate directly to what you offer?"
+            },
+            {
+              "lead": "Then:",
+              "text": "would you rank for it, but never pay for it? Usually a how-to search."
+            }
+          ]
+        }
+      ],
+      "words": {
+        "max": 115,
+        "why": "slide 8’s comparison word for word, one column open at a time"
+      },
+      "tracking": [],
+      "suspend": [
+        "opened columns"
+      ],
+      "styles": [
+        "tinted-heads"
+      ],
+      "sources": [
+        "deck s8, s10 and notes"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Compare the two question lines first. Everything under them follows.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      }
+    },
+    {
+      "id": "W2",
+      "chapter": "ch3",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "3",
+      "instruction": "Eight places to look",
+      "lead": "Eight sources for the words your customers type, and names to sort the ones you already have.",
+      "points": [
+        {
+          "icon": "search"
+        },
+        {
+          "icon": "map-pin"
+        },
+        {
+          "icon": "coin"
+        }
+      ],
+      "sources": [
+        "deck s11"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "You already use some of these eight on your Module 2 sheet.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "B1",
+      "chapter": "ch3",
+      "template": "searchTabs",
+      "step": {
+        "verb": "Explore"
+      },
+      "instruction": "Eight sources of keywords",
+      "lead": "Open each source. The marked words give it away.",
+      "tabs": [
+        {
+          "n": 1,
+          "tab": "Product",
+          "title": "Product or service phrases",
+          "line": "What the business sells.",
+          "examples": [
+            "organic skincare products",
+            "wooden furniture online",
+            "women’s running shoes",
+            "affordable web hosting",
+            "Italian coffee brands"
+          ],
+          "icon": "tag",
+          "marks": [
+            "skincare products",
+            "furniture",
+            "running shoes",
+            "web hosting",
+            "coffee"
+          ]
+        },
+        {
+          "n": 2,
+          "tab": "Place",
+          "title": "Geographical indicators",
+          "line": "The places the business serves.",
+          "examples": [
+            "hair salon in Brooklyn",
+            "Miami beach hotels",
+            "Los Angeles real estate agents",
+            "Denver car rentals",
+            "London tourist attractions"
+          ],
+          "icon": "map-pin",
+          "marks": [
+            "Brooklyn",
+            "Miami",
+            "Los Angeles",
+            "Denver",
+            "London"
+          ]
+        },
+        {
+          "n": 3,
+          "tab": "Transactional",
+          "title": "Transactional words",
+          "line": "The search shows someone who wants to act now.",
+          "examples": [
+            "buy Samsung Galaxy phone",
+            "order gluten-free pizza",
+            "discounted gym membership",
+            "affordable flight tickets",
+            "book hotel in Vegas"
+          ],
+          "icon": "coin",
+          "marks": [
+            "buy",
+            "order",
+            "discounted",
+            "affordable",
+            "book"
+          ]
+        },
+        {
+          "n": 4,
+          "tab": "Your brand",
+          "title": "Brand terms and variations",
+          "line": "Your own name, and the ways people write it.",
+          "examples": [
+            "Nike running shoes",
+            "Apple iPhone charger",
+            "Starbucks gift card",
+            "H&M summer collection",
+            "Microsoft Office download"
+          ],
+          "icon": "flag",
+          "marks": [
+            "Nike",
+            "Apple",
+            "Starbucks",
+            "H&M",
+            "Microsoft"
+          ]
+        },
+        {
+          "n": 5,
+          "tab": "Competitor",
+          "title": "Competitors’ brand terms",
+          "line": "Bid on the name if it fits. Do not write it in your ad.",
+          "examples": [
+            "Adidas vs Nike running shoes",
+            "Samsung TV vs Sony TV",
+            "Subway menu",
+            "McDonald’s new deals",
+            "Canon vs Nikon DSLR"
+          ],
+          "icon": "users",
+          "marks": [
+            "Adidas vs Nike",
+            "Samsung TV vs Sony TV",
+            "Subway",
+            "McDonald’s",
+            "Canon vs Nikon"
+          ]
+        },
+        {
+          "n": 6,
+          "tab": "Jargon",
+          "title": "Industry jargon",
+          "line": "The terms of the trade.",
+          "examples": [
+            "keto diet meal plan",
+            "SEO services provider",
+            "crossfit training program",
+            "vegan skincare",
+            "gigabit internet speed"
+          ],
+          "icon": "settings",
+          "marks": [
+            "keto",
+            "SEO",
+            "crossfit",
+            "vegan",
+            "gigabit"
+          ]
+        },
+        {
+          "n": 7,
+          "tab": "Problem",
+          "title": "Problem and solution",
+          "line": "The problem your product solves.",
+          "examples": [
+            "acne treatment products",
+            "weight loss programs",
+            "natural insomnia remedies",
+            "effective language learning tools",
+            "website traffic boosting solutions"
+          ],
+          "icon": "wrench",
+          "marks": [
+            "acne",
+            "weight loss",
+            "insomnia",
+            "language learning",
+            "website traffic"
+          ]
+        },
+        {
+          "n": 8,
+          "tab": "Question",
+          "title": "Questions and how-to",
+          "line": "What people ask.",
+          "examples": [
+            "how to contour makeup",
+            "which yoga mat is best",
+            "how to make a vegan cake",
+            "what clothes for a beach vacation",
+            "how to create a podcast script"
+          ],
+          "icon": "help-circle",
+          "marks": [
+            "how to",
+            "which",
+            "how to",
+            "what",
+            "how to"
+          ]
+        }
+      ],
+      "words": {
+        "max": 75,
+        "why": "slides 12 and 13: five examples of one category at a time, word for word"
+      },
+      "ghost": {
+        "auto": true
+      },
+      "tracking": [],
+      "suspend": [
+        "opened tabs"
+      ],
+      "sources": [
+        "deck s11, s12, s13 and notes"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "For each tab, ask which of your own keywords would sit there.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "look": "tiles"
+    },
+    {
+      "id": "B2",
+      "chapter": "ch3",
+      "template": "decision",
+      "variant": "rounds",
+      "step": {
+        "verb": "Sort",
+        "icon": "sort"
+      },
+      "minutes": 2,
+      "instruction": "Which category is this keyword?",
+      "styles": [
+        "cards-two",
+        "ask-first"
+      ],
+      "hint": "Ask what the words around the product tell you.",
+      "layout": "wide",
+      "rules": {
+        "label": "Four of the eight categories:",
+        "items": [
+          "Product",
+          "Transactional",
+          "Competitor",
+          "Jargon"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Product or service",
+          "icon": "tag",
+          "sub": "Names what is sold, no more"
+        },
+        {
+          "id": "b",
+          "label": "Transactional",
+          "icon": "coin",
+          "sub": "Ready to act now"
+        },
+        {
+          "id": "c",
+          "label": "Competitor’s brand",
+          "icon": "users",
+          "sub": "A rival’s name"
+        },
+        {
+          "id": "d",
+          "label": "Industry jargon",
+          "icon": "workbook",
+          "sub": "The terms of the trade"
+        }
+      ],
+      "rounds": [
+        {
+          "id": "r1",
+          "badge": "Keyword 1",
+          "line": "Book a dog groomer today",
+          "correct": "b",
+          "trackingId": "M6L2_B2_1",
+          "feedback": {
+            "a": "Grooming is the service, but “book” and “today” say this person wants it now.",
+            "b": "“Book” and “today” are the signs: this person is ready to act now.",
+            "c": "No rival is named here. “Book” says this person wants to act now.",
+            "d": "These are everyday words. “Book” says this person wants to act now."
+          }
+        },
+        {
+          "id": "r2",
+          "badge": "Keyword 2",
+          "line": "Canva vs Photoshop",
+          "correct": "c",
+          "trackingId": "M6L2_B2_2",
+          "feedback": {
+            "a": "Both are products, but the search puts two brands side by side.",
+            "b": "Nobody is buying yet. The search compares two brands by name.",
+            "c": "For either brand, this search carries a rival’s name.",
+            "d": "These are brand names, not terms of the trade."
+          }
+        },
+        {
+          "id": "r3",
+          "badge": "Keyword 3",
+          "line": "CNC milling service",
+          "correct": "d",
+          "trackingId": "M6L2_B2_3",
+          "feedback": {
+            "a": "Close, but “CNC milling” is a term the trade uses for the service.",
+            "b": "No word here says buy, order or book. “CNC milling” is a trade term.",
+            "c": "No brand is named. “CNC milling” is a trade term.",
+            "d": "“CNC milling” is a term of the trade."
+          }
+        }
+      ],
+      "advance": "after-all-rounds",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [
+        {
+          "id": "M6L2_B2_1",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "correctResponse": "b",
+          "description": "Category of: order gluten-free pizza"
+        },
+        {
+          "id": "M6L2_B2_2",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "correctResponse": "c",
+          "description": "Category of: Adidas vs Nike running shoes"
+        },
+        {
+          "id": "M6L2_B2_3",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "correctResponse": "d",
+          "description": "Category of: gigabit internet speed"
+        }
+      ],
+      "taughtBy": "B1",
+      "pilotCopy": [
+        "keywords (NEW ITEMS)",
+        "feedback"
+      ],
+      "sources": [
+        "deck s12, s13"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Look at the word that is not the product. Which tab did it come from?",
+        "tipDrafted": true
+      },
+      "stage": {
+        "top": {
+          "text": "Three keywords from the sheet. Fill the Category column."
+        }
+      }
+    },
+    {
+      "id": "W3",
+      "chapter": "ch4",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "4",
+      "instruction": "Buying intent",
+      "lead": "The words around a keyword tell you why the person came, and why some clicks cost more.",
+      "points": [
+        {
+          "icon": "speech"
+        },
+        {
+          "icon": "coin"
+        },
+        {
+          "icon": "chart-line"
+        }
+      ],
+      "sources": [
+        "deck s14, s16, s18"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Two searches can name the same product and mean two different things.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "V1",
+      "chapter": "ch4",
+      "template": "video",
+      "step": {
+        "verb": "Watch"
+      },
+      "instruction": "Watch: What the extra words say",
+      "title": "What the extra words say",
+      "showTitle": false,
+      "media": {
+        "$comment": "Approved by Noy 27 Dec 2026. On Vimeo 1258134621 (Lesson_M6L2_Match_Types, Private, Self Study / Digital Marketing); src is its HD 1080p file link. Poster, captions and cues stay local.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1258134621/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=04d4b16d71d18777904b1fe40c2432c17b208dd8701012d938ad9048cf9660db",
+        "poster": "assets/video/v1-poster.jpg",
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/v1.en.vtt"
+          }
+        ],
+        "duration": 114.367,
+        "length": "1:54",
+        "temp": false,
+        "captionPlaces": [],
+        "cues": "assets/video/v1.cues.json",
+        "vimeo": 1258134621
+      },
+      "stops": [
+        {
+          "id": "stop1",
+          "t": 28.98,
+          "question": "Fewer people type the exact search. What happens to the price of a click?",
+          "options": [
+            {
+              "id": "a",
+              "label": "It goes down, because few people search for it",
+              "correct": false,
+              "feedback": "Few people type it, but many advertisers want them, so the price goes up."
+            },
+            {
+              "id": "b",
+              "label": "It goes up, because advertisers compete for it",
+              "correct": true,
+              "feedback": "Fewer searches, more competition, a higher price."
+            },
+            {
+              "id": "c",
+              "label": "It stays the same",
+              "correct": false,
+              "feedback": "Many advertisers want this person, so the price goes up."
+            }
+          ],
+          "cueId": "stop1",
+          "tracking": {
+            "id": "M6L2_V1_1",
+            "type": "choice",
+            "scored": true,
+            "bloom": "Understand",
+            "result": "graded",
+            "correctResponse": "b",
+            "description": "An exact search: what happens to the price of a click?"
+          }
+        },
+        {
+          "id": "stop2",
+          "t": 70.86,
+          "question": "Someone searches “top 10 yoga mats”. What are they doing?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Choosing between products",
+              "correct": true,
+              "feedback": "“Top 10” is a choosing word, like review or best."
+            },
+            {
+              "id": "b",
+              "label": "Buying right now",
+              "correct": false,
+              "feedback": "No buying word yet. “Top 10” means they are still choosing."
+            },
+            {
+              "id": "c",
+              "label": "Learning how to do something",
+              "correct": false,
+              "feedback": "That starts with “how to”. “Top 10” means they are choosing."
+            }
+          ],
+          "cueId": "stop2",
+          "tracking": {
+            "id": "M6L2_V1_2",
+            "type": "choice",
+            "scored": true,
+            "bloom": "Understand",
+            "result": "graded",
+            "correctResponse": "a",
+            "description": "What is a “top 10 yoga mats” searcher doing?"
+          }
+        }
+      ],
+      "advance": "after-video-end",
+      "production": {
+        "note": "planning/SCRIPTS.md, approved by Noy 24 Dec 2026",
+        "segments": [
+          {
+            "n": 1,
+            "time": "0:00",
+            "narration": "Two people pick up their phones and search for the same product. One of them types iPhone, and the other types iPhone Pro Max, 256 gigabytes, gray. They want the same kind of phone, so why would you pay more to reach the second one?"
+          },
+          {
+            "n": 2,
+            "time": "0:16",
+            "narration": "Because the second one has almost decided. The more exact a search gets, the fewer people type it, and the closer they are to buying."
+          },
+          {
+            "n": 3,
+            "time": "0:27",
+            "narration": "Other advertisers want that person too, so they compete for the same search, and the price of a click goes up. Many people expect buying words to be cheaper, because so few people type them. They usually cost more, and when they fit what you sell, they’re worth it."
+          },
+          {
+            "n": 4,
+            "time": "0:46",
+            "narration": "So before you think about the price, read the words around the keyword, because they tell you why the person came. When someone writes buy, coupon, or shipping, they want to purchase now. When they write review or best, they’re still choosing. And when they write how to, they came to learn."
+          },
+          {
+            "n": 5,
+            "time": "1:08",
+            "narration": "Top ten is a choosing word, so that search needs an ad that helps people choose. Be careful with free, torrent, and download, though. They look like interest, but the person may never plan to buy."
+          },
+          {
+            "n": 6,
+            "time": "1:25",
+            "narration": "And then there’s the word price. It’s a strong sign that someone is ready to buy, but it also tells you that the price matters to them. If yours is higher than the competition’s, that word may bring you fewer results. So read the whole search, because the extra words tell you who is asking."
+          }
+        ]
+      },
+      "taughtBy": "A3",
+      "sources": [
+        "deck s14, s16, s18",
+        "planning/SCRIPTS.md"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Listen for what happens to the price as the search gets longer.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "C1",
+      "chapter": "ch4",
+      "template": "quiz",
+      "variant": "pair",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 2,
+      "context": "Two watch shops, one keyword",
+      "instruction": "Would you bid on “price”?",
+      "hint": "“Price” shows buying intent. It also says the price matters to this person.",
+      "situations": [
+        {
+          "id": "discount",
+          "trackingId": "M6L2_C1_1",
+          "text": "A discount watch shop asks you about “watch price”. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "label": "No, that word brings the wrong people",
+              "correct": false,
+              "feedback": "Buyers who look for a low price are this shop’s customers."
+            },
+            {
+              "id": "b",
+              "label": "Yes, its buyers care about the price",
+              "correct": true,
+              "feedback": "Price-sensitive buyers are exactly its customers."
+            },
+            {
+              "id": "c",
+              "label": "Only if the word is cheap",
+              "correct": false,
+              "feedback": "Fit comes first. Price-sensitive buyers are this shop’s customers."
+            }
+          ]
+        },
+        {
+          "id": "luxury",
+          "trackingId": "M6L2_C1_2",
+          "text": "A luxury watch shop asks the same question. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Yes, it always shows buying intent",
+              "correct": false,
+              "feedback": "“Price” also brings bargain hunters, and this shop costs more than others."
+            },
+            {
+              "id": "b",
+              "label": "Yes, with a bigger budget",
+              "correct": false,
+              "feedback": "More money does not change who is searching."
+            },
+            {
+              "id": "c",
+              "label": "Carefully, or not at all",
+              "correct": true,
+              "feedback": "The word shows that price matters to the searcher. Know the audience: quality against cost."
+            }
+          ]
+        }
+      ],
+      "taughtBy": "V1",
+      "tracking": [
+        {
+          "id": "M6L2_C1_1",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "correctResponse": "b",
+          "description": "“price” for a discount watch shop"
+        },
+        {
+          "id": "M6L2_C1_2",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "correctResponse": "c",
+          "description": "“price” for a luxury watch shop"
+        }
+      ],
+      "pilotCopy": [
+        "options (from slide 15’s notes)"
+      ],
+      "sources": [
+        "deck s14, s15 and notes"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Picture who walks into each shop. What do they ask first?",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      }
+    },
+    {
+      "id": "WB1",
+      "chapter": "ch4",
+      "template": "workbookStop",
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 15,
+      "instruction": "Workbook time · Part 1 of 7",
+      "line": "Your Module 2 sheet: add Category and Context. The context is transactional (buy), product (best, top 10), information (how to) or misleading (free, torrent, download). Strike out the misleading ones and star the ten most relevant.",
+      "part": 1,
+      "handoff": {
+        "activity": "dm-m6l2-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 50,
+        "why": "the class task’s own steps and terms"
+      },
+      "sources": [
+        "deck s19 and notes",
+        "class page part 1"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "A good sheet uses at least four of the eight categories, and stars few information keywords.",
+        "tipDrafted": true
+      },
+      "image": {
+        "src": "assets/img/m6l2/class-practice-page.png",
+        "alt": "The class practice page of this lesson.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m6l2-class (its first page), 24 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m6l2/w3-watches.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612104); planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      }
+    },
+    {
+      "id": "W4",
+      "chapter": "ch5",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "5",
+      "instruction": "The one-ad test",
+      "lead": "Can one ad answer every keyword in an ad group? If it cannot, the group is really two.",
+      "points": [
+        {
+          "icon": "folder"
+        },
+        {
+          "icon": "document"
+        },
+        {
+          "icon": "check"
+        }
+      ],
+      "sources": [
+        "deck s21, s25"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "An account holds campaigns, a campaign holds ad groups. Negative keyword lists sit above them all: Lesson 3.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "V2",
+      "chapter": "ch5",
+      "template": "video",
+      "step": {
+        "verb": "Watch"
+      },
+      "instruction": "Watch: One ad, every keyword",
+      "title": "One ad, every keyword",
+      "showTitle": false,
+      "media": {
+        "$comment": "Approved by Noy 27 Dec 2026. On Vimeo 1258134620 (Lesson_M6L2_Ad_Groups, Private, Self Study / Digital Marketing); src is its HD 1080p file link. Poster, captions and cues stay local.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1258134620/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=6e4f928ec236a2f3711bf51441247ab4963586881e2958b99e0a11696fda54ea",
+        "poster": "assets/video/v2-poster.jpg",
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/v2.en.vtt"
+          }
+        ],
+        "duration": 116,
+        "length": "1:56",
+        "temp": false,
+        "captionPlaces": [],
+        "cues": "assets/video/v2.cues.json",
+        "vimeo": 1258134620
+      },
+      "stops": [],
+      "advance": "after-video-end",
+      "production": {
+        "note": "planning/SCRIPTS.md, approved by Noy 24 Dec 2026",
+        "segments": [
+          {
+            "n": 1,
+            "time": "0:00",
+            "narration": "Someone in Madrid searches for a sushi making class. These are the ads that come back, and they’re all about cooking classes. They may be good classes, but none of these ads says sushi, so the person who typed it has to guess."
+          },
+          {
+            "n": 2,
+            "time": "0:18",
+            "narration": "That’s what happens when one ad speaks for too many keywords. In Google Ads, keywords and ads live together in an ad group, and you can open as many groups as your research needs. Most businesses need only one main Search campaign, and inside it every group keeps one theme."
+          },
+          {
+            "n": 3,
+            "time": "0:38",
+            "narration": "So how do you know when to split? Start by writing an ad that uses all the keywords in the group. If two phrases need different messages, give each one its own group. If they come from different audiences, separate them too, and don’t mix too many different expressions in one place. And when you’re in doubt, split, because too many groups are better than one that’s overcrowded."
+          },
+          {
+            "n": 4,
+            "time": "1:04",
+            "narration": "That doesn’t mean a new group for every small change. Think of someone whose refrigerator has stopped working. They might search for refrigerator repair in Lisbon, or refrigerator repairs, or refrigerator repair price, and the same ad can answer them all. Google even matches the singular and the plural for you."
+          },
+          {
+            "n": 5,
+            "time": "1:26",
+            "narration": "A focused group pays you back, too. Every search meets an ad that fits it, which helps your Quality Score, and a higher score can mean a lower cost and a better position. So keep one test in mind. If one ad can’t honestly answer every keyword in the group, you’re looking at two groups."
+          }
+        ]
+      },
+      "tracking": [],
+      "sources": [
+        "deck s21, s23, s24, s25, s27",
+        "planning/SCRIPTS.md"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Look for the word the person typed. Is it in any of the ads?",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "D1",
+      "chapter": "ch5",
+      "template": "gameStage",
+      "step": {
+        "verb": "Play",
+        "icon": "flag"
+      },
+      "minutes": 5,
+      "label": "Game",
+      "context": "Karen’s online furniture store",
+      "instruction": "Six searches, one vague ad. Lead each to a better one",
+      "play": "Play Follow the Ad",
+      "game": {
+        "src": "assets/game/follow-the-ad/index.html",
+        "title": "Follow the Ad, a game",
+        "poster": "assets/game/follow-the-ad-poster.jpg",
+        "prefetch": [
+          "index.js",
+          "index.wasm",
+          "index.pck"
+        ],
+        "files": [
+          "assets/game/follow-the-ad/index.apple-touch-icon.png",
+          "assets/game/follow-the-ad/index.audio.position.worklet.js",
+          "assets/game/follow-the-ad/index.audio.worklet.js",
+          "assets/game/follow-the-ad/index.html",
+          "assets/game/follow-the-ad/index.icon.png",
+          "assets/game/follow-the-ad/index.js",
+          "assets/game/follow-the-ad/index.pck",
+          "assets/game/follow-the-ad/index.png",
+          "assets/game/follow-the-ad/index.wasm"
+        ]
+      },
+      "store": "gameFollowAd",
+      "feedback": {
+        "done": "Every search has its ad. Play again any time, or go on.",
+        "started": "Next is open. Press Esc to leave the game."
+      },
+      "unlockOnPlay": true,
+      "ghost": {
+        "obvious": true
+      },
+      "tracking": [],
+      "sources": [
+        "deck s25, s28 to s30",
+        "planning/BOARD.md, the game “Follow the Ad”"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Read the ad in the window. Would every person in your line click on it?",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      }
+    },
+    {
+      "id": "D2",
+      "chapter": "ch5",
+      "template": "warmup",
+      "step": {
+        "verb": "Guess",
+        "icon": "guess"
+      },
+      "instruction": "One keyword fits two of your ad groups. Where does it go?",
+      "panel": {
+        "title": "Back in your own account"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "In the group with more keywords"
+        },
+        {
+          "id": "b",
+          "label": "In both groups"
+        },
+        {
+          "id": "c",
+          "label": "In neither: something else is wrong"
+        }
+      ],
+      "feedback": {
+        "verdict": "In neither: the groups are wrong.",
+        "text": "Restructure them. If it sits in both by mistake, Google shows the ad with the higher Ad Rank."
+      },
+      "hint": "A guess: any answer is fine.",
+      "tracking": [
+        {
+          "id": "M6L2_D2_1",
+          "type": "choice",
+          "description": "One keyword fits two ad groups: where does it go? (a guess)",
+          "scored": false,
+          "bloom": "Remember",
+          "result": "neutral",
+          "correctResponse": null
+        }
+      ],
+      "pilotCopy": [
+        "options"
+      ],
+      "sources": [
+        "deck s31, s32 and notes"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "If two groups want the same keyword, look at the groups.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      }
+    },
+    {
+      "id": "WB2",
+      "chapter": "ch5",
+      "template": "workbookStop",
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 15,
+      "instruction": "Workbook time · Part 2 of 7",
+      "line": "Sketch one campaign with five to eight ad groups. In each, three to five keywords: a local term (in Lisbon), a variation (repairs) and one with price, best or coupon. Can one ad answer them all?",
+      "part": 2,
+      "handoff": {
+        "activity": "dm-m6l2-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 50,
+        "why": "the class task’s own steps and terms"
+      },
+      "sources": [
+        "deck s33 and notes",
+        "class page part 2"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "A group named after your business is usually several groups.",
+        "tipDrafted": true
+      },
+      "image": {
+        "src": "assets/img/m6l2/class-practice-page.png",
+        "alt": "The class practice page of this lesson.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m6l2-class (its first page), 24 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m6l2/w4-showroom.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612105); planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      }
+    },
+    {
+      "id": "W5",
+      "chapter": "ch6",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "6",
+      "instruction": "Does it fit?",
+      "lead": "A phrase fits this ad group, fits another one, or stays out. The reason matters most.",
+      "points": [
+        {
+          "icon": "check"
+        },
+        {
+          "icon": "arrows"
+        },
+        {
+          "icon": "x-square"
+        }
+      ],
+      "sources": [
+        "deck s36"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Sometimes more than one answer is right. Defend yours with the searcher’s intent.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "E1",
+      "chapter": "ch6",
+      "template": "keyParts",
+      "styles": [
+        "no-arrows",
+        "open-cases"
+      ],
+      "step": {
+        "verb": "Learn",
+        "icon": "learn"
+      },
+      "presentation": true,
+      "label": "A nutrition consultancy · Ad group: General Vegan Diet Plans",
+      "instruction": "Each phrase gets one of three answers",
+      "parts": [
+        {
+          "id": "fits",
+          "title": "Fits this ad group",
+          "text": "It speaks exactly to what the group is about.",
+          "case": "Weekly vegan diet plans"
+        },
+        {
+          "id": "other",
+          "title": "Fits another ad group",
+          "text": "Right campaign, different theme. It deserves its own group.",
+          "case": "Best vegetarian diet: vegetarian is not vegan"
+        },
+        {
+          "id": "out",
+          "title": "Not for this campaign",
+          "text": "Unrelated, too broad, or a different intent.",
+          "case": "Gym workout plans: unrelated. Vegan: too broad"
+        }
+      ],
+      "caseToggle": "Show the examples",
+      "caseLabel": "Example",
+      "words": {
+        "max": 68,
+        "why": "slide 36’s three bins word for word, one example each"
+      },
+      "tracking": [],
+      "sources": [
+        "deck s36, s37, s38"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "The middle answer is the useful one: it opens a new ad group.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      }
+    },
+    {
+      "id": "E2",
+      "chapter": "ch6",
+      "template": "sortDeck",
+      "step": {
+        "verb": "Sort",
+        "icon": "sort"
+      },
+      "minutes": 3,
+      "context": "A high-end sports shop, online. Ad group: Running Shoes",
+      "instruction": "Where does each search belong?",
+      "columns": [
+        {
+          "id": "fits",
+          "label": "Running Shoes",
+          "sub": "Fits this ad group"
+        },
+        {
+          "id": "other",
+          "label": "Another shelf",
+          "sub": "Fits another ad group"
+        },
+        {
+          "id": "out",
+          "label": "Out of the door",
+          "sub": "Not for this campaign"
+        }
+      ],
+      "cards": [
+        {
+          "id": "1",
+          "text": "running shoes for sale",
+          "column": "fits",
+          "tag": "This group",
+          "feedback": {
+            "correct": "The ad for Running Shoes answers it.",
+            "wrong": "It names running shoes: it fits this group."
+          }
+        },
+        {
+          "id": "2",
+          "text": "discount on tennis racquets",
+          "column": "other",
+          "tag": "Its own group",
+          "feedback": {
+            "correct": "The shop sells racquets, but the ad must say something else.",
+            "wrong": "The shop sells racquets, so it needs its own group."
+          }
+        },
+        {
+          "id": "3",
+          "text": "gym membership",
+          "column": "out",
+          "tag": "Not sold here",
+          "feedback": {
+            "correct": "The shop sells equipment, not memberships.",
+            "wrong": "The shop sells equipment, not memberships."
+          }
+        },
+        {
+          "id": "4",
+          "text": "best deals on running shoes",
+          "column": "fits",
+          "tag": "This group",
+          "feedback": {
+            "correct": "Running shoes again: the same ad answers it.",
+            "wrong": "It names running shoes: it fits this group."
+          }
+        },
+        {
+          "id": "5",
+          "text": "cycling helmets for sale",
+          "column": "other",
+          "tag": "Its own group",
+          "feedback": {
+            "correct": "Same shop, a different ad.",
+            "wrong": "The shop sells helmets, so they need their own group."
+          }
+        },
+        {
+          "id": "6",
+          "text": "laptop deals online",
+          "column": "out",
+          "tag": "Not sold here",
+          "feedback": {
+            "correct": "Not something a sports shop sells.",
+            "wrong": "A sports shop does not sell laptops."
+          }
+        },
+        {
+          "id": "7",
+          "text": "discount on running shoes",
+          "column": "fits",
+          "tag": "This group",
+          "feedback": {
+            "correct": "The same ad answers it.",
+            "wrong": "It names running shoes: it fits this group."
+          }
+        },
+        {
+          "id": "8",
+          "text": "running shoes deals",
+          "column": "fits",
+          "tag": "This group",
+          "feedback": {
+            "correct": "The same ad answers it.",
+            "wrong": "It names running shoes: it fits this group."
+          }
+        }
+      ],
+      "hint": "Would the ad for Running Shoes answer it? Does the shop sell it at all?",
+      "taughtBy": "E1",
+      "ghost": {
+        "auto": true
+      },
+      "styles": [
+        "search-cards"
+      ],
+      "tracking": [
+        {
+          "id": "M6L2_E2_1",
+          "type": "matching",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "description": "Running Shoes: sort the searches into this group, another group, or out",
+          "correctResponse": "1.fits,2.other,3.out,4.fits,5.other,6.out,7.fits,8.fits",
+          "objective": "Decide whether a search fits the ad group"
+        }
+      ],
+      "pilotCopy": [
+        "the pile names",
+        "card feedback",
+        "variants (NEW ITEMS from slides 36, 39 and 40)"
+      ],
+      "sources": [
+        "deck s39, s40 and notes"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Ask two things: does the shop sell it, and would the same ad answer it?",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "variants": {
+        "support": {
+          "columns": [
+            {
+              "id": "fits",
+              "label": "Running Shoes",
+              "sub": "Like: running shoes deals"
+            },
+            {
+              "id": "other",
+              "label": "Another shelf",
+              "sub": "Like: discount on tennis racquets"
+            },
+            {
+              "id": "out",
+              "label": "Out of the door",
+              "sub": "Like: gym membership"
+            }
+          ],
+          "cards": [
+            {
+              "id": "1",
+              "text": "running shoes for sale",
+              "column": "fits",
+              "tag": "This group",
+              "feedback": {
+                "correct": "The ad for Running Shoes answers it.",
+                "wrong": "It names running shoes: it fits this group."
+              }
+            },
+            {
+              "id": "2",
+              "text": "cycling helmets for sale",
+              "column": "other",
+              "tag": "Its own group",
+              "feedback": {
+                "correct": "Same shop, a different ad.",
+                "wrong": "The shop sells helmets, so they need their own group."
+              }
+            },
+            {
+              "id": "3",
+              "text": "laptop deals online",
+              "column": "out",
+              "tag": "Not sold here",
+              "feedback": {
+                "correct": "Not something a sports shop sells.",
+                "wrong": "A sports shop does not sell laptops."
+              }
+            },
+            {
+              "id": "4",
+              "text": "best deals on running shoes",
+              "column": "fits",
+              "tag": "This group",
+              "feedback": {
+                "correct": "Running shoes again: the same ad answers it.",
+                "wrong": "It names running shoes: it fits this group."
+              }
+            },
+            {
+              "id": "5",
+              "text": "discount on running shoes",
+              "column": "fits",
+              "tag": "This group",
+              "feedback": {
+                "correct": "The same ad answers it.",
+                "wrong": "It names running shoes: it fits this group."
+              }
+            }
+          ],
+          "tracking": [
+            {
+              "id": "M6L2_E2_1",
+              "type": "matching",
+              "scored": true,
+              "bloom": "Analyze",
+              "result": "graded",
+              "description": "Running Shoes: sort the searches into this group, another group, or out",
+              "correctResponse": "1.fits,2.other,3.out,4.fits,5.fits",
+              "objective": "Decide whether a search fits the ad group"
+            }
+          ]
+        },
+        "stretch": {
+          "cards": [
+            {
+              "id": "1",
+              "text": "trail running shoes",
+              "column": "fits",
+              "tag": "This group",
+              "feedback": {
+                "correct": "Still running shoes: this ad can answer it.",
+                "wrong": "It names running shoes: it fits this group."
+              }
+            },
+            {
+              "id": "2",
+              "text": "running socks",
+              "column": "other",
+              "tag": "Its own group",
+              "feedback": {
+                "correct": "The shop can sell socks, but this ad speaks about shoes.",
+                "wrong": "The word “running” is not enough: the ad speaks about shoes."
+              }
+            },
+            {
+              "id": "3",
+              "text": "how to clean running shoes",
+              "column": "out",
+              "tag": "Came to learn",
+              "feedback": {
+                "correct": "It names the shoes, but this person came to learn.",
+                "wrong": "It names the shoes, but this person came to learn."
+              }
+            },
+            {
+              "id": "4",
+              "text": "discount on running shoes",
+              "column": "fits",
+              "tag": "This group",
+              "feedback": {
+                "correct": "The same ad answers it.",
+                "wrong": "It names running shoes: it fits this group."
+              }
+            },
+            {
+              "id": "5",
+              "text": "tennis shoes for sale",
+              "column": "other",
+              "tag": "Its own group",
+              "feedback": {
+                "correct": "Shoes, but a different sport and a different message.",
+                "wrong": "A tennis player needs a different message."
+              }
+            },
+            {
+              "id": "6",
+              "text": "running club membership",
+              "column": "out",
+              "tag": "Not sold here",
+              "feedback": {
+                "correct": "The shop sells equipment, not memberships.",
+                "wrong": "The shop sells equipment, not memberships."
+              }
+            },
+            {
+              "id": "7",
+              "text": "best deals on running shoes",
+              "column": "fits",
+              "tag": "This group",
+              "feedback": {
+                "correct": "The same ad answers it.",
+                "wrong": "It names running shoes: it fits this group."
+              }
+            }
+          ],
+          "tracking": [
+            {
+              "id": "M6L2_E2_1",
+              "type": "matching",
+              "scored": true,
+              "bloom": "Analyze",
+              "result": "graded",
+              "description": "Running Shoes: sort the searches into this group, another group, or out",
+              "correctResponse": "1.fits,2.other,3.out,4.fits,5.other,6.out,7.fits",
+              "objective": "Decide whether a search fits the ad group"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "E3",
+      "chapter": "ch6",
+      "template": "decision",
+      "variant": "rounds",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 3,
+      "instruction": "You advertise industrial oven repair. Why is this search out?",
+      "hint": "The business repairs industrial ovens. What does this person want?",
+      "layout": "wide",
+      "rules": {
+        "label": "Three reasons to strike it out:",
+        "items": [
+          "Wants to buy",
+          "Fixes it alone",
+          "Not our customer"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Wants to buy an oven",
+          "icon": "coin",
+          "sub": "A buying or price search"
+        },
+        {
+          "id": "b",
+          "label": "Will fix it alone",
+          "icon": "wrench",
+          "sub": "A do-it-yourself search"
+        },
+        {
+          "id": "c",
+          "label": "Not our customer",
+          "icon": "person",
+          "sub": "Repair, for someone else"
+        }
+      ],
+      "rounds": [
+        {
+          "id": "r1",
+          "badge": "Search 1",
+          "line": "Where can you buy an oven?",
+          "correct": "a",
+          "trackingId": "M6L2_E3_1",
+          "feedback": {
+            "a": "This person wants an oven, and you repair them.",
+            "b": "Nothing here is broken. This person wants to buy.",
+            "c": "The word to notice is “buy”: you do not sell ovens."
+          }
+        },
+        {
+          "id": "r2",
+          "badge": "Search 2",
+          "line": "Oven repair guide at home",
+          "correct": "b",
+          "trackingId": "M6L2_E3_2",
+          "feedback": {
+            "a": "Nobody is buying here. “Guide” says they will do it alone.",
+            "b": "“Guide” says this person plans to do it alone.",
+            "c": "Close, but “guide” is the sign: they will do it alone."
+          }
+        },
+        {
+          "id": "r3",
+          "badge": "Search 3",
+          "line": "Home oven repair",
+          "correct": "c",
+          "trackingId": "M6L2_E3_3",
+          "feedback": {
+            "a": "This person wants a repair, but for a home oven. You repair industrial ones.",
+            "b": "They look for a repair service, but for a home oven. You repair industrial ones.",
+            "c": "You repair industrial ovens. A home oven is a different customer."
+          }
+        },
+        {
+          "id": "r4",
+          "badge": "Search 4",
+          "line": "Industrial ovens price comparison",
+          "correct": "a",
+          "trackingId": "M6L2_E3_4",
+          "feedback": {
+            "a": "Comparing prices is shopping for an oven, not for a repair.",
+            "b": "Nobody is repairing here. Comparing prices is shopping for an oven.",
+            "c": "Industrial, yes. But comparing prices is shopping, not repair."
+          }
+        }
+      ],
+      "advance": "after-all-rounds",
+      "tracking": [
+        {
+          "id": "M6L2_E3_1",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "correctResponse": "a",
+          "description": "Industrial oven repair: why does search 1 leave?"
+        },
+        {
+          "id": "M6L2_E3_2",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "correctResponse": "b",
+          "description": "Industrial oven repair: why does search 2 leave?"
+        },
+        {
+          "id": "M6L2_E3_3",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "correctResponse": "c",
+          "description": "Industrial oven repair: why does search 3 leave?"
+        },
+        {
+          "id": "M6L2_E3_4",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "correctResponse": "a",
+          "description": "Industrial oven repair: why does search 4 leave?"
+        }
+      ],
+      "taughtBy": "E1",
+      "pilotCopy": [
+        "options",
+        "feedback (from slide 43’s notes)",
+        "variants (NEW ITEMS)"
+      ],
+      "sources": [
+        "deck s42, s43 and notes"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Imagine this person calls you. What do they ask for?",
+        "tipDrafted": true
+      },
+      "stage": {
+        "top": {
+          "text": "An industrial oven repair business strikes these four searches out."
+        }
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "variants": {
+        "support": {
+          "options": [
+            {
+              "id": "a",
+              "label": "Wants to buy an oven",
+              "icon": "coin",
+              "sub": "Like: baking oven prices"
+            },
+            {
+              "id": "b",
+              "label": "Will fix it alone",
+              "icon": "wrench",
+              "sub": "Like: how to fix an oven door"
+            },
+            {
+              "id": "c",
+              "label": "Not our customer",
+              "icon": "person",
+              "sub": "Like: repair for my kitchen oven"
+            }
+          ]
+        },
+        "stretch": {
+          "options": [
+            {
+              "id": "a",
+              "label": "Wants to buy an oven",
+              "icon": "coin"
+            },
+            {
+              "id": "b",
+              "label": "Will fix it alone",
+              "icon": "wrench"
+            },
+            {
+              "id": "c",
+              "label": "Not our customer",
+              "icon": "person"
+            }
+          ],
+          "tracking": [
+            {
+              "id": "M6L2_E3_1",
+              "type": "choice",
+              "scored": true,
+              "bloom": "Analyze",
+              "result": "graded",
+              "correctResponse": "b",
+              "description": "Industrial oven repair: why does search 1 leave?"
+            },
+            {
+              "id": "M6L2_E3_2",
+              "type": "choice",
+              "scored": true,
+              "bloom": "Analyze",
+              "result": "graded",
+              "correctResponse": "a",
+              "description": "Industrial oven repair: why does search 2 leave?"
+            },
+            {
+              "id": "M6L2_E3_3",
+              "type": "choice",
+              "scored": true,
+              "bloom": "Analyze",
+              "result": "graded",
+              "correctResponse": "c",
+              "description": "Industrial oven repair: why does search 3 leave?"
+            },
+            {
+              "id": "M6L2_E3_4",
+              "type": "choice",
+              "scored": true,
+              "bloom": "Analyze",
+              "result": "graded",
+              "correctResponse": "a",
+              "description": "Industrial oven repair: why does search 4 leave?"
+            }
+          ],
+          "rounds": [
+            {
+              "id": "r1",
+              "badge": "Search 1",
+              "line": "How to replace an oven thermostat",
+              "correct": "b",
+              "trackingId": "M6L2_E3_1",
+              "feedback": {
+                "a": "Nobody is buying an oven here. “How to” says they will do it alone.",
+                "b": "“How to” says this person plans to do it alone.",
+                "c": "The sign is “how to”: they will do it alone."
+              }
+            },
+            {
+              "id": "r2",
+              "badge": "Search 2",
+              "line": "Price of a used pizza oven",
+              "correct": "a",
+              "trackingId": "M6L2_E3_2",
+              "feedback": {
+                "a": "A used oven is still an oven to buy, not to repair.",
+                "b": "Nothing is broken. This person wants to buy.",
+                "c": "A pizza oven could be your customer, but this person wants to buy one."
+              }
+            },
+            {
+              "id": "r3",
+              "badge": "Search 3",
+              "line": "Kitchen oven repair for my flat",
+              "correct": "c",
+              "trackingId": "M6L2_E3_3",
+              "feedback": {
+                "a": "A repair, yes, but in a flat. You repair industrial ovens.",
+                "b": "They want a repair service, but in a flat. You repair industrial ovens.",
+                "c": "A flat has a home oven. You repair industrial ones."
+              }
+            },
+            {
+              "id": "r4",
+              "badge": "Search 4",
+              "line": "Which industrial oven is best?",
+              "correct": "a",
+              "trackingId": "M6L2_E3_4",
+              "feedback": {
+                "a": "“Best” is a choosing word: this person is shopping for an oven.",
+                "b": "Nobody is repairing here. “Best” means shopping for an oven.",
+                "c": "Industrial, yes. But “best” means shopping, not repair."
+              }
+            }
+          ]
+        }
+      },
+      "styles": [
+        "ask-first"
+      ]
+    },
+    {
+      "id": "E4",
+      "chapter": "ch6",
+      "template": "searchTabs",
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "presentation": true,
+      "free": true,
+      "context": "For Part 3 of the workbook",
+      "instruction": "The phrases for your exercises",
+      "lead": "Keep this screen open beside the workbook. Each tab is one exercise.",
+      "tabs": [
+        {
+          "n": 1,
+          "tab": "Exercise 1",
+          "title": "General Vegan Diet Plans",
+          "line": "Business: nutrition consultancy.",
+          "phrases": [
+            "General vegan diet plans",
+            "Best vegetarian diet",
+            "Gym workout plans",
+            "Healthy vegan recipes",
+            "Vegan diet plans",
+            "Diet plans for vegans",
+            "Weekly vegan diet plans",
+            "Vegan"
+          ],
+          "photo": {
+            "src": "assets/img/m6l2/e4-diet.jpg",
+            "position": "20% 50%",
+            "alt": "A bowl of vegetables beside a consultant’s notebook"
+          }
+        },
+        {
+          "n": 2,
+          "tab": "Exercise 2",
+          "title": "Running Shoes",
+          "line": "Business: high-end sports equipment, online.",
+          "phrases": [
+            "Discount on tennis racquets",
+            "Running shoes for sale",
+            "Best deals on running shoes",
+            "Gym membership",
+            "Discount on running shoes",
+            "Laptop deals online",
+            "Running shoes deals",
+            "Cycling helmets for sale"
+          ],
+          "photo": {
+            "src": "assets/img/m6l2/e4-shoes.jpg",
+            "position": "52% 50%",
+            "alt": "A runner ties a turquoise running shoe"
+          }
+        },
+        {
+          "n": 3,
+          "tab": "Exercise 3",
+          "title": "Italian Cooking Classes",
+          "line": "Business: online cooking classes.",
+          "phrases": [
+            "Italian cooking classes online",
+            "Learn to cook Italian food",
+            "Online classes for Italian cooking",
+            "French cooking classes online",
+            "Best Italian restaurants",
+            "Online Italian cooking course",
+            "Authentic Italian cooking online",
+            "Cooking classes for Asian food"
+          ],
+          "photo": {
+            "src": "assets/img/m6l2/e4-pasta.jpg",
+            "position": "50% 50%",
+            "alt": "Hands shape fresh pasta on a floured board"
+          }
+        },
+        {
+          "n": 4,
+          "tab": "Exercise 4",
+          "title": "Mystery novels",
+          "line": "Business: online bookstore.",
+          "phrases": [
+            "Best mystery novels",
+            "Top mystery novels",
+            "Methods for reading books quickly",
+            "Thrilling mystery novels",
+            "Latest mystery novels",
+            "Romantic novels",
+            "Buying books in physical stores",
+            "Mystery novels by Agatha Christie"
+          ],
+          "photo": {
+            "src": "assets/img/m6l2/e4-novels.jpg",
+            "position": "45% 50%",
+            "alt": "Old books with a magnifying glass on top"
+          }
+        },
+        {
+          "n": 5,
+          "tab": "Grouping 1",
+          "title": "Industrial oven repair",
+          "line": "Build the ad groups yourself. Strike out what does not belong.",
+          "phrases": [
+            "Board sell oven",
+            "Industrial oven technician",
+            "Price comparison oven",
+            "Oven repair guide at home",
+            "Repairing a broken oven",
+            "Industrial oven’s technician",
+            "Pizza oven repair",
+            "Industrial oven repair",
+            "Baking oven technician",
+            "Pizza oven technician",
+            "Baking ovens repair",
+            "Baking oven prices",
+            "Oven’s repair",
+            "Where can you buy an oven?",
+            "Home oven repair",
+            "Repair of industrial ovens",
+            "Industrial ovens price comparison",
+            "Ovens",
+            "Oven repair"
+          ],
+          "photo": {
+            "src": "assets/img/m6l2/e4-oven.jpg",
+            "position": "72% 50%",
+            "alt": "A technician repairs an industrial oven"
+          }
+        },
+        {
+          "n": 6,
+          "tab": "Grouping 2",
+          "title": "Couple counseling",
+          "line": "An expert in the field from New York. Build the ad groups, then strike out the rest.",
+          "phrases": [
+            "Pre-marital counseling in NY",
+            "Divorce counseling in NY",
+            "Counseling for couples in NY",
+            "Online couple counseling",
+            "Couple yoga classes in New York",
+            "New York couple counseling",
+            "Relationship advice for singles",
+            "Dating advice for singles",
+            "Expert couple counseling in NY",
+            "Family therapy in New York",
+            "Marriage counseling in New York",
+            "Experienced marriage counselor in New York"
+          ],
+          "photo": {
+            "src": "assets/img/m6l2/e4-couple.jpg",
+            "position": "22% 50%",
+            "alt": "A couple on a sofa in a counselor’s office"
+          }
+        }
+      ],
+      "words": {
+        "max": 130,
+        "why": "the exercise phrases of slides 37, 39, 41, 42 and 44 word for word: a reference beside the workbook"
+      },
+      "pilotCopy": [
+        "instruction",
+        "lead"
+      ],
+      "sources": [
+        "deck s37, s39, s41, s42, s44"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "For each phrase, first say what this person wants. Then look at the ad group.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      }
+    },
+    {
+      "id": "WB3",
+      "chapter": "ch6",
+      "template": "workbookStop",
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 30,
+      "instruction": "Workbook time · Parts 3 & 4 of 7",
+      "line": "Do the matching and grouping exercises first, with the phrases from the last screen. Then your own sketch: for every keyword, this group, another group, or out? Split any group that needs two ads.",
+      "part": 3,
+      "handoff": {
+        "activity": "dm-m6l2-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. This lesson keeps your place.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 50,
+        "why": "the class task’s own steps and terms"
+      },
+      "sources": [
+        "deck s37 to s46 and notes",
+        "class page parts 3 and 4"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "A sketch that did not change at all usually was not tested.",
+        "tipDrafted": true
+      },
+      "image": {
+        "src": "assets/img/m6l2/class-practice-page.png",
+        "alt": "The class practice page of this lesson.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m6l2-class (its first page), 24 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m6l2/w5-shop.jpg",
+        "position": "0% 50%",
+        "temp": false,
+        "place": "right-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 599148); planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      }
+    },
+    {
+      "id": "W6",
+      "chapter": "ch7",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "7",
+      "instruction": "Meet Sam",
+      "lead": "A professional cook in central Madrid. Each fact about the business decides which keywords stay.",
+      "points": [
+        {
+          "icon": "person"
+        },
+        {
+          "icon": "map-pin"
+        },
+        {
+          "icon": "filter"
+        }
+      ],
+      "sources": [
+        "deck s63"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Sam stays with you through the module. Read the facts exactly.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "G1",
+      "chapter": "ch7",
+      "template": "factCard",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "pill": "The case",
+      "instruction": "Sam’s cooking workshop",
+      "note": "A workshop school in the heart of Madrid: baking, vegan cooking, sushi.",
+      "facts": [
+        {
+          "icon": "x",
+          "text": "No meat-based workshops any more"
+        },
+        {
+          "icon": "person",
+          "text": "All in person: no online classes"
+        },
+        {
+          "icon": "map-pin",
+          "text": "Central Madrid only, no other branches"
+        },
+        {
+          "icon": "users",
+          "text": "Children, families and private groups: separate sessions"
+        }
+      ],
+      "keyLine": "Every fact is a filter.",
+      "words": {
+        "max": 60,
+        "why": "slide 63’s facts word for word"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "photo": {
+        "src": "assets/img/m6l2/g1-kitchen-soft.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 734798); planning/PHOTOS.md"
+      },
+      "sources": [
+        "deck s63 and notes"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "For each fact, think of one search it rules out.",
+        "tipDrafted": true
+      },
+      "tracking": []
+    },
+    {
+      "id": "G2",
+      "chapter": "ch7",
+      "template": "factFlags",
+      "scoreTries": 2,
+      "step": {
+        "verb": "Mark",
+        "icon": "flag"
+      },
+      "minutes": 3,
+      "context": "Sam’s cooking workshop, central Madrid",
+      "instruction": "Which keyword does each fact rule out or move?",
+      "lead": "Place each fact on one keyword.",
+      "variant": "fields",
+      "cards": [
+        {
+          "n": 1,
+          "text": "No meat-based workshops any more",
+          "flag": "No meat",
+          "column": "meat",
+          "why": "Sam no longer teaches meat, so “meat cooking classes” leaves."
+        },
+        {
+          "n": 2,
+          "text": "All in person: no online classes",
+          "flag": "In person only",
+          "column": "online",
+          "why": "Everything is in person, so “online cooking class” leaves."
+        },
+        {
+          "n": 3,
+          "text": "Central Madrid only, no other branches",
+          "flag": "Madrid only",
+          "column": "barcelona",
+          "why": "There is no branch in Barcelona, so that search leaves."
+        },
+        {
+          "n": 4,
+          "text": "Children, families and private groups: separate sessions",
+          "flag": "Own session",
+          "column": "kids",
+          "why": "Children have separate sessions, so “for kids” gets its own ad group."
+        }
+      ],
+      "targets": [
+        {
+          "id": "sushi",
+          "text": "sushi making class"
+        },
+        {
+          "id": "meat",
+          "text": "meat cooking classes"
+        },
+        {
+          "id": "vegan",
+          "text": "vegan cooking workshop"
+        },
+        {
+          "id": "online",
+          "text": "online cooking class"
+        },
+        {
+          "id": "barcelona",
+          "text": "cooking classes Barcelona"
+        },
+        {
+          "id": "baking",
+          "text": "bread baking class"
+        },
+        {
+          "id": "kids",
+          "text": "cooking classes for kids"
+        },
+        {
+          "id": "near",
+          "text": "cooking classes near me"
+        }
+      ],
+      "copy": {
+        "need": "Place every fact first",
+        "head": "Keyword ideas",
+        "left": "Place {n} more facts.",
+        "left1": "Place the last fact.",
+        "back": "The right ones stay. Place the others again."
+      },
+      "hint": "A fact can rule a keyword out, or give it its own group.",
+      "feedbackCorrect": "Three searches leave. The one for kids gets its own ad group.",
+      "taughtBy": "G1",
+      "ghost": {
+        "auto": true
+      },
+      "tracking": [
+        {
+          "id": "M6L2_G2_1",
+          "type": "matching",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "description": "Put each of Sam’s facts on the keyword it decides",
+          "correctResponse": "1.meat,2.online,3.barcelona,4.kids",
+          "objective": "Use a business fact as a filter"
+        }
+      ],
+      "pilotCopy": [
+        "the keyword list",
+        "why lines (from slide 63’s notes)",
+        "variants (NEW ITEMS)"
+      ],
+      "sources": [
+        "deck s63 and notes"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Take one fact and read down the list. Which search does it change?",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "words": {
+        "max": 80,
+        "why": "slide 63’s four facts word for word beside a planner list"
+      },
+      "variants": {
+        "support": {
+          "targets": [
+            {
+              "id": "sushi",
+              "text": "sushi making class"
+            },
+            {
+              "id": "meat",
+              "text": "meat cooking classes"
+            },
+            {
+              "id": "online",
+              "text": "online cooking class"
+            },
+            {
+              "id": "barcelona",
+              "text": "cooking classes Barcelona"
+            },
+            {
+              "id": "vegan",
+              "text": "vegan cooking workshop"
+            },
+            {
+              "id": "kids",
+              "text": "cooking classes for kids"
+            }
+          ]
+        },
+        "stretch": {
+          "lead": "Place each fact on one keyword. One keyword breaks two facts.",
+          "cards": [
+            {
+              "n": 1,
+              "text": "No meat-based workshops any more",
+              "flag": "No meat",
+              "column": "steak",
+              "why": "Steak is meat, so that workshop leaves."
+            },
+            {
+              "n": 2,
+              "text": "All in person: no online classes",
+              "flag": "In person only",
+              "column": "onlinebcn",
+              "why": "The search asks for online and for Barcelona: two facts say no."
+            },
+            {
+              "n": 3,
+              "text": "Central Madrid only, no other branches",
+              "flag": "Madrid only",
+              "column": "onlinebcn",
+              "why": "The search asks for online and for Barcelona: two facts say no."
+            },
+            {
+              "n": 4,
+              "text": "Children, families and private groups: separate sessions",
+              "flag": "Own session",
+              "column": "family",
+              "why": "Families have separate sessions, so this search gets its own ad group."
+            }
+          ],
+          "tracking": [
+            {
+              "id": "M6L2_G2_1",
+              "type": "matching",
+              "scored": true,
+              "bloom": "Apply",
+              "result": "graded",
+              "description": "Put each of Sam’s facts on the keyword it decides",
+              "correctResponse": "1.steak,2.onlinebcn,3.onlinebcn,4.family",
+              "objective": "Use a business fact as a filter"
+            }
+          ],
+          "feedbackCorrect": "Two searches leave. The family class gets its own ad group.",
+          "targets": [
+            {
+              "id": "sushi",
+              "text": "sushi making class"
+            },
+            {
+              "id": "steak",
+              "text": "steak cooking workshop"
+            },
+            {
+              "id": "vegan",
+              "text": "vegan cooking workshop"
+            },
+            {
+              "id": "onlinebcn",
+              "text": "online cooking classes Barcelona"
+            },
+            {
+              "id": "baking",
+              "text": "bread baking class"
+            },
+            {
+              "id": "family",
+              "text": "family cooking class"
+            },
+            {
+              "id": "near",
+              "text": "cooking classes near me"
+            },
+            {
+              "id": "learn",
+              "text": "learn to cook in Madrid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "W7",
+      "chapter": "ch8",
+      "template": "opener",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "number": "8",
+      "instruction": "The Keyword Planner",
+      "lead": "Google’s own tool: keyword ideas, how often people search, and what a click may cost.",
+      "points": [
+        {
+          "icon": "search"
+        },
+        {
+          "icon": "chart"
+        },
+        {
+          "icon": "calendar"
+        }
+      ],
+      "sources": [
+        "deck s48"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "The planner gives ranges and models. You still judge whether a keyword fits.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "V3",
+      "chapter": "ch8",
+      "template": "video",
+      "step": {
+        "verb": "Watch"
+      },
+      "instruction": "Watch: Inside the Keyword Planner",
+      "title": "Inside the Keyword Planner",
+      "showTitle": false,
+      "media": {
+        "$comment": "Approved by Noy 27 Dec 2026. On Vimeo 1258134619 (Lesson_M6L2_Keyword_Planner, Private, Self Study / Digital Marketing); src is its HD 1080p file link. Poster, captions and cues stay local.",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1258134619/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=fb8e143bab82080ca633791a3ebd480d3963c9a81e3cbc05ef2ebb4c47b9dac2",
+        "poster": "assets/video/v3-poster.jpg",
+        "captions": [
+          {
+            "lang": "en",
+            "label": "English",
+            "src": "assets/video/v3.en.vtt"
+          }
+        ],
+        "duration": 160.367,
+        "length": "2:40",
+        "temp": false,
+        "captionPlaces": [],
+        "cues": "assets/video/v3.cues.json",
+        "vimeo": 1258134619
+      },
+      "stops": [],
+      "advance": "after-video-end",
+      "production": {
+        "note": "planning/SCRIPTS.md, approved by Noy 24 Dec 2026",
+        "segments": [
+          {
+            "n": 1,
+            "time": "0:00",
+            "narration": "Sam knows what he teaches. What he doesn’t know is how people search for it, so let’s open the Keyword Planner and find out. It’s free, and it sits inside Google Ads, under Tools and then Planning."
+          },
+          {
+            "n": 2,
+            "time": "0:15",
+            "narration": "We choose Discover new keywords. You can begin with a website, and Google will suggest keywords from the page, or you can begin with your own words. For Sam we type cooking classes and sushi making class. Before we search, we check the language and the location, because the planner starts with the account’s own. Sam’s workshops are in Madrid, so we set the location to Spain."
+          },
+          {
+            "n": 3,
+            "time": "0:43",
+            "narration": "And here are 733 ideas. Look at the searches, though. Instead of exact numbers we get ranges, like one hundred to one thousand. That’s not an error. A new account sees ranges until it runs campaigns, and they’re enough to compare one idea with another."
+          },
+          {
+            "n": 4,
+            "time": "1:02",
+            "narration": "A list this long needs some work. We can add a filter, or broaden the search with a related idea such as sushi making. Then Refine keywords, on the right, sorts the list into themes, so we can untick the ones that don’t fit. Other cities go, and so do the cuisines Sam doesn’t teach."
+          },
+          {
+            "n": 5,
+            "time": "1:25",
+            "narration": "Now we need groups, and Grouped view gives us a first draft. It’s only a draft, because it also offers pasta, and pasta isn’t one of Sam’s workshops. So we tick the keywords that belong together, open a new ad group, and give it a clear name. Then comes the step people forget. We press Add keywords, because without it the group isn’t saved."
+          },
+          {
+            "n": 6,
+            "time": "1:52",
+            "narration": "The planner helps with the budget, too. Its Forecast tab estimates clicks and cost for keywords that aren’t running yet. If a click costs about four dollars and you want fifteen a day, you need sixty dollars a day. Multiply that by 30.4, the average number of days in a month, and you have the most Google will charge you for it. For campaigns that are already running, there’s another tool, the Performance Planner."
+          },
+          {
+            "n": 7,
+            "time": "2:30",
+            "narration": "All of these numbers are estimates, so use them to compare, and never as a promise. And ask first whether a keyword fits the business. You can always limit the price later."
+          }
+        ]
+      },
+      "tracking": [],
+      "sources": [
+        "deck s48 to s51, s54, s55, s57, s59, s60",
+        "planning/SCRIPTS.md"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "Notice where the numbers are ranges, and which button saves the group.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "F2",
+      "chapter": "ch8",
+      "template": "openTable",
+      "variant": "rows",
+      "step": {
+        "verb": "Learn"
+      },
+      "context": "Read it correctly",
+      "instruction": "What the planner tells you, and what it does not",
+      "lead": "Open each row.",
+      "rows": [
+        {
+          "id": "searches",
+          "n": 1,
+          "name": "Monthly searches",
+          "lines": [
+            {
+              "lead": "Read it as:",
+              "text": "a range, until you run campaigns"
+            },
+            {
+              "lead": "Not:",
+              "text": "whether those people buy"
+            }
+          ],
+          "count": "What it is, and is not",
+          "open": true
+        },
+        {
+          "id": "competition",
+          "n": 2,
+          "name": "Competition",
+          "lines": [
+            {
+              "lead": "Read it as:",
+              "text": "how many advertisers bid"
+            },
+            {
+              "lead": "Not:",
+              "text": "whether you can win"
+            }
+          ],
+          "count": "What it is, and is not"
+        },
+        {
+          "id": "bid",
+          "n": 3,
+          "name": "Top of page bid",
+          "lines": [
+            {
+              "lead": "Read it as:",
+              "text": "what others have paid"
+            },
+            {
+              "lead": "Not:",
+              "text": "what you will pay"
+            }
+          ],
+          "count": "What it is, and is not"
+        },
+        {
+          "id": "ideas",
+          "n": 4,
+          "name": "Keyword ideas",
+          "lines": [
+            {
+              "lead": "Read it as:",
+              "text": "a starting list to judge"
+            },
+            {
+              "lead": "Not:",
+              "text": "a finished list"
+            }
+          ],
+          "count": "What it is, and is not"
+        },
+        {
+          "id": "forecast",
+          "n": 5,
+          "name": "A forecast",
+          "lines": [
+            {
+              "lead": "Read it as:",
+              "text": "a model, with assumptions"
+            },
+            {
+              "lead": "Not:",
+              "text": "a promise"
+            }
+          ],
+          "count": "What it is, and is not"
+        }
+      ],
+      "keyLine": "While you research: relevance first. You can limit the price later.",
+      "words": {
+        "max": 110,
+        "why": "slide 53’s table word for word, opened row by row"
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [],
+      "sources": [
+        "deck s53, s51"
+      ],
+      "coach": {
+        "kind": "idea",
+        "tip": "The campaign build suggests keywords too, from a page and a list of services. Judge them the same way.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "F1",
+      "chapter": "ch8",
+      "template": "rowTable",
+      "scoreTries": "each",
+      "variant": "rounds",
+      "options": [
+        {
+          "id": "a",
+          "label": "culinary school"
+        },
+        {
+          "id": "b",
+          "label": "cooking classes near me"
+        },
+        {
+          "id": "c",
+          "label": "sushi rice recipe"
+        }
+      ],
+      "step": {
+        "verb": "Read",
+        "icon": "chart"
+      },
+      "minutes": 3,
+      "context": "Keyword ideas in an account that runs campaigns",
+      "label": "Three keyword ideas with their planner columns",
+      "instruction": "Read three rows of the planner",
+      "lead": "Click a row to answer each question.",
+      "hint": "Read the keyword first, then the numbers beside it.",
+      "head": [
+        "Keyword",
+        "Searches a month",
+        "3-month change",
+        "Yearly change",
+        "Competition",
+        "Top of page bid"
+      ],
+      "rows": [
+        [
+          "culinary school",
+          "74,000",
+          "+49%",
+          "-33%",
+          "Low",
+          "$2.08 to $12.00"
+        ],
+        [
+          "cooking classes near me",
+          "60,500",
+          "0%",
+          "-33%",
+          "Medium",
+          "$0.51 to $3.35"
+        ],
+        [
+          "sushi rice recipe",
+          "49,500",
+          "0%",
+          "0%",
+          "Low",
+          "$0.02 to $0.05"
+        ]
+      ],
+      "progress": "Question {i} of {n}",
+      "keyLine": "Relevance first. Then searches, competition and the bid.",
+      "rounds": [
+        {
+          "id": "1",
+          "text": "Which search is rising now, although it fell over the year?",
+          "correct": "a",
+          "trackingId": "M6L2_F1_1",
+          "feedback": {
+            "correct": "Up 49% in three months, down 33% on the year.",
+            "wrong": "It is “culinary school”: up 49% in three months, down 33% on the year."
+          }
+        },
+        {
+          "id": "2",
+          "text": "Which row is closest to a customer for Sam?",
+          "correct": "b",
+          "trackingId": "M6L2_F1_2",
+          "feedback": {
+            "correct": "It asks for a class, near the person. That is what Sam sells.",
+            "wrong": "It is “cooking classes near me”: it asks for a class, near the person."
+          }
+        },
+        {
+          "id": "3",
+          "text": "Which row has many searches, but would bring Sam no students?",
+          "correct": "c",
+          "trackingId": "M6L2_F1_3",
+          "feedback": {
+            "correct": "Many searches and cheap clicks, but nobody is looking for a class.",
+            "wrong": "It is “sushi rice recipe”: many searches, but nobody is looking for a class."
+          }
+        }
+      ],
+      "taughtBy": "F2",
+      "ghost": {
+        "obvious": true
+      },
+      "tracking": [
+        {
+          "id": "M6L2_F1_1",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "correctResponse": "a",
+          "description": "Read the planner table, question 1"
+        },
+        {
+          "id": "M6L2_F1_2",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "correctResponse": "b",
+          "description": "Read the planner table, question 2"
+        },
+        {
+          "id": "M6L2_F1_3",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Analyze",
+          "result": "graded",
+          "correctResponse": "c",
+          "description": "Read the planner table, question 3"
+        }
+      ],
+      "words": {
+        "max": 75,
+        "why": "slide 52’s table, three rows"
+      },
+      "pilotCopy": [
+        "questions (NEW ITEMS from slide 52’s notes)",
+        "variants (NEW ITEMS)"
+      ],
+      "sources": [
+        "deck s52 and notes"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Say in one sentence who types each keyword, before you look at the numbers.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "dots"
+      },
+      "variants": {
+        "support": {
+          "rounds": [
+            {
+              "id": "1",
+              "text": "Which search is rising now, although it fell over the year?",
+              "correct": "a",
+              "column": 2,
+              "trackingId": "M6L2_F1_1",
+              "feedback": {
+                "correct": "Up 49% in three months, down 33% on the year.",
+                "wrong": "It is “culinary school”: up 49% in three months, down 33% on the year."
+              }
+            },
+            {
+              "id": "2",
+              "text": "Which row is closest to a customer for Sam?",
+              "correct": "b",
+              "column": 0,
+              "trackingId": "M6L2_F1_2",
+              "feedback": {
+                "correct": "It asks for a class, near the person. That is what Sam sells.",
+                "wrong": "It is “cooking classes near me”: it asks for a class, near the person."
+              }
+            },
+            {
+              "id": "3",
+              "text": "Which row has many searches, but would bring Sam no students?",
+              "correct": "c",
+              "column": 0,
+              "trackingId": "M6L2_F1_3",
+              "feedback": {
+                "correct": "Many searches and cheap clicks, but nobody is looking for a class.",
+                "wrong": "It is “sushi rice recipe”: many searches, but nobody is looking for a class."
+              }
+            }
+          ]
+        },
+        "stretch": {
+          "tracking": [
+            {
+              "id": "M6L2_F1_1",
+              "type": "choice",
+              "scored": true,
+              "bloom": "Analyze",
+              "result": "graded",
+              "correctResponse": "a",
+              "description": "Read the planner table, question 1"
+            },
+            {
+              "id": "M6L2_F1_2",
+              "type": "choice",
+              "scored": true,
+              "bloom": "Analyze",
+              "result": "graded",
+              "correctResponse": "c",
+              "description": "Read the planner table, question 2"
+            },
+            {
+              "id": "M6L2_F1_3",
+              "type": "choice",
+              "scored": true,
+              "bloom": "Analyze",
+              "result": "graded",
+              "correctResponse": "b",
+              "description": "Read the planner table, question 3"
+            }
+          ],
+          "rounds": [
+            {
+              "id": "1",
+              "text": "Two rows fell 33% on the year. Which one is coming back?",
+              "correct": "a",
+              "trackingId": "M6L2_F1_1",
+              "feedback": {
+                "correct": "Up 49% in three months: its season is starting.",
+                "wrong": "It is “culinary school”: up 49% in three months. The other did not move."
+              }
+            },
+            {
+              "id": "2",
+              "text": "Which click is cheapest, and still the worst buy for Sam?",
+              "correct": "c",
+              "trackingId": "M6L2_F1_2",
+              "feedback": {
+                "correct": "A few cents a click, for people who want a recipe.",
+                "wrong": "It is “sushi rice recipe”: a few cents a click, for people who want a recipe."
+              }
+            },
+            {
+              "id": "3",
+              "text": "“culinary school” has more searches. Which row beats it for Sam?",
+              "correct": "b",
+              "trackingId": "M6L2_F1_3",
+              "feedback": {
+                "correct": "Fewer searches, but the person wants a class nearby, not a degree.",
+                "wrong": "It is “cooking classes near me”: the person wants a class nearby, not a degree."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F3",
+      "chapter": "ch8",
+      "template": "quizFigure",
+      "scoreTries": "each",
+      "variant": "pair",
+      "step": {
+        "verb": "Decide",
+        "icon": "decide"
+      },
+      "minutes": 3,
+      "context": "Two questions",
+      "instruction": "From the planner to a budget",
+      "labels": {
+        "progress": "Question {i} of {n}"
+      },
+      "needLabel": "Answer both questions.",
+      "hint": "Start from what she already has, then from what one day costs.",
+      "situations": [
+        {
+          "id": "tool",
+          "trackingId": "M6L2_F3_1",
+          "text": "A shop owner’s Search campaigns have run for months. She wants to see how conversions could change if budget moved between them. Which tool?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Keyword Planner",
+              "correct": false,
+              "feedback": "It forecasts keywords that are not running yet. These already run."
+            },
+            {
+              "id": "b",
+              "label": "Performance Planner",
+              "correct": true,
+              "feedback": "It forecasts campaigns that already run, at different budgets."
+            },
+            {
+              "id": "c",
+              "label": "Reach Planner",
+              "correct": false,
+              "feedback": "It plans the reach of video campaigns."
+            },
+            {
+              "id": "d",
+              "label": "The Recommendations page",
+              "correct": false,
+              "feedback": "It suggests changes, but it is not a budget forecast."
+            }
+          ]
+        },
+        {
+          "id": "month",
+          "trackingId": "M6L2_F3_2",
+          "text": "What is the most Google charges for the month?",
+          "card": [
+            {
+              "label": "Clicks a day",
+              "value": "30"
+            },
+            {
+              "label": "Cost per click",
+              "value": "$4"
+            },
+            {
+              "label": "Days in a month",
+              "value": "30.4"
+            }
+          ],
+          "options": [
+            {
+              "id": "a",
+              "label": "$3,648",
+              "correct": true,
+              "feedback": "30 clicks at $4 is $120 a day. Times 30.4, that is $3,648."
+            },
+            {
+              "id": "b",
+              "label": "$7,296",
+              "correct": false,
+              "feedback": "A single day can reach twice the budget, the month cannot. $120 times 30.4 is $3,648."
+            },
+            {
+              "id": "c",
+              "label": "$120",
+              "correct": false,
+              "feedback": "$120 is one day. Times 30.4, the month is $3,648."
+            }
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "id": "start",
+          "kicker": "Your two answers",
+          "title": "The tool and the budget",
+          "alt": "Two places, for the tool and for the month.",
+          "rows": [
+            {
+              "label": "The tool",
+              "value": "Question 1"
+            },
+            {
+              "label": "The most you pay in a month",
+              "value": "Question 2"
+            }
+          ]
+        },
+        {
+          "id": "tool",
+          "kicker": "Your two answers",
+          "title": "The tool and the budget",
+          "alt": "The tool: Performance Planner, because the campaigns already run. The month: question 2.",
+          "rows": [
+            {
+              "label": "The tool, for campaigns that already run",
+              "value": "Performance Planner",
+              "lit": true
+            },
+            {
+              "label": "The most you pay in a month",
+              "value": "Question 2"
+            }
+          ]
+        },
+        {
+          "id": "month",
+          "kicker": "Your two answers",
+          "title": "The tool and the budget",
+          "alt": "The tool: Performance Planner. The month: 3,648 dollars at most, 30 clicks at 4 dollars is 120 dollars a day, times 30.4.",
+          "rows": [
+            {
+              "label": "The tool, for campaigns that already run",
+              "value": "Performance Planner"
+            },
+            {
+              "label": "$120 a day × 30.4",
+              "value": "$3,648 a month",
+              "lit": true
+            }
+          ],
+          "caption": "One day can reach $240. The month cannot pass $3,648."
+        }
+      ],
+      "taughtBy": "V3",
+      "ghost": {
+        "obvious": true
+      },
+      "tracking": [
+        {
+          "id": "M6L2_F3_1",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Understand",
+          "result": "graded",
+          "correctResponse": "b",
+          "description": "Budget moves between running campaigns: which tool?"
+        },
+        {
+          "id": "M6L2_F3_2",
+          "type": "choice",
+          "scored": true,
+          "bloom": "Apply",
+          "result": "graded",
+          "correctResponse": "a",
+          "description": "30 clicks a day at 4 dollars: the most for a month"
+        }
+      ],
+      "words": {
+        "max": 60,
+        "why": "slide 58’s certification question"
+      },
+      "coach": {
+        "kind": "practice",
+        "tip": "First ask whether the campaigns already run. Then work out one day before the month.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      },
+      "sources": [
+        "deck s58, s59 and notes"
+      ],
+      "pilotCopy": [
+        "question 2 (NEW ITEM from slide 59)",
+        "figures"
+      ]
+    },
+    {
+      "id": "WB4",
+      "chapter": "ch8",
+      "template": "workbookStop",
+      "step": {
+        "verb": "Workbook",
+        "icon": "workbook"
+      },
+      "minutes": 45,
+      "instruction": "Workbook time · Parts 5 to 7 of 7",
+      "line": "Research Sam in the planner: download the ideas, sort them into one tab for each ad group, and share the sheet with your trainer. Then research a business you know well, from its website. No partner? Work with the coach.",
+      "part": 5,
+      "handoff": {
+        "activity": "dm-m6l2-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "The workbook is open in a new tab. Planner not opening? Ask your trainer for the shared sheet.",
+      "again": "Closed the tab?",
+      "words": {
+        "max": 50,
+        "why": "the class task’s own steps and terms"
+      },
+      "sources": [
+        "deck s64 to s67 and notes",
+        "class page parts 5 to 7"
+      ],
+      "coach": {
+        "kind": "workbook",
+        "tip": "Start from Sam’s three workshops, then children, families and private groups.",
+        "tipDrafted": true
+      },
+      "image": {
+        "src": "assets/img/m6l2/class-practice-page.png",
+        "alt": "The class practice page of this lesson.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m6l2-class (its first page), 24 Dec 2026",
+        "prompt": null
+      },
+      "photo": {
+        "src": "assets/img/m6l2/w7-sam.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612311); planning/PHOTOS.md"
+      },
+      "ground": {
+        "kind": "blur"
+      }
+    },
+    {
+      "id": "CL",
+      "chapter": "ch8",
+      "template": "closing",
+      "variant": "quote",
+      "step": {
+        "verb": "Read"
+      },
+      "presentation": true,
+      "endOfChapter": true,
+      "instruction": "What to leave with",
+      "keyLine": "If an ad group is hard to name, it is probably two.",
+      "line": "Research comes first. The words around a keyword show the intent, and buying words cost more. One main campaign, as many ad groups as you need. The planner gives forecasts, not promises.",
+      "sources": [
+        "deck s68, s71"
+      ],
+      "tracking": [],
+      "coach": {
+        "kind": "idea",
+        "tip": "Try to name each of your ad groups in three words.",
+        "tipDrafted": true
+      },
+      "ground": {
+        "kind": "darkblur"
+      }
+    },
+    {
+      "id": "HS",
+      "chapter": "ch8",
+      "template": "homeStop",
+      "locked": "homeStop",
+      "step": {
+        "verb": "Homework"
+      },
+      "minutes": 2,
+      "eyebrow": "Home practice · Before Lesson 3",
+      "instruction": "Research your own business",
+      "steps": [
+        "Add your trainer’s comments to Sam’s sheet, and more groups.",
+        "Research your own business in the planner.",
+        "Reach at least ten ad groups, one tab each.",
+        "Update your budget: bid × clicks a day × 30.4."
+      ],
+      "keyLine": "Lesson 3 builds your first campaign from these sheets.",
+      "image": {
+        "src": "assets/img/m6l2/home-practice-page.png",
+        "alt": "The home practice page.",
+        "temp": false,
+        "position": "0% 0%",
+        "source": "screenshot of dm-m6l2-home (its first page), 24 Dec 2026",
+        "prompt": null
+      },
+      "handoff": {
+        "activity": "dm-m6l2-home",
+        "href": "@links.homework",
+        "newTab": true,
+        "rel": "noopener noreferrer"
+      },
+      "openFeedback": "Open in a new tab. Bring both sheets and the budget to Lesson 3.",
+      "words": {
+        "max": 55,
+        "why": "Slide 69’s steps and the hand-in (BRD-21)"
+      },
+      "sources": [
+        "deck s69, s70"
+      ],
+      "tracking": [],
+      "coach": {
+        "kind": "workbook",
+        "tip": "Start your own research from your landing page and your Module 2 keywords.",
+        "tipDrafted": true
+      },
+      "photo": {
+        "src": "assets/img/m6l2/w7-sam.jpg",
+        "position": "100% 50%",
+        "temp": false,
+        "place": "left-middle",
+        "source": "Generated for this lesson (Z-Image Turbo, seed 612311); planning/PHOTOS.md"
+      }
+    },
+    {
+      "id": "R",
+      "chapter": "ch8",
+      "template": "result",
+      "presentation": true,
+      "step": {
+        "verb": "Finish"
+      },
+      "instruction": "You got {x} of {n} right",
+      "passNote": "Your score: {p} of 100. Pass mark: 70.",
+      "passed": {
+        "chip": "Passed",
+        "text": "You can now decide which searches deserve your money."
+      },
+      "notPassed": {
+        "chip": "Not passed",
+        "text": "Review what you missed, then go on to your home practice."
+      },
+      "reviewLabel": "Review Chapter {n}",
+      "ringAlt": "{p} of 100",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "tracking": [],
+      "suspend": [
+        "attempt",
+        "lastScore",
+        "passed"
+      ],
+      "sources": [
+        "the kit’s result screen"
+      ],
+      "coach": {
+        "kind": "review",
+        "tip": "Missed one? Open its chapter from the link and read why.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "END",
+      "chapter": "ch8",
+      "template": "end",
+      "step": {
+        "verb": "Finish"
+      },
+      "presentation": true,
+      "instruction": "Lesson complete",
+      "accent": "complete",
+      "passed": {
+        "chip": "Passed"
+      },
+      "notPassed": {
+        "chip": "Not passed"
+      },
+      "homework": {
+        "href": "@links.homework"
+      },
+      "advance": "none",
+      "tracking": [],
+      "photo": {
+        "src": "assets/covers/dm.jpg",
+        "position": "100% 30%",
+        "temp": false,
+        "source": "The course cover (a kit asset since 0.3.9)"
+      },
+      "sources": [
+        "deck s72",
+        "the kit’s end screen"
+      ],
+      "coach": {
+        "kind": "hello",
+        "tip": "Keep both sheets and the budget. Lesson 3 builds from them.",
+        "tipDrafted": true
+      }
+    }
+  ]
+}

@@ -2795,8 +2795,8 @@ a.w-btn { text-decoration: none; }
 .w-oc-tab b { width: 10px; height: 10px; border-radius: 50%; background: var(--wl-o1-ground); }
 .w-oc-body { display: grid; grid-template-columns: 250px minmax(0, 1fr); border-radius: 4px 18px 18px 18px; overflow: hidden;
   box-shadow: 0 40px 80px rgba(0, 0, 0, .45), 0 0 0 1px rgba(90, 179, 170, .5), 0 0 40px rgba(90, 179, 170, .25); }
-/* (LAY-36, Noy 13 Dec 2026: behind a task the side carries no block of its own; the paper holds the eye) */
-.w-oc-side { display: flex; flex-direction: column; padding: 20px 22px; background: transparent; }
+/* (LAY-25, Noy 24 Dec 2026, EAI M4 L3 O5: the card is solid, never see-through; the side is calm navy, the paper holds the eye) */
+.w-oc-side { display: flex; flex-direction: column; padding: 20px 22px; background: var(--wl-o1-ground); }
 .w-oc-steps { list-style: none; margin: 0; padding: 0; display: grid; }
 .w-oc-step { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; align-items: center; min-height: 50px; font: 700 16px/1.2 var(--wl-font-ui); color: rgba(255, 255, 255, .78); }
 .w-oc-step::before { content: ""; position: absolute; left: 16px; top: 42px; height: 16px; width: 2px; background: rgba(255, 255, 255, .22); }

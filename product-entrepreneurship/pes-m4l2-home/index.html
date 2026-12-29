@@ -188,15 +188,15 @@
 <section class="card" id="card-t1">
   <div class="cn">01</div>
   <h3>The four parts of my demo</h3>
-  <p class="instr">Put your full demo together, about 2.5 minutes. Write the exact words for each part. In part 3, use your class script with the changes you decided on, screen by screen.</p>
+  <p class="instr">Put your full demo together: 90 seconds in total. Write the exact words for each part. In part 3, use the screens of your class script with the changes you decided on, about 50 seconds.</p>
   <ul class="qs">
-    <li><b>Setup</b> (15 seconds): who, what problem, current painful way</li>
-    <li><b>Pain point demonstration</b> (30 seconds): show the old way briefly</li>
-    <li><b>Solution in action</b> (90 seconds): happy path through the product</li>
+    <li><b>Setup</b> (10 seconds): who, what problem, current painful way</li>
+    <li><b>Pain point demonstration</b> (15 seconds): show the old way briefly</li>
+    <li><b>Solution in action</b> (50 seconds): happy path through the product</li>
     <li><b>Impact/result</b> (15 seconds): quantified outcome</li>
   </ul>
   <label class="fl" for="t1">My demo, word for word</label>
-  <textarea id="t1" rows="14" placeholder="1. SETUP (15 s): …&#10;&#10;2. PAIN POINT (30 s): …&#10;&#10;3. SOLUTION IN ACTION (90 s)&#10;Screen 1. Narration: … Action: …&#10;Screen 2. Narration: … Action: …&#10;&#10;4. IMPACT/RESULT (15 s): …"></textarea>
+  <textarea id="t1" rows="14" placeholder="1. SETUP (10 s): …&#10;&#10;2. PAIN POINT (15 s): …&#10;&#10;3. SOLUTION IN ACTION (50 s)&#10;Screen 1. Narration: … Action: …&#10;Screen 2. Narration: … Action: …&#10;&#10;4. IMPACT/RESULT (15 s): …"></textarea>
   <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about your project. No names, email addresses, phone numbers or anything else personal, yours or anyone else’s.</span>
   <div class="row">
     <button class="coach" data-task="t1">Check with AI Coach</button>
@@ -317,7 +317,7 @@ The lesson's slides, the student workbook and the Demo Day student checklist are
 1. Finish the script of Deliverable 12, Demo Script & Backup Materials. 2. Finish the backup materials and document the technical setup. 3. Reach 10 or more full practices, with timing and with the failure scenario. 4. Show the demo to someone who does not know the product. 5. Complete the checklist for the day before Demo Day.
 
 ## The four parts (slide 4 and workbook)
-Setup, 15 seconds: who, what problem, the current painful way. Pain point, 30 seconds: show the old way briefly. Solution in action, 90 seconds: the happy path through the product. Impact/result, 15 seconds: the outcome in numbers, connected to the problem in the setup. About 2.5 minutes in total. The 90 seconds are only the time the product is on screen.
+Setup, 10 seconds: who, what problem, the current painful way. Pain point, 15 seconds: show the old way briefly. Solution in action, 50 seconds: the happy path through the product. Impact/result, 15 seconds: the outcome in numbers, connected to the problem in the setup. 90 seconds in total.
 
 ## Narration (slides 7 and 8)
 The user's name, the user's goal, what is happening and why it matters, a quantified outcome. Action plus benefit. Before and after. Avoid "As you can see", "This is cool because", jargon and apologies.
@@ -436,6 +436,9 @@ function system(){
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Never write a line of the script or of the backup plan for the student; ask for the missing part. Never ask for a password, a key or a token; if one appears, tell the student to remove it and change it. Never judge the business idea. "
    + "If the answer contains anything that looks like real personal data, tell the student to replace it with a role. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Never write the answer for the student. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -494,7 +497,7 @@ var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed 
   none_short:'Must be absent from a short answer (under {n} characters). If present:',
   pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
 function rubricFor(task){
-  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
   rules.forEach(function(r, i){
     var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
     var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
@@ -546,7 +549,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

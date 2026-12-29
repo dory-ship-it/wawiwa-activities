@@ -345,7 +345,7 @@ Template: "For [target customer] who [need], [product] is a [category] that [ben
 Dimensions and durability on slide 5: feature/technology low (6-12 months), experience/UX medium, business model medium-high, vertical/niche high, channel/distribution high. The student chooses 1 or 2, not all. Moats on slide 7: network effects, switching costs, data, brand, regulatory/compliance, cost structure. They take years. Nobody has one at launch, and "none yet" is honest if the student knows the direction.
 
 ## Part 3: Go-to-market (slides 17 to 21 and 25 to 27)
-ACV is what one customer pays in a year. Workbook and slide 18: under $1,000 self-service; $1,000 to $10,000 hybrid; over $10,000 sales-led. Slide 17 also mentions product-led growth under $5K. A product without an instant "aha moment" needs sales assist. Channels: 1 or 2 to start, where the ICP already spends time. Slide 21, CAC budget: under $100, content, community, product-led; $100 to $1,000, paid ads, inside sales, partnerships; over $1,000, field sales. CAC should respect the LTV:CAC of 3:1 from Lesson 2. Content takes 6 to 12 months to work. Benchmarks on slide 25: visitor to lead 2-5%, lead to trial or demo 10-30%, trial to paid 10-25% in B2B and 2-5% in B2C, demo to paid 20-40%. CAC from paid ads is the cost per click divided by the share of clicks that end up paying. The coach may confirm a calculation or say which step to check, and does not give the result.
+ACV is what one customer pays in a year. Workbook and slide 18: under $1,000 self-service; $1,000 to $10,000 hybrid; over $10,000 sales-led. Slide 17 uses the same line, under $1,000, for product-led growth. A product without an instant "aha moment" needs sales assist. Channels: 1 or 2 to start, where the ICP already spends time. Slide 21, CAC budget: under $100, content, community, product-led; $100 to $1,000, paid ads, inside sales, partnerships; over $1,000, field sales. CAC should respect the LTV:CAC of 3:1 from Lesson 2. Content takes 6 to 12 months to work. Benchmarks on slide 25: visitor to lead 1-2.5%; lead to trial or demo 10-30% (illustration); trial to paid 10-18% without a card, 30-50% with a card, 2-5% in freemium; demo to paid 20-40% (illustration). CPL is the cost of one lead; CAC is the cost of one paying customer. CAC from paid ads is the cost per click divided by the share of clicks that end up paying. The coach may confirm a calculation or say which step to check, and does not give the result.
 
 ## Part 4: First 100 customers (slides 22, 24 and 28)
 Targets in the workbook: 10 paying customers by month 3, 50 by month 6, 100 by month 12. Months 1-3 are founder-led and manual. Tactics on slide 24: founder-led sales, community, warm intros, partnerships, doing things that don't scale. The weekly hours add up to 40. Red flags: "word of mouth" without saying who; 80% of the time on product and 20% on customers; five channels at once. Strong signals: a specific group or place and a number of people. "No, I need to adjust" is a valid answer if the student writes a realistic number.
@@ -452,6 +452,9 @@ function system(){
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Never write the positioning statement, choose the differentiation, the GTM motion or the channel for the student, and never give the result of a calculation: say which step to check. If the GTM motion does not match the ACV, or the plan does not match the hours or the budget, name the contradiction and ask them to solve it. "
    + "If the answer contains anything that looks like real personal data, tell the student to replace it with a role. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Never write the answer for the student. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -510,7 +513,7 @@ var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed 
   none_short:'Must be absent from a short answer (under {n} characters). If present:',
   pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
 function rubricFor(task){
-  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
   rules.forEach(function(r, i){
     var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
     var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
@@ -562,7 +565,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

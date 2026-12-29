@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+*.key
+planning/shots/
+planning/sketches/
+planning/reference/
+planning/deck-slides/
+planning/captures/
+
+# films play from Vimeo; the films session's folder and working files stay on this computer
+/video/
+assets/video/*.mp4
+assets/video/temp/
+planning/*.html
+planning/_*.md
+assets/img/m6l2/w7-planner.jpg

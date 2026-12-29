@@ -41,7 +41,7 @@ Written by tools/lesson-card.mjs (2026-12-24); the next lesson reads this card i
   - E1 resizeApp: Shrink the window to a phone
   - E2 turnApp: Mark what still points the wrong way [scored 1]
   - E3 video: Watch: a new colleague's first morning
-  - E4 decision.single: What should an empty list show a new colleague? [scored 1]
+  - E4 firstDay: What should an empty list show a new colleague? The learner fills the empty screen, the colleague reacts [scored 1, first check]
   - E5 wordsApp: Rewrite the small words
   - E6 detailList: Does your tool have the small details?
 - **Your handover note** (photo ch6-shift.jpg)
@@ -50,7 +50,7 @@ Written by tools/lesson-card.mjs (2026-12-24); the next lesson reads this card i
   - F2 noteFinish: Say what you leave, and defend one fix
   - F3 coachAsks: Defend your choices
   - F4 packHome: Your home practice: fix, check, hand over
-  - F5 cycleLine: Every improvement goes round the same five steps
+  - F5 cycleLine: You did it in five steps, over the learner's own page (or the example page)
   - R1 result: You got {x} of {n} right
   - END end: Lesson complete
 

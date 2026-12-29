@@ -227,11 +227,11 @@
   <p class="instr">10 minutes. Find your floor, your ceiling and what competitors charge. Then propose your price: premium, parity or value.</p>
   <ul class="qs">
     <li>Floor: total cost per customer (infrastructure, support, other fixed costs) × 10.</li>
-    <li>Ceiling: what the problem costs the customer per month × the % you solve = value created. Take 10-20% of it.</li>
+    <li>Ceiling: what the problem costs the customer per month × the % you solve = value created. Take 10-30% of it.</li>
     <li>Reality check: what do three competitors charge per month?</li>
   </ul>
   <label class="fl" for="t3">My price, and why</label>
-  <textarea id="t3" rows="8" placeholder="COST PER CUSTOMER, AND × 10: …&#10;WHAT THE PROBLEM COSTS PER MONTH: …&#10;VALUE CREATED, AND 10-20% OF IT: …&#10;COMPETITORS CHARGE: …&#10;MY PRICE AND POSITIONING: …&#10;JUSTIFICATION: …"></textarea>
+  <textarea id="t3" rows="8" placeholder="COST PER CUSTOMER, AND × 10: …&#10;WHAT THE PROBLEM COSTS PER MONTH: …&#10;VALUE CREATED, AND 10-30% OF IT: …&#10;COMPETITORS CHARGE: …&#10;MY PRICE AND POSITIONING: …&#10;JUSTIFICATION: …"></textarea>
   <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Keep it about your project. No names, email addresses, phone numbers or anything else personal, yours or anyone else’s.</span>
   <div class="row">
     <button class="coach" data-task="t3">Check with AI Coach</button>
@@ -355,7 +355,7 @@ Exercise 3, Unit Economics & Metrics Dashboard (slide 49, workbook 2.3, 30 minut
 - Psychology (slide 41): anchoring, the Goldilocks effect (most customers choose the middle option), charm pricing under $100, and an annual discount of 15-20%.
 - Mistakes (slide 42): pricing too low from fear, more than 4 tiers, competing on price alone, leaving monetization for later.
 - MVP formula (slide 44): monthly cost per customer, × 10, reality check, charm price.
-- Price in three dimensions (slide 46): the cost is the floor, 10-20% of the value created is the ceiling, and competitors are the reality check. Positioning is premium, parity or value.
+- Price in three dimensions (slide 46): the cost is the floor, 10-30% of the value created is the ceiling, and competitors are the reality check. Positioning is premium, parity or value.
 - Metrics (slide 45): MRR; ARR = MRR × 12; ARPU; CAC; LTV; LTV:CAC of 3:1 or higher; monthly churn under 5% is good for SaaS. Review weekly, or at least monthly.
 - LTV appears with two formulas. ARPU × average lifetime in months (slide 45, Exercise 2) and ARPU ÷ monthly churn rate (slide 49, Exercise 3). They match when the lifetime is 1 ÷ monthly churn.
 - CAC payback = CAC ÷ ARPU per month, and it should be under 12 months.
@@ -468,6 +468,9 @@ function system(){
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Never choose the model, the tiers or the price for the student, and never calculate for them. You may confirm that a result is right, or say which step to check, but never give the correct number. "
    + "If the answer contains anything that looks like real personal data, tell the student to replace it with a role. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Never write the answer for the student. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -526,7 +529,7 @@ var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed 
   none_short:'Must be absent from a short answer (under {n} characters). If present:',
   pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
 function rubricFor(task){
-  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
   rules.forEach(function(r, i){
     var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
     var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
@@ -578,7 +581,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

@@ -70,6 +70,10 @@
     }
   },
   "ui": {
+    "score": {
+      "one": "1 try",
+      "of": "Try {i} of {n}"
+    },
     "buttons": {
       "check": "Check",
       "hint": "Hint",
@@ -1294,6 +1298,7 @@
       "id": "C2",
       "chapter": "ch3",
       "template": "pairPlus",
+      "scoreTries": "each",
       "variant": "pair",
       "step": {
         "verb": "Decide",
@@ -1776,6 +1781,7 @@
       "id": "E2",
       "chapter": "ch5",
       "template": "pairPlus",
+      "scoreTries": "each",
       "variant": "pair",
       "step": {
         "verb": "Match",
@@ -2213,6 +2219,7 @@
       "id": "F2",
       "chapter": "ch6",
       "template": "whys",
+      "scoreTries": 1,
       "variant": "practice",
       "step": {
         "verb": "Try it",
@@ -2481,6 +2488,7 @@
       "id": "F5",
       "chapter": "ch6",
       "template": "fishbone",
+      "scoreTries": 2,
       "variant": "sort",
       "step": {
         "verb": "Drag",
@@ -3799,6 +3807,7 @@
       "id": "J1",
       "chapter": "ch10",
       "template": "aiFlags",
+      "scoreTries": 2,
       "step": {
         "verb": "Review",
         "icon": "sort"

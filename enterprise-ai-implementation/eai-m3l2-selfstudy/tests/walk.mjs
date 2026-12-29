@@ -19,6 +19,14 @@ const fillTable = async (id, what) => {
   await arrive(page, id);
   expect(await locked(), `${id}: Next locked before the cells are saved`);
   await sleep(300);
+  if (S[id].say) { // C3, D4: the sentence is written in the chat (or in the file) first, and lands in its cell
+    const words = `What they write, ${id}`;
+    expect(await page.evaluate(() => document.querySelector('[data-action="sayIt"]').disabled && !document.querySelector('.m-st-sheet').getClientRects().length), `${id}: an empty message cannot be sent, the table waits`);
+    await page.focus('.m-sy-in'); await page.keyboard.type(words); await page.keyboard.press('Enter');
+    await page.waitForFunction(() => !document.querySelector('.m-st').dataset.phase, { timeout: 5000 });
+    const at = await page.evaluate((c) => ({ v: document.querySelector(`.m-st-in[data-cell="${c}"]`).value, focus: document.activeElement.tagName }), S[id].say.cell);
+    expect(at.v === words && at.focus === 'SELECT', `${id}: the sentence is in its cell, the focus on the risk type`);
+  }
   const cells = await page.evaluate(() => [...document.querySelectorAll('.m-st-in')].map((el) => { el.value = el.tagName === 'SELECT' ? el.options[1].value : 'A few words of ' + el.dataset.cell; el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input')); return el.dataset.cell; }));
   expect(cells.length === S[id].fill.length, `${id}: ${cells.length} cells to fill`);
   await click(page, '[data-action="save"]:not([disabled])');
@@ -116,7 +124,7 @@ await fillTable('D4', 'scenario 2 saved');
 /* How much it can do */
 await present('W4', 1500);
 await arrive(page, 'E1');
-await click(page, '.m-ni-name[data-id="LLM06"]'); await sleep(300);
+await click(page, '.m-ni-name[data-id="LLM03"]'); await sleep(300);
 expect(await locked(), 'E1: a wrong name keeps the card open');
 for (const m of S.E1.moments) { await click(page, `.m-ni-name[data-id="${m.answer}"]`); await sleep(900); }
 await unlockedBy('E1', 'the three names');
@@ -175,7 +183,11 @@ await arrive(page, 'F4');
 }
 await unlockedBy('F4', 'every case answered');
 await goNext(page);
-await present('F6', 800);
+await arrive(page, 'F6');
+expect(await locked(), 'F6: Next locked before the three places');
+for (const p of S.F6.places) { await click(page, `.m-rc-btn[data-id="${p.id}"]`); await sleep(150); expect(await page.evaluate(() => document.querySelectorAll('.m-rc-sheet').length) === p.sheets, `F6: ${p.label}, ${p.sheets} record(s) in the pile`); }
+await unlockedBy('F6', 'all three places');
+await goNext(page);
 await arrive(page, 'F5');
 {
   const V = { ...S.F5, ...S.F5.variants.stretch };
@@ -190,14 +202,27 @@ await fillTable('F7', 'the guardrails in the table');
 
 /* Hand it in */
 await present('W6', 1500);
-await arrive(page, 'G1');
-await page.evaluate(() => { document.querySelector('video').muted = true; });
-await fast(page, () => document.querySelector('.w-next').dataset.locked === 'false', 'G1 to its end');
-await unlockedBy('G1', 'the film (placeholder) played to its end');
-await goNext(page);
+if (S.G1) { // the podcast: only once it is in the lesson
+  await arrive(page, 'G1');
+  const head = await page.evaluate(() => ({ label: document.querySelector('.w-video').getAttribute('aria-label'), mode: document.querySelector('.w-ps').dataset.mode }));
+  expect(head.label === S.G1.title && head.mode === 'big', `G1: the film is named "${head.label}" for screen readers, the stage opens big`);
+  await page.waitForFunction(() => document.querySelector('.w-video').readyState >= 2 && document.querySelectorAll('.w-ps-tile').length === 5);
+  await click(page, '[data-action="bigplay"]');
+  await fast(page, () => document.querySelector('.w-next').dataset.locked === 'false', 'G1 to its end');
+  const end = await page.evaluate(() => ({ mode: document.querySelector('.w-ps').dataset.mode, lit: document.querySelectorAll('.w-ps-tile:not([aria-disabled])').length }));
+  expect(end.mode === 'big' && end.lit === 5, `G1: the film ran to its end, the stage big again, all ${end.lit} cards heard`);
+  await unlockedBy('G1', 'the podcast watched to its end');
+  await goNext(page);
+}
 await fillTable('G2', 'scenario 3 saved');
 await arrive(page, 'G3');
 expect(await locked(), 'G3: Next locked before the review');
+{ // "Not yet" on the first question: to scenario 3 and back to the review
+  await click(page, '.m-cr-row[data-row="q1"] .m-cr-tog[data-choice="notYet"]'); await click(page, '.m-cr-fix[data-fix="G2"]');
+  await page.waitForFunction(() => window.__l4.current === 'G2', { timeout: 5000 }); await sleep(600);
+  expect(await page.evaluate(() => document.querySelector('.w-backchip:not([hidden]) span')?.textContent) === S.G3.back, 'G3: the screen to fix offers the way back to the review');
+  await click(page, '[data-action="backToCheck"]'); await page.waitForFunction(() => window.__l4.current === 'G3', { timeout: 5000 }); await sleep(600);
+}
 for (const r of S.G3.rows) await click(page, `.m-cr-row[data-row="${r.id}"] .m-cr-tog[data-choice="yes"]`);
 await unlockedBy('G3', 'the four review questions answered');
 await goNext(page);

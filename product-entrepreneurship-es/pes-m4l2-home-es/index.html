@@ -188,15 +188,15 @@
 <section class="card" id="card-t1">
   <div class="cn">01</div>
   <h3>Las cuatro partes de mi demo</h3>
-  <p class="instr">Arma tu demo completa, de unos 2,5 minutos. Escribe las palabras exactas de cada parte. En la parte 3, usa el guion de la clase con los cambios que decidiste, pantalla por pantalla.</p>
+  <p class="instr">Arma tu demo completa: 90 segundos en total. Escribe las palabras exactas de cada parte. En la parte 3, usa las pantallas del guion de la clase con los cambios que decidiste, unos 50 segundos.</p>
   <ul class="qs">
-    <li><b>Introducción</b> (15 segundos): quién, qué problema y la forma dolorosa actual</li>
-    <li><b>Demostración del punto de dolor</b> (30 segundos): muestra brevemente la forma antigua</li>
-    <li><b>La solución en acción</b> (90 segundos): el happy path por el producto</li>
+    <li><b>Introducción</b> (10 segundos): quién, qué problema y la forma dolorosa actual</li>
+    <li><b>Demostración del punto de dolor</b> (15 segundos): muestra brevemente la forma antigua</li>
+    <li><b>La solución en acción</b> (50 segundos): el happy path por el producto</li>
     <li><b>Impacto/resultado</b> (15 segundos): el resultado en números</li>
   </ul>
   <label class="fl" for="t1">Mi demo, palabra por palabra</label>
-  <textarea id="t1" rows="14" placeholder="1. INTRODUCCIÓN (15 s): …&#10;&#10;2. PUNTO DE DOLOR (30 s): …&#10;&#10;3. LA SOLUCIÓN EN ACCIÓN (90 s)&#10;Pantalla 1. Narración: … Acción: …&#10;Pantalla 2. Narración: … Acción: …&#10;&#10;4. IMPACTO/RESULTADO (15 s): …"></textarea>
+  <textarea id="t1" rows="14" placeholder="1. INTRODUCCIÓN (10 s): …&#10;&#10;2. PUNTO DE DOLOR (15 s): …&#10;&#10;3. LA SOLUCIÓN EN ACCIÓN (50 s)&#10;Pantalla 1. Narración: … Acción: …&#10;Pantalla 2. Narración: … Acción: …&#10;&#10;4. IMPACTO/RESULTADO (15 s): …"></textarea>
   <span class="pii"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Habla solo de tu proyecto. Nada de nombres, correos electrónicos, números de teléfono ni ningún otro dato personal, tuyo o de nadie más.</span>
   <div class="row">
     <button class="coach" data-task="t1">Revisar con el coach de IA</button>
@@ -317,7 +317,7 @@ Las diapositivas de la clase, el cuaderno de trabajo y la lista del Demo Day par
 1. Terminar el guion del Entregable 12, Guion de demo y materiales de respaldo. 2. Terminar los materiales de respaldo y documentar la configuración técnica. 3. Llegar a 10 prácticas completas o más, con control del tiempo y con el escenario de falla. 4. Mostrar la demo a alguien que no conozca el producto. 5. Completar la lista del día anterior al Demo Day.
 
 ## Las cuatro partes (diapositiva 4 y cuaderno)
-Introducción (en la diapositiva se llama "Contexto"), 15 segundos: quién, qué problema, la forma dolorosa actual. Punto de dolor, 30 segundos: mostrar brevemente la forma antigua. La solución en acción, 90 segundos: el happy path por el producto. Impacto/resultado, 15 segundos: el resultado en números, conectado con el problema de la introducción. Unos 2,5 minutos en total. Los 90 segundos son solo el tiempo en que el producto está en pantalla.
+Introducción (en la diapositiva se llama "Contexto"), 10 segundos: quién, qué problema, la forma dolorosa actual. Punto de dolor, 15 segundos: mostrar brevemente la forma antigua. La solución en acción, 50 segundos: el happy path por el producto. Impacto/resultado, 15 segundos: el resultado en números, conectado con el problema de la introducción. 90 segundos en total.
 
 ## Narración (diapositivas 7 y 8)
 El nombre del usuario, su meta, qué está pasando y por qué importa, un resultado cuantificado. Acción más beneficio. Antes y después. Evitar "Como pueden ver", "Esto es genial porque", la jerga y las disculpas.
@@ -436,6 +436,9 @@ function system(){
    + "Razona SOLO a partir del material de referencia (grounding pack) de abajo; si una pregunta queda fuera de él, dilo. Nunca escribas una línea del guion ni del plan de respaldo por el estudiante; pide la parte que falta. Nunca pidas una contraseña, una clave ni un token; si aparece alguno, dile al estudiante que lo quite y lo cambie. Nunca juzgues la idea de negocio. "
    + "Si la respuesta contiene algo que parece un dato personal real, dile al estudiante que lo reemplace por un rol. Da retroalimentación con base en las reglas de la configuración de la actividad: di qué está presente, nombra lo que falta y que más le ayudaría (una sola cosa) e indica la diapositiva que debe repasar. Nunca escribas la respuesta por el estudiante. Tres o cuatro oraciones. Sin elogios ni preámbulos. Si el estudiante no escribió nada, di qué contendría una primera línea y detente.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -494,7 +497,7 @@ var RUBRIC_UI={head:'Rúbrica de {task}, revisada en orden; la primera regla que
   none_short:'No debe aparecer en una respuesta corta (menos de {n} caracteres). Si aparece:',
   pass_any:'Si aparece, la tarea está completa:', review:'repasar', ok:'Cuando se cumplen todas las reglas:'};
 function rubricFor(task){
-  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
   rules.forEach(function(r, i){
     var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
     var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
@@ -546,7 +549,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Revisando…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

@@ -1,0 +1,10 @@
+B1, the side door, where things are delivered.
+Generated 24 Dec 2026, in the lesson session (Noy's notes on the nearly finished version).
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1024 x 768, steps 28, guidance 4.5, seed 52303, randomize off
+Post: none.
+File: assets/img/b1-side-door.jpg
+
+Prompt:
+Daylight photo of the side delivery entrance of a modern office building seen straight on, one single grey steel door standing half open in the centre of a pale concrete wall, a hand trolley with plain brown cardboard boxes beside it, a small metal lamp above the door, clean pavement. Bright, crisp, realistic. No people, no text, no signs, no labels. 35mm, f/8

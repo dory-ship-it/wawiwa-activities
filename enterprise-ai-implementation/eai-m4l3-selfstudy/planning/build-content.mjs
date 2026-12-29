@@ -16,7 +16,7 @@ const COVER = photo('assets/img/o1-course-cover.jpg', '70% 40%', 'Implementor co
 const app = {
   name: 'Request tracker', title: 'Requests', add: 'Add request', addTitle: 'Add request', back: 'Back to the list', save: 'Save', edit: 'Edit',
   caps: { filter: 'Filter', notify: 'Notify', share: 'Share', calendar: 'Calendar' }, coreOff: ['edit', 'status', 'filter', 'notify', 'share', 'calendar'], late: 'Overdue', noSubject: '(no subject)', error: 'Add a subject to save',
-  example: 'Example screen, made for this lesson',
+  
   cols: { subject: 'Subject', category: 'Category', due: 'Due date', priority: 'Priority', status: 'Status' },
   statuses: ['Open', 'In progress', 'Done'],
   rows: [
@@ -28,10 +28,10 @@ const app = {
 const R4 = { id: 'r4', subject: 'Projector for room 2', category: 'Equipment', due: '20 Jan 2027', status: 'Open' };
 const R5 = { id: 'r5', subject: '', category: 'Equipment', due: '25 Jan 2027', status: 'Open' };
 const R6 = { id: 'r6', subject: 'Renew the parking permits', category: 'Admin', due: '4 Jan 2027', status: 'Open' };
-const TODAY = 'Today: 15 Jan 2027';
+const TODAY = 'Today: 10 Jan 2027'; // (before r1's 12 Jan, so only the 4 Jan request is late)
 
 // ---------------------------------------------------------------- the learner's object: one page (LRN-OBJ)
-const QT = { 1: 'B5_1', 2: 'B5_2', 3: 'C4_1', 4: 'C4_2', 5: 'C6_1', 6: 'C6_2', 7: 'D2_1', 8: 'D5_1' }; // (ids as M4L3_<screen>_<n>)
+const QT = { 1: 'C4_1', 2: 'C4_2', 3: 'C4_3', 4: 'C4_4', 5: 'D5_1', 6: 'D5_2', 7: 'D5_3', 8: 'D5_4' }; // (ids as M4L3_<screen>_<n>)
 const q = (n, label, placeholder, max, rows = 3, kind = 'text') => ({ n, label, placeholder, max, rows, kind, store: `${P}Q${n}`, trackingId: `${P}${QT[n]}` });
 const page = {
   title: 'My specification', ideaKey: `${P}IDEA`, ideaFallback: 'Your idea', trackLabel: 'The eight questions',
@@ -72,7 +72,7 @@ const screens = [
     id: 'O2', chapter: 'ch0', template: 'moduleMap', step: { verb: 'Map', icon: 'map' }, presentation: true,
     coach: { kind: 'idea', tip: 'Open a station to see what each lesson of the module adds.' }, hint: 'Open a station to see what each lesson of the module adds.',
     eyebrow: 'Where you are', instruction: 'Last lesson you built an app. Today you write what it should do',
-    line: 'Click a circle to see what each lesson adds.', cue: false,
+    line: 'You leave with a one-page specification, a first prompt and your checks.', cue: false,
     ghost: { type: 'tabs', target: 'l4', delay: 1200 }, ground: { kind: 'dots' }, layout: 'wide', styles: ['calm'],
     stations: [
       { id: 'l1', n: '01', kicker: 'The ground', status: 'done', text: 'Done: what Vibe Coding is, and the four stages from need to tested version.' },
@@ -105,40 +105,22 @@ const screens = [
   },
   {
     id: 'C2', chapter: 'ch3', template: 'trackerName', variant: 'rounds', step: { verb: 'Choose', icon: 'pointer' },
-    coach: { kind: 'practice', tip: 'Look at what is highlighted, then name it.' }, hint: 'Look at what is highlighted, then name it.',
-    instruction: 'Name the highlighted part',
-    context: 'The request tracker', lead: 'View: a whole screen. Component: one part of it. Action: what the user does.',
-    roundLine: 'Round {n} of {total}.', next: 'Next round', need: 'Name all three parts',
+    coach: { kind: 'practice', tip: 'A whole screen, one part of it, or something the user does?' }, hint: 'A whole screen, one part of it, or something the user does?',
+    instruction: 'View, component or action?',
+    context: 'Scored, one try each', lead: 'View: a whole screen. Component: one part of it. Action: what the user does.',
+    roundLine: 'Round {n} of {total}.', next: 'Next round', need: 'Answer all three rounds',
     options: [{ id: 'view', label: 'A view' }, { id: 'component', label: 'A component' }, { id: 'action', label: 'An action' }],
     rounds: [
-      { id: 'r1', trackingId: `${P}C2_1`, correct: 'view', view: { screen: 'form', lit: 'form' }, ask: 'Add request is highlighted.',
+      { id: 'r1', trackingId: `${P}C2_1`, correct: 'view', view: { screen: 'form', lit: 'form' }, ask: 'The whole Add request screen is highlighted. What is it?',
         feedback: { view: 'Yes. The whole form is a view.', component: 'Not quite. A component is one part on a screen. The whole form is a view.', action: 'Not quite. Nothing is being done here. The form is a view.' } },
-      { id: 'r2', trackingId: `${P}C2_2`, correct: 'component', view: { screen: 'list', lit: 'status' }, ask: 'One status tag is highlighted.',
+      { id: 'r2', trackingId: `${P}C2_2`, correct: 'component', view: { screen: 'list', lit: 'status' }, ask: 'One status tag is highlighted. What is it?',
         feedback: { view: 'Not quite. The view is the whole screen. The tag is a component on it.', component: 'Yes. The status tag is a component.', action: 'Not quite. Changing a status would be an action. The tag itself is a component.' } },
-      { id: 'r3', trackingId: `${P}C2_3`, correct: 'action', view: { screen: 'list', lit: 'add' }, ask: 'The user presses Add request and the form opens.',
-        feedback: { view: 'Not quite. The form that opens is a view. Opening it is an action.', component: 'Not quite. The button is a component. Pressing it to open the form is an action.', action: 'Yes. Opening the form is an action.' },
+      { id: 'r3', trackingId: `${P}C2_3`, correct: 'action', view: { screen: 'list', lit: 'add' }, ask: 'The user clicks the Add request button. What is the click?',
+        feedback: { view: 'Not quite. The form that opens is a view. The click is an action.', component: 'Not quite. The button is a component. Pressing it to open the form is an action.', action: 'Yes. A click is something the user does: an action.' },
         after: { screen: 'form', lit: '' } },
     ],
     tracking: [1, 2, 3].map((n, k) => ({ id: `${P}C2_${n}`, type: 'choice', correctResponse: 'abc'[k], scored: true, bloom: 'Understand', result: 'graded' })),
     taughtBy: 'C1', sources: ['M4 L3 deck slide 17 (a view, a component and an action are three different things; name each on the tracker)'],
-  },
-  {
-    id: 'C5', chapter: 'ch3', template: 'trackerTiers', step: { verb: 'Explore', icon: 'explore' },
-    coach: { kind: 'idea', tip: 'Ask of each one: can the main scenario finish without it?' }, hint: 'Ask of each one: can the main scenario finish without it?',
-    instruction: 'Switch off what the first version can live without',
-    context: 'The request tracker', lead: 'The main scenario: add a request, see it in the list.',
-    need: 'Switch some off, then check', check: 'Check my first version', checkWait: 'Switch something off first',
-    caps: [
-      { id: 'create', name: 'Creating a request', tier: 'core' }, { id: 'notify', name: 'Notifications', tier: 'future' },
-      { id: 'edit', name: 'Editing', tier: 'supporting' }, { id: 'view', name: 'Viewing the list', tier: 'core' },
-      { id: 'filter', name: 'Filtering', tier: 'supporting' }, { id: 'share', name: 'Sharing', tier: 'future' },
-      { id: 'status', name: 'Changing the status', tier: 'supporting' }, { id: 'calendar', name: 'A calendar link', tier: 'future' },
-    ],
-    tierNames: { core: 'Core', supporting: 'Supporting', future: 'Future' },
-    feedback: { retry: 'Not quite: {n} are in the wrong position. Ask of each: can the main scenario finish without it?', correct: 'Right. Only the core is left.', shown: 'Not quite. This is the core: creating a request and viewing it.' },
-    seam: 'In Lesson 2 the brief asked for all of it at once.',
-    keyLine: 'Now you build the core only.',
-    tracking: [], sources: ['M4 L3 deck slide 15 (core, supporting, future, now) and slide 11 notes (what specifying it first would have changed)'],
   },
   {
     id: 'D1', chapter: 'ch4', template: 'trackerField', step: { verb: 'Explore', icon: 'explore' },
@@ -151,7 +133,7 @@ const screens = [
         { id: 'date', name: 'A date', order: ['r1', 'r2', 'r3'], tone: 'good', note: 'As a date it sorts January, February, March.' },
       ] },
     sorted: 'Sorted by due date', need: 'Try both types',
-    keyLine: 'Three decisions per field: type, required (must be filled), default (starting value).',
+    keyLine: 'The type of a field is a decision. Skip it, and the tool picks one.',
     tracking: [], sources: ['M4 L3 deck slide 18 (entity, fields; type, required, default) and its notes (a date stored as text looks fine until you sort by it)'],
   },
   {
@@ -167,7 +149,6 @@ const screens = [
     ],
     targets: [
       { id: 's1', text: 'A team member gets requests in chat, by email and at the desk, and some get missed.', card: 'For a team member who misses requests today' },
-      { id: 's2', text: 'A request can be created, and it appears in the list.', card: 'A request can be created' },
       { id: 's3', text: 'The user sees a request list and an Add request form: subject, due date, status.', card: 'Create a request list and an Add request form' },
       { id: 's4', text: 'Not in this version: editing, filters, notifications, sharing, a calendar link.', card: 'Do not build yet: editing, filters, sharing' },
       { id: 's5', text: 'A past date is marked.', card: 'A past date is marked' },
@@ -211,7 +192,7 @@ const screens = [
 ];
 
 // this lesson's own screens stand on the light dots ground (round 2, 22 Dec 2026); the check wants the ground named
-for (const s of screens) if (!s.ground && ['briefBuild', 'trackerName', 'trackerTiers', 'trackerField', 'trackerRun'].includes(s.template)) { if (['O3', 'C2'].includes(s.id)) s.ground = { kind: 'darkblur' }; else { s.ground = { kind: 'dots' }; s.photo = false; } }
+for (const s of screens) if (!s.ground && ['briefBuild', 'trackerName', 'trackerField', 'trackerRun'].includes(s.template)) { if (['O3', 'C2'].includes(s.id)) s.ground = { kind: 'darkblur' }; else { s.ground = { kind: 'dots' }; s.photo = false; } }
 
 // the rest of the lesson (planning/content-rest.mjs), merged in chapter order
 const more = rest({ P, track, photo, TRACKER, COVER });
@@ -221,19 +202,22 @@ const all = chapters.flatMap((ch) => ch.screens.map((id) => { if (!byId[id]) thr
 
 const { where, ...ui } = prev.ui;
 ui.flags = { ...ui.flags, placeAll: 'Flag three cards first' };
+ui.feedback = { ...ui.feedback, wrongBack: 'What was wrong came off. What was right stays. Choose again, then press Check.' };
+ui.buttons = { ...ui.buttons, backToCheck: 'Back to where you were' };
 const content = {
   $comment: 'EAI M4 L3 self-study: every word the learner sees. Built by planning/build-content.mjs from the board (planning/BOARD.md, 22 Dec 2026).',
   schemaVersion: prev.schemaVersion,
   lesson: {
     id: 'eai-m4l3-selfstudy', code: 'M4L3', program: 'Enterprise AI Implementation Specialist', module: 'Module 4',
     title: 'From Need to Specification', lang: 'en', dir: 'ltr',
-    contentVersion: 'Build 3, 24 Dec 2026: the kit-fit pass (the case card, the app as a window, new photos); kit 0.3.30',
+    contentVersion: 'Build 4, 27 Dec 2026: the rethink (five chapters, seven new scenes, the card in two sittings); kit 0.3.30',
     slice: chapters.flatMap((c) => c.screens),
     completion: { rule: 'finish', passMark: 70, $comment: 'Pass mark 70, one attempt, no retake (SCO-02).' },
     lmsReport: { skip: [] },
-    // STOP 2: Noy was shown briefBuild, trackerName, trackerTiers, trackerField and trackerRun built, twice (planning/HANDOFF.md). She gave
-    // no yes or no to them. Not shown: ownPrompt, coachReview, packPage (three, the most the check allows).
-    ownTypesSeen: 'Noy, 22 Dec 2026 (5 of the 8 types, shown built; no verdict given)',
+    // Seen built by Noy: the frame types on 22 Dec, the whole lesson on 24 Dec (planning/HANDOFF.md, RETHINK.md); sameHouse, talk
+    // and balloon as built sketches, approved 27 Dec 2026. NOT seen yet: tower and moments (four screens), built on her "build it".
+    fullPhotoSeen: 'Noy, 27 Dec 2026: A1, C5 (approved as sketches); B4 is the voices scene',
+    ownTypesSeen: 'Noy, 27 Dec 2026 (sameHouse, talk, balloon approved as sketches; the older ones seen 22 and 24 Dec; tower and moments not seen yet)',
   },
   ui: { ...ui, coach: { ...ui.coach, demoOn: 'O2', lines: { ...ui.coach.lines, own: 'Working on your own page? Ask me.' } } },
   links: { homework: 'https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m4l3-home/' },

@@ -335,7 +335,7 @@ Taller 2.1, Guion y práctica de la demo, 60 minutos, individual. Parte 1: defin
 Pitches de práctica, 60 minutos, grupos de 3 a 4. Cada persona presenta su pitch y su demo completos en 5 a 7 minutos sin detenerse, recibe 3 minutos de feedback y elige 1 o 2 cosas para corregir. Los estudiantes también miran su propia grabación y escriben 3 cosas específicas para mejorar.
 
 ## Estructura y happy path (diapositivas 3 a 6)
-Una demo es una historia y la prueba de que la solución funciona, no un tour por el producto. Cuatro partes: contexto 15 segundos, punto de dolor 30 segundos, solución 90 segundos, impacto/resultado 15 segundos, unos 2,5 minutos en total. Los 90 segundos son el tiempo en que el producto está en pantalla. El happy path es el caso de uso más común, de principio a fin en su forma más simple. Deja fuera la creación de cuenta, los permisos, la configuración, los casos límite y el manejo de errores. Si el valor no se puede mostrar en 90 segundos, el estudiante está mostrando demasiado.
+Una demo es una historia y la prueba de que la solución funciona, no un tour por el producto. Cuatro partes: contexto 10 segundos, punto de dolor 15 segundos, solución 50 segundos, impacto/resultado 15 segundos. La demo completa dura 90 segundos. El happy path es el caso de uso más común, de principio a fin en su forma más simple. Deja fuera la creación de cuenta, los permisos, la configuración, los casos límite y el manejo de errores. Si el valor no se puede mostrar en 90 segundos, el estudiante está mostrando demasiado.
 
 ## Narración (diapositivas 7 y 8)
 Una buena narración tiene el nombre del usuario, su meta, qué está pasando y por qué importa, y un resultado cuantificado. Formato: acción más beneficio. Las comparaciones de antes y después ayudan. Evitar "Como pueden ver", "Esto es genial porque", la jerga técnica y las disculpas. El ejemplo ficticio es Sarah, dueña de un restaurante con 3 locales, que usa FreshTrack: 3 horas → 5 minutos, USD 1.200 de desperdicio → USD 880.
@@ -454,6 +454,9 @@ function system(){
    + "Razona SOLO a partir del material de referencia (grounding pack) de abajo; si una pregunta queda fuera de él, dilo. Nunca escribas una línea del guion, una narración ni un plan de respaldo por el estudiante; pide la parte que falta. Si el estudiante describe la interfaz, pregúntale por qué ese paso le importa al usuario. Nunca juzgues la idea de negocio. "
    + "Si la respuesta contiene algo que parece un dato personal real, dile al estudiante que lo reemplace por un rol. Da retroalimentación con base en las reglas de la configuración de la actividad: di qué está presente, nombra lo que falta y que más le ayudaría (una sola cosa) e indica la diapositiva que debe repasar. Nunca escribas la respuesta por el estudiante. Tres o cuatro oraciones. Sin elogios ni preámbulos. Si el estudiante no escribió nada, di qué contendría una primera línea y detente.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -512,7 +515,7 @@ var RUBRIC_UI={head:'Rúbrica de {task}, revisada en orden; la primera regla que
   none_short:'No debe aparecer en una respuesta corta (menos de {n} caracteres). Si aparece:',
   pass_any:'Si aparece, la tarea está completa:', review:'repasar', ok:'Cuando se cumplen todas las reglas:'};
 function rubricFor(task){
-  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
   rules.forEach(function(r, i){
     var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
     var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
@@ -564,7 +567,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Revisando…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

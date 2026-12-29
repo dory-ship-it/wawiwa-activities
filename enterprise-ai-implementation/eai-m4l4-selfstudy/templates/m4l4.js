@@ -12,18 +12,20 @@
 //   dressApp    D2  four variants on four buttons (scored)        turnApp    E2  the Arabic screen (scored)
 //   detailList  E6  eight small details                           noteFinish F2  what stays and why, four sentences
 //   coachAsks   F3  the coach as the partner                      packHome   F4  the way to the home practice
-//   cycleLine   F5  the method in five words
+//   cycleLine   F5  the five steps on the learner's own page   firstDay   E4  write the empty screen, a colleague reacts (scored)
 // Every word comes from content/m4l4.json. The product (the tracker) has its own look: Roboto, green, warm white.
-import { icon } from '../src/icons.js?v=3fb46041';
-import { h, reducedMotion } from '../src/util.js?v=3fb46041';
-import { frame } from '../src/templates/stage.js?v=3fb46041';
-import { checkButton } from '../src/templates/decision.js?v=3fb46041';
+import { icon } from '../src/icons.js?v=f352a601';
+import { h, reducedMotion } from '../src/util.js?v=f352a601';
+import { frame } from '../src/templates/stage.js?v=f352a601';
+import { checkButton } from '../src/templates/decision.js?v=f352a601';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const $ = (r, s) => r.querySelector(s);
 const $$ = (r, s) => [...r.querySelectorAll(s)];
+// back on a question with rounds: it opens on the first round that was missed
+const backTo = (ctx, R, ans, k) => { const i = ctx.revisit ? R.findIndex((r, n) => ans[n] && ans[n] !== r.correct) : -1; return i < 0 ? k : i; };
 const fmt = (t, o) => Object.entries(o).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), t);
 const finish = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
 const setLead = (ctx, t) => { const p = ctx.zones.main.querySelector('.w-head-action'); if (p && p.textContent !== t) p.textContent = t; };
@@ -63,37 +65,30 @@ const field = (l, v, icon = '', cls = '') => `<div class="rt-f ${cls}"><span cla
 const tag = (S, kind) => `<em class="u-tag" data-k="${kind}">${kind === 'right' ? I.tick : I.cross}${esc(kind === 'right' ? S.right : S.yours)}</em>`;
 
 /* ---------------------------------------------------------------- O3 saveApp ----------------------------------------- */
-export const saveApp = base((s) => [s.after[0], s.checksTitle, s.checks, s.keyLine], (ctx) => {
+export const saveApp = base((s) => [s.lead, s.cards.map((c) => [c.title, c.text]), s.keyLine], (ctx) => {
   const S = ctx.screen, A = ctx.content.app;
-  let n = Number(ctx.flags.get('n') || 0);
   const body = h('div', { class: 'u u-save' });
   stage(ctx, 'saveApp', body);
   const form = () => {
     body.replaceChildren(el(`<div>${product(A, `<header class="rt-hd"><b class="rt-h">${esc(A.add)}</b></header>
       <div class="rt-form">${field(A.f.subject, S.form.subject, '', 'wide')}${field(A.f.category, S.form.category)}${field(A.f.due, S.form.due)}${field(A.f.priority, S.form.priority)}${field(A.f.notes, S.form.notes, '', 'wide')}</div>
-      <footer class="rt-foot"><span class="u-ask" aria-live="polite"></span><button type="button" class="rt-btn rt-save" data-action="save">${esc(A.save)}</button></footer>`, '')}</div>`));
+      <footer class="rt-foot"><span class="sv-ask" aria-live="polite"></span><button type="button" class="rt-btn rt-save" data-action="save">${esc(A.save)}</button></footer>`, '')}</div>`));
     ctx.need(S.need);
-    $(body, '.rt-save').addEventListener('click', () => {
-      n += 1; ctx.flags.set('n', n);
-      if (n === 1) later(ctx, 900, ask); else ask();
-    });
-    if (n) ask();
+    $(body, '.rt-save').addEventListener('click', () => { if (ctx.flags.get('pressed')) return; ctx.flags.set('pressed', true); later(ctx, 900, ask); });
+    if (ctx.flags.get('pressed')) ask();
   };
   const ask = () => {
-    const a = $(body, '.u-ask'); if (!a) return; setLead(ctx, S.pressed);
-    a.innerHTML = `<b>${esc(S.ask[n > 1 ? 1 : 0])}</b><button type="button" class="u-btn u-open">${esc(S.open)}${I.arrow}</button>`;
-    a.dataset.on = 'true';
-    $(a, '.u-open').addEventListener('click', list);
+    setLead(ctx, S.pressed);
+    $(body, '.sv-ask').dataset.on = 'true'; $(body, '.sv-ask').replaceChildren(h('b', {}, S.ask), ...S.answers.map((a) => h('button', { type: 'button', class: 'u-btn', dataset: { action: 'say', id: a.id }, onclick: () => { ctx.flags.set('said', a.id); show(); } }, a.label)));
   };
-  const list = () => {
-    ctx.flags.set('list', true);
-    setLead(ctx, S.after[n > 1 ? 1 : 0]);
-    const extra = Array.from({ length: n > 1 ? 2 : 1 }, () => ({ ...A.badge, hot: true }));
-    body.replaceChildren(el(`<div>${product(A, `<header class="rt-hd"><b class="rt-h">${esc(A.list)}</b></header>${table(A, [...extra, A.rows[0]])}`, 'list', String(Number(A.count) + extra.length))}
-      <div class="u-checks"><b>${esc(S.checksTitle)}</b><ul>${S.checks.map((t) => `<li><i>${I.tick}</i>${esc(t)}</li>`).join('')}</ul></div><p class="u-key">${esc(S.keyLine)}</p></div>`));
+  const show = () => {
+    ctx.zones.main.querySelector('h1').textContent = S.endTitle;
+    setLead(ctx, (S.answers.find((a) => a.id === ctx.flags.get('said')) || S.answers[2]).reply);
+    const win = (c, ok) => `<figure class="sv-card" data-ok="${ok}"><figcaption>${esc(c.title)}</figcaption><div class="sv-win"><b class="rt-h">${esc(A.add)}</b>${field(A.f.subject, S.form.subject)}<div class="sv-foot">${ok ? `<span class="sv-ok">${I.tick}${esc(S.saved)}</span>` : `<span class="sv-none">${esc(S.nothing)}</span>`}<span class="sv-save">${esc(A.save)}</span></div></div><p>${esc(c.text)}</p></figure>`;
+    body.replaceChildren(el(`<div><div class="sv-two">${win(S.cards[0], false)}${win(S.cards[1], true)}</div><p class="u-key">${esc(S.keyLine)}</p></div>`));
     finish(ctx);
   };
-  if (ctx.flags.get('list') || ctx.revisit) list(); else { form(); if (!n) point(ctx, () => $(body, '.rt-save')); }
+  if (ctx.flags.get('said') || ctx.revisit) show(); else { form(); if (!ctx.flags.get('pressed')) point(ctx, () => $(body, '.rt-save')); }
 });
 
 /* ---------------------------------------------------------------- A1 layersApp --------------------------------------- */
@@ -175,7 +170,7 @@ export const lookApp = base((s) => [s.wordsLead, s.words5.map((w) => [w.label, w
 export const wordPin = base((s, { opt }) => [s.lead, s.rounds[0].ask, opt(s.options.map((o) => o.label))], (ctx) => {
   const S = ctx.screen, R = S.rounds;
   const ans = [...(ctx.flags.get('ans') || [])];
-  let k = Math.min(ans.length, R.length - 1);
+  let k = backTo(ctx, R, ans, Math.min(ans.length, R.length - 1));
   const more = h('button', { class: 'w-btn w-btn-action', type: 'button', hidden: true, dataset: { action: 'nextRound' } }, S.next);
   const many = (n, cls) => `<div class="wp-r ${cls}">${'<i></i>'.repeat(n)}</div>`;
   const body = el(`<div class="u u-pin"><div class="wp-said"><span class="wp-n"></span><blockquote></blockquote><div class="wp-mini" aria-hidden="true">${many(1, 'is-top')}${many(6, 'is-btns')}${many(5, 'is-tiles')}${many(3, 'is-cols')}</div></div><div class="wp-ask"><p>${esc(S.question)}</p><div class="wp-words" role="group" aria-label="${esc(S.question)}"></div></div></div>`);
@@ -203,7 +198,7 @@ export const wordPin = base((s, { opt }) => [s.lead, s.rounds[0].ask, opt(s.opti
     });
     if (a) f.say({ state: ok ? 'correct' : 'wrong', verdict: verdictOf(ctx, ok), text: r.feedback[a] }); else $(ctx.zones.main, '.u-fb').hidden = true;
     more.hidden = !a || k === R.length - 1;
-    if (a && k === R.length - 1) finish(ctx); else ctx.need(S.need);
+    if (ctx.revisit || (a && k === R.length - 1)) finish(ctx); else ctx.need(S.need);
   }
   paint();
 });
@@ -244,15 +239,14 @@ export const windowPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) =>
 });
 
 /* ---------------------------------------------------------------- B4 realityNote -------------------------------------- */
-export const realityNote = base((s) => [s.lead, s.tries[0].do, s.yes, s.no, s.peek], (ctx) => {
+export const realityNote = base((s) => [s.lead, s.tries[0].do, s.tries[0].q, s.yes, s.no, s.peek], (ctx) => {
   const S = ctx.screen, Q = S.tries, N = ctx.content.note;
   let v = [...(ctx.flags.get('v') || [])]; // true = it tells me
   const demo = typed(ctx, N.toolKey) === N.exampleTool;
   let peek = demo;
-  const body = el(`<div class="u u-real"><div class="re-card" aria-live="polite"><p class="re-n"></p><p class="re-s"></p><div class="re-btns"></div><div class="re-more"></div></div>
+  const body = el(`<div class="u u-real"><div class="re-card" aria-live="polite"><p class="re-n"></p><p class="re-s"></p><p class="re-peek"></p><p class="re-q"></p><div class="re-btns"></div><div class="re-more"></div></div>
     <div class="u-sheet re-note"><header><b>${esc(N.title)}</b><span class="re-f">${esc(N.part)}</span></header><div class="re-cols"><span>${esc(N.cols.what)}</span><span>${esc(N.cols.where)}</span></div><div class="re-rows"></div></div></div>`);
   stage(ctx, 'realityNote', body);
-  if (demo) setLead(ctx, S.exampleLead);
   const save = () => {
     ctx.flags.set('v', v);
     const f = v.map((ok, i) => (ok ? null : Q[i])).filter(Boolean);
@@ -261,13 +255,14 @@ export const realityNote = base((s) => [s.lead, s.tries[0].do, s.yes, s.no, s.pe
   const say = (ok) => { if (v.length >= Q.length) return; v = [...v, ok]; peek = demo; save(); paint(!ok); };
   function paint(fresh = false) {
     const k = v.length, end = k >= Q.length, found = v.map((ok, i) => (ok ? null : i)).filter((x) => x != null);
-    $(body, '.re-card').dataset.end = String(end);
-    $(body, '.re-n').textContent = end ? S.end : fmt(S.count, { n: k + 1, total: Q.length });
+    $(body, '.re-card').dataset.end = String(end); setLead(ctx, end ? (found.length ? S.endLead : S.endLeadNone) : demo ? S.exampleLead : S.lead);
+    $(body, '.re-n').textContent = end ? S.end : fmt(demo ? S.countExample : S.count, { n: k + 1, total: Q.length });
     $(body, '.re-s').textContent = end ? (found.length === 0 ? S.endNone : found.length === 1 ? S.endOne : fmt(S.endLine, { n: found.length })) : Q[k].do;
+    $(body, '.re-q').textContent = end ? '' : Q[k].q; $(body, '.re-peek').replaceChildren(...(!end && peek ? [h('b', {}, S.peekLabel + ' '), Q[k].tracker] : []));
     const btns = $(body, '.re-btns'), more = $(body, '.re-more');
     btns.replaceChildren(...(end ? [] : [[S.yes, true], [S.no, false]].map(([t, ok]) => h('button', { type: 'button', class: 'u-btn re-b', dataset: { v: ok ? 'yes' : 'no' }, onclick: () => say(ok) }, t))));
     more.replaceChildren(...[
-      !end ? (peek ? h('p', { class: 're-peek' }, h('b', {}, S.peekLabel + ' '), Q[k].tracker) : h('button', { type: 'button', class: 'u-link', dataset: { action: 'peek' }, onclick: () => { peek = true; paint(); } }, S.peek)) : null,
+      !end && !peek ? h('button', { type: 'button', class: 'u-link', dataset: { action: 'peek' }, onclick: () => { peek = true; paint(); } }, S.peek) : null,
       k ? h('button', { type: 'button', class: 'u-link', dataset: { action: 'undo' }, onclick: () => { v = v.slice(0, -1); peek = demo; save(); paint(); } }, S.undo) : null].filter(Boolean));
     const show = found.slice(end ? 0 : -3), rows = Math.max(3, show.length);
     $(body, '.re-note').dataset.end = String(end); $(body, '.re-f').textContent = found.length ? `${N.part}: ${found.length}` : N.part;
@@ -281,14 +276,14 @@ export const realityNote = base((s) => [s.lead, s.tries[0].do, s.yes, s.no, s.pe
 /* ---------------------------------------------------------------- C1 diffGame ----------------------------------------- */
 export const diffGame = base((s) => [s.lead, s.before, s.afterLabel, s.asked, s.changes.map((c) => c.text), s.keyLine], (ctx) => {
   const S = ctx.screen, A = ctx.content.app, C = S.changes;
-  let seq = [...(ctx.flags.get('seq') || [])];
+  let seq = [...(ctx.flags.get('seq') || [S.first])]; // the first change is marked, so the learner sees what a find looks like
   const rev = [...A.rows].reverse().slice(0, 4);
   const hs = (id, inner = '', cls = '') => `<button type="button" class="hs hs-${id} ${cls}" data-id="${id}" aria-label="${esc(C.find((c) => c.id === id).spot)}">${inner}</button>`;
   const body = el(`<div class="u u-diff"><div class="df-top"><b>${esc(S.before)}</b><b>${esc(S.afterLabel)} <q>${esc(S.asked)}</q></b></div>
     <div class="df-pair"><div class="df-win"><header class="rt-hd"><b class="rt-h">${esc(A.list)}</b><span class="rt-btn rt-save is-small">${esc(A.add)}</span></header>${table(A, A.rows, ['s', 'd', 'st'])}</div>
     <div class="df-win df-new"><header class="rt-hd"><b class="rt-h">${esc(A.list)}</b></header><div class="nw-head"><span>${esc(A.cols.s)}</span><span>${esc(A.cols.st)}</span></div><div class="nw-rows">${rev.map((r) => `<div class="nw-row"><b>${esc(r.s)}</b><span>${esc(A.st[r.st])}</span></div>`).join('')}</div><span class="nw-submit">${esc(S.submit)}</span><span class="nw-page">${esc(S.page)}</span>
       ${['place', 'order', 'date', 'colour', 'name', 'rows'].map((id) => hs(id)).join('')}</div></div>
-    <ol class="df-list">${C.map((_, i) => `<li><i>${i + 1}</i><span></span></li>`).join('')}</ol><div class="df-end" aria-live="polite"></div></div>`);
+    <div class="df-under"><ol class="df-list">${C.map((_, i) => `<li><i>${i + 1}</i><span></span></li>`).join('')}</ol><div class="df-end" aria-live="polite"></div></div></div>`);
   stage(ctx, 'diffGame', body);
   const end = $(body, '.df-end');
   const showBtn = h('button', { type: 'button', class: 'u-btn', dataset: { action: 'showOne' }, onclick: () => { const c = C.find((x) => !seq.includes(x.id)); if (c) find(c.id); } }, S.show);
@@ -322,6 +317,7 @@ export const promptCut = base((s) => [s.lead, s.paperTitle, s.lines.map((l) => l
     $(body, '.rp').dataset.ok = String(!now);
     $(body, '.rp-body').innerHTML = `<p class="rp-t">${esc(r.say)}</p>${r.rows ? `<ul>${r.rows.map(([a, b]) => `<li><span>${esc(a)}</span>${b ? `<b>${esc(b)}</b>` : ''}</li>`).join('')}</ul>` : `<p class="rp-blob">${esc(r.text)}</p>`}<p class="rp-note">${esc(r.line)}</p>`;
     $$(body, '.pr-l').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.id === now)); b.dataset.seen = String(seen.has(b.dataset.id)); });
+    if (seen.size) setLead(ctx, seen.size >= S.minSeen ? S.doneLead : fmt(S.moreLead, { n: seen.size, total: S.minSeen }));
     if (seen.size >= S.minSeen) finish(ctx); else ctx.need(S.need);
   };
   $$(body, '.pr-l').forEach((b) => b.addEventListener('click', () => { now = now === b.dataset.id ? '' : b.dataset.id; seen.add(b.dataset.id); ctx.flags.set('seen', [...seen]); paint(); }));
@@ -334,7 +330,7 @@ export const promptCut = base((s) => [s.lead, s.paperTitle, s.lines.map((l) => l
 export const slipGap = base((s, { opt }) => [s.lead, s.rounds[0].before, s.rounds[0].after, opt(s.options.map((o) => o.label))], (ctx) => {
   const S = ctx.screen, R = S.rounds;
   const ans = [...(ctx.flags.get('ans') || [])];
-  let k = Math.min(ans.length, R.length - 1), pick = null;
+  let k = backTo(ctx, R, ans, Math.min(ans.length, R.length - 1)), pick = null;
   const more = h('button', { class: 'w-btn w-btn-action', type: 'button', hidden: true, dataset: { action: 'nextRound' } }, S.next);
   const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => {
     if (!pick || ans[k]) return; ans[k] = pick; ctx.flags.set('ans', [...ans]);
@@ -354,7 +350,7 @@ export const slipGap = base((s, { opt }) => [s.lead, s.rounds[0].before, s.round
     strips.forEach((b) => { const id = b.dataset.id; b.hidden = !r.show.includes(id); b.dataset.used = String(id === inSlot); b.setAttribute('aria-pressed', String(id === inSlot)); b.setAttribute('aria-disabled', String(!!a)); b.dataset.result = !a ? '' : id === r.correct ? 'correct' : id === a ? 'wrong' : 'off'; $(b, '.u-tag')?.remove(); if (a && (id === r.correct || id === a)) b.insertAdjacentHTML('beforeend', tag(S, id === r.correct ? 'right' : 'yours')); });
     check.disabled = !pick; check.hidden = !!a; more.hidden = !a || k === R.length - 1;
     if (a) f.say({ state: ok ? 'correct' : 'wrong', verdict: verdictOf(ctx, ok), text: r.feedback[a] }); else $(ctx.zones.main, '.u-fb').hidden = true;
-    if (a && k === R.length - 1) finish(ctx); else ctx.need(S.need);
+    if (ctx.revisit || (a && k === R.length - 1)) finish(ctx); else ctx.need(S.need);
   }
   paint();
 });
@@ -362,28 +358,30 @@ export const slipGap = base((s, { opt }) => [s.lead, s.rounds[0].before, s.round
 /* ---------------------------------------------------------------- C4 reportPick (scored, two Checks) ------------------ */
 export const reportPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) => [o.problem, o.where, o.sev]))], (ctx) => {
   const S = ctx.screen, D = S.options, right = D.filter((d) => d.correct).map((d) => d.id);
-  const st = ctx.revisit ? { on: right, checks: 2, ok: true } : { on: [], checks: 0, ok: false, ...(ctx.flags.get('st') || {}) };
+  const st = ctx.revisit && !ctx.flags.get('st') ? { on: right, checks: 2, ok: true } : { on: [], checks: 0, ok: false, ...(ctx.flags.get('st') || {}) };
   const isFin = () => st.ok || st.checks >= 2;
   const body = el(`<div class="u u-pick"><div class="u-sheet pk-paper"><span class="u-clip"></span><span class="pk-c w-sr-only" aria-live="polite"></span>
-    ${D.map((d, i) => `<button type="button" class="pk-row" data-id="${d.id}" aria-pressed="false"><span class="pk-n">${i + 1}<svg viewBox="0 0 50 40" aria-hidden="true"><path d="M27 4C12 2 3 11 4 21s12 16 24 14 19-10 17-19S33 4 20 6"/></svg></span><span>${esc(d.problem)}</span><span>${esc(d.where)}</span><span class="pk-s" data-s="${d.sev[0]}">${esc(d.sev)}</span><i class="pk-ok">${I.tick}</i></button>`).join('')}</div></div>`);
+    ${D.map((d, i) => `<button type="button" class="pk-row" data-id="${d.id}" aria-pressed="false"><span class="pk-n">${i + 1}<svg viewBox="0 0 50 40" aria-hidden="true"><path d="M27 4C12 2 3 11 4 21s12 16 24 14 19-10 17-19S33 4 20 6"/></svg></span><span>${esc(d.problem)}</span><span>${esc(d.where)}</span><span class="pk-s" data-s="${d.sev[0]}">${esc(d.sev)}</span><i class="pk-ok">${I.tick}</i></button>`).join('')}<p class="pk-key">${S.sevKey.map(([n, t]) => `<span><b>${esc(n)}:</b> ${esc(t)}</span>`).join('')}</p></div></div>`);
   const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => {
     const hit = st.on.filter((x) => right.includes(x)).length, ok = hit === right.length;
-    st.checks += 1; st.ok = ok; const last = isFin();
+    st.checks += 1; st.ok = ok; const last = isFin(), miss = D.find((d) => !d.correct && st.on.includes(d.id));
     if (last) { ctx.answer({ trackingId: S.tracking[0].id, response: st.on.map((id) => D.findIndex((d) => d.id === id)).sort().map((i) => String.fromCharCode(97 + i)).join(','), result: ok ? 'correct' : 'wrong' }); }
-    ctx.flags.set('st', { ...st }); paint(ok ? 'correct' : last ? 'shown' : 'retry', hit);
+    if (!last) st.on = st.on.filter((x) => right.includes(x));
+    ctx.flags.set('st', { ...st }); if (!last) ctx.secondTry(); paint(ok ? 'correct' : last ? 'shown' : 'retry', hit, miss);
   }, S.whyCheck);
   const f = stage(ctx, 'reportPick', body, { fb: true, dock: check });
+  if (!ctx.revisit && st.checks === 1 && !st.ok) queueMicrotask(() => ctx.secondTry()); // (back in the middle of the second try)
   $$(body, 'button.pk-row').forEach((b) => b.addEventListener('click', () => {
     if (isFin()) return; const id = b.dataset.id;
     if (st.on.includes(id)) st.on = st.on.filter((x) => x !== id); else if (st.on.length < S.pick) st.on = [...st.on, id]; else return;
     ctx.flags.set('st', { ...st }); paint();
   }));
-  function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', hit = 0) {
+  function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', hit = 0, miss = D.find((d) => !d.correct && st.on.includes(d.id))) {
     const fin = isFin(); body.dataset.fin = String(fin);
     $$(body, 'button.pk-row').forEach((b) => { const r = right.includes(b.dataset.id); b.dataset.result = !fin ? '' : r ? 'correct' : st.on.includes(b.dataset.id) ? 'wrong' : 'off'; $(b, '.pk-ok').innerHTML = fin && !r ? I.cross : I.tick; b.setAttribute('aria-pressed', String(st.on.includes(b.dataset.id))); b.setAttribute('aria-disabled', String(fin || (!st.on.includes(b.dataset.id) && st.on.length >= S.pick))); });
     $(body, '.pk-c').textContent = fin ? '' : fmt(S.count, { n: st.on.length, total: S.pick });
     check.disabled = st.on.length !== S.pick; check.hidden = fin;
-    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: `${what === 'shown' ? D.find((d) => !d.correct && st.on.includes(d.id)).off + ' ' : ''}${fmt(S.feedback[what], { n: hit })}` }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: `${what !== 'correct' && miss ? miss.off + ' ' : ''}${fmt(S.feedback[what], { n: hit })}` }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (fin) finish(ctx); else ctx.need(S.need);
   }
   paint();
@@ -394,8 +392,8 @@ export const reportPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) =>
 export const cardBox = base((s, { opt }) => [s.lead, s.from, s.practice[0].q, opt(s.options.map((o) => o.label)), s.box], (ctx) => {
   const S = ctx.screen, C = S.cards;
   const Q = [...S.practice.map((p) => ({ ...p })), { q: S.q, correct: S.options.find((o) => o.correct).id, scored: true }];
-  const st = ctx.revisit ? { k: 3, a: 'language' } : { k: 0, a: '', ...(ctx.flags.get('st') || {}) }; // k: the question (3 = the box is open)
-  let out = null, note = '';
+  const st = ctx.revisit ? { k: 3, a: ctx.flags.get('st')?.a || 'language', lib: false } : { k: 0, a: '', lib: false, ...(ctx.flags.get('st') || {}) }; // k: the question (3 = the box is open)
+  let out = null, note = '', missed = [];
   const save = () => { if (!ctx.revisit) ctx.flags.set('st', { ...st }); };
   const body = h('div', { class: 'u u-box' });
   const f = stage(ctx, 'cardBox', body, { fb: true });
@@ -411,32 +409,38 @@ export const cardBox = base((s, { opt }) => [s.lead, s.from, s.practice[0].q, op
       ctx.answer({ trackingId: S.tracking[0].id, response: String.fromCharCode(97 + i), result: id === q.correct ? 'correct' : 'wrong' });
       st.k = 3; out = q.correct; save(); paint(); return;
     }
-    if (id !== q.correct) { note = id === 'polish' ? q.wrongLast : fmt(q.wrong, { card: C.find((c) => c.id === id).name }); paint(); return; }
-    out = id; note = ''; paint();
+    if (id !== q.correct) { missed.push(id); note = id === 'polish' ? q.wrongLast : fmt(q.wrong, { card: C.find((c) => c.id === id).name }); paint(); return; }
+    out = id; note = ''; missed = []; paint();
   };
   function paint() {
-    const lib = st.k >= Q.length, q = Q[Math.min(st.k, Q.length - 1)];
+    const lib = st.k >= Q.length, q = Q[Math.min(st.k, Q.length - 1)]; ctx.scoreOf(q.scored && !st.lib ? S.tracking[0].id : null); // (only the last question is scored)
     const left = el(`<div class="bx-left"><div class="bx-q"><span>${esc(S.from)}</span><b>${esc(q.q)}</b></div></div>`);
-    if (!lib) left.prepend(el(`<p class="bx-n">${esc(fmt(S.countLine, { n: st.k + 1, total: Q.length }))}<em data-c="${!!q.scored}">${esc(q.scored ? S.counted : S.notCounted)}</em></p>`));
+    if (!st.lib) left.prepend(el(`<p class="bx-n">${esc(fmt(S.countLine, { n: Math.min(st.k + 1, Q.length), total: Q.length }))}</p>`));
+    if (st.lib) {
+      left.replaceChildren(el(`<b class="bx-all">${esc(S.all)}</b>`), h('div', { class: 'bx-tabs', role: 'group', 'aria-label': S.all }, C.map((c) => h('button', { type: 'button', dataset: { id: c.id }, 'aria-pressed': String(c.id === out), onclick: () => { out = c.id; paint(); } }, c.name))));
+      body.replaceChildren(left, card(C.find((c) => c.id === out)));
+      body.dataset.mode = 'open'; ctx.zones.main.querySelector('h1').textContent = S.libTitle; setLead(ctx, S.libLead); finish(ctx); return;
+    }
     if (lib) {
       const ok = st.a === q.correct;
-      left.append(el(`<p class="u-fbline" data-result="${ok ? 'correct' : 'wrong'}"><b>${esc(verdictOf(ctx, ok))}</b> ${esc(ok ? S.feedback.correct : S.feedback.wrong)}</p>`),
-        h('div', { class: 'bx-tabs', role: 'group', 'aria-label': S.all }, C.map((c) => h('button', { type: 'button', dataset: { id: c.id }, 'aria-pressed': String(c.id === out), onclick: () => { out = c.id; paint(); } }, c.name))));
+      left.append(el(`<p class="u-fbline" data-result="${ok ? 'correct' : 'wrong'}"><b>${esc(verdictOf(ctx, ok))}</b> ${esc(ok ? S.feedback.correct : `${fmt(S.chose, { card: C.find((c) => c.id === st.a)?.name || '' })} ${S.feedback.wrong}`)}</p>`),
+        h('button', { type: 'button', class: 'u-btn', dataset: { action: 'library' }, onclick: () => { st.lib = true; save(); paint(); } }, S.openAll));
       body.replaceChildren(left, card(C.find((c) => c.id === out)));
-      body.dataset.mode = 'open'; setLead(ctx, S.keyLine); finish(ctx); return;
+      body.dataset.mode = 'open'; setLead(ctx, S.endLead); finish(ctx); return;
     }
+    setLead(ctx, S.lead);
     if (out) {
       left.append(el(`<p class="u-fbline" data-result="correct"><b>${esc(S.rightCard)}.</b> ${esc(q.right)}</p>`), h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'nextQ' }, onclick: () => { st.k += 1; out = null; note = ''; save(); paint(); } }, S.next));
       body.replaceChildren(left, card(C.find((c) => c.id === out))); body.dataset.mode = 'open'; ctx.need(S.need); return;
     }
     if (note) left.append(el(`<p class="u-fbline" data-result="wrong">${esc(note)}</p>`));
-    const box = el(`<div class="bx"><div class="bx-back"></div>${[...C].reverse().map((c) => `<div class="bx-card" data-i="${C.indexOf(c)}"><button type="button" data-id="${c.id}">${esc(c.name)}</button></div>`).join('')}<div class="bx-front"><b>${esc(S.box)}</b></div></div>`);
+    const box = el(`<div class="bx"><div class="bx-back"></div>${[...C].reverse().map((c) => `<div class="bx-card" data-i="${C.indexOf(c)}"><button type="button" data-id="${c.id}" ${missed.includes(c.id) ? 'disabled' : ''}>${esc(c.name)}</button></div>`).join('')}<div class="bx-front"><b>${esc(S.box)}</b></div></div>`);
     $$(box, '.bx-card button').forEach((b) => b.addEventListener('click', () => draw(b.dataset.id)));
     body.replaceChildren(left, box); body.dataset.mode = 'box'; ctx.need(S.need);
   }
   if (st.k >= Q.length) out = Q[2].correct;
   paint();
-  if (!st.k && !out) point(ctx, () => $(body, '.bx-card[data-i="3"] button'));
+  if (!st.k && !out) point(ctx, () => $(body, '.bx-card[data-i="3"] button'), false);
 });
 
 /* ---------------------------------------------------------------- D1 driftApp ----------------------------------------- */
@@ -450,10 +454,10 @@ export const driftApp = base((s) => [s.lead, s.views[0].title, s.views[0].hit, s
   const go = () => {
     const k = T.length, v = V[k];
     const acts = `<div class="dr-act">${v.id === 'upd' ? b(v, v.hit, true) + v.others.map((t) => b(v, t)).join('') : v.id === 'sub' ? b(v, v.hit, true) + v.others.map((t) => b(v, t)).join('') : v.others.map((t) => b(v, t)).join('') + b(v, v.hit, true)}</div>`;
-    body.replaceChildren(el(`<div><div class="dr-form" data-v="${v.id}" ${v.lang ? `lang="${v.lang}"` : ''}><b class="rt-h">${esc(v.title)}</b>${v.f.map(([l, t], i) => field(l, t, '', i ? '' : 'wide')).join('')}${acts}</div><div class="dr-foot"><b>${esc(fmt(S.count, { n: k + 1, total: V.length }))}</b><span aria-live="polite"></span></div></div>`));
+    body.replaceChildren(el(`<div><div class="dr-form" data-v="${v.id}" ${v.lang ? `lang="${v.lang}"` : ''}><b class="rt-h">${esc(v.title)}</b>${v.f.map(([l, t], i) => field(l, t, '', i ? '' : 'wide')).join('')}${acts}</div><div class="dr-foot"><b>${esc(fmt(S.count, { n: k + 1, total: V.length }))}</b><span aria-live="polite">${k ? esc(fmt(S.good, { n: k })) : ''}</span></div></div>`));
     t0 = performance.now(); ctx.need(S.need);
     $$(body, '.dr-b').forEach((x) => x.addEventListener('click', () => {
-      if (x.dataset.hit !== 'true') { $(body, '.dr-foot span').textContent = S.wrong; return; }
+      if (x.dataset.hit !== 'true') { $$(body, '.dr-b').forEach((y) => { delete y.dataset.no; }); x.dataset.no = 'true'; $(body, '.dr-foot span').textContent = S.wrong; return; }
       T.push(Math.max(.1, (performance.now() - t0) / 1000)); ctx.flags.set('t', T); if (T.length < V.length) go(); else end();
     }));
   };
@@ -507,7 +511,7 @@ export const wordsApp = base((s) => [s.lead, s.spots.map((x) => x.was)], (ctx) =
   const ours = $(body, '.wd-ours');
   const hide = () => { ours.hidden = true; delete $(body, '.wd').dataset.ours; };
   const count = () => Object.keys(mine).filter((k) => mine[k]).length;
-  const state = () => { if (count() >= S.min || ctx.revisit) finish(ctx); else ctx.need(S.need); };
+  const state = () => { if (count()) setLead(ctx, count() < S.min ? S.oneLead : fmt(S.doneLead, { n: count() })); if (count() >= S.min || ctx.revisit) finish(ctx); else ctx.need(S.need); };
   const paint = (id) => {
     const box = $(body, `.wd-spot[data-id="${id}"]`), t = mine[id];
     box.dataset.mine = String(!!t); delete box.dataset.edit;
@@ -515,7 +519,7 @@ export const wordsApp = base((s) => [s.lead, s.spots.map((x) => x.was)], (ctx) =
   };
   const edit = (id) => {
     if (open && open !== id) paint(open);
-    open = id; hide();
+    open = id; hide(); setLead(ctx, fmt(S.editLead, { was: by[id].was }));
     const box = $(body, `.wd-spot[data-id="${id}"]`), ta = h('textarea', { rows: id === 'sub' ? '1' : '2', maxlength: id === 'sub' ? '24' : '110', placeholder: S.hintIn, 'aria-label': by[id].was });
     ta.value = mine[id] || '';
     const go = h('button', { type: 'button', class: 'u-btn u-main wd-go', disabled: ta.value.trim().length < 4, onclick: () => compare(id, ta.value.trim()) }, S.compare);
@@ -527,7 +531,7 @@ export const wordsApp = base((s) => [s.lead, s.spots.map((x) => x.was)], (ctx) =
     mine[id] = t; ctx.flags.set('mine', { ...mine }); paint(id); open = null;
     ours.dataset.over = by[id].side === 'left' ? 'right' : 'left'; ours.hidden = false; $(body, '.wd').dataset.ours = ours.dataset.over;
     ours.replaceChildren(h('b', { class: 'wd-t' }, S.ours), ...by[id].p.map(([k, x]) => h('p', { dataset: { k } }, h('span', {}, x), h('small', {}, S.parts[k]))),
-      h('button', { type: 'button', class: 'u-btn', dataset: { action: 'closeOurs' }, onclick: () => { hide(); $(body, `.wd-spot[data-id="${id}"] button`)?.focus(); } }, S.close));
+      h('button', { type: 'button', class: 'u-btn', dataset: { action: 'closeOurs' }, onclick: () => { hide(); if (count() < S.min) setLead(ctx, S.nextLead); $(body, `.wd-spot[data-id="${id}"] button`)?.focus(); } }, count() < S.min ? S.closeMore : S.close));
     state();
   };
   S.spots.forEach((x) => paint(x.id));
@@ -539,13 +543,14 @@ export const wordsApp = base((s) => [s.lead, s.spots.map((x) => x.was)], (ctx) =
 export const promptBox = base((s) => [s.lead, s.mine, s.box, s.fill, s.add, s.example], (ctx) => {
   const S = ctx.screen, N = ctx.content.note;
   const every = findingsOf(ctx), own = chosenOf(ctx);
-  let F = own.length ? own.map(partsOf) : S.findings, K = F.map((_, i) => i);
+  let cur = own, F = own.length ? own.map(partsOf) : S.findings, K = F.map((_, i) => i);
   const get = (i) => ctx.store.get(N.requestKeys[i]) || '';
   let now = K.find((i) => !get(i)) ?? -1, note = '', ex = false, warned = '';
-  const parts = () => `<div class="rq-left"><b class="rq-t">${esc(F === S.findings ? S.fallback : S.mine)}</b><div class="rq-cards"></div></div><div class="rq-box"><header>${esc(S.box)}</header><ol class="rq-lines"></ol><div class="rq-in"></div></div>`;
+  const parts = () => `<div class="rq-left"><b class="rq-t">${esc(F === S.findings ? S.fallback : S.mine)}</b><div class="rq-cards"></div>${every.length > 3 && !isDemo(ctx) ? `<button type="button" class="u-link" data-action="again">${esc(S.again)}</button>` : ''}</div><div class="rq-box"><header>${esc(S.box)}</header><ol class="rq-lines"></ol><div class="rq-in"></div></div>`;
   const body = el(`<div class="u u-req">${parts()}</div>`);
   stage(ctx, 'promptBox', body);
   const paint = (focus = false) => {
+    const re = $(body, '[data-action="again"]'); if (re) re.onclick = () => choose();
     $(body, '.rq-cards').replaceChildren(...F.map((f, i) => h('button', { type: 'button', class: 'rq-card', 'aria-pressed': String(i === now), dataset: { done: String(!!get(i)) }, onclick: () => { now = i; note = ''; ex = false; paint(true); } },
       el(`<i>${get(i) ? I.tick : i + 1}</i>`), h('span', {}, h('b', {}, f.what), f.where ? h('small', {}, f.where) : null))));
     $(body, '.rq-lines').replaceChildren(...F.map((_, i) => { const li = h('li', { dataset: { on: String(!!get(i)), now: String(i === now) } }, h('i', {}, String(i + 1)), h('span', {})); $(li, 'span').textContent = get(i); return li; }));
@@ -553,8 +558,8 @@ export const promptBox = base((s) => [s.lead, s.mine, s.box, s.fill, s.add, s.ex
     if (now < 0) { box.replaceChildren(h('p', { class: 'u-key' }, S.done)); finish(ctx); return; }
     const ta = h('textarea', { rows: '2', maxlength: String(S.max), placeholder: S.placeholder, 'aria-label': S.fill }); ta.value = warned || get(now);
     const add = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'add' }, disabled: ta.value.trim().length < 8, onclick: () => {
-      const t = ta.value.trim(), vague = t.split(/\s+/).length < 5 || (/\b(better|nicer|improve|modern|cleaner|friendlier|prettier)\b/i.test(t) && !/\b(show|say|keep|put|move|mark|open|when|if)\b/i.test(t));
-      if (vague && note !== S.vague) { note = S.vague; warned = t; paint(true); return; }
+      const t = ta.value.trim(), vague = (/^[\x20-\x7e]*$/.test(t) && t.split(/\s+/).length < 4 && t.length < 24) || (/\b(better|nicer|improve|modern|cleaner|friendlier|prettier)\b/i.test(t) && !/\b(show|say|keep|put|move|mark|open|when|if|add|remove|change|replace|display|hide|warn|tell|after|before)\b/i.test(t));
+      if (vague) { note = S.vague; warned = t; ex = false; paint(true); return; }
       ctx.store.set(N.requestKeys[now], t); note = ''; warned = ''; ex = false; now = K.find((i) => !get(i)) ?? -1; paint(true);
     } }, get(now) ? S.update : S.add);
     ta.addEventListener('input', () => { add.disabled = ta.value.trim().length < 8; if (warned) warned = ta.value; });
@@ -565,17 +570,21 @@ export const promptBox = base((s) => [s.lead, s.mine, s.box, s.fill, s.add, s.ex
   };
   const exampleFor = (f) => { const i = S.findings.findIndex((x) => x.what === f.what); return i >= 0 ? S.examples[i] : `${S.exampleFrom} ${S.examples[now] || S.examples[0]}`; };
   // more than three findings: first the learner's own choice of three
+  const title = (t) => { ctx.zones.main.querySelector('h1').textContent = t; };
+  const restOf = (fix) => every.filter((t) => !fix.includes(t)).slice(0, 3);
+  // a new choice keeps every request and every reason with its own finding
+  const rekey = (keys, was, is) => { const by = Object.fromEntries(was.map((t, i) => [t, ctx.store.get(keys[i]) || ''])); keys.forEach((k, i) => ctx.store.set(k, by[is[i]] || '')); };
   const choose = () => {
-    let on = [];
-    const go = h('button', { type: 'button', class: 'u-btn u-main', disabled: true, dataset: { action: 'choose' }, onclick: () => { const mine = every.filter((t) => on.includes(t)); ctx.store.set(N.pickKey, mine.join('\n')); F = mine.map(partsOf); K = F.map((_, i) => i); now = K.find((i) => !get(i)) ?? -1; delete body.dataset.pick; body.innerHTML = parts(); setLead(ctx, S.lead); paint(true); } }, S.pickGo);
+    let on = [...cur];
+    const go = h('button', { type: 'button', class: 'u-btn u-main', disabled: true, dataset: { action: 'choose' }, onclick: () => { const mine = every.filter((t) => on.includes(t)); ctx.store.set(N.pickKey, mine.join('\n')); if (cur.length) { rekey(N.requestKeys, cur, mine); rekey(N.leftKeys, restOf(cur), restOf(mine)); } cur = mine; note = ''; warned = ''; ex = false; title(S.askTitle); F = mine.map(partsOf); K = F.map((_, i) => i); now = K.find((i) => !get(i)) ?? -1; delete body.dataset.pick; body.innerHTML = parts(); setLead(ctx, S.lead); paint(true); } }, S.pickGo);
     const count = h('span', { class: 'rq-count', 'aria-live': 'polite' }, fmt(S.pickCount, { n: 0 }));
     const cards = every.map((t) => { const f = partsOf(t), b = h('button', { type: 'button', class: 'rq-card rq-pick', 'aria-pressed': 'false', onclick: () => { on = on.includes(t) ? on.filter((x) => x !== t) : on.length < 3 ? [...on, t] : on; sync(); } }, h('i', {}), h('span', {}, h('b', {}, f.what), f.where ? h('small', {}, f.where) : null)); return b; });
     const sync = () => { cards.forEach((b, i) => { const at = on.indexOf(every[i]); b.setAttribute('aria-pressed', String(at >= 0)); b.setAttribute('aria-disabled', String(at < 0 && on.length >= 3)); $(b, 'i').innerHTML = at >= 0 ? I.tick : ''; }); count.textContent = fmt(S.pickCount, { n: on.length }); go.disabled = on.length !== 3; };
     body.dataset.pick = 'true'; body.replaceChildren(h('div', { class: 'rq-all' }, cards), h('div', { class: 'rq-go' }, go, count));
-    setLead(ctx, S.pickLead); ctx.need(S.pickNeed);
+    title(S.instruction); setLead(ctx, S.pickLead); sync(); ctx.need(S.pickNeed);
   };
   if (ctx.revisit) now = -1;
-  if (every.length > 3 && !own.length) choose(); else paint();
+  if (every.length > 3 && !own.length) choose(); else { title(S.askTitle); paint(); if (!K.some(get)) point(ctx, () => $(body, '.rq-in textarea')); }
 });
 
 /* ================================================================ the rest of the lesson (24 Dec 2026) =============== */
@@ -587,12 +596,15 @@ const cell = (ctx, key, label, ph, on, { max = 140, rows = 2 } = {}) => {
   e.addEventListener('input', () => { ctx.store.set(key, e.value); on(); });
   return e;
 };
+// one way through a screen (Noy, 27 Dec 2026): the example learner finds the screen filled in, the learner with a tool of their own only writes
+const isDemo = (ctx) => typed(ctx, ctx.content.note.toolKey) === ctx.content.note.exampleTool;
+const seed = (ctx, key, text) => { const t = typed(ctx, key); if (isDemo(ctx)) { if (!t && text) ctx.store.set(key, text); } else if (t && t === text) ctx.store.set(key, ''); };
 const fillIn = (ctx, trackingId, text) => { if (trackingId && !ctx.revisit) ctx.answer({ trackingId, response: text.slice(0, 250), result: 'neutral' }); };
 const copyTo = (b, text, S) => { const was = b.textContent, ok = () => { b.textContent = S.copied; setTimeout(() => { if (b.isConnected) b.textContent = was; }, 2500); }; navigator.clipboard?.writeText(text).then(ok, ok) ?? ok(); };
 // every finding of the note, in order: the audit's rows first (they carry a severity), then the six situations
 const partsOf = (t) => { const m = /^(.*) \((.*)\)$/.exec(t); return m ? { what: m[1], where: m[2] } : { what: t, where: '' }; };
 // the findings the learner fixes: all of them up to three, otherwise the three chosen on F1
-const chosenOf = (ctx) => { const all = findingsOf(ctx); if (all.length <= 3) return all; const on = typed(ctx, ctx.content.note.pickKey).split('\n').filter((t) => all.includes(t)); return on.length === 3 ? on : ctx.revisit ? all.slice(0, 3) : []; };
+const chosenOf = (ctx) => { const all = findingsOf(ctx); if (all.length <= 3) return all; if (isDemo(ctx)) return all.slice(0, 3); const on = typed(ctx, ctx.content.note.pickKey).split('\n').filter((t) => all.includes(t)); return on.length === 3 ? on : ctx.revisit ? all.slice(0, 3) : []; };
 const findingsOf = (ctx) => { const N = ctx.content.note; return [...N.auditKeys, ...N.findingKeys].map((k) => typed(ctx, k)).filter(Boolean); };
 
 /* ---------------------------------------------------------------- O4 noteParts: the empty note, its three parts -------- */
@@ -607,42 +619,45 @@ export const noteParts = base((s) => [s.lead, s.parts.map((p) => [p.name, p.text
 });
 
 /* ---------------------------------------------------------------- O5 toolPick: my own build, or the example ------------- */
-export const toolPick = base((s, { opt }) => [s.lead, s.own.title, s.example.title, opt([s.own.tool, s.own.flow, s.example.text])], (ctx) => {
-  const S = ctx.screen, N = ctx.content.note, [K, F] = [N.toolKey, N.flowKey];
-  let which = ctx.flags.get('which') || '', open = which === 'own';
-  const go = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'own' }, onclick: () => choose('own') }, S.own.go);
-  const sync = () => { go.disabled = a.value.trim().length < 2 || b.value.trim().length < 8; go.textContent = go.disabled ? S.own.locked : which === 'own' ? S.chosen : S.own.go; };
-  const a = cell(ctx, K, S.own.tool, S.own.toolPh, sync, { max: 60, rows: 1 }), b = cell(ctx, F, S.own.flow, S.own.flowPh, sync, { max: 140 });
-  const ex = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'example' }, onclick: () => choose('example') }, S.example.go);
-  const first = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'openOwn' }, onclick: () => { open = true; paint(); a.focus(); } }, S.own.openGo);
-  const fields = h('div', { class: 'tp-in' }, h('label', { class: 'nt-l' }, S.own.tool), a, h('label', { class: 'nt-l' }, S.own.flow), b);
-  const own = h('section', { class: 'tp-card', dataset: { k: 'own' } }, h('span', { class: 'tp-i', 'aria-hidden': 'true' }, icon('wrench', { size: 52 })), h('b', { class: 'tp-t' }, S.own.title), h('p', {}, S.own.text), fields, first, go);
-  const demo = h('section', { class: 'tp-card', dataset: { k: 'example' } }, el(`<span class="tp-i" aria-hidden="true">${I.logo}</span>`), h('b', { class: 'tp-t' }, S.example.title), h('p', {}, S.example.text), ex);
-  stage(ctx, 'toolPick', h('div', { class: 'u u-tool' }, own, demo));
+export const toolPick = base((s, { opt }) => [s.lead, s.own.title, s.example.title, opt([s.own.tool, s.own.flow, s.own.text, s.example.text])], (ctx) => {
+  const S = ctx.screen, N = ctx.content.note, K = [N.toolKey, N.flowKey];
+  let which = ctx.flags.get('which') || '';
+  const ready = () => typed(ctx, K[0]).length > 1 && typed(ctx, K[1]).length > 7;
+  const send = () => S.tracking.forEach((t, i) => { if (typed(ctx, K[i])) fillIn(ctx, t.id, typed(ctx, K[i])); });
+  const ins = [cell(ctx, K[0], S.own.tool, S.own.toolPh, () => state(), { max: 60, rows: 1 }), cell(ctx, K[1], S.own.flow, S.own.flowPh, () => state(), { max: 140, rows: 1 })];
+  ins.forEach((e) => e.addEventListener('change', send));
+  const card = (k, o, art, act) => h('button', { type: 'button', class: 'tp-card', role: 'radio', dataset: { k, action: act }, onclick: () => choose(k) }, h('i', { class: 'tp-dot', 'aria-hidden': 'true' }), h('span', {}, h('b', { class: 'tp-t' }, o.title), h('span', { class: 'tp-x' }, o.text)), art);
+  const cards = [card('own', S.own, h('span', { class: 'tp-i', 'aria-hidden': 'true' }, icon('wrench', { size: 52 })), 'openOwn'), card('example', S.example, el(`<span class="tp-i" aria-hidden="true">${I.logo}</span>`), 'example')];
+  const fields = h('div', { class: 'tp-in' }, h('label', {}, h('b', {}, S.own.tool), ins[0]), h('label', {}, h('b', {}, S.own.flow), ins[1]));
+  const note = h('p', { class: 'tp-note' }, S.example.note);
+  stage(ctx, 'toolPick', h('div', { class: 'u u-tool' }, h('div', { class: 'tp-two', role: 'radiogroup', 'aria-label': S.instruction }, cards), fields, note));
   function choose(w) {
+    if (which === w) return;
     which = w; ctx.flags.set('which', w);
-    if (w === 'example') { open = false; ctx.store.set(K, S.example.tool); ctx.store.set(F, S.example.flow); a.value = ''; b.value = ''; }
-    S.tracking.forEach((t, i) => fillIn(ctx, t.id, typed(ctx, i ? F : K))); paint();
+    const v = w === 'example' ? [S.example.tool, S.example.flow] : ['', ''];
+    K.forEach((k, i) => { ctx.store.set(k, v[i]); ins[i].value = v[i]; });
+    if (w === 'example') send();
+    paint(); if (w === 'own') ins[0].focus();
   }
+  const state = () => { if ((which && ready()) || ctx.revisit) finish(ctx); else ctx.need(which ? S.needOwn : S.need); };
   const paint = () => {
-    [own, demo].forEach((c) => { c.dataset.on = String(c.dataset.k === which); });
-    ex.textContent = which === 'example' ? S.chosen : S.example.go; fields.hidden = !open; first.hidden = open; go.hidden = !open; own.dataset.open = String(open);
-    sync(); if (which === 'example') { a.value = ''; b.value = ''; go.disabled = true; }
-    if (which || ctx.revisit) finish(ctx); else ctx.need(S.need);
+    cards.forEach((c) => c.setAttribute('aria-checked', String(c.dataset.k === which))); fields.hidden = which !== 'own'; note.hidden = which !== 'example';
+    setLead(ctx, which === 'own' ? S.own.lead : which ? S.example.lead : S.lead); state();
   };
   paint();
 });
 
 /* ---------------------------------------------------------------- B3 fourAsk: four questions before a pixel ------------ */
-export const fourAsk = base((s) => [s.lead, s.fields.map((f) => f.label), s.foot], (ctx) => {
+export const fourAsk = base((s) => [s.lead, s.fields.map((f) => f.label)], (ctx) => {
   const S = ctx.screen;
+  S.fields.forEach((f) => seed(ctx, f.store, f.example));
   const all = () => S.fields.every((f) => typed(ctx, f.store).length > 3);
-  const ins = S.fields.map((f) => cell(ctx, f.store, f.label, f.placeholder, () => paint(), { max: 120 }));
+  const ins = S.fields.map((f) => cell(ctx, f.store, f.label, `${S.eg} ${f.example}`, () => paint(), { max: 120 }));
   ins.forEach((e, i) => e.addEventListener('change', () => { if (e.value.trim()) fillIn(ctx, S.fields[i].trackingId, e.value.trim()); }));
-  const ex = h('button', { type: 'button', class: 'u-btn', dataset: { action: 'example' }, onclick: () => { S.fields.forEach((f, i) => { if (!typed(ctx, f.store)) { ctx.store.set(f.store, f.example); ins[i].value = f.example; fillIn(ctx, f.trackingId, f.example); } }); paint(); } }, S.useExample);
   const cards = S.fields.map((f, i) => h('section', { class: 'fa-card' }, h('span', { class: 'fa-i', 'aria-hidden': 'true' }, icon(f.icon, { size: 26 })), h('b', {}, f.label), ins[i]));
-  stage(ctx, 'fourAsk', h('div', { class: 'u u-four' }, h('div', { class: 'fa-grid' }, cards), h('div', { class: 'fa-foot' }, ex, h('p', {}, S.foot))));
-  const paint = () => { cards.forEach((c, i) => { c.dataset.on = String(typed(ctx, S.fields[i].store).length > 3); }); ex.disabled = all(); if (all() || ctx.revisit) finish(ctx); else ctx.need(S.need); };
+  stage(ctx, 'fourAsk', h('div', { class: 'u u-four' }, h('div', { class: 'fa-grid' }, cards)));
+  const paint = () => { cards.forEach((c, i) => { c.dataset.on = String(typed(ctx, S.fields[i].store).length > 3); }); if (all() || ctx.revisit) finish(ctx); else ctx.need(S.need); };
+  if (isDemo(ctx)) setLead(ctx, S.exampleLead);
   paint(); if (!all()) point(ctx, () => ins[0]);
 });
 
@@ -655,19 +670,21 @@ export const auditRun = base((s) => [s.lead, s.steps, s.reportLabel], (ctx) => {
   const saveRow = (i, r) => { ctx.store.set(N.auditKeys[i], r.what.trim() ? `${r.what.trim()}${r.where.trim() ? ` (${r.where.trim()})` : ''}` : ''); ctx.store.set(N.severityKeys[i], r.sev); };
   const rowOf = (i) => { const t = ctx.store.get(N.auditKeys[i]) || '', m = /^(.*) \((.*)\)$/.exec(t); return { what: m ? m[1] : t, where: m ? m[2] : '', sev: ctx.store.get(N.severityKeys[i]) || '' }; };
   const go = (n) => { part = n; ctx.flags.set('part', n); paint(); };
-  const demo = typed(ctx, N.toolKey) === N.exampleTool, reportText = () => S.example.map((r, i) => `${i + 1}. ${r.what} (${r.where}, ${r.sev.toLowerCase()})`).join('\n');
+  const demo = isDemo(ctx), reportText = () => S.example.map((r, i) => `${i + 1}. ${r.what} (${r.where}, ${r.sev.toLowerCase()})`).join('\n');
+  seed(ctx, N.reportKey, reportText());
+  const given = () => typed(ctx, N.reportKey) === reportText(); // the example report brings its three rows with it
   function one() {
     const copy = h('button', { type: 'button', class: 'u-btn', dataset: { action: 'copy' }, onclick: () => copyTo(copy, prompt.join('\n\n'), S) }, S.copy);
     const next = h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'rows' }, onclick: () => { fillIn(ctx, S.tracking[0].id, typed(ctx, N.reportKey)); go(2); } }, S.toRows);
     const paste = cell(ctx, N.reportKey, S.reportLabel, S.reportPh, () => { next.disabled = typed(ctx, N.reportKey).length < 20; }, { max: 4000, rows: 6 });
     next.disabled = typed(ctx, N.reportKey).length < 20;
-    const ex = h('button', { type: 'button', class: 'u-link', dataset: { action: 'example' }, onclick: () => { ctx.store.set(N.reportKey, reportText()); paint(); } }, S.useExample);
-    if (demo && !typed(ctx, N.reportKey)) { ctx.store.set(N.reportKey, reportText()); paste.value = reportText(); next.disabled = false; }
-    body.replaceChildren(h('div', { class: 'u-sheet au-paper' }, h('header', {}, h('b', {}, S.promptTitle), copy), ...prompt.map((p) => h('p', {}, p))),
-      h('div', { class: 'au-do' }, h('ol', { class: 'au-steps' }, S.steps.map((s, i) => h('li', {}, h('i', {}, String(i + 1)), h('span', {}, s)))), h('label', { class: 'nt-l' }, S.reportLabel), paste, h('div', { class: 'au-act' }, next, ex)));
+    const ex = h('button', { type: 'button', class: 'u-link', dataset: { action: 'example' }, onclick: () => { ctx.store.set(N.reportKey, reportText()); go(2); } }, S.useExample);
+    body.replaceChildren(h('div', { class: 'u-sheet au-paper' }, h('header', {}, h('b', {}, S.promptTitle), demo ? null : copy), ...prompt.map((p) => h('p', {}, p))),
+      h('div', { class: 'au-do', dataset: { demo: String(demo) } }, demo ? null : h('ol', { class: 'au-steps' }, S.steps.map((s, i) => h('li', {}, h('i', {}, String(i + 1)), h('span', {}, s)))), h('label', { class: 'nt-l' }, S.reportLabel), paste, h('div', { class: 'au-act' }, next, demo ? null : ex)));
     setLead(ctx, demo ? S.exampleLead : S.lead);
   }
   function two() {
+    if (given()) S.example.filter((r) => r.first).forEach((r, i) => { if (!rowOf(i).what) saveRow(i, demo ? r : { ...r, where: S.exampleTag }); });
     const R = [0, 1, 2].map(rowOf);
     const report = h('div', { class: 'au-report', tabindex: '0', role: 'region', 'aria-label': S.reportLabel }, h('b', {}, S.reportLabel), h('p', {}, typed(ctx, N.reportKey)));
     const rows = R.map((r, i) => {
@@ -675,10 +692,9 @@ export const auditRun = base((s) => [s.lead, s.steps, s.reportLabel], (ctx) => {
       const sev = h('select', { class: 'nt-in au-s', 'aria-label': `${S.sevLabel} ${i + 1}` }, h('option', { value: '' }, S.sevLabel), S.sevs.map((s) => h('option', { value: s }, s))); sev.value = r.sev; sev.addEventListener('change', () => { r.sev = sev.value; saveRow(i, r); state(); });
       return h('li', {}, h('i', {}, String(i + 1)), inp('what', S.whatPh), inp('where', S.wherePh), sev);
     });
-    const ex = h('button', { type: 'button', class: 'u-link', dataset: { action: 'exampleRows' }, onclick: () => { S.example.filter((r) => r.first).forEach((r, i) => { if (!R[i].what) saveRow(i, r); }); paint(); } }, S.useRows);
     const back = h('button', { type: 'button', class: 'u-link', dataset: { action: 'back' }, onclick: () => go(1) }, S.back);
-    body.replaceChildren(report, h('div', { class: 'u-sheet au-rows' }, h('b', { class: 'au-t' }, S.rowsTitle), h('ol', {}, rows), h('div', { class: 'au-act' }, ex, back)));
-    setLead(ctx, S.lead2);
+    body.replaceChildren(report, h('div', { class: 'u-sheet au-rows' }, h('b', { class: 'au-t' }, S.rowsTitle), h('ol', {}, rows), h('div', { class: 'au-act' }, back)));
+    setLead(ctx, given() ? (demo ? S.givenLead : S.givenOwn) : S.lead2);
     const state = () => { if (R.some((r) => r.what.trim().length > 5 && r.sev)) finish(ctx); else ctx.need(S.need2); };
     state();
   }
@@ -689,27 +705,28 @@ export const auditRun = base((s) => [s.lead, s.steps, s.reportLabel], (ctx) => {
 /* ---------------------------------------------------------------- D2 dressApp: four buttons, four variants (scored) ---- */
 export const dressApp = base((s, { opt }) => [s.lead, s.formTitle, opt([s.looks.map((v) => [v.name, v.line]), s.cards.map((b) => b.label)])], (ctx) => {
   const S = ctx.screen, V = S.looks, B = S.cards;
-  const st = ctx.revisit ? { on: Object.fromEntries(B.map((b) => [b.id, b.column])), checks: 1, ok: true } : { on: {}, checks: 0, ok: false, ...(ctx.flags.get('st') || {}) };
+  const st = ctx.revisit && !ctx.flags.get('st') ? { on: Object.fromEntries(B.map((b) => [b.id, b.column])), checks: 1, ok: true } : { on: {}, checks: 0, ok: false, ...(ctx.flags.get('st') || {}) };
   const isFin = () => st.ok || st.checks >= 2;
   let pick = '';
-  const rail = V.map((v) => h('button', { type: 'button', class: 'ds-v', 'aria-pressed': 'false', dataset: { id: v.id }, onclick: () => { if (isFin()) return; pick = pick === v.id ? '' : v.id; paint(); } }, h('span', { class: 'ds-b', dataset: { v: v.id } }, v.name), h('span', { class: 'ds-line' }, v.line)));
+  const rail = V.map((v) => h('button', { type: 'button', class: 'ds-v', 'aria-pressed': 'false', dataset: { id: v.id }, onclick: () => { if (isFin()) return; pick = pick === v.id ? '' : v.id; setLead(ctx, S.lead); paint(); } }, h('span', { class: 'ds-b', dataset: { v: v.id } }, v.name), h('span', { class: 'ds-line' }, v.line)));
   const btns = B.map((b) => h('button', { type: 'button', class: 'ds-b ds-slot', dataset: { id: b.id }, onclick: () => {
     if (isFin()) return;
-    if (pick) { Object.keys(st.on).forEach((k) => { if (st.on[k] === pick) delete st.on[k]; }); st.on[b.id] = pick; pick = ''; } else if (st.on[b.id]) delete st.on[b.id]; else return;
+    if (pick) { Object.keys(st.on).forEach((k) => { if (st.on[k] === pick) delete st.on[k]; }); st.on[b.id] = pick; pick = ''; } else if (st.on[b.id]) delete st.on[b.id]; else { setLead(ctx, S.pickFirst); return; }
     ctx.flags.set('st', { ...st }); paint();
   } }, b.label));
   const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => {
     const bad = B.filter((b) => st.on[b.id] !== b.column), n = B.length - bad.length;
     st.checks += 1; st.ok = !bad.length;
-    if (isFin()) { ctx.answer({ trackingId: S.tracking[0].id, response: B.map((b) => `${b.id}.${st.on[b.id]}`).join(','), result: st.ok ? 'correct' : 'wrong' }); B.forEach((b) => { st.on[b.id] = b.column; }); } else bad.forEach((b) => delete st.on[b.id]);
-    ctx.flags.set('st', { ...st, on: { ...st.on } }); paint(st.ok ? 'correct' : isFin() ? 'shown' : 'retry', n);
+    if (isFin()) { ctx.answer({ trackingId: S.tracking[0].id, response: B.map((b) => `${b.id}.${st.on[b.id]}`).join(','), result: st.ok ? 'correct' : 'wrong' }); st.bad = bad.map((b) => b.id); B.forEach((b) => { st.on[b.id] = b.column; }); } else bad.forEach((b) => delete st.on[b.id]);
+    ctx.flags.set('st', { ...st, on: { ...st.on } }); if (!isFin()) ctx.secondTry(); paint(st.ok ? 'correct' : isFin() ? 'shown' : 'retry', n);
   }, S.whyCheck);
   const app = h('div', { class: 'ds-app' }, h('p', { class: 'rt-h' }, S.formTitle), h('p', { class: 'ds-sum' }, S.formText), h('div', { class: 'ds-row' }, btns));
   const f = stage(ctx, 'dressApp', h('div', { class: 'u u-dress' }, h('div', { class: 'ds-rail', role: 'group', 'aria-label': S.railLabel }, rail), app), { fb: true, dock: check });
+  if (!ctx.revisit && st.checks === 1 && !st.ok) queueMicrotask(() => ctx.secondTry()); // (back in the middle of the second try)
   function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', n = 0) {
     const fin = isFin(), used = Object.values(st.on);
     rail.forEach((r) => { r.setAttribute('aria-pressed', String(r.dataset.id === pick)); r.dataset.used = String(used.includes(r.dataset.id)); r.setAttribute('aria-disabled', String(fin)); });
-    btns.forEach((b) => { const v = st.on[b.dataset.id] || ''; b.dataset.v = v; b.dataset.ready = String(!!pick && !fin); b.setAttribute('aria-disabled', String(fin || (!pick && !v))); b.setAttribute('aria-label', `${b.textContent}${v ? `, ${V.find((x) => x.id === v).name}` : ''}`); });
+    btns.forEach((b) => { const v = st.on[b.dataset.id] || ''; b.dataset.v = v; b.dataset.ready = String(!!pick && !fin); if (fin && st.bad?.includes(b.dataset.id)) b.dataset.tag = S.right; b.setAttribute('aria-disabled', String(fin || (!pick && !v))); b.setAttribute('aria-label', `${b.textContent}${v ? `, ${V.find((x) => x.id === v).name}` : ''}`); });
     check.disabled = used.length !== B.length; check.hidden = fin;
     if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: fmt(S.feedback[what], { n }) }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (fin) finish(ctx); else ctx.need(S.need);
@@ -722,7 +739,7 @@ const used0 = (st) => Object.keys(st.on).length;
 /* ---------------------------------------------------------------- E2 turnApp: the Arabic screen, turned too fast (scored) */
 export const turnApp = base((s, { opt }) => [s.lead, opt(s.options.map((o) => o.label))], (ctx) => {
   const S = ctx.screen, D = S.options, T = S.ar, right = D.filter((d) => d.correct).map((d) => d.id);
-  const st = ctx.revisit ? { on: right, checks: 1, ok: true } : { on: [], checks: 0, ok: false, ...(ctx.flags.get('st') || {}) };
+  const st = ctx.revisit && !ctx.flags.get('st') ? { on: right, checks: 1, ok: true } : { on: [], checks: 0, ok: false, ...(ctx.flags.get('st') || {}) };
   const isFin = () => st.ok || st.checks >= 2;
   const ar = (t, c = '') => `<span class="${c}" lang="ar" dir="rtl">${esc(t)}</span>`;
   const spot = (id, html) => `<button type="button" class="tn-s is-${id}" data-id="${id}" aria-pressed="false" aria-label="${esc(D.find((d) => d.id === id).label)}"><span class="tn-in">${html}</span><em class="tn-l">${esc(D.find((d) => d.id === id).label)}</em></button>`;
@@ -736,16 +753,17 @@ export const turnApp = base((s, { opt }) => [s.lead, opt(s.options.map((o) => o.
     st.checks += 1; st.ok = hit === right.length; const fin = isFin(), miss = D.find((d) => !d.correct && st.on.includes(d.id));
     if (fin) ctx.answer({ trackingId: S.tracking[0].id, response: st.on.map((id) => D.findIndex((d) => d.id === id)).sort().map((i) => String.fromCharCode(97 + i)).join(','), result: st.ok ? 'correct' : 'wrong' });
     else st.on = st.on.filter((x) => right.includes(x));
-    ctx.flags.set('st', { ...st }); paint(st.ok ? 'correct' : fin ? 'shown' : 'retry', hit, miss);
+    ctx.flags.set('st', { ...st }); if (!fin) ctx.secondTry(); paint(st.ok ? 'correct' : fin ? 'shown' : 'retry', hit, miss);
   }, S.whyCheck);
   const f = stage(ctx, 'turnApp', body, { fb: true, dock: check });
+  if (!ctx.revisit && st.checks === 1 && !st.ok) queueMicrotask(() => ctx.secondTry()); // (back in the middle of the second try)
   const spots = $$(body, '.tn-s');
   spots.forEach((b) => b.addEventListener('click', () => { if (isFin()) return; const id = b.dataset.id; if (st.on.includes(id)) st.on = st.on.filter((x) => x !== id); else if (st.on.length < right.length) st.on = [...st.on, id]; else return; ctx.flags.set('st', { ...st }); paint(); }));
   function paint(what = isFin() ? (st.ok ? 'correct' : 'shown') : '', n = 0, miss = null) {
     const fin = isFin(); body.dataset.fin = String(fin);
     spots.forEach((b) => { const id = b.dataset.id, on = st.on.includes(id); b.setAttribute('aria-pressed', String(on)); b.dataset.result = !fin ? '' : right.includes(id) ? 'correct' : on ? 'wrong' : 'off'; b.setAttribute('aria-disabled', String(fin || (!on && st.on.length >= right.length))); });
     check.disabled = st.on.length !== right.length; check.hidden = fin;
-    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: what === 'shown' && miss ? miss.off : fmt(S.feedback[what], { n }) }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: what === 'shown' && miss ? miss.off : fmt(S.feedback[what], { n, why: miss?.stay || '' }) }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (fin) finish(ctx); else ctx.need(S.need);
   }
   paint();
@@ -755,7 +773,7 @@ export const turnApp = base((s, { opt }) => [s.lead, opt(s.options.map((o) => o.
 /* ---------------------------------------------------------------- E6 detailList: eight small details ------------------- */
 export const detailList = base((s, { opt }) => [s.lead, s.yes, s.no, opt(s.details.map((d) => d.text))], (ctx) => {
   const S = ctx.screen, key = ctx.content.note.detailKey;
-  const v = [...(ctx.flags.get('v') || [])];
+  const v = [...(ctx.flags.get('v') || (isDemo(ctx) ? S.exampleV : []))];
   const foot = h('p', { class: 'dt-foot', 'aria-live': 'polite' });
   const items = S.details.map(({ text: t, icon: ic }, i) => {
     const mk = (val, label) => h('button', { type: 'button', class: 'dt-b', role: 'radio', 'aria-checked': 'false', dataset: { v: val }, onclick: () => { v[i] = val; ctx.flags.set('v', [...v]); save(); paint(); } }, label);
@@ -769,56 +787,112 @@ export const detailList = base((s, { opt }) => [s.lead, s.yes, s.no, opt(s.detai
     foot.textContent = done < S.details.length ? fmt(S.count, { n: done, total: S.details.length }) : no ? fmt(no === 1 ? S.endOne : S.endMany, { n: no }) : S.endNone;
     if (done === S.details.length || ctx.revisit) finish(ctx); else ctx.need(S.need);
   };
+  if (isDemo(ctx)) { setLead(ctx, S.exampleLead); save(); }
   paint();
 });
 
 /* ---------------------------------------------------------------- F2 noteFinish: what stays, and four sentences -------- */
 export const noteFinish = base((s) => [s.lead, s.leftTitle, s.sentTitle, s.fields.slice(3).map((f) => f.label)], (ctx) => {
-  const S = ctx.screen, N = ctx.content.note, fix = chosenOf(ctx), own = fix.length ? findingsOf(ctx).filter((t) => !fix.includes(t)).slice(0, 3) : [], rest = own.length ? own : S.exampleLeft;
-  const reason = (f) => { const i = S.fields.indexOf(f); return i < 3 ? S.reasons[partsOf(rest[i]).what] || '' : f.example; };
-  const R = S.fields.slice(0, 3), Q = S.fields.slice(3), used = R.slice(0, rest.length);
-  const all = [...used, ...Q];
-  const ins = Object.fromEntries(all.map((f, i) => [f.store, cell(ctx, f.store, i < used.length ? `${S.whyLabel} ${rest[i]}` : f.label, i < used.length ? S.whyPh : f.placeholder, () => paint(), { max: 140, rows: i < used.length ? 1 : 2 })]));
+  const S = ctx.screen, N = ctx.content.note, demo = isDemo(ctx), fix = chosenOf(ctx), own = fix.length ? findingsOf(ctx).filter((t) => !fix.includes(t)).slice(0, 3) : [];
+  const none = !!fix.length && !own.length && !demo, rest = own.length ? own : none ? [] : S.exampleLeft; // everything found gets fixed: nothing to leave
+  const reason = (f) => { const i = S.fields.indexOf(f); return i < 3 ? (rest[i] && S.reasons[partsOf(rest[i]).what]) || (demo ? '' : f.example) : f.example; };
+  const R = S.fields.slice(0, 3), Q = S.fields.slice(3), used = R.slice(0, rest.length), all = [...used, ...Q];
+  all.forEach((f) => seed(ctx, f.store, reason(f)));
+  const ins = Object.fromEntries(all.map((f, i) => [f.store, cell(ctx, f.store, i < used.length ? `${S.whyLabel} ${rest[i]}` : f.label, i < used.length ? S.whyPh : `${S.eg} ${f.example}`, () => paint(), { max: 140, rows: i < used.length ? 1 : 2 })]));
   all.forEach((f) => ins[f.store].addEventListener('change', () => { const t = ins[f.store].value.trim(); if (t) fillIn(ctx, f.trackingId, t); }));
-  const ex = h('button', { type: 'button', class: 'u-link', dataset: { action: 'example' }, onclick: () => { all.forEach((f) => { const t = reason(f); if (t && !typed(ctx, f.store)) { ctx.store.set(f.store, t); ins[f.store].value = t; fillIn(ctx, f.trackingId, t); } }); paint(); } }, S.useExample);
-  const left = h('section', {}, h('b', { class: 'nf-t' }, own.length ? S.leftTitle : S.leftExample), h('ol', { class: 'nf-left' }, rest.slice(0, 3).map((t, i) => h('li', {}, h('span', {}, t), ins[R[i].store]))));
+  const left = h('section', {}, h('b', { class: 'nf-t' }, own.length || none ? S.leftTitle : S.leftExample), none ? h('p', { class: 'nf-none' }, S.leftNone) : h('ol', { class: 'nf-left' }, rest.slice(0, 3).map((t, i) => h('li', {}, h('span', {}, t), ins[R[i].store]))));
   const right = h('section', {}, h('b', { class: 'nf-t' }, S.sentTitle), h('div', { class: 'nf-four' }, Q.map((f) => h('label', {}, h('span', {}, f.label), ins[f.store]))));
-  stage(ctx, 'noteFinish', h('div', { class: 'u u-finish' }, h('div', { class: 'u-sheet nf-paper' }, h('span', { class: 'u-clip' }), left, right), h('div', { class: 'nf-foot' }, ex)));
-  const paint = () => { const ok = used.some((f) => typed(ctx, f.store).length > 5) && Q.every((f) => typed(ctx, f.store).length > 5); if (ok || ctx.revisit) finish(ctx); else ctx.need(S.need); };
-  paint();
+  stage(ctx, 'noteFinish', h('div', { class: 'u u-finish' }, h('div', { class: 'u-sheet nf-paper' }, h('span', { class: 'u-clip' }), left, right)));
+  setLead(ctx, demo ? S.exampleLead : none ? S.noneLead : S.lead);
+  const paint = () => { const ok = (none || used.some((f) => typed(ctx, f.store).length > 5)) && Q.every((f) => typed(ctx, f.store).length > 5); if (ok || ctx.revisit) finish(ctx); else ctx.need(S.need); };
+  paint(); if (!all.some((f) => typed(ctx, f.store))) point(ctx, () => ins[all[0].store]);
 });
 
 /* ---------------------------------------------------------------- F3 coachAsks: the coach takes the partner's seat ----- */
 // after EAI M3 L2 G3 and M4 L3 F2 (COA-07): one button opens the coach here; the same questions stand as a self-check
-export const coachAsks = base((s, { opt }) => [s.lead, s.or, opt(s.rows.map((r) => r.text))], (ctx) => {
+export const coachAsks = base((s, { opt }) => [s.lead, s.coachText, opt(s.rows.map((r) => r.text))], (ctx) => {
   const S = ctx.screen, ans = { ...(ctx.flags.get('ans') || {}) };
-  const ask = h('button', { type: 'button', class: 'ck-btn', dataset: { action: 'coachReview' }, onclick: () => { const l = document.querySelector('.w-coach-launcher'); if (l && l.getAttribute('aria-expanded') !== 'true') l.click(); ctx.flags.set('asked', 1); paint(); } }, h('span', {}, S.button));
+  const ask = h('button', { type: 'button', class: 'u-btn', dataset: { action: 'coachReview' }, onclick: () => { const l = document.querySelector('.w-coach-launcher'); if (l && l.getAttribute('aria-expanded') !== 'true') l.click(); } }, h('span', {}, S.button));
   const rows = S.rows.map((r, i) => {
     const mk = (c, label) => h('button', { type: 'button', class: 'dt-b', role: 'radio', dataset: { v: c }, onclick: () => { ans[r.id] = c; ctx.flags.set('ans', { ...ans }); if (!ctx.revisit) ctx.answer({ trackingId: r.trackingId, response: c === 'yes' ? 'a' : 'b', result: 'neutral' }); paint(); } }, label);
     return h('li', { class: 'dt-row' }, h('span', { id: `ck-${i}` }, r.text), h('span', { class: 'dt-two', role: 'radiogroup', 'aria-labelledby': `ck-${i}` }, mk('yes', S.yes), mk('no', S.no)));
   });
-  stage(ctx, 'coachAsks', h('div', { class: 'u u-coach' }, h('section', { class: 'ck-left' }, h('span', { class: 'ck-face', 'aria-hidden': 'true' }, icon('coach', { size: 92 })), h('b', {}, S.coachTitle), h('p', {}, S.coachText), ask), h('section', { class: 'ck-right' }, h('b', {}, S.or), h('ol', { class: 'dt-list' }, rows))));
+  stage(ctx, 'coachAsks', h('div', { class: 'u u-coach' }, h('section', { class: 'ck-right' }, h('ol', { class: 'dt-list' }, rows)), h('p', { class: 'ck-help' }, h('span', { class: 'ck-face', 'aria-hidden': 'true' }, icon('coach', { size: 48 })), h('span', {}, S.coachText), ask)));
   const paint = () => {
     rows.forEach((li, i) => $$(li, '.dt-b').forEach((b) => b.setAttribute('aria-checked', String(ans[S.rows[i].id] === b.dataset.v))));
-    if (S.rows.every((r) => ans[r.id]) || ctx.flags.get('asked') || ctx.revisit) finish(ctx); else ctx.need(S.need);
+    if (S.rows.every((r) => ans[r.id])) setLead(ctx, S.rows.some((r) => ans[r.id] === 'no') ? S.someNo : S.allYes);
+    if (S.rows.every((r) => ans[r.id]) || ctx.revisit) finish(ctx); else ctx.need(S.need);
   };
-  paint(); if (!ctx.flags.get('asked')) point(ctx, () => ask);
+  paint(); if (!Object.keys(ans).length) point(ctx, () => rows[0].querySelector('.dt-b'), false);
 });
 
 /* ---------------------------------------------------------------- F4 packHome: to the home practice -------------------- */
 export const packHome = base((s, { opt }) => [s.lead, s.steps.map((x) => [x.name, x.text]), opt([s.copyNote, s.copyPolish, s.open])], (ctx) => {
   const S = ctx.screen, N = ctx.content.note, get = (k) => typed(ctx, k);
-  const text = () => [`${N.title}: ${get(N.toolKey)}`, get(N.flowKey), '', `${N.part}:`, ...findingsOf(ctx).map((t, i) => `${i + 1}. ${t}`), '', `${S.t.requests}:`, ...N.requestKeys.map(get).filter(Boolean), '', `${S.t.left}:`, ...N.leftKeys.map(get).filter(Boolean), '', `${S.t.four}:`, ...N.sentenceKeys.map(get).filter(Boolean), get(N.detailKey) ? `\n${S.t.details}: ${get(N.detailKey)}` : ''].join('\n');
-  const a = h('button', { type: 'button', class: 'u-btn', dataset: { action: 'copyNote' }, onclick: () => copyTo(a, text(), S) }, S.copyNote);
+  // the copied note stands under the home practice page's own four headings, every request and reason beside its finding
+  const text = () => {
+    const all = findingsOf(ctx), fix = chosenOf(ctx), rest = all.filter((t) => !fix.includes(t)), left = rest.length || !isDemo(ctx) ? rest : N.exampleLeft;
+    const sev = (t) => { const k = N.auditKeys.findIndex((x) => get(x) === t); return k >= 0 && get(N.severityKeys[k]) ? `, ${get(N.severityKeys[k]).toLowerCase()}` : ''; };
+    const part = (n, t, L) => (L.filter(Boolean).length ? ['', `${n}. ${t}`, ...L.filter(Boolean)] : []);
+    return [`${N.title}: ${get(N.toolKey)}`, get(N.flowKey), ...N.userRows.map((u) => (get(u.key) ? `${u.label} ${get(u.key)}` : '')).filter(Boolean),
+      ...part(1, S.t.report, [get(N.reportKey)]), ...part(2, S.t.requests, fix.map((t, i) => `- ${t}${sev(t)}${get(N.requestKeys[i]) ? `\n  ${S.t.request}: ${get(N.requestKeys[i])}` : ''}`)),
+      ...part(3, S.t.left, left.map((t, i) => `- ${t}${sev(t)}${i < 3 && get(N.leftKeys[i]) ? `: ${get(N.leftKeys[i])}` : ''}`)), ...part(4, S.t.four, N.sentenceKeys.map(get)), ...(get(N.detailKey) ? ['', `${S.t.details}: ${get(N.detailKey)}`] : [])].join('\n');
+  };
+  const a = h('button', { type: 'button', class: 'u-btn', dataset: { action: 'copyNote' }, onclick: () => { copyTo(a, text(), S); ctx.flags.set('c', 1); state(); } }, S.copyNote);
   const b = h('button', { type: 'button', class: 'u-btn', dataset: { action: 'copyPolish' }, onclick: () => copyTo(b, S.polish.join('\n\n'), S) }, S.copyPolish);
-  const open = h('a', { class: 'u-btn u-main ph-open', href: ctx.content.links.homework, target: '_blank', rel: 'noopener noreferrer', dataset: { action: 'open' }, onclick: () => { ctx.flags.set('o', 1); finish(ctx); } }, h('span', {}, S.open), icon('external-link', { size: 20 }), h('span', { class: 'w-sr-only' }, ` (${ctx.ui.newTabNote})`));
+  const open = h('a', { class: 'u-btn u-main ph-open', href: ctx.content.links.homework, target: '_blank', rel: 'noopener noreferrer', dataset: { action: 'open' }, onclick: () => { ctx.flags.set('o', 1); state(); } }, h('span', {}, S.open), icon('external-link', { size: 20 }), h('span', { class: 'w-sr-only' }, ` (${ctx.ui.newTabNote})`));
   stage(ctx, 'packHome', h('div', { class: 'u u-pack' }, h('ol', { class: 'pa-steps' }, S.steps.map((x) => h('li', {}, h('span', { class: 'fa-i', 'aria-hidden': 'true' }, icon(x.icon, { size: 28 })), h('b', {}, x.name), h('p', {}, x.text)))),
     h('div', { class: 'pa-take' }, h('b', {}, S.take), a, b, open), h('p', { class: 'pa-note' }, S.note)));
-  if (ctx.revisit || ctx.flags.get('o')) finish(ctx); else { ctx.need(S.need); point(ctx, () => a); }
+  function state() { const c = ctx.flags.get('c'); if (ctx.revisit || (c && ctx.flags.get('o'))) finish(ctx); else ctx.need(c ? S.needOpen : S.need); }
+  state(); if (!ctx.flags.get('c')) point(ctx, () => a);
 });
 
 /* ---------------------------------------------------------------- F5 cycleLine: the method in five words --------------- */
 export const cycleLine = base((s) => [s.lead, s.steps.map((x) => [x.name, x.text]), s.next], (ctx) => {
-  const S = ctx.screen;
-  stage(ctx, 'cycleLine', h('div', { class: 'u u-cycle' }, h('ol', { class: 'cy-line' }, S.steps.map((x) => h('li', {}, h('span', { class: 'cy-i', 'aria-hidden': 'true' }, icon(x.icon, { size: 44 })), h('b', {}, x.name), h('p', {}, x.text)))), h('p', { class: 'cy-next' }, h('span', {}, S.nextLabel), ' ', h('b', {}, S.next))));
+  const S = ctx.screen, N = ctx.content.note, fix = chosenOf(ctx), all = findingsOf(ctx), demo = !fix.length;
+  // a finding of the audit carries its severity, one of the six situations does not
+  const sevOf = (f) => { const k = N.auditKeys.findIndex((x) => typed(ctx, x) === f); return k >= 0 ? typed(ctx, N.severityKeys[k]) : ''; };
+  const mine = (f) => ({ ...partsOf(f), sev: sevOf(f) });
+  const rest = all.filter((f) => !fix.includes(f)).slice(0, 3);
+  const rows = demo ? S.exampleRows : fix.map((f, k) => ({ ...mine(f), change: typed(ctx, N.requestKeys[k]) }));
+  const left = demo ? S.exampleLeft.slice(0, 1) : (rest.length ? rest.map(mine) : S.exampleLeft).map((r, k) => ({ ...r, change: typed(ctx, N.leftKeys[k]) })).filter((r) => r.change).slice(0, 1);
+  const cell5 = (c, ...x) => h('td', { class: c }, ...x);
+  const two = (x) => h('div', { class: 'cy-2' }, x); // the page shows two lines of a long text; the note keeps it whole
+  const row = (r, on, k) => h('tr', { dataset: { fix: String(on) } }, cell5('cy-p', two(r.what)), cell5('', h('span', {}, r.where), r.sev ? h('b', {}, r.sev) : null), cell5('cy-k', on ? S.fix : S.left), cell5(r.change ? '' : 'cy-none', two(r.change || S.none)), on && !k ? h('td', { class: 'cy-v', rowspan: String(rows.length) }, S.home) : on ? null : cell5('', ''));
+  const head = S.steps.map((x) => h('th', { scope: 'col' }, h('span', { class: 'cy-i', 'aria-hidden': 'true' }, icon(x.icon, { size: 32 })), h('b', {}, x.name), h('span', { class: 'cy-t' }, x.text)));
+  stage(ctx, 'cycleLine', h('div', { class: 'u u-cycle' }, h('table', { class: 'cy-page' }, h('thead', {}, h('tr', {}, head)), h('tbody', {}, rows.map((r, k) => row(r, true, k)), left.map((r) => row(r, false, 0)))), h('p', { class: 'cy-next' }, h('span', {}, S.nextLabel), ' ', h('b', {}, S.next))));
+  if (demo) setLead(ctx, S.exampleLead);
+});
+
+/* ---------------------------------------------------------------- E4 firstDay (scored on the first check) ------------- */
+// the learner writes the empty screen of the film's tool; the new colleague reacts; the right words start the first request
+export const firstDay = base((s, { opt }) => [s.lead, s.before, s.slot, opt(s.options.map((o) => o.label))], (ctx) => {
+  const S = ctx.screen, A = ctx.content.app, D = S.options, right = D.find((o) => o.correct).id;
+  const st = ctx.revisit && !ctx.flags.get('st')?.ok ? { tried: [right], ok: true } : { tried: [], ok: false, ...(ctx.flags.get('st') || {}) };
+  let pick = st.ok ? right : null, seen = st.ok;
+  const body = el(`<div class="u u-first"><div class="fd-opts" role="group" aria-label="${esc(S.instruction)}">${D.map((o) => `<button type="button" class="fd-o" data-id="${o.id}" aria-pressed="false"><i></i><span>${esc(o.label)}</span></button>`).join('')}</div>
+    <div class="fd-app"><header>${I.logo}<b>${esc(A.list)}</b></header><div class="fd-main" aria-live="polite"></div></div>
+    <figure class="fd-man"><img src="${esc(S.person.src)}" alt="${esc(S.person.alt)}"><figcaption aria-live="polite"><small>${esc(S.thinks)}</small><b></b></figcaption></figure></div>`);
+  const main = $(body, '.fd-main'), says = $(body, 'figcaption b'), btns = $$(body, '.fd-o');
+  const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => {
+    if (!pick || st.ok || st.tried.includes(pick)) return;
+    const k = D.findIndex((o) => o.id === pick);
+    if (!st.tried.length) ctx.answer({ trackingId: S.tracking[0].id, response: String.fromCharCode(97 + k), result: D[k].correct ? 'correct' : 'wrong' });
+    st.tried = [...st.tried, pick]; st.ok = !!D[k].correct; seen = true; ctx.flags.set('st', { tried: st.tried, ok: st.ok }); paint();
+    if (st.ok) later(ctx, 1500, first);
+  }, ctx.ui.checkWhy.one || S.need);
+  const f = stage(ctx, 'firstDay', body, { fb: true, dock: check });
+  btns.forEach((b) => b.addEventListener('click', () => { if (st.ok || st.tried.includes(b.dataset.id)) return; pick = b.dataset.id; seen = false; paint(); }));
+  const screen = (o) => { main.innerHTML = !o ? `<p class="fd-slot">${esc(S.slot)}</p>` : `<div class="fd-msg" data-k="${o.id}">${o.id === 'a' ? '<span class="fd-spin" aria-hidden="true"></span>' : I.box}<b>${esc(o.head)}</b><span>${esc(o.line)}</span>${o.correct ? `<em class="rt-btn rt-save is-small">${esc(A.add)}</em>` : ''}</div>`; };
+  const first = () => { main.innerHTML = `<div class="fd-list">${table(A, [{ ...S.first, hot: true }], ['s', 'st'])}</div>`; };
+  function paint() {
+    const o = D.find((x) => x.id === pick);
+    btns.forEach((b) => { const id = b.dataset.id, bad = st.tried.includes(id) && id !== right; b.setAttribute('aria-pressed', String(id === pick)); b.dataset.result = st.ok && id === right ? 'correct' : bad ? 'wrong' : st.ok ? 'off' : ''; b.setAttribute('aria-disabled', String(st.ok || bad)); $(b, 'i').innerHTML = b.dataset.result === 'correct' ? I.tick : bad ? I.cross : ''; });
+    screen(o); says.textContent = seen && o ? o.thought : S.before; body.dataset.mood = !seen ? '' : st.ok ? 'good' : 'lost';
+    check.disabled = !pick || st.tried.includes(pick); check.hidden = st.ok;
+    const late = ctx.revisit && st.tried.length > 1; // back on a question whose first answer, the one that counts, was wrong
+    if (seen && o) f.say({ state: st.ok && !late ? 'correct' : 'wrong', verdict: verdictOf(ctx, st.ok && !late), text: late ? S.lateText : o.feedback }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    if (st.ok) finish(ctx); else ctx.need(S.need);
+  }
+  paint(); if (st.ok) first();
 });

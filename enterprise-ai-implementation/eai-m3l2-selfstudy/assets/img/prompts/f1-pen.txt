@@ -1,0 +1,10 @@
+F1, the pen on the boardroom table: who signs.
+Generated 22 Dec 2026, in the lesson session (the second refresh round, "show, don't write").
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1536 x 864, steps 28, guidance 4.5, seed 52208, randomize off
+Post: none.
+File: assets/img/f1-pen.jpg
+
+Prompt:
+Cinematic photo of a long dark boardroom table in the evening, seen from the seat at its end, an elegant fountain pen lying in the lower left foreground, empty leather chairs along both sides out of focus, city lights through the window, teal and warm amber light. No people, no paper, no text. 35mm, f/2.8, realistic

@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:01.300 --> 00:00:04.880
+A coffee roaster pays for an
+ad, and someone clicks on it.
+
+2
+00:00:05.180 --> 00:00:07.280
+They look at one bag
+of coffee on his site,
+
+3
+00:00:07.740 --> 00:00:10.460
+they think about it, and
+then they close the page.
+
+4
+00:00:11.120 --> 00:00:12.840
+Now the roaster has two questions.
+
+5
+00:00:13.720 --> 00:00:15.360
+How can he reach this person again?
+
+6
+00:00:16.000 --> 00:00:17.380
+And did his ad sell anything?
+
+7
+00:00:18.500 --> 00:00:20.640
+One small piece of code answers both.
+
+8
+00:00:20.640 --> 00:00:22.420
+It is called a pixel.
+
+9
+00:00:27.320 --> 00:00:28.820
+You get the pixel from Facebook,
+
+10
+00:00:28.820 --> 00:00:30.640
+and you put it in your site once.
+
+11
+00:00:31.260 --> 00:00:32.960
+Visitors never see it.
+
+12
+00:00:33.440 --> 00:00:35.460
+But each time someone opens a page,
+
+13
+00:00:35.800 --> 00:00:38.800
+the pixel tells Facebook
+that this person was here.
+
+14
+00:00:39.360 --> 00:00:41.840
+So Facebook keeps a list
+of the people who visited,
+
+15
+00:00:41.840 --> 00:00:44.900
+and the roaster can
+show an ad only to them.
+
+16
+00:00:45.320 --> 00:00:47.040
+This is called remarketing.
+
+17
+00:00:47.420 --> 00:00:49.860
+That evening, when the
+same person opens Facebook,
+
+18
+00:00:50.520 --> 00:00:52.280
+the same coffee is there again.
+
+19
+00:00:52.740 --> 00:00:54.700
+That is the pixel's first job.
+
+20
+00:00:55.060 --> 00:00:56.680
+It brings your visitors back.
+
+21
+00:00:59.480 --> 00:01:01.340
+Only the people who visited his site,
+
+22
+00:01:01.600 --> 00:01:03.740
+because they are the
+only ones on the list.
+
+23
+00:01:04.380 --> 00:01:07.080
+Now this person comes back, and they buy.
+
+24
+00:01:07.700 --> 00:01:10.480
+After they pay, they see one more page,
+
+25
+00:01:10.800 --> 00:01:12.160
+the one that says thank you.
+
+26
+00:01:12.600 --> 00:01:15.920
+Nobody sees that page without
+buying or leaving their details.
+
+27
+00:01:16.740 --> 00:01:17.820
+So each time it opens,
+
+28
+00:01:18.280 --> 00:01:20.180
+the pixel counts one more sale,
+
+29
+00:01:20.720 --> 00:01:23.620
+and it shows which ad the buyer came from.
+
+30
+00:01:26.420 --> 00:01:28.460
+Because everyone sees the home page,
+
+31
+00:01:28.460 --> 00:01:32.060
+and only a buyer or a lead
+reaches the thank-you page.
+
+32
+00:01:32.640 --> 00:01:34.380
+That is the pixel's second job.
+
+33
+00:01:34.940 --> 00:01:36.500
+It tells you which ad sold.
+
+34
+00:01:37.200 --> 00:01:39.020
+So before you pay for your first ad,
+
+35
+00:01:39.420 --> 00:01:41.160
+make sure your site has a pixel.
+
+36
+00:01:41.840 --> 00:01:43.680
+Without it, your visitors leave
+
+37
+00:01:43.680 --> 00:01:45.380
+and you cannot bring them back,
+
+38
+00:01:45.380 --> 00:01:48.320
+and you pay for ads without
+knowing which one works.
+
+39
+00:01:48.900 --> 00:01:52.300
+In Lesson 5, you put a
+pixel on your own site.

@@ -1,11 +1,11 @@
 # eai-m3l1-archive-game · The Archive
 
-Keyboard game for EAI Module 3 Lesson 1 (data classification): the Wawiwa robot pushes 8 documents onto the PUBLIC / INTERNAL / CONFIDENTIAL / RESTRICTED pads (the four levels and definitions of Practical Tool 1, slide 16).
+Game for EAI Module 3 Lesson 1. Version 4, live since 28 Dec 2026 at the same address, so the Rise embed did not change.
 
-Built in Godot 4.7 (web export, no threads, so no special server headers). Do not edit these files by hand: the source is `/Volumes/WawiwaPRO-G40/Wawiwa/GitHub/wawiwa-games/godot-warehouse`; re-export there and copy `exports/web/*` here.
+The student pushes 8 documents onto the four levels with no verdict. Then the AI goes live on those tags: wrong ones leak or lock people out, come back, and are fixed. The Restricted document is "Security diagram", as in `eai-m3l1-archive-game-v2`.
 
-Fixed 16:9 stage. Download about 21.8 MB with gzip (wasm 10.05 MB, data 11.79 MB), measured 30 Nov 2026.
+Plain web page on three.js, no Godot, about 3 MB before gzip. Reading happens only while the game stands still. No coach, chat, PDF or network call inside. Embed at 1000:560.
 
-Touch (30 Nov 2026): on a touch screen, a finger anywhere on the stage places a virtual joystick under it; drag to move the robot, lift to stop. A fullscreen button sits top right where the browser allows it. Keyboard (WASD or arrows) works as before. There is no Slow time button in this game; that is The Implementer's Path.
+Do not edit these files by hand. Source: `wawiwa-games/web-games/archive/` (branch `claude/project-thread-iwd1tv` until it is merged). Build: `python3 web-games/pack.py archive en`, then copy the folder here.
 
-Documents and walls (30 Nov 2026): a document can no longer be left stuck against a wall or a prop. Outside the play field (x beyond 7.4 m, z beyond -7.3 or 6.6) a soft bumper pushes it back, so it slides clear on its own when the robot steps away. No drag button was added.
+Way back to the Godot version: revert the commit that brought version 4 here. Its source is `wawiwa-games/godot-warehouse`.

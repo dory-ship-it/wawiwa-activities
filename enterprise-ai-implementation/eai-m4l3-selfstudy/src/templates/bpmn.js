@@ -14,11 +14,11 @@
 // 74 high from 16, node columns 97.5 apart from 145, step boxes 84 x 42, events r 14, gateway 22.
 // Tracking (label): one matching interaction, by each label's one-character code (SCORM 1.2 matching:
 // "s.a,g.b,e.c"): kit 0.2.0 the FINAL places (two checks); mode "instant" each label's FIRST target.
-import { h, fmt, reducedMotion } from '../util.js?v=f59028a5';
-import { glyph } from '../icons.js?v=f59028a5';
-import { frame } from './stage.js?v=f59028a5';
-import { dragDrop } from '../drag.js?v=f59028a5';
-import { checkButton } from './decision.js?v=f59028a5'; // (kit 0.2.0: Check is back, the two-check flow)
+import { h, fmt, reducedMotion } from '../util.js?v=d2f96a4b';
+import { glyph } from '../icons.js?v=d2f96a4b';
+import { frame } from './stage.js?v=d2f96a4b';
+import { dragDrop } from '../drag.js?v=d2f96a4b';
+import { checkButton } from './decision.js?v=d2f96a4b'; // (kit 0.2.0: Check is back, the two-check flow)
 
 const U = 1.28; // stage px per diagram unit
 const G = { W: 600, H: 254, PAD: 16, LANE: 74, HEAD: 96, X0: 145, PITCH: 97.5, STEP_W: 84, STEP_H: 42, R: 14, GATE: 22 };
@@ -335,8 +335,12 @@ function labelTask(ctx) {
   sync();
   if (ctx.revisit) {
     over = true;
-    screen.labels.forEach((l) => place(l, targets.find((t) => t.id === l.target), 'right'));
-    zones.setFeedback({ state: 'correct', verdict: '', text: ui.feedback.allPlaced });
+    // kit 0.3.33: a label the learner had wrong is dashed, with its why, as after the last Check
+    const a = ctx.firstAnswer?.(trackingId);
+    const sent = a?.result === 'wrong' ? Object.fromEntries(String(a.response || '').split(',').map((x) => x.split('.'))) : {};
+    const missed = screen.labels.filter((l) => sent[l.code] && sent[l.code] !== String(l.target));
+    screen.labels.forEach((l) => place(l, targets.find((t) => t.id === l.target), missed.includes(l) ? 'shown' : 'right'));
+    zones.setFeedback(missed.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: missed[0].feedback.correct } : { state: 'correct', verdict: '', text: ui.feedback.allPlaced });
     ctx.unlockNext({ focus: false });
   }
 }

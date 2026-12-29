@@ -1,0 +1,33 @@
+{
+  "$comment": "EAI M5 L4 self-study (Monitoring & Evaluation of Agent Outputs) on the shared self-study kit.",
+  "kit": "0.3.37",
+  "profile": "eai",
+  "id": "eai-m5l4-selfstudy",
+  "scormId": "eai-m5l4-selfstudy",
+  "code": "M5L4",
+  "content": "content/m5l4.json",
+  "storageKey": "wawiwa.eai.m5l4.selfstudy",
+  "idPrefix": "M5L4_",
+  "port": 8169,
+  "hub": {
+    "course": "eai",
+    "lesson": "m5l4"
+  },
+  "coach": {
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m5l4-coach/",
+    "caseKeys": [
+      "M5L4_S1",
+      "M5L4_S2",
+      "M5L4_A1",
+      "M5L4_A2",
+      "M5L4_A3",
+      "M5L4_A4"
+    ]
+  },
+  "review": {
+    "coachScreen": "O2"
+  },
+  "templates": [
+    "templates/m5l4.js"
+  ]
+}

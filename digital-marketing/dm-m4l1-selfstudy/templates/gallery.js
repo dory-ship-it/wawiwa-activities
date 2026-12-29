@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=a8d5f5e1';
-import { glyph, icon } from '../src/icons.js?v=a8d5f5e1';
-import { dragDrop } from '../src/drag.js?v=a8d5f5e1';
-import { checkButton } from '../src/templates/decision.js?v=a8d5f5e1';
+import { h, fmt } from '../src/util.js?v=8f4c1f3a';
+import { glyph, icon } from '../src/icons.js?v=8f4c1f3a';
+import { dragDrop } from '../src/drag.js?v=8f4c1f3a';
+import { checkButton } from '../src/templates/decision.js?v=8f4c1f3a';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -168,6 +168,7 @@ export const gallery = {
 
     let cur = -1, checks = 0, targets = [], chips = [], dd = null, at = {}, lastDrop = 0;
     const frameOf = (i) => screen.frames[i];
+    const usedOf = () => String(ctx.flags.get('t') || '').padEnd(screen.frames.length, '0');
     function paintRoom() {
       frameBtns.forEach((b, i) => { b.dataset.state = done.has(frameOf(i).id) ? 'done' : 'covered'; });
       dots.forEach((d, i) => { d.dataset.on = String(i < done.size); });
@@ -176,7 +177,7 @@ export const gallery = {
     }
     function showRoom() {
       stopCall(); callSheet?.remove(); callSheet = null; delete closeView.dataset.calling;
-      scene.dataset.view = 'room'; dock.hidden = true; cur = -1;
+      scene.dataset.view = 'room'; dock.hidden = true; cur = -1; ctx.tryIs(0);
       paintRoom();
       const next = frameBtns.find((b) => b.dataset.state !== 'done') || frameBtns[0];
       next.focus({ preventScroll: true });
@@ -250,8 +251,10 @@ export const gallery = {
     function openFrame(i) {
       cur = i; checks = 0; at = {};
       const f = frameOf(i);
+      ctx.tryIs(done.has(f.id) ? Number(usedOf()[i]) || 0 : 1); // (the tries line belongs to the open person)
       scene.dataset.view = 'close';
-      if (done.has(f.id)) { showReveal(f, null); return; }
+      // (coming back: the desk says how the learner's own answers were, from the saved ones)
+      if (done.has(f.id)) { showReveal(f, ctx.revisit && f.answers.every((a) => a.id in rightAt) ? f.answers.every((a) => rightAt[a.id]) : null); return; }
       bigFrame.dataset.lit = 'false';
       if (floor) { openDesk(f); return; }
       mat.replaceChildren(challengeArt(f));
@@ -443,11 +446,12 @@ export const gallery = {
       if (wrong.length && checks < 2) {
         wrong.forEach((a) => delete at[a.id]);
         paintRows(); sync();
-        msg.hidden = false; msg.textContent = screen.retry; say(screen.retry);
+        msg.hidden = false; msg.textContent = screen.retry; say(screen.retry); ctx.tryIs(2);
         rows.find((r) => wrong.includes(r.a))?.seg[0].focus({ preventScroll: true });
         return;
       }
       f.answers.forEach((a) => { rightAt[a.id] = !wrong.includes(a); });
+      ctx.flags.set('t', [...usedOf()].map((x, j) => (j === cur ? String(checks) : x)).join(''));
       showReveal(f, !wrong.length);
     }
     function sync() { check.disabled = cur < 0 || (floor ? Object.keys(at).length < (frameOf(cur)?.answers.length || 3) : chips.some((c) => !c.hidden)); }
@@ -461,11 +465,12 @@ export const gallery = {
       const msg = side.querySelector('.m4-gal-msg');
       if (wrong.length && checks < 2) {
         wrong.forEach((a) => unplace(a.id));
-        msg.hidden = false; msg.textContent = screen.retry; say(screen.retry);
+        msg.hidden = false; msg.textContent = screen.retry; say(screen.retry); ctx.tryIs(2);
         sync(); chips.find((c) => !c.hidden)?.focus({ preventScroll: true });
         return;
       }
       f.answers.forEach((a) => { rightAt[a.id] = !wrong.includes(a); });
+      ctx.flags.set('t', [...usedOf()].map((x, j) => (j === cur ? String(checks) : x)).join(''));
       showReveal(f, !wrong.length);
     }
     function showReveal(f, clean) {
@@ -495,7 +500,7 @@ export const gallery = {
       backBtn.focus({ preventScroll: true });
     }
     if (ctx.revisit) screen.frames.forEach((f) => done.add(f.id));
-    paintRoom();
+    paintRoom(); ctx.tryIs(0);
     return { unmount() { stopCall(); } };
   },
 };

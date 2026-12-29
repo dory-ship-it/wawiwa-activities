@@ -8,11 +8,11 @@
 // Tracking: one neutral fill-in (the pain, trimmed), kept under screen.field.store for later screens and the coach.
 // Content: people { title, items: [{ initials, name, role }], link: { label, href } }, have [{ icon, label, from }],
 // field { label, store, trackingId, maxLength, placeholder }, save (a ui.buttons key), feedback { saved, empty }.
-import { h } from '../src/util.js?v=8d2b1580';
-import { glyph, icon } from '../src/icons.js?v=8d2b1580';
-import { art } from './art.js?v=8d2b1580';
-import { layout, focusHead } from '../src/templates/stage.js?v=8d2b1580';
-import { field } from '../src/templates/input.js?v=8d2b1580';
+import { h } from '../src/util.js?v=f96fb1e0';
+import { glyph, icon } from '../src/icons.js?v=f96fb1e0';
+import { art } from './art.js?v=f96fb1e0';
+import { layout, focusHead } from '../src/templates/stage.js?v=f96fb1e0';
+import { field } from '../src/templates/input.js?v=f96fb1e0';
 
 export const prep = {
   scene: () => 'focus',

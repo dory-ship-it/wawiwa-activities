@@ -184,7 +184,7 @@
 <h1>Information Security &amp; Privacy Readiness Document: Part A</h1>
 <p class="lead">Module 3 · AI Security  ·  Lesson 1  ·  Home practice, on your own</p>
 <p class="goal">Goal: one document that centralizes everything you need to know before moving to the build phase.</p>
-<p class="lead">Part A is the first half of the Module 3A control gate. The build modules do not start without it.</p>
+<p class="lead">Part A is the first half of the Module 3 control gate. The build modules do not start without it.</p>
 <div class="warn">Work on a fictional case, or on your own case at an abstract description level only. No real employee name, ID number, financial figure or contract excerpt. Describe data types generally, for example &#x201C;leave-policy document&#x201D; rather than its contents, and do not upload real files to any AI tool as part of the assignment.</div>
 
 <section class="card" id="card-t1">
@@ -280,7 +280,7 @@
   <ul class="chk">
     <li><label><input type="checkbox" data-sub="0"><span>Every data source from the Module 1 architecture appears in the inventory</span></label></li>
     <li><label><input type="checkbox" data-sub="1"><span>Each source has a classification level with a written explanation</span></label></li>
-    <li><label><input type="checkbox" data-sub="2"><span>Every relevant stakeholder from the full list was checked (even if &#x201C;not relevant to my case&#x201D;)</span></label></li>
+    <li><label><input type="checkbox" data-sub="2"><span>Each of the five people was considered (even if &#x201C;not relevant to my case&#x201D;)</span></label></li>
     <li><label><input type="checkbox" data-sub="3"><span>At least 3 open questions are documented</span></label></li>
     <li><label><input type="checkbox" data-sub="4"><span>The document contains NO real identifying data of employees, customers, vendors or contracts</span></label></li>
     <li><label><input type="checkbox" data-sub="5"><span>The data owner is named for each source (not only the process owner)</span></label></li>
@@ -304,11 +304,11 @@
 </div>
 <script type="text/plain" id="grounding-pack"># Grounding pack — EAI M3 L1 home practice
 
-Built from EAI-M03-L01 Slide Deck V4 (slides 40-41) and the SME content booklet by Guy Rafael Yona,
+Built from EAI-M03-L01 Slide Deck V4 (slides 50-51) and the SME content booklet by Guy Rafael Yona,
 section 11. Slide numbers are the authority. The coach reasons only from what is here; anything else
 is out of scope.
 
-## The deliverable (slide 40)
+## The deliverable (slide 50)
 Information Security and Privacy Readiness Document, Part A. Goal: one document that centralizes
 everything you need to know before moving to the build phase. Six sections: case reminder (3-4
 sentences: problem, users, architecture, Build vs Buy); full data-source inventory (every source
@@ -325,23 +325,23 @@ ten minimum controls are reference reading here rather than something to tick: a
 programme the student has nothing built to check them against, so they read the ten and then write
 which ones their case already answers, which are still open, and who would own each.
 
-## The submission checklist, which is the acceptance standard (slide 41)
+## The submission checklist, which is the acceptance standard (slide 51)
 Every data source from the Module 1 architecture appears in the inventory. Each source has a
 classification level with a written explanation. Every relevant stakeholder from the full list was
 checked, even if the conclusion is "not relevant to my case". At least 3 open questions are
 documented. The document contains NO real identifying data of employees, customers, vendors or
 contracts. The data owner is named for each source, not only the process owner.
 
-## The gate (slide 42)
+## The gate (slide 52)
 All of Module 3A is a control gate before moving into the build modules. Part A is the first half of
-it; Part B is built in Lesson 3A.2 on prompt security. Vibe Coding and Agents start only after the
+it; Part B is built in Lesson 2 on prompt security. Vibe Coding and Agents start only after the
 gate is passed. The document is therefore an entry condition, not a write-up.
 
-## The one sentence the lesson hangs on (slide 5)
+## The one sentence the lesson hangs on (slide 6)
 In enterprise AI, we never assume data is safe to use just because it is reachable. Reachable is a
 technical fact. Permitted is an organizational decision.
 
-## Practical Tool 1 — the four levels (slides 11-16)
+## Practical Tool 1 — the four levels (slides 19-20)
 
 | Level | Definition | Public AI tool? | Approval needed | Controls |
 |---|---|---|---|---|
@@ -350,32 +350,32 @@ technical fact. Permitted is an organizational decision.
 | Confidential | Leak would cause harm | No, not without approval | Data owner + InfoSec / DPO | Access control + logging |
 | Restricted | Critical damage if exposed | No, never | Senior + InfoSec | Strict control + audit |
 
-Slide 16 is the summary table and the slide to photograph. Warnings from the level slides: a
+Slide 20 is the summary table and the slide to photograph. Warnings from the level slides: a
 document that looks like "internal policy only" may actually be Internal rather than Public if it
-was never formally published (slide 12). Most of the HR case sits at Internal (slide 13).
+was never formally published (slide 20). Most of the HR case sits at Internal (slide 20).
 Confidential is tied to the Module 2 examples: the CRM process, finance approvals, specific employee
-data (slide 14). At Restricted, an enterprise AI implementer should not be holding the data at all
-without close oversight (slide 15). The public-tool column of this table is what feeds the
+data (slide 20). At Restricted, an enterprise AI implementer should not be holding the data at all
+without close oversight (slide 20). The public-tool column of this table is what feeds the
 permitted / requires approval / forbidden decision in section 3 of the document.
 
-## What counts as a data source (slide 7)
+## What counts as a data source (slide 8)
 Five types, not one: user input, internal documents, process data, customer/employee data, and the
 model's own output. The question a user typed can contain identifiers. The answer the model returned
 is data too and gets logged somewhere. Every arrow in the Module 1 architecture is a security
-question (slide 8): what is in the request, who authorized the retrieved source, where is the answer
+question (slide 9): what is in the request, who authorized the retrieved source, where is the answer
 logged, who reviews the escalation and where does that record live. A full inventory walks all four
 arrows and lists what each one touches.
 
-## Data owner vs. process owner (slide 24)
+## Data owner vs. process owner (slide 30)
 The business process owner cares about time, service quality and efficiency. The data owner is the
 person formally accountable for a data source and approves that it may be used. They are not always
 the same person. Talking to the process manager in Module 2 was not approval to use the data. The HR
 manager owns the process but not necessarily the data record. The document names a data owner per
 source, as a role, and the submission checklist checks exactly this.
 
-## Practical Tool 2 — the eleven-role stakeholder map (slides 23-29)
+## Practical Tool 2 — the stakeholder map, five people and five questions (slides 30-31)
 The roles that decide: the data owner (may this source be used at all), Information Security / CISO
-(slide 26, the central escalation point, asks what happens if this leaks, must approve a new AI tool
+(slide 31, the central escalation point, asks what happens if this leaks, must approve a new AI tool
 for Internal data and above, expects a vendor security attestation, a data-flow description and an
 access-logging plan), Privacy / DPO (is there a lawful basis to process this data). The process
 owner holds the business need. IT / system owners hold the integration risk. Legal, Procurement and
@@ -384,7 +384,7 @@ them when their data type is in play, and record "not relevant to my case" when 
 document, every role on the list is considered and answered, not only the ones already interviewed
 in Module 2.
 
-## Practical Tool 3 — the ten minimum controls (slide 30)
+## Practical Tool 3 — the ten minimum controls (slide 44)
 Data classification completed for every source. Data owner identified for every source. User roles
 identified. Allowed / forbidden data clearly defined. External tool/vendor use has been checked.
 Human approval points defined. Logging and access recording planned. Model output handling defined.
@@ -394,13 +394,13 @@ never asked to mark or complete them. What is judged is the written answer: at l
 addressed in their own words, a clear split between what the case already answers and what is still
 open, and an owner named by role for each open item. Open items are named rather than removed.
 
-## What must never be uploaded without explicit approval (slide 31)
+## What must never be uploaded without explicit approval (slide 24)
 Personal identifiers. Employee data of any kind. Customer data. Confidential contracts. Financial
 records. Legal documents. Medical information of any kind. Passwords, API keys, tokens. Source code
 and system internals. Anything the learner cannot classify with confidence. If you are not sure it
 is allowed, it does not go up.
 
-## The mistakes to catch (slide 39, plus the Trainer Guide)
+## The mistakes to catch (slide 48, plus the Trainer Guide)
 1. Everything is internal. The whole inventory is labelled Internal because it feels like the safe
    middle. A routine employee question can contain medical information. The written rationale per
    source is what forces the second look.
@@ -413,7 +413,7 @@ is allowed, it does not go up.
    are required.
 
 ## Scope guard
-This lesson is not legal advice (slide 21). It teaches practical awareness of AI-implementation
+This lesson is not legal advice (slide 38). It teaches practical awareness of AI-implementation
 risk. Legal, privacy and security decisions must be approved with the relevant organizational
 stakeholders. The coach does not interpret law, does not name vendors or products, and does not tell
 a student their exposure level is acceptable. It says who to ask instead.
@@ -436,7 +436,7 @@ into any AI tool as part of the assignment.
   "context": "home",
   "language_default": "en",
   "source_doc": "מודול_3A_-_שיעור_1_-_Zero_Trust_ואבטחת_מידע_ארגונית (1).docx, section 11 (home-assignment brief) and the privacy warning in it",
-  "source_deck": "EAI-M03-L01 — Slide Deck V4.pptx (slides 40-41, the brief and its submission checklist; the gate on slide 42, Tool 1 on 11-16, Tool 2 on 23-29, Tool 3 on 30-31)"
+  "source_deck": "EAI-M03-L01 — Slide Deck V4.pptx (slides 50-51, the brief and its submission checklist; the gate on slide 52, Tool 1 on 19-20, Tool 2 on 30-31, Tool 3 on 44)"
  },
  "safety": {
   "pii_forbidden": true,
@@ -452,13 +452,13 @@ into any AI tool as part of the assignment.
  "grounding_ref": "grounding/grounding_pack.md",
  "coach_prompts_ref": "grounding/coach_prompts.md",
  "lesson_map": {
-  "C1": "M3 L1 · The four-level data classification, Practical Tool 1 (slides 11-16; the summary table is slide 16)",
-  "C2": "M3 L1 · Business process owner vs. data owner (slide 24)",
-  "C3": "M3 L1 · The eleven-role stakeholder map, Practical Tool 2 (slides 23-29; Information Security / CISO as the central escalation point is slide 26)",
-  "C4": "M3 L1 · Minimum controls before building, Practical Tool 3 (slide 30) and what must not be uploaded (slide 31)",
-  "C5": "M3 L1 · Every arrow in your architecture is now a security question (slide 8), including the model's own output as a data source (slide 7)",
-  "C6": "M3 L1 · The anchor: reachable is a technical fact, permitted is an organizational decision (slide 5)",
-  "C7": "M3 L1 · The brief and its submission checklist (slides 40-41), and the control gate before the build modules (slide 42)",
+  "C1": "M3 L1 · The four-level data classification, Practical Tool 1 (slides 19-20; the summary table is slide 20)",
+  "C2": "M3 L1 · Business process owner vs. data owner (slide 30)",
+  "C3": "M3 L1 · The stakeholder map, five people and five questions, Practical Tool 2 (slides 30-31; Information Security / CISO as the central escalation point is slide 31)",
+  "C4": "M3 L1 · Minimum controls before building, Practical Tool 3 (slide 44) and what must not be uploaded (slide 24)",
+  "C5": "M3 L1 · Every arrow in your architecture is now a security question (slide 9), including the model's own output as a data source (slide 8)",
+  "C6": "M3 L1 · The anchor: reachable is a technical fact, permitted is an organizational decision (slide 6)",
+  "C7": "M3 L1 · The brief and its submission checklist (slides 50-51), and the control gate before the build modules (slide 52)",
   "C8": "M1 L5 · Your AI architecture and data-flow map, the source of the full inventory",
   "C9": "M2 · Your stakeholder interviews and process mapping, the starting list for Tool 2",
   "C10": "M1 · Your implementation canvas: the problem, the users and the Build vs Buy decision, for the case reminder"
@@ -510,7 +510,7 @@ into any AI tool as part of the assignment.
     "includes at least one non-document source: user input, process data, or the model's own output",
     "each line is a source, described generally rather than named as a real file"
    ],
-   "common_miss": "The class list is pasted in unchanged, and the user's typed question and the model's own answer are still missing (slide 7)."
+   "common_miss": "The class list is pasted in unchanged, and the user's typed question and the model's own answer are still missing (slide 8)."
   },
   "t3_classification": {
    "checks": [
@@ -560,7 +560,7 @@ into any AI tool as part of the assignment.
   },
   {
    "when": "t3 uses fewer than two distinct levels, or every source is Internal",
-   "path": "Re-open the summary table on slide 16 and re-sort the inventory, checking each source for a hidden Confidential element. Write the sentence that proves the level for the two you are least sure about.",
+   "path": "Re-open the summary table on slide 20 and re-sort the inventory, checking each source for a hidden Confidential element. Write the sentence that proves the level for the two you are least sure about.",
    "review": "C1"
   },
   {
@@ -575,7 +575,7 @@ into any AI tool as part of the assignment.
   },
   {
    "when": "t4 does not cover the full role list, or names no InfoSec/CISO or DPO while confidential or personal data appears in t3",
-   "path": "Go through all eleven roles and write 'not relevant to my case' where that is the honest answer, and add the escalation point where it is not. Confidential and above needs the data owner plus InfoSec or the DPO, and the exposure level is not yours to accept.",
+   "path": "Go through all five people and write 'not relevant to my case' where that is the honest answer, and add the escalation point where it is not. Confidential and above needs the data owner plus InfoSec or the DPO, and the exposure level is not yours to accept.",
    "review": "C3"
   },
   {
@@ -590,7 +590,7 @@ into any AI tool as part of the assignment.
   },
   {
    "when": "all six sections pass",
-   "path": "Mark your document against the submission checklist on slide 41 line by line, against what is written rather than what you intended. Then save it: this is the first half of the gate, and Part B follows in Lesson 3A.2.",
+   "path": "Mark your document against the submission checklist on slide 51 line by line, against what is written rather than what you intended. Then save it: this is the first half of the gate, and Part B follows in Lesson 2.",
    "review": "C7"
   }
  ]
@@ -680,7 +680,7 @@ function system(){
    + "Lesson 1 (Zero Trust AI Security Principles and Data Handling), coaching one student who is "
    + "working alone at home on the Information Security and Privacy Readiness Document, Part A.\n"
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so and name who to "
-   + "ask. The submission checklist on slide 41 is the standard: if a section would not pass it, say "
+   + "ask. The submission checklist on slide 51 is the standard: if a section would not pass it, say "
    + "which line fails. Never give legal advice and never say an exposure level is acceptable: that "
    + "is for the data owner, InfoSec and the DPO. Never name a vendor, product or price. If the "
    + "answer contains anything that looks like real data, tell the student to replace it with a "
@@ -692,6 +692,14 @@ function system(){
    + "of the ten addressed in prose, a clear split between what the case already answers and what is "
    + "still open, and an owner named by role for at least one open item. If the student wrote "
    + "nothing, say what a first line would contain and stop.";
+}
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
+function rubricNamed(){
+  var o={}, r=ACT.rubric||{};
+  Object.keys(r).forEach(function(k){ var m=/^(t\d+)_/.exec(k); o[(m&&taskName(m[1]))||k.replace(/_/g,' ')]=r[k]; });
+  return o;
 }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
@@ -742,39 +750,39 @@ function offline(task, v){
   }
   if(task==='t2'){
     var n=lines(t).length;
-    if(n<8) return {verdict:'thin', text:'You have '+n+' source'+(n===1?'':'s')+'. Part A asks for more than the 5-8 of the class practice: walk all four arrows of your Module 1 architecture and add what each one touches. Where to review this: slide 8.'};
-    if(!NONDOC.test(t)) return {verdict:'gap', text:'The inventory is documents only. The user’s typed question and the model’s own answer are data too, and the answer gets logged. Add them as their own lines and classify them. Where to review this: slide 7, the five data types.'};
+    if(n<8) return {verdict:'thin', text:'You have '+n+' source'+(n===1?'':'s')+'. Part A asks for more than the 5-8 of the class practice: walk all four arrows of your Module 1 architecture and add what each one touches. Where to review this: slide 9.'};
+    if(!NONDOC.test(t)) return {verdict:'gap', text:'The inventory is documents only. The user’s typed question and the model’s own answer are data too, and the answer gets logged. Add them as their own lines and classify them. Where to review this: slide 8, the six places where data sits.'};
     return {verdict:'ok', text:'A full inventory that goes beyond documents. Every line here needs a row in the classification table below, including the model output.'};
   }
   if(task==='t3'){
     var found={}; LEVELS.lastIndex=0; while((m=LEVELS.exec(t))) found[m[1].toLowerCase()]=1;
     var k=Object.keys(found).length;
-    if(k===0) return {verdict:'gap', text:'No level names yet. Use the four from the summary table: public, internal, confidential, restricted. Where to review this: slide 16, the slide to photograph.'};
-    if(k===1 && found.internal) return {verdict:'gap', text:'Everything is Internal, which is the most common mistake in this assignment. Check each source for a hidden Confidential element: a routine employee question can contain medical information. Where to review this: slides 13 and 14.'};
-    if(!OWNER.test(t)) return {verdict:'gap', text:'You have levels but no data owner. Name who is formally accountable for each source, as a role, and remember that is not always the person you interviewed in Module 2. The submission checklist checks this line. Where to review this: slide 24.'};
-    if(!/because|since|as it|contains|holds|would|reason|why/i.test(t)) return {verdict:'gap', text:'The labels are there but the written explanation is not. One sentence per source saying why that level, otherwise the classification cannot be defended and the submission checklist fails. Where to review this: slide 16.'};
-    if(!DECIDE.test(t)) return {verdict:'gap', text:'The public-tool decision is missing. For each source say: permitted in a public AI tool as-is, requires approval and from whom, or entirely forbidden at this stage. An approval with nobody named is not a decision. Where to review this: slides 16 and 31.'};
+    if(k===0) return {verdict:'gap', text:'No level names yet. Use the four from the summary table: public, internal, confidential, restricted. Where to review this: slide 20, the slide to photograph.'};
+    if(k===1 && found.internal) return {verdict:'gap', text:'Everything is Internal, which is the most common mistake in this assignment. Check each source for a hidden Confidential element: a routine employee question can contain medical information. Where to review this: slides 20 and 21.'};
+    if(!OWNER.test(t)) return {verdict:'gap', text:'You have levels but no data owner. Name who is formally accountable for each source, as a role, and remember that is not always the person you interviewed in Module 2. The submission checklist checks this line. Where to review this: slide 30.'};
+    if(!/because|since|as it|contains|holds|would|reason|why/i.test(t)) return {verdict:'gap', text:'The labels are there but the written explanation is not. One sentence per source saying why that level, otherwise the classification cannot be defended and the submission checklist fails. Where to review this: slide 20.'};
+    if(!DECIDE.test(t)) return {verdict:'gap', text:'The public-tool decision is missing. For each source say: permitted in a public AI tool as-is, requires approval and from whom, or entirely forbidden at this stage. An approval with nobody named is not a decision. Where to review this: slides 20 and 24.'};
     return {verdict:'ok', text:'Levels, written reasons, a data owner and a public-tool decision per source. That is the heart of Part A; keep the owner as a role rather than a name.'};
   }
   if(task==='t4'){
     var r={}; ROLES.lastIndex=0; while((m=ROLES.exec(t))) r[m[1].toLowerCase()]=1;
-    if(!QMARK.test(t)) return {verdict:'gap', text:'You have named roles but not the questions. Each stakeholder needs one concrete question, for example asking the data owner who approves documents before they enter the system. Where to review this: slides 23 to 29.'};
+    if(!QMARK.test(t)) return {verdict:'gap', text:'You have named roles but not the questions. Each stakeholder needs one concrete question, for example asking the data owner who approves documents before they enter the system. Where to review this: slides 30 and 31.'};
     if(/confidential|restricted|personal|medical|salary/i.test(document.getElementById('t3').value||'') && !ESCAL.test(t))
-      return {verdict:'gap', text:'You classified something as confidential or personal but no escalation point appears here. Confidential and above needs the data owner plus InfoSec or the DPO, and the exposure level is not yours to accept. Where to review this: slide 26.'};
+      return {verdict:'gap', text:'You classified something as confidential or personal but no escalation point appears here. Confidential and above needs the data owner plus InfoSec or the DPO, and the exposure level is not yours to accept. Where to review this: slide 31.'};
     if(Object.keys(r).length<5 && !/not relevant/i.test(t))
-      return {verdict:'gap', text:'The submission checklist asks you to go through the full eleven-role list, and to record "not relevant to my case" where that is the honest answer. Right now several roles are simply absent, which reads as unchecked rather than cleared. Where to review this: slides 23 to 29.'};
+      return {verdict:'gap', text:'The submission checklist asks you to go through all five people, and to record "not relevant to my case" where that is the honest answer. Right now several roles are simply absent, which reads as unchecked rather than cleared. Where to review this: slides 30 and 31.'};
     return {verdict:'ok', text:'Roles with real questions attached, and the list worked through rather than sampled. Keep them as role titles rather than names.'};
   }
   if(task==='t5'){
     var hits=ctrlHits(t);
-    if(hits<5) return {verdict:'thin', text:'Your answer reaches '+hits+' of the ten controls. Take at least five of them and say, in your own words, what your case already answers there. Nothing is ticked at this stage; the writing is the work. Where to review this: slide 30.'};
-    if(!STILLOPEN.test(t)||!ANSWERED.test(t)) return {verdict:'gap', text:'The two halves are not separated. Say which of these controls your case already answers and which are still open; listing the items back, or claiming everything is covered, is exactly what this section is meant to surface. Where to review this: slides 30 and 41.'};
-    if(!OWNS.test(t)) return {verdict:'gap', text:'The open controls have nobody attached. Name the role that would own each one, otherwise it cannot move before the build starts. Where to review this: slide 30.'};
+    if(hits<5) return {verdict:'thin', text:'Your answer reaches '+hits+' of the ten controls. Take at least five of them and say, in your own words, what your case already answers there. Nothing is ticked at this stage; the writing is the work. Where to review this: slide 44.'};
+    if(!STILLOPEN.test(t)||!ANSWERED.test(t)) return {verdict:'gap', text:'The two halves are not separated. Say which of these controls your case already answers and which are still open; listing the items back, or claiming everything is covered, is exactly what this section is meant to surface. Where to review this: slides 44 and 51.'};
+    if(!OWNS.test(t)) return {verdict:'gap', text:'The open controls have nobody attached. Name the role that would own each one, otherwise it cannot move before the build starts. Where to review this: slide 44.'};
     return {verdict:'ok', text:'You have worked through the controls in prose, separated what your case answers from what is still open, and named who would own the open ones. Carry those open items straight into the open-questions section.'};
   }
   if(task==='t6'){
     var q=lines(t).length;
-    if(q<3) return {verdict:'thin', text:'You have '+q+' of the three the assignment requires. Look at whichever of the ten controls you called still open in the section above: each of those is usually an open question. Where to review this: slides 40 and 41.'};
+    if(q<3) return {verdict:'thin', text:'You have '+q+' of the three the assignment requires. Look at whichever of the ten controls you called still open in the section above: each of those is usually an open question. Where to review this: slides 50 and 51.'};
     if(!ANSWERER.test(t)) return {verdict:'gap', text:'The questions have no one to answer them. Put a role next to each: security, privacy, legal, IT or other. An open question that is named and owned is a control; an open question that is hidden is a risk.'};
     return {verdict:'ok', text:'Three or more real open questions, each with someone to answer it. Do not delete any of them before submitting; they are the honest part of the document.'};
   }
@@ -820,7 +828,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     if(off.verdict==='empty'||off.verdict==='pii'){ render(out, off.text, 'plain'); return; }
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task:taskName(task), rubric:rubricNamed(), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })
@@ -835,16 +843,16 @@ function buildPath(){
   var nLv=Object.keys(lv).length, out=[];
   if(!BVB.test(v.t1)) out.push(['Add the Build vs Buy decision to the case reminder in one clause. Whoever reads this document needs to know whether the data is going into something you build or something you buy.', ACT.lesson_map.C10]);
   if(lines(v.t2).length<8 || !NONDOC.test(v.t2)) out.push(['Walk all four arrows of your Module 1 architecture and add what each one touches, then add the model’s own answer as its own line. It is data, and it is logged.', ACT.lesson_map.C5]);
-  if(nLv<2) out.push(['Re-open the summary table on slide 16 and re-sort the inventory, checking each source for a hidden Confidential element. Write the sentence that proves the level for the two you are least sure about.', ACT.lesson_map.C1]);
+  if(nLv<2) out.push(['Re-open the summary table on slide 20 and re-sort the inventory, checking each source for a hidden Confidential element. Write the sentence that proves the level for the two you are least sure about.', ACT.lesson_map.C1]);
   if(!OWNER.test(v.t3)) out.push(['Separate the data owner from the process owner for every source. Ask who is formally accountable for the source, then ask who approves its use.', ACT.lesson_map.C2]);
   if(!DECIDE.test(v.t3)) out.push(['Add the third decision to each row: permitted in a public AI tool as-is, requires approval and from whom, or entirely forbidden at this stage. An approval with nobody named is not a decision.', ACT.lesson_map.C1]);
   if((/confidential|restricted|personal|medical|salary/i.test(v.t3) && !ESCAL.test(v.t4)) || !/not relevant/i.test(v.t4))
-    out.push(['Go through all eleven roles and write "not relevant to my case" where that is the honest answer, and add the escalation point where it is not. Confidential and above needs the data owner plus InfoSec or the DPO.', ACT.lesson_map.C3]);
+    out.push(['Go through all five people and write "not relevant to my case" where that is the honest answer, and add the escalation point where it is not. Confidential and above needs the data owner plus InfoSec or the DPO.', ACT.lesson_map.C3]);
   if(ctrlHits(v.t5)<5 || !STILLOPEN.test(v.t5) || !ANSWERED.test(v.t5))
     out.push(['Work through at least five of the ten minimum controls in writing: which ones your case already answers, which are still open, and the role that would own each open one. There is nothing to tick yet, so the writing is what shows the control was thought about.', ACT.lesson_map.C4]);
   if(lines(v.t6).length<3 || !ANSWERER.test(v.t6))
     out.push(['Bring the open questions to at least three and put a role next to each. An open question that is named and owned is a control; an open question that is hidden is a risk.', ACT.lesson_map.C7]);
-  if(!out.length) out.push(['Mark your document against the submission checklist on slide 41 line by line, against what is written rather than what you intended. Then save it: this is the first half of the gate, and Part B follows in Lesson 3A.2.', ACT.lesson_map.C7]);
+  if(!out.length) out.push(['Mark your document against the submission checklist on slide 51 line by line, against what is written rather than what you intended. Then save it: this is the first half of the gate, and Part B follows in Lesson 2.', ACT.lesson_map.C7]);
   var el=document.getElementById('pathout'); el.hidden=false;
   el.innerHTML='<ul>'+out.map(function(p){
     return '<li>'+p[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<span class="rev">'+ACT.personal_path_ui.review_prefix+p[1]+'</span></li>';

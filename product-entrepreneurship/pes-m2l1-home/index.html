@@ -191,7 +191,7 @@
   <p class="instr">Choose ONE method: landing page, smoke test or structured interviews. Write your success criteria in one sentence <b>before you start</b>, and set a time limit: 2 weeks maximum.</p>
   <ul class="qs">
     <li><b>Interviews:</b> 7 out of 10 describe the problem unprompted</li>
-    <li><b>Landing page:</b> 20-40% email conversion from targeted traffic</li>
+    <li><b>Landing page:</b> 5-10% email signup from targeted traffic (1-3% is typical)</li>
     <li><b>Smoke test:</b> at least 3 paying customers</li>
   </ul>
   <label class="fl" for="t1">My test, before I start</label>
@@ -299,7 +299,7 @@ Slide 38, required before Session 2: refine your market analysis based on feedba
 
 ## Success criteria (slides 23 and 24)
 Define it before you start. If you decide after seeing the results, you will rationalize whatever you got. "We'll proceed if we get 20 signups in 2 weeks" is a real criterion. "We got 12 signups, which is pretty good" is not.
-Thresholds on slide 24: interviews, 7 out of 10 describe the problem unprompted. Landing page, 20 to 40% email conversion from targeted traffic. Smoke test, at least 3 paying customers, even at a discounted early price. Pre-orders, enough revenue to cover 1 month of your time.
+Thresholds on slide 24: interviews, 7 out of 10 describe the problem unprompted. Landing page, 5 to 10% email signup from targeted traffic; 1 to 3% is typical. Smoke test, at least 3 paying customers, even at a discounted early price. Pre-orders, enough revenue to cover 1 month of your time.
 Three outcomes: proceed (criteria hit or exceeded), pivot (partial signal, something has to change: audience, offer, channel or framing), stop (the signal isn't there; valuable information, not failure). The goal isn't to prove you're right but to find out the truth as cheaply and quickly as possible.
 
 ## The three methods (slides 18 to 22)
@@ -419,6 +419,9 @@ function system(){
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Never calculate a number for the student, never supply a market size, a price, a competitor or a source, and never invent data. You may confirm that a step is present or that the order TAM > SAM > SOM holds; if the arithmetic looks wrong, ask the student to redo that line, without giving the result. Competitor company names are fine; names of people are not. Never write the success criterion or decide proceed, pivot or stop for the student; compare the result with the criterion the student wrote. "
    + "If the answer contains anything that looks like real personal data, tell the student to replace it with a role. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Never write the answer for the student. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -477,7 +480,7 @@ var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed 
   none_short:'Must be absent from a short answer (under {n} characters). If present:',
   pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
 function rubricFor(task){
-  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
   rules.forEach(function(r, i){
     var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
     var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
@@ -529,7 +532,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

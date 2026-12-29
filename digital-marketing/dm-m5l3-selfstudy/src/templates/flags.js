@@ -21,11 +21,11 @@
 //   matching (line)  the flag's one-character code and its step ("s.1,e.5"), SCORM 1.2 matching
 // screen.mode "instant" (0.1.0): every drop judged at once, a flag wrong twice moved to a right place; tracking
 // each flag's FIRST drop, one retry with the final places.
-import { h, fmt, reducedMotion } from '../util.js?v=d8cca791';
-import { glyph, icon } from '../icons.js?v=d8cca791';
-import { frame } from './stage.js?v=d8cca791';
-import { dragDrop } from '../drag.js?v=d8cca791';
-import { checkButton } from './decision.js?v=d8cca791'; // (kit 0.2.0: Check is back, the two-check flow)
+import { h, fmt, reducedMotion } from '../util.js?v=3577f646';
+import { glyph, icon } from '../icons.js?v=3577f646';
+import { frame } from './stage.js?v=3577f646';
+import { dragDrop } from '../drag.js?v=3577f646';
+import { checkButton } from './decision.js?v=3577f646'; // (kit 0.2.0: Check is back, the two-check flow)
 
 export const flags = {
   mount(ctx) {
@@ -289,7 +289,7 @@ export const flags = {
         ctx.answer({ trackingId, response: responseOf(first), result: clean ? 'correct' : 'wrong' });
         if (!clean) ctx.answer({ trackingId, response: responseOf(at), result: 'correct' });
         zones.setFeedback(clean ? { state: 'correct', verdict: '', text: screen.feedbackCorrect } : { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: screen.feedbackCorrect });
-      } else zones.setFeedback({ state: 'correct', verdict: '', text: screen.feedbackCorrect });
+      } else zones.setFeedback(final?.clean === false ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: screen.feedbackCorrect } : { state: 'correct', verdict: '', text: screen.feedbackCorrect });
       ctx.complete();
       ctx.unlockNext({ focus });
     }
@@ -298,8 +298,12 @@ export const flags = {
 
     if (ctx.revisit) {
       const keys = map ? screen.map.filter((x) => x.correct).map((x) => String(x.n)) : screen.flags.map((f) => f.target);
-      screen.flags.forEach((f, i) => place(f, targets.find((t) => t.id === keys[i]), 'right'));
-      done(false);
+      // kit 0.3.33: a place the learner did not flag right is dashed, as after the last Check ("1,4,7", or "a.3,b.5" with codes)
+      const a = ctx.firstAnswer?.(trackingId);
+      const sent = a?.result === 'wrong' ? String(a.response || '').split(',').filter(Boolean) : null;
+      const had = (f, id) => !sent || (type === 'matching' ? sent.includes(`${f.code}.${id}`) : sent.includes(String(id)));
+      screen.flags.forEach((f, i) => place(f, targets.find((t) => t.id === keys[i]), had(f, keys[i]) ? 'right' : 'shown'));
+      done(false, sent ? { clean: false } : null);
     }
     return { unmount() {} };
   },

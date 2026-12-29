@@ -18,7 +18,8 @@
 //   funnelCalc   (S28)  the slide's four-stage funnel, counted backwards from the sales the learner sets.
 //   dataTable    (S30)  the slide's report table; three rounds answered by clicking a row.
 //   infographic  (S32)  research blocks left, plan elements right, connector lines between them.
-//   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
+//   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab). For every course
+//                       (kit 0.3.37, its look in src/base.css).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
 import { h, fmt, resolveLink } from '../util.js?v=c6cd176a';
@@ -78,6 +79,7 @@ function optionList(ctx, options, name) {
 //   list: an option list (optionList's shape); text(o, right): the feedback line; onAnswer(i): the learner's answer
 function graded(ctx, { options, trackingId, list, was = null, text = (o) => o.feedback, onAnswer = () => {}, next = null }) {
   const { ui, zones } = ctx;
+  ctx.scoreOf?.(trackingId);
   const label = h('span', {});
   const check = btn('w-btn w-btn-action d2-check', 'check', glyph('g-lock', { size: 20.48, className: 'w-btn-lock' }), label);
   const foot = h('div', { class: 'd2-foot' }, check);
@@ -103,7 +105,11 @@ function graded(ctx, { options, trackingId, list, was = null, text = (o) => o.fe
   });
   ready(false);
   if (was !== null && was !== undefined) settle(was, false);
-  else if (ctx.revisit) settle(right, false);
+  else if (ctx.revisit) { // (kit 0.3.33: the learner's own first pick, not the right one)
+    const a = ctx.firstAnswer?.(trackingId);
+    const w = a?.result === 'wrong' ? options.findIndex((o, i) => letter(i) === a.response) : -1;
+    settle(w >= 0 ? w : right, false);
+  }
   return { foot, settled: (was !== null && was !== undefined) || ctx.revisit };
 }
 
@@ -829,13 +835,13 @@ export const homeStop = {
   mount(ctx) {
     const { screen, ui, zones, content } = ctx;
     const open = h('a', { class: 'w-btn w-btn-primary d-wb-open', href: resolveLink(content, screen.handoff.href), target: '_blank', rel: screen.handoff.rel, dataset: { action: 'open' } },
-      h('span', {}, ui.buttons.openHomework), icon('external-link', { size: 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')'));
+      h('span', {}, screen.openLabel || ui.buttons.openHomework), icon('external-link', { size: 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')'));
     const steps = screen.steps.map((s, i) => h('li', {}, h('span', { class: 'd2-home-n', 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, s)));
     dmFrame(ctx, 'dm2-home', { head: false, band: false, body: body('home', h('section', { class: 'd2-panel d2-home' },
       h('figure', { class: 'd2-home-shot' }, picture(screen.image, 'd-wb-img')),
-      h('div', { class: 'd2-home-body' }, h('p', { class: 'd-eyebrow' }, screen.eyebrow), zones.instruction, h('ol', { class: 'd2-home-steps' }, steps), screen.keyLine ? keyLine(screen.keyLine, 'd-keyline-s') : null, // (kit 0.3.18: no key line, no stray turquoise rule; Noy, DM M4 L1 HS)
+      h('div', { class: 'd2-home-body' }, screen.eyebrow ? h('p', { class: 'd-eyebrow' }, screen.eyebrow) : null, zones.instruction, h('ol', { class: 'd2-home-steps' }, steps), screen.keyLine ? keyLine(screen.keyLine, 'd-keyline-s') : null, // (kit 0.3.18: no key line, no stray turquoise rule; Noy, DM M4 L1 HS)
         // (kit 0.3.1: the notice after Open sits in the foot row, in place of the line beside the button: the panel keeps its height)
-        h('div', { class: 'd2-home-foot' }, open, h('p', { class: 'd2-small' }, screen.line), bandIn(ctx))))) });
+        h('div', { class: 'd2-home-foot' }, open, screen.line ? h('p', { class: 'd2-small' }, screen.line) : null, bandIn(ctx))))) });
     zones.setFeedback({ state: 'hint', text: '' });
     const opened = (live) => { finish(ctx, false); if (live) zones.setFeedback({ state: 'notice', text: screen.openFeedback }); };
     open.addEventListener('click', () => { ctx.flags.set('o', 1); opened(true); });

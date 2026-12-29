@@ -92,6 +92,10 @@
     }
   },
   "ui": {
+    "score": {
+      "one": "1 try",
+      "of": "Try {i} of {n}"
+    },
     "buttons": {
       "check": "Check",
       "hint": "Hint",
@@ -790,12 +794,11 @@
       "minutes": 1,
       "coach": {
         "kind": "idea",
-        "tip": "Any guess is fine. It is not scored."
+        "tip": "Any guess is fine."
       },
       "instruction": "Of 100 employees, 81 get AI training. How many use the tools fully in their work?",
       "panel": {
-        "title": "A quick guess",
-        "chip": "Not scored"
+        "title": "A quick guess"
       },
       "options": [
         {
@@ -837,7 +840,7 @@
         "Noy, 6 Dec 2026: sketch A (the fact as 100 people beside the question)",
         "Kit 0.3.2 (8 Dec 2026): the kit warmup with a people figure takes the approved guessFigure look; the lesson template is retired"
       ],
-      "hint": "Any guess is fine. It is not scored.",
+      "hint": "Any guess is fine.",
       "figure": {
         "kind": "people",
         "kicker": "100 employees",
@@ -1721,6 +1724,7 @@
       "id": "C2",
       "chapter": "ch3",
       "template": "rowTable",
+      "scoreTries": "each",
       "step": {
         "verb": "The table",
         "icon": "chart"
@@ -2672,6 +2676,7 @@
       "id": "E0",
       "chapter": "ch5",
       "template": "cfoRoom",
+      "scoreTries": "each",
       "step": {
         "verb": "The CFO room",
         "icon": "decide"

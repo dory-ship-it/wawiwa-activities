@@ -6,7 +6,7 @@
 //   right   the score line as the heading ("You got 20 of 24 right"), the pass-mark line under it (passNote, with
 //           {pass}), the Passed / Not passed chip and its line (chip words from the content), then the chapters
 //           with missed scored questions: ONE ROW PER CHAPTER ("Chapter 3 · HR demo: 2 missed") with a "Review
-//           Chapter 3" link that opens the chapter's first screen with "Back to the check" in the footer. No
+//           Chapter 3" link that opens the first question missed there (kit 0.3.36; before, the chapter's opener) with "Back to the check" in the footer. No
 //           per-question stems (screen.missed is no longer read here). No retake: no button, no icon.
 // Passed = the score at or over the pass mark (or passed for good already: state.k.p, sticky).
 // Next is open either way (a presentation screen). Nothing is tracked here.
@@ -50,8 +50,11 @@ export const result = {
     for (const d of ctx.scoredDetail()) {
       if (d.result === 'correct') continue;
       let row = byChapter.find((r) => r.chapter === d.chapter);
-      if (!row) byChapter.push(row = { chapter: d.chapter, n: 0 });
+      if (!row) byChapter.push(row = { chapter: d.chapter, n: 0, at: null });
       row.n += 1;
+      // kit 0.3.36 (EAI M4 L4, 27 Dec 2026): the first question missed in the chapter, a wrong answer before an unanswered one;
+      // never the final check itself (its chapter opens at its first screen)
+      if (content.screens.find((s) => s.id === d.screen)?.template !== 'check' && (!row.at || (d.result && !row.at.result))) row.at = d;
     }
     // kit 0.3.1 (pilot G25): the rows fit, never a scroll inside: one column up to four, two columns up to eight; past eight,
     // seven rows and "and N more" (ui.result.andMore)
@@ -62,12 +65,14 @@ export const result = {
       parts.push(h('ul', { class: 'w-missed', dataset: { rows: String(byChapter.length) } }, shown.map((r) => {
         const ch = content.chapters.find((c) => c.id === r.chapter);
         const no = chapterNo(content, r.chapter);
-        // the chapter's first screen in the lesson (its opener), so "Review Chapter N" opens the chapter
-        const to = (ch?.screens || []).find((sid) => content.lesson.slice.includes(sid));
+        // the chapter's first screen in the lesson, its opener (data-screen); the link opens the question they missed
+        // (data-to), which shows their own answer since kit 0.3.33
+        const opener = (ch?.screens || []).find((sid) => content.lesson.slice.includes(sid));
+        const to = r.at?.screen || opener;
         return h('li', { class: 'w-missed-item', dataset: { chapter: r.chapter } },
           h('p', { class: 'w-missed-text w-missed-row' }, h('span', { class: 'w-missed-chapter' }, fmt(t.chapterRow, { c: no, title: ch?.title || '' })),
             h('span', { class: 'w-missed-count' }, h('span', { class: 'w-sr-only' }, ': '), fmt(t.missed, { n: r.n }))),
-          to ? h('button', { class: 'w-link w-review-link', type: 'button', dataset: { action: 'review', screen: to }, onclick: () => ctx.reviewGo(to) },
+          to ? h('button', { class: 'w-link w-review-link', type: 'button', dataset: { action: 'review', screen: opener || to, to }, onclick: () => ctx.reviewGo(to) },
             h('span', {}, fmt(screen.reviewLabel || t.review, { n: no })), glyph('g-arrow', { size: 19.2 })) : null);
       }), rest ? h('li', { class: 'w-missed-item w-missed-more' }, h('p', { class: 'w-missed-text' }, fmt(t.andMore || 'and {n} more', { n: rest }))) : null));
     }

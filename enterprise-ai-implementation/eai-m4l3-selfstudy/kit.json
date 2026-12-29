@@ -1,6 +1,6 @@
 {
   "$comment": "EAI M4 L3 self-study (From Need to Specification) on the shared self-study kit (_selfstudy-kit, README.md there). Built with the wawiwa-self-study skill, 22 Dec 2026. Look from the course's reference lesson EAI M2 L3 (CRS-03).",
-  "kit": "0.3.30",
+  "kit": "0.3.34",
   "profile": "eai",
   "id": "eai-m4l3-selfstudy",
   "scormId": "eai-m4l3-selfstudy",
@@ -14,7 +14,7 @@
     "lesson": "m4l3"
   },
   "coach": {
-    "url": "",
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m4l3-coach/",
     "caseKeys": [
       "M4L3_IDEA",
       "M4L3_DECIDED",
@@ -32,6 +32,7 @@
     "coachScreen": "O2"
   },
   "templates": [
-    "templates/m4l3.js"
+    "templates/m4l3.js",
+    "templates/scenes.js"
   ]
 }

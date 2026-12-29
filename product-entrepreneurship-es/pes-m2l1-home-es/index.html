@@ -191,7 +191,7 @@
   <p class="instr">Elige UN método: landing page, smoke test o entrevistas estructuradas. Escribe tus criterios de éxito en una frase <b>antes de empezar</b> y fija un límite de tiempo: 2 semanas como máximo.</p>
   <ul class="qs">
     <li><b>Entrevistas:</b> 7 de cada 10 describen el problema por su cuenta</li>
-    <li><b>Landing page:</b> 20 a 40% de conversión a correo con tráfico segmentado</li>
+    <li><b>Landing page:</b> 5 a 10% de registros por correo con tráfico segmentado (lo típico es 1 a 3%)</li>
     <li><b>Smoke test:</b> al menos 3 clientes que pagan</li>
   </ul>
   <label class="fl" for="t1">Mi prueba, antes de empezar</label>
@@ -299,7 +299,7 @@ Diapositiva 38, obligatorio antes de la sesión 2: afina tu análisis de mercado
 
 ## Criterios de éxito (diapositivas 23 y 24)
 Defínelo antes de empezar. Si lo decides después de ver los resultados, vas a justificar lo que sea que hayas obtenido. "Avanzamos si logramos 20 registros en 2 semanas" es un criterio real. "Logramos 12 registros, que está bastante bien" no lo es.
-Umbrales de la diapositiva 24: entrevistas, 7 de cada 10 describen el problema por su cuenta. Landing page, 20 a 40% de conversión a correo con tráfico segmentado. Smoke test, al menos 3 clientes que pagan, aunque sea a un precio inicial con descuento. Preventas, ingresos suficientes para cubrir 1 mes de tu tiempo.
+Umbrales de la diapositiva 24: entrevistas, 7 de cada 10 describen el problema por su cuenta. Landing page, 5 a 10% de registros por correo con tráfico segmentado; lo típico es 1 a 3%. Smoke test, al menos 3 clientes que pagan, aunque sea a un precio inicial con descuento. Preventas, ingresos suficientes para cubrir 1 mes de tu tiempo.
 Tres resultados: avanza (criterios cumplidos o superados), pivotea (señal parcial, algo tiene que cambiar: la audiencia, la oferta, el canal o el enfoque), detente (la señal no está; es información valiosa, no un fracaso). La meta no es demostrar que tienes razón, sino descubrir la verdad de la forma más barata y rápida posible.
 
 ## Los tres métodos (diapositivas 18 a 22)
@@ -419,6 +419,9 @@ function system(){
    + "Razona SOLO a partir del material de referencia (grounding pack) de abajo; si una pregunta queda fuera de él, dilo. Nunca calcules un número por el estudiante, nunca des un tamaño de mercado, un precio, un competidor ni una fuente, y nunca inventes datos. Puedes confirmar que un paso está presente o que se cumple TAM > SAM > SOM; si la cuenta parece equivocada, pide que rehaga esa línea, sin dar el resultado. Los nombres de empresas competidoras están bien; los de personas, no. Nunca escribas el criterio de éxito ni decidas avanzar, pivotar o detenerse por el estudiante; compara el resultado con el criterio que escribió. "
    + "Si la respuesta contiene algo que parece un dato personal real, dile al estudiante que lo reemplace por un rol. Da retroalimentación con base en las reglas de la configuración de la actividad: di qué está presente, nombra lo que falta y que más le ayudaría (una sola cosa) e indica la diapositiva que debe repasar. Nunca escribas la respuesta por el estudiante. Tres o cuatro oraciones. Sin elogios ni preámbulos. Si el estudiante no escribió nada, di qué contendría una primera línea y detente.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -477,7 +480,7 @@ var RUBRIC_UI={head:'Rúbrica de {task}, revisada en orden; la primera regla que
   none_short:'No debe aparecer en una respuesta corta (menos de {n} caracteres). Si aparece:',
   pass_any:'Si aparece, la tarea está completa:', review:'repasar', ok:'Cuando se cumplen todas las reglas:'};
 function rubricFor(task){
-  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', task)];
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
   rules.forEach(function(r, i){
     var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
     var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
@@ -529,7 +532,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Revisando…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

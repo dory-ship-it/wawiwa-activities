@@ -1,0 +1,10 @@
+C2b, HR gets the alert.
+Generated 24 Dec 2026, in the lesson session (Noy's notes on the nearly finished version).
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 1024 x 640, steps 28, guidance 4.5, seed 52306, randomize off
+Post: cut to the hands and the phone (PHO-03: no face).
+File: assets/img/c2b-hr.jpg
+
+Prompt:
+Photo from behind of a woman HR manager with tied brown hair in a light blazer sitting at a pale desk in a bright daylight office, looking down at the phone in her hand, green plant and large window beyond, face not visible, calm natural light, a small touch of turquoise. No text, no screens facing the camera. 50mm, f/2.8, realistic

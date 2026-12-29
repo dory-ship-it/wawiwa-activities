@@ -62,6 +62,7 @@ export const check = {
     /* ---- the attempt: one answer per item, no feedback ---- */
     function show(k) {
       const it = items[k];
+      ctx.scoreOf?.(it.trackingId);
       dots.set(k, k);
       ask.textContent = it.hint || screen.instruction; // the tiles item says its own: select two
       zones.instruction.textContent = it.stem || it.instruction;
@@ -121,6 +122,7 @@ export const check = {
     function review(k, focus) {
       const it = items[k];
       const a = ctx.firstAnswer(it.trackingId);
+      ctx.scoreOf?.(it.trackingId);
       dots.set(k, items.length);
       ask.textContent = screen.reviewInstruction;
       zones.instruction.textContent = it.stem || it.instruction;

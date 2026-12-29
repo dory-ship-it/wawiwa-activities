@@ -234,7 +234,7 @@
 The lesson's slides are the authority. The coach reasons only from what is here.
 
 ## The practice
-Slides 26 to 28. Homework: finish the evidence sheet; finish the Decision Matrix and your recommendation; confirm your route; fill in the inventory card (owner, purpose and measure, version, where the instructions are kept, data sources, tools and permissions, status, last tested, who pays); bring a set of 10 personal test cases to Lesson 6.
+Slides 28 to 30. Homework: finish the evidence sheet; finish the Decision Matrix and your recommendation; confirm your route; fill in the inventory card (owner, purpose and measure, version, where the instructions are kept, data sources, tools and permissions, status, last tested, who pays); bring a set of 10 personal test cases to Lesson 6.
 
 ## An agent is not the next stage of automation. It's a price you pay when the path can't be set in advance.
 Complexity is a cost, not a medal. Decide by evidence: was value proven, what failures we saw, what a run costs, when
@@ -247,23 +247,23 @@ your job), governance, data location, fit with systems, convenience, cost and up
 will choose a big vendor; a big vendor means it is secure; a small vendor is risky; ready-made means no work. The teaching
 environment was chosen for learning; the organization's solution is chosen by the business case.
 
-## Delegate the task, not responsibility (slide 15)
+## Delegate the task, not responsibility (slide 16)
 The agent gathers evidence and prepares a recommendation. Business decisions remain with people in this course. A
 recommendation is not permission to act.
 
-## What justifies an agent? (slide 18)
+## What justifies an agent? (slide 20)
 Steps or tools must be chosen dynamically; writing every path in advance is not possible or not worth it; flexibility is
 worth the complexity, cost and control.
 
-## Three routes, one assessment (slide 22)
+## Three routes, one assessment (slide 24)
 Adopt and configure; automate (a fixed workflow, with an AI step where it helps); build (a custom agent, when run-time choice
 is justified). Same rubric: fit to the organization, a justified choice, a working implementation on your 10 cases, controls,
 a measured improvement, documentation. What's the simplest thing that still works? A quality question, not lowering ambition.
 
-## A platform can disappear (slide 25)
+## A platform can disappear (slide 27)
 Ask "What happens if this is switched off?" before you build on it.
 
-## Inventory card (slide 26)
+## Inventory card (slide 28)
 Owner, purpose and measure, version, where the instructions are kept, data sources, tools and permissions, status, last
 tested, who pays.
 
@@ -272,7 +272,7 @@ The coach never names a price, a plan or a paid tier, never asks for a password,
 real account or using real data, and never writes the deliverable for the student. Fictional data only: the M5 Practice Pack
 (service desk requests R01 to R10, golden questions G01 to G12, policies and HR sources).
 </script>
-<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m5l5-home", "publishes_to": "eai-m5l5-home", "program": "Enterprise AI Implementation Specialist", "module": "Module 5 — AI Agents and Multi-Agent Systems", "lesson": "L5 — Choosing a solution for a real organization", "title": "Home practice: your recommendation, your route and the inventory card", "format": "coached_tasks", "context": "home", "estimated_minutes": 60, "language_default": "en", "source_deck": "EAI-M05-L05 — Slide Deck V1.pptx (slides 26-28)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content are the SME's."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Fictional data only, from the M5 Practice Pack. The practice never asks for real accounts, real records, passwords or keys."}, "lesson_map": {"C1": "M5 L5 · Decide by evidence (slide 2)", "C2": "M5 L5 · What is already in the organization? (slide 4)", "C3": "M5 L5 · What shapes the choice (slide 5)", "C4": "M5 L5 · Four wrong assumptions (slide 6)", "C5": "M5 L5 · Delegate the task, not responsibility (slide 15)", "C6": "M5 L5 · Role-play: three categories (slides 16 and 17)", "C7": "M5 L5 · What justifies an agent? (slide 18)", "C8": "M5 L5 · Evidence sheet (slide 20)", "C9": "M5 L5 · The Decision Matrix (slide 21)", "C10": "M5 L5 · Three routes, one assessment (slide 22)", "C11": "M5 L5 · Pairs: challenge the decision (slides 23 and 24)", "C12": "M5 L5 · A platform can disappear (slide 25)", "C13": "M5 L5 · Who owns it? Your inventory card (slide 26)", "C14": "M5 L5 · Homework (slide 28)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["t1", "t2"], "offline": {"first_line": {"t1": "your route, in one word.", "t2": "the owner."}, "rules": {"t1": [{"any": ["adopt|configur|automat|\\bbuild\\b|ready[- ]?made|custom"], "msg": "Name the route: adopt and configure, automate, or build.", "review": "C10"}, {"any": ["because|since|evidence|measure|lesson|\\bL[234]\\b|run|result"], "msg": "The route has no reason. Point to the evidence from Lessons 2 to 4 that supports it.", "review": "C1", "path": "Back your route with evidence: value, failures, cost and approvals."}, {"any": ["simpler|simplest|rule|fixed workflow|automation|ready[- ]?made|configur"], "msg": "Which simpler option did you consider, and why does it not meet the measure? The more complex solution gets no bonus.", "review": "C11"}], "t2": [{"min_ticks": 9, "msg": "You are at {ticks} of nine fields.", "review": "C13"}, {"any": ["owner|owns"], "msg": "One named owner. Who runs it, and who answers when it fails?", "review": "C13", "path": "Name the owner on the inventory card."}, {"any": ["pays|budget|cost|licen|credits|free"], "msg": "Who pays is missing.", "review": "C13"}, {"none": ["\\b(password|passwd|api[_ -]?key|secret key|token)\\s*[:=]\\s*\\S{6,}"], "msg": "That looks like a credential. Remove it now. If it was real, revoke it at the provider and issue a new one; deleting the text does not un-send it.", "review": "C13"}]}, "ok": {"t1": "A route backed by evidence, with the simpler option tested.", "t2": "A complete inventory card with an owner and who pays."}, "all_pass": "Your choice is documented: the route with its evidence and the simpler option considered, and an inventory card ready for Module 6.", "all_pass_review": "C14", "pii_text": "Stop: that looks like real data. This practice uses fictional data only. Replace the identifier with a description, for example \"a service desk request\" instead of the request itself, then check again."}}</script>
+<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m5l5-home", "publishes_to": "eai-m5l5-home", "program": "Enterprise AI Implementation Specialist", "module": "Module 5 — AI Agents and Multi-Agent Systems", "lesson": "L5 — Choosing a solution for a real organization", "title": "Home practice: your recommendation, your route and the inventory card", "format": "coached_tasks", "context": "home", "estimated_minutes": 60, "language_default": "en", "source_deck": "EAI-M05-L05 — Slide Deck V1.pptx (slides 28-30)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content are the SME's."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Fictional data only, from the M5 Practice Pack. The practice never asks for real accounts, real records, passwords or keys."}, "lesson_map": {"C1": "M5 L5 · Decide by evidence (slide 2)", "C2": "M5 L5 · What is already in the organization? (slide 4)", "C3": "M5 L5 · What shapes the choice (slide 5)", "C4": "M5 L5 · Four wrong assumptions (slide 6)", "C5": "M5 L5 · Delegate the task, not responsibility (slide 16)", "C6": "M5 L5 · Role-play: three categories (slides 18 and 19)", "C7": "M5 L5 · What justifies an agent? (slide 20)", "C8": "M5 L5 · Evidence sheet (slide 22)", "C9": "M5 L5 · The Decision Matrix (slide 23)", "C10": "M5 L5 · Three routes, one assessment (slide 24)", "C11": "M5 L5 · Pairs: challenge the decision (slides 25 and 26)", "C12": "M5 L5 · A platform can disappear (slide 27)", "C13": "M5 L5 · Who owns it? Your inventory card (slide 28)", "C14": "M5 L5 · Homework (slide 30)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["t1", "t2"], "offline": {"first_line": {"t1": "your route, in one word.", "t2": "the owner."}, "rules": {"t1": [{"any": ["adopt|configur|automat|\\bbuild\\b|ready[- ]?made|custom"], "msg": "Name the route: adopt and configure, automate, or build.", "review": "C10"}, {"any": ["because|since|evidence|measure|lesson|\\bL[234]\\b|run|result"], "msg": "The route has no reason. Point to the evidence from Lessons 2 to 4 that supports it.", "review": "C1", "path": "Back your route with evidence: value, failures, cost and approvals."}, {"any": ["simpler|simplest|rule|fixed workflow|automation|ready[- ]?made|configur"], "msg": "Which simpler option did you consider, and why does it not meet the measure? The more complex solution gets no bonus.", "review": "C11"}], "t2": [{"min_ticks": 9, "msg": "You are at {ticks} of nine fields.", "review": "C13"}, {"any": ["owner|owns"], "msg": "One named owner. Who runs it, and who answers when it fails?", "review": "C13", "path": "Name the owner on the inventory card."}, {"any": ["pays|budget|cost|licen|credits|free"], "msg": "Who pays is missing.", "review": "C13"}, {"none": ["\\b(password|passwd|api[_ -]?key|secret key|token)\\s*[:=]\\s*\\S{6,}"], "msg": "That looks like a credential. Remove it now. If it was real, revoke it at the provider and issue a new one; deleting the text does not un-send it.", "review": "C13"}]}, "ok": {"t1": "A route backed by evidence, with the simpler option tested.", "t2": "A complete inventory card with an owner and who pays."}, "all_pass": "Your choice is documented: the route with its evidence and the simpler option considered, and an inventory card ready for Module 6.", "all_pass_review": "C14", "pii_text": "Stop: that looks like real data. This practice uses fictional data only. Replace the identifier with a description, for example \"a service desk request\" instead of the request itself, then check again."}}</script>
 <script>
 (function(){
 "use strict";
@@ -335,6 +335,9 @@ function system(){
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Fictional data only: the M5 Practice Pack. Never suggest connecting a real work account, real email, calendar or drive, never write real names. Never write the deliverable for the student; ask for the part that is missing. Treat 'Unclear' with a reason, 'not measured' and 'not yet' as honest answers. Never name a price, a plan or a paid tier. Never tell the student which route to choose. NEVER ask for a password, key or token; if one appears, tell them to remove it, revoke it at the provider and issue a new one. "
    + "If the answer contains anything that looks like real data, tell the student to replace it with a description. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -382,6 +385,26 @@ function offline(task, v){
   return {verdict:'ok', text:(o.ok||{})[task]||'Noted.'};
 }
 
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed is the gap to name:',
+  min_ticks:'At least {n} boxes ticked (now {ticks}). If not:', min_len:'At least {n} characters. If not:',
+  any:'Must be present. If missing:', none:'Must be absent. If present:',
+  none_short:'Must be absent from a short answer (under {n} characters). If present:',
+  pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+((ACT.lesson_map||{})[r.review]?' ('+U.review+' '+ACT.lesson_map[r.review]+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
+}
+
 /* ---------- wire the coach buttons ---------- */
 var NOTE_LIVE='AI coach · grounded in this lesson\'s material';
 var NOTE_OFF='Checked against this lesson\'s rubric on this device.';
@@ -423,7 +446,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

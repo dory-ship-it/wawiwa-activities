@@ -3,12 +3,12 @@
 //   tiles   (S07)  NL2: on the Focus wash, a 4 x 2 grid of tiles that open in place; after all eight the
 //                  heading becomes the question and the tiles answer it (one question, two attempts).
 // Tracking: tiles = the field number of the first answer. Retries as retry events.
-import { h, fmt } from '../util.js?v=c72db834';
-import { glyph, icon as lineIcon, isGlyph } from '../icons.js?v=c72db834';
+import { h, fmt } from '../util.js?v=7d675aa6';
+import { glyph, icon as lineIcon, isGlyph } from '../icons.js?v=7d675aa6';
 // kit 0.3.13: a tile's icon may name a glyph or a line icon of the set (check accepts both); glyph() alone drew a "?"
 const tileIcon = (name, size) => (isGlyph(name) ? glyph(name, { size, className: 'w-tile-icon' }) : lineIcon(name, { size, className: 'w-tile-icon' }));
-import { frame, arrowNav, paintAnswer } from './stage.js?v=c72db834';
-import { checkButton } from './decision.js?v=c72db834';
+import { frame, arrowNav, paintAnswer } from './stage.js?v=7d675aa6';
+import { checkButton } from './decision.js?v=7d675aa6';
 
 export const explorer = {
   mount(ctx) {
@@ -192,9 +192,13 @@ function tiles(ctx) {
     const k = list.findIndex((x) => x.t.correct);
     solved = true;
     chosen = k;
+    // kit 0.3.33: the learner's own first pick keeps its cross beside the right tile
+    const a = ctx.firstAnswer?.(trackingId);
+    const w = a?.result === 'wrong' ? list.find((x) => String(x.t.n) === a.response && !x.t.correct) : null;
+    if (w) paintAnswer(w.btn, 'wrong', ui);
     paintAnswer(list[k].btn, 'correct', ui);
     list.forEach((y) => y.btn.setAttribute('aria-disabled', 'true'));
-    zones.setFeedback({ state: 'correct', text: list[k].t.feedback });
+    zones.setFeedback(w ? { state: 'wrong', verdict: ui.feedback.revealed, text: w.t.feedback || list[k].t.feedback } : { state: 'correct', text: list[k].t.feedback });
     ctx.unlockNext({ focus: false });
   }
 }

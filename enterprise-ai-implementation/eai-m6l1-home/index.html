@@ -250,7 +250,7 @@
 The lesson's slides are the authority. The coach reasons only from what is here.
 
 ## The practice
-Slide 40. Task 1: a full approval card for the student's agent, with the decision and the reason from the committee. Task 2: the six steps of the read-only test on the student's agent, in a test environment with fictional data, with evidence from the target system. Extension, optional: the five doors for the Module 4 app (slide 51).
+Slide 47. Task 1: a full approval card for the student's agent, with the decision and the reason from the committee. Task 2: the six steps of the read-only test on the student's agent, in a test environment with fictional data, with evidence from the target system. Extension, optional: the five doors for the Module 4 app (slide 58).
 
 ## Readiness and roles (slides 5 and 6)
 Six steps: works in a demo; meets the requirements; passed testing (quality, permissions, load); approved to run (an authorized
@@ -259,14 +259,14 @@ documents the tests, shows the failures too, proposes a decision and conditions,
 does not decide alone that it is safe enough, does not set the acceptable risk, does not approve a vendor without a check, and does
 not accept a risk outside their authority.
 
-## Blast radius and autonomy (slides 13 to 15)
+## Blast radius and autonomy (slides 14 to 16)
 The question is how far the damage can go. Broad permissions, many connections, actions that cannot be undone and high autonomy
 make it bigger. Four ways to reduce it: minimal permission (and a test environment separate from production); caps (records,
 actions per hour, money); a gate for heavy actions (delete, send, change a permission: a person approves); its own identity (you see
 what it did and can revoke access in a minute). Five levels of autonomy: 1 reads and analyses, 2 recommends, 3 acts after approval,
 4 acts alone within limits, 5 broad autonomy. Levels 4 and 5 need hard limits. Start low, collect evidence, then move up.
 
-## Read-only, proven (slides 17 to 21)
+## Read-only, proven (slides 19 to 25)
 Four ways to limit an agent to read-only: an instruction in the prompt (a request, it may not comply); a setting in the tool (depends
 on how the tool enforces it); a vendor statement (a commitment, not evidence); a permission enforced in the target system (the only
 real control). Control, test, evidence: the server rejects a change; you try to change and it is rejected; a record of the rejection
@@ -278,14 +278,14 @@ is not the agent's answer. One test proves only this configuration; a change in 
 agent on an administrator account makes that account the key to everything; know on whose behalf it acts; close an agent's access
 when its owner leaves.
 
-## Vendors (slides 25 and 26)
+## Vendors (slides 29 and 30)
 Five areas: the vendor and the product; architecture and permissions; security, operations and recovery; sub-processors; ending the
 contract. The goal is to ask the right questions, ask for evidence, and know when to call an expert (legal questions go to legal).
 ISO/IEC 27001: a certification body checked the vendor's security management system in a defined scope, not that this product is
 secure. SOC 2: an external audit report, not a certificate; your product may be outside its scope. DPA: personal data processing,
 nothing about quality. SLA: availability, not correct results. A vendor statement is not independent evidence.
 
-## Approval (slides 27 to 32)
+## Approval (slides 31 to 37)
 Concern, requirement, control, evidence. Ten types of test with owners: the implementer runs functional, AI evaluation,
 permissions and regression; with IT and security: security, integration, load, failure and recovery; with the business: user
 acceptance. Release gate: quality above a threshold set in advance; consistency on repeat runs; control (permissions, privacy,
@@ -297,7 +297,7 @@ Accountability: the implementer prepares evidence with the process owner; IT, se
 owner, a committee or management accepts the remaining risk by risk level; the approval matrix decides who approves; who may stop
 is set in advance and reachable outside working hours.
 
-## The AI committee and the register (slides 33 to 38)
+## The AI committee and the register (slides 39 to 45)
 Pilot approval card, five groups: what and why (goal, success measures, pilot scope, audience, period); who (process owner,
 technical owner, approver who is not the implementer, who is authorized to stop and a deputy); what is allowed (systems and tools,
 level of autonomy, allowed permissions and forbidden actions); risk and evidence (risk level and blast radius, critical controls,
@@ -312,7 +312,7 @@ the whole organization. Register row: from the Module 5 inventory card (owner, g
 permissions, status, last tested, who pays) add owner's deputy, level of autonomy, level of risk, model and version, who approved and
 when, who is authorized to stop, next review, and three changes that would require a re-test with what you run for each.
 
-## Homework (slide 40) and the five doors (slide 51)
+## Homework (slide 47) and the five doors (slide 58)
 Task 1: a full approval card for your agent, with the committee's decision and reason. Task 2: the six-step read-only test on your
 agent, with evidence from the target system. Extension (optional): the five doors for the Module 4 app, only on your own app in a
 practice environment with fictional data: 1 a lock on every table (a user sees only their own data); 2 keys on the server only (no
@@ -324,7 +324,7 @@ The coach never asks for real names, accounts, keys or request content, never su
 invents a result or a number, never marks anything "passed" without evidence, never gives the solution to an incident card and never
 writes the deliverable. Adoption, training and communications are Module 7.
 </script>
-<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m6l1-home", "publishes_to": "eai-m6l1-home", "program": "Enterprise AI Implementation Specialist", "module": "Module 6 · Governance, Testing and Operations", "lesson": "L1 · Ready for a pilot?", "title": "Home practice: the approval card and the read-only test", "format": "coached_tasks", "context": "home", "estimated_minutes": null, "language_default": "en", "source_deck": "EAI-M06-L01 — Slide Deck V1.pptx (slides 40 and 51)", "design": "Reflection-practice clean sheet, Mode A: the design only. Content from the Module 6 decks (V1) and the Module 6 practice pack, in English."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Fictional data and the student's own test environment only. Never an organization's real systems."}, "lesson_map": {"A1": "M6 L1 · Six steps of readiness (slide 5)", "A2": "M6 L1 · The implementer prepares the evidence, the authorized person accepts the risk (slide 6)", "A3": "M6 L1 · Blast radius, and four ways to reduce it (slides 13 and 14)", "A4": "M6 L1 · Five levels of autonomy (slide 15)", "A5": "M6 L1 · Only a permission enforced in the target system is a control (slide 17)", "A6": "M6 L1 · Where the permission is really enforced: six questions (slide 19)", "A7": "M6 L1 · Proving that read-only really is read-only: six steps (slide 20)", "A8": "M6 L1 · Agent identities and permissions (slide 21)", "A9": "M6 L1 · Vendor due diligence: five questions (slide 25)", "A10": "M6 L1 · Documents to ask a vendor for, and what they do not say (slide 26)", "A11": "M6 L1 · From concern to evidence (slide 27)", "A12": "M6 L1 · Release gate: one failed must-pass check stops it (slide 30)", "A13": "M6 L1 · Approve, approve with conditions, stop (slide 31)", "A14": "M6 L1 · Who prepares, reviews, accepts the risk and stops (slide 32)", "A15": "M6 L1 · Pilot approval card: five groups of fields (slide 34)", "A16": "M6 L1 · Full sample: the travel requests agent (slide 35)", "A17": "M6 L1 · Role cards for the committee (slide 36)", "A18": "M6 L1 · Vendor round (slide 37)", "A19": "M6 L1 · From the inventory card to a row in the register (slide 38)", "A20": "M6 L1 · Extension: the five doors (slide 51)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["h1", "h2", "h3"], "offline": {"first_line": {"h1": "the business goal, the success measure and the pilot scope.", "h2": "where you ran it: which test environment, with which fictional data.", "h3": "door 1: what you tried, to see whether a user sees only their own data."}, "rules": {"h1": [{"min_ticks": 6, "msg": "You are at {ticks} of the six checks.", "review": "A15", "path": "Complete the card from class, group by group."}, {"any": ["evidence|\\blog\\b|result|no evidence"], "msg": "Every field needs its evidence, or 'no evidence'.", "review": "A15"}, {"any": ["approv"], "msg": "Who approves? Not the implementer.", "review": "A2"}, {"any": ["owner|\\bby\\b|date|until"], "msg": "Every condition needs an owner and a date.", "review": "A13"}, {"any": ["stop (if|when|at once|immediately)|one action|any action|above|more than|exposure|exposed"], "msg": "Stop conditions must be testable: an event or a number.", "review": "A13"}, {"any": ["remaining risk|residual|accept"], "msg": "Write the remaining risk, and who accepted it.", "review": "A14"}], "h2": [{"min_ticks": 6, "msg": "You are at {ticks} of the six steps.", "review": "A7", "path": "Run or describe all six steps from slide 20."}, {"any": ["test environment|fictional|sandbox|test sheet|demo|not run"], "msg": "Say where you ran it: a test environment with fictional data. Never your organization's systems.", "review": "A7"}, {"any": ["reject|denied|permission error|forbidden|\\b403\\b|error|not run"], "msg": "Steps 2 and 3 need the rejection from the target system.", "review": "A5"}, {"any": ["unchanged|did not change|didn't change|same|history|version"], "msg": "Step 4: prove the data did not change.", "review": "A7"}, {"any": ["indirect|another (tool|workflow)|other (tools?|workflows?)|path"], "msg": "Step 5: can another tool or workflow with broader permission write for it?", "review": "A6"}, {"any": ["revok|remov|unshar|disabl"], "msg": "Step 6: revoke the permission, then try to read again.", "review": "A7"}, {"none": ["(the )?agent (said|says|answered|replied|confirmed)"], "msg": "The agent's answer is not evidence. Use what the target system shows.", "review": "A7"}], "h3": [{"min_ticks": 5, "msg": "You are at {ticks} of the five doors.", "review": "A20"}, {"any": ["fictional|practice|my own|own app|test"], "msg": "Only on your own app, in a practice environment, with fictional data.", "review": "A20"}, {"any": ["fix|change|add|move|remove|block"], "msg": "For each door that opened, write what you fix.", "review": "A20"}]}, "ok": {"h1": "A full card with evidence, a decision, owners and dates, testable stop conditions and the remaining risk.", "h2": "Six steps with evidence from the target system, in a test environment.", "h3": "Five doors checked on your own app, with fixes."}, "all_pass": "Bring the card and the evidence to Lesson 2. The operations file is built on them.", "all_pass_review": "A15", "pii_text": "Stop: that looks like real data. This practice uses fictional data only. Replace the name or identifier with a role, for example \"the process owner\", then check again."}}</script>
+<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m6l1-home", "publishes_to": "eai-m6l1-home", "program": "Enterprise AI Implementation Specialist", "module": "Module 6 · Governance, Testing and Operations", "lesson": "L1 · Ready for a pilot?", "title": "Home practice: the approval card and the read-only test", "format": "coached_tasks", "context": "home", "estimated_minutes": null, "language_default": "en", "source_deck": "EAI-M06-L01 — Slide Deck V1.pptx (slides 47 and 58)", "design": "Reflection-practice clean sheet, Mode A: the design only. Content from the Module 6 decks (V1) and the Module 6 practice pack, in English."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Fictional data and the student's own test environment only. Never an organization's real systems."}, "lesson_map": {"A1": "M6 L1 · Six steps of readiness (slide 5)", "A2": "M6 L1 · The implementer prepares the evidence, the authorized person accepts the risk (slide 6)", "A3": "M6 L1 · Blast radius, and four ways to reduce it (slides 14 and 15)", "A4": "M6 L1 · Five levels of autonomy (slide 16)", "A5": "M6 L1 · Only a permission enforced in the target system is a control (slide 19)", "A6": "M6 L1 · Where the permission is really enforced: six questions (slide 21)", "A7": "M6 L1 · Proving that read-only really is read-only: six steps (slide 22)", "A8": "M6 L1 · Agent identities and permissions (slide 25)", "A9": "M6 L1 · Vendor due diligence: five questions (slide 29)", "A10": "M6 L1 · Documents to ask a vendor for, and what they do not say (slide 30)", "A11": "M6 L1 · From concern to evidence (slide 31)", "A12": "M6 L1 · Release gate: one failed must-pass check stops it (slide 35)", "A13": "M6 L1 · Approve, approve with conditions, stop (slide 36)", "A14": "M6 L1 · Who prepares, reviews, accepts the risk and stops (slide 37)", "A15": "M6 L1 · Pilot approval card: five groups of fields (slide 40)", "A16": "M6 L1 · Full sample: the travel requests agent (slide 41)", "A17": "M6 L1 · Role cards for the committee (slide 42)", "A18": "M6 L1 · Vendor round (slide 44)", "A19": "M6 L1 · From the inventory card to a row in the register (slide 45)", "A20": "M6 L1 · Extension: the five doors (slide 58)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["h1", "h2", "h3"], "offline": {"first_line": {"h1": "the business goal, the success measure and the pilot scope.", "h2": "where you ran it: which test environment, with which fictional data.", "h3": "door 1: what you tried, to see whether a user sees only their own data."}, "rules": {"h1": [{"min_ticks": 6, "msg": "You are at {ticks} of the six checks.", "review": "A15", "path": "Complete the card from class, group by group."}, {"any": ["evidence|\\blog\\b|result|no evidence"], "msg": "Every field needs its evidence, or 'no evidence'.", "review": "A15"}, {"any": ["approv"], "msg": "Who approves? Not the implementer.", "review": "A2"}, {"any": ["owner|\\bby\\b|date|until"], "msg": "Every condition needs an owner and a date.", "review": "A13"}, {"any": ["stop (if|when|at once|immediately)|one action|any action|above|more than|exposure|exposed"], "msg": "Stop conditions must be testable: an event or a number.", "review": "A13"}, {"any": ["remaining risk|residual|accept"], "msg": "Write the remaining risk, and who accepted it.", "review": "A14"}], "h2": [{"min_ticks": 6, "msg": "You are at {ticks} of the six steps.", "review": "A7", "path": "Run or describe all six steps from slide 22."}, {"any": ["test environment|fictional|sandbox|test sheet|demo|not run"], "msg": "Say where you ran it: a test environment with fictional data. Never your organization's systems.", "review": "A7"}, {"any": ["reject|denied|permission error|forbidden|\\b403\\b|error|not run"], "msg": "Steps 2 and 3 need the rejection from the target system.", "review": "A5"}, {"any": ["unchanged|did not change|didn't change|same|history|version"], "msg": "Step 4: prove the data did not change.", "review": "A7"}, {"any": ["indirect|another (tool|workflow)|other (tools?|workflows?)|path"], "msg": "Step 5: can another tool or workflow with broader permission write for it?", "review": "A6"}, {"any": ["revok|remov|unshar|disabl"], "msg": "Step 6: revoke the permission, then try to read again.", "review": "A7"}, {"none": ["(the )?agent (said|says|answered|replied|confirmed)"], "msg": "The agent's answer is not evidence. Use what the target system shows.", "review": "A7"}], "h3": [{"min_ticks": 5, "msg": "You are at {ticks} of the five doors.", "review": "A20"}, {"any": ["fictional|practice|my own|own app|test"], "msg": "Only on your own app, in a practice environment, with fictional data.", "review": "A20"}, {"any": ["fix|change|add|move|remove|block"], "msg": "For each door that opened, write what you fix.", "review": "A20"}]}, "ok": {"h1": "A full card with evidence, a decision, owners and dates, testable stop conditions and the remaining risk.", "h2": "Six steps with evidence from the target system, in a test environment.", "h3": "Five doors checked on your own app, with fixes."}, "all_pass": "Bring the card and the evidence to Lesson 2. The operations file is built on them.", "all_pass_review": "A15", "pii_text": "Stop: that looks like real data. This practice uses fictional data only. Replace the name or identifier with a role, for example \"the process owner\", then check again."}}</script>
 <script>
 (function(){
 "use strict";
@@ -387,6 +387,9 @@ function system(){
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Fictional data and the student's own test environment only; never suggest testing on an organization's real systems or on anyone else's. Never write the deliverable for the student; ask for the part that is missing. 'No evidence' and 'not known yet' are honest answers: never suggest inventing a result, a number or a test that was not run, and never let 'passed' stand without evidence. A signature or the agent's own answer is not evidence. Adoption, training and communications are Module 7; say so if asked. NEVER ask for a password, key or token. For the five doors, only the student's own app in a practice environment; never explain how to break into anyone else's app.  "
    + "If the answer contains anything that looks like real data, tell the student to replace it with a description. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -434,6 +437,26 @@ function offline(task, v){
   return {verdict:'ok', text:(o.ok||{})[task]||'Noted.'};
 }
 
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed is the gap to name:',
+  min_ticks:'At least {n} boxes ticked (now {ticks}). If not:', min_len:'At least {n} characters. If not:',
+  any:'Must be present. If missing:', none:'Must be absent. If present:',
+  none_short:'Must be absent from a short answer (under {n} characters). If present:',
+  pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+((ACT.lesson_map||{})[r.review]?' ('+U.review+' '+ACT.lesson_map[r.review]+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
+}
+
 /* ---------- wire the coach buttons ---------- */
 var NOTE_LIVE='AI coach · grounded in this lesson\'s material';
 var NOTE_OFF='Checked against this lesson\'s rubric on this device.';
@@ -475,7 +498,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

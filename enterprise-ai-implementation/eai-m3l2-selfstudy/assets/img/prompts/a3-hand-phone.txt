@@ -1,0 +1,10 @@
+A3, a hand holding the phone the chat is on.
+Generated 24 Dec 2026, in the lesson session (Noy's notes on the nearly finished version).
+
+Model: FLUX.1 Krea-dev (Hugging Face Space mcp-tools/FLUX.1-Krea-dev)
+Size: 768 x 1024, steps 28, guidance 4.5, seed 52301, randomize off
+Post: turned 1.4 degrees so the phone stands straight, cut out of its background (PNG).
+File: assets/img/a3-hand-phone.png
+
+Prompt:
+Product photo of a left hand holding a modern black smartphone upright, seen exactly straight on, the phone perfectly vertical, large plain blank white screen facing the camera, fingers behind the phone and thumb along its edge, not covering the screen. Plain dark navy teal background, soft studio light, realistic skin. No text, no icons, no logo. 85mm, f/8, sharp

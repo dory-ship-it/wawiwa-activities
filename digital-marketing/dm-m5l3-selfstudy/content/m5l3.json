@@ -69,6 +69,10 @@
     }
   },
   "ui": {
+    "score": {
+      "one": "1 try",
+      "of": "Try {i} of {n}"
+    },
     "pilotCopy": true,
     "buttons": {
       "check": "Check",
@@ -1568,7 +1572,6 @@
       "ground": {
         "kind": "dots"
       },
-      "notScored": true,
       "context": {
         "lead": "The example clinic again",
         "rest": "Mark each fact on its page, and watch it become code."
@@ -2647,7 +2650,6 @@
       },
       "panel": {
         "title": "Three things that happen to every business",
-        "chip": "Not scored",
         "text": "1 · A product under two categories, each with its own address.\n2 · Your article, already published by media sites.\n3 · The same article on your Facebook page."
       },
       "options": [
@@ -3021,6 +3023,7 @@
       "id": "G1",
       "chapter": "ch4",
       "template": "linkPages",
+      "scoreTries": "each",
       "variant": "cases",
       "step": {
         "verb": "Play",
@@ -3458,6 +3461,7 @@
       "id": "D2",
       "chapter": "ch5",
       "template": "quizFigure",
+      "scoreTries": "each",
       "variant": "pair",
       "step": {
         "verb": "Decide",
@@ -4403,6 +4407,7 @@
       "minutes": 3,
       "taughtBy": "WB2",
       "template": "dragFix",
+      "scoreTries": 2,
       "variant": "fields",
       "context": "The example clinic’s site analysis",
       "instruction": "Give each finding its fix",

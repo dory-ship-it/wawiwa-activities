@@ -95,7 +95,10 @@ export const spotCard = {
       ctx.unlockNext({ focus: live });
     }
 
-    if (ctx.revisit) commit(k, false);
+    // kit 0.3.33: coming back shows the learner's own first pick (a wrong one keeps its cross beside the right card)
+    const was = ctx.firstAnswer?.(screen.tracking[0].id);
+    const w = was?.result === 'wrong' ? screen.options.findIndex((o, i) => letter(i) === was.response) : -1;
+    if (ctx.revisit) commit(w >= 0 ? w : k, false);
     else { zones.setTool(check); ctx.need(ui.footer.need.spotCard || ui.footer.need.single); }
     return { unmount() {} };
   },

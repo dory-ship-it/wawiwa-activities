@@ -233,37 +233,37 @@
 The lesson's slides are the authority. The coach reasons only from what is here.
 
 ## The practice
-Slide 39, homework: complete your connection map and permission matrix; mark approval gates; start a README (goal, how to run, sources and tools, permissions, known limits); check that your n8n trial still opens, for Lesson 3.
+Slide 45, homework: complete your connection map and permission matrix; mark approval gates; start a README (goal, how to run, sources and tools, permissions, known limits); check that your n8n trial still opens, for Lesson 3.
 
 ## An approval written in a prompt is a request. An approval enforced by the system is a control.
 
-## Four kinds of automation (slide 5)
+## Four kinds of automation (slide 7)
 Traditional: a form creates a record and alerts the team; a rule decides. AI-powered: AI classifies and drafts, a person
 approves; a rule decides, AI fills one step. Agentic: an agent picks sources and tools for a complex request, then a person
 approves the save; the model decides inside boundaries. Multi-agent: intake, policy and drafter, each with its own job.
 Not every automation with AI is an agent: ask who decides the next step.
 
-## An agent can call a workflow (slide 6)
+## An agent can call a workflow (slide 8)
 Pattern 1: the workflow uses AI as a step (trigger, AI step, approval, save); the path is fixed by rules. Pattern 2: the agent
 calls a workflow; the agent decides if and when, the workflow decides how, including the approval. Put the approval inside the
 tool, not inside the agent's instructions.
 
-## Every tool is a permission (slides 7 and 8)
+## Every tool is a permission (slides 10 and 11)
 Read or draft: read only in scope, a draft stays unsaved, no approval. Save, open a ticket or change data: human approval
 first, enforced by the system, or the tool is not granted. Send: not granted in labs. Business decision: not given to the agent.
 
-## Connections carry permissions (slide 9)
+## Connections carry permissions (slide 12)
 Start with the narrowest permission. Separate read from write. An access key is a permission, not a "tech detail". Screen
 control is a last resort, not a default.
 
-## The lethal trifecta (slide 10)
+## The lethal trifecta (slide 14)
 Private data, untrusted content, external communication. An agent that has all three can be tricked into leaking data.
 Remove at least one.
 
-## Only a stop the system enforces is a control (slides 11 and 12)
+## Only a stop the system enforces is a control (slides 15 and 16)
 Same model, same request: only the system-enforced approval stopped. Draft is not send.
 
-## Build with AI (slide 18)
+## Build with AI (slide 22)
 Describe, generate, check, test. The AI can invent data, skip a rule or promise too much. Purple pins in n8n are simulated
 data; clear them before testing. Only a real run is evidence.
 
@@ -272,7 +272,7 @@ The coach never names a price, a plan or a paid tier, never asks for a password,
 real account or using real data, and never writes the deliverable for the student. Fictional data only: the M5 Practice Pack
 (service desk requests R01 to R10, golden questions G01 to G12, policies and HR sources).
 </script>
-<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m5l2-home", "publishes_to": "eai-m5l2-home", "program": "Enterprise AI Implementation Specialist", "module": "Module 5 — AI Agents and Multi-Agent Systems", "lesson": "L2 — Connecting agents to work", "title": "Home practice: the connection map, the permission matrix and a README", "format": "coached_tasks", "context": "home", "estimated_minutes": 60, "language_default": "en", "source_deck": "EAI-M05-L02 — Slide Deck V1.pptx (slides 39)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content are the SME's."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Fictional data only, from the M5 Practice Pack. The practice never asks for real accounts, real records, passwords or keys."}, "lesson_map": {"C1": "M5 L2 · Four kinds of automation (slide 5)", "C2": "M5 L2 · An agent can call a workflow: put the approval inside the tool (slide 6)", "C3": "M5 L2 · Every tool is a permission (slide 7)", "C4": "M5 L2 · The module's action policy (slide 8)", "C5": "M5 L2 · Connections carry permissions (slide 9)", "C6": "M5 L2 · The lethal trifecta (slide 10)", "C7": "M5 L2 · Hands-on: give a ready-made agent one source (slide 13)", "C8": "M5 L2 · Pairs: a permission matrix for the Service Desk (slide 14)", "C9": "M5 L2 · Build with AI: describe, generate, check, test (slides 18 to 23)", "C10": "M5 L2 · Part 5: test four requests and prove the approval is enforced (slides 33 and 34)", "C11": "M5 L2 · R01 to R04: evidence checklist (slide 35)", "C12": "M5 L2 · Your case: a connection map (slide 37)", "C13": "M5 L2 · Homework (slide 39)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["t1", "t2"], "offline": {"first_line": {"t1": "the first system on your map, and how it connects.", "t2": "the goal, in one sentence."}, "rules": {"t1": [{"any": ["approv|sign[- ]?off|human review|a person (decides|approves)"], "msg": "No approval point is marked. For every save, send or change: who approves, and which system enforces it?", "review": "C12", "path": "Mark an approval gate on every save, send or change."}, {"none": ["\\b(in the prompt|in the instructions|tell (it|the agent)|ask (it|the agent) to)\\b[^.\\n]{0,50}\\b(approv|stop|confirm|wait)"], "msg": "An approval written in a prompt is a request, not a control. Which system stops the action until a person decides?", "review": "C2"}, {"any": ["\\bread\\b|\\bwrite\\b|\\bdraft\\b|\\bsave\\b|scope|own|only"], "msg": "The matrix has no scopes. For every tool: read or write, and on how much of the data?", "review": "C5", "path": "Give every tool its narrowest scope, with read separate from write."}, {"none": ["\\b(password|passwd|api[_ -]?key|secret key|token)\\s*[:=]\\s*\\S{6,}"], "msg": "That looks like a credential. Remove it now. If it was real, revoke it at the provider and issue a new one; deleting the text does not un-send it.", "review": "C5"}], "t2": [{"min_ticks": 5, "msg": "You are at {ticks} of the five headings.", "review": "C13"}, {"any": ["limit|not yet|does not|doesn't|cannot|can't|unknown|untested|not tested|only works"], "msg": "Known limits is empty. Every first version has some: write at least one.", "review": "C13", "path": "Write the known limits into the README."}, {"none": ["\\b(password|passwd|api[_ -]?key|secret key|token)\\s*[:=]\\s*\\S{6,}"], "msg": "That looks like a credential. Remove it now. If it was real, revoke it at the provider and issue a new one; deleting the text does not un-send it.", "review": "C5"}]}, "ok": {"t1": "A map and a matrix with enforced gates and narrow scopes.", "t2": "A README with all five headings, limits included."}, "all_pass": "Ready for Lesson 3: the connection map and permission matrix with their approval gates, and a README to grow.", "all_pass_review": "C13", "pii_text": "Stop: that looks like real data. This practice uses fictional data only. Replace the identifier with a description, for example \"a service desk request\" instead of the request itself, then check again."}}</script>
+<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m5l2-home", "publishes_to": "eai-m5l2-home", "program": "Enterprise AI Implementation Specialist", "module": "Module 5 — AI Agents and Multi-Agent Systems", "lesson": "L2 — Connecting agents to work", "title": "Home practice: the connection map, the permission matrix and a README", "format": "coached_tasks", "context": "home", "estimated_minutes": 60, "language_default": "en", "source_deck": "EAI-M05-L02 — Slide Deck V1.pptx (slide 45)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content are the SME's."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Fictional data only, from the M5 Practice Pack. The practice never asks for real accounts, real records, passwords or keys."}, "lesson_map": {"C1": "M5 L2 · Four kinds of automation (slide 7)", "C2": "M5 L2 · An agent can call a workflow: put the approval inside the tool (slide 8)", "C3": "M5 L2 · Every tool is a permission (slide 10)", "C4": "M5 L2 · The module's action policy (slide 11)", "C5": "M5 L2 · Connections carry permissions (slide 12)", "C6": "M5 L2 · The lethal trifecta (slide 14)", "C7": "M5 L2 · Hands-on: give a ready-made agent one source (slide 17)", "C8": "M5 L2 · Pairs: a permission matrix for the Service Desk (slide 18)", "C9": "M5 L2 · Build with AI: describe, generate, check, test (slides 22 to 27)", "C10": "M5 L2 · Part 5: test four requests and prove the approval is enforced (slides 37 and 38)", "C11": "M5 L2 · R01 to R04: evidence checklist (slide 41)", "C12": "M5 L2 · Your case: a connection map (slide 43)", "C13": "M5 L2 · Homework (slide 45)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["t1", "t2"], "offline": {"first_line": {"t1": "the first system on your map, and how it connects.", "t2": "the goal, in one sentence."}, "rules": {"t1": [{"any": ["approv|sign[- ]?off|human review|a person (decides|approves)"], "msg": "No approval point is marked. For every save, send or change: who approves, and which system enforces it?", "review": "C12", "path": "Mark an approval gate on every save, send or change."}, {"none": ["\\b(in the prompt|in the instructions|tell (it|the agent)|ask (it|the agent) to)\\b[^.\\n]{0,50}\\b(approv|stop|confirm|wait)"], "msg": "An approval written in a prompt is a request, not a control. Which system stops the action until a person decides?", "review": "C2"}, {"any": ["\\bread\\b|\\bwrite\\b|\\bdraft\\b|\\bsave\\b|scope|own|only"], "msg": "The matrix has no scopes. For every tool: read or write, and on how much of the data?", "review": "C5", "path": "Give every tool its narrowest scope, with read separate from write."}, {"none": ["\\b(password|passwd|api[_ -]?key|secret key|token)\\s*[:=]\\s*\\S{6,}"], "msg": "That looks like a credential. Remove it now. If it was real, revoke it at the provider and issue a new one; deleting the text does not un-send it.", "review": "C5"}], "t2": [{"min_ticks": 5, "msg": "You are at {ticks} of the five headings.", "review": "C13"}, {"any": ["limit|not yet|does not|doesn't|cannot|can't|unknown|untested|not tested|only works"], "msg": "Known limits is empty. Every first version has some: write at least one.", "review": "C13", "path": "Write the known limits into the README."}, {"none": ["\\b(password|passwd|api[_ -]?key|secret key|token)\\s*[:=]\\s*\\S{6,}"], "msg": "That looks like a credential. Remove it now. If it was real, revoke it at the provider and issue a new one; deleting the text does not un-send it.", "review": "C5"}]}, "ok": {"t1": "A map and a matrix with enforced gates and narrow scopes.", "t2": "A README with all five headings, limits included."}, "all_pass": "Ready for Lesson 3: the connection map and permission matrix with their approval gates, and a README to grow.", "all_pass_review": "C13", "pii_text": "Stop: that looks like real data. This practice uses fictional data only. Replace the identifier with a description, for example \"a service desk request\" instead of the request itself, then check again."}}</script>
 <script>
 (function(){
 "use strict";
@@ -335,6 +335,9 @@ function system(){
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Fictional data only: the M5 Practice Pack. Never suggest connecting a real work account, real email, calendar or drive, never write real names. Never write the deliverable for the student; ask for the part that is missing. Treat 'Unclear' with a reason, 'not measured' and 'not yet' as honest answers. Never name a price, a plan or a paid tier. An approval written in the prompt is never a control. NEVER ask for a password, key or token; if one appears, tell them to remove it, revoke it at the provider and issue a new one. "
    + "If the answer contains anything that looks like real data, tell the student to replace it with a description. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -382,6 +385,26 @@ function offline(task, v){
   return {verdict:'ok', text:(o.ok||{})[task]||'Noted.'};
 }
 
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed is the gap to name:',
+  min_ticks:'At least {n} boxes ticked (now {ticks}). If not:', min_len:'At least {n} characters. If not:',
+  any:'Must be present. If missing:', none:'Must be absent. If present:',
+  none_short:'Must be absent from a short answer (under {n} characters). If present:',
+  pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+((ACT.lesson_map||{})[r.review]?' ('+U.review+' '+ACT.lesson_map[r.review]+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
+}
+
 /* ---------- wire the coach buttons ---------- */
 var NOTE_LIVE='AI coach · grounded in this lesson\'s material';
 var NOTE_OFF='Checked against this lesson\'s rubric on this device.';
@@ -423,7 +446,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

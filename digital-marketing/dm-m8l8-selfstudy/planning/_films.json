@@ -1,0 +1,22 @@
+{
+  "v1": {
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258318050/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=e5e5fd0bfdf43e4d01e31c5ba323f114015709229a766abf249631ec04cb3c85",
+    "vimeo": "1258318050",
+    "poster": "assets/video/m8l8-v1-poster.jpg",
+    "duration": 134.6,
+    "stops": [
+      57.94,
+      100.3
+    ]
+  },
+  "v2": {
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258318052/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=04167adceb88afd2e7dd113bbbe446405335c5168210baca701ff011ab7ac53e",
+    "vimeo": "1258318052",
+    "poster": "assets/video/m8l8-v2-poster.jpg",
+    "duration": 134.47,
+    "stops": [
+      56.42,
+      97.64
+    ]
+  }
+}

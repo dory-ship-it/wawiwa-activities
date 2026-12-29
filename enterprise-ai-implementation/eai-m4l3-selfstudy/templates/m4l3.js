@@ -5,18 +5,18 @@
 //   briefBuild     (O3) the Lesson 2 brief sits in the tool's prompt box; Send; the app builds; four numbered points
 //                  on it open one at a time: what the brief never said
 //   trackerName    (C2) name the lit part: view, component or action (three rounds, one try each)
-//   trackerTiers   (C5) switch off what the first version can live without, then Check (two Checks)
 //   trackerField   (D1) choose the due date's type and watch the list sort
 //   trackerRun     (E3) the acceptance run: do each check in the app, give a verdict, fix one gap, test again
 //   ownPrompt      (F1) the learner's own first prompt, built from the page
 //   coachReview    (F2), packPage (F4): the page before the build, and the page to hand on
-// The learner's page itself is the kit's caseCard (24 Dec 2026).
+// The learner's page itself is the kit's caseCard (24 Dec 2026), in two sittings (C4, D5). The big scenes are in scenes.js.
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. The ground is the screen's own (content): light dots or the chapter photo, dark and blurred.
 
-import { h, reducedMotion } from '../src/util.js?v=f59028a5';
-import { icon } from '../src/icons.js?v=f59028a5';
-import { frame } from '../src/templates/stage.js?v=f59028a5';
+import { h, reducedMotion } from '../src/util.js?v=d2f96a4b';
+import { icon } from '../src/icons.js?v=d2f96a4b';
+import { frame } from '../src/templates/stage.js?v=d2f96a4b';
+import { voices as kitVoices } from '../src/templates/voices.js?v=d2f96a4b';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
@@ -58,9 +58,27 @@ function tracker(ctx, view = {}) {
 // (24 Dec 2026; it was a cropped laptop photo); `screen` may be any element (the prompt box in O3)
 function laptop(ctx, screenEl) {
   const scr = h('div', { class: 'm-lap-screen' }, screenEl);
-  const wrap = h('figure', { class: 'm-lap' }, scr, h('figcaption', { class: 'm-lap-ex' }, ctx.content.app.example));
+  const wrap = h('div', { class: 'm-lap' }, scr); // (no "Example screen" line: Noy, 24 Dec 2026)
   return { wrap, scr, set: (el) => scr.replaceChildren(el) };
 }
+
+// B4 (Noy, 27 Dec 2026): each voice can be played and stopped. The kit's button only starts the line again, so this puts
+// the kit's own scene under one button: a play or a stop icon (no word on it: Noy, 27 Dec 2026). Take it out when the kit has it.
+export const voices = {
+  ...kitVoices,
+  mount(ctx) {
+    let audio = null; const make = document.createElement;
+    document.createElement = function (tag, ...rest) { const el = make.call(document, tag, ...rest); if (String(tag).toLowerCase() === 'audio') audio = el; return el; };
+    let out; try { out = kitVoices.mount(ctx); } finally { document.createElement = make; }
+    const b = ctx.zones.main.querySelector('.w-vc-play'), W = ctx.screen.sound;
+    if (!b || !audio || !W) return out;
+    const paint = () => { const on = !audio.paused && !audio.ended; b.dataset.on = String(on); b.setAttribute('aria-label', on ? W.stop : W.play); };
+    ['play', 'pause', 'ended', 'emptied'].forEach((e) => audio.addEventListener(e, paint));
+    b.parentElement.addEventListener('click', (e) => { if (e.target.closest('.w-vc-play') && !audio.paused) { e.stopPropagation(); audio.pause(); audio.currentTime = 0; } }, true);
+    paint();
+    return out;
+  },
+};
 
 /* ---------------------------------------------------------------- briefBuild (O3) ---------------------------------- */
 export const briefBuild = {
@@ -85,20 +103,28 @@ export const briefBuild = {
     const board = h('div', { class: 'm-bb', dataset: { still: String(still(ctx)) } }, lap.wrap, card);
     frame(ctx, 'briefBuild', { kind: 'stage', head: { context: S.context, action: S.lead }, body: board });
     if (!ctx.revisit && !sent) ctx.zones.main.querySelector('.w-head-tools')?.append(ctx.ghost({ type: 'brief', steps: () => [{ el: send, hold: 900 }], restore: () => {} }).button);
-    send.addEventListener('click', () => { sent = true; ctx.flags.set('sent', 1); lap.set(built); built.dataset.fresh = 'true'; paint(); });
+    send.addEventListener('click', () => { sent = true; ctx.flags.set('sent', 1); lap.set(built); built.dataset.fresh = 'true'; paint(); showDots(2000); });
+    // after Send the hand goes over the four points, one by one, and opens none (Noy, 24 Dec 2026)
+    let g2 = null;
+    function showDots(delay) {
+      if (ctx.revisit || open.size) return;
+      g2 = ctx.ghost({ type: 'briefDots', delay, steps: () => dots.map((d) => ({ el: d, act: false, hold: 500 })), restore: () => {} });
+      ctx.zones.main.querySelector('.w-head-tools')?.append(g2.button);
+    }
     function paint() {
       const all = open.size === S.points.length;
       const act = ctx.zones.main.querySelector('.w-head-action'); if (act && sent) act.textContent = S.leadSent;
-      if (sent) ctx.zones.main.querySelector('.w-head-tools .w-showme')?.remove();
+      if (sent) { ctx.zones.main.querySelector('.w-head-tools .w-showme')?.remove(); g2?.cancel(); }
       dots.forEach((d, i) => { d.dataset.open = String(open.has(S.points[i].id)); d.dataset.now = String(S.points[i].id === now); });
       const t = S.points.find((x) => x.id === now);
       card.dataset.state = !sent ? 'before' : all && !t ? 'key' : t ? 'point' : 'ask';
       card.replaceChildren(...(!sent ? [h('p', { class: 'm-bb-big' }, S.before)]
-        : t ? [h('span', { class: 'm-bb-count' }, S.countLine.replace('{n}', String(open.size)).replace('{total}', String(S.points.length))), h('b', {}, t.name), h('p', {}, t.text), all ? h('p', { class: 'm-bb-key' }, S.keyLine) : null]
+        : t ? [h('span', { class: 'm-bb-count' }, S.countLine.replace('{n}', String(open.size)).replace('{total}', String(S.points.length))), h('b', {}, t.name), h('p', {}, t.text), ...(all ? [h('p', { class: 'm-bb-key' }, S.keyLine)] : [])]
           : all ? [h('p', { class: 'm-bb-key' }, S.keyLine)] : [h('p', { class: 'm-bb-big' }, S.ask)]));
       if (all) done(ctx); else ctx.need(sent ? S.needPoints : S.needSend);
     }
     paint();
+    if (sent) showDots(null);
   },
 };
 
@@ -109,7 +135,7 @@ export const trackerName = {
   mount(ctx) {
     const S = ctx.screen, R = S.rounds; // (the decision type's rounds shape: options, and per round its correct id and a feedback line per option)
     const ans = [...(ctx.flags.get('ans') || [])];
-    let k = Math.min(ans.length, R.length - 1);
+    let k = ctx.revisit ? 0 : Math.min(ans.length, R.length - 1); // (a return goes through the rounds again, each with the learner's own answer)
     const lap = laptop(ctx, h('div'));
     const line = h('p', { class: 'm-side-line' });
     const fb = h('p', { class: 'm-side-fb', 'aria-live': 'polite' });
@@ -138,53 +164,7 @@ export const trackerName = {
       fb.textContent = a ? r.feedback[a] : '';
       fb.dataset.result = !a ? '' : a === r.correct ? 'correct' : 'wrong';
       more.hidden = !a || k === R.length - 1;
-      if (a && k === R.length - 1) done(ctx); else ctx.need(S.need);
-    }
-    paint();
-  },
-};
-
-/* ---------------------------------------------------------------- trackerTiers (C5) --------------------------------
-   Every capability is on. The learner switches off what the first version can live without, then Check (two Checks,
-   INT-02): the first says how many are still wrong, the second sets them and names the three tiers.                   */
-export const trackerTiers = {
-  scene: () => 'focus', ground: light,
-  words: (screen, { opt }) => [screen.context, screen.lead, screen.keyLine, screen.seam, ...opt([...screen.caps.map((c) => c.name), ...Object.values(screen.tierNames)])].filter(Boolean),
-  mount(ctx) {
-    const S = ctx.screen, C = S.caps;
-    const st = ctx.revisit ? { off: C.filter((c) => c.tier !== 'core').map((c) => c.id), checks: 2 } : { off: [], checks: 0, ...(ctx.flags.get('st') || {}) };
-    const lap = laptop(ctx, h('div'));
-    const fb = h('p', { class: 'm-side-fb', 'aria-live': 'polite' });
-    const check = h('button', { class: 'm-btn m-btn-main', type: 'button', dataset: { action: 'checkTiers' } }, S.check);
-    const key = h('div', { class: 'm-side-key', hidden: true }, h('p', {}, S.seam), h('p', { class: 'm-key' }, S.keyLine));
-    const togs = C.map((c) => {
-      const b = h('button', { class: 'm-tt-tog', type: 'button', role: 'switch', dataset: { id: c.id } }, h('span', {}, c.name), h('em', {}), h('i', { 'aria-hidden': 'true' }));
-      b.addEventListener('click', () => {
-        if (st.checks >= 2) return;
-        st.off = st.off.includes(c.id) ? st.off.filter((x) => x !== c.id) : [...st.off, c.id];
-        if (!ctx.revisit) ctx.flags.set('st', { ...st }); fb.textContent = ''; paint();
-      });
-      return b;
-    });
-    const side = h('div', { class: 'm-side' }, h('div', { class: 'm-tt-list' }, togs), h('div', { class: 'm-tt-foot' }, check, fb), key);
-    const g = !ctx.revisit && !st.off.length && !st.checks ? ctx.ghost({ type: 'switch', steps: () => [{ el: togs[1].querySelector('i'), hold: 900 }], restore: () => {} }) : null;
-    frame(ctx, 'trackerTiers', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
-    const wrong = () => C.filter((c) => (c.tier === 'core') === st.off.includes(c.id));
-    check.addEventListener('click', () => {
-      const w = wrong();
-      st.checks = w.length ? st.checks + 1 : 2;
-      if (st.checks >= 2) st.off = C.filter((c) => c.tier !== 'core').map((c) => c.id);
-      ctx.flags.set('st', { ...st });
-      fb.textContent = st.checks >= 2 ? (w.length ? S.feedback.shown : S.feedback.correct) : S.feedback.retry.replace('{n}', String(w.length));
-      fb.dataset.result = w.length ? 'wrong' : 'correct';
-      paint();
-    });
-    function paint() {
-      const fin = st.checks >= 2;
-      const app = tracker(ctx, { off: st.off }).el; app.dataset.trial = String(!fin); lap.set(app); // (until the end a switched-off part stays in its place, struck through, so the learner sees what went)
-      togs.forEach((b, i) => { const on = !st.off.includes(C[i].id); b.setAttribute('aria-checked', String(on)); b.disabled = fin; b.querySelector('em').textContent = fin ? S.tierNames[C[i].tier] : ''; b.dataset.tier = fin ? C[i].tier : ''; });
-      check.hidden = fin; check.disabled = !st.off.length; check.textContent = st.off.length ? S.check : S.checkWait; key.hidden = !fin;
-      if (fin) done(ctx); else ctx.need(S.need);
+      if (ctx.revisit || (a && k === R.length - 1)) done(ctx); else ctx.need(S.need);
     }
     paint();
   },
@@ -274,13 +254,18 @@ export const trackerRun = {
 
 /* ---------------------------------------------------------------- ownPrompt (F1) ------------------------------------
    The learner's own first prompt: three blocks filled from their page (content.page stores), then one Copy.          */
+const promptText = (ctx, S) => {
+  const P = ctx.content.page;
+  const val = (n) => ctx.store.get(P.questions.find((q) => q.n === n).store) || S.empty;
+  return [S.opening + ' ' + (ctx.store.get(P.ideaKey) || P.ideaFallback) + '.', ...S.blocks.map((b) => [b.name.toUpperCase(), ...b.rows.map((r) => r.label + ' ' + val(r.q)), b.end].filter(Boolean).join('\n'))].join('\n\n');
+};
 export const ownPrompt = {
   scene: () => 'focus', ground: light,
   words: (screen, { opt }) => [screen.context, screen.lead, ...opt(screen.blocks.flatMap((b) => [b.name, ...b.rows.map((r) => r.label)]))].filter(Boolean),
   mount(ctx) {
     const S = ctx.screen, P = ctx.content.page;
     const val = (n) => ctx.store.get(P.questions.find((q) => q.n === n).store) || S.empty;
-    const text = () => [S.opening + ' ' + (ctx.store.get(P.ideaKey) || P.ideaFallback) + '.', ...S.blocks.map((b) => [b.name.toUpperCase(), ...b.rows.map((r) => r.label + ' ' + val(r.q)), b.end].filter(Boolean).join('\n'))].join('\n\n');
+    const text = () => promptText(ctx, S);
     const blocks = S.blocks.map((b) => h('div', { class: 'm-op-block' }, h('b', {}, b.name), b.rows.map((r) => h('p', {}, h('span', {}, r.label + ' '), val(r.q))), b.end ? h('p', {}, b.end) : null));
     const said = h('span', { class: 'm-sp-saved', 'aria-live': 'polite' });
     const copy = h('button', { class: 'm-btn m-btn-main', type: 'button', dataset: { action: 'copyPrompt' } }, icon('file-check', { size: 18 }), h('span', {}, S.copy));
@@ -303,7 +288,7 @@ export const packPage = {
   mount(ctx) {
     const S = ctx.screen, P = ctx.content.page;
     const val = (q) => ctx.store.get(q.store) || '';
-    const text = () => [P.title + ': ' + (ctx.store.get(P.ideaKey) || P.ideaFallback), ...P.questions.map((q) => q.n + '. ' + q.label + '\n' + (val(q) || S.empty))].join('\n\n');
+    const text = () => [P.title + ': ' + (ctx.store.get(P.ideaKey) || P.ideaFallback), ...P.questions.map((q) => q.n + '. ' + q.label + '\n' + (val(q) || S.empty)), S.promptTitle.toUpperCase(), promptText(ctx, ctx.content.screens.find((s) => s.template === 'ownPrompt'))].join('\n\n');
     const paper = h('div', { class: 'm-sp-paper m-pk-paper' }, h('div', { class: 'm-sp-top' }, h('b', {}, P.title), h('span', { class: 'm-sp-idea' }, ctx.store.get(P.ideaKey) || P.ideaFallback)),
       P.questions.map((q) => h('div', { class: 'm-pk-row', dataset: { empty: String(!val(q)) } }, h('span', { class: 'm-sp-n', 'aria-hidden': 'true' }, String(q.n)), h('p', {}, h('b', {}, q.label + ' '), val(q) || S.empty))));
     const said = h('span', { class: 'm-sp-saved', 'aria-live': 'polite' });
@@ -332,8 +317,9 @@ export const coachReview = {
       const yes = h('button', { class: 'm-cr-tog', type: 'button', role: 'radio', 'aria-checked': String(ans[r.id] === 'yes'), dataset: { choice: 'yes' } }, ctx.ui.buttons.yes || 'Yes');
       const no = h('button', { class: 'm-cr-tog', type: 'button', role: 'radio', 'aria-checked': String(ans[r.id] === 'notYet'), dataset: { choice: 'notYet' } }, ctx.ui.buttons.notYet || 'Not yet');
       const fix = r.fix ? h('button', { class: 'm-cr-fix', type: 'button', hidden: ans[r.id] !== 'notYet', dataset: { fix: r.fix } }, icon('arrow-right', { size: 16 }), h('span', {}, r.fixLabel)) : null;
-      fix?.addEventListener('click', () => ctx.goTo(r.fix));
-      const row = h('li', { class: 'm-cr-row', dataset: { row: r.id } }, h('span', { class: 'm-cr-n', 'aria-hidden': 'true' }, String(i + 1)), h('p', { id: `m-cr-q${i}` }, r.text),
+      fix?.addEventListener('click', () => ctx.reviewGo(r.fix)); // (with the kit's way back in the footer)
+      const own = ctx.store.get(ctx.content.page.questions.find((q) => q.n === r.q).store);
+      const row = h('li', { class: 'm-cr-row', dataset: { row: r.id } }, h('span', { class: 'm-cr-n', 'aria-hidden': 'true' }, String(i + 1)), h('div', { class: 'm-cr-q' }, h('p', { id: `m-cr-q${i}` }, r.text), h('p', { class: 'm-cr-own' }, h('b', {}, S.mine + ' '), own || S.empty)),
         h('div', { class: 'm-cr-tools', role: 'radiogroup', 'aria-labelledby': `m-cr-q${i}` }, yes, no), fix);
       [yes, no].forEach((b) => b.addEventListener('click', () => {
         const c = b.dataset.choice; ans[r.id] = c;

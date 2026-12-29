@@ -9,9 +9,9 @@
 // Content: people [{ id, name, role, tag: [x, y], head: [x, y] }] (stage px), lines [{ who, text, audio, role,
 // bubble: [x, y], tail, feedback: { correct, wrong } }], roles { <roleId>: label } (two or more; lines[].role names one), nextVoice, pitch { before, mid, after,
 // blanks: [{ id, answer, label }], check, feedback: { correct, wrong } }.
-import { h, reducedMotion } from '../util.js?v=7a1bf5f8';
-import { layout } from '../templates/stage.js?v=7a1bf5f8';
-import { checkButton } from '../templates/decision.js?v=7a1bf5f8';
+import { h, reducedMotion } from '../util.js?v=c9da107e';
+import { layout } from '../templates/stage.js?v=c9da107e';
+import { checkButton } from '../templates/decision.js?v=c9da107e';
 
 // The content positions are points on the meeting photo, measured in a 1280 x 720 window where the photo covers the
 // whole stage. (Noy, 30 Nov 2026: "the ring does not find the speaker again") In a window that is not 16:9 the photo
@@ -62,12 +62,15 @@ export const voices = {
     const measure = () => {
       const g = document.querySelector('.w-g-full') || document.querySelector('.w-scene');
       if (!g || !img.naturalWidth || !scene.offsetWidth) return;
-      const b = g.getBoundingClientRect(), s = scene.getBoundingClientRect();
+      const r = g.getBoundingClientRect(), s = scene.getBoundingClientRect(), k = s.width / scene.offsetWidth;
+      // the photo zooms in on arrival (w-push): its box is taken at its final size, or the ring lands beside the face (kit 0.3.31)
+      const w = g.offsetWidth * k, hh = g.offsetHeight * k;
+      const b = { width: w, height: hh, left: r.left + (r.width - w) / 2, top: r.top + (r.height - hh) / 2 };
       const a = img.naturalWidth / img.naturalHeight;
       let iw, ih, ix, iy;
       if (b.width / b.height > a) { iw = b.width; ih = b.width / a; ix = b.left; iy = b.top + (b.height - ih) * (isNaN(py) ? 0.5 : py); }
       else { ih = b.height; iw = b.height * a; iy = b.top; ix = b.left + (b.width - iw) * (isNaN(px) ? 0.5 : px); }
-      photoBox = { ix, iy, iw, ih, ox: s.left, oy: s.top, k: s.width / scene.offsetWidth };
+      photoBox = { ix, iy, iw, ih, ox: s.left, oy: s.top, k };
       ring.style.setProperty('--fit', String(iw / REF_W / photoBox.k));
       placed.forEach(pos);
     };
@@ -99,20 +102,23 @@ export const voices = {
       panel.dataset.answered = 'false';
       paintDots();
     };
-    const judge = (role) => {
+    const judge = (role, focus = true) => {
       const l = screen.lines[i];
       const right = role === l.role;
-      picks.push(`${i + 1}.${role}`);
+      if (!ctx.revisit) picks.push(`${i + 1}.${role}`);
       roleBtns.forEach((b) => { b.disabled = true; b.dataset.result = b.dataset.role === l.role ? 'correct' : b.dataset.role === role ? 'wrong' : ''; });
       panel.dataset.answered = 'true'; // round 4: the feedback beside the two choices, so the panel does not grow over the faces
       // (no role tag stays on the person: Sarah speaks twice, once funding and once feeling a pain; the role belongs
       // to what is said)
       const last = i === screen.lines.length - 1;
-      const next = { id: 'nextVoice', label: last ? screen.pitchButton : screen.nextVoice, onClick: () => { audio.pause(); i++; if (last) pitch(); else { zones.setFeedback({ state: 'hint', text: screen.hint }); speak(); roleBtns[0].focus(); } } };
+      const next = { id: 'nextVoice', label: last ? screen.pitchButton : screen.nextVoice, onClick: () => { audio.pause(); i++; if (last) pitch(); else { zones.setFeedback({ state: 'hint', text: screen.hint }); speak(); if (ctx.revisit) again(true); else roleBtns[0].focus(); } } };
       zones.setFeedback(right ? { state: 'correct', text: l.feedback.correct, actions: [next] } : { state: 'wrong', verdict: ui.feedback.revealed, text: l.feedback.wrong, actions: [next] });
-      if (last) ctx.answer({ trackingId: screen.tracking[0].id, response: picks.join(','), result: picks.every((x, k) => x.endsWith('.' + screen.lines[k].role)) ? 'correct' : 'wrong' });
-      zones.band.querySelector('[data-action="nextVoice"]')?.focus();
+      if (last && !ctx.revisit) ctx.answer({ trackingId: screen.tracking[0].id, response: picks.join(','), result: picks.every((x, k) => x.endsWith('.' + screen.lines[k].role)) ? 'correct' : 'wrong' });
+      if (focus) zones.band.querySelector('[data-action="nextVoice"]')?.focus();
     };
+    // kit 0.3.33: coming back goes through the voices again, each with the learner's own first answer ("1.pain,2.funds,...")
+    const sent = ctx.revisit ? Object.fromEntries(String(ctx.firstAnswer?.(screen.tracking[0].id)?.response || '').split(',').map((x) => x.split('.'))) : {};
+    const again = (focus) => judge(sent[i + 1] || screen.lines[i].role, focus);
     roleBtns.forEach((b) => b.addEventListener('click', () => judge(b.dataset.role)));
 
     // the executive sentence, after the six lines
@@ -145,12 +151,15 @@ export const voices = {
         ctx.complete();
         ctx.unlockNext({ focus });
       }
-      if (ctx.revisit) { s1.value = pc.blanks[0].answer; s2.value = pc.blanks[1].answer; commit(false); } else s1.focus();
+      if (ctx.revisit) {
+        const a = String(ctx.firstAnswer?.(screen.tracking[1]?.id)?.response || '').split(',');
+        s1.value = a[0] || pc.blanks[0].answer; s2.value = a[1] || pc.blanks[1].answer; commit(false);
+      } else s1.focus();
     }
 
     // the hand, on arrival: it points at the two choices (it presses nothing)
     if (!ctx.revisit) ctx.ghost({ type: 'choice', steps: () => [{ el: roles, hold: 900 }] });
-    if (ctx.revisit) pitch();
+    if (ctx.revisit) { speak(); again(false); ctx.unlockNext({ focus: false }); }
     else { speak(); ctx.need(ui.footer.need.voices); }
     return { unmount() { audio.pause(); window.removeEventListener('resize', measure); placed.clear(); photoBox = null; } };
   },

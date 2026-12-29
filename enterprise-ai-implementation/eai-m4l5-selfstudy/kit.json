@@ -1,0 +1,54 @@
+{
+  "$comment": "EAI M4 L5 self-study (Behind the Dashboard) on the shared self-study kit. Built with the short draft skill, 24 Dec 2026.",
+  "kit": "0.3.35",
+  "profile": "eai",
+  "id": "eai-m4l5-selfstudy",
+  "scormId": "eai-m4l5-selfstudy",
+  "code": "M4L5",
+  "content": "content/m4l5.json",
+  "storageKey": "wawiwa.eai.m4l5.selfstudy",
+  "idPrefix": "M4L5_",
+  "port": 8168,
+  "hub": {
+    "course": "eai",
+    "lesson": "m4l5"
+  },
+  "coach": {
+    "url": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m4l5-coach/",
+    "caseKeys": [
+      "M4L5_Q1",
+      "M4L5_Q2",
+      "M4L5_Q3",
+      "M4L5_Q4",
+      "M4L5_S1",
+      "M4L5_S2",
+      "M4L5_S3",
+      "M4L5_S4",
+      "M4L5_S5",
+      "M4L5_S6",
+      "M4L5_D1",
+      "M4L5_D2",
+      "M4L5_D3",
+      "M4L5_D4",
+      "M4L5_W1",
+      "M4L5_W2",
+      "M4L5_W3",
+      "M4L5_W4",
+      "M4L5_W5",
+      "M4L5_W6",
+      "M4L5_R1",
+      "M4L5_R2",
+      "M4L5_R3",
+      "M4L5_X1",
+      "M4L5_X2",
+      "M4L5_T1",
+      "M4L5_T2"
+    ]
+  },
+  "review": {
+    "coachScreen": "O2"
+  },
+  "templates": [
+    "templates/m4l5.js"
+  ]
+}

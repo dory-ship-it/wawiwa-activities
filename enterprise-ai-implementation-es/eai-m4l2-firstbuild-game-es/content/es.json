@@ -1,0 +1,555 @@
+{
+ "_note": "The eight gates and the 'next' line are word for word from the live game (check_text.py). The other words are ours: short, and read in a pause. The Japanese and Spanish have not been read by a native speaker.",
+ "ui": {
+  "title": "La primera construcción",
+  "intro": [
+   "Lleva una primera aplicación interna de la idea a la publicación.",
+   "En cada puerta, ve al carril de la jugada más fuerte. Cada jugada agrega una pieza al cohete."
+  ],
+  "loading": "Preparando la plataforma de lanzamiento",
+  "start": "Empezar a construir",
+  "paused": "En pausa",
+  "resume": "Seguir",
+  "sound": "Sonido",
+  "full": "Pantalla completa",
+  "steerKeys": "← → para elegir, ↑ para confirmar",
+  "steerTouch": "Toca una tarjeta. Tócala otra vez para elegirla.",
+  "tut": {
+   "lane": "Cambia de carril",
+   "jump": "Salta",
+   "roll": "Rueda por debajo"
+  },
+  "res": {
+   "good": "Resiste. Publicado.",
+   "half": "Vuela, pero no llega lejos.",
+   "bad": "De vuelta a la plataforma."
+  },
+  "fix": "Corrígela",
+  "over": "Empezar de nuevo",
+  "bug": "Un formulario vacío se guarda",
+  "twice": "Otra vez, desde el inicio",
+  "guess": "Adivinó mal",
+  "q": {
+   "strong": "Jugada fuerte",
+   "mixed": "Media jugada",
+   "weak": "Jugada débil"
+  },
+  "idea": "IDEA",
+  "published": "PUBLICADO",
+  "next": "El ciclo para recordar: necesidad, brief, primera versión, prueba, un cambio a la vez, publicar. Ahora construye tú el sistema en la práctica en clase.",
+  "see": "Ver las opciones",
+  "go": "Correr",
+  "nextMove": "Siguiente jugada",
+  "toLaunch": "Lanzar el cohete"
+ },
+ "gates": {
+  "g1": {
+   "n": 1,
+   "topic": "BRIEF",
+   "setup": "El equipo necesita un solo lugar para sus solicitudes. La plataforma de construcción está abierta y el campo del prompt está vacío.",
+   "prompt": "¿Qué haces primero?",
+   "opts": [
+    [
+     "Escribe la idea y envíala",
+     "weak",
+     "La plataforma completará todo lo que dejes fuera con su propio criterio, y lo hará en silencio."
+    ],
+    [
+     "Escribe el brief en cinco partes",
+     "strong",
+     "Interfaz, datos, lógica, usuario y sensación. Diez minutos en el brief te ahorran una hora de reparaciones."
+    ],
+    [
+     "Enlista cada función que se te ocurra",
+     "mixed",
+     "Escribe lo suficiente para guiar. No tanto que bloquees una idea mejor que la tuya."
+    ]
+   ]
+  },
+  "g2": {
+   "n": 2,
+   "topic": "PLAN",
+   "setup": "El brief está listo. La plataforma ofrece dos caminos: construir directo o, primero, una conversación de planeación.",
+   "prompt": "¿Cuál eliges?",
+   "opts": [
+    [
+     "Pide un plan y apruébalo primero",
+     "strong",
+     "Apruebas o corriges el plan antes de que exista código. Suele ser más barato, porque hay menos que deshacer."
+    ],
+    [
+     "Construye ya y corrige sobre la marcha",
+     "mixed",
+     "La forma más rápida de ver algo funcionando. Asumes el riesgo de que haya adivinado mal."
+    ],
+    [
+     "Construye dos veces y quédate con la mejor",
+     "weak",
+     "Cada ronda consume créditos de la plataforma, y tu tiempo. Lo caro es rehacer, no construir."
+    ]
+   ]
+  },
+  "g3": {
+   "n": 3,
+   "topic": "DATOS",
+   "setup": "El sistema necesita solicitudes. Las solicitudes reales del equipo del mes pasado están en una hoja de cálculo.",
+   "prompt": "¿Qué entra en el prototipo?",
+   "opts": [
+    [
+     "Pega las solicitudes reales",
+     "weak",
+     "Sin datos personales ni material confidencial. Un prototipo publicado con datos reales es un incidente, no un demo."
+    ],
+    [
+     "Solicitudes reales, sin nombres",
+     "mixed",
+     "Quitar los nombres no basta: sin informes internos, nada que esté bajo un acuerdo. Solo datos ficticios."
+    ],
+    [
+     "Registros inventados con la forma correcta",
+     "strong",
+     "Solo datos ficticios: registros inventados con la forma correcta y sin significado real."
+    ]
+   ]
+  },
+  "g4": {
+   "n": 4,
+   "topic": "PRUEBA",
+   "setup": "La primera versión está en pantalla. La pantalla de inicio se ve limpia y aparecen las solicitudes ficticias.",
+   "prompt": "¿Cómo la revisas?",
+   "opts": [
+    [
+     "Úsala: agrega, cambia, filtra, rómpela",
+     "strong",
+     "La vista previa es un laboratorio de pruebas, no una vitrina. Recorre el camino normal y después el caso en que algo falta o está mal."
+    ],
+    [
+     "Se ve bien. Sigue adelante",
+     "weak",
+     "No te quedes en la apariencia. Haz clic, agrega una solicitud, cambia un estado, filtra."
+    ],
+    [
+     "Agrega una solicitud y búscala en la lista",
+     "mixed",
+     "Ese es el camino normal. Una buena prueba también recorre el caso en que algo falta o está mal."
+    ]
+   ]
+  },
+  "g5": {
+   "n": 5,
+   "topic": "RONDAS",
+   "setup": "Las pruebas encontraron tres brechas: las atrasadas no salen primero, nada las marca y un formulario vacío se guarda igual.",
+   "prompt": "¿Cuál es tu siguiente solicitud?",
+   "opts": [
+    [
+     "Las tres correcciones en una solicitud",
+     "weak",
+     "Un cambio por ronda. Es la única forma de saber qué solicitud produjo qué resultado."
+    ],
+    [
+     "Nombra una brecha y pide ese cambio",
+     "strong",
+     "Rondas, no un solo salto. Nombra una de las brechas, pide ese único cambio y luego prueba."
+    ],
+    [
+     "Reescribe el brief y construye de nuevo",
+     "mixed",
+     "El primer prompt es un punto de partida, no la meta. Sigues conversando, una versión a la vez."
+    ]
+   ]
+  },
+  "g6": {
+   "n": 6,
+   "topic": "MEJORA",
+   "setup": "Elegiste una brecha: una solicitud con un campo obligatorio vacío se guarda de todos modos. Ahora redacta la solicitud.",
+   "prompt": "¿Qué escribes?",
+   "opts": [
+    [
+     "“No funciona”",
+     "weak",
+     "La plataforma no puede actuar sobre un juicio. Puede actuar sobre un comportamiento descrito."
+    ],
+    [
+     "“Bloquea los vacíos y marca en rojo las atrasadas”",
+     "mixed",
+     "Ambos son comportamientos descritos, pero son dos cambios. Una buena mejora cambia una cosa clara."
+    ],
+    [
+     "“Bloquea el guardado e indica qué campo”",
+     "strong",
+     "Un comportamiento descrito: cuando un campo obligatorio esté vacío, bloquea el guardado e indica qué campo fue."
+    ]
+   ]
+  },
+  "g7": {
+   "n": 7,
+   "topic": "ACEPTACIÓN",
+   "setup": "Dos rondas hechas, cada una probada. El sistema funciona en el editor y un colega espera el enlace.",
+   "prompt": "¿Qué va antes de publicar?",
+   "opts": [
+    [
+     "Haz la prueba de aceptación, las diez",
+     "strong",
+     "Diez líneas, y las mismas diez cada vez. Este es el punto de control. Que funcione no significa que esté lista."
+    ],
+    [
+     "Pasó todas las pruebas. Publica",
+     "weak",
+     "Una aplicación que funciona no es lo mismo que una aplicación lista. Hay un punto de control antes de que salga el enlace."
+    ],
+    [
+     "Revisa que lo esencial funcione",
+     "mixed",
+     "Esas son cinco de las diez. Las otras cinco preguntan: ¿está lista para entregarse?"
+    ]
+   ]
+  },
+  "g8": {
+   "n": 8,
+   "topic": "PUBLICAR",
+   "setup": "La prueba pasó. El paso de publicación muestra un enlace y una configuración de acceso, todavía en su valor predeterminado.",
+   "prompt": "¿Cómo publicas?",
+   "opts": [
+    [
+     "Deja el predeterminado y envía el enlace",
+     "weak",
+     "El acceso es una configuración, y su valor predeterminado no necesariamente es el que quieres. Publicar es una decisión sobre personas."
+    ],
+    [
+     "Elige restringido y envía el enlace",
+     "mixed",
+     "El acceso ya es consciente. Ahora abre el enlace tú mismo, en una ventana privada o en otro dispositivo."
+    ],
+    [
+     "Elige el acceso y ábrelo tú mismo",
+     "strong",
+     "Elige abierto o restringido de forma consciente y luego abre el enlace tú mismo, en una ventana privada o en otro dispositivo."
+    ]
+   ]
+  }
+ },
+ "runs": {
+  "g1": {
+   "strong": {
+    "cap": "Cinco partes forman el brief. Toma solo esas.",
+    "rule": "No va en el brief",
+    "rows": [
+     [
+      [
+       "Interfaz"
+      ],
+      [
+       "Logo",
+       "Eslogan"
+      ]
+     ],
+     [
+      [
+       "Datos"
+      ],
+      [
+       "Precio",
+       "Hashtag"
+      ]
+     ],
+     [
+      [
+       "Lógica"
+      ],
+      [
+       "Servidor",
+       "Logo"
+      ]
+     ],
+     [
+      [
+       "Usuario"
+      ],
+      [
+       "Presupuesto",
+       "Eslogan"
+      ]
+     ],
+     [
+      [
+       "Sensación"
+      ],
+      [
+       "Precio",
+       "Servidor"
+      ]
+     ]
+    ]
+   },
+   "mixed": {
+    "cap": "Cada función que enlistaste ahora te estorba.",
+    "words": [
+     "Chat",
+     "Puntos",
+     "Mapas",
+     "Stickers",
+     "Modo oscuro",
+     "Insignias"
+    ]
+   },
+   "weak": {
+    "cap": "Lo dejaste fuera, así que la plataforma adivina. Y tú también."
+   }
+  },
+  "g2": {
+   "strong": {
+    "cap": "El plan muestra el camino. Un paso está mal: corrígelo."
+   },
+   "mixed": {
+    "cap": "Sin plan, ves cada problema cuando ya está aquí."
+   },
+   "weak": {
+    "cap": "El mismo camino, dos veces. Los mismos créditos, dos veces."
+   }
+  },
+  "g3": {
+   "strong": {
+    "cap": "Solo pueden entrar registros inventados.",
+    "rule": "Datos reales",
+    "rows": [
+     [
+      [
+       "Usuario Ejemplo 1"
+      ],
+      [
+       "Correo real",
+       "Contrato de cliente"
+      ]
+     ],
+     [
+      [
+       "Solicitud de prueba 07"
+      ],
+      [
+       "Lista de sueldos",
+       "Teléfono real"
+      ]
+     ],
+     [
+      [
+       "Impresora demo"
+      ],
+      [
+       "Informe interno",
+       "Domicilio"
+      ]
+     ],
+     [
+      [
+       "Pedido de ejemplo"
+      ],
+      [
+       "Contrato de cliente",
+       "Correo real"
+      ]
+     ],
+     [
+      [
+       "Fecha inventada"
+      ],
+      [
+       "Lista de sueldos",
+       "Informe interno"
+      ]
+     ]
+    ]
+   },
+   "mixed": {
+    "cap": "Los nombres ya no están. ¿Qué sigue adentro?",
+    "rule": "Sigue siendo confidencial",
+    "rows": [
+     [
+      [
+       "Pedido de ejemplo"
+      ],
+      [
+       "Informe interno",
+       "Contrato de cliente"
+      ]
+     ],
+     [
+      [
+       "Solicitud de prueba 07"
+      ],
+      [
+       "Lista de sueldos",
+       "Contrato de cliente"
+      ]
+     ],
+     [
+      [
+       "Impresora demo"
+      ],
+      [
+       "Informe interno",
+       "Lista de sueldos"
+      ]
+     ]
+    ]
+   },
+   "weak": {
+    "cap": "Salieron datos reales. Esto es un incidente."
+   }
+  },
+  "g4": {
+   "strong": {
+    "cap": "Cuatro pruebas. Haz cada una y no repitas.",
+    "rule": "Ya la probaste",
+    "set": [
+     "Agregar",
+     "Cambiar",
+     "Filtrar",
+     "Romper"
+    ]
+   },
+   "mixed": {
+    "cap": "El camino normal funciona. ¿Y después?"
+   },
+   "weak": {
+    "cap": "Se veía bien. Los problemas solo no estaban a la vista."
+   }
+  },
+  "g5": {
+   "strong": {
+    "cap": "Un cambio y una prueba. Un cambio y una prueba.",
+    "rule": "Primero prueba",
+    "rule2": "Nada nuevo que probar",
+    "changes": [
+     "Atrasadas primero",
+     "Marcar atrasadas",
+     "Bloquear vacíos"
+    ],
+    "test": "Probar"
+   },
+   "mixed": {
+    "cap": "De vuelta a la primera versión. Todo, otra vez."
+   },
+   "weak": {
+    "cap": "Tres cambios a la vez. Algo se invirtió. ¿Cuál fue?"
+   }
+  },
+  "g6": {
+   "strong": {
+    "cap": "Toma las solicitudes que describen un comportamiento.",
+    "rule": "Es un juicio",
+    "rows": [
+     [
+      [
+       "Ordena por fecha límite"
+      ],
+      [
+       "Se ve mal",
+       "Mejóralo"
+      ]
+     ],
+     [
+      [
+       "Muestra el total"
+      ],
+      [
+       "No está bien",
+       "Arréglalo"
+      ]
+     ],
+     [
+      [
+       "Pregunta antes de borrar"
+      ],
+      [
+       "Muy feo",
+       "Está roto"
+      ]
+     ],
+     [
+      [
+       "Oculta las cerradas"
+      ],
+      [
+       "No me gusta",
+       "Mejóralo"
+      ]
+     ]
+    ]
+   },
+   "mixed": {
+    "cap": "Entraron dos cambios. ¿Cuál funcionó?"
+   },
+   "weak": {
+    "cap": "“No funciona.” ¿Qué cosa? La plataforma adivina."
+   }
+  },
+  "g7": {
+   "strong": {
+    "cap": "Diez líneas, en orden, sin saltar ninguna.",
+    "rule": "Te saltaste una línea"
+   },
+   "mixed": {
+    "cap": "Cinco líneas revisadas. Las otras cinco siguen adelante."
+   },
+   "weak": {
+    "cap": "El enlace ya salió, y las fallas salieron con él."
+   }
+  },
+  "g8": {
+   "strong": {
+    "cap": "Un sistema interno. ¿Quién puede abrirlo?",
+    "rule": "No debería abrirlo",
+    "rows": [
+     [
+      [
+       "Mi equipo"
+      ],
+      [
+       "Cualquiera en internet",
+       "Antiguo proveedor"
+      ]
+     ],
+     [
+      [
+       "Líder del equipo"
+      ],
+      [
+       "Buscadores",
+       "Todo el mundo"
+      ]
+     ],
+     [
+      [
+       "Colega de nuevo ingreso"
+      ],
+      [
+       "Antiguo proveedor",
+       "Cualquiera en internet"
+      ]
+     ],
+     [
+      [
+       "Lo abro yo"
+      ],
+      [
+       "Solo enviarlo",
+       "Dejar el predeterminado"
+      ]
+     ]
+    ]
+   },
+   "mixed": {
+    "cap": "Restringido, bien. Pero ¿el enlace abre?"
+   },
+   "weak": {
+    "cap": "El predeterminado era abierto. Ahora entró todo el mundo.",
+    "words": [
+     "Cualquiera",
+     "Antiguo proveedor",
+     "Buscador",
+     "Alguien ajeno"
+    ]
+   }
+  }
+ }
+}

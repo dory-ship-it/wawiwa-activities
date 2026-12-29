@@ -1,5 +1,96 @@
 # Kit changelog
 
+## 0.3.37, 28 Dec 2026: the general screens look the same in both courses (LAY-21)
+
+Noy, 28 Dec 2026: Implementor and Digital Marketing "look a bit different, even in the smallest things".
+
+1. **workbookStop, homeStop**: their look moved from `profiles/dm.css` to `src/base.css`, with the parts they stand on (the tag, the key line, the
+   white panel, the small line). They were unstyled in an Implementor lesson, so each lesson drew its own hand-off screen. DM looks as before, with one
+   repair: homeStop's key line on a dark photo was white on its white panel; it is ink now. New field `openLabel`: the button's own words. homeStop
+   without `eyebrow` or `line` draws nothing in their place. **A lesson never builds its own screen for the class workbook or the home practice.**
+2. **moduleMap**: the check of a done lesson sits on the disc's corner in every course (in EAI it fell under the number). The open lesson's text starts with
+   its status in one bold word, written by the kit: "Done.", "Today.", "Next." (the first after today), "Later.". Texts that start with the word and
+   ":", "." or "," lose it; new texts are written without it. A screen reader hears the same word.
+3. **The chapters menu** (Noy: "if I am on one chapter, why is another one marked too?"): only the chapter the learner is in is white, with the turquoise
+   edge and the bold. The furthest chapter reached is an ordinary open row; its number disc has a thin teal edge. Only the chapter the learner is in is
+   `aria-current`; the other's label says "in progress". **A chapter is done only when all its screens are done** (its last screen was enough, so a chapter
+   could be done and in progress at once). What a personal path skipped, and a screen the chapter lists but the lesson does not show, never hold it. A learner
+   whose saved progress has a gap, because a newer version added a screen, keeps every chapter they had reached open; the chapter opens at the screen to do.
+4. **check**, INT-26: warns on an endless animation in `lesson.css`: the hand shows the press; no endless glow. A spinner, a writing caret and a
+   loading or playing-sound sign are left out where the CSS is sure about them; anything else is named, and the session judges.
+5. **check**, LAY-21: warns when a screen of the lesson's own type sends the learner to the class workbook or the home practice, and when a workbookStop's
+   button would say "Open the home practice" (several EAI lessons have that in `ui.buttons.openWorkbook`). LAY-33 no longer calls the two types unstyled in an EAI lesson.
+6. **The score line** (INT-23; Noy, 28 Dec 2026): it says which try the learner is on: "Try 1 of 2", after the first wrong Check "Try 2 of 2"; "1 try" where
+   there is one. Smaller, still, always at the heading's own top right (a heading in a panel: the panel's corner; next to "Show me how", a tag or a counter: on its row, to its left). It no longer goes away with the answer: it stays on the try that was used, and a revisit shows the same (kept in the screen's
+   flags, `_t`). On a screen with several interactions it belongs to the one on screen; on a film it shows while a question is open. A screen reader hears the change
+   once. "Counts", "Practice, not scored" and a warm-up's "Not scored" chip are gone: a screen outside the score says nothing. A lesson's own type:
+   `scoreTries` (new: "first", no limit and the first answer scored), `ctx.secondTry()`, `ctx.scoreOf(id)`. Gone: `scoreNote`, `scoreLeft`, `ui.notScored`, `ui.score.counts` and its other words. A sentence of
+   the lesson that says it too no longer stops the line: `check` names it, take it out.
+A lesson in work: `npm run kit:sync`; drop its own hand-off screen and its own glow; look at the map's texts once: "Done in Lesson 1." has no mark after the
+word, so it reads "Done. Done in Lesson 1." (DM M2 L2). A walk that compares `.w-map-panel-text` with the station's text (EAI M2 L3) needs the word too.
+Finished lessons stay on their version.
+
+## 0.3.36, 27 Dec 2026: every scored screen says that it counts and how many tries it gives
+
+1. **The score line** (INT-23; Noy on EAI M4 L4: "tries? counted?"). Every graded screen says at the head's top right, before the first
+   answer, "Counts · 2 tries" or "Practice, not scored"; after a first wrong Check, "1 try left"; it goes once the screen is answered.
+   **The rule** (Noy on DM M8 L1, 27 Dec 2026: "there is already too much small text at the top"): one short line at most in that place, 19.2 px in
+   full ink, never small print, and it takes small text away: a kicker, tag or chip that only says "Practice", "Scored" or "Not scored" goes
+   ("Practice · Brisa" keeps "Brisa"), and a warm-up's small "Not scored" chip becomes this line. A head has one small label beside it at most: the example's name. Drawn by the engine from the tracking data (`src/scoreline.js`), so there is nothing to write. It replaces the small mark of 0.3.25.
+   A screen that already says it gets no second line. Own words: `scoreNote`, `scoreLeft`; off: `scoreLine: false`. "Show me how" stands under it.
+   **check**, INT-23: warns on a scored screen of the lesson's own type that says nothing: give it `scoreTries` (1, 2 or "each").
+2. **sortDeck**: a card can have a `hint`, shown after a first wrong Check for the card on top ("Not quite. Try again." and what to look at), changing
+   with the card. The rule: nothing before the last try names the right pile. `feedback.wrong` names it in most lessons, so it is never
+   shown early; a card with no `hint` keeps the old line. **check**, INT-25, warns when a hint names a pile.
+3. **sortDeck**: the example line under a pile's name stays after a first wrong Check (it went when the piles got tight).
+4. **voices**: one button, a play or a stop icon, no word on it; a second press stops the line. Its names for a screen reader: `sound.play`, `sound.stop`.
+   A lesson that wrapped the type for this (EAI M4 L3) keeps working and can drop the wrap.
+5. **result**: "Review Chapter N" opens the first question missed there, not the chapter's opener; the opener when the miss is in the final check.
+6. **check**, INT-25, the answer gives itself away: warns when the right option is clearly the longest, or in the same place, in more than half
+   of the scored one-answer questions (from four questions up; sorting into the same kinds is left out), and on a wrong option with no reason of its own.
+7. **goals**: from the first click, an opened goal gets a small tick. **caseCard**: a long answer shows its count. **flags** on the map: a screen can
+   write its own line for a first wrong Check, `wrongBack` ("The wrong ones were cleared. Choose again, then Check."); without it the old line stays. **moduleMap**: a station status the ui does not name is read as "to come", never "undefined".
+8. **sortDeck** (EAI M5 L4): a picture a lesson puts in a pile's head hides once the piles get tight, so it never covers placed cards. In `tests/states.mjs`
+   give a sort a state with ONE wrong card as well: it fills the piles more than "two wrong".
+9. **walk-wrong** (EAI M5 L4): a writing screen, or a lesson's own type, that a test entry does not unlock is passed over after three rounds and
+   named at the end, so the walk reaches END. **check-overflow**: reports the score line when it stands over words, a control or the film.
+A lesson in work: `npm run kit:sync`; `scoreTries` on its own scored types; a `hint` on each sort card. Finished lessons stay on their version.
+## 0.3.35, 27 Dec 2026: the checks say what the cleaned rules say
+
+1. **check-rules**, CRK-03: up to three special types in a lesson pass (CRK-27); four or more warn, and fail when Noy did not see them at stop 2. It said `at most one`, against CRK-27.
+2. **check-rules**, LAY-40: warns on a light screen (dots, blur) right after a light screen.
+No screen changes. Lessons in work need no sync for this.
+
+## 0.3.34, 27 Dec 2026: two small repairs to 0.3.33 (from the finished lessons)
+
+1. **test-revisit.mjs** writes a wrong answer for every graded question, scored or not (a practice first round made the test fail a right screen), and`n   takes a picture of the types to look at by hand too.
+2. **voices**, coming back: after the last voice the focus moves on to Next (keyboard only).
+3. **check-rules**, INT-16: warns when a lesson has no adaptive screens and no reason in `lesson.personalPath`.
+4. **check-rules**, BRD-07: fails when a module map tags a trainer lesson, warns when its heading names the lesson's format.
+
+## 0.3.33, 27 Dec 2026: coming back to a missed question shows the learner's own answer (EAI M4 L3, DM M6 L2)
+
+1. **decision** (all graded variants), **sortDeck, flags, bpmn, explorer, spotCard, quiz, voices**: a screen opened again after a wrong
+   answer showed the right one with "Correct.", as if the learner had chosen it. Now the learner's own pick keeps its cross beside the
+   right one, and a card or flag they had wrong is dashed ("Here are the right places.").
+2. **decision rounds, pair, cases, voices**: coming back starts at the first round and walks on with "Next round"; Next is open from the start.
+3. **decision rounds and pair**: after a wrong pick the line written for that pick shows, as in the single question.
+4. **New test**, `node tools/test-revisit.mjs [--shots=DIR] [ids]`: opens every scored screen again after a wrong answer, under a minute.
+   A lesson's own types are listed, to look at by hand: answer wrong, go on, come back.
+No change to the look, the content or the score. A lesson without a check screen writes "Back to where you were" for the review button in its ui.
+## 0.3.32, 27 Dec 2026: picture scenes are not overlaps (EAI M4 L3)
+
+1. **check-overflow, test-fit, LAY-04**: a picture layer marked aria-hidden and pointer-events none, with no words in it, may run behind the nav row and under other layers. Words, buttons and anything pressable are still tested.
+2. **check, LAY-11**: three or four full-photo screens warn instead of failing when content `lesson.fullPhotoSeen` says that Noy approved them ("Noy, <date>: <ids>").
+Tools only, no screen changes. Text on a picture: give its element a solid background colour of the picture's tone, so it is read right and stays readable if the picture does not load.
+
+## 0.3.31, 24 Dec 2026: three of Noy's notes on EAI M4 L3, fixed at the source
+
+1. **voices**: the ring and the name tags sit on the speaker's face also while the photo zooms in on arrival (it was measured during the zoom, about 7% off; shots run without motion and never showed it).
+2. **caseCard**: the steps column is solid navy, never see-through (LAY-25).
+3. **check, LAY-48**: the line "Example screen, made for this lesson" fails.
+A lesson that fixed 1 or 2 in its own files takes those lines out when it syncs. Finished lessons stay on their version.
+
 ## 0.3.30, 24 Dec 2026: the notes Noy repeats now stop a lesson
 
 Noy on EAI M4 L4: "I keep making the same notes." The rules were text; check let the lesson pass with two warnings.

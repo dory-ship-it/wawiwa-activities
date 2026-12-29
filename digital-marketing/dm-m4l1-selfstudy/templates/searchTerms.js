@@ -7,8 +7,8 @@
 // rows for the check's key), correct only if they are exactly the right rows.
 // Content: report { tab, crumb, title, menu [], on, columns [] }, rows [{ n, term, match, clicks, booked, cost, correct,
 // feedback }], pick, checkLabel, lockedLabel, retry, feedbackCorrect, excludedLabel, note. Look: lesson.css, m4-st.
-import { h, fmt } from '../src/util.js?v=a8d5f5e1';
-import { checkButton } from '../src/templates/decision.js?v=a8d5f5e1';
+import { h, fmt } from '../src/util.js?v=8f4c1f3a';
+import { checkButton } from '../src/templates/decision.js?v=8f4c1f3a';
 
 export const searchTerms = {
   mount(ctx) {
@@ -63,6 +63,7 @@ export const searchTerms = {
       if (wrong.length && checks < 2) {
         wrong.forEach((q) => { q.box.checked = false; q.tr.dataset.ticked = 'false'; });
         zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.retry });
+        ctx.secondTry();
         live.textContent = screen.retry;
         sync();
         rows.find((q) => !q.box.disabled)?.box.focus({ preventScroll: true });
@@ -85,7 +86,10 @@ export const searchTerms = {
       ctx.unlockNext({ focus: !ctx.revisit });
     }
     sync();
-    if (ctx.revisit) finish(null, true);
+    if (ctx.revisit) { // coming back: the learner's own sent rows ("d,e"); a right row they missed is marked as shown
+      const a = ctx.firstAnswer?.(trackingId), sent = a?.result === 'wrong' ? String(a.response || '').split(',') : null;
+      finish(rows.filter((q, i) => (sent ? sent.includes(String.fromCharCode(97 + i)) : q.x.correct)).map((q) => q.x.n), !sent);
+    }
     return { unmount() {} };
   },
 };

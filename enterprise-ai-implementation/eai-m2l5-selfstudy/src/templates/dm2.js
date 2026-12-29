@@ -21,12 +21,12 @@
 //   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=cd4219cf';
-import { glyph, icon } from '../icons.js?v=cd4219cf';
-import { letter } from '../tracking/index.js?v=cd4219cf';
-import { layout, picture, arrowNav, placedSide } from './stage.js?v=cd4219cf';
-import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=cd4219cf';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=cd4219cf';
+import { h, fmt, resolveLink } from '../util.js?v=700462bc';
+import { glyph, icon } from '../icons.js?v=700462bc';
+import { letter } from '../tracking/index.js?v=700462bc';
+import { layout, picture, arrowNav, placedSide } from './stage.js?v=700462bc';
+import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=700462bc';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=700462bc';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -103,7 +103,11 @@ function graded(ctx, { options, trackingId, list, was = null, text = (o) => o.fe
   });
   ready(false);
   if (was !== null && was !== undefined) settle(was, false);
-  else if (ctx.revisit) settle(right, false);
+  else if (ctx.revisit) { // (kit 0.3.33: the learner's own first pick, not the right one)
+    const a = ctx.firstAnswer?.(trackingId);
+    const w = a?.result === 'wrong' ? options.findIndex((o, i) => letter(i) === a.response) : -1;
+    settle(w >= 0 ? w : right, false);
+  }
   return { foot, settled: (was !== null && was !== undefined) || ctx.revisit };
 }
 

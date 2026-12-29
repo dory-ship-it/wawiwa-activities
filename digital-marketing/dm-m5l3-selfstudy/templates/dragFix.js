@@ -5,9 +5,9 @@
 // Tracking: the same one matching interaction as before ("1.title,2.rank,3.markup"), sent once at the deciding Check.
 // Content: cards [{ n, text, column, feedback { correct, wrong } }], columns [{ id, n, label }], finds { id: { kind (title |
 // rank | code), before, after, note, noteAfter } }, strings { url, fixes, drop, placed, slot }, hint, needLabel. Look: lesson.css, m5-df.
-import { h, fmt } from '../src/util.js?v=d8cca791';
-import { spot } from './hand.js?v=d8cca791';
-import { checkButton } from '../src/templates/decision.js?v=d8cca791';
+import { h, fmt } from '../src/util.js?v=3577f646';
+import { spot } from './hand.js?v=3577f646';
+import { checkButton } from '../src/templates/decision.js?v=3577f646';
 
 export const dragFix = {
   mount(ctx) {
@@ -64,7 +64,7 @@ export const dragFix = {
         zones.setFeedback({ state: 'neutral', verdict: ui.feedback.revealedPlaces, text: first.feedback.correct }); finish(true); return;
       }
       wrong.forEach((f) => { delete placed[f.col.id]; });
-      zones.setFeedback({ state: 'wrong', text: first.feedback.wrong }); paint();
+      zones.setFeedback({ state: 'wrong', text: first.feedback.wrong }); paint(); ctx.secondTry();
     }
 
     // the tiles: a click holds one (the next click on a problem places it), or a drag
@@ -97,7 +97,11 @@ export const dragFix = {
     const g = !ctx.revisit ? ctx.ghost({ type: 'fix', steps: () => [spot(tiles[0].el, 0.3, 0.5, { hold: 500 }), spot(finds.find((f) => f.col.id !== tiles[0].c.column).slot, 0.85, 0.6, { slow: true })] }) : null;
     ctx.shell({ name: 'dragFix', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [scene], feedback: false });
     zones.setHintVisible?.(false);
-    if (ctx.revisit) { screen.cards.forEach((c) => { placed[c.column] = c.n; }); finds.forEach((f) => { f.el.dataset.state = 'ok'; }); finish(false); }
+    if (ctx.revisit) { screen.cards.forEach((c) => { placed[c.column] = c.n; }); finds.forEach((f) => { f.el.dataset.state = 'ok'; }); finish(false);
+      // coming back after a wrong last Check ("1.title,2.rank,..."): the same feedback as then
+      const a = ctx.firstAnswer?.(trackingId), sent = a?.result === 'wrong' ? String(a.response || '').split(',').map((x) => x.split('.')) : [];
+      const own = finds.map((f) => screen.cards.find((c) => c.column === f.col.id)).find((c) => sent.some(([n, col]) => n === String(c.n) && col !== c.column));
+      if (own) zones.setFeedback({ state: 'neutral', verdict: ui.feedback.revealedPlaces, text: own.feedback.correct }); }
     else { zones.setTool(check); ctx.need(screen.needLabel || ui.footer.need?.default); paint(); }
     return { unmount() {} };
   },

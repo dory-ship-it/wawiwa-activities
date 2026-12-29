@@ -7,9 +7,12 @@
 // The scenes with a place of their own are in templates/scenes.js (A1, B1, E1, F4, F5, F6) and templates/places.js (O3, A2, A3, C2, C2b, D2, E3, F1).
 // Words: every string is in the content (screen fields); motion stops with prefers-reduced-motion and on a revisit.
 
-import { h, reducedMotion } from '../src/util.js?v=7a1bf5f8';
-import { icon } from '../src/icons.js?v=7a1bf5f8';
-import { frame } from '../src/templates/stage.js?v=7a1bf5f8';
+import { h, reducedMotion } from '../src/util.js?v=c9da107e';
+import { icon } from '../src/icons.js?v=c9da107e';
+import { cfg } from '../src/config.js?v=c9da107e';
+import { buildContext, caseLabels } from '../src/coach/live.js?v=c9da107e';
+import { scene, ghostPoint } from './scenes.js?v=c9da107e';
+import { frame } from '../src/templates/stage.js?v=c9da107e';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 
@@ -55,7 +58,7 @@ export const bringLeave = {
 // the lesson, what is still to add, and a box to write in; then the checklist before submitting (slide 40). Word opens
 // this HTML as a document in Print Layout; the learner edits it, saves it, and hands it in (or saves it as a PDF).
 // downloadCard(ctx) is used by H2 (the card's "Download my card", through the kit's registerCardFile) and by H3.
-import { registerCardFile } from '../src/templates/caseCard.js?v=7a1bf5f8';
+import { registerCardFile } from '../src/templates/caseCard.js?v=c9da107e';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function downloadCard(ctx) {
   const C = ctx.content.card, F = ctx.content.cardFile || {};
@@ -74,11 +77,13 @@ export function downloadCard(ctx) {
       }).join('') : '')
     + (p.add ? `<p class="add"><b>${esc(F.toAdd)}</b> ${esc(p.add)}</p>` : '')
     + `<p class="label">${esc(F.yourAnswer)}</p>${box}`).join('');
+  const ask = F.ask ? '<h2>' + esc(F.ask.title) + '</h2><p>' + esc(F.ask.lead) + '</p><table class="grid" width="100%" cellpadding="5"><tr>' + F.ask.cols.map((c) => '<th>' + esc(c) + '</th>').join('') + '</tr>'
+    + F.ask.rows.map(([who, q]) => '<tr><td><b>' + esc(who) + '</b></td><td>' + esc(q) + '</td></tr>').join('') + '</table>' : '';
   const checklist = (F.checklist || []).map((c) => `<p class="check">☐ ${esc(c)}</p>`).join('');
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(F.title)}</title>`
     + '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->'
     + '<style>body{font-family:Arial,sans-serif;font-size:11pt;color:#16293A}h1{font-size:20pt;margin:0 0 4pt}h2{font-size:14pt;color:#2F6A72;margin:18pt 0 4pt;border-bottom:1px solid #CFC8BB;padding-bottom:2pt}p{margin:3pt 0}.note{background:#DCEEEC;padding:6pt}.label{color:#55626C;font-size:9pt;text-transform:uppercase;letter-spacing:.5pt;margin-top:8pt}.add{color:#33414B}.box td{border:1px solid #CFC8BB}.grid{border-collapse:collapse;font-size:9.5pt}.grid th{background:#DCEEEC;text-align:left}.grid th,.grid td{border:1px solid #CFC8BB;vertical-align:top}.check{font-size:12pt}</style></head><body>'
-    + `<h1>${esc(F.title)}</h1><p>${esc(F.sub)}</p><p class="note">${esc(F.note)}</p>${parts}<h2>${esc(F.checkTitle)}</h2>${checklist}</body></html>`;
+    + `<h1>${esc(F.title)}</h1><p>${esc(F.sub)}</p><p class="note">${esc(F.note)}</p>${parts}<h2>${esc(F.checkTitle)}</h2>${checklist}${ask}</body></html>`;
   const url = URL.createObjectURL(new Blob(['<!doctype html>' + html], { type: 'application/msword' }));
   const a = document.createElement('a'); a.href = url; a.download = F.fileName || 'readiness-card.doc';
   document.body.append(a); a.click(); a.remove();
@@ -125,7 +130,7 @@ export const switches = {
       key.hidden = !all;
       if (all) { ctx.complete(); ctx.unlockNext({ focus: false }); } else ctx.need(S.need);
     }
-    if (!ctx.revisit && on.size === 0) ctx.ghost({ type: 'open', steps: () => [{ el: toggles[0], tap: () => {}, hold: 900 }], restore: () => {} });
+    if (!ctx.revisit && on.size === 0) ctx.ghost({ type: 'switches', steps: () => [{ el: toggles[0], tap: () => {}, hold: 900 }], restore: () => {} });
     paint();
   },
 };
@@ -136,8 +141,8 @@ export const switches = {
 // them; it follows the pointer and scratches the foil away (a drag), and a click or Enter on a card sends the coin over it.
 // Once half of the foil is gone the rest falls away, the card shows its guardrail, and the shared game opens its card. With
 // prefers-reduced-motion the foil goes at once. The kit's revealGame owns the items, keys, cards, summary and flags.
-import { registerMechanic } from '../src/templates/revealGame.js?v=7a1bf5f8';
-import { registerMedia } from '../src/media.js?v=7a1bf5f8';
+import { registerMechanic } from '../src/templates/revealGame.js?v=c9da107e';
+import { registerMedia } from '../src/media.js?v=c9da107e';
 const SW = 1232, SH = 552, CW = 134, CH = 188, COIN = 33, REST = { x: 616, y: 484 };
 const scratch = {
   size: { w: SW, h: SH },
@@ -263,26 +268,98 @@ registerMedia('where', (m, ui) => {
     line('tools'), node('person', 'hand'), node('tools', 'external-link'), node('log', 'history'));
 });
 /* ---------------------------------------------------------------- coachReview (G3) --------------------------------- */
-// coachReview (G3; board 21 Dec 2026, COA-07: the coach takes the partner's seat; sketch G3 approved in principle). A
-// LESSON-SIDE PLACEHOLDER until the kit's selfcheck coach-review mode lands (kit gap sent to the lessons manager): one
-// button opens the coach panel on this screen (the panel reads the learner's card through coach.caseKeys and, live,
-// this screen's coach.note: the class's four review questions, one at a time, never writing for the learner); under it
-// the offline form of the same questions, Yes / Not yet, a Not yet opens that part of the card (ctx.goTo). Next once
-// the coach was opened or all four are answered. Each row one neutral interaction; the answers go into the Word file
-// (downloadCard reads flags 'ans' as for a selfcheck).
+// coachReview (G3; Noy, 24 Dec 2026, idea 11: the live coach reads what the learner wrote and gives feedback on it).
+//   with the live coach (kit.json coach.url set, not review mode, not ?live=0): the coach panel opens beside the learner's own
+//   table. Four columns of the three scenarios stand open; a changed cell is stored at once, so the later screens and the
+//   Word file carry it, and the coach gets the new table. Next opens when the learner says the table is ready.
+//   without it, or when the coach page does not answer: the same four questions as a self-check, Yes / Not yet; a Not yet
+//   opens that part of the table (ctx.goTo). Each row one neutral interaction; the answers go into the Word file.
 export const coachReview = {
   scene: () => 'focus',
   ground: () => ({ kind: 'dots' }),
-  words: (screen, { opt }) => [screen.context, screen.line, screen.or, ...opt(screen.rows.flatMap((r) => [r.text, r.fixLabel]))].filter(Boolean),
-  mount(ctx) {
+  words: (screen, { opt }) => [screen.context, screen.line, screen.or, ...opt([...screen.rows.flatMap((r) => [r.text, r.fixLabel]), screen.live.lead, ...Object.values(screen.live.cols), screen.live.note, screen.live.done])].filter(Boolean),
+  mount(ctx) { return coachIsLive(ctx) ? withCoach(ctx) : selfCheck(ctx); },
+};
+const coachIsLive = (ctx) => !!cfg().coach?.url && !ctx.review && !coachReview.failed && !/[?&](live=0|review=1)/.test(location.search);
+
+// the whole table for the coach, in the room its page gives the learner's notes (1200 characters): this screen sends only the
+// four columns under review, each scenario on its line; a very long table is cut evenly, never at its last scenario
+function tableNotes(ctx) {
+  const row = (id) => ctx.content.card.rows.find((r) => r.id === id);
+  const get = (id, max) => { const v = String(ctx.store.get(row(id).store) || 'empty').replace(/\s+/g, ' ').trim(); return v.length > max ? v.slice(0, max - 3) + '...' : v; };
+  const make = (k) => [`System: ${get('case', 130 * k)}`, ...[1, 2, 3].map((n) => `Scenario ${n}: ${get(`s${n}what`, 125 * k)} | Type: ${get(`s${n}type`, 30)} | Guardrail: ${get(`s${n}guard`, 95 * k)} | Escalation: ${get(`s${n}esc`, 70 * k)} | Reviews: ${get(`s${n}who`, 45 * k)}`)].join('\n');
+  let k = 1, t = make(k);
+  while (t.length > 1180 && k > 0.3) { k -= 0.05; t = make(k); }
+  return t;
+}
+
+function withCoach(ctx) {
+  const S = ctx.screen, V = S.live, T = ctx.content.table;
+  const Z = scene(ctx, 'coach-table', { action: V.lead });
+  const store = (id) => ctx.content.card.rows.find((r) => r.id === id).store;
+  const panel = document.querySelector('.w-coach-panel'), launcher = document.querySelector('.w-coach-launcher');
+  let gone = false;
+  const send = () => {
+    const f = panel.querySelector('.w-coach-frame'); if (!f || gone) return;
+    const m = buildContext(ctx.content, S, {}, caseLabels(ctx.content));
+    f.contentWindow?.postMessage({ ...m, caseNotes: tableNotes(ctx) }, new URL(cfg().coach.url).origin);
+  };
+  const status = h('p', { class: 'm-ct-saved', 'aria-live': 'polite' });
+  const cols = Object.entries(V.cols);
+  const cell = (n, [c, label]) => {
+    const id = `s${n}${c}`, t = h('textarea', { class: 'm-ct-in', rows: '4', maxlength: '140', 'aria-label': `${T.rows[n - 1]}, ${label}`, dataset: { cell: id } });
+    t.value = ctx.store.get(store(id)) || '';
+    t.addEventListener('input', () => { status.replaceChildren(); });
+    t.addEventListener('change', () => {
+      const v = t.value.trim(); if (!v) { t.value = ctx.store.get(store(id)) || ''; return; } // (an emptied cell keeps what it had)
+      if (v === ctx.store.get(store(id))) return;
+      ctx.store.set(store(id), v); ctx.flags.set('fixed', (ctx.flags.get('fixed') || 0) + 1); // (the flag saves the lesson state)
+      status.replaceChildren(icon('check-circle', { size: 20 }), h('span', {}, V.saved));
+      send();
+    });
+    return h('td', { dataset: { col: c } }, t);
+  };
+  const table = h('table', { class: 'm-ct-table' }, h('caption', { class: 'w-sr-only' }, T.title),
+    h('thead', {}, h('tr', {}, h('td', {}, ''), cols.map(([, l]) => h('th', { scope: 'col' }, l)))),
+    h('tbody', {}, [1, 2, 3].map((n) => h('tr', {}, h('th', { scope: 'row' }, h('span', { class: 'w-sr-only' }, T.rows[n - 1]), h('b', { 'aria-hidden': 'true' }, String(n))), cols.map((c) => cell(n, c))))));
+  const again = h('button', { class: 'm-cr-btn m-ct-open', type: 'button', hidden: true, dataset: { action: 'coachReview' } }, icon('coach', { size: 24 }), h('span', {}, V.open));
+  const done = h('button', { class: 'm-st-main', type: 'button', dataset: { action: 'tableReady' } }, V.done);
+  const work = h('div', { class: 'm-ct' }, h('div', { class: 'm-ct-sheet' }, table), h('div', { class: 'm-ct-foot' }, h('p', { class: 'm-ct-note' }, V.note), status, again, done));
+  Z.root.append(work);
+  let mine = false; // (the panel this screen opened by itself closes with it; one the learner had open stays open)
+  const openCoach = () => { if (launcher.getAttribute('aria-expanded') !== 'true') { launcher.click(); return true; } return false; };
+  again.addEventListener('click', openCoach);
+  done.addEventListener('click', () => { if (!ctx.revisit) ctx.flags.set('asked', 1); Z.finish(true); });
+  // the table stands beside the panel, on the side the learner keeps it; no answer from the coach page: the self-check
+  let framed = false;
+  const watch = new MutationObserver(() => side());
+  function side() {
+    Z.root.dataset.dock = panel.dataset.dock || 'l';
+    again.hidden = !panel.hidden;
+    const f = !!panel.querySelector('.w-coach-frame');
+    if (framed && !f && !gone) { gone = true; coachReview.failed = true; stop(); Z.root.remove(); launcher.getAttribute('aria-expanded') === 'true' && launcher.click(); ctx.zones.main.append(ctx.zones.instruction); selfCheck(ctx); return; }
+    framed = f;
+  }
+  const hear = (e) => { if (e.data?.type === 'wawiwa-coach-ready') setTimeout(send, 60); };
+  const stop = () => { watch.disconnect(); window.removeEventListener('message', hear); Z.off(); };
+  watch.observe(panel, { attributes: true, attributeFilter: ['hidden', 'data-dock'], childList: true });
+  window.addEventListener('message', hear);
+  const t0 = setTimeout(() => { if (gone || !Z.root.isConnected) return; mine = openCoach(); ctx.zones.instruction.focus({ preventScroll: true }); side(); send(); }, still(ctx) ? 60 : 500);
+  if (ctx.revisit || ctx.flags.get('asked')) Z.finish(false); else ctx.need(V.need);
+  ghostPoint(ctx, 'review', table.querySelector('[data-cell="s1guard"]'));
+  return { unmount: () => { gone = true; clearTimeout(t0); stop(); if (mine && launcher.getAttribute('aria-expanded') === 'true') launcher.click(); } };
+}
+
+function selfCheck(ctx) {
     const S = ctx.screen;
     const ans = { ...(ctx.flags.get('ans') || {}) };
-    const btn = h('button', { class: 'm-cr-btn', type: 'button', dataset: { action: 'coachReview' } }, icon('coach', { size: 24 }), h('span', {}, S.button));
+    ctx.ui.buttons.backToCheck = selfCheck.back ??= ctx.ui.buttons.backToCheck; // back here: the result screen's own words again
     const rows = S.rows.map((r, i) => {
       const yes = h('button', { class: 'm-cr-tog', type: 'button', role: 'radio', 'aria-checked': String(ans[r.id] === 'yes'), dataset: { choice: 'yes' } }, ctx.ui.buttons.yes || 'Yes');
       const no = h('button', { class: 'm-cr-tog', type: 'button', role: 'radio', 'aria-checked': String(ans[r.id] === 'notYet'), dataset: { choice: 'notYet' } }, ctx.ui.buttons.notYet || 'Not yet');
       const fix = r.fix ? h('button', { class: 'm-cr-fix', type: 'button', hidden: ans[r.id] !== 'notYet', dataset: { fix: r.fix } }, icon('arrow-right', { size: 16 }), h('span', {}, r.fixLabel)) : null;
-      fix?.addEventListener('click', () => ctx.goTo(r.fix));
+      // the kit's way back (as the result screen's "Back to the check"), in this screen's words while the learner is away
+      fix?.addEventListener('click', () => { ctx.ui.buttons.backToCheck = S.back; ctx.reviewGo(r.fix); });
       const row = h('li', { class: 'm-cr-row', dataset: { row: r.id } }, h('span', { class: 'm-cr-n', 'aria-hidden': 'true' }, String(i + 1)), h('p', { id: `m-cr-q${i}` }, r.text),
         h('div', { class: 'm-cr-tools', role: 'radiogroup', 'aria-labelledby': `m-cr-q${i}` }, yes, no), fix);
       [yes, no].forEach((b) => b.addEventListener('click', () => {
@@ -295,19 +372,13 @@ export const coachReview = {
       }));
       return row;
     });
-    const body = h('div', { class: 'm-cr' }, S.line ? h('p', { class: 'm-cr-line' }, S.line) : null, h('div', { class: 'm-cr-row1' }, btn),
+    const body = h('div', { class: 'm-cr' }, S.line ? h('p', { class: 'm-cr-line' }, S.line) : null,
       h('p', { class: 'm-cr-or' }, S.or), h('ol', { class: 'm-cr-list' }, rows));
     frame(ctx, 'coachReview', { kind: 'panel', panel: 'light', head: { context: S.context }, body });
-    btn.addEventListener('click', () => {
-      const l = document.querySelector('.w-coach-launcher');
-      if (l && l.getAttribute('aria-expanded') !== 'true') l.click();
-      if (!ctx.revisit) ctx.flags.set('asked', 1);
-      paint();
-    });
     function paint() {
       const all = S.rows.every((r) => ans[r.id]);
       if (all || ctx.flags.get('asked') || ctx.revisit) { ctx.complete(); ctx.unlockNext({ focus: false }); } else ctx.need(S.need);
     }
     paint();
-  },
-};
+    return {};
+}

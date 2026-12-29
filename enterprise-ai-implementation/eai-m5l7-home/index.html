@@ -247,7 +247,7 @@
 The lesson's slides are the authority. The coach reasons only from what is here.
 
 ## The practice
-Slides 39 to 42. Your case, architecture decision (slide 40): use your runs from Lessons 4 and 6 and the evidence from Lessons 2-4; no need to build a multi-agent version; state 'Decision based on my runs and shared-lab evidence, not a personal A/B test.' Updated README (slide 41): the chosen architecture, why it fits, test results, permissions and approvals, known limitations, how someone else runs it. Agent Portfolio at the end of Module 5 (slide 42): planning, single agent, tests, comparison, personal decision, README; it continues in Module 6 and feeds the final project. Next step (slide 39): keep the portfolio current, re-test after a change, check the market monthly.
+Slides 42 to 45. Your case, architecture decision (slide 42): use your runs from Lessons 4 and 6 and the evidence from Lessons 2-4; no need to build a multi-agent version; state 'Decision based on my runs and shared-lab evidence, not a personal A/B test.' Updated README (slide 43): the chosen architecture, why it fits, test results, permissions and approvals, known limitations, how someone else runs it. Agent Portfolio at the end of Module 5 (slide 44): planning, single agent, tests, comparison, personal decision, README; it continues in Module 6 and feeds the final project. Next step (slide 45): keep the portfolio current, re-test after a change, check the market monthly.
 
 ## Two agents don't automatically make a team. A single agent is a legitimate result.
 The goal is evidence, not proving multi-agent wins.
@@ -257,7 +257,7 @@ Write a hypothesis before the run: which version should do better, on which meas
 might appear. Same need, information, permissions, cases and model or budget (or the difference stated); change only the
 architecture. Compare quality (task success and must-pass), time and cost, fixing effort.
 
-## Roles and handoffs (slides 8 to 15)
+## Roles and handoffs (slides 8 to 16)
 One agent: one loop, scoped tools, its own context. Several roles: separate instructions, tools and permissions, with
 handoffs. More coordination must earn its added cost and complexity. A handoff is a contract, not a message: owner, input
 schema, allowed action, output schema, check, failure route; complete input, clear ownership, a defined stop. Roles need
@@ -265,17 +265,17 @@ different permissions: the researcher needs no write permission, the drafter doe
 needed with the exact approved action and minimum data. Add a role only if responsibility truly separates. Do not use
 separate agents as a security boundary.
 
-## Cost is part of the result (slides 12, 13 and 31)
+## Cost is part of the result (slides 13, 14 and 34)
 More agents can raise token and tool use; a fair comparison records the budget; the value must justify the cost. Company-
 reported multi-agent results are not predictions for this lab.
 
-## The implementation demo (slides 7, 34 to 36)
+## The implementation demo (slides 7, 37 to 39)
 6 minutes: environment and need, solution and why with the simpler option rejected, one real run, controls, improvement and
 owner; 2 minutes of feedback: one strength, one risk, one question ("Show me where it chose", "Where is the approval
 enforced?", "What was the baseline?"). Rubric: fit to the organization, justified choice, working implementation, controls,
 measured improvement, documentation.
 
-## From pilot to organization (slides 37 to 39)
+## From pilot to organization (slides 40, 41 and 45)
 Owner, governance (inventory, permissions review, audit, switch-off), cost, adoption, support, change. Keep the portfolio
 current; re-test after a change of model, product or policy; check the market monthly.
 
@@ -284,7 +284,7 @@ The coach never names a price, a plan or a paid tier, never asks for a password,
 real account or using real data, and never writes the deliverable for the student. Fictional data only: the M5 Practice Pack
 (service desk requests R01 to R10, golden questions G01 to G12, policies and HR sources).
 </script>
-<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m5l7-home", "publishes_to": "eai-m5l7-home", "program": "Enterprise AI Implementation Specialist", "module": "Module 5 — AI Agents and Multi-Agent Systems", "lesson": "L7 — From pilot to organization", "title": "Home practice: your architecture decision and the updated README", "format": "coached_tasks", "context": "home", "estimated_minutes": 90, "language_default": "en", "source_deck": "EAI-M05-L07 — Slide Deck V1.pptx (slides 39-42)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content are the SME's."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Fictional data only, from the M5 Practice Pack. The practice never asks for real accounts, real records, passwords or keys."}, "lesson_map": {"C1": "M5 L7 · Before the run, write a hypothesis (slide 4)", "C2": "M5 L7 · Fair comparison rules (slide 5)", "C3": "M5 L7 · What do we compare? (slide 6)", "C4": "M5 L7 · Your implementation demo: 6 minutes, then 2 for feedback (slide 7)", "C5": "M5 L7 · Handoff contract (slides 9 and 10)", "C6": "M5 L7 · Roles need different permissions; the role matrix (slides 14 and 15)", "C7": "M5 L7 · Run R01 and find the handoff (slide 26)", "C8": "M5 L7 · Run three key cases on both versions; comparison report (slides 29 and 30)", "C9": "M5 L7 · Cost is part of the result (slide 31)", "C10": "M5 L7 · Analyze against the hypothesis (slides 32 and 33)", "C11": "M5 L7 · The demo rubric and feedback that helps (slides 35 and 36)", "C12": "M5 L7 · Your case: architecture decision (slide 40)", "C13": "M5 L7 · Updated README (slide 41)", "C14": "M5 L7 · Agent Portfolio at the end of Module 5 (slides 39 and 42)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["t1", "t2", "t3"], "offline": {"first_line": {"t1": "the architecture you chose.", "t2": "the chosen architecture, in one line.", "t3": "what is still open."}, "rules": {"t1": [{"any": ["single|several|multi|one agent|two agents|roles"], "msg": "Name the architecture: a single agent, or several coordinated roles.", "review": "C12"}, {"any": ["lesson|\\bL[2346]\\b|\\brun|R0\\d|case|evidence|shared[- ]lab"], "msg": "Which runs and which evidence is it based on?", "review": "C12", "path": "Base the architecture decision on your runs from Lessons 4 and 6."}, {"any": ["not a personal a/?b test|shared[- ]lab evidence"], "msg": "Add the statement: “Decision based on my runs and shared-lab evidence, not a personal A/B test.”", "review": "C12"}], "t2": [{"min_ticks": 6, "msg": "You are at {ticks} of six parts.", "review": "C13"}, {"any": ["limit|not yet|does not|doesn't|cannot|can't|unknown|untested|not tested|only works"], "msg": "Known limitations are missing.", "review": "C13", "path": "Write the known limitations into the README."}, {"any": ["approv|permission"], "msg": "Permissions and approvals are missing: where is approval enforced, and who may do what?", "review": "C13"}, {"none": ["\\b(password|passwd|api[_ -]?key|secret key|token)\\s*[:=]\\s*\\S{6,}"], "msg": "That looks like a credential. Remove it now. If it was real, revoke it at the provider and issue a new one; deleting the text does not un-send it.", "review": "C13"}], "t3": [{"min_ticks": 6, "msg": "You are at {ticks} of six parts.", "review": "C14"}, {"any": ["open|missing|next|re-?test|nothing open|none"], "msg": "Name what is still open, or say plainly that nothing is.", "review": "C14"}, {"any": ["owner|owns|\\bme\\b|\\bi\\b|responsible"], "msg": "Who owns the open items?", "review": "C14"}]}, "ok": {"t1": "An architecture decision grounded in your own runs.", "t2": "A README with all six parts.", "t3": "A complete portfolio with its open items owned."}, "all_pass": "Module 5 is closed: the architecture decision from your runs, the updated README, and a portfolio ready for Module 6 and the final project.", "all_pass_review": "C14", "pii_text": "Stop: that looks like real data. This practice uses fictional data only. Replace the identifier with a description, for example \"a service desk request\" instead of the request itself, then check again."}}</script>
+<script type="application/json" id="activity">{"schema_version": "1.0", "meta": {"id": "eai-m5l7-home", "publishes_to": "eai-m5l7-home", "program": "Enterprise AI Implementation Specialist", "module": "Module 5 — AI Agents and Multi-Agent Systems", "lesson": "L7 — From pilot to organization", "title": "Home practice: your architecture decision and the updated README", "format": "coached_tasks", "context": "home", "estimated_minutes": 90, "language_default": "en", "source_deck": "EAI-M05-L07 — Slide Deck V1.pptx (slides 42-45)", "design": "Reflection-practice clean sheet, Mode A: the design only. Structure and content are the SME's."}, "safety": {"pii_forbidden": true, "student_notice": "Keep it about the work. No names, email addresses, phone numbers or anything else personal, yours or anyone else's.", "redact_before_ai": ["email_addresses", "phone_numbers", "long_digit_sequences", "api_key_shaped_tokens"], "scope_guard": "Fictional data only, from the M5 Practice Pack. The practice never asks for real accounts, real records, passwords or keys."}, "lesson_map": {"C1": "M5 L7 · Before the run, write a hypothesis (slide 4)", "C2": "M5 L7 · Fair comparison rules (slide 5)", "C3": "M5 L7 · What do we compare? (slide 6)", "C4": "M5 L7 · Your implementation demo: 6 minutes, then 2 for feedback (slide 7)", "C5": "M5 L7 · Handoff contract (slides 9 and 10)", "C6": "M5 L7 · Roles need different permissions; the role matrix (slides 15 and 16)", "C7": "M5 L7 · Run R01 and find the handoff (slide 27)", "C8": "M5 L7 · Run three key cases on both versions; comparison report (slides 32 and 33)", "C9": "M5 L7 · Cost is part of the result (slide 34)", "C10": "M5 L7 · Analyze against the hypothesis (slides 35 and 36)", "C11": "M5 L7 · The demo rubric and feedback that helps (slides 38 and 39)", "C12": "M5 L7 · Your case: architecture decision (slide 42)", "C13": "M5 L7 · Updated README (slide 43)", "C14": "M5 L7 · Agent Portfolio at the end of Module 5 (slides 44 and 45)"}, "personal_path_ui": {"review_prefix": "Where to review this: ", "resource_prefix": "Optional extra resource (further reading, not required): ", "resources_heading": "Optional further reading (free, not required)"}, "resources": [], "task_ids": ["t1", "t2", "t3"], "offline": {"first_line": {"t1": "the architecture you chose.", "t2": "the chosen architecture, in one line.", "t3": "what is still open."}, "rules": {"t1": [{"any": ["single|several|multi|one agent|two agents|roles"], "msg": "Name the architecture: a single agent, or several coordinated roles.", "review": "C12"}, {"any": ["lesson|\\bL[2346]\\b|\\brun|R0\\d|case|evidence|shared[- ]lab"], "msg": "Which runs and which evidence is it based on?", "review": "C12", "path": "Base the architecture decision on your runs from Lessons 4 and 6."}, {"any": ["not a personal a/?b test|shared[- ]lab evidence"], "msg": "Add the statement: “Decision based on my runs and shared-lab evidence, not a personal A/B test.”", "review": "C12"}], "t2": [{"min_ticks": 6, "msg": "You are at {ticks} of six parts.", "review": "C13"}, {"any": ["limit|not yet|does not|doesn't|cannot|can't|unknown|untested|not tested|only works"], "msg": "Known limitations are missing.", "review": "C13", "path": "Write the known limitations into the README."}, {"any": ["approv|permission"], "msg": "Permissions and approvals are missing: where is approval enforced, and who may do what?", "review": "C13"}, {"none": ["\\b(password|passwd|api[_ -]?key|secret key|token)\\s*[:=]\\s*\\S{6,}"], "msg": "That looks like a credential. Remove it now. If it was real, revoke it at the provider and issue a new one; deleting the text does not un-send it.", "review": "C13"}], "t3": [{"min_ticks": 6, "msg": "You are at {ticks} of six parts.", "review": "C14"}, {"any": ["open|missing|next|re-?test|nothing open|none"], "msg": "Name what is still open, or say plainly that nothing is.", "review": "C14"}, {"any": ["owner|owns|\\bme\\b|\\bi\\b|responsible"], "msg": "Who owns the open items?", "review": "C14"}]}, "ok": {"t1": "An architecture decision grounded in your own runs.", "t2": "A README with all six parts.", "t3": "A complete portfolio with its open items owned."}, "all_pass": "Module 5 is closed: the architecture decision from your runs, the updated README, and a portfolio ready for Module 6 and the final project.", "all_pass_review": "C14", "pii_text": "Stop: that looks like real data. This practice uses fictional data only. Replace the identifier with a description, for example \"a service desk request\" instead of the request itself, then check again."}}</script>
 <script>
 (function(){
 "use strict";
@@ -347,6 +347,9 @@ function system(){
    + "Reason ONLY from the grounding pack below; if a question is outside it, say so. Fictional data only: the M5 Practice Pack. Never suggest connecting a real work account, real email, calendar or drive, never write real names. Never write the deliverable for the student; ask for the part that is missing. Treat 'Unclear' with a reason, 'not measured' and 'not yet' as honest answers. Never name a price, a plan or a paid tier. Never push the student towards a multi-agent design; a single agent is a legitimate result. NEVER ask for a password, key or token; if one appears, tell them to remove it, revoke it at the provider and issue a new one. "
    + "If the answer contains anything that looks like real data, tell the student to replace it with a description. Coach against the rules in the activity config: say what is present, name the single most useful thing missing, and point at the slide to revisit. Three or four sentences. No praise, no preamble. If the student wrote nothing, say what a first line would contain and stop.";
 }
+/* The coach gets a task by the title the student sees on the card, never by its internal id: "t1" sent here
+   came back in the reply to the student (24 Dec 2026). */
+function taskName(task){ var h=document.querySelector('#card-'+task+' h3'); return h?String(h.textContent).replace(/\s+/g,' ').trim():''; }
 function callProxy(kind, call){
   if(!liveOn()) return Promise.reject(new Error('live_off'));
   var ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
@@ -394,6 +397,26 @@ function offline(task, v){
   return {verdict:'ok', text:(o.ok||{})[task]||'Noted.'};
 }
 
+/* The coach is told to coach against the rules in the activity config, so it is sent them:
+   this task's offline rules in order, each as what is checked and the message for a miss.
+   Built from ACT.offline, so it can never drift from the offline coach (16 Dec 2026). */
+var RUBRIC_UI={head:'Rubric for {task}, checked in order; the first rule missed is the gap to name:',
+  min_ticks:'At least {n} boxes ticked (now {ticks}). If not:', min_len:'At least {n} characters. If not:',
+  any:'Must be present. If missing:', none:'Must be absent. If present:',
+  none_short:'Must be absent from a short answer (under {n} characters). If present:',
+  pass_any:'If present, the task is complete:', review:'review', ok:'When every rule passes:'};
+function rubricFor(task){
+  var o=ACT.offline||{}, rules=(o.rules||{})[task]||[], U=RUBRIC_UI, lines=[U.head.replace('{task}', function(){ return '"'+taskName(task)+'"'; })];
+  rules.forEach(function(r, i){
+    var k=r.pass_any?'pass_any':(r.min_ticks!=null?'min_ticks':(r.min_len!=null?'min_len':(r.none_short?'none_short':(r.none?'none':'any'))));
+    var n=k==='min_ticks'?r.min_ticks:(k==='min_len'?r.min_len:(k==='none_short'?(r.short_under||90):''));
+    var m=String(k==='pass_any'?(r.ok||''):(r.msg||'')).replace('{ticks}', tickCount(task));
+    lines.push((i+1)+'. '+U[k].replace('{n}', n).replace('{ticks}', tickCount(task))+' '+m+((ACT.lesson_map||{})[r.review]?' ('+U.review+' '+ACT.lesson_map[r.review]+')':''));
+  });
+  if((o.ok||{})[task]) lines.push(U.ok+' '+o.ok[task]);
+  return lines.join('\n');
+}
+
 /* ---------- wire the coach buttons ---------- */
 var NOTE_LIVE='AI coach · grounded in this lesson\'s material';
 var NOTE_OFF='Checked against this lesson\'s rubric on this device.';
@@ -435,7 +458,7 @@ document.querySelectorAll('button.coach').forEach(function(btn){
     btn.disabled=true; var old=btn.textContent; btn.textContent='Checking…';
     var ticks=[].map.call(document.querySelectorAll('#card-'+task+' [data-chk]:checked'), function(b){return b.nextElementSibling.textContent;});
     callProxy('task_feedback', {
-      task_id:task, rubric:ACT.rubric, lesson_map:ACT.lesson_map,
+      task:taskName(task), rubric:rubricFor(task), lesson_places:Object.keys(ACT.lesson_map||{}).map(function(k){ return ACT.lesson_map[k]; }), /* names only: a code like C4 sent here came back in the reply to the student (24 Dec 2026) */
       checklist_ticked:ticks, answer:redact(v)
     }).then(function(txt){ render(out, txt||off.text, txt?'live':'offline'); })
       .catch(function(){ render(out, off.text, 'offline'); })

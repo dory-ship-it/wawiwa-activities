@@ -29,6 +29,44 @@ const badge = (status) => h('span', { class: 'hb-badge', 'data-status': status }
 
 let hub;
 
+// (Noy, 28 Dec 2026: "can it change without a Push?") a lesson opened with "Open in Claude" shows as Ongoing at once, in this
+// browser: the page is static, so the mark is kept here until hub.json, after the next Push, says the same for everyone.
+const OPENED = 'hub-opened';
+const readOpened = () => { try { return JSON.parse(localStorage.getItem(OPENED)) || {}; } catch (e) { return {}; } };
+const writeOpened = (o) => { try { localStorage.setItem(OPENED, JSON.stringify(o)); } catch (e) { /* no storage: the status waits for the Push */ } };
+function markOpened(c, f) {
+  const mod = Number(f.module), les = Number(f.lesson);
+  if (!mod || !les) return;
+  const l = f.lesson_ref || c.lessons.find((x) => x.module === mod && x.lesson === les);
+  if (l && l.status !== 'planned') return;
+  const o = readOpened();
+  o[`${c.id}/${l ? l.id : `m${mod}l${les}`}`] = { module: mod, lesson: les, title: (f.title || '').trim() || 'New lesson' };
+  writeOpened(o);
+  applyOpened();
+}
+function applyOpened() {
+  const o = readOpened();
+  for (const [key, x] of Object.entries(o)) {
+    const [cid, lid] = key.split('/');
+    const c = hub.courses.find((y) => y.id === cid);
+    const l = c?.lessons.find((y) => y.id === lid || (y.module === x.module && y.lesson === x.lesson));
+    if (l?.opened) continue;
+    if (!c || (l && l.status !== 'planned')) delete o[key]; // the hub file has caught up
+    else if (l) Object.assign(l, { status: 'ongoing', opened: key });
+    else c.lessons.push({ id: lid, module: x.module, lesson: x.lesson, title: x.title, status: 'ongoing', opened: key, added: true });
+  }
+  writeOpened(o);
+}
+function undoOpened(c, l) {
+  const o = readOpened();
+  delete o[l.opened];
+  writeOpened(o);
+  if (l.added) { c.lessons.splice(c.lessons.indexOf(l), 1); location.hash = `#/${c.id}`; return; }
+  l.status = 'planned';
+  delete l.opened;
+  render();
+}
+
 function setCrumbs(list) {
   crumbs.replaceChildren(...list.flatMap(([label, href], i) => [
     i ? h('span', { class: 'hb-sep', 'aria-hidden': 'true' }, '/') : null,
@@ -131,6 +169,8 @@ function viewLesson(c, l) {
     document.body.dataset.view = 'planned';
     root.replaceChildren(h('div', { class: 'hb-lesson-head' }, id,
       h('button', { class: 'hb-btn hb-btn-main', type: 'button', onclick: () => openBuild(c, l) }, 'Build this lesson')),
+      l.opened ? h('p', { class: 'hb-card-note' }, 'Opened from this browser. ',
+        h('button', { class: 'hb-undo', type: 'button', onclick: () => undoOpened(c, l) }, 'Not started? Set it back to planned')) : '',
       materialsBlock(c, l) || h('p', { class: 'hb-card-note' }, 'No materials on Drive yet.'));
     return;
   }
@@ -201,7 +241,7 @@ function buildPrompt(c, f) {
     ``,
     `Work in this one session, films and media too, by the course's film recipe; do not open other sessions. Kit gaps go to the lessons manager.`,
     `Start where the lesson stands: stage 1 for a new lesson (the skill reads its planning folder first).`,
-    `First of all, set this lesson's hub status to "ongoing", commit that hub.json change alone, and tell Noy she can Push (PRC-29). Never set "done" yourself: when the fix rounds feel finished, propose it to Noy.`,
+    `First of all, set this lesson's hub status to "ongoing", commit that hub.json change alone (PRC-29). No Push call for it: Noy's hub shows Ongoing from the click, and the file goes up with the next Push. Never set "done" yourself: when the fix rounds feel finished, propose it to Noy.`,
   ];
   return out.join('\n');
 }
@@ -224,7 +264,7 @@ function openBuild(c, l, module) {
     const p = buildPrompt(c, f);
     try { await navigator.clipboard.writeText(p); status.textContent = thenOpen ? 'Claude opens a new Code chat with the prompt filled in. Check it and press Enter. (It is also copied, if the box is empty: Ctrl+V.)' : 'Copied. Paste it into a new Claude Code chat (Ctrl+V).'; }
     catch (e) { status.textContent = thenOpen ? 'Claude opens with the prompt filled in. (Copying failed: if the box is empty, select the prompt above and copy it.)' : 'Could not copy automatically: select the prompt above and press Ctrl+C.'; }
-    if (thenOpen) location.href = claudeUrl(p);
+    if (thenOpen) { markOpened(c, f); render(); location.href = claudeUrl(p); }
   };
   const isNew = !l;
   dlg = h('dialog', { class: 'hb-dialog', 'aria-labelledby': 'hb-build-h' },
@@ -259,7 +299,7 @@ function viewMissing() {
   root.replaceChildren(h('h1', {}, 'This page is not in the hub'), h('p', {}, h('a', { href: '#/' }, 'Back to all courses')));
 }
 
-function route() {
+function render() {
   const [cid, lid] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const c = cid && hub.courses.find((x) => x.id === cid);
   const l = c && lid && c.lessons.find((x) => x.id === lid);
@@ -267,15 +307,34 @@ function route() {
   else if (!c || (lid && !l)) viewMissing();
   else if (l) viewLesson(c, l);
   else viewCourse(c);
+}
+
+function route() {
+  render();
   root.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
 
-try {
+let raw = '';
+async function load() {
   const res = await fetch('hub.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error('HTTP ' + res.status);
-  hub = await res.json();
+  const text = await res.text();
+  if (text === raw) return false;
+  hub = JSON.parse(text);
+  raw = text;
+  applyOpened();
+  return true;
+}
+
+try {
+  await load();
   addEventListener('hashchange', route);
+  // (Noy, 28 Dec 2026: pushed, and an open hub still showed the old list) coming back to the tab reads the list again
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden || document.querySelector('dialog[open]')) return;
+    try { if (await load()) render(); } catch (e) { /* offline: the page keeps what it shows */ }
+  });
   route();
 } catch (e) {
   root.replaceChildren(h('h1', {}, 'The hub could not load'),

@@ -43,6 +43,7 @@ a.hb-card:hover { border-color: var(--turquoise); box-shadow: 0 0 0 1px var(--tu
 .hb-cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--planned); border-bottom: 4px solid var(--turquoise); }
 .hb-course-body { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; padding: 20px 24px 22px; }
 .hb-card-note { color: var(--muted); font-size: 15px; }
+.hb-undo { padding: 4px 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; }
 
 /* modules: a soft heading with a thin line, then that module's lessons */
 .hb-module + .hb-module { margin-top: 28px; }

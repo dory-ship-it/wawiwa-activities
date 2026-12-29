@@ -98,6 +98,13 @@ function labelWithTerm(o, tooltips) {
 const paint = (btn, result, ui) => paintAnswer(btn, result, ui);
 const lock = (btns) => btns.forEach((b) => b.setAttribute('aria-disabled', 'true'));
 
+// kit 0.3.33 (EAI M4 L3 and DM M6 L2, 27 Dec 2026: "Correct." stood on a question the learner had missed): coming back, a
+// question shows the learner's own first answer. The letters or pairs they sent, or [] when it was right or never sent
+const sentWrong = (ctx, trackingId) => {
+  const a = ctx.firstAnswer?.(trackingId);
+  return a && a.result === 'wrong' ? String(a.response || '').split(',').filter(Boolean) : [];
+};
+
 /* ---------- FX1 B1: "Show me how" on every choice screen ---------- */
 // The hand sweeps down over all the options with a small "Pick one" chip ("Pick two" on S03) and
 // taps nothing. The first choice screen plays it once on arrival; later ones only after 8 s idle.
@@ -288,8 +295,10 @@ function multi(ctx) {
     btns[wrong[0]].focus();
   }
 
-  if (ctx.revisit) solve(false);
-  else update();
+  if (ctx.revisit) {
+    const sent = sentWrong(ctx, trackingId);
+    solve(false, sent.length > 0, btns.map((b, i) => i).filter((i) => sent.includes(letter(i)) && !keys.includes(i)));
+  } else update();
 }
 
 /* ---------- one single-choice question on answer cards (S06 situations, S08 rounds, ...) ---------- */
@@ -302,10 +311,11 @@ function rowQuestion(ctx, btns, list, { trackingId, isRight, feedbackOf, onRight
   const { ui, zones } = ctx;
   const max = ctx.revisit ? 0 : 1; // FX5 (Noy): one try on a choice question, then the right answer and why
   let solved = false, chosen = -1, tries = 0, pick = -1;
+  ctx.scoreOf?.(trackingId());
   const show = (i) => btns.forEach((b, j) => paint(b, j === i ? (isRight(list[i]) ? 'correct' : 'wrong') : '', ui));
   const unpress = () => btns.forEach((b) => b.removeAttribute('aria-pressed'));
   const solve = (i, focus) => { solved = true; chosen = i; unpress(); show(i); lock(btns); zones.setTool(); onChoose(i, true); onRight(i, focus, false); };
-  const reveal = (wrong) => {
+  const reveal = (wrong, focus = true) => {
     solved = true;
     const k = list.findIndex((o) => isRight(o));
     unpress();
@@ -313,7 +323,12 @@ function rowQuestion(ctx, btns, list, { trackingId, isRight, feedbackOf, onRight
     lock(btns);
     zones.setTool();
     onChoose(k, true);
-    onRight(k, true, true, wrong);
+    onRight(k, focus, true, wrong);
+  };
+  // coming back: the learner's own first answer, with the right one beside it when it was wrong
+  const replay = () => {
+    const w = btns.findIndex((b, i) => sentWrong(ctx, trackingId()).includes(letter(i)));
+    if (w >= 0 && !isRight(list[w])) reveal(w, false); else solve(list.findIndex((o) => isRight(o)), false);
   };
   // FX7 (Noy, approved mock-ups): select, then Check (one try, so a slip of the mouse does not spend it).
   // A click marks the card (navy, filled marker); Check, in the panel's bottom row where Next will be,
@@ -343,7 +358,8 @@ function rowQuestion(ctx, btns, list, { trackingId, isRight, feedbackOf, onRight
   if (!ctx.revisit) arm();
   return {
     solve,
-    reset() { solved = false; chosen = -1; tries = 0; if (max) zones.setAttempts(1, max); unpress(); btns.forEach((b) => { paint(b, '', ui); b.removeAttribute('aria-disabled'); }); if (!ctx.revisit) arm(); },
+    replay,
+    reset() { ctx.scoreOf?.(trackingId()); solved = false; chosen = -1; tries = 0; if (max) zones.setAttempts(1, max); unpress(); btns.forEach((b) => { paint(b, '', ui); b.removeAttribute('aria-disabled'); }); if (!ctx.revisit) arm(); },
   };
 }
 
@@ -402,21 +418,21 @@ function pair(ctx) {
       trackingId: () => s.trackingId,
       isRight: (o) => o.correct,
       feedbackOf: (o) => o.feedback,
-      onRight: (i, f, revealed) => {
+      onRight: (i, f, revealed, wrong = -1) => {
         const more = k < list.length - 1;
-        const go = rightStrip(ctx, s.options[i].feedback, revealed,
+        const go = rightStrip(ctx, (revealed && s.options[wrong]?.feedback) || s.options[i].feedback, revealed,
           { actions: more ? [{ id: 'nextSituation', label: ui.buttons.nextSituation, onClick: () => show(k + 1, { focus: true, enter: true }) }] : [] });
         if (more) { if (f) go.focus(); return; }
         ctx.complete();
         ctx.unlockNext({ focus: f });
       },
     });
-    if (focus) btns[0].focus();
-    return { q, s };
+    if (ctx.revisit) q.replay();
+    if (focus) (ctx.revisit ? zones.band.querySelector('button') : btns[0])?.focus();
   }
 
-  if (ctx.revisit) { const last = show(list.length - 1); last.q.solve(last.s.options.findIndex((o) => o.correct), false); }
-  else show(0);
+  show(0); // (coming back too: from the first one, each with the learner's own answer)
+  if (ctx.revisit) ctx.unlockNext({ focus: false });
 }
 
 /* ---------- rounds (S08): the rules band, then one map line per round, Focus ---------- */
@@ -460,11 +476,12 @@ function rounds(ctx) {
     trackingId: () => list[r].trackingId,
     isRight: (o) => o.id === list[r].correct,
     feedbackOf: (o) => list[r].feedback[o.id],
-    onRight: (i, focus, revealed) => {
-      const fb = list[r].feedback[screen.options[i].id];
+    onRight: (i, focus, revealed, wrong = -1) => {
+      // (kit 0.3.33) after a wrong pick, the line written for that pick, as in the single question
+      const fb = (revealed && list[r].feedback[screen.options[wrong]?.id]) || list[r].feedback[screen.options[i].id];
       light(i);
       if (r < list.length - 1) {
-        const go = rightStrip(ctx, fb, revealed, { actions: [{ id: 'nextRound', label: ui.buttons.nextRound, onClick: () => { show(r + 1); btns[0].focus(); } }] });
+        const go = rightStrip(ctx, fb, revealed, { actions: [{ id: 'nextRound', label: ui.buttons.nextRound, onClick: () => { show(r + 1); (ctx.revisit ? zones.band.querySelector('button') : btns[0])?.focus(); } }] });
         if (focus) go.focus();
         return;
       }
@@ -482,10 +499,11 @@ function rounds(ctx) {
     light(-1);
     q.reset();
     zones.setFeedback({ state: 'hint', text: screen.hint });
+    if (ctx.revisit) q.replay();
   }
 
-  show(0);
-  if (ctx.revisit) { show(list.length - 1); q.solve(screen.options.findIndex((o) => o.id === list[r].correct), false); }
+  show(0); // (coming back too: from round 1, each with the learner's own answer)
+  if (ctx.revisit) ctx.unlockNext({ focus: false });
 }
 
 // One right answer on screen.options, Next after it (single, fill, metric).
@@ -499,7 +517,7 @@ function oneQuestion(ctx, btns, { onChoose, onSolved = () => {} } = {}) {
     // DM: after a wrong pick the card says why that pick is not it (the pick's own line), under "Here is the right answer."
     onRight: (i, focus, revealed, wrong = -1) => { rightStrip(ctx, (revealed && screen.options[wrong]?.feedback) || screen.options[i].feedback, revealed); onSolved(); ctx.complete(); ctx.unlockNext({ focus }); },
   });
-  if (ctx.revisit) q.solve(screen.options.findIndex((o) => o.correct), false);
+  if (ctx.revisit) q.replay();
 }
 
 /* ---------- fill (S10), Focus by analogy ---------- */
@@ -749,8 +767,21 @@ function cases(ctx) {
     zones.setAttempts(tries + 1, max);
     zones.setFeedback({ state: 'wrong', text: c.feedback.wrong });
   }
-  show(0);
-  if (ctx.revisit) { show(list.length - 1); const k = right(r); paint(btns[k], 'correct', ui); zones.setAttempts(null); done(r, k, false, false); }
+  if (ctx.revisit) {
+    // coming back: from case 1, each with the learner's own first pick ("a.3,b.1,...")
+    const sent = Object.fromEntries(sentWrong(ctx, trackingId).map((x) => x.split('.')));
+    const ask = show;
+    show = (k) => {
+      ask(k);
+      const c = list[k], i = right(k), w = screen.options.findIndex((o) => String(o.id) === sent[String(c.id ?? c.n)]);
+      const missed = w >= 0 && w !== i;
+      btns.forEach((x, j) => paint(x, j === i ? 'correct' : missed && j === w ? 'wrong' : '', ui));
+      zones.setAttempts(null);
+      done(k, i, missed, false);
+    };
+    show(0);
+    ctx.unlockNext({ focus: false });
+  } else show(0);
 }
 
 /* ---------- fields (S18A, FX2 D2): the workbook rows, a card chosen for each ---------- */
@@ -836,6 +867,7 @@ function fields(ctx) {
       return;
     }
     zones.setAttempts(tries + 1, max);
+    ctx.secondTry?.();
     // kit 0.2.3 (Noy, 30 Nov 2026: "the right answers stay, the mistakes go back to their place"): the right rows
     // stay and lock; the wrong rows are emptied, with no red mark left (FX4 kept it); Check locks until each has a
     // card again, and the strip says what to do (nothing says which card belongs where)
@@ -854,8 +886,11 @@ function fields(ctx) {
     ctx.unlockNext({ focus });
   }
   if (ctx.revisit) {
-    rows.forEach((x) => { x.sel.value = key(cardsList.find((c) => c.column === x.col.id)); setRow(x, 'correct'); });
-    zones.setFeedback({ state: 'correct', text: ui.feedback.allPlaced });
+    const sent = sentWrong(ctx, trackingId).map((x) => x.split('.'));
+    const owner = (x) => cardsList.find((c) => c.column === x.col.id);
+    const missed = sent.length ? rows.filter((x) => !sent.some(([c, f]) => f === String(x.col.id) && cardsList.find((y) => key(y) === c)?.column === x.col.id)) : [];
+    rows.forEach((x) => { x.sel.value = key(owner(x)); setRow(x, 'correct'); if (missed.includes(x)) x.el.dataset.shown = 'true'; });
+    zones.setFeedback(missed.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: owner(missed[0]).feedback.correct } : { state: 'correct', text: ui.feedback.allPlaced });
     finish(false);
   }
 }

@@ -33,7 +33,8 @@
       "gauge": "Next, locked until every row has an answer",
       "podcastStage": "Next, locked until the podcast ends",
       "revealGame": "Next, locked until you open every piece",
-      "openTable": "Next, locked until you open every column"
+      "openTable": "Next, locked until you open every column",
+      "homeStop": "Next, locked until you open the home practice"
     },
     "need": {
       "highlight": "Mark every field, then Check.",
@@ -45,7 +46,8 @@
       "revealGame": "Open every piece to continue.",
       "openTable": "Open every column and every mark to continue.",
       "caseCard": "Fill in your card, then Save.",
-      "download": "Download your file to continue."
+      "download": "Download your file to continue.",
+      "homeStop": "Open the home practice to continue."
     },
     "needLeft": "{n} more to go.",
     "needLeft1": "One more to go."
@@ -114,6 +116,14 @@
   "dm": {
     "chooseFirst": "Choose one first"
   },
+  "moduleMap": {
+    "words": {
+      "done": "Done",
+      "next": "Next",
+      "later": "Later"
+    }
+  },
+  "newTabNote": "Opens in a new tab",
   "menu": {
     "here": "You are here",
     "now": "Now: {step}",
@@ -125,6 +135,9 @@
   },
   "keyParts": {
     "hide": "Hide the examples"
+  },
+  "voices": {
+    "stop": "Stop"
   },
   "result": {
     "chapterRow": "Chapter {c} · {title}",
@@ -146,6 +159,8 @@
   },
   "buttons": {
     "openHomework1": "Open Homework 1",
+    "openWorkbook": "Open the workbook",
+    "openHomework": "Open the home practice",
     "save": "Save",
     "nextCase": "Next case"
   },
@@ -155,7 +170,10 @@
   "coach": {
     "frameTitle": "Wawiwa AI Coach chat"
   },
-  "notScored": "Practice, not scored",
+  "score": {
+    "one": "1 try",
+    "of": "Try {i} of {n}"
+  },
   "progress": {
     "caseOf": "Case {i} of {n}"
   }

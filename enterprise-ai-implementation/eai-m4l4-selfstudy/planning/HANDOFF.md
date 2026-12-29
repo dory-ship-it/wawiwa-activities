@@ -15,22 +15,9 @@ All 41 screens, both new films in place (B1 = three-paths v2, approved by Noy 24
 ## Still to do
 Noy's first notes (24 Dec, O2 to O5) are fixed, and the same notes were applied to all 41 screens: plain headings, one glowing target and the
 hand on every screen that needs it, static things no longer look like buttons, no two light grounds in a row, no caption under the mock-ups.
-Next: her notes from chapter 2 on. The live coach is approved, built and wired: after the Push hold one real conversation and complete
-`COACH-GO-LIVE.md`. Then SCORM upload with the module, hub done (only on her yes), her OK on film 2 (v3).
-Open check: CRK-03 (kit 0.3.30) fails, 26 own screen types; Noy saw 15 of them at STOP 2. With the lessons manager; do not fill `ownTypesSeen`.
-## Tests (24 Dec 2026, kit 0.3.30)
-Passed: check, walk, test:scorm, test:review, test:coach, check-rules, `node tests/walk-wrong.mjs`, `node tests/walk-example.mjs`. test:fit: one known report, E1 "cut":
-the phone window lies on purpose over a faint copy of the same page. The kit's walk-wrong and that overlap check do not know this
-lesson's own types (kit gap). Small spacing warnings stay on A4, B2, C3, C4, D2, E2. Not done: a human screen-reader pass.
-## Look rules from Noy's note of 24 Dec (keep for every new screen)
-- The problem was: white card on dots 11 times out of 14, amber marks, no turquoise edge. Compare each screen with
-  `Self-Study Standard\grounds-reference\eai-m1l4.jpg, eai-m2l3.jpg, eai-m2l5.jpg`.
-- The marker is now the course turquoise (`--amber` in lesson.css points to it). App cards have the turquoise edge and soft glow.
-- One thing to look at per screen; nothing lies on top of the app.
-- Two halves, dark panel left and light panel right (A4) is the approved M2 L5 look; do not repeat it on every question.
-- Prefer kit types for the rest (LAY-28), and vary: drawings, photos in cards, dark key ideas, not another app card.
-- Grounds, replacing the BOARD table where they differ: C4, D1, E4 dark (`darkblur`); C5 light (`dots`). Never more than three of a
-  kind in a row, openers counted as dark.
+Next: her notes from chapter 2 on. The live coach is live and was tried on 27 Dec (`COACH-GO-LIVE.md`). Then SCORM upload with the module, hub done (only on her yes), her OK on film 2 (v3).
+CRK-03 is settled with the lessons manager (`ownTypesSeen` holds the wording). All 41 screens were reviewed: `NOY-EYES.md` (TST-16).
+Tests of 24 Dec on this build: check, walk, scorm, all-wrong, example, review, coach, coach-live, layout rules, overflow and fit on the changed screens.
 
 ## Films (`C:\Users\noyam\Desktop\Wawiwa\EAI film upgrade\m4l4\`)
 - Film 1 "One task, three paths": v2, 77.5 s, in B1, approved. Film 2 "The first morning": v3, 72.5 s, in E3, not reviewed yet. Both made in Noy's films
@@ -50,3 +37,15 @@ in with the lesson. `Desktop\Wawiwa\.claude\launch.json` has the added `eai-m4l4
 
 ## Open
 Three questions for the head of field (BOARD). A human screen-reader pass. No Lesson Overview or prompt card on Drive.
+
+27 Dec 2026: Noy's notes on O3, O5, B3, C1, C2, C3, C6 fixed, and the same faults in the later screens (list in NOY-EYES.md). Known and left: E1 'cut' shows a hidden copy of the page behind the phone on purpose (test-fit reports text over text); F5 cuts very long own text at two lines. Open: her notes on the rest of the lesson, her OK on film 2, SCORM zip not rebuilt, and COACH-PACK.md / the coach pack still describe the old O3 list.
+
+27 Dec 2026, evening: the student agent took the whole lesson; its findings are fixed (report: Self-Study Standard\student-reviews\eai-m4l4-2026-12-27.md). Open in the kit: review links open the chapter opener; END says Lesson complete when not passed. COACH-PACK.md still describes the old O3 list and the old F3 (coach first).
+
+27 Dec 2026, night: kit 0.3.33. tests/walk-wrong.mjs also opens every missed question again (our own types): the learner's own wrong answer shows, never Correct.
+
+27 Dec 2026: R1 and END have no Start over line (one attempt, SCO-02; Noy: the not-passed end stays as in the other lessons).
+
+27 Dec 2026: O3, O5, B4 rewritten after Noy asked for an explanation of the lesson (NOY-EYES.md). The coach pack still describes the older O3, B4 and F3.
+
+27 Dec 2026: Noy asked to mark the lesson done. Coach notes O3, B4, F1, F3 brought up to date. Left: SCORM upload with the module; Noy did not say she watched film 2 (v3).

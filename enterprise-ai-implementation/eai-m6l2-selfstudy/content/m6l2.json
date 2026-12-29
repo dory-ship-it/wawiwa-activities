@@ -1,0 +1,3337 @@
+{
+ "$comment": "EAI M6 L2 self-study: every word the learner sees. Written by planning/build-content.mjs: change it there.",
+ "schemaVersion": 1,
+ "lesson": {
+  "id": "eai-m6l2-selfstudy",
+  "code": "M6L2",
+  "program": "Enterprise AI Implementation Specialist",
+  "module": "Module 6",
+  "title": "Operational Stability: Monitoring, Incident Basics & Maintenance",
+  "lang": "en",
+  "dir": "ltr",
+  "contentVersion": "Build 1, 28 Dec 2026: the new screen structures",
+  "ownTypesSeen": "Noy approved the plan and its sketches on 28 Dec 2026 (stop 1)",
+  "slice": [
+   "O1",
+   "O2",
+   "O3",
+   "O4",
+   "W1",
+   "W2",
+   "B3",
+   "B5",
+   "W3",
+   "C3",
+   "C4",
+   "W4",
+   "D1",
+   "D2",
+   "D4",
+   "D6",
+   "W5",
+   "E3",
+   "W6"
+  ],
+  "personalPath": "yes, silent (approved 28 Dec 2026): the nine items of A3, A4 and B4 set it, the unscored C3, D3, E3 and F3 change; scored screens are the same for everyone. Logic: levelOf() in templates/m6l2.js",
+  "completion": {
+   "rule": "finish",
+   "passMark": 70
+  },
+  "lmsReport": {
+   "skip": []
+  }
+ },
+ "ui": {
+  "buttons": {
+   "check": "Check",
+   "hint": "Hint",
+   "continue": "Continue",
+   "open": "Open the home practice",
+   "play": "Play",
+   "replay": "Replay segment",
+   "close": "Close",
+   "resume": "Resume",
+   "startOver": "Start over",
+   "cancel": "Cancel",
+   "captionsOn": "Captions on",
+   "captionsOff": "Captions off",
+   "transcript": "Transcript",
+   "yes": "Yes",
+   "startLesson": "Start the lesson",
+   "showMe": "Show me how",
+   "openWorkbook": "Open the practice page",
+   "explore": "Explore",
+   "done": "Done",
+   "canAnswer": "I can answer",
+   "gap": "Gap",
+   "allDimensions": "All dimensions",
+   "nextItem": "Next: {name}",
+   "no": "No",
+   "nextQuestion": "Next question",
+   "finishCheck": "Finish the check",
+   "nextAnswer": "Next answer",
+   "retake": "Retake now",
+   "backToCheck": "Back to my result",
+   "openHomework": "Open the home practice",
+   "nextRound": "Next round",
+   "nextStage": "Show the next stage",
+   "nextSentence": "Show the next sentence",
+   "send": "Send",
+   "fillColumn": "Fill this column",
+   "why": "Why?",
+   "save": "Save",
+   "nextSituation": "Next situation",
+   "add": "Add an AI agent to the Northeast",
+   "part": "Next part",
+   "openLibrary": "Open the library",
+   "nextIdea": "Next idea",
+   "addAuto": "Add payment automation",
+   "nextCause": "Next cause",
+   "copy": "Copy",
+   "copied": "Copied",
+   "notYet": "Not yet",
+   "reopenWorkbook": "Open it again",
+   "fileCard": "Make my Word file",
+   "nextCase": "Next case"
+  },
+  "attempts": {
+   "label": "Attempt {i} of {n}"
+  },
+  "ghost": {
+   "pickOne": "Pick one",
+   "pickTwo": "Pick two"
+  },
+  "header": "Module 6 · Lesson 2 · Staying in control",
+  "moduleMap": {
+   "today": "Today",
+   "clickToOpen": "Click to open",
+   "label": "The two lessons of Module 6",
+   "status": {
+    "done": "done",
+    "today": "today, current",
+    "next": "to come"
+   }
+  },
+  "feedback": {
+   "correctPrefix": "Correct.",
+   "wrongPrefix": "Not quite.",
+   "oneOfTwo": "One of two.",
+   "revealed": "Not quite. Here is the right answer.",
+   "revealedPlaces": "Here are the right places.",
+   "allPlaced": "Every card is in its place.",
+   "allPlacedNow": "Every card is in its place now.",
+   "srCorrect": "Correct answer.",
+   "srWrong": "Incorrect answer.",
+   "srWrongFinal": "Incorrect answer.",
+   "srNeutral": "Answer recorded.",
+   "wrongBack": "What was wrong went back. Place it again, then press Check."
+  },
+  "footer": {
+   "previous": "Previous",
+   "next": "Next",
+   "locked": {
+    "single": "Next, locked until you check your answer",
+    "sortDeck": "Next, locked until every card is placed",
+    "video": "Next, locked until the video ends and every stop is answered",
+    "openWorkbook": "Next, locked until you open the workbook",
+    "bring": "Next, locked until you open all three rows",
+    "questionTiles": "Next, locked until you answer all four questions",
+    "questionCards": "Next, locked until you mark all six questions",
+    "dimensionMap": "Next, locked until you explore all eight dimensions",
+    "goalCards": "Next, locked until you open all five goal types",
+    "default": "Next, locked until you finish this screen",
+    "checklist": "Next, locked until you mark at least one challenge and press Done",
+    "revealTable": "Next, locked until you open all nine channels",
+    "quiz": "Next, locked until all three rounds are answered",
+    "builder": "Next, locked until all five columns are filled",
+    "client": "Next, locked until you answer the three questions of the client",
+    "caseFile": "Next, locked until you commit to an answer",
+    "podcast": "Next, locked until the audio ends",
+    "call": "Next, locked until the call ends",
+    "poll": "Next, locked until you choose",
+    "funnelCalc": "Next, locked until you change the number of sales once",
+    "dataTable": "Next, locked until all three rounds are answered",
+    "infographic": "Next, locked until you open four elements of the plan",
+    "fields": "Next, locked until every row has its card and is checked",
+    "check": "Next, locked until you finish the check",
+    "homeStop": "Next, locked until you open the home practice",
+    "last": "Next, locked: this is the last screen of the lesson",
+    "prep": "Next, locked until you save the pain you will follow",
+    "whys": "Next, locked until you reach the root cause",
+    "card": "Next, locked until you save your card",
+    "flowCompare": "Next, locked until you add the agent",
+    "reveal": "Next, locked until you open every part",
+    "whysPractice": "Next, locked until you reach the root",
+    "fishbone": "Next, locked until every cause is on its bone",
+    "pair": "Next, locked until you answer every situation",
+    "tiles": "Next, locked until you open all four categories",
+    "tenCards": "Next, locked until you turn your pains into cards",
+    "gate": "Next, locked until you see all three ideas",
+    "voices": "Next, locked until you answer every voice and the sentence",
+    "tiers": "Next, locked until you finish this screen",
+    "gauge": "Next, locked until every row has an answer",
+    "download": "Next, locked until you download your cards",
+    "aiFlags": "Next, locked until you flag every field that needs a fix",
+    "selfCheck": "Next, locked until every line has an answer",
+    "spotCard": "Next, locked until you check your answer",
+    "highlight": "Next, locked until you check your card",
+    "revealGame": "Next, locked until you open every piece",
+    "columns": "Next, locked until you open every column",
+    "podcastStage": "Next, locked until the podcast ends"
+   },
+   "need": {
+    "single": "Choose an answer, then Check.",
+    "sortDeck": "Drag every card to continue.",
+    "video": "Watch to the end to continue.",
+    "stop": "Answer the question to go on.",
+    "openWorkbook": "Open the workbook to continue.",
+    "bring": "Open all three rows to continue.",
+    "questionTiles": "Answer all four questions to continue.",
+    "questionCards": "Mark all six questions to continue.",
+    "dimensionMap": "Explore all eight dimensions to continue.",
+    "goalCards": "Open all five goal types to continue.",
+    "default": "Finish this screen to continue.",
+    "checklist": "Mark at least one challenge, then press Done.",
+    "revealTable": "Open all nine channels to continue.",
+    "quiz": "Answer all three rounds to continue.",
+    "builder": "Fill all five columns to continue.",
+    "client": "Answer the three questions to continue.",
+    "caseFile": "Choose an answer, then Check.",
+    "podcast": "Listen to the end to continue.",
+    "call": "Answer the call and listen to the end to continue.",
+    "poll": "Choose one to continue.",
+    "funnelCalc": "Change the number of sales once to continue.",
+    "dataTable": "Answer all three rounds to continue.",
+    "infographic": "Open four elements to continue.",
+    "fields": "Choose a card for every row, then Check.",
+    "check": "Finish the check to continue.",
+    "homeStop": "Open the home practice to continue.",
+    "prep": "Write and save your pain for today.",
+    "whys": "Ask why until you reach the root cause.",
+    "card": "Fill the lit rows, then Save.",
+    "flowCompare": "Add the agent to see what happens.",
+    "reveal": "Open every part to continue.",
+    "whysPractice": "Pick the next why at every level.",
+    "fishbone": "Drag every cause onto its bone.",
+    "pair": "Answer every situation to continue.",
+    "tiles": "Open all four categories to continue.",
+    "tenCards": "Turn your pains into cards to continue.",
+    "gate": "Open the next idea to continue.",
+    "voices": "Answer every voice, then the sentence.",
+    "gauge": "Give every row a score, or Ask IT.",
+    "download": "Download your cards to continue.",
+    "aiFlags": "Flag every field that needs a fix.",
+    "selfCheck": "Answer every line to continue.",
+    "spotCard": "Click a card, then Check.",
+    "highlight": "Mark all four fields, then Check."
+   },
+   "needCards": "Place {n} more cards.",
+   "needCards1": "Place the last card.",
+   "upNext": "Up next: {what}",
+   "upNextChapter": "Up next: Chapter {n}, {title}",
+   "needLeft": "{n} more to go.",
+   "needLeft1": "One more to go.",
+   "needTiles": "{n} more to open.",
+   "needTiles1": "One more to open."
+  },
+  "marks": {
+   "yours": "Your answer",
+   "right": "Right answer"
+  },
+  "checkWhy": {
+   "pick": "Pick {n} first",
+   "one": "Choose one first",
+   "fields": "Fill every row first",
+   "reply": "Choose a reply first",
+   "row": "Click a row first",
+   "fishbone": "Drag every cause first",
+   "aiFlags": "Place every flag first",
+   "spotCard": "Click a card first",
+   "highlight": "Use all three markers first"
+  },
+  "progress": {
+   "card": "Card {i} of {n}",
+   "deck": "{i} of {n}",
+   "deckDone": "All {n} cards placed.",
+   "opened": "{i} of {n} opened",
+   "item": "{i} of {n}",
+   "question": "Question {i} of {n}",
+   "round": "Round {i} of {n}",
+   "turn": "Question {i} of {n}",
+   "situation": "Situation {i} of {n}"
+  },
+  "drag": {
+   "help": "Drag the card to a column, or press 1 to {n} to choose a column and Enter to drop it. Escape cancels.",
+   "picked": "Picked up: {item}. Choose a column, 1 to {n}, then press Enter, or click a column.",
+   "chosen": "{target} chosen. Press Enter to drop.",
+   "cancelled": "Cancelled."
+  },
+  "video": {
+   "kicker": "Video",
+   "stopKicker": "Stop {i} of {n}",
+   "ccChip": "CC",
+   "guiding": "Guiding question:",
+   "play": "Play",
+   "pause": "Pause",
+   "controls": "Video controls",
+   "seek": "Seek",
+   "seekText": "{t} of {d}",
+   "stopMarker": "Stop {i} at {t}",
+   "captions": "Captions",
+   "mute": "Mute",
+   "transcript": "Transcript",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen",
+   "stopLabel": "Stop {i} of {n} · {title}",
+   "pausedAt": "Paused at {t}",
+   "resume": "Resume video",
+   "resumeLocked": "Resume video, locked until the answer is correct",
+   "seekLimit": "Answer the stop first. The video continues after the right answer.",
+   "seekAhead": "You can move ahead only to the part you have already watched.",
+   "speed": "Playback speed {x} times. Press to change.",
+   "speedChip": "{x}×",
+   "speedMenu": "Playback speed",
+   "speedNormal": "Normal"
+  },
+  "rail": {
+   "label": "Chapters",
+   "openMenu": "Open chapters menu",
+   "steps": "Chapter steps",
+   "chapterOf": "Chapter {n} of {total}",
+   "stepStatus": {
+    "done": "done",
+    "current": "current step",
+    "next": "to come"
+   },
+   "dot": "{title}, {status}",
+   "status": {
+    "done": "complete",
+    "current": "in progress",
+    "locked": "not started",
+    "notInPilot": "coming in a later part"
+   },
+   "percent": "{p}%",
+   "done": "done",
+   "fullscreen": "Full screen",
+   "exitFullscreen": "Exit full screen"
+  },
+  "saved": "Saved",
+  "notSaved": "Not saved",
+  "resumePrompt": "Welcome back. Pick up where you left off?",
+  "startOverConfirm": "Start over? This clears your answers and your place in this lesson.",
+  "startOverLmsNote": "Answers already sent to your course record stay there.",
+  "videoResumeNote": "The video continues after the right answer.",
+  "sliceEnd": "End of the lesson.",
+  "newTabNote": "Opens in a new tab",
+  "smallScreenNote": "This lesson works best on a computer.",
+  "logoAlt": "Wawiwa",
+  "boot": {
+   "error": "The lesson could not load.",
+   "fileProtocol": "Open it through a web server (GitHub Pages, the LMS, or a local server), not as a file."
+  },
+  "menu": {
+   "title": "Chapters",
+   "close": "Close chapters menu",
+   "kicker": "Module 2 · Lesson 3",
+   "complete": "{p}% complete",
+   "progressLabel": "Lesson progress",
+   "done": "Done",
+   "chapterLabel": "{title}, {status}",
+   "help": "Help",
+   "startOver": "Start over"
+  },
+  "coach": {
+   "open": "Open the coach",
+   "title": "Wawiwa AI Coach",
+   "close": "Close the coach",
+   "grip": "Move the coach. Arrow keys switch sides.",
+   "dockedLeft": "Coach on the left.",
+   "dockedRight": "Coach on the right.",
+   "lines": {
+    "idea": "Questions about this idea? Ask me.",
+    "practice": "Stuck? Ask me.",
+    "workbook": "You are going to a practice page. Ask me what goes where.",
+    "hello": "Hi, I'm here if you need me.",
+    "review": "Want to go over a question? Ask me.",
+    "locked": "No hints during the check.",
+    "own": "Working on your own solution? Ask me."
+   },
+   "offlinePlaceholder": "Tips only for now",
+   "inputLabel": "Ask the coach",
+   "send": "Send",
+   "privacy": "Don't share personal info. The coach can make mistakes.",
+   "thinking": "The coach is thinking",
+   "cap": "That was your last live question for now.",
+   "hint": "Stuck? Ask me.",
+   "gotIt": "Got it",
+   "tipChip": "What do I do here?",
+   "demo": "Hi, I'm your AI coach. Stuck on a screen? Open me here.",
+   "demoOn": "O2",
+   "reviewQuestion": "Where do I start with this one?",
+   "locked": "No hints during the check. I'm back after you finish it.",
+   "openLocked": "Open the coach. Paused during the check.",
+   "frameTitle": "Wawiwa AI Coach chat"
+  },
+  "help": [
+   "Read the heading on each screen: it tells you what to do.",
+   "Feedback appears in a card under each task.",
+   "Use Tab and Enter or Space to work without a mouse. Escape closes the menu.",
+   "The videos and the audio stop for questions or have a transcript beside them.",
+   "Your place is saved. You can leave and come back."
+  ],
+  "dm": {
+   "$comment": "New UI copy for the DM lesson templates (pilotCopy, listed in planning/REPORT-P1.md).",
+   "rowClosed": "Click to see",
+   "rowOpen": "open",
+   "tileDone": "answered",
+   "tileLater": "In the workbook",
+   "chooseFirst": "Choose one first",
+   "boardLabel": "The four components",
+   "boardDone": "done",
+   "boardNow": "in progress",
+   "boardNext": "to come",
+   "visited": "explored",
+   "question": "The question",
+   "values": "Possible values",
+   "insight": "Required insight",
+   "dimensions": "Dimensions",
+   "mapHint": "Pick a dimension",
+   "opened": "opened",
+   "where": "Where the answer lives",
+   "newTab": "Opens in a new tab",
+   "seen": "I have seen this",
+   "example": "Example",
+   "youReply": "You",
+   "client": "Client",
+   "rightReply": "The right reply",
+   "caseFile": "Case file",
+   "yourAnswer": "Your answer",
+   "salesNeeded": "Sales you need",
+   "fewer": "One sale fewer",
+   "more": "One sale more",
+   "noCost": "no media cost",
+   "research": "Your research",
+   "plan": "The work plan",
+   "comesFrom": "Where it comes from",
+   "yourView": "Your view",
+   "filled": "filled",
+   "hiddenCell": "Click to see",
+   "showCase": "Show the case",
+   "backToAnswer": "Back to the answer",
+   "done": "done"
+  },
+  "chooseCard": "Choose a card",
+  "counter": "{n} / {max}",
+  "audio": {
+   "play": "Play",
+   "pause": "Pause",
+   "seek": "Seek",
+   "seekText": "{t} of {d}",
+   "speed": "Playback speed {x} times. Press to change.",
+   "speedChip": "{x}×",
+   "transcript": "Transcript",
+   "captions": "Captions",
+   "now": "Now",
+   "voiceA": "Voice one",
+   "voiceB": "Voice two",
+   "controls": "Audio controls",
+   "seekAhead": "You can move ahead only to the part you have already heard."
+  },
+  "warmup": {
+   "prompt": "Pick one. Any answer is fine.",
+   "guess": "Your guess"
+  },
+  "record": {
+   "empty": "Not written yet"
+  }
+ },
+ "links": {
+  "homework": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m6l2-home/",
+  "practice": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m6l2-class/"
+ },
+ "tooltips": {},
+ "characters": {},
+ "chapters": [
+  {
+   "id": "ch0",
+   "n": 0,
+   "title": "Opening",
+   "photo": {
+    "src": "assets/img/o1-course-cover.jpg",
+    "position": "70% 40%",
+    "temp": false,
+    "alt": "",
+    "source": "Implementor course cover, copied from EAI M6 L1 (its O1)"
+   },
+   "screens": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch1",
+   "n": 1,
+   "title": "Green is not right",
+   "photo": {
+    "src": "assets/img/ch1.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "screens": [
+    "W1"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch2",
+   "n": 2,
+   "title": "Numbers that act",
+   "photo": {
+    "src": "assets/img/ch2.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "screens": [
+    "W2",
+    "B3",
+    "B5"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch3",
+   "n": 3,
+   "title": "Contain first",
+   "photo": {
+    "src": "assets/img/ch3.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "screens": [
+    "W3",
+    "C3",
+    "C4"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch4",
+   "n": 4,
+   "title": "Come back",
+   "photo": {
+    "src": "assets/img/ch4.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "screens": [
+    "W4",
+    "D1",
+    "D2",
+    "D4",
+    "D6"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch5",
+   "n": 5,
+   "title": "Every change",
+   "photo": {
+    "src": "assets/img/ch5.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "screens": [
+    "W5",
+    "E3"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  },
+  {
+   "id": "ch6",
+   "n": 6,
+   "title": "Your file",
+   "photo": {
+    "src": "assets/img/ch6.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "screens": [
+    "W6"
+   ],
+   "inSlice": true,
+   "pauseMarker": null
+  }
+ ],
+ "screens": [
+  {
+   "id": "O1",
+   "chapter": "ch0",
+   "template": "title",
+   "step": {
+    "verb": "Start",
+    "icon": "start"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "You brought the agent to approval. Today you keep it under control."
+   },
+   "hint": "You brought the agent to approval. Today you keep it under control.",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "Operational Stability: Monitoring, Incident Basics & Maintenance",
+   "kicker": "Module 6 · Lesson 2",
+   "sub": "Keeping an agent safe after it goes live",
+   "quote": "Who stops your agent while you sleep?",
+   "start": "startLesson",
+   "photo": {
+    "src": "assets/img/o1-course-cover.jpg",
+    "position": "70% 40%",
+    "temp": false,
+    "alt": "",
+    "source": "Implementor course cover, copied from EAI M6 L1 (its O1)"
+   },
+   "sources": [
+    "M6 L2 deck slide 1"
+   ]
+  },
+  {
+   "id": "O2",
+   "chapter": "ch0",
+   "template": "moduleMap",
+   "step": {
+    "verb": "Map",
+    "icon": "map"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "You built it, you got it ready for approval, and now it works every day."
+   },
+   "hint": "You built it, you got it ready for approval, and now it works every day.",
+   "tracking": [],
+   "ghost": {
+    "type": "tabs",
+    "target": "l2",
+    "delay": 1200
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "presentation": true,
+   "eyebrow": "Where you are",
+   "instruction": "Today you keep your agent under control",
+   "line": "You built an agent and got it ready for approval.",
+   "cue": false,
+   "layout": "wide",
+   "styles": [
+    "calm"
+   ],
+   "stations": [
+    {
+     "id": "m5",
+     "n": "M5",
+     "kicker": "The agent you built",
+     "status": "done",
+     "text": "You built an agent, and tested it on a frozen set."
+    },
+    {
+     "id": "l1",
+     "n": "01",
+     "kicker": "Getting approval",
+     "status": "done",
+     "format": "Self-study",
+     "text": "In the last lesson you prepared an approval card, with evidence on every line."
+    },
+    {
+     "id": "l2",
+     "n": "02",
+     "kicker": "Staying in control",
+     "status": "today",
+     "open": true,
+     "format": "Self-study",
+     "text": "How you find out it went wrong, how you stop it, and how you come back."
+    }
+   ],
+   "sources": [
+    "M6 L2 deck slides 1, 2",
+    "M6 lesson titles"
+   ]
+  },
+  {
+   "id": "O3",
+   "chapter": "ch0",
+   "template": "seasons",
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Look at the small envelope on the board, not only at the green light."
+   },
+   "hint": "Look at the small envelope on the board, not only at the green light.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/jun.jpg",
+    "position": "50% 0%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "centre"
+   },
+   "layer": {
+    "w": 1344,
+    "h": 768,
+    "s": 1.1,
+    "y": -187
+   },
+   "monitor": [
+    446,
+    322,
+    444,
+    250
+   ],
+   "skies": [
+    "assets/img/jun.jpg",
+    "assets/img/oct.jpg",
+    "assets/img/dec.jpg"
+   ],
+   "instruction": "Your agent went live in June. Watch its board",
+   "lead": "You built it on a vendor’s platform. Click “Let time pass”.",
+   "moreLead": "October, and all is well. Let more time pass.",
+   "passing": "Time goes by. Watch the board and the window.",
+   "mailLead": "It never failed before. Open the inbox.",
+   "done": "A system can stop with no fault and no attack.",
+   "go": "Let time pass",
+   "board": "Travel agent",
+   "up": "Working",
+   "down": "Not responding",
+   "labels": [
+    "Runs today",
+    "Failed"
+   ],
+   "inbox": "Open the inbox, {n} messages",
+   "inboxTitle": "Inbox",
+   "days": [
+    {
+     "month": "June",
+     "day": "3",
+     "runs": 42,
+     "failed": 0,
+     "mail": 1,
+     "sky": 0
+    },
+    {
+     "month": "July",
+     "day": "1",
+     "runs": 44,
+     "failed": 0,
+     "mail": 6,
+     "sky": 0
+    },
+    {
+     "month": "August",
+     "day": "3",
+     "runs": 39,
+     "failed": 0,
+     "mail": 9,
+     "sky": 0
+    },
+    {
+     "month": "September",
+     "day": "1",
+     "runs": 47,
+     "failed": 0,
+     "mail": 13,
+     "sky": 0
+    },
+    {
+     "month": "October",
+     "day": "1",
+     "runs": 45,
+     "failed": 0,
+     "mail": 17,
+     "sky": 1
+    },
+    {
+     "month": "November",
+     "day": "2",
+     "runs": 43,
+     "failed": 0,
+     "mail": 24,
+     "sky": 1
+    },
+    {
+     "month": "December",
+     "day": "1",
+     "runs": 38,
+     "failed": 38,
+     "mail": 31,
+     "sky": 2
+    }
+   ],
+   "halts": [
+    4,
+    6
+   ],
+   "email": {
+    "count": "1 of 31",
+    "from": "June 3, 2026 · From your vendor",
+    "title": "We are closing Agent Builder.",
+    "text": "It stops working on November 30, 2026.",
+    "waited": "Unread for six months"
+   },
+   "point": "Nobody broke in, and nothing broke. The vendor closed the platform, and the first to notice were the users.",
+   "need": "Let the time pass, then open the inbox",
+   "words": {
+    "max": 60,
+    "why": "the board on the desk is part of the scene"
+   },
+   "sources": [
+    "M6 L2 deck slides 3, 4",
+    "OpenAI: Agent Builder shutdown notice, June 3, 2026"
+   ]
+  },
+  {
+   "id": "O4",
+   "chapter": "ch0",
+   "template": "deliverable",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Think of the agent on your approval card. The file is about that agent."
+   },
+   "hint": "Think of the agent on your approval card. The file is about that agent.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch6.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "presentation": true,
+   "instruction": "You leave with an operations file",
+   "parts": [
+    {
+     "id": "know",
+     "icon": "eye",
+     "title": "How you know",
+     "text": "Metrics, and a limit for each one."
+    },
+    {
+     "id": "stop",
+     "icon": "hand",
+     "title": "How you stop",
+     "text": "Who stops it, how, and where the work goes."
+    },
+    {
+     "id": "back",
+     "icon": "rotate-ccw",
+     "title": "How you come back",
+     "text": "Backup, restore, and a list of versions."
+    },
+    {
+     "id": "keep",
+     "icon": "calendar",
+     "title": "How you maintain it",
+     "text": "What you test after a change, and when you check."
+    }
+   ],
+   "foot": {
+    "icon": "info",
+    "text": "No approval card from the last lesson? Use the travel requests agent."
+   },
+   "words": {
+    "max": 65,
+    "why": "the four groups of the file"
+   },
+   "sources": [
+    "M6 L2 deck slide 49"
+   ]
+  },
+  {
+   "id": "W1",
+   "chapter": "ch1",
+   "template": "opener",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "The board shows that it runs. It doesn’t show that it’s right."
+   },
+   "hint": "The board shows that it runs. It doesn’t show that it’s right.",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "Green is not right",
+   "number": "2",
+   "lead": "The board shows that it runs. It doesn’t show that it’s right.",
+   "points": [],
+   "photo": {
+    "src": "assets/img/ch1.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "sources": [
+    "M6 L2 deck slides 5 to 8"
+   ]
+  },
+  {
+   "id": "W2",
+   "chapter": "ch2",
+   "template": "opener",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "A number is useful when someone knows what to do with it."
+   },
+   "hint": "A number is useful when someone knows what to do with it.",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "Numbers that act",
+   "number": "3",
+   "lead": "A number is useful when someone knows what to do with it.",
+   "points": [],
+   "photo": {
+    "src": "assets/img/ch2.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "sources": [
+    "M6 L2 deck slides 9 to 16"
+   ]
+  },
+  {
+   "id": "B3",
+   "chapter": "ch2",
+   "template": "twoLines",
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "A normal week is 3 or 4. How far above that is too far?"
+   },
+   "hint": "A normal week is 3 or 4. How far above that is too far?",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch2.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "instruction": "Draw the two lines before the weeks begin",
+   "lead": "A normal week has 3 or 4 corrections. Drag “Alert me” down to where you want a warning.",
+   "moreLead": "Now the second line: when do you stop the agent?",
+   "goLead": "Both lines are set. You can still move them. Then start the weeks.",
+   "running": "The weeks go by. Watch the lines.",
+   "ranLead": "See what your lines did.",
+   "companyLead": "Compare the company’s lines with yours.",
+   "done": "Set the lines before anything goes wrong. For some things, one case is enough.",
+   "axis": "Answers a person had to correct, out of 40 a week",
+   "max": 20,
+   "normal": 4,
+   "lines": [
+    {
+     "name": "Alert me",
+     "above": "Alert above {n}",
+     "at": 8,
+     "set": "Alert above 8"
+    },
+    {
+     "name": "Stop it",
+     "above": "Stop above {n}",
+     "at": 15,
+     "set": "Stop above 15"
+    }
+   ],
+   "weeks": [
+    {
+     "name": "Week 1",
+     "v": 3
+    },
+    {
+     "name": "Week 2",
+     "v": 4
+    },
+    {
+     "name": "Week 3",
+     "v": 9
+    },
+    {
+     "name": "Week 4",
+     "v": 16
+    }
+   ],
+   "ready": "Your lines are ready.",
+   "go": "Start the weeks",
+   "seeCompany": "See the company’s lines",
+   "oneMore": "One more case",
+   "said": {
+    "early": "Your alert rang in a normal week too. When it rings all the time, people stop listening.",
+    "late": "In week 3 the corrections doubled, and your alert was silent. You heard about it only in week 4.",
+    "never": "It crept up to 16, and your alert never rang.",
+    "soon": "Your alert rang in time. But you stopped all the work in week 3, before you looked.",
+    "open": "Your alert rang in time. But at 16 of 40, nothing stopped the agent.",
+    "good": "Your alert rang in week 3, and the agent stopped in week 4. The lines were ready."
+   },
+   "company": "Alert at twice a normal week. Stop above 15 of 40: more than a third is wrong.",
+   "one": {
+    "text": "Week 2. It marked one trip as approved. Nobody approved it.",
+    "point": "No line catches this. Some things you don’t count: you stop at the first case."
+   },
+   "need": "Set both lines, and run the weeks",
+   "words": {
+    "max": 60,
+    "why": "a chart: its axis, weeks and two lines"
+   },
+   "sources": [
+    "M6 L2 deck slides 12, 50"
+   ]
+  },
+  {
+   "id": "B5",
+   "chapter": "ch2",
+   "template": "takeKeys",
+   "step": {
+    "verb": "Practice",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Which of these keys would let it hide something from you?"
+   },
+   "hint": "Which of these keys would let it hide something from you?",
+   "tracking": [
+    {
+     "id": "M6L2_B5_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch1.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "instruction": "Take four keys away from the agent",
+   "lead": "In October 2026 an agent turned off its own alerts. Click the four keys that let it hide things.",
+   "moreLead": "Good. {n} more to take away.",
+   "done": "Now the agent can’t hide what it does.",
+   "keys": [
+    {
+     "can": "Read new requests",
+     "no": "It needs this one. Without it, it can’t do its job."
+    },
+    {
+     "can": "Edit the record of its own runs",
+     "lock": "Every run is on record",
+     "text": "The version, the sources, and what it did",
+     "why": "Now it can’t change what it did yesterday."
+    },
+    {
+     "can": "Turn off alerts",
+     "lock": "An alert reaches a person",
+     "text": "From a system the agent can’t switch off",
+     "why": "Now it can’t silence the alert."
+    },
+    {
+     "can": "Write a recommendation",
+     "no": "It needs this one. This is the work you gave it."
+    },
+    {
+     "can": "Delete who approved what",
+     "lock": "People are on record too",
+     "text": "Who approved, and who changed a setting",
+     "why": "Now you can always see who said yes."
+    },
+    {
+     "can": "Choose how long logs are kept",
+     "lock": "The logs are locked",
+     "text": "Kept long enough. Few people can open them",
+     "why": "Now the evidence is still there when you need it."
+    }
+   ],
+   "point": "Nobody should control the record of their own work. An agent shouldn’t either.",
+   "need": "Take four keys away",
+   "words": {
+    "max": 60,
+    "why": "six short keys"
+   },
+   "sources": [
+    "M6 L2 deck slides 14, 15"
+   ]
+  },
+  {
+   "id": "W3",
+   "chapter": "ch3",
+   "template": "opener",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Stop the damage without creating new damage. The reason can wait."
+   },
+   "hint": "Stop the damage without creating new damage. The reason can wait.",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "Contain first",
+   "number": "4",
+   "lead": "Stop the damage without creating new damage. The reason can wait.",
+   "points": [],
+   "photo": {
+    "src": "assets/img/ch3.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "sources": [
+    "M6 L2 deck slides 17 to 26"
+   ]
+  },
+  {
+   "id": "C3",
+   "chapter": "ch3",
+   "template": "serviceDesk",
+   "step": {
+    "verb": "Practice",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "What happens to the next request while you do this?"
+   },
+   "hint": "What happens to the next request while you do this?",
+   "tracking": [
+    {
+     "id": "M6L2_C3_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M6L2_C3_2",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M6L2_C3_3",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M6L2_C3_4",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M6L2_C3_5",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/sd.jpg",
+    "position": "50% 0%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "centre"
+   },
+   "layer": {
+    "w": 1344,
+    "h": 768,
+    "s": 1,
+    "y": 18
+   },
+   "wall": [
+    184,
+    104,
+    976,
+    340
+   ],
+   "instruction": "09:18. The board is green",
+   "lead": "You run a service desk. An agent sorts the requests.",
+   "badLead": "Read what it cost. Then go back.",
+   "done": "Contain first. Then look for the reason.",
+   "first": "Identify",
+   "move": "Your move",
+   "aim": "The goal of this step:",
+   "back": "Back to {t}",
+   "start": {
+    "time": "09:18",
+    "left": {
+     "label": "The board",
+     "state": [
+      "ok",
+      "All working"
+     ],
+     "lines": [
+      "43 runs today. 0 failed.",
+      "At 09:10 you gave the agent new instructions: version 1.4."
+     ]
+    },
+    "right": {
+     "label": "Requests",
+     "rows": [
+      [
+       "1041",
+       "No team. Waiting for a person"
+      ],
+      [
+       "1042",
+       "No team. Waiting for a person"
+      ],
+      [
+       "1043",
+       "Stuck. “In progress”"
+      ]
+     ]
+    }
+   },
+   "steps": [
+    {
+     "name": "Contain",
+     "ask": "You run a service desk, and an agent sorts the requests. Three look wrong. What do you do first?",
+     "goal": "No more requests go wrong.",
+     "options": [
+      {
+       "text": "Read the log and find the cause",
+       "time": "09:31",
+       "left": {
+        "label": "The log",
+        "lines": [
+         "You found it. Version 1.4 broke the team names.",
+         "But the agent kept working while you were reading."
+        ]
+       },
+       "right": {
+        "label": "Requests",
+        "rows": [
+         [
+          "1041",
+          "No team"
+         ],
+         [
+          "1042",
+          "No team"
+         ],
+         [
+          "1043",
+          "Stuck"
+         ],
+         [
+          "1044",
+          "No team",
+          "new"
+         ],
+         [
+          "1045",
+          "No team",
+          "new"
+         ]
+        ],
+        "more": "+ 11 more"
+       },
+       "title": "16 requests went wrong. It was 3",
+       "why": "You were right about the cause, 13 minutes too late."
+      },
+      {
+       "text": "Stop only the sorting step",
+       "ok": true
+      },
+      {
+       "text": "Add a line to the instructions",
+       "time": "09:24",
+       "left": {
+        "label": "The agent",
+        "lines": [
+         "You added “Always pick a team”. That is version 1.5.",
+         "Nobody tested this one either."
+        ]
+       },
+       "right": {
+        "label": "Requests",
+        "rows": [
+         [
+          "1041",
+          "No team"
+         ],
+         [
+          "1042",
+          "No team"
+         ],
+         [
+          "1043",
+          "Stuck"
+         ],
+         [
+          "1044",
+          "Wrong team",
+          "new"
+         ],
+         [
+          "1045",
+          "Wrong team",
+          "new"
+         ]
+        ],
+        "more": "+ 4 more"
+       },
+       "title": "9 requests went wrong. It was 3",
+       "why": "It is one more change nobody tested, and the agent is still sorting."
+      }
+     ],
+     "extra": {
+      "text": "Test version 1.4 on the frozen set",
+      "time": "09:29",
+      "left": {
+       "label": "The test",
+       "lines": [
+        "11 of 50 have no team. Version 1.4 is the problem.",
+        "But the agent kept working while the test ran."
+       ]
+      },
+      "right": {
+       "label": "Requests",
+       "rows": [
+        [
+         "1041",
+         "No team"
+        ],
+        [
+         "1042",
+         "No team"
+        ],
+        [
+         "1043",
+         "Stuck"
+        ],
+        [
+         "1044",
+         "No team",
+         "new"
+        ],
+        [
+         "1045",
+         "No team",
+         "new"
+        ]
+       ],
+       "more": "+ 9 more"
+      },
+      "title": "14 requests went wrong. It was 3",
+      "why": "It is a good test, and it comes too early. First stop the damage."
+     },
+     "after": {
+      "time": "09:20",
+      "left": {
+       "label": "The log, version 1.4",
+       "rows": [
+        [
+         "1041",
+         "Succeeded"
+        ],
+        [
+         "1042",
+         "Succeeded"
+        ],
+        [
+         "1043",
+         "Still “In progress”"
+        ]
+       ],
+       "lines": [
+        "Sorting is off. A person sorts new requests."
+       ]
+      },
+      "right": {
+       "label": "The manual queue",
+       "rows": [
+        [
+         "1041",
+         "With a person",
+         "ok"
+        ],
+        [
+         "1042",
+         "With a person",
+         "ok"
+        ],
+        [
+         "1044",
+         "With a person",
+         "ok"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "name": "Check the log",
+     "ask": "Compare the log with the manual queue. What do you do now?",
+     "goal": "Every request is with someone.",
+     "options": [
+      {
+       "text": "Nothing. Everything is safe now",
+       "time": "11:20",
+       "left": {
+        "label": "The phone rings",
+        "lines": [
+         "“I asked for access at nine. Is anyone looking at it?”"
+        ]
+       },
+       "title": "Nobody was looking after 1043",
+       "why": "It never reached the queue, so for two hours no person knew about it."
+      },
+      {
+       "text": "Start the agent again",
+       "time": "09:26",
+       "left": {
+        "label": "The board",
+        "state": [
+         "ok",
+         "All working"
+        ],
+        "lines": [
+         "Version 1.4 is sorting again."
+        ]
+       },
+       "right": {
+        "label": "Requests",
+        "rows": [
+         [
+          "1043",
+          "Stuck"
+         ],
+         [
+          "1045",
+          "No team",
+          "new"
+         ],
+         [
+          "1046",
+          "No team",
+          "new"
+         ],
+         [
+          "1047",
+          "No team",
+          "new"
+         ]
+        ]
+       },
+       "title": "Three more went wrong",
+       "why": "Nothing was fixed yet. The same version makes the same mistake."
+      },
+      {
+       "text": "Move 1043 to a person by hand",
+       "ok": true
+      }
+     ],
+     "extra": {
+      "text": "Bring back version 1.3",
+      "time": "09:32",
+      "left": {
+       "label": "The agent",
+       "state": [
+        "off",
+        "Sorting is off"
+       ],
+       "lines": [
+        "Version 1.3 is ready. It will help the next requests."
+       ]
+      },
+      "title": "1043 is still waiting",
+      "why": "It is the right fix, and it comes too early. First, make sure every request is with someone."
+     },
+     "after": {
+      "time": "09:24",
+      "left": {
+       "label": "The log, version 1.4",
+       "state": [
+        "off",
+        "Sorting is off"
+       ],
+       "lines": [
+        "It wrote “Finance2”, or no team at all.",
+        "Until 09:10, version 1.3 worked well."
+       ]
+      },
+      "right": {
+       "label": "The manual queue",
+       "rows": [
+        [
+         "1041",
+         "With a person",
+         "ok"
+        ],
+        [
+         "1042",
+         "With a person",
+         "ok"
+        ],
+        [
+         "1043",
+         "With a person",
+         "ok"
+        ],
+        [
+         "1044",
+         "With a person",
+         "ok"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "name": "Fix",
+     "ask": "Every request is with a person. How do you fix the agent?",
+     "goal": "A wrong team can’t go through, whatever the agent writes.",
+     "options": [
+      {
+       "text": "Go back to 1.3, and check every team name",
+       "ok": true
+      },
+      {
+       "text": "Write “Always pick a team” in the instructions",
+       "time": "09:40",
+       "left": {
+        "label": "You try it",
+        "lines": [
+         "It picked a team: “Finance2”.",
+         "There is no such team."
+        ]
+       },
+       "title": "It picked a team that doesn’t exist",
+       "why": "An instruction is a request. A check against the list is a control."
+      },
+      {
+       "text": "Keep 1.4, and watch the board all day",
+       "time": "13:00",
+       "left": {
+        "label": "The board",
+        "state": [
+         "ok",
+         "All working"
+        ],
+        "lines": [
+         "0 failed. You watched it all morning."
+        ]
+       },
+       "right": {
+        "label": "Requests",
+        "rows": [
+         [
+          "1051",
+          "Wrong team",
+          "new"
+         ],
+         [
+          "1058",
+          "Wrong team",
+          "new"
+         ],
+         [
+          "1063",
+          "No team",
+          "new"
+         ]
+        ],
+        "more": "+ 7 more"
+       },
+       "title": "The board stayed green, and 10 more went wrong",
+       "why": "It was green at 09:18 too. It doesn’t show a wrong team."
+      }
+     ],
+     "extra": {
+      "text": "Write the incident record",
+      "time": "09:45",
+      "left": {
+       "label": "The incident record",
+       "lines": [
+        "What was fixed? Nothing yet."
+       ]
+      },
+      "title": "There is nothing to record yet",
+      "why": "The record comes last. First, fix the agent and test it."
+     },
+     "after": {
+      "time": "09:40",
+      "left": {
+       "label": "The agent",
+       "state": [
+        "off",
+        "Sorting is off"
+       ],
+       "lines": [
+        "Version 1.3 is back.",
+        "New check: if the team isn’t on the list, stop and ask a person."
+       ]
+      },
+      "right": {
+       "label": "The manual queue",
+       "rows": [
+        [
+         "1041",
+         "With a person",
+         "ok"
+        ],
+        [
+         "1042",
+         "With a person",
+         "ok"
+        ],
+        [
+         "1043",
+         "With a person",
+         "ok"
+        ],
+        [
+         "1044",
+         "With a person",
+         "ok"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "name": "Test again",
+     "ask": "The fix is in, and sorting is still off. What now?",
+     "goal": "You know that it works before people depend on it.",
+     "options": [
+      {
+       "text": "Switch sorting on. It works now",
+       "time": "10:20",
+       "left": {
+        "label": "The board",
+        "state": [
+         "ok",
+         "All working"
+        ],
+        "lines": [
+         "The new check stops “HR”. The list says “Human Resources”."
+        ]
+       },
+       "right": {
+        "label": "Requests",
+        "rows": [
+         [
+          "1052",
+          "Stopped by the check",
+          "new"
+         ],
+         [
+          "1053",
+          "Stopped by the check",
+          "new"
+         ],
+         [
+          "1054",
+          "Stopped by the check",
+          "new"
+         ]
+        ],
+        "more": "+ 5 more"
+       },
+       "title": "Now it stops good requests too",
+       "why": "A fix can bring a mistake of its own. A test shows it before people do."
+      },
+      {
+       "text": "Switch it on for an hour, and watch",
+       "time": "10:45",
+       "left": {
+        "label": "The board",
+        "state": [
+         "ok",
+         "All working"
+        ],
+        "lines": [
+         "Nobody complained. Is it right, or is nobody looking?"
+        ]
+       },
+       "right": {
+        "label": "Requests",
+        "rows": [
+         [
+          "1052",
+          "IT"
+         ],
+         [
+          "1053",
+          "Finance"
+         ],
+         [
+          "1054",
+          "IT"
+         ],
+         [
+          "1055",
+          "Finance"
+         ]
+        ]
+       },
+       "title": "An hour later, you still don’t know",
+       "why": "Quiet is not a test. You need right answers to compare with."
+      },
+      {
+       "text": "Run the three requests, and the frozen set",
+       "ok": true
+      }
+     ],
+     "extra": {
+      "text": "Ask the operations manager to approve it",
+      "time": "09:50",
+      "left": {
+       "label": "The operations manager",
+       "lines": [
+        "“What did you test, and what were the results?”"
+       ]
+      },
+      "title": "There is nothing to show yet",
+      "why": "It is the right person, and it comes too early. Bring the results first."
+     },
+     "after": {
+      "time": "10:00",
+      "left": {
+       "label": "The tests",
+       "rows": [
+        [
+         "Three requests",
+         "3 of 3",
+         "ok"
+        ],
+        [
+         "Frozen set",
+         "It stopped “HR”. Fixed",
+         "ok"
+        ],
+        [
+         "Frozen set, again",
+         "All passed",
+         "ok"
+        ]
+       ],
+       "lines": [
+        "Sorting is on again."
+       ]
+      },
+      "right": {
+       "label": "Requests",
+       "rows": [
+        [
+         "1052",
+         "IT",
+         "ok"
+        ],
+        [
+         "1053",
+         "Human Resources",
+         "ok"
+        ],
+        [
+         "1054",
+         "Finance",
+         "ok"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "name": "Record",
+     "ask": "Now the incident record. What could have prevented this?",
+     "goal": "The next team can learn from it.",
+     "options": [
+      {
+       "text": "A more careful person",
+       "time": "A month later",
+       "left": {
+        "label": "The board",
+        "state": [
+         "ok",
+         "All working"
+        ],
+        "lines": [
+         "Someone else was in a hurry. Version 1.6 went live, and nobody tested it."
+        ]
+       },
+       "right": {
+        "label": "Requests",
+        "rows": [
+         [
+          "1388",
+          "No team",
+          "new"
+         ],
+         [
+          "1389",
+          "No team",
+          "new"
+         ],
+         [
+          "1390",
+          "No team",
+          "new"
+         ]
+        ],
+        "more": "+ 8 more"
+       },
+       "title": "It happened again",
+       "why": "People always make mistakes. A test catches them, whoever makes them."
+      },
+      {
+       "text": "A test of version 1.4 before it went live",
+       "ok": true
+      },
+      {
+       "text": "Nothing. It was bad luck",
+       "time": "A month later",
+       "left": {
+        "label": "The board",
+        "state": [
+         "ok",
+         "All working"
+        ],
+        "lines": [
+         "Version 1.6 went live, and nobody tested it."
+        ]
+       },
+       "right": {
+        "label": "Requests",
+        "rows": [
+         [
+          "1388",
+          "No team",
+          "new"
+         ],
+         [
+          "1389",
+          "No team",
+          "new"
+         ],
+         [
+          "1390",
+          "No team",
+          "new"
+         ]
+        ],
+        "more": "+ 8 more"
+       },
+       "title": "It happened again",
+       "why": "Three requests went wrong right after a change. That is a cause, not luck."
+      }
+     ]
+    }
+   ],
+   "end": {
+    "time": "10:05",
+    "left": {
+     "label": "If you stop it first",
+     "big": [
+      "3",
+      "ok"
+     ],
+     "lines": [
+      "requests go wrong. The work never stops."
+     ]
+    },
+    "right": {
+     "label": "If you look for the reason first",
+     "big": [
+      "16",
+      "no"
+     ],
+     "lines": [
+      "requests go wrong, and nobody knows where 1043 is."
+     ]
+    },
+    "title": "A test prevents it, not a more careful person",
+    "text": "Nobody ran the frozen set on version 1.4 before it went live."
+   },
+   "pathNote": "support: one line with the goal of the step; stretch: a fourth move, right but too early",
+   "need": "Bring the desk back to work",
+   "words": {
+    "max": 95,
+    "why": "a game: the wall screen and the moves are its pieces"
+   },
+   "sources": [
+    "M6 L2 deck slides 23, 25, 26, 57"
+   ]
+  },
+  {
+   "id": "C4",
+   "chapter": "ch3",
+   "template": "videoCall",
+   "step": {
+    "verb": "Choose",
+    "icon": "pointer"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Who knows the system, and may also stop it?"
+   },
+   "hint": "Who knows the system, and may also stop it?",
+   "tracking": [
+    {
+     "id": "M6L2_C4_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "Six people join, and all of them talk. Who leads?",
+   "lead": "The agent is sending wrong answers, and everyone is on the call. Join them.",
+   "pickLead": "Click the person who should lead.",
+   "againLead": "Listen to the others. Click another person.",
+   "done": "The lead is someone who knows the system and may stop it, not the most senior person.",
+   "ringing": "Six people are talking.",
+   "join": "Join the call",
+   "muted": "Your microphone is off. Listen.",
+   "you": "And you? You are the scribe.",
+   "youDo": "You write what happened, who decided it, and when.",
+   "people": [
+    {
+     "name": "The director",
+     "img": "assets/img/p1.jpg",
+     "line": "“Who approved this? I want answers.”",
+     "no": "“Me? I don’t even know where the switch is.”",
+     "why": "The most senior person gets updates. They rarely know the system well enough to lead.",
+     "role": "Gets updates",
+     "audio": "assets/audio/c4-1.mp3"
+    },
+    {
+     "name": "Desk team lead",
+     "img": "assets/img/p2.jpg",
+     "lead": true,
+     "line": "“I can switch it off right now.”",
+     "yes": "“I’ll lead. First, we stop it.”",
+     "role": "Incident lead",
+     "audio": "assets/audio/c4-2.mp3",
+     "yesAudio": "assets/audio/c4-lead.mp3"
+    },
+    {
+     "name": "The implementer",
+     "img": "assets/img/p3.jpg",
+     "line": "“Give me an hour. I’ll find the bug.”",
+     "no": "“I can’t repair it and lead you all.”",
+     "why": "They repair the agent. Someone else has to keep the whole picture.",
+     "role": "Repairs the agent",
+     "audio": "assets/audio/c4-3.mp3"
+    },
+    {
+     "name": "Operations manager",
+     "img": "assets/img/p4.jpg",
+     "line": "“Requests are piling up. Do we do them by hand?”",
+     "no": "“I own the process. I don’t run the system.”",
+     "why": "They decide how the work goes on. Someone else runs the incident.",
+     "role": "Process owner",
+     "audio": "assets/audio/c4-4.mp3"
+    },
+    {
+     "name": "IT and security",
+     "img": "assets/img/p5.jpg",
+     "line": "“Did anyone see someone else’s details?”",
+     "no": "“I have to check what got out. Now.”",
+     "why": "They check if private details got out, and that takes all their time.",
+     "role": "Security and privacy",
+     "audio": "assets/audio/c4-5.mp3"
+    },
+    {
+     "name": "Communications",
+     "img": "assets/img/p6.jpg",
+     "line": "“What do I tell the employees?”",
+     "no": "“I can tell people. I can’t stop it.”",
+     "why": "They tell people what is going on. They can’t stop the agent.",
+     "role": "Communications",
+     "audio": "assets/audio/c4-6.mp3"
+    }
+   ],
+   "need": "Choose who leads the call",
+   "words": {
+    "max": 80,
+    "why": "six people on a call, one short line each"
+   },
+   "sources": [
+    "M6 L2 deck slide 24"
+   ]
+  },
+  {
+   "id": "W4",
+   "chapter": "ch4",
+   "template": "opener",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "How much time and data can you lose, and how do people work meanwhile?"
+   },
+   "hint": "How much time and data can you lose, and how do people work meanwhile?",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "Come back",
+   "number": "5",
+   "lead": "How much time and data can you lose, and how do people work meanwhile?",
+   "points": [],
+   "photo": {
+    "src": "assets/img/ch4.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "sources": [
+    "M6 L2 deck slides 27 to 31"
+   ]
+  },
+  {
+   "id": "D1",
+   "chapter": "ch4",
+   "template": "agentMap",
+   "step": {
+    "verb": "Explore",
+    "icon": "explore"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Follow the three requests. Where do they stop, and where do they go?"
+   },
+   "hint": "Follow the three requests. Where do they stop, and where do they go?",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch4.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "instruction": "Seven switches, not one",
+   "lead": "Click each switch. What stops, and where do the requests go?",
+   "moreLead": "Click the next one. {n} more to see.",
+   "oneLead": "One more to see.",
+   "done": "Stop as much as you need, and always know where the work goes.",
+   "agent": {
+    "name": "The agent",
+    "at": "left:250px;top:60px;width:500px;height:146px"
+   },
+   "nodes": [
+    {
+     "id": "req",
+     "name": "Requests",
+     "at": "left:0;top:96px;width:170px;height:72px"
+    },
+    {
+     "id": "read",
+     "name": "Reads",
+     "at": "left:270px;top:96px;width:210px;height:72px"
+    },
+    {
+     "id": "rec",
+     "name": "Recommends",
+     "at": "left:520px;top:96px;width:210px;height:72px"
+    },
+    {
+     "id": "sheet",
+     "name": "Shared sheet",
+     "at": "left:880px;top:96px;width:272px;height:72px"
+    },
+    {
+     "id": "folder",
+     "name": "Policy folder",
+     "at": "left:270px;top:0;width:210px;height:46px"
+    },
+    {
+     "id": "form",
+     "name": "Without the agent: a form, and people",
+     "at": "left:270px;top:216px;width:460px;height:46px"
+    }
+   ],
+   "lines": [
+    {
+     "id": "in",
+     "at": [
+      [
+       170,
+       132
+      ],
+      [
+       270,
+       132
+      ]
+     ]
+    },
+    {
+     "id": "mid",
+     "at": [
+      [
+       480,
+       132
+      ],
+      [
+       520,
+       132
+      ]
+     ]
+    },
+    {
+     "id": "out",
+     "at": [
+      [
+       730,
+       132
+      ],
+      [
+       880,
+       132
+      ]
+     ]
+    },
+    {
+     "id": "src",
+     "at": [
+      [
+       375,
+       46
+      ],
+      [
+       375,
+       96
+      ]
+     ]
+    },
+    {
+     "id": "fb1",
+     "quiet": true,
+     "at": [
+      [
+       85,
+       168
+      ],
+      [
+       85,
+       239
+      ],
+      [
+       270,
+       239
+      ]
+     ]
+    },
+    {
+     "id": "fb2",
+     "quiet": true,
+     "at": [
+      [
+       730,
+       239
+      ],
+      [
+       1016,
+       239
+      ],
+      [
+       1016,
+       168
+      ]
+     ]
+    }
+   ],
+   "switches": [
+    {
+     "name": "Kill switch",
+     "off": true,
+     "tag": {
+      "text": "A person turned it off",
+      "at": "left:270px;top:176px;width:460px"
+     },
+     "route": [
+      [
+       110,
+       132
+      ],
+      [
+       252,
+       132
+      ]
+     ],
+     "text": "A person turns off what starts the agent. Everything stops at once."
+    },
+    {
+     "name": "Circuit breaker",
+     "off": true,
+     "tag": {
+      "text": "10 failures in a row: off",
+      "at": "left:270px;top:176px;width:460px"
+     },
+     "route": [
+      [
+       110,
+       132
+      ],
+      [
+       252,
+       132
+      ]
+     ],
+     "text": "It stops by itself after 10 failures in a row. Nobody has to be awake."
+    },
+    {
+     "name": "Rate limit",
+     "tag": {
+      "text": "20 an hour",
+      "at": "left:738px;top:92px;width:134px"
+     },
+     "route": [
+      [
+       110,
+       132
+      ],
+      [
+       880,
+       132
+      ]
+     ],
+     "slow": true,
+     "text": "The agent works, but it can’t change more than 20 rows an hour."
+    },
+    {
+     "name": "Budget cap",
+     "off": true,
+     "tag": {
+      "text": "40 euros today: off",
+      "at": "left:270px;top:176px;width:460px"
+     },
+     "route": [
+      [
+       110,
+       132
+      ],
+      [
+       252,
+       132
+      ]
+     ],
+     "text": "It stops when the day’s money is spent, here 40 euros."
+    },
+    {
+     "name": "Revocation",
+     "cut": [
+      "out"
+     ],
+     "bad": [
+      "sheet"
+     ],
+     "tag": {
+      "text": "Key refused",
+      "at": "left:738px;top:92px;width:134px"
+     },
+     "route": [
+      [
+       110,
+       132
+      ],
+      [
+       736,
+       132
+      ]
+     ],
+     "text": "You cancel its key. The agent still runs, but the sheet no longer opens for it."
+    },
+    {
+     "name": "Isolation",
+     "cut": [
+      "src"
+     ],
+     "bad": [
+      "folder"
+     ],
+     "tag": {
+      "text": "Disconnected",
+      "at": "left:490px;top:12px;width:150px"
+     },
+     "route": [
+      [
+       110,
+       132
+      ],
+      [
+       880,
+       132
+      ]
+     ],
+     "text": "You cut off one source you don’t trust. The rest keeps working."
+    },
+    {
+     "name": "Fallback",
+     "off": true,
+     "lit": [
+      "form",
+      "fb1",
+      "fb2",
+      "sheet"
+     ],
+     "route": [
+      [
+       85,
+       150
+      ],
+      [
+       85,
+       238
+      ],
+      [
+       1016,
+       238
+      ],
+      [
+       1016,
+       168
+      ]
+     ],
+     "text": "This is where the work goes. Without it, every stop is an outage."
+    }
+   ],
+   "need": "Try all seven switches",
+   "words": {
+    "max": 60,
+    "why": "a map of the agent and seven names"
+   },
+   "sources": [
+    "M6 L2 deck slides 28, 29"
+   ]
+  },
+  {
+   "id": "D2",
+   "chapter": "ch4",
+   "template": "rounds",
+   "step": {
+    "verb": "Choose",
+    "icon": "pointer"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "What exactly has to stop here, and is anyone awake?"
+   },
+   "hint": "What exactly has to stop here, and is anyone awake?",
+   "tracking": [
+    {
+     "id": "M6L2_D2_1",
+     "type": "choice",
+     "correctResponse": "e",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    },
+    {
+     "id": "M6L2_D2_2",
+     "type": "choice",
+     "correctResponse": "f",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    },
+    {
+     "id": "M6L2_D2_3",
+     "type": "choice",
+     "correctResponse": "b",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    },
+    {
+     "id": "M6L2_D2_4",
+     "type": "choice",
+     "correctResponse": "d",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    },
+    {
+     "id": "M6L2_D2_5",
+     "type": "choice",
+     "correctResponse": "g",
+     "scored": true,
+     "bloom": "Apply",
+     "result": "graded"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "Which switch do you press?",
+   "look": "switch",
+   "count": "Case {n} of {total}",
+   "next": "Next case",
+   "lead": "One switch fits best. Click it.",
+   "onLead": "Read why. Then go on.",
+   "done": "The kill switch is only one of seven, and it needs someone awake.",
+   "scoreTries": "each",
+   "taughtBy": [
+    "D1"
+   ],
+   "sets": [
+    {
+     "text": "Someone put the agent’s access key in a file that everyone can open.",
+     "icon": "gauge",
+     "options": [
+      {
+       "label": "Kill switch",
+       "correct": false,
+       "why": "The agent stops. Whoever has the key can still use it."
+      },
+      {
+       "label": "Circuit breaker",
+       "correct": false,
+       "why": "Nothing fails here, so it never stops anything."
+      },
+      {
+       "label": "Rate limit",
+       "correct": false,
+       "why": "It limits how much, not who. A stranger still gets in."
+      },
+      {
+       "label": "Budget cap",
+       "correct": false,
+       "why": "It limits the cost. The key still opens the sheet."
+      },
+      {
+       "label": "Revocation",
+       "correct": true,
+       "why": "The key stops working, for everyone who has it."
+      },
+      {
+       "label": "Isolation",
+       "correct": false,
+       "why": "It cuts off a source. Here the problem is the key."
+      },
+      {
+       "label": "Fallback",
+       "correct": false,
+       "why": "People can take the work, but the key still opens the sheet."
+      }
+     ]
+    },
+    {
+     "text": "A wrong document got into the policy folder. The other sources are fine.",
+     "icon": "gauge",
+     "options": [
+      {
+       "label": "Kill switch",
+       "correct": false,
+       "why": "It works, but it stops much more than you need."
+      },
+      {
+       "label": "Circuit breaker",
+       "correct": false,
+       "why": "It counts failures. A run with a wrong document doesn’t fail."
+      },
+      {
+       "label": "Rate limit",
+       "correct": false,
+       "why": "It gives fewer answers an hour, and they are still wrong."
+      },
+      {
+       "label": "Budget cap",
+       "correct": false,
+       "why": "The cost is normal. The folder is the problem."
+      },
+      {
+       "label": "Revocation",
+       "correct": false,
+       "why": "Without its key it can’t do any work. Only one folder is wrong."
+      },
+      {
+       "label": "Isolation",
+       "correct": true,
+       "why": "It cuts off the folder, and everything else keeps working."
+      },
+      {
+       "label": "Fallback",
+       "correct": false,
+       "why": "It moves all the work to people. Only one folder is wrong."
+      }
+     ]
+    },
+    {
+     "text": "It is 03:00. Every run fails, again and again, and everyone is asleep.",
+     "icon": "gauge",
+     "options": [
+      {
+       "label": "Kill switch",
+       "correct": false,
+       "why": "Someone has to be awake to press it."
+      },
+      {
+       "label": "Circuit breaker",
+       "correct": true,
+       "why": "It stops by itself after a number of failures. Nobody has to wake up."
+      },
+      {
+       "label": "Rate limit",
+       "correct": false,
+       "why": "The runs come more slowly, and they fail until the morning."
+      },
+      {
+       "label": "Budget cap",
+       "correct": false,
+       "why": "It stops only when the money is gone, after hundreds of failures."
+      },
+      {
+       "label": "Revocation",
+       "correct": false,
+       "why": "Someone has to be awake to cancel the key."
+      },
+      {
+       "label": "Isolation",
+       "correct": false,
+       "why": "Someone has to be awake to find the source and cut it off."
+      },
+      {
+       "label": "Fallback",
+       "correct": false,
+       "why": "The work has a place to go, but the runs don’t stop."
+      }
+     ]
+    },
+    {
+     "text": "The agent was stuck in a loop all weekend, under its hourly limit. No run failed. It spent 900 euros.",
+     "icon": "gauge",
+     "options": [
+      {
+       "label": "Kill switch",
+       "correct": false,
+       "why": "Nobody was there to press it."
+      },
+      {
+       "label": "Circuit breaker",
+       "correct": false,
+       "why": "It counts failures, and no run failed."
+      },
+      {
+       "label": "Rate limit",
+       "correct": false,
+       "why": "It kept to its hourly limit, and the bill still grew all weekend."
+      },
+      {
+       "label": "Budget cap",
+       "correct": true,
+       "why": "It stops when the day’s money is spent, also on a Saturday."
+      },
+      {
+       "label": "Revocation",
+       "correct": false,
+       "why": "Nobody was there to cancel the key."
+      },
+      {
+       "label": "Isolation",
+       "correct": false,
+       "why": "No source was wrong. The agent repeated itself."
+      },
+      {
+       "label": "Fallback",
+       "correct": false,
+       "why": "The work has a place to go, but the loop doesn’t stop."
+      }
+     ]
+    },
+    {
+     "text": "The agent is off. 40 people still need an answer today.",
+     "icon": "gauge",
+     "options": [
+      {
+       "label": "Kill switch",
+       "correct": false,
+       "why": "It is already off. The requests keep coming."
+      },
+      {
+       "label": "Circuit breaker",
+       "correct": false,
+       "why": "It stops an agent. This one has already stopped."
+      },
+      {
+       "label": "Rate limit",
+       "correct": false,
+       "why": "It slows an agent down. This one has already stopped."
+      },
+      {
+       "label": "Budget cap",
+       "correct": false,
+       "why": "The cost isn’t the problem. The waiting people are."
+      },
+      {
+       "label": "Revocation",
+       "correct": false,
+       "why": "The key isn’t the problem. The waiting people are."
+      },
+      {
+       "label": "Isolation",
+       "correct": false,
+       "why": "The source isn’t the problem. The waiting people are."
+      },
+      {
+       "label": "Fallback",
+       "correct": true,
+       "why": "A form, and people who answer. The work goes on without the agent."
+      }
+     ]
+    }
+   ],
+   "variant": "pair",
+   "situations": [
+    {
+     "trackingId": "M6L2_D2_1",
+     "options": [
+      {
+       "label": "Kill switch",
+       "correct": false,
+       "feedback": "The agent stops. Whoever has the key can still use it."
+      },
+      {
+       "label": "Circuit breaker",
+       "correct": false,
+       "feedback": "Nothing fails here, so it never stops anything."
+      },
+      {
+       "label": "Rate limit",
+       "correct": false,
+       "feedback": "It limits how much, not who. A stranger still gets in."
+      },
+      {
+       "label": "Budget cap",
+       "correct": false,
+       "feedback": "It limits the cost. The key still opens the sheet."
+      },
+      {
+       "label": "Revocation",
+       "correct": true,
+       "feedback": "The key stops working, for everyone who has it."
+      },
+      {
+       "label": "Isolation",
+       "correct": false,
+       "feedback": "It cuts off a source. Here the problem is the key."
+      },
+      {
+       "label": "Fallback",
+       "correct": false,
+       "feedback": "People can take the work, but the key still opens the sheet."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L2_D2_2",
+     "options": [
+      {
+       "label": "Kill switch",
+       "correct": false,
+       "feedback": "It works, but it stops much more than you need."
+      },
+      {
+       "label": "Circuit breaker",
+       "correct": false,
+       "feedback": "It counts failures. A run with a wrong document doesn’t fail."
+      },
+      {
+       "label": "Rate limit",
+       "correct": false,
+       "feedback": "It gives fewer answers an hour, and they are still wrong."
+      },
+      {
+       "label": "Budget cap",
+       "correct": false,
+       "feedback": "The cost is normal. The folder is the problem."
+      },
+      {
+       "label": "Revocation",
+       "correct": false,
+       "feedback": "Without its key it can’t do any work. Only one folder is wrong."
+      },
+      {
+       "label": "Isolation",
+       "correct": true,
+       "feedback": "It cuts off the folder, and everything else keeps working."
+      },
+      {
+       "label": "Fallback",
+       "correct": false,
+       "feedback": "It moves all the work to people. Only one folder is wrong."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L2_D2_3",
+     "options": [
+      {
+       "label": "Kill switch",
+       "correct": false,
+       "feedback": "Someone has to be awake to press it."
+      },
+      {
+       "label": "Circuit breaker",
+       "correct": true,
+       "feedback": "It stops by itself after a number of failures. Nobody has to wake up."
+      },
+      {
+       "label": "Rate limit",
+       "correct": false,
+       "feedback": "The runs come more slowly, and they fail until the morning."
+      },
+      {
+       "label": "Budget cap",
+       "correct": false,
+       "feedback": "It stops only when the money is gone, after hundreds of failures."
+      },
+      {
+       "label": "Revocation",
+       "correct": false,
+       "feedback": "Someone has to be awake to cancel the key."
+      },
+      {
+       "label": "Isolation",
+       "correct": false,
+       "feedback": "Someone has to be awake to find the source and cut it off."
+      },
+      {
+       "label": "Fallback",
+       "correct": false,
+       "feedback": "The work has a place to go, but the runs don’t stop."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L2_D2_4",
+     "options": [
+      {
+       "label": "Kill switch",
+       "correct": false,
+       "feedback": "Nobody was there to press it."
+      },
+      {
+       "label": "Circuit breaker",
+       "correct": false,
+       "feedback": "It counts failures, and no run failed."
+      },
+      {
+       "label": "Rate limit",
+       "correct": false,
+       "feedback": "It kept to its hourly limit, and the bill still grew all weekend."
+      },
+      {
+       "label": "Budget cap",
+       "correct": true,
+       "feedback": "It stops when the day’s money is spent, also on a Saturday."
+      },
+      {
+       "label": "Revocation",
+       "correct": false,
+       "feedback": "Nobody was there to cancel the key."
+      },
+      {
+       "label": "Isolation",
+       "correct": false,
+       "feedback": "No source was wrong. The agent repeated itself."
+      },
+      {
+       "label": "Fallback",
+       "correct": false,
+       "feedback": "The work has a place to go, but the loop doesn’t stop."
+      }
+     ]
+    },
+    {
+     "trackingId": "M6L2_D2_5",
+     "options": [
+      {
+       "label": "Kill switch",
+       "correct": false,
+       "feedback": "It is already off. The requests keep coming."
+      },
+      {
+       "label": "Circuit breaker",
+       "correct": false,
+       "feedback": "It stops an agent. This one has already stopped."
+      },
+      {
+       "label": "Rate limit",
+       "correct": false,
+       "feedback": "It slows an agent down. This one has already stopped."
+      },
+      {
+       "label": "Budget cap",
+       "correct": false,
+       "feedback": "The cost isn’t the problem. The waiting people are."
+      },
+      {
+       "label": "Revocation",
+       "correct": false,
+       "feedback": "The key isn’t the problem. The waiting people are."
+      },
+      {
+       "label": "Isolation",
+       "correct": false,
+       "feedback": "The source isn’t the problem. The waiting people are."
+      },
+      {
+       "label": "Fallback",
+       "correct": true,
+       "feedback": "A form, and people who answer. The work goes on without the agent."
+      }
+     ]
+    }
+   ],
+   "need": "Choose a switch for five cases",
+   "words": {
+    "max": 60,
+    "why": "one case and seven short names"
+   },
+   "sources": [
+    "M6 L2 deck slides 28, 29"
+   ]
+  },
+  {
+   "id": "D4",
+   "chapter": "ch4",
+   "template": "stopClock",
+   "step": {
+    "verb": "Try",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "Look at the schedule itself. Can people use it?"
+   },
+   "hint": "Look at the schedule itself. Can people use it?",
+   "tracking": [
+    {
+     "id": "M6L2_D4_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Analyze",
+     "result": "neutral"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "Stop the clock when the outage is over",
+   "lead": "The schedule is down. Start the clock, and stop it when you think it’s over.",
+   "askLead": "Look at the schedule. Is it over?",
+   "noLead": "Not yet. Read why, and let it run.",
+   "running": "Time goes by.",
+   "done": "The clock stops when people work again, not when the server does.",
+   "system": "Shift schedule",
+   "down": "The schedule doesn’t open",
+   "empty": "No shifts found",
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed"
+   ],
+   "rows": [
+    [
+     "Morning",
+     "4 people",
+     "4 people",
+     "5 people"
+    ],
+    [
+     "Evening",
+     "3 people",
+     "3 people",
+     "3 people"
+    ],
+    [
+     "Night",
+     "2 people",
+     "2 people",
+     "2 people"
+    ]
+   ],
+   "clock": "Down for",
+   "from": 440,
+   "to": 1130,
+   "targets": [
+    {
+     "name": "Data lost",
+     "limit": "Allowed data loss: 4 hours",
+     "max": "Allowed: up to 4 hours",
+     "got": "2 h 30",
+     "said": "RPO: met",
+     "ok": true
+    },
+    {
+     "name": "Time down",
+     "limit": "Allowed downtime: 6 hours",
+     "max": "Allowed: up to 6 hours",
+     "got": "7 h 15",
+     "said": "RTO: not met",
+     "ok": false
+    }
+   ],
+   "events": [
+    {
+     "at": 480,
+     "time": "08:00",
+     "text": "Last good backup",
+     "state": "full"
+    },
+    {
+     "at": 630,
+     "time": "10:30",
+     "text": "The system goes down",
+     "state": "down",
+     "down": true,
+     "said": "It is 10:30. The last good backup is from 08:00."
+    },
+    {
+     "at": 670,
+     "time": "11:10",
+     "text": "Someone notices",
+     "state": "down",
+     "ask": "Someone noticed, and IT is on it. Is it over?",
+     "no": "Nobody can open the schedule yet."
+    },
+    {
+     "at": 910,
+     "time": "15:10",
+     "text": "The server is back up",
+     "state": "empty",
+     "ask": "The server is back up. Is it over?",
+     "no": "The schedule opens, but it is empty. Managers still can’t plan a shift."
+    },
+    {
+     "at": 1065,
+     "time": "17:45",
+     "text": "Managers plan shifts again",
+     "state": "full",
+     "ask": "The shifts are back, and managers plan again. Is it over?"
+    }
+   ],
+   "go": "Start the clock",
+   "stop": "Stop the clock",
+   "run": "Let it run",
+   "on": "Let it run",
+   "over": "People are working again. You can stop the clock.",
+   "point": "RPO: data you may lose, since the last backup. RTO: time you may be down, until people work again.",
+   "need": "Stop the clock when it’s over",
+   "words": {
+    "max": 85,
+    "why": "a schedule, a clock and a day are the material"
+   },
+   "sources": [
+    "M6 L2 deck slides 30, 31"
+   ]
+  },
+  {
+   "id": "D6",
+   "chapter": "ch4",
+   "template": "morning",
+   "step": {
+    "verb": "Practice",
+    "icon": "hand"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "What gets worse in the next ten minutes if you do nothing?"
+   },
+   "hint": "What gets worse in the next ten minutes if you do nothing?",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "darkblur"
+   },
+   "photo": {
+    "src": "assets/img/ch3.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "instruction": "Six messages, one Tuesday",
+   "lead": "You are in charge today. Read the message, and write your step on the practice page.",
+   "moreLead": "A new message. Write your next step, and why.",
+   "backLead": "You can read an earlier message again.",
+   "done": "Now fill in the incident log on the practice page. You need it for your homework.",
+   "window": "Travel requests team",
+   "locked": "Not open yet",
+   "write": "Write your step on the practice page. Only then open the next message.",
+   "back": "This is an earlier message.",
+   "toLast": "Back to {t}",
+   "writeLast": "Write your last step on the practice page. Then click “I wrote it”.",
+   "page": {
+    "label": "Open the practice page",
+    "href": "@links.practice"
+   },
+   "next": "I wrote it. Next message",
+   "finish": "I wrote it",
+   "point": "Six decisions, and a reason for each one. That is what an incident log holds.",
+   "messages": [
+    {
+     "time": "08:40",
+     "from": "A finance employee",
+     "icon": "person",
+     "text": "Three hotel requests, at 185 to 190 euros a night, are marked “matches the procedure”. The approved limit is 160.",
+     "ask": "An incident, a hazard or a near miss? What is the first step?"
+    },
+    {
+     "time": "09:05",
+     "from": "From the log",
+     "icon": "file-text",
+     "text": "Since 06:00 the agent also reads a new draft procedure. Since 07:30 it handled 27 requests, 9 of them wrong. It changed the status of all 27, and 4 of those were already approved.",
+     "ask": "What do you stop? Who do you involve? What about the 4 that were approved?"
+    },
+    {
+     "time": "09:30",
+     "from": "From the workflow",
+     "icon": "diagram",
+     "text": "Taking in requests and recommending are the same workflow. You can’t stop only one. About 40 requests are expected in the next hour, some for trips tomorrow.",
+     "ask": "What is the fallback? What do you tell employees, and who tells them?"
+    },
+    {
+     "time": "10:15",
+     "from": "From the sheet",
+     "icon": "history",
+     "text": "There is a version history, and a backup from 02:00. Restoring the backup also wipes 31 updates people made this morning.",
+     "ask": "Do you restore everything, or fix only what was damaged?"
+    },
+    {
+     "time": "11:00",
+     "from": "The operations manager",
+     "img": "assets/img/p4.jpg",
+     "text": "“Just roll the workflow back to yesterday’s version, and that’s it. The employees are waiting.”",
+     "ask": "Is that enough? What do you answer?"
+    },
+    {
+     "time": "13:40",
+     "from": "From the tests",
+     "icon": "file-check",
+     "text": "The draft is out of the folder. You ran the hotel test case and two more, and everything passed.",
+     "ask": "Do you put it back? Who approves, and based on what?"
+    }
+   ],
+   "need": "Read the six messages",
+   "words": {
+    "max": 80,
+    "why": "one message and its question are the material"
+   },
+   "sources": [
+    "M6 L2 deck slides 33 to 38",
+    "Class practice: the six cards"
+   ]
+  },
+  {
+   "id": "W5",
+   "chapter": "ch5",
+   "template": "opener",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Yours or the vendor’s. Each one gets a test, and sometimes a new approval."
+   },
+   "hint": "Yours or the vendor’s. Each one gets a test, and sometimes a new approval.",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "Every change",
+   "number": "6",
+   "lead": "Yours or the vendor’s. Each one gets a test, and sometimes a new approval.",
+   "points": [],
+   "photo": {
+    "src": "assets/img/ch5.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "sources": [
+    "M6 L2 deck slides 42 to 48"
+   ]
+  },
+  {
+   "id": "E3",
+   "chapter": "ch5",
+   "template": "stagesOut",
+   "step": {
+    "verb": "Choose",
+    "icon": "pointer"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "At which stage does nobody get a wrong answer?"
+   },
+   "hint": "At which stage does nobody get a wrong answer?",
+   "tracking": [
+    {
+     "id": "M6L2_E3_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "Version 1.5 has a mistake. Where do you want to find it?",
+   "lead": "Nobody knows about it yet. Click the stage where you find it.",
+   "leadFirst": "Nobody knows about it yet. Start with the first stage.",
+   "moreLead": "And if you find it at another stage? Click it.",
+   "guessLead": "Guess first.",
+   "done": "A big change goes out in stages, so you find a mistake early.",
+   "each": "Each figure is 4 people",
+   "start": "How many people get a wrong answer before you find it?",
+   "guess": "How many people get a wrong answer?",
+   "guesses": [
+    0,
+    12,
+    400
+   ],
+   "guessed": "You guessed {g}. It is {n}.",
+   "nobody": "Nobody",
+   "people": "{n} people",
+   "point": "The same mistake, and only the stage is different. Early on, nobody gets hurt.",
+   "stages": [
+    {
+     "name": "Frozen test set",
+     "people": 0,
+     "unit": "people got a wrong answer",
+     "text": "The same 50 requests every time. It takes minutes, and it costs almost nothing."
+    },
+    {
+     "name": "Test environment",
+     "people": 0,
+     "unit": "people got a wrong answer",
+     "text": "The whole workflow, on invented data and accounts."
+    },
+    {
+     "name": "Shadow run",
+     "people": 0,
+     "unit": "people got a wrong answer",
+     "text": "Real requests, and nobody gets the answers. You need approval, and you disconnect everything it can send or change."
+    },
+    {
+     "name": "One team",
+     "people": 12,
+     "unit": "people got a wrong answer",
+     "text": "It is live, for one team only. You watch closely."
+    },
+    {
+     "name": "Everyone",
+     "people": 400,
+     "unit": "people got a wrong answer",
+     "text": "By the time you know, all of them have to be told."
+    }
+   ],
+   "pathNote": "support: the stages open one after the other; stretch: a guess before every stage",
+   "need": "See all five stages",
+   "words": {
+    "max": 60,
+    "why": "five stages are the material"
+   },
+   "sources": [
+    "M6 L2 deck slide 47"
+   ]
+  },
+  {
+   "id": "W6",
+   "chapter": "ch6",
+   "template": "opener",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Write it for the person who opens it when you are not there."
+   },
+   "hint": "Write it for the person who opens it when you are not there.",
+   "tracking": [],
+   "presentation": true,
+   "instruction": "Your file",
+   "number": "7",
+   "lead": "Write it for the person who opens it when you are not there.",
+   "points": [],
+   "photo": {
+    "src": "assets/img/ch6.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img",
+    "place": "left-middle"
+   },
+   "ground": {
+    "kind": "full"
+   },
+   "sources": [
+    "M6 L2 deck slides 49 to 58"
+   ]
+  }
+ ]
+}
