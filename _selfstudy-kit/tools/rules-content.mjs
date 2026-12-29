@@ -305,6 +305,10 @@ export function lintContent({ ROOT, KIT, content }) {
     if (why) add('fail', 'CPY-27', `${s.id}: film heading "${h}" ${why}; the form is "${podcast ? 'Listen' : 'Watch'}: <short topic>"`);
   }
 
+  /* SCO-02 (kit 0.3.40; Noy, 29 Dec 2026: the score is final): no text sends the learner to Start over or to a new score */
+  const again = content.screens.filter((s) => /start over in the menu|choose start over|for a new score/i.test(JSON.stringify(s))).map((s) => s.id);
+  if (again.length) add('fail', 'SCO-02', `${again.join(', ')}: the text offers a new score or Start over; the score is final and the menu has no Start over (SCO-02)`);
+
   /* CPY-03: a task screen sets its scene in one context line before the task */
   // (a task: a screen the learner answers or fills in, its tracking; explore screens and the final check excepted)
   const noCtx = slice.filter((s) => isInteractive(s) && (s.tracking || []).length && s.template !== 'check' && !CONTEXT(s)).map((s) => `${s.id} (${typeOf(s)})`);

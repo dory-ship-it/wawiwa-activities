@@ -11,7 +11,7 @@
 // the screen's id, template, chapter and word count. Works with ?screen=ID.
 import { h, fmt, chapterNo, resolveChapterRefs, mergeDefaults } from './util.js?v=c6cd176a';
 import { createZones } from './zones.js?v=c6cd176a';
-import { createMenu, openDialog } from './menu.js?v=c6cd176a';
+import { createMenu } from './menu.js?v=c6cd176a';
 import { initTooltips, applyTerms } from './tooltip.js?v=c6cd176a';
 import { loadState, saveState, clearState, emptyState, decode } from './state.js?v=c6cd176a';
 import { decision } from './templates/decision.js?v=c6cd176a';
@@ -187,7 +187,6 @@ class Lesson {
       zones: this.zones,
       getMenu: () => this.menuModel(),
       onChapter: (n) => this.goChapter(n),
-      onStartOver: () => this.startOver(),
     });
     // CO1: the Wawiwa AI Coach (offline tips), launcher in the bar on every screen; never tracked.
     // CO2: live (Dor's coach page framed in the panel) except in review mode and with ?live=0 (the tests
@@ -313,16 +312,8 @@ class Lesson {
     const kr = this.content.screens.find((x) => x.template === 'result')?.id;
     if (this.canRetake() && this.state.fin && !this.state.k?.p && kr && this.slice.includes(kr) && this.order.indexOf(s) > this.order.indexOf(kr)) s = kr;
     if (s && this.slice.includes(s) && s !== this.slice[0]) {
+      // kit 0.3.40 (Noy, 29 Dec 2026): the score is final, so there is nothing to choose: the lesson goes on where it stopped
       this.go(s);
-      openDialog(this.stage, {
-        text: this.ui.resumePrompt,
-        inert: [this.zones.bar, this.zones.main, this.zones.footer],
-        opener: this.zones.instruction,
-        actions: [
-          { id: 'resume', label: this.ui.buttons.resume, primary: true, onClick: (close) => close() },
-          { id: 'startover', label: this.ui.buttons.startOver, onClick: (close) => { close(); this.startOver(); } },
-        ],
-      });
       return;
     }
     this.go(this.slice[0]);
@@ -759,6 +750,7 @@ class Lesson {
     this.go(ids.find((id) => !done.has(id)) || ids[0]);
   }
 
+  // review mode and the tests only: no learner is offered it (kit 0.3.40)
   startOver() {
     if (!this.review) clearState();
     const muted = this.state.m; // (the sound choice is the learner's, not the lesson's progress: it stays)

@@ -1,5 +1,14 @@
 # Kit changelog
 
+## 0.3.40, 29 Dec 2026: the score is final, no Start over
+
+Noy, 29 Dec 2026: there should be no option to do the lesson again; "yes, a final score".
+
+1. **menu**: Start over is gone; Help stays. The texts `startOver`, `startOverConfirm` and `resumePrompt` in a lesson's ui are no longer read and may stay.
+2. **A learner who comes back** lands on the screen where they stopped, with no question first.
+3. **result**: under "Not passed" the kit starts the line with "This score is final." when the content does not say so itself (`ui.result.finalScore` changes the words). A lesson's text about what was missed stays.
+4. **check**, SCO-02 (fail): a text that sends the learner to Start over or to a new score. EAI M5 L4, M5 L5, M6 L1 and M6 L2 have one on R1; the coach packs of M5 L5, M6 L1 and M6 L2 say it too, change both.
+
 ## 0.3.39, 29 Dec 2026: no small V beside the line under the heading
 
 1. **check**, LAY-21: warns when lesson.css draws a mark beside the line under the heading on a done screen. It was copied from EAI M4 L5 into four more lessons. Only the check changed: a lesson on 0.3.38 needs nothing.
