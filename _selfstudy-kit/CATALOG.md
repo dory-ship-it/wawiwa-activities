@@ -624,7 +624,7 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Kind: Not tracked. Words: 35.
 - Used: DM S15 (with media on six rows, kit 0.2.5).
 - Rules: revealTable and bring are merged into one "table that opens": Noy likes the idea, not the look; the new look for
-  new lessons is `openTable` (kit 0.3.7, CRK-09). Rows with media follow LAY-27. An opened row stays open (INT-18).
+  new lessons was `openTable` (kit 0.3.7, CRK-09; retired 28 Dec 2026). Rows with media follow LAY-27. An opened row stays open (INT-18).
 - See it: `digital-marketing/dm-m2l2-lesson-kit/index.html?screen=S15&review=1`
 
 #### caseCard
@@ -648,6 +648,8 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
 - Used: EAI M3 L1 B2, D4 (moving to it); EAI M2 L3 E4, G2, H5, I2 (its own `card.js` until its next pass).
 
 #### openTable
+RETIRED for new lessons (Noy, 28 Dec 2026: "delete this kind of screen from the kit"); the code stays only for the finished lessons that use it. 
+
 - For: "the table that opens", the new look (kit 0.3.7; DM M4 L1 O3, D4, F1; sketch t1 to t3 approved by Noy, 13 Dec
   2026). The merge of bring and revealTable (CRK-09) for NEW lessons; the built lessons keep theirs.
 - Crack: a slide's table or columns that open (what you bring, what today adds, what it feeds; feed, decide, measure) >

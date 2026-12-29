@@ -59,7 +59,7 @@ only once you consider it (fields, conditions, rules). Section headings are CATA
 - **bring** (dm): a two-column table, "what you bring" and "what it becomes"; each right cell opens on click. Next after all.
 - **revealTable** (dm): a slide's three-column table; the middle cell of a row opens on click. Next after all rows.
 - **caseCard** (eai (dm: possible, not yet styled for its light grounds)): the learner's own case, built step by step through the lesson on one card (CRK-21): each step's screen opens the card where it was left, adds that step's fields, Save; the last step files it (kit 0.3.10; from EAI M2 L3'…
-- **openTable** (dm, eai): "the table that opens", the new look (kit 0.3.7; DM M4 L1 O3, D4, F1; sketch t1 to t3 approved by Noy, 13 Dec 2026). The merge of bring and revealTable (CRK-09) for NEW lessons; the built lessons keep theirs.
+- **openTable** (dm, eai): RETIRED for new lessons (Noy, 28 Dec 2026: "delete this kind of screen from the kit"); the code stays only for the finished lessons that use it. "the table that opens", the new look (kit 0.3.7; DM M4 L1 O3, D4, F1; sketch t1 to t3 approved by Noy, 13 Dec 2026). The merge of bring and revealTable (CRK-09) for NEW lessons; the built lessons keep theirs.
 - **goalCards** (dm): coloured cards in a row; a click opens the card's line under the row. Next after all.
 - **dimensionMap** (dm): a map of icon nodes on a line with a card under the selected one, and a detail view per node (question, values as chips, insight). Next after all are explored.
 - **questionTiles** (dm): question tiles, one open at a time; each answered with Yes / No, chips, or read only; a closing line after all.
