@@ -3,10 +3,10 @@
 // opens when all six were seen. Not tracked.
 // Content: context, instruction, lead, profile { initials, name, line, follow, highlights [] }, start { cells, line },
 // keyLine (when all were seen), looks [{ id, name, line, mini (nine 0/1/2, '' = the circles), cells, covers }]. Look: lesson.css, m7-gl.
-import { h, reducedMotion } from '../src/util.js?v=e7c07936';
-import { glyph } from '../src/icons.js?v=e7c07936';
-import { iphone } from './iphone.js?v=e7c07936';
-import { fillGrid } from './photoGrid.js?v=e7c07936';
+import { h, reducedMotion } from '../src/util.js?v=34a369fe';
+import { glyph } from '../src/icons.js?v=34a369fe';
+import { iphone } from './iphone.js?v=34a369fe';
+import { fillGrid } from './photoGrid.js?v=34a369fe';
 
 const mini = (m) => h('span', { class: 'm7-mini', dataset: { kind: m ? 'grid' : 'dots' }, 'aria-hidden': 'true' }, [...(m || '111')].map((x) => h('i', { dataset: { on: x } })));
 
@@ -40,7 +40,7 @@ export const gridLooks = {
       if (seen.size === screen.looks.length) { if (!done) { done = true; key.hidden = false; ctx.complete(); ctx.unlockNext({ focus: false }); } }
       else if (!done) ctx.need(screen.needLabel);
     }
-    const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => [{ el: btns[1], sweep: true }] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'choice', steps: () => [{ el: btns[1], sweep: true }] }) : null;
     const left = h('div', { class: 'm7-gl', dataset: { interaction: '' } }, h('div', { class: 'm7-looks', role: 'group', 'aria-labelledby': 'w-instruction' }, btns), say, key);
     ctx.shell({ name: 'gridLooks', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [left], feedback: false, extra: [phone] });
     ctx.zones.setHintVisible?.(false);

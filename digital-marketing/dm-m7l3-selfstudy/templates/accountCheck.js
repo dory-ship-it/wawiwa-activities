@@ -4,10 +4,10 @@
 // Personal answers: never marked, never sent; only the picks are kept in the lesson's own state for a second visit.
 // Content: instruction, lead, checks [{ id, question, scene { kind: last | photo | comments | nameless | bought, ... }, fix, weeks [4 of 0/1] }],
 // labels { count, yes, no, plan, weeks [4], empty }, good (the account at the end), closing, closingNone, needLabel. Look: lesson.css, m7-ac.
-import { h, fmt, reducedMotion } from '../src/util.js?v=e7c07936';
-import { icon } from '../src/icons.js?v=e7c07936';
-import { iphone, svg } from './iphone.js?v=e7c07936';
-import { img } from './phoneViews.js?v=e7c07936';
+import { h, fmt, reducedMotion } from '../src/util.js?v=34a369fe';
+import { icon } from '../src/icons.js?v=34a369fe';
+import { iphone, svg } from './iphone.js?v=34a369fe';
+import { img } from './phoneViews.js?v=34a369fe';
 
 const SCENE = {
   last: (s) => [h('div', { class: 'm7-pv-by' }, h('i', {}, s.initials), h('span', {}, h('b', {}, s.name), h('small', { class: s.good ? '' : 'm7-ac-hot' }, s.ago))), img(s.src, s.position, 'm7-pv-post'), h('div', { class: 'm7-pv-acts' }, svg('heart', 25), svg('talk', 25), svg('send', 25), svg('save', 25)), h('p', { class: 'm7-ac-cap' }, h('b', {}, s.name), ' ' + s.caption)],
@@ -54,7 +54,7 @@ export const accountCheck = {
       if (live) ctx.complete();
       ctx.unlockNext({ focus: live });
     }
-    const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => yn.map((el) => ({ el, sweep: true })) }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'choice', steps: () => yn.map((el) => ({ el, sweep: true })) }) : null;
     ctx.shell({ name: 'accountCheck', kind: 'stage', head: { action: screen.lead || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm7-ac', dataset: { interaction: '' } }, ask, plan)], feedback: false, extra: [phone] });
     ctx.zones.setHintVisible?.(false);
     drawRows();

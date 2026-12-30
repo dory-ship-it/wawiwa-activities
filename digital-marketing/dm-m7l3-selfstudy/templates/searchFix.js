@@ -6,11 +6,11 @@
 // Content: instruction, lead, search { label, query, results [{ name, handle, src, position }], hit, missing, found }, profile { label,
 // handle, src, position, photos [], post { src, position } }, parts [{ id, label, now (the line on the profile today), options [{ id, text }],
 // answer, why }], copy { left, left1, need, check }, feedbackCorrect, feedbackShown, hint. Look: lesson.css, m7-sf.
-import { h, fmt, reducedMotion } from '../src/util.js?v=e7c07936';
-import { icon } from '../src/icons.js?v=e7c07936';
-import { checkButton } from '../src/templates/decision.js?v=e7c07936';
-import { iphone } from './iphone.js?v=e7c07936';
-import { img } from './phoneViews.js?v=e7c07936';
+import { h, fmt, reducedMotion } from '../src/util.js?v=34a369fe';
+import { icon } from '../src/icons.js?v=34a369fe';
+import { checkButton } from '../src/templates/decision.js?v=34a369fe';
+import { iphone } from './iphone.js?v=34a369fe';
+import { img } from './phoneViews.js?v=34a369fe';
 
 export const searchFix = {
   mount(ctx) {
@@ -61,7 +61,8 @@ export const searchFix = {
         v[s.id].textContent = text(s, at[s.id]) || s.now; v[s.id].dataset.set = String(!!at[s.id]);
         el.dataset.state = shown.includes(s.id) ? 'shown' : fixed.has(s.id) ? 'right' : '';
         el.querySelector('small').textContent = shown.includes(s.id) ? s.why : '';
-        btns.forEach((b) => { b.setAttribute('aria-pressed', String(at[s.id] === b.dataset.id)); b.setAttribute('aria-disabled', String(over || fixed.has(s.id))); });
+        btns.forEach((b) => { b.setAttribute('aria-pressed', String(at[s.id] === b.dataset.id)); b.setAttribute('aria-disabled', String(over || fixed.has(s.id)));
+          const tag = shown.includes(s.id) ? (b.dataset.id === s.answer ? 'right' : 'yours') : ''; b.querySelector('em')?.remove(); if (tag) b.append(h('em', { class: 'm7-tag', dataset: { k: tag } }, ui.marks[tag])); });
       });
       const left = S.length - Object.keys(at).length;
       check.disabled = over || left > 0;
@@ -80,11 +81,11 @@ export const searchFix = {
       S.forEach((s) => { at[s.id] = s.answer; fixed.add(s.id); });
       paint(wrong.map((s) => s.id));
       check.hidden = true; searchAgain(true);
-      zones.setFeedback(wrong.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: screen.feedbackShown } : { state: 'correct', text: screen.feedbackCorrect });
+      zones.setFeedback(wrong.length ? { state: 'wrong', verdict: ui.feedback.revealed, text: screen.feedbackShown } : { state: 'correct', text: screen.feedbackCorrect });
       ctx.complete(); ctx.unlockNext({ focus });
     }
 
-    const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => [{ el: parts[0].btns[0], sweep: true }, { el: parts[0].btns[1], sweep: true }] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'choice', steps: () => [{ el: parts[0].btns[0], sweep: true }, { el: parts[0].btns[1], sweep: true }] }) : null;
     ctx.shell({ name: 'searchFix', kind: 'stage', head: { action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm7-sf', dataset: { interaction: '' } }, parts.map((p) => p.el), h('div', { class: 'm7-sf-foot' }, check, h('div', { class: 'w-float m7-sf-fb' }, zones.band)))], feedback: false, extra: [hers, ours] });
     zones.setHintVisible?.(false);

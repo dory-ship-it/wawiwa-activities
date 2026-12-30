@@ -12,10 +12,10 @@
 // `code` (a string with \n, or a list of lines) instead of the rows: a monospace block under the card's letter and
 // `who`. Its `fix` may then be { find, with }: once answered, the first `find` in the right card's code is struck
 // through and `with` stands beside it (the fix shown inside the card). rowLabels and tags are needed only by row cards.
-import { h } from '../util.js?v=e7c07936';
-import { glyph } from '../icons.js?v=e7c07936';
-import { frame, paintAnswer } from '../templates/stage.js?v=e7c07936';
-import { checkButton } from '../templates/decision.js?v=e7c07936';
+import { h } from '../util.js?v=34a369fe';
+import { glyph } from '../icons.js?v=34a369fe';
+import { frame, paintAnswer } from '../templates/stage.js?v=34a369fe';
+import { checkButton } from '../templates/decision.js?v=34a369fe';
 
 const letter = (i) => String.fromCharCode(97 + i);
 

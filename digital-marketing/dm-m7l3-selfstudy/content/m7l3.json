@@ -98,7 +98,7 @@
    "finishCheck": "Finish the check",
    "nextAnswer": "Next answer",
    "retake": "Retake now",
-   "backToCheck": "Back to where you were",
+   "backToCheck": "Back to my result",
    "openHomework": "Open the home practice",
    "nextRound": "Next round",
    "nextStage": "Show the next stage",
@@ -511,7 +511,7 @@
   {
    "id": "ch5",
    "n": 4,
-   "title": "The grid",
+   "title": "A grid people follow",
    "photo": {
     "src": "assets/img/m7l3/w4-r.jpg",
     "position": "100% 50%",
@@ -532,7 +532,7 @@
   {
    "id": "ch6",
    "n": 5,
-   "title": "The words they type",
+   "title": "The words customers type",
    "photo": {
     "src": "assets/img/m7l3/w5.jpg",
     "position": "100% 50%",
@@ -573,7 +573,7 @@
   {
    "id": "ch8",
    "n": 7,
-   "title": "A month, measured",
+   "title": "Plan and measure a month",
    "photo": {
     "src": "assets/img/m7l3/w7.jpg",
     "position": "100% 50%",
@@ -626,11 +626,11 @@
    "chapter": "ch1",
    "template": "moduleMap",
    "step": {
-    "verb": "Start"
+    "verb": "Map",
+    "icon": "map"
    },
    "presentation": true,
-   "eyebrow": "Where you are",
-   "instruction": "A month of Instagram for your business",
+   "instruction": "Today you plan a month of Instagram",
    "cue": false,
    "layout": "wide",
    "stations": [
@@ -676,7 +676,8 @@
    },
    "ground": {
     "kind": "dots"
-   }
+   },
+   "line": "Click a lesson to see what it adds."
   },
   {
    "id": "O3",
@@ -848,15 +849,15 @@
    "chapter": "ch1",
    "template": "goals",
    "step": {
-    "verb": "Read"
+    "verb": "Read",
+    "icon": "learn"
    },
    "presentation": true,
-   "eyebrow": "What you leave with",
    "instruction": "By the end of today you can",
    "deliverable": {
     "label": "You leave with",
     "icon": "write",
-    "text": "A month of Instagram in your Gantt. A Story, a Reel and a profile of your own. 17 answers are scored, 70 of 100 to pass."
+    "text": "You leave with a month of Instagram in your Gantt. Also a Story, a Reel and your own profile. 17 answers are scored, 70 of 100 to pass."
    },
    "goals": [
     {
@@ -925,7 +926,7 @@
     "verb": "Read"
    },
    "presentation": true,
-   "number": "1",
+   "number": "2",
    "instruction": "Get recommended",
    "lead": "Three billion people a month. What matters to a small business: are its own customers there, and how do new people find it?",
    "points": [
@@ -957,9 +958,9 @@
     "verb": "Explore"
    },
    "minutes": 3,
-   "instruction": "Tap around the app",
+   "instruction": "Click around the app",
    "lead": "This is Instagram today. Start with the +, then the buttons at the bottom.",
-   "needLabel": "Tap the + and all five buttons.",
+   "needLabel": "Click the + and all five buttons.",
    "tracking": [],
    "ghost": {
     "auto": true,
@@ -986,7 +987,7 @@
      "id": "home",
      "name": "Home",
      "line": "Stories on top, then posts and suggestions.",
-     "more": "Now tap the + at the top, beside the heart.",
+     "more": "Now click the + at the top, beside the heart.",
      "view": {
       "kind": "home",
       "wordmark": "assets/img/m7l3/ig-wordmark.png",
@@ -1171,7 +1172,7 @@
      "pic": "user"
     }
    ],
-   "needPlus": "Only the + is left. Tap Home, then the + at the top."
+   "needPlus": "Only the + is left. Click Home, then the + at the top."
   },
   {
    "id": "V1",
@@ -1289,8 +1290,8 @@
    "chapter": "ch2",
    "template": "spotCard",
    "step": {
-    "verb": "Spot",
-    "icon": "eye"
+    "verb": "Choose",
+    "icon": "pointer"
    },
    "minutes": 2,
    "instruction": "Which account will strangers stop seeing?",
@@ -1384,7 +1385,7 @@
     "verb": "Read"
    },
    "presentation": true,
-   "number": "2",
+   "number": "3",
    "instruction": "Stories and Reels",
    "lead": "A Story lasts 24 hours and speaks to people who follow you. A Reel stays, and it is the format Instagram shows most to people who do not.",
    "points": [
@@ -1475,8 +1476,7 @@
    "needLabel": "Click all eight stickers.",
    "tracking": [],
    "ghost": {
-    "auto": true,
-    "act": false
+    "obvious": true
    },
    "words": {
     "max": 60,
@@ -2037,8 +2037,8 @@
    "template": "decision",
    "variant": "rounds",
    "step": {
-    "verb": "Spot",
-    "icon": "eye"
+    "verb": "Decide",
+    "icon": "decide"
    },
    "minutes": 3,
    "instruction": "What held this Reel back?",
@@ -2233,7 +2233,7 @@
     "verb": "Read"
    },
    "presentation": true,
-   "number": "3",
+   "number": "4",
    "instruction": "The profile",
    "lead": "You met the five steps in Lesson 2. On Instagram, the first one is a business account and a bio that says what you do.",
    "points": [
@@ -2397,8 +2397,7 @@
    "needLabel": "Click all six numbers.",
    "tracking": [],
    "ghost": {
-    "auto": true,
-    "act": false
+    "obvious": true
    },
    "words": {
     "max": 60,
@@ -2615,7 +2614,7 @@
     "verb": "Read"
    },
    "presentation": true,
-   "number": "4",
+   "number": "5",
    "instruction": "A grid people follow",
    "lead": "A visitor sees the whole grid before reading a word. People follow what looks good, stays regular and gives them something useful.",
    "points": [
@@ -2967,7 +2966,7 @@
    "needLabel": "Open all six concepts to continue.",
    "tracking": [],
    "ghost": {
-    "auto": true
+    "obvious": true
    },
    "words": {
     "max": 60,
@@ -3129,7 +3128,7 @@
    "needLabel": "Post all four photos.",
    "tracking": [],
    "ghost": {
-    "auto": true
+    "obvious": true
    },
    "words": {
     "max": 70,
@@ -3275,12 +3274,11 @@
     "next": "Next photo",
     "last": "See both",
     "count": "Photo {i} of {n}",
-    "good": "Good choice."
+    "good": ""
    },
    "needLabel": "Choose for all four photos.",
    "ghost": {
-    "auto": true,
-    "act": false
+    "obvious": true
    },
    "pilotCopy": [
     "the four photos and the replies (from the notes of slides 48 and 49; Noy asked for a new screen, 28 Dec 2026)"
@@ -3346,7 +3344,7 @@
     "verb": "Read"
    },
    "presentation": true,
-   "number": "5",
+   "number": "6",
    "instruction": "The words customers type",
    "lead": "People search before they follow. Step 2 is research: look at your competitors, and ask what they never post about.",
    "points": [
@@ -3485,8 +3483,8 @@
    "chapter": "ch6",
    "template": "searchFix",
    "step": {
-    "verb": "Practice",
-    "icon": "flag"
+    "verb": "Choose",
+    "icon": "pointer"
    },
    "minutes": 3,
    "instruction": "Can she find you?",
@@ -3533,8 +3531,7 @@
    "feedbackCorrect": "People type the product and the place. Now your profile uses the same words.",
    "taughtBy": "V2",
    "ghost": {
-    "auto": true,
-    "act": false
+    "obvious": true
    },
    "tracking": [
     {
@@ -3662,7 +3659,7 @@
    },
    "minutes": 2,
    "instruction": "Keep three tags at most",
-   "lead": "The red velvet Reel is ready to post. Which tags say what it is about, or who made it?",
+   "lead": "The red velvet Reel is ready to post. Click up to three tags that say what it is about, or who made it.",
    "post": {
     "label": "A new Reel",
     "photo": "assets/img/m7l3/reel-frosting.jpg",
@@ -3770,8 +3767,10 @@
     }
    ],
    "feedbackNone": "Zero is fine. Tags do not add reach; the words in the caption do the work.",
-   "shownVerdict": "Here are the tags that fit.",
-   "scoreTries": 2
+   "scoreTries": 2,
+   "ghost": {
+    "obvious": true
+   }
   },
   {
    "id": "W6",
@@ -3781,7 +3780,7 @@
     "verb": "Read"
    },
    "presentation": true,
-   "number": "6",
+   "number": "7",
    "instruction": "The right influencer",
    "lead": "You do not need a famous one. A small influencer whose followers are your customers can bring excellent results.",
    "points": [
@@ -3877,8 +3876,7 @@
    "needLabel": "Turn all three cards.",
    "tracking": [],
    "ghost": {
-    "auto": true,
-    "act": false
+    "obvious": true
    },
    "words": {
     "max": 80,
@@ -4174,7 +4172,7 @@
     "verb": "Read"
    },
    "presentation": true,
-   "number": "7",
+   "number": "8",
    "instruction": "Plan and measure a month",
    "lead": "The last three steps: post in a rhythm you can keep, read the numbers, and let them change next month’s plan.",
    "points": [
@@ -4260,8 +4258,8 @@
    "keyLine": "Each number answers one question. Start from the first one that drops.",
    "tracking": [],
    "ghost": {
-    "auto": true,
-    "act": false
+    "obvious": true,
+    "auto": false
    },
    "words": {
     "max": 60,
@@ -4295,8 +4293,8 @@
    "template": "quizFigure",
    "variant": "pair",
    "step": {
-    "verb": "Read",
-    "icon": "chart"
+    "verb": "Decide",
+    "icon": "decide"
    },
    "minutes": 4,
    "instruction": "Read this dashboard",
@@ -4476,7 +4474,8 @@
    "chapter": "ch8",
    "template": "draftCheck",
    "step": {
-    "verb": "Learn"
+    "verb": "Mark",
+    "icon": "flag"
    },
    "minutes": 3,
    "instruction": "AI writes the draft, you check it",
@@ -4484,8 +4483,7 @@
    "keyLine": "Nothing goes out without a human check.",
    "tracking": [],
    "ghost": {
-    "auto": true,
-    "act": false
+    "obvious": true
    },
    "words": {
     "max": 85,
@@ -4605,7 +4603,7 @@
     }
    ],
    "labels": {
-    "you": "You check:",
+    "you": "Check this:",
     "fine": "Less risky. Look for the part that needs you most.",
     "next": "Next draft",
     "last": "Finish"
@@ -4803,8 +4801,7 @@
    "closingNone": "Nothing to fix. Keep doing what you do.",
    "needLabel": "Answer all five questions.",
    "ghost": {
-    "auto": true,
-    "act": false
+    "obvious": true
    },
    "good": {
     "kind": "last",
@@ -4911,7 +4908,6 @@
     "verb": "Homework"
    },
    "minutes": 2,
-   "eyebrow": "Home practice · Before Lesson 4",
    "instruction": "Finish the month",
    "steps": [
     "Finish all four weeks of Instagram in your Gantt.",
@@ -4919,7 +4915,7 @@
     "Put your keywords in the name field and the bio.",
     "Write down today’s numbers. They are your starting point."
    ],
-   "line": "Hand in the Gantt, the live profile, the keyword sheet and the numbers.",
+   "line": "Before Lesson 4, hand in the Gantt, the live profile, the keyword sheet and the numbers.",
    "keyLine": "Bring the Gantt, the Reel draft and the proposal to Lesson 4.",
    "image": {
     "src": "assets/img/m7l3/home-practice-page.png",

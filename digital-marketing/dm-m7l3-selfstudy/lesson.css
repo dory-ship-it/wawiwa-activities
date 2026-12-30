@@ -301,3 +301,10 @@
 .m7-sf-part > b small { margin-left: 10px; font: 600 16px/1.3 var(--wl-font-ui); color: var(--m7-warn-ink); }
 .m7-dc-more { margin: 0; font: 400 18px/1.4 var(--wl-font-ui); color: var(--wl-ink); }
 .m7-dc-lines[data-kind="pictures"] .m7-dc-line img { margin-bottom: 5px; }
+/* ---------- uniformity round, 30 Dec 2026: the kit's feedback card at the bottom, Check in the bottom bar ---------- */
+.m7-ws-fb { flex: 1; min-width: 0; } .m7-ws-foot:has(.m7-ws-say[data-key="true"]) .m7-ws-fb, .m7-ws-say:not([data-key]) { display: none; } .m7-ws-fb > *, .m7-dc-foot > * { width: 100% !important; margin: 0 !important; box-sizing: border-box; }
+.m7-dc-foot { align-items: flex-end; }
+.m7-sf-opt { position: relative; } .m7-tag { position: absolute; right: 12px; top: -12px; padding: 4px 12px; border-radius: 14px; background: var(--wl-teal-ink); color: var(--m7-white); font: 700 15px/1.2 var(--wl-font-ui); } .m7-tag[data-k="yours"] { background: var(--wl-error); } .m7-sf-opt[aria-disabled="true"]:has(.m7-tag) { opacity: 1; }
+.m7-ac { gap: 12px; } .m7-ac-ask { min-height: 128px; }
+/* the two marks stand on the option's upper edge, between its words and the line above */
+.m7-sf-opt .m7-tag { top: -18px; right: 10px; padding: 3px 10px; font-size: 14px; } .m7-sf:has(.m7-tag) { gap: 8px; } .m7-sf-part:has(.m7-tag) { gap: 15px; }

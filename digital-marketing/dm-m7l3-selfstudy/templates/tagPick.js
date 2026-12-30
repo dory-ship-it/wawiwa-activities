@@ -4,11 +4,11 @@
 // Right = every chosen tag is a right one (none is right too). Tracking: one choice, the FINAL tags as letters ("a,c").
 // Content: post { photo, position, alt, name, caption, label }, options [{ id, label, correct, none, feedback }], max, trayLabel,
 // countLabel, checkLabel, lockedLabel, retry, feedbackCorrect, feedbackShown. Look: lesson.css, m7-tp.
-import { h, fmt } from '../src/util.js?v=e7c07936';
-import { letter } from '../src/tracking/index.js?v=e7c07936';
-import { checkButton } from '../src/templates/decision.js?v=e7c07936';
+import { h, fmt } from '../src/util.js?v=34a369fe';
+import { letter } from '../src/tracking/index.js?v=34a369fe';
+import { checkButton } from '../src/templates/decision.js?v=34a369fe';
 
-import { img } from './phoneViews.js?v=e7c07936';
+import { img } from './phoneViews.js?v=34a369fe';
 
 export const tagPick = {
   mount(ctx) {
@@ -47,7 +47,7 @@ export const tagPick = {
       const bad = chips.filter((c) => on.has(c.t.id) && !c.t.correct && !c.t.none);
       if (bad.length && checks < 2) {
         bad.forEach((c) => { on.delete(c.t.id); c.b.dataset.state = 'out'; c.b.setAttribute('aria-disabled', 'true'); c.why.hidden = false; });
-        ctx.triesLeft?.(); zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.retry });
+        ctx.secondTry?.(); zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.retry });
         sync();
         chips.find((c) => !c.b.dataset.state)?.b.focus({ preventScroll: true });
         return;
@@ -64,16 +64,16 @@ export const tagPick = {
       });
       sync(); check.hidden = true;
       if (live) ctx.answer({ trackingId, response: T.map((t, i) => (picked.includes(t.id) ? letter(i) : null)).filter(Boolean).join(','), result: clean ? 'correct' : 'wrong' });
-      zones.setFeedback(clean ? { state: 'correct', text: T.some((t) => t.none && picked.includes(t.id)) ? screen.feedbackNone : screen.feedbackCorrect } : { state: 'neutral', verdict: screen.shownVerdict || ui.feedback.revealedPlaces, text: screen.feedbackShown });
+      zones.setFeedback(clean ? { state: 'correct', text: T.some((t) => t.none && picked.includes(t.id)) ? screen.feedbackNone : screen.feedbackCorrect } : { state: 'wrong', verdict: ui.feedback.revealed, text: screen.feedbackShown });
       ctx.complete();
       ctx.unlockNext({ focus: !!live });
     }
-    const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => [{ el: chips[0].b, sweep: true }] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'choice', steps: () => [{ el: chips[0].b, sweep: true }] }) : null;
     ctx.shell({ name: 'tagPick', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, feedback: false,
       body: [h('div', { class: 'm7-tp', dataset: { interaction: '' } },
         h('div', { class: 'm7-tp-post' }, img(P.photo, P.position, '', P.alt), h('div', {}, h('small', {}, P.label), h('p', {}, h('b', {}, P.name + ' '), P.caption, line), count)),
         h('div', { class: 'm7-tp-side' }, h('h2', {}, screen.trayLabel), h('div', { class: 'm7-tp-tray', role: 'group', 'aria-label': screen.trayLabel }, chips.map((c) => c.b)),
-          h('div', { class: 'm7-tp-act' }, check), h('div', { class: 'w-float m7-tp-fb' }, zones.band)))] });
+          h('div', { class: 'w-float m7-tp-fb' }, zones.band)))], extra: h('div', { class: 'w-check-dock' }, check) });
     zones.setHintVisible?.(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
     sync();
