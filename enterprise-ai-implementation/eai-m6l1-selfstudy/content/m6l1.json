@@ -26,6 +26,7 @@
    "B1",
    "B2",
    "B3",
+   "BP",
    "B4",
    "B5",
    "W3",
@@ -532,6 +533,7 @@
     "B1",
     "B2",
     "B3",
+    "BP",
     "B4",
     "B5"
    ],
@@ -849,12 +851,11 @@
     "place": "left-middle"
    },
    "presentation": true,
-   "eyebrow": "What you leave with",
    "instruction": "By the end of today you can",
    "deliverable": {
-    "label": "You leave with",
+    "label": "Your card",
     "icon": "write",
-    "text": "An approval card for your own agent. You prepare it, and an authorized person decides."
+    "text": "You leave with an approval card for your own agent. You prepare it, and an authorized person decides."
    },
    "goals": [
     {
@@ -2285,6 +2286,53 @@
    },
    "sources": [
     "M6 L1 deck slides 15, 25"
+   ]
+  },
+  {
+   "id": "BP",
+   "chapter": "ch2",
+   "template": "podcastStage",
+   "step": {
+    "verb": "Watch",
+    "icon": "watch"
+   },
+   "coach": {
+    "kind": "idea",
+    "tip": "Press Play and watch to the end. The cards open while they talk."
+   },
+   "hint": "Press Play and watch to the end. The cards open while they talk.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "locked": "podcastStage",
+   "minutes": 3,
+   "instruction": "Watch: the call at 02:14",
+   "title": "The call at 02:14",
+   "photo": false,
+   "suspend": [
+    "heard to the end"
+   ],
+   "ground": {
+    "kind": "darkblur"
+   },
+   "media": {
+    "src": "assets/video/m6l1-podcast.mp4",
+    "poster": "assets/video/m6l1-podcast-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/m6l1-podcast.en.vtt"
+     }
+    ],
+    "cues": "assets/video/m6l1-podcast.cues.json",
+    "duration": 142.769
+   },
+   "sources": [
+    "M6 L1 deck slides 8, 10",
+    "planning/tools/podcast-data.mjs"
    ]
   },
   {

@@ -3,7 +3,7 @@
 //   on-screen words per screen view at most 45; every hint, feedback line and pause marker at most 25;
 //   the instruction line (h1), buttons and the memo's header label are excluded.
 // Pure functions over the content JSON: no DOM, no Node.
-import { stationLine } from '../util.js?v=80c75bef';
+import { stationLine } from '../util.js?v=4cdf5bb5';
 export const MAX_SCREEN_WORDS = 45, MAX_FEEDBACK_WORDS = 25;
 // FX4 (Dor's pilot, 5 Nov 2026): a practice screen (anything the learner answers or fills in) has at most
 // 35 words, its answer options NOT counted (choice labels and their lines, cards to sort, labels and flags
@@ -174,7 +174,7 @@ export function screenViews(s, content, { options = true } = {}) {
     // the open lesson's panel shows its own line only (its title already sits on the open tab)
     const stations = s.stations.flatMap((x) => [x.kicker, x.title, x.format]); // (kit 0.3.1: the format tag)
     // (kit 0.3.37: with the status word the kit writes before the text)
-    return s.stations.map((x, i) => { const l = stationLine(s.stations, i, content.ui.moduleMap); return [`${s.id} ${x.id} open`, [s.eyebrow, s.line, ...stations, content.ui.moduleMap.today, l.word, l.text]]; });
+    return s.stations.map((x, i) => { const l = stationLine(s.stations, i, content.ui.moduleMap); return [`${s.id} ${x.id} open`, [s.eyebrow, s.line, ...stations, content.ui.moduleMap.today, l.text]]; });
   }
   if (s.template === 'goals') return [[s.id, [s.eyebrow, s.deliverable.label, s.deliverable.text, ...s.goals.map((g) => g.label)]]];
   // v2 chapter opener: the line under the h1 and every stop (name and line)

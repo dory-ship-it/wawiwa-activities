@@ -25,10 +25,10 @@
 .w-main:has(.u) .w-head-action.w-head-action { position: relative; max-width: none; padding-left: 0; font: 700 22px/1.3 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; }
 .w-stage:is([data-ground="darkblur"], [data-ground="full"]) .w-main:has(.u):is([data-frame]) > .w-head :is(.w-head-action, .w-instruction) { color: var(--wl-white); }
 .u:focus { outline: 0; }
-.u-res { display: flex; align-items: center; justify-content: space-between; gap: 20px; box-sizing: border-box; min-height: 56px; margin-top: 16px; padding: 5px 6px 5px 20px; border-radius: 10px; border-left: 7px solid var(--wl-teal); background: var(--wl-white); box-shadow: var(--u-shadow); color: var(--wl-ink); font: 600 19px/1.3 var(--wl-font-ui); } .u-res[data-on="false"] { visibility: hidden; }
+.u-res { display: flex; align-items: center; gap: 13px; box-sizing: border-box; min-height: 56px; margin-top: 16px; padding: 5px 6px 5px 14px; border-radius: 16px; background: var(--wl-neutral-bg); color: var(--wl-ink); font: 500 18px/1.35 var(--wl-font-ui); } .u-res[data-on="false"] { visibility: hidden; } .u-res p { flex: 1 1 auto; } .u-res p b { font-weight: 800; } .u-res-i { flex: none; display: grid; color: var(--wl-grey-ink); }
 .u-res[data-k="count"] { min-height: 0; margin-top: 12px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--wl-text-2); font: 500 16px/1.3 var(--wl-font-ui); }
 .w-main:has(.u) .w-head-action.u-quiet { font-weight: 400; }
-.u-res[data-k="right"], .u-res[data-k="yes"] { background: var(--wl-correct-bg); border-color: var(--wl-teal-ink); } .u-res[data-k="right"] b { color: var(--wl-teal-ink); } .u-res[data-k="wrong"] { border-color: var(--wl-error); } .u-res[data-k="wrong"] b { color: var(--wl-error); } .u-res[data-k="no"] { border-color: var(--wl-navy); }
+.u-res[data-k="right"] .u-res-i { color: var(--wl-teal-ink); } .u-res[data-k="right"] b { color: var(--wl-correct-head); } .u-res:is([data-k="wrong"], [data-k="wrong2"]) .u-res-i { color: var(--wl-error); } .u-res[data-k="wrong"] b { color: var(--wl-error-head); }
 
 .w-stage[data-styles~="calm"] :is(.w-build, .w-build-line, .w-pulse-once) { animation: none !important; opacity: 1 !important; }
 
@@ -36,7 +36,6 @@
 @media (prefers-reduced-motion: reduce) { .u * { animation: none !important; } }
 
 /* the shared way of working, this lesson's own additions */
-.u-res[data-k="wrong2"] { border-color: var(--wl-error); background: var(--wl-error-bg); }
 .u-card { box-sizing: border-box; border-radius: 14px; background: var(--wl-white); box-shadow: var(--u-deep); }
 
 /* a scene of the screen's own: one size on every window, the dark of the room on both sides */

@@ -25,12 +25,12 @@
 //                    term in bold, its line after it) with a check or a cross mark.
 // Title, module map, goals and key idea are presentation screens (screen.presentation): the engine
 // marks them done on arrival, so Next never locks. All text comes from the content.
-import { h, stationLine } from '../util.js?v=80c75bef';
-import { glyph, icon } from '../icons.js?v=80c75bef';
-import { scaleOf } from '../ghost.js?v=80c75bef';
-import { letter } from '../tracking/index.js?v=80c75bef';
-import { layout, frame, sheet, glassKicker, arrowNav, splitFirst, buildUp } from './stage.js?v=80c75bef';
-import { figureCard, guessFlow } from './decision.js?v=80c75bef';
+import { h, stationLine } from '../util.js?v=4cdf5bb5';
+import { glyph, icon } from '../icons.js?v=4cdf5bb5';
+import { scaleOf } from '../ghost.js?v=4cdf5bb5';
+import { letter } from '../tracking/index.js?v=4cdf5bb5';
+import { layout, frame, sheet, glassKicker, arrowNav, splitFirst, buildUp } from './stage.js?v=4cdf5bb5';
+import { figureCard, guessFlow } from './decision.js?v=4cdf5bb5';
 
 /* ---------- title (O1) ---------- */
 export const title = {
@@ -58,12 +58,12 @@ export const title = {
 // (five stations, 16.8cqw and 16cqw at 1280); more stations share the card's width (1075.2), 11.04 apart at their edges.
 const PITCH_MAX = 215.04, STATION_MAX = 204.8, CARD_W = 1075.2, STATION_GAP = 11.04;
 export const mapGeometry = (n) => {
-  // kit 0.3.38 (Noy, 29 Dec 2026): two to four stations spread along the whole line too; they stood close together in the middle
-  if (n > 1 && n < 5) return { pitch: (CARD_W - STATION_MAX) / (n - 1), station: STATION_MAX, list: CARD_W, card: CARD_W };
+  // kit 0.3.46 (Noy, 30 Dec 2026): two to four stations stand as far apart as five do, so the axis is shorter, in the middle
+  // (0.3.38 spread them along the whole line: too far apart). The card under them keeps its full width in every lesson.
   const pitch = Math.min(PITCH_MAX, (CARD_W + STATION_GAP) / Math.max(1, n));
   const station = Math.min(STATION_MAX, pitch - STATION_GAP);
   const list = (n - 1) * pitch + station;
-  return { pitch, station, list, card: Math.min(CARD_W, list + 10.24) };
+  return { pitch, station, list, card: n < 5 ? CARD_W : Math.min(CARD_W, list + 10.24) };
 };
 export const moduleMap = {
   mount(ctx) {
@@ -77,8 +77,8 @@ export const moduleMap = {
     const panelText = h('p', { class: 'w-map-panel-text' });
     const panel = h('section', { class: 'w-map-panel', id: panelId, role: 'tabpanel', tabindex: '0' }, caret, panelText);
 
-    // kit 0.3.37: the status word (Done, Today, Next, Later) comes from the station's status and place, in the text and for a
-    // screen reader alike
+    // kit 0.3.46 (Noy, 30 Dec 2026): the open line has no status word (Done, Today, Next, Later), the discs show it; a screen
+    // reader still hears it with the station. A word written in the lesson's own text ("Next: ...") is taken off (stationLine)
     const lines = stations.map((st, i) => stationLine(stations, i, mm));
     const srStatus = (st, i) => (['next', 'later'].includes(lines[i].key) ? lines[i].word.toLowerCase() + ', ' + mm.status.next : mm.status[st.status] || mm.status.next);
     const tabs = stations.map((st, i) => {
@@ -114,8 +114,8 @@ export const moduleMap = {
       const st = stations[i];
       panel.setAttribute('aria-labelledby', tabs[i].tab.id);
       panel.dataset.station = st.id;
-      panelText.replaceChildren(...(lines[i].word ? [h('b', { class: 'w-map-word' }, lines[i].word + '.'), ' '] : []), lines[i].text);
-      // the caret sits under the open station (the card is up to 10.24 px wider than the line of stations, centred)
+      panelText.textContent = lines[i].text;
+      // the caret sits under the open station (the card is wider than the line of stations, both centred)
       caret.style.left = centre(i) + (G.card - G.list) / 2 - 11.52 + 'px';
       if (focus) tabs[i].tab.focus();
     }

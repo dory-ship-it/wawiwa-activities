@@ -63,3 +63,8 @@ Lesson: "Testing Checklists, Evaluation Workflows & Governance Models". One less
 
 ## Round 1 of Noy's notes (29 Dec 2026)
 A5: a photo per report. B1: photos instead of icons. E3: the agent's file with a photo and the decision as a stamp. E6: a Send back button on every line, four places that fill, the committee's photo. Photos: PHOTOS-ROUND-1.md. Coach note of E6 follows the new action.
+
+## Round 3 (30 Dec 2026)
+- Kit 0.3.46. O4 without the small line above the heading; the deliverable line starts with "You leave with". The strip under the practice (templates/m6l1.js, say()) has the kit's one feedback look: grey card, round icon.
+- The podcast BP is in, on the kit's podcastStage (big, then the film at the right and the cards at the left, then big). Noy saw the whole film and approved it on 30 Dec 2026. No credits were needed: lines 12 to 18 come from the first full recording of 28 Dec (same voices and words), without the two old names (film-work/eai-m6l1/podcast/work/join-take2.ps1).
+- Left: the Push, then ask the live coach on BP; "done" in the hub on Noy's yes (she said on 30 Dec that it can be done once the student agent ran; it ran on 28 Dec); Blossom with the module.
