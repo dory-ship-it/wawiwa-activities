@@ -4,11 +4,11 @@
 // Content: families [{ name, items [n] }], tiles [{ n, icon, title, wish, back, feedback, correct }], scene { by, promoted, text, img,
 // button, site, home, formTitle, fields [], send, inside, job, apply, social [] }, wishTitle, namesTitle, nameLabel, result, empty,
 // counts, toQuestion, question, questionLead, ask { site, title, fields [], send }, verdictWrong, needLabel, tracking. Look: l8-ob.
-import { h } from '../src/util.js?v=17b0e9d4';
-import { icon, glyph } from '../src/icons.js?v=17b0e9d4';
-import { checkButton } from '../src/templates/decision.js?v=17b0e9d4';
-import { stage8 } from './stage8.js?v=17b0e9d4';
-import { spot } from './hand.js?v=17b0e9d4';
+import { h } from '../src/util.js?v=5df64289';
+import { icon, glyph } from '../src/icons.js?v=5df64289';
+import { checkButton } from '../src/templates/decision.js?v=5df64289';
+import { stage8 } from './stage8.js?v=5df64289';
+import { spot } from './hand.js?v=5df64289';
 
 export const objectiveLab = {
   mount(ctx) {
@@ -40,7 +40,7 @@ export const objectiveLab = {
       count.hidden = false; count.replaceChildren(h('span', {}, h('b', {}, screen.counts), ' ', t.back), ...(seen.size === T.length ? [go] : []));
     }
     function question() {
-      asking = true; listTitle.textContent = screen.namesTitle;
+      asking = true; const how = document.querySelector('.w-main .w-showme'); if (how) how.hidden = true; listTitle.textContent = screen.namesTitle;
       T.forEach((t) => { const b = btns[t.n]; b.setAttribute('aria-pressed', 'false'); delete b.dataset.seen; b.dataset.ask = 'true'; b.querySelector('b').textContent = t.title; b.lastChild.replaceChildren(); });
       s.title(screen.question); s.say(screen.questionLead);
       name.hidden = true; count.hidden = true; flow.dataset.ask = 'true'; flow.replaceChildren(page('case', screen.ask.site, screen.ask.title, screen.ask.fields, screen.ask.send));

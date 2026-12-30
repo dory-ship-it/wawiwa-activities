@@ -2,7 +2,7 @@
 // kit's decision with a people figure, and one thing more: choosing an answer, before Check, lights the people that the ad then reaches,
 // one after another. After Check the kit's own picture of the answer takes over.
 // Content: as decision, variant figure (people), and options [{ lit (how many), look (the line under the picture) }]. Look: lesson.css, l8-cp.
-import { decision } from '../src/templates/decision.js?v=17b0e9d4';
+import { decision } from '../src/templates/decision.js?v=5df64289';
 
 export const crowdPick = {
   ...decision,

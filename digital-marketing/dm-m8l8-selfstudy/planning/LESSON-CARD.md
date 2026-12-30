@@ -30,8 +30,8 @@ Written by tools/lesson-card.mjs (2026-12-29); the next lesson reads this card i
   - C3 filterFall: How many filters are too many?
   - C4 goneCard: Which of these audiences is gone today?
   - WB2 workbookStop: Workbook time · Part 2 of 4
-  - C7 draftCheck: Check your seven audiences
   - C5 slippedIn: Who slipped in?
+  - C7 draftCheck: Check your seven audiences
   - C6 decision.rounds: What do you do with this forecast? [scored 4]
 - **The formats** (photo w4.jpg)
   - W4 opener: The formats

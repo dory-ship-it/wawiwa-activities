@@ -33,8 +33,8 @@
       "C3",
       "C4",
       "WB2",
-      "C7",
       "C5",
+      "C7",
       "C6",
       "W4",
       "D1",
@@ -501,8 +501,8 @@
         "C3",
         "C4",
         "WB2",
-        "C7",
         "C5",
+        "C7",
         "C6"
       ],
       "inSlice": true,
@@ -1591,29 +1591,29 @@
             {
               "id": "name",
               "label": "Account name",
-              "x": 14,
-              "y": 26,
-              "w": 82,
-              "h": 11,
+              "x": 13.2,
+              "y": 21.4,
+              "w": 83.8,
+              "h": 15.2,
               "line": "This is only a name. Look for the currency."
             },
             {
               "id": "currency",
               "label": "Currency",
-              "x": 14,
-              "y": 43,
-              "w": 45,
-              "h": 12,
+              "x": 13.2,
+              "y": 39,
+              "w": 46.4,
+              "h": 15.2,
               "line": "Choose it carefully: every bill and report will use it.",
               "ok": true
             },
             {
               "id": "page",
               "label": "LinkedIn page",
-              "x": 14,
-              "y": 61,
-              "w": 82,
-              "h": 17,
+              "x": 13.2,
+              "y": 56.6,
+              "w": 83.8,
+              "h": 21.8,
               "line": "You need a page only before an ad runs. Look for the currency."
             },
             {
@@ -1910,7 +1910,7 @@
           "id": "b",
           "label": "The jobs of these people",
           "lit": 2,
-          "look": "By job: the ad reaches only people with that job.",
+          "look": "Checked by job: the ad would reach only these people.",
           "correct": true,
           "feedback": "Only a few people buy this tool. In your draft, choose Classic and set the audience yourself."
         },
@@ -2468,7 +2468,7 @@
       },
       "minutes": 1,
       "instruction": "Which of these audiences is gone today?",
-      "lead": "Four ways to start from people you already know. Click the one that is gone.",
+      "lead": "Four ways to start from a list of people. Click the one that is gone.",
       "ground": {
         "kind": "darkblur"
       },
@@ -2625,276 +2625,6 @@
       "coach": {
         "kind": "workbook",
         "tip": "After each one ask: who got in that should not? The game after this uses the same briefs.",
-        "tipDrafted": true
-      }
-    },
-    {
-      "id": "C7",
-      "chapter": "ch4",
-      "template": "draftCheck",
-      "tracking": [],
-      "notScored": true,
-      "scoreLine": false,
-      "ghost": {
-        "obvious": true
-      },
-      "step": {
-        "verb": "Compare",
-        "icon": "explore"
-      },
-      "minutes": 4,
-      "instruction": "Check your seven audiences",
-      "lead": "Open your draft beside this screen. Yours may look different, but the must has to be there.",
-      "ground": {
-        "kind": "darkblur"
-      },
-      "briefs": [
-        {
-          "name": "AI conference",
-          "brief": "Guests for a conference about AI",
-          "ask": "Do you ask for AI in the skills?",
-          "boxes": [
-            {
-              "name": "Location",
-              "values": [
-                "United States"
-              ]
-            },
-            {
-              "name": "Job title",
-              "values": [
-                "AI Engineer",
-                "Head of AI"
-              ]
-            },
-            {
-              "name": "Industry",
-              "values": [
-                "Tech"
-              ]
-            },
-            {
-              "name": "Skills",
-              "values": [
-                "AI"
-              ],
-              "must": true
-            }
-          ]
-        },
-        {
-          "name": "Workshops in Italy",
-          "brief": "Firms that must run a workshop by law",
-          "ask": "Did you leave out the small firms?",
-          "boxes": [
-            {
-              "name": "Location",
-              "values": [
-                "Italy"
-              ]
-            },
-            {
-              "name": "Job title",
-              "values": [
-                "Owner",
-                "HR Manager"
-              ]
-            },
-            {
-              "name": "Company size",
-              "values": [
-                "51 and above"
-              ],
-              "must": true
-            }
-          ]
-        },
-        {
-          "name": "PHP programmer",
-          "brief": "A programmer, but not from Apple",
-          "ask": "Did you leave out Apple?",
-          "boxes": [
-            {
-              "name": "Location",
-              "values": [
-                "United States"
-              ]
-            },
-            {
-              "name": "Job title",
-              "values": [
-                "PHP Developer"
-              ]
-            },
-            {
-              "name": "Experience",
-              "values": [
-                "3 years or more"
-              ]
-            },
-            {
-              "name": "Company",
-              "values": [
-                "Apple"
-              ],
-              "not": true,
-              "must": true
-            }
-          ]
-        },
-        {
-          "name": "Real estate software",
-          "brief": "Salespeople who have to know Excel",
-          "ask": "Is Excel in a box of its own?",
-          "boxes": [
-            {
-              "name": "Job title",
-              "values": [
-                "Agent",
-                "Broker"
-              ]
-            },
-            {
-              "name": "Industry",
-              "values": [
-                "Real estate"
-              ]
-            },
-            {
-              "name": "Skills",
-              "values": [
-                "Excel"
-              ],
-              "must": true
-            }
-          ]
-        },
-        {
-          "name": "Encryption software",
-          "brief": "Smaller firms that worry about security",
-          "ask": "Did you ask for security, not only for a job?",
-          "boxes": [
-            {
-              "name": "Company size",
-              "values": [
-                "Up to 1,000"
-              ]
-            },
-            {
-              "name": "Job title",
-              "values": [
-                "IT Manager",
-                "CTO"
-              ]
-            },
-            {
-              "name": "Skills",
-              "values": [
-                "Data security"
-              ],
-              "must": true
-            }
-          ]
-        },
-        {
-          "name": "Online MBA",
-          "brief": "Managers in any industry",
-          "ask": "Did you let LinkedIn add similar people?",
-          "boxes": [
-            {
-              "name": "Location",
-              "values": [
-                "United States"
-              ]
-            },
-            {
-              "name": "Job title",
-              "values": [
-                "Manager",
-                "Team Lead"
-              ]
-            },
-            {
-              "name": "Audience expansion",
-              "values": [
-                "On"
-              ],
-              "must": true
-            }
-          ]
-        },
-        {
-          "name": "Career changers",
-          "brief": "Working people who want to move into tech",
-          "ask": "Do the years keep students out?",
-          "boxes": [
-            {
-              "name": "Location",
-              "values": [
-                "England"
-              ]
-            },
-            {
-              "name": "Job function",
-              "values": [
-                "HR",
-                "Sales"
-              ]
-            },
-            {
-              "name": "Experience",
-              "values": [
-                "3 to 5 years"
-              ],
-              "must": true
-            },
-            {
-              "name": "Job function",
-              "values": [
-                "IT"
-              ],
-              "not": true
-            }
-          ]
-        }
-      ],
-      "labels": {
-        "list": "The seven briefs",
-        "build": "One way to build it",
-        "must": "The must",
-        "and": "and",
-        "or": "or",
-        "not": "Exclude:",
-        "yes": "Yes, it is there",
-        "fix": "No, I will fix it",
-        "kept": "{n} of {all}",
-        "keptLine": "have the must in your draft",
-        "toFix": "Add the must to",
-        "allMusts": "The seven musts",
-        "endFix": "{n} drafts to fix",
-        "endOne": "One draft to fix",
-        "endAll": "All seven have the must",
-        "sayFix": "Add what is missing now, while the draft is open.",
-        "sayAll": "Nobody gets in without the one thing you need."
-      },
-      "keyLine": "Find the must in the brief, and give it a box.",
-      "needLabel": "Check all seven drafts",
-      "words": {
-        "max": 80,
-        "why": "One brief at a time beside the names of the seven"
-      },
-      "sources": [
-        "deck s29",
-        "deck s31",
-        "deck s33",
-        "deck s35",
-        "deck s39",
-        "deck s41",
-        "deck s43"
-      ],
-      "coach": {
-        "kind": "practice",
-        "tip": "Which word in the brief is a must? See if your draft gives it a box.",
         "tipDrafted": true
       }
     },
@@ -3731,6 +3461,283 @@
       "coach": {
         "kind": "practice",
         "tip": "Read the brief, then check each person against it, not against the boxes.",
+        "tipDrafted": true
+      }
+    },
+    {
+      "id": "C7",
+      "chapter": "ch4",
+      "template": "draftCheck",
+      "tracking": [],
+      "notScored": true,
+      "scoreLine": false,
+      "ghost": {
+        "obvious": true
+      },
+      "step": {
+        "verb": "Compare",
+        "icon": "explore"
+      },
+      "minutes": 4,
+      "instruction": "Check your seven audiences",
+      "lead": "Open your draft beside this screen. Yours may look different, but the must has to be there.",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "briefs": [
+        {
+          "name": "AI conference",
+          "brief": "Guests for a conference about AI",
+          "ask": "Do you ask for AI in the skills?",
+          "boxes": [
+            {
+              "name": "Location",
+              "values": [
+                "United States"
+              ]
+            },
+            {
+              "name": "Job title",
+              "values": [
+                "AI Engineer",
+                "Head of AI"
+              ]
+            },
+            {
+              "name": "Industry",
+              "values": [
+                "Tech"
+              ]
+            },
+            {
+              "name": "Skills",
+              "values": [
+                "AI"
+              ],
+              "must": true
+            }
+          ],
+          "forecast": "63,000"
+        },
+        {
+          "name": "Workshops in Italy",
+          "brief": "Firms that must run a workshop by law",
+          "ask": "Did you leave out the small firms?",
+          "boxes": [
+            {
+              "name": "Location",
+              "values": [
+                "Italy"
+              ]
+            },
+            {
+              "name": "Job title",
+              "values": [
+                "Owner",
+                "HR Manager"
+              ]
+            },
+            {
+              "name": "Company size",
+              "values": [
+                "51 and above"
+              ],
+              "must": true
+            }
+          ],
+          "forecast": "460,000"
+        },
+        {
+          "name": "PHP programmer",
+          "brief": "A programmer, but not from Apple",
+          "ask": "Did you leave out Apple?",
+          "boxes": [
+            {
+              "name": "Location",
+              "values": [
+                "United States"
+              ]
+            },
+            {
+              "name": "Job title",
+              "values": [
+                "PHP Developer"
+              ]
+            },
+            {
+              "name": "Experience",
+              "values": [
+                "3 years or more"
+              ]
+            },
+            {
+              "name": "Company",
+              "values": [
+                "Apple"
+              ],
+              "not": true,
+              "must": true
+            }
+          ],
+          "forecast": "3,900"
+        },
+        {
+          "name": "Real estate software",
+          "brief": "Salespeople who have to know Excel",
+          "ask": "Is Excel in a box of its own?",
+          "boxes": [
+            {
+              "name": "Job title",
+              "values": [
+                "Agent",
+                "Broker"
+              ]
+            },
+            {
+              "name": "Industry",
+              "values": [
+                "Real estate"
+              ]
+            },
+            {
+              "name": "Skills",
+              "values": [
+                "Excel"
+              ],
+              "must": true
+            }
+          ],
+          "forecast": "1,300,000"
+        },
+        {
+          "name": "Encryption software",
+          "brief": "Smaller firms that worry about security",
+          "ask": "Did you ask for security, not only for a job?",
+          "boxes": [
+            {
+              "name": "Company size",
+              "values": [
+                "Up to 1,000"
+              ]
+            },
+            {
+              "name": "Job title",
+              "values": [
+                "IT Manager",
+                "CTO"
+              ]
+            },
+            {
+              "name": "Skills",
+              "values": [
+                "Data security"
+              ],
+              "must": true
+            }
+          ],
+          "forecast": "520,000"
+        },
+        {
+          "name": "Online MBA",
+          "brief": "Managers in any industry, and more people like them",
+          "ask": "Did you let LinkedIn add similar people?",
+          "boxes": [
+            {
+              "name": "Location",
+              "values": [
+                "United States"
+              ]
+            },
+            {
+              "name": "Job title",
+              "values": [
+                "Manager",
+                "Team Lead"
+              ]
+            },
+            {
+              "name": "Audience expansion",
+              "values": [
+                "On"
+              ],
+              "must": true
+            }
+          ],
+          "forecast": "16,000,000"
+        },
+        {
+          "name": "Career changers",
+          "brief": "Working people who want to move into tech",
+          "ask": "Do the years keep students out?",
+          "boxes": [
+            {
+              "name": "Location",
+              "values": [
+                "England"
+              ]
+            },
+            {
+              "name": "Job function",
+              "values": [
+                "HR",
+                "Sales"
+              ]
+            },
+            {
+              "name": "Experience",
+              "values": [
+                "3 to 5 years"
+              ],
+              "must": true
+            },
+            {
+              "name": "Job function",
+              "values": [
+                "IT"
+              ],
+              "not": true
+            }
+          ],
+          "forecast": "300,000"
+        }
+      ],
+      "labels": {
+        "list": "The seven briefs",
+        "build": "One way to build it. LinkedIn’s forecast: about {n} people",
+        "must": "The must",
+        "and": "and",
+        "or": "or",
+        "not": "Exclude:",
+        "yes": "Yes, it is there",
+        "fix": "No, I will fix it",
+        "kept": "{n} of {all}",
+        "keptLine": "have the must in your draft",
+        "toFix": "Add the must to",
+        "allMusts": "The seven musts",
+        "endFix": "{n} drafts to fix",
+        "endOne": "One draft to fix",
+        "endAll": "All seven have the must",
+        "sayFix": "Add what is missing now, while the draft is open.",
+        "sayAll": "Every draft has the one setting that its brief needs."
+      },
+      "keyLine": "Find the must in the brief, and set it in your draft.",
+      "needLabel": "Check all seven drafts",
+      "words": {
+        "max": 80,
+        "why": "One brief at a time beside the names of the seven"
+      },
+      "sources": [
+        "deck s29",
+        "deck s31",
+        "deck s33",
+        "deck s35",
+        "deck s39",
+        "deck s41",
+        "deck s43"
+      ],
+      "coach": {
+        "kind": "practice",
+        "tip": "Which word in the brief is a must? See if your draft gives it a box.",
         "tipDrafted": true
       }
     },
@@ -4656,7 +4663,7 @@
           "id": "headline",
           "name": "Headline",
           "job": "It says what the offer is, in a few words.",
-          "tip": "Short and clear."
+          "tip": "Say what people get, not what the product has."
         },
         {
           "id": "description",
@@ -5272,7 +5279,7 @@
           "w": 900,
           "h": 400,
           "url": "Campaign Manager · Insight tag",
-          "task": "Your site already has Google Tag Manager, from Module 3. Which way do you choose?",
+          "task": "Your site already has Google Tag Manager, from Lesson 5. Which way do you choose?",
           "spots": [
             {
               "id": "self",
@@ -5366,7 +5373,7 @@
               "y": 48.8,
               "w": 48.4,
               "h": 20.8,
-              "line": "Paste it here. Choose the trigger All Pages, then save and submit.",
+              "line": "Paste it here. Choose the trigger All Pages and save. Preview shows if the tag works. Then submit.",
               "ok": true
             },
             {
@@ -5555,10 +5562,10 @@
         }
       ],
       "notThis": "Not this one",
-      "retry": "Green is right, a cross is wrong. Choose again in those fields.",
+      "retry": "A cross is wrong. Has anyone paid yet? Which part of the address is only on this page?",
       "final": {
-        "lead": "All four are right. On your own site, copy the real address of the page.",
-        "leadShown": "Green is right, a cross is what you chose. On your own site, copy the real address."
+        "lead": "Next, LinkedIn asks which campaigns use it, and how many days after a click count: 30 is usual.",
+        "leadShown": "Next, LinkedIn asks which campaigns use it, and how many days after a click count: 30 is usual."
       },
       "keyLine": "One page and one meaning of “lead”, on every platform.",
       "needLabel": "Fill all four fields first",
@@ -5576,7 +5583,7 @@
       ],
       "coach": {
         "kind": "practice",
-        "tip": "Ask what this page proves. Did the person buy, or only leave their details?",
+        "tip": "Did the person buy, or only leave their details? On your own site, copy the real address.",
         "tipDrafted": true
       }
     },

@@ -2,9 +2,9 @@
 // them is no longer offered. A wrong card says it still works; the right one is crossed out, and what replaced it comes in below.
 // Content: cards [{ id, name, text, line, gone, pic, faces [] }], labels { here, gone, again }, instead { title, items [{ name, text, faces }] },
 // titleDone, sayDone, keyLine, needLabel. Look: lesson.css, l8-gc. Not scored.
-import { h } from '../src/util.js?v=17b0e9d4';
-import { icon } from '../src/icons.js?v=17b0e9d4';
-import { stage8, key8 } from './stage8.js?v=17b0e9d4';
+import { h } from '../src/util.js?v=5df64289';
+import { icon } from '../src/icons.js?v=5df64289';
+import { stage8, key8 } from './stage8.js?v=5df64289';
 
 const face = (src) => h('img', { src, alt: '' });
 const line = () => h('i');
