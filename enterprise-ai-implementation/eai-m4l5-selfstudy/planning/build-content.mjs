@@ -1,3 +1,4 @@
+// NOT RUN ANY MORE (30 Dec 2026): content/m4l5.json is the source since the uniformity round; running this would undo it.
 // EAI M4 L5: writes content/m4l5.json, every word the learner sees. Run: node planning/build-content.mjs, then npm run stamp.
 // The kit's strings (ui) start from the sibling lesson M4 L4; this lesson's own words are below.
 // `lead` lines say one thing to do now (Noy, 27 Dec 2026): start with the exact action, name the exact thing.

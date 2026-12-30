@@ -2,11 +2,11 @@
 // One way for every interaction (Noy, 27 Dec 2026, "very intuitive"): guide() below. At every moment one line says what to
 // do now, one thing glows, and the strip at the foot says what happened and holds the one button that goes on.
 // Every word comes from content/m4l5.json. The product (the orders app) has its own look: Roboto, in the course colours.
-import { h, reducedMotion } from '../src/util.js?v=6d627c63';
-import { frame } from '../src/templates/stage.js?v=6d627c63';
-import { checkButton } from '../src/templates/decision.js?v=6d627c63';
-import { dragDrop } from '../src/drag.js?v=6d627c63';
-import { icon } from '../src/icons.js?v=6d627c63';
+import { h, reducedMotion } from '../src/util.js?v=2d0469a0';
+import { frame } from '../src/templates/stage.js?v=2d0469a0';
+import { checkButton } from '../src/templates/decision.js?v=2d0469a0';
+import { dragDrop } from '../src/drag.js?v=2d0469a0';
+import { icon, glyph } from '../src/icons.js?v=2d0469a0';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -52,13 +52,14 @@ function guide(ctx, body) {
   return {
     now(text, ...els) {
       const o = els.find((e) => e?.drag); dim(); lead(text, false); const on = els.filter((e) => e !== o).flat().filter(Boolean); if (ctx.revisit) return; on.forEach((e) => e.classList.add('u-live'));
-      if (o) show(on[0], o); else { if (hand && !first) { hand.cancel(); hand.button.remove(); hand = null; } if (first && on[0] && !reducedMotion()) show(on[0]); }
+      if (o) show(on[0], o); else { if (hand && !first) { hand.cancel(); hand.button.remove(); hand = null; } if (first && on[0] && !reducedMotion() && !ctx.screen.ghost?.obvious) show(on[0]); }
       first = false; ctx.need(ctx.screen.need);
     },
     say(text, kind = '', next = null) {
       strip.dataset.on = String(!!text); strip.dataset.k = kind;
-      const v = kind === 'right' ? ctx.ui.feedback.correctPrefix : kind === 'wrong' ? ctx.ui.feedback.wrongPrefix : '';
-      strip.replaceChildren(h('p', {}, v ? h('b', {}, `${v} `) : null, text || ''), next ? h('button', { type: 'button', class: 'u-btn u-main', dataset: { do: 'on' }, onclick: next[1] }, next[0]) : '');
+      // the kit's feedback: a grey card, its round icon, what it is in words. wrong: the right answer is on the screen; again: the learner chooses again
+      const F = ctx.ui.feedback, v = !text ? '' : kind === 'right' ? F.correctPrefix : kind === 'wrong' ? F.revealed : kind === 'again' ? F.wrongPrefix : '';
+      strip.replaceChildren(v ? h('span', { class: 'u-res-i' }, glyph(kind === 'right' ? 'g-ok-disc' : 'g-no-disc', { size: 28 })) : '', h('p', {}, v ? h('b', {}, `${v} `) : null, text || ''), next ? h('button', { type: 'button', class: 'u-btn u-on', dataset: { do: 'on' }, onclick: next[1] }, next[0]) : '');
       return $(strip, 'button');
     },
     end(text) { hand?.cancel(); hand?.button.remove(); hand = null; dim(); lead(text, true); first = false; finish(ctx); },
@@ -74,6 +75,8 @@ const ic = (name, size = 24, cls = '') => icon(name, { size, className: cls }).o
 const big = (name) => `<i class="u-big" aria-hidden="true">${ic(name, 52)}</i>`;
 const shot = (src, cls = '') => `<img class="u-shot ${cls}" src="${esc(src)}" alt="">`; // a photo of what this screen is about
 const vals = (ctx, l) => l.keys.map((k) => got(ctx, k)).filter((v) => v && v !== l.drop).join(l.join || ', ');
+// the words on a marked answer, as in the kit: the learner's own, and the right one
+const tagOf = (S, a, v, right) => (a == null || a === '' || (v !== a && v !== right) ? '' : `<em class="u-tag" data-k="${v === right ? 'right' : 'yours'}">${esc(v === right ? S.rightTag : S.yoursTag)}</em>`);
 const letter = (i) => String.fromCharCode(97 + i);
 // own: coming back shows the learner's own answer (kept in the flags), not the right one as if it were theirs
 const state = (ctx, init, end, own = false) => { const st = ctx.revisit ? { ...init, ...end, ...(own ? JSON.parse(JSON.stringify(ctx.flags.get('st') || {})) : {}), ...(own && 'i' in init ? { i: 0 } : {}) } : { ...init, ...(ctx.flags.get('st') || {}) }; return [st, () => { if (!ctx.revisit) ctx.flags.set('st', JSON.parse(JSON.stringify(st))); }]; };
@@ -112,7 +115,7 @@ export const beSystem = base((s) => [s.userTitle, s.steps, s.idle], (ctx) => {
   const right = (text) => { done = true; user(); rail(); $$(job, '.sy-opt').forEach((x) => x.setAttribute('aria-disabled', 'true')); const on = G.say(text, '', [S.next, () => go(k + 1)]); G.now(S.onLead, on); };
   acts(body, {
     save: () => go(2), refresh: () => go(7),
-    pick: (v, x) => { const o = S.jobs[k].options.find((y) => y.id === v); x.dataset.r = o.ok ? 'ok' : 'no'; if (o.ok) right(o.say); else G.say(o.say, 'no'); },
+    pick: (v, x) => { const o = S.jobs[k].options.find((y) => y.id === v); x.dataset.r = o.ok ? 'ok' : 'no'; if (o.ok) right(o.say); else G.say(o.say, 'again'); },
   });
   const jobs = {
     fields: (J) => { const v = { customer: [F.customer, F.v.customer], amount: [F.amount, F.v.amount], due: [F.due, F.v.bad] }; return el(`<div class="sy-opts">${J.options.map((o) => b('pick', o.id, `<small>${esc(v[o.id][0])}</small><b>${esc(v[o.id][1])}</b>`, 'sy-opt')).join('')}</div>`); },
@@ -123,7 +126,7 @@ export const beSystem = base((s) => [s.userTitle, s.steps, s.idle], (ctx) => {
       const tabs = J.tables.map((t) => el(`<div class="sy-table" data-id="${t.id}"><b>${esc(t.name)}</b>${table(t.cols, t.rows)}</div>`));
       const dd = dragDrop({ ui: ctx.ui, live, targets: J.tables.map((t, i) => ({ id: t.id, el: tabs[i], name: t.name })), nameOf: () => J.card, picked: ctx.ui.drag.pickedPlace, onDrop: (c, id) => {
         const t = J.tables.find((x) => x.id === id); if (done) return 'returned';
-        if (!t.ok) { G.say(t.say, 'no'); return 'returned'; }
+        if (!t.ok) { G.say(t.say, 'again'); return 'returned'; }
         $(tabs[J.tables.indexOf(t)], 'tbody').insertAdjacentHTML('beforeend', `<tr data-k="new">${t.row.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`);
         card.hidden = true; right(t.say); return 'placed';
       } });
@@ -154,7 +157,7 @@ function markN(ctx, { init, need, right, draw, G, feedback, answer, same = {} })
   }, feedback.why);
   const paint = (w = fin() ? (st.ok ? 'correct' : 'shown') : '', n = 0) => {
     draw(st, fin()); check.disabled = st.m.length !== need; check.hidden = fin();
-    if (w) G.say(fmt(feedback[w], { n }), w === 'correct' ? 'right' : w === 'shown' ? 'wrong' : 'no'); else G.say('');
+    if (w) G.say(fmt(feedback[w], { n }), w === 'correct' ? 'right' : w === 'shown' ? 'wrong' : 'again'); else G.say('');
   };
   const toggle = (id) => { if (fin()) return; st.m = st.m.includes(id) ? st.m.filter((x) => x !== id) : st.m.length < need ? [...st.m, id] : [...st.m.slice(1), id]; save(); paint(); };
   if (!ctx.revisit && st.n === 1 && !st.ok) queueMicrotask(() => ctx.secondTry()); // (back in the middle of the second try)
@@ -197,7 +200,7 @@ export const layerPick = base((s, { opt }) => [s.reports[0].text, opt(s.options.
   const paint = () => {
     const r = R[st.i], a = st.a[st.i];
     $(body, '.la-r').innerHTML = `<small>${esc(fmt(S.count, { n: st.i + 1, total: R.length }))}</small><p>${esc(r.text)}</p>`;
-    $(body, '.la-b').innerHTML = O.map((o) => b('p', o.id, `${ic({ ui: 'forms', logic: 'route', data: 'database', files: 'folder', host: 'cloud' }[o.id] || (o.all ? 'users' : 'route'), 30)}<b>${esc(o.label)}</b><span>${esc(o.sub)}</span>`, `la-o${o.all ? ' la-all' : ''}`, { off: !!a, r: !a ? '' : o.id === r.correct ? 'correct' : o.id === a ? 'wrong' : 'off' })).join('');
+    $(body, '.la-b').innerHTML = O.map((o) => b('p', o.id, `${ic({ ui: 'forms', logic: 'route', data: 'database', files: 'folder', host: 'cloud' }[o.id] || (o.all ? 'users' : 'route'), 30)}<b>${esc(o.label)}</b><span>${esc(o.sub)}</span>${tagOf(S, a, o.id, r.correct)}`, `la-o${o.all ? ' la-all' : ''}`, { off: !!a, r: !a ? '' : o.id === r.correct ? 'correct' : o.id === a ? 'wrong' : 'off' })).join('');
     if (!a) { G.say(''); G.now(S.lead, $(body, '.la-b')); return; }
     const last = st.i === R.length - 1, on = G.say(a === r.correct ? r.why : `${fmt(S.chose, { m: O.find((o) => o.id === a).label })} ${r.why}`, a === r.correct ? 'right' : 'wrong', last ? null : [S.next, () => { st.i += 1; save(); paint(); }]);
     if (last) G.end(S.done); else G.now(S.onLead, on);
@@ -248,7 +251,7 @@ export const typeColumns = base((s) => [s.cards.map((c) => c.name), s.types.map(
     $(body, '.ty-c').innerHTML = fin ? '' : S.types.map((t) => b('t', t.id, esc(t.label), 'ty-b', { off: now < 0 || st.a.includes(t.id) })).join('');
     check.hidden = fin; check.disabled = now >= 0;
     if (fin) { G.say(S.feedback[w || (st.ok ? 'correct' : 'shown')], st.ok ? 'right' : 'wrong'); G.end(S.done); return; }
-    G.say(w === 'retry' ? fmt(S.feedback.retry, { n: hit }) : '', w === 'retry' ? 'no' : '');
+    G.say(w === 'retry' ? fmt(S.feedback.retry, { n: hit }) : '', w === 'retry' ? 'again' : '');
     if (now >= 0) G.now(fmt(S.lead, { c: C[now].name }), $(body, '.ty-c')); else G.now(st.n ? S.lastTry : S.checkLead);
   }
   const liveCell = (c, i) => (i === 0 || i === 4 ? `<span class="ty-a">${i ? '' : LINK}${esc(c)}</span>` : i === 3 ? `<span class="ty-k" data-on="${c === 'yes'}">${c === 'yes' ? TICK : ''}</span><span class="w-sr-only">${esc(c)}</span>` : i === 2 && c.includes('|') ? `${esc(c.split('|')[0])}<em>${esc(c.split('|')[1])}</em>` : esc(c));
@@ -267,7 +270,7 @@ export const tieThreads = base((s) => [s.pairs[0].left, s.pairs[0].right.map((r)
     const L = p.left.map((t, i) => el(`<div class="ti-n" data-x="${i}"><span>${ic(['person', 'map-pin', 'person'][st.i], 34)}${esc(t)}</span><i class="ti-o" data-on="${st.t.some((k) => k.endsWith(`.${i}`))}"></i></div>`));
     const dd = dragDrop({ ui: ctx.ui, live: $(body, '.ti-live'), targets: L.map((e, i) => ({ id: String(i), el: e, name: p.left[i] })), nameOf: (c) => c.dataset.n, picked: ctx.ui.drag.pickedPlace, onDrop: (c, id) => {
       const k = `${c.dataset.i}.${id}`; if (st.t.includes(k)) return 'returned';
-      if (!need.includes(k)) { G.say(fmt(S.no, { a: c.dataset.n, b: p.left[+id] }), 'no'); return 'returned'; }
+      if (!need.includes(k)) { G.say(fmt(S.no, { a: c.dataset.n, b: p.left[+id] }), 'again'); return 'returned'; }
       st.t.push(k); save(); setTimeout(() => paint(k), 0); return 'returned';
     } });
     const done = (r, i) => r.to.every((x) => st.t.includes(`${i}.${x}`));
@@ -501,7 +504,7 @@ export const twoDash = base((s, { opt }) => [s.asks[0].ask, opt(s.tools[0].menu)
     const r = R[st.i], a = st.a[st.i], t = S.tools[r.tool]; ctx.scoreOf(r.trackingId || null); // (only the second tool's questions are scored)
     $(body, '.da-q').innerHTML = `<small>${esc(fmt(S.count, { n: st.i + 1, total: R.length }))}</small><b>${esc(r.ask)}</b>`;
     $(body, '.da-w').dataset.tool = String(r.tool);
-    $(body, '.da-w').innerHTML = `<header><b>${esc(t.name)}</b></header><nav aria-label="${esc(t.name)}">${t.menu.map((m) => b('p', m, `${t.icons ? ic(t.icons[t.menu.indexOf(m)], 26) : ''}${esc(m)}`, 'da-m', { off: !!a, r: !a ? '' : m === r.right ? 'correct' : m === a ? 'wrong' : 'off' })).join('')}</nav><div class="da-c">${a ? `<b>${esc(r.right)}</b>${r.lines.map((l) => `<code>${esc(l)}</code>`).join('')}` : `<p>${big('search')}${esc(S.closed)}</p>`}</div>`;
+    $(body, '.da-w').innerHTML = `<header><b>${esc(t.name)}</b></header><nav aria-label="${esc(t.name)}">${t.menu.map((m) => b('p', m, `${t.icons ? ic(t.icons[t.menu.indexOf(m)], 26) : ''}${esc(m)}${tagOf(S, a, m, r.right)}`, 'da-m', { off: !!a, r: !a ? '' : m === r.right ? 'correct' : m === a ? 'wrong' : 'off' })).join('')}</nav><div class="da-c">${a ? `<b>${esc(r.right)}</b>${r.lines.map((l) => `<code>${esc(l)}</code>`).join('')}` : `<p>${big('search')}${esc(S.closed)}</p>`}</div>`;
     if (!a) { G.say(''); G.now(r.lead || S.lead, $(body, 'nav')); return; }
     const last = st.i === R.length - 1, on = G.say(a === r.right ? r.why : `${fmt(S.chose, { m: a })} ${r.why}`, a === r.right ? 'right' : 'wrong', last ? null : [r.next || S.next, () => { st.i += 1; save(); paint(); }]);
     if (last) G.end(S.done); else G.now(S.onLead, on);
@@ -533,7 +536,7 @@ export const weekPick = base((s) => [s.lines.map((l) => l.name), s.week], (ctx) 
   const body = el(`<div class="u u-week"><div class="we-c"><svg viewBox="0 0 860 320" role="img" aria-label="${esc(S.alt)}"><path class="we-base" d="M40 270H744"/>${S.lines.map((l, k) => `<polyline data-l="${k}" points="${l.v.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>${l.v.map((v, i) => `<circle data-l="${k}" cx="${x(i)}" cy="${y(v)}" r="6"/>`).join('')}<text data-l="${k}" x="${x(n - 1) + 18}" y="${y(l.v[n - 1]) + 6}">${esc(l.name)}</text>`).join('')}${S.lines[0].v.map((_, i) => `<text class="we-n" x="${x(i)}" y="300">${i + 1}</text>`).join('')}<text class="we-n" x="${x(n - 1) + 52}" y="300">${esc(S.weeksName)}</text></svg><div class="we-b"></div></div><aside class="we-a"></aside></div>`);
   stage(ctx, 'weekPick', body); const G = guide(ctx, body);
   const paint = () => {
-    const a = st.a; $(body, '.we-b').innerHTML = S.lines[0].v.map((_, i) => b('w', i + 1, '', 'we-w', { off: a != null, r: a == null ? '' : i + 1 === S.right ? 'correct' : i + 1 === a ? 'wrong' : 'off', label: `${S.week} ${i + 1}: ${S.lines.map((l) => `${l.name} ${l.v[i]}`).join(', ')}` })).join('');
+    const a = st.a; $(body, '.we-b').innerHTML = S.lines[0].v.map((_, i) => b('w', i + 1, tagOf(S, a, i + 1, S.right), 'we-w', { off: a != null, r: a == null ? '' : i + 1 === S.right ? 'correct' : i + 1 === a ? 'wrong' : 'off', label: `${S.week} ${i + 1}: ${S.lines.map((l) => `${l.name} ${l.v[i]}`).join(', ')}` })).join('');
     $(body, '.we-a').innerHTML = a == null ? `<b>${esc(S.howTitle)}</b>${S.how.map((t) => `<p>${esc(t)}</p>`).join('')}` : `<b>${esc(S.whyTitle)}</b>${S.whys.map((t) => `<p>${esc(t)}</p>`).join('')}`;
     if (a == null) { G.now(S.lead, $(body, '.we-c')); return; } G.say(a === S.right ? S.yes : `${fmt(S.chose, { m: a })} ${S.no}`, a === S.right ? 'right' : 'wrong'); G.end(S.done);
   };
@@ -653,7 +656,7 @@ export const logCase = base((s, { opt }) => [s.said, s.tabs, s.log.map((l) => l.
   const pinLine = (i) => { if (fin() || now < 0) return; const was = st.pin.indexOf(i); if (was >= 0) st.pin[was] = null; st.pin[now] = i; now = st.pin.findIndex((x) => x == null); save(); paint(); };
   const answer = (o, i) => { if (st.a || !st.seen) return; st.a = o.id; save(); ctx.answer({ trackingId: S.tracking[1].id, response: String.fromCharCode(97 + i), result: o.correct ? 'correct' : 'wrong' }); paint(); };
   function paint(what = '', hit = 0) {
-    body.dataset.two = String(st.two); ctx.scoreOf(S.tracking[st.two ? 1 : 0].id); // (the pins, then the question)
+    body.dataset.two = String(st.two); ctx.scoreOf(st.two ? null : S.tracking[0].id); // (the pins, two Checks; the question after them has one try, and the kit's line has one number a screen)
     $(body, '.lc-tabs').replaceChildren(...S.tabs.map((t, i) => h('button', { type: 'button', 'aria-pressed': String(i === tab), 'aria-disabled': String(i === 1 && !st.two), dataset: { i: String(i) }, onclick: () => { if (i === 1 && !st.two) return; tab = i; if (i === 1) { st.seen = true; save(); } paint(); } }, t)));
     if (tab === 1) $(body, '.lc-in').innerHTML = table(S.dataCols, S.data.map((r) => r.map((c, i) => (c ? c : { html: `<mark>${esc(S.empty)}</mark>` }))), 'lc-data');
     else $(body, '.lc-in').replaceChildren(h('div', { class: 'lc-log' }, S.log.map((l, i) => { const at = st.pin.indexOf(i), b = el(`<button type="button" class="lc-line" data-i="${i}" data-pin="${at >= 0}" aria-pressed="${at >= 0}" aria-disabled="${fin()}"><code>${esc(l[0])}</code><span>${esc(l[1])}</span><em data-s="${l[2]}">${esc(l[2])}</em></button>`); b.addEventListener('click', () => pinLine(i)); return b; })));
@@ -663,7 +666,7 @@ export const logCase = base((s, { opt }) => [s.said, s.tabs, s.log.map((l) => l.
     if (st.a) { const o = S.verdicts.find((x) => x.id === st.a); G.say(o.why, o.correct ? 'right' : 'wrong'); G.end(S.keyLine); return; }
     if (st.two) { G.say(''); if (st.seen) G.now(S.verdictLead, $(body, '.lc-qs')); else G.now(S.leadData, $(body, '.lc-tabs [data-i="1"]')); return; }
     if (F) { const w = st.ok ? 'correct' : 'shown'; G.now(S.moreLead, G.say(S.feedback[w], st.ok ? 'right' : 'wrong', [S.toData, () => { st.two = true; save(); paint(); }])); return; }
-    G.say(what === 'retry' ? fmt(S.feedback.retry, { n: hit }) : '', what === 'retry' ? 'no' : '');
+    G.say(what === 'retry' ? fmt(S.feedback.retry, { n: hit }) : '', what === 'retry' ? 'again' : '');
     if (now < 0) G.now(st.checks ? S.lastTry : S.checkLead); else G.now(fmt(S.lead, { n: now + 1 }), $(body, '.lc-log'));
   }
   paint();

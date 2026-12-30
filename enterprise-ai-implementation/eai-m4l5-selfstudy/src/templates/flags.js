@@ -21,11 +21,11 @@
 //   matching (line)  the flag's one-character code and its step ("s.1,e.5"), SCORM 1.2 matching
 // screen.mode "instant" (0.1.0): every drop judged at once, a flag wrong twice moved to a right place; tracking
 // each flag's FIRST drop, one retry with the final places.
-import { h, fmt, reducedMotion } from '../util.js?v=6d627c63';
-import { glyph, icon } from '../icons.js?v=6d627c63';
-import { frame } from './stage.js?v=6d627c63';
-import { dragDrop } from '../drag.js?v=6d627c63';
-import { checkButton } from './decision.js?v=6d627c63'; // (kit 0.2.0: Check is back, the two-check flow)
+import { h, fmt, reducedMotion } from '../util.js?v=2d0469a0';
+import { glyph, icon } from '../icons.js?v=2d0469a0';
+import { frame } from './stage.js?v=2d0469a0';
+import { dragDrop } from '../drag.js?v=2d0469a0';
+import { checkButton } from './decision.js?v=2d0469a0'; // (kit 0.2.0: Check is back, the two-check flow)
 
 export const flags = {
   mount(ctx) {
@@ -224,7 +224,9 @@ export const flags = {
         // Focus on the first free place (the feedback strip, a live region, says what to do)
         wrong.forEach((x) => unplace(x));
         aim(pick[wrong[0].id]);
-        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
+        // (kit 0.3.36: on the map a card is clicked, nothing "goes back": the screen says it in its own wrongBack)
+        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.wrongBack || ui.feedback.wrongBack });
+        ctx.secondTry?.();
         sync();
         targets.find((t) => !t.el.inert && !t.el.dataset.placed)?.el.focus({ preventScroll: true });
         return;

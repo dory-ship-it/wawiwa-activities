@@ -25,6 +25,7 @@ const DASH = ['Data', 'Logs', 'Functions', 'Files', 'Import and export', 'Backup
 const cards = (n) => times(n, () => ['.ca-c', '.ca-d']), page = (id, list) => list.map(([s, f]) => [id, s, f]);
 export const STATES = [
   ...['O1', 'O2'].map((id) => [id, 'arrival', arrive]),
+  ...page('O4', [['arrival', arrive]]),
   ...page('O3', [['arrival', arrive], ['all', clicks(d('a', '0|yes'), d('a', '1|no'), d('a', '2|no'), d('a', '3|no'))]]),
   ['W1', 'arrival', arrive],
   ...page('A1', [['arrival', arrive], ['step 2', clicks(...S2)], ['step 2 wrong', clicks(...S2, d('pick', 'amount'))], ['step 2 right', clicks(...S2, d('pick', 'due'))], ['step 3', clicks(...S3)], ['step 4', clicks(...S4)], ['step 4 right', clicks(...S4, '.sy-ticket', '.sy-table[data-id="orders"]')], ['step 5', clicks(...S5)], ['step 6', clicks(...S6)], ['end', clicks(...S6, d('refresh'))]]),

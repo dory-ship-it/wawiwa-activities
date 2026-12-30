@@ -15,6 +15,7 @@
    "O1",
    "O2",
    "O3",
+   "O4",
    "W1",
    "A1",
    "A2",
@@ -489,7 +490,8 @@
    "screens": [
     "O1",
     "O2",
-    "O3"
+    "O3",
+    "O4"
    ],
    "inSlice": true,
    "pauseMarker": null
@@ -497,7 +499,7 @@
   {
    "id": "ch1",
    "n": 1,
-   "title": "One click",
+   "title": "What happens after a click",
    "photo": {
     "src": "assets/img/ch1.jpg",
     "position": "80% 50%",
@@ -520,7 +522,7 @@
   {
    "id": "ch2",
    "n": 2,
-   "title": "What it knows",
+   "title": "How an app keeps data",
    "photo": {
     "src": "assets/img/ch2.jpg",
     "position": "80% 50%",
@@ -544,7 +546,7 @@
   {
    "id": "ch3",
    "n": 3,
-   "title": "Rules and truth",
+   "title": "Rules nobody wrote",
    "photo": {
     "src": "assets/img/ch3.jpg",
     "position": "80% 50%",
@@ -588,7 +590,7 @@
   {
    "id": "ch5",
    "n": 5,
-   "title": "Evidence",
+   "title": "Read the log",
    "photo": {
     "src": "assets/img/ch5.jpg",
     "position": "80% 50%",
@@ -610,7 +612,7 @@
   {
    "id": "ch6",
    "n": 6,
-   "title": "Your system sheet",
+   "title": "Your system, on one page",
    "photo": {
     "src": "assets/img/ch6.jpg",
     "position": "80% 50%",
@@ -789,17 +791,11 @@
    },
    "hint": "Open a lesson to see what it adds.",
    "tracking": [],
-   "ghost": {
-    "type": "tabs",
-    "target": "l6",
-    "delay": 1200
-   },
    "ground": {
     "kind": "dots"
    },
    "photo": false,
    "presentation": true,
-   "eyebrow": "Where you are",
    "instruction": "Today you look under your app",
    "line": "Click a lesson to see what it adds.",
    "cue": false,
@@ -813,14 +809,14 @@
      "n": "01",
      "kicker": "The ground",
      "status": "done",
-     "text": "Done: what Vibe Coding is, and the four stages from need to tested version."
+     "text": "What Vibe Coding is, and the four stages from need to tested version."
     },
     {
      "id": "l2",
      "n": "02",
      "kicker": "The first app",
      "status": "done",
-     "text": "Done: the request tracker, built from a finished brief, tested and published."
+     "text": "The request tracker, built from a finished brief, tested and published."
     },
     {
      "id": "l3",
@@ -828,7 +824,7 @@
      "kicker": "Specification",
      "status": "done",
      "format": "Self-study",
-     "text": "Done: one page that says what to build, and how you will check it."
+     "text": "One page that says what to build, and how you will check it."
     },
     {
      "id": "l4",
@@ -836,7 +832,7 @@
      "kicker": "UX and UI",
      "status": "done",
      "format": "Self-study",
-     "text": "Done: what slows your colleagues down, and what to fix first."
+     "text": "What slows your colleagues down, and what to fix first."
     },
     {
      "id": "l5",
@@ -845,21 +841,21 @@
      "status": "today",
      "open": true,
      "format": "Self-study",
-     "text": "Today: what your app knows, its rules, and how to find what went wrong."
+     "text": "What your app knows, its rules, and how to find what went wrong."
     },
     {
      "id": "l6",
      "n": "06",
      "kicker": "Connections",
      "status": "next",
-     "text": "Next: your system starts to talk to other systems."
+     "text": "Your system starts to talk to other systems."
     },
     {
      "id": "l7",
      "n": "07",
      "kicker": "Permissions",
      "status": "next",
-     "text": "Later: who may come in, and what each person may do."
+     "text": "Who may come in, and what each person may do."
     }
    ],
    "sources": [
@@ -872,7 +868,7 @@
    "chapter": "ch0",
    "template": "fourHonest",
    "step": {
-    "verb": "Reflect",
+    "verb": "Review",
     "icon": "lightbulb"
    },
    "coach": {
@@ -915,8 +911,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -977,6 +972,64 @@
    ]
   },
   {
+   "id": "O4",
+   "chapter": "ch0",
+   "template": "goals",
+   "step": {
+    "verb": "Read",
+    "icon": "learn"
+   },
+   "presentation": true,
+   "coach": {
+    "kind": "idea",
+    "tip": "Open each point to see what you will be able to do."
+   },
+   "hint": "Open each point to see what you will be able to do.",
+   "tracking": [],
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "instruction": "By the end of today you can",
+   "goals": [
+    {
+     "id": "data",
+     "label": "The data",
+     "text": "Name what your app keeps, and what the tool decided for you."
+    },
+    {
+     "id": "rules",
+     "label": "The rules",
+     "text": "Say where a rule runs, and why a rule on the screen alone is not enough."
+    },
+    {
+     "id": "log",
+     "label": "The log",
+     "text": "Say what happened from a log, not from a guess."
+    },
+    {
+     "id": "repair",
+     "label": "The repair",
+     "text": "Ask for a repair, with the evidence."
+    }
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "deliverable": {
+    "label": "You leave with",
+    "icon": "write",
+    "text": "You leave with your own system sheet. It describes the system, not only its screens."
+   },
+   "sources": [
+    "M4 L5 deck slide 3: the three abilities and \"By the end you will have audited a system you built, as a system rather than as a set of screens\""
+   ],
+   "styles": [
+    "four-goals"
+   ]
+  },
+  {
    "id": "W1",
    "chapter": "ch1",
    "template": "opener",
@@ -991,7 +1044,7 @@
    "hint": "The user sees one click. Six things happen behind it.",
    "tracking": [],
    "presentation": true,
-   "instruction": "One click",
+   "instruction": "What happens after a click",
    "number": "2",
    "lead": "The user sees one click. Six things happen behind it.",
    "points": [],
@@ -1015,7 +1068,7 @@
    "chapter": "ch1",
    "template": "beSystem",
    "step": {
-    "verb": "Practice",
+    "verb": "Try",
     "icon": "hand"
    },
    "coach": {
@@ -1025,8 +1078,7 @@
    "hint": "Ask at every step: what would go wrong for the user if you skipped it?",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -1651,7 +1703,9 @@
       }
      ]
     }
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "W2",
@@ -1668,7 +1722,7 @@
    "hint": "A system is not its screens. It is what it knows, and the rules about it.",
    "tracking": [],
    "presentation": true,
-   "instruction": "What it knows",
+   "instruction": "How an app keeps data",
    "number": "3",
    "lead": "A system is not its screens. It is what it knows, and the rules about it.",
    "points": [],
@@ -1692,8 +1746,8 @@
    "chapter": "ch2",
    "template": "cardsToTable",
    "step": {
-    "verb": "Build",
-    "icon": "wrench"
+    "verb": "Try",
+    "icon": "hand"
    },
    "coach": {
     "kind": "practice",
@@ -2142,8 +2196,7 @@
    "hint": "Two screens can look the same and hold different things.",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -2213,7 +2266,7 @@
    "chapter": "ch2",
    "template": "crudLife",
    "step": {
-    "verb": "Practice",
+    "verb": "Try",
     "icon": "hand"
    },
    "coach": {
@@ -2223,8 +2276,7 @@
    "hint": "Watch the table below after every click.",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -2306,8 +2358,8 @@
    "chapter": "ch2",
    "template": "drawSystem",
    "step": {
-    "verb": "Sketch",
-    "icon": "sketch"
+    "verb": "Write",
+    "icon": "write"
    },
    "coach": {
     "kind": "own",
@@ -2493,7 +2545,7 @@
       "An extra column",
       "An extra screen"
      ],
-     "example": "A colour tag on every order"
+     "example": "A color tag on every order"
     }
    ],
    "need": "Finish your drawing",
@@ -2521,7 +2573,7 @@
    "hint": "It works. But is the information inside it right?",
    "tracking": [],
    "presentation": true,
-   "instruction": "Rules and truth",
+   "instruction": "Rules nobody wrote",
    "number": "4",
    "lead": "It works. But is the information inside it right?",
    "points": [],
@@ -2555,8 +2607,7 @@
    "hint": "Watch the second line. When does it change by itself?",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -2773,7 +2824,7 @@
    "chapter": "ch3",
    "template": "quietFaults",
    "step": {
-    "verb": "Practice",
+    "verb": "Try",
     "icon": "hand"
    },
    "coach": {
@@ -2783,8 +2834,7 @@
    "hint": "Read the lower table after every action, not the message.",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -2987,8 +3037,8 @@
    "template": "flagRows",
    "scoreTries": 2,
    "step": {
-    "verb": "Spot",
-    "icon": "search"
+    "verb": "Mark",
+    "icon": "flag"
    },
    "coach": {
     "kind": "practice",
@@ -3007,8 +3057,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -3144,14 +3193,14 @@
    },
    "coach": {
     "kind": "idea",
-    "tip": "Do not memorise where to click. Ask which question each area answers."
+    "tip": "Do not memorize where to click. Ask which question each area answers."
    },
-   "hint": "Do not memorise where to click. Ask which question each area answers.",
+   "hint": "Do not memorize where to click. Ask which question each area answers.",
    "tracking": [],
    "presentation": true,
    "instruction": "The dashboard",
    "number": "5",
-   "lead": "Do not memorise where to click. Ask which question each area answers.",
+   "lead": "Do not memorize where to click. Ask which question each area answers.",
    "points": [],
    "photo": {
     "src": "assets/img/ch4.jpg",
@@ -3483,7 +3532,9 @@
       }
      ]
     }
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "D2",
@@ -3701,7 +3752,9 @@
    "sources": [
     "M4 L5 deck slide 21",
     "The numbers: written for the lesson, approved in the plan"
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "D4",
@@ -3878,7 +3931,7 @@
    "hint": "Bring evidence and you get a repair. Bring frustration and you get a guess.",
    "tracking": [],
    "presentation": true,
-   "instruction": "Evidence",
+   "instruction": "Read the log",
    "number": "6",
    "lead": "Bring evidence and you get a repair. Bring frustration and you get a guess.",
    "points": [],
@@ -3940,10 +3993,7 @@
    "id": "E2",
    "chapter": "ch5",
    "template": "logCase",
-   "scoreTries": [
-    2,
-    1
-   ],
+   "scoreTries": 2,
    "step": {
     "verb": "Mark",
     "icon": "flag"
@@ -4482,8 +4532,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -4715,7 +4764,7 @@
    "chapter": "ch6",
    "template": "coachTwo",
    "step": {
-    "verb": "Reflect",
+    "verb": "Review",
     "icon": "lightbulb"
    },
    "coach": {
@@ -4817,8 +4866,7 @@
    "hint": "The page has four boxes. Copy one part into each.",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -5005,9 +5053,16 @@
    "hint": "Your score comes from the scored questions along the lesson. Review any chapter listed here.",
    "tracking": [],
    "ground": {
-    "kind": "dots"
+    "kind": "darkblur"
    },
-   "photo": false,
+   "photo": {
+    "src": "assets/img/ch6.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, prompts and seeds in planning/HANDOFF.md",
+    "place": "left-middle"
+   },
    "presentation": true,
    "instruction": "You got {x} of {n} right",
    "passNote": "Your score: {p} of 100. Pass mark: {pass}.",
