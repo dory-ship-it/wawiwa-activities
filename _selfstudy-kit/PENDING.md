@@ -245,3 +245,6 @@ CHANGELOG 0.3.1.)
 ## From DM M8 L8, 30 Dec 2026 (small, for the next kit version with other changes)
 - `client`: after a wrong reply the client answers with `why`; the wrong option's own `feedback` is never shown. Show it, or drop the field from the catalogue.
 - `decision`, figure variant: after Check the head moves up and the "1 try" label can lie on the context line. DM M8 L8 has a margin in its lesson.css.
+
+## Idea from EAI M6 L2, 30 Dec 2026 (ask Noy first)
+- `takeAway` (`templates/m6l2e.js`, screen TK, between the last practice and the homework): what the learner wrote in the lesson, with Copy, and save as PDF. It answers Noy's "where does everything they wrote go?" and fits every lesson with writing.
