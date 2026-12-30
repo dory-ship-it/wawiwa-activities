@@ -233,7 +233,7 @@
 /* A2V until the film is ready: the picture and three sentences */
 .cs-c { display: grid; grid-template-columns: 560px 1fr; height: 350px; overflow: hidden; padding: 0; } .cs-c img { width: 100%; height: 100%; object-fit: cover; } .cs-c > div { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 20px 36px; } .cs-c p { font: 500 21px/1.42 var(--wl-font-ui); text-wrap: pretty; }
 
-/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple. Same values as kit 0.3.46; delete this block when the lesson moves to it. */
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple. The kit version of this lesson is unchanged; delete this block when a later kit carries these values. */
 :root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-ga-mid: #A9C0CF; }
 .w-ga-right[data-level="mid"] .w-ga-fill { stroke: var(--wl-ga-mid); }
 .w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 200, 222, 236; --mks: rgb(37, 87, 119); }

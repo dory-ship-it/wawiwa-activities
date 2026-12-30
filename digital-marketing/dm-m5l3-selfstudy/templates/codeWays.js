@@ -4,8 +4,8 @@
 // with its one-word verdict. All three seen: the key line, Next. Not tracked.
 // Content: ways [{ id, n, name, tag, tone (slow | ok | best), text, url, code [lines] | image { src, alt }, note { title,
 // text } }], keyLine, needLabel. In a code line, *...* marks the faulty part. Look: lesson.css, m5-cw.
-import { h, reducedMotion } from '../src/util.js?v=b9408ba0';
-import { spot } from './hand.js?v=b9408ba0';
+import { h, reducedMotion } from '../src/util.js?v=a09eeb57';
+import { spot } from './hand.js?v=a09eeb57';
 
 export const codeWays = {
   mount(ctx) {

@@ -285,7 +285,7 @@
 .w-ga-track, .w-ga-fill { fill: none; stroke-width: 22; stroke-linecap: round; }
 .w-ga-track { stroke: var(--wl-stone); }
 .w-ga-fill { stroke: var(--wl-coral); stroke-dasharray: 0.01 100; transition: stroke-dasharray .8s var(--wl-ease-enter), stroke .3s; }
-.w-ga-right[data-level="mid"] .w-ga-fill { stroke: var(--wl-ga-mid); }
+.w-ga-right[data-level="mid"] .w-ga-fill { stroke: rgb(232, 170, 84); }
 .w-ga-right[data-level="high"] .w-ga-fill { stroke: var(--wl-teal); }
 .w-ga-needle { transform-origin: 150px 150px; transition: transform .8s var(--wl-ease-enter); }
 .w-ga-needle path { stroke: var(--wl-o1-ground); stroke-width: 6; stroke-linecap: round; }

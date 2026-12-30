@@ -9,11 +9,11 @@
 // One graded matching interaction, the final flags; correct only when exactly the three fields are flagged.
 // Content: label, instruction, context { lead, rest }, promptLabel, prompt, draftLabel, flag, flagsLabel, draft [{ id,
 // label, value, fix (why it needs a fix) | ok (why it is fine) }], conclusion { big, small }, hint.
-import { h, reducedMotion } from '../src/util.js?v=e80fe650';
-import { glyph } from '../src/icons.js?v=e80fe650';
-import { layout } from '../src/templates/stage.js?v=e80fe650';
-import { dragDrop } from '../src/drag.js?v=e80fe650';
-import { checkButton } from '../src/templates/decision.js?v=e80fe650';
+import { h, reducedMotion } from '../src/util.js?v=787663c7';
+import { glyph } from '../src/icons.js?v=787663c7';
+import { layout } from '../src/templates/stage.js?v=787663c7';
+import { dragDrop } from '../src/drag.js?v=787663c7';
+import { checkButton } from '../src/templates/decision.js?v=787663c7';
 
 export const aiFlags = {
   scene: () => 'focus',

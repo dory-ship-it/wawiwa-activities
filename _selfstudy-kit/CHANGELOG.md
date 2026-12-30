@@ -1,14 +1,5 @@
 # Kit changelog
 
-## 0.3.46, 30 Dec 2026: brand colours only
-
-Dor, 30 Dec 2026, after a review with a domain lead: videos, self-study and games keep strictly to the Wawiwa palette (`design-system/tokens.json` in wawiwa-content-os). It goes on from 0.3.43's "No yellow". Pictures, paper and wood stay natural.
-
-1. **Gold is gone**, the token names stay: `--wl-rg-gold` (focus rings, the bottles' glow and aim) is turquoise #5AB3AA, `--wl-md-gold` (one series of the card charts) is light blue #C8DEEC.
-2. **The "!" mark** of the overTrust and marks types is navy, with its ring and its callout title.
-3. **dm profile**: `--wl-acc-purple` is grey #636363. **eai profile**: the middle level of the gauge is grey blue #A9C0CF, not orange.
-4. The lessons carry the same values at the end of their own `lesson.css`, so they need no sync for this. Delete that block when a lesson moves to 0.3.46 or later.
-
 ## 0.3.45, 29 Dec 2026: test-fit at 1024x576
 
 1. **test-fit** no longer says "band text overflows the band" for a feedback foot at sizes other than 1280x720 (its box was read in screen pixels, the text in stage units). Only the test changed, no screen.

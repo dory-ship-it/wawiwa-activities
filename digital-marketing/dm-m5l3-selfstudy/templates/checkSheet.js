@@ -8,7 +8,7 @@
 // the learner's own sheet.
 // Content: sheet { file, tab, download { href, label } (the same rows as a file to keep), cols: [item, how, status] }, rows [{ n, item, how }], statuses { done, gap }, closing { keyLine,
 // ifGap ("{rows}" = the Not yet row numbers) }, context, instruction, lead, needLabel. Look: lesson.css, m5-cs.
-import { h, fmt } from '../src/util.js?v=b9408ba0';
+import { h, fmt } from '../src/util.js?v=a09eeb57';
 
 export const checkSheet = {
   mount(ctx) {

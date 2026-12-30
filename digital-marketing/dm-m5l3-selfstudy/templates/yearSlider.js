@@ -3,9 +3,9 @@
 // types Google stopped fall out of the page, each stamped with its year. At the last stop: the key line, Next. Not tracked.
 // Content: years [{ id, label, say }], types [{ name, icon, gone (index of the stop it is gone from, or none) }],
 // labels { slider, url, gone ("Stopped {when}") }, keyLine, needLabel. Look: lesson.css, m5-ys.
-import { h, fmt } from '../src/util.js?v=b9408ba0';
-import { slide } from './hand.js?v=b9408ba0';
-import { icon } from '../src/icons.js?v=b9408ba0';
+import { h, fmt } from '../src/util.js?v=a09eeb57';
+import { slide } from './hand.js?v=a09eeb57';
+import { icon } from '../src/icons.js?v=a09eeb57';
 
 export const yearSlider = {
   mount(ctx) {

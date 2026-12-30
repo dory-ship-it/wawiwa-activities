@@ -661,7 +661,7 @@ RETIRED for new lessons (Noy, 28 Dec 2026: "delete this kind of screen from the 
   `keyLine` (under the table once all are open), `instruction`*, `context`, `lead`, `hint`, `ghost`, `labels`, `ground`
   (any: light, or `deep` / plain / darkblur).
 - Look: columns side by side with chevrons; closed: a solid pale card (never dashed, LAY-29), "+" disc, name, count; open:
-  white, the number and name in a header, its lines; the newest open column has the teal top edge. A mark: the navy "!"
+  white, the number and name in a header, its lines; the newest open column has the teal top edge. A mark: the amber "!"
   on its column's header; its callout under the table from that column to the right edge, its pointer at the column.
   Rows: the same family, one row per item (closed: "+", name, count; open: the name left, the lines in a row right).
   2 to 4 columns, 2 to 9 rows. The columns fill the region and give room to the callout and key line, never below their

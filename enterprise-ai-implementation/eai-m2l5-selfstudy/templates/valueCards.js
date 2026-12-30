@@ -7,9 +7,9 @@
 // Not tracked. Content: label, context, instruction, counter ("{n} of {total} turned"), cards [{ id, title, line, photo
 // { src, position }, kind: 'text'|'chart'|'drawing'|'voice', bars [{ label, value, show }], drawing { before, after },
 // voice { who, audio, words } }], keyLine.
-import { h, reducedMotion } from '../src/util.js?v=d975bcab';
-import { glyph } from '../src/icons.js?v=d975bcab';
-import { layout, arrowNav } from '../src/templates/stage.js?v=d975bcab';
+import { h, reducedMotion } from '../src/util.js?v=523ede43';
+import { glyph } from '../src/icons.js?v=523ede43';
+import { layout, arrowNav } from '../src/templates/stage.js?v=523ede43';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (name, attrs = {}) => { const e = document.createElementNS(NS, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); return e; };

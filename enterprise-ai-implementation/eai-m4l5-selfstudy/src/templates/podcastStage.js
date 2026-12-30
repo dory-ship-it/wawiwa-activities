@@ -15,11 +15,11 @@
 // heard until the film was heard once. Next when the film ends. The film never plays by itself.
 // Motion: the film moves and scales in 0.6 s, a card in 0.45 s, ease-out (FLIP with the Web Animations API); with
 // prefers-reduced-motion a crossfade. Styles: base.css, the w-ps- block. Strings: ui.podcastStage (src/ui-defaults.json).
-import { h, fmt, nextId, reducedMotion } from '../util.js?v=ffa8407a';
-import { glyph } from '../icons.js?v=ffa8407a';
-import { layout, arrowNav } from './stage.js?v=ffa8407a';
-import { parseVTT } from './video.js?v=ffa8407a';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=ffa8407a';
+import { h, fmt, nextId, reducedMotion } from '../util.js?v=fd24e1b6';
+import { glyph } from '../icons.js?v=fd24e1b6';
+import { layout, arrowNav } from './stage.js?v=fd24e1b6';
+import { parseVTT } from './video.js?v=fd24e1b6';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=fd24e1b6';
 
 const SEEK_STEP = 5, SEEK_PAGE = 15, AT_END = 0.3, SLACK = 0.05;
 const FILM_MS = 600, CARD_MS = 450, FADE_MS = 220;

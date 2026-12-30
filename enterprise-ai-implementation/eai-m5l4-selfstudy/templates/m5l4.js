@@ -2,10 +2,10 @@
 // One way for every interaction, taken from M4 L5: guide() below. At every moment one line says what to do now, the demo hand
 // shows it on arrival (no glow: Noy, 28 Dec 2026; the class u-live only names the target for the code and the tests), and the strip at the foot says what happened and holds the one button that goes on.
 // Every word comes from content/m5l4.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=b667ec84';
-import { frame } from '../src/templates/stage.js?v=b667ec84';
-import { dragDrop } from '../src/drag.js?v=b667ec84';
-import { icon } from '../src/icons.js?v=b667ec84';
+import { h, reducedMotion } from '../src/util.js?v=07e824a4';
+import { frame } from '../src/templates/stage.js?v=07e824a4';
+import { dragDrop } from '../src/drag.js?v=07e824a4';
+import { icon } from '../src/icons.js?v=07e824a4';
 
 /* ---------------------------------------------------------------- small helpers (as in M4 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

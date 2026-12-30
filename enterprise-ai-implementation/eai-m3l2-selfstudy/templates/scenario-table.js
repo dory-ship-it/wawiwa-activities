@@ -13,10 +13,10 @@
 //                system strip (over the table) or under it (screen.under: the ids shown there). screen.lines: how many lines an
 //                earlier answer shows on this step (default 5).
 // Words: content.table (columns, rows, system, labels) and the screen. The coach and the Word file read the same stores.
-import { h, reducedMotion } from '../src/util.js?v=26ea2855';
-import { icon } from '../src/icons.js?v=26ea2855';
-import { frame } from '../src/templates/stage.js?v=26ea2855';
-import { downloadCard } from './m3l2.js?v=26ea2855';
+import { h, reducedMotion } from '../src/util.js?v=9dac9cf2';
+import { icon } from '../src/icons.js?v=9dac9cf2';
+import { frame } from '../src/templates/stage.js?v=9dac9cf2';
+import { downloadCard } from './m3l2.js?v=9dac9cf2';
 
 export const scenarioTable = {
   scene: () => 'focus',

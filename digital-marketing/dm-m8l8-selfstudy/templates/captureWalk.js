@@ -5,9 +5,9 @@
 // A step may show only part of its capture (`crop` { x, y, w, h } in percent), and every place is at least 44 px high and wide.
 // Content: steps [{ img, alt, w, h, url, task, done, spots [{ id, label, x, y, w, h (percent), ok, line }] }], next, stepLabel, way [{ name, steps }],
 // pressLabel, keyLine, needLabel. Look: lesson.css, l8-cw. Not scored.
-import { h } from '../src/util.js?v=e08dfcf3';
-import { stage8, key8, btn8 } from './stage8.js?v=e08dfcf3';
-import { spot } from './hand.js?v=e08dfcf3';
+import { h } from '../src/util.js?v=9224b7ed';
+import { stage8, key8, btn8 } from './stage8.js?v=9224b7ed';
+import { spot } from './hand.js?v=9224b7ed';
 
 export const captureWalk = {
   mount(ctx) {

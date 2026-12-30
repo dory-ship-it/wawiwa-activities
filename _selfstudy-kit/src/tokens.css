@@ -142,7 +142,7 @@
   --wl-rg-insight: #1F3A44;       /* the key tile (a part with tone "key"), the table's last column */
   --wl-rg-aqua: #7FD1C8;          /* tile labels, the media pill, the hint line, the table head */
   --wl-rg-muted: #C9D6DC;         /* the count at the card's foot */
-  --wl-rg-gold: #5AB3AA;          /* kit 0.3.46: no yellow, the name stays; a key button's focus ring; the bottles' hover glow and aim */
+  --wl-rg-gold: #F4B41A;          /* a key button's focus ring; the bottles' hover glow and aim */
   --wl-rg-btn: #255777;           /* the card's buttons */
   --wl-rg-btn-hover: #2D6A8F;
   --wl-rg-ground: #D9A56B;        /* the canvas while the backdrop loads */
@@ -166,7 +166,7 @@
   --wl-rg-shard: #E9FBF8;
 
   /* kit 0.2.11: the card media (src/media.js, any screen type): charts, picture, map, feed, calendar, animation */
-  --wl-md-aqua: #7FD1C8; --wl-md-gold: #C8DEEC; --wl-md-teal: #5AB3AA; --wl-md-white: #FFFFFF; --wl-md-muted: #C9D6DC;
+  --wl-md-aqua: #7FD1C8; --wl-md-gold: #F4B41A; --wl-md-teal: #5AB3AA; --wl-md-white: #FFFFFF; --wl-md-muted: #C9D6DC;
   --wl-md-ink: #0B1E2A; --wl-md-slate: #33485A; --wl-md-mist: #F5F7F8; --wl-md-line-1: #C4D0D4; --wl-md-line-2: #DDE4E6;
   --wl-md-coral: #EE7A6A; --wl-md-btn: #255777; --wl-md-btn-hover: #2D6A8F;
 
@@ -185,10 +185,9 @@
 
   /* kit 0.3.7: the table that opens, new look (src/templates/openTable.js; DM M4 L1 sketch t1 to t3) */
   --wl-ot-closed: #FBFAF7;                  /* a closed column: solid, never dashed (LAY-29) */
-  --wl-ot-mark: #255777;                    /* the "!" mark and the callout's edge */
-  --wl-ot-mark-ring: rgba(37, 87, 119, .22);
-  --wl-ot-mark-ink: #255777;                /* the callout's title (7.7:1 on white) */
-  --wl-ga-mid: #A9C0CF;                    /* kit 0.3.46: the gauge at its middle level */
+  --wl-ot-mark: #B07A16;                    /* the "!" mark and the callout's edge */
+  --wl-ot-mark-ring: rgba(176, 122, 22, .22);
+  --wl-ot-mark-ink: #7A5108;                /* the callout's title (5.9:1 on white) */
   --wl-ot-arrow: #C0B9AD;                   /* the chevrons on a light ground */
   --wl-ot-arrow-dark: #5D7584;              /* ... on a dark ground */
 
