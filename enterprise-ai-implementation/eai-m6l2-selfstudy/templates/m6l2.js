@@ -1,9 +1,9 @@
 // EAI M6 L2: this lesson's own screen types (plan approved by Noy, 28 Dec 2026; planning/BOARD.md).
 // The shared way of working is M6 L1's: at every moment one line says what to do now (guide), the strip at the foot says what happened.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=12d5c5a6';
-import { frame } from '../src/templates/stage.js?v=12d5c5a6';
-import { icon } from '../src/icons.js?v=12d5c5a6';
+import { h, reducedMotion } from '../src/util.js?v=0af0ed89';
+import { frame } from '../src/templates/stage.js?v=0af0ed89';
+import { icon } from '../src/icons.js?v=0af0ed89';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -193,7 +193,7 @@ export const videoCall = base((s, { opt }) => [s.join, opt(s.people.map((p) => [
     });
     if (st.p === 'ring') { B.innerHTML = `<p>${esc(S.ringing)}</p>${b('join', '', `${ic('phone', 22)}${esc(S.join)}`, 'u-btn u-main')}`; G.now(S.lead, $(B, 'button')); return; }
     if (end) { B.dataset.k = ''; B.innerHTML = `<p><b>${esc(S.you)}</b> ${esc(S.youDo)}</p>`; G.end(S.done); return; }
-    B.innerHTML = `<p>${st.a == null ? esc(S.muted) : `<b>${esc(ctx.ui.feedback.wrongPrefix)}</b> ${esc(P[st.a].why)}`}</p>`; B.dataset.k = st.a == null ? '' : 'no'; G.now(st.a == null ? S.pickLead : S.againLead, st.a == null ? $(body, '.vc-g') : null);
+    B.innerHTML = `<p>${st.a == null ? `<b>${esc(S.pick)}</b>` : `<b data-no>${esc(ctx.ui.feedback.wrongPrefix)}</b> ${esc(P[st.a].why)} <b>${esc(S.again)}</b>`}</p>`; if (fresh && st.a == null) rise(B, P.length * 260 + 300); B.dataset.k = st.a == null ? '' : 'no'; G.now(st.a == null ? S.pickLead : S.againLead, st.a == null ? $(body, '.vc-g') : null);
   };
   acts(body, {
     join: () => { if (ctx.revisit) return; st.p = 'all'; save(); paint(true); P.forEach((p, i) => say(p.audio, i * 260, 0.75)); T[0].focus({ preventScroll: true }); },

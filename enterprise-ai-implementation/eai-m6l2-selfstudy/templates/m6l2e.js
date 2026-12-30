@@ -1,22 +1,22 @@
 // EAI M6 L2: this lesson's own screen types, part five (Chapters 3 to 6). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=12d5c5a6';
-import { cfg } from '../src/config.js?v=12d5c5a6';
-import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, pathOf } from './m6l2.js?v=12d5c5a6';
-import { copy } from './m6l2d.js?v=12d5c5a6';
+import { reducedMotion, resolveLink } from '../src/util.js?v=0af0ed89';
+import { cfg } from '../src/config.js?v=0af0ed89';
+import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, pathOf } from './m6l2.js?v=0af0ed89';
+import { copy } from './m6l2d.js?v=0af0ed89';
 
 /* ---------------------------------------------------------------- C1 stopStory: one story, three places to stop it ---- */
-export const stopStory = base((s, { opt }) => [s.start, opt(s.points.map(() => s.stop))], (ctx) => {
-  const S = ctx.screen, P = S.points, [st, save] = state(ctx, { on: null, seen: [] }, { on: 2, seen: [0, 1, 2] });
+export const stopStory = base((s, { opt }) => [s.start, opt(s.points.map((p) => [p.text, s.stop]))], (ctx) => {
+  const S = ctx.screen, P = S.points, [st, save] = state(ctx, { seen: [] }, { seen: [0, 1, 2] });
   const body = el(`<div class="u u-story"><p class="st-0"><b>${esc(S.startLabel)}</b> ${esc(S.start)}</p><ol class="st-g"></ol></div>`); stage(ctx, 'stopStory', body); const G = guide(ctx, body), W = $(body, '.st-g');
-  const paint = (fresh) => {
-    const all = st.seen.length === P.length;
-    W.innerHTML = P.map((p, i) => { const k = all ? p.k : st.on == null || i > st.on ? '' : i < st.on ? 'past' : p.k, told = st.seen.some((x) => x >= i); return `<li data-k="${k}"><div class="st-c">${told ? `<p>${esc(p.text)}</p>` : `<b class="st-n">${ic(p.icon, 84)}<span>${i + 1}</span></b>`}${all || i === st.on ? `<h2>${esc(p.name)}</h2><p class="st-w">${esc(p.why)}</p>` : ''}</div>${b('stop', i, `${st.seen.includes(i) ? TICK : ic('hand', 24)}${esc(S.stop)}`, 'u-btn', { on: i === st.on })}</li>`; }).join('');
-    if (fresh) { $$(W, 'li').slice(0, st.on + 1).forEach((e, i) => rise($(e, '.st-c p'), i * 420)); pop($$(W, 'li')[st.on].querySelector('h2'), st.on * 420 + 400); }
-    if (all) { G.say(S.point, 'yes'); G.end(S.done); return; }
-    G.now(!st.seen.length ? S.lead : S.moreLead, st.seen.length ? null : $(W, 'button'));
+  const paint = (now) => {
+    const n = st.seen.length, all = n === P.length;
+    W.innerHTML = P.map((p, i) => { const did = st.seen.includes(i); return `<li data-k="${did ? p.k : ''}"><figure><img src="${esc(p.pic)}" alt="">${did ? `<h2>${esc(p.name)}</h2>` : ''}</figure><p>${esc(p.text)}</p>${did ? `<p class="st-w">${esc(p.why)}</p>` : b('stop', i, esc(S.stop), 'u-btn u-main', { label: `${S.stop}: ${p.text}` })}</li>`; }).join('');
+    if (now != null) { const e = W.children[now]; pop($(e, 'h2')); rise($(e, '.st-w'), 250); }
+    if (all) { G.say(S.point, 'yes'); if (now != null) rise(G.strip, 700); G.end(S.done); return; }
+    G.now(n ? S.moreLead : S.lead, n ? null : $(W, 'button'));
   };
-  acts(body, { stop: (v) => { st.on = +v; if (!st.seen.includes(+v)) st.seen.push(+v); if (!ctx.revisit) save(); paint(true); $$(W, 'button')[+v].focus({ preventScroll: true }); } });
+  acts(body, { stop: (v) => { if (ctx.revisit || st.seen.includes(+v)) return; st.seen.push(+v); save(); paint(+v); $(W, 'button')?.focus({ preventScroll: true }); } });
   paint();
 });
 
@@ -50,7 +50,7 @@ export const twoDoors = base((s, { opt }) => [s.faults[0].text, opt(s.doors)], (
   const paint = (fresh) => {
     const x = I[st.i], did = st.a[st.i] != null; C.dataset.end = String(st.end);
     C.innerHTML = st.end ? `<h2>${esc(S.twist.title)}</h2><p>${esc(S.twist.text)}</p><small>${esc(S.twist.source)}</small>` : `<small>${esc(fmt(S.count, { n: st.i + 1, total: I.length }))}</small><h2>${esc(x.text)}</h2>`;
-    W.innerHTML = S.doors.map((d, k) => { const mine = I.filter((y, i) => y.door === k && st.a[i] != null), inner = `<b>${ic(k ? 'person' : 'cloud', 64)}${esc(d)}</b><ul>${mine.map((y) => `<li${y === x && did ? ' data-now="true"' : ''}>${esc(y.short)}</li>`).join('')}</ul>`; return did || st.end ? `<div class="dr-d">${inner}</div>` : b('a', k, inner, 'dr-d'); }).join('');
+    W.innerHTML = S.doors.map((d, k) => { const mine = I.filter((y, i) => y.door === k && st.a[i] != null), inner = `<img src="${esc(S.pics[k])}" alt=""><b>${esc(d)}</b><ul>${mine.map((y) => `<li${y === x && did ? ' data-now="true"' : ''}>${esc(y.short)}</li>`).join('')}</ul>`; return did || st.end ? `<div class="dr-d">${inner}</div>` : b('a', k, inner, 'dr-d'); }).join('');
     if (fresh) { if (did && !st.end) pop($(W, '[data-now]')); else rise(C); }
     if (st.end) { G.say(S.point, 'yes'); G.end(S.done); return; }
     if (!did) { G.say(''); G.now(st.i ? S.moreLead : S.lead, st.i ? null : W); return; }
@@ -60,28 +60,33 @@ export const twoDoors = base((s, { opt }) => [s.faults[0].text, opt(s.doors)], (
   paint();
 });
 
-/* ---------------------------------------------------------------- E2 leaveInTime: save copies, test, then decide ------ */
-export const leaveInTime = base((s, { opt }) => [s.life.map((x) => x), s.email.title, s.email.text, s.email.ask, opt(s.copies)], (ctx) => {
-  const S = ctx.screen, [st, save] = state(ctx, { on: [], p: 'save', a: null }, { on: [0, 1, 2, 3], p: 'end', a: 1 });
+/* ---------------------------------------------------------------- E2 leaveInTime: what to copy, when to move, what to write -- */
+export const leaveInTime = base((s, { opt }) => [s.life.map((x) => x), s.email.title, s.email.text, opt(s.things.map((t) => t.name))], (ctx) => {
+  const S = ctx.screen, A = S.things, need = A.filter((t) => !t.no).length, [st, save] = state(ctx, { on: [], bad: [], p: 0, a: null, no: [] }, { on: A.flatMap((t, i) => (t.no ? [] : [i])), bad: [], p: 3, a: null, no: [] });
   const body = el(`<div class="u u-leave"><ol class="lv-l">${S.life.map(([n, t], i) => `<li data-on="${i === S.now}"><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ol><section class="lv-m u-card"></section><section class="lv-r" aria-live="polite"></section></div>`); stage(ctx, 'leaveInTime', body);
-  const G = guide(ctx, body), M = $(body, '.lv-m'), R = $(body, '.lv-r'); G.strip.hidden = true;
+  const G = guide(ctx, body), M = $(body, '.lv-m'), R = $(body, '.lv-r');
   const bar = (t, n) => `<div class="lv-b"><p>${esc(t)}<b>${n}</b></p><svg viewBox="0 0 500 22" preserveAspectRatio="none" aria-hidden="true"><rect width="500" height="22" rx="6"/><rect class="f" width="${n * 10}" height="22" rx="6"/></svg></div>`;
-  const paint = (fresh) => {
-    const e = S.email;
-    if (st.p === 'save') {
-      const all = st.on.length === S.copies.length; M.innerHTML = `<small>${esc(e.from)}</small><h2>${esc(e.title)}</h2><p>${esc(e.text)}</p><p class="lv-k">${esc(all ? S.allSaved : e.ask)}</p>${all ? b('test', '', esc(S.test), 'u-btn u-main') : ''}`;
-      R.dataset.p = 'save'; R.innerHTML = S.copies.map((t, i) => { const did = st.on.includes(i); return b('copy', i, `${ic(S.icons[i], 34)}<b>${esc(t)}</b><span>${did ? `${TICK}${esc(S.saved)}` : esc(S.save)}</span>`, 'lv-c', { off: did, r: did ? 'done' : '' }); }).join('');
-      G.now(all ? S.testLead : st.on.length ? fmt(S.moreLead, { n: S.copies.length - st.on.length }) : S.lead, all ? $(M, 'button') : st.on.length ? null : R); return;
+  const next = () => { if (ctx.revisit) return; st.p += 1; st.a = null; st.no = []; save(); paint(true); $(M, 'button')?.focus({ preventScroll: true }); };
+  const paint = (fresh, last) => {
+    const e = S.email, p = st.p;
+    if (p === 0) {
+      const all = st.on.length === need; M.innerHTML = `<small>${esc(e.from)}</small><h2>${esc(e.title)}</h2><p>${esc(e.text)}</p>`;
+      R.dataset.p = 'save'; R.innerHTML = A.map((t, i) => { const did = st.on.includes(i), bad = st.bad.includes(i); return b('copy', i, `${ic(t.icon, 34)}<b>${esc(t.name)}</b><span>${did ? `${TICK}${esc(S.saved)}` : bad ? esc(S.leave) : ''}</span>`, 'lv-c', { off: did || bad || all, r: did ? 'done' : bad ? 'off' : '' }); }).join('');
+      if (all) { G.now(S.savedLead, G.say(S.allSaved, 'right', [S.test, next])); return; }
+      G.say(last == null ? '' : A[last].no || '', 'wrong'); G.now(st.on.length || st.bad.length ? fmt(S.moreLead, { n: need - st.on.length }) : S.lead, st.on.length || st.bad.length ? null : R); return;
     }
-    const end = st.p === 'end'; R.dataset.p = 'test'; R.innerHTML = `<div class="u-card"><h2>${esc(S.setTitle)}</h2>${bar(S.models[0], S.scores[0])}${bar(S.models[1], S.scores[1])}</div>`;
-    M.innerHTML = end ? `<h2 class="lv-y">${esc(S.notYet)}</h2><p>${esc(S.point)}</p><p>${esc(S.pin)}</p>` : `<h2>${esc(S.ask)}</h2>${st.a === 0 ? `<p>${esc(S.early)}</p>` : ''}<div class="lv-q">${S.answers.map((t, i) => b('a', i, esc(t), 'u-btn', { off: st.a === 0 && i === 0 })).join('')}</div>`;
-    if (fresh && st.a == null) { $$(R, '.f').forEach((r, i) => { if (!reducedMotion()) r.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 900, delay: i * 500, fill: 'backwards', easing: 'ease-out' }); }); rise(M, 1200); } else if (fresh) rise(M);
-    if (end) G.end(S.done); else G.now(st.a === 0 ? S.againLead : S.askLead, null);
+    const q = S.asks[Math.min(p, 2) - 1], end = p === 3, right = q.answers.findIndex((x) => !x.no), ok = end || st.a === right, file = p >= 2;
+    R.dataset.p = 'test'; R.innerHTML = file ? `<div class="u-card lv-f"><h2>${esc(S.file)}</h2><p>${esc(S.fileLine)} <b data-k="${ok ? 'ok' : ''}">${ok ? esc(q.answers[right].text) : ''}</b></p></div>` : `<div class="u-card"><h2>${esc(S.setTitle)}</h2>${bar(S.models[0], S.scores[0])}${bar(S.models[1], S.scores[1])}</div>`;
+    M.innerHTML = `<h2>${esc(q.ask)}</h2><div class="lv-q">${q.answers.map((x, i) => b('a', i, `<span>${esc(x.text)}</span><i>${ok && i === right ? TICK : st.no.includes(i) ? CROSS : ''}</i>`, 'lv-a', { off: ok || st.no.includes(i), r: ok && i === right ? 'correct' : st.no.includes(i) ? 'wrong' : '' })).join('')}</div>`;
+    if (fresh && st.a == null && !end) { $$(R, '.f').forEach((r, i) => { if (!reducedMotion()) r.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 900, delay: i * 500, fill: 'backwards', easing: 'ease-out' }); }); rise(M, file ? 0 : 1200); }
+    if (end) { G.say(S.point, 'yes'); G.end(S.done); return; }
+    if (ok && p === 2) { if (fresh) pop($(R, 'p b')); st.p = 3; save(); G.say(q.yes, 'right'); G.end(S.done); return; }
+    if (ok) { G.now(S.onLead, G.say(q.yes, 'right', [S.next, next])); return; }
+    G.say(st.a == null ? '' : q.answers[st.a].no, 'wrong'); G.now(st.a == null ? q.lead : S.againLead, null);
   };
   acts(body, {
-    copy: (v) => { if (ctx.revisit || st.on.includes(+v)) return; st.on.push(+v); save(); paint(); pop($$(R, '.lv-c span')[+v]); ($(R, '.lv-c:not([aria-disabled="true"])') || $(M, 'button'))?.focus({ preventScroll: true }); },
-    test: () => { if (ctx.revisit) return; st.p = 'test'; save(); paint(true); $(M, 'button')?.focus({ preventScroll: true }); },
-    a: (v) => { if (ctx.revisit) return; ctx.answer({ trackingId: S.tracking[0].id, response: abc(+v), result: 'neutral' }); st.a = +v; if (+v === 1) st.p = 'end'; save(); paint(true); $(M, 'button:not([aria-disabled="true"])')?.focus({ preventScroll: true }); },
+    copy: (v) => { if (ctx.revisit || st.p || st.on.includes(+v) || st.bad.includes(+v)) return; const bad = !!A[+v].no; (bad ? st.bad : st.on).push(+v); save(); ctx.answer({ trackingId: S.tracking[0].id, response: abc(+v), result: 'neutral' }); paint(false, +v); pop($$(R, '.lv-c span')[+v]); ($(R, '.lv-c:not([aria-disabled="true"])') || $(G.strip, 'button'))?.focus({ preventScroll: true }); },
+    a: (v) => { if (ctx.revisit || st.p > 2) return; const q = S.asks[st.p - 1]; ctx.answer({ trackingId: S.tracking[st.p].id, response: abc(+v), result: 'neutral' }); st.a = +v; if (q.answers[+v].no) st.no.push(+v); save(); paint(true); ($(G.strip, 'button') || $(M, 'button:not([aria-disabled="true"])'))?.focus({ preventScroll: true }); },
   });
   paint();
 });
@@ -114,23 +119,23 @@ export const whenToTest = base((s) => [s.months.map((m) => m.name), s.marks.map(
   const D = $$(W, 'button'), stop = (e) => D.forEach((x) => { x.tabIndex = x === e ? 0 : -1; }); stop(D[from - 1]);
   W.addEventListener('keydown', (x) => { const n = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[x.key], e = n && D[D.indexOf(document.activeElement) + n]; if (!n) return; x.preventDefault(); if (e) { stop(e); e.focus({ preventScroll: true }); } });
   const paint = () => {
-    const end = st.pick === S.change; $$(W, 'button').forEach((e) => { const v = e.dataset.v; e.dataset.result = end ? (v === S.change ? 'correct' : '') : st.tried.includes(v) ? 'no' : ''; e.setAttribute('aria-disabled', String(end)); });
-    if (end) { G.say(S.point, 'yes'); G.end(S.done); return; }
-    G.say(st.pick ? said(st.pick) : '', 'no'); G.now(st.pick ? S.againLead : S.lead, st.pick ? null : { over: W, y: 0.62 });
+    const end = st.pick === S.change; $$(W, 'button').forEach((e) => { const v = e.dataset.v; e.dataset.result = end ? (v === S.change ? 'correct' : '') : st.tried.includes(v) ? 'no' : ''; e.setAttribute('aria-disabled', String(end)); const n = day(v); e.dataset.gap = String(!end && !!st.pick && n > from && n <= day(st.pick)); });
+    if (end) { G.say(S.point, 'right'); G.end(S.done); return; }
+    G.say(st.pick ? said(st.pick) : '', 'wrong'); G.now(st.pick ? S.againLead : S.lead, st.pick ? null : { over: W, y: 0.62 });
   };
   acts(body, { d: (v, e) => { if (ctx.revisit || st.pick === S.change) return; st.pick = v; if (v !== S.change && !st.tried.includes(v)) st.tried.push(v); save(); ctx.answer({ trackingId: S.tracking[0].id, response: v === S.change ? 'a' : 'b', result: 'neutral' }); paint(); pop(e); } });
   paint();
 });
 
 /* ---------------------------------------------------------------- F1 opsFile: find the answer in the file (scored) ---- */
-export const opsFile = base((s, { opt }) => [s.asks[0].text, opt(s.rows.map((r) => [r.name, r.text]))], (ctx) => {
+export const opsFile = base((s, { opt }) => [s.asks[0].text, opt(s.rows.map((r) => r.name))], (ctx) => {
   const S = ctx.screen, Q = S.asks, P = S.rows, last = Q.length - 1, [st, save] = state(ctx, { i: 0, a: [] }, { i: 0, a: Q.map((q) => q.at) }); if (ctx.revisit) st.i = 0;
   const body = el('<div class="u u-ops"><section class="of-q" aria-live="polite"></section><div class="of-g"></div></div>'); stage(ctx, 'opsFile', body); const G = guide(ctx, body), C = $(body, '.of-q'), W = $(body, '.of-g');
   const why = (q, a) => (a === q.at ? q.why : fmt(S.wrong, { about: P[a].about, n: q.at + 1, name: P[q.at].name }));
   const paint = (fresh) => {
     const q = Q[st.i], a = st.a[st.i], did = a != null;
     C.innerHTML = `<b class="of-c">${esc(S.clock)}</b><div><small>${esc(fmt(S.count, { n: st.i + 1, total: Q.length }))}</small><h2>${esc(q.text)}</h2></div>`; if (fresh) rise($(C, 'div'));
-    W.innerHTML = P.map((p, i) => b('p', i, `<b>${i + 1} ${esc(p.name)}</b><span>${esc(p.text)}</span><i>${did && (i === q.at || i === a) ? (i === q.at ? TICK : CROSS) : ''}</i>`, 'of-b', { off: did, on: did ? i === a : null, r: !did ? '' : i === q.at ? 'correct' : i === a ? 'wrong' : 'off' })).join('');
+    W.innerHTML = P.map((p, i) => b('p', i, `<b><small>${i + 1}</small>${esc(p.name)}</b>${did && i === q.at ? `<span>${esc(p.text)}</span>` : ic(p.icon, 40)}<i>${did && (i === q.at || i === a) ? (i === q.at ? TICK : CROSS) : ''}</i>`, 'of-b', { off: did, on: did ? i === a : null, r: !did ? '' : i === q.at ? 'correct' : i === a ? 'wrong' : 'off' })).join('');
     if (!did) { G.say(''); G.now(S.lead, st.i ? null : W); return; }
     const on = G.say(why(q, a), a === q.at ? 'right' : 'wrong', st.i === last ? null : [S.next, () => { st.i += 1; if (!ctx.revisit) save(); paint(true); $(W, 'button')?.focus({ preventScroll: true }); }]);
     if (st.i === last) G.end(S.done); else G.now(S.onLead, on);
@@ -174,4 +179,12 @@ export const onCall = base((s, { opt }) => [s.name, s.intro, s.label, opt([s.han
 export const caseStory = base((s) => [s.lead, s.story, s.soon], (ctx) => {
   const S = ctx.screen, body = el(`<div class="u u-case"><section class="cs-c u-card"><img src="${esc(S.image.src)}" alt="${esc(S.image.alt)}"><div>${S.story.map((p) => `<p>${esc(p)}</p>`).join('')}</div></section></div>`); stage(ctx, 'caseStory', body);
   const G = guide(ctx, body); G.say(S.soon); finish(ctx); if (!ctx.revisit) $$(body, '.cs-c p').forEach((e, i) => rise(e, 250 + i * 350));
+});
+
+/* ---------------------------------------------------------------- TK takeAway: what was written here, and where it goes -- */
+export const takeAway = base((s) => s.steps.map((x) => [x.name, x.to]), (ctx) => {
+  const S = ctx.screen, has = (x) => (x.store ? (ctx.store.get(x.store) || '').trim() : '');
+  const body = el(`<div class="u u-take"><ol>${S.steps.map((x, i) => `<li class="u-card"><i>${ic(x.icon, 44)}</i><h2>${esc(x.name)}</h2><p>${esc(x.store && !has(x) ? S.none : x.to)}</p>${x.href ? `<a class="u-btn u-main" href="${esc(resolveLink(ctx.content, x.href))}" target="_blank" rel="noopener noreferrer">${esc(x.act)}${ic('external-link', 20)}</a>` : has(x) ? b('copy', i, esc(x.act), 'u-btn u-main') : ''}</li>`).join('')}</ol></div>`); stage(ctx, 'takeAway', body);
+  const G = guide(ctx, body); G.say(S.point, 'yes'); finish(ctx); if (!ctx.revisit) $$(body, 'li').forEach((e, i) => rise(e, i * 160));
+  acts(body, { copy: (v, e) => copy(e, has(S.steps[+v]), S) });
 });

@@ -30,4 +30,4 @@ export const more = ({ scr, dots, dark, photo, P, o, roundsOf }) => {
         { face: 'assets/img/p5.jpg', text: '“We moved to the new model. It’s newer, so it’s better.”', options: change('The frozen set and a shadow run show if it’s better for your task.', 'It may do the same as before, so first see if it still works.', 'A new model can answer differently. Test before anyone uses it.', 0) }], 'Evaluate'), words: { max: 75, why: 'one message and three answers at a time' }, sources: ['M6 L2 deck slides 45, 47, 59'] }),
   ];
 };
-export const ORDER = 'O1 O2 O3 O4 W1 A1 A2V A3 A4 A5 W2 B1 B2 B3 B4 B5 B6 W3 C1 C2 C3 C4 W4 D1 D2 D3 D4 D5 WB1 D6 W5 E1 E2 E3 E4 E5 E6 W6 F1 WB2 F3 HS R1 END'.split(' ');
+export const ORDER = 'O1 O2 O3 O4 W1 A1 A2V A3 A4 A5 W2 B1 B2 B3 B4 B5 B6 W3 C1 C2 C3 C4 W4 D1 D2 D3 D4 D5 WB1 D6 W5 E1 E2 E3 E4 E5 E6 W6 F1 WB2 F3 TK HS R1 END'.split(' ');

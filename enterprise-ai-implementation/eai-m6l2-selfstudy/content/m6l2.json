@@ -53,6 +53,7 @@
    "F1",
    "WB2",
    "F3",
+   "TK",
    "HS",
    "R1",
    "END"
@@ -629,6 +630,7 @@
     "F1",
     "WB2",
     "F3",
+    "TK",
     "HS",
     "R1",
     "END"
@@ -654,9 +656,9 @@
    "hint": "You brought the agent to approval. Today you keep it under control.",
    "tracking": [],
    "presentation": true,
-   "instruction": "Operational Stability: Monitoring, Incident Basics & Maintenance",
+   "instruction": "Operational Stability",
    "kicker": "Module 6 · Lesson 2",
-   "sub": "Keeping an agent safe after it goes live",
+   "sub": "Monitoring, incident basics and maintenance",
    "quote": "Who stops your agent while you sleep?",
    "start": "startLesson",
    "photo": {
@@ -905,12 +907,11 @@
     "place": "left-middle"
    },
    "presentation": true,
-   "eyebrow": "What you leave with",
    "instruction": "By the end of today you can",
    "deliverable": {
     "label": "You leave with",
     "icon": "write",
-    "text": "An operations file for your own agent. No approval card from the last lesson? Use the travel requests agent."
+    "text": "You leave with an operations file for your own agent. No approval card from the last lesson? Use the travel requests agent."
    },
    "goals": [
     {
@@ -1025,12 +1026,12 @@
     "kind": "dots"
    },
    "photo": false,
-   "instruction": "Three things go wrong. Does the alarm ring?",
-   "lead": "An agent reads each request and sends it to a team. Guess what the alarm does.",
-   "moreLead": "Another request. Does the alarm ring this time?",
+   "instruction": "Three things go wrong. Which ones set off the alarm?",
+   "lead": "An agent sends each request to a team, and an alarm watches it. Guess.",
+   "moreLead": "Another request, another mistake. Guess again.",
    "running": "The request is on its way.",
-   "onLead": "Listen, and read why.",
-   "done": "The mistake that matters most makes no sound.",
+   "onLead": "Read why. Then go on.",
+   "done": "An alarm hears what breaks. It doesn’t hear a wrong decision.",
    "nodes": [
     "A request comes in",
     "The agent picks a team",
@@ -1040,14 +1041,14 @@
    "rang": "It rings",
    "quiet": "Silence",
    "count": "Request {n} of {total}",
-   "question": "What does the alarm do?",
+   "question": "Does the alarm ring?",
    "rings": "It rings",
    "silent": "Silence",
    "hit": "You guessed it.",
    "miss": "Not this time.",
    "next": "Next request",
    "all": "See all three",
-   "level": "Level {n}",
+   "level": "Level {n}: {name}",
    "runs": [
     {
      "request": "“My laptop won’t start.”",
@@ -1058,7 +1059,8 @@
      "ask": "The sheet can’t be reached.",
      "why": "It rings. The run failed, and tools notice that by themselves.",
      "level": "Technical success",
-     "means": "Did it run?"
+     "means": "Did it run?",
+     "was": "No. The sheet can’t be reached."
     },
     {
      "request": "“Send me last month’s invoice.”",
@@ -1069,7 +1071,8 @@
      "ask": "There is no team called “Finance2”.",
      "why": "It rings, because someone had added a check: is this team on the list?",
      "level": "Valid output",
-     "means": "Is the answer in the right form?"
+     "means": "Is the answer in the right form?",
+     "was": "No. There is no team called “Finance2”."
     },
     {
      "request": "“My November payslip is missing.”",
@@ -1079,10 +1082,11 @@
      "ask": "A payslip question goes to IT.",
      "why": "Silence. The run worked, and IT is on the list. Only the decision was wrong.",
      "level": "Business correctness",
-     "means": "Is it the right decision?"
+     "means": "Is it the right decision?",
+     "was": "No. A payslip question went to IT."
     }
    ],
-   "point": "The train arrived on time. At the wrong station.",
+   "point": "Like a train that arrives on time, at the wrong station. Nothing rings.",
    "need": "Guess and run three requests",
    "words": {
     "max": 60,
@@ -2150,8 +2154,9 @@
     "source": "New, made for this lesson; originals in planning/img",
     "place": "left-middle"
    },
+   "keyImg": "assets/img/key.png",
    "instruction": "Take four keys away from the agent",
-   "lead": "In October 2026 OpenAI reported that an agent switched off security alerts. Click the four keys that let it hide things.",
+   "lead": "In October 2026 an OpenAI agent switched off security alerts. Take the keys that hide things.",
    "kept": "It keeps this one",
    "moreLead": "Good. {n} more to take away.",
    "done": "Now the agent can’t hide what it does.",
@@ -2266,7 +2271,7 @@
    "trio": [
     {
      "name": "The service",
-     "icon": "gauge",
+     "pic": "assets/img/num-service.jpg",
      "example": [
       "Failed runs",
       "Out of all runs, every day",
@@ -2275,7 +2280,7 @@
     },
     {
      "name": "The decisions",
-     "icon": "check-circle",
+     "pic": "assets/img/num-decisions.jpg",
      "example": [
       "Recommendations a person corrected",
       "Out of 40, every week",
@@ -2284,7 +2289,7 @@
     },
     {
      "name": "The controls",
-     "icon": "shield",
+     "pic": "assets/img/num-controls.jpg",
      "example": [
       "Actions without approval",
       "All actions, every day",
@@ -2365,8 +2370,8 @@
     "place": "left-middle"
    },
    "instruction": "The same story, stopped in three places",
-   "lead": "A customer bot has an old policy. Stop the story at each of the three points.",
-   "moreLead": "Same story. Stop it at another point.",
+   "lead": "A shop’s customer bot has an old policy. Stop the story at each point.",
+   "moreLead": "What if you stop it at another point?",
    "done": "It has three names, and the name tells you how fast to act.",
    "startLabel": "The story:",
    "start": "Refunds changed from 60 days to 30.",
@@ -2374,21 +2379,21 @@
    "points": [
     {
      "k": "hazard",
-     "icon": "document",
+     "pic": "assets/img/story-hazard.jpg",
      "text": "The old refund policy is still in the bot’s folder.",
      "name": "Hazard",
      "why": "It could cause harm. Nobody is hurt yet."
     },
     {
      "k": "near",
-     "icon": "speech",
+     "pic": "assets/img/story-near.jpg",
      "text": "The bot writes “You have 60 days”, and a person stops the reply.",
      "name": "Near miss",
      "why": "A control caught it this time. Write it down."
     },
     {
      "k": "incident",
-     "icon": "person",
+     "pic": "assets/img/story-incident.jpg",
      "text": "A customer gets the reply, is refused, and cancels.",
      "name": "Incident",
      "why": "The harm happened. Stop it now."
@@ -2621,8 +2626,8 @@
       "All working"
      ],
      "lines": [
-      "43 runs today. 0 failed.",
-      "At 09:10 you gave the agent new instructions: version 1.4."
+      "43 runs, 0 failed",
+      "09:10 New instructions: version 1.4"
      ]
     },
     "right": {
@@ -2630,15 +2635,15 @@
      "rows": [
       [
        "1041",
-       "No team. Waiting for a person"
+       "No team"
       ],
       [
        "1042",
-       "No team. Waiting for a person"
+       "No team"
       ],
       [
        "1043",
-       "Stuck. “In progress”"
+       "Stuck"
       ]
      ]
     }
@@ -3348,12 +3353,13 @@
    "photo": false,
    "instruction": "Six people join, and all of them talk. Who leads?",
    "lead": "The agent is sending wrong answers, and everyone is on the call. Join them.",
-   "pickLead": "Click the person who should lead.",
-   "againLead": "Listen to the others. Click another person.",
+   "pickLead": "They all talk at once, and nobody leads.",
+   "againLead": "Read what they say. Who knows the system, and may stop it?",
    "done": "The lead is someone who knows the system and may stop it, not the most senior person.",
    "ringing": "Six people are talking.",
    "join": "Join the call",
-   "muted": "They all talk at once.",
+   "pick": "Click the person who should lead.",
+   "again": "Click someone else.",
    "you": "And you? You are the scribe.",
    "youDo": "You write what happened, who decided it, and when.",
    "people": [
@@ -3486,44 +3492,65 @@
     "place": "left-middle"
    },
    "instruction": "Seven switches, not one",
-   "lead": "Click each switch. What stops, and where do the requests go?",
+   "lead": "Click each switch, and watch how far the five requests get.",
    "moreLead": "Click the next one. {n} more to see.",
    "oneLead": "One more to see.",
    "done": "Stop as much as you need, and always know where the work goes.",
    "agent": {
     "name": "The agent",
-    "at": "left:250px;top:60px;width:500px;height:146px"
+    "now": "Works",
+    "at": "left:430px;top:58px;width:280px;height:108px"
    },
+   "rest": [
+    [
+     238,
+     112
+    ],
+    [
+     318,
+     112
+    ],
+    [
+     398,
+     112
+    ],
+    [
+     770,
+     112
+    ],
+    [
+     850,
+     112
+    ]
+   ],
    "nodes": [
     {
      "id": "req",
+     "icon": "list",
      "name": "Requests",
-     "at": "left:0;top:96px;width:170px;height:72px"
-    },
-    {
-     "id": "read",
-     "name": "Reads",
-     "at": "left:270px;top:96px;width:210px;height:72px"
-    },
-    {
-     "id": "rec",
-     "name": "Recommends",
-     "at": "left:520px;top:96px;width:210px;height:72px"
+     "at": "left:0;top:62px;width:190px;height:100px"
     },
     {
      "id": "sheet",
+     "icon": "forms",
      "name": "Shared sheet",
-     "at": "left:880px;top:96px;width:272px;height:72px"
+     "at": "left:962px;top:62px;width:190px;height:100px"
     },
     {
      "id": "folder",
+     "icon": "folder",
      "name": "Policy folder",
-     "at": "left:270px;top:0;width:210px;height:46px"
+     "at": "left:232px;top:0;width:210px;height:44px"
     },
     {
      "id": "form",
-     "name": "Without the agent: a form, and people",
-     "at": "left:270px;top:216px;width:460px;height:46px"
+     "faces": [
+      "assets/img/p2.jpg",
+      "assets/img/p5.jpg",
+      "assets/img/p6.jpg"
+     ],
+     "name": "A form, and people",
+     "at": "left:402px;top:184px;width:336px;height:52px"
     }
    ],
    "lines": [
@@ -3531,25 +3558,12 @@
      "id": "in",
      "at": [
       [
-       170,
-       132
+       190,
+       112
       ],
       [
-       270,
-       132
-      ]
-     ]
-    },
-    {
-     "id": "mid",
-     "at": [
-      [
-       480,
-       132
-      ],
-      [
-       520,
-       132
+       430,
+       112
       ]
      ]
     },
@@ -3557,12 +3571,12 @@
      "id": "out",
      "at": [
       [
-       730,
-       132
+       710,
+       112
       ],
       [
-       880,
-       132
+       962,
+       112
       ]
      ]
     },
@@ -3570,12 +3584,16 @@
      "id": "src",
      "at": [
       [
-       375,
-       46
+       442,
+       22
       ],
       [
-       375,
-       96
+       512,
+       22
+      ],
+      [
+       512,
+       58
       ]
      ]
     },
@@ -3584,16 +3602,16 @@
      "quiet": true,
      "at": [
       [
-       85,
-       168
+       95,
+       162
       ],
       [
-       85,
-       239
+       95,
+       211
       ],
       [
-       270,
-       239
+       402,
+       211
       ]
      ]
     },
@@ -3602,16 +3620,16 @@
      "quiet": true,
      "at": [
       [
-       730,
-       239
+       738,
+       211
       ],
       [
-       1016,
-       239
+       1057,
+       211
       ],
       [
-       1016,
-       168
+       1057,
+       162
       ]
      ]
     }
@@ -3620,77 +3638,138 @@
     {
      "name": "Kill switch",
      "off": true,
-     "tag": {
-      "text": "A person turned it off",
-      "at": "left:270px;top:176px;width:460px"
-     },
-     "route": [
+     "ends": [
       [
-       110,
-       132
+       398,
+       112
       ],
       [
-       252,
-       132
+       358,
+       112
+      ],
+      [
+       318,
+       112
+      ],
+      [
+       278,
+       112
+      ],
+      [
+       238,
+       112
       ]
      ],
-     "text": "A person turns off what starts the agent. Everything stops at once, and new requests wait."
+     "mark": {
+      "icon": "hand",
+      "at": [
+       570,
+       26
+      ]
+     },
+     "now": "Off. A person did it",
+     "text": "A person turns it off. Everything stops at once, and new requests wait."
     },
     {
      "name": "Circuit breaker",
      "off": true,
-     "tag": {
-      "text": "10 failures in a row: off",
-      "at": "left:270px;top:176px;width:460px"
-     },
-     "route": [
+     "ends": [
       [
-       110,
-       132
+       398,
+       112
       ],
       [
-       252,
-       132
+       358,
+       112
+      ],
+      [
+       318,
+       112
+      ],
+      [
+       278,
+       112
+      ],
+      [
+       238,
+       112
       ]
      ],
+     "mark": {
+      "icon": "lightning",
+      "at": [
+       570,
+       26
+      ]
+     },
+     "now": "Off after 10 failures",
      "text": "It stops by itself after 10 failures in a row. Nobody has to be awake."
     },
     {
      "name": "Rate limit",
-     "tag": {
-      "text": "20 an hour",
-      "at": "left:738px;top:92px;width:134px"
-     },
-     "route": [
+     "slow": true,
+     "ends": [
+      null,
       [
-       110,
-       132
+       905,
+       112
       ],
       [
-       880,
-       132
+       398,
+       112
+      ],
+      [
+       318,
+       112
+      ],
+      [
+       238,
+       112
       ]
      ],
-     "slow": true,
+     "mark": {
+      "icon": "gauge",
+      "at": [
+       570,
+       26
+      ]
+     },
+     "now": "20 rows an hour",
      "text": "The agent works, but it can’t change more than 20 rows an hour."
     },
     {
      "name": "Budget cap",
      "off": true,
-     "tag": {
-      "text": "40 euros today: off",
-      "at": "left:270px;top:176px;width:460px"
-     },
-     "route": [
+     "ends": [
       [
-       110,
-       132
+       398,
+       112
       ],
       [
-       252,
-       132
+       358,
+       112
+      ],
+      [
+       318,
+       112
+      ],
+      [
+       278,
+       112
+      ],
+      [
+       238,
+       112
       ]
      ],
+     "mark": {
+      "icon": "coin",
+      "at": [
+       570,
+       26
+      ]
+     },
+     "now": "Off after 40 euros",
      "text": "It stops when the day’s money is spent, here 40 euros."
     },
     {
@@ -3701,20 +3780,36 @@
      "bad": [
       "sheet"
      ],
-     "tag": {
-      "text": "Key refused",
-      "at": "left:738px;top:92px;width:134px"
-     },
-     "route": [
+     "ends": [
       [
-       110,
-       132
+       884,
+       112
       ],
       [
-       736,
-       132
+       846,
+       112
+      ],
+      [
+       808,
+       112
+      ],
+      [
+       770,
+       112
+      ],
+      [
+       732,
+       112
       ]
      ],
+     "mark": {
+      "icon": "key",
+      "at": [
+       930,
+       112
+      ]
+     },
+     "now": "Its key is refused",
      "text": "You cancel its key. The agent still runs, but the sheet no longer opens for it."
     },
     {
@@ -3725,20 +3820,21 @@
      "bad": [
       "folder"
      ],
-     "tag": {
-      "text": "Disconnected",
-      "at": "left:490px;top:12px;width:150px"
-     },
-     "route": [
-      [
-       110,
-       132
-      ],
-      [
-       880,
-       132
-      ]
+     "ends": [
+      null,
+      null,
+      null,
+      null,
+      null
      ],
+     "mark": {
+      "icon": "scissors",
+      "at": [
+       478,
+       24
+      ]
+     },
+     "now": "Works without it",
      "text": "You cut off one source you don’t trust. The rest keeps working."
     },
     {
@@ -3750,25 +3846,45 @@
       "fb2",
       "sheet"
      ],
-     "route": [
-      [
-       85,
-       150
-      ],
-      [
-       85,
-       238
-      ],
-      [
-       1016,
-       238
-      ],
-      [
-       1016,
-       168
-      ]
+     "by": "people",
+     "ends": [
+      null,
+      null,
+      null,
+      null,
+      null
      ],
+     "now": "Off",
      "text": "This is where the work goes. Without it, every stop is an outage."
+    }
+   ],
+   "teams": [
+    {
+     "name": "Turn it off",
+     "has": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "name": "Slow it down",
+     "has": [
+      2
+     ]
+    },
+    {
+     "name": "Cut its access",
+     "has": [
+      4,
+      5
+     ]
+    },
+    {
+     "name": "Keep the work going",
+     "has": [
+      6
+     ]
     }
    ],
    "need": "Try all seven switches",
@@ -3857,7 +3973,7 @@
    "sets": [
     {
      "text": "Someone put the agent’s access key in a file that everyone can open.",
-     "icon": "key",
+     "pic": "assets/img/stop-key.jpg",
      "options": [
       {
        "label": "Kill switch",
@@ -3898,7 +4014,7 @@
     },
     {
      "text": "A wrong document got into the policy folder. The other sources are fine.",
-     "icon": "folder",
+     "pic": "assets/img/stop-folder.jpg",
      "options": [
       {
        "label": "Kill switch",
@@ -3939,7 +4055,7 @@
     },
     {
      "text": "It is 03:00. Every run fails, again and again, and everyone is asleep.",
-     "icon": "clock",
+     "pic": "assets/img/stop-night.jpg",
      "options": [
       {
        "label": "Kill switch",
@@ -3980,7 +4096,7 @@
     },
     {
      "text": "The agent was stuck in a loop all weekend, under its hourly limit. No run failed. It spent 900 euros.",
-     "icon": "coin",
+     "pic": "assets/img/stop-loop.jpg",
      "options": [
       {
        "label": "Kill switch",
@@ -4021,7 +4137,7 @@
     },
     {
      "text": "The agent is off. 40 people still need an answer today.",
-     "icon": "users",
+     "pic": "assets/img/stop-queue.jpg",
      "options": [
       {
        "label": "Kill switch",
@@ -4415,19 +4531,27 @@
   {
    "id": "D4",
    "chapter": "ch4",
-   "template": "stopClock",
+   "template": "twoClocks",
    "step": {
     "verb": "Try",
     "icon": "hand"
    },
    "coach": {
     "kind": "practice",
-    "tip": "Look at the schedule itself. Can people use it?"
+    "tip": "Look at the schedule after every click. Can people use it?"
    },
-   "hint": "Look at the schedule itself. Can people use it?",
+   "hint": "Look at the schedule after every click. Can people use it?",
    "tracking": [
     {
      "id": "M6L2_D4_1",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Analyze",
+     "result": "neutral"
+    },
+    {
+     "id": "M6L2_D4_2",
      "type": "choice",
      "correctResponse": null,
      "scored": false,
@@ -4443,12 +4567,10 @@
     "kind": "dots"
    },
    "photo": false,
-   "instruction": "Stop the clock when the outage is over",
-   "lead": "The schedule is down. Start the clock, and stop it when you think it’s over.",
-   "askLead": "Look at the schedule. Then decide.",
-   "noLead": "Not yet. Read why, and let it run.",
-   "running": "Time goes by.",
-   "done": "The clock stops when people work again, not when the server does.",
+   "instruction": "The shift schedule went down. How bad was it?",
+   "againLead": "Look at the schedule. Then click another moment.",
+   "rightLead": "Read the result. Then go on.",
+   "done": "Two questions tell you how bad it was: how long, and how much is lost.",
    "system": "Shift schedule",
    "down": "The schedule doesn’t open",
    "empty": "No shifts found",
@@ -4477,27 +4599,10 @@
      "2 people"
     ]
    ],
-   "clock": "Down for",
    "from": 440,
    "to": 1130,
-   "targets": [
-    {
-     "name": "Data lost",
-     "limit": "Allowed data loss: 4 hours",
-     "max": "Allowed: up to 4 hours",
-     "got": "2 h 30",
-     "said": "RPO: met",
-     "ok": true
-    },
-    {
-     "name": "Time down",
-     "limit": "Allowed downtime: 6 hours",
-     "max": "Allowed: up to 6 hours",
-     "got": "7 h 15",
-     "said": "RTO: not met",
-     "ok": false
-    }
-   ],
+   "next": "And the work?",
+   "both": "See both",
    "events": [
     {
      "at": 480,
@@ -4508,45 +4613,74 @@
     {
      "at": 630,
      "time": "10:30",
-     "text": "The system goes down",
+     "text": "It goes down",
      "state": "down",
-     "down": true,
-     "said": "It is 10:30. The last good backup is from 08:00."
+     "down": true
     },
     {
      "at": 670,
      "time": "11:10",
      "text": "Someone notices",
-     "state": "down",
-     "ask": "Someone noticed, and IT is on it. Is it over?",
-     "no": "Nobody can open the schedule yet."
+     "state": "down"
     },
     {
      "at": 910,
      "time": "15:10",
-     "text": "The server is back up",
-     "state": "empty",
-     "ask": "The server is back up. Is it over?",
-     "no": "The schedule opens, but it is empty. Managers still can’t plan a shift."
+     "text": "The server is up",
+     "state": "empty"
     },
     {
      "at": 1065,
      "time": "17:45",
-     "text": "Managers plan shifts again",
-     "state": "full",
-     "ask": "Managers plan shifts again. Is it over?"
+     "text": "Managers plan shifts",
+     "state": "full"
     }
    ],
-   "go": "Start the clock",
-   "stop": "Stop the clock",
-   "run": "Let it run",
-   "on": "Let it run",
-   "over": "People are working again. You can stop the clock.",
-   "point": "RPO: data you may lose, since the last backup. RTO: time you may be down, until people work again.",
-   "need": "Stop the clock when it’s over",
+   "targets": [
+    {
+     "name": "Time down (RTO)",
+     "max": "Allowed: up to 6 hours",
+     "got": "7 h 15",
+     "said": "Too long",
+     "ok": false,
+     "at": 4,
+     "ask": [
+      2,
+      3,
+      4
+     ],
+     "lead": "It went down at 10:30. Click the moment when it is really over.",
+     "yes": "People work again. It took 7 hours and 15 minutes, and 6 are allowed.",
+     "no": {
+      "2": "Someone noticed, but nobody can open the schedule yet.",
+      "3": "The server is up, but the schedule is empty. Managers still can’t plan a shift."
+     }
+    },
+    {
+     "name": "Work lost (RPO)",
+     "max": "Allowed: up to 4 hours",
+     "got": "2 h 30",
+     "said": "Within the limit",
+     "ok": true,
+     "at": 0,
+     "ask": [
+      0,
+      1,
+      2
+     ],
+     "lead": "IT restores the data. Click the moment they can go back to.",
+     "yes": "The last backup is from 08:00, so 2 and a half hours of work are lost.",
+     "no": {
+      "1": "It is already down, and nobody saved a copy at that moment.",
+      "2": "Someone noticed, but nobody saved a copy at that moment."
+     }
+    }
+   ],
+   "point": "RTO: how long you may be down. RPO: how much work you may lose since the last backup.",
+   "need": "Find both moments",
    "words": {
     "max": 85,
-    "why": "a schedule, a clock and a day are the material"
+    "why": "a schedule, a day and two limits are the material"
    },
    "sources": [
     "M6 L2 deck slides 30, 31"
@@ -4742,8 +4876,8 @@
    "openLabel": "Open the practice page",
    "again": "Closed the tab?",
    "minutes": 20,
-   "instruction": "Now you run a whole incident",
-   "line": "Keep the page beside this lesson. Classes use it too: its “card 1” is the first message on the next screen. Read here, write there. About 20 minutes.",
+   "instruction": "Workbook time · Part 1 of 2",
+   "line": "Now you run a whole incident. Six messages come here. On the page you write your step for each one, so keep it open. About 20 minutes.",
    "openFeedback": "The page is open in a new tab. Your answers stay in this browser until you save them.",
    "sources": [
     "M6 L2 deck slides 32 to 39",
@@ -4780,21 +4914,25 @@
     "place": "left-middle"
    },
    "instruction": "Six messages, one Tuesday",
-   "lead": "You are in charge today. Read the message, and write your step on the practice page.",
-   "moreLead": "A new message. Write your next step, and why.",
+   "lead": "You are in charge. Read each message here, and write your step on the practice page.",
+   "moreLead": "A new message, a new card on the page.",
    "backLead": "You can read an earlier message again.",
    "done": "Now fill in the incident log on the page. You need it for your homework.",
-   "window": "Travel requests team",
+   "window": "Read here",
    "locked": "Not open yet",
-   "write": "Write your step on the practice page. Only then open the next message.",
+   "write": "Wrote it on the page? Then open the next message.",
    "back": "This is an earlier message.",
    "toLast": "Back to {t}",
-   "writeLast": "Write your last step on the practice page. Then click “I wrote it”.",
+   "writeLast": "Your last step. Write it on the page too.",
    "page": {
-    "label": "Open the practice page",
+    "title": "Write there",
+    "card": "Practice page, card {n}",
+    "field": "Your next step, and why",
+    "closed": "Is the page closed?",
+    "label": "Open it",
     "href": "@links.practice"
    },
-   "next": "I wrote it. Next message",
+   "next": "Next message",
    "finish": "I wrote it",
    "point": "After the log, the page asks what was missing: to prevent it, to find it, to stop it and to come back.",
    "log": {
@@ -4995,6 +5133,10 @@
     "The vendor",
     "You"
    ],
+   "pics": [
+    "assets/img/door-vendor.jpg",
+    "assets/img/door-you.jpg"
+   ],
    "count": "{n} of {total}",
    "next": "Next one",
    "see": "See what happened",
@@ -5068,6 +5210,22 @@
      "scored": false,
      "bloom": "Evaluate",
      "result": "neutral"
+    },
+    {
+     "id": "M6L2_E2_2",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
+    },
+    {
+     "id": "M6L2_E2_3",
+     "type": "choice",
+     "correctResponse": null,
+     "scored": false,
+     "bloom": "Evaluate",
+     "result": "neutral"
     }
    ],
    "ghost": {
@@ -5085,13 +5243,13 @@
     "source": "New, made for this lesson; originals in planning/img",
     "place": "centre"
    },
-   "instruction": "Your vendor is closing the tool. What do you save?",
-   "lead": "It is June 3, and you have almost six months. Save four copies.",
-   "moreLead": "Saved. {n} more.",
-   "testLead": "It is all with you now. Test the new tool before you move.",
-   "askLead": "Look at the two results. Then decide.",
+   "instruction": "Your vendor is closing the tool. What do you do?",
+   "lead": "It is June 3. Click the four things you need a copy of.",
+   "moreLead": "Click what else you need. {n} more.",
+   "savedLead": "You have almost six months. Test the new tool now.",
+   "onLead": "Read why. Then go on.",
    "againLead": "Read why. Then choose again.",
-   "done": "What is saved only at the vendor disappears with it.",
+   "done": "Save what is only there, test before you move, and name the exact version.",
    "life": [
     [
      "Active",
@@ -5114,25 +5272,41 @@
    "email": {
     "from": "June 3 · From your vendor",
     "title": "We are closing Agent Builder.",
-    "text": "It stops working on November 30, 2026.",
-    "ask": "Save what exists only there."
+    "text": "It stops working on November 30, 2026."
    },
-   "copies": [
-    "The instructions",
-    "The test set",
-    "The workflow",
-    "The data"
+   "things": [
+    {
+     "name": "The instructions",
+     "icon": "document"
+    },
+    {
+     "name": "The help pages",
+     "icon": "help-circle",
+     "no": "They explain the old tool. The new one has its own."
+    },
+    {
+     "name": "The test set",
+     "icon": "file-check"
+    },
+    {
+     "name": "The workflow",
+     "icon": "diagram"
+    },
+    {
+     "name": "The data",
+     "icon": "database"
+    },
+    {
+     "name": "The login page",
+     "icon": "lock",
+     "no": "It belongs to the vendor, and it closes with the tool."
+    }
    ],
-   "icons": [
-    "document",
-    "file-check",
-    "diagram",
-    "database"
-   ],
-   "save": "Save a copy",
    "saved": "Saved with you",
-   "allSaved": "Four copies are with you.",
-   "test": "Run the frozen set",
+   "leave": "Not needed",
+   "allSaved": "All four exist only at the vendor. Now they are with you too.",
+   "test": "Test the new tool",
+   "next": "Next decision",
    "setTitle": "The frozen set: 50 requests",
    "models": [
     "Today’s tool",
@@ -5142,19 +5316,51 @@
     47,
     44
    ],
-   "ask": "Do you switch today?",
-   "answers": [
-    "Yes, it is newer",
-    "Not yet"
+   "file": "Your file, part 6: version log",
+   "fileLine": "The model:",
+   "asks": [
+    {
+     "ask": "What do you do now?",
+     "lead": "Look at the two results. Then decide.",
+     "answers": [
+      {
+       "text": "Switch today. It is newer",
+       "no": "It is newer, and it gets three more requests wrong."
+      },
+      {
+       "text": "Fix what dropped, then switch"
+      },
+      {
+       "text": "Stay with today’s tool",
+       "no": "It stops working on November 30, and then the agent stops too."
+      }
+     ],
+     "yes": "You have time until November 30. Switch when the tests pass."
+    },
+    {
+     "ask": "You switched. What do you write in the file?",
+     "lead": "Your file has a line for the model. Choose what goes there.",
+     "answers": [
+      {
+       "text": "The latest version",
+       "no": "“The latest” changes one night, and nobody tests it."
+      },
+      {
+       "text": "The exact version you tested"
+      },
+      {
+       "text": "The name of the vendor",
+       "no": "One vendor has many models. Which one did you test?"
+      }
+     ],
+     "yes": "Now it changes only when you decide, and after a test."
+    }
    ],
-   "early": "It is newer, and it gets three more requests wrong.",
-   "notYet": "Not yet",
-   "point": "Fix what dropped, and switch when the tests pass.",
-   "pin": "Then write the exact model version in your file.",
-   "need": "Save four copies and test the new tool",
+   "point": "You did three things: you saved, you tested, and you wrote the version down.",
+   "need": "Save four things, and make two decisions",
    "words": {
     "max": 70,
-    "why": "an email, four stages and four copies"
+    "why": "an email, four stages and six things"
    },
    "sources": [
     "M6 L2 deck slides 44, 46",
@@ -5718,9 +5924,9 @@
    },
    "coach": {
     "kind": "practice",
-    "tip": "Read the names of the parts first, then the line."
+    "tip": "What is the question about: a person, a limit, a place or a backup?"
    },
-   "hint": "Read the names of the parts first, then the line.",
+   "hint": "What is the question about: a person, a limit, a place or a backup?",
    "tracking": [
     {
      "id": "M6L2_F1_1",
@@ -5773,7 +5979,7 @@
    "instruction": "03:00. You are on call, and this file is all you have",
    "count": "Question {n} of {total}",
    "next": "Next question",
-   "lead": "Click the part of the file that answers the question.",
+   "lead": "Which part of the file has the answer? Click it.",
    "onLead": "Read why. Then go on.",
    "done": "A stranger found every answer in seconds. That is a good file.",
    "wrong": "{about} The answer is in part {n}, {name}.",
@@ -5787,42 +5993,50 @@
     {
      "name": "Owners",
      "text": "Owner: operations manager. Stops it: desk team lead. Deputy: IT manager",
-     "about": "This part has names, not limits or steps."
+     "about": "This part has names, not limits or steps.",
+     "icon": "users"
     },
     {
      "name": "Metrics",
      "text": "Failed runs a day. Corrections out of 40. Actions without approval",
-     "about": "This part says what you count."
+     "about": "This part says what you count.",
+     "icon": "chart-line"
     },
     {
      "name": "Thresholds",
      "text": "Corrections: alert above 8, stop above 15. No approval: stop at once",
-     "about": "This part has the two lines."
+     "about": "This part has the two lines.",
+     "icon": "ruler"
     },
     {
      "name": "Stop and fallback",
      "text": "Full stop: turn off the trigger. New requests go to a form, and to people",
-     "about": "This part says how to stop, and where the work goes."
+     "about": "This part says how to stop, and where the work goes.",
+     "icon": "route"
     },
     {
      "name": "Backup",
      "text": "Every night. May lose 24 hours, back within 4. Last restore: December 3",
-     "about": "This part is about lost data and time."
+     "about": "This part is about lost data and time.",
+     "icon": "database"
     },
     {
      "name": "Version log",
      "text": "Model, instructions 1.3, procedure version 1. Writes to one column only",
-     "about": "This part says which version runs."
+     "about": "This part says which version runs.",
+     "icon": "history"
     },
     {
      "name": "Changes",
      "text": "New permission: approval. New model: the frozen set and a shadow run",
-     "about": "This part is about changes you plan."
+     "about": "This part is about changes you plan.",
+     "icon": "arrows"
     },
     {
      "name": "Review",
      "text": "Weekly: 20 requests. Monthly: the cost. Quarterly: the frozen set",
-     "about": "This part has the regular checks."
+     "about": "This part has the regular checks.",
+     "icon": "calendar"
     }
    ],
    "asks": [
@@ -6033,8 +6247,8 @@
    ],
    "need": "Answer four questions from the file",
    "words": {
-    "max": 130,
-    "why": "a filled-in file with eight parts, as in the deck"
+    "max": 60,
+    "why": "one question and eight names"
    },
    "sources": [
     "M6 L2 deck slides 49, 50"
@@ -6080,8 +6294,8 @@
    "again": "Is the page closed?",
    "minutes": 18,
    "presentation": true,
-   "instruction": "Write the file for your agent",
-   "line": "Start with the four parts someone needs in an emergency: owners, thresholds, stop and fallback, backup. The other four are for home. Then save the page as a PDF. About 18 minutes.",
+   "instruction": "Workbook time · Part 2 of 2",
+   "line": "Write your agent’s operations file: the four parts someone needs in an emergency (owners, thresholds, stop and fallback, backup). The other four are for home. About 18 minutes.",
    "openFeedback": "It is the same page, below the incident. Use your three numbers from “Numbers that act”.",
    "sources": [
     "M6 L2 deck slides 49, 51",
@@ -6204,6 +6418,67 @@
    ]
   },
   {
+   "id": "TK",
+   "chapter": "ch6",
+   "template": "takeAway",
+   "step": {
+    "verb": "Copy",
+    "icon": "file-text"
+   },
+   "coach": {
+    "kind": "practice",
+    "tip": "The PDF is the only copy that stays with you."
+   },
+   "hint": "The PDF is the only copy that stays with you.",
+   "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
+   "ground": {
+    "kind": "dots"
+   },
+   "photo": false,
+   "presentation": true,
+   "instruction": "Take your work with you",
+   "lead": "The PDF is your copy of everything you wrote. Go from left to right.",
+   "steps": [
+    {
+     "name": "Your stop text",
+     "icon": "route",
+     "store": "M6L2_STOP",
+     "act": "Copy the text",
+     "to": "Paste it on the practice page, in part 4 of the file: Stop and fallback."
+    },
+    {
+     "name": "The practice page",
+     "icon": "file-check",
+     "href": "@links.practice",
+     "act": "Open the page",
+     "to": "Click “Save as PDF” on the page. Your incident and your file are in it."
+    },
+    {
+     "name": "Your three numbers",
+     "icon": "chart-line",
+     "store": "M6L2_METRICS",
+     "act": "Copy the numbers",
+     "to": "Paste them in the home practice, in part 2 of the file: Metrics."
+    }
+   ],
+   "none": "You didn’t write this one yet. Go back to it in the menu, or write it at home.",
+   "copied": "Copied",
+   "copyFail": "Select the text and copy it",
+   "point": "The lesson doesn’t send your writing to anyone. Bring the PDF to class.",
+   "words": {
+    "max": 85,
+    "why": "three things to take, and where each one goes"
+   },
+   "sources": [
+    "Class practice page eai-m6l2-class (Save as PDF)",
+    "Home practice page eai-m6l2-home (parts 2, 6, 7, 8)"
+   ]
+  },
+  {
    "id": "HS",
    "chapter": "ch6",
    "template": "homeStop",
@@ -6291,7 +6566,7 @@
    "reviewLabel": "Review Chapter {n}",
    "passed": {
     "chip": "Passed",
-    "text": "You can keep an agent under control after it goes live."
+    "text": "You can keep an agent under control after it goes live. What you wrote is in your PDF."
    },
    "notPassed": {
     "chip": "Not passed",

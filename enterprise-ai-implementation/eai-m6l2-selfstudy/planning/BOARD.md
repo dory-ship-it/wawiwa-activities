@@ -37,7 +37,7 @@ Status: Noy approved the plan on 28 Dec 2026 with one note, in: O2 is the full s
 - **D1** press on a map (model: EAI M3 L1 F1 (approverMap)) | More than one off switch | ground: darkblur, ch4
 - **D2** click on the map, five rounds (model: DM M4 L1 D5) | Which switch do you press? | ground: dots | scored 5, taught by D1
 - **D3** guess, then see (model: EAI M2 L3 C1 (flowCompare)) | You bring back yesterday’s version. Is the sheet right again? | ground: darkblur, ch4 | personal path: weak and strong forms
-- **D4** run the day, stop the clock (model: DM M5 L3 B4 (yearSlider)) | Stop the clock when the outage is over | ground: dots
+- **D4** twoClocks: two questions on one timeline (since 30 Dec 2026) | The shift schedule went down. How bad was it? | ground: dots
 - **D5** decision.fields (model: DM M4 L1 C3) | Another morning. Did they meet the targets? | ground: darkblur, ch4 | scored 2, taught by D4
 - **WB1** workbookStop (model: kit) | Now you run a whole incident | ground: dots
 - **D6** messages, one at a time (model: kit client (chat)) | Six messages, one Tuesday | ground: darkblur, ch3
@@ -45,7 +45,7 @@ Status: Noy approved the plan on 28 Dec 2026 with one note, in: O2 is the full s
 ## 6. Every change
 - **W5** opener (model: kit) | opener | ground: full, ch5
 - **E1** two doors (model: EAI M2 L3 C2 (pairPlus)) | Something broke. Whose is it? | ground: dots
-- **E2** save, then switch (model: EAI M2 L5 B1 (wishCard)) | The same email. This time you open it | ground: darkblur, oct
+- **E2** save, then switch (model: EAI M2 L5 B1 (wishCard)) | The same email. This time you open it | ground: darkblur, oct | since 30 Dec 2026: three decisions, "Your vendor is closing the tool. What do you do?"
 - **E3** choose a stage (model: EAI M2 L5 C1b (breakEven)) | Version 1.5 has a mistake. Where do you want to find it? | ground: dots | personal path: weak and strong forms
 - **E4** a chat: click a message, and its answer opens beside it (the window of D6; no open table, Noy 28 Dec 2026) | “It’s only a small change” | ground: darkblur, ch5
 - **E5** decision.rounds in a chat (model: DM M4 L1 D5) | Answer four colleagues | ground: dots | scored 4, taught by E3, E4
@@ -56,6 +56,7 @@ Status: Noy approved the plan on 28 Dec 2026 with one note, in: O2 is the full s
 - **F1** click a row, four questions (model: EAI M2 L5 C2 (rowTable)) | 03:00. You are on call, and this file is all you have | ground: darkblur, ch6 | scored 4, taught by B3, D1, D4
 - **WB2** workbookStop (model: kit) | Write the file for your agent | ground: dots
 - **F3** coach in the partner’s seat (model: EAI M6 L1 F1 (committee)) | Can a colleague stop your agent without you? | ground: darkblur, ch6 | personal path: weak and strong forms
+- **TK** takeAway: what to copy, save and bring (since 30 Dec 2026) | Take your work with you | ground: dots
 - **HS** homeStop (model: kit) | Close your Module 6 file | ground: dots
 - **R1** result (model: kit) | You got 21 of 25 right | ground: darkblur, ch6
 - **END** end (model: kit) | end | ground: cover
