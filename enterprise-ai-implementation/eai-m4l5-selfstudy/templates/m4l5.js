@@ -2,11 +2,11 @@
 // One way for every interaction (Noy, 27 Dec 2026, "very intuitive"): guide() below. At every moment one line says what to
 // do now, one thing glows, and the strip at the foot says what happened and holds the one button that goes on.
 // Every word comes from content/m4l5.json. The product (the orders app) has its own look: Roboto, in the course colours.
-import { h, reducedMotion } from '../src/util.js?v=6d627c63';
-import { frame } from '../src/templates/stage.js?v=6d627c63';
-import { checkButton } from '../src/templates/decision.js?v=6d627c63';
-import { dragDrop } from '../src/drag.js?v=6d627c63';
-import { icon } from '../src/icons.js?v=6d627c63';
+import { h, reducedMotion } from '../src/util.js?v=ffa8407a';
+import { frame } from '../src/templates/stage.js?v=ffa8407a';
+import { checkButton } from '../src/templates/decision.js?v=ffa8407a';
+import { dragDrop } from '../src/drag.js?v=ffa8407a';
+import { icon } from '../src/icons.js?v=ffa8407a';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

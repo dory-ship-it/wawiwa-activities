@@ -7,11 +7,11 @@
 //          interaction, the final placements ("1.people,2.process").
 // Content: head, bones [{ id, name, hint }] (top three first), cards [{ n, text, bone, feedback: { correct, wrong } }],
 // closing (the line after the last card), label (the key pill).
-import { h, reducedMotion } from '../src/util.js?v=f96fb1e0';
-import { glyph } from '../src/icons.js?v=f96fb1e0';
-import { layout } from '../src/templates/stage.js?v=f96fb1e0';
-import { dragDrop } from '../src/drag.js?v=f96fb1e0';
-import { checkButton } from '../src/templates/decision.js?v=f96fb1e0';
+import { h, reducedMotion } from '../src/util.js?v=e80fe650';
+import { glyph } from '../src/icons.js?v=e80fe650';
+import { layout } from '../src/templates/stage.js?v=e80fe650';
+import { dragDrop } from '../src/drag.js?v=e80fe650';
+import { checkButton } from '../src/templates/decision.js?v=e80fe650';
 
 const W = 1000, H = 300, SPINE = 150;
 // the bones' outer ends (label boxes) and where they meet the spine

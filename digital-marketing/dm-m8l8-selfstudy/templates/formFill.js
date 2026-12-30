@@ -3,10 +3,10 @@
 // wrong one stays, crossed out and marked, until another is chosen; at the end it stands beside the right one.
 // One graded matching. Content: variant 'cases', file, cards [{ n, name, ask, choices [{ id, label }], column (the right id), why }],
 // retry, final { lead, leadShown }, keyLine, needLabel. Look: lesson.css, l8-fo.
-import { h } from '../src/util.js?v=17b0e9d4';
-import { glyph } from '../src/icons.js?v=17b0e9d4';
-import { checkButton } from '../src/templates/decision.js?v=17b0e9d4';
-import { stage8, key8, btn8 } from './stage8.js?v=17b0e9d4';
+import { h } from '../src/util.js?v=e08dfcf3';
+import { glyph } from '../src/icons.js?v=e08dfcf3';
+import { checkButton } from '../src/templates/decision.js?v=e08dfcf3';
+import { stage8, key8, btn8 } from './stage8.js?v=e08dfcf3';
 
 export const formFill = {
   mount(ctx) {

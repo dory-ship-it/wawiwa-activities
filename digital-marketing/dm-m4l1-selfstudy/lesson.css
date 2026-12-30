@@ -7,7 +7,7 @@
 .m4-sd-pic { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--wl-line); }
 .m4-sd-pic img { display: block; width: 100%; height: auto; }
 .m4-sd-hot { position: absolute; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 6px; border: 3px solid var(--wl-turquoise); border-radius: 10px; background: rgba(90, 179, 170, .12); cursor: pointer; animation: m4-sd-pulse 1.6s ease-in-out infinite; }
-.m4-sd-hot[data-open="true"] { animation: none; border-color: var(--wl-acc-amber); background: rgba(176, 122, 30, .10); cursor: default; }
+.m4-sd-hot[data-open="true"] { animation: none; border-color: var(--wl-acc-amber); background: rgba(37, 87, 119, .10); cursor: default; }
 .m4-sd-hot-label { padding: 3px 10px; border-radius: 14px; background: var(--wl-navy); font: 700 14px/1.2 var(--wl-font-ui); color: var(--wl-white); }
 .m4-sd-hot[data-open="true"] .m4-sd-hot-label { background: var(--wl-acc-amber); }
 .m4-sd-note { margin: 0; padding: 8px 12px; border-left: 5px solid var(--wl-acc-amber); background: var(--wl-white); font: 400 15px/1.4 var(--wl-font-ui); color: var(--wl-body-ink); }
@@ -27,8 +27,8 @@
   --m4-g-link: #1A0DAB;
   --m4-g-ghost: #EEF0F2;
   --m4-lit-bg: #E3F6F3;
-  --m4-ill-bg: #FBF1DD;
-  --m4-ill-ink: #7A520E;
+  --m4-ill-bg: #E1EFEE;
+  --m4-ill-ink: #2F6A72;
   /* the browser and ad-platform screens (toolTabs, searchTerms) and the people scene (peopleGuess) */
   --m4-w-white: #FFFFFF;
   --m4-w-chrome: #DFE3E8;
@@ -47,12 +47,12 @@
   --m4-w-negink: #A50E0E;
   --m4-w-note: #9FB3BF;
   --m4-w-hi: #1E7A4B;
-  --m4-w-lo: #8A6A2A;
+  --m4-w-lo: #546276;
   --m4-fav-1: #7B61FF; --m4-fav-2: #1A73E8; --m4-fav-3: #E37400; --m4-fav-4: #00C4CC; --m4-fav-5: #202124;
   /* the gallery (G1 to G4) */
   --m4-gal-dark: #222222; --m4-gal-ink: #2B3138; --m4-gal-ink2: #3D444B; --m4-gal-paper: #FBFAF7; --m4-gal-frame: #141414;
-  --m4-gal-dash: #B9B2A5; --m4-gal-on-dark: #E8EEF1; --m4-gal-amber: #B07A1E; --m4-gal-cream: #FFF8EA;  /* round 4 (Noy's live notes): the paper map (F2) */
-  --m4-pen: #E8604C; --m4-pen-ink: #A3261B; --m4-dk-strip: #0E2231; --m4-xl-green: #107C41; --m4-xl-head: #1E3A52; --m4-mf-gap: #FFF4C2; --m4-mf-gapline: #E0B400; --m4-mf-ok: #E6F4EA; --m4-mf-okink: #137333; --m4-paper: #FFF6C7; --m4-note-line: #B9CFE3; --m4-note-margin: #E39A92; --m4-sticky: #FFE98A; --m4-sticky-ink: #3B3214; --m4-box: #9AA4AA; --m4-dash: #D8D0BF;
+  --m4-gal-dash: #B9B2A5; --m4-gal-on-dark: #E8EEF1; --m4-gal-amber: #255777; --m4-gal-cream: #F1F6F9;  /* round 4 (Noy's live notes): the paper map (F2) */
+  --m4-pen: #E8604C; --m4-pen-ink: #A3261B; --m4-dk-strip: #0E2231; --m4-xl-green: #107C41; --m4-xl-head: #1E3A52; --m4-mf-gap: #E1EFEE; --m4-mf-gapline: #5AB3AA; --m4-mf-ok: #E6F4EA; --m4-mf-okink: #137333; --m4-paper: #F5F9FB; --m4-note-line: #B9CFE3; --m4-note-margin: #E39A92; --m4-sticky: #C8DEEC; --m4-sticky-ink: #16293A; --m4-box: #9AA4AA; --m4-dash: #D8D0BF;
   --m4-fav-6: #0C6EFC; --m4-fav-7: #188038; --m4-fav-8: #FF4F00; --m4-fav-9: #FBBC04;  --m4-dec-on: #0F2433;
 }
 /* m4-ad: the adDeciders screen (templates/adDeciders.js): one 1280 x 720 scene under the head */
@@ -632,3 +632,12 @@
 .w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }
 /* G1: a picture opened large covers the whole screen, the line too */
 .w-stage:has(.m4-dk-zoom) .w-main > .w-score-line { visibility: hidden; }
+
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple. Same values as kit 0.3.46; delete this block when the lesson moves to it. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-acc-amber: #255777; --wl-acc-purple: #636363; }
+.w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 200, 222, 236; --mks: rgb(37, 87, 119); }
+.w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 150, 210, 204; --mks: rgb(46, 118, 124); }
+.w-hl [data-tone="3"], .w-hl-hand[data-tone="3"] { --mk: 206, 211, 220; --mks: rgb(84, 98, 118); }
+.w-hl [data-tone="4"], .w-hl-hand[data-tone="4"] { --mk: 138, 190, 222; --mks: rgb(24, 82, 128); }
+.w-hl [data-tone="5"], .w-hl-hand[data-tone="5"] { --mk: 196, 230, 214; --mks: rgb(56, 118, 88); }
+.w-hl [data-tone="6"], .w-hl-hand[data-tone="6"] { --mk: 222, 217, 205; --mks: rgb(108, 98, 82); }

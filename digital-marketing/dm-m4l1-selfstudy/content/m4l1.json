@@ -4565,7 +4565,7 @@
         "tipDrafted": true
       },
       "instruction": "Complete Clearview’s map",
-      "lead": "Click each yellow cell and pick what belongs there.",
+      "lead": "Click each marked cell and pick what belongs there.",
       "file": "ai-opportunity-map-template.xlsx",
       "sheetName": "Clearview Physio",
       "head": [

@@ -14,10 +14,10 @@
 //   coachAsks   F3  the coach as the partner                      packHome   F4  the way to the home practice
 //   cycleLine   F5  the five steps on the learner's own page   firstDay   E4  write the empty screen, a colleague reacts (scored)
 // Every word comes from content/m4l4.json. The product (the tracker) has its own look: Roboto, green, warm white.
-import { icon } from '../src/icons.js?v=f352a601';
-import { h, reducedMotion } from '../src/util.js?v=f352a601';
-import { frame } from '../src/templates/stage.js?v=f352a601';
-import { checkButton } from '../src/templates/decision.js?v=f352a601';
+import { icon } from '../src/icons.js?v=df26348e';
+import { h, reducedMotion } from '../src/util.js?v=df26348e';
+import { frame } from '../src/templates/stage.js?v=df26348e';
+import { checkButton } from '../src/templates/decision.js?v=df26348e';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -3,9 +3,9 @@
 // their answer at the same time, a line at a time. Then the key line, Next. Reduced motion: both answers at once. Not tracked.
 // Content: ask, send, chats [{ id, app, tone (light | mint), lead, chips [], lines [{ lead, text }], sum }], mark, keyLine,
 // needLabel. Look: lesson.css, m5-tc.
-import { h, reducedMotion } from '../src/util.js?v=3577f646';
-import { spot } from './hand.js?v=3577f646';
-import { icon } from '../src/icons.js?v=3577f646';
+import { h, reducedMotion } from '../src/util.js?v=b9408ba0';
+import { spot } from './hand.js?v=b9408ba0';
+import { icon } from '../src/icons.js?v=b9408ba0';
 
 export const twoChats = {
   mount(ctx) {

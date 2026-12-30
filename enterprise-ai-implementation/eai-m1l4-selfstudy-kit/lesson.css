@@ -1,0 +1,10 @@
+/* This lesson only needs the brand colours below. */
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple. Same values as kit 0.3.46; delete this block when the lesson moves to it. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-ga-mid: #A9C0CF; }
+.w-ga-right[data-level="mid"] .w-ga-fill { stroke: var(--wl-ga-mid); }
+.w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 200, 222, 236; --mks: rgb(37, 87, 119); }
+.w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 150, 210, 204; --mks: rgb(46, 118, 124); }
+.w-hl [data-tone="3"], .w-hl-hand[data-tone="3"] { --mk: 206, 211, 220; --mks: rgb(84, 98, 118); }
+.w-hl [data-tone="4"], .w-hl-hand[data-tone="4"] { --mk: 138, 190, 222; --mks: rgb(24, 82, 128); }
+.w-hl [data-tone="5"], .w-hl-hand[data-tone="5"] { --mk: 196, 230, 214; --mks: rgb(56, 118, 88); }
+.w-hl [data-tone="6"], .w-hl-hand[data-tone="6"] { --mk: 222, 217, 205; --mks: rgb(108, 98, 82); }

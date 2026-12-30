@@ -255,3 +255,13 @@
 .u-close ol { gap: 22px; } .u-close img { height: 118px; } .u-close li b { min-height: 78px; padding: 12px 22px; font-size: 21px; } .cz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 20px; } .cz section { box-sizing: border-box; min-height: 172px; padding: 18px 22px; border-radius: 14px; background: rgba(15, 37, 51, .86); box-shadow: inset 0 0 0 1.500px var(--wl-teal); } .u .cz h2 { display: flex; align-items: center; gap: 10px; font: 800 20px/1.25 var(--wl-font-ui); color: var(--wl-white); } .cz h2 svg { color: var(--wl-turquoise); } .u .cz p { margin: 10px 0 0; font: 500 19px/1.4 var(--wl-font-ui); display: -webkit-box; overflow: hidden; -webkit-line-clamp: 4; -webkit-box-orient: vertical; } .u .cz a { display: inline-flex; align-items: center; min-height: 46px; margin-top: 2px; padding: 0; font: 700 19px/1.3 var(--wl-font-ui); color: var(--wl-turquoise); text-decoration: underline; text-underline-offset: 4px; }
 /* F1: the reason beside a line that was flagged by mistake */
 .cl-b small { margin-left: auto; font: 600 16px/1.25 var(--wl-font-ui); color: var(--m5-soft); white-space: nowrap; }
+
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple. Same values as kit 0.3.46; delete this block when the lesson moves to it. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-ga-mid: #A9C0CF; }
+.w-ga-right[data-level="mid"] .w-ga-fill { stroke: var(--wl-ga-mid); }
+.w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 200, 222, 236; --mks: rgb(37, 87, 119); }
+.w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 150, 210, 204; --mks: rgb(46, 118, 124); }
+.w-hl [data-tone="3"], .w-hl-hand[data-tone="3"] { --mk: 206, 211, 220; --mks: rgb(84, 98, 118); }
+.w-hl [data-tone="4"], .w-hl-hand[data-tone="4"] { --mk: 138, 190, 222; --mks: rgb(24, 82, 128); }
+.w-hl [data-tone="5"], .w-hl-hand[data-tone="5"] { --mk: 196, 230, 214; --mks: rgb(56, 118, 88); }
+.w-hl [data-tone="6"], .w-hl-hand[data-tone="6"] { --mk: 222, 217, 205; --mks: rgb(108, 98, 82); }

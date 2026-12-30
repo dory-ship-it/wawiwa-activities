@@ -3,10 +3,10 @@
 // rows) and what it feeds (a list). A stage to come is a dashed outline; a click builds it. Not tracked.
 // Content: parts { have { title, lines }, adds { title, open, sheet, weeks [], given { label, bars }, rows [{ label, bars }] },
 // feeds { title, open, lines } }; lines { lead, text }; a bar is [from, to] over half weeks, 1 to 9. Look: lesson.css, m7-gg.
-import { h, reducedMotion } from '../src/util.js?v=e7c07936';
-import { css } from './phoneViews.js?v=e7c07936';
-import { spot } from './hand.js?v=e7c07936';
-import { icon } from '../src/icons.js?v=e7c07936';
+import { h, reducedMotion } from '../src/util.js?v=08689160';
+import { css } from './phoneViews.js?v=08689160';
+import { spot } from './hand.js?v=08689160';
+import { icon } from '../src/icons.js?v=08689160';
 
 const line = (l) => h('li', {}, h('b', {}, l.lead), h('span', {}, l.text));
 

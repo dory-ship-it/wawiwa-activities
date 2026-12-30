@@ -8,10 +8,10 @@
 // DM M6 L2 (F1): drawn through ctx.shell on the light ground, a white table; the head carries context and lead.
 // Content: label, instruction, head [names], rows [[name, ...cells]], rounds [{ id, text, column, trackingId,
 // correct (the row's option id; options [{ id, label }], one per row, variant "rounds"), feedback: { correct, wrong } }], keyLine, progress ("Question {i} of {n}").
-import { h, fmt } from '../src/util.js?v=71a93d50';
-import { letter } from '../src/tracking/index.js?v=71a93d50';
-import { arrowNav } from '../src/templates/stage.js?v=71a93d50';
-import { checkButton } from '../src/templates/decision.js?v=71a93d50';
+import { h, fmt } from '../src/util.js?v=1eaf8125';
+import { letter } from '../src/tracking/index.js?v=1eaf8125';
+import { arrowNav } from '../src/templates/stage.js?v=1eaf8125';
+import { checkButton } from '../src/templates/decision.js?v=1eaf8125';
 
 export const rowTable = {
   scene: () => 'focus',

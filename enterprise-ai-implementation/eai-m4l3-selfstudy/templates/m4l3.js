@@ -13,10 +13,10 @@
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. The ground is the screen's own (content): light dots or the chapter photo, dark and blurred.
 
-import { h, reducedMotion } from '../src/util.js?v=d2f96a4b';
-import { icon } from '../src/icons.js?v=d2f96a4b';
-import { frame } from '../src/templates/stage.js?v=d2f96a4b';
-import { voices as kitVoices } from '../src/templates/voices.js?v=d2f96a4b';
+import { h, reducedMotion } from '../src/util.js?v=887121ab';
+import { icon } from '../src/icons.js?v=887121ab';
+import { frame } from '../src/templates/stage.js?v=887121ab';
+import { voices as kitVoices } from '../src/templates/voices.js?v=887121ab';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };

@@ -2,9 +2,9 @@
 // settings on one small chart: every dot is a result, its height is what it cost. Pressing a setting changes how the dots fall.
 // Content: scale { left, right }, axis, settings [{ id, name, title, line, dots [[x, y]], cap, hands }], capLabel, keyLine, needLabel.
 // Look: lesson.css, l8-bs. Not scored.
-import { h } from '../src/util.js?v=17b0e9d4';
-import { stage8, key8, btn8 } from './stage8.js?v=17b0e9d4';
-import { spot } from './hand.js?v=17b0e9d4';
+import { h } from '../src/util.js?v=e08dfcf3';
+import { stage8, key8, btn8 } from './stage8.js?v=e08dfcf3';
+import { spot } from './hand.js?v=e08dfcf3';
 
 export const bidSettings = {
   mount(ctx) {

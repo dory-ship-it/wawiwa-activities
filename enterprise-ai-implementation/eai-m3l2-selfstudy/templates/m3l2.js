@@ -7,12 +7,12 @@
 // The scenes with a place of their own are in templates/scenes.js (A1, B1, E1, F4, F5, F6) and templates/places.js (O3, A2, A3, C2, C2b, D2, E3, F1).
 // Words: every string is in the content (screen fields); motion stops with prefers-reduced-motion and on a revisit.
 
-import { h, reducedMotion } from '../src/util.js?v=c9da107e';
-import { icon } from '../src/icons.js?v=c9da107e';
-import { cfg } from '../src/config.js?v=c9da107e';
-import { buildContext, caseLabels } from '../src/coach/live.js?v=c9da107e';
-import { scene, ghostPoint } from './scenes.js?v=c9da107e';
-import { frame } from '../src/templates/stage.js?v=c9da107e';
+import { h, reducedMotion } from '../src/util.js?v=26ea2855';
+import { icon } from '../src/icons.js?v=26ea2855';
+import { cfg } from '../src/config.js?v=26ea2855';
+import { buildContext, caseLabels } from '../src/coach/live.js?v=26ea2855';
+import { scene, ghostPoint } from './scenes.js?v=26ea2855';
+import { frame } from '../src/templates/stage.js?v=26ea2855';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 
@@ -58,7 +58,7 @@ export const bringLeave = {
 // the lesson, what is still to add, and a box to write in; then the checklist before submitting (slide 40). Word opens
 // this HTML as a document in Print Layout; the learner edits it, saves it, and hands it in (or saves it as a PDF).
 // downloadCard(ctx) is used by H2 (the card's "Download my card", through the kit's registerCardFile) and by H3.
-import { registerCardFile } from '../src/templates/caseCard.js?v=c9da107e';
+import { registerCardFile } from '../src/templates/caseCard.js?v=26ea2855';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function downloadCard(ctx) {
   const C = ctx.content.card, F = ctx.content.cardFile || {};
@@ -141,8 +141,8 @@ export const switches = {
 // them; it follows the pointer and scratches the foil away (a drag), and a click or Enter on a card sends the coin over it.
 // Once half of the foil is gone the rest falls away, the card shows its guardrail, and the shared game opens its card. With
 // prefers-reduced-motion the foil goes at once. The kit's revealGame owns the items, keys, cards, summary and flags.
-import { registerMechanic } from '../src/templates/revealGame.js?v=c9da107e';
-import { registerMedia } from '../src/media.js?v=c9da107e';
+import { registerMechanic } from '../src/templates/revealGame.js?v=26ea2855';
+import { registerMedia } from '../src/media.js?v=26ea2855';
 const SW = 1232, SH = 552, CW = 134, CH = 188, COIN = 33, REST = { x: 616, y: 484 };
 const scratch = {
   size: { w: SW, h: SH },
@@ -160,7 +160,7 @@ const scratch = {
       const g = f.getContext('2d'); g.scale(R, R);
       g.fillStyle = goldOf(g, 0, 0, CW, CH); roundRect(g, 0, 0, CW, CH, 12); g.fill();
       let s = 11 + it.k * 97; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-      for (let i = 0; i < 380; i++) { g.fillStyle = `rgba(255,250,225,${0.05 + rnd() * 0.16})`; g.fillRect(rnd() * CW, rnd() * CH, 1.2, 1.2); }
+      for (let i = 0; i < 380; i++) { g.fillStyle = `rgba(255,255,255,${0.05 + rnd() * 0.16})`; g.fillRect(rnd() * CW, rnd() * CH, 1.2, 1.2); }
       g.strokeStyle = 'rgba(74,46,8,.55)'; g.lineWidth = 1.5; roundRect(g, 8, 8, CW - 16, CH - 16, 8); g.stroke();
       g.fillStyle = C.gink; g.font = '800 46px Assistant, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(it.n), CW / 2, CH / 2 + 2);
       if (it.open) g.clearRect(0, 0, CW, CH);
@@ -198,7 +198,7 @@ const scratch = {
       cx.lineWidth = 1.5; cx.strokeStyle = 'rgba(74,46,8,.8)'; cx.stroke();
       cx.beginPath(); cx.arc(0, 0, COIN - 7, 0, Math.PI * 2); cx.fillStyle = goldOf(cx, COIN, -COIN, -COIN, COIN); cx.fill(); cx.strokeStyle = 'rgba(74,46,8,.55)'; cx.lineWidth = 2; cx.stroke();
       cx.font = '800 28px Assistant, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      cx.fillStyle = 'rgba(255,244,200,.9)'; cx.fillText('W', 0.8, 3); cx.fillStyle = C.gink; cx.fillText('W', 0, 1.8);
+      cx.fillStyle = 'rgba(255,255,255,.9)'; cx.fillText('W', 0.8, 3); cx.fillStyle = C.gink; cx.fillText('W', 0, 1.8);
       cx.restore();
     }
     function draw() {

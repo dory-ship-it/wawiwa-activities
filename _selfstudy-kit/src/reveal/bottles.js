@@ -139,14 +139,14 @@ export const bottles = {
       cx.strokeStyle = 'rgba(255,255,255,.8)'; cx.lineWidth = Math.max(1.5, r * 0.07);
       cx.beginPath(); cx.arc(x, y, r * 0.8, -2.4, -0.7); cx.stroke(); cx.beginPath(); cx.arc(x, y, r * 0.8, 0.74, 2.4); cx.stroke();
       cx.fillStyle = 'rgba(255,255,255,.55)'; cx.beginPath(); cx.ellipse(x - r * 0.38, y - r * 0.45, r * 0.22, r * 0.12, -0.6, 0, 7); cx.fill();
-      if (ball.state === 'rest' && !aim && !api.allOpen()) { const p = reduce ? 0.5 : (Math.sin(now / 350) + 1) / 2; cx.strokeStyle = `rgba(244,180,26,${0.35 + p * 0.5})`; cx.lineWidth = 3; cx.beginPath(); cx.arc(x, y, r + 8 + p * 6, 0, 7); cx.stroke(); }
+      if (ball.state === 'rest' && !aim && !api.allOpen()) { const p = reduce ? 0.5 : (Math.sin(now / 350) + 1) / 2; cx.strokeStyle = `rgba(90,179,170,${0.35 + p * 0.5})`; cx.lineWidth = 3; cx.beginPath(); cx.arc(x, y, r + 8 + p * 6, 0, 7); cx.stroke(); }
     }
     function draw(now) {
       items.forEach(drawTag); items.forEach((b) => drawBottle(b, now));
       shards = shards.filter((s) => s.life > 0);
       shards.forEach((s) => { s.vy += 0.5; s.x += s.vx; s.y += s.vy; s.rot += s.vr; s.life -= 1; cx.save(); cx.translate(s.x, s.y); cx.rotate(s.rot); cx.globalAlpha = Math.min(1, s.life / 20); cx.fillStyle = s.c; cx.beginPath(); cx.moveTo(0, -s.s); cx.lineTo(s.s * 0.7, s.s * 0.6); cx.lineTo(-s.s * 0.6, s.s * 0.4); cx.closePath(); cx.fill(); cx.restore(); });
       cx.globalAlpha = 1;
-      if (ball.flash) { const fg = cx.createRadialGradient(ball.fx, ball.fy, 0, ball.fx, ball.fy, 80); fg.addColorStop(0, `rgba(255,250,220,${ball.flash})`); fg.addColorStop(1, 'rgba(255,250,220,0)'); cx.fillStyle = fg; cx.beginPath(); cx.arc(ball.fx, ball.fy, 80, 0, 7); cx.fill(); ball.flash = Math.max(0, ball.flash - 0.05); }
+      if (ball.flash) { const fg = cx.createRadialGradient(ball.fx, ball.fy, 0, ball.fx, ball.fy, 80); fg.addColorStop(0, `rgba(255,255,255,${ball.flash})`); fg.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = fg; cx.beginPath(); cx.arc(ball.fx, ball.fy, 80, 0, 7); cx.fill(); ball.flash = Math.max(0, ball.flash - 0.05); }
       if (ball.state === 'rest') { ball.y = REST.y + (reduce ? 0 : Math.sin(now / 400) * 2.5); ball.ground = REST.y + REST.r * 0.9; }
       drawAim(); drawBall(now);
     }

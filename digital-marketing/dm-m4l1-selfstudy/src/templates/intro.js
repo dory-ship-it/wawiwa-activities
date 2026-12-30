@@ -24,12 +24,12 @@
 //                    term in bold, its line after it) with a check or a cross mark.
 // Title, module map, goals and key idea are presentation screens (screen.presentation): the engine
 // marks them done on arrival, so Next never locks. All text comes from the content.
-import { h } from '../util.js?v=8f4c1f3a';
-import { glyph, icon } from '../icons.js?v=8f4c1f3a';
-import { scaleOf } from '../ghost.js?v=8f4c1f3a';
-import { letter } from '../tracking/index.js?v=8f4c1f3a';
-import { layout, frame, sheet, glassKicker, arrowNav, splitFirst, buildUp } from './stage.js?v=8f4c1f3a';
-import { figureCard, guessFlow } from './decision.js?v=8f4c1f3a';
+import { h } from '../util.js?v=fa296480';
+import { glyph, icon } from '../icons.js?v=fa296480';
+import { scaleOf } from '../ghost.js?v=fa296480';
+import { letter } from '../tracking/index.js?v=fa296480';
+import { layout, frame, sheet, glassKicker, arrowNav, splitFirst, buildUp } from './stage.js?v=fa296480';
+import { figureCard, guessFlow } from './decision.js?v=fa296480';
 
 /* ---------- title (O1) ---------- */
 export const title = {

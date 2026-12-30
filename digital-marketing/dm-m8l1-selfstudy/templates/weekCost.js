@@ -5,9 +5,9 @@
 // Content: lead, count (50), start (10), guess { min, max, step, value, near (share) }, clients [{ name, text, cost }], labels { client,
 // guess, check, move, next, times, each, week, mine, day, start, about, hidden }, replies { low, high, near } ({g} the guess, {n} the
 // leads it buys in a week, {need}), keyLine, needLabel. Look: lesson.css, m8-wk.
-import { h, fmt } from '../src/util.js?v=0889d8bb';
-import { checkButton } from '../src/templates/decision.js?v=0889d8bb';
-import { drag } from './hand.js?v=0889d8bb';
+import { h, fmt } from '../src/util.js?v=b3d5347e';
+import { checkButton } from '../src/templates/decision.js?v=b3d5347e';
+import { drag } from './hand.js?v=b3d5347e';
 
 const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
 

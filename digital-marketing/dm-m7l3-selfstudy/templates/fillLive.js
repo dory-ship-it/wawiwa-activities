@@ -1,7 +1,7 @@
 // DM M7 L3's own screen type fillLive (F3): the kit's decision, variant fill, with one thing added (Noy, 28 Dec 2026): the chosen
 // answer is written into the form's empty line at once, before the Check. Everything else, the Check, the marks, the
 // feedback and what is sent, is the kit's own.
-import { decision } from '../src/templates/decision.js?v=e7c07936';
+import { decision } from '../src/templates/decision.js?v=08689160';
 
 export const fillLive = {
   mount(ctx) {
