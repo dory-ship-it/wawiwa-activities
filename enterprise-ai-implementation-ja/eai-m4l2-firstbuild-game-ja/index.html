@@ -11,13 +11,13 @@
 @font-face{font-family:JP;src:url(assets/jp-700.woff2) format('woff2');font-weight:100 799;font-display:block}
 @font-face{font-family:JP;src:url(assets/jp-900.woff2) format('woff2');font-weight:800 900;font-display:block}
 #dots{display:flex;gap:5px}#dots i{width:15px;height:15px;border-radius:4px;background:#ffffff33;transition:.4s}#dots i.on{background:#fff;box-shadow:0 0 0 3px #fff6}
-i.strong{background:var(--aqua)!important}i.mixed{background:var(--gold)!important}i.weak{background:var(--red)!important}
+i.strong{background:var(--aqua)!important}i.mixed{background:linear-gradient(90deg,var(--aqua) 50%,#fff 50%)!important}i.weak{background:var(--red)!important}
 #ask,#steer{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);margin:0;text-align:center;line-height:1.15;text-wrap:balance;transition:opacity .3s}
 #ask{top:calc(74px + var(--sat));padding:10px 26px 12px;border-radius:20px;background:#fff;color:var(--ink);font-size:var(--l);font-weight:900;letter-spacing:-.02em}
 #steer{bottom:calc(16px + var(--sab));padding:10px 20px;border-radius:21px;background:#0c2233c8;font-size:var(--m)}
 #row{position:absolute;left:50%;top:calc(74px + var(--sat));transform:translateX(-50%);width:min(780px,calc(100vw - 20px));display:grid;grid-template-columns:repeat(3,1fr);gap:8px;transition:opacity .2s}
 #row b{display:grid;place-items:center;text-align:center;min-height:clamp(48px,9vmin,68px);padding:6px;border-radius:15px;background:#fff;color:var(--ink);font-weight:800;font-size:var(--m);line-height:1.12;white-space:pre-line;box-shadow:0 6px 20px #0c223344;transition:box-shadow .15s,transform .15s,background .15s}
-#row b.at{box-shadow:0 0 0 4px var(--gold),0 6px 20px #0c223344;transform:translateY(3px)}#row b.ok{background:var(--aqua)}#row b.no{background:var(--red);color:#fff}#row b.was{background:#b9c7cd;color:#4a5f6a}
+#row b.at{box-shadow:0 0 0 4px var(--mid),0 6px 20px #0c223344;transform:translateY(3px)}#row b.ok{background:var(--aqua)}#row b.no{background:var(--red);color:#fff}#row b.was{background:#b9c7cd;color:#4a5f6a}
 #card.low{top:auto;bottom:calc(24px + var(--sab))}
 #tut{position:absolute;left:50%;top:26%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;font-weight:800;font-size:var(--l);text-shadow:0 2px 16px #0c2233;white-space:nowrap;transition:opacity .25s}
 #tut kbd{font:inherit;display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:.4em;background:#fff;color:var(--ink);text-shadow:none;box-shadow:0 5px 0 #b9ccd2}

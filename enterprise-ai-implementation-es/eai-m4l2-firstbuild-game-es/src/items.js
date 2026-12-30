@@ -17,13 +17,13 @@ export function face(t, color = '#fff', w = 512, h = 256, max = 0.42) { const k 
 export function initItems() {
   mat = kitMat({ envMapIntensity: 0.8 }); const G = (n, f) => { const k = new Kit(); f(k); geos[n] = k.build(); }, P = Math.PI;
   const tok = (body, rim) => (k) => { k.rrect(2.2, 1.3, 0.3, 0.26, { c: body, gloss: 0.75 }); k.rrect(2.34, 1.44, 0.35, 0.14, { p: [0, 0, -0.05], c: rim, glow: 1.5 }); };
-  G('tok', tok('#f7fafb', C.aqua)); G('ok', tok('#2fae9f', C.aqua)); G('bad', tok(C.red, '#ff7a5a')); G('was', tok('#8fa3ab', '#6d838d')); G('guess', tok('#e9dcc0', C.gold));
-  G('low', (k) => { for (const s of [-0.9, 0.9]) k.box(0.16, 0.95, 0.5, { p: [s, 0.48, 0], c: C.navy, gloss: 0.6 }); k.box(2.25, 0.52, 0.22, { p: [0, 0.68, 0], c: C.mist, bev: 0.08 }); for (let i = 0; i < 4; i++) k.box(0.26, 0.5, 0.25, { p: [-0.8 + i * 0.53, 0.68, 0], c: C.red, bev: 0.02, glow: 0.5 }); for (const s of [-0.9, 0.9]) k.soft(0.13, { p: [s, 1.06, 0], c: C.gold, glow: 3 }); });
-  G('high', (k) => { for (const s of [-1.1, 1.1]) k.box(0.18, 3.2, 0.3, { p: [s, 1.6, 0], c: C.navy, gloss: 0.6 }); k.box(2.45, 1.5, 0.4, { p: [0, 2.15, 0], c: C.gold, bev: 0.1, gloss: 0.5 }); for (let i = 0; i < 4; i++) k.box(0.2, 1.9, 0.42, { p: [-0.8 + i * 0.55, 2.15, 0], r: [0, 0, -0.6], s: [1, 0.78, 1], c: C.navy, bev: 0.02 }); k.box(2.35, 0.08, 0.44, { p: [0, 1.38, 0], c: C.red, glow: 3 }); });
+  G('tok', tok('#f7fafb', C.aqua)); G('ok', tok('#2fae9f', C.aqua)); G('bad', tok(C.red, '#ff7a5a')); G('was', tok('#8fa3ab', '#6d838d')); G('guess', tok('#dbe5ea', C.half));
+  G('low', (k) => { for (const s of [-0.9, 0.9]) k.box(0.16, 0.95, 0.5, { p: [s, 0.48, 0], c: C.navy, gloss: 0.6 }); k.box(2.25, 0.52, 0.22, { p: [0, 0.68, 0], c: C.mist, bev: 0.08 }); for (let i = 0; i < 4; i++) k.box(0.26, 0.5, 0.25, { p: [-0.8 + i * 0.53, 0.68, 0], c: C.red, bev: 0.02, glow: 0.5 }); for (const s of [-0.9, 0.9]) k.soft(0.13, { p: [s, 1.06, 0], c: '#ffffff', glow: 3 }); });
+  G('high', (k) => { for (const s of [-1.1, 1.1]) k.box(0.18, 3.2, 0.3, { p: [s, 1.6, 0], c: C.navy, gloss: 0.6 }); k.box(2.45, 1.5, 0.4, { p: [0, 2.15, 0], c: C.mist, bev: 0.1, gloss: 0.5 }); for (let i = 0; i < 4; i++) k.box(0.2, 1.9, 0.42, { p: [-0.8 + i * 0.55, 2.15, 0], r: [0, 0, -0.6], s: [1, 0.78, 1], c: C.navy, bev: 0.02 }); k.box(2.35, 0.08, 0.44, { p: [0, 1.38, 0], c: C.red, glow: 3 }); });
   G('block', (k) => { k.box(2.2, 2.3, 1.4, { p: [0, 1.15, 0], c: C.navyMid, bev: 0.16, gloss: 0.5 }); k.box(1.9, 1.96, 0.1, { p: [0, 1.15, 0.7], c: '#163a52', bev: 0.05 }); k.box(2.24, 0.1, 1.44, { p: [0, 2.2, 0], c: C.red, glow: 1.6 }); k.box(2.24, 0.1, 1.44, { p: [0, 0.12, 0], c: C.red, glow: 1.6 }); });
   G('path', (k) => { for (let i = 0; i < 6; i++) for (const s of [-1, 1]) k.box(0.95, 0.03, 0.2, { p: [s * 0.36, 0, i * 3.2], r: [0, s * 0.62, 0], c: C.aqua, glow: 1.7, plain: true }); });
 }
-const COL = { tok: C.ink, guess: '#7a5a14', ok: '#ffffff', bad: '#ffffff', was: '#ffffff' };
+const COL = { tok: C.ink, guess: C.navyMid, ok: '#ffffff', bad: '#ffffff', was: '#ffffff' };
 
 export class Item {
   constructor(kind, lane, at, o = {}) {

@@ -10,8 +10,8 @@ const P = Math.PI;
 // ground modes: 0 plaza, 1 polished hall, 2 site, 3 sea, 4 clouds
 export const LOOK = {
   s1: { top: '#1a6f9e', mid: '#6cc4c4', hor: '#ffd79a', sunC: '#ffcf8c', sunD: [0.62, 0.42, -0.72], dir: [0.5, 0.85, 0.55], sunI: 3.4, sunL: '#ffdcae', amb: '#a9d3e0', gnd: '#b98a5c', hemi: 1.25, env: 0.65, fog: [70, 250], ground: 0, gA: '#d9cbb4', gB: '#b9b09f', lit: 0.3, expo: 0.96, cloud: 0.75, stars: 0, wet: 0, road: '#16394f', strip: '#3fe0d0' },
-  s2: { top: '#04131f', mid: '#0b3546', hor: '#2f9e97', sunC: '#1d6f70', sunD: [-0.2, 0.5, -1], dir: [0.35, 1, 0.5], sunI: 1.5, sunL: '#bfeee6', amb: '#4aa6a8', gnd: '#123646', hemi: 1.0, env: 0.5, fog: [40, 210], ground: 1, gA: '#0b2a3a', gB: '#0f3c4a', lit: 0.5, expo: 1.05, cloud: 0.1, stars: 0.6, wet: 0.5, road: '#0a2536', strip: '#f08a06' },
-  s3: { top: '#1d6a98', mid: '#f0a284', hor: '#ffbe78', sunC: '#ffa040', sunD: [-0.45, 0.22, -0.9], dir: [-0.6, 0.6, 0.45], sunI: 3.6, sunL: '#ffd9b0', amb: '#9ab4d8', gnd: '#a8663c', hemi: 0.85, env: 0.5, fog: [60, 230], ground: 2, gA: '#cfa67c', gB: '#b08562', lit: 0.5, expo: 0.86, cloud: 0.7, stars: 0, wet: 0, road: '#2a3f50', strip: '#f08a06' },
+  s2: { top: '#04131f', mid: '#0b3546', hor: '#2f9e97', sunC: '#1d6f70', sunD: [-0.2, 0.5, -1], dir: [0.35, 1, 0.5], sunI: 1.5, sunL: '#bfeee6', amb: '#4aa6a8', gnd: '#123646', hemi: 1.0, env: 0.5, fog: [40, 210], ground: 1, gA: '#0b2a3a', gB: '#0f3c4a', lit: 0.5, expo: 1.05, cloud: 0.1, stars: 0.6, wet: 0.5, road: '#0a2536', strip: '#3fe0d0' },
+  s3: { top: '#1d6a98', mid: '#f0a284', hor: '#ffbe78', sunC: '#ffa040', sunD: [-0.45, 0.22, -0.9], dir: [-0.6, 0.6, 0.45], sunI: 3.6, sunL: '#ffd9b0', amb: '#9ab4d8', gnd: '#a8663c', hemi: 0.85, env: 0.5, fog: [60, 230], ground: 2, gA: '#cfa67c', gB: '#b08562', lit: 0.5, expo: 0.86, cloud: 0.7, stars: 0, wet: 0, road: '#2a3f50', strip: '#e8f1f3' },
   s4: { top: '#040b14', mid: '#0c2434', hor: '#2c5a68', sunC: '#000000', sunD: [0.3, 0.6, -0.6], dir: [0.4, 0.9, 0.3], sunI: 0.9, sunL: '#a9d0ff', amb: '#5a86a4', gnd: '#0c1c28', hemi: 0.75, env: 0.55, fog: [30, 170], ground: 3, gA: '#0a2a38', gB: '#1b5560', lit: 0.4, expo: 1.15, cloud: 1.0, stars: 0, wet: 1, road: '#0c1f2c', strip: '#5ab3aa' },
   s5: { top: '#1d7fb8', mid: '#8fdcd8', hor: '#fff0c8', sunC: '#ffe6a8', sunD: [0.62, 0.36, -1], dir: [0.55, 0.7, 0.35], sunI: 3.2, sunL: '#ffe9c0', amb: '#bfe6ee', gnd: '#e8dcc0', hemi: 1.15, env: 0.65, fog: [80, 270], ground: 4, gA: '#fff6e4', gB: '#7cc6cf', lit: 0.2, expo: 0.7, cloud: 0.35, stars: 0, wet: 0, road: '#1f4d68', strip: '#3fe0d0' },
 };
@@ -32,7 +32,7 @@ function lamp(k, x, z, c = '#ffd48a') {
 // ---- chunk builders: k = kit, f = facade list, scr = screens [{tex cell, matrix}] ----
 const BUILD = {
   s1(k, f, scr, v) { // Promise Avenue: glossy towers and loud screens
-    const cs = [C.navyMid, C.teal, '#eef2f3', '#f2a51c', '#f3e4c8', '#e8604e', C.deep, '#eef2f3'];
+    const cs = [C.navyMid, C.teal, '#eef2f3', '#8fcfc8', '#dfe7ea', '#e8604e', C.deep, '#eef2f3'];
     for (const s of [-1, 1]) {
       let z = -L / 2;
       while (z < L / 2 - 3) {
@@ -41,7 +41,7 @@ const BUILD = {
         f.push(tower(w, d - 0.8, h, { x, z: zc, c, style: st, r: pick([0.4, 1.4, 3.2]) }));
         if (h > 20) f.push(tower(w * 0.62, d * 0.62, rnd(5, 14), { x: x + s, z: zc, y: h, c, style: st, r: 1.4 }));
         k.box(w * 0.96, 0.5, d * 0.88, { p: [x, h + 0.2, zc], c: '#e8eef0' });
-        k.box(1.6, 0.18, d - 2.2, { p: [s * 9.0, 3.5, zc], c: pick([C.red, C.gold, C.teal, C.mist]), bev: 0.08, gloss: 0.5 }); // awning
+        k.box(1.6, 0.18, d - 2.2, { p: [s * 9.0, 3.5, zc], c: pick([C.red, C.navyMid, C.teal, C.mist]), bev: 0.08, gloss: 0.5 }); // awning
         k.box(w * 1.01, 0.22, (d - 0.8) * 1.012, { p: [x, 4.5, zc], c: '#e8eef0' });
         if (rnd() < 0.5) { k.cyl(0.04, 0.05, 5, { p: [x, h + 3, zc], c: C.mist }, 6); k.ball(0.16, { p: [x, h + 5.5, zc], c: C.red, glow: 3 }, 1); }
         z += d;
@@ -58,7 +58,7 @@ const BUILD = {
     k.box(7.5, 4.9, 0.3, { p: [8.88, 8 + v, 8.78], r: [0, -0.35, 0], c: C.navy, gloss: 0.7, bev: 0.12 });
   },
   s2(k, f, scr, v) { // The Stacks: a canyon of drawers and folders
-    const fol = ['#f2a01a', C.teal, '#f1f4f5', C.navyMid, '#f1f4f5', '#8fd0c8', '#e8503e'];
+    const fol = [C.red, C.teal, '#f1f4f5', C.navyMid, '#f1f4f5', '#8fd0c8', '#e8503e'];
     for (const s of [-1, 1]) {
       for (let i = 0; i < 3; i++) {
         const z = -L / 2 + 7 + i * 13.3, h = [17, 24, 20][(i + v) % 3], x = s * (8.2 + ((i + v) % 2) * 1.0), W = 11.2;
@@ -67,7 +67,7 @@ const BUILD = {
         for (let r = 0; r < rows; r++) {
           const y = 0.35 + r * 2;
           k.box(1.0, 0.12, W - 0.4, { p: [x - s * 0.2, y, z], c: '#2E6E76', gloss: 0.6 });
-          k.box(0.06, 0.06, W - 0.4, { p: [x - s * 0.72, y, z], c: r % 3 === 1 ? C.amber : C.aqua, glow: r % 3 === 1 ? 1.7 : 1.1 });
+          k.box(0.06, 0.06, W - 0.4, { p: [x - s * 0.72, y, z], c: r % 3 === 1 ? '#ffffff' : C.aqua, glow: r % 3 === 1 ? 1.7 : 1.1 });
           if (r > 8) continue;
           let zz = -W / 2 + 0.5;
           while (zz < W / 2 - 0.9) {
@@ -77,16 +77,16 @@ const BUILD = {
           }
         }
         // rolling ladder
-        if (i === 1) { for (const o of [-0.5, 0.5]) k.box(0.1, 9, 0.1, { p: [x - s * 1.3, 4.5, z + o], r: [0, 0, s * 0.08], c: C.gold, gloss: 0.6 }); for (let q = 0; q < 12; q++) k.box(0.08, 0.08, 1, { p: [x - s * (1.62 - q * 0.058), 0.6 + q * 0.72, z], c: C.gold, gloss: 0.6 }); }
+        if (i === 1) { for (const o of [-0.5, 0.5]) k.box(0.1, 9, 0.1, { p: [x - s * 1.3, 4.5, z + o], r: [0, 0, s * 0.08], c: C.trim, gloss: 0.6 }); for (let q = 0; q < 12; q++) k.box(0.08, 0.08, 1, { p: [x - s * (1.62 - q * 0.058), 0.6 + q * 0.72, z], c: C.trim, gloss: 0.6 }); }
       }
       k.box(2.2, 0.2, L, { p: [s * (ROAD + 1.1), 0.02, 0], c: '#0f3c4a', gloss: 0.7, ao: 0 });
     }
     // rib arches with light
     k.torus(13, 0.35, { p: [0, 8, 0], c: '#2E6E76', gloss: 0.6 }, P, 30); k.torus(12.6, 0.08, { p: [0, 8, 0.2], c: C.aqua, glow: 2.2 }, P, 30);
-    for (const z of [-13, 13]) { k.cyl(0.03, 0.03, 9, { p: [0, 15, z], c: C.navy }, 5); k.cyl(0.25, 1.5, 0.9, { p: [0, 10.6, z], c: C.gold, gloss: 0.7 }, 20); k.soft(0.5, { p: [0, 10.1, z], c: '#ffdf9c', glow: 3 }); }
+    for (const z of [-13, 13]) { k.cyl(0.03, 0.03, 9, { p: [0, 15, z], c: C.navy }, 5); k.cyl(0.25, 1.5, 0.9, { p: [0, 10.6, z], c: C.trim, gloss: 0.7 }, 20); k.soft(0.5, { p: [0, 10.1, z], c: '#ffdf9c', glow: 3 }); }
   },
   s3(k, f, scr, v) { // The Yard: half-built towers, scaffolds, cranes
-    const mod = [C.gold, C.teal, C.navyMid, '#dfe7ea', C.red];
+    const mod = ['#8fcfc8', C.teal, C.navyMid, '#dfe7ea', C.red];
     for (const s of [-1, 1]) {
       const h = 5 + ((v + (s > 0 ? 1 : 0)) % 3) * 2, x = s * 14.5, z0 = -9;
       // concrete skeleton
@@ -98,8 +98,8 @@ const BUILD = {
       }
       // scaffold
       const sx = s * 8.4;
-      for (let i = 0; i < 5; i++) k.cyl(0.07, 0.07, h * 2.6, { p: [sx, h * 1.3, z0 - 7 + i * 3.5], c: C.gold, gloss: 0.6 }, 7);
-      for (let j = 1; j <= Math.floor(h * 1.2); j++) { k.box(1.3, 0.1, 14, { p: [sx + s * 0.4, j * 2.15, z0], c: '#d9a05a', ao: 0 }); k.box(0.07, 0.07, 14, { p: [sx, j * 2.15 + 1, z0], c: C.gold, gloss: 0.6 }); }
+      for (let i = 0; i < 5; i++) k.cyl(0.07, 0.07, h * 2.6, { p: [sx, h * 1.3, z0 - 7 + i * 3.5], c: C.trim, gloss: 0.6 }, 7);
+      for (let j = 1; j <= Math.floor(h * 1.2); j++) { k.box(1.3, 0.1, 14, { p: [sx + s * 0.4, j * 2.15, z0], c: '#d9a05a', ao: 0 }); k.box(0.07, 0.07, 14, { p: [sx, j * 2.15 + 1, z0], c: C.trim, gloss: 0.6 }); }
       for (let i = 0; i < 4; i++) k.box(0.06, 4.6, 0.06, { p: [sx, 2.2 + (i % 2) * 4.3, z0 - 5.2 + i * 3.5], r: [0.95 * (i % 2 ? 1 : -1), 0, 0], c: C.mist });
       // stacked ready modules
       for (let i = 0; i < 5; i++) { const y = i < 3 ? 1.35 : 4.0, zz = 6 + (i % 3) * 5 + (i > 2 ? 2 : 0); k.box(4.6, 2.5, 4.4, { p: [s * 10.4, y, zz], c: mod[(i + v + (s > 0 ? 2 : 0)) % 5], bev: 0.12, gloss: 0.45 }); for (let q = -1.6; q < 1.8; q += 0.8) k.box(0.1, 2.1, 0.16, { p: [s * 8.08, y, zz + q], c: C.navy }); k.box(0.12, 0.3, 1.2, { p: [s * 8.04, y + 0.8, zz], c: '#ffe2a0', glow: 1.5 }); }
@@ -110,9 +110,9 @@ const BUILD = {
     }
     // tower crane on one side
     const s = v % 2 ? 1 : -1, x = s * 22, H = 38;
-    for (const a of [-0.8, 0.8]) for (const b of [-0.8, 0.8]) k.box(0.2, H, 0.2, { p: [x + a, H / 2, 6 + b], c: C.gold, gloss: 0.5 });
-    for (let y = 1; y < H; y += 2) { k.box(0.1, 2.5, 0.1, { p: [x - s * 0.8, y, 6], r: [0.7, 0, 0], c: C.gold }); k.box(0.1, 2.5, 0.1, { p: [x, y, 6.8], r: [0, 0, 0.7], c: C.gold }); }
-    k.box(36, 0.5, 1.1, { p: [x - s * 10, H, 6], c: C.gold, gloss: 0.5 }); for (let i = 0; i < 16; i++) k.box(0.1, 1.9, 0.1, { p: [x - s * (26 - i * 2.2), H + 0.9, 6], r: [0, 0, i % 2 ? 0.6 : -0.6], c: C.gold });
+    for (const a of [-0.8, 0.8]) for (const b of [-0.8, 0.8]) k.box(0.2, H, 0.2, { p: [x + a, H / 2, 6 + b], c: C.trim, gloss: 0.5 });
+    for (let y = 1; y < H; y += 2) { k.box(0.1, 2.5, 0.1, { p: [x - s * 0.8, y, 6], r: [0.7, 0, 0], c: C.trim }); k.box(0.1, 2.5, 0.1, { p: [x, y, 6.8], r: [0, 0, 0.7], c: C.trim }); }
+    k.box(36, 0.5, 1.1, { p: [x - s * 10, H, 6], c: C.trim, gloss: 0.5 }); for (let i = 0; i < 16; i++) k.box(0.1, 1.9, 0.1, { p: [x - s * (26 - i * 2.2), H + 0.9, 6], r: [0, 0, i % 2 ? 0.6 : -0.6], c: C.trim });
     k.box(2, 2.2, 2, { p: [x, H - 1.6, 6], c: C.mist, gloss: 0.7 }); k.box(3, 2.4, 1.8, { p: [x + s * 7, H - 1.1, 6], c: '#6a7478' });
     k.cyl(0.04, 0.04, 14, { p: [x - s * 13, H - 7, 6], c: C.ink }, 5); k.box(3.4, 2, 3, { p: [x - s * 13, H - 15, 6], c: C.teal, bev: 0.1, gloss: 0.4 });
     k.ball(0.3, { p: [x, H + 2, 6], c: C.red, glow: 4 }, 1);
@@ -146,7 +146,7 @@ const BUILD = {
         const x = s * rnd(11, 30), y = rnd(-5, 7), z = -16 + i * 14 + rnd(-3, 3), r = rnd(2.4, 5);
         k.cyl(r, r * 0.95, 0.9, { p: [x, y, z], c: '#4fae9f', gloss: 0.1 }, 18); k.cyl(r * 0.95, r * 0.15, r * 1.7, { p: [x, y - 0.4 - r * 0.85, z], c: '#d9cbb4', ao: 0.6 }, 9);
         tree(k, x - r * 0.3, z, 0.9 + r * 0.12); k.parts.slice(-4).forEach((g) => g.translate(0, y + 0.4, 0));
-        if (i === v) { f.push(tower(2.6, 2.6, 9, { x: x + r * 0.35, z, y: y + 0.4, c: '#eef4f5', r: 1.25, style: 2 })); k.cyl(0.05, 1.4, 2.2, { p: [x + r * 0.35, y + 10.5, z], c: C.gold, gloss: 0.7 }, 18); }
+        if (i === v) { f.push(tower(2.6, 2.6, 9, { x: x + r * 0.35, z, y: y + 0.4, c: '#eef4f5', r: 1.25, style: 2 })); k.cyl(0.05, 1.4, 2.2, { p: [x + r * 0.35, y + 10.5, z], c: C.trim, gloss: 0.7 }, 18); }
       }
       k.box(0.35, 0.5, L, { p: [s * (ROAD + 0.25), 0.05, 0], c: '#f3f6f7', gloss: 0.7, ao: 0 });
       for (let i = 0; i < 5; i++) { k.cyl(0.12, 0.2, 1.1, { p: [s * (ROAD + 0.25), 0.8, -16 + i * 8], c: '#f3f6f7', gloss: 0.7 }, 12); k.soft(0.24, { p: [s * (ROAD + 0.25), 1.5, -16 + i * 8], c: '#ffdf9c', glow: 2.4 }); }
@@ -154,8 +154,8 @@ const BUILD = {
     k.box(9.2, 1.4, L, { p: [0, -0.85, 0], c: '#dfe7ea', gloss: 0.5, ao: 0.5, bev: 0.3 });
     // measuring ring with ticks: the path is a gauge
     const R = 9;
-    k.torus(R, 0.28, { p: [0, 3, 0], c: '#f3f6f7', gloss: 0.8 }, P * 2, 64); k.torus(R - 0.45, 0.07, { p: [0, 3, 0.1], c: C.amber, glow: 1.6 }, P * 2, 64);
-    for (let i = 0; i < 36; i++) { const a = i / 36 * P * 2, l = i % 3 ? 0.5 : 1.0; k.box(0.1, l, 0.1, { p: [Math.cos(a) * (R - 0.6 - l / 2), 3 + Math.sin(a) * (R - 0.6 - l / 2), 0], r: [0, 0, a - P / 2], c: i % 3 ? C.navyMid : C.amber, glow: i % 3 ? 0 : 1 }); }
+    k.torus(R, 0.28, { p: [0, 3, 0], c: '#f3f6f7', gloss: 0.8 }, P * 2, 64); k.torus(R - 0.45, 0.07, { p: [0, 3, 0.1], c: C.aqua, glow: 1.6 }, P * 2, 64);
+    for (let i = 0; i < 36; i++) { const a = i / 36 * P * 2, l = i % 3 ? 0.5 : 1.0; k.box(0.1, l, 0.1, { p: [Math.cos(a) * (R - 0.6 - l / 2), 3 + Math.sin(a) * (R - 0.6 - l / 2), 0], r: [0, 0, a - P / 2], c: i % 3 ? C.navyMid : C.aqua, glow: i % 3 ? 0 : 1 }); }
   },
 };
 
@@ -185,7 +185,7 @@ export class World {
   }
   _boards() { // bright, and without words: nothing here competes with the choice
     return canvasTex(1024, 1280, (c, W, H) => {
-      const bg = [[C.red, C.gold], [C.navy, C.aqua], [C.gold, C.navy], [C.deep, '#fff']], h = H / 4;
+      const bg = [[C.red, '#fff'], [C.navy, C.aqua], [C.teal, C.navy], [C.deep, '#fff']], h = H / 4;
       bg.forEach((_, i) => {
         c.fillStyle = bg[i][0]; c.fillRect(0, i * h, W, h);
         c.save(); c.beginPath(); c.rect(0, i * h, W, h); c.clip(); c.globalAlpha = 0.22; c.fillStyle = bg[i][1];

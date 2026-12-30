@@ -4,7 +4,7 @@ import { shell, walker, $, show, el, put, fill, clamp, lerp, damp, touch, calm, 
 import { Wawi } from '../engine/src/wawi.js';
 import { FX } from '../engine/src/fx.js';
 import { kitMat, Kit } from '../engine/src/gfx.js';
-import { Hall, LOOK, LC, PAD, DOOR } from './hall.js';
+import { Hall, LOOK, LC, LT, PAD, DOOR } from './hall.js';
 import { docGeo } from './docs.js';
 
 const G = (window.G = { state: 'load' }), V3 = (x, y, z) => new THREE.Vector3(x, y, z), TIME = [90, 60];
@@ -28,7 +28,7 @@ async function boot() {
   reset(); walk = walker(S, G); controls(); S.ready();
 }
 function makeFace() { // the person who asks, in a round frame
-  const g = new THREE.Group(), k = new Kit(); k.cyl(0.78, 0.78, 0.14, { r: [Math.PI / 2, 0, 0], c: '#fbf3e4', gloss: 0.8 }, 40); k.torus(0.8, 0.08, { p: [0, 0, 0.05], c: C.gold, gloss: 0.8 });
+  const g = new THREE.Group(), k = new Kit(); k.cyl(0.78, 0.78, 0.14, { r: [Math.PI / 2, 0, 0], c: '#fbf3e4', gloss: 0.8 }, 40); k.torus(0.8, 0.08, { p: [0, 0, 0.05], c: C.teal, gloss: 0.8 });
   g.add(new THREE.Mesh(k.build(), kitMat())); const f = new THREE.Mesh(new THREE.CircleGeometry(0.73, 40), new THREE.MeshBasicMaterial({ toneMapped: false })); f.position.z = 0.09; g.add(f); g.userData.f = f; return g;
 }
 function controls() { addEventListener('keydown', (e) => { if (e.code === 'Escape' && G.state === 'play') S.pause(true); if (G.state === 'live' && G.ev && (e.code === 'Space' || e.code === 'Enter')) G.skip = true; }); }
@@ -39,7 +39,7 @@ function reset() { // everything back on the floor
   hero.position.set(0, -0.12, 5.6); wawi.reset(); wawi.yawT = Math.PI; wawi.cheer = 0;
 }
 function floor(q, x, z) { Object.assign(q, { x, z, vx: 0, vz: 0, on: true, fly: null }); q.g.visible = true; q.g.position.set(x, 0, z); q.g.scale.setScalar(1); q.g.rotation.set(0, 0, 0); q.rim.material.color.set('#fff'); }
-function dots() { [...$('#dots').children].forEach((e, i) => (e.style.background = docs[i].level === null ? '' : LC[docs[i].level])); }
+function dots() { [...$('#dots').children].forEach((e, i) => { const l = docs[i].level; e.style.background = l === null ? '' : LC[l]; e.style.boxShadow = l === null ? '' : '0 0 0 2px #fff'; }); }
 
 function start() {
   if (!['intro', 'outro'].includes(G.state)) return; S.snd.start(); S.snd.mood = 'lib'; S.snd.setLevel(1); S.snd.fx('world'); if (G.state === 'outro') reset(); show('#intro', false); show('#outro', false); show('#hud', true); show('#tags', true); if (walk.joy) show(walk.joy, true);
@@ -77,7 +77,7 @@ function slide(dt) {
   }
 }
 function file(q, i) { // the student's own decision: no verdict yet
-  q.on = false; q.level = i; q.rim.material.color.set(LC[i]).multiplyScalar(1.6); q.fly = { t: 0, x: q.x, z: q.z, i }; hall.pads[i].m.uniforms.hot.value = 1.4; S.snd.fx('stamp'); S.snd.fx('get', docs.filter((d) => d.level !== null).length - 1); fx.burst(PAD[i][0], 0.7, PAD[i][1], [LC[i], '#ffffff', C.gold], 46, 7, { world: false });
+  q.on = false; q.level = i; q.rim.material.color.set(LC[i]).multiplyScalar(1.6); q.fly = { t: 0, x: q.x, z: q.z, i }; hall.pads[i].m.uniforms.hot.value = 1.4; S.snd.fx('stamp'); S.snd.fx('get', docs.filter((d) => d.level !== null).length - 1); fx.burst(PAD[i][0], 0.7, PAD[i][1], [LC[i], '#ffffff', C.pale], 46, 7, { world: false });
   const p = S.at(V3(PAD[i][0], 0.5, PAD[i][1])); S.ring(p.x / S.vw, 1 - p.y / S.vh, LC[i]);  dots(); wawi.jump(); if (G.round === 0) S.cap('');
 }
 function flying(dt) {
@@ -125,7 +125,7 @@ function after() {
 }
 function outro() {
   G.state = 'outro'; G.t = 0; S.clearMsg(); show('#hud', false); show('#tags', false); if (walk.joy) show(walk.joy, false); face.visible = false; const bad = docs.filter((q) => q.level !== q.d.level), n = docs.length, o = $('#outro'); o.textContent = '';
-  hero.position.set(0, -0.12, 1.5); wawi.yawT = 0; const row = (q, h) => { const li = el('li', '', undefined, h); const b = el('b', '', `${q.d.name}: ${W.levels[q.d.level].name}. `, li); b.style.setProperty('--lc', ['#0f6e65', '#1a5c96', '#8a5a00', '#c21a10'][q.d.level]); li.append(q.d.why); };
+  hero.position.set(0, -0.12, 1.5); wawi.yawT = 0; const row = (q, h) => { const li = el('li', '', undefined, h); const b = el('b', '', `${q.d.name}: ${W.levels[q.d.level].name}. `, li); b.style.setProperty('--lc', LT[q.d.level]); li.append(q.d.why); };
   el('h2', '', bad.length ? fill(T.some, { s: n - bad.length, n }) : fill(T.all, { n }), o); el('p', '', fill(F.firstTry, { n: G.first }), o);
   const fixed = docs.filter((q) => q.fixed && q.level === q.d.level); if (bad.length) { el('h4', '', bad.some((q) => q.level !== null) ? F.leaks : T.left, o); const u = el('ul', '', undefined, o); bad.forEach((q) => row(q, u)); } if (fixed.length) { el('h4', '', F.fixed, o); const u = el('ul', '', undefined, o); fixed.forEach((q) => row(q, u)); }
   el('p', '', T.why, o); const b = el('button', 'go', T.again, el('div', 'foot', undefined, o)); b.onclick = start; show('#outro', true); o.scrollTop = 0;
