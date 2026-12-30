@@ -674,17 +674,11 @@
    },
    "hint": "Open a lesson to see what it adds.",
    "tracking": [],
-   "ghost": {
-    "type": "tabs",
-    "target": "l6",
-    "delay": 1200
-   },
    "ground": {
     "kind": "dots"
    },
    "photo": false,
    "presentation": true,
-   "eyebrow": "Where you are",
    "instruction": "Today you choose the right solution",
    "line": "Click a lesson to see what it adds.",
    "cue": false,
@@ -766,8 +760,7 @@
    "hint": "Watch what is the same on both sides, and what is not.",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -828,16 +821,17 @@
   {
    "id": "O4",
    "chapter": "ch0",
-   "template": "fourAsks",
+   "template": "goals",
    "step": {
     "verb": "Read",
     "icon": "learn"
    },
+   "presentation": true,
    "coach": {
     "kind": "idea",
-    "tip": "Every question is about something you saw in your own tests."
+    "tip": "Open each point to see what you will be able to do."
    },
-   "hint": "Every question is about something you saw in your own tests.",
+   "hint": "Open each point to see what you will be able to do.",
    "tracking": [],
    "ghost": {
     "type": "open",
@@ -847,30 +841,40 @@
     "kind": "dots"
    },
    "photo": false,
-   "presentation": true,
-   "instruction": "You leave with a decision you can defend",
-   "lead": "It is about your own process, and it rests on four questions.",
-   "asks": [
+   "styles": [
+    "four-goals"
+   ],
+   "instruction": "By the end of today you can",
+   "goals": [
     {
-     "icon": "chart-line",
-     "text": "Was the value proven?"
+     "id": "evidence",
+     "label": "Use evidence",
+     "text": "Decide from what you saw: the value, the failures, the cost of a run, and the approvals."
     },
     {
-     "icon": "flag",
-     "text": "What failures did you see?"
+     "id": "options",
+     "label": "Compare the options",
+     "text": "Tell the four options apart, and say what each one costs you."
     },
     {
-     "icon": "coin",
-     "text": "What does one run cost?"
+     "id": "simplest",
+     "label": "Choose the simplest",
+     "text": "Choose the simplest option that still works, and explain why."
     },
     {
-     "icon": "person",
-     "text": "When does a person approve?"
+     "id": "owner",
+     "label": "Name the people",
+     "text": "Say who approves the solution, and who owns it."
     }
    ],
-   "line": "Then you name the simplest option that still works, and who owns it.",
+   "deliverable": {
+    "label": "You leave with",
+    "icon": "write",
+    "text": "You leave with a decision you can defend. It is about a process of your own."
+   },
    "sources": [
-    "M5 L5 deck slide 2"
+    "M5 L5 deck slide 2 (decide by evidence)",
+    "M5 L5 trainer guide, Lesson at a Glance"
    ]
   },
   {
@@ -1036,7 +1040,7 @@
     {
      "name": "Governance",
      "gives": "A registry, an audit log, blocking",
-     "not": "Often a separate licence and admin work"
+     "not": "Often a separate license and admin work"
     },
     {
      "name": "Data location",
@@ -1055,7 +1059,7 @@
     },
     {
      "name": "Cost",
-     "gives": "Known licence models",
+     "gives": "Known license models",
      "not": "Usage costs are hard to predict"
     }
    ],
@@ -1116,8 +1120,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -1308,7 +1311,9 @@
    },
    "sources": [
     "M5 L5 deck slide 6"
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "A4",
@@ -1350,8 +1355,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -1359,7 +1363,6 @@
    "photo": false,
    "instruction": "Now look at your own organization",
    "lead": "We chose n8n for learning. What fits your work is a separate choice. Write a line in each box.",
-   "quiet": true,
    "done": "You need these lines in Chapter 6, when you fill in your matrix.",
    "point": "Not sure about one of them? Ask before you choose a tool.",
    "pic": "assets/img/ch1.jpg",
@@ -1441,8 +1444,7 @@
    "hint": "Look for the step that all three have.",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -1666,6 +1668,9 @@
    ],
    "sources": [
     "M5 L5 deck slide 8"
+   ],
+   "styles": [
+    "lead-line"
    ]
   },
   {
@@ -1683,8 +1688,7 @@
    "hint": "Look at what you take on yourself at each step.",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -1790,8 +1794,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -2030,7 +2033,9 @@
    "sources": [
     "M5 L5 deck slide 9",
     "The four needs: written for the lesson"
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "B5",
@@ -2047,8 +2052,7 @@
    "hint": "Follow the light. Where does it stop?",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -2109,7 +2113,7 @@
       "database"
      ],
      "wait": 2,
-     "plan": "Standard, with Office 365 licences."
+     "plan": "Standard, with Office 365 licenses."
     },
     {
      "name": "Zapier",
@@ -2233,8 +2237,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -2437,8 +2440,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -2567,7 +2569,9 @@
    "sources": [
     "M5 L5 deck slides 14 to 17",
     "The two situations: written for the lesson"
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "W4",
@@ -2608,7 +2612,7 @@
    "chapter": "ch4",
    "template": "pathGame",
    "step": {
-    "verb": "Practice",
+    "verb": "Try",
     "icon": "hand"
    },
    "coach": {
@@ -2848,8 +2852,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "full"
@@ -3059,7 +3062,9 @@
    "sources": [
     "M5 L5 deck slide 18",
     "The six lines: written for the lesson, recorded with ElevenLabs"
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "D3",
@@ -3109,8 +3114,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -3126,12 +3130,9 @@
     "Why"
    ],
    "choose": "Choose",
-   "check": "Check",
-   "ready": "All four are chosen.",
-   "lastLine": "All four are chosen. This is your last try.",
    "back": "{n} of 4 are right, and they stay. For the others, ask: is the path known? Choose again.",
    "point": "Each one gets the simplest thing that does the job.",
-   "shown": "You had {n} of 4. Here is the simplest solution for each one.",
+   "shown": "You had {n} of 4.",
    "scoreTries": 2,
    "taughtBy": [
     "B3",
@@ -3270,7 +3271,8 @@
    "sources": [
     "M5 L5 deck slides 9, 18",
     "Trainer guide, two axes six processes"
-   ]
+   ],
+   "whyCheck": "Choose in every row first"
   },
   {
    "id": "W5",
@@ -3321,8 +3323,7 @@
    "hint": "Did somebody see it or count it? Then it is evidence.",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -3465,8 +3466,8 @@
    "chapter": "ch5",
    "template": "rounds",
    "step": {
-    "verb": "Spot",
-    "icon": "search"
+    "verb": "Choose",
+    "icon": "pointer"
    },
    "coach": {
     "kind": "practice",
@@ -3484,8 +3485,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -3566,7 +3566,9 @@
    },
    "sources": [
     "M5 L5 deck slide 21"
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "E3",
@@ -3633,8 +3635,7 @@
    "hint": "Employees write in their own words. Who can read that?",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -3766,8 +3767,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -3975,8 +3975,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -4080,8 +4079,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -4256,9 +4254,16 @@
    "hint": "Your score comes from the scored questions along the lesson. Review any chapter listed here.",
    "tracking": [],
    "ground": {
-    "kind": "dots"
+    "kind": "darkblur"
    },
-   "photo": false,
+   "photo": {
+    "src": "assets/img/ch6.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, made for this lesson; originals in planning/img-src",
+    "place": "left-middle"
+   },
    "presentation": true,
    "instruction": "You got {x} of {n} right",
    "passNote": "Your score: {p} of 100. Pass mark: {pass}.",
@@ -4270,7 +4275,7 @@
    },
    "notPassed": {
     "chip": "Not passed",
-    "text": "Review what you missed. For a new score, choose Start over in the menu."
+    "text": "Review what you missed before you hand in your decision."
    },
    "sources": [
     "SCO-01 to SCO-03"

@@ -21,17 +21,11 @@
 /* no outline on the next step: the hand and the line under the heading show it (Noy, 28 Dec 2026) */
 .u-eg { position: absolute; top: 14px; right: 18px; font: 700 15px/1.2 var(--wl-font-ui); color: var(--wl-teal-ink); }
 
-/* the head's line says what to do now (a tick when done); the strip says what happened */
+/* the head's line says what to do now (no tick when done: it never moves sideways, 30 Dec 2026); the strip says what happened */
 .w-main:has(.u) .w-head-action.w-head-action { position: relative; max-width: none; padding-left: 0; font: 700 22px/1.3 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; }
 .w-stage:is([data-ground="darkblur"], [data-ground="full"]) .w-main:has(.u):is([data-frame]) > .w-head :is(.w-head-action, .w-instruction) { color: var(--wl-white); }
-.w-main:has(.u) .w-head-action.w-head-action[data-done="true"] { padding-left: 38px; }
-.w-main:has(.u) .w-head-action[data-done="true"]::before { content: ""; position: absolute; left: 0; top: 0; width: 28px; height: 28px; background: var(--wl-teal-ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round' d='m4 12.500 5 5L20 6.500'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round' d='m4 12.500 5 5L20 6.500'/%3E%3C/svg%3E") center / contain no-repeat; }
-.w-stage:is([data-ground="darkblur"], [data-ground="full"]) .w-main:has(.u) .w-head-action[data-done="true"]::before { background: var(--wl-turquoise); }
-.u:focus { outline: 0; }
+.w-stage:is([data-ground="darkblur"], [data-ground="full"]) .u:focus, .w-main .u:is(:focus, :focus-visible) { outline: 0; box-shadow: none; }
 .u-res { display: flex; align-items: center; justify-content: space-between; gap: 20px; box-sizing: border-box; min-height: 56px; margin-top: 16px; padding: 5px 6px 5px 20px; border-radius: 10px; border-left: 7px solid var(--wl-teal); background: var(--wl-white); box-shadow: var(--u-shadow); color: var(--wl-ink); font: 600 19px/1.3 var(--wl-font-ui); } .u-res[data-on="false"] { visibility: hidden; }
-.u-res[data-k="count"] { min-height: 0; margin-top: 12px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--wl-text-2); font: 500 16px/1.3 var(--wl-font-ui); }
-.w-main:has(.u) .w-head-action.u-quiet { font-weight: 400; }
-.u-res[data-k="right"], .u-res[data-k="yes"] { background: var(--wl-correct-bg); border-color: var(--wl-teal-ink); } .u-res[data-k="right"] b { color: var(--wl-teal-ink); } .u-res[data-k="wrong"] { border-color: var(--wl-error); } .u-res[data-k="wrong"] b { color: var(--wl-error); } .u-res[data-k="no"] { border-color: var(--wl-navy); }
 
 .w-stage[data-styles~="calm"] :is(.w-build, .w-build-line, .w-pulse-once) { animation: none !important; opacity: 1 !important; }
 
@@ -82,7 +76,6 @@
 .u textarea { box-sizing: border-box; width: 100%; padding: 10px 16px; border: 2px solid var(--wl-line-strong); border-radius: 9px; background: var(--wl-white); font: 500 20px/1.35 var(--wl-font-ui); color: var(--wl-ink); resize: none; } .u ::placeholder { color: var(--m5-soft); opacity: 1; }
 
 /* ---------- O4 fourAsks ---------- */
-.u-four ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; } .u-four li { display: grid; align-content: center; justify-items: center; gap: 20px; box-sizing: border-box; height: 236px; padding: 20px 24px; border-radius: 14px; border-top: 8px solid var(--wl-turquoise); background: var(--wl-white); box-shadow: var(--u-shadow); text-align: center; } .u-four li svg { color: var(--wl-teal-ink); } .u-four b { font: 800 25px/1.25 var(--wl-font-ui); text-wrap: balance; } .u-four p { margin-top: 30px; padding: 20px 28px; border-radius: 12px; background: var(--wl-navy); color: var(--wl-white); font: 700 23px/1.3 var(--wl-font-ui); text-align: center; }
 
 /* ---------- A1 office ---------- */
 .w-main:has(.u-office)::before { background: linear-gradient(rgba(9, 26, 38, .9) 60%, rgba(9, 26, 38, 0)); } .w-main:has(.u-office) { --wl-teal-ink: var(--wl-turquoise); } .u-office { height: 414px; } .u .of-b { position: absolute; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 5px; border-radius: 24px; background: var(--wl-white); color: var(--wl-ink); box-shadow: 0 0 0 4px rgba(90, 179, 170, .55), var(--u-deep); font: 700 18px/1 var(--wl-font-ui); white-space: nowrap; } .of-b i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--wl-navy); color: var(--wl-white); font: 800 19px/1 var(--wl-font-ui); } .of-b i svg { width: 22px; height: 22px; } .of-b[data-seen="true"] { background: var(--m5-ok); } .u .of-b[aria-pressed="true"] { background: var(--wl-turquoise); } .u .of-b:hover { filter: brightness(.96); }
@@ -161,3 +154,17 @@
 .df-r small, .ft-k small { display: block; font-size: 16px; font-weight: 500; line-height: 1.25; }
 
 .u .df-r .u-btn { display: block; flex: 1 1 0; min-width: 0; height: auto; min-height: 58px; padding: 7px 8px; line-height: 1.2; } .u .u-def .df-f textarea { height: 62px; }
+/* ---------- one feedback look in every lesson (30 Dec 2026): the kit's grey card, its icon and its words ---------- */
+.w-main .u-res { justify-content: flex-start; gap: 13px; min-height: 62px; margin-top: 8px; padding: 6px 10px 6px 18px; border: 0; border-radius: 16px; background: var(--wl-neutral-bg); font: 400 18px/1.35 var(--wl-font-ui); color: var(--wl-fb-text); }
+.u-res > p { flex: 1 1 auto; min-width: 0; } .u-res b { font: 800 20px/1.3 var(--wl-font-ui); color: var(--wl-ink); }
+.u-res-i { flex: none; display: grid; color: var(--wl-grey-ink); } .u-res[data-k="right"] .u-res-i { color: var(--wl-teal-ink); } .u-res[data-k="wrong"] .u-res-i, .u-res[data-k="again"] .u-res-i { color: var(--wl-error); }
+.u-res[data-k="right"] b { color: var(--wl-correct-head); } .u-res[data-k="wrong"] b, .u-res[data-k="again"] b { color: var(--wl-error-head); }
+.u .u-res .u-on { flex: none; margin-left: auto; box-shadow: inset 0 0 0 2px var(--wl-navy); }
+/* a plain count, not feedback */
+.w-main .u-res[data-k="count"] { min-height: 0; margin-top: 12px; padding: 0; background: none; box-shadow: none; color: var(--wl-text-2); font: 500 16px/1.3 var(--wl-font-ui); }
+.u .u-tag { display: inline-flex; flex: none; align-items: center; padding: 4px 12px; border-radius: 14px; background: var(--wl-teal-ink); color: var(--wl-white); font: 700 15px/1.2 var(--wl-font-ui); white-space: nowrap; } .u .u-tag[data-k="yours"] { background: var(--wl-error); }
+.u .ro-b, .sv-a .u-btn { position: relative; } .u .ro-b .u-tag { position: absolute; right: 14px; top: -12px; } .u .u-rounds .u-tag, .u-rounds[data-look="cells"] .ro-b .u-tag { font: 700 15px/1.2 var(--wl-font-ui); } .u-rounds[data-look="cells"] .ro-b .u-tag { top: -20px; } .sv-a .u-btn .u-tag { position: absolute; right: 8px; top: -20px; }
+/* four goals fill the row */
+.w-stage[data-styles~="four-goals"] .w-goals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* the kit's sort screen: the line under the heading as on the lesson's other screens */
+.w-stage[data-styles~="lead-line"] .w-head .w-head-action { font: 700 22px/1.3 var(--wl-font-ui); color: var(--wl-ink); }

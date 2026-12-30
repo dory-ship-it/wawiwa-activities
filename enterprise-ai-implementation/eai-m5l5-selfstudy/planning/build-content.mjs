@@ -1,3 +1,4 @@
+// NOT RUN ANY MORE (30 Dec 2026): content/m5l5.json is the source since the uniformity round; running this would undo it.
 // EAI M5 L5: writes content/m5l5.json, every word the learner sees. Run: node planning/build-content.mjs, then npm run stamp.
 // The kit's strings (ui) start from the sibling lesson M5 L4; this lesson's own words are below.
 // Never show here the trainer-only category keys (planning/_teaching-cases.md).
