@@ -7,7 +7,7 @@ import { Stage, LOOK, SOCK, BC, BH, RUN, ASK, plate, text, socketMesh } from './
 import { layerGeo, gateGeo, flagGeo } from './models.js';
 
 const G = (window.G = { state: 'load' }), V3 = (x, y, z) => new THREE.Vector3(x, y, z), TOP = 2.35, IDS = [1, 2, 3, 4, 5, 6, 7], REQ = [0, 1, 2, 4, 3, 5]; // tool -> requirement
-const SC = ['#35b8aa', '#2f86d0', '#f0a400', '#ea2f22']; // in the order of W.sens
+const SC = ['#eef3f4', C.teal, C.navyMid, C.red]; // in the order of W.sens
 let S, W, T, wawi, hero, stage, fx, walk, sock = {}, geo = {}, gGate, gFlag, mats, packet, cable, notes;
 const B = { on: {}, na: {}, arrows: [], flags: [], asks: [], undo: [], uid: 0, src: 0 }; G.B = B;
 const ICONS = ['<path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/>', '<path d="M4 18C6 8 12 6 19 7M15 3l5 4-4 5"/>', '<path d="M5 21V9a7 7 0 0 1 14 0v12M9.500 21v-4a2.500 2.500 0 0 1 5 0v4"/><circle cx="12" cy="10.500" r="1.900"/>', '<path d="M3 12V4h8l10 10-7 7zM7.500 8.500h.01"/>', '<path d="M5 22V3M5 4h13l-3 4.500 3 4.500H5"/>', '<path d="M4 5h16v11h-9l-5 4v-4H4zM10 8.700c.3-1.700 3.900-1.500 3.700.5-.1 1.300-1.700 1.200-1.700 2.300M12 13.500h.01"/>'];
@@ -49,11 +49,11 @@ function addFlag(type, id) { const f = { uid: ++B.uid, type, id }; B.flags.push(
 function delFlag(f) { B.flags = B.flags.filter((q) => q !== f); decor(f.id); }
 function decor(id) { // tag, gate and flags that stand on one layer
   const s = sock[id], d = s.deco, o = B.on[id]; d.clear(); if (!o) return;
-  if (o.sens) { const p = plate(o.sens.toUpperCase(), 1.75, 0.46, { bg: SC[W.sens.indexOf(o.sens)], c: o.sens === W.sens[2] ? '#2b1c00' : '#fff', r: 40 }); p.position.set(-0.35, 1.02, 1.1); p.rotation.x = -0.25; d.add(p); }
+  if (o.sens) { const p = plate(o.sens.toUpperCase(), 1.75, 0.46, { bg: SC[W.sens.indexOf(o.sens)], c: W.sens.indexOf(o.sens) < 2 ? C.ink : '#fff', r: 40 }); p.position.set(-0.35, 1.02, 1.1); p.rotation.x = -0.25; d.add(p); }
   if (o.gate) { const m = new THREE.Mesh(gGate, mats); m.position.set(1.62, 1.0, 0.45); m.rotation.y = 0.2; d.add(m); const l = plate(T.gate, 1.7, 0.34, { bg: C.navy, r: 60 }); l.position.set(1.62, 1.95, 0.5); d.add(l); }
   B.flags.filter((f) => f.id === id).forEach((f, i) => { const g = new THREE.Group(), m = new THREE.Mesh(gFlag, mats); m.castShadow = true; const w = 2.35, l = plate(W.fails.find((q) => q[0] === f.type)[1], w, 0.46, { bg: '#d92a1e', r: 16, side: THREE.DoubleSide }); l.position.set(w / 2 + 0.03, 2.28, 0); g.add(m, l); g.position.set(-1.55, 0.0 + i * 0.5, -0.75 + i * 0.16); m.scale.y = 1; d.add(g); });
 }
-function drawNotes() { notes.clear(); B.asks.slice(-4).forEach((q, i) => { const p = plate(q, 1.85, 1.7, { bg: ['#ffe08a', '#bff0e8', '#ffd0c8', '#f5f7f8'][i], c: C.ink, w: 512, h: 470, r: 18, wt: 700 }); p.position.set(ASK[0] - 3.0 + i * 2.0, 2.15 + (i % 2) * 0.1, ASK[1] - 0.98); p.rotation.set(-0.08, 0, [0.04, -0.03, 0.03, -0.05][i]); notes.add(p); }); }
+function drawNotes() { notes.clear(); B.asks.slice(-4).forEach((q, i) => { const p = plate(q, 1.85, 1.7, { bg: ['#d3e0e7', '#bff0e8', '#ffd0c8', '#f5f7f8'][i], c: C.ink, w: 512, h: 470, r: 18, wt: 700 }); p.position.set(ASK[0] - 3.0 + i * 2.0, 2.15 + (i % 2) * 0.1, ASK[1] - 0.98); p.rotation.set(-0.08, 0, [0.04, -0.03, 0.03, -0.05][i]); notes.add(p); }); }
 const undoOne = () => {
   if (B.src) { B.src = 0; dropCable(); return; }
   while (B.undo.length) {
@@ -129,7 +129,7 @@ function walkStep(dt) {
   G.vx = damp(G.vx, v.x * sp, 14, dt); G.vz = damp(G.vz, v.z * sp, 14, dt); let x = h.x + G.vx * dt, z = h.z + G.vz * dt; if (m > 0.08) wawi.yawT = Math.atan2(v.x, v.z);
   for (const id of IDS) if (live(id)) { const s = sock[id], dx = x - s.x, dz = z - s.z, ox = 1.85 - Math.abs(dx), oz = 1.35 - Math.abs(dz); if (ox > 0 && oz > 0) { if (ox < oz) x += Math.sign(dx || 1) * ox; else z += Math.sign(dz || 1) * oz; } }
   const r = Math.hypot(x - BC, z), RM = 14.2; if (r > RM) { x = BC + (x - BC) * RM / r; z *= RM / r; } z = Math.max(z, -7.2); h.x = x; h.z = z; const onB = Math.abs(x - BC) < 10.2 && Math.abs(z - 0.2) < 5.4; h.y = damp(h.y, (onB ? BH : 0) - 0.12, 16, dt);
-  if (B.src) { dropCable(); const a = posOf(B.src), e = V3(h.x, h.y + 1.15, h.z), cv = new THREE.QuadraticBezierCurve3(a, a.clone().add(e).multiplyScalar(0.5).add(V3(0, 1.4 - a.distanceTo(e) * 0.05, 0)), e); G.cu ??= { c: { value: col(C.gold) }, t: U.uTime, grow: { value: 1 }, p: U.uPower }; cable = new THREE.Mesh(new THREE.TubeGeometry(cv, 24, 0.07, 7), wire(G.cu)); cable.frustumCulled = false; S.scene.add(cable); }
+  if (B.src) { dropCable(); const a = posOf(B.src), e = V3(h.x, h.y + 1.15, h.z), cv = new THREE.QuadraticBezierCurve3(a, a.clone().add(e).multiplyScalar(0.5).add(V3(0, 1.4 - a.distanceTo(e) * 0.05, 0)), e); G.cu ??= { c: { value: col('#ffffff') }, t: U.uTime, grow: { value: 1 }, p: U.uPower }; cable = new THREE.Mesh(new THREE.TubeGeometry(cv, 24, 0.07, 7), wire(G.cu)); cable.frustumCulled = false; S.scene.add(cable); }
   // what the next press will touch
   const kb = near(), mo = !touch && G.mouse && G.t - (G.lastKey || -9) > 0 ? under(...G.mouse) : null; G.hot = mo || (m < 0.1 && !G.goals.length ? kb : null); const f = kb && !G.goals.length && !G.asking && !touch && !G.bot; show('#hint', !!f && m < 0.1); if (f) { const p = S.at(V3(h.x, h.y + 2.35, h.z)); $('#hint').textContent = T.space; $('#hint').style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-50%)`; }
 }
@@ -155,22 +155,22 @@ function rideStep(dt, real) {
   if (G.u >= 1) { G.k++; G.u = 0; if (!G.legs[G.k]) legsDone(); }
 }
 function legsDone() {
-  if (G.i < 0) { S.snd.fx('strong'); const p = hero.position; fx.burst(p.x, p.y + 1, p.z, [C.aqua, C.gold, '#fff'], 80, 9, { world: false }); G.state = 'hold'; G.wait = 1; G.then = predict; return; }
+  if (G.i < 0) { S.snd.fx('strong'); const p = hero.position; fx.burst(p.x, p.y + 1, p.z, [C.aqua, C.pale, '#fff'], 80, 9, { world: false }); G.state = 'hold'; G.wait = 1; G.then = predict; return; }
   if (G.stage === 'in') return hit(); land();
 }
 function predict() { G.i++; if (G.i > 4) return debrief(); G.state = 'predict'; G.t = 0; packet.visible = false; wawi.ride = false; wawi.lift.rotation.x = 0; hero.rotation.set(0, 0, 0); hero.position.set(RUN[0], 0.1, RUN[1] + 0.8); wawi.yawT = Math.PI; S.clearMsg(); S.pick(''); S.snd.setLevel(0.2); const p = $('#predict'); put(p.children[0], W.fails[G.i][1]); put(p.children[1], W.fresh.predict); const b = p.querySelectorAll('button'); put(b[0], W.fresh.holds); put(b[1], W.fresh.breaks); b[0].onclick = () => guess(true); b[1].onclick = () => guess(false); show(p, true); show('#skip', true); S.snd.fx('thunder'); }
 function guess(yes) { if (G.state !== 'predict' || G.t < 0.35) return; G.calls[G.i] = yes; show('#predict', false); S.snd.setLevel(1); S.snd.fx('pick', yes ? 3 : 0); G.stage = 'in'; S.pick(W.fails[G.i][1]); ride(Math.max(1, Math.ceil(B.arrows.length / 2)), 0.72); }
 function hit() { // the failure strikes where he is
   const t = W.fails[G.i][0], p = hero.position; G.stage = 'hit'; G.state = 'hold'; G.wait = 1.25; G.then = branch; S.shake(0.8); S.snd.fx('weak'); G.time = 0.4; G.hitP = p.clone().add(V3(0, 0.1, 0)); const q = S.at(p.clone().add(V3(0, 1, 0)));
-  S.ring(q.x / S.vw, 1 - q.y / S.vh, C.red); fx.burst(p.x, p.y + 1.6, p.z, [C.red, '#fff', C.gold], 50, 8, { world: false }); G.fxT = t;
-  if (t === 'source-down') { [3, 4].forEach((i) => (sock[i].dimT = 0.12)); look('#5a6a72', ''); S.snd.fx('power'); } if (t === 'sensitive') { look('#ff3a20', '!'); } if (t === 'ungrounded') { look('#9aa8ae', '?'); } if (t === 'system-down') { sock[6].dimT = 0.05; G.dark = 1; look('#5a6a72', ''); S.snd.fx('power'); } if (t === 'out-of-scope') { look('#ff9d1a', '', true); }
+  S.ring(q.x / S.vw, 1 - q.y / S.vh, C.red); fx.burst(p.x, p.y + 1.6, p.z, [C.red, '#fff', C.pale], 50, 8, { world: false }); G.fxT = t;
+  if (t === 'source-down') { [3, 4].forEach((i) => (sock[i].dimT = 0.12)); look('#5a6a72', ''); S.snd.fx('power'); } if (t === 'sensitive') { look('#ff3a20', '!'); } if (t === 'ungrounded') { look('#9aa8ae', '?'); } if (t === 'system-down') { sock[6].dimT = 0.05; G.dark = 1; look('#5a6a72', ''); S.snd.fx('power'); } if (t === 'out-of-scope') { look('#ffffff', '', true); }
 }
 function branch() {
   const h = handled(G.i), ok = (G.res[G.i] = !!h); G.stage = 'out'; const from = G.hitP; let to; if (ok) to = h.c ? h.c.getPoint(0.74) : posOf(h.id).add(V3(0, 0.2, 0)); else to = live(1) ? posOf(1) : V3(BC - 11, 1, 2); if (from.distanceTo(to) < 1.5) from.add(V3(1.2, 1.6, 1.2));
   const c = new THREE.QuadraticBezierCurve3(from, from.clone().add(to).multiplyScalar(0.5).add(V3(0, 3.2, 0.5)), to), u = { c: { value: col(ok ? C.aqua : '#ff2a18') }, t: U.uTime, grow: { value: 1 }, p: { value: 1 } }; G.rail = new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.11, 8), wire(u)); S.scene.add(G.rail); G.legs = [{ c, T: 1.45, red: !ok, said: true }]; G.k = 0; G.u = 0; G.state = 'run'; if (ok) look('#ffffff', ''); else look('#ff2a18', G.fxT === 'ungrounded' ? '?' : '!', G.fxT === 'out-of-scope'); S.snd.fx(ok ? 'boom' : 'roll');
 }
 function land() {
-  const ok = G.res[G.i], t = W.fails[G.i][1], p = hero.position; S.snd.fx(ok ? 'strong' : 'bump'); S.flash(ok ? '#d9fffa' : '#ff3a26', ok ? 0.3 : 0.5); S.shake(ok ? 0.2 : 1); fx.burst(p.x, p.y + 0.6, p.z, ok ? [C.aqua, '#fff', C.gold] : [C.red, '#ff8a70', '#fff'], 80, 9, { world: false }); if (!ok) { fx.papers(p.x, p.y + 1, p.z, 24); wawi.hit(); }
+  const ok = G.res[G.i], t = W.fails[G.i][1], p = hero.position; S.snd.fx(ok ? 'strong' : 'bump'); S.flash(ok ? '#d9fffa' : '#ff3a26', ok ? 0.3 : 0.5); S.shake(ok ? 0.2 : 1); fx.burst(p.x, p.y + 0.6, p.z, ok ? [C.aqua, '#fff', C.pale] : [C.red, '#ff8a70', '#fff'], 80, 9, { world: false }); if (!ok) { fx.papers(p.x, p.y + 1, p.z, 24); wawi.hit(); }
   G.stage = 'end'; G.state = 'hold'; G.wait = 1; G.dark = 0; IDS.forEach((i) => (sock[i].dimT = 1));
   G.then = () => { show('#skip', false); S.card({ title: fill(ok ? W.verdict.ok : W.verdict.bad, { t }), text: W.fresh[G.calls[G.i] === ok ? 'right' : 'wrong'], tone: ok ? 'strong' : 'weak', btn: G.i > 3 ? W.fresh.end : W.fresh.next, then: () => { if (G.rail) { S.scene.remove(G.rail); G.rail = null; } predict(); } }); };
 }

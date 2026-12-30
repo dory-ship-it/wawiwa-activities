@@ -36,7 +36,7 @@ export class FX {
     for (let i = 0; i < n; i++) { const a = rnd(6.283), e = rnd(-0.3, 1.2), v = rnd(0.25, 1) * pw; this.emit({ x: x + rnd(-0.6, 0.6), y: y + rnd(-0.5, 0.5), z, vx: Math.cos(a) * Math.cos(e) * v, vy: Math.sin(e) * v + 2, vz: Math.sin(a) * Math.cos(e) * v * 0.6, c: colors[i % colors.length], life: rnd(0.5, 1.3), size: rnd(0.07, 0.24), glow: 1.6, ...o }); }
   }
   papers(x, y, z, n = 26) { this.burst(x, y, z, ['#ffffff', '#dfe7ea', '#ffb0a8'], n, 7, { size: 0.42, asp: 1.35, g: 3, drag: 1.6, glow: 0.95, life: 1.8, spin: 5 }); }
-  confetti(n = 6, z = -4) { for (let i = 0; i < n; i++) this.emit({ x: rnd(-7, 7), y: rnd(6, 10), z: z + rnd(-7, 5), vx: rnd(-1, 1), vy: rnd(-1, 0), vz: 0, g: 2, drag: 1.2, c: [C.gold, C.teal, C.red, '#ffffff', C.aqua][Math.floor(rnd(5))], size: 0.16, asp: 1.5, life: 3.2, world: false, glow: 1.1 }); }
+  confetti(n = 6, z = -4) { for (let i = 0; i < n; i++) this.emit({ x: rnd(-7, 7), y: rnd(6, 10), z: z + rnd(-7, 5), vx: rnd(-1, 1), vy: rnd(-1, 0), vz: 0, g: 2, drag: 1.2, c: [C.pale, C.teal, C.red, '#ffffff', C.aqua][Math.floor(rnd(5))], size: 0.16, asp: 1.5, life: 3.2, world: false, glow: 1.1 }); }
   update(dt, dD) {
     for (let i = 0; i < MAX; i++) {
       const q = this.p[i]; if (q.life <= 0) continue;

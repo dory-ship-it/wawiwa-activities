@@ -63,7 +63,7 @@ function dive() { if (G.state !== 'decide' || G.t < 0.8) return; setState('dive'
 function choose() {
   const o = G.call.opts[wawi.lane], p = cards[wawi.lane].g.position; G.picks[KEYS[G.i]] = { q: o[1], text: o[0].replace(/\n/g, ''), why: o[2] }; delete G.calls[KEYS[G.i]];
   // no verdict yet: the student plays it first
-  fx.burst(wawi.x, 1.9, -1.6, ['#ffffff', C.aqua, C.gold], 110, 13); cards.forEach((q, j) => { q.gone = 0.001; if (j === wawi.lane) cardG.remove(q.g); }); S.ring(0.5, 0.5, '#ffffff'); S.flash('#ffffff', 0.45); snd.fx('boom'); S.shake(0.35); G.time = 0.35; snd.setLevel(1); begin(KEYS[G.i], o[1]); G.pose = 'seg'; S.pick(G.picks[KEYS[G.i]].text); S.card({ title: G.seg.r.cap, btn: T.go, then: () => { setState('seg'); dots(); } }); dots(true);
+  fx.burst(wawi.x, 1.9, -1.6, ['#ffffff', C.aqua, C.pale], 110, 13); cards.forEach((q, j) => { q.gone = 0.001; if (j === wawi.lane) cardG.remove(q.g); }); S.ring(0.5, 0.5, '#ffffff'); S.flash('#ffffff', 0.45); snd.fx('boom'); S.shake(0.35); G.time = 0.35; snd.setLevel(1); begin(KEYS[G.i], o[1]); G.pose = 'seg'; S.pick(G.picks[KEYS[G.i]].text); S.card({ title: G.seg.r.cap, btn: T.go, then: () => { setState('seg'); dots(); } }); dots(true);
 }
 function verdict() {
   const k = KEYS[G.i], p = G.picks[k], c = G.calls[k]; clear(); setState('verdict'); G.shown = false; rk.set(G.i, p.q); snd.fx('lane'); wawi.lane = 1; dots();
@@ -108,8 +108,8 @@ function begin(key, q) {
 function segTick(dt) {
   const s = G.seg, m = G.D - s.d0;
   if (s.back > 0) { s.back -= dt; G.desat = 0.6; if (!s.bk) { s.bk = true; world.show(0); snd.fx('rewind'); S.flash('#ffffff', 0.5); } if (s.back <= 0) { G.desat = 0; world.show(zoneOf(G.i)); S.flash('#ffffff', 0.4); } }
-  if (s.twice && m > s.twice) { s.twice = 0; G.rew = 0.5; S.pop(T.twice, C.gold, 1.6); snd.fx('rewind'); S.flash('#ffffff', 0.5); S.ring(0.5, 0.5, C.gold); }
-  if (s.flip?.length && m > s.flip[0]) { s.flip.shift(); G.mirror = !G.mirror; S.pop('⇄', C.gold, 1.2); snd.fx('power'); S.flash('#ffe7a8', 0.35); S.shake(0.4); }
+  if (s.twice && m > s.twice) { s.twice = 0; G.rew = 0.5; S.pop(T.twice, '#ffffff', 1.6); snd.fx('rewind'); S.flash('#ffffff', 0.5); S.ring(0.5, 0.5, C.aqua); }
+  if (s.flip?.length && m > s.flip[0]) { s.flip.shift(); G.mirror = !G.mirror; S.pop('⇄', '#ffffff', 1.2); snd.fx('power'); S.flash('#d9e6ec', 0.35); S.shake(0.4); }
   if (s.alarm) { U.uAlarm.value = 1; G.dark = 0.45; if (rnd() < dt * 9) fx.emit({ x: rnd(-4, 4), y: rnd(1, 3), z: 2, vx: rnd(-5, 5), vy: rnd(3, 7), vz: -rnd(2, 8), c: '#ffffff', size: 0.5, asp: 1.35, g: 1.5, drag: 0.8, life: 1.8, glow: 0.95 }); }
   if (s.dark) G.dark = 0.85; wawi.lampA = s.dark || 0; G.fogK = damp(G.fogK, G.fogT || 1, 2, dt);
   // the next three words, large, at the top
@@ -118,7 +118,7 @@ function segTick(dt) {
   if (r && G.D > r.at + 1.2) { r.done = true; s.hold = 0.3; }
   if (m > s.len) verdict();
 }
-const right = (i, msg) => { const s = G.seg, c = G.calls[s.key]; if (c && !i.free) { c.ok++; c.n++; } snd.fx('get', s.n++); fx.burst(i.g.position.x, 1.3, 0, [C.aqua, C.gold, '#ffffff'], 22, 6); if (msg) S.pop(msg, C.aqua, 1.8); }, wrong = (i, msg) => { const s = G.seg, c = G.calls[s.key]; if (c) c.n++; s.n = 0; hurt(0.3); i.body && i.set('bad'); fx.burst(i.g.position.x, 1.3, 0, [C.red, '#ffffff'], 26, 7); if (msg) S.pop(msg, '#ffb3a6', 2); };
+const right = (i, msg) => { const s = G.seg, c = G.calls[s.key]; if (c && !i.free) { c.ok++; c.n++; } snd.fx('get', s.n++); fx.burst(i.g.position.x, 1.3, 0, [C.aqua, C.pale, '#ffffff'], 22, 6); if (msg) S.pop(msg, C.aqua, 1.8); }, wrong = (i, msg) => { const s = G.seg, c = G.calls[s.key]; if (c) c.n++; s.n = 0; hurt(0.3); i.body && i.set('bad'); fx.burst(i.g.position.x, 1.3, 0, [C.red, '#ffffff'], 26, 7); if (msg) S.pop(msg, '#ffb3a6', 2); };
 function touchTok(i) {
   const s = G.seg; if (!s) return; const r = s.rows.find((x) => x.cells.includes(i)); if (r?.done) return; i.dead = true; const e = r && $('#row').children[i.lane], mark = (ok) => { if (r) { r.done = true; s.hold = 0.45; e?.classList.add(ok ? 'ok' : 'no'); } };
   if (s.r.set) { const dup = s.had.has(i.id); mark(!dup); if (dup) wrong(i, s.r.rule); else { s.had.add(i.id); right(i, i.id === 3 ? T.bug : ''); s.rows.forEach((x) => x.cells.forEach((c) => { if (!x.done && c.id === i.id) c.set('was'); })); if (s.had.size === 4) s.len = G.D - s.d0 + 9; } return done(s); }
@@ -145,17 +145,17 @@ function step(dt, real) {
   if (G.state === 'finish') v = Math.max(0, Math.min(16, (G.left ?? 60) * 0.9)); G.v = damp(G.v, v, s?.back > 0 ? 9 : 4.5, dt); const D0 = G.D; G.D = Math.max(0, G.D + G.v * dt); if (s?.back > 0) { s.d0 += G.D - D0; items.forEach((i) => (i.at += G.D - D0)); }
   for (const i of items) {
     i.update(dt, G.D); if (i.dead && i.kind !== 'bad') { i.g.visible = false; continue; } if (i.dead || i.kind === 'path') continue; const near = Math.abs(LX[i.lane] - wawi.x) < 1.2 && i.z > -0.6 && i.z - (G.D - D0) < 0.75; if (!near) continue;
-    if (i.solid) { const over = (i.kind === 'low' && wawi.y > 0.62) || (i.kind === 'high' && wawi.roll > 0.02); if (!over) { i.dead = true; hurt(); fx.burst(i.g.position.x, 1.2, 0, [C.gold, C.red, '#ffffff'], 28, 8); G.hits = (G.hits || 0) + 1; } } else if (i.token) touchTok(i);
+    if (i.solid) { const over = (i.kind === 'low' && wawi.y > 0.62) || (i.kind === 'high' && wawi.roll > 0.02); if (!over) { i.dead = true; hurt(); fx.burst(i.g.position.x, 1.2, 0, [C.pale, C.red, '#ffffff'], 28, 8); G.hits = (G.hits || 0) + 1; } } else if (i.token) touchTok(i);
   }
   if (items.length && items[0].z > 9) items = items.filter((i) => { if (i.z > (i.kind === 'path' ? 24 : 9)) { S.scene.remove(i.g); return false; } return true; });
   if (G.state === 'tut') { if (G.D > G.tutAt + 3) { G.tut++; tut(); } else if (STEPS[G.tut][1].includes(G.did)) show('#tut', false); }
   else if (G.state === 'decide') { show('#ask', G.t > 0.2); show('#steer', G.t > (G.steered ? 12 : 1)); }
   else if (G.state === 'dive') { G.dive += dt / 0.5; if (G.dive >= 1) choose(); }
   else if (G.state === 'seg') segTick(dt);
-  else if (G.state === 'verdict') { const p = G.picks[KEYS[G.i]]; if (!G.shown && G.t > 1.05) { G.shown = true; snd.fx(p.q); S.shake(p.q === 'weak' ? 0.8 : 0.3); S.flash({ strong: '#d9fffa', mixed: '#ffe7a8', weak: '#ff3a26' }[p.q], 0.4); if (p.q === 'weak') wawi.hit(); const a = S.at(partAt(G.i)); S.ring(a.x / S.vw, 1 - a.y / S.vh, { strong: C.aqua, mixed: C.gold, weak: C.red }[p.q]); if (p.q === 'strong') { const q = partAt(G.i); fx.burst(q.x, q.y, q.z, [C.aqua, C.gold, '#ffffff'], 90, 16, { size: 0.5, world: false }); } G.pose = 'verdict'; S.card({ title: T.q[p.q], text: p.why, tone: p.q + ' low', btn: G.single || G.i > 6 ? T.toLaunch : T.nextMove, then: next }); } }
+  else if (G.state === 'verdict') { const p = G.picks[KEYS[G.i]]; if (!G.shown && G.t > 1.05) { G.shown = true; snd.fx(p.q); S.shake(p.q === 'weak' ? 0.8 : 0.3); S.flash({ strong: '#d9fffa', mixed: '#d9e6ec', weak: '#ff3a26' }[p.q], 0.4); if (p.q === 'weak') wawi.hit(); const a = S.at(partAt(G.i)); S.ring(a.x / S.vw, 1 - a.y / S.vh, { strong: C.aqua, mixed: C.half, weak: C.red }[p.q]); if (p.q === 'strong') { const q = partAt(G.i); fx.burst(q.x, q.y, q.z, [C.aqua, C.pale, '#ffffff'], 90, 16, { size: 0.5, world: false }); } G.pose = 'verdict'; S.card({ title: T.q[p.q], text: p.why, tone: p.q + ' low', btn: G.single || G.i > 6 ? T.toLaunch : T.nextMove, then: next }); } }
   else if (G.state === 'finish') { G.left = -rk.g.position.z - 36; if (G.left < 0.6 && G.t > 3) launch(); }
   else if (G.state === 'launch') flight(dt);
-  else if (G.state === 'outro' && G.end === 'good' && Math.floor(G.t * 8) !== Math.floor((G.t - dt) * 8)) { const q = S.cam.position; fx.emit({ x: q.x + rnd(-14, 14), y: q.y + rnd(6, 10), z: q.z - rnd(10, 24), vx: rnd(-1, 1), vy: -1, vz: 0, g: 1.5, drag: 1.2, c: [C.gold, C.teal, C.red, '#ffffff'][Math.floor(rnd(4))], size: 0.26, asp: 1.5, life: 3.4, world: false }); }
+  else if (G.state === 'outro' && G.end === 'good' && Math.floor(G.t * 8) !== Math.floor((G.t - dt) * 8)) { const q = S.cam.position; fx.emit({ x: q.x + rnd(-14, 14), y: q.y + rnd(6, 10), z: q.z - rnd(10, 24), vx: rnd(-1, 1), vy: -1, vz: 0, g: 1.5, drag: 1.2, c: [C.pale, C.teal, C.red, '#ffffff'][Math.floor(rnd(4))], size: 0.26, asp: 1.5, life: 3.4, world: false }); }
   if (G.bot) bot();
   const fly = ['launch', 'outro'].includes(G.state); wawi.update(dt, fly ? 0 : G.v, fly ? 0 : G.state === 'decide' || G.state === 'dive' || (G.state === 'read' && G.pose === 'decide') ? (G.cardLane || 2.4) * (wawi.lane - 1) : LX[wawi.lane]); if (wawi.landed) { wawi.landed = false; if (!fly) { snd.fx('land'); fx.burst(wawi.x, 0.3, 0.3, ['#ffffff', '#d7e4e6'], 10, 3, { glow: 0.9, size: 0.14, life: 0.5 }); } }
   // the pad comes closer with every gate
@@ -170,7 +170,7 @@ function flight(dt) {
   const b = rk.body, t = G.t, f = rk.flame.material.uniforms.k, end = G.end; if (t < 1.6) { f.value = clamp(t - 0.6, 0, 1); S.shake(0.25); smoke(dt); return; }
   const back = end === 'bad' && t > 3.4 + G.lose.length * 0.5; if (t < 3) smoke(dt);
   let a = end === 'good' ? 17 : end === 'half' ? (b.position.y > 46 ? -G.vy * 1.4 : 14) : back ? -13 : 12; G.vy = clamp(G.vy + a * dt, -30, 60); b.position.y += G.vy * dt; f.value = damp(f.value, back ? 0 : end === 'half' && b.position.y > 46 ? 0.5 : 1.25, 5, dt); b.rotation.z = end === 'good' ? 0 : Math.sin(t * (end === 'bad' ? 5 : 2.4)) * (end === 'bad' ? 0.07 : 0.03);
-  for (const l of G.lose) if (!l.off && t > l.at) { l.off = true; const p = rk.parts[l.i], q = partAt(l.i); p.gone = 1; p.vx = l.i % 2 ? 9 : -9; p.vy = 4; fx.burst(q.x, q.y, q.z, [C.red, C.gold, '#ffffff'], 90, 18, { size: 0.55, world: false }); snd.fx('weak'); S.shake(0.9); S.flash('#ff3a26', 0.3); S.pop(W.gates[KEYS[l.i]].topic, '#ffb3a6', 1.3); }
+  for (const l of G.lose) if (!l.off && t > l.at) { l.off = true; const p = rk.parts[l.i], q = partAt(l.i); p.gone = 1; p.vx = l.i % 2 ? 9 : -9; p.vy = 4; fx.burst(q.x, q.y, q.z, [C.red, C.pale, '#ffffff'], 90, 18, { size: 0.55, world: false }); snd.fx('weak'); S.shake(0.9); S.flash('#ff3a26', 0.3); S.pop(W.gates[KEYS[l.i]].topic, '#ffb3a6', 1.3); }
   rk.parts.forEach((p) => { if (p.gone) { p.vy -= 22 * dt; p.g.position.x += p.vx * dt; p.g.position.y += p.vy * dt - G.vy * dt * 0.4; p.g.rotation.z += dt * 3; p.g.rotation.x += dt * 2; } });
   if (back && b.position.y <= 0) { b.position.y = 0; G.vy = 0; b.rotation.z = 0; if (!G.landed) { G.landed = true; S.shake(1); snd.fx('boom'); for (let i = 0; i < 50; i++) puff(); } G.lt = (G.lt || 0) + dt; if (G.lt > 1.1) { G.lt = 0; G.landed = false; outro(); } }
   if (end === 'good' && t > 6.4) { snd.fx('win'); outro(); } if (end === 'half' && t > 7) outro(); if (t > 14) outro();
@@ -183,7 +183,7 @@ function drawCards(dt) {
     if (q.gone) { q.gone += dt * 2.6; q.g.position.y -= dt * 14 * q.gone; q.g.position.z += G.v * dt; if (q.gone > 1.6) cardG.remove(q.g); return; } if (!on) return;
     const born = clamp((G.t - 0.15 - i * 0.1) / 0.5, 0, 1), k = G.state === 'dive' ? 1 : 1 + 2.4 * Math.pow(born - 1, 3) + 1.4 * Math.pow(born - 1, 2), sel = wawi.lane === i; q.sel = damp(q.sel, sel ? 1 : 0, 12, dt); const x = S.tall ? 0 : (i - 1) * G.cs, cy = G.cy + (S.tall ? (1 - i) * G.rs : 0), z = -G.cardZ;
     q.g.position.set(x, cy + Math.sin(U.uTime.value * 1.8 + i) * 0.05 + (1 - k) * -5, z); q.g.scale.setScalar(Math.max(0.01, k) * (0.955 + 0.085 * q.sel)); q.g.rotation.set(0, S.tall ? 0 : -(i - 1) * 0.1, 0); q.g.visible = born > 0; if (G.state === 'dive') { if (sel) q.g.position.set(lerp(x, wawi.x, e), lerp(cy, 1.7, e), lerp(z, -1.2, e)); else q.g.position.y -= e * 6; }
-    q.fm.color.set(sel ? C.gold : '#4c8f97').multiplyScalar(sel ? 1.25 + 0.25 * Math.sin(U.uTime.value * 6) : 0.9); q.pm.color.setScalar(0.74 + 0.34 * q.sel);
+    q.fm.color.set(sel ? C.aqua : '#3c6b84').multiplyScalar(sel ? 1.25 + 0.25 * Math.sin(U.uTime.value * 6) : 0.9); q.pm.color.setScalar(0.74 + 0.34 * q.sel);
   });
 }
 function fitCards() {
