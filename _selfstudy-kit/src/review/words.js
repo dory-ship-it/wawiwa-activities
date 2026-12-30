@@ -174,7 +174,7 @@ export function screenViews(s, content, { options = true } = {}) {
     // the open lesson's panel shows its own line only (its title already sits on the open tab)
     const stations = s.stations.flatMap((x) => [x.kicker, x.title, x.format]); // (kit 0.3.1: the format tag)
     // (kit 0.3.37: with the status word the kit writes before the text)
-    return s.stations.map((x, i) => { const l = stationLine(s.stations, i, content.ui.moduleMap); return [`${s.id} ${x.id} open`, [s.eyebrow, s.line, ...stations, content.ui.moduleMap.today, l.word, l.text]]; });
+    return s.stations.map((x, i) => { const l = stationLine(s.stations, i, content.ui.moduleMap); return [`${s.id} ${x.id} open`, [s.eyebrow, s.line, ...stations, content.ui.moduleMap.today, l.text]]; });
   }
   if (s.template === 'goals') return [[s.id, [s.eyebrow, s.deliverable.label, s.deliverable.text, ...s.goals.map((g) => g.label)]]];
   // v2 chapter opener: the line under the h1 and every stop (name and line)

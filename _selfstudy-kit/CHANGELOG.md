@@ -1,5 +1,10 @@
 # Kit changelog
 
+## 0.3.46, 30 Dec 2026: Where you are, a shorter axis and no status word
+- Noy: with three stations the axis was too long. Two to four stations now stand as far apart as five do, in the middle; the card under them keeps its full width.
+- Noy: no "Done", "Today", "Next" or "Later" at the start of the open line. The discs and the small "Today" chip show it; a screen reader still hears it. A lesson's own text that starts with such a word loses it.
+- A station of the next module only when it matters to today's lesson; never to fill the line.
+
 ## 0.3.45, 29 Dec 2026: test-fit at 1024x576
 
 1. **test-fit** no longer says "band text overflows the band" for a feedback foot at sizes other than 1280x720 (its box was read in screen pixels, the text in stage units). Only the test changed, no screen.

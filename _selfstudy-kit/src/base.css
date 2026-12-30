@@ -3019,11 +3019,9 @@ a.w-btn { text-decoration: none; }
 .d2-home-foot { display: flex; align-items: center; gap: 22px; margin-top: 4px; }
 .d2-home-foot .d2-fb-in { flex: 1 1 auto; min-width: 0; }
 .d2-home-foot:has(.d2-fb-in .w-band:not([data-empty="true"])) > .d2-small { display: none; }
-/* moduleMap: the number of a done lesson stays on its disc; a small check on the disc's corner says it is done. The open
-   lesson's text starts with its status, one bold word */
+/* moduleMap: the number of a done lesson stays on its disc; a small check on the disc's corner says it is done. */
 .w-map-disc { position: relative; }
 .d-done-badge { position: absolute; right: 0; top: 0; width: 28px; height: 28px; display: grid; place-items: center; border: 2.5px solid var(--wl-white); border-radius: 50%; background: var(--wl-turquoise); color: var(--wl-o1-ground); }
-.w-map-word { font-weight: 800; color: var(--wl-ink); }
 
 /* ---------- kit 0.3.43: one feedback look (Noy, 29 Dec 2026, on sketches; zones.js placeLook) ----------
    data-look: "card" the grey card on the ground, "foot" the foot of the white card the answers are in, "inset" inside a

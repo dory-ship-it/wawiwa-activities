@@ -210,11 +210,13 @@ tracked** (interactive, nothing sent; state kept in the screen's flags), **Prese
   sentence, six stations, then a prep field). The heading says what the learner does today ("Today you choose which searches to pay for"),
   never which lesson or format this is ("Lesson 2 of Module 6 is a self-study lesson"; Noy, 27 Dec 2026). DM M5 L3 still has the old wording: do not copy it. Choose by how much it matters to see where we stand, and whether the lesson
   continues something from another lesson or a process across lessons.
-- Kit 0.3.37: **the status word is the kit's.** The open lesson's text starts with one bold word, from the station's status and
-  place: "Done.", "Today.", "Next." (the first station after today), "Later." (the ones after it). Write `text` without it: a
-  sentence of its own ("Your business page on Facebook."). An older text that starts with one of these words and ":", "." or
-  "," loses it. Words: `ui.moduleMap.words` `{ done, next, later }` and `ui.moduleMap.today`. A done lesson keeps its number, a
-  check on the disc's corner, in every course.
+- Kit 0.3.46 (Noy, 30 Dec 2026): **no status word in the open line.** Never "Done", "Today", "Next" or "Later" at its start: the
+  discs and the small "Today" chip show it, and a screen reader still hears it. Write `text` as a sentence of its own ("Your
+  business page on Facebook."); an older text that starts with one of these words and ":", "." or "," loses it. A done lesson
+  keeps its number, with a check on the disc's corner.
+- Kit 0.3.46: **the axis is as long as its stations.** Two to four stations stand as far apart as five do, in the middle; the card
+  under them has the same width in every lesson. A station of the module before or after only when it matters to today's
+  lesson, never to fill the line.
 - Kit 0.3.1 (KIT-FIX-PLAN A5): the stations, their width, the done and to-come lines and the caret are computed from the
   number of stations and today's (`intro.js` mapGeometry): up to 215 px apart; more stations share the card's 1075 px.
   No lesson CSS for six stations. `station.format`: "Self-study" on the self-study lessons only (BRD-07), a small tag under the
