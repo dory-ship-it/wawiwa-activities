@@ -1018,9 +1018,10 @@ a.w-btn { text-decoration: none; }
 .w-placed { margin-top: 7.68px; display: flex; align-items: center; gap: 8.96px; padding: 5.12px 10.24px; border: 2.56px solid var(--wl-teal); border-radius: 10.24px; background: var(--wl-white);
   font: 600 17.28px/1.3 var(--wl-font-ui); color: var(--wl-ink); } /* FX3: 15.36 -> 17.28 px (dense columns stay the fallback) */
 /* FX2 B: the card's own text, two lines at most; a dense column (it would reach Previous / Next): one line */
-.w-placed-text { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.w-placed-text { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; } /* kit 0.3.43: three lines while there is room, two in a full column */
+.w-drop[data-dense="true"] .w-placed-text { -webkit-line-clamp: 2; }
 .w-drop[data-dense="true"] .w-placed { margin-top: 5.12px; padding-top: 2.56px; padding-bottom: 2.56px; }
-.w-drop[data-dense="true"] .w-placed-text { -webkit-line-clamp: 1; }
+.w-main .w-drops .w-drop[data-clip="true"] .w-placed-text { -webkit-line-clamp: 1; }
 .w-placed-disc { flex: none; width: 22.4px; height: 22.4px; display: grid; place-items: center; border-radius: 50%; background: var(--wl-teal); color: var(--wl-white); }
 /* FX1 E2: a card placed but not checked yet (white, the card line, no mark); a card shown in its right
    place after the last attempt (the check, the whole chip a button for its explanation) */
@@ -1139,14 +1140,15 @@ a.w-btn { text-decoration: none; }
 .w-chapters { list-style: none; margin: 0 -4px; padding: 2px 4px; display: grid; gap: 5.12px; align-content: start; flex: 0 1 auto; min-height: 0; overflow-y: auto; } /* kit 0.2.0 (K10): the list scrolls when the chapters do not fit (EAI M2 L3: 11), Help and Start over stay in view */
 .w-chapter { width: 100%; margin: 0; display: flex; align-items: center; gap: 15.36px; padding: 14.08px 15.36px; border: 0; border-radius: var(--wl-radius-card); background: transparent; text-align: left; cursor: pointer; }
 .w-chapter[aria-disabled="true"] { cursor: default; }
-.w-chapter:hover:not([aria-disabled="true"]):not([aria-current]) { background: var(--wl-white); }
-.w-chapter[aria-current="step"] { background: var(--wl-white); box-shadow: 0 0 0 1px var(--wl-line); }
+.w-chapter:hover:not([aria-disabled="true"]):not([data-here="true"]) { background: var(--wl-white); }
 .w-menu-disc { flex: none; width: 30.72px; height: 30.72px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--wl-line-strong); font: 600 15.36px/normal var(--wl-font-ui); color: var(--wl-idle-ink); }
-.w-chapter[aria-current="step"] .w-menu-disc { border: 0; background: var(--wl-white); box-shadow: 0 0 0 3.2px var(--wl-turquoise); font-weight: 800; color: var(--wl-teal-ink); }
+/* (kit 0.3.37; Noy, 28 Dec 2026: "if I am on one chapter, why is another one marked too?") the furthest chapter reached is an ordinary
+   open row; only its number disc says so, quietly: a teal edge. The white row, the turquoise edge and the bold are the chapter
+   the learner is in (data-here, below) */
+.w-chapter[data-reached="true"] .w-menu-disc { border-color: var(--wl-teal-ink); color: var(--wl-teal-ink); }
 .w-chapter[data-status="done"] .w-menu-disc { border: 0; background: var(--wl-navy); color: var(--wl-white); }
 .w-chapter-title { flex: 1 1 auto; font: 600 20.48px/normal var(--wl-font-ui); color: var(--wl-muted); }
-.w-chapter[data-status="done"] .w-chapter-title { color: var(--wl-ink); }
-.w-chapter[aria-current="step"] .w-chapter-title { font-weight: 800; color: var(--wl-ink); }
+.w-chapter:is([data-status="done"], [data-reached="true"]) .w-chapter-title { color: var(--wl-ink); }
 /* kit 0.3.1 (Nofar's review, 7 Dec 2026): the chapter being viewed: a turquoise edge, its title bold, "You are here · Now: <step>" */
 .w-chapter-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
 .w-chapter[data-here="true"] { background: var(--wl-white); box-shadow: inset 5px 0 0 var(--wl-turquoise), 0 0 0 1px var(--wl-line); }
@@ -1247,12 +1249,12 @@ a.w-btn { text-decoration: none; }
 .w-coach-privacy { display: flex; align-items: center; gap: 6px; margin: 8px 4px 0; font: 400 12px/1.3 var(--wl-font-label); color: var(--wl-coach-meta); }
 .w-coach-privacy .w-glyph { flex: none; }
 
-/* the first-use hint: under the launcher, its arrow pointing up at it */
-.w-coach-hint { position: absolute; top: 90px; z-index: 10; display: flex; align-items: center; gap: 6px; padding: 2px 4px 2px 16px;
+/* the first-use hint: in the top bar, right of the launcher, its arrow pointing at it (kit 0.3.44: under the bar it lay on the heading) */
+.w-coach-hint { position: absolute; top: 14px; z-index: 10; display: flex; align-items: center; gap: 6px; padding: 2px 4px 2px 16px;
   border: 2px solid var(--wl-turquoise); border-radius: 14px; background: var(--wl-white); box-shadow: var(--wl-card-shadow); }
 .w-coach-hint[hidden] { display: none; }
-.w-coach-hint::before { content: ""; position: absolute; left: 21px; top: -8px; width: 12px; height: 12px; transform: rotate(45deg);
-  border-left: 2px solid var(--wl-turquoise); border-top: 2px solid var(--wl-turquoise); background: var(--wl-white); }
+.w-coach-hint::before { content: ""; position: absolute; left: -8px; top: 50%; width: 12px; height: 12px; transform: translateY(-50%) rotate(45deg);
+  border-left: 2px solid var(--wl-turquoise); border-bottom: 2px solid var(--wl-turquoise); background: var(--wl-white); }
 .w-coach-hint p { margin: 0; font: 600 16px/1.3 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; }
 .w-coach-gotit { min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; font: 700 15px/1.2 var(--wl-font-ui); color: var(--wl-navy);
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -2589,7 +2591,7 @@ a.w-btn { text-decoration: none; }
 /* module map and goals: the stations' "Today" chip and cue sit above the discs, inside the map's box */
 .w-main[data-frame][data-layout="map"] .w-body > .w-map { box-sizing: content-box; padding-top: 48px; margin-bottom: 20px; }
 .w-main[data-frame] .w-body > :is(.w-map-panel, .w-goal-panel) { align-self: center; width: min(1075.2px, 100%); box-sizing: border-box; }
-.w-main[data-frame] .w-body > .w-goal-panel { width: 100%; }
+.w-main[data-frame] .w-body > :is(.w-goal-panel, .w-goals, .w-deliverable) { width: 100%; box-sizing: border-box; } /* kit 0.3.42: the three share both edges */
 .w-main[data-frame] .w-body > .w-goals { margin-top: 24px; }
 .w-main[data-frame] .w-body > .w-parts-wrap { width: 100%; }
 /* bpmn: the board's own columns keep their places */
@@ -2889,7 +2891,10 @@ a.w-btn { text-decoration: none; }
 .w-drop[data-packed="true"] .w-drop-icon { width: 28px; height: 28px; margin: 0 8px 0 0; vertical-align: middle; display: inline-grid; }
 .w-drop[data-packed="true"] .w-drop-icon svg { width: 15px; height: 15px; }
 .w-drop[data-packed="true"] .w-drop-title { display: inline; vertical-align: middle; }
-.w-drop[data-packed="true"] .w-drop-sub { display: none; }
+.w-drop[data-packed="true"] .w-drop-sub { margin-top: 0; font-size: 14px; line-height: 1.2; }
+.w-drop[data-bare="true"] .w-drop-sub { display: none; }
+/* a picture a lesson puts in the pile's head goes as soon as the piles get tight: the placed cards need its room (kit 0.3.36, EAI M5 L4) */
+.w-drop:is([data-dense="true"], [data-tight="true"], [data-packed="true"], [data-bare="true"]) :is(img, picture, figure):not(.w-placed *) { display: none !important; }
 .w-drop[data-packed="true"] .w-placed { margin-top: 3px; padding-top: 1px; padding-bottom: 1px; }.w-drop[data-packed="true"] { min-height: 0; padding-top: 6px; padding-bottom: 6px; }
 .w-drop[data-packed="true"] .w-drop-title { line-height: 1.1; }
 
@@ -2950,5 +2955,103 @@ a.w-btn { text-decoration: none; }
 /* a decision beside a person (scene): the photo card and the question card one height */
 .w-main[data-frame="panel"][data-layout="decision-scene"] > .w-body:has(> .w-body-aside) { align-items: stretch; }
 .w-main[data-frame="panel"][data-layout="decision-scene"] > .w-body:has(> .w-body-aside) > .w-sheet { align-self: stretch; box-sizing: border-box; display: flex; flex-direction: column; justify-content: safe center; }
-/* the practice mark (screen.notScored) */
-.w-notscored { flex: none; display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px; border-radius: 999px; background: var(--wl-chip-bg); font: 700 15px/1.2 var(--wl-font-label); color: var(--wl-correct-head); white-space: nowrap; }
+/* kit 0.3.36, 0.3.37 (INT-23): the score line, "Try 1 of 2" (src/scoreline.js): one fixed place on every scored screen, the head's
+   top right, on the ground: it takes no room, so no layout moves. Small, quiet and still (Noy, 28 Dec 2026). "Show me how" stands
+   under it; a heading that would run under it wraps */
+.w-main > .w-score-line { position: absolute; z-index: 5; top: 28px; right: max(64px, calc((100% - 1152px) / 2)); display: inline-flex; align-items: center; min-height: 26px; margin: 0; padding: 0 12px; border-radius: 999px; background: var(--wl-chip-bg); font: 600 16px/1.2 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; pointer-events: none; }
+.w-main > .w-score-line[hidden] { display: none; }
+.w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }
+/* a goal the learner has opened (kit 0.3.36) */
+.w-goal-num { position: relative; }
+.w-goal-tick { display: none; position: absolute; right: 0; top: 0; width: 16px; height: 16px; place-items: center; border-radius: 50%; background: var(--wl-teal-ink); color: var(--wl-white); }
+.w-goal[data-seen="true"] .w-goal-tick { display: grid; }
+/* the room left in a long answer of the case card (kit 0.3.36) */
+.w-oc-field:has(> .w-oc-count) { position: relative; }
+.w-oc-count { position: absolute; right: 2px; top: 0; font: 500 14px/1.2 var(--wl-font-label); color: var(--wl-text-2); }
+.w-oc-field:has(> .w-oc-count) label { padding-right: 84px; }
+/* ==================== kit 0.3.37 (LAY-21; Noy, 28 Dec 2026): the general screens look the same in every course ====================
+   The two hand-off screens, workbookStop (dm.js) and homeStop (dm2.js), and the parts they stand on, moved from
+   profiles/dm.css as their final look there (one rule each, no later overrides); in an Implementor lesson they had no look,
+   and every lesson drew its own. Another course colours them by its tokens only. */
+/* the tag over a heading: a pill, never a box, never uppercase; it hugs its words (in a grid it would stretch) */
+.d-eyebrow { display: inline-flex; align-items: center; justify-self: start; gap: 8.96px; width: fit-content; margin: 0 0 8px; padding: 6.4px 15.36px; border-radius: 25.6px; background: var(--wl-keypill-bg); font: 700 16.64px/normal var(--wl-font-ui); color: var(--wl-teal-ink); }
+.w-stage[data-ground="darkblur"] .d-eyebrow { color: var(--wl-aqua-text); background: rgba(255, 255, 255, .1); }
+.w-stage[data-ground="darkblur"] .d2-panel .d-eyebrow { color: var(--wl-teal-ink); background: var(--wl-keypill-bg); }
+/* the key line: one sentence of the trainer's, in the template's quote style (a turquoise rule, larger type) */
+.d-keyline { margin: 0; padding: 3px 0 3px 20px; border-left: 5px solid var(--wl-turquoise); }
+.d-keyline p { margin: 0; font: 700 24px/1.3 var(--wl-font-ui); letter-spacing: -.2px; color: var(--wl-ink); }
+.d-keyline-s p { font-size: 19px; letter-spacing: 0; }
+.d-keyline-xl { padding-left: 30px; border-left-width: 7px; }
+.d-keyline-xl p { font-size: 46px; line-height: 1.14; letter-spacing: -1.1px; }
+.w-stage[data-ground="darkblur"]:not([data-tone="soft"]) .d-keyline p { color: var(--wl-white); }
+/* a small line, a white panel, its heading */
+.d2-small { margin: 0; font: 400 16px/1.4 var(--wl-font-ui); color: var(--wl-text-2); }
+.d2-panel { padding: 26px 30px; border: 1px solid var(--wl-line); border-radius: var(--wl-radius-panel); background: var(--wl-white); box-shadow: var(--wl-panel-shadow); }
+.d2 .d2-panel .w-instruction { margin: 0; color: var(--wl-ink); }
+/* the workbook's (or the practice page's) own first page inside a laptop: a dark bezel rounded at the top, the base under it */
+.d-wb-shot, .d2-home-shot { position: relative; margin: 0 26px 18px; padding: 12px 12px 0; border-radius: 16px 16px 0 0; background: var(--wl-coach-head); }
+.d-wb-shot .d-wb-img, .d2-home-shot .d-wb-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 0; border-radius: 4px 4px 0 0; }
+.d-wb-shot::after, .d2-home-shot::after { content: ""; position: absolute; left: -26px; right: -26px; bottom: -18px; height: 18px; border-radius: 0 0 20px 20px; background: var(--wl-line-strong); box-shadow: var(--wl-card-shadow); }
+.w-stage .w-main :is(.w-sheet-wb, .d2-home) .w-instruction { font: 800 38px/1.12 var(--wl-font-ui); letter-spacing: -.8px; }
+/* workbookStop: the same panel every time; 32 px from the heading to its line (CPY-08) */
+.w-sheet-wb { width: min(1060px, calc(100% - 120px)); padding: 30px 32px; } /* (Noy, 6 Dec 2026: a heading never leaves one word alone on its second line) */
+.w-sheet-wb .w-instruction { margin: 0 0 14px; }
+.d-wb-grid { display: grid; grid-template-columns: 430px minmax(0, 1fr); gap: 36px; align-items: center; }
+.d-wb-body { display: flex; flex-direction: column; align-items: flex-start; }
+.d-wb-line { margin: 0 0 26px; font: 400 20.5px/1.45 var(--wl-font-ui); color: var(--wl-text-2); }
+.d-wb-body > .w-instruction + .d-wb-line { margin-top: 32px; }
+.d-wb-open { min-height: 54px; padding: 10px 28px; gap: 10px; font-size: 19.5px; }
+/* (Noy, 15 Nov 2026) a return visit: the workbook is already open; the link is small, for a closed tab */
+.d-wb-again { margin: 0; display: flex; align-items: center; gap: 12px; font: 400 16.5px/1.3 var(--wl-font-ui); color: var(--wl-muted); }
+.d-wb-open-s { min-height: 44px; padding: 6px 16px; gap: 8px; font-size: 16px; }
+/* homeStop: the page in its laptop, the numbered steps, the key line, the link; once opened, the notice takes the place of the
+   line beside the button, so the panel keeps its height */
+.d2.d2-home { display: grid; align-content: center; }
+.d2-home.d2-panel { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 30px; align-items: center; padding-top: 18px; padding-bottom: 18px; }
+.d2-home-body { display: grid; gap: 8px; }
+.d2-home-body .d-eyebrow { margin: 0; }
+.d2-home-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.d2-home-body > .w-instruction + .d2-home-steps { margin-top: 24px; }
+.d2-home-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; font: 400 18px/1.3 var(--wl-font-ui); color: var(--wl-body-ink); }
+.d2-home-n { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: var(--wl-navy); font: 800 14px/1 var(--wl-font-ui); color: var(--wl-white); }
+.d2-home-body > .d-keyline { margin-left: 38px; }
+.w-stage[data-ground="darkblur"] .d2-home .d-keyline p { color: var(--wl-ink); } /* (it stands on the white panel: on a dark photo it was white on white) */
+.d2-home-foot { display: flex; align-items: center; gap: 22px; margin-top: 4px; }
+.d2-home-foot .d2-fb-in { flex: 1 1 auto; min-width: 0; }
+.d2-home-foot:has(.d2-fb-in .w-band:not([data-empty="true"])) > .d2-small { display: none; }
+/* moduleMap: the number of a done lesson stays on its disc; a small check on the disc's corner says it is done. The open
+   lesson's text starts with its status, one bold word */
+.w-map-disc { position: relative; }
+.d-done-badge { position: absolute; right: 0; top: 0; width: 28px; height: 28px; display: grid; place-items: center; border: 2.5px solid var(--wl-white); border-radius: 50%; background: var(--wl-turquoise); color: var(--wl-o1-ground); }
+.w-map-word { font-weight: 800; color: var(--wl-ink); }
+
+/* ---------- kit 0.3.43: one feedback look (Noy, 29 Dec 2026, on sketches; zones.js placeLook) ----------
+   data-look: "card" the grey card on the ground, "foot" the foot of the white card the answers are in, "inset" inside a
+   white card with something under it (a card, no pointer) */
+.w-stage .w-band .w-strip:is([data-look="foot"], [data-look="inset"])::before { display: none; }
+.w-stage .w-main .w-band .w-strip[data-look="foot"] { margin: var(--ft-t, 16px) var(--ft-r, 0px) var(--ft-b, 0px) var(--ft-l, 0px); padding: 13px var(--ft-pr, 20px) 15px var(--ft-pl, 20px);
+  border-top: 2px solid var(--wl-line-strong); border-radius: 0 0 var(--ft-rad, 0px) var(--ft-rad, 0px); background: var(--wl-neutral-bg); box-shadow: none; align-items: center; align-content: center; }
+.w-stage .w-main .w-band .w-strip[data-look="foot"][data-tight="true"] { margin-top: var(--ft-t, 8px); padding-top: 8px; padding-bottom: 9px; }
+.w-stage .w-main .w-band .w-strip[data-look="inset"] { box-shadow: none; }
+.w-stage .w-main .w-band .w-strip:is([data-look="foot"], [data-look="inset"]) .w-band-verdict { display: block; }
+.w-stage .w-main .w-band .w-strip:is([data-look="foot"], [data-look="inset"]) .w-band-text:not([hidden]) { display: block; margin: 2px 0 0; }
+/* on the ground too the reason is under the title (the sort screens keep one line, for their piles) */
+.w-stage .w-float:not(.w-float-under) .w-band-verdict:not([hidden]) { display: block; }
+.w-stage .w-float:not(.w-float-under) .w-band-text:not([hidden]) { display: block; margin: 2px 0 0; }
+/* a narrow card: the round's button on its own row, at the right */
+.w-stage .w-main .w-band .w-strip[data-narrow="true"] { flex-wrap: wrap; }
+.w-stage .w-main .w-band .w-strip[data-narrow="true"] .w-strip-body { flex: 1 1 calc(100% - 60px); }
+.w-stage .w-main .w-band .w-strip[data-narrow="true"] .w-band-actions { flex: 1 0 100%; padding-left: 0; align-items: flex-end; }
+/* "Show me how" as text (prefers-reduced-motion) */
+.w-showme { position: relative; }
+.w-showme[data-text="none"] { display: none !important; }
+.w-showme-text { position: absolute; z-index: 30; right: 0; top: calc(100% + 8px); width: max-content; max-width: 340px; padding: 12px 16px; border: 1px solid var(--wl-line); border-radius: 12px; background: var(--wl-white); box-shadow: var(--wl-card-shadow);
+  font: 500 16.5px/1.4 var(--wl-font-ui); color: var(--wl-ink); text-align: left; white-space: normal; }
+.w-showme-text:not([data-on="true"]) { display: none; }
+/* the sort's heading at the size of the other task screens */
+.w-main[data-work="ground"][data-layout="sort-deck"] > .w-head .w-instruction { font-size: var(--wl-h1-panel); line-height: 1.12; }
+/* the result past eight missed chapters */
+.w-missed[data-many="true"] { gap: 4px 6.4px; }
+.w-missed[data-many="true"] .w-missed-item { padding-top: 1px; padding-bottom: 1px; }
+.w-missed[data-many="true"] .w-missed-chapter { font-size: 15px; line-height: 1.2; }
+.w-missed[data-many="true"] .w-missed-count { font-size: 14px; line-height: 1.2; }

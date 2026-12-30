@@ -50,6 +50,24 @@ export function resolveLink(content, href) {
   return content.links?.[href.slice(7)] ?? null;
 }
 
+// kit 0.3.37: the open lesson of the module map starts with its status, written by the kit and never by hand: "Done",
+// "Today", "Next" (the first station after today) or "Later" (the ones after it). A text that already starts with one of
+// these words and ":", "." or "," loses it, so it is not said twice ("Today you choose..." has no such mark and stays).
+// The words: ui.moduleMap.words { done, next, later } and ui.moduleMap.today; English when the ui has none.
+export function stationLine(stations, i, mm = {}) {
+  const st = stations[i] || {};
+  const W = { done: 'Done', today: mm.today || 'Today', next: 'Next', later: 'Later', ...mm.words };
+  const at = stations.findIndex((x) => x.status === 'today');
+  const first = at >= 0 ? at + 1 : stations.findIndex((x) => x.status !== 'done');
+  // (a station before today that is not done, such as a lesson the class skipped, gets no word: none of the four is true)
+  const key = st.status === 'done' ? 'done' : i === at ? 'today' : first < 0 || i < first ? '' : i === first ? 'next' : 'later';
+  const text = String(st.text ?? '').trim();
+  if (!key) return { key, word: '', text };
+  const esc = (w) => String(w).replace(/[.*+?^$()|{}[\]\\]/g, '\\$&');
+  const rest = text.replace(new RegExp('^(?:' + Object.values(W).map(esc).join('|') + ')\\s*[:.,]\\s*', 'i'), '');
+  return { key, word: W[key], text: rest === text ? text : rest.charAt(0).toUpperCase() + rest.slice(1) };
+}
+
 export const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 // The kit's own default learner strings (src/ui-defaults.json, kit 0.2.0) under the lesson's ui: the lesson's

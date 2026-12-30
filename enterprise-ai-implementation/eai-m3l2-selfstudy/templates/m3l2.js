@@ -7,12 +7,12 @@
 // The scenes with a place of their own are in templates/scenes.js (A1, B1, E1, F4, F5, F6) and templates/places.js (O3, A2, A3, C2, C2b, D2, E3, F1).
 // Words: every string is in the content (screen fields); motion stops with prefers-reduced-motion and on a revisit.
 
-import { h, reducedMotion } from '../src/util.js?v=c9da107e';
-import { icon } from '../src/icons.js?v=c9da107e';
-import { cfg } from '../src/config.js?v=c9da107e';
-import { buildContext, caseLabels } from '../src/coach/live.js?v=c9da107e';
-import { scene, ghostPoint } from './scenes.js?v=c9da107e';
-import { frame } from '../src/templates/stage.js?v=c9da107e';
+import { h, reducedMotion } from '../src/util.js?v=e3e874ca';
+import { icon } from '../src/icons.js?v=e3e874ca';
+import { cfg } from '../src/config.js?v=e3e874ca';
+import { buildContext, caseLabels } from '../src/coach/live.js?v=e3e874ca';
+import { scene } from './scenes.js?v=e3e874ca';
+import { frame } from '../src/templates/stage.js?v=e3e874ca';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 
@@ -58,7 +58,7 @@ export const bringLeave = {
 // the lesson, what is still to add, and a box to write in; then the checklist before submitting (slide 40). Word opens
 // this HTML as a document in Print Layout; the learner edits it, saves it, and hands it in (or saves it as a PDF).
 // downloadCard(ctx) is used by H2 (the card's "Download my card", through the kit's registerCardFile) and by H3.
-import { registerCardFile } from '../src/templates/caseCard.js?v=c9da107e';
+import { registerCardFile } from '../src/templates/caseCard.js?v=e3e874ca';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function downloadCard(ctx) {
   const C = ctx.content.card, F = ctx.content.cardFile || {};
@@ -138,11 +138,13 @@ export const switches = {
 /* ---------------------------------------------------------------- scratch cards (F2) ------------------------------ */
 // The "scratch" mechanic of the kit's revealGame (F2; board 21 Dec 2026; Noy, 22 Dec 2026: a real coin does the scratching,
 // no circle on the card, on a club's game table). Seven gold cards lie in a fan on the table. A gold coin lies in front of
+// (gold stays: an object of the game, not an interface colour, Noy, 30 Dec 2026)
 // them; it follows the pointer and scratches the foil away (a drag), and a click or Enter on a card sends the coin over it.
 // Once half of the foil is gone the rest falls away, the card shows its guardrail, and the shared game opens its card. With
 // prefers-reduced-motion the foil goes at once. The kit's revealGame owns the items, keys, cards, summary and flags.
-import { registerMechanic } from '../src/templates/revealGame.js?v=c9da107e';
-import { registerMedia } from '../src/media.js?v=c9da107e';
+import { registerMechanic } from '../src/templates/revealGame.js?v=e3e874ca';
+import { createGhost } from '../src/ghost.js?v=e3e874ca';
+import { registerMedia } from '../src/media.js?v=e3e874ca';
 const SW = 1232, SH = 552, CW = 134, CH = 188, COIN = 33, REST = { x: 616, y: 484 };
 const scratch = {
   size: { w: SW, h: SH },
@@ -150,17 +152,17 @@ const scratch = {
   keyBox: (it) => ({ x: it.x - CW / 2, y: it.y, w: CW, h: CH }),
   create(api) {
     const { cx, items, reduce, game } = api;
-    const C = api.tokens({ tealInk: '--wl-teal-ink', ink: '--wl-ink', paper: '--wl-white', gold: '--wl-rg-gold', g1: '--m-gold-1', g2: '--m-gold-2', g3: '--m-gold-3', g4: '--m-gold-4', g5: '--m-gold-5', gink: '--m-gold-ink' });
+    const C = api.tokens({ tealInk: '--wl-teal-ink', ink: '--wl-ink', paper: '--wl-white', dust: '--m-gold-5', g1: '--m-gold-1', g2: '--m-gold-2', g3: '--m-gold-3', g4: '--m-gold-4', g5: '--m-gold-5', gink: '--m-gold-ink' });
     const R = 2, GX = 8, GY = 11; // the foil's pixel scale; the grid that measures how much is scratched
-    const goldOf = (g, x0, y0, x1, y1) => { const l = g.createLinearGradient(x0, y0, x1, y1); [[0, C.g1], [0.28, C.g2], [0.45, C.g3], [0.6, C.g4], [0.82, C.g5], [1, C.g1]].forEach(([p, c]) => l.addColorStop(p, c)); return l; };
+    const foilOf = (g, x0, y0, x1, y1) => { const l = g.createLinearGradient(x0, y0, x1, y1); [[0, C.g1], [0.28, C.g2], [0.45, C.g3], [0.6, C.g4], [0.82, C.g5], [1, C.g1]].forEach(([p, c]) => l.addColorStop(p, c)); return l; };
     items.forEach((it) => {
       it.tilt = (it.k - (items.length - 1) / 2) * 0.05;
       it.cells = new Set(); it.gone = it.open ? 1 : 0;
       const f = document.createElement('canvas'); f.width = CW * R; f.height = CH * R; it.foil = f;
       const g = f.getContext('2d'); g.scale(R, R);
-      g.fillStyle = goldOf(g, 0, 0, CW, CH); roundRect(g, 0, 0, CW, CH, 12); g.fill();
+      g.fillStyle = foilOf(g, 0, 0, CW, CH); roundRect(g, 0, 0, CW, CH, 12); g.fill();
       let s = 11 + it.k * 97; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-      for (let i = 0; i < 380; i++) { g.fillStyle = `rgba(255,250,225,${0.05 + rnd() * 0.16})`; g.fillRect(rnd() * CW, rnd() * CH, 1.2, 1.2); }
+      for (let i = 0; i < 380; i++) { g.fillStyle = `rgba(255,255,255,${0.05 + rnd() * 0.16})`; g.fillRect(rnd() * CW, rnd() * CH, 1.2, 1.2); }
       g.strokeStyle = 'rgba(74,46,8,.55)'; g.lineWidth = 1.5; roundRect(g, 8, 8, CW - 16, CH - 16, 8); g.stroke();
       g.fillStyle = C.gink; g.font = '800 46px Assistant, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(it.n), CW / 2, CH / 2 + 2);
       if (it.open) g.clearRect(0, 0, CW, CH);
@@ -194,11 +196,11 @@ const scratch = {
       const { x, y } = coin; cx.save(); cx.translate(x, y); cx.rotate(coin.turn);
       cx.shadowColor = 'rgba(0,0,0,.6)'; cx.shadowBlur = 16; cx.shadowOffsetY = 9;
       cx.beginPath(); for (let i = 0; i < 72; i++) { const a = (i / 72) * Math.PI * 2, r = i % 2 ? COIN : COIN - 1.6; cx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } cx.closePath();
-      cx.fillStyle = goldOf(cx, -COIN, -COIN, COIN, COIN); cx.fill(); cx.shadowColor = 'transparent';
+      cx.fillStyle = foilOf(cx, -COIN, -COIN, COIN, COIN); cx.fill(); cx.shadowColor = 'transparent';
       cx.lineWidth = 1.5; cx.strokeStyle = 'rgba(74,46,8,.8)'; cx.stroke();
-      cx.beginPath(); cx.arc(0, 0, COIN - 7, 0, Math.PI * 2); cx.fillStyle = goldOf(cx, COIN, -COIN, -COIN, COIN); cx.fill(); cx.strokeStyle = 'rgba(74,46,8,.55)'; cx.lineWidth = 2; cx.stroke();
+      cx.beginPath(); cx.arc(0, 0, COIN - 7, 0, Math.PI * 2); cx.fillStyle = foilOf(cx, COIN, -COIN, -COIN, COIN); cx.fill(); cx.strokeStyle = 'rgba(74,46,8,.55)'; cx.lineWidth = 2; cx.stroke();
       cx.font = '800 28px Assistant, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      cx.fillStyle = 'rgba(255,244,200,.9)'; cx.fillText('W', 0.8, 3); cx.fillStyle = C.gink; cx.fillText('W', 0, 1.8);
+      cx.fillStyle = 'rgba(255,255,255,.85)'; cx.fillText('W', 0.8, 3); cx.fillStyle = C.gink; cx.fillText('W', 0, 1.8);
       cx.restore();
     }
     function draw() {
@@ -211,10 +213,10 @@ const scratch = {
         const lines = wrap(it.name, CW - 20); lines.forEach((l, i) => cx.fillText(l, CW / 2, CH / 2 + 6 + i * 24 - (lines.length - 1) * 12));
         if (it.open) { cx.beginPath(); cx.arc(CW / 2, CH - 28, 13, 0, Math.PI * 2); cx.fillStyle = C.tealInk; cx.fill(); cx.strokeStyle = C.paper; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(CW / 2 - 6, CH - 28); cx.lineTo(CW / 2 - 1, CH - 23); cx.lineTo(CW / 2 + 7, CH - 33); cx.stroke(); }
         if (it.gone < 1) { cx.globalAlpha = 1 - it.gone; cx.drawImage(it.foil, 0, 0, CW, CH); cx.globalAlpha = 1; }
-        if (it.hover) { cx.strokeStyle = C.gold; cx.lineWidth = 3; roundRect(cx, -2, -2, CW + 4, CH + 4, 13); cx.stroke(); }
+        if (it.hover) { cx.strokeStyle = C.dust; cx.lineWidth = 3; roundRect(cx, -2, -2, CW + 4, CH + 4, 13); cx.stroke(); }
         cx.restore();
       }
-      dust = dust.filter((d) => (d.life -= 0.025) > 0); dust.forEach((d) => { d.x += d.vx; d.y += d.vy; d.vy += 0.09; cx.globalAlpha = Math.max(0, d.life); cx.fillStyle = C.gold; cx.fillRect(d.x, d.y, d.r, d.r); }); cx.globalAlpha = 1;
+      dust = dust.filter((d) => (d.life -= 0.025) > 0); dust.forEach((d) => { d.x += d.vx; d.y += d.vy; d.vy += 0.09; cx.globalAlpha = Math.max(0, d.life); cx.fillStyle = C.dust; cx.fillRect(d.x, d.y, d.r, d.r); }); cx.globalAlpha = 1;
       if (api.cardOpen()) { coin.tx = REST.x; coin.ty = REST.y; }
       const e = reduce ? 1 : active || auto ? 1 : 0.28; coin.x += (coin.tx - coin.x) * e; coin.y += (coin.ty - coin.y) * e;
       drawCoin();
@@ -246,7 +248,14 @@ const scratch = {
       };
       requestAnimationFrame(step);
     }
-    return { draw, down, move, up, cancel, activate };
+    // the hand shows the one move once: across the first card's foil (it scratches nothing)
+    let hand = null;
+    if (!items.some((it) => it.open)) requestAnimationFrame(() => {
+      const stage = game.closest('.w-stage'), cv = game.querySelector('canvas'); if (!stage || !api.alive()) return;
+      const at = (dx, dy) => () => { const r = cv.getBoundingClientRect(), it = items[0]; return { x: r.left + ((it.x + dx) / SW) * r.width, y: r.top + ((it.y + CH / 2 + dy) / SH) * r.height }; };
+      hand = createGhost(stage, { ui: { buttons: { showMe: '' } }, pointOnly: true, steps: () => [{ point: at(-42, -30), hold: 120 }, { point: at(42, 0), sweep: true, hold: 60 }, { point: at(-42, 34), sweep: true, hold: 700 }] });
+    });
+    return { draw, down, move, up, cancel, activate, destroy: () => hand?.cancel() };
   },
 };
 registerMechanic('scratch', scratch);
@@ -346,7 +355,6 @@ function withCoach(ctx) {
   window.addEventListener('message', hear);
   const t0 = setTimeout(() => { if (gone || !Z.root.isConnected) return; mine = openCoach(); ctx.zones.instruction.focus({ preventScroll: true }); side(); send(); }, still(ctx) ? 60 : 500);
   if (ctx.revisit || ctx.flags.get('asked')) Z.finish(false); else ctx.need(V.need);
-  ghostPoint(ctx, 'review', table.querySelector('[data-cell="s1guard"]'));
   return { unmount: () => { gone = true; clearTimeout(t0); stop(); if (mine && launcher.getAttribute('aria-expanded') === 'true') launcher.click(); } };
 }
 

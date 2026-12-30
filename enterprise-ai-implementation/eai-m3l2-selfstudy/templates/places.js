@@ -1,6 +1,7 @@
 // EAI M3 L2: the places (Noy, 22 Dec 2026, second note: show the idea instead of writing it; sketches approved the same day,
 // planning/shots-refresh/ideas-he.html). Each screen that explained in text is now the thing itself, with one obvious action:
-//   folder (O3)       the risk folder on a desk: it opens, Part A is full, Part B waits for today.
+//   folder (O3)       the risk folder on a desk: it opens; the goals of today on the left page, what today adds on the right
+//                     (Noy, 30 Dec 2026: the goals live in the folder, the folder is not replaced by the plain goals screen).
 //   twoChats (A2)     one assistant, two chats, a line between them: drag it (or arrow keys, or a click on a name) and see where
 //                     each wrong answer comes from.
 //   stampIt (A3)      the phone beside the page it can be checked against: read, check, stamp. Four situations, one try each.
@@ -11,9 +12,9 @@
 //   signForm (F1)     the approval form that stops a lone signature.
 // They stand on the shared parts of templates/scenes.js (the heading, the photo points, the picture in a card). Every drag has a key and a click way.
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h } from '../src/util.js?v=c9da107e';
-import { icon } from '../src/icons.js?v=c9da107e';
-import { scene, button, still_, still, wait, goOn, sweepSteps, ghostSweep, ghostPoint, svg as s } from './scenes.js?v=c9da107e';
+import { h } from '../src/util.js?v=e3e874ca';
+import { icon } from '../src/icons.js?v=e3e874ca';
+import { scene, button, fbCard, still_, still, wait, goOn, sweepSteps, ghostSweep, svg as s } from './scenes.js?v=e3e874ca';
 
 const letter = (i) => 'abcdefgh'[i];
 const later = (ctx, user, ms, fn) => setTimeout(fn, user ? wait(ctx, ms) : 0);
@@ -21,34 +22,33 @@ const on = (kind) => ({ scene: () => 'focus', ground: () => ({ kind }) }); // (L
 // the grey lines of a page (a number is a line's width), a line that can be read, or the one line that matters
 const pageLines = (list) => list.map((l) => (typeof l === 'number' ? h('i', { class: 'm-pg-grey', 'aria-hidden': 'true', dataset: { w: String(l) } }) : h('p', { class: 'm-pg-line', dataset: { small: String(!!l.small) } }, l.text)));
 const bubble = (who, text, extra = {}) => h('p', { class: 'm-ch-bub', dataset: { who, ...extra } }, text);
-const verdict = (ui, right, text) => [h('b', {}, right ? ui.feedback.correctPrefix : ui.feedback.revealed), h('span', {}, text)];
 
 /* ---------------------------------------------------------------- folder (O3) ------------------------------------- */
 export const folder = {
   ...on('dots'),
-  words: (S, { opt }) => [S.instruction, S.lead, S.cover, ...opt([S.opened, S.bring.chip, S.leave.chip]), ...opt([S.bring, S.leave].flatMap((p) => [p.chip, p.title, p.sub, ...p.items.map((x) => x.label)])), S.next.label],
+  words: (S, { opt }) => [S.instruction, S.lead, S.cover, ...opt([S.opened, S.bring.label, S.bring.tag, S.goalsChip, ...S.goals.map((g) => g.text), S.leave.chip, S.leave.title, S.leave.sub, ...S.leave.items.map((x) => x.label), S.next.label])],
   mount(ctx) {
     const S = ctx.screen;
     const Z = scene(ctx, 'folder', { action: S.lead });
-    const sheet = (side, p) => h('section', { class: 'm-fo-sheet', dataset: { side } },
-      h('p', { class: 'm-fo-chip' }, p.chip), h('h2', {}, h('span', {}, p.title), side === 'bring' ? icon('check', { size: 26 }) : null), h('p', { class: 'm-fo-sub' }, p.sub),
-      h('ul', {}, p.items.map((x) => h('li', {}, h('b', {}, x.label), h('span', {}, x.tag)))));
     const cover = h('button', { class: 'm-fo-front', type: 'button' }, h('span', { class: 'm-fo-label' }, h('b', {}, S.cover), h('span', {}, S.open)));
-    const left = h('div', { class: 'm-fo-inside' }, sheet('bring', S.bring));
-    const right = sheet('leave', S.leave);
-    const root = h('div', { class: 'm-fo', dataset: { open: 'false' } },
-      h('p', { class: 'm-fo-tab' }, h('b', {}, S.next.label), h('span', {}, S.next.tag)), h('div', { class: 'm-fo-back' }, right), h('div', { class: 'm-fo-cover' }, cover, left));
+    const goals = h('section', { class: 'm-fo-sheet', dataset: { side: 'goals' } }, h('p', { class: 'm-fo-chip' }, S.goalsChip),
+      h('ol', {}, S.goals.map((g, i) => h('li', {}, h('i', { 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, g.text)))));
+    const leave = h('section', { class: 'm-fo-sheet', dataset: { side: 'leave' } }, h('p', { class: 'm-fo-chip' }, S.leave.chip), h('h2', {}, S.leave.title), h('p', { class: 'm-fo-sub' }, S.leave.sub),
+      h('ul', {}, S.leave.items.map((x) => h('li', {}, h('b', {}, x.label), h('span', {}, x.tag)))));
+    const tab = (side, x, done) => h('p', { class: 'm-fo-tab', dataset: { side } }, h('b', {}, x.label), h('span', {}, x.tag), done ? icon('check', { size: 18 }) : null);
+    const left = h('div', { class: 'm-fo-inside' }, goals);
+    const root = h('div', { class: 'm-fo', dataset: { open: 'false' } }, tab('bring', S.bring, true), tab('next', S.next),
+      h('div', { class: 'm-fo-back' }, leave), h('div', { class: 'm-fo-cover' }, cover, left));
     Z.root.append(root);
     const show = (user) => {
       root.dataset.open = 'true'; root.dataset.play = String(!!user);
-      cover.disabled = true; [left, right].forEach((e) => { e.inert = false; });
+      cover.disabled = true; [left, leave].forEach((e) => { e.inert = false; });
       Z.head.querySelector('.m-sc-action').textContent = S.opened;
       later(ctx, user, 1900, () => Z.finish(user));
     };
-    [left, right].forEach((e) => { e.inert = true; });
+    [left, leave].forEach((e) => { e.inert = true; });
     cover.addEventListener('click', () => { if (!ctx.revisit) ctx.flags.set('open', 1); show(true); });
-    if (ctx.revisit || ctx.flags.get('open')) show(false);
-    else { ctx.need(S.need); ctx.ghost({ type: 'open', steps: () => [{ el: cover, tap: () => {}, hold: 900 }], restore: () => {} }); }
+    if (ctx.revisit || ctx.flags.get('open')) show(false); else ctx.need(S.need);
     return { unmount: Z.off };
   },
 };
@@ -113,10 +113,10 @@ export const stampIt = {
     const phone = h('section', { class: 'm-si-phone', 'aria-label': S.phone }, still_(S.picture, 'm-si-hand'), h('div', { class: 'm-si-glass' }, h('p', { class: 'm-si-who' }, icon('speech', { size: 20 }), h('span', {}, S.phone)), chat, h('i', { class: 'm-si-type', 'aria-hidden': 'true' })));
     const stamps = h('div', { class: 'm-si-stamps', role: 'group', 'aria-label': S.instruction });
     const go = button(S.stamp, 'm-sc-main m-si-go', () => commit(), 'check'); go.dataset.action = 'check'; go.prepend(icon('lock', { size: 17 }));
-    const fb = h('div', { class: 'm-si-fb', role: 'status' });
+    const fb = h('div', { class: 'm-fbk m-si-fb', role: 'status' });
     const count = h('p', { class: 'm-si-count' });
     const dock = h('div', { class: 'm-si-dock' }, h('p', { class: 'm-si-ask' }, S.ask), stamps, go);
-    Z.root.append(phone, page, dock, fb);
+    Z.root.append(phone, page, dock, h('div', { class: 'm-si-low' }, fb));
     const inkOf = (o, state) => { ink.hidden = false; ink.textContent = o.label; ink.dataset.state = state; ink.dataset.id = o.id; };
     function choose(i) {
       pick = i; [...stamps.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
@@ -136,9 +136,9 @@ export const stampIt = {
       inkOf(o, o.correct ? 'right' : 'wrong'); ink.dataset.play = String(!!user);
       if (!o.correct) later(ctx, user, 900, () => { if (S.situations[k] === x) { old.hidden = false; old.textContent = o.label; old.dataset.id = o.id; inkOf(right, 'right'); ink.dataset.play = 'false'; void ink.offsetWidth; ink.dataset.play = String(!!user); } });
       fb.hidden = false; fb.dataset.state = o.correct ? 'right' : 'wrong'; fb.dataset.play = String(!!user);
-      const next = last ? null : button(ui.buttons.nextSituation, 'm-sc-main', (e) => { k++; if (ctx.revisit) again(true); else show(true, e); }, null);
+      const next = last ? null : fbCard.next(ui.buttons.nextSituation, (e) => { k++; if (ctx.revisit) again(true); else show(true, e); });
       if (next) next.dataset.action = 'nextSituation';
-      fb.replaceChildren(h('p', {}, ...verdict(ui, o.correct, o.feedback)), ...(next ? [next] : []));
+      fbCard(fb, { ui, right: !!o.correct, text: o.feedback, next });
       if (last) Z.finish(user); else if (user) next.focus({ preventScroll: true });
     }
     function show(user, e = null) {
@@ -179,14 +179,14 @@ export const liveChat = {
     const box = h('p', { class: 'm-lc-text', dataset: { empty: 'true' } }, S.empty);
     const send = h('button', { class: 'm-lc-send', type: 'button', disabled: true, dataset: { action: 'check' } }, icon('lock', { size: 17 }), h('span', {}, ui.buttons.send)); send.addEventListener('click', () => post(true));
     const write = h('div', { class: 'm-lc-write' }, box, send);
-    const fb = h('div', { class: 'm-lc-fb', role: 'status', hidden: true });
+    const fb = h('div', { class: 'm-fbk m-lc-fb', role: 'status', hidden: true });
     const win = h('section', { class: 'm-lc-win m-win' }, h('header', { class: 'm-win-bar' }, h('i'), h('i'), h('i'), h('span', {}, S.window)), h('div', { class: 'm-lc-body' }, talk, write));
-    const side = h('section', { class: 'm-lc-side' }, h('h2', { class: 'm-lc-pick' }, S.pickTitle), drafts, fb);
+    const side = h('section', { class: 'm-lc-side' }, h('h2', { class: 'm-lc-pick' }, S.pickTitle), drafts);
     // (the log opens with Send: before it, it would give the answer away)
     const log = h('aside', { class: 'm-lc-log', 'aria-live': 'polite', hidden: true }, h('h2', {}, icon('history', { size: 22 }), h('span', {}, S.log.title)));
     // what the assistant said, and what it only did
     const said = (o, extra) => [bubble('ai', o.say || o.label, extra), o.then ? h('p', { class: 'm-lc-then' }, o.then) : null].filter(Boolean);
-    side.append(log); Z.root.append(win, side);
+    side.append(log, fb); Z.root.append(h('div', { class: 'm-lc' }, win, side)); // (the feedback last, at the bottom)
     function choose(i) {
       pick = i; [...drafts.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
       box.dataset.empty = 'false'; box.textContent = S.options[i].label; box.dataset.play = 'false'; void box.offsetWidth; box.dataset.play = String(!still(ctx));
@@ -206,7 +206,7 @@ export const liveChat = {
         later(ctx, user, 1500, () => { talk.append(h('p', { class: 'm-lc-right' }, S.rightLabel), bubble('ai', right.label, { state: 'right', play: String(!!user) })); write1(S.rightLabel, S.log.right, 'yes', user); });
       }
       fb.hidden = false; fb.dataset.state = o.correct ? 'right' : 'wrong'; fb.dataset.play = String(!!user);
-      fb.replaceChildren(h('p', {}, ...verdict(ui, o.correct, o.feedback)));
+      fbCard(fb, { ui, right: !!o.correct, text: o.feedback });
       Z.finish(user);
     }
     if (ctx.revisit) { // coming back: the reply the learner sent
@@ -244,7 +244,7 @@ export const monitors = {
       later(ctx, user, 3600, () => { key.hidden = false; key.dataset.play = String(!!user); Z.finish(user); });
     }
     set(cards[0], 'first'); set(cards[1], 'first');
-    if (done) again(false); else { ctx.need(S.need); ghostPoint(ctx, 'monitors', btn); }
+    if (done) again(false); else ctx.need(S.need); // (one button, named in the line: no hand)
     return { unmount: Z.off };
   },
 };
@@ -370,12 +370,11 @@ export const signForm = {
 // keep grows. All three seen: the line to remember, and who decides.
 export const records = {
   ...on('darkblur'),
-  words: (S, { opt }) => [S.label, S.instruction, S.lead, S.message, S.same, S.pile, ...opt([...S.places.flatMap((p) => [p.label, p.sheet, p.text]), S.keyLine, S.end])],
+  words: (S, { opt }) => [S.instruction, S.lead, S.message, S.same, S.pile, ...opt([...S.places.flatMap((p) => [p.label, p.sheet, p.text]), S.keyLine, S.end])],
   mount(ctx) {
     const S = ctx.screen, all = S.places.map((p) => p.id);
     const Z = scene(ctx, 'records', { action: S.lead });
     const seen = new Set(ctx.revisit ? all : ctx.flags.get('r') || []);
-    Z.head.prepend(h('p', { class: 'm-pn-label' }, S.label));
     const same = h('p', { class: 'm-rc-tag' }, S.same);
     const left = h('section', { class: 'm-rc-left' }, h('p', { class: 'm-rc-msg' }, S.message), same);
     const key = h('section', { class: 'm-rc-key', 'aria-live': 'polite' });

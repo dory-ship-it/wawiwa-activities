@@ -11,8 +11,8 @@
 // On a photo everything stands on photo points (1280 x 720, the photo covering the stage), placed on the photo as it is
 // drawn now, so a ring stays on a face in any window (the kit's voices does the same).
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h, reducedMotion } from '../src/util.js?v=c9da107e';
-import { icon, glyph } from '../src/icons.js?v=c9da107e';
+import { h, reducedMotion } from '../src/util.js?v=e3e874ca';
+import { icon, glyph } from '../src/icons.js?v=e3e874ca';
 
 export const still = (ctx) => reducedMotion() || ctx.revisit;
 export const wait = (ctx, ms) => (still(ctx) ? 0 : ms);
@@ -63,11 +63,18 @@ export function scene(ctx, name, { action = null } = {}) {
 // a photo beside the exercise: decoration, so a background and not an image with words
 export const still_ = (src, cls) => { const e = h('div', { class: 'm-sc-photo ' + cls, 'aria-hidden': 'true' }); e.style.backgroundImage = `url("${src}")`; return e; };
 export const button = (label, cls, onClick, ic = null) => { const b = h('button', { class: 'm-sc-btn ' + (cls || ''), type: 'button' }, ic ? icon(ic, { size: 20 }) : null, h('span', {}, label)); b.addEventListener('click', onClick); return b; };
+// the kit's feedback look for these screens (Noy, 29 Dec 2026: one look everywhere): the round icon, the verdict, the reason; "next" at the right.
+// title: another verdict than the kit's two ("Not quite." alone where the learner chooses again, so nothing says "the right answer")
+export const fbCard = (el, { ui, right, text, title = null, next = null, more = null }) => {
+  el.dataset.state = right ? 'right' : 'wrong';
+  el.replaceChildren(h('span', { class: 'm-fbk-icon', 'aria-hidden': 'true' }, glyph(right ? 'g-ok-disc' : 'g-no-disc', { size: 28 })),
+    h('p', {}, h('b', {}, title || (right ? ui.feedback.correctPrefix : ui.feedback.revealed)), h('span', {}, text)), ...(more ? [more] : []), ...(next ? [next] : []));
+};
+fbCard.next = (label, onClick) => { const b = h('button', { class: 'w-btn w-btn-ghost', type: 'button' }, label); b.addEventListener('click', onClick); return b; };
 // after a "next" button inside the screen goes away: the keyboard goes to the first choice; after a mouse the focus rests on the
 // card, so that no choice looks picked
 // the demo hand of these screens (INT-08): each interaction has its own type, so the hand plays once on arrival. Where the
 // choice is the learner's to make, it sweeps along all the choices and past the last one: it never stops on an answer.
-export const ghostPoint = (ctx, type, ...els) => { if (!ctx.revisit) ctx.ghost({ type, steps: () => els.map((el) => ({ el, tap: () => {}, hold: 900 })), restore: () => {} }); };
 export const sweepSteps = (els) => {
   const box = () => { const r = els.map((el) => el.getBoundingClientRect()), a = r[0], b = r[r.length - 1]; return { a, b, row: Math.abs(b.left - a.left) > Math.abs(b.top - a.top) }; };
   return [
@@ -172,7 +179,6 @@ export const doors = {
       if (all) Z.finish(user); else ctx.need(both ? S.needMore : S.need);
     }
     step();
-    if (!ctx.revisit && open.size === 0) ctx.ghost({ type: 'doors', steps: () => [{ el: parts[0].btn, tap: () => {}, hold: 900 }], restore: () => {} });
     return { unmount: Z.off };
   },
 };
@@ -215,7 +221,7 @@ export const nameIt = {
       return { m, foot, el: h('section', { class: 'm-ni-card' }, h('h2', {}, h('i', { 'aria-hidden': 'true' }, String(k + 1)), h('span', {}, m.title)), h('div', { class: 'm-ni-body' }, m.body.map((b) => blocks[b.kind](b))), foot) };
     });
     const names = h('div', { class: 'm-ni-names', role: 'group', 'aria-label': S.lead });
-    const say = h('p', { class: 'm-ni-say', 'aria-live': 'polite' });
+    const say = h('div', { class: 'm-ni-say', 'aria-live': 'polite' });
     // the seven other names: a click shows what each means, one at a time (27 Dec 2026)
     const means = h('p', { class: 'm-ni-means', 'aria-live': 'polite' });
     const others = S.more.map((x) => { const b = h('button', { class: 'm-ni-other', type: 'button', 'aria-pressed': 'false' }, x.name); b.addEventListener('click', () => { others.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); means.textContent = x.means; }); return b; });
@@ -224,8 +230,8 @@ export const nameIt = {
     S.names.forEach((n) => { const b = button(n.label, 'm-ni-name', () => pick(n.id, b)); b.dataset.id = n.id; names.append(b); });
     function pick(id, b) {
       const m = S.moments[done];
-      if (id !== m.answer) { names.querySelectorAll('button').forEach((x) => { x.dataset.no = 'false'; }); void b.offsetWidth; b.dataset.no = 'true'; say.dataset.state = 'no'; say.replaceChildren(h('b', {}, S.no), h('span', {}, m.near[id])); return; } // (the wrong pick stays marked until the next one)
-      say.replaceChildren(); say.dataset.state = ''; names.querySelectorAll('button').forEach((x) => { x.dataset.no = 'false'; });
+      if (id !== m.answer) { names.querySelectorAll('button').forEach((x) => { x.dataset.no = 'false'; }); void b.offsetWidth; b.dataset.no = 'true'; say.classList.add('m-fbk'); fbCard(say, { ui: ctx.ui, right: false, title: S.no, text: m.near[id] }); return; } // (the wrong pick stays marked until the next one)
+      say.replaceChildren(); say.classList.remove('m-fbk'); delete say.dataset.state; names.querySelectorAll('button').forEach((x) => { x.dataset.no = 'false'; });
       done++; if (!ctx.revisit) ctx.flags.set('n', done);
       paint(done - 1);
       names.querySelector('button:not([hidden])')?.focus({ preventScroll: true });
@@ -256,7 +262,7 @@ const GATES = [
   { poly: [563, 246, 640, 245, 640, 520, 563, 528], hit: [563, 220, 106, 306], tag: [606, 138, 104], stop: [560, 384], mid: [603, 382], size: 0.7 },
   { poly: [672, 262, 728, 262, 728, 500, 672, 505], hit: [671, 239, 86, 280], tag: [716, 170, 104], stop: [668, 380], mid: [702, 378], size: 0.6 },
 ];
-const START = [58, 470], OUT = [930, 452];
+const START = [58, 470], OUT = [930, 452], OUT_LOW = [930, 520]; // OUT_LOW: with no table row under it, clear of the longer cards
 export const gates = {
   scene: () => 'focus',
   ground: () => ({ kind: 'full' }),
@@ -294,9 +300,9 @@ export const gates = {
     Z.pin(escaped, OUT[0] + 44, OUT[1] - 18);
     const kicker = h('p', { class: 'm-gt-kicker' });
     const text = h('p', { class: 'm-gt-text' });
-    const fb = h('div', { class: 'm-gt-fb', 'aria-live': 'polite' });
+    const fb = h('div', { class: 'm-fbk m-gt-fb', 'aria-live': 'polite' }), ui = ctx.ui;
     const card = h('section', { class: 'm-gt-card' }, kicker, text, ctx.zones.instruction, fb);
-    Z.root.append(card);
+    Z.root.prepend(card); // (the question first, then its gates: the order of the Tab key)
     const cells = T.columns.map((c) => h('div', { class: 'm-gt-cell', dataset: { col: c.id } }, h('dt', {}, c.label), h('dd', {})));
     const strip = h('dl', { class: 'm-gt-row', 'aria-label': S.hr.rowLabel }, cells);
     Z.root.append(strip);
@@ -331,26 +337,24 @@ export const gates = {
       btns.forEach((b, j) => { b.tag.dataset.shut = String(j === i); b.tag.dataset.ok = ''; });
       const way = GATES.slice(0, i).map((g) => ({ p: g.mid, z: g.size }));
       if (ok) fly([...way, { p: GATES[i].stop, z: GATES[i].size }], 900 + i * 220, () => stop(i, true));
-      else fly([...GATES.map((g) => ({ p: g.mid, z: g.size })), { p: OUT, z: 0.74 }], 1900, () => slip(i));
+      else fly([...GATES.map((g) => ({ p: g.mid, z: g.size })), { p: rounds[k].hr ? OUT : OUT_LOW, z: 0.74 }], 1900, () => slip(i));
     }
     function slip(i) {
       const R = rounds[k], helps = !!R.helps?.includes(S.options[i].id); // (a gate that lowers the risk but does not end it says so)
-      busy = false; escaped.hidden = false; escaped.textContent = helps ? S.helped : S.escaped; escaped.dataset.helps = String(helps); paper.dataset.state = 'out';
+      busy = false; const to = R.hr ? OUT : OUT_LOW; Z.pin(escaped, to[0] + 44, to[1] - 18); escaped.hidden = false; escaped.textContent = helps ? S.helped : S.escaped; escaped.dataset.helps = String(helps); paper.dataset.state = 'out';
       glass[i].dataset.shut = 'false'; btns[i].tag.dataset.shut = 'false';
-      fb.dataset.state = 'try';
-      fb.replaceChildren(h('p', {}, (R.near && R.near[S.options[i].id]) || R.feedback?.wrong || R.wrong));
+      fbCard(fb, { ui, right: false, title: ui.feedback.wrongPrefix, text: (R.near && R.near[S.options[i].id]) || R.feedback?.wrong || R.wrong }); // (another gate can still be closed: "Not quite." only)
     }
     function stop(i, user) {
       const R = rounds[k];
       busy = false; stopped = true; paper.dataset.state = 'stopped';
       glass[i].dataset.shut = 'true'; glass[i].dataset.ok = 'true'; btns[i].tag.dataset.shut = 'true'; btns[i].tag.dataset.ok = 'true';
-      fb.dataset.state = 'right';
       const last = k === total - 1;
       if (R.hr) ['guard', 'esc', 'who'].forEach((c, j) => setTimeout(() => { if (rounds[k] === R) write(c, R.row[c], user); }, user ? wait(ctx, 250 + j * 650) : 0));
-      if (last) { ctx.answer({ trackingId: S.tracking[0].id, response: S.cards.map((c) => `${c.id}.${picks[c.id]}`).join(','), result: S.cards.every((c) => picks[c.id] === c.column) ? 'correct' : 'wrong' }); if (!ctx.revisit) ctx.flags.set('k', total); fb.replaceChildren(h('p', {}, R.right), h('p', { class: 'm-gt-end' }, S.end)); Z.finish(); return; }
-      const next = button(k === nHr - 1 ? S.other.button : S.next, 'm-sc-main m-gt-next', (e) => { k++; if (!ctx.revisit) ctx.flags.set('k', k); show(); goOn(e, card, btns[0].b); });
+      if (last) { ctx.answer({ trackingId: S.tracking[0].id, response: S.cards.map((c) => `${c.id}.${picks[c.id]}`).join(','), result: S.cards.every((c) => picks[c.id] === c.column) ? 'correct' : 'wrong' }); if (!ctx.revisit) ctx.flags.set('k', total); fbCard(fb, { ui, right: true, text: R.right, more: h('p', { class: 'm-gt-end' }, S.end) }); Z.finish(); return; }
+      const next = fbCard.next(k === nHr - 1 ? S.other.button : S.next, (e) => { k++; if (!ctx.revisit) ctx.flags.set('k', k); show(); goOn(e, card, btns[0].b); });
       next.dataset.action = 'nextAttempt';
-      fb.replaceChildren(h('p', {}, R.right), next);
+      fbCard(fb, { ui, right: true, text: R.right, next });
       if (user) next.focus({ preventScroll: true });
     }
     function show() {
@@ -373,10 +377,9 @@ export const gates = {
       glass[i].dataset.shut = 'true'; glass[i].dataset.ok = 'true'; btns[i].tag.dataset.shut = 'true'; btns[i].tag.dataset.ok = 'true';
       if (R.hr) ['guard', 'esc', 'who'].forEach((c) => write(c, R.row[c], false));
       btns.forEach(({ b, tag }, j) => firstPick(ctx, b, tag, S.shut.replace('{name}', S.options[j].label), S.options[j].label, missed && j === w));
-      const next = k === total - 1 ? null : button(k === nHr - 1 ? S.other.button : S.next, 'm-sc-main m-gt-next', () => { k++; again(true); });
+      const next = k === total - 1 ? null : fbCard.next(k === nHr - 1 ? S.other.button : S.next, () => { k++; again(true); });
       if (next) next.dataset.action = 'nextAttempt';
-      fb.dataset.state = missed ? 'try' : 'right';
-      fb.replaceChildren(h('p', {}, ...(missed ? [h('b', {}, ctx.ui.feedback.revealed), ' '] : []), R.right), next || h('p', { class: 'm-gt-end' }, S.end));
+      fbCard(fb, { ui, right: !missed, text: R.right, next, more: next ? null : h('p', { class: 'm-gt-end' }, S.end) });
       if (focus) (next || card).focus({ preventScroll: true });
     }
     if (ctx.revisit) { card.tabIndex = -1; again(false); Z.finish(); }
@@ -418,7 +421,7 @@ export const room = {
     const line = h('p', { class: 'm-rm-line' }), lead = h('p', {}, S.lead);
     const foot = h('div', { class: 'm-rm-foot' });
     const card = h('section', { class: 'm-rm-card', 'aria-live': 'polite' }, h('div', { class: 'm-rm-top' }, ctx.zones.instruction, lead), line, foot);
-    Z.root.append(card);
+    Z.root.prepend(card); // (the question first, then the people: the order of the Tab key)
     const says = (i, text, state) => { const g = SEATS[i]; bubble.hidden = false; bubble.textContent = text; bubble.dataset.state = state; bubble.dataset.seat = String(i); Z.pin(bubble, g.bx, g.by); bubble.dataset.play = 'false'; void bubble.offsetWidth; bubble.dataset.play = String(!still(ctx)); };
     function ask(i) {
       if (solved || k >= n) return;
@@ -436,7 +439,7 @@ export const room = {
         foot.replaceChildren(h('b', { class: 'm-rm-end' }, S.end));
         Z.finish(); return;
       }
-      const next = button(S.next, 'm-sc-main', (e) => { k++; if (!ctx.revisit) ctx.flags.set('k', k); show(); goOn(e, card, seats[0]); }); next.dataset.action = 'nextLine';
+      const next = fbCard.next(S.next, (e) => { k++; if (!ctx.revisit) ctx.flags.set('k', k); show(); goOn(e, card, seats[0]); }); next.dataset.action = 'nextLine';
       foot.replaceChildren(next); next.focus({ preventScroll: true });
     }
     function show() {
@@ -453,7 +456,7 @@ export const room = {
       const L = S.cards[k], i = S.people.findIndex((p) => p.id === L.who), w = S.people.findIndex((p) => String(p.n) === String(sent[L.column])), missed = w >= 0 && w !== i;
       show(); solved = true; seats[i].dataset.state = 'right'; says(i, `${S.mine} ${L.ask}`, 'right');
       seats.forEach((x, j) => firstPick(ctx, x, x.querySelector('.m-rm-tag'), S.people[j].name, S.people[j].name, missed && j === w));
-      const next = k === n - 1 ? null : button(S.next, 'm-sc-main', () => { k++; again(true); });
+      const next = k === n - 1 ? null : fbCard.next(S.next, () => { k++; again(true); });
       if (next) next.dataset.action = 'nextLine';
       lead.textContent = missed ? ctx.ui.feedback.revealed : S.lead; lead.dataset.first = String(missed); // (in the lead's place: the card keeps its height)
       foot.replaceChildren(next || h('b', { class: 'm-rm-end' }, S.end));
