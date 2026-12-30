@@ -241,3 +241,7 @@ CHANGELOG 0.3.1.)
 - From DM M7 L3's second student run (28 Dec 2026): (1) the chapter opener's big number differs from "Chapter n of 8" in the bar and in "Review Chapter n" on the result (also DM M8 L1); (2) the feedback bubble's arrow points at the first card, not the chosen one (also seen on decision in EAI M4 L3); (3) after a wrong answer with one try only the wrong pick is explained, never why the right one is right; (4) reloading a two-try screen after a wrong first try shows "Try 1 of 2" again (DM M8 L1; EAI M4 L5's copy keeps it).
 - From EAI M5 L5's student run (28 Dec 2026): (1) the menu shows a chapter's minutes without the practice inside it (20 min for a chapter with a 50 min practice); (2) the demo hand ends on the last option, which can be the right answer: it must never stop on the right one.
 - check-overflow counts transparent frames as an overlap with the tries line (EAI M2 L3, four screens; looked at by eye, nothing is touched): measure only what is painted.
+
+## From DM M8 L8, 30 Dec 2026 (small, for the next kit version with other changes)
+- `client`: after a wrong reply the client answers with `why`; the wrong option's own `feedback` is never shown. Show it, or drop the field from the catalogue.
+- `decision`, figure variant: after Check the head moves up and the "1 try" label can lie on the context line. DM M8 L8 has a margin in its lesson.css.
