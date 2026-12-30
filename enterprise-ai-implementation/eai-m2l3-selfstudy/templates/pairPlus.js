@@ -3,9 +3,9 @@
 // third one is done"). When the last situation is answered, it too becomes a done box like the others, so the row ends
 // as identical boxes, all ticked. The rest is the template's own (one try, the feedback card, Next).
 // Three answers (C2: process, tool, or both paths) get a three-way fork in CSS (lesson.css, "three-way").
-import { h } from '../src/util.js?v=3d1970eb';
-import { glyph } from '../src/icons.js?v=3d1970eb';
-import { decision } from '../src/templates/decision.js?v=3d1970eb';
+import { h } from '../src/util.js?v=744d92f8';
+import { glyph } from '../src/icons.js?v=744d92f8';
+import { decision } from '../src/templates/decision.js?v=744d92f8';
 
 export const pairPlus = {
   scene: (screen) => decision.scene(screen),
