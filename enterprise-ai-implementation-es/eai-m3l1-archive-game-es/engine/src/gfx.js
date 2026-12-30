@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-export const C = { navy: '#0C2233', navyMid: '#255777', teal: '#5AB3AA', deep: '#2E6E76', red: '#EE3124', gold: '#F4B41A', amber: '#f08a06', mist: '#F5F7F8', ink: '#0e1c24', aqua: '#3fe0d0' };
+export const C = { navy: '#0C2233', navyMid: '#255777', teal: '#5AB3AA', deep: '#2E6E76', red: '#EE3124', trim: '#cfd8dc', half: '#a9c0cf', pale: '#bfe3df', mist: '#F5F7F8', ink: '#0e1c24', aqua: '#3fe0d0' };
 export const col = (h) => new THREE.Color(h);
 
 // One set of uniforms shared by every material, so the whole world bends, lights up and rises together.

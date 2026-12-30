@@ -142,7 +142,7 @@ function choose() {
   G.pick = { q, text: blocked ? T.noDecision : op[0], why: op[2], blocked };
   if (c.n > 0) G.picks[k] = G.pick; else G.picks[k].fixed = q === 'strong';
   // no verdict yet: the student first sees what the answer does
-  fx.burst(wawi.x, 1.9, -1.6, ['#ffffff', C.gold, '#e3eeef'], 90, 12); cards.forEach((n, j) => { n.gone = 0.001; if (j === i) cardG.remove(n.g); });
+  fx.burst(wawi.x, 1.9, -1.6, ['#ffffff', C.pale, '#e3eeef'], 90, 12); cards.forEach((n, j) => { n.gone = 0.001; if (j === i) cardG.remove(n.g); });
   flash('#ffffff', 0.4); shake(0.4); G.time = 0.3; snd.fx('boom'); snd.setLevel(1);
   pick(G.pick.text); if (c.n === 0) { G.seg = null; return result(''); }
   begin(k, q); tally(); card({ title: W.run[k][q].brief, btn: T.run, then: () => setState('seg') });
@@ -155,8 +155,8 @@ function result(what) {
 }
 function verdict() {
   const c = G.call, q = G.pick.q; G.told = true; $('#card').classList.remove('wait');
-  const colr = { strong: [C.aqua, C.teal, '#ffffff', C.gold], mixed: [C.gold, '#ffffff', '#ffe08a'], weak: [C.red, '#ff8a70', '#ffffff'] }[q]; fx.burst(wawi.x, 1.9, -1.6, colr, 120, 14); post.u.ringC.value.set({ strong: C.aqua, mixed: C.gold, weak: C.red }[q]); ring(0.5, 0.6);
-  flash({ strong: '#d9fffa', mixed: '#ffe7a8', weak: '#ff3a26' }[q], 0.35); snd.fx(q); if (q === 'weak') { shake(0.8); wawi.hit(); } if (c.n > 0) G.pick.seen = true; else U.uAlarm.value = q === 'strong' ? 0 : 0.6; dots();
+  const colr = { strong: [C.aqua, C.teal, '#ffffff', C.pale], mixed: [C.half, '#ffffff', C.teal], weak: [C.red, '#ff8a70', '#ffffff'] }[q]; fx.burst(wawi.x, 1.9, -1.6, colr, 120, 14); post.u.ringC.value.set({ strong: C.aqua, mixed: C.half, weak: C.red }[q]); ring(0.5, 0.6);
+  flash({ strong: '#d9fffa', mixed: '#d9e6ec', weak: '#ff3a26' }[q], 0.35); snd.fx(q); if (q === 'weak') { shake(0.8); wawi.hit(); } if (c.n > 0) G.pick.seen = true; else U.uAlarm.value = q === 'strong' ? 0 : 0.6; dots();
 }
 function next() {
   resetSeg(); U.uAlarm.value = 0; const k = G.key.slice(0, 2);
@@ -175,7 +175,7 @@ function dayTick(dt) {
   const d = G.day, p = G.picks[d.k], o = p.q === 'weak' && p.fixed ? 'fixed' : p.q, good = o === 'strong' || o === 'fixed', g = d.gate; d.t += dt;
   if (!d.told && d.t > 1.7) { d.told = true; snd.fx('stamp'); g.set(good ? 'gateOk' : o === 'mixed' ? 'gateHalf' : 'gate'); }
   if (!d.met && g.z > (good ? -9 : -1.2)) {
-    d.met = true; d.end = 0.7; g.dead = true; for (const x of [-2.4, 0, 2.4]) fx.burst(x, 1.8, g.z, good ? [C.aqua, '#ffffff', C.teal] : o === 'mixed' ? [C.gold, '#ffffff'] : [C.red, '#ff8a70', '#ffffff'], 40, 11);
+    d.met = true; d.end = 0.7; g.dead = true; for (const x of [-2.4, 0, 2.4]) fx.burst(x, 1.8, g.z, good ? [C.aqua, '#ffffff', C.teal] : o === 'mixed' ? [C.half, '#ffffff'] : [C.red, '#ff8a70', '#ffffff'], 40, 11);
     if (good) snd.fx('strong'); else if (o === 'mixed') { snd.fx('mixed'); G.slow = 0.7; shake(0.3); } else { snd.fx('weak'); hurt(); shake(1); }
   }
   if (d.met && (d.end -= dt) <= 0) card({ title: W.day[d.k].event, text: W.day[d.k][o], tone: good ? 'strong' : o, btn: d.i < d.ks.length - 1 ? T.nextTest : T.finish, then: dayNext });
@@ -254,7 +254,7 @@ function segTick(dt) {
     if (to) { s.bt = (s.bt || 0) + dt; if (s.bt > 0.16) { s.bt = 0; to.set(to.wrong ? 'ansNo' : 'ansOk'); to.pop = 0.4; snd.fx('stamp'); s.beam = 0.16; s.bp = to.g.position.clone(); } }
     s.beam = Math.max(0, (s.beam || 0) - dt);
   }
-  for (const i of items) { if (i.pull && i.z > -13) { i.x = damp(i.x ?? LX[i.lane], wawi.x, 9, dt); } if (i.toVendor && i.z > -12) { i.x = damp(i.x ?? LX[i.lane], wawi.x, 8, dt); i.y = damp(i.y ?? 1.15, 3.4, 8, dt); if (i.z > -1.2 && !i.dead) { i.dead = true; s.ok++; tally(); snd.fx('pick', 1); fx.burst(i.x, 3.4, -1, [C.gold, '#ffffff'], 20, 5); } } }
+  for (const i of items) { if (i.pull && i.z > -13) { i.x = damp(i.x ?? LX[i.lane], wawi.x, 9, dt); } if (i.toVendor && i.z > -12) { i.x = damp(i.x ?? LX[i.lane], wawi.x, 8, dt); i.y = damp(i.y ?? 1.15, 3.4, 8, dt); if (i.z > -1.2 && !i.dead) { i.dead = true; s.ok++; tally(); snd.fx('pick', 1); fx.burst(i.x, 3.4, -1, [C.pale, '#ffffff'], 20, 5); } } }
   if (s.key === 's3' && q === 'weak') for (const i of items) if (i.lane === 1 && i.z > 0.6 && !i.done) { i.done = true; s.ok++; tally(); }
   if (s.key === 's3' && q === 'mixed') { G.auto = m < s.len - 10; vbox.visible = true; wawi.float = damp(wawi.float, G.auto ? 0.75 : 0, 3, dt); wawi.lane = [1, 0, 2, 1, 0, 2, 1][THREE.MathUtils.clamp(Math.floor((m - REACT + 20) / ROW) + 1, 0, 6)]; if (!G.auto) vbox.position.y += dt * 9; }
   if (s.key === 's4') {
@@ -267,8 +267,8 @@ function segTick(dt) {
   if (s.key === 's5') {
     show('#gauge', true); const b = $('#gauge b i'), g = $('#gauge');
     if (q === 'strong') { g.children[0].textContent = W.tags.baseline; g.children[2].textContent = W.tags.target; b.style.width = Math.min(100, s.g * 100) + '%'; }
-    if (q === 'weak') { g.children[0].textContent = W.tags.efficiency; g.children[2].textContent = '?'; b.style.width = 30 + 25 * Math.sin(s.tt * 1.3) + 14 * Math.sin(s.tt * 3.1) + '%'; G.fogK = damp(G.fogK, 0.42, 1.5, dt); const z = G.D - G.archAt; if (z > -26 && arch.visible) { arch.visible = false; fx.burst(0, 5, z, ['#ffffff', '#dfe7ea', C.gold], 90, 9, { g: 1, size: 0.4, glow: 1 }); snd.fx('mixed'); pop(W.tags.notYet, '#ffffff', 1.6); G.archAt = s.ph[1]; if (!s.second) { s.second = true; arch.visible = true; } } }
-    if (q === 'mixed') { g.children[0].textContent = W.tags.survey; g.children[2].textContent = ''; s.gt = (s.gt ?? 4.4) - dt; if (s.gt < 0) { s.gt = 1.9; s.dir = -(s.dir || 1); G.wind = s.dir; steer(s.dir); s.g = s.dir > 0 ? rnd(0.75, 0.95) : rnd(0.12, 0.3); snd.fx('boom'); pop(s.dir > 0 ? W.tags.sunny : W.tags.rainy, s.dir > 0 ? C.gold : '#9fd0e6', 1.2); } G.wind = damp(G.wind, 0, 1.2, dt); b.style.width = s.g * 100 + '%'; }
+    if (q === 'weak') { g.children[0].textContent = W.tags.efficiency; g.children[2].textContent = '?'; b.style.width = 30 + 25 * Math.sin(s.tt * 1.3) + 14 * Math.sin(s.tt * 3.1) + '%'; G.fogK = damp(G.fogK, 0.42, 1.5, dt); const z = G.D - G.archAt; if (z > -26 && arch.visible) { arch.visible = false; fx.burst(0, 5, z, ['#ffffff', '#dfe7ea', C.pale], 90, 9, { g: 1, size: 0.4, glow: 1 }); snd.fx('mixed'); pop(W.tags.notYet, '#ffffff', 1.6); G.archAt = s.ph[1]; if (!s.second) { s.second = true; arch.visible = true; } } }
+    if (q === 'mixed') { g.children[0].textContent = W.tags.survey; g.children[2].textContent = ''; s.gt = (s.gt ?? 4.4) - dt; if (s.gt < 0) { s.gt = 1.9; s.dir = -(s.dir || 1); G.wind = s.dir; steer(s.dir); s.g = s.dir > 0 ? rnd(0.75, 0.95) : rnd(0.12, 0.3); snd.fx('boom'); pop(s.dir > 0 ? W.tags.sunny : W.tags.rainy, s.dir > 0 ? '#ffffff' : '#9fd0e6', 1.2); } G.wind = damp(G.wind, 0, 1.2, dt); b.style.width = s.g * 100 + '%'; }
   }
   if (m > s.len) endSeg();
 }
@@ -277,13 +277,13 @@ function endSeg() { // say what happened, in numbers from this run
   const other = { s1strong: s.bad > 0, s1weak: s.bad === 0, s2strong: s.bad > 0, s5strong: s.g < 1 }[s.key + s.q]; const t = fill(other ? w.result2 : w.result, s); arch.visible = false; U.uAlarm.value = 0; resetSeg(); result(t);
 }
 function touchItem(i) {
-  const s = G.seg, get = () => { s.combo++; s.ok++; snd.fx('get', s.combo - 1); fx.burst(i.g.position.x, i.g.position.y, 0, [C.aqua, C.gold, '#ffffff'], 16, 5); i.dead = true; tally(); }, bad = (t) => { s.combo = 0; s.bad++; hurt(); i.dead = true; if (t) pop(t, '#ff8a78'); tally(); };
+  const s = G.seg, get = () => { s.combo++; s.ok++; snd.fx('get', s.combo - 1); fx.burst(i.g.position.x, i.g.position.y, 0, [C.aqua, C.pale, '#ffffff'], 16, 5); i.dead = true; tally(); }, bad = (t) => { s.combo = 0; s.bad++; hurt(); i.dead = true; if (t) pop(t, '#ff8a78'); tally(); };
   switch (i.kind) {
     case 'ansOk': case 'ansNo': case 'ansWait': i.wrong ? (fx.burst(i.g.position.x, 1.4, 0, [C.red, '#fff'], 34, 8), bad(W.tags.wrongOut)) : get(); break;
     case 'filePub': case 'fileInt': case 'set': get(); break;
     case 'fileConf': fx.papers(i.g.position.x, 1.4, 0); bad(i.leak ? W.tags.leak : W.tags.confIn); break;
     case 'fileBlank': get(); break;
-    case 'orb': if (i.smile) { get(); } else { s.g = Math.min(1, s.g + 0.113); get(); if (s.g >= 0.999 && !s.hit) { s.g = 1; s.hit = true; pop(W.tags.target, C.gold, 1.8); snd.fx('win'); fx.confetti(60); } } break;
+    case 'orb': if (i.smile) { get(); } else { s.g = Math.min(1, s.g + 0.113); get(); if (s.g >= 0.999 && !s.hit) { s.g = 1; s.hit = true; pop(W.tags.target, C.aqua, 1.8); snd.fx('win'); fx.confetti(60); } } break;
     case 'orbQ': i.dead = true; s.ok++; snd.fx('mixed'); fx.burst(i.g.position.x, 1.2, 0, ['#9fb2ba'], 12, 4); break;
   }
 }
@@ -302,7 +302,7 @@ function step(dt) {
   for (const i of items) {
     i.update(dt, G.D); if (i.dead) { i.g.visible = false; continue; } const wide = i.kind === 'wall' ? 2.9 : 1.15, near = Math.abs(i.g.position.x - wawi.x) < wide && i.z > -0.55 && i.z - (G.D - D0) < 0.75;
     if (near && !i.glass && !i.toVendor && !i.kind.startsWith('gate') && !i.kind.startsWith('sign') && !(G.auto)) {
-      if (i.solid) { const clear = (i.kind === 'low' && wawi.y > 0.62) || (i.kind === 'high' && wawi.roll > 0.02); if (!clear && !i.hit) { i.hit = true; if (G.seg) { G.seg.combo = 0; G.seg.bad++; tally(); } hurt(); fx.burst(i.g.position.x, 1.2, 0, [C.gold, C.red, '#ffffff'], 26, 8); if (i.kind !== 'wall') i.dead = true; G.hits = (G.hits || 0) + 1; } }
+      if (i.solid) { const clear = (i.kind === 'low' && wawi.y > 0.62) || (i.kind === 'high' && wawi.roll > 0.02); if (!clear && !i.hit) { i.hit = true; if (G.seg) { G.seg.combo = 0; G.seg.bad++; tally(); } hurt(); fx.burst(i.g.position.x, 1.2, 0, [C.pale, C.red, '#ffffff'], 26, 8); if (i.kind !== 'wall') i.dead = true; G.hits = (G.hits || 0) + 1; } }
       else if (i.y > 2 ? wawi.y > 0.85 : wawi.y < 1.9) G.seg ? touchItem(i) : 0;
     }
   }
@@ -316,7 +316,7 @@ function step(dt) {
   else if (G.state === 'read') { if (G.wait > 0 && (G.wait -= dt) <= 0) verdict(); }
   else if (G.state === 'day') dayTick(dt);
   else if (G.state === 'finish') { const z = G.D - G.archAt; if (z > -14 && !G.won) { G.won = true; snd.fx('win'); } if (z > -2) fx.confetti(1); if (G.v < 0.5 && z > 2) { wawi.cheer = 1; G.orbit = Math.min(1, G.orbit + dt * 0.8); G.ot = (G.ot || 0) + dt; if (G.ot > 1.9) { G.ot = 0; G.won = false; outro(); } } }
-  else if (G.state === 'outro') { if (Math.floor(G.t * 9) !== Math.floor((G.t - dt) * 9)) fx.confetti(1); if (Math.floor(G.t / 1.3) !== Math.floor((G.t - dt) / 1.3)) { fx.burst(rnd(-9, 9), rnd(6, 13), rnd(16, 26), [[C.gold, '#ffffff'], [C.aqua, '#ffffff'], [C.red, C.gold]][Math.floor(rnd(3))], 60, 12, { g: 4, life: 1.6, glow: 2.6, world: false, size: 0.22 }); if (G.t < 6) snd.fx('boom'); } }
+  else if (G.state === 'outro') { if (Math.floor(G.t * 9) !== Math.floor((G.t - dt) * 9)) fx.confetti(1); if (Math.floor(G.t / 1.3) !== Math.floor((G.t - dt) / 1.3)) { fx.burst(rnd(-9, 9), rnd(6, 13), rnd(16, 26), [[C.teal, '#ffffff'], [C.aqua, '#ffffff'], [C.red, '#ffffff']][Math.floor(rnd(3))], 60, 12, { g: 4, life: 1.6, glow: 2.6, world: false, size: 0.22 }); if (G.t < 6) snd.fx('boom'); } }
   else if (G.state === 'rewind') { G.rew -= dt; post.u.desat.value = 0.6; if (G.rew <= 0) { G.v = 6; decideFresh(G.rk); } }
   if (G.bot) bot(dt);
   // timers for words
@@ -337,7 +337,7 @@ function drawCards(dt) {
     const x = tall ? 0 : (i - 1) * G.cs, cy = G.cy + (tall ? (1 - i) * G.rs : 0), z = -G.cardZ;
     q.g.position.set(x, cy + Math.sin(U.uTime.value * 1.8 + i) * 0.05 + (1 - k) * -5, z); q.g.scale.setScalar(Math.max(0.01, k) * (0.955 + 0.085 * q.sel)); q.g.rotation.set(0, tall ? 0 : -(i - 1) * 0.1, 0); q.g.visible = born > 0;
     if (G.state === 'dive') { if (sel) { q.g.position.x = THREE.MathUtils.lerp(x, wawi.x, e); q.g.position.y = THREE.MathUtils.lerp(cy, 1.7, e); q.g.position.z = THREE.MathUtils.lerp(z, -1.2, e); } else q.g.position.y -= e * 6; }
-    q.fm.color.set(q.blocked ? C.red : sel ? C.gold : '#4c8f97').multiplyScalar(sel ? 1.25 + 0.25 * Math.sin(U.uTime.value * 6) : 0.9); const w = 0.74 + 0.34 * q.sel; q.pm.color.setScalar(w);
+    q.fm.color.set(q.blocked ? C.red : sel ? C.aqua : '#3c6b84').multiplyScalar(sel ? 1.25 + 0.25 * Math.sin(U.uTime.value * 6) : 0.9); const w = 0.74 + 0.34 * q.sel; q.pm.color.setScalar(w);
   });
 }
 function fitCards() { // size and place the three cards for this screen
