@@ -97,7 +97,7 @@
       "finishCheck": "Finish the check",
       "nextAnswer": "Next answer",
       "retake": "Retake now",
-      "backToCheck": "Back to where you were",
+      "backToCheck": "Back to my result",
       "openHomework": "Open the home practice",
       "nextRound": "Next round",
       "nextStage": "Show the next stage",
@@ -455,7 +455,7 @@
     {
       "id": "ch3",
       "n": 2,
-      "title": "The page",
+      "title": "The page comes first",
       "photo": {
         "src": "assets/img/m8l1/w2.jpg",
         "position": "100% 50%",
@@ -497,7 +497,7 @@
     {
       "id": "ch5",
       "n": 4,
-      "title": "Pixel and places",
+      "title": "The pixel and the places",
       "photo": {
         "src": "assets/img/m8l1/w4.jpg",
         "position": "100% 50%",
@@ -601,10 +601,10 @@
       "template": "moduleMap",
       "tracking": [],
       "step": {
-        "verb": "Start"
+        "verb": "Map",
+        "icon": "map"
       },
       "presentation": true,
-      "eyebrow": "Where you are",
       "instruction": "Today you build a launch pack",
       "line": "Everything before a paid ad. Click a lesson to see more.",
       "cue": false,
@@ -775,10 +775,10 @@
         "six-goals"
       ],
       "step": {
-        "verb": "Read"
+        "verb": "Read",
+        "icon": "learn"
       },
       "presentation": true,
-      "eyebrow": "What you leave with",
       "instruction": "By the end of today you can",
       "ground": {
         "kind": "darkblur"
@@ -786,7 +786,7 @@
       "deliverable": {
         "label": "You leave with",
         "icon": "write",
-        "text": "Build a launch pack for your own business: a page check, an audience card, a first budget, and a competitor sheet."
+        "text": "You leave with a launch pack for your own business. It has a page check, an audience card, a first budget and a competitor sheet."
       },
       "goals": [
         {
@@ -845,7 +845,7 @@
         "verb": "Read"
       },
       "presentation": true,
-      "number": "1",
+      "number": "2",
       "instruction": "Search or social",
       "lead": "How paid social differs from paid search, and which platform fits which business.",
       "points": [
@@ -1084,7 +1084,7 @@
       "template": "keyParts",
       "tracking": [],
       "step": {
-        "verb": "Learn",
+        "verb": "Read",
         "icon": "learn"
       },
       "presentation": true,
@@ -1252,7 +1252,8 @@
       "template": "stepper",
       "tracking": [],
       "step": {
-        "verb": "Learn"
+        "verb": "Explore",
+        "icon": "explore"
       },
       "instruction": "Five steps before a campaign",
       "ground": {
@@ -1397,7 +1398,7 @@
         "verb": "Read"
       },
       "presentation": true,
-      "number": "2",
+      "number": "3",
       "instruction": "The page comes first",
       "lead": "Presence: a coffee roaster wants to advertise. Look at his page before he pays.",
       "points": [
@@ -1600,7 +1601,7 @@
         "verb": "Read"
       },
       "presentation": true,
-      "number": "3",
+      "number": "4",
       "instruction": "The audience",
       "lead": "From everyone in the city to the people who would want your coffee.",
       "points": [
@@ -1720,8 +1721,8 @@
         },
         {
           "id": "beh",
-          "name": "Behavior",
-          "question": "Which behavior finds people like him?",
+          "name": "Behaviour",
+          "question": "Which behaviour finds people like him?",
           "today": "this comes from what people do, not from what they say they like.",
           "options": [
             {
@@ -1794,7 +1795,7 @@
       ],
       "labels": {
         "step": "{name}, {i} of {n}",
-        "next": "Next",
+        "next": "Next setting",
         "finish": "See the audience"
       },
       "final": {
@@ -1824,7 +1825,10 @@
         "alt": "A man at his kitchen table with a bag of coffee.",
         "label": "A customer of the coffee roaster"
       },
-      "crowd": "people see the ad"
+      "crowd": "people see the ad",
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "C2",
@@ -1988,8 +1992,8 @@
         }
       ],
       "step": {
-        "verb": "Spot",
-        "icon": "eye"
+        "verb": "Choose",
+        "icon": "pointer"
       },
       "minutes": 2,
       "instruction": "Which audience card is too wide?",
@@ -2120,7 +2124,7 @@
         "verb": "Read"
       },
       "presentation": true,
-      "number": "4",
+      "number": "5",
       "instruction": "The pixel and the places",
       "lead": "A small code on your site, the pixel, remembers visitors. And you choose where they meet your ad.",
       "points": [
@@ -2377,6 +2381,9 @@
         "kind": "idea",
         "tip": "In which of these hours would your own customer stop for an ad?",
         "tipDrafted": true
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -2545,7 +2552,7 @@
         "icon": "decide"
       },
       "minutes": 3,
-      "instruction": "Why does this client skip the place?",
+      "instruction": "Why leave this place out of the ads?",
       "lead": "Three clients leave a place out. Name the reason behind each choice.",
       "ground": {
         "kind": "dots"
@@ -2639,7 +2646,7 @@
         "verb": "Read"
       },
       "presentation": true,
-      "number": "5",
+      "number": "6",
       "instruction": "The first budget",
       "lead": "Price: how much to spend, and how long to wait before you judge.",
       "points": [
@@ -2714,8 +2721,8 @@
       "choose": "This one stops",
       "right": "fast",
       "replies": {
-        "right": "Right. It had an end date, so it stopped after four weeks.",
-        "wrong": "Not this one. It has no end date, so in week 6 it was still paying."
+        "right": "It had an end date, so it stopped after four weeks.",
+        "wrong": "The daily budget has no end date, so in week 6 it was still paying."
       },
       "keyLine": "First campaign: a total budget with an end date. Raise it slowly.",
       "needLabel": "Choose a budget first",
@@ -2730,6 +2737,9 @@
         "kind": "practice",
         "tip": "Read the small line beside each name. Who tells this budget to stop when nobody is there?",
         "tipDrafted": true
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -2796,6 +2806,9 @@
         "kind": "idea",
         "tip": "You will pay for impressions almost every time. The other two need special campaigns.",
         "tipDrafted": true
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -2808,7 +2821,7 @@
       },
       "minutes": 3,
       "instruction": "Read the estimate",
-      "lead": "Facebook’s guess before you pay: a campaign for leads, $20 a day.",
+      "lead": "Facebook’s guess before you pay $20 a day for leads. Click each number.",
       "ground": {
         "kind": "darkblur"
       },
@@ -2879,6 +2892,9 @@
         "kind": "idea",
         "tip": "The first number is the size of the sea. The second is how far $20 swims in it.",
         "tipDrafted": true
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -2992,6 +3008,9 @@
       "words": {
         "max": 50,
         "why": "The client’s messages are the game"
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -3049,7 +3068,7 @@
       "replies": {
         "low": "Too low. {g} a day buys about {n} leads in a week. It takes about {need} a day.",
         "high": "More than you need. About {need} a day pays for 50 leads.",
-        "near": "Very close. It takes about {need} a day."
+        "near": "It takes about {need} a day."
       },
       "keyLine": "$10 a day only starts the test. Learning takes 50 leads a week.",
       "needLabel": "Check both guesses first",
@@ -3379,7 +3398,7 @@
         "verb": "Read"
       },
       "presentation": true,
-      "number": "6",
+      "number": "7",
       "instruction": "Ads and competitors",
       "lead": "Presentation: prepare the pictures, and see what your competitors run right now.",
       "points": [
@@ -3473,6 +3492,9 @@
         "kind": "idea",
         "tip": "Keep the product in the middle, with free space around it. Then every shape works.",
         "tipDrafted": true
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -3661,7 +3683,8 @@
       ],
       "variant": "table",
       "step": {
-        "verb": "Compare"
+        "verb": "Decide",
+        "icon": "decide"
       },
       "minutes": 2,
       "instruction": "Which competitor is the hardest to beat?",
@@ -3859,6 +3882,9 @@
         "kind": "idea",
         "tip": "Canvas is not on the list. It became Instant Experience, a page the ad opens: Lesson 4.",
         "tipDrafted": true
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -3989,6 +4015,9 @@
         "kind": "practice",
         "tip": "Be honest: a Not yet is your home practice, not a mark against you.",
         "tipDrafted": true
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -4028,7 +4057,6 @@
         "verb": "Homework"
       },
       "minutes": 2,
-      "eyebrow": "Home practice · Before Lesson 2",
       "instruction": "Finish your launch pack at home",
       "steps": [
         "Finish the page check, and fix what is missing.",
@@ -4037,7 +4065,7 @@
         "Add 3 to 5 competitors to the sheet, with screenshots.",
         "Collect 3 pictures or videos, in the three shapes."
       ],
-      "line": "Hand in the launch pack and the folder of pictures, where your trainer asked.",
+      "line": "Before Lesson 2, hand in the launch pack and the folder of pictures, where your trainer asked.",
       "keyLine": "Lessons 2, 3 and 4 start from this pack.",
       "image": {
         "src": "assets/img/m8l1/home-practice-page.png",
@@ -4084,7 +4112,7 @@
       },
       "notPassed": {
         "chip": "Not passed",
-        "text": "Review what you missed, then finish the lesson."
+        "text": "Review what you missed, then go on to your home practice."
       },
       "reviewLabel": "Review Chapter {n}",
       "ringAlt": "{p} of 100",

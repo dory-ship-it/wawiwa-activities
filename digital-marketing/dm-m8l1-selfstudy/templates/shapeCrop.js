@@ -3,8 +3,8 @@
 // of the picture. All three: the key line, Next. Not tracked.
 // Content: lead, picture { src, alt }, shapes [{ id, ratio, name, size, use, x (left of the crop, percent of the photo), w, y, h, line }],
 // source, keyLine, needLabel. Look: lesson.css, m8-sc.
-import { h, reducedMotion } from '../src/util.js?v=0889d8bb';
-import { spot } from './hand.js?v=0889d8bb';
+import { h, reducedMotion } from '../src/util.js?v=212a853e';
+import { spot } from './hand.js?v=212a853e';
 
 export const shapeCrop = {
   mount(ctx) {
@@ -27,7 +27,7 @@ export const shapeCrop = {
       seen.add(s.id);
       if (seen.size === S.length && key.dataset.on === 'false') { key.dataset.on = 'true'; ctx.complete(); ctx.unlockNext({ focus: false }); }
     }
-    const g = !ctx.revisit ? ctx.ghost({ type: 'shape', steps: () => [spot(btns[1], 0.5, 0.7)] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'shape', steps: () => [spot(btns[1], 0.5, 0.7)] }) : null;
     ctx.shell({ name: 'shapeCrop', head: { action: screen.lead, tools: [g ? g.button : null] }, body: [h('div', { class: 'm8-sc', dataset: { interaction: '' } },
       h('figure', {}, h('img', { src: screen.picture.src, alt: screen.picture.alt }), frame), h('div', { class: 'm8-sc-mid', role: 'group', 'aria-labelledby': 'w-instruction' }, btns),
       h('div', { class: 'm8-sc-stage' }, out), h('section', { class: 'm8-sc-note', 'aria-live': 'polite' }, use, size, line, h('p', { class: 'm8-sc-src' }, screen.source))), key], feedback: false });

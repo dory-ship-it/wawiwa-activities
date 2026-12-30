@@ -22,11 +22,11 @@
 // screen.mode "instant" (0.1.0's behaviour, kept for older lessons; tools/check.mjs warns): every drop judged at once,
 // a wrong drop red for a moment and back to the deck with its line, a card wrong twice moved to its right pile;
 // tracking: each card's FIRST pile, one retry with the final piles when any first drop was wrong.
-import { h, fmt, reducedMotion } from '../util.js?v=0889d8bb';
-import { glyph, icon } from '../icons.js?v=0889d8bb';
-import { frame } from './stage.js?v=0889d8bb';
-import { dragDrop } from '../drag.js?v=0889d8bb';
-import { checkButton } from './decision.js?v=0889d8bb';
+import { h, fmt, reducedMotion } from '../util.js?v=212a853e';
+import { glyph, icon } from '../icons.js?v=212a853e';
+import { frame } from './stage.js?v=212a853e';
+import { dragDrop } from '../drag.js?v=212a853e';
+import { checkButton } from './decision.js?v=212a853e';
 
 const keyOf = (c) => String(c.id ?? c.n);
 const WRONG_MS = 750;
@@ -197,7 +197,7 @@ export const sortDeck = {
       const r = colRow.parentElement;
       if (!r) return;
       const over = () => r.scrollHeight > r.clientHeight + 1 || colRow.offsetTop + colRow.offsetHeight > r.clientHeight + 1;
-      cols.forEach((x) => { delete x.el.dataset.dense; delete x.el.dataset.tight; delete x.el.dataset.packed; delete x.el.dataset.bare; });
+      cols.forEach((x) => { delete x.el.dataset.dense; delete x.el.dataset.tight; delete x.el.dataset.packed; delete x.el.dataset.bare; delete x.el.dataset.clip; });
       deck.style.minHeight = deckMin;
       // (kit 0.3.4) the feedback card's kept place, also once the deck is empty (as 0.2.10: the piles do not move when
       // the last card goes down, nor when the Check fills the place)
@@ -216,6 +216,8 @@ export const sortDeck = {
       if (over()) cols.forEach((x) => { x.el.dataset.packed = 'true'; });
       // kit 0.3.36 (DM M6 L2): the example line under a pile's name stays, smaller; it goes only when nothing else is left to give
       if (over()) cols.forEach((x) => { x.el.dataset.bare = 'true'; });
+      // kit 0.3.43: a card's text is cut to one line only when nothing else is left (it was the first thing to go)
+      if (over()) cols.forEach((x) => { x.el.dataset.clip = 'true'; });
     }
 
     function show() {

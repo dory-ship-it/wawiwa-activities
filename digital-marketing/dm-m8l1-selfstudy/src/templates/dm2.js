@@ -22,12 +22,12 @@
 //                       (kit 0.3.37, its look in src/base.css).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=0889d8bb';
-import { glyph, icon } from '../icons.js?v=0889d8bb';
-import { letter } from '../tracking/index.js?v=0889d8bb';
-import { layout, picture, arrowNav, placedSide } from './stage.js?v=0889d8bb';
-import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=0889d8bb';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=0889d8bb';
+import { h, fmt, resolveLink } from '../util.js?v=212a853e';
+import { glyph, icon } from '../icons.js?v=212a853e';
+import { letter } from '../tracking/index.js?v=212a853e';
+import { layout, picture, arrowNav, placedSide } from './stage.js?v=212a853e';
+import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=212a853e';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=212a853e';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -706,7 +706,7 @@ export const dataTable = {
     const note = h('p', { class: 'd2-dt-note', 'aria-live': 'polite', hidden: true }, screen.dotNote);
     const rowBtns = [];
     const rows = screen.rows.map((r, k) => {
-      const b = h('button', { class: 'd2-dt-src', type: 'button', role: 'radio', 'aria-checked': 'false', dataset: { id: letter(k) } }, h('span', { class: 'd2-dt-radio', 'aria-hidden': 'true' }), h('span', {}, r[0]), h('span', { class: 'w-sr-only' }));
+      const b = h('button', { class: 'd2-dt-src', type: 'button', role: 'radio', 'aria-checked': 'false', dataset: { id: letter(k) } }, h('span', { class: 'd2-dt-radio', 'aria-hidden': 'true' }), h('span', { class: 'd2-dt-name' }, h('span', {}, r[0]), h('span', { class: 'd2-dt-tag', 'aria-hidden': 'true' })), h('span', { class: 'w-sr-only' }));
       rowBtns.push(b);
       const tr = h('tr', { dataset: { row: letter(k) } }, h('th', { scope: 'row' }, b), r.slice(1).map((t, i) => {
         if (t !== '·') return h('td', { dataset: { col: String(i + 1) } }, t);
@@ -725,7 +725,7 @@ export const dataTable = {
     function rowList(options) {
       let sel = -1, locked = false, onChange = () => {};
       rowBtns.forEach((b, i) => {
-        b.setAttribute('aria-checked', 'false'); b.removeAttribute('aria-disabled'); delete b.dataset.state; b.lastChild.textContent = ''; b.closest('tr').dataset.state = '';
+        b.setAttribute('aria-checked', 'false'); b.removeAttribute('aria-disabled'); delete b.dataset.state; b.lastChild.textContent = ''; b.firstChild.replaceChildren(); b.querySelector('.d2-dt-tag').textContent = ''; b.closest('tr').dataset.state = '';
         b.onclick = () => { if (locked) return; sel = i; rowBtns.forEach((x, k) => { x.setAttribute('aria-checked', String(k === i)); x.closest('tr').dataset.picked = String(k === i); }); onChange(i); };
         b.closest('tr').dataset.picked = 'false';
       });
@@ -735,6 +735,9 @@ export const dataTable = {
           rowBtns.forEach((b, k) => {
             const st = options[k].correct ? 'right' : k === i ? 'wrong' : '';
             b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-checked', String(k === i)); b.dataset.state = st; b.closest('tr').dataset.state = st; b.closest('tr').dataset.picked = 'false';
+            // kit 0.3.43: the icon and the words on the row, as on every other question
+            b.firstChild.replaceChildren(st ? glyph(st === 'right' ? 'g-check-b' : 'g-cross', { size: st === 'right' ? 14 : 13 }) : '');
+            b.querySelector('.d2-dt-tag').textContent = st ? (st === 'right' ? ui.marks?.right : ui.marks?.yours) || '' : '';
             if (st) b.lastChild.textContent = ', ' + (st === 'right' ? ui.feedback.correctPrefix : ui.feedback.wrongPrefix);
           });
         } };

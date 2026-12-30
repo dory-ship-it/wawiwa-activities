@@ -2,9 +2,9 @@
 // charges. The back draws what one payment buys (a thousand eyes, one click, fifteen seconds of a video) with its one use line.
 // A turned card stays turned; all three: the key line, Next. Not tracked.
 // Content: lead, cards [{ id, ask, img (the front's photo, Noy, 28 Dec 2026: "the fronts are boring"), icon, name, short, draw (eyes | click | time), big, line }], turn, keyLine. Look: lesson.css, m8-py.
-import { h } from '../src/util.js?v=0889d8bb';
-import { icon, glyph } from '../src/icons.js?v=0889d8bb';
-import { spot } from './hand.js?v=0889d8bb';
+import { h } from '../src/util.js?v=212a853e';
+import { icon, glyph } from '../src/icons.js?v=212a853e';
+import { spot } from './hand.js?v=212a853e';
 
 const DRAW = {
   eyes: () => h('span', { class: 'm8-py-eyes', 'aria-hidden': 'true' }),
@@ -27,7 +27,7 @@ export const payCards = {
       front.addEventListener('click', () => open(true));
       return { el, front, open };
     });
-    const g = !ctx.revisit ? ctx.ghost({ type: 'open', steps: () => [spot(cards[0].front, 0.5, 0.75)] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'open', steps: () => [spot(cards[0].front, 0.5, 0.75)] }) : null;
     ctx.shell({ name: 'payCards', head: { action: screen.lead, tools: [g ? g.button : null] }, body: [h('div', { class: 'm8-py', dataset: { interaction: '' } }, cards.map((c) => c.el)), key], feedback: false });
     ctx.zones.setHintVisible?.(false);
     if (ctx.revisit) cards.forEach((c) => c.open(false)); else ctx.need(screen.needLabel || ui.footer.need?.default);

@@ -17,10 +17,10 @@
 // labels { progress ("Question {i} of {n}") }, situations [{ id, trackingId, text, options [{ id, label, correct,
 // feedback }] }] (variant "pair": the check reads each question's key from situations), figures [{ kicker, title, mark,
 // caption, alt, total, lit, keep, cols, part, spread, cost, costNote }], needLabel, hint. Look: lesson.css, m5-qf.
-import { h, fmt, reducedMotion } from '../src/util.js?v=0889d8bb';
-import { letter } from '../src/tracking/index.js?v=0889d8bb';
-import { arrowNav, paintAnswer } from '../src/templates/stage.js?v=0889d8bb';
-import { figureCard, checkButton } from '../src/templates/decision.js?v=0889d8bb';
+import { h, fmt, reducedMotion } from '../src/util.js?v=212a853e';
+import { letter } from '../src/tracking/index.js?v=212a853e';
+import { arrowNav, paintAnswer } from '../src/templates/stage.js?v=212a853e';
+import { figureCard, checkButton } from '../src/templates/decision.js?v=212a853e';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const svgEl = (name, attrs = {}) => { const e = document.createElementNS(SVGNS, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); return e; };

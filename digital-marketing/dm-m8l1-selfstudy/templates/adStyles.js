@@ -4,10 +4,10 @@
 // Content: lead, field { title, sub }, advertiser { name, tag, initials }, formats [{ id, kind (single | carousel | collection | lead |
 // flex), name, title, line, needs, text, button, imgs [], names [], form { title, fields [] } }], needsLabel, keyLine, needLabel.
 // Look: lesson.css, m8-as.
-import { h, reducedMotion } from '../src/util.js?v=0889d8bb';
-import { icon, glyph } from '../src/icons.js?v=0889d8bb';
-import { spot } from './hand.js?v=0889d8bb';
-import { iphone } from './iphone.js?v=0889d8bb';
+import { h, reducedMotion } from '../src/util.js?v=212a853e';
+import { icon, glyph } from '../src/icons.js?v=212a853e';
+import { spot } from './hand.js?v=212a853e';
+import { iphone } from './iphone.js?v=212a853e';
 
 const pic = (src, cls = '') => h('img', { src, alt: '', class: cls });
 const DRAW = {
@@ -45,7 +45,7 @@ export const adStyles = {
       if (user) seen.add(s.id);
       if (user && seen.size === S.length && key.dataset.on === 'false') { key.dataset.on = 'true'; ctx.complete(); ctx.unlockNext({ focus: false }); }
     }
-    const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => [spot(btns[1], 0.8, 0.6)] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'choice', steps: () => [spot(btns[1], 0.8, 0.6)] }) : null;
     ctx.shell({ name: 'adStyles', head: { action: screen.lead, tools: [g ? g.button : null] }, body: [h('div', { class: 'm8-as', dataset: { interaction: '' } },
       h('section', { class: 'm8-as-field' }, h('b', {}, screen.field.title), h('small', {}, screen.field.sub), h('div', { role: 'radiogroup', 'aria-label': screen.field.title }, btns)), phone, h('div', { class: 'm8-as-side' }, card, key))], feedback: false });
     ctx.zones.setHintVisible?.(false);

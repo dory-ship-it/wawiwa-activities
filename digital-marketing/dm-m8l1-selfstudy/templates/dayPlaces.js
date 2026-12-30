@@ -2,9 +2,9 @@
 // same advertiser's ad in the phone, as it looks in that place (the deck's captures, slides 27 to 29), and names the place and the
 // picture shape it needs. All moments seen: the key line, Next. Not tracked.
 // Content: lead, moments [{ id, time, doing, app, place, shape, line, img, alt, bar, ink (the status bar's colours), cut (the picture's own old status bar is hidden) }], keyLine, needLabel. Look: lesson.css, m8-dp.
-import { h, reducedMotion } from '../src/util.js?v=0889d8bb';
-import { spot } from './hand.js?v=0889d8bb';
-import { iphone } from './iphone.js?v=0889d8bb';
+import { h, reducedMotion } from '../src/util.js?v=212a853e';
+import { spot } from './hand.js?v=212a853e';
+import { iphone } from './iphone.js?v=212a853e';
 
 export const dayPlaces = {
   mount(ctx) {
@@ -28,7 +28,7 @@ export const dayPlaces = {
       if (user) seen.add(m.id);
       if (user && seen.size === M.length && key.dataset.on === 'false') { key.dataset.on = 'true'; ctx.complete(); ctx.unlockNext({ focus: false }); }
     }
-    const g = !ctx.revisit ? ctx.ghost({ type: 'day', steps: () => [spot(btns[1], 0.85, 0.6)] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'day', steps: () => [spot(btns[1], 0.85, 0.6)] }) : null;
     ctx.shell({ name: 'dayPlaces', head: { action: screen.lead, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm8-dp', dataset: { interaction: '' } }, h('div', { class: 'm8-dp-list', role: 'group', 'aria-labelledby': 'w-instruction' }, btns), phone, h('div', { class: 'm8-dp-side' }, card, key))], feedback: false });
     ctx.zones.setHintVisible?.(false);

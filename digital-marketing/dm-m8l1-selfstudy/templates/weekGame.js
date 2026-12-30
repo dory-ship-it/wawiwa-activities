@@ -4,9 +4,9 @@
 // Content: context, instruction, lead, goal (50), client { name, img }, days [{ cost, leads, say [] }], quiet (from this day on the
 // rest of the week runs by itself), labels { count, day, leave, edit, restart, other, learning, again, learned }, edited { instruction,
 // lead, say [], line }, final { instruction, lead, say [], line, both }. Look: lesson.css, m8-wg.
-import { h, fmt, reducedMotion } from '../src/util.js?v=0889d8bb';
-import { spot } from './hand.js?v=0889d8bb';
-import { iphone } from './iphone.js?v=0889d8bb';
+import { h, fmt, reducedMotion } from '../src/util.js?v=212a853e';
+import { spot } from './hand.js?v=212a853e';
+import { iphone } from './iphone.js?v=212a853e';
 
 export const weekGame = {
   mount(ctx) {
@@ -53,7 +53,7 @@ export const weekGame = {
       acts.replaceChildren(other, h('p', { class: 'm8-wg-line', dataset: { tone: 'ok' } }, edits ? screen.final.both : screen.final.line));
       if (!won) { won = true; if (live) ctx.complete(); ctx.unlockNext({ focus: false }); }
     }
-    const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => [...acts.querySelectorAll('button')].map((b) => spot(b)) }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'choice', steps: () => [...acts.querySelectorAll('button')].map((b) => spot(b)) }) : null;
     ctx.shell({ name: 'weekGame', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm8-wg', dataset: { interaction: '' } },
         iphone([h('div', { class: 'm8-wg-by' }, h('img', { src: screen.client.img, alt: '' }), h('b', {}, screen.client.name)), chat], { cls: 'm8-wg-phone' }).el,
