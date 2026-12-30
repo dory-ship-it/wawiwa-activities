@@ -1889,7 +1889,7 @@
 .m-rt td { padding: 3px 10px; font-size: 16px; }
 .m-rt-glass { padding: 12px 18px; }
 .m-rt thead th { padding: 4px 10px 8px; }
-.w-main[data-layout="rowTable"] .w-focus-head h1, .w-main[data-layout="rowTable"] #w-instruction { font-size: 40px; }
+.w-main[data-layout="rowTable"] .w-focus-head h1, .w-main[data-layout="rowTable"] #w-instruction { font-size: 38.4px; }
 
 /* flip-tiles (EAI M2 L5 D1; LIBRARY-DECISIONS: in new lessons the tiles look like flip cards): an explorer tile turns
    over when it opens (a quarter turn out, the back in), and comes to rest flat, so its text is sharp */

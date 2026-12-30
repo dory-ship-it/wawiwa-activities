@@ -12,11 +12,11 @@
 // Content: part, label, context, instruction, show { label, store } (payback), inputs [{ id, label, store, prefix,
 // suffix, placeholder, demo }], fields [{ label, store, trackingId }], text { formula, savings, invest, month, worst,
 // changeZero, afterTooHigh, empty }, chart (labels), buffer, feedback { saved }.
-import { h } from '../src/util.js?v=e07da36e';
-import { glyph } from '../src/icons.js?v=e07da36e';
-import { layout, sheet } from '../src/templates/stage.js?v=e07da36e';
-import { scaleOf } from '../src/ghost.js?v=e07da36e';
-import { roiChart, money, breakEvenMonth } from './roiChart.js?v=e07da36e';
+import { h } from '../src/util.js?v=8bd7276e';
+import { glyph } from '../src/icons.js?v=8bd7276e';
+import { layout, sheet } from '../src/templates/stage.js?v=8bd7276e';
+import { scaleOf } from '../src/ghost.js?v=8bd7276e';
+import { roiChart, money, breakEvenMonth } from './roiChart.js?v=8bd7276e';
 
 const num = (s) => { const v = parseFloat(String(s ?? '').replace(/[$,%\s]/g, '')); return isFinite(v) ? v : NaN; };
 const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ''));

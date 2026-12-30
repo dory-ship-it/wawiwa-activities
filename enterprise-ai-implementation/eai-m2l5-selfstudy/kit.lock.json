@@ -1,6 +1,6 @@
 {
  "$comment": "Written by npm run kit:sync. Every file below is a copy of _selfstudy-kit: never edit it here (npm run check fails).",
- "kit": "0.3.46",
+ "kit": "0.3.47",
  "profile": "eai",
  "files": {
   "assets/covers/eai.jpg": "f4aaae213445",
@@ -35,7 +35,7 @@
   "src/main.js": "7ad22336b5a8",
   "src/media.js": "9d831bb889bf",
   "src/menu.js": "5c982106fc1f",
-  "src/profiles/eai.css": "825d27074e0b",
+  "src/profiles/eai.css": "51a873bd0f73",
   "src/reveal/bottles.js": "f912f3f8f75b",
   "src/reveal/memory.js": "c2f2c5a93a22",
   "src/review/page.js": "6b97e3d96b2e",
