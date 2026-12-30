@@ -1,12 +1,12 @@
 // EAI M6 L2: the texts of the screens with known structures (build-content.mjs puts them in the board's order).
 // h: the helpers of build-content.mjs. Never show here the trainer-only answers (the six class cards).
 export const more = ({ scr, dots, dark, photo, P, o, roundsOf }) => {
-  const film1 = photo('film1.jpg', 'centre', '50% 50%');
+  const film1 = photo('film-user.jpg', 'centre', '50% 50%');
   const alarm = (stop, look, on, right) => [['Stop it now', stop], ['Look into it', look], ['Carry on', on]].map(([label, why], i) => o(label, why, i === right));
   const change = (test, back, go, right) => [['Test it, and the process owner signs the log', test], ['A new approval, as in the last lesson', back], ['Go ahead, nothing important changed', go]].map(([label, why], i) => o(label, why, i === right));
 
   return [
-    scr('A3', 'ch1', 'rounds', 'Choose', 'The three levels again: did it run, was the form right, was it true?', { ...dark(film1), instruction: 'Sam’s answer: what went wrong?', look: 'pic', pic: 'assets/img/film1.jpg', picAt: '50% 30%', count: '{n} of {total}', next: '', lead: 'Click your answer.', onLead: '', done: 'A clear, polite answer can still be wrong.', path: 'A', taughtBy: ['A1'],
+    scr('A3', 'ch1', 'rounds', 'Choose', 'The three levels again: did it run, was the form right, was it true?', { ...dark(film1), instruction: 'Sam’s answer: what went wrong?', look: 'pic', pic: 'assets/img/film-user.jpg', picAt: '50% 0%', count: '{n} of {total}', next: '', lead: 'Click your answer.', onLead: '', done: 'Reportedly, this happened at Cursor, a coding tool, in April 2025. Clear, polite, and wrong.', path: 'A', taughtBy: ['A1'],
       ...roundsOf('A3', [{ text: 'Users asked why they were logged out. Sam answered quickly.', options: [o('The service was slow, so the answer came late', 'It came quickly. The run itself worked.'), o('The answer was clear and polite, but not true', 'It passed levels 1 and 2. Business correctness failed, and nothing measured it.', 1), o('The reply broke in the middle, with parts missing', 'The reply was whole, and well written. Look at what it said.')] }], 'Analyze'), words: { max: 60, why: 'one case, one question' }, sources: ['M6 L2 deck slides 10, 56'] }),
 
     scr('B4', 'ch2', 'rounds', 'Choose', 'Which line did the number cross? And did anyone approve the action?', { ...dots, instruction: 'Five alerts. What does each one need?', look: 'phone', clock: '09:41', app: 'Monitoring', rule: 'Alert above 8, stop above 15', count: 'Alert {n} of {total}', next: 'Next alert', lead: 'The limits are on the phone. Click what to do.', onLead: 'Read why. Then go on.', done: 'Every number has an action that waits for it.', path: 'B', taughtBy: ['B1', 'B3'],

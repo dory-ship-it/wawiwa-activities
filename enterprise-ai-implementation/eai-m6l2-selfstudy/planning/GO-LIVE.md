@@ -22,3 +22,4 @@ On the site, on the version pushed as c7920457 (goals screen, final score): 49 q
 
 ## 30 Dec 2026, after Noy's notes
 Notes rewritten for A1, B5, C1, D1, D4, D6, E2, F1; new note TK; D5 and R1 updated. Chat pack 10 of 10. Asked on the local coach page with the live service: 12 questions on 8 changed screens.
+A2V and A3 rewritten from the film that is in the lesson; four questions asked on the local coach page with the live service: right.

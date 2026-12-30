@@ -1099,10 +1099,10 @@
   {
    "id": "A2V",
    "chapter": "ch1",
-   "template": "caseStory",
+   "template": "video",
    "step": {
-    "verb": "Read",
-    "icon": "learn"
+    "verb": "Watch",
+    "icon": "watch"
    },
    "coach": {
     "kind": "idea",
@@ -1111,40 +1111,29 @@
    "hint": "Was the service down at any moment?",
    "tracking": [],
    "ghost": null,
-   "ground": {
-    "kind": "darkblur"
-   },
-   "photo": {
-    "src": "assets/img/film1.jpg",
-    "position": "50% 50%",
+   "photo": false,
+   "instruction": "Watch: an answer from Sam",
+   "title": "An answer from Sam",
+   "showTitle": false,
+   "media": {
+    "src": "assets/video/m6l2-answer-from-sam.mp4",
+    "poster": "assets/video/m6l2-answer-from-sam-poster.jpg",
+    "captions": [
+     {
+      "lang": "en",
+      "label": "English",
+      "src": "assets/video/m6l2-answer-from-sam.en.vtt"
+     }
+    ],
+    "duration": 59.64,
+    "length": "1:00",
     "temp": false,
-    "alt": "",
-    "source": "New, made for this lesson; originals in planning/img",
-    "place": "centre"
+    "captionPlaces": []
    },
-   "instruction": "A real case: an answer from Sam",
-   "lead": "April 2025. Read what happened, then go on.",
-   "image": {
-    "src": "assets/img/film-sam.jpg",
-    "alt": "A small robot behind a service desk with the name Sam on it.",
-    "prompt": "a frame of the lesson film (3D scene, no text)",
-    "temp": false,
-    "source": "EAI M6 L2 film, 29 Dec 2026"
-   },
-   "story": [
-    "Users of Cursor, a coding tool, moved to another computer and were logged out. They asked support why.",
-    "Sam answered quickly and politely: one device for each user, and that is the new policy.",
-    "There was no such policy. Sam was a bot, and it made the policy up. Users began to cancel."
-   ],
-   "soon": "This story will also be a short film. It will be here soon.",
-   "words": {
-    "max": 80,
-    "why": "the case in three sentences, until the film is ready"
-   },
+   "stops": [],
    "sources": [
     "M6 L2 deck slides 10, 56"
-   ],
-   "presentation": true
+   ]
   },
   {
    "id": "A3",
@@ -1177,7 +1166,7 @@
     "kind": "darkblur"
    },
    "photo": {
-    "src": "assets/img/film1.jpg",
+    "src": "assets/img/film-user.jpg",
     "position": "50% 50%",
     "temp": false,
     "alt": "",
@@ -1186,13 +1175,13 @@
    },
    "instruction": "Sam’s answer: what went wrong?",
    "look": "pic",
-   "pic": "assets/img/film1.jpg",
-   "picAt": "50% 30%",
+   "pic": "assets/img/film-user.jpg",
+   "picAt": "50% 0%",
    "count": "{n} of {total}",
    "next": "",
    "lead": "Click your answer.",
    "onLead": "",
-   "done": "A clear, polite answer can still be wrong.",
+   "done": "Reportedly, this happened at Cursor, a coding tool, in April 2025. Clear, polite, and wrong.",
    "path": "A",
    "taughtBy": [
     "A1"
