@@ -1396,7 +1396,7 @@
 .m-sc-btn + .m-sc-btn { border-left: 1.5px solid var(--wl-line-strong); }
 .m-sc-btn:focus-visible { outline: var(--wl-focus); outline-offset: -3px; }
 .m-sc-btn[data-v="yes"][aria-pressed="true"] { background: var(--wl-teal-ink); color: var(--wl-white); }
-.m-sc-btn[data-v="no"][aria-pressed="true"] { background: rgb(255, 244, 184); color: var(--wl-ink); }
+.m-sc-btn[data-v="no"][aria-pressed="true"] { background: var(--m-funds-bg); color: var(--wl-ink); }
 .m-sc-fix { grid-column: 1 / -1; margin: 0; font: 600 14px/1.3 var(--wl-font-ui); color: var(--wl-navy); }
 .m-sc-foot { position: absolute; left: var(--d-edge); top: 176px; right: var(--d-edge); text-align: right; }
 .m-sc-count { margin: 0; font: 800 17px/1 var(--wl-font-ui); color: var(--wl-teal-ink); }
@@ -1720,3 +1720,23 @@
 .w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }
 /* F5, J1: the line stands on the row of the Show me how button, to its left */
 .w-stage:is([data-template="fishbone"], [data-template="aiFlags"]):not([data-done="true"]):has(.w-main .w-showme:not([hidden])) .w-main > .w-score-line { margin: 20px 182px 0 0; }
+
+/* ---------- uniformity round, 29 Dec 2026 ---------- */
+/* F2: the learner's wrong pick stays under the right one */
+.m-why-picked { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--wl-error-head); font: 600 15px/1.3 var(--wl-font-ui); }
+.m-why-picked small { font: 700 14px/1.2 var(--wl-font-ui); white-space: nowrap; }
+/* the one line under a heading, on this lesson's own heads (Noy, 29 Dec 2026: nothing above the heading) */
+.w-focus-head > .w-head-action { margin: 8px 0 0; font: 400 20px/1.4 var(--wl-font-ui); color: var(--wl-glass-text); }
+.w-stage[data-styles~="six-goals"] .w-goals { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.w-stage[data-ground="dots"] .w-focus-head > .w-head-action { color: var(--wl-text-2); }
+/* 30 Dec 2026, uniformity round: air under the heads; the head stops before the score line; the card's line under its heading */
+.w-main[data-layout="ocard"] .m-oc-head { display: flex; flex-direction: column; }
+.w-main[data-layout="ocard"] .m-oc-head .m-oc-back { order: 1; margin: 9px 0 0; padding-left: 27px; font: 400 18px/1.3 var(--wl-font-ui); color: var(--wl-glass-text); }
+.w-main[data-layout="ocard"] .m-oc-head { top: 12px; }
+.w-main[data-layout="ocard"] .m-oc-scene { top: 150px; }
+.w-main[data-layout="ocard"] .m-oc-paper { padding-block: 14px; gap: 8px; }
+.w-main[data-layout="whys"] > .w-focus-head, .w-stage[data-done="true"] .w-main:is([data-layout="fish"], [data-layout="aiflags"]) > .w-focus-head { right: auto; max-width: 800px; }
+.w-main[data-layout="whys"] .m-shaft-wrap { top: 180px; }
+.m-cats-wrap .m-cats-head { padding-bottom: 4px; }
+.m-lib-left .m-lib-lead { margin-top: 14px; }
+.m-sc-foot { top: 182px; }

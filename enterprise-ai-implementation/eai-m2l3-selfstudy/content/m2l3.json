@@ -14,6 +14,7 @@
       "O1",
       "O2",
       "O3",
+      "O4",
       "W2",
       "B1",
       "B3",
@@ -67,7 +68,8 @@
     },
     "lmsReport": {
       "skip": []
-    }
+    },
+    "ownTypesSeen": "Noy, 24 Dec 2026"
   },
   "ui": {
     "score": {
@@ -103,7 +105,7 @@
       "finishCheck": "Finish the check",
       "nextAnswer": "Next answer",
       "retake": "Retake now",
-      "backToCheck": "Back to the check",
+      "backToCheck": "Back to my result",
       "openHomework": "Open the home practice",
       "nextRound": "Next round",
       "nextStage": "Show the next stage",
@@ -485,7 +487,8 @@
       "screens": [
         "O1",
         "O2",
-        "O3"
+        "O3",
+        "O4"
       ],
       "inSlice": true,
       "pauseMarker": null
@@ -554,7 +557,7 @@
     {
       "id": "ch5",
       "n": 4,
-      "title": "The use-case library",
+      "title": "Learn from cases that worked",
       "photo": {
         "src": "assets/img/ch5-closest-case.jpg",
         "position": "35% 50%",
@@ -601,7 +604,7 @@
     {
       "id": "ch7",
       "n": 6,
-      "title": "Who hurts?",
+      "title": "Find who has the pain",
       "photo": {
         "src": "assets/img/ch7-late-close.jpg",
         "position": "75% 40%",
@@ -621,7 +624,7 @@
     {
       "id": "ch8",
       "n": 7,
-      "title": "Can it ship?",
+      "title": "Is it safe to ship?",
       "photo": {
         "src": "assets/img/ch8-plug-in.jpg",
         "position": "35% 50%",
@@ -644,7 +647,7 @@
     {
       "id": "ch9",
       "n": 8,
-      "title": "The card",
+      "title": "The opportunity card",
       "photo": {
         "src": "assets/img/ch9-one-card.jpg",
         "position": "40% 60%",
@@ -664,7 +667,7 @@
     {
       "id": "ch10",
       "n": 9,
-      "title": "AI Spots",
+      "title": "Where AI can help you check",
       "photo": {
         "src": "assets/img/ch10-checking-ai.jpg",
         "position": "40% 40%",
@@ -744,7 +747,7 @@
       "chapter": "ch1",
       "template": "moduleMap",
       "step": {
-        "verb": "Where you are",
+        "verb": "Map",
         "icon": "map"
       },
       "minutes": 2,
@@ -753,14 +756,8 @@
         "kind": "idea",
         "tip": "Open Lessons 1 and 2 to see what you already have. Today you turn it into cards."
       },
-      "eyebrow": "Where you are",
-      "instruction": "You are halfway through one engagement",
+      "instruction": "Today every pain becomes an opportunity card",
       "cue": false,
-      "ghost": {
-        "type": "tabs",
-        "target": "l1",
-        "delay": 1200
-      },
       "ground": {
         "kind": "dots"
       },
@@ -790,7 +787,8 @@
           "kicker": "Opportunity cards",
           "status": "today",
           "open": true,
-          "text": "Today, on your own. Each of your ten pains becomes one structured card."
+          "text": "Each of your ten pains becomes one structured card.",
+          "format": "Self-study"
         },
         {
           "id": "l4",
@@ -804,7 +802,8 @@
           "n": "05",
           "kicker": "ROI",
           "status": "next",
-          "text": "On your own. The value of your top five cards, in numbers and in words."
+          "text": "The value of your top five cards, in numbers and in words.",
+          "format": "Self-study"
         },
         {
           "id": "l6",
@@ -836,7 +835,6 @@
         "kind": "practice",
         "tip": "Pick the pain you know best. You build its card step by step today."
       },
-      "eyebrow": "Before you start",
       "instruction": "Open your notes from Lessons 1 and 2",
       "people": {
         "title": "Who you met",
@@ -925,7 +923,78 @@
         "L2 deck slide 16 (\"Bring your inventory and your top ten pains\")",
         "PLAN-v2 Part A (A3) and the thread"
       ],
-      "hint": "Pick the pain you know best. You build its card step by step today."
+      "hint": "Pick the pain you know best. You build its card step by step today.",
+      "ghost": {
+        "obvious": true
+      }
+    },
+    {
+      "id": "O4",
+      "chapter": "ch1",
+      "styles": [
+        "six-goals"
+      ],
+      "template": "goals",
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "minutes": 1,
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Open each point to see what you will be able to do."
+      },
+      "hint": "Open each point to see what you will be able to do.",
+      "instruction": "By the end of today you can",
+      "ground": {
+        "kind": "dots"
+      },
+      "tracking": [],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      },
+      "deliverable": {
+        "label": "You leave with",
+        "icon": "write",
+        "text": "You leave with ten opportunity cards. One for each pain you documented."
+      },
+      "goals": [
+        {
+          "id": "pain",
+          "label": "Pain to card",
+          "text": "Turn a pain into an opportunity card, and tell the pain from the opportunity."
+        },
+        {
+          "id": "cat",
+          "label": "Kind of fix",
+          "text": "Check for a process change first, then choose one of four tool categories."
+        },
+        {
+          "id": "root",
+          "label": "Root cause",
+          "text": "Find the root cause with 5 Whys and a Fishbone."
+        },
+        {
+          "id": "people",
+          "label": "People",
+          "text": "Name who feels the pain and who funds the fix."
+        },
+        {
+          "id": "ship",
+          "label": "Can it ship?",
+          "text": "Judge how sensitive the data is and how hard the integration is."
+        },
+        {
+          "id": "check",
+          "label": "AI review",
+          "text": "Check a card that AI filled in and find its mistakes."
+        }
+      ],
+      "sources": [
+        "Uniformity round, 29 Dec 2026: the lesson's own screens (B3, C1, D2, F1 to F5, G1, H0 to H4, J1)"
+      ]
     },
     {
       "id": "W2",
@@ -1145,7 +1214,7 @@
         "approved": "Noy, 29 Nov 2026: keep this photo (Implementor candidates in planning/temp-photos-r1 declined)"
       },
       "ghost": {
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -1235,7 +1304,7 @@
       ],
       "hint": "Before any tool, ask: would a change in how the work runs solve it?",
       "ghost": {
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -1291,7 +1360,7 @@
         ]
       },
       "ghost": {
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -1309,7 +1378,7 @@
         "kind": "practice",
         "tip": "Ask: does a process change solve it without any tool? In doubt, show both paths."
       },
-      "instruction": "Decide what comes first: a process change, a tool, or both paths",
+      "instruction": "Decide what comes first",
       "situations": [
         {
           "id": "r1",
@@ -1430,7 +1499,10 @@
         "three-way"
       ],
       "hint": "Ask: does a process change solve it without any tool? In doubt, show both paths.",
-      "photo": false
+      "photo": false,
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W4",
@@ -1479,8 +1551,8 @@
       "id": "D1",
       "chapter": "ch4",
       "step": {
-        "verb": "Explore",
-        "icon": "explore"
+        "verb": "Read",
+        "icon": "learn"
       },
       "minutes": 2,
       "coach": {
@@ -1550,7 +1622,7 @@
           }
         }
       ],
-      "note": "Pick one category per card. A card that spans all four is not broken down enough."
+      "note": "Next you pick one for each card. A card that spans all four is not broken down enough."
     },
     {
       "id": "D2",
@@ -1743,7 +1815,6 @@
         "tip": "Keep the library open in its own tab. You will use it on the next screens."
       },
       "presentation": true,
-      "eyebrow": "The use-case library",
       "ground": {
         "kind": "dots"
       },
@@ -1756,8 +1827,7 @@
         "poster": "assets/video/e1-library-demo-poster.jpg",
         "label": "How to search it",
         "alt": "A silent demo of the library page: filters by department and category, the cases, the spotlights and the download.",
-        "duration": 13,
-        "rate": 0.75
+        "duration": 13
       },
       "open": {
         "label": "Open the library",
@@ -1898,6 +1968,9 @@
       "instructionLink": {
         "text": "Open the library",
         "link": "library"
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -1985,7 +2058,7 @@
         "alt": ""
       },
       "ghost": {
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -2058,7 +2131,10 @@
       "hint": "Choose the dominant category. Then find its closest case in the library and name the tools.",
       "cardStep": "category",
       "intro": "Now build the card for your own pain.",
-      "instruction": "Choose a category and the tools for your pain"
+      "instruction": "Choose a category and the tools for your pain",
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W6",
@@ -2111,8 +2187,8 @@
       "chapter": "ch6",
       "template": "tools3",
       "step": {
-        "verb": "Three tools",
-        "icon": "key-idea"
+        "verb": "Read",
+        "icon": "learn"
       },
       "minutes": 1,
       "presentation": true,
@@ -2183,7 +2259,6 @@
         "tip": "Press Why? and read each answer. Stop when the answer is a cause, not a symptom."
       },
       "label": "5-Whys",
-      "cardField": "On your card: Root Cause",
       "instruction": "Ask why until you reach the root",
       "surface": {
         "label": "A support team's pain",
@@ -2213,7 +2288,10 @@
       "sources": [
         "L3 deck slide 12 (the 5-Whys chain and its root cause, word for word; \"drill from symptom to root cause\")"
       ],
-      "hint": "Press Why? and read each answer. Stop when the answer is a cause, not a symptom."
+      "hint": "Press Why? and read each answer. Stop when the answer is a cause, not a symptom.",
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "F2",
@@ -2231,7 +2309,6 @@
         "tip": "At each level pick the answer that explains the level above it."
       },
       "label": "5-Whys",
-      "cardField": "On your card: Root Cause",
       "instruction": "Your turn: dig down to the root",
       "surface": {
         "label": "Finance's pain",
@@ -2329,7 +2406,10 @@
       ],
       "hint": "At each level pick the answer that explains the level above it.",
       "context": "Practice on an example: Finance's slow invoices.",
-      "photo": false
+      "photo": false,
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "F3",
@@ -2337,7 +2417,7 @@
       "template": "fishbone",
       "variant": "learn",
       "step": {
-        "verb": "Fishbone",
+        "verb": "Read",
         "icon": "learn"
       },
       "minutes": 2,
@@ -2608,7 +2688,10 @@
         "Booklet personas A and B; knowledge check key Q13 (a shared vendor without a central scheduling system)",
         "Booklet L3 Fishbone exercise",
         "Student review (30 Nov 2026, planning/student-review/REPORT.md) #2: two causes from the F4 film narration, so Process and Data are visibly the heavy bones"
-      ]
+      ],
+      "ghost": {
+        "auto": true
+      }
     },
     {
       "id": "F6",
@@ -3059,7 +3142,10 @@
       "hint": "A named role, never a team or TBD. In the deck, the Pain Owner sits beside the action owner.",
       "cardStep": "people",
       "intro": "Back to your card",
-      "instruction": "Add the root cause and the people behind your pain"
+      "instruction": "Add the root cause and the people behind your pain",
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W8",
@@ -3112,8 +3198,8 @@
       "chapter": "ch8",
       "template": "tiers",
       "step": {
-        "verb": "Four levels",
-        "icon": "key-idea"
+        "verb": "Read",
+        "icon": "learn"
       },
       "minutes": 2,
       "presentation": true,
@@ -3182,7 +3268,6 @@
         "kind": "practice",
         "tip": "Read each card: what data is it, and which of the four levels does that data sit at?"
       },
-      "label": "Data sensitivity",
       "instruction": "Click the card with the wrong flag",
       "ground": {
         "kind": "dots"
@@ -3267,7 +3352,6 @@
         "kind": "idea",
         "tip": "Press Play and watch to the end. Each corner opens on the screen while they talk about it."
       },
-      "eyebrow": "AI governance",
       "instruction": "Watch: the four corners of AI governance",
       "hint": "Press Play and watch to the end. Each corner opens on the screen while they talk about it.",
       "photo": false,
@@ -3313,7 +3397,6 @@
         "kind": "practice",
         "tip": "Score only what the case tells you. Everything else is a question for IT, before the card goes on."
       },
-      "label": "Integration",
       "instruction": "Score it before it reaches the shortlist",
       "ground": {
         "kind": "dots"
@@ -3435,7 +3518,10 @@
       "sources": [
         "L3 deck slide 14 (every card carries a sensitivity flag)",
         "PLAN-v2 (the thread: the learner's own card, step by step)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W9",
@@ -3496,8 +3582,7 @@
       "hint": "Mark what hurts, why it happens, what would fix it, and the line Robert will not cross.",
       "instruction": "Help Robert finish his card",
       "context": {
-        "lead": "Robert Pak, the General Counsel, started a card.",
-        "rest": "Four fields are open: mark his words in the notes."
+        "rest": "Robert Pak, the General Counsel, started it. Four fields are open: mark his words in the notes."
       },
       "penLabel": "Markers",
       "notesLabel": "Interview notes · Robert Pak, General Counsel",
@@ -3651,7 +3736,10 @@
         "L3 deck slide 14 (contracts are Confidential)",
         "Noy, 2 Dec 2026: the table was \"just multiple choice\"; she chose marking his words with a real highlighter; the heading and context line stay, only the instruction changes. Old screen: planning/I1-workedcard-before-2dec.json."
       ],
-      "photo": false
+      "photo": false,
+      "ghost": {
+        "auto": true
+      }
     },
     {
       "template": "card",
@@ -3755,7 +3843,10 @@
       "note": "A first guess is fine. For scale: OP-014 is M effort, High value ($340k a year saved).",
       "styles": [
         "card-return"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W10",
@@ -4157,7 +4248,10 @@
         "Student review (30 Nov 2026, planning/student-review/REPORT.md) #8: a pause before the checklist; slide 18 AI drafting with review",
         "Noy, 30 Nov 2026 (round 11): the PDF of the ten cards, card 1 filled, is downloaded here; Next opens after the download"
       ],
-      "locked": "download"
+      "locked": "download",
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "K2",
@@ -4243,14 +4337,17 @@
       "photo": false,
       "styles": [
         "dark-ground"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "K3",
       "chapter": "ch11",
       "template": "fileHandoff",
       "step": {
-        "verb": "Home practice",
+        "verb": "Homework",
         "icon": "workbook"
       },
       "minutes": 1,
@@ -4263,7 +4360,7 @@
       "label": "Home practice",
       "instruction": "Your home practice: five more cards",
       "context": {
-        "lead": "It is in the file you downloaded on \"Your file\".",
+        "lead": "It is in the file you downloaded on the screen before.",
         "rest": "After your ten cards: cards 11 to 15, then two AI checks on the last page."
       },
       "steps": [
@@ -4305,8 +4402,8 @@
       "chapter": "ch11",
       "template": "bridge",
       "step": {
-        "verb": "Next lesson",
-        "icon": "goals"
+        "verb": "Read",
+        "icon": "learn"
       },
       "minutes": 1,
       "presentation": true,
@@ -4417,8 +4514,7 @@
         "Home practice page m2l3-homework-opportunity-cards (5 more cards, two AI checks, upload the PDF)",
         "Student review (30 Nov 2026, planning/student-review/REPORT.md) #3: one home practice place, the cards file (Noy, 30 Nov 2026)",
         "Third learner review (30 Nov 2026): no download here; a new copy would have cards 2 to 10 empty"
-      ],
-      "next": "Your home practice: cards 11 to 15 and two AI checks, in your cards file."
+      ]
     }
   ],
   "card": {

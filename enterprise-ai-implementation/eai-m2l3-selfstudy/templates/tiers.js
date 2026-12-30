@@ -5,9 +5,9 @@
 // is in it, and where an AI tool may run on it. The slide's line closes it. The tiers come in once, left to right;
 // none with reduced motion or a revisit. Presentation: Next is open.
 // Content: label, instruction, scale { open, closed }, runLabel, tiers [{ id, name, examples, run, draw }], keyLine.
-import { h, reducedMotion } from '../src/util.js?v=f96fb1e0';
-import { glyph } from '../src/icons.js?v=f96fb1e0';
-import { layout } from '../src/templates/stage.js?v=f96fb1e0';
+import { h, reducedMotion } from '../src/util.js?v=3d1970eb';
+import { glyph } from '../src/icons.js?v=3d1970eb';
+import { layout } from '../src/templates/stage.js?v=3d1970eb';
 
 const NS = 'http://www.w3.org/2000/svg';
 const DRAW = {
@@ -30,7 +30,7 @@ export const tiers = {
       h('p', { class: 'm-tier-run' }, h('span', {}, screen.runLabel), h('b', {}, t.run))), 400 + i * 450));
     const key = screen.keyLine ? later(h('p', { class: 'm-tier-key' }, screen.keyLine), 400 + screen.tiers.length * 450 + 200) : null;
     layout(ctx, 'tiers',
-      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction),
+      h('div', { class: 'w-focus-head' }, zones.instruction),
       h('div', { class: 'm-tier-wrap' }, scale, h('ol', { class: 'm-tiers' }, cards), key));
     zones.setHintVisible(false);
     return { unmount() {} };

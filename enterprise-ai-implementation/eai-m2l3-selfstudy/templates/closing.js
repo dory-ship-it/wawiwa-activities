@@ -8,12 +8,12 @@
 //   bridge (K3, deck slide 23)  the learner's cards come out of the folder and land on the Value / Effort map of Lesson 4,
 //                card 1 with the learner's own pain on it; Quick Wins lights. The slide's point: bring every card,
 //                the weak ones too, with Effort and Value. Presentation. Motion once; none with reduced motion.
-import { h, fmt, reducedMotion } from '../src/util.js?v=f96fb1e0';
-import { glyph, icon } from '../src/icons.js?v=f96fb1e0';
-import { layout } from '../src/templates/stage.js?v=f96fb1e0';
-import { downloadCards } from './cardsPdf.js?v=f96fb1e0';
+import { h, fmt, reducedMotion } from '../src/util.js?v=3d1970eb';
+import { glyph, icon } from '../src/icons.js?v=3d1970eb';
+import { layout } from '../src/templates/stage.js?v=3d1970eb';
+import { downloadCards } from './cardsPdf.js?v=3d1970eb';
 
-const headOf = (ctx, iconName) => h('div', { class: 'w-focus-head m-cl-head' }, h('p', { class: 'w-key-label' }, glyph(iconName, { size: 23.04 }), h('span', {}, ctx.screen.label)), ctx.zones.instruction,
+const headOf = (ctx, iconName) => h('div', { class: 'w-focus-head m-cl-head' }, ctx.zones.instruction,
   ctx.screen.context ? h('p', { class: 'm-cl-context' }, h('b', {}, ctx.screen.context.lead), ' ', ctx.screen.context.rest) : null);
 
 export const fileHandoff = {
@@ -104,7 +104,7 @@ export const bridge = {
     const folderEl = h('div', { class: 'm-br-folder', 'aria-hidden': 'true' });
     folderEl.innerHTML = '<svg viewBox="0 0 150 112"><path d="M0 8a8 8 0 0 1 8-8h44l10 14h80a8 8 0 0 1 8 8v82a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" class="fb"/><rect x="-4" y="40" width="158" height="72" rx="10" class="ff"/></svg>';
     layout(ctx, 'bridge',
-      h('div', { class: 'm-br-left' }, screen.label ? h('p', { class: 'w-key-label' }, glyph('goals', { size: 23.04 }), h('span', {}, screen.label)) : null, zones.instruction, screen.lines.map((l) => h('p', { class: 'm-br-line' }, l))),
+      h('div', { class: 'm-br-left' }, zones.instruction, screen.lines.map((l) => h('p', { class: 'm-br-line' }, l))),
       folderEl, map);
     zones.setHintVisible(false);
     // the lesson has no final check: reaching the bridge finishes it (score and status to the LMS, read by END)

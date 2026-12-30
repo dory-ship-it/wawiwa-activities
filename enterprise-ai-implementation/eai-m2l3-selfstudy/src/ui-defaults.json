@@ -33,7 +33,8 @@
       "gauge": "Next, locked until every row has an answer",
       "podcastStage": "Next, locked until the podcast ends",
       "revealGame": "Next, locked until you open every piece",
-      "openTable": "Next, locked until you open every column"
+      "openTable": "Next, locked until you open every column",
+      "homeStop": "Next, locked until you open the home practice"
     },
     "need": {
       "highlight": "Mark every field, then Check.",
@@ -45,7 +46,8 @@
       "revealGame": "Open every piece to continue.",
       "openTable": "Open every column and every mark to continue.",
       "caseCard": "Fill in your card, then Save.",
-      "download": "Download your file to continue."
+      "download": "Download your file to continue.",
+      "homeStop": "Open the home practice to continue."
     },
     "needLeft": "{n} more to go.",
     "needLeft1": "One more to go."
@@ -114,6 +116,14 @@
   "dm": {
     "chooseFirst": "Choose one first"
   },
+  "moduleMap": {
+    "words": {
+      "done": "Done",
+      "next": "Next",
+      "later": "Later"
+    }
+  },
+  "newTabNote": "Opens in a new tab",
   "menu": {
     "here": "You are here",
     "now": "Now: {step}",
@@ -126,13 +136,16 @@
   "keyParts": {
     "hide": "Hide the examples"
   },
+  "voices": {
+    "stop": "Stop"
+  },
   "result": {
     "chapterRow": "Chapter {c} · {title}",
     "missed": "{n} missed",
     "review": "Review Chapter {n}",
     "notPassed": "Not passed",
     "passed": "Passed",
-    "andMore": "and {n} more"
+    "finalScore": "This score is final."
   },
   "highlight": {
     "kept": "{n} right and kept.",
@@ -146,12 +159,43 @@
   },
   "buttons": {
     "openHomework1": "Open Homework 1",
-    "save": "Save"
+    "openWorkbook": "Open the workbook",
+    "openHomework": "Open the home practice",
+    "save": "Save",
+    "nextCase": "Next case",
+    "backToCheck": "Back to my result"
   },
   "caseCard": "Your case",
   "copyKeys": "Ctrl+C",
   "copyFallback": "Press Ctrl+C (Cmd+C on Mac)",
   "coach": {
     "frameTitle": "Wawiwa AI Coach chat"
+  },
+  "score": {
+    "one": "1 try",
+    "of": "Try {i} of {n}"
+  },
+  "progress": {
+    "caseOf": "Case {i} of {n}"
+  },
+  "ghost": {
+    "how": {
+      "choice": "Click an answer, then press Check.",
+      "check": "Choose your answers, then press Check.",
+      "drag": "Drag the card to its place. Or click the card, then click its place.",
+      "flag": "Click a flag, then click the place it belongs to.",
+      "label": "Click a label, then click the place it belongs to.",
+      "open": "Click each one to open it.",
+      "rows": "Click each row to open it.",
+      "tiles": "Click each tile to open it.",
+      "cards": "Click each card to open it.",
+      "goals": "Click each card to open it.",
+      "elements": "Click each part to open it.",
+      "columns": "Click each heading to open it.",
+      "pairs": "Click two cards that belong together.",
+      "copy": "Click Copy, then paste the text where you need it.",
+      "input": "Click the field and type.",
+      "tabs": "Click each station to open it."
+    }
   }
 }

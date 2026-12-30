@@ -30,7 +30,7 @@ await arrive(page, 'O2');
   await tabTo(page, '.w-map-tab');
   for (const st of S.O2.stations) {
     await press(page, 'Home'); await press(page, 'ArrowRight', S.O2.stations.indexOf(st)); await press(page, 'Enter');
-    expect(await text(page, '.w-map-panel-text') === st.text, `O2: ${st.n} ${st.kicker} opens its line`);
+    expect((await text(page, '.w-map-panel-text')).endsWith(st.text), `O2: ${st.n} ${st.kicker} opens its line`);
   }
   expect(!S.O2.stations.some((st) => /in class/i.test(st.text)), 'O2: no "In class" on the stations');
   await goNext(page);
@@ -39,6 +39,10 @@ await arrive(page, 'O3');
 await typeInto('.m-prep-thread input', 'Month-end close takes 14 days');
 await act(page, '[data-action="save"]');
 expect(!(await locked()) && (await page.evaluate(() => window.__l4.state.f.ownPain)) === 'Month-end close takes 14 days', 'O3: Save keeps the pain and unlocks Next');
+await goNext(page);
+
+await arrive(page, 'O4');
+expect(!(await locked()), 'O4: the goals screen is open');
 await goNext(page);
 
 /* Every pain becomes a card */

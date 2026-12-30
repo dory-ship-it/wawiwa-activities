@@ -33,6 +33,8 @@ export const STATES = [
   ['O2', 'lesson 6 open', async (p) => { await shift(p); await click(p, '.w-map-tab[data-station="l6"]'); }],
   ['O3', 'empty', shift],
   ['O3', 'saved', async (p) => { await shift(p); await p.type('.m-prep-thread input', 'Month-end close takes 14 days'); await click(p, '[data-action="save"]'); }],
+  ['O4', 'arrival', shift],
+  ['O4', 'another goal open', async (p) => { await shift(p); await click(p, '.w-goal[data-goal="root"]'); await sleep(500); }],
   /* Every pain becomes a card */
   ['W2', 'opener', shift],
   ['B1', 'arrival', shift],

@@ -7,10 +7,10 @@
 //   3 in doubt, show the steering committee both paths  (a fork)
 // Motion: each idea comes in once; none with reduced motion or a revisit. Next unlocks after the third idea.
 // Content: label, question, ideas [{ draw: crooked|front|fork, text }], button (a ui.buttons key).
-import { h, reducedMotion } from '../src/util.js?v=f96fb1e0';
-import { glyph } from '../src/icons.js?v=f96fb1e0';
-import { layout } from '../src/templates/stage.js?v=f96fb1e0';
-import { art } from './art.js?v=f96fb1e0';
+import { h, reducedMotion } from '../src/util.js?v=3d1970eb';
+import { glyph } from '../src/icons.js?v=3d1970eb';
+import { layout } from '../src/templates/stage.js?v=3d1970eb';
+import { art } from './art.js?v=3d1970eb';
 
 const NS = 'http://www.w3.org/2000/svg';
 const svgOf = (inner) => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 200 110'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'm-gate-svg'); s.innerHTML = inner; return s; };
@@ -33,7 +33,7 @@ export const gate = {
     const btn = h('button', { class: 'm-why-btn m-gate-btn', type: 'button', dataset: { action: 'idea' } }, h('span', {}, ui.buttons[screen.button] || 'Next idea'));
     const live = h('p', { class: 'w-sr-only', 'aria-live': 'polite' });
     const head = h('div', { class: 'w-focus-head' },
-      h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction);
+      zones.instruction);
     layout(ctx, 'gate', head, h('div', { class: 'm-gate' }, h('p', { class: 'm-gate-q' }, screen.question), h('ol', { class: 'm-gate-ideas' }, ideas), btn), live);
     // Noy, 30 Nov 2026: the hand points at the button to press (it presses nothing); content ghost.auto plays it on arrival
     if (!ctx.revisit) ctx.ghost({ type: 'choice', steps: () => [{ el: btn, hold: 1100 }] });

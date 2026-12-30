@@ -5,12 +5,12 @@
 // The button always sits where the next level will appear, so the eye and the hand stay on the shaft.
 // Motion shows the method itself (going one level deeper), once per level, none with reduced motion.
 // Not tracked: nothing is graded here (the learner's own 5-Whys is the next practice screen).
-// Content: label (the key pill), cardField (which field of the learner's card this fills), surface
+// Content: label (the spoken name of the list), context (the line under the heading), surface
 // { label, text }, whys [text], root { label, text }, button (a ui.buttons key).
 // Kit candidate: written for this lesson's templates/; noted in _selfstudy-kit/REPORT.md for the catalog.
-import { h, reducedMotion } from '../src/util.js?v=f96fb1e0';
-import { glyph } from '../src/icons.js?v=f96fb1e0';
-import { layout } from '../src/templates/stage.js?v=f96fb1e0';
+import { h, reducedMotion } from '../src/util.js?v=3d1970eb';
+import { glyph } from '../src/icons.js?v=3d1970eb';
+import { layout } from '../src/templates/stage.js?v=3d1970eb';
 
 export const whys = {
   scene: () => 'focus',
@@ -40,13 +40,8 @@ export const whys = {
     const shaft = h('ol', { class: 'm-shaft', 'aria-label': screen.label }, surface, ...levels, slot, root);
 
     const head = h('div', { class: 'w-focus-head' },
-      h('div', { class: 'm-head-row' },
-        h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)),
-        screen.cardField ? h('p', { class: 'm-card-field' }, h('span', { class: 'm-card-icon', 'aria-hidden': 'true' }), h('span', {}, screen.cardField)) : null,
-        // round 3 (Noy: "shouldn't it say this is an example?"): whose case this is, before the heading (eye order),
-        // on the chips' row so the shaft keeps its place
-        screen.context ? h('p', { class: 'm-context-line m-context-inrow' }, screen.context) : null),
-      zones.instruction);
+      // nothing above the heading (Noy, 29 Dec 2026): whose case this is stands in the one line under it
+      zones.instruction, screen.context ? h('p', { class: 'w-head-action' }, screen.context) : null);
     // the depth gauge: the slide's own words, "from symptom to root cause"
     const gauge = screen.depth ? h('div', { class: 'm-depth', 'aria-hidden': 'true' }, h('span', {}, screen.depth.top), h('i'), h('span', {}, screen.depth.bottom)) : null;
     layout(ctx, 'whys', head, h('div', { class: 'm-shaft-wrap' }, gauge, shaft), live);
@@ -71,6 +66,7 @@ export const whys = {
       const picks = [];
       const choices = h('div', { class: 'm-why-choices', role: 'group', 'aria-label': ui.buttons[screen.button] || 'Why?' });
       btn.replaceWith(h('span', { class: 'm-why-btn-w m-why-ask', 'aria-hidden': 'true' }, 'W'), h('span', { class: 'm-why-q' }, ui.buttons[screen.button] || 'Why?'), choices);
+      const keepPick = (el, o) => el.querySelector('.m-why-text').append(h('span', { class: 'm-why-picked' }, glyph('g-no-disc', { size: 18 }), h('s', {}, o.label), h('small', {}, ui.answerTags?.yours || 'Your answer')));
       const paint = () => {
         const lv = screen.levels[shown];
         choices.replaceChildren(...lv.options.map((o) => {
@@ -83,7 +79,7 @@ export const whys = {
         const lv = screen.levels[shown];
         picks.push(o.id);
         const el = levels[shown++];
-        if (!o.correct) { el.dataset.result = 'wrong'; zones.setFeedback({ state: 'wrong', verdict: ui.feedback.revealed, text: lv.why }); }
+        if (!o.correct) { keepPick(el, o); el.dataset.result = 'wrong'; zones.setFeedback({ state: 'wrong', verdict: ui.feedback.revealed, text: lv.why }); }
         else zones.setFeedback({ state: 'correct', text: lv.why });
         reveal(el);
         el.after(slot);
@@ -99,7 +95,7 @@ export const whys = {
         const a = ctx.firstAnswer?.(screen.tracking[0].id);
         const sent = a?.result === 'wrong' ? String(a.response || '').split(',') : [];
         const missed = screen.levels.map((l, i) => !!sent[i] && !l.options.find((x) => x.id === sent[i])?.correct);
-        levels.forEach((l, i) => { l.hidden = false; if (missed[i]) l.dataset.result = 'wrong'; });
+        levels.forEach((l, i) => { l.hidden = false; if (missed[i]) { l.dataset.result = 'wrong'; keepPick(l, screen.levels[i].options.find((x) => x.id === sent[i])); } });
         shown = total; levels[total - 1].after(slot); finish(false);
         if (missed.includes(true)) zones.setFeedback({ state: 'wrong', verdict: ui.feedback.revealed, text: screen.levels[missed.indexOf(true)].why });
       } else { paint(); slot.dataset.depth = '1'; ctx.need(ui.footer.need.whysPractice); }
