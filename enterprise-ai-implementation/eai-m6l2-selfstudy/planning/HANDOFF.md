@@ -19,3 +19,7 @@
 
 ## Not in this repo
 - Trainer-only answers (the six cards): `Self- Study\EAI\M6L2-trainer-notes.md`. Never here, never in the coach.
+
+## Next round, with Noy's notes
+- Sync to kit 0.3.45.
+- O4: drop the small line "What you leave with" above the heading; the deliverable line starts with "You leave with ...".
