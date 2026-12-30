@@ -9,50 +9,50 @@
 // screen of every chapter in order, nothing is tracked or saved (no SCORM calls, no localStorage
 // writes; the state lives in memory and starts empty), and a slim review toolbar (src/review/) shows
 // the screen's id, template, chapter and word count. Works with ?screen=ID.
-import { h, fmt, chapterNo, resolveChapterRefs, mergeDefaults } from './util.js?v=e3e874ca';
-import { createZones } from './zones.js?v=e3e874ca';
-import { createMenu } from './menu.js?v=e3e874ca';
-import { initTooltips, applyTerms } from './tooltip.js?v=e3e874ca';
-import { loadState, saveState, clearState, emptyState, decode } from './state.js?v=e3e874ca';
-import { decision } from './templates/decision.js?v=e3e874ca';
-import { input } from './templates/input.js?v=e3e874ca';
-import { sortDeck } from './templates/sortdeck.js?v=e3e874ca';
-import { bpmn } from './templates/bpmn.js?v=e3e874ca';
-import { flags } from './templates/flags.js?v=e3e874ca';
-import { explorer } from './templates/explorer.js?v=e3e874ca';
-import { video } from './templates/video.js?v=e3e874ca';
-import { handoff } from './templates/handoff.js?v=e3e874ca';
-import { check } from './templates/check.js?v=e3e874ca';
-import { result } from './templates/result.js?v=e3e874ca';
-import { end } from './templates/end.js?v=e3e874ca';
-import { title, moduleMap, goals, warmup, opener, deliverable, concept, keyParts, keyColumns } from './templates/intro.js?v=e3e874ca';
-import { createGhost, stopGhost, rightWords } from './ghost.js?v=e3e874ca';
-import { createTracking } from './tracking/index.js?v=e3e874ca';
-import { describe } from './tracking/describe.js?v=e3e874ca';
-import { createCoach } from './coach/coach.js?v=e3e874ca';
-import { LEVELS, JOURNEYS, tally, levelAt, variantOf } from './adapt.js?v=e3e874ca';
-import { bring, workbookStop, questionTiles, questionCards, dimensionMap, goalCards, closing } from './templates/dm.js?v=e3e874ca';
-import { checklist, revealTable, quiz, client, stages, builder, caseFile, twoCols, podcast, poll, funnelCalc, dataTable, infographic, homeStop, call } from './templates/dm2.js?v=e3e874ca';
+import { h, fmt, chapterNo, resolveChapterRefs, mergeDefaults } from './util.js?v=a72ee42f';
+import { createZones } from './zones.js?v=a72ee42f';
+import { createMenu } from './menu.js?v=a72ee42f';
+import { initTooltips, applyTerms } from './tooltip.js?v=a72ee42f';
+import { loadState, saveState, clearState, emptyState, decode } from './state.js?v=a72ee42f';
+import { decision } from './templates/decision.js?v=a72ee42f';
+import { input } from './templates/input.js?v=a72ee42f';
+import { sortDeck } from './templates/sortdeck.js?v=a72ee42f';
+import { bpmn } from './templates/bpmn.js?v=a72ee42f';
+import { flags } from './templates/flags.js?v=a72ee42f';
+import { explorer } from './templates/explorer.js?v=a72ee42f';
+import { video } from './templates/video.js?v=a72ee42f';
+import { handoff } from './templates/handoff.js?v=a72ee42f';
+import { check } from './templates/check.js?v=a72ee42f';
+import { result } from './templates/result.js?v=a72ee42f';
+import { end } from './templates/end.js?v=a72ee42f';
+import { title, moduleMap, goals, warmup, opener, deliverable, concept, keyParts, keyColumns } from './templates/intro.js?v=a72ee42f';
+import { createGhost, stopGhost, rightWords } from './ghost.js?v=a72ee42f';
+import { createTracking } from './tracking/index.js?v=a72ee42f';
+import { describe } from './tracking/describe.js?v=a72ee42f';
+import { createCoach } from './coach/coach.js?v=a72ee42f';
+import { LEVELS, JOURNEYS, tally, levelAt, variantOf } from './adapt.js?v=a72ee42f';
+import { bring, workbookStop, questionTiles, questionCards, dimensionMap, goalCards, closing } from './templates/dm.js?v=a72ee42f';
+import { checklist, revealTable, quiz, client, stages, builder, caseFile, twoCols, podcast, poll, funnelCalc, dataTable, infographic, homeStop, call } from './templates/dm2.js?v=a72ee42f';
 // kit 0.2.9: four types first built for EAI M2 L3 (CATALOG.md: highlight, spotCard, voices, gauge)
-import { highlight } from './templates/highlight.js?v=e3e874ca';
-import { spotCard } from './templates/spotcard.js?v=e3e874ca';
-import { voices } from './templates/voices.js?v=e3e874ca';
-import { gauge } from './templates/gauge.js?v=e3e874ca';
+import { highlight } from './templates/highlight.js?v=a72ee42f';
+import { spotCard } from './templates/spotcard.js?v=a72ee42f';
+import { voices } from './templates/voices.js?v=a72ee42f';
+import { gauge } from './templates/gauge.js?v=a72ee42f';
 // kit 0.2.10: the podcast stage (CATALOG.md: podcastStage)
-import { podcastStage } from './templates/podcastStage.js?v=e3e874ca';
+import { podcastStage } from './templates/podcastStage.js?v=a72ee42f';
 // kit 0.2.11: the reveal game (CATALOG.md: revealGame)
-import { revealGame } from './templates/revealGame.js?v=e3e874ca';
+import { revealGame } from './templates/revealGame.js?v=a72ee42f';
 // kit 0.3.7: the table that opens, new look (CATALOG.md: openTable)
-import { openTable } from './templates/openTable.js?v=e3e874ca';
+import { openTable } from './templates/openTable.js?v=a72ee42f';
 // kit 0.3.10: the learner's case card (CATALOG.md: caseCard; CRK-21)
-import { caseCard } from './templates/caseCard.js?v=e3e874ca';
-import { loadConfig, cfg } from './config.js?v=e3e874ca';
-import { shell } from './templates/stage.js?v=e3e874ca';
-import { registerWords } from './review/words.js?v=e3e874ca';
-import { createSfx } from './sfx.js?v=e3e874ca';
-import { chapterMinutes } from './estimate.js?v=e3e874ca';
-import { stepOf } from './steps.js?v=e3e874ca';
-import { showScore } from './scoreline.js?v=e3e874ca';
+import { caseCard } from './templates/caseCard.js?v=a72ee42f';
+import { loadConfig, cfg } from './config.js?v=a72ee42f';
+import { shell } from './templates/stage.js?v=a72ee42f';
+import { registerWords } from './review/words.js?v=a72ee42f';
+import { createSfx } from './sfx.js?v=a72ee42f';
+import { chapterMinutes } from './estimate.js?v=a72ee42f';
+import { stepOf } from './steps.js?v=a72ee42f';
+import { showScore } from './scoreline.js?v=a72ee42f';
 
 const STAGE_W = 1280, STAGE_H = 720;
 // kit 0.3.9: where each course's cover photo is framed on the title screen (the approved DM M2 L2 and EAI M2 L3 titles)
@@ -298,7 +298,7 @@ class Lesson {
       // The toolbar is a dynamic import: src/review/ stays out of the SCORM package (no toolbar there).
       const jump = q.get('screen');
       this.go(jump && this.screens[jump] ? jump : this.order[0]);
-      import('./review/toolbar.js?v=e3e874ca').then((m) => { this.toolbar = m.createToolbar(this); this.toolbar.show(this.current); }).catch(() => {});
+      import('./review/toolbar.js?v=a72ee42f').then((m) => { this.toolbar = m.createToolbar(this); this.toolbar.show(this.current); }).catch(() => {});
       return;
     }
     if (q.get('reset') === '1') { clearState(); this.state = emptyState(); }

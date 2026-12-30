@@ -11,8 +11,8 @@
 // On a photo everything stands on photo points (1280 x 720, the photo covering the stage), placed on the photo as it is
 // drawn now, so a ring stays on a face in any window (the kit's voices does the same).
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h, reducedMotion } from '../src/util.js?v=e3e874ca';
-import { icon, glyph } from '../src/icons.js?v=e3e874ca';
+import { h, reducedMotion } from '../src/util.js?v=a72ee42f';
+import { icon, glyph } from '../src/icons.js?v=a72ee42f';
 
 export const still = (ctx) => reducedMotion() || ctx.revisit;
 export const wait = (ctx, ms) => (still(ctx) ? 0 : ms);

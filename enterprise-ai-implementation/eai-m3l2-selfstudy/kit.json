@@ -1,6 +1,6 @@
 {
   "$comment": "EAI M3 L2 self-study (Prompt Safety, Injection Awareness and Guardrails) on the shared self-study kit (_selfstudy-kit, README.md there). Built with the wawiwa-self-study skill, 21 Dec 2026. Look from the course's reference lesson EAI M2 L3 (CRS-03); bringLeave copied from EAI M3 L1 (candidates for the kit, LAY-38).",
-  "kit": "0.3.45",
+  "kit": "0.3.47",
   "profile": "eai",
   "id": "eai-m3l2-selfstudy",
   "scormId": "eai-m3l2-selfstudy",
