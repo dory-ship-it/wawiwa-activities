@@ -14,11 +14,11 @@
 // 74 high from 16, node columns 97.5 apart from 145, step boxes 84 x 42, events r 14, gateway 22.
 // Tracking (label): one matching interaction, by each label's one-character code (SCORM 1.2 matching:
 // "s.a,g.b,e.c"): kit 0.2.0 the FINAL places (two checks); mode "instant" each label's FIRST target.
-import { h, fmt, reducedMotion } from '../util.js?v=700462bc';
-import { glyph } from '../icons.js?v=700462bc';
-import { frame } from './stage.js?v=700462bc';
-import { dragDrop } from '../drag.js?v=700462bc';
-import { checkButton } from './decision.js?v=700462bc'; // (kit 0.2.0: Check is back, the two-check flow)
+import { h, fmt, reducedMotion } from '../util.js?v=e07da36e';
+import { glyph } from '../icons.js?v=e07da36e';
+import { frame } from './stage.js?v=e07da36e';
+import { dragDrop } from '../drag.js?v=e07da36e';
+import { checkButton } from './decision.js?v=e07da36e'; // (kit 0.2.0: Check is back, the two-check flow)
 
 const U = 1.28; // stage px per diagram unit
 const G = { W: 600, H: 254, PAD: 16, LANE: 74, HEAD: 96, X0: 145, PITCH: 97.5, STEP_W: 84, STEP_H: 42, R: 14, GATE: 22 };
@@ -278,6 +278,7 @@ function labelTask(ctx) {
       // (the feedback strip, a live region, says what to do)
       wrong.forEach((x) => unplace(x));
       zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
+      ctx.secondTry?.();
       sync();
       inTray()[0]?.focus({ preventScroll: true });
       return;

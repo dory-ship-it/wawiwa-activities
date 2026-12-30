@@ -7,9 +7,9 @@
 // Content: label, context, instruction, weeks, weekLabel ("Week {n}"), nextWeek, ask, tiles [{ id, kind, cadence, metric,
 // trend [numbers per week] | pending, good: 'down'|'up', alertFrom, alert, status }], right (tile id), feedback { <id> },
 // keyLine. No numbers are shown: the trend values only shape the lines.
-import { h } from '../src/util.js?v=700462bc';
-import { glyph } from '../src/icons.js?v=700462bc';
-import { layout } from '../src/templates/stage.js?v=700462bc';
+import { h } from '../src/util.js?v=e07da36e';
+import { glyph } from '../src/icons.js?v=e07da36e';
+import { layout } from '../src/templates/stage.js?v=e07da36e';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (name, attrs = {}) => { const e = document.createElementNS(NS, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); return e; };
@@ -40,7 +40,7 @@ export const kpiBoard = {
     // kit 0.3.5 frame (13 Dec 2026): the board is drawn on the ground (work 'ground'): the calm task heading, the work
     // top-anchored under the head, the feedback card attached to the board
     ctx.shell({ name: 'kpiBoard', work: 'ground', feedback: false,
-      head: { eyebrow: screen.label, icon: 'explore', eyebrowClass: 'w-key-label', context: screen.context || null },
+      head: { action: screen.context || null },
       body: h('div', { class: 'm-kb-wrap' },
         h('div', { class: 'm-kb-bar' }, weekNo, next, ask),
         h('div', { class: 'm-kb-tiles', role: 'group', 'aria-labelledby': 'w-instruction' }, tiles.map((x) => x.btn)),
@@ -71,7 +71,7 @@ export const kpiBoard = {
       picked = id; if (!ctx.revisit) ctx.flags.set('p', id); // (kept for a return visit)
       const right = id === screen.right;
       tiles.forEach(({ t, btn }) => { btn.disabled = true; btn.dataset.state = t.id === screen.right ? 'correct' : t.id === id ? 'wrong' : ''; btn.setAttribute('aria-pressed', String(t.id === id)); });
-      zones.setFeedback({ state: right ? 'correct' : 'wrong', text: screen.feedback[id] });
+      zones.setFeedback({ state: right ? 'correct' : 'wrong', ...(right ? {} : { verdict: ui.feedback.revealed }), text: screen.feedback[id] });
       key.hidden = false; ctx.complete(); ctx.unlockNext({ focus });
     }
     next.addEventListener('click', () => { week = Math.min(N, week + 1); paint(); if (week >= N) toAsk(true); });

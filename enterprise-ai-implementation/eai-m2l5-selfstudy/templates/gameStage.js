@@ -7,9 +7,9 @@
 // Content: label, instruction, hint, game { src, title, poster, files [] (every file of the export, for the SCORM
 // package) }, play (button text), store, feedback { done, started }, unlockOnPlay (student-agent review, 10 Dec 2026,
 // Noy approved: the game is not scored, so Next opens when the learner presses Play; the end message still says so).
-import { h } from '../src/util.js?v=700462bc';
-import { glyph, icon } from '../src/icons.js?v=700462bc';
-import { layout } from '../src/templates/stage.js?v=700462bc';
+import { h } from '../src/util.js?v=e07da36e';
+import { glyph, icon } from '../src/icons.js?v=e07da36e';
+import { layout } from '../src/templates/stage.js?v=e07da36e';
 
 export const gameStage = {
   scene: () => 'focus',
@@ -54,8 +54,7 @@ export const gameStage = {
     };
     window.addEventListener('message', onMsg);
     layout(ctx, 'gameStage',
-      h('div', { class: 'm-gs-wrap' }, box,
-        h('div', { class: 'm-gs-foot' }, h('p', { class: 'm-gs-label' }, icon('flag', { size: 20 }), h('span', {}, screen.label)), zones.instruction, h('div', { class: 'm-gs-band' }, zones.band))));
+      h('div', { class: 'm-gs-wrap' }, h('div', { class: 'w-focus-head m-gs-head' }, zones.instruction), box, h('div', { class: 'm-gs-foot' }, h('div', { class: 'm-gs-band' }, zones.band))));
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
     if (ctx.store.get(screen.store) != null && ctx.store.get(screen.store) !== '') { ended = true; done(false); }

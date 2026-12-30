@@ -7,10 +7,10 @@
 // placeholder, demo }, pattern { label, store, trackingId, options [] }, lines [{ label, store, trackingId, maxLength,
 // placeholder, demo }] (the memo's lines; the personal path's stretch adds a fourth), fields (every stored part with its
 // label, for the home-practice copy card), feedback { saved, empty }.
-import { h } from '../src/util.js?v=700462bc';
-import { glyph } from '../src/icons.js?v=700462bc';
-import { layout } from '../src/templates/stage.js?v=700462bc';
-import { scaleOf } from '../src/ghost.js?v=700462bc';
+import { h } from '../src/util.js?v=e07da36e';
+import { glyph } from '../src/icons.js?v=e07da36e';
+import { layout } from '../src/templates/stage.js?v=e07da36e';
+import { scaleOf } from '../src/ghost.js?v=e07da36e';
 
 export const memoPage = {
   scene: () => 'focus',
@@ -46,7 +46,7 @@ export const memoPage = {
     // kit 0.3.5 frame (13 Dec 2026): the memo page drawn on the ground (work 'ground'), "Show me how" in the head's tools,
     // the feedback card attached to the page beside Save
     ctx.shell({ name: 'memoPage', work: 'ground', feedback: false,
-      head: { eyebrow: screen.label, icon: 'write', eyebrowClass: 'w-key-label', context: screen.context || null, tools: g ? [g.button] : null },
+      head: { action: screen.context || null, tools: g ? [g.button] : null },
       body: h('div', { class: 'm-mp-wrap' }, page, h('div', { class: 'm-kt-bar' }, h('div', { class: 'm-kt-band' }, zones.band), save)) });
     zones.setHintVisible(false);
     let saved = false;

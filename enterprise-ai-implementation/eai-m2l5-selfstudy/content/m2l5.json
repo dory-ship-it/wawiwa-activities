@@ -89,7 +89,8 @@
           ]
         }
       ]
-    }
+    },
+    "ownTypesSeen": "Noy, 24 Dec 2026"
   },
   "ui": {
     "score": {
@@ -125,7 +126,7 @@
       "finishCheck": "Finish the check",
       "nextAnswer": "Next answer",
       "retake": "Retake now",
-      "backToCheck": "Back to the check",
+      "backToCheck": "Back to my result",
       "openHomework": "Open the home practice",
       "nextRound": "Next round",
       "nextStage": "Show the next stage",
@@ -596,7 +597,7 @@
     {
       "id": "ch5",
       "n": 4,
-      "title": "Before the room",
+      "title": "Before you meet the executives",
       "photo": {
         "src": "assets/img/ch5-before-the-room.jpg",
         "position": "60% 50%",
@@ -702,7 +703,7 @@
       "chapter": "ch1",
       "template": "moduleMap",
       "step": {
-        "verb": "Where you are",
+        "verb": "Map",
         "icon": "map"
       },
       "minutes": 1,
@@ -711,15 +712,8 @@
         "kind": "idea",
         "tip": "Open Lessons 3 and 4 to see what you bring. Today you put numbers on it."
       },
-      "eyebrow": "Where you are",
-      "instruction": "Your second self-study lesson",
-      "line": "Lesson 3 was self-study, Lesson 4 with the trainer, and today is self-study again.",
+      "instruction": "Today you put a value on your idea",
       "cue": false,
-      "ghost": {
-        "type": "tabs",
-        "target": "l3",
-        "delay": 1200
-      },
       "ground": {
         "kind": "dots"
       },
@@ -864,47 +858,58 @@
     {
       "id": "O4",
       "chapter": "ch1",
-      "template": "deliverable",
+      "template": "goals",
       "step": {
-        "verb": "What you make",
-        "icon": "goals"
+        "verb": "Read",
+        "icon": "learn"
       },
       "minutes": 1,
       "presentation": true,
       "coach": {
         "kind": "idea",
-        "tip": "You build one model and choose the card for one memo. Both go into one file."
+        "tip": "Open each point to see what you will be able to do."
       },
-      "label": "What you make",
-      "instruction": "Two things for the executive room",
-      "parts": [
+      "hint": "Open each point to see what you will be able to do.",
+      "instruction": "By the end of today you can",
+      "ghost": {
+        "type": "open",
+        "auto": true
+      },
+      "deliverable": {
+        "label": "You leave with",
+        "icon": "write",
+        "text": "You leave with a model and a memo. A number a CFO will sign, and a story a COO will repeat."
+      },
+      "goals": [
         {
-          "id": "number",
-          "icon": "coin",
-          "title": "A number a CFO will sign",
-          "text": "One ROI model, with the month it pays back."
+          "id": "case",
+          "label": "Hypothesis",
+          "text": "Say why AI pilots stall, and write an ROI hypothesis in four parts."
         },
         {
-          "id": "story",
-          "icon": "file-text",
-          "title": "A story a COO will repeat",
-          "text": "One memo, where the value is not in dollars."
+          "id": "kpi",
+          "label": "Three KPIs",
+          "text": "Choose three KPIs that survive a CFO review."
+        },
+        {
+          "id": "math",
+          "label": "The math",
+          "text": "Calculate the cost baseline and the break-even month."
+        },
+        {
+          "id": "range",
+          "label": "A range",
+          "text": "Show the worst case beside the base case, and answer the CFO's questions."
+        },
+        {
+          "id": "value",
+          "label": "Other value",
+          "text": "Make the case when the value is not in dollars."
         }
       ],
-      "foot": {
-        "icon": "folder",
-        "text": "Both go into your home practice."
-      },
       "ground": {
         "kind": "darkblur"
       },
-      "tracking": [],
-      "sources": [
-        "L5 deck slide 2 (\"a number a CFO will sign and a story a COO will repeat\")",
-        "L5 deck slide 13 (the hands-on output)",
-        "Capstone Brief V4 Artifact 4 and the Qualitative ROI Memo"
-      ],
-      "hint": "You build one model and choose the card for one memo. Both go into one file.",
       "photo": {
         "src": "assets/img/o4-deliverable.jpg",
         "position": "60% 50%",
@@ -912,7 +917,14 @@
         "alt": "",
         "place": "left-middle",
         "source": "Generated for this lesson (7 Dec 2026): FLUX.1 Krea-dev, prompt in assets/img/prompts/o4-deliverable.txt"
-      }
+      },
+      "tracking": [],
+      "sources": [
+        "L5 deck slide 2 (\"a number a CFO will sign and a story a COO will repeat\")",
+        "L5 deck slide 13 (the hands-on output)",
+        "Capstone Brief V4 Artifact 4 and the Qualitative ROI Memo",
+        "Uniformity round, 29 Dec 2026: the goals from the lesson's own screens (A2, A3, B1, B2a, C1, C2, D2b, E0, G1 to G3, H2)"
+      ]
     },
     {
       "id": "O5",
@@ -927,7 +939,6 @@
         "kind": "practice",
         "tip": "Take the top opportunity on your shortlist. You build its ROI model in this lesson."
       },
-      "eyebrow": "Before you start",
       "instruction": "Open your cards and your shortlist",
       "people": {
         "title": "Who you met",
@@ -1007,7 +1018,10 @@
         "L5 deck slide 13 (\"picks one Opportunity Card from their Lesson 3 set\")",
         "Booklet V4 Lesson 1 persona cards (the NorthRiver people)"
       ],
-      "hint": "Take the top opportunity on your shortlist. You build its ROI model in this lesson."
+      "hint": "Take the top opportunity on your shortlist. You build its ROI model in this lesson.",
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W2",
@@ -1056,7 +1070,7 @@
       "template": "categories",
       "presentation": true,
       "step": {
-        "verb": "Five causes",
+        "verb": "Read",
         "icon": "learn"
       },
       "minutes": 2,
@@ -1183,12 +1197,11 @@
         "Noy, 6 Dec 2026: sketch A, a wish that comes true, plain dark ground",
         "L5 deck slide 4 note (vague ROI is the number-one reason AI initiatives die in procurement) as the context line"
       ],
-      "action": "Click the four parts to write them on the note.",
+      "action": "Vague ROI is the top reason AI projects die in procurement. Click the four parts to write them on the note.",
       "addLabel": "Add",
       "ghost": {
         "auto": true
-      },
-      "context": "Vague ROI is the top reason AI projects die in procurement."
+      }
     },
     {
       "id": "A3",
@@ -1301,8 +1314,8 @@
       "template": "tools3",
       "presentation": true,
       "step": {
-        "verb": "Three KPIs",
-        "icon": "chart"
+        "verb": "Read",
+        "icon": "learn"
       },
       "minutes": 1,
       "coach": {
@@ -1431,7 +1444,10 @@
       "sources": [
         "L5 deck slide 5 and its note (\"faster ticket triage, lower CSAT: the guardrail catches it\"; \"One is too easy to game\")",
         "Noy, 6 Dec 2026: more life, a game; R25"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "B2",
@@ -1554,7 +1570,10 @@
       ],
       "styles": [
         "roomy-head"
-      ]
+      ],
+      "ghost": {
+        "auto": true
+      }
     },
     {
       "id": "W3",
@@ -1687,7 +1706,7 @@
         }
       },
       "readout": "Break-even:",
-      "taskLabel": "Try {i} of {n}",
+      "taskLabel": "Round {i} of {n}",
       "chart": {
         "save": "Savings",
         "invest": "Investment",
@@ -1850,7 +1869,10 @@
             "wrong": "The worst case halves the savings. It still pays back in month 3."
           }
         }
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "C3",
@@ -1901,7 +1923,10 @@
         "Built on Dor's runner (wawiwa-games/godot-runner, The Implementer's Path) with only the content swapped: wawiwa-games/godot-breakeven (Noy, 8 Dec 2026: reuse what exists)",
         "Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes: Next opens on Play, the game is not scored"
       ],
-      "unlockOnPlay": true
+      "unlockOnPlay": true,
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W4",
@@ -2333,7 +2358,6 @@
         "tip": "Categories say what counts. A pattern gives you the executive sentence."
       },
       "hint": "Categories say what counts. A pattern gives you the executive sentence.",
-      "label": "Key idea",
       "instruction": "Every executive sentence has four parts",
       "text": "Three patterns: risk, employee experience, optionality.",
       "styles": [
@@ -2394,8 +2418,7 @@
       "hint": "Find the pain now, what the solution does, the change, and the honest framing.",
       "instruction": "Mark the four parts of this sentence",
       "context": {
-        "lead": "The employee experience pattern, from the deck.",
-        "rest": "Mark each part with its marker."
+        "rest": "The employee experience pattern. Mark each part with its marker."
       },
       "penLabel": "Markers",
       "notesLabel": "Executive sentence · Employee experience",
@@ -2515,6 +2538,9 @@
             "value": "Best case $4M avoided; worst case still positive"
           }
         ]
+      },
+      "ghost": {
+        "auto": true
       }
     },
     {
@@ -2532,7 +2558,7 @@
         "tip": "Face the hardest questions in private, before the CFO asks them."
       },
       "hint": "Face the hardest questions in private, before the CFO asks them.",
-      "instruction": "Before the room",
+      "instruction": "Before you meet the executives",
       "label": "Defend it",
       "number": "5",
       "lead": "Face the hardest questions in private. The room becomes execution, not improv.",
@@ -2688,8 +2714,7 @@
       },
       "hint": "Sarah wants to see you have faced the worst case, not that you are sure.",
       "label": "The CFO room",
-      "context": "Your invoice case is on the table. Sarah has three questions.",
-      "instruction": "What do you answer?",
+      "instruction": "How do you answer Sarah?",
       "person": {
         "name": "Sarah Chen",
         "role": "CFO"
@@ -2862,7 +2887,10 @@
         "Replaces the plain E0 question (R25)",
         "Student-agent review, 10 Dec 2026 (Self-Study Standard/student-reviews/eai-m2l5-2026-12-10.md), Noy approved the fixes: the right answer is no longer always first and longest"
       ],
-      "askPrefix": "Sarah:"
+      "askPrefix": "Sarah:",
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "E2",
@@ -2879,7 +2907,6 @@
         "tip": "Read it as a 30-year skeptical CFO. What would you attack first?"
       },
       "hint": "Read it as a 30-year skeptical CFO. What would you attack first?",
-      "context": "An AI drafted this model of the invoice case. Be the skeptical CFO.",
       "instruction": "Click the three weakest lines to flag them",
       "flagLabel": "Weak line",
       "dragHelp": "flags",
@@ -2962,7 +2989,8 @@
       "sources": [
         "L5 deck slide 12 (the skeptical-CFO red team: the three weakest assumptions)",
         "Weak lines taught earlier: change management (slide 6, the film, C2), no break-even month (slide 4, B1), one number (slide 8, the film, C2, E0) (R8)"
-      ]
+      ],
+      "lead": "An AI drafted this model of the invoice case. Be the skeptical CFO."
     },
     {
       "id": "W6",
@@ -3014,7 +3042,7 @@
       "template": "roiBuilder",
       "part": "baseline",
       "step": {
-        "verb": "Baseline",
+        "verb": "Write",
         "icon": "write"
       },
       "minutes": 5,
@@ -3168,6 +3196,9 @@
             "five-fields"
           ]
         }
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -3176,8 +3207,8 @@
       "template": "roiBuilder",
       "part": "payback",
       "step": {
-        "verb": "Break-even",
-        "icon": "chart"
+        "verb": "Write",
+        "icon": "write"
       },
       "minutes": 6,
       "coach": {
@@ -3408,15 +3439,18 @@
           }
         }
       },
-      "baseScreen": "G1"
+      "baseScreen": "G1",
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "G3",
       "chapter": "ch6",
       "template": "kpiTiles",
       "step": {
-        "verb": "Your KPIs",
-        "icon": "label"
+        "verb": "Write",
+        "icon": "write"
       },
       "minutes": 3,
       "hint": "One you check weekly, one you report quarterly, one that catches harm.",
@@ -3607,6 +3641,9 @@
             }
           ]
         }
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -3658,8 +3695,8 @@
       "chapter": "ch7",
       "template": "memoPage",
       "step": {
-        "verb": "Your memo",
-        "icon": "sketch"
+        "verb": "Write",
+        "icon": "write"
       },
       "minutes": 7,
       "hint": "A different opportunity, where the value is not in dollars. Adapt the numbers, hold the structure.",
@@ -3915,6 +3952,9 @@
             }
           ]
         }
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -3922,8 +3962,8 @@
       "chapter": "ch7",
       "template": "promptRun",
       "step": {
-        "verb": "Red-team",
-        "icon": "coach"
+        "verb": "Write",
+        "icon": "write"
       },
       "minutes": 6,
       "coach": {
@@ -4176,7 +4216,7 @@
       "chapter": "ch7",
       "template": "handoff",
       "step": {
-        "verb": "Home practice",
+        "verb": "Homework",
         "icon": "explore"
       },
       "minutes": 2,
@@ -4186,7 +4226,6 @@
       },
       "hint": "Paste your numbers, finish the memo, run the red team, then save the PDF.",
       "instruction": "Open your home practice and paste your work",
-      "eyebrow": "Home practice",
       "chip": "Before Lesson 6",
       "handoff": {
         "href": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/m2l5-homework-roi/",
@@ -4237,8 +4276,8 @@
       "statement": true,
       "presentation": true,
       "step": {
-        "verb": "Next lesson",
-        "icon": "goals"
+        "verb": "Read",
+        "icon": "learn"
       },
       "minutes": 1,
       "coach": {
@@ -4266,6 +4305,9 @@
         "L5 deck slide 14 (\"The math is the credibility floor. The story is the credibility ceiling.\" and the bridge to L6)",
         "L6 deck slide 10 (the ten slides)",
         "Walk, 10 Dec 2026: the lesson never finished (no final check); F4 now finishes it, as M2 L3's bridge does"
+      ],
+      "styles": [
+        "close-line"
       ]
     },
     {

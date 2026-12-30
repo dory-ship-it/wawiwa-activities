@@ -5,9 +5,9 @@
 // one does" opens each column's case line under a short rule. Presentation; not tracked.
 // Content (as keyParts): label, instruction, parts [{ id, title, text, case }], caseToggle, caseLabel; parts[i].draw
 // names the drawing ('chain' | 'fish' | 'bars').
-import { h } from '../src/util.js?v=700462bc';
-import { glyph } from '../src/icons.js?v=700462bc';
-import { layout } from '../src/templates/stage.js?v=700462bc';
+import { h } from '../src/util.js?v=e07da36e';
+import { glyph } from '../src/icons.js?v=e07da36e';
+import { layout } from '../src/templates/stage.js?v=e07da36e';
 
 const NS = 'http://www.w3.org/2000/svg';
 // round 3 (25 Nov 2026, Noy: "F0 should show the three graphics; if the Fishbone changed, change it here too"): each
@@ -70,7 +70,7 @@ export const tools3 = {
       cases.forEach((c) => { c.hidden = !on; });
     });
     layout(ctx, 'tools3',
-      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction),
+      h('div', { class: 'w-focus-head' }, zones.instruction),
       h('div', { class: 'm-t3-wrap' }, h('div', { class: 'm-t3' }, cols), screen.caseToggle ? h('div', { class: 'm-t3-foot' }, toggle) : null));
     zones.setHintVisible(false);
     return { unmount() {} };

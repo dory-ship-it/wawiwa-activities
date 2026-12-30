@@ -7,9 +7,9 @@
 // Not tracked. Content: label, context, instruction, counter ("{n} of {total} turned"), cards [{ id, title, line, photo
 // { src, position }, kind: 'text'|'chart'|'drawing'|'voice', bars [{ label, value, show }], drawing { before, after },
 // voice { who, audio, words } }], keyLine.
-import { h, reducedMotion } from '../src/util.js?v=700462bc';
-import { glyph } from '../src/icons.js?v=700462bc';
-import { layout, arrowNav } from '../src/templates/stage.js?v=700462bc';
+import { h, reducedMotion } from '../src/util.js?v=e07da36e';
+import { glyph } from '../src/icons.js?v=e07da36e';
+import { layout, arrowNav } from '../src/templates/stage.js?v=e07da36e';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (name, attrs = {}) => { const e = document.createElementNS(NS, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v)); return e; };
@@ -77,8 +77,7 @@ export const valueCards = {
     const grid = h('div', { class: 'm-vc-grid', dataset: { still: String(still) } }, cards);
     arrowNav(grid, { selector: '.m-vc-flip' });
     layout(ctx, 'valueCards',
-      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('explore', { size: 23.04 }), h('span', {}, screen.label)),
-        screen.context ? h('p', { class: 'm-context-line m-context-dark' }, screen.context) : null, h('div', { class: 'm-vc-head' }, zones.instruction, counter)),
+      h('div', { class: 'w-focus-head' }, h('div', { class: 'm-vc-head' }, zones.instruction, counter), screen.context ? h('p', { class: 'w-head-action' }, screen.context) : null),
       h('div', { class: 'm-vc-wrap' }, grid, key), audio);
     zones.setHintVisible(false);
     paint();
