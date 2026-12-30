@@ -9,7 +9,7 @@ Written by tools/lesson-card.mjs (2026-12-29); the next lesson reads this card i
   - O1 title: LinkedIn Ads
   - O2 moduleMap: Today you draft your LinkedIn campaign
   - O3 thirdDraft: Your third campaign is still empty
-  - O4 goals: What you can do by the end of today
+  - O4 goals: By the end of today you can
 - **Worth the price** (photo w1.jpg)
   - W1 opener: Worth the price
   - V1 video: Watch: How LinkedIn knows your job [scored 2]

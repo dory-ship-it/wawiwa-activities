@@ -778,15 +778,14 @@
         "verb": "Read"
       },
       "presentation": true,
-      "eyebrow": "What you leave with",
-      "instruction": "What you can do by the end of today",
+      "instruction": "By the end of today you can",
       "ground": {
         "kind": "dots"
       },
       "deliverable": {
-        "label": "You leave with",
+        "label": "Your draft",
         "icon": "write",
-        "text": "A LinkedIn campaign draft for your own business: one audience, two ads, a budget and a conversion. Nothing is launched."
+        "text": "You leave with a LinkedIn campaign draft for your own business: one audience, two ads, a budget and a conversion. Nothing is launched."
       },
       "goals": [
         {
