@@ -50,7 +50,7 @@ export function resolveLink(content, href) {
   return content.links?.[href.slice(7)] ?? null;
 }
 
-// kit 0.3.37: the open lesson of the module map starts with its status, written by the kit and never by hand: "Done",
+// kit 0.3.37: the status of a station of the module map, said to a screen reader by the kit (0.3.46: no longer written in the open line): "Done",
 // "Today", "Next" (the first station after today) or "Later" (the ones after it). A text that already starts with one of
 // these words and ":", "." or "," loses it, so it is not said twice ("Today you choose..." has no such mark and stays).
 // The words: ui.moduleMap.words { done, next, later } and ui.moduleMap.today; English when the ui has none.
