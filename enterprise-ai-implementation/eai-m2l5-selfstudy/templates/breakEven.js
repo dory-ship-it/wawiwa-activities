@@ -7,10 +7,10 @@
 // Content: label, context, instruction, invest, savingsYear, months, sliders { share { label, min, max, step, value },
 // build { label, min, max, value, unit, unitOne } }, readout, chart { save, invest, month, mark, alt }, tasks [{ text,
 // share, build, done }], taskLabel ("Try {i} of {n}"), keyLine.
-import { h } from '../src/util.js?v=523ede43';
-import { glyph } from '../src/icons.js?v=523ede43';
-import { layout } from '../src/templates/stage.js?v=523ede43';
-import { roiChart, money } from './roiChart.js?v=523ede43';
+import { h } from '../src/util.js?v=69cce039';
+import { glyph } from '../src/icons.js?v=69cce039';
+import { layout } from '../src/templates/stage.js?v=69cce039';
+import { roiChart, money } from './roiChart.js?v=69cce039';
 
 export const breakEven = {
   scene: () => 'focus',
@@ -34,12 +34,12 @@ export const breakEven = {
     const taskNo = h('p', { class: 'm-be-taskno' });
     const taskText = h('h2', { class: 'm-be-task', tabindex: '-1' });
     const key = h('p', { class: 'm-be-key', hidden: true }, screen.keyLine);
-    const panel = h('section', { class: 'm-be-panel' }, taskNo, taskText, share.row, build.row, readout, zones.band, key);
+    const panel = h('section', { class: 'm-be-panel' }, taskNo, taskText, share.row, build.row, readout, key, zones.band);
 
     // kit 0.3.5 frame (13 Dec 2026): the chart and the panel in the body region under the shared head; the feedback card
     // stays attached to its panel (INT-19)
     ctx.shell({ name: 'breakEven', feedback: false,
-      head: { eyebrow: screen.label, icon: 'explore', eyebrowClass: 'w-key-label', context: screen.context || null },
+      head: { action: screen.context || null },
       body: h('div', { class: 'm-be-wrap' }, h('figure', { class: 'w-glass m-be-chart' }, chart.svg), panel) });
     zones.setHintVisible(false);
 

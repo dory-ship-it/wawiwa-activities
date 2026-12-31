@@ -3,12 +3,12 @@
 // choice, not tracked, not scored. With reduced motion both lanes show finished at once.
 // Content: slow, fast { title, sub, unit, count, values [], done (fast only), lines [] }, choose (the button on each lane), right
 // ('slow' | 'fast'), replies { right, wrong }, keyLine, needLabel. Look: lesson.css, m5-tr.
-import { h, reducedMotion } from '../src/util.js?v=bcdbe650';
-import { spot } from './hand.js?v=bcdbe650';
+import { h, reducedMotion } from '../src/util.js?v=98a0c775';
+import { spot } from './hand.js?v=98a0c775';
 
 export const twoRoutes = {
   mount(ctx) {
-    const { screen, ui } = ctx;
+    const { screen, ui, zones } = ctx;
     const timers = [], at = (ms, fn) => timers.push(setTimeout(fn, ms));
     const lane = (kind) => {
       const x = screen[kind];
@@ -20,13 +20,13 @@ export const twoRoutes = {
       return { kind, cals, go, el };
     };
     const lanes = [lane('slow'), lane('fast')];
-    const reply = h('p', { class: 'm5-tr-reply' }), key = h('p', { class: 'm8-key', dataset: { on: 'false' } }, screen.keyLine);
-    const foot = h('div', { class: 'm5-tr-foot', 'aria-live': 'polite' }, reply, key);
+    const key = h('p', { class: 'm8-key', dataset: { on: 'false' } }, screen.keyLine);
+    const foot = h('div', { class: 'm5-tr-foot' }, h('div', { class: 'm5-tr-fb' }, zones.band), key);
     const flip = (c) => { c.dataset.on = 'true'; };
     function end(kind, live) {
       lanes.forEach((l) => { l.cals.forEach(flip); l.el.dataset.done = 'true'; });
       const ok = kind === screen.right;
-      reply.textContent = ok ? screen.replies.right : screen.replies.wrong; reply.dataset.tone = ok ? 'ok' : 'no'; key.dataset.on = 'true';
+      zones.setFeedback(ok ? { state: 'correct', text: screen.replies.right } : { state: 'wrong', verdict: ui.feedback.revealed, text: screen.replies.wrong }); key.dataset.on = 'true';
       lanes.forEach((l) => { l.el.dataset.tone = l.kind === kind ? (ok ? 'ok' : 'no') : ''; });
       if (live) ctx.complete();
       ctx.unlockNext({ focus: live });
@@ -38,7 +38,7 @@ export const twoRoutes = {
       lanes.forEach((l) => { l.cals.forEach((c, i) => at(350 + i * 550, () => flip(c))); at(350 + l.cals.length * 550, () => { l.el.dataset.done = 'true'; }); });
       at(700 + most * 550, () => end(kind, true));
     }
-    const g = !ctx.revisit ? ctx.ghost({ type: 'race', steps: () => lanes.map((l) => spot(l.go, 0.6, 0.6)) }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'race', steps: () => lanes.map((l) => spot(l.go, 0.6, 0.6)) }) : null;
     ctx.shell({ name: 'twoRoutes', head: { action: screen.lead || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm5-tr', dataset: { interaction: '' } }, lanes.map((l) => l.el), foot)], feedback: false });
     ctx.zones.setHintVisible?.(false);
     if (ctx.revisit) { lanes.forEach((l) => { l.go.hidden = true; }); end(screen.right, false); } else ctx.need(screen.needLabel || ui.footer.need?.default);

@@ -27,12 +27,17 @@
 //     seen      (older) true: only after 8 s without input
 //     button    the "Show me" text button (the template places it next to its instruction)
 // Timing: in ~150 ms, then per step a 450 ms move, a tap with a ripple, a short hold; out by 3 s.
-// Any pointer or key input stops it at once. prefers-reduced-motion: no motion, a static hand and
-// arrow at the first target for 3 s.
-import { h, reducedMotion } from './util.js?v=392c9d6e';
-import { glyph } from './icons.js?v=392c9d6e';
+// Any pointer or key input stops it at once.
+// kit 0.3.43 (the uniformity report, 29 Dec 2026):
+//   - the hand never ends on an answer: when its last step points at (sweep), or presses, one of a group of answers that is
+//     right, or any of them on a choice screen, it makes a pass over the whole group instead and ends just under it (safeEnd). A lesson's own
+//     template that shows a group of answers uses groupSteps(el): from over the first to under the last.
+//   - prefers-reduced-motion: no hand at all (it stood still on an answer or on the logo); "Show me how" then opens one line
+//     of text (screen.ghost.how, or ui.ghost.how by type; no words: no button).
+import { h, reducedMotion } from './util.js?v=74812668';
+import { glyph } from './icons.js?v=74812668';
 
-const SETTLE = 600, IDLE = 8000, STATIC = 3000;
+const SETTLE = 600, IDLE = 8000;
 const MOVE = 450, TAP = 140, HOLD = 260, IN = 150, OUT = 200;
 const HAND = 58.88; // 4.6cqw
 const TIP = { x: 26, y: 7.4 }; // the fingertip inside the hand (stage px)
@@ -43,6 +48,42 @@ export function stopGhost() { if (active) active.stop(); }
 
 // the stage's scale at an element (window px per stage px)
 export const scaleOf = (el) => { const st = el.closest('.w-stage'); return st ? st.getBoundingClientRect().width / st.offsetWidth || 1 : 1; };
+
+// the words of the right answers in a screen's content (options with correct true), to know them on the screen
+export function rightWords(screen) {
+  const out = new Set();
+  const walk = (x) => {
+    if (Array.isArray(x)) { x.forEach(walk); return; }
+    if (!x || typeof x !== 'object') return;
+    if (x.correct === true) ['text', 'label', 'title', 'name'].forEach((k) => { if (typeof x[k] === 'string' && x[k].trim()) out.add(x[k].trim()); });
+    Object.values(x).forEach(walk);
+  };
+  walk(screen);
+  return [...out];
+}
+
+// one answer of a group: a thing to press with at least one more of its kind beside it. Returns { el, all } or null
+const PRESS = 'button, [role="radio"], [role="checkbox"], [role="option"], [aria-pressed]';
+function groupOf(el) {
+  const one = el?.closest?.(PRESS);
+  if (!one || one.closest('.w-footer, .w-bar, .w-head, .w-coach-panel')) return null;
+  const kind = (x) => x.className && x.classList[0];
+  for (let p = one.parentElement, i = 0; p && i < 4 && !p.matches('.w-main, .w-stage'); p = p.parentElement, i++) {
+    const all = [...p.querySelectorAll(PRESS)].filter((x) => x.getClientRects().length && kind(x) === kind(one));
+    if (all.length > 1) return { el: one, all };
+  }
+  return null;
+}
+const boxOf = (els) => { const rs = els.map((e) => e.getBoundingClientRect()); return { l: Math.min(...rs.map((r) => r.left)), r: Math.max(...rs.map((r) => r.right)), t: Math.min(...rs.map((r) => r.top)), b: Math.max(...rs.map((r) => r.bottom)) }; };
+
+// a pass over a group of answers that points at none: from just over the first to just under the last (box: the element
+// that holds them, or a list of the answers)
+export function groupSteps(box) {
+  const els = [].concat(box).filter((e) => e && e.isConnected);
+  if (!els.length) return [];
+  const at = (side) => () => { const b = boxOf(els), k = scaleOf(els[0]); return { x: b.r - GAP_INSET, y: side ? b.b + 18 * k : b.t - 14 * k }; };
+  return [{ point: at(0), from: 'above', sweep: true, hold: 60 }, { point: at(1), sweep: true, slow: true, hold: 1100 }];
+}
 
 const OPTION = '.w-opt';
 const GAP_INSET = 48; // window px from the options' right edge (stacked options)
@@ -112,8 +153,9 @@ export function targetSteps(scope, target) {
 // delay: ms before the first play on arrival (FX6: O2 waits for its build-up)
 // kit 0.2.0: auto false (from the engine: not the first screen of its type in the lesson) = no play on arrival and
 // no idle timer; "Show me how" is shown from the start and plays the demo on demand.
-export function createGhost(stage, { ui, steps, restore = null, seen = false, auto = true, chip = null, onPlay = () => {}, delay = null, pointOnly = false }) {
-  let timer = null, played = false, cancelled = false;
+export function createGhost(stage, { ui, steps, restore = null, seen = false, auto = true, chip = null, onPlay = () => {}, delay = null, pointOnly = false, how = null, choice = false, rights = [] }) {
+  let timer = null, played = false, cancelled = false, mine = null;
+  if (reducedMotion()) return textOnly(ui, how);
   const button = h('button', { class: 'w-showme', type: 'button', hidden: auto, dataset: { action: 'showMe' } }, glyph('g-hand', { size: 24.32 }), h('span', {}, ui.buttons.showMe));
   const reveal = () => { if (!cancelled) button.hidden = false; };
   // the click that presses "Show me" also stops a running demo first (pointerdown), then replays
@@ -130,7 +172,7 @@ export function createGhost(stage, { ui, steps, restore = null, seen = false, au
     document.removeEventListener('keydown', idleReset, true);
     onPlay();
     stopGhost();
-    active = run(stage, steps(), restore, chip, pointOnly);
+    active = mine = run(stage, steps(), restore, chip, pointOnly, { choice, rights });
   }
   if (!auto) {
     // kit 0.2.0: not the first screen of its type: "Show me how" only, on demand (no play on arrival, no idle timer)
@@ -146,6 +188,8 @@ export function createGhost(stage, { ui, steps, restore = null, seen = false, au
     button,
     play,
     reveal,
+    // the hand is on the screen, or on its way (the coach waits for it)
+    busy: () => !cancelled && ((auto && !seen && !played) || (!!mine && active === mine)),
     cancel() {
       cancelled = true;
       clear();
@@ -153,6 +197,20 @@ export function createGhost(stage, { ui, steps, restore = null, seen = false, au
       document.removeEventListener('keydown', idleReset, true);
     },
   };
+}
+
+// kit 0.3.43, prefers-reduced-motion: no hand; the button opens the same help as one line of text, closed by the next
+// press or key
+function textOnly(ui, how) {
+  const line = h('span', { class: 'w-showme-text', role: 'status' });
+  const open = (on) => { line.textContent = on ? how : ''; line.dataset.on = String(on); };
+  const button = h('button', { class: 'w-showme', type: 'button', dataset: { action: 'showMe', text: how ? 'true' : 'none' } }, glyph('g-hand', { size: 24.32 }), h('span', {}, ui.buttons.showMe), line);
+  const away = (e) => { if (!button.contains(e.target)) open(false); };
+  if (how) {
+    button.addEventListener('click', () => open(line.dataset.on !== 'true'));
+    document.addEventListener('pointerdown', away, true);
+  }
+  return { button, play() {}, reveal() {}, busy: () => false, cancel() { document.removeEventListener('pointerdown', away, true); } };
 }
 
 // the demo types into a field, one character at a time (never announced: only the value is shown)
@@ -166,11 +224,29 @@ async function typeInto(el, text, stopped) {
   }
 }
 
+// the hand's last stop is never an answer (see the head of this file).
+// A press that shows the move (a step with its own tap, a drag) stays as it is unless it lands on a right answer.
+function safeEnd(steps, choice, rights) {
+  const last = steps[steps.length - 1];
+  if (!last || last.carry || last.type || steps.some((s) => s.carry)) return steps;
+  const spot = (s) => { const p = s.point && s.point(); if (p) return p; const r = s.el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+  const g = groupOf(last.el || document.elementFromPoint(spot(last).x, spot(last).y));
+  if (!g) return steps;
+  const words = (g.el.getAttribute('aria-label') || '') + ' ' + g.el.textContent;
+  const right = rights.some((w) => words.includes(w));
+  if (!right && !last.sweep && !choice) return steps;
+  if (right && last.tap && !choice) return steps; // (a press that opens something shows the way, it answers nothing)
+  // not that answer and then on: a pass over the whole group, so none of them is singled out
+  const inGroup = (s) => { const e = s.el || document.elementFromPoint(spot(s).x, spot(s).y); return !!e && g.all.some((x) => x.contains(e) || e.contains(x)); };
+  const n = steps.findIndex(inGroup);
+  return [...steps.slice(0, Math.max(0, n)), ...groupSteps(g.all)];
+}
+
 // One run of the demo. Returns { stop }.
-function run(stage, list, restore, chipOf, pointOnly = false) {
+function run(stage, list, restore, chipOf, pointOnly = false, { choice = false, rights = [] } = {}) {
   let acted = false;
   const chip = typeof chipOf === 'function' ? chipOf() : chipOf; // (a function: the chip of the moment, S07)
-  const targets = list.filter((s) => (s.el && s.el.isConnected) || (s.point && s.point()));
+  const targets = safeEnd(list.filter((s) => (s.el && s.el.isConnected) || (s.point && s.point())), choice, rights);
   const ripple = h('span', { class: 'w-ghost-ripple' });
   // the chip shows only once the hand has reached its last step (QA1: travelling with the hand, it
   // covered the options' text on the way)
@@ -204,15 +280,6 @@ function run(stage, list, restore, chipOf, pointOnly = false) {
   };
   const place = (p) => `translate(${p.x - TIP.x}px, ${p.y - TIP.y}px)`;
   stage.append(hand);
-
-  if (reducedMotion()) {
-    hand.classList.add('w-ghost-static');
-    if (chipEl) chipEl.style.opacity = '1';
-    hand.append(glyph('g-arrow', { size: 28.16, className: 'w-ghost-arrow' }));
-    hand.style.transform = place(at(targets[0]));
-    setTimeout(stop, STATIC);
-    return me;
-  }
 
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const anim = (el, frames, opts) => { const a = el.animate(frames, { fill: 'forwards', ...opts }); anims.push(a); return a.finished.catch(() => {}); };

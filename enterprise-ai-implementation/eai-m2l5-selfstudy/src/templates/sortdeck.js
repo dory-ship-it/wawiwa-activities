@@ -10,7 +10,7 @@
 // a placed card is plain (no mark, no tag) and can be picked up again and moved to another pile. Check stays locked
 // until every card is placed ("Place every card to continue"). The first Check: the right cards stay (teal, their
 // tag, locked), the wrong ones go back to the deck, WITHOUT showing where they belong ("Not quite. Try again." and
-// ui.feedback.wrongBack; kit 0.2.3, Noy 30 Nov 2026: before, they turned red in their piles and had to be moved by
+// the card's own hint, or ui.feedback.wrongBack; kit 0.2.3, Noy 30 Nov 2026: before, they turned red in their piles and had to be moved by
 // hand); Check locks until they are placed again. The second Check: every card goes to its right pile
 // Check sits at the bottom, centred under the piles, between Previous and Next (kit 0.2.3, Noy: "at the bottom, in
 // the middle, under the categories").
@@ -22,11 +22,11 @@
 // screen.mode "instant" (0.1.0's behaviour, kept for older lessons; tools/check.mjs warns): every drop judged at once,
 // a wrong drop red for a moment and back to the deck with its line, a card wrong twice moved to its right pile;
 // tracking: each card's FIRST pile, one retry with the final piles when any first drop was wrong.
-import { h, fmt, reducedMotion } from '../util.js?v=523ede43';
-import { glyph, icon } from '../icons.js?v=523ede43';
-import { frame } from './stage.js?v=523ede43';
-import { dragDrop } from '../drag.js?v=523ede43';
-import { checkButton } from './decision.js?v=523ede43';
+import { h, fmt, reducedMotion } from '../util.js?v=69cce039';
+import { glyph, icon } from '../icons.js?v=69cce039';
+import { frame } from './stage.js?v=69cce039';
+import { dragDrop } from '../drag.js?v=69cce039';
+import { checkButton } from './decision.js?v=69cce039';
 
 const keyOf = (c) => String(c.id ?? c.n);
 const WRONG_MS = 750;
@@ -141,7 +141,7 @@ export const sortDeck = {
       const verdict = probe.querySelector('.w-band-verdict'), line = probe.querySelector('.w-band-text');
       let hMax = 0;
       if (verdict && line) {
-        const lines = [...cards.flatMap((c) => Object.values(c.feedback || {}).map((t) => [ui.feedback.revealedPlaces, t])), [ui.feedback.tryAgain, ui.feedback.wrongBack], ['', ui.feedback.allPlaced]];
+        const lines = [...cards.flatMap((c) => Object.values(c.feedback || {}).map((t) => [ui.feedback.revealedPlaces, t])), ...cards.filter((c) => c.hint).map((c) => [ui.feedback.tryAgain, c.hint]), [ui.feedback.tryAgain, ui.feedback.wrongBack], ['', ui.feedback.allPlaced]];
         for (const [head, t] of lines) {
           verdict.textContent = (head || '') + ' ';
           line.textContent = t || '';
@@ -197,7 +197,7 @@ export const sortDeck = {
       const r = colRow.parentElement;
       if (!r) return;
       const over = () => r.scrollHeight > r.clientHeight + 1 || colRow.offsetTop + colRow.offsetHeight > r.clientHeight + 1;
-      cols.forEach((x) => { delete x.el.dataset.dense; delete x.el.dataset.tight; delete x.el.dataset.packed; });
+      cols.forEach((x) => { delete x.el.dataset.dense; delete x.el.dataset.tight; delete x.el.dataset.packed; delete x.el.dataset.bare; delete x.el.dataset.clip; });
       deck.style.minHeight = deckMin;
       // (kit 0.3.4) the feedback card's kept place, also once the deck is empty (as 0.2.10: the piles do not move when
       // the last card goes down, nor when the Check fills the place)
@@ -214,6 +214,10 @@ export const sortDeck = {
       // kit 0.3.12 (DM M4 L1 A2: ten cards, five in one pile, ran 36 to 68 px into the nav row): still too tall, the piles'
       // heads get compact (base.css) so every card keeps its line
       if (over()) cols.forEach((x) => { x.el.dataset.packed = 'true'; });
+      // kit 0.3.36 (DM M6 L2): the example line under a pile's name stays, smaller; it goes only when nothing else is left to give
+      if (over()) cols.forEach((x) => { x.el.dataset.bare = 'true'; });
+      // kit 0.3.43: a card's text is cut to one line only when nothing else is left (it was the first thing to go)
+      if (over()) cols.forEach((x) => { x.el.dataset.clip = 'true'; });
     }
 
     function show() {
@@ -236,6 +240,10 @@ export const sortDeck = {
     }
 
     /* ---- two checks (the default) ---- */
+    // kit 0.3.36 (EAI M3 L2 E4, 27 Dec 2026: "I tried again with no clue"): after the first Check the strip says why the card on
+    // top came back, changing with the card: its own "hint". Never feedback.wrong: in most lessons that line names the right
+    // pile, and it waits for the last Check. A card with no hint keeps the old line (ui.feedback.wrongBack)
+    const sayHint = () => zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: (qi < queue.length && cur().hint) || ui.feedback.wrongBack });
     const allPlaced = () => cards.every((c) => keyOf(c) in at);
     function sync() {
       if (!check) return;
@@ -252,6 +260,7 @@ export const sortDeck = {
       at[keyOf(c)] = colId;
       put(c, colId, 'pending');
       show();
+      if (checks === 1 && cards.some((x) => x.hint)) sayHint();
       sync();
       if (qi < queue.length) card.focus({ preventScroll: true });
       else if (check && !check.disabled) check.focus({ preventScroll: true });
@@ -272,7 +281,8 @@ export const sortDeck = {
         show();
         fitColumns();
         sync();
-        zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
+        sayHint();
+        ctx.secondTry?.();
         card.focus({ preventScroll: true });
         return;
       }

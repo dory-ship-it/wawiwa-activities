@@ -1,0 +1,211 @@
+{
+  "id": "m6l1-podcast",
+  "duration": 142.769,
+  "title": "The call at 02:14",
+  "speakers": {
+    "A": "Julia · Host",
+    "B": "Victor · Guest"
+  },
+  "modes": [
+    {
+      "t": 0,
+      "mode": "big"
+    },
+    {
+      "t": 51.29,
+      "mode": "corner"
+    },
+    {
+      "t": 129.91,
+      "mode": "big"
+    }
+  ],
+  "points": [
+    {
+      "n": 1,
+      "name": "Whose account is it?",
+      "text": "An agent needs its own identity.",
+      "icon": "m6l1-podcast-icons/obs-1.svg",
+      "t": 52.49,
+      "end": 73.36
+    },
+    {
+      "n": 2,
+      "name": "When someone leaves",
+      "text": "Their agents’ access closes too.",
+      "icon": "m6l1-podcast-icons/obs-2.svg",
+      "t": 80.45,
+      "end": 85.29
+    },
+    {
+      "n": 3,
+      "name": "Not against innovation",
+      "text": "They answer for tomorrow morning.",
+      "icon": "m6l1-podcast-icons/obs-3.svg",
+      "t": 95.82,
+      "end": 102.946
+    },
+    {
+      "n": 4,
+      "name": "Feeling safe is not control",
+      "text": "70% feel safe. 15% have an automatic stop. Gartner, November 16, 2026.",
+      "icon": "m6l1-podcast-icons/obs-4.svg",
+      "t": 105.9,
+      "end": 115.452
+    },
+    {
+      "n": 5,
+      "name": "Come as a partner",
+      "text": "Say what happens when it goes wrong.",
+      "icon": "m6l1-podcast-icons/obs-5.svg",
+      "t": 121.84,
+      "end": 130.211
+    }
+  ],
+  "items": [
+    {
+      "t": 6.6,
+      "end": 20.686,
+      "voice": "A",
+      "speaker": "Julia",
+      "text": "Hi everyone, and welcome back! I'm Julia, and with me today is Victor. Victor is a security lead. He checks AI systems before they go live, and when something breaks at night, it's his phone that rings. Hi, Victor!",
+      "obs": 0
+    },
+    {
+      "t": 21.008,
+      "end": 23.853,
+      "voice": "B",
+      "speaker": "Victor",
+      "text": "Hi, Julia. Good to be here. And awake.",
+      "obs": 0
+    },
+    {
+      "t": 25.06,
+      "end": 28.474,
+      "voice": "A",
+      "speaker": "Julia",
+      "text": "So let's start there. What's the call you still remember?",
+      "obs": 0
+    },
+    {
+      "t": 28.849,
+      "end": 42.031,
+      "voice": "B",
+      "speaker": "Victor",
+      "text": "My phone rang at fourteen minutes past two. Somebody had just been given administrator access, and nobody on my team had done it. So I opened the log, and there was one line, with one name on it. Anna's.",
+      "obs": 0
+    },
+    {
+      "t": 42.471,
+      "end": 44.372,
+      "voice": "A",
+      "speaker": "Julia",
+      "text": "Okay, so you call Anna.",
+      "obs": 0
+    },
+    {
+      "t": 44.691,
+      "end": 57.578,
+      "voice": "B",
+      "speaker": "Victor",
+      "text": "I called Anna, and I woke her up. She'd been asleep for hours. It was her agent. She'd built it to handle access requests, and it was running on her account, so in the log the two of them looked exactly the same.",
+      "obs": 1
+    },
+    {
+      "t": 57.916,
+      "end": 61.031,
+      "voice": "A",
+      "speaker": "Julia",
+      "text": "Wait, so you couldn't tell a person from an agent?",
+      "obs": 1
+    },
+    {
+      "t": 61.348,
+      "end": 73.112,
+      "voice": "B",
+      "speaker": "Victor",
+      "text": "No, and that's what kept me up afterwards. If the agent has its own identity, I can see that it was the agent, I know who it belongs to, and I can switch it off without locking Anna out of her own job.",
+      "obs": 1
+    },
+    {
+      "t": 73.466,
+      "end": 75.344,
+      "voice": "A",
+      "speaker": "Julia",
+      "text": "And what if Anna leaves the company?",
+      "obs": 0
+    },
+    {
+      "t": 75.705,
+      "end": 85.056,
+      "voice": "B",
+      "speaker": "Victor",
+      "text": "Then her agent stays behind, still running, and nobody remembers it's there. So when a person leaves, somebody has to close their agents' access as well.",
+      "obs": 2
+    },
+    {
+      "t": 85.399,
+      "end": 91.215,
+      "voice": "A",
+      "speaker": "Julia",
+      "text": "I have to push back a little, though. People hear this and think, here comes IT to say no again.",
+      "obs": 0
+    },
+    {
+      "t": 92.25,
+      "end": 99.545,
+      "voice": "B",
+      "speaker": "Victor",
+      "text": "I hear that a lot. But I'm not against any of it. I'm the one who has to make sure payroll works tomorrow morning, that's all.",
+      "obs": 3
+    },
+    {
+      "t": 99.868,
+      "end": 102.708,
+      "voice": "A",
+      "speaker": "Julia",
+      "text": "And do most companies feel they have this under control?",
+      "obs": 3
+    },
+    {
+      "t": 103.046,
+      "end": 115.175,
+      "voice": "B",
+      "speaker": "Victor",
+      "text": "They do feel that way, which is the funny part. Most of the people who run these systems say their agents are safe. But when you ask who has something that stops an agent automatically, very few hands go up.",
+      "obs": 4
+    },
+    {
+      "t": 115.552,
+      "end": 119.33,
+      "voice": "A",
+      "speaker": "Julia",
+      "text": "So if I'm the one bringing you an agent, what do you want to hear from me?",
+      "obs": 0
+    },
+    {
+      "t": 119.688,
+      "end": 129.974,
+      "voice": "B",
+      "speaker": "Victor",
+      "text": "Don't start with how clever it is. Tell me what happens when it gets something wrong, how far that can go, and who can stop it. If you come in with that, I'm already on your side.",
+      "obs": 5
+    },
+    {
+      "t": 130.311,
+      "end": 134.134,
+      "voice": "A",
+      "speaker": "Julia",
+      "text": "I love that. Thank you so much. Go and get some sleep.",
+      "obs": 0
+    },
+    {
+      "t": 134.464,
+      "end": 137.139,
+      "voice": "B",
+      "speaker": "Victor",
+      "text": "I'll try. And thank you all for listening.",
+      "obs": 0
+    }
+  ]
+}

@@ -66,7 +66,8 @@
     },
     "lmsReport": {
       "skip": []
-    }
+    },
+    "ownTypesSeen": "Noy, 24 Dec 2026"
   },
   "ui": {
     "score": {
@@ -103,7 +104,7 @@
       "finishCheck": "Finish the check",
       "nextAnswer": "Next answer",
       "retake": "Retake now",
-      "backToCheck": "Back to the check",
+      "backToCheck": "Back to my result",
       "openHomework": "Open the home practice",
       "nextRound": "Next round",
       "nextStage": "Show the next stage",
@@ -486,7 +487,7 @@
     {
       "id": "ch4",
       "n": 3,
-      "title": "One original",
+      "title": "One original page",
       "screens": [
         "W3",
         "C1",
@@ -508,7 +509,7 @@
     {
       "id": "ch5",
       "n": 4,
-      "title": "Test first",
+      "title": "Test the keyword first",
       "screens": [
         "W4",
         "D1",
@@ -602,11 +603,11 @@
       "chapter": "ch1",
       "template": "moduleMap",
       "step": {
-        "verb": "Start"
+        "verb": "Map",
+        "icon": "map"
       },
       "presentation": true,
-      "eyebrow": "Where you are",
-      "instruction": "Lesson 3 of Module 5 is a self-study lesson",
+      "instruction": "Today you make your site clear to machines",
       "cue": false,
       "layout": "wide",
       "stations": [
@@ -615,7 +616,6 @@
           "n": "01",
           "kicker": "Lesson 1",
           "status": "done",
-          "format": "With the trainer",
           "text": "How Search Works. A connected site, tagged pages."
         },
         {
@@ -623,7 +623,6 @@
           "n": "02",
           "kicker": "Lesson 2",
           "status": "done",
-          "format": "With the trainer",
           "text": "Keywords and the Console. Your keyword plan and your first monthly report."
         },
         {
@@ -640,7 +639,6 @@
           "n": "04",
           "kicker": "Lesson 4",
           "status": "next",
-          "format": "With the trainer",
           "text": "Inside the Answer. It opens the structured data you validate today."
         }
       ],
@@ -656,7 +654,8 @@
       },
       "ground": {
         "kind": "dots"
-      }
+      },
+      "line": "Click a lesson to see what it adds."
     },
     {
       "id": "O3",
@@ -667,9 +666,8 @@
         "icon": "help-circle"
       },
       "minutes": 3,
-      "context": "The basics come first",
       "instruction": "Are the basics done on your site?",
-      "lead": "Check each row on your own site, the way the sheet says. Then set its status.",
+      "lead": "The basics come first. Check each row on your own site, then set its status.",
       "sheet": {
         "file": "SEO checklist",
         "tab": "the basics",
@@ -744,7 +742,7 @@
         "kind": "darkblur"
       },
       "ghost": {
-        "act": false
+        "obvious": true
       },
       "photo": {
         "src": "assets/img/m5l3/o5-office.jpg",
@@ -765,9 +763,8 @@
         "tipDrafted": true
       },
       "template": "siteGrow",
-      "context": "Where today sits",
       "instruction": "Watch your site grow through the course",
-      "lead": "Click each stage to build it.",
+      "lead": "See where today sits. Click each stage to build it.",
       "stages": [
         {
           "id": "have",
@@ -842,7 +839,7 @@
         "M5 L4 deck s57"
       ],
       "ghost": {
-        "act": false
+        "obvious": true
       }
     },
     {
@@ -850,15 +847,15 @@
       "chapter": "ch1",
       "template": "goals",
       "step": {
-        "verb": "Read"
+        "verb": "Read",
+        "icon": "learn"
       },
       "presentation": true,
-      "eyebrow": "What you leave with",
       "instruction": "By the end of today you can",
       "deliverable": {
         "label": "You leave with",
         "icon": "write",
-        "text": "A site that machines read correctly. A complete profile, structured data that passes both tests, one phrase to test, three findings on your site."
+        "text": "You leave with a site that machines read correctly. A complete profile, structured data that passes both tests, one phrase to test and three findings."
       },
       "goals": [
         {
@@ -944,8 +941,6 @@
       "step": {
         "verb": "Read"
       },
-      "presentation": true,
-      "eyebrow": "How this lesson works",
       "instruction": "First an example, then yours",
       "more": "nextStage",
       "steps": [
@@ -1000,7 +995,11 @@
       "tracking": [],
       "styles": [
         "step-arrows"
-      ]
+      ],
+      "lead": "This is how the lesson works.",
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "P2",
@@ -1010,7 +1009,6 @@
         "verb": "Read"
       },
       "presentation": true,
-      "pill": "Now, the example",
       "instruction": "Clearview Physio",
       "note": "A practice clinic made for this course: not a real business.",
       "facts": [
@@ -1060,9 +1058,8 @@
       "step": {
         "verb": "Explore"
       },
-      "context": "A real local search, 28 September 2026",
       "instruction": "Why every local business needs a Google Business Profile",
-      "intro": "It is free: you claim it, then verify it. It used to be called Google My Business. Click each number on the search.",
+      "intro": "It is free: you claim it, then verify it. It used to be called Google My Business.",
       "capture": {
         "src": "assets/img/m5l3/a1-places-pack.png",
         "alt": "A Google search for a sports physiotherapy clinic in London: sponsored places, the places pack with stars, buttons and a map.",
@@ -1134,7 +1131,8 @@
       },
       "ghost": {
         "act": false
-      }
+      },
+      "lead": "A real local search, 28 September 2026. Click each number on it."
     },
     {
       "id": "A2",
@@ -1143,9 +1141,8 @@
       "step": {
         "verb": "Practice"
       },
-      "context": "The example clinic",
       "instruction": "Four things hurt this listing",
-      "lead": "Click a number, then fix it on the listing.",
+      "lead": "This is the example clinic. Click a number, then fix it on the listing.",
       "habits": [
         {
           "n": 1,
@@ -1230,7 +1227,6 @@
         "address": "Address",
         "hours": "Hours",
         "reviews": "Reviews",
-        "mark": "Example screen, made for this lesson",
         "open": "Problem {n}: {name}. Open it",
         "fixed": "Problem {n}: {name}, fixed",
         "count": "{i} of {n} fixed"
@@ -1259,7 +1255,7 @@
         "kind": "darkblur"
       },
       "ghost": {
-        "act": false
+        "obvious": true
       }
     },
     {
@@ -1457,14 +1453,14 @@
       "penLabel": "The markers",
       "labels": [
         {
-          "id": "name",
-          "name": "name",
-          "answer": "s1"
-        },
-        {
           "id": "address",
           "name": "address",
           "answer": "s3"
+        },
+        {
+          "id": "name",
+          "name": "name",
+          "answer": "s1"
         },
         {
           "id": "telephone",
@@ -1573,8 +1569,7 @@
         "kind": "dots"
       },
       "context": {
-        "lead": "The example clinic again",
-        "rest": "Mark each fact on its page, and watch it become code."
+        "rest": "The example clinic again. Take a marker, then mark its fact on the page and watch it become code."
       }
     },
     {
@@ -1585,7 +1580,6 @@
       "step": {
         "verb": "Explore"
       },
-      "context": "Google's lens",
       "instruction": "Drag the lens over each page and hold it still to see what a machine reads",
       "ghost": {
         "type": "lens",
@@ -1951,7 +1945,8 @@
       "sources": [
         "deck s13, s14, s15 and notes",
         "student file: Clearview Physio structured data"
-      ]
+      ],
+      "lead": "Google’s lens shows the code behind the words."
     },
     {
       "id": "B2P",
@@ -1974,25 +1969,21 @@
         {
           "id": "product",
           "label": "Product",
-          "icon": "tag",
           "sub": "something to buy"
         },
         {
           "id": "event",
           "label": "Event",
-          "icon": "calendar",
           "sub": "a date and a place"
         },
         {
           "id": "local",
           "label": "LocalBusiness",
-          "icon": "map-pin",
           "sub": "a place you can visit"
         },
         {
           "id": "faq",
           "label": "FAQPage",
-          "icon": "help-circle",
           "sub": "questions with answers"
         }
       ],
@@ -2064,7 +2055,10 @@
       "ground": {
         "kind": "darkblur"
       },
-      "context": "Four more pages. Pick the type a machine should read for each."
+      "context": "Four more pages. Pick the type a machine should read for each.",
+      "styles": [
+        "case-line"
+      ]
     },
     {
       "id": "B3a",
@@ -2075,9 +2069,8 @@
         "tipDrafted": true
       },
       "template": "codeWays",
-      "context": "The same clinic code",
       "instruction": "Three ways to add the code to your site",
-      "lead": "Click each way to see it at work.",
+      "lead": "The same clinic code, added in three ways. Click each way to see it at work.",
       "ways": [
         {
           "id": "hand",
@@ -2147,7 +2140,7 @@
         "deck s16, s17, s18 (captures September 2026)"
       ],
       "ghost": {
-        "act": false
+        "obvious": true
       }
     },
     {
@@ -2159,10 +2152,9 @@
         "icon": "eye"
       },
       "minutes": 2,
-      "label": "The example clinic’s code, from three generators",
       "instruction": "Which one left a default in?",
       "lead": {
-        "rest": "The clinic is in London. Choose the block that would tell Google otherwise."
+        "rest": "Three generators wrote the example clinic’s code. The clinic is in London: choose the block that would tell Google otherwise."
       },
       "options": [
         {
@@ -2364,9 +2356,8 @@
         "tipDrafted": true
       },
       "template": "yearSlider",
-      "context": "What Google shows",
       "instruction": "Rich results come and go",
-      "lead": "Move the line to May 2026. What disappears?",
+      "lead": "What Google shows in search. Move the line to May 2026: what disappears?",
       "types": [
         {
           "name": "Product",
@@ -2476,7 +2467,7 @@
         }
       ],
       "ghost": {
-        "act": false
+        "obvious": true
       }
     },
     {
@@ -2555,7 +2546,10 @@
       "ground": {
         "kind": "darkblur"
       },
-      "context": "A client asks for FAQ markup."
+      "context": "A client asks for FAQ markup.",
+      "styles": [
+        "case-line"
+      ]
     },
     {
       "id": "WB2",
@@ -2618,7 +2612,7 @@
       },
       "presentation": true,
       "number": "4",
-      "instruction": "One original",
+      "instruction": "One original page",
       "lead": "Duplicate content, the canonical tag, and pages in several languages.",
       "points": [
         {
@@ -2704,7 +2698,8 @@
       "instruction": "Which of these are duplicate content?",
       "context": "Three things that happen to every business.",
       "styles": [
-        "line-breaks"
+        "line-breaks",
+        "case-line"
       ]
     },
     {
@@ -2928,9 +2923,8 @@
         "tipDrafted": true
       },
       "template": "whoLands",
-      "context": "hreflang: one page, several languages",
       "instruction": "Who lands on which version?",
-      "lead": "Click a visitor and follow them to their page.",
+      "lead": "hreflang serves one page in several languages. Click a visitor and follow them to their page.",
       "visitors": [
         {
           "id": "london",
@@ -3016,7 +3010,7 @@
         "deck s32, s33, s34 and notes"
       ],
       "ghost": {
-        "act": false
+        "obvious": true
       }
     },
     {
@@ -3029,9 +3023,8 @@
         "verb": "Play",
         "icon": "route"
       },
-      "context": "Pages arrive in pairs.",
       "instruction": "Link the pages",
-      "lead": "Drag between the pages. For a copy, from the copy to the original.",
+      "lead": "Is one page a copy? Drag from the copy to the original. If not, drag between them.",
       "rounds": [
         {
           "n": 1,
@@ -3374,7 +3367,7 @@
       },
       "presentation": true,
       "number": "5",
-      "instruction": "Test first",
+      "instruction": "Test the keyword first",
       "lead": "Buy a few clicks before months of SEO, and choose long tail or focused.",
       "points": [
         {
@@ -3412,9 +3405,8 @@
         "tipDrafted": true
       },
       "template": "twoRoutes",
-      "context": "Months or days",
       "instruction": "Why not test the keyword first?",
-      "lead": "Start both, and see which one tells you sooner.",
+      "lead": "Months or days? Start both, and see which one tells you sooner.",
       "slow": {
         "title": "SEO, on its own",
         "sub": "Months of work and money",
@@ -3448,13 +3440,13 @@
       },
       "chapter": "ch5",
       "step": {
-        "verb": "Read"
+        "verb": "Try"
       },
       "sources": [
         "deck s37, s38 and notes"
       ],
       "ghost": {
-        "act": false
+        "obvious": true
       }
     },
     {
@@ -3706,7 +3698,13 @@
         "labels.progress",
         "needLabel",
         "hint"
-      ]
+      ],
+      "styles": [
+        "case-line"
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "D3",
@@ -3717,9 +3715,8 @@
         "tipDrafted": true
       },
       "template": "whoSearches",
-      "context": "Long tail or focused",
       "instruction": "Who is behind each search?",
-      "lead": "Slide from one kind of keyword to the other.",
+      "lead": "Long tail or focused? Slide from one kind of keyword to the other.",
       "kinds": [
         {
           "id": "focused",
@@ -3780,13 +3777,13 @@
       },
       "chapter": "ch5",
       "step": {
-        "verb": "Read"
+        "verb": "Try"
       },
       "sources": [
         "deck s40, s41, s42"
       ],
       "ghost": {
-        "act": false
+        "obvious": true
       }
     },
     {
@@ -3798,7 +3795,6 @@
         "tipDrafted": true
       },
       "template": "phraseTest",
-      "context": "Your business, no right answer",
       "instruction": "Which phrase would you test?",
       "labels": {
         "phrase": "Your phrase",
@@ -3862,8 +3858,9 @@
         "M5 L4 deck: Next session"
       ],
       "ghost": {
-        "act": false
-      }
+        "obvious": true
+      },
+      "lead": "This is your own business, so there is no right answer."
     },
     {
       "id": "W5",
@@ -3905,9 +3902,8 @@
         "tipDrafted": true
       },
       "template": "twoChats",
-      "context": "Keywords with AI",
       "instruction": "One question, two assistants",
-      "lead": "One real question, two AI tools. Send it to both.",
+      "lead": "Keywords with AI: one real question, two tools. Send it to both.",
       "ask": "What are the best keywords to focus on when selling Garmin watches online in the UK?",
       "send": "Send to both",
       "chats": [
@@ -3971,7 +3967,7 @@
         "deck s47 (the four groups)"
       ],
       "ghost": {
-        "act": false
+        "obvious": true
       }
     },
     {
@@ -3983,9 +3979,8 @@
         "icon": "sort"
       },
       "minutes": 3,
-      "context": "You have the assistant’s list and the Keyword Planner open.",
       "instruction": "Where does each claim come from?",
-      "band": "Drag each card to its source.",
+      "band": "You have the assistant’s list and the Keyword Planner open. Drag each card to its source.",
       "columns": [
         {
           "id": "ideas",
@@ -4101,7 +4096,7 @@
       "step": {
         "verb": "Explore"
       },
-      "eyebrow": "Content with AI",
+      "eyebrow": "Content with AI. Open each question and answer it.",
       "instruction": "Is the AI's article ready to publish?",
       "hint": "Pick your answer first, then compare it with ours.",
       "tiles": [
@@ -4228,7 +4223,14 @@
         "temp": false,
         "source": "deck s49 (2024 picture), the deck’s original at full size, cropped"
       },
-      "picked": "you: {pick}"
+      "picked": "you: {pick}",
+      "styles": [
+        "case-line"
+      ],
+      "ghost": {
+        "obvious": true,
+        "auto": false
+      }
     },
     {
       "id": "WB3",
@@ -4322,9 +4324,8 @@
         "tipDrafted": true
       },
       "template": "toolCards",
-      "context": "The paid tools",
       "instruction": "What is each tool known for?",
-      "lead": "Click each card to turn it.",
+      "lead": "These are the paid tools. Click each card to turn it.",
       "tools": [
         {
           "id": "semrush",
@@ -4382,7 +4383,7 @@
         "deck s53"
       ],
       "ghost": {
-        "act": false
+        "obvious": true
       }
     },
     {
@@ -4409,9 +4410,8 @@
       "template": "dragFix",
       "scoreTries": 2,
       "variant": "fields",
-      "context": "The example clinic’s site analysis",
       "instruction": "Give each finding its fix",
-      "lead": "Drag each fix onto its problem.",
+      "lead": "The example clinic’s site analysis. Drag each fix onto its problem.",
       "columns": [
         {
           "id": "title",
@@ -4570,9 +4570,8 @@
         "icon": "help-circle"
       },
       "minutes": 2,
-      "context": "The checklist you opened with. Now the advanced rows.",
       "instruction": "Are the advanced rows done?",
-      "lead": "Check each row on your own site. Then set its status.",
+      "lead": "The checklist you opened with, now its advanced rows. Check each row on your own site, then set its status.",
       "sheet": {
         "file": "SEO checklist",
         "tab": "the advanced rows",
@@ -4619,7 +4618,7 @@
       },
       "needLabel": "Set a status on every row first",
       "ghost": {
-        "act": false
+        "obvious": true
       },
       "tracking": [],
       "words": {
@@ -4678,7 +4677,6 @@
         "verb": "Homework"
       },
       "minutes": 2,
-      "eyebrow": "Home practice · Before Lesson 4",
       "instruction": "Open the home practice",
       "steps": [
         "Fix your three findings, each with a date.",
@@ -4686,7 +4684,7 @@
         "Make name, address and phone identical everywhere.",
         "Finish your profile, or the competitor audit."
       ],
-      "line": "Hand in the fixes, both tests’ screenshots, and the profile or audit.",
+      "line": "Before Lesson 4, hand in the fixes, both tests’ screenshots, and the profile or audit.",
       "keyLine": "Lesson 4 opens your validated markup.",
       "image": {
         "src": "assets/img/m5l3/home-practice-page.png",

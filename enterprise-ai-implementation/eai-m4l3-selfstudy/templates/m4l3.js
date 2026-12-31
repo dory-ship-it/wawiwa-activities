@@ -13,10 +13,10 @@
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. The ground is the screen's own (content): light dots or the chapter photo, dark and blurred.
 
-import { h, reducedMotion } from '../src/util.js?v=4d0414a1';
-import { icon } from '../src/icons.js?v=4d0414a1';
-import { frame } from '../src/templates/stage.js?v=4d0414a1';
-import { voices as kitVoices } from '../src/templates/voices.js?v=4d0414a1';
+import { h, reducedMotion } from '../src/util.js?v=2e50e879';
+import { icon } from '../src/icons.js?v=2e50e879';
+import { frame } from '../src/templates/stage.js?v=2e50e879';
+import { voices as kitVoices } from '../src/templates/voices.js?v=2e50e879';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
@@ -101,7 +101,7 @@ export const briefBuild = {
     const lap = laptop(ctx, sent ? built : prompt);
     const card = h('div', { class: 'm-bb-card', 'aria-live': 'polite' });
     const board = h('div', { class: 'm-bb', dataset: { still: String(still(ctx)) } }, lap.wrap, card);
-    frame(ctx, 'briefBuild', { kind: 'stage', head: { context: S.context, action: S.lead }, body: board });
+    frame(ctx, 'briefBuild', { kind: 'stage', head: { action: S.lead }, body: board });
     if (!ctx.revisit && !sent) ctx.zones.main.querySelector('.w-head-tools')?.append(ctx.ghost({ type: 'brief', steps: () => [{ el: send, hold: 900 }], restore: () => {} }).button);
     send.addEventListener('click', () => { sent = true; ctx.flags.set('sent', 1); lap.set(built); built.dataset.fresh = 'true'; paint(); showDots(2000); });
     // after Send the hand goes over the four points, one by one, and opens none (Noy, 24 Dec 2026)
@@ -138,8 +138,8 @@ export const trackerName = {
     let k = ctx.revisit ? 0 : Math.min(ans.length, R.length - 1); // (a return goes through the rounds again, each with the learner's own answer)
     const lap = laptop(ctx, h('div'));
     const line = h('p', { class: 'm-side-line' });
-    const fb = h('p', { class: 'm-side-fb', 'aria-live': 'polite' });
-    const more = h('button', { class: 'm-btn m-btn-main', type: 'button', hidden: true }, S.next);
+    const { zones } = ctx, tags = ctx.ui.answerTags || {}; // (one feedback look for all, 30 Dec 2026)
+    const nextRound = () => ({ id: 'nextRound', label: S.next, onClick: () => { k += 1; paint(); } });
     const opts = S.options.map((o, i) => {
       const btn = h('button', { class: 'm-btn m-tn-opt', type: 'button', dataset: { id: o.id } }, o.label);
       btn.addEventListener('click', () => {
@@ -150,20 +150,19 @@ export const trackerName = {
       });
       return btn;
     });
-    const side = h('div', { class: 'm-side m-side-card' }, line, h('div', { class: 'm-tn-opts', role: 'group' }, opts), fb, more);
+    const side = h('div', { class: 'm-side m-side-card' }, line, h('div', { class: 'm-tn-opts', role: 'group' }, opts), zones.band);
     // the hand passes beside the three answers and presses none of them
     const beside = (el, below) => () => { const r = el.getBoundingClientRect(); return { x: r.right - 40, y: below ? r.bottom + 12 : r.top - 8 }; };
     const g = !ctx.revisit && !ans.length ? ctx.ghost({ type: 'name', chip: ctx.ui.ghost.pickOne, steps: () => [{ point: beside(opts[0]), from: 'above', sweep: true, hold: 60 }, { point: beside(opts[2], true), sweep: true, slow: true, hold: 1100 }] }) : null;
-    frame(ctx, 'trackerName', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
-    more.addEventListener('click', () => { k += 1; paint(); });
+    frame(ctx, 'trackerName', { kind: 'stage', head: { action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
     function paint() {
       const r = R[k], a = ans[k] || (ctx.revisit ? r.correct : null);
       lap.set(tracker(ctx, { ...r.view, ...(a && r.after ? r.after : {}) }).el);
       line.textContent = S.roundLine.replace('{n}', String(k + 1)).replace('{total}', String(R.length)) + ' ' + r.ask;
-      opts.forEach((el) => { el.disabled = !!a; el.dataset.result = !a ? '' : el.dataset.id === r.correct ? 'correct' : el.dataset.id === a ? 'wrong' : ''; });
-      fb.textContent = a ? r.feedback[a] : '';
-      fb.dataset.result = !a ? '' : a === r.correct ? 'correct' : 'wrong';
-      more.hidden = !a || k === R.length - 1;
+      opts.forEach((el) => { el.disabled = !!a; el.dataset.result = !a ? '' : el.dataset.id === r.correct ? 'correct' : el.dataset.id === a ? 'wrong' : '';
+        el.querySelector('.m-tn-tag')?.remove(); if (el.dataset.result) el.append(h('small', { class: 'm-tn-tag' }, el.dataset.result === 'correct' ? tags.right || 'Right answer' : tags.yours || 'Your answer')); });
+      if (!a) zones.setFeedback({ state: 'idle' });
+      else zones.setFeedback({ state: a === r.correct ? 'correct' : 'wrong', ...(a === r.correct ? {} : { verdict: ctx.ui.feedback.revealed }), text: r.feedback[a], actions: k < R.length - 1 ? [nextRound()] : [] });
       if (ctx.revisit || (a && k === R.length - 1)) done(ctx); else ctx.need(S.need);
     }
     paint();
@@ -188,7 +187,7 @@ export const trackerField = {
     const key = h('p', { class: 'm-key', hidden: true }, S.keyLine);
     const side = h('div', { class: 'm-side' }, h('div', { class: 'm-tf-card' }, h('b', {}, S.field.name), h('small', {}, S.field.typeLabel), h('div', { class: 'm-tf-seg', role: 'radiogroup', 'aria-label': S.field.typeLabel }, btns)), note, key);
     const g = !ctx.revisit && !cur ? ctx.ghost({ type: 'type', steps: () => [{ el: btns[0], hold: 900 }], restore: () => {} }) : null;
-    frame(ctx, 'trackerField', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
+    frame(ctx, 'trackerField', { kind: 'stage', head: { action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, side) });
     function paint() {
       const t = T.find((x) => x.id === cur);
       btns.forEach((b, i) => b.setAttribute('aria-checked', String(T[i].id === cur)));
@@ -213,7 +212,7 @@ export const trackerRun = {
         const list = h('ol', { class: 'm-tr-list' });
     const foot = h('div', { class: 'm-tr-foot', 'aria-live': 'polite' });
     const g = !ctx.revisit && !st.tried ? ctx.ghost({ type: 'run', steps: () => [{ el: lap.scr.querySelector('.m-app-add'), hold: 900 }], restore: () => {} }) : null;
-    frame(ctx, 'trackerRun', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, h('div', { class: 'm-side' }, list, foot)) });
+    frame(ctx, 'trackerRun', { kind: 'stage', head: { action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two' }, lap.wrap, h('div', { class: 'm-side' }, list, foot)) });
     const btn = (label, cls, fn) => { const b = h('button', { class: cls, type: 'button' }, label); b.addEventListener('click', fn); return b; };
     function paint() {
       const k = st.v.length, running = k < C.length;
@@ -275,7 +274,7 @@ export const ownPrompt = {
       ctx.answer({ trackingId: S.tracking[0].id, response: 'a', result: 'neutral' }); done(ctx);
     });
     const g = !ctx.revisit && !ctx.flags.get('copied') ? ctx.ghost({ type: 'copy', steps: () => [{ el: copy, hold: 900 }], restore: () => {} }) : null;
-    frame(ctx, 'ownPrompt', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-op' }, h('div', { class: 'm-op-win' }, h('div', { class: 'm-app-top', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('span', {}, S.windowTitle)), h('div', { class: 'm-op-blocks' }, blocks)), h('div', { class: 'm-sp-act' }, copy, said)) });
+    frame(ctx, 'ownPrompt', { kind: 'stage', head: { action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-op' }, h('div', { class: 'm-op-win' }, h('div', { class: 'm-app-top', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('span', {}, S.windowTitle)), h('div', { class: 'm-op-blocks' }, blocks)), h('div', { class: 'm-sp-act' }, copy, said)) });
     if (ctx.revisit || ctx.flags.get('copied')) done(ctx); else ctx.need(S.need);
   },
 };
@@ -298,7 +297,7 @@ export const packPage = {
     open.addEventListener('click', () => { ctx.flags.set('opened', 1); done(ctx); });
     const side = h('div', { class: 'm-side' }, h('div', { class: 'm-sp-act' }, copy, said), open, h('p', { class: 'm-pk-then' }, S.stepsTitle), h('ul', { class: 'm-pk-steps' }, S.steps.map((s) => h('li', {}, s))), h('p', { class: 'm-sp-note' }, S.note));
     const g = !ctx.revisit && !ctx.flags.get('opened') ? ctx.ghost({ type: 'copyPage', steps: () => [{ el: copy, hold: 900 }], restore: () => {} }) : null;
-    frame(ctx, 'packPage', { kind: 'stage', head: { context: S.context, action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two m-pk' }, paper, side) });
+    frame(ctx, 'packPage', { kind: 'stage', head: { action: S.lead, tools: g ? g.button : null }, body: h('div', { class: 'm-two m-pk' }, paper, side) });
     if (ctx.revisit || ctx.flags.get('opened')) done(ctx); else ctx.need(S.need);
   },
 };
@@ -333,7 +332,7 @@ export const coachReview = {
     });
     const body = h('div', { class: 'm-cr' }, h('div', { class: 'm-cr-row1' }, btn), h('p', { class: 'm-cr-or' }, S.or), h('ol', { class: 'm-cr-list' }, rows));
     const g = !ctx.revisit && !ctx.flags.get('asked') && !Object.keys(ans).length ? ctx.ghost({ type: 'coach', steps: () => [{ el: btn, hold: 900 }], restore: () => {} }) : null;
-    frame(ctx, 'coachReview', { kind: 'panel', panel: 'light', head: { context: S.context, tools: g ? g.button : null }, body });
+    frame(ctx, 'coachReview', { kind: 'panel', panel: 'light', head: { action: S.context, tools: g ? g.button : null }, body });
     btn.addEventListener('click', () => {
       const l = document.querySelector('.w-coach-launcher');
       if (l && l.getAttribute('aria-expanded') !== 'true') l.click();

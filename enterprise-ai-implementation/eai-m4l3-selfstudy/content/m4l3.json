@@ -15,6 +15,8 @@
       "O2",
       "O3",
       "O4",
+      "O5",
+      "W1",
       "A1",
       "A2",
       "A3",
@@ -97,7 +99,7 @@
       "finishCheck": "Finish the check",
       "nextAnswer": "Next answer",
       "retake": "Retake now",
-      "backToCheck": "Back to where you were",
+      "backToCheck": "Back to my result",
       "openHomework": "Open the home practice",
       "nextRound": "Next round",
       "nextStage": "Show the next stage",
@@ -131,7 +133,7 @@
     "moduleMap": {
       "today": "Today",
       "clickToOpen": "Click to open",
-      "label": "The two lessons of Module 3",
+      "label": "The lessons of Module 4",
       "status": {
         "done": "done",
         "today": "today, current",
@@ -718,7 +720,7 @@
     {
       "id": "ch0",
       "n": 0,
-      "title": "Who decides",
+      "title": "Opening",
       "photo": {
         "src": "assets/img/o1-course-cover.jpg",
         "position": "70% 40%",
@@ -726,12 +728,32 @@
         "alt": "",
         "source": "Implementor course cover, copied from EAI M3 L2 (its O1)"
       },
-      "minutes": 15,
+      "minutes": 6,
       "screens": [
         "O1",
         "O2",
         "O3",
         "O4",
+        "O5"
+      ],
+      "inSlice": true,
+      "pauseMarker": null
+    },
+    {
+      "id": "ch0b",
+      "n": 1,
+      "title": "What the AI decided for you",
+      "photo": {
+        "src": "assets/img/ch1-dusk-laptop.jpg",
+        "position": "75% 55%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "minutes": 9,
+      "screens": [
+        "W1",
         "A1",
         "A2",
         "A3",
@@ -744,8 +766,8 @@
     },
     {
       "id": "ch1",
-      "n": 1,
-      "title": "Problem first",
+      "n": 2,
+      "title": "Start from the problem",
       "photo": {
         "src": "assets/img/ch2-desk-phone.jpg",
         "position": "80% 60%",
@@ -767,8 +789,8 @@
     },
     {
       "id": "ch2",
-      "n": 2,
-      "title": "One scenario",
+      "n": 3,
+      "title": "One scenario, not ten features",
       "photo": {
         "src": "assets/img/ch3-one-card.jpg",
         "position": "80% 45%",
@@ -791,7 +813,7 @@
     },
     {
       "id": "ch3",
-      "n": 3,
+      "n": 4,
       "title": "Data and checks",
       "photo": {
         "src": "assets/img/ch4-clipboard.jpg",
@@ -815,7 +837,7 @@
     },
     {
       "id": "ch4",
-      "n": 4,
+      "n": 5,
       "title": "Build and check",
       "photo": {
         "src": "assets/img/ch5-page-lamp.jpg",
@@ -891,15 +913,9 @@
         "tip": "Open a station to see what each lesson of the module adds."
       },
       "hint": "Open a station to see what each lesson of the module adds.",
-      "eyebrow": "Where you are",
-      "instruction": "Last lesson you built an app. Today you write what it should do",
-      "line": "You leave with a one-page specification, a first prompt and your checks.",
+      "instruction": "Today you write what your app should do",
+      "line": "Last lesson you built an app. Now you decide first, then build.",
       "cue": false,
-      "ghost": {
-        "type": "tabs",
-        "target": "l4",
-        "delay": 1200
-      },
       "ground": {
         "kind": "dots"
       },
@@ -913,14 +929,14 @@
           "n": "01",
           "kicker": "The ground",
           "status": "done",
-          "text": "Done: what Vibe Coding is, and the four stages from need to tested version."
+          "text": "What Vibe Coding is, and the four stages from need to tested version."
         },
         {
           "id": "l2",
           "n": "02",
           "kicker": "The first app",
           "status": "done",
-          "text": "Done: the request tracker, built from a finished brief, tested and published."
+          "text": "The request tracker, built from a finished brief, tested and published."
         },
         {
           "id": "l3",
@@ -929,7 +945,7 @@
           "status": "today",
           "open": true,
           "format": "Self-study",
-          "text": "Today: decide what to ask for, precisely enough to check the answer."
+          "text": "Decide what to ask for, precisely enough to check the answer."
         },
         {
           "id": "l4",
@@ -937,7 +953,7 @@
           "kicker": "UX and UI",
           "status": "next",
           "format": "Self-study",
-          "text": "Next: make the tool you built easy to use."
+          "text": "Make the tool you built easy to use."
         },
         {
           "id": "l5",
@@ -945,7 +961,21 @@
           "kicker": "Behind the dashboard",
           "status": "later",
           "format": "Self-study",
-          "text": "Later: the data and layers under the screens."
+          "text": "The data and layers under the screens."
+        },
+        {
+          "id": "l6",
+          "n": "06",
+          "kicker": "Connections",
+          "status": "later",
+          "text": "Your system starts to talk to other systems."
+        },
+        {
+          "id": "l7",
+          "n": "07",
+          "kicker": "Permissions",
+          "status": "later",
+          "text": "Who may come in, and what each person may do."
         }
       ],
       "tracking": [],
@@ -968,8 +998,7 @@
       },
       "hint": "Press Send, then open each numbered point. Ask who took that decision.",
       "instruction": "See what your Lesson 2 brief left open",
-      "context": "The request tracker, from Lesson 2",
-      "lead": "Press Send to build the app again.",
+      "lead": "Press Send to build the request tracker from Lesson 2 again.",
       "leadSent": "Open the four numbered points on the app.",
       "promptLabel": "Your brief",
       "brief": "Build an internal request tracker for a small team. The user is a team member who needs one place that collects everything the team has to handle. Create a home screen showing what is due and what is late, a request list page, and a form to add a request. Each request has a subject, a category, a due date, a priority and a status. Allow filtering by category and by status, and updating the status. Keep the design clean and calm, and usable on a laptop and on a phone. Use dummy data only.",
@@ -1006,8 +1035,8 @@
         {
           "id": "colours",
           "at": "colours",
-          "name": "Colours",
-          "text": "\"Clean and calm\" was all you wrote. Every colour is the platform's pick."
+          "name": "Colors",
+          "text": "\"Clean and calm\" was all you wrote. Every color is the platform's pick."
         }
       ],
       "keyLine": "Every decision you skip still gets taken. It just does not get taken by you.",
@@ -1024,6 +1053,9 @@
       ],
       "ground": {
         "kind": "darkblur"
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -1093,11 +1125,118 @@
       "sources": [
         "M4 L3 deck slide 2 notes (one thing the platform decided unasked, kept for slide 9)",
         "M4 L2 home practice, item 4"
+      ],
+      "styles": [
+        "case-line"
+      ],
+      "ghost": {
+        "obvious": true
+      }
+    },
+    {
+      "id": "O5",
+      "chapter": "ch0",
+      "template": "goals",
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Open each point to see what you will be able to do."
+      },
+      "hint": "Open each point to see what you will be able to do.",
+      "instruction": "By the end of today you can",
+      "ghost": {
+        "type": "open",
+        "auto": true
+      },
+      "deliverable": {
+        "label": "You leave with",
+        "icon": "write",
+        "text": "You leave with a one-page specification. With it come your first prompt and your checks."
+      },
+      "goals": [
+        {
+          "id": "decide",
+          "label": "Decisions",
+          "text": "See what an AI tool decides when your request leaves it open."
+        },
+        {
+          "id": "problem",
+          "label": "The problem",
+          "text": "Tell a problem from an idea, and say who has it."
+        },
+        {
+          "id": "page",
+          "label": "One page",
+          "text": "Answer eight questions, and turn the answers into a one-page specification."
+        },
+        {
+          "id": "prompt",
+          "label": "First prompt",
+          "text": "Turn the page into a first prompt: context, structure and boundaries."
+        },
+        {
+          "id": "checks",
+          "label": "Checks",
+          "text": "Write checks with a yes or no answer, and test a build against them."
+        }
+      ],
+      "ground": {
+        "kind": "darkblur"
+      },
+      "photo": {
+        "src": "assets/img/ch1-dusk-laptop.jpg",
+        "position": "75% 55%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "tracking": [],
+      "sources": [
+        "Uniformity round, 30 Dec 2026: the goals from the lesson's own screens (O3, A1, B4, A6, C4, D5, E1, F1, D6, E3) and the deck's homework pack (slide 29)"
+      ]
+    },
+    {
+      "id": "W1",
+      "chapter": "ch0b",
+      "template": "opener",
+      "presentation": true,
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "coach": {
+        "kind": "idea",
+        "tip": "Everything you do not say, someone else decides."
+      },
+      "hint": "Everything you do not say, someone else decides.",
+      "instruction": "What the AI decided for you",
+      "number": "2",
+      "lead": "You sent a few sentences. The AI tool filled in all the rest.",
+      "points": [],
+      "photo": {
+        "src": "assets/img/ch1-dusk-laptop.jpg",
+        "position": "75% 55%",
+        "temp": false,
+        "alt": "",
+        "source": "New, see assets/img/prompts/chapters.txt",
+        "place": "left-middle"
+      },
+      "ground": {
+        "kind": "full"
+      },
+      "tracking": [],
+      "sources": [
+        "Uniformity round, 30 Dec 2026: the first chapter was ten screens long; its opener, from M4 L3 deck slide 9 (\"a decision you handed over without noticing\")"
       ]
     },
     {
       "id": "A1",
-      "chapter": "ch0",
+      "chapter": "ch0b",
       "template": "sameHouse",
       "step": {
         "verb": "Play",
@@ -1182,7 +1321,7 @@
     },
     {
       "id": "A2",
-      "chapter": "ch0",
+      "chapter": "ch0b",
       "template": "explorer",
       "variant": "tiles",
       "layout": "tiles",
@@ -1257,7 +1396,7 @@
     },
     {
       "id": "A3",
-      "chapter": "ch0",
+      "chapter": "ch0b",
       "template": "deliverable",
       "presentation": true,
       "step": {
@@ -1269,7 +1408,6 @@
         "tip": "A prompt is used once. The page stays true across every prompt you write."
       },
       "hint": "A prompt is used once. The page stays true across every prompt you write.",
-      "label": "Key idea",
       "instruction": "A prompt is for now. A specification stays",
       "parts": [
         {
@@ -1307,7 +1445,7 @@
     },
     {
       "id": "A4",
-      "chapter": "ch0",
+      "chapter": "ch0b",
       "template": "decision",
       "variant": "rounds",
       "layout": "wide",
@@ -1321,7 +1459,6 @@
       },
       "hint": "Ask: will this line still be true after the next prompt?",
       "instruction": "In the specification, or in a prompt?",
-      "context": "Three lines about the request tracker",
       "rules": {
         "label": "Where does each line belong?",
         "items": [
@@ -1424,7 +1561,7 @@
     },
     {
       "id": "A5",
-      "chapter": "ch0",
+      "chapter": "ch0b",
       "template": "moments",
       "look": "plan",
       "step": {
@@ -1531,7 +1668,7 @@
     },
     {
       "id": "A6",
-      "chapter": "ch0",
+      "chapter": "ch0b",
       "template": "tower",
       "step": {
         "verb": "Choose",
@@ -1596,8 +1733,8 @@
         "tip": "A good problem comes before a good idea."
       },
       "hint": "A good problem comes before a good idea.",
-      "instruction": "Problem first",
-      "number": "2",
+      "instruction": "Start from the problem",
+      "number": "3",
       "lead": "A good problem comes before a good idea.",
       "points": [],
       "photo": {
@@ -1658,7 +1795,7 @@
           "says": "Filters. A dashboard. Reminders. And make it look good!",
           "asks": [
             [
-              "Which colours do you like?",
+              "Which colors do you like?",
               "colour"
             ],
             [
@@ -2134,7 +2271,13 @@
       ],
       "sources": [
         "M4 L3 deck slide 3 (the deliverable, on the learner's own case) and slide 21 (choose one idea)"
-      ]
+      ],
+      "styles": [
+        "case-line"
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W3",
@@ -2150,9 +2293,9 @@
         "tip": "Choose one short story of use. It beats ten features."
       },
       "hint": "Choose one short story of use. It beats ten features.",
-      "instruction": "One scenario",
-      "number": "3",
-      "lead": "Choose one short story of use. It beats ten features.",
+      "instruction": "One scenario, not ten features",
+      "number": "4",
+      "lead": "Choose one short story of use, and build only that.",
       "points": [],
       "photo": {
         "src": "assets/img/ch3-one-card.jpg",
@@ -2332,6 +2475,9 @@
       "taughtBy": "C1",
       "sources": [
         "M4 L3 deck slide 14 (one main scenario) and its notes (\"which one would they keep if the other two were impossible\")"
+      ],
+      "styles": [
+        "case-line"
       ]
     },
     {
@@ -2430,7 +2576,10 @@
       ],
       "sources": [
         "M4 L3 deck slide 21 (pause and answer questions 1 to 4, in full sentences), slides 12 to 14"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "C5",
@@ -2449,7 +2598,6 @@
       "sky": "assets/img/c5-sky.jpg",
       "balloon": "assets/img/c5-balloon.png",
       "start": "Click a sack that can wait for a later version.",
-      "introLabel": "From the problem to the first version",
       "introTitle": "Everyone has an idea for the app",
       "introText": "You know the problem, and your team already asks for eight features. Build all eight, and nobody can use it for a long time. A first version is like a hot air balloon: it only takes off when it is light.",
       "introButton": "See the balloon",
@@ -2558,9 +2706,9 @@
           },
           "ask": "The whole Add request screen is highlighted. What is it?",
           "feedback": {
-            "view": "Yes. The whole form is a view.",
-            "component": "Not quite. A component is one part on a screen. The whole form is a view.",
-            "action": "Not quite. Nothing is being done here. The form is a view."
+            "view": "The whole form is a view.",
+            "component": "A component is one part on a screen. The whole form is a view.",
+            "action": "Nothing is being done here. The form is a view."
           }
         },
         {
@@ -2573,9 +2721,9 @@
           },
           "ask": "One status tag is highlighted. What is it?",
           "feedback": {
-            "view": "Not quite. The view is the whole screen. The tag is a component on it.",
-            "component": "Yes. The status tag is a component.",
-            "action": "Not quite. Changing a status would be an action. The tag itself is a component."
+            "view": "The view is the whole screen. The tag is a component on it.",
+            "component": "The status tag is a component.",
+            "action": "Changing a status would be an action. The tag itself is a component."
           }
         },
         {
@@ -2588,9 +2736,9 @@
           },
           "ask": "The user clicks the Add request button. What is the click?",
           "feedback": {
-            "view": "Not quite. The form that opens is a view. The click is an action.",
-            "component": "Not quite. The button is a component. Pressing it to open the form is an action.",
-            "action": "Yes. A click is something the user does: an action."
+            "view": "The form that opens is a view. The click is an action.",
+            "component": "The button is a component. Pressing it to open the form is an action.",
+            "action": "A click is something the user does: an action."
           },
           "after": {
             "screen": "form",
@@ -2630,6 +2778,9 @@
       ],
       "ground": {
         "kind": "darkblur"
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -2647,7 +2798,7 @@
       },
       "hint": "What the tool stores, and how you check it when things do not go to plan.",
       "instruction": "Data and checks",
-      "number": "4",
+      "number": "5",
       "lead": "What the tool stores, and how you check it when things do not go to plan.",
       "points": [],
       "photo": {
@@ -2680,8 +2831,7 @@
       },
       "hint": "Try both types. Read the dates from the top each time.",
       "instruction": "Store the due date as text, or as a date?",
-      "context": "The request tracker",
-      "lead": "Try both. Watch the order of the list.",
+      "lead": "This is the request tracker. Try both, and watch the order of the list.",
       "field": {
         "name": "Due date",
         "typeLabel": "Store it as",
@@ -2741,7 +2891,6 @@
         "tip": "Type, required, default. Decide all three for every field."
       },
       "hint": "Type, required, default. Decide all three for every field.",
-      "label": "Key idea",
       "instruction": "Every field in a form needs three decisions",
       "parts": [
         {
@@ -2898,8 +3047,7 @@
       "styles": [
         "flag-clear"
       ],
-      "lead": "Click a card to flag it. Click again to undo.",
-      "context": "Someone else's page: an inquiry tracker",
+      "lead": "Someone else's page: an inquiry tracker. Click a card to flag it. Click again to undo.",
       "dragHelp": "helpFields",
       "flagLabel": "Rewrite",
       "flags": [
@@ -3091,7 +3239,10 @@
       "sources": [
         "M4 L3 deck slides 16 to 19 (questions 5 to 8) and slide 28, Stage A",
         "Practice page eai-m4l3-class tasks 03 and 04 (their examples)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W5",
@@ -3108,7 +3259,7 @@
       },
       "hint": "Build in small rounds, not in one giant prompt.",
       "instruction": "Build and check",
-      "number": "5",
+      "number": "6",
       "lead": "Build in small rounds, not in one giant prompt.",
       "points": [],
       "photo": {
@@ -3146,8 +3297,7 @@
       "hint": "Context: who and why. Structure: what to build. Boundaries: what not to build.",
       "instruction": "Build the first prompt from the page",
       "context": {
-        "lead": "The request tracker's page",
-        "rest": "Pick a marker, then click its sentence. Context: who and why. Structure: what to build. Boundaries: what to leave out."
+        "rest": "Pick a marker, then click its sentence on the request tracker's page. Context: who and why. Structure: what to build. Boundaries: what to leave out."
       },
       "penLabel": "Markers",
       "notesLabel": "Specification · Request tracker",
@@ -3526,6 +3676,9 @@
       "taughtBy": "E6",
       "sources": [
         "M4 L3 deck slide 26 (why one change at a time)"
+      ],
+      "styles": [
+        "case-line"
       ]
     },
     {
@@ -3542,8 +3695,7 @@
       },
       "hint": "Do what the check says in the app, then judge only what you saw.",
       "instruction": "It looks good. Does it pass?",
-      "context": "A first build of the request tracker",
-      "lead": "Some of these five checks will fail. Do each one in the app, then judge it.",
+      "lead": "A first build of the request tracker. Some of these five checks will fail. Do each one in the app, then judge it.",
       "idBase": "M4L3_E3",
       "need": "Run all five checks, then fix one gap",
       "labels": {
@@ -3886,8 +4038,7 @@
       },
       "hint": "Swap the tracker for any small product: the eight questions stay the same.",
       "instruction": "Sort the lines for a personal task list",
-      "context": "The same thinking, another product",
-      "band": "Drag each line to its box.",
+      "band": "The same thinking, another product. Drag each line to its box.",
       "columns": [
         {
           "id": "problem",
@@ -4077,15 +4228,18 @@
       "sources": [
         "M4 L3 deck slide 28 notes (the trainer audits three things; \"the partner running the criteria is the part that teaches\")",
         "COA-07: the coach takes the partner's seat"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "F1",
       "chapter": "ch4",
       "template": "ownPrompt",
       "step": {
-        "verb": "Read",
-        "icon": "learn"
+        "verb": "Write",
+        "icon": "write"
       },
       "coach": {
         "kind": "own",
@@ -4093,9 +4247,8 @@
       },
       "hint": "Read the three blocks. Fix a word if you need to, then copy the prompt for your build.",
       "instruction": "Your first prompt, from your own page",
-      "context": "Built from your answers",
       "windowTitle": "My first prompt",
-      "lead": "Read the three blocks, then copy the prompt. You paste it into the build tool at home.",
+      "lead": "Built from your answers. Read the three blocks, then copy the prompt. You paste it into the build tool at home.",
       "blocks": [
         {
           "id": "context",
@@ -4166,14 +4319,17 @@
       ],
       "sources": [
         "M4 L3 deck slide 24 (the first prompt: context, structure, boundaries; core only)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "F4",
       "chapter": "ch4",
       "template": "packPage",
       "step": {
-        "verb": "Finish",
+        "verb": "Homework",
         "icon": "file-check"
       },
       "coach": {
@@ -4182,7 +4338,6 @@
       },
       "hint": "Copy first. The home practice has a box for each part.",
       "instruction": "Take your page to the home practice",
-      "context": "Your page is ready",
       "lead": "First copy your page and your prompt. Then open the home practice.",
       "stepsTitle": "There you will:",
       "steps": [
@@ -4206,7 +4361,10 @@
       "sources": [
         "M4 L3 deck slide 29 (the pack: six lines; one main scenario and a handful of build rounds; dummy data)",
         "Home practice page eai-m4l3-home (four tasks, Save as PDF)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "F5",
@@ -4222,7 +4380,6 @@
         "tip": "Need, specification, build, test, fix, extend. Say the cycle once before you close."
       },
       "hint": "Need, specification, build, test, fix, extend. Say the cycle once before you close.",
-      "label": "What you take with you",
       "instruction": "Write it, build it, check it",
       "parts": [
         {
@@ -4321,7 +4478,6 @@
       "hint": "Take your page to the home practice, and build the core.",
       "instruction": "Lesson complete",
       "accent": "complete",
-      "sub": "We do not plan everything. We do not build blind.",
       "passed": {
         "chip": "Passed"
       },
@@ -4330,7 +4486,6 @@
       },
       "advance": "none",
       "tracking": [],
-      "next": "Your home practice: build the core and compare it with your checks. Next lesson: UX and UI.",
       "photo": {
         "src": "assets/img/o1-course-cover.jpg",
         "position": "70% 40%",
@@ -4340,7 +4495,10 @@
       },
       "sources": [
         "M4 L3 deck slide 30 (the closing line), slide 29 (the homework)"
-      ]
+      ],
+      "homework": {
+        "href": "https://dory-ship-it.github.io/wawiwa-activities/enterprise-ai-implementation/eai-m4l3-home/"
+      }
     }
   ]
 }

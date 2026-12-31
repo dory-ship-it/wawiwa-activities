@@ -225,11 +225,13 @@ async function act(st) {
     save?.click();
     return save ? 'filled and saved' : 'filled';
   });
-  if (filled) return filled;
+  // (kit 0.3.36, EAI M5 L4: a writing screen that wants more than a test entry held the walk) three rounds, then on, with a note
+  if (filled && (stuckOn[st.id] = (stuckOn[st.id] || 0) + 1) <= 3) return filled;
+  skipped.push(st.id);
   return F(() => { const L = window.__l4, i = L.slice.indexOf(L.current); if (i >= 0 && i < L.slice.length - 1 && typeof L.go === 'function') { L.go(L.slice[i + 1]); return 'SKIPPED (no handler for this screen type)'; } return 'nothing'; });
 }
 
-const log = [];
+const log = [], skipped = [], stuckOn = {};
 let stuck = null, steps = 0, lastId = null, sameCount = 0;
 const fitFails = [];
 while (steps++ < 800) {
@@ -268,6 +270,7 @@ console.log(log.map((x) => `${x.id.padEnd(5)} ${x.notes.join(' | ')}`).join('\n'
 console.log('\nreached:', last.id, '| fit failures:', fitFails.length ? fitFails.join('; ') : 'none', '| page errors:', errors.length ? errors.join('; ') : 'none');
 const lineless = log.filter((x) => x.notes.includes('LOCKED WITHOUT A LINE')).map((x) => x.id);
 if (lineless.length) console.log('locked without a visible line:', lineless.join(' '));
+if (skipped.length) console.log('not answered, passed over (no handler for the type, or a writing screen the test entry does not unlock):', [...new Set(skipped)].join(' '));
 if (stuck) console.log('STUCK on', stuck.id, stuck.why);
 await browser.close();
 server.close();

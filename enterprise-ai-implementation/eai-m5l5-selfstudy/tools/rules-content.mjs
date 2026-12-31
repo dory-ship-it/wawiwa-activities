@@ -305,6 +305,10 @@ export function lintContent({ ROOT, KIT, content }) {
     if (why) add('fail', 'CPY-27', `${s.id}: film heading "${h}" ${why}; the form is "${podcast ? 'Listen' : 'Watch'}: <short topic>"`);
   }
 
+  /* SCO-02 (kit 0.3.40; Noy, 29 Dec 2026: the score is final): no text sends the learner to Start over or to a new score */
+  const again = content.screens.filter((s) => /start over in the menu|choose start over|for a new score/i.test(JSON.stringify(s))).map((s) => s.id);
+  if (again.length) add('fail', 'SCO-02', `${again.join(', ')}: the text offers a new score or Start over; the score is final and the menu has no Start over (SCO-02)`);
+
   /* CPY-03: a task screen sets its scene in one context line before the task */
   // (a task: a screen the learner answers or fills in, its tracking; explore screens and the final check excepted)
   const noCtx = slice.filter((s) => isInteractive(s) && (s.tracking || []).length && s.template !== 'check' && !CONTEXT(s)).map((s) => `${s.id} (${typeOf(s)})`);
@@ -386,6 +390,8 @@ export function lintContent({ ROOT, KIT, content }) {
   /* INT-26 (kit 0.3.37; Noy, 28 Dec 2026, on EAI M5 L4 and L5: a blinking mark around whatever must be clicked) */
   const endless = endlessGlow(readFileSync(cssPath, 'utf8'));
   if (endless.length) add('warn', 'INT-26', `${endless.length} endless animation(s) in lesson.css: ${endless.map((x) => `"${x.length > 90 ? x.slice(0, 89) + '…' : x}"`).join(', ')}: the hand shows the press; no endless glow (INT-26)`);
+  /* LAY-21 (kit 0.3.39; Noy, 29 Dec 2026, on EAI M6 L1 and L2: a small V beside the line under the heading, copied from lesson to lesson) */
+  if (/\.w-head-action[^{},]*\[data-done[^{},]*::(?:before|after)/.test(readFileSync(cssPath, 'utf8'))) add('warn', 'LAY-21', 'lesson.css draws a mark beside the line under the heading when a screen is done: no other lesson has it, take it out (LAY-21)');
   const noHand = ownScreens.filter((s) => isInteractive(s) && !s.ghost && !codeWithHand.has(s.template)).map((s) => `${s.id} (${s.template})`);
   if (noHand.length) add('fail', 'INT-08', `${noHand.length} working screen(s) on the lesson's own types have no demo hand: ${noHand.join(', ')}: give each a ghost, or ghost.obvious true where the first move is plain at a glance`);
     const loadedTemplates = new Set([...(KIT.templates || []).map((p) => basename(p).replace(/\.m?js$/, '')), ...files(join(ROOT, 'templates')),

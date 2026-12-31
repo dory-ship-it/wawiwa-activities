@@ -9,11 +9,11 @@
 // One graded matching interaction, the final flags; correct only when exactly the three fields are flagged.
 // Content: label, instruction, context { lead, rest }, promptLabel, prompt, draftLabel, flag, flagsLabel, draft [{ id,
 // label, value, fix (why it needs a fix) | ok (why it is fine) }], conclusion { big, small }, hint.
-import { h, reducedMotion } from '../src/util.js?v=787663c7';
-import { glyph } from '../src/icons.js?v=787663c7';
-import { layout } from '../src/templates/stage.js?v=787663c7';
-import { dragDrop } from '../src/drag.js?v=787663c7';
-import { checkButton } from '../src/templates/decision.js?v=787663c7';
+import { h, reducedMotion } from '../src/util.js?v=d1a32f82';
+import { glyph } from '../src/icons.js?v=d1a32f82';
+import { layout } from '../src/templates/stage.js?v=d1a32f82';
+import { dragDrop } from '../src/drag.js?v=d1a32f82';
+import { checkButton } from '../src/templates/decision.js?v=d1a32f82';
 
 export const aiFlags = {
   scene: () => 'focus',
@@ -33,7 +33,7 @@ export const aiFlags = {
     const flags = Array.from({ length: need }, () => h('button', { class: 'm-af-flag', type: 'button' }, h('i', { 'aria-hidden': 'true' }), h('span', {}, screen.flag)));
     const tray = h('div', { class: 'm-af-flags', role: 'group', 'aria-label': screen.flagsLabel }, flags);
     const conclusion = h('div', { class: 'm-af-conclusion', hidden: true }, h('b', {}, screen.conclusion.big), h('span', {}, screen.conclusion.small));
-    const head = h('div', { class: 'w-focus-head m-af-head' }, h('p', { class: 'w-key-label' }, glyph('sort', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction,
+    const head = h('div', { class: 'w-focus-head m-af-head' }, zones.instruction,
       h('p', { class: 'm-af-context' }, h('b', {}, screen.context.lead), ' ', screen.context.rest));
     // tries (Noy, 29 Nov 2026, DECISIONS.md: flags get two Checks, nothing judged while placing): Check and the feedback
     // sit under the flags in the left column, in the flow (no floating card)
@@ -102,7 +102,7 @@ export const aiFlags = {
       wrong.forEach((r) => unflag(r));
       // the prompt has been read: it steps aside for the second try, so the feedback has room above Previous
       tray.closest('.m-af-left')?.querySelector('.m-af-prompt')?.setAttribute('hidden', '');
-      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
+      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.retry || ui.feedback.wrongBack });
       ctx.secondTry();
       sync();
       tray.querySelector('button:not([hidden])')?.focus(); // a flag that came back, for the keyboard

@@ -14,6 +14,7 @@
       "O1",
       "O2",
       "O3",
+      "O4",
       "W2",
       "B1",
       "B3",
@@ -67,7 +68,8 @@
     },
     "lmsReport": {
       "skip": []
-    }
+    },
+    "ownTypesSeen": "Noy, 24 Dec 2026"
   },
   "ui": {
     "score": {
@@ -103,7 +105,7 @@
       "finishCheck": "Finish the check",
       "nextAnswer": "Next answer",
       "retake": "Retake now",
-      "backToCheck": "Back to the check",
+      "backToCheck": "Back to my result",
       "openHomework": "Open the home practice",
       "nextRound": "Next round",
       "nextStage": "Show the next stage",
@@ -485,7 +487,8 @@
       "screens": [
         "O1",
         "O2",
-        "O3"
+        "O3",
+        "O4"
       ],
       "inSlice": true,
       "pauseMarker": null
@@ -554,7 +557,7 @@
     {
       "id": "ch5",
       "n": 4,
-      "title": "The use-case library",
+      "title": "Learn from cases that worked",
       "photo": {
         "src": "assets/img/ch5-closest-case.jpg",
         "position": "35% 50%",
@@ -601,7 +604,7 @@
     {
       "id": "ch7",
       "n": 6,
-      "title": "Who hurts?",
+      "title": "Find who has the pain",
       "photo": {
         "src": "assets/img/ch7-late-close.jpg",
         "position": "75% 40%",
@@ -621,7 +624,7 @@
     {
       "id": "ch8",
       "n": 7,
-      "title": "Can it ship?",
+      "title": "Is it safe to ship?",
       "photo": {
         "src": "assets/img/ch8-plug-in.jpg",
         "position": "35% 50%",
@@ -644,7 +647,7 @@
     {
       "id": "ch9",
       "n": 8,
-      "title": "The card",
+      "title": "The opportunity card",
       "photo": {
         "src": "assets/img/ch9-one-card.jpg",
         "position": "40% 60%",
@@ -664,7 +667,7 @@
     {
       "id": "ch10",
       "n": 9,
-      "title": "AI Spots",
+      "title": "Where AI can help you check",
       "photo": {
         "src": "assets/img/ch10-checking-ai.jpg",
         "position": "40% 40%",
@@ -744,7 +747,7 @@
       "chapter": "ch1",
       "template": "moduleMap",
       "step": {
-        "verb": "Where you are",
+        "verb": "Map",
         "icon": "map"
       },
       "minutes": 2,
@@ -753,14 +756,8 @@
         "kind": "idea",
         "tip": "Open Lessons 1 and 2 to see what you already have. Today you turn it into cards."
       },
-      "eyebrow": "Where you are",
-      "instruction": "You are halfway through one engagement",
+      "instruction": "Today every pain becomes an opportunity card",
       "cue": false,
-      "ghost": {
-        "type": "tabs",
-        "target": "l1",
-        "delay": 1200
-      },
       "ground": {
         "kind": "dots"
       },
@@ -790,7 +787,8 @@
           "kicker": "Opportunity cards",
           "status": "today",
           "open": true,
-          "text": "Today, on your own. Each of your ten pains becomes one structured card."
+          "text": "Each of your ten pains becomes one structured card.",
+          "format": "Self-study"
         },
         {
           "id": "l4",
@@ -804,7 +802,8 @@
           "n": "05",
           "kicker": "ROI",
           "status": "next",
-          "text": "On your own. The value of your top five cards, in numbers and in words."
+          "text": "The value of your top five cards, in numbers and in words.",
+          "format": "Self-study"
         },
         {
           "id": "l6",
@@ -836,7 +835,6 @@
         "kind": "practice",
         "tip": "Pick the pain you know best. You build its card step by step today."
       },
-      "eyebrow": "Before you start",
       "instruction": "Open your notes from Lessons 1 and 2",
       "people": {
         "title": "Who you met",
@@ -925,7 +923,78 @@
         "L2 deck slide 16 (\"Bring your inventory and your top ten pains\")",
         "PLAN-v2 Part A (A3) and the thread"
       ],
-      "hint": "Pick the pain you know best. You build its card step by step today."
+      "hint": "Pick the pain you know best. You build its card step by step today.",
+      "ghost": {
+        "obvious": true
+      }
+    },
+    {
+      "id": "O4",
+      "chapter": "ch1",
+      "styles": [
+        "six-goals"
+      ],
+      "template": "goals",
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "minutes": 1,
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "Open each point to see what you will be able to do."
+      },
+      "hint": "Open each point to see what you will be able to do.",
+      "instruction": "By the end of today you can",
+      "ground": {
+        "kind": "dots"
+      },
+      "tracking": [],
+      "ghost": {
+        "type": "open",
+        "auto": true
+      },
+      "deliverable": {
+        "label": "You leave with",
+        "icon": "write",
+        "text": "You leave with ten opportunity cards. One for each pain you documented."
+      },
+      "goals": [
+        {
+          "id": "pain",
+          "label": "Pain to card",
+          "text": "Turn a pain into an opportunity card, and tell the pain from the opportunity."
+        },
+        {
+          "id": "cat",
+          "label": "Kind of fix",
+          "text": "Check for a process change first, then choose one of four tool categories."
+        },
+        {
+          "id": "root",
+          "label": "Root cause",
+          "text": "Find the root cause with 5 Whys and a Fishbone."
+        },
+        {
+          "id": "people",
+          "label": "People",
+          "text": "Name who feels the pain and who funds the fix."
+        },
+        {
+          "id": "ship",
+          "label": "Can it ship?",
+          "text": "Judge how sensitive the data is and how hard the integration is."
+        },
+        {
+          "id": "check",
+          "label": "AI review",
+          "text": "Check a card that AI filled in and find its mistakes."
+        }
+      ],
+      "sources": [
+        "Uniformity round, 29 Dec 2026: the lesson's own screens (B3, C1, D2, F1 to F5, G1, H0 to H4, J1)"
+      ]
     },
     {
       "id": "W2",
@@ -1022,27 +1091,27 @@
           "options": [
             {
               "id": "a",
-              "label": "A leads agent. It saves the team 30 percent of its week.",
+              "label": "A leads agent. It saves the sales team 30 percent of its week.",
               "correct": false,
               "feedback": "A strong number, but no pain, person or interview behind it. Nobody can trace it."
             },
             {
-              "id": "b",
-              "label": "Contract metadata extraction. Behind it: Robert's pain, his words, the interview date.",
-              "correct": true,
-              "feedback": "Every link is there: the pain, who feels it, his words, the meeting. It survives the room."
-            },
-            {
               "id": "c",
-              "label": "A tenant chatbot. Every modern company has one.",
+              "label": "A tenant chatbot. Every modern property company has one.",
               "correct": false,
               "feedback": "No pain stands behind it at all. That is a guess, not a recommendation."
+            },
+            {
+              "id": "b",
+              "label": "Contract metadata. Robert named the pain in his interview.",
+              "correct": true,
+              "feedback": "Every link is there: the pain, who feels it, his words, the meeting. It survives the room."
             }
           ],
           "tracking": {
             "id": "M2L3_B1_1",
             "type": "choice",
-            "correctResponse": "b",
+            "correctResponse": "c",
             "scored": true,
             "bloom": "Evaluate",
             "result": "graded"
@@ -1098,7 +1167,8 @@
         "Booklet persona D (Robert Pak: two auto-renewals, one cost $40k)",
         "L3 deck slide 3 and notes (every recommendation traces to a pain, every pain to a quote, every quote to a meeting)",
         "Booklet persona D (Robert Pak)",
-        "Round 3 (25 Nov 2026): B2 moved into the film as its stop, before the card answers the question"
+        "Round 3 (25 Nov 2026): B2 moved into the film as its stop, before the card answers the question",
+        "Student agent (31 Dec 2026): the right option was the longest and always second; now even lengths, third place"
       ],
       "hint": "Watch for what lets one answer survive the question.",
       "showTitle": false
@@ -1145,7 +1215,7 @@
         "approved": "Noy, 29 Nov 2026: keep this photo (Implementor candidates in planning/temp-photos-r1 declined)"
       },
       "ghost": {
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -1213,7 +1283,7 @@
       "ideas": [
         {
           "draw": "crooked",
-          "text": "A tool on a broken process makes the flaw run faster."
+          "text": "A tool on a broken process makes the flaw run faster: \"paving the cow path\"."
         },
         {
           "draw": "front",
@@ -1231,11 +1301,12 @@
       "tracking": [],
       "sources": [
         "L3 deck slide 5 (the question; paving the cow path; Process Redesign as the fifth category, at the front; when in doubt, light the trade-off)",
-        "Noy, 25 Nov 2026 (round 3: context first, the two missing ideas)"
+        "Noy, 25 Nov 2026 (round 3: context first, the two missing ideas)",
+        "Student agent (31 Dec 2026): slide 5's own phrase, and knowledge check Q18"
       ],
       "hint": "Before any tool, ask: would a change in how the work runs solve it?",
       "ghost": {
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -1291,7 +1362,7 @@
         ]
       },
       "ghost": {
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -1309,7 +1380,7 @@
         "kind": "practice",
         "tip": "Ask: does a process change solve it without any tool? In doubt, show both paths."
       },
-      "instruction": "Decide what comes first: a process change, a tool, or both paths",
+      "instruction": "Decide what comes first",
       "situations": [
         {
           "id": "r1",
@@ -1372,19 +1443,19 @@
               "id": "a",
               "label": "A process change first",
               "correct": false,
-              "feedback": "A checklist helps now, but with no SSO across 8+ systems it stays slow and leaky."
+              "feedback": "A checklist helps now, but with no single company login (SSO) it stays slow and leaky."
             },
             {
               "id": "b",
               "label": "A tool first",
               "correct": false,
-              "feedback": "SSO and automated off-boarding fix it, but cost months and a budget decision."
+              "feedback": "One company login (SSO) and automated off-boarding fix it, but cost months and a budget decision."
             },
             {
               "id": "c",
               "label": "Show both paths",
               "correct": true,
-              "feedback": "Both are real: a checklist now, SSO later. Let the committee weigh them."
+              "feedback": "Both are real: a checklist now, one company login (SSO) later. Let the committee weigh them."
             }
           ],
           "doneLabel": "Lin's off-boarding"
@@ -1430,7 +1501,10 @@
         "three-way"
       ],
       "hint": "Ask: does a process change solve it without any tool? In doubt, show both paths.",
-      "photo": false
+      "photo": false,
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W4",
@@ -1479,8 +1553,8 @@
       "id": "D1",
       "chapter": "ch4",
       "step": {
-        "verb": "Explore",
-        "icon": "explore"
+        "verb": "Read",
+        "icon": "learn"
       },
       "minutes": 2,
       "coach": {
@@ -1493,7 +1567,8 @@
       "sources": [
         "L3 deck slide 6 (kept from the slide: the four cards, their lines and tools)",
         "Knowledge check key Q1 (one example per category)",
-        "Student review (30 Nov 2026, planning/student-review/REPORT.md) #11: slide 6 lines and tools"
+        "Student review (30 Nov 2026, planning/student-review/REPORT.md) #11: slide 6 lines and tools",
+        "Student agent (31 Dec 2026): slide 6 names no tools for these two categories; the same deck does: slides 7 and 9 (Copilot, Claude, ChatGPT), slide 17 (Azure AI Document Intelligence)"
       ],
       "hint": "One line each: what kind of work fits the category.",
       "template": "categories",
@@ -1516,7 +1591,7 @@
         {
           "id": "agent",
           "name": "Agents & Copilots",
-          "line": "Multi-step, conversational work: drafting, answering, acting.",
+          "line": "Multi-step, conversational work: drafting, answering. Copilot, Claude, ChatGPT.",
           "photo": {
             "src": "assets/img/d1-agents.jpg",
             "position": "45% 50%"
@@ -1543,14 +1618,14 @@
         {
           "id": "doc",
           "name": "Document AI / OCR",
-          "line": "Structured data out of documents.",
+          "line": "Structured data out of documents. Azure AI Document Intelligence.",
           "photo": {
             "src": "assets/img/d1-document-ai.jpg",
             "position": "60% 50%"
           }
         }
       ],
-      "note": "Pick one category per card. A card that spans all four is not broken down enough."
+      "note": "Next you pick one for each card. A card that spans all four is not broken down enough."
     },
     {
       "id": "D2",
@@ -1605,12 +1680,12 @@
       "cards": [
         {
           "n": 1,
-          "text": "800+ contracts, no metadata",
+          "text": "Invoices typed in by hand",
           "column": "doc",
-          "tag": "Data locked in documents: Robert's card is Document AI.",
+          "tag": "Data locked in documents: the fields of an invoice are Document AI.",
           "feedback": {
-            "correct": "Data locked in documents: Robert's card is Document AI.",
-            "wrong": "The data is inside 800 documents. Extracting it is Document AI."
+            "correct": "Data locked in documents: the fields of an invoice are Document AI.",
+            "wrong": "The data is inside the invoices. Reading it out is Document AI."
           }
         },
         {
@@ -1625,7 +1700,7 @@
         },
         {
           "n": 3,
-          "text": "Variance commentary",
+          "text": "Writing why the numbers moved",
           "column": "agent",
           "tag": "Drafting text is copilot work: Copilot in Excel.",
           "feedback": {
@@ -1678,7 +1753,8 @@
         "L3 deck slides 5 and 6 (Process Redesign first; pick the dominant category)",
         "Trainer guide L3 (the category roundtable and boundary cases, here for one learner)",
         "Booklet personas C, D; library slides 7 and 9 (brand-voice copy, variance commentary); knowledge check key Q1 (lead routing) and Q12",
-        "Card 6 is derived from persona C (14 minutes vs 11 hours, 6.5% vs 2.8% conversion by region)"
+        "Card 6 is derived from persona C (14 minutes vs 11 hours, 6.5% vs 2.8% conversion by region)",
+        "Student agent (31 Dec 2026): card 1 was answered on C2; now the invoice pain of slide 17 (OP-014, Document AI)"
       ],
       "hint": "Ask what the work needs most. Process Redesign comes before the four tools.",
       "photo": false
@@ -1743,7 +1819,6 @@
         "tip": "Keep the library open in its own tab. You will use it on the next screens."
       },
       "presentation": true,
-      "eyebrow": "The use-case library",
       "ground": {
         "kind": "dots"
       },
@@ -1752,12 +1827,11 @@
       "hint": "Keep the library open in its own tab. You will use it on the next screens.",
       "instruction": "Start from a pattern, not a blank page",
       "video": {
-        "src": "assets/video/e1-library-demo.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1258941257/rendition/720p/file.mp4%20%28720p%29.mp4?loc=external&signature=41f2d918011fb8ac45a08f1205b6379507446b04997a8eb8a7d4a31f86185737",
         "poster": "assets/video/e1-library-demo-poster.jpg",
         "label": "How to search it",
         "alt": "A silent demo of the library page: filters by department and category, the cases, the spotlights and the download.",
-        "duration": 13,
-        "rate": 0.75
+        "duration": 13
       },
       "open": {
         "label": "Open the library",
@@ -1773,7 +1847,7 @@
       "steps": [
         "Filter by department",
         "Filter by solution category",
-        "Open the closest case and adapt it"
+        "Choose the closest case and adapt it"
       ],
       "delay": 3800
     },
@@ -1800,14 +1874,14 @@
       "situations": [
         {
           "id": "r1",
-          "text": "Robert: 800+ contracts with no metadata.",
+          "text": "Robert: renewal dates are buried in 800+ files.",
           "trackingId": "M2L3_E2_1",
           "options": [
             {
               "id": "a",
               "label": "Contract clause extraction & compare",
               "correct": true,
-              "feedback": "The closest match. Legal is the most data-sensitive function: check the tier early."
+              "feedback": "The closest match in Legal, the most data-sensitive function: check the tier early."
             },
             {
               "id": "b",
@@ -1820,7 +1894,7 @@
         },
         {
           "id": "r2",
-          "text": "Henrik: variance commentary at every close.",
+          "text": "Henrik: every close, he writes why the numbers moved.",
           "trackingId": "M2L3_E2_2",
           "options": [
             {
@@ -1833,14 +1907,14 @@
               "id": "b",
               "label": "Variance commentary auto-draft",
               "correct": true,
-              "feedback": "An exact match in Finance. He already drafts it with ChatGPT."
+              "feedback": "An exact match in Finance: variance commentary says why the numbers moved."
             }
           ],
           "doneLabel": "Henrik"
         },
         {
           "id": "r3",
-          "text": "Diana: listing copy for 84 properties, 2 writers.",
+          "text": "Diana: 2 people describe 84 properties for rent.",
           "trackingId": "M2L3_E2_3",
           "options": [
             {
@@ -1891,13 +1965,17 @@
       "sources": [
         "L3 deck slides 7, 9, 11 (the cases word for word) and notes (Finance and Document AI; Legal the most sensitive)",
         "Booklet personas A, C, D",
-        "L3 deck slide 20 (find the closest use case, adapt it)"
+        "L3 deck slide 20 (find the closest use case, adapt it)",
+        "Student agent (31 Dec 2026): the pains no longer repeat the words of the right case"
       ],
       "hint": "Use the library filters: the department first, then the category.",
       "photo": false,
       "instructionLink": {
         "text": "Open the library",
         "link": "library"
+      },
+      "ghost": {
+        "obvious": true
       }
     },
     {
@@ -1956,8 +2034,8 @@
                 "label": "Month 12"
               }
             ],
-            "right": "Right: about $10K in, $16K a year back.",
-            "wrong": "It pays back in month 8: about $10K in, $16K a year back."
+            "right": "Right: month 8.",
+            "wrong": "It pays back in month 8."
           }
         },
         {
@@ -1985,7 +2063,7 @@
         "alt": ""
       },
       "ghost": {
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -2023,12 +2101,27 @@
           "maxLength": 140,
           "placeholder": "From the closest library case",
           "trackingId": "M2L3_E4_2",
-          "library": true
+          "library": true,
+          "wide": true,
+          "optionalFor": [
+            "Process Redesign"
+          ],
+          "none": "No tool needed",
+          "by": {
+            "row": "category",
+            "lines": {
+              "Process Redesign": "No tool needed: you can leave this empty.",
+              "AI Agents & Copilots": "For example: Copilot, Claude, ChatGPT.",
+              "Workflow Automation": "For example: n8n, Zapier, Make, Power Automate.",
+              "Business Intelligence": "For example: Power BI, Tableau, Looker, Qlik.",
+              "Document AI / OCR": "For example: Azure AI Document Intelligence, with Claude for extraction."
+            }
+          }
         }
       ],
       "feedback": {
         "saved": "Saved on your card.",
-        "empty": "Fill both lit rows first."
+        "empty": "Choose a category and name the tools first."
       },
       "ground": {
         "kind": "darkblur"
@@ -2053,12 +2146,17 @@
       ],
       "sources": [
         "L3 deck slides 6 and 17 (Solution Category, Tools)",
-        "L3 deck slide 20 (find the closest case, adapt it)"
+        "L3 deck slide 20 (find the closest case, adapt it)",
+        "Student agent (31 Dec 2026): the tools per category are the deck's own: slide 6 (Workflow Automation, BI), slides 7 and 9 (Copilot, Claude, ChatGPT), slide 17, OP-014 (Azure AI Document Intelligence + Claude)"
       ],
       "hint": "Choose the dominant category. Then find its closest case in the library and name the tools.",
       "cardStep": "category",
       "intro": "Now build the card for your own pain.",
-      "instruction": "Choose a category and the tools for your pain"
+      "instruction": "Choose a category and the tools for your pain",
+      "ghost": {
+        "obvious": true
+      },
+      "note": "A first choice. You check it again once you know the root cause."
     },
     {
       "id": "W6",
@@ -2111,8 +2209,8 @@
       "chapter": "ch6",
       "template": "tools3",
       "step": {
-        "verb": "Three tools",
-        "icon": "key-idea"
+        "verb": "Read",
+        "icon": "learn"
       },
       "minutes": 1,
       "presentation": true,
@@ -2183,7 +2281,6 @@
         "tip": "Press Why? and read each answer. Stop when the answer is a cause, not a symptom."
       },
       "label": "5-Whys",
-      "cardField": "On your card: Root Cause",
       "instruction": "Ask why until you reach the root",
       "surface": {
         "label": "A support team's pain",
@@ -2193,7 +2290,7 @@
         "Tickets sit in a triage queue.",
         "No one owns triage.",
         "Triage is a side-of-desk task for everyone.",
-        "There is no SLA on the triage handoff.",
+        "No agreed time (SLA) to hand a ticket on.",
         "Ownership was never formalized when the team grew."
       ],
       "root": {
@@ -2213,7 +2310,10 @@
       "sources": [
         "L3 deck slide 12 (the 5-Whys chain and its root cause, word for word; \"drill from symptom to root cause\")"
       ],
-      "hint": "Press Why? and read each answer. Stop when the answer is a cause, not a symptom."
+      "hint": "Press Why? and read each answer. Stop when the answer is a cause, not a symptom.",
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "F2",
@@ -2231,7 +2331,6 @@
         "tip": "At each level pick the answer that explains the level above it."
       },
       "label": "5-Whys",
-      "cardField": "On your card: Root Cause",
       "instruction": "Your turn: dig down to the root",
       "surface": {
         "label": "Finance's pain",
@@ -2329,7 +2428,10 @@
       ],
       "hint": "At each level pick the answer that explains the level above it.",
       "context": "Practice on an example: Finance's slow invoices.",
-      "photo": false
+      "photo": false,
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "F3",
@@ -2337,7 +2439,7 @@
       "template": "fishbone",
       "variant": "learn",
       "step": {
-        "verb": "Fishbone",
+        "verb": "Read",
         "icon": "learn"
       },
       "minutes": 2,
@@ -2560,7 +2662,7 @@
         },
         {
           "n": 4,
-          "text": "The same vendor, listed differently: six errors in the audit",
+          "text": "One vendor listed differently: six audit errors",
           "bone": "data",
           "feedback": {
             "correct": "Data: one vendor, several versions of the truth.",
@@ -2569,7 +2671,7 @@
         },
         {
           "n": 5,
-          "text": "No one checks if another region already booked the vendor",
+          "text": "No one checks if another region booked the vendor",
           "bone": "process",
           "feedback": {
             "correct": "Process: no step checks the other regions.",
@@ -2578,7 +2680,7 @@
         },
         {
           "n": 6,
-          "text": "A fourth copy of the vendor list, in Excel",
+          "text": "A fourth version of the same vendor list",
           "bone": "data",
           "feedback": {
             "correct": "Data: one more version of the same list.",
@@ -2608,7 +2710,11 @@
         "Booklet personas A and B; knowledge check key Q13 (a shared vendor without a central scheduling system)",
         "Booklet L3 Fishbone exercise",
         "Student review (30 Nov 2026, planning/student-review/REPORT.md) #2: two causes from the F4 film narration, so Process and Data are visibly the heavy bones"
-      ]
+      ],
+      "ghost": {
+        "auto": true
+      },
+      "retry": "The wrong ones went back. Ask of each: a person, a step, a system, or what the list says?"
     },
     {
       "id": "F6",
@@ -2628,7 +2734,7 @@
       "stage": {
         "top": {
           "kind": "line",
-          "text": "Pareto: a few causes make most of the pain. Here, Process and Data hold 4 of the 6 causes."
+          "text": "Pareto: a few causes make most of the pain. Here, Process and Data hold 4 of the 6 causes. At work, weigh each by how often it happens or what it costs."
         },
         "bottom": {
           "kind": "options",
@@ -2644,7 +2750,7 @@
         },
         {
           "id": "b",
-          "label": "One vendor master and one scheduling system for all regions",
+          "label": "One shared vendor list and one scheduling system for all regions",
           "correct": true,
           "feedback": "It fixes the heavy bones: shared data and one booking flow. AI comes later, on top."
         },
@@ -2658,7 +2764,7 @@
           "id": "d",
           "label": "A dashboard of vendor bookings",
           "correct": false,
-          "feedback": "Seeing a clash does not prevent it. One master and one schedule do."
+          "feedback": "Seeing a clash does not prevent it. One list and one schedule do."
         }
       ],
       "advance": "after-correct",
@@ -3004,23 +3110,38 @@
           "trackingId": "M2L3_G2_1"
         },
         {
+          "row": "category",
+          "kind": "select",
+          "label": "Category: still right?",
+          "placeholder": "Choose one",
+          "options": [
+            "Process Redesign",
+            "AI Agents & Copilots",
+            "Workflow Automation",
+            "Business Intelligence",
+            "Document AI / OCR"
+          ],
+          "trackingId": "M2L3_G2_4"
+        },
+        {
           "row": "painOwner",
           "kind": "text",
           "maxLength": 80,
-          "placeholder": "The role who feels it most",
+          "placeholder": "Who feels it most",
           "trackingId": "M2L3_G2_2"
         },
         {
           "row": "owner",
           "kind": "text",
           "maxLength": 80,
-          "placeholder": "The role who funds the fix",
+          "placeholder": "Who funds the fix",
           "trackingId": "M2L3_G2_3"
         }
       ],
       "feedback": {
         "saved": "Saved on your card.",
-        "empty": "Fill the three lit rows first."
+        "changed": "Saved. The category changed, so update the tools in your cards file.",
+        "empty": "Fill every lit row first."
       },
       "ground": {
         "kind": "darkblur"
@@ -3049,17 +3170,30 @@
           "scored": false,
           "bloom": "Apply",
           "result": "neutral"
+        },
+        {
+          "id": "M2L3_G2_4",
+          "type": "fill-in",
+          "correctResponse": null,
+          "scored": false,
+          "bloom": "Apply",
+          "result": "neutral"
         }
       ],
       "sources": [
         "L3 deck slide 12 (Root Cause: the final why, or the Fishbone summary, booklet)",
         "L3 deck slide 13 (Pain Owner by name, beside the action owner in the executive deck)",
-        "Booklet checklist (a named role, not \"Finance team\" or \"TBD\")"
+        "Booklet checklist (a named role, not \"Finance team\" or \"TBD\")",
+        "Student agent (31 Dec 2026): the category is checked again after the root cause (trainer guide: tool choice flows from category, which flows from root cause); the bones and categories are the booklet's Lesson 3 Fishbone exercise"
       ],
       "hint": "A named role, never a team or TBD. In the deck, the Pain Owner sits beside the action owner.",
       "cardStep": "people",
       "intro": "Back to your card",
-      "instruction": "Add the root cause and the people behind your pain"
+      "instruction": "Add the root cause and the people behind your pain",
+      "ghost": {
+        "obvious": true
+      },
+      "note": "The heavy bone points to the category. People: change management. Process: redesign. Tools: automation or Document AI. Data: BI or extraction. Policy: back to its owner."
     },
     {
       "id": "W8",
@@ -3112,8 +3246,8 @@
       "chapter": "ch8",
       "template": "tiers",
       "step": {
-        "verb": "Four levels",
-        "icon": "key-idea"
+        "verb": "Read",
+        "icon": "learn"
       },
       "minutes": 2,
       "presentation": true,
@@ -3128,7 +3262,8 @@
       },
       "tracking": [],
       "sources": [
-        "L3 deck slide 14, read 29 Nov 2026: Public (marketing copy, public FAQs; no constraints), Internal (org chart, internal policies; vendor with DPA), Confidential (customer data, contracts, financials, HR records: performance reviews, compensation, employee files; private cloud), Restricted (PII, PHI, payment data, trade secrets; on-prem or compliant cloud only, legal review required); its line and notes (opportunities die on sensitivity; legal kills it in week 6)."
+        "L3 deck slide 14, read 29 Nov 2026: Public (marketing copy, public FAQs; no constraints), Internal (org chart, internal policies; vendor with DPA), Confidential (customer data, contracts, financials, HR records: performance reviews, compensation, employee files; private cloud), Restricted (PII, PHI, payment data, trade secrets; on-prem or compliant cloud only, legal review required); its line and notes (opportunities die on sensitivity; legal kills it in week 6).",
+        "Student agent (31 Dec 2026): \"PII\" (slide 14, Restricted) is left out of the examples: H1 and the J2 film tag names, phones and emails Confidential. The level itself is the head of field's question, planning/DOR-1DEC.md"
       ],
       "hint": "The more closed the data, the fewer places AI may run on it.",
       "scale": {
@@ -3148,7 +3283,7 @@
           "id": "internal",
           "name": "Internal",
           "examples": "The org chart, internal policies",
-          "run": "A vendor with a DPA",
+          "run": "A vendor with a data processing agreement (DPA)",
           "draw": "cabinet"
         },
         {
@@ -3161,7 +3296,7 @@
         {
           "id": "restricted",
           "name": "Restricted",
-          "examples": "Personal and health data, payment data, trade secrets",
+          "examples": "Health data, payment data, trade secrets",
           "run": "On-prem or a compliant cloud only, legal review required",
           "draw": "vault"
         }
@@ -3182,7 +3317,6 @@
         "kind": "practice",
         "tip": "Read each card: what data is it, and which of the four levels does that data sit at?"
       },
-      "label": "Data sensitivity",
       "instruction": "Click the card with the wrong flag",
       "ground": {
         "kind": "dots"
@@ -3226,7 +3360,7 @@
           "label": "Listing descriptions, drafted by AI",
           "data": "Property descriptions already on the portals",
           "flag": "public",
-          "run": "Any approved AI tool",
+          "run": "Any AI tool the company approves",
           "feedback": "The listings are already public, so Public is right. The wrong flag is on the lead routing card."
         },
         {
@@ -3267,7 +3401,6 @@
         "kind": "idea",
         "tip": "Press Play and watch to the end. Each corner opens on the screen while they talk about it."
       },
-      "eyebrow": "AI governance",
       "instruction": "Watch: the four corners of AI governance",
       "hint": "Press Play and watch to the end. Each corner opens on the screen while they talk about it.",
       "photo": false,
@@ -3313,7 +3446,6 @@
         "kind": "practice",
         "tip": "Score only what the case tells you. Everything else is a question for IT, before the card goes on."
       },
-      "label": "Integration",
       "instruction": "Score it before it reaches the shortlist",
       "ground": {
         "kind": "dots"
@@ -3334,7 +3466,8 @@
         "Persona card Lin Zhao (no SSO across 8+ systems)",
         "Persona card Diana Vasquez (leads from 6 portals)",
         "Student review (30 Nov 2026, planning/student-review/REPORT.md) #5: slide 16 \"an eight-week IT change-board\"; 0/1/2 read as no/partly/yes",
-        "Noy, 30 Nov 2026 (round 11 sketch, approved): why line, one instruction line, SSO glossed"
+        "Noy, 30 Nov 2026 (round 11 sketch, approved): why line, one instruction line, SSO glossed",
+        "Student agent (31 Dec 2026): \"Ask IT\" rows stay out of the sum and a guess earns nothing (templates/gaugeOpen.js)"
       ],
       "hint": "Score only what the case tells you. Everything else is a question for IT, before the card goes on.",
       "oppLabel": "Diana's opportunity",
@@ -3367,9 +3500,8 @@
         }
       ],
       "max": 8,
-      "scoreLabel": "Integration score",
-      "openLine": "{n} rows still open",
-      "timeLabel": "Time to ship",
+      "scoreLabel": "Integration score, from what you know",
+      "timeLabel": "Time to ship (striped: not known yet)",
       "ticks": [
         "6 weeks",
         "6 months"
@@ -3377,10 +3509,18 @@
       "keyLine": "A top idea with a weak score takes six months, not six weeks.",
       "feedback": {
         "done": "SSO is 0: Lin said so. The case says nothing on the other three: ask IT before prioritization.",
-        "off": "Where you scored without a fact from the case, ask IT first."
+        "off": "A score with no fact behind it is a guess, so it does not count."
       },
       "scale": "0 no · 1 partly · 2 yes. Score only what the case says; otherwise Ask IT.",
-      "why": "Weak integration turns weeks into months. Check before you recommend."
+      "why": "Weak integration turns weeks into months. Check before you recommend.",
+      "askLine": {
+        "one": "1 question for IT",
+        "many": "{n} questions for IT"
+      },
+      "guessLine": {
+        "one": "1 score the case does not support: not counted",
+        "many": "{n} scores the case does not support: not counted"
+      }
     },
     {
       "template": "card",
@@ -3435,7 +3575,10 @@
       "sources": [
         "L3 deck slide 14 (every card carries a sensitivity flag)",
         "PLAN-v2 (the thread: the learner's own card, step by step)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W9",
@@ -3496,8 +3639,7 @@
       "hint": "Mark what hurts, why it happens, what would fix it, and the line Robert will not cross.",
       "instruction": "Help Robert finish his card",
       "context": {
-        "lead": "Robert Pak, the General Counsel, started a card.",
-        "rest": "Four fields are open: mark his words in the notes."
+        "rest": "Robert Pak, the General Counsel, started it. Four fields are open: mark his words in the notes."
       },
       "penLabel": "Markers",
       "notesLabel": "Interview notes · Robert Pak, General Counsel",
@@ -3597,37 +3739,49 @@
         "close": "Close",
         "rows": [
           {
+            "label": "Process",
+            "value": "Vendor invoice processing"
+          },
+          {
             "label": "Pain",
-            "value": "3 hours per invoice, 11% error rate"
+            "value": "3 hours per invoice, manual data entry, 11% error rate"
           },
           {
             "label": "Pain Owner",
-            "value": "Henrik, finance analyst"
+            "value": "Henrik (Finance), feels every late close"
           },
           {
             "label": "Root cause",
-            "value": "OCR at 60%, vendor not re-evaluated since 2020"
+            "value": "OCR vendor not re-evaluated since 2020"
           },
           {
             "label": "Opportunity",
-            "value": "Extract invoice fields automatically"
+            "value": "Replace the OCR, add AI line-item extraction"
           },
           {
             "label": "Category",
             "value": "Document AI / OCR"
           },
           {
+            "label": "Tools",
+            "value": "Azure AI Document Intelligence + Claude"
+          },
+          {
             "label": "Data sensitivity",
             "value": "Confidential"
           },
           {
-            "label": "Do not",
-            "value": "(none)"
+            "label": "Effort / Value",
+            "value": "M / High ($340k a year saved)"
+          },
+          {
+            "label": "Owner",
+            "value": "Henrik (Finance), sponsor: Sarah Chen"
           }
         ]
       },
       "feedback": {
-        "correct": "Every field is in Robert's own words. \"An AI tool for legal\" is a solution.",
+        "correct": "Every field is in Robert's own words. \"Do not\" is a note: add one when a person draws a line.",
         "retry": "The wrong marks are wiped. Mark those fields again, then Check."
       },
       "ground": {
@@ -3649,9 +3803,16 @@
         "Persona card Robert Pak (800+ contracts in SharePoint, no metadata; two missed auto-renewals, one cost $40k; open to metadata extraction, closed to AI contract review). The interview notes are written from these facts; \"Everyone says legal should get an AI tool too\" is ours, a solution posing as a pain.",
         "Knowledge check key Q12 (Robert's contract card with a \"do not\" line: no AI clause review, metadata only)",
         "L3 deck slide 14 (contracts are Confidential)",
-        "Noy, 2 Dec 2026: the table was \"just multiple choice\"; she chose marking his words with a real highlighter; the heading and context line stay, only the instruction changes. Old screen: planning/I1-workedcard-before-2dec.json."
+        "Noy, 2 Dec 2026: the table was \"just multiple choice\"; she chose marking his words with a real highlighter; the heading and context line stay, only the instruction changes. Old screen: planning/I1-workedcard-before-2dec.json.",
+        "Student agent (31 Dec 2026): OP-014 whole, as slide 17 has it (its Do not row was ours)"
       ],
-      "photo": false
+      "photo": false,
+      "ghost": {
+        "auto": true
+      },
+      "styles": [
+        "full-model"
+      ]
     },
     {
       "template": "card",
@@ -3752,10 +3913,13 @@
         "Noy, 30 Nov 2026 (round 11): no download on the first card; the file of ten cards is downloaded on K1",
         "Student review (30 Nov 2026, planning/student-review/REPORT.md) #4: the deck defines no scale; OP-014 (slide 17) as the yardstick"
       ],
-      "note": "A first guess is fine. For scale: OP-014 is M effort, High value ($340k a year saved).",
+      "note": "A first guess is fine. Henrik's invoice card: M effort, High value.",
       "styles": [
         "card-return"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "W10",
@@ -3895,7 +4059,8 @@
       ],
       "ghost": {
         "auto": true
-      }
+      },
+      "retry": "The wrong ones went back. Ask of each field: is it specific, named and at the right level?"
     },
     {
       "id": "J2",
@@ -3956,20 +4121,20 @@
           "question": "How do you adapt the closest case for Robert?",
           "options": [
             {
-              "id": "a",
-              "label": "Use its clause review as it is",
-              "correct": false,
-              "feedback": "Robert is closed to AI contract review. Copying the case crosses his line."
-            },
-            {
               "id": "b",
-              "label": "Keep only parties, renewal dates and notice periods in a register, with no AI clause review",
+              "label": "Keep only the renewal dates and notice periods",
               "correct": true,
               "feedback": "You keep what fixes his pain, the missing metadata, and drop what he refuses."
             },
             {
+              "id": "a",
+              "label": "Use its clause review as it is, on every contract",
+              "correct": false,
+              "feedback": "Robert is closed to AI contract review. Copying the case crosses his line."
+            },
+            {
               "id": "c",
-              "label": "Add a chatbot over all the contracts",
+              "label": "Add a chatbot that answers from all the contracts",
               "correct": false,
               "feedback": "Nobody asked for it, and it reads every clause: more than Robert accepts."
             }
@@ -3977,7 +4142,7 @@
           "tracking": {
             "id": "M2L3_J2_1",
             "type": "choice",
-            "correctResponse": "b",
+            "correctResponse": "a",
             "scored": true,
             "bloom": "Apply",
             "result": "graded"
@@ -4051,7 +4216,8 @@
         "L3 deck slide 20 (NotebookLM lookup: find the 3 closest, adapt the closest)",
         "L3 deck slide 21 (auto-flag sensitivity: PII, PHI, accounts, contract terms; a flag report before recommending)",
         "L1 (no client data in consumer AI accounts)",
-        "library/ CASES (the closest cases for contracts: Contract review + clause extraction, Contract clause extraction & compare, Compliance-checklist auto-fill), per the films session, 29 Nov 2026"
+        "library/ CASES (the closest cases for contracts: Contract review + clause extraction, Contract clause extraction & compare, Compliance-checklist auto-fill), per the films session, 29 Nov 2026",
+        "Student agent (31 Dec 2026): the right option was the longest and always second; now even lengths, first place"
       ]
     },
     {
@@ -4111,14 +4277,14 @@
       "minutes": 2,
       "coach": {
         "kind": "own",
-        "tip": "Open your cards file and write cards 2 to 10."
+        "tip": "Open your cards file, finish card 1 and write cards 2 to 10."
       },
-      "hint": "Open your cards file and write cards 2 to 10.",
+      "hint": "Open your cards file, finish card 1 and write cards 2 to 10.",
       "label": "Your cards file",
       "instruction": "Finish your ten cards",
       "context": {
         "lead": "Your ten cards live in one file.",
-        "rest": "Card 1 is already filled, from this lesson."
+        "rest": "Card 1 holds what you built in this lesson."
       },
       "steps": [
         {
@@ -4126,8 +4292,8 @@
           "text": "Ten cards in one PDF. Open it in Chrome, Edge or Acrobat Reader."
         },
         {
-          "title": "Write cards 2 to 10",
-          "text": "One per pain, about 45 minutes. An AI may draft them with the prompt in the file; review every card."
+          "title": "Finish card 1, write cards 2 to 10",
+          "text": "Card 1 still needs its quote, process, interview and integration score. About 45 minutes for the ten; an AI may draft, you review."
         },
         {
           "title": "Check each card",
@@ -4143,7 +4309,7 @@
         "card2": "Card 2 of 10",
         "again": "Download my cards (PDF)",
         "open": "Open the file in a new tab",
-        "note": "Save the file each time you stop: your cards stay in it.",
+        "note": "You can stop here: your place is saved. Come back when your ten cards are written.",
         "done": "Downloaded. Find it in your downloads folder."
       },
       "ground": {
@@ -4155,9 +4321,13 @@
         "L3 deck slide 22 (10 cards; peer review; category roundtable; boundary cases)",
         "Booklet V4 Lesson 3 worksheet (the targets: 4 departments, 3 of 4 categories, 2 Restricted, 1 process redesign)",
         "Student review (30 Nov 2026, planning/student-review/REPORT.md) #8: a pause before the checklist; slide 18 AI drafting with review",
-        "Noy, 30 Nov 2026 (round 11): the PDF of the ten cards, card 1 filled, is downloaded here; Next opens after the download"
+        "Noy, 30 Nov 2026 (round 11): the PDF of the ten cards, card 1 filled, is downloaded here; Next opens after the download",
+        "Student agent (31 Dec 2026): card 1 has no quote, process, interview or integration score, so the screen says so; a pause line before the check"
       ],
-      "locked": "download"
+      "locked": "download",
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "K2",
@@ -4177,7 +4347,7 @@
       "instruction": "Is every card ready for the next lesson?",
       "context": {
         "lead": "Before the next lesson, check every card.",
-        "rest": "Go line by line, and fix what is not ready yet."
+        "rest": "Press Yes only if all ten cards pass the line."
       },
       "yes": "Yes",
       "notYet": "Not yet",
@@ -4232,7 +4402,7 @@
           "fix": "Check the four levels: what is in the data?"
         },
         {
-          "text": "The tools are current, not retired products.",
+          "text": "The tools are current, not retired products (or the card needs none).",
           "fix": "Check the closest case in the library."
         },
         {
@@ -4243,14 +4413,17 @@
       "photo": false,
       "styles": [
         "dark-ground"
-      ]
+      ],
+      "ghost": {
+        "obvious": true
+      }
     },
     {
       "id": "K3",
       "chapter": "ch11",
       "template": "fileHandoff",
       "step": {
-        "verb": "Home practice",
+        "verb": "Homework",
         "icon": "workbook"
       },
       "minutes": 1,
@@ -4263,7 +4436,7 @@
       "label": "Home practice",
       "instruction": "Your home practice: five more cards",
       "context": {
-        "lead": "It is in the file you downloaded on \"Your file\".",
+        "lead": "It is in the cards file you downloaded in this chapter.",
         "rest": "After your ten cards: cards 11 to 15, then two AI checks on the last page."
       },
       "steps": [
@@ -4305,8 +4478,8 @@
       "chapter": "ch11",
       "template": "bridge",
       "step": {
-        "verb": "Next lesson",
-        "icon": "goals"
+        "verb": "Read",
+        "icon": "learn"
       },
       "minutes": 1,
       "presentation": true,
@@ -4417,8 +4590,7 @@
         "Home practice page m2l3-homework-opportunity-cards (5 more cards, two AI checks, upload the PDF)",
         "Student review (30 Nov 2026, planning/student-review/REPORT.md) #3: one home practice place, the cards file (Noy, 30 Nov 2026)",
         "Third learner review (30 Nov 2026): no download here; a new copy would have cards 2 to 10 empty"
-      ],
-      "next": "Your home practice: cards 11 to 15 and two AI checks, in your cards file."
+      ]
     }
   ],
   "card": {
@@ -4588,7 +4760,7 @@
       "source": "Source Interview",
       "sourceHint": "whose interview, and when",
       "integration": "Integration (0-8)",
-      "integrationHint": "API, bulk data, SSO, deploy: 0-2 each"
+      "integrationHint": "4 rows, 0-2 each, or ask IT"
     },
     "home": {
       "kicker": "HOME PRACTICE",
@@ -4641,13 +4813,13 @@
     "subtitle": "Ten cards from your top ten pains, ready for the next lesson.",
     "steps": [
       {
-        "title": "Card 1 is filled",
-        "text": "You built it in the lesson. Check it once more.",
+        "title": "Finish card 1",
+        "text": "You built it in the lesson. Add the quote, the process, the interview and the integration score.",
         "tag": "Page {card1}"
       },
       {
         "title": "Write cards 2 to 10",
-        "text": "One card per pain from your top ten. About 45 minutes. AI may draft them: the prompt is on page {tools}.",
+        "text": "One card per pain from your top ten. About 45 minutes. Aim for 4 departments, 3 of the 4 categories, 2 Restricted cards and 1 process redesign with no tool. AI may draft them: the prompt is on page {tools}.",
         "tag": "Pages {card2} to {card10}"
       },
       {

@@ -7,10 +7,10 @@
 // fill-in each, and unlocks Next.
 // Content: label, context, instruction, promptLabel, prompt, include { label, rows [{ label, store }] }, foot, fields
 // [{ label, store, trackingId, maxLength, placeholder, multiline }], feedback { saved, empty }.
-import { h } from '../src/util.js?v=523ede43';
-import { glyph } from '../src/icons.js?v=523ede43';
-import { layout, sheet } from '../src/templates/stage.js?v=523ede43';
-import { field } from '../src/templates/input.js?v=523ede43';
+import { h } from '../src/util.js?v=69cce039';
+import { glyph } from '../src/icons.js?v=69cce039';
+import { layout, sheet } from '../src/templates/stage.js?v=69cce039';
+import { field } from '../src/templates/input.js?v=69cce039';
 
 export const promptRun = {
   scene: () => 'focus',
@@ -43,7 +43,7 @@ export const promptRun = {
     // kit 0.3.5 frame (13 Dec 2026): one light panel in the frame (the head, the prompt card and the fields, the feedback
     // card at its foot)
     const sh = ctx.shell({ name: 'promptRun', panel: 'light', feedback: true,
-      head: { eyebrow: screen.label, icon: 'coach', context: screen.context || null },
+      head: { action: screen.context || null },
       body: h('div', { class: 'm-pr-two' }, left.length ? h('div', { class: 'm-pr-side' }, card, left) : card, right) });
     sh.panel.classList.add('m-pr-sheet');
     zones.setHintVisible(false);

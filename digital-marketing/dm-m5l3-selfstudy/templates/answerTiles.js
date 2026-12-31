@@ -2,8 +2,8 @@
 // with the lesson's answer in the closed tile's line instead of the learner's pick. A different pick is named beside it, so nothing
 // is judged (E2 is not scored). Content, over the kit's: tiles[].answer (an option id), picked ("you: {pick}").
 // It takes the kit type's name on purpose: every other part of the screen, its checks and its test states stay the kit's.
-import { questionTiles as kit } from '../src/templates/dm.js?v=a09eeb57';
-import { fmt } from '../src/util.js?v=a09eeb57';
+import { questionTiles as kit } from '../src/templates/dm.js?v=067b144d';
+import { fmt } from '../src/util.js?v=067b144d';
 
 export const questionTiles = {
   mount(ctx) {

@@ -389,6 +389,9 @@ if (neutralScored.length) metaFail('a neutral interaction is marked scored (neut
 if (!scored.length) metaFail('completion: no scored question in the lesson (every lesson gives a score from its questions: mark them scored: true)');
 else if (comp.passMark !== 70) metaFail(`completion: pass mark ${comp.passMark} (the standard is 70)`);
 else ok(`score: ${scored.length} scored questions on ${new Set(scored.map(([s]) => s.id)).size} screens along the lesson (${[...new Set(scored.map(([s]) => s.id))].join(', ')}), pass mark ${comp.passMark}, ${comp.retake ? 'retake ALLOWED' : 'one attempt, no retake'}`);
+// kit 0.3.27: the result or the end screen reports the finish to the LMS (engine endsLesson); without them a screen must do it itself
+if (scored.length && !content.lesson.slice.map((id) => content.screens.find((s) => s.id === id)).some((s) => s && (['result', 'end'].includes(s.template) || s.variant === 'close' || s.finishes)))
+  metaFail('completion: nothing finishes the lesson, so the LMS never gets the score (add the result or the end screen)');
 if (comp.retake) console.log('  WARNING completion.retake is true: the standard is one attempt, no retake (Noy, 23 Nov 2026)');
 if (comp.scoredScreens) console.log(`  WARNING completion.scoredScreens limits the score to ${comp.scoredScreens.join(', ')} (the standard: the questions along the lesson)`);
 // fast-track cards: every route lands on a screen of the same chapter, the jump on its landing screen
@@ -561,7 +564,7 @@ for (const s of content.screens.filter((x) => x.template === 'caseCard')) {
 // types first built for DM M2 L2 (src/templates/dm.js, dm2.js) are styled in profiles/dm.css only; on another profile
 // they show unstyled. Warn, with the screens, until the type gets that profile's look.
 {
-  const DM_ONLY = ['bring', 'workbookStop', 'questionTiles', 'questionCards', 'dimensionMap', 'goalCards', 'closing', 'checklist', 'revealTable', 'quiz', 'client', 'stages', 'builder', 'caseFile', 'twoCols', 'podcast', 'poll', 'funnelCalc', 'dataTable', 'infographic', 'homeStop', 'call'];
+  const DM_ONLY = ['bring', 'questionTiles', 'questionCards', 'dimensionMap', 'goalCards', 'closing', 'checklist', 'revealTable', 'quiz', 'client', 'stages', 'builder', 'caseFile', 'twoCols', 'podcast', 'poll', 'funnelCalc', 'dataTable', 'infographic', 'call']; // (kit 0.3.37: workbookStop and homeStop are in the base)
   const own = new Set((KIT.templates || []).flatMap((p) => existsSync(join(ROOT, p)) ? [...read(join(ROOT, p)).matchAll(/export const (\w+)\s*=/g)].map((m) => m[1]) : []));
   const off = KIT.profile === 'dm' ? [] : content.screens.filter((s) => DM_ONLY.includes(s.template) && !own.has(s.template)).map((s) => `${s.id} (${s.template})`);
   off.length ? console.log(`  WARNING LAY-33 types styled only for Digital Marketing, used on the ${KIT.profile} profile (they show unstyled): ${off.join(', ')}`)

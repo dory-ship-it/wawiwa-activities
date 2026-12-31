@@ -6,7 +6,8 @@
 //   moduleMap  (O2)  Focus: "Where we are" and h1; five lesson stations on a line (ARIA tabs: arrow
 //                    keys move, Enter or Space opens, roving tabindex), each a disc (done = navy check,
 //                    today = turquoise ring with its number and a "Today" chip, to come = outline) with
-//                    its lesson and title; the open lesson's line in a card whose caret follows it.
+//                    its lesson and title; the open lesson's line in a card whose caret follows it, after its status in one bold
+//                    word, which the kit writes (Done, Today, Next, Later: util.js stationLine, kit 0.3.37).
 //                    Today's lesson is open on arrival. Ghost hand type "tabs" (the station the content
 //                    names, once).
 //   goals      (O3)  Focus: the deliverable in a figure card, five numbered goal tiles; the full goal in
@@ -24,12 +25,12 @@
 //                    term in bold, its line after it) with a check or a cross mark.
 // Title, module map, goals and key idea are presentation screens (screen.presentation): the engine
 // marks them done on arrival, so Next never locks. All text comes from the content.
-import { h } from '../util.js?v=fd24e1b6';
-import { glyph, icon } from '../icons.js?v=fd24e1b6';
-import { scaleOf } from '../ghost.js?v=fd24e1b6';
-import { letter } from '../tracking/index.js?v=fd24e1b6';
-import { layout, frame, sheet, glassKicker, arrowNav, splitFirst, buildUp } from './stage.js?v=fd24e1b6';
-import { figureCard, guessFlow } from './decision.js?v=fd24e1b6';
+import { h, stationLine } from '../util.js?v=3436c2a5';
+import { glyph, icon } from '../icons.js?v=3436c2a5';
+import { scaleOf } from '../ghost.js?v=3436c2a5';
+import { letter } from '../tracking/index.js?v=3436c2a5';
+import { layout, frame, sheet, glassKicker, arrowNav, splitFirst, buildUp } from './stage.js?v=3436c2a5';
+import { figureCard, guessFlow } from './decision.js?v=3436c2a5';
 
 /* ---------- title (O1) ---------- */
 export const title = {
@@ -57,10 +58,12 @@ export const title = {
 // (five stations, 16.8cqw and 16cqw at 1280); more stations share the card's width (1075.2), 11.04 apart at their edges.
 const PITCH_MAX = 215.04, STATION_MAX = 204.8, CARD_W = 1075.2, STATION_GAP = 11.04;
 export const mapGeometry = (n) => {
+  // kit 0.3.46 (Noy, 30 Dec 2026): two to four stations stand as far apart as five do, so the axis is shorter, in the middle
+  // (0.3.38 spread them along the whole line: too far apart). The card under them keeps its full width in every lesson.
   const pitch = Math.min(PITCH_MAX, (CARD_W + STATION_GAP) / Math.max(1, n));
   const station = Math.min(STATION_MAX, pitch - STATION_GAP);
   const list = (n - 1) * pitch + station;
-  return { pitch, station, list, card: Math.min(CARD_W, list + 10.24) };
+  return { pitch, station, list, card: n < 5 ? CARD_W : Math.min(CARD_W, list + 10.24) };
 };
 export const moduleMap = {
   mount(ctx) {
@@ -74,6 +77,10 @@ export const moduleMap = {
     const panelText = h('p', { class: 'w-map-panel-text' });
     const panel = h('section', { class: 'w-map-panel', id: panelId, role: 'tabpanel', tabindex: '0' }, caret, panelText);
 
+    // kit 0.3.46 (Noy, 30 Dec 2026): the open line has no status word (Done, Today, Next, Later), the discs show it; a screen
+    // reader still hears it with the station. A word written in the lesson's own text ("Next: ...") is taken off (stationLine)
+    const lines = stations.map((st, i) => stationLine(stations, i, mm));
+    const srStatus = (st, i) => (['next', 'later'].includes(lines[i].key) ? lines[i].word.toLowerCase() + ', ' + mm.status.next : mm.status[st.status] || mm.status.next);
     const tabs = stations.map((st, i) => {
       const isToday = st.status === 'today';
       // (Noy, 16 Nov 2026: the numbers 1 and 2 are the components, they stay; done = a small check on the disc)
@@ -86,7 +93,7 @@ export const moduleMap = {
         h('span', { class: 'w-map-labels' }, h('b', { class: 'w-map-kicker' }, st.kicker), st.title ? h('span', { class: 'w-map-title' }, st.title) : null,
           // kit 0.3.1: the station's format in the course's own word ("Self-study", "With the trainer"), a small tag
           st.format ? h('span', { class: 'w-map-format' }, st.format) : null),
-        h('span', { class: 'w-sr-only' }, ', ' + mm.status[st.status]));
+        h('span', { class: 'w-sr-only' }, ', ' + srStatus(st, i))); // (kit 0.3.36: a status the ui does not name, such as "later", was read as "undefined")
       tab.style.left = i * PITCH + 'px';
       tab.style.width = STATION_W + 'px';
       return { st, tab, disc };
@@ -107,8 +114,8 @@ export const moduleMap = {
       const st = stations[i];
       panel.setAttribute('aria-labelledby', tabs[i].tab.id);
       panel.dataset.station = st.id;
-      panelText.textContent = st.text;
-      // the caret sits under the open station (the card is up to 10.24 px wider than the line of stations, centred)
+      panelText.textContent = lines[i].text;
+      // the caret sits under the open station (the card is wider than the line of stations, both centred)
       caret.style.left = centre(i) + (G.card - G.list) / 2 - 11.52 + 'px';
       if (focus) tabs[i].tab.focus();
     }
@@ -175,9 +182,14 @@ export const goals = {
     const panelText = h('p', { class: 'w-map-panel-text' });
     const panel = h('section', { class: 'w-map-panel w-goal-panel', id: panelId, role: 'tabpanel', tabindex: '0' }, caret, panelText);
     const tiles = screen.goals.map((g, i) => h('button', { class: 'w-goal', type: 'button', role: 'tab', id: 'w-goal-tab-' + g.id, 'aria-selected': 'false', 'aria-controls': panelId, tabindex: '-1', dataset: { goal: g.id } },
-      h('span', { class: 'w-goal-num', 'aria-hidden': 'true' }, String(i + 1)), h('b', { class: 'w-goal-label' }, g.label)));
+      h('span', { class: 'w-goal-num', 'aria-hidden': 'true' }, String(i + 1), h('span', { class: 'w-goal-tick' }, glyph('g-check-b', { size: 10 }))), h('b', { class: 'w-goal-label' }, g.label), h('span', { class: 'w-sr-only' })));
+    // kit 0.3.36 (DM M6 L2): from the learner's first click, a goal they have opened carries a small tick
+    const seen = new Set();
+    const tick = (i) => { [openAt, i].forEach((j) => { if (seen.has(j)) return; seen.add(j); tiles[j].dataset.seen = 'true'; tiles[j].lastChild.textContent = ', ' + ctx.ui.rail.stepStatus.done; }); };
+    let openAt = 0;
     const list = h('div', { class: 'w-goals', role: 'tablist', 'aria-labelledby': 'w-instruction' }, tiles);
     function open(i, focus = false) {
+      openAt = i;
       tiles.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
       panel.setAttribute('aria-labelledby', tiles[i].id);
       panel.dataset.goal = screen.goals[i].id;
@@ -197,7 +209,7 @@ export const goals = {
       tiles[k].focus();
     });
     list.addEventListener('focusout', (e) => { if (!list.contains(e.relatedTarget)) tiles.forEach((t) => { t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1; }); });
-    tiles.forEach((t, i) => t.addEventListener('click', () => open(i)));
+    tiles.forEach((t, i) => t.addEventListener('click', () => { tick(i); open(i); }));
     const deliverable = h('section', { class: 'w-deliverable', 'aria-label': d.label || null },
       h('span', { class: 'w-deliverable-icon' }, glyph(d.icon || 'write', { size: 28.16 })),
       h('p', { class: 'w-deliverable-text' }, d.label ? h('span', { class: 'w-sr-only' }, d.label + ': ') : null,

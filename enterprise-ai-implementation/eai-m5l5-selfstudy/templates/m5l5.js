@@ -2,9 +2,9 @@
 // One way for every interaction, the family of M4 L5 and M5 L4: guide() below. At every moment one line says what to do now,
 // one thing glows, and the strip at the foot says what happened and holds the button that goes on.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=fa37ace9';
-import { frame } from '../src/templates/stage.js?v=fa37ace9';
-import { icon } from '../src/icons.js?v=fa37ace9';
+import { h, reducedMotion } from '../src/util.js?v=cbdca122';
+import { frame } from '../src/templates/stage.js?v=cbdca122';
+import { icon, glyph } from '../src/icons.js?v=cbdca122';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L4) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -15,8 +15,9 @@ const fmt = (t, o) => Object.entries(o).reduce((s, [k, v]) => s.replaceAll(`{${k
 const finish = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
 const ground = (screen) => ({ kind: screen?.ground?.kind || 'dots' });
 const base = (words, mount) => ({ scene: () => 'focus', ground, words: (s, tools) => words(s, tools).flat(3).filter((x) => typeof x === 'string' && x), mount });
-const stage = (ctx, name, body) => {
-  const f = frame(ctx, name, { kind: 'stage', head: { action: ctx.screen.lead || ' ' }, body, feedback: null });
+// dock: the Check button, in the bottom bar like on every screen of the kit
+const stage = (ctx, name, body, { dock = null } = {}) => {
+  const f = frame(ctx, name, { kind: 'stage', head: { action: ctx.screen.lead || ' ' }, body, feedback: null, extra: dock ? h('div', { class: 'w-check-dock' }, dock) : [] });
   return f;
 };
 const ic = (name, size = 24, cls = '') => icon(name, { size, className: cls }).outerHTML; // the kit's own icons
@@ -42,13 +43,14 @@ function guide(ctx, body) {
     // point: the element the hand shows, when it is not the one that glows
     now(text, on = null, point = null) {
       dim(); lead(text, false); const els = [].concat(on || []).filter(Boolean); if (ctx.revisit) return; els.forEach((e) => e.classList.add('u-live'));
-      live = point || els[0]; if (live) showHand(); if (hand) hand.button.disabled = false; first = false; ctx.need(ctx.screen.need);
+      live = point || els[0]; if (live && !ctx.screen.ghost?.obvious) showHand(); if (hand) hand.button.disabled = false; first = false; ctx.need(ctx.screen.need);
     },
     wait(text) { dim(); live = null; if (hand) hand.button.disabled = true; lead(text, false); first = false; },
     say(text, kind = '', next = null) {
       strip.dataset.on = String(!!text); strip.dataset.k = kind;
-      const v = kind === 'right' ? ctx.ui.feedback.correctPrefix : kind === 'wrong' ? ctx.ui.feedback.wrongPrefix : '';
-      strip.replaceChildren(h('p', {}, v ? h('b', {}, `${v} `) : null, text || ''), next ? h('button', { type: 'button', class: 'u-btn u-main', dataset: { do: 'on' }, onclick: next[1] }, next[0]) : '');
+      // the kit's feedback: a grey card, its round icon, what it is in words. wrong: the right answer is on the screen; again: the learner chooses again
+      const F = ctx.ui.feedback, v = !text ? '' : kind === 'right' ? F.correctPrefix : kind === 'wrong' ? F.revealed : kind === 'again' ? F.wrongPrefix : '';
+      strip.replaceChildren(v ? h('span', { class: 'u-res-i' }, glyph(kind === 'right' ? 'g-ok-disc' : 'g-no-disc', { size: 28 })) : '', h('p', {}, v ? h('b', {}, `${v} `) : null, text || ''), next ? h('button', { type: 'button', class: 'u-btn u-on', dataset: { do: 'on' }, onclick: next[1] }, next[0]) : '');
       return $(strip, 'button');
     },
     end(text) { noHand(); dim(); lead(text, true); first = false; finish(ctx); },
@@ -58,6 +60,8 @@ function guide(ctx, body) {
 // one listener for a screen's own buttons: data-do names the action, data-v its value
 const acts = (body, map) => body.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true' || !map[b.dataset.do]) return; map[b.dataset.do](b.dataset.v, b); });
 const b = (act, v, inner, cls = '', o = {}) => `<button type="button" class="${cls}" data-do="${act}" data-v="${esc(v)}"${o.off ? ' aria-disabled="true"' : ''}${o.on == null ? '' : ` aria-pressed="${o.on}"`}${o.r ? ` data-result="${o.r}"` : ''}${o.label ? ` aria-label="${esc(o.label)}"` : ''}>${inner}</button>`;
+// the words on a marked answer, as in the kit: the learner's own, and the right one
+const tagOf = (S, a, v, right) => (a == null || a === '' || (v !== a && v !== right) ? '' : `<em class="u-tag" data-k="${v === right ? 'right' : 'yours'}">${esc(v === right ? S.rightTag : S.yoursTag)}</em>`);
 // coming back shows the learner's own answers, kept in the flags; `end` = the finished state when nothing was kept
 const state = (ctx, init, end) => { const kept = ctx.flags.get('st'), st = { ...init, ...(ctx.revisit && !kept ? end : {}), ...(kept ? JSON.parse(JSON.stringify(kept)) : {}) }; return [st, () => ctx.flags.set('st', JSON.parse(JSON.stringify(st)))]; };
 const EG = (t) => `<span class="u-eg">${esc(t)}</span>`;
@@ -68,7 +72,7 @@ const alt = (G, label, fn) => { const x = h('button', { type: 'button', class: '
 const place = (root) => $$(root, '[data-css]').forEach((e) => { e.style.cssText = e.dataset.css; e.removeAttribute('data-css'); });
 const rise = (e, d = 0) => { if (e && !reducedMotion()) e.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: d, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }); };
 
-export { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt };
+export { tagOf, esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt };
 
 /* ---------- the personal path (INT-16): silent, set by the eight items of A3 and B4, read by C2, E1 and E4 ----------
    store M5L5_PATH = how many of the eight were right */
@@ -168,7 +172,7 @@ export const pathGame = base((s) => [s.order.ask, s.order.steps, s.order.first, 
   };
   const stopped = () => { // the first step that cannot work yet
     const w = wrongAt(), k = w === 0 ? st.ord[0] : st.ord.slice(0, 2).join(); for (let i = 0; i <= w; i += 1) light(`s${i}`); light(`s${w + 1}`, 'no'); ['q0', 's0', 's1', 's2'].forEach((id, i) => { lineOf(id).dataset.k = i <= w ? 'on' : i === w + 1 ? 'no' : ''; });
-    const on = G.say(O.wrong[k], 'no', [O.back, () => { st.ord = st.ord.slice(0, w); save(); order(); }]); G.now(O.fixLead, on);
+    const on = G.say(O.wrong[k], 'again', [O.back, () => { st.ord = st.ord.slice(0, w); save(); order(); }]); G.now(O.fixLead, on);
   };
   const ran = () => { orderBoard(128, [O.ask], 'ok'); L.querySelectorAll('path').forEach((p) => { p.dataset.k = 'on'; }); T.hidden = true; const on = G.say(O.more, 'yes', [O.runMore, runTwo]); G.now(O.moreLead, on); };
   async function runOne() {
@@ -211,7 +215,7 @@ export const pathGame = base((s) => [s.order.ask, s.order.steps, s.order.first, 
   const stuck = (note) => { tray(); rows(st.n, { path: st.add, stop: true }); G.say(note || Q[st.n].stop, 'no'); G.now(R.addLead, $(T, 'div')); };
   const need = (v) => {
     if (busy || ctx.revisit || st.p !== 'stuck' || st.add.includes(v)) return; const q = Q[st.n];
-    if (!q.path.includes(v)) { G.say(q.extra[v], 'no'); const x = $(T, `[data-v="${v}"]`); if (!reducedMotion()) x.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 260 }); return; }
+    if (!q.path.includes(v)) { G.say(q.extra[v], 'again'); const x = $(T, `[data-v="${v}"]`); if (!reducedMotion()) x.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 260 }); return; }
     st.add = q.path.filter((s) => s === v || st.add.includes(s)); if (st.add.length < q.path.length) { save(); stuck(q.missing[v]); $(T, '.pg-s:not([aria-disabled="true"])')?.focus({ preventScroll: true }); return; }
     st.n += 1; st.add = []; go(st.n < 4 ? 'ok' : 'choice'); if (st.n < 4) { ok(); run1(st.n - 1); } else { choice(); run1(3); }
   };
@@ -219,7 +223,7 @@ export const pathGame = base((s) => [s.order.ask, s.order.steps, s.order.first, 
     T.hidden = true; const more = st.n < Q.length; rows(st.n, more ? { path: [], stop: true } : null); if (fresh) { rise(nodeOf(`q${st.n - 1}`)); run1(st.n - 1); } rise(more && nodeOf(`q${st.n}`), 900);
     const on = G.say(R.choice[st.n - 4], '', [R.agent, () => { if (ctx.revisit) return; go('agent'); agent(true); }]); let other = null;
     if (more) other = alt(G, fmt(R.write, { n: st.n + 1 }), () => { if (ctx.revisit) return; st.n += 1; save(); choice(true); });
-    if (other) on.classList.remove('u-main'); G.now(R.choiceLead, [other, on]);
+    G.now(R.choiceLead, [other, on]);
   };
 
   /* part 3: the agent chooses the step */

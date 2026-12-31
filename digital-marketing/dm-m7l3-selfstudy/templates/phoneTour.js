@@ -6,11 +6,11 @@
 // Next opens when every stop was seen. Not tracked.
 // Content: places [{ id, name, line, more, icon, view | sticker | at { x, y } }], phone (around, spots), start (spots),
 // needLabel, needPlus (bar: when only the + is left, where it is). Look: lesson.css, m7-pt, m7-pv, m7-st.
-import { h, reducedMotion } from '../src/util.js?v=7f12b552';
-import { icon, glyph } from '../src/icons.js?v=7f12b552';
-import { spot } from './hand.js?v=7f12b552';
-import { iphone, svg } from './iphone.js?v=7f12b552';
-import { barIcon, img, phoneView, sticker } from './phoneViews.js?v=7f12b552';
+import { h, reducedMotion } from '../src/util.js?v=1284f404';
+import { icon, glyph } from '../src/icons.js?v=1284f404';
+import { spot } from './hand.js?v=1284f404';
+import { iphone, svg } from './iphone.js?v=1284f404';
+import { barIcon, img, phoneView, sticker } from './phoneViews.js?v=1284f404';
 
 export const phoneTour = {
   mount(ctx) {
@@ -67,7 +67,7 @@ export const phoneTour = {
     const body = V === 'around'
       ? h('div', { class: 'm7-pt-around', dataset: { interaction: '' } }, h('div', {}, btns.slice(0, 4)), h('div', {}, btns.slice(4)))
       : h('div', { class: 'm7-pt', dataset: { interaction: '' } }, card, list);
-    const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => [spot(btns[V === 'bar' ? 1 : 0])] }) : null; // A1: the + first, the one that is hard to find
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'choice', steps: () => [spot(btns[V === 'bar' ? 1 : 0])] }) : null; // A1: the + first, the one that is hard to find
     ctx.shell({ name: 'phoneTour', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [body], feedback: false, extra: [phone] });
     ctx.zones.main.dataset.tour = V;
     ctx.zones.setHintVisible?.(false);

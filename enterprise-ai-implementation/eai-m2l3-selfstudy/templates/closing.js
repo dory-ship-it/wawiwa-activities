@@ -8,12 +8,12 @@
 //   bridge (K3, deck slide 23)  the learner's cards come out of the folder and land on the Value / Effort map of Lesson 4,
 //                card 1 with the learner's own pain on it; Quick Wins lights. The slide's point: bring every card,
 //                the weak ones too, with Effort and Value. Presentation. Motion once; none with reduced motion.
-import { h, fmt, reducedMotion } from '../src/util.js?v=787663c7';
-import { glyph, icon } from '../src/icons.js?v=787663c7';
-import { layout } from '../src/templates/stage.js?v=787663c7';
-import { downloadCards } from './cardsPdf.js?v=787663c7';
+import { h, fmt, reducedMotion } from '../src/util.js?v=d1a32f82';
+import { glyph, icon } from '../src/icons.js?v=d1a32f82';
+import { layout } from '../src/templates/stage.js?v=d1a32f82';
+import { downloadCards } from './cardsPdf.js?v=d1a32f82';
 
-const headOf = (ctx, iconName) => h('div', { class: 'w-focus-head m-cl-head' }, h('p', { class: 'w-key-label' }, glyph(iconName, { size: 23.04 }), h('span', {}, ctx.screen.label)), ctx.zones.instruction,
+const headOf = (ctx, iconName) => h('div', { class: 'w-focus-head m-cl-head' }, ctx.zones.instruction,
   ctx.screen.context ? h('p', { class: 'm-cl-context' }, h('b', {}, ctx.screen.context.lead), ' ', ctx.screen.context.rest) : null);
 
 export const fileHandoff = {
@@ -89,7 +89,7 @@ export const bridge = {
     const still = reducedMotion() || ctx.revisit;
     const pain = ctx.store.get(ctx.content.card.rows.find((r) => r.id === 'pain').store) || screen.painFallback;
     // where each card lands (stage px inside the map), and where it starts from (the folder, bottom left of the map)
-    const SPOTS = [[34, 54], [300, 50], [330, 132], [70, 142], [50, 262], [330, 300], [150, 340], [410, 252], [160, 252], [430, 350]];
+    const SPOTS = [[34, 54], [300, 50], [330, 132], [150, 158], [50, 262], [330, 300], [150, 340], [410, 252], [160, 252], [430, 350]];
     const cards = SPOTS.map(([x, y], i) => {
       const c = h('i', { class: 'm-br-card' + (i === 0 ? ' m-br-mine' : '') }, i === 0 ? pain : fmt(screen.cardWord, { n: i + 1 }));
       c.style.left = x + 'px'; c.style.top = y + 'px';
@@ -104,7 +104,7 @@ export const bridge = {
     const folderEl = h('div', { class: 'm-br-folder', 'aria-hidden': 'true' });
     folderEl.innerHTML = '<svg viewBox="0 0 150 112"><path d="M0 8a8 8 0 0 1 8-8h44l10 14h80a8 8 0 0 1 8 8v82a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" class="fb"/><rect x="-4" y="40" width="158" height="72" rx="10" class="ff"/></svg>';
     layout(ctx, 'bridge',
-      h('div', { class: 'm-br-left' }, screen.label ? h('p', { class: 'w-key-label' }, glyph('goals', { size: 23.04 }), h('span', {}, screen.label)) : null, zones.instruction, screen.lines.map((l) => h('p', { class: 'm-br-line' }, l))),
+      h('div', { class: 'm-br-left' }, zones.instruction, screen.lines.map((l) => h('p', { class: 'm-br-line' }, l))),
       folderEl, map);
     zones.setHintVisible(false);
     // the lesson has no final check: reaching the bridge finishes it (score and status to the LMS, read by END)

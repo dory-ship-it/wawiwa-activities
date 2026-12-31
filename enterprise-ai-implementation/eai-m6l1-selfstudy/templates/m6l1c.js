@@ -1,8 +1,8 @@
 // EAI M6 L1: this lesson's own screen types, part three (Chapters 1 to 4). Helpers and the shared way of working are in m6l1.js.
 // Every word comes from content/m6l1.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=18e05823';
-import { dragDrop } from '../src/drag.js?v=18e05823';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, still, later, guide, acts, b, state, rise, pop, abc, photoLayer, PATH } from './m6l1.js?v=18e05823';
+import { reducedMotion } from '../src/util.js?v=adf873a2';
+import { dragDrop } from '../src/drag.js?v=adf873a2';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, still, later, guide, acts, b, state, rise, pop, abc, photoLayer, PATH } from './m6l1.js?v=adf873a2';
 
 export const ROBOT = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3.500" fill="currentColor"/><path d="M12 8V4M1.800 12v4M22.200 12v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3.200" r="1.900" fill="currentColor"/><circle class="e" cx="9" cy="13.500" r="1.700"/><circle class="e" cx="15" cy="13.500" r="1.700"/></svg>';
 const PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.200" r="4.500" fill="currentColor"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z" fill="currentColor"/></svg>';
@@ -112,7 +112,7 @@ export const guess = base((s, { opt }) => [s.ask, opt(s.options.map((o) => o.lab
     if (W.length) {
       $(body, '.gs-w').innerHTML = W.map((w, i) => (i < st.n ? `<li>${ic(w.icon, 40)}<h2>${esc(w.title)}</h2><p>${esc(w.text)}</p></li>` : '')).join(''); if (fresh && st.n) rise($$(body, '.gs-w li')[st.n - 1]);
       if (st.n < W.length) { G.now(st.n ? S.wayLead : S.openLead, G.say(st.n ? W[st.n - 1].next : O[st.a].why, 'no', [st.n ? S.next : S.open, () => { if (ctx.revisit) return; st.n += 1; save(); paint(true); $(G.strip, 'button')?.focus({ preventScroll: true }); }])); return; }
-      G.say(S.point, 'yes'); if (S.source) G.strip.firstChild.append(Object.assign(document.createElement('small'), { textContent: S.source })); G.end(S.done); return;
+      G.say(S.point, 'yes'); if (S.source) $(G.strip, 'p').append(Object.assign(document.createElement('small'), { textContent: S.source })); G.end(S.done); return;
     }
     G.say(O[st.a].why || S.point, 'yes'); G.end(S.done);
   };

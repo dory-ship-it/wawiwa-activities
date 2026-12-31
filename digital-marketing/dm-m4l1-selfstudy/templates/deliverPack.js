@@ -4,8 +4,8 @@
 // A presentation screen (Next at once). Not tracked.
 // Content: label, instruction, lead, files { title, text, items [] }, sheet { title, head [], example [], blank, href,
 // download, button }. Look: lesson.css, m4-dp.
-import { h } from '../src/util.js?v=c168f41a';
-import { icon } from '../src/icons.js?v=c168f41a';
+import { h } from '../src/util.js?v=43c5a2ea';
+import { icon } from '../src/icons.js?v=43c5a2ea';
 
 export const deliverPack = {
   mount(ctx) {
@@ -18,7 +18,7 @@ export const deliverPack = {
       h('tbody', {}, h('tr', { class: 'm4-dp-ex' }, T.example.map((c) => h('td', {}, c))), h('tr', {}, T.head.map((_, i) => h('td', { class: 'm4-dp-blank' }, i ? '' : T.blank)))));
     const dl = h('a', { class: 'm4-dp-dl', href: T.href, download: T.download }, icon('file-text', { size: 20 }), T.button);
     const tpl = h('section', { class: 'm4-dp-card' }, h('h2', {}, T.title), table, dl);
-    ctx.shell({ name: 'deliverPack', head: { context: screen.label || null, action: screen.lead || null }, body: [h('div', { class: 'm4-dp' }, files, tpl)], feedback: false });
+    ctx.shell({ name: 'deliverPack', head: { action: screen.lead || null }, body: [h('div', { class: 'm4-dp' }, files, tpl)], feedback: false });
     ctx.zones.setHintVisible?.(false);
     ctx.complete();
     ctx.unlockNext({ focus: false });

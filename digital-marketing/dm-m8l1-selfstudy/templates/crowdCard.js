@@ -6,15 +6,15 @@
 // Content: instruction, lead, people (count), customer { img, alt, label }, crowd (the line under the count, {n}), today,
 // kinds [{ id, name, says, question, options [{ id, label, keep, own, correct, line, reply }], today }], labels { step, next, finish },
 // final { title, text, next }. Look: lesson.css, m8-cc.
-import { h, fmt } from '../src/util.js?v=bcdbe650';
-import { spot } from './hand.js?v=bcdbe650';
+import { h, fmt } from '../src/util.js?v=98a0c775';
+import { spot } from './hand.js?v=98a0c775';
 
 // a filled figure: the kit's user icon is an outline, too thin for a crowd on a photo
 const person = () => { const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path'); s.setAttribute('viewBox', '0 0 32 38'); s.setAttribute('width', '29'); s.setAttribute('height', '34'); p.setAttribute('fill', 'currentColor'); p.setAttribute('d', 'M16 1a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM2 37c0-11 5-17 14-17s14 6 14 17z'); s.append(p); return s; };
 
 export const crowdCard = {
   mount(ctx) {
-    const { screen } = ctx;
+    const { screen, ui, zones } = ctx;
     const K = screen.kinds, n = screen.people, C = screen.customer;
     let at = 0;
     const order = Array.from({ length: n }, (_, i) => (i * 31 + 7) % n); // spreads the lit people over the crowd; 31 and n share no factor
@@ -25,38 +25,37 @@ export const crowdCard = {
     const rightOf = (i) => K[i].options.find((o) => o.correct);
     const says = h('p', { class: 'm8-cc-quote' }), ask = h('div', { class: 'm8-cc-ask' });
     const top = h('div', { class: 'm8-cc-who' }, h('img', { src: C.img, alt: C.alt }), h('div', {}, h('p', { class: 'm8-cc-label' }, C.label), says));
-    const panel = h('section', { class: 'm8-cc-panel' }, top, ask);
+    const panel = h('section', { class: 'm8-cc-panel' }, top, ask, h('div', { class: 'm8-cc-fb' }, zones.band));
     let first = [];
     function open(i, live) {
       const k = K[i];
       at = i; says.textContent = k.says;
-      const reply = h('div', { class: 'm8-cc-reply', 'aria-live': 'polite' });
-      const go = h('button', { class: 'w-btn w-btn-primary m8-cc-next', type: 'button', hidden: true, dataset: { action: 'nextKind' } }, i < K.length - 1 ? screen.labels.next : screen.labels.finish);
+      zones.setFeedback({ state: 'idle' });
+      const go = { id: 'nextKind', label: i < K.length - 1 ? screen.labels.next : screen.labels.finish, onClick: () => { if (i < K.length - 1) open(i + 1, true); else end(true); } };
       const opts = k.options.map((o) => {
         const b = h('button', { class: 'm8-cc-opt', type: 'button', dataset: { id: o.id } }, o.label);
         b.addEventListener('click', () => {
-          light(o.keep, o.own); reply.dataset.tone = o.correct ? 'ok' : 'no'; reply.replaceChildren(h('p', {}, o.reply));
-          if (!o.correct) { b.disabled = true; b.dataset.no = 'true'; return; }
+          light(o.keep, o.own);
+          if (!o.correct) { b.disabled = true; b.dataset.no = 'true'; zones.setFeedback({ state: 'wrong', verdict: ui.feedback.wrongPrefix, text: o.reply }); return; }
           opts.forEach((x) => { x.disabled = true; }); b.dataset.yes = 'true';
-          reply.append(h('p', { class: 'm8-cc-today' }, h('b', {}, screen.today + ' '), k.today)); go.hidden = false; go.focus({ preventScroll: true });
+          zones.setFeedback({ state: 'correct', text: `${o.reply} ${screen.today} ${k.today}`, actions: [go] })?.focus({ preventScroll: true });
         });
         return b;
       });
       if (!first.length) first = opts;
-      go.addEventListener('click', () => { if (i < K.length - 1) open(i + 1, true); else end(true); });
       const title = h('h2', { tabindex: '-1' }, k.question);
-      ask.replaceChildren(h('p', { class: 'm8-cc-label' }, fmt(screen.labels.step, { i: i + 1, n: K.length, name: k.name })), title, h('div', { class: 'm8-cc-opts', role: 'group', dataset: { n: String(opts.length) } }, opts), h('div', { class: 'm8-cc-foot' }, reply, go));
+      ask.replaceChildren(h('p', { class: 'm8-cc-label' }, fmt(screen.labels.step, { i: i + 1, n: K.length, name: k.name })), title, h('div', { class: 'm8-cc-opts', role: 'group', dataset: { n: String(opts.length) } }, opts));
       if (live) title.focus({ preventScroll: true });
     }
     function end(live) {
       const r = rightOf(K.length - 1);
-      light(r.keep, r.own); top.hidden = true;
+      light(r.keep, r.own); top.hidden = true; zones.setFeedback({ state: 'idle' });
       const title = h('h2', { tabindex: '-1' }, screen.final.title);
       ask.replaceChildren(title, h('ul', { class: 'm8-cc-list' }, K.map((k, i) => h('li', {}, h('small', {}, k.name), h('span', {}, rightOf(i).line)))), h('p', { class: 'm8-cc-text' }, screen.final.text), h('p', { class: 'm8-cc-today' }, screen.final.next));
       if (live) { title.focus({ preventScroll: true }); ctx.complete(); }
       ctx.unlockNext({ focus: false });
     }
-    const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => first.map((b) => spot(b, 0.5, 0.6)) }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'choice', steps: () => first.map((b) => spot(b, 0.5, 0.6)) }) : null;
     ctx.shell({ name: 'crowdCard', kind: 'stage', head: { action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm8-cc', dataset: { interaction: '' } }, panel, h('div', { class: 'm8-cc-side' }, seen, h('div', { class: 'm8-cc-crowd', 'aria-hidden': 'true' }, crowd)))], feedback: false });
     ctx.zones.setHintVisible?.(false);

@@ -5,9 +5,9 @@
 // the last line fills, the note turns into a card: the stamp becomes "ROI hypothesis", the note's edge lights, the key
 // line shows, Next unlocks. Any order. Coming back: the finished card at once, no motion. Not tracked.
 // Content: label, instruction, wish { text, stamp, done }, parts [{ id, title, text }], keyLine.
-import { h, reducedMotion } from '../src/util.js?v=523ede43';
-import { glyph, icon } from '../src/icons.js?v=523ede43';
-import { layout } from '../src/templates/stage.js?v=523ede43';
+import { h, reducedMotion } from '../src/util.js?v=69cce039';
+import { glyph, icon } from '../src/icons.js?v=69cce039';
+import { layout } from '../src/templates/stage.js?v=69cce039';
 
 export const wishCard = {
   scene: () => 'focus',
@@ -34,10 +34,8 @@ export const wishCard = {
     const right = h('div', { class: 'm-wish-side' }, chips.slice(2));
 
     layout(ctx, 'wishCard',
-      // (round 5, Noy: "is there context before this?"): one line on why it matters, above the heading
-      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)),
-        screen.context ? h('p', { class: 'm-context-line m-context-dark' }, screen.context) : null, zones.instruction,
-        screen.action ? h('p', { class: 'm-wish-action' }, screen.action) : null),
+      // one line under the heading: why it matters and what to do (nothing above the heading, Noy, 29 Dec 2026)
+      h('div', { class: 'w-focus-head' }, zones.instruction, screen.action ? h('p', { class: 'm-wish-action' }, screen.action) : null),
       h('div', { class: 'm-wish-wrap' }, left, h('div', { class: 'm-wish-mid' }, note, key), right), live);
     zones.setHintVisible(false);
 

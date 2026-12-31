@@ -1,10 +1,10 @@
 // DM M8 L8's own screen type draftCheck (C7; Noy, 28 Dec 2026: another interaction for all this text, not the table that opens). The
 // learner's seven drafts, one at a time: the brief, one way to build it as audience boxes with the must marked, and one question about
 // their own draft. At the end the screen lists what is left to fix. Not scored, nothing is stored.
-// Content: briefs [{ name, brief, boxes [{ name, values [], not, must }], ask }], labels, keyLine, needLabel. Look: lesson.css, l8-dc.
-import { h, reducedMotion } from '../src/util.js?v=9224b7ed';
-import { glyph } from '../src/icons.js?v=9224b7ed';
-import { stage8, btn8 } from './stage8.js?v=9224b7ed';
+// Content: briefs [{ name, brief, forecast, boxes [{ name, values [], not, must }], ask }], labels, keyLine, needLabel. Look: lesson.css, l8-dc.
+import { h, reducedMotion } from '../src/util.js?v=94a85a0a';
+import { glyph } from '../src/icons.js?v=94a85a0a';
+import { stage8, btn8 } from './stage8.js?v=94a85a0a';
 
 export const draftCheck = {
   mount(ctx) {
@@ -12,15 +12,15 @@ export const draftCheck = {
     let at = 0;
     const label = (x) => (x.not ? `${L.not} ${x.name.toLowerCase()}` : x.name), values = (x) => x.values.join(` ${L.or} `);
     const tabs = B.map((b, i) => { const t = h('button', { class: 'l8-dc-tab', type: 'button', dataset: { i: String(i), state: '' } }, h('i', { 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, b.name)); t.addEventListener('click', () => show(i, true)); return t; });
-    const h2 = h('h2', { tabindex: '-1' }), signs = h('div', { class: 'l8-dc-signs' }), ask = h('p', { class: 'l8-dc-ask' });
+    const h2 = h('h2', { tabindex: '-1' }), build = h('h3', {}), signs = h('div', { class: 'l8-dc-signs' }), ask = h('p', { class: 'l8-dc-ask' });
     const yes = btn8(L.yes, '', { got: 'yes' }), fix = btn8(L.fix, '', { got: 'fix' });
-    const card = h('section', { class: 'l8-dc-card' }, h2, h('h3', {}, L.build), signs, h('div', { class: 'l8-dc-q', dataset: { interaction: '' } }, ask, h('div', {}, yes, fix)));
+    const card = h('section', { class: 'l8-dc-card' }, h2, build, signs, h('div', { class: 'l8-dc-q', dataset: { interaction: '' } }, ask, h('div', {}, yes, fix)));
     const end = h('section', { class: 'l8-dc-card l8-dc-end', hidden: true });
     const s = stage8(ctx, 'draftCheck', h('div', { class: 'l8-dc' }, h('nav', { 'aria-label': L.list }, tabs), card, end));
     const mark = () => tabs.forEach((t, i) => { t.setAttribute('aria-current', String(i === at && !card.hidden)); t.dataset.state = got[i] || ''; t.firstChild.replaceChildren(...(got[i] === 'yes' ? [glyph('g-check', { size: 16 })] : [String(i + 1)])); });
     function show(i, user) {
       at = i; const b = B[i]; card.hidden = false; end.hidden = true;
-      h2.textContent = b.brief; ask.textContent = b.ask;
+      h2.textContent = b.brief; build.textContent = L.build.replace('{n}', b.forecast); ask.textContent = b.ask;
       signs.replaceChildren(...b.boxes.flatMap((x, k) => { const el = h('div', { class: 'l8-dc-sign', dataset: { must: String(!!x.must) } }, h('small', {}, label(x)), h('b', {}, values(x)), x.must ? h('em', {}, L.must) : null); return k ? [h('span', {}, L.and), el] : [el]; }));
       yes.setAttribute('aria-pressed', String(got[i] === 'yes')); fix.setAttribute('aria-pressed', String(got[i] === 'fix'));
       mark(); if (user) h2.focus({ preventScroll: true });

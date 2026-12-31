@@ -17,10 +17,10 @@
 // words, line }], summary { heading, title, top, head, text } (item keys; defaults test, words, line), keyLine, lead,
 // context. An item without `pair` shows the reveal game's usual part tiles (screen.parts) in the dialog.
 // Strings: ui.revealGame.memory (src/ui-defaults.json), under screen.labels. Look: base.css, the w-mp- block.
-import { h, fmt, nextId, reducedMotion } from '../util.js?v=bf872b8c';
-import { icon, glyph } from '../icons.js?v=bf872b8c';
-import { frame, arrowNav } from '../templates/stage.js?v=bf872b8c';
-import { renderMedia } from '../media.js?v=bf872b8c';
+import { h, fmt, nextId, reducedMotion } from '../util.js?v=df4e240c';
+import { icon, glyph } from '../icons.js?v=df4e240c';
+import { frame, arrowNav } from '../templates/stage.js?v=df4e240c';
+import { renderMedia } from '../media.js?v=df4e240c';
 
 const fill = (el, kids) => { el.append(...kids); return el; };
 const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };

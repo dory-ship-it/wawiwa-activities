@@ -7,9 +7,9 @@
 // viewers (count), length (seconds), moments [{ id: opening | text | clip | caption, label, at (seconds), leave [viewer
 // indexes], title, options [{ id, label, correct, reply }] }], captions { bad, good }, labels { play, playing, again, watching,
 // sent, start, end }, final { gone [indexes], send [indexes], title, line }. Look: lesson.css, m7-rg.
-import { h, fmt, reducedMotion } from '../src/util.js?v=7f12b552';
-import { glyph, icon } from '../src/icons.js?v=7f12b552';
-import { iphone, svg } from './iphone.js?v=7f12b552';
+import { h, fmt, reducedMotion } from '../src/util.js?v=1284f404';
+import { glyph, icon } from '../src/icons.js?v=1284f404';
+import { iphone, svg } from './iphone.js?v=1284f404';
 
 export const reelGame = {
   mount(ctx) {

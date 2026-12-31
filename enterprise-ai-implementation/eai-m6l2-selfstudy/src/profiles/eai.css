@@ -329,6 +329,7 @@
 .w-main[data-frame][data-layout="gauge"] .w-ga-act { margin-top: 6px; }
 .w-main[data-frame][data-layout="gauge"] .w-ga-left { gap: 8px; }
 .w-main[data-frame][data-layout="gauge"] .w-ga-scale { margin-top: 4px; }
+/* kit 0.3.47 (Noy, 30 Dec 2026): the markers may be yellow; only the interface has no yellow */
 /* the marker tints, by the marker's place in the list (data-tone); light tints under ink text, the ink's contrast kept */
 .w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 249, 214, 92; --mks: rgb(214, 166, 24); }
 .w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 120, 214, 198; --mks: rgb(52, 160, 146); }

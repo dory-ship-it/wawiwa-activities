@@ -1,7 +1,8 @@
 // EAI M5 L5: the rest of the lesson's own screens (plan approved by Noy, 27 Dec 2026). One way for every interaction: guide() in m5l5.js.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=fa37ace9';
-import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=fa37ace9';
+import { h, reducedMotion } from '../src/util.js?v=cbdca122';
+import { checkButton } from '../src/templates/decision.js?v=cbdca122';
+import { tagOf, esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=cbdca122';
 
 const got = (ctx, k) => (ctx.store.get(k) || '').trim();
 const abc = (i) => 'abcdefghij'[i];
@@ -13,12 +14,6 @@ const copyText = (t, btn, done) => {
 };
 const shake = (e) => { if (e && !reducedMotion()) e.animate([{ transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 280 }); };
 const pop = (e, d = 0) => { if (e && !reducedMotion()) e.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 340, delay: d, fill: 'backwards' }); };
-
-/* ---------------------------------------------------------------- O4 fourAsks (read) -------------------------------- */
-export const fourAsks = base((s) => [s.asks.map((x) => x.text), s.line], (ctx) => {
-  const S = ctx.screen; stage(ctx, 'fourAsks', el(`<div class="u u-four"><ol>${S.asks.map((x) => `<li>${ic(x.icon, 40)}<b>${esc(x.text)}</b></li>`).join('')}</ol><p>${esc(S.line)}</p></div>`));
-  $$(ctx.zones.main, '.u-four li').forEach((e, i) => rise(e, 150 + i * 160));
-});
 
 /* ---------------------------------------------------------------- A1 office ----------------------------------------- */
 // six places in the photo; each one opens the question behind it
@@ -72,7 +67,7 @@ export const rounds = base((s, { opt }) => [s.sets[0].text, opt((s.sets[0].optio
   const paint = (fresh) => {
     const q = Q[st.i], a = st.a[st.i], did = a != null, last = st.i === Q.length - 1, P = $(body, '.ro-q');
     if (P) { P.innerHTML = q.paper ? `<div><h2>${ic('file-text', 26)}${esc(q.paper)}<small>${esc(fmt(S.count, { n: st.i + 1, total: Q.length }))}</small></h2><p>${esc(q.text)}</p></div><div class="cs-s" data-k="${!did ? '' : q.options[a].correct ? 'ok' : 'no'}"><small>${esc(S.by)}</small><b>${did ? esc(q.options[a].sign) : ''}</b></div>` : `${q.art ? `<svg viewBox="0 0 500 128" aria-hidden="true">${ART[q.art]}</svg>` : ''}${S.pic ? `<img src="${esc(S.pic)}" alt="">` : ''}<div>${Q.length > 1 ? `<small>${esc(fmt(S.count, { n: st.i + 1, total: Q.length }))}</small>` : ''}<p>${esc(q.text)}</p></div>`; if (fresh) rise($(P, 'div')); if (did && q.paper && !ctx.revisit) pop($(P, '.cs-s b')); }
-    $(body, '.ro-o').innerHTML = q.options.map((o, i) => b('p', i, `${o.icon ? ic(o.icon, 28) : ''}<span>${o.kicker ? `<small>${esc(o.kicker)}</small>` : ''}<b>${esc(o.label)}</b>${o.text ? `<em>${esc(o.text)}</em>` : ''}</span><i${did ? '' : ' class="ro-r"'}>${did && (o.correct || i === a) ? (o.correct ? TICK : CROSS) : ''}</i>`, 'ro-b', { off: did, on: did ? i === a : null, r: !did ? '' : o.correct ? 'correct' : i === a ? 'wrong' : 'off' })).join('');
+    $(body, '.ro-o').innerHTML = q.options.map((o, i) => b('p', i, `${o.icon ? ic(o.icon, 28) : ''}<span>${o.kicker ? `<small>${esc(o.kicker)}</small>` : ''}<b>${esc(o.label)}</b>${o.text ? `<em>${esc(o.text)}</em>` : ''}</span>${tagOf(S, a, i, right(q))}<i${did ? '' : ' class="ro-r"'}>${did && (o.correct || i === a) ? (o.correct ? TICK : CROSS) : ''}</i>`, 'ro-b', { off: did, on: did ? i === a : null, r: !did ? '' : o.correct ? 'correct' : i === a ? 'wrong' : 'off' })).join('');
     if (!did) { G.say(''); G.now(S.lead, $(body, '.ro-o')); return; }
     const o = q.options[a], on = G.say(o.why, o.correct ? 'right' : 'wrong', last ? null : [S.next, () => { st.i += 1; if (!ctx.revisit) save(); paint(true); }]);
     if (last) G.end(S.done); else G.now(S.onLead, on);
@@ -206,7 +201,7 @@ export const sixVoices = base((s, { opt }) => [s.voices[0].text, s.ask, opt(s.an
   const paint = (fresh) => {
     const x = V[st.i], a = st.a[st.i], did = a != null, last = st.i === V.length - 1;
     if (B.dataset.i !== String(st.i)) { B.dataset.i = String(st.i); B.dataset.side = x.side || ''; B.innerHTML = `${b('hear', '', ic('volume', 24), '', { label: S.hear })}<p>“${esc(x.text)}”</p>`; at = ''; put(); pop(R); sound.src = x.audio; if (fresh) { pop(B); if (!reducedMotion()) play(); } }
-    $(body, '.sv-a').innerHTML = `<h2>${esc(S.ask)}</h2><div>${S.answers.map((t, k) => b('p', k, `${did && (k === x.right || k === a) ? (k === x.right ? TICK : CROSS) : ''}${esc(t)}`, 'u-btn', { off: did, on: did ? k === a : null, r: !did ? '' : k === x.right ? 'correct' : k === a ? 'wrong' : 'off' })).join('')}</div><small>${esc(fmt(S.count, { n: st.i + 1, total: V.length }))}</small>`;
+    $(body, '.sv-a').innerHTML = `<h2>${esc(S.ask)}</h2><div>${S.answers.map((t, k) => b('p', k, `${did && (k === x.right || k === a) ? (k === x.right ? TICK : CROSS) : ''}${esc(t)}${tagOf(S, a, k, x.right)}`, 'u-btn', { off: did, on: did ? k === a : null, r: !did ? '' : k === x.right ? 'correct' : k === a ? 'wrong' : 'off' })).join('')}</div><small>${esc(fmt(S.count, { n: st.i + 1, total: V.length }))}</small>`;
     if (!did) { G.say(''); G.now(S.lead, $(body, '.sv-a > div')); return; }
     const on = G.say(x.why[a], a === x.right ? 'right' : 'wrong', last ? null : [S.next, () => { sound.pause(); st.i += 1; if (!ctx.revisit) save(); paint(true); }]); if (last) G.end(S.done); else G.now(S.onLead, on);
   };
@@ -218,19 +213,20 @@ export const sixVoices = base((s, { opt }) => [s.voices[0].text, s.ask, opt(s.an
 /* ---------------------------------------------------------------- D3 fillTable (scored, two checks) ------------------ */
 export const fillTable = base((s, { opt }) => [s.heads, s.rows.map((r) => [r.name, r.given]), opt(s.options)], (ctx) => {
   const S = ctx.screen, R = S.rows, Q = R.map((r, i) => (r.given ? -1 : i)).filter((i) => i >= 0), key = Object.fromEntries(Q.map((i) => [i, R[i].right])), [st, save] = state(ctx, { at: {}, n: 0, fin: 0, lock: [], own: {} }, { at: key, fin: 1, own: key });
-  const body = el('<div class="u u-fill"><table class="ft-t"></table></div>'); stage(ctx, 'fillTable', body); const G = guide(ctx, body);
+  const body = el('<div class="u u-fill"><table class="ft-t"></table></div>'); const pick = checkButton(ctx.ui, ctx.ui.buttons.check, () => check(), S.whyCheck); stage(ctx, 'fillTable', body, { dock: pick }); const G = guide(ctx, body);
   const paint = (back) => {
-    $(body, 'table').innerHTML = `<thead><tr>${S.heads.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${R.map((r, i) => {
+    pick.hidden = !!st.fin; $(body, 'table').innerHTML = `<thead><tr>${S.heads.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${R.map((r, i) => {
       const lock = st.fin || st.lock.includes(i), v = st.at[i], miss = st.fin && !r.given && st.own[i] !== r.right;
       return `<tr data-i="${i}"><th scope="row">${esc(r.name)}</th><td>${r.given ? `<span class="ft-g">${esc(r.given)}</span>` : lock ? `<span class="ft-k" data-miss="${miss}">${TICK}<span>${esc(S.options[r.right])}${miss && st.own[i] != null ? `<small>You chose: ${esc(S.options[st.own[i]])}</small>` : ''}</span></span>` : `<select aria-label="${esc(r.name)}" data-i="${i}"><option value="">${esc(S.choose)}</option>${S.options.map((o, k) => `<option value="${k}"${v === k ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`}</td><td class="ft-w">${r.given || lock ? esc(r.why) : ''}</td></tr>`;
     }).join('')}</tbody>`;
-    if (st.fin) { const n = Q.filter((i) => st.own[i] === R[i].right).length; G.say(n === Q.length ? S.point : fmt(S.shown, { n }), n === Q.length ? 'right' : 'no'); G.end(S.done); return; }
+    if (st.fin) { const n = Q.filter((i) => st.own[i] === R[i].right).length; G.say(n === Q.length ? S.point : fmt(S.shown, { n }), n === Q.length ? 'right' : 'wrong'); G.end(S.done); return; }
     ask(back);
   };
   const ask = (back) => {
     const next = Q.find((i) => !st.lock.includes(i) && st.at[i] == null);
-    if (next != null) { G.say(back || '', 'no'); G.now(S.lead, $(body, `select[data-i="${next}"]`)); return; }
-    const on = G.say(st.n ? S.lastLine : S.ready, '', [S.check, check]); G.now(S.checkLead, on);
+    pick.disabled = next != null;
+    if (next != null) { G.say(back || '', 'again'); G.now(S.lead, $(body, `select[data-i="${next}"]`)); return; }
+    G.say(''); G.now(S.checkLead, pick);
   };
   const check = () => {
     if (ctx.revisit) return; const ok = Q.filter((i) => st.at[i] === R[i].right); st.n += 1;
@@ -251,10 +247,10 @@ export const markNotes = base((s) => [s.notesTitle, s.lines.slice(0, 6).map((l) 
     $(body, '.mk-n').innerHTML = `<h2>${esc(S.notesTitle)}</h2><p>${N.map((l, i) => { const o = owner(l); return b('m', i, `${esc(l.text)}`, '', { off: end || o >= 0, r: o >= 0 ? `r${o}` : end ? 'out' : '' }); }).join(' ')}</p>`;
     $(body, '.mk-s').innerHTML = `<h2>${esc(S.sheetTitle)}</h2><table><thead><tr><td></td>${S.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${R.map((r, i) => `<tr data-now="${!end && i === st.n}" data-r="${i < st.n ? `r${i}` : ''}"><th scope="row">${esc(r.name)}</th>${[0, 1].map((k) => `<td>${i < st.n && r.col === k ? esc(r.note) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     if (fresh) $$(body, '.mk-s tbody tr')[st.n - 1]?.querySelectorAll('td').forEach((x) => x.textContent && pop(x));
-    if (end) { G.say(S.point, 'yes'); G.end(S.done); return; }
+    if (end) { G.say(S.point, 'right'); G.end(S.done); return; }
     if (!fresh) G.say(start && st.n === 1 ? S.first : ''); G.now(R[st.n].ask, $(body, '.mk-n p'));
   };
-  acts(body, { m: (v, x) => { if (ctx.revisit) return; const l = N[+v]; if (l.row !== R[st.n].id) { G.say(l.no || S.no, 'no'); shake(x); return; } st.n += 1; save(); G.say(R[st.n - 1].yes, 'yes'); paint(true); $(body, '.mk-n button:not([aria-disabled="true"])')?.focus({ preventScroll: true }); } });
+  acts(body, { m: (v, x) => { if (ctx.revisit) return; const l = N[+v]; if (l.row !== R[st.n].id) { G.say(l.no || S.no, 'again'); shake(x); return; } st.n += 1; save(); G.say(R[st.n - 1].yes, 'right'); paint(true); $(body, '.mk-n button:not([aria-disabled="true"])')?.focus({ preventScroll: true }); } });
   paint(false);
 });
 

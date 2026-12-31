@@ -1,7 +1,7 @@
-// The chapters menu (createMenu, below) and the in-page dialog used for Help, the Start over confirm
-// and the resume prompt (never window.confirm).
-import { h, trapTab, focusables } from './util.js?v=07e824a4';
-import { glyph } from './icons.js?v=07e824a4';
+// The chapters menu (createMenu, below) and the in-page dialog used for Help (never window.confirm).
+// Kit 0.3.40 (Noy, 29 Dec 2026: the score is final): no Start over, in the menu or anywhere else.
+import { h, trapTab, focusables } from './util.js?v=1b4d9d2f';
+import { glyph } from './icons.js?v=1b4d9d2f';
 
 // In-page modal dialog. actions: [{ id, label, primary, cancel, onClick(close) }].
 // body: optional extra node under the text. inert: elements made inert while open. Returns { close, root }.
@@ -41,9 +41,9 @@ export function openDialog(stage, { text, note = null, body = null, actions = []
 // Panel: logo and close, the lesson title, the seven chapters with their status only (done = navy
 // disc and check, the one the learner is in = a white row with a turquoise edge, to come = numbered outline). No
 // resources, no step lists. Kit 0.3.2: each chapter's time ("65 min") at the row's end, the only place a chapter's time
-// shows (the chapter's own minutes or the kit's estimate, src/estimate.js). Help and Start over stay as two small links at
+// shows (the chapter's own minutes or the kit's estimate, src/estimate.js). Help stays as a small link at
 // the foot.
-export function createMenu(stage, content, { zones, getMenu, onChapter, onStartOver }) {
+export function createMenu(stage, content, { zones, getMenu, onChapter }) {
   const ui = content.ui;
   const m = ui.menu;
   let opener = null;
@@ -53,13 +53,12 @@ export function createMenu(stage, content, { zones, getMenu, onChapter, onStartO
   const title = h('h2', { class: 'w-panel-title', id: 'w-menu-title' }, content.lesson.title);
   const list = h('ol', { class: 'w-chapters' });
   const helpBtn = h('button', { class: 'w-panel-link', type: 'button', dataset: { action: 'help' }, onclick: () => showHelp() }, m.help);
-  const startOverBtn = h('button', { class: 'w-panel-link w-startover', type: 'button', dataset: { action: 'startover' }, onclick: () => confirmStartOver() }, m.startOver);
 
   const panel = h('div', { class: 'w-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': m.title },
     h('div', { class: 'w-panel-head' }, h('img', { class: 'w-panel-logo', src: 'assets/logo/wawiwa-logo.png', alt: ui.logoAlt, width: '271', height: '102' }), closeBtn),
     title,
     list,
-    h('div', { class: 'w-panel-foot' }, helpBtn, startOverBtn));
+    h('div', { class: 'w-panel-foot' }, helpBtn));
   const overlay = h('div', { class: 'w-menu-overlay', hidden: true }, h('div', { class: 'w-menu-scrim', onclick: () => close() }), panel);
   stage.append(overlay);
 
@@ -111,19 +110,6 @@ export function createMenu(stage, content, { zones, getMenu, onChapter, onStartO
 
   function showHelp() {
     openDialog(stage, { text: m.help, body: h('ul', { class: 'w-dialog-list w-help' }, (ui.help || []).map((line) => h('li', {}, line))), opener: helpBtn, inert: [panel], actions: closeAction });
-  }
-
-  function confirmStartOver() {
-    openDialog(stage, {
-      text: ui.startOverConfirm,
-      note: ui.startOverLmsNote,
-      opener: startOverBtn,
-      inert: [panel],
-      actions: [
-        { id: 'cancel', label: ui.buttons.cancel, cancel: true, onClick: (done) => done() },
-        { id: 'startover', label: ui.buttons.startOver, primary: true, onClick: (done) => { done(); close(false); onStartOver(); } },
-      ],
-    });
   }
 
   return { open: openMenu, close, isOpen: () => open, panel, focusables: () => focusables(panel) };

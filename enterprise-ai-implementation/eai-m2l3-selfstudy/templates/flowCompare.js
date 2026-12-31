@@ -4,10 +4,10 @@
 // second lane (a lit box); its result changes, and the key line opens under the lanes. Next after the button.
 // Motion: the tool box drops into the lane once; none with reduced motion.
 // Content: label (the key pill), lanes [{ name, steps: [text], result, tone }], add { button, step, result }, keyLine.
-import { h, reducedMotion } from '../src/util.js?v=787663c7';
-import { glyph, icon } from '../src/icons.js?v=787663c7';
-import { art } from './art.js?v=787663c7';
-import { layout } from '../src/templates/stage.js?v=787663c7';
+import { h, reducedMotion } from '../src/util.js?v=d1a32f82';
+import { glyph, icon } from '../src/icons.js?v=d1a32f82';
+import { art } from './art.js?v=d1a32f82';
+import { layout } from '../src/templates/stage.js?v=d1a32f82';
 
 export const flowCompare = {
   scene: () => 'focus',
@@ -34,7 +34,7 @@ export const flowCompare = {
     const btn = h('button', { class: 'm-why-btn m-flow-btn', type: 'button', dataset: { action: 'add' } }, icon('spark', { size: 22 }), h('span', {}, ui.buttons[screen.add.button] || screen.add.button));
     const live = h('p', { class: 'w-sr-only', 'aria-live': 'polite' });
     const head = h('div', { class: 'w-focus-head' },
-      h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)), zones.instruction);
+      zones.instruction);
     layout(ctx, 'flow', head, h('div', { class: 'm-flow' }, lanes.map((x) => x.el), h('div', { class: 'm-flow-foot' }, btn, key)), live);
     // Noy, 30 Nov 2026: the hand points at the button to press (it presses nothing); content ghost.auto plays it on arrival
     if (!ctx.revisit) ctx.ghost({ type: 'choice', steps: () => [{ el: btn, hold: 1100 }] });

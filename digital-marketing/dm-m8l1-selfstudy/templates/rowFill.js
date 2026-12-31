@@ -5,10 +5,10 @@
 // Content: lead, library { url, name, results, status }, ads [{ img, text, since, kind, play }], versions (the line on an ad with several
 // versions), file, head [], rows [{ cells [] }], open { name, cells [{ options [3], correct (index) }] }, pickLabel, lockedLabel, retry,
 // feedbackCorrect, keyLine. Look: lesson.css, m8-rf.
-import { h, fmt } from '../src/util.js?v=bcdbe650';
-import { icon } from '../src/icons.js?v=bcdbe650';
-import { checkButton } from '../src/templates/decision.js?v=bcdbe650';
-import { spot } from './hand.js?v=bcdbe650';
+import { h, fmt } from '../src/util.js?v=98a0c775';
+import { icon } from '../src/icons.js?v=98a0c775';
+import { checkButton } from '../src/templates/decision.js?v=98a0c775';
+import { spot } from './hand.js?v=98a0c775';
 
 export const rowFill = {
   mount(ctx) {
@@ -23,9 +23,9 @@ export const rowFill = {
     const check = checkButton(ui, ui.buttons.check, () => doCheck(), screen.lockedLabel);
     const table = h('table', { class: 'm8-rf-sheet' }, h('thead', {}, h('tr', {}, screen.head.map((t) => h('th', { scope: 'col' }, t)))),
       h('tbody', {}, screen.rows.map((r) => h('tr', {}, r.cells.map((c) => h('td', {}, c)))), h('tr', { class: 'm8-rf-open' }, h('td', {}, h('b', {}, screen.open.name)), cells.map((b) => h('td', {}, b)))));
-    const foot = h('div', { class: 'm8-rf-foot' }, tray, check, h('div', { class: 'm8-rf-fb' }, zones.band));
+    const foot = h('div', { class: 'm8-rf-foot' }, tray, h('div', { class: 'm8-rf-fb' }, zones.band));
     const g = !ctx.revisit ? ctx.ghost({ type: 'cell', steps: () => [spot(cells[0], 0.5, 0.7)] }) : null;
-    ctx.shell({ name: 'rowFill', head: { action: screen.lead, tools: [g ? g.button : null] }, body: [h('div', { class: 'm8-rf', dataset: { interaction: '' } }, ads, table, foot)], feedback: false });
+    ctx.shell({ name: 'rowFill', head: { action: screen.lead, tools: [g ? g.button : null] }, body: [h('div', { class: 'm8-rf', dataset: { interaction: '' } }, ads, table, foot)], feedback: false, extra: h('div', { class: 'w-check-dock' }, check) });
     zones.setHintVisible?.(false);
     function openCell(i) {
       if (over || locked[i]) return;
@@ -36,7 +36,7 @@ export const rowFill = {
     }
     function paint() {
       cells.forEach((b, i) => { b.textContent = pick[i] < 0 ? screen.pickLabel : O[i].options[pick[i]]; b.dataset.state = over ? (locked[i] ? 'right' : 'shown') : locked[i] ? 'right' : pick[i] < 0 ? 'open' : 'filled'; b.dataset.now = String(i === cur); b.disabled = over || locked[i]; });
-      check.disabled = over || pick.some((p) => p < 0); check.hidden = over || (pick.some((p) => p < 0) && (cur >= 0 || checks > 0));
+      check.disabled = over || pick.some((p) => p < 0); check.hidden = over;
     }
     const response = () => pick.map((p, i) => `${i + 1}.${String.fromCharCode(97 + p)}`).join(',');
     function doCheck() {
@@ -50,7 +50,7 @@ export const rowFill = {
     function finish(clean, r) {
       over = true; tray.replaceChildren(); cur = -1; paint();
       if (r) ctx.answer({ trackingId: tid, response: r, result: clean ? 'correct' : 'wrong' });
-      zones.setFeedback(clean ? { state: 'correct', text: screen.feedbackCorrect } : { state: 'neutral', verdict: ui.feedback.revealed, text: screen.feedbackCorrect });
+      zones.setFeedback(clean ? { state: 'correct', text: screen.feedbackCorrect } : { state: 'wrong', verdict: ui.feedback.revealed, text: screen.feedbackCorrect });
       ctx.complete(); ctx.unlockNext({ focus: !!r });
     }
     paint();

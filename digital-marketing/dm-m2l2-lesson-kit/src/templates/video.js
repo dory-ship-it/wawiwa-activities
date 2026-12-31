@@ -19,13 +19,13 @@
 // media.duration, stops[].t. Swapping the real film in is a change of those paths and times only.
 // Seeking forward never passes the part already watched or the next unanswered stop (the slider
 // clamps, a polite note says why).
-import { h, fmt, nextId } from '../util.js?v=7d675aa6';
-import { glyph, icon } from '../icons.js?v=7d675aa6';
-import { letter } from '../tracking/index.js?v=7d675aa6';
-import { layout, sheet, glassKicker, arrowNav, paintAnswer } from './stage.js?v=7d675aa6';
-import { targetSteps } from '../ghost.js?v=7d675aa6';
-import { checkButton } from './decision.js?v=7d675aa6';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=7d675aa6';
+import { h, fmt, nextId } from '../util.js?v=85ede129';
+import { glyph, icon } from '../icons.js?v=85ede129';
+import { letter } from '../tracking/index.js?v=85ede129';
+import { layout, sheet, glassKicker, arrowNav, paintAnswer } from './stage.js?v=85ede129';
+import { targetSteps } from '../ghost.js?v=85ede129';
+import { checkButton } from './decision.js?v=85ede129';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=85ede129';
 
 const SEEK_STEP = 5, SEEK_PAGE = 15, AT_STOP = 0.05, AT_END = 0.3;
 // FX4 (Dor): playback speed in the player bar, kept for the session (src/speeds.js: 0.5 to 2, Noy 23 Nov
@@ -280,6 +280,7 @@ export const video = {
       const i = stops.indexOf(s);
       kicker.replaceChildren(glassKicker('watch', fmt(v.stopKicker, { i: i + 1, n: stops.length }), mmss(s.t)));
       stopQ.textContent = s.question;
+      ctx.scoreOf?.(s.tracking?.id);
       let chosen = -1, right = false, tries = 0;
       const max = 1; // FX5 (Noy): one try on a choice question, then the right answer and why
       const btns = s.options.map((o, k) => h('button', { class: 'w-opt w-ans', type: 'button', dataset: { id: o.id, letter: letter(k) } },

@@ -14,10 +14,10 @@
 //   coachAsks   F3  the coach as the partner                      packHome   F4  the way to the home practice
 //   cycleLine   F5  the five steps on the learner's own page   firstDay   E4  write the empty screen, a colleague reacts (scored)
 // Every word comes from content/m4l4.json. The product (the tracker) has its own look: Roboto, green, warm white.
-import { icon } from '../src/icons.js?v=7a4d84c4';
-import { h, reducedMotion } from '../src/util.js?v=7a4d84c4';
-import { frame } from '../src/templates/stage.js?v=7a4d84c4';
-import { checkButton } from '../src/templates/decision.js?v=7a4d84c4';
+import { icon } from '../src/icons.js?v=48579414';
+import { h, reducedMotion } from '../src/util.js?v=48579414';
+import { frame } from '../src/templates/stage.js?v=48579414';
+import { checkButton } from '../src/templates/decision.js?v=48579414';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -38,9 +38,10 @@ function stage(ctx, name, body, { fb = false, dock = null } = {}) {
   const f = frame(ctx, name, { kind: 'stage', head: { action: ctx.screen.lead }, body, feedback: band, extra: dock ? h('div', { class: 'w-check-dock' }, dock) : [] });
   return { ...f, say: (o) => { band.hidden = false; ctx.zones.setFeedback(o); } };
 }
-const verdictOf = (ctx, ok) => (ok ? ctx.ui.feedback.correctPrefix : ctx.ui.feedback.wrongPrefix);
+// (one feedback look for all, 30 Dec 2026: shown = the right answer is on the screen)
+const verdictOf = (ctx, ok, shown = false) => (ok ? ctx.ui.feedback.correctPrefix : shown ? ctx.ui.feedback.revealed : ctx.ui.feedback.wrongPrefix);
 // the thing to press: it carries the only turquoise glow on the screen until the first press, and the hand shows it on every screen (INT-08)
-const point = (ctx, target, glow = true) => { if (ctx.revisit) return; const t = target(); if (!t) return; if (glow) t.classList.add('u-live'); const off = () => t.classList.remove('u-live'); ['pointerdown', 'click'].forEach((e) => ctx.zones.main.addEventListener(e, off, { once: true, capture: true })); if (!reducedMotion()) ctx.ghost({ type: 'open', steps: () => [{ el: target(), tap: () => {}, hold: 900 }], restore: () => {} }); };
+const point = (ctx, target, glow = true) => { if (ctx.revisit) return; const t = target(); if (!t) return; if (glow) t.classList.add('u-live'); const off = () => t.classList.remove('u-live'); ['pointerdown', 'click'].forEach((e) => ctx.zones.main.addEventListener(e, off, { once: true, capture: true })); if (!reducedMotion() && !ctx.screen.ghost?.obvious) ctx.ghost({ type: 'open', steps: () => [{ el: target(), tap: () => {}, hold: 900 }], restore: () => {} }); };
 const later = (ctx, ms, fn) => { const t = setTimeout(() => { if (ctx.zones.main.isConnected) fn(); }, reducedMotion() ? Math.min(ms, 60) : ms); return t; };
 
 /* ---------------------------------------------------------------- the tracker, drawn as a product ------------------- */
@@ -171,7 +172,7 @@ export const wordPin = base((s, { opt }) => [s.lead, s.rounds[0].ask, opt(s.opti
   const S = ctx.screen, R = S.rounds;
   const ans = [...(ctx.flags.get('ans') || [])];
   let k = backTo(ctx, R, ans, Math.min(ans.length, R.length - 1));
-  const more = h('button', { class: 'w-btn w-btn-action', type: 'button', hidden: true, dataset: { action: 'nextRound' } }, S.next);
+  const nextRound = () => ({ id: 'nextRound', label: S.next, onClick: () => { k += 1; paint(); opts[0].focus(); } });
   const many = (n, cls) => `<div class="wp-r ${cls}">${'<i></i>'.repeat(n)}</div>`;
   const body = el(`<div class="u u-pin"><div class="wp-said"><span class="wp-n"></span><blockquote></blockquote><div class="wp-mini" aria-hidden="true">${many(1, 'is-top')}${many(6, 'is-btns')}${many(5, 'is-tiles')}${many(3, 'is-cols')}</div></div><div class="wp-ask"><p>${esc(S.question)}</p><div class="wp-words" role="group" aria-label="${esc(S.question)}"></div></div></div>`);
   const opts = S.options.map((o, i) => {
@@ -185,8 +186,7 @@ export const wordPin = base((s, { opt }) => [s.lead, s.rounds[0].ask, opt(s.opti
     return b;
   });
   $(body, '.wp-words').append(...opts);
-  const f = stage(ctx, 'wordPin', body, { fb: true, dock: more });
-  more.addEventListener('click', () => { k += 1; paint(); opts[0].focus(); });
+  const f = stage(ctx, 'wordPin', body, { fb: true });
   function paint() {
     const r = R[k], a = ans[k] || (ctx.revisit ? r.correct : null), ok = a === r.correct;
     body.dataset.k = String(k); body.dataset.done = String(!!a);
@@ -196,8 +196,7 @@ export const wordPin = base((s, { opt }) => [s.lead, s.rounds[0].ask, opt(s.opti
       const id = b.dataset.id; b.setAttribute('aria-disabled', String(!!a)); b.dataset.result = !a ? '' : id === r.correct ? 'correct' : id === a ? 'wrong' : 'off';
       $(b, '.u-tag')?.remove(); if (a && (id === r.correct || id === a)) b.insertAdjacentHTML('beforeend', tag(S, id === r.correct ? 'right' : 'yours'));
     });
-    if (a) f.say({ state: ok ? 'correct' : 'wrong', verdict: verdictOf(ctx, ok), text: r.feedback[a] }); else $(ctx.zones.main, '.u-fb').hidden = true;
-    more.hidden = !a || k === R.length - 1;
+    if (a) f.say({ state: ok ? 'correct' : 'wrong', verdict: verdictOf(ctx, ok, true), text: r.feedback[a], actions: k < R.length - 1 ? [nextRound()] : [] }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (ctx.revisit || (a && k === R.length - 1)) finish(ctx); else ctx.need(S.need);
   }
   paint();
@@ -232,7 +231,7 @@ export const windowPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) =>
     check.hidden = true;
     btns.forEach((b, i) => { const o = S.options[i]; b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-pressed', String(o.id === a)); b.dataset.result = o.correct ? 'correct' : o.id === a ? 'wrong' : 'off'; $(b, '.u-tag')?.remove(); if (o.correct || o.id === a) $(b, '.wn-win').insertAdjacentHTML('beforeend', tag(S, o.correct ? 'right' : 'yours')); });
     const o = S.options.find((x) => x.id === a);
-    f.say({ state: o.correct ? 'correct' : 'wrong', verdict: verdictOf(ctx, !!o.correct), text: o.why });
+    f.say({ state: o.correct ? 'correct' : 'wrong', verdict: verdictOf(ctx, !!o.correct, true), text: o.why });
     finish(ctx);
   }
   paint();
@@ -331,7 +330,7 @@ export const slipGap = base((s, { opt }) => [s.lead, s.rounds[0].before, s.round
   const S = ctx.screen, R = S.rounds;
   const ans = [...(ctx.flags.get('ans') || [])];
   let k = backTo(ctx, R, ans, Math.min(ans.length, R.length - 1)), pick = null;
-  const more = h('button', { class: 'w-btn w-btn-action', type: 'button', hidden: true, dataset: { action: 'nextRound' } }, S.next);
+  const nextRound = () => ({ id: 'nextRound', label: S.next, onClick: () => { k += 1; pick = null; paint(); } });
   const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => {
     if (!pick || ans[k]) return; ans[k] = pick; ctx.flags.set('ans', [...ans]);
     ctx.answer({ trackingId: R[k].trackingId, response: String.fromCharCode(97 + S.options.findIndex((o) => o.id === pick)), result: pick === R[k].correct ? 'correct' : 'wrong' }); paint();
@@ -339,8 +338,7 @@ export const slipGap = base((s, { opt }) => [s.lead, s.rounds[0].before, s.round
   const body = el(`<div class="u u-slip"><div class="sl-paper"><header>${esc(S.head)}<span class="sl-n"></span></header><div class="sl-lines"></div></div><div class="sl-strips" role="group"></div></div>`);
   const strips = S.options.map((o) => { const b = h('button', { type: 'button', class: 'sl-strip', dataset: { id: o.id } }, h('span', {}, o.label)); b.addEventListener('click', () => { if (ans[k] || ctx.revisit) return; pick = pick === o.id ? null : o.id; paint(); }); return b; });
   $(body, '.sl-strips').append(...strips);
-  const f = stage(ctx, 'slipGap', body, { fb: true, dock: [check, more] });
-  more.addEventListener('click', () => { k += 1; pick = null; paint(); });
+  const f = stage(ctx, 'slipGap', body, { fb: true, dock: check });
   function paint() {
     const r = R[k], a = ans[k] || (ctx.revisit ? r.correct : null), ok = a === r.correct, inSlot = a || pick;
     $(body, '.sl-n').textContent = fmt(S.count, { n: k + 1, total: R.length });
@@ -348,8 +346,8 @@ export const slipGap = base((s, { opt }) => [s.lead, s.rounds[0].before, s.round
     const lab = (id) => esc(S.options.find((o) => o.id === id).label);
     $(body, '.sl-lines').innerHTML = `${r.before.map(p).join('')}<div class="sl-slot" data-full="${!!inSlot}" data-result="${a ? (ok ? 'correct' : 'wrong') : ''}">${inSlot ? `<span>${lab(inSlot)}</span>` : `<em>${esc(S.slot)}</em>`}</div>${r.after.map(p).join('')}`;
     strips.forEach((b) => { const id = b.dataset.id; b.hidden = !r.show.includes(id); b.dataset.used = String(id === inSlot); b.setAttribute('aria-pressed', String(id === inSlot)); b.setAttribute('aria-disabled', String(!!a)); b.dataset.result = !a ? '' : id === r.correct ? 'correct' : id === a ? 'wrong' : 'off'; $(b, '.u-tag')?.remove(); if (a && (id === r.correct || id === a)) b.insertAdjacentHTML('beforeend', tag(S, id === r.correct ? 'right' : 'yours')); });
-    check.disabled = !pick; check.hidden = !!a; more.hidden = !a || k === R.length - 1;
-    if (a) f.say({ state: ok ? 'correct' : 'wrong', verdict: verdictOf(ctx, ok), text: r.feedback[a] }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    check.disabled = !pick; check.hidden = !!a;
+    if (a) f.say({ state: ok ? 'correct' : 'wrong', verdict: verdictOf(ctx, ok, true), text: r.feedback[a], actions: k < R.length - 1 ? [nextRound()] : [] }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (ctx.revisit || (a && k === R.length - 1)) finish(ctx); else ctx.need(S.need);
   }
   paint();
@@ -381,7 +379,7 @@ export const reportPick = base((s, { opt }) => [s.lead, opt(s.options.map((o) =>
     $$(body, 'button.pk-row').forEach((b) => { const r = right.includes(b.dataset.id); b.dataset.result = !fin ? '' : r ? 'correct' : st.on.includes(b.dataset.id) ? 'wrong' : 'off'; $(b, '.pk-ok').innerHTML = fin && !r ? I.cross : I.tick; b.setAttribute('aria-pressed', String(st.on.includes(b.dataset.id))); b.setAttribute('aria-disabled', String(fin || (!st.on.includes(b.dataset.id) && st.on.length >= S.pick))); });
     $(body, '.pk-c').textContent = fin ? '' : fmt(S.count, { n: st.on.length, total: S.pick });
     check.disabled = st.on.length !== S.pick; check.hidden = fin;
-    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: `${what !== 'correct' && miss ? miss.off + ' ' : ''}${fmt(S.feedback[what], { n: hit })}` }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct', what === 'shown'), text: `${what !== 'correct' && miss ? miss.off + ' ' : ''}${fmt(S.feedback[what], { n: hit })}` }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (fin) finish(ctx); else ctx.need(S.need);
   }
   paint();
@@ -396,7 +394,8 @@ export const cardBox = base((s, { opt }) => [s.lead, s.from, s.practice[0].q, op
   let out = null, note = '', missed = [];
   const save = () => { if (!ctx.revisit) ctx.flags.set('st', { ...st }); };
   const body = h('div', { class: 'u u-box' });
-  const f = stage(ctx, 'cardBox', body, { fb: true });
+  stage(ctx, 'cardBox', body);
+  const said = (left, o) => { left.append(h('div', { class: 'w-float w-frame-fb u-said' }, ctx.zones.band)); ctx.zones.setFeedback(o); };
   const card = (c) => {
     const e = el(`<article class="bx-open"><header><b>${esc(c.name)}</b><button type="button" class="u-btn bx-copy">${esc(S.copy)}</button></header><p class="bx-when"><b>${esc(S.when)}</b> ${esc(c.when)}</p><div class="bx-p">${c.prompt.map((t) => `<p>${esc(t)}</p>`).join('')}</div></article>`);
     $(e, '.bx-copy').addEventListener('click', (ev) => { const t = c.prompt.join('\n\n'), b = ev.currentTarget; const ok = () => { b.textContent = S.copied; setTimeout(() => { if (b.isConnected) b.textContent = S.copy; }, 2500); }; navigator.clipboard?.writeText(t).then(ok, ok) ?? ok(); });
@@ -423,17 +422,17 @@ export const cardBox = base((s, { opt }) => [s.lead, s.from, s.practice[0].q, op
     }
     if (lib) {
       const ok = st.a === q.correct;
-      left.append(el(`<p class="u-fbline" data-result="${ok ? 'correct' : 'wrong'}"><b>${esc(verdictOf(ctx, ok))}</b> ${esc(ok ? S.feedback.correct : `${fmt(S.chose, { card: C.find((c) => c.id === st.a)?.name || '' })} ${S.feedback.wrong}`)}</p>`),
-        h('button', { type: 'button', class: 'u-btn', dataset: { action: 'library' }, onclick: () => { st.lib = true; save(); paint(); } }, S.openAll));
+      said(left, { state: ok ? 'correct' : 'wrong', verdict: verdictOf(ctx, ok, true), text: ok ? S.feedback.correct : `${fmt(S.chose, { card: C.find((c) => c.id === st.a)?.name || '' })} ${S.feedback.wrong}`,
+        actions: [{ id: 'library', label: S.openAll, onClick: () => { st.lib = true; save(); paint(); } }] });
       body.replaceChildren(left, card(C.find((c) => c.id === out)));
       body.dataset.mode = 'open'; setLead(ctx, S.endLead); finish(ctx); return;
     }
     setLead(ctx, S.lead);
     if (out) {
-      left.append(el(`<p class="u-fbline" data-result="correct"><b>${esc(S.rightCard)}.</b> ${esc(q.right)}</p>`), h('button', { type: 'button', class: 'u-btn u-main', dataset: { action: 'nextQ' }, onclick: () => { st.k += 1; out = null; note = ''; save(); paint(); } }, S.next));
+      said(left, { state: 'correct', verdict: verdictOf(ctx, true), text: q.right, actions: [{ id: 'nextQ', label: S.next, onClick: () => { st.k += 1; out = null; note = ''; save(); paint(); } }] });
       body.replaceChildren(left, card(C.find((c) => c.id === out))); body.dataset.mode = 'open'; ctx.need(S.need); return;
     }
-    if (note) left.append(el(`<p class="u-fbline" data-result="wrong">${esc(note)}</p>`));
+    if (note) said(left, { state: 'wrong', verdict: verdictOf(ctx, false), text: note });
     const box = el(`<div class="bx"><div class="bx-back"></div>${[...C].reverse().map((c) => `<div class="bx-card" data-i="${C.indexOf(c)}"><button type="button" data-id="${c.id}" ${missed.includes(c.id) ? 'disabled' : ''}>${esc(c.name)}</button></div>`).join('')}<div class="bx-front"><b>${esc(S.box)}</b></div></div>`);
     $$(box, '.bx-card button').forEach((b) => b.addEventListener('click', () => draw(b.dataset.id)));
     body.replaceChildren(left, box); body.dataset.mode = 'box'; ctx.need(S.need);
@@ -728,7 +727,7 @@ export const dressApp = base((s, { opt }) => [s.lead, s.formTitle, opt([s.looks.
     rail.forEach((r) => { r.setAttribute('aria-pressed', String(r.dataset.id === pick)); r.dataset.used = String(used.includes(r.dataset.id)); r.setAttribute('aria-disabled', String(fin)); });
     btns.forEach((b) => { const v = st.on[b.dataset.id] || ''; b.dataset.v = v; b.dataset.ready = String(!!pick && !fin); if (fin && st.bad?.includes(b.dataset.id)) b.dataset.tag = S.right; b.setAttribute('aria-disabled', String(fin || (!pick && !v))); b.setAttribute('aria-label', `${b.textContent}${v ? `, ${V.find((x) => x.id === v).name}` : ''}`); });
     check.disabled = used.length !== B.length; check.hidden = fin;
-    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: fmt(S.feedback[what], { n }) }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct', what === 'shown'), text: fmt(S.feedback[what], { n }) }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (fin) finish(ctx); else ctx.need(S.need);
   }
   paint();
@@ -763,7 +762,7 @@ export const turnApp = base((s, { opt }) => [s.lead, opt(s.options.map((o) => o.
     const fin = isFin(); body.dataset.fin = String(fin);
     spots.forEach((b) => { const id = b.dataset.id, on = st.on.includes(id); b.setAttribute('aria-pressed', String(on)); b.dataset.result = !fin ? '' : right.includes(id) ? 'correct' : on ? 'wrong' : 'off'; b.setAttribute('aria-disabled', String(fin || (!on && st.on.length >= right.length))); });
     check.disabled = st.on.length !== right.length; check.hidden = fin;
-    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct'), text: what === 'shown' && miss ? miss.off : fmt(S.feedback[what], { n, why: miss?.stay || '' }) }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    if (what) f.say({ state: what === 'correct' ? 'correct' : 'wrong', verdict: verdictOf(ctx, what === 'correct', what === 'shown'), text: what === 'shown' && miss ? miss.off : fmt(S.feedback[what], { n, why: miss?.stay || '' }) }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (fin) finish(ctx); else ctx.need(S.need);
   }
   paint();
@@ -891,7 +890,7 @@ export const firstDay = base((s, { opt }) => [s.lead, s.before, s.slot, opt(s.op
     screen(o); says.textContent = seen && o ? o.thought : S.before; body.dataset.mood = !seen ? '' : st.ok ? 'good' : 'lost';
     check.disabled = !pick || st.tried.includes(pick); check.hidden = st.ok;
     const late = ctx.revisit && st.tried.length > 1; // back on a question whose first answer, the one that counts, was wrong
-    if (seen && o) f.say({ state: st.ok && !late ? 'correct' : 'wrong', verdict: verdictOf(ctx, st.ok && !late), text: late ? S.lateText : o.feedback }); else $(ctx.zones.main, '.u-fb').hidden = true;
+    if (seen && o) f.say({ state: st.ok && !late ? 'correct' : 'wrong', verdict: verdictOf(ctx, st.ok && !late, late), text: late ? S.lateText : o.feedback }); else $(ctx.zones.main, '.u-fb').hidden = true;
     if (st.ok) finish(ctx); else ctx.need(S.need);
   }
   paint(); if (st.ok) first();

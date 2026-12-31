@@ -26,7 +26,7 @@ await arrive(page, 'O1');
 }
 await arrive(page, 'O2');
 {
-  // the four components as tabs: arrows move, Enter opens; today's (03) is open on arrival
+  // the module's lessons as tabs: arrows move, Enter opens; today's (02) is open on arrival
   await tabTo(page, '.w-map-tab');
   const open0 = await page.evaluate(() => document.querySelector('.w-map-tab[aria-selected="true"]').dataset.station);
   for (const st of S.O2.stations) {
@@ -36,12 +36,12 @@ await arrive(page, 'O2');
     const t = await text(page, '.w-map-panel-text');
     expect(t === st.text, `O2: ${st.n} ${st.kicker} opens "${t}"`);
   }
-  // (Noy, 15 Nov 2026) the number shows once, in the disc; under it the name only
-  const twice = await page.evaluate(() => [...document.querySelectorAll('.w-map-labels')].some((l) => /\d/.test(l.textContent)));
-  expect(!twice, 'O2: no number under a disc (the number is in the disc only)');
+  // (the round of 30 Dec 2026: under each disc its lesson's name, as in every lesson's "Where you are")
+  const names = await page.evaluate(() => [...document.querySelectorAll('.w-map-labels')].map((l) => l.textContent.trim()).join(', '));
+  expect(S.O2.stations.every((st) => names.includes(st.kicker)), `O2: under the discs "${names}"`);
   const marks = await page.evaluate(() => [...document.querySelectorAll('.w-map-tab')].map((b) => b.dataset.status).join());
-  expect(open0 === 'c3' && marks === 'done,done,today,next' && !(await page.$('.w-map-cue')), `O2: 03 open on arrival, statuses ${marks}, no "later" chip`);
-  await expectLayout(page, 'O2 04 open');
+  expect(open0 === 'l2' && marks === 'done,today' && !(await page.$('.w-map-cue')), `O2: 02 open on arrival, statuses ${marks}, no "later" chip`);
+  await expectLayout(page, 'O2 02 open');
   await goNext(page);
 }
 await arrive(page, 'O3');
@@ -58,6 +58,14 @@ await arrive(page, 'O3');
   await expectLayout(page, 'O3 all rows open');
   await goNext(page);
 }
+await arrive(page, 'O4');
+{
+  // (30 Dec 2026) what the learner will be able to do: the five points of the trainer guide, open from the start
+  const g = await page.evaluate(() => ({ n: document.querySelectorAll('.w-goal').length, locked: document.querySelector('.w-next').dataset.locked }));
+  expect(g.n === S.O4.goals.length && g.locked === 'false', `O4: ${g.n} goals, Next open`);
+  await expectLayout(page, 'O4');
+  await goNext(page);
+}
 await workbookStop(page, 'WB0');
 
 /* Where are we? */
@@ -65,7 +73,7 @@ await arrive(page, 'W3');
 {
   const o = await page.evaluate(() => ({ num: document.querySelector('.d-opener-num')?.textContent, label: document.querySelector('.d-opener-label')?.textContent, points: [...document.querySelectorAll('.w-stop-body b')].map((b) => b.textContent).join(' · '), mins: /\bmin/i.test(document.querySelector('.w-main').textContent) }));
   const icons = await page.evaluate(() => document.querySelectorAll('.w-stops[data-icons="true"] .w-stop-icon svg').length);
-  expect(o.num === '3' && o.points === '' && icons === S.W3.points.length && !o.mins, `W3: the number ${o.num}, "${o.label}", ${icons} icons without words, no minutes`);
+  expect(o.num === S.W3.number && !o.label && o.points === '' && icons === S.W3.points.length && !o.mins, `W3: the number ${o.num}, no label over the name, ${icons} icons without words, no minutes`);
   await goNext(page);
 }
 await arrive(page, 'CALL');
@@ -222,7 +230,7 @@ await arrive(page, 'S07');
   await press(page, 'Enter');
   // the first Check (kit 0.2.3): the right cards stay, the wrong one goes back on the deck by itself; nothing says
   // where it belongs; Check locked until it is placed again; focus on the deck's card
-  await expectBand(page, 'S07 first Check', { state: 'wrong', text: UI.feedback.wrongBack || DEFAULTS.feedback.wrongBack, verdict: UI.feedback.tryAgain || DEFAULTS.feedback.tryAgain });
+  await expectBand(page, 'S07 first Check', { state: 'wrong', text: S.S07.cards[0].hint, verdict: UI.feedback.tryAgain || DEFAULTS.feedback.tryAgain });
   const back = await page.evaluate((k) => ({ deck: document.querySelector('.w-deck-text')?.textContent, inPile: !!document.querySelector(`.w-placed[data-card="${k}"]`), red: document.querySelectorAll('.w-placed[data-state="wrong"]').length, locked: !!document.querySelector('[data-action="check"]')?.disabled }), String(c1.n));
   expect(back.deck === c1.text && !back.inPile && back.red === 0 && back.locked, `S07: the wrong card back on the deck, no red card left, Check locked (${JSON.stringify(back)})`);
   expect(await isActive(page, '[data-action="card"]'), 'S07: focus on the card back on the deck');
@@ -263,7 +271,7 @@ await arrive(page, 'K2');
 await arrive(page, 'W4');
 {
   const num = await text(page, '.d-opener-num');
-  expect(num === '4', 'W4: the number 4');
+  expect(num === S.W4.number, `W4: the number ${num}`);
   await goNext(page);
 }
 await arrive(page, 'S11');
@@ -288,7 +296,7 @@ await arrive(page, 'S11B');
   await act(page, '.w-opt[data-id="a"]');
   await act(page, '[data-action="check"]');
   const marks = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.w-opt')].map((b) => [b.dataset.id, b.dataset.result || ''])));
-  expect(!hand && marks.a === 'wrong' && marks.c === 'correct' && marks.b === '', `S11B: one try; "More sales" marked wrong, the right answer marked (${JSON.stringify(marks)}), no ghost hand`);
+  expect(!hand && marks.a === 'wrong' && marks.c === 'correct' && marks.b === '', `S11B: one try; a goal with no number marked wrong, the right answer marked (${JSON.stringify(marks)}), no ghost hand`);
   await expectBand(page, 'S11B wrong', { state: 'wrong', text: s.options[0].feedback, verdict: UI.feedback.revealed });
   await expectOpen(page, 'S11B', { focused: true });
   await expectLayout(page, 'S11B wrong');
@@ -337,7 +345,7 @@ async function answer2(p, what, options, id, { sel = '.d2-opt', wrongText = null
   await expectBand(p, what, o.correct ? { state: 'correct', text: o.feedback, verdict: UI.feedback.correctPrefix } : { state: 'wrong', text: wrongText ?? o.feedback, verdict: UI.feedback.revealed });
   await expectLayout(p, what);
 }
-const opener = async (p, id) => { await arrive(p, id); expect(await p.evaluate(() => !!document.querySelector('.d-opener-num svg') && document.querySelectorAll('.w-stop').length > 0), `${id}: the opener with its icon in the square and the icons under the line`); await goNext(p); };
+const opener = async (p, id) => { await arrive(p, id); expect((await text(p, '.d-opener-num')) === S[id].number && await p.evaluate(() => document.querySelectorAll('.w-stop').length > 0), `${id}: the opener with its chapter's number and the icons under the line`); await goNext(p); };
 
 /* From analysis to a work plan */
 await opener(page, 'W5');
@@ -402,6 +410,7 @@ await arrive(page, 'S17');
   }
   const t = await page.evaluate(() => ({ cells: [...document.querySelectorAll('.d2-b tbody tr:not(.d2-b-total)')].map((tr) => [...tr.children].map((c) => c.textContent)), total: document.querySelector('.d2-b-total td:last-child').textContent, chips: [...document.querySelectorAll('.d2-b-chip')].map((c) => c.textContent) }));
   expect(JSON.stringify(t.cells) === JSON.stringify(s.rows) && t.total === s.total.value && t.chips.join('|') === s.columns.slice(1).map((c) => c.chip).join('|'), `S17: the table as on the slide, total ${t.total}, a source chip under each header`);
+  expect((await text(page, '.m2-b-note')) === s.total.note, 'S17: the total row says what it leaves out');
   await expectLayout(page, 'S17 all columns');
   await goNext(page);
 }
@@ -427,7 +436,7 @@ await opener(page, 'W6');
 for (const [id, pickId] of [['S20', 'ppc'], ['S22', 'ppc'], ['S24', 'social']]) {
   const s = S[id];
   await arrive(page, id);
-  expect((await page.$$('.d2-file .d2-facts .d2-fact-text')).length === s.facts.length && (await text(page, '.d2-case-second')) === s.second, `${id}: the case file (${s.facts.length} lines), the two questions of the slide`);
+  expect((await page.$$('.d2-file .d2-facts .d2-fact-text')).length === s.facts.length && !(await page.evaluate(() => document.querySelector('.d2-case-second')?.textContent)), `${id}: the case file (${s.facts.length} lines), one question`);
   await answer2(page, `${id} answer`, s.options, pickId, { marked: false });
   expect((await page.evaluate(() => document.querySelector('.d2-yours').dataset.state)) === (s.options.find((o) => o.id === pickId).correct ? 'right' : 'wrong'), `${id}: one try, the learner's answer marked beside the answer`);
   const a = await page.evaluate(() => ({ title: document.querySelector('.d2-answer-title').textContent, bullets: [...document.querySelectorAll('.d2-answer .d2-bullets li')].map((x) => x.textContent), key: document.querySelector('.d2-answer .d-keyline p').textContent, options: !!document.querySelector('.d2-opts') }));
@@ -520,15 +529,15 @@ await arrive(page, 'S30');
 await arrive(page, 'S32');
 {
   const s = S.S32;
-  for (const [i, id] of ['channels', 'ads', 'geo', 'measure'].entries()) {
+  for (const [i, id] of ['channels', 'ads', 'content', 'geo', 'messages', 'audience', 'measure'].entries()) {
     await act(page, `.d2-ig-el[data-el="${id}"]`);
     const r = s.right.find((x) => x.id === id);
     const v = await page.evaluate(() => ({ cap: document.querySelector('.d2-ig-cap-text').textContent, lit: [...document.querySelectorAll('.d2-ig-src[data-lit="true"]')].map((x) => x.dataset.src).sort().join(), lines: document.querySelectorAll('.d2-ig-lines path[data-lit="true"]').length }));
     expect(v.cap === r.text && v.lit === [...r.from].sort().join() && v.lines === r.from.length, `S32 ${r.title}: "${v.cap}", from ${v.lit} (${v.lines} line${v.lines > 1 ? 's' : ''} lit)`);
     const n = await nextState(page);
-    if (i >= 2) expect(n.locked === (i < 3), `S32: Next ${i < 3 ? 'still locked' : 'unlocked'} after ${i + 1} elements`);
+    if (i >= 5) expect(n.locked === (i < 6), `S32: Next ${i < 6 ? 'still locked' : 'unlocked'} after ${i + 1} elements`);
   }
-  await expectLayout(page, 'S32 four open');
+  await expectLayout(page, 'S32 all open');
   await goNext(page);
 }
 await arrive(page, 'S32B');
@@ -683,9 +692,8 @@ console.log('\nresume');
   await page.evaluate(() => window.__l4.go('K1'));
   const r = await open('');
   const b = await r.evaluate(() => ({ at: window.__l4.current, dialog: document.querySelector('.w-dialog-text')?.textContent, visited: document.querySelectorAll('.w-rg-key[data-open="true"]').length }));
-  expect(b.at === 'K1' && b.dialog === UI.resumePrompt && b.visited === 8, `reload: back on ${b.at} with "${b.dialog}", the eight broken bottles kept`);
-  await press(r, 'Enter');
-  expect(!(await r.$('.w-dialog')) && !r.errors.length, 'resume: Enter on Resume closes the prompt, no console errors');
+  expect(b.at === 'K1' && !b.dialog && b.visited === 8, `reload: back on ${b.at} at once, no question first (the kit), the eight broken bottles kept`);
+  expect(!r.errors.length, 'resume: no console errors');
   await r.close();
 }
 

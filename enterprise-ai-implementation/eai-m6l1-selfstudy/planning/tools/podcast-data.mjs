@@ -6,6 +6,7 @@ export const cards = [
   ['Feeling safe is not control', '70% feel safe. 15% have an automatic stop.', 'Gartner, November 16, 2026'],
   ['Come as a partner', 'Say what happens when it goes wrong.'],
 ];
+// 30 Dec 2026: lines 12 to 18 come from the first full recording (same voices); the two names were cut out of lines 17 and 18.
 // [speaker, line, card that comes up]
 export const lines = [
   ['JULIA', 'Hi everyone, and welcome back! I’m Julia, and with me today is Victor. Victor is a security lead. He checks AI systems before they go live, and when something breaks at night, it’s his phone that rings. Hi, Victor!'],
@@ -24,7 +25,7 @@ export const lines = [
   ['VICTOR', 'They do feel that way, which is the funny part. Most of the people who run these systems say their agents are safe. But when you ask who has something that stops an agent automatically, very few hands go up.', 4],
   ['JULIA', 'So if I’m the one bringing you an agent, what do you want to hear from me?'],
   ['VICTOR', 'Don’t start with how clever it is. Tell me what happens when it gets something wrong, how far that can go, and who can stop it. If you come in with that, I’m already on your side.', 5],
-  ['JULIA', 'I love that. Victor, thank you so much. Go and get some sleep.'],
-  ['VICTOR', 'I’ll try. Thanks, Julia. And thank you all for listening.'],
+  ['JULIA', 'I love that. Thank you so much. Go and get some sleep.'],
+  ['VICTOR', 'I’ll try. And thank you all for listening.'],
 ];
 export const words = lines.reduce((a, l) => a + l[1].replace(/\[.*?\]/g, '').split(/\s+/).filter(Boolean).length, 0);

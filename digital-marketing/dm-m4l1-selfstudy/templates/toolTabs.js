@@ -4,8 +4,8 @@
 // tab keeps its check; Next when every tab was opened. Not tracked.
 // Content: tabs [{ n, tab (the short tab name), title, names, line, url, color, photo { src, position } }], instruction.
 // Keyboard: the tabs are a tablist (arrows, Home, End). Look: lesson.css, m4-tt.
-import { h } from '../src/util.js?v=c168f41a';
-import { glyph } from '../src/icons.js?v=c168f41a';
+import { h } from '../src/util.js?v=43c5a2ea';
+import { glyph } from '../src/icons.js?v=43c5a2ea';
 
 export const toolTabs = {
   mount(ctx) {
@@ -50,7 +50,7 @@ export const toolTabs = {
     // (Noy, 14 Dec 2026: "the demo hand is needed here"; 20 Dec 2026: "it only needs to show where to click, not click,
     // it makes a jump") the hand moves to the second tab and points; it opens nothing
     const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => [{ el: tabs[1], sweep: true }] }) : null;
-    ctx.shell({ name: 'toolTabs', head: { context: screen.context || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm4-tt-board' }, win, cap)], feedback: false });
+    ctx.shell({ name: 'toolTabs', head: { action: screen.lead || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm4-tt-board' }, win, cap)], feedback: false });
     ctx.zones.setHintVisible?.(false);
     open(0, true);
     if (ctx.revisit) { screen.tabs.forEach((t, i) => { seen.add(t.n); tabs[i].dataset.seen = 'true'; }); done = true; ctx.unlockNext({ focus: false }); }

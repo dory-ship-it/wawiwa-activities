@@ -1,12 +1,12 @@
 // EAI M6 L2: the texts of the screens with known structures (build-content.mjs puts them in the board's order).
 // h: the helpers of build-content.mjs. Never show here the trainer-only answers (the six class cards).
 export const more = ({ scr, dots, dark, photo, P, o, roundsOf }) => {
-  const film1 = photo('film1.jpg', 'centre', '50% 50%');
+  const film1 = photo('film-user.jpg', 'centre', '50% 50%');
   const alarm = (stop, look, on, right) => [['Stop it now', stop], ['Look into it', look], ['Carry on', on]].map(([label, why], i) => o(label, why, i === right));
   const change = (test, back, go, right) => [['Test it, and the process owner signs the log', test], ['A new approval, as in the last lesson', back], ['Go ahead, nothing important changed', go]].map(([label, why], i) => o(label, why, i === right));
 
   return [
-    scr('A3', 'ch1', 'rounds', 'Choose', 'The three levels again: did it run, was the form right, was it true?', { ...dark(film1), instruction: 'Sam’s answer: what went wrong?', look: 'pic', pic: 'assets/img/film1.jpg', picAt: '50% 30%', count: '{n} of {total}', next: '', lead: 'Click your answer.', onLead: '', done: 'A clear, polite answer can still be wrong.', path: 'A', taughtBy: ['A1'],
+    scr('A3', 'ch1', 'rounds', 'Choose', 'The three levels again: did it run, was the form right, was it true?', { ...dark(film1), instruction: 'Sam’s answer: what went wrong?', look: 'pic', pic: 'assets/img/film-user.jpg', picAt: '50% 0%', count: '{n} of {total}', next: '', lead: 'Click your answer.', onLead: '', done: 'Reportedly, something like this happened at Cursor, a coding tool, in April 2025. Clear, polite, and wrong.', path: 'A', taughtBy: ['A1'],
       ...roundsOf('A3', [{ text: 'Users asked why they were logged out. Sam answered quickly.', options: [o('The service was slow, so the answer came late', 'It came quickly. The run itself worked.'), o('The answer was clear and polite, but not true', 'It passed levels 1 and 2. Business correctness failed, and nothing measured it.', 1), o('The reply broke in the middle, with parts missing', 'The reply was whole, and well written. Look at what it said.')] }], 'Analyze'), words: { max: 60, why: 'one case, one question' }, sources: ['M6 L2 deck slides 10, 56'] }),
 
     scr('B4', 'ch2', 'rounds', 'Choose', 'Which line did the number cross? And did anyone approve the action?', { ...dots, instruction: 'Five alerts. What does each one need?', look: 'phone', clock: '09:41', app: 'Monitoring', rule: 'Alert above 8, stop above 15', count: 'Alert {n} of {total}', next: 'Next alert', lead: 'The limits are on the phone. Click what to do.', onLead: 'Read why. Then go on.', done: 'Every number has an action that waits for it.', path: 'B', taughtBy: ['B1', 'B3'],
@@ -30,4 +30,4 @@ export const more = ({ scr, dots, dark, photo, P, o, roundsOf }) => {
         { face: 'assets/img/p5.jpg', text: '“We moved to the new model. It’s newer, so it’s better.”', options: change('The frozen set and a shadow run show if it’s better for your task.', 'It may do the same as before, so first see if it still works.', 'A new model can answer differently. Test before anyone uses it.', 0) }], 'Evaluate'), words: { max: 75, why: 'one message and three answers at a time' }, sources: ['M6 L2 deck slides 45, 47, 59'] }),
   ];
 };
-export const ORDER = 'O1 O2 O3 O4 W1 A1 A2V A3 A4 A5 W2 B1 B2 B3 B4 B5 B6 W3 C1 C2 C3 C4 W4 D1 D2 D3 D4 D5 WB1 D6 W5 E1 E2 E3 E4 E5 E6 W6 F1 WB2 F3 HS R1 END'.split(' ');
+export const ORDER = 'O1 O2 O3 O4 W1 A1 A2V A3 A4 A5 W2 B1 B2 B3 B4 B5 B6 W3 C1 C2 C3 C4 W4 D1 D2 D3 D4 D5 WB1 D6 W5 E1 E2 E3 E4 E5 E6 W6 F1 WB2 F3 TK HS R1 END'.split(' ');

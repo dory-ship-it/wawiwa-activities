@@ -152,7 +152,9 @@ export function measureLayout() {
     return el.scrollHeight > el.clientHeight + slack || el.scrollWidth > el.clientWidth + 1;
   }).map(name);
   let bandOverflow = false;
-  if (bandOn) for (const t of textRuns(band)) if (t.top < B.top - 0.5 || t.bottom > B.bottom + 0.5 || t.left < B.left - 0.5 || t.right > B.right + 0.5) bandOverflow = true;
+  // (kit 0.3.43: the feedback as the foot of a white card reaches past the band, to the card's edges: its own box counts then)
+  const foot = bandOn && band.querySelector('.w-strip[data-look="foot"]'), F = foot && foot.getClientRects().length ? box(foot.getBoundingClientRect()) : B;
+  if (bandOn) for (const t of textRuns(band)) if (t.top < Math.min(B.top, F.top) - 0.5 || t.bottom > Math.max(B.bottom, F.bottom) + 0.5 || t.left < Math.min(B.left, F.left) - 0.5 || t.right > Math.max(B.right, F.right) + 0.5) bandOverflow = true;
 
   // FX2 F: text over text, anywhere on the stage (or in the open menu / dialog): two visible text runs
   // of different text nodes whose boxes intersect. A run's box is its glyphs' content area, which

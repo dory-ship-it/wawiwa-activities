@@ -2,9 +2,9 @@
 // One way for every interaction, the family of M5 L4 and M5 L5: guide() below. At every moment one line says what to do now,
 // and the strip at the foot says what happened and holds the button that goes on.
 // Every word comes from content/m6l1.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=18e05823';
-import { frame } from '../src/templates/stage.js?v=18e05823';
-import { icon } from '../src/icons.js?v=18e05823';
+import { h, reducedMotion } from '../src/util.js?v=adf873a2';
+import { frame } from '../src/templates/stage.js?v=adf873a2';
+import { icon, glyph } from '../src/icons.js?v=adf873a2';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -42,7 +42,8 @@ function guide(ctx, body) {
     say(text, kind = '', next = null) {
       strip.dataset.on = String(!!text); strip.dataset.k = kind;
       const v = kind === 'right' ? ctx.ui.feedback.correctPrefix : kind === 'wrong' ? ctx.ui.feedback.wrongPrefix : '';
-      strip.replaceChildren(h('p', {}, v ? h('b', {}, `${v} `) : null, text || ''), next ? h('button', { type: 'button', class: 'u-btn u-main', dataset: { do: 'on' }, onclick: next[1] }, next[0]) : '');
+      const face = kind === 'count' ? null : h('span', { class: 'u-res-i', 'aria-hidden': 'true' }, glyph(kind === 'right' ? 'g-ok-disc' : kind.startsWith('wrong') ? 'g-no-disc' : 'guess', { size: 28 })); // the kit's one feedback look (0.3.43)
+      strip.replaceChildren(face || '', h('p', {}, v ? h('b', {}, `${v} `) : null, text || ''), next ? h('button', { type: 'button', class: 'u-btn u-main', dataset: { do: 'on' }, onclick: next[1] }, next[0]) : '');
       return $(strip, 'button');
     },
     end(text) { noHand(); lead(text, true); first = false; finish(ctx); },

@@ -3,10 +3,10 @@
 // marked as wrong, and only those ads come back; at the end each ad shows what the reader says. One graded matching.
 // Content: cards [{ n, by, tone, text, push (the words that push), img, at, column: good or pushy, reply }], promoted, ask, says, retry,
 // final { title, lead, leadShown }, reader, needLabel. Look: lesson.css, l8-tf.
-import { h, reducedMotion } from '../src/util.js?v=9224b7ed';
-import { glyph } from '../src/icons.js?v=9224b7ed';
-import { checkButton } from '../src/templates/decision.js?v=9224b7ed';
-import { stage8 } from './stage8.js?v=9224b7ed';
+import { h, reducedMotion } from '../src/util.js?v=94a85a0a';
+import { glyph } from '../src/icons.js?v=94a85a0a';
+import { checkButton } from '../src/templates/decision.js?v=94a85a0a';
+import { stage8 } from './stage8.js?v=94a85a0a';
 
 const NS = 'http://www.w3.org/2000/svg';
 const thumb = () => {

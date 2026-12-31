@@ -1,7 +1,7 @@
 // EAI M6 L2: this lesson's own screen types, part four (Chapters 1 and 2). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=547f818f';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, later, guide, acts, b, state, rise, pop, abc } from './m6l2.js?v=547f818f';
+import { reducedMotion } from '../src/util.js?v=2c99f4f5';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, later, guide, acts, b, state, rise, pop, abc } from './m6l2.js?v=2c99f4f5';
 
 export const BELL = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a4 4 0 0 1 4 4v1.200c6 1.800 10 7 10 13.800v7l4 6v2H6v-2l4-6v-7c0-6.800 4-12 10-13.800V9a4 4 0 0 1 4-4z" fill="currentColor"/><path d="M18.500 41h11a5.500 5.500 0 0 1-11 0z" fill="currentColor"/></svg>';
 
@@ -18,8 +18,8 @@ export const alarmRuns = base((s, { opt }) => [s.nodes, s.runs[0].request, s.run
   };
   const paint = (fresh) => {
     const x = R[st.i], did = st.g != null;
-    if (st.p === 'end') { body.dataset.end = 'true'; Q.innerHTML = `<ol class="al-l">${R.map((r, i) => `<li data-k="${r.ring ? 'ring' : 'quiet'}"><small>${esc(fmt(S.level, { n: i + 1 }))}</small><h2>${esc(r.level)}</h2><p>${esc(r.means)}</p><b>${BELL}${esc(r.ring ? S.rings : S.silent)}</b></li>`).join('')}</ol>`; if (fresh) $$(Q, 'li').forEach((e, i) => rise(e, i * 160)); G.say(S.point, 'yes'); G.end(S.done); return; }
-    flow(x, did && !busy); Q.innerHTML = `<div class="al-c u-card"><div><small>${esc(fmt(S.count, { n: st.i + 1, total: R.length }))}</small><h2>${esc(S.question)}</h2><p>${esc(x.ask)}</p></div><div class="al-g">${[S.rings, S.silent].map((t, i) => b('g', i, esc(t), 'u-btn', { off: did, on: did ? st.g === i : null })).join('')}</div></div>`;
+    if (st.p === 'end') { body.dataset.end = 'true'; Q.innerHTML = `<ol class="al-l">${R.map((r, i) => `<li data-k="${r.ring ? 'ring' : 'quiet'}"><small>${esc(fmt(S.level, { n: i + 1, name: r.level }))}</small><h2>${esc(r.means)}</h2><p>${esc(r.was)}</p><b>${BELL}${esc(r.ring ? S.rings : S.silent)}</b></li>`).join('')}</ol>`; if (fresh) $$(Q, 'li').forEach((e, i) => rise(e, i * 160)); G.say(S.point, 'yes'); G.end(S.done); return; }
+    flow(x, did && !busy); Q.innerHTML = `<div class="al-c u-card"><div><small>${esc(fmt(S.count, { n: st.i + 1, total: R.length }))}</small><h2>${esc(x.ask)}</h2><p>${esc(S.question)}</p></div><div class="al-g">${[S.rings, S.silent].map((t, i) => b('g', i, esc(t), 'u-btn', { off: did, on: did ? st.g === i : null })).join('')}</div></div>`;
     if (fresh && !did) rise(Q);
     if (!did) { G.say(''); G.now(st.i ? S.moreLead : S.lead, $(Q, '.al-g')); return; }
     if (busy) { G.wait(S.running); return; }
@@ -93,8 +93,8 @@ export const ownMetrics = base((s, { opt }) => [opt(s.trio.map((l) => l.name)), 
   const paint = (fresh) => {
     $(body, '.ow-s').innerHTML = L.map((l, i) => { const did = st.end || full(i); return b('go', i, `<small>${did ? TICK : i + 1}</small><b>${esc(l.name)}</b>`, 'ow-b', { on: st.end ? null : i === st.i, off: st.end || (i !== st.i && !did && !(i && full(i - 1))) }); }).join('');
     W.dataset.end = String(st.end);
-    if (st.end) { W.innerHTML = `<ul>${L.map((l, i) => `<li><h2>${esc(l.name)}</h2><p><b>${esc(st.v[i][0])}</b> ${esc(st.v[i][1])}</p><p>${ic('arrow-right', 20)}${esc(st.v[i][2])}</p></li>`).join('')}</ul>${b('copy', '', esc(S.copy), 'u-btn')}`; if (fresh) $$(W, 'li').forEach((e, i) => rise(e, i * 140)); G.end(S.done); return; }
-    const l = L[st.i]; W.innerHTML = `<div class="ow-i">${F.map((f, k) => `<label><span>${esc(f)}</span><em>${esc(S.exampleLabel)} ${esc(l.example[k])}</em><input type="text" maxlength="110" data-k="${k}" autocomplete="off" value="${esc(st.v[st.i][k])}"></label>`).join('')}</div><aside><i>${ic(l.icon, 92)}</i><h2>${esc(l.name)}</h2>${b('save', '', esc(st.i < L.length - 1 ? S.next : S.finish), 'u-btn u-main', { off: !full(st.i) })}</aside>`;
+    if (st.end) { W.innerHTML = `<ul>${L.map((l, i) => `<li><img src="${esc(l.pic)}" alt=""><h2>${esc(l.name)}</h2><p><b>${esc(st.v[i][0])}</b> ${esc(st.v[i][1])}</p><p>${ic('arrow-right', 20)}${esc(st.v[i][2])}</p></li>`).join('')}</ul>${b('copy', '', esc(S.copy), 'u-btn')}`; if (fresh) $$(W, 'li').forEach((e, i) => rise(e, i * 140)); G.end(S.done); return; }
+    const l = L[st.i]; W.innerHTML = `<div class="ow-i">${F.map((f, k) => `<label><span>${esc(f)}</span><em>${esc(S.exampleLabel)} ${esc(l.example[k])}</em><input type="text" maxlength="110" data-k="${k}" autocomplete="off" value="${esc(st.v[st.i][k])}"></label>`).join('')}</div><aside><img src="${esc(l.pic)}" alt=""><h2>${esc(l.name)}</h2>${b('save', '', esc(st.i < L.length - 1 ? S.next : S.finish), 'u-btn u-main', { off: !full(st.i) })}</aside>`;
     if (fresh) rise(W); G.now(st.i ? fmt(S.moreLead, { name: l.name }) : S.lead, st.i ? null : $(W, 'input'));
   };
   body.addEventListener('input', (e) => { const k = e.target.dataset?.k; if (k == null || ctx.revisit) return; st.v[st.i][+k] = e.target.value; save(); ready(); });

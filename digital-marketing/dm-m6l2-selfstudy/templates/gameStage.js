@@ -7,9 +7,9 @@
 // Content: label, instruction, hint, game { src, title, poster, files [] (every file of the export, for the SCORM
 // package) }, play (button text), store, feedback { done, started }, unlockOnPlay (student-agent review, 10 Dec 2026,
 // Noy approved: the game is not scored, so Next opens when the learner presses Play; the end message still says so).
-import { h } from '../src/util.js?v=c727cc56';
-import { glyph, icon } from '../src/icons.js?v=c727cc56';
-import { frame as frameOf } from '../src/templates/stage.js?v=c727cc56';
+import { h } from '../src/util.js?v=7f8685bf';
+import { glyph, icon } from '../src/icons.js?v=7f8685bf';
+import { frame as frameOf } from '../src/templates/stage.js?v=7f8685bf';
 
 export const gameStage = {
   scene: () => 'focus',
@@ -58,11 +58,11 @@ export const gameStage = {
     window.addEventListener('message', onMsg);
     // EAI M3 L1 (13 Dec 2026): copied from EAI M2 L5, drawn through the kit frame. 14 Dec 2026 (Noy): the heading on top
     // in the frame's own head, the game as large as the region allows, no feedback line (Next itself says it is open)
-    frameOf(ctx, 'gameStage', { kind: 'stage', head: { context: screen.context || null }, body: h('div', { class: 'm-gs-wrap' }, box) });
+    frameOf(ctx, 'gameStage', { kind: 'stage', head: { context: screen.context || null, action: screen.lead || null }, body: h('div', { class: 'm-gs-wrap' }, box) });
     zones.setHintVisible(false);
     if (ctx.store.get(screen.store) != null && ctx.store.get(screen.store) !== '') { ended = true; done(false); }
     else if (screen.unlockOnPlay && ctx.store.get(screen.store + 'Played')) { ctx.unlockNext({ focus: false }); }
     return { unmount() { window.removeEventListener('message', onMsg); delete zones.main.dataset.playing; if (frame) frame.src = 'about:blank'; } };
   },
-  words(screen) { return [['cover', [screen.context, screen.play]]]; },
+  words(screen) { return [['cover', [screen.context, screen.lead, screen.play]]]; },
 };

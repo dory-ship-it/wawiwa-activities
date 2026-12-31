@@ -17,8 +17,8 @@
 // feedback { right, c, r, h, w } }], lead, keyLine, strings { page, fromSet, screen, choose, canonical, hreflang, codes,
 // redo, relCanonical, relHreflang, result, need } (named strings, not labels: the kit's LMS report, src/tracking/
 // describe.js, reads screen.labels as a list for a matching answer). Look: lesson.css, the linkPages (G1) block (m5-lp-).
-import { h, fmt, reducedMotion } from '../src/util.js?v=a09eeb57';
-import { icon } from '../src/icons.js?v=a09eeb57';
+import { h, fmt, reducedMotion } from '../src/util.js?v=067b144d';
+import { icon } from '../src/icons.js?v=067b144d';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (tag, attrs = {}) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v)); return el; };
@@ -35,7 +35,7 @@ function arrowArt(both) {
 
 export const linkPages = {
   mount(ctx) {
-    const { screen, ui } = ctx;
+    const { screen, ui, zones } = ctx;
     const L = screen.strings || {};
     const rounds = screen.rounds, N = rounds.length;
     const trackingId = screen.tracking[0].id;
@@ -58,13 +58,15 @@ export const linkPages = {
 
     /* ---- the brief: the round's text, then its feedback, then the result ---- */
     const rText = h('p', { class: 'm5-lp-rtext' });
-    const verdict = h('p', { class: 'm5-lp-verdict' }), why = h('p', { class: 'm5-lp-why' });
-    const nextBtn = h('button', { class: 'm5-lp-next', type: 'button', dataset: { action: 'nextRound' } }, h('span', {}, ui.buttons.nextRound), icon('arrow-right', { size: 18 }));
-    const fb = h('div', { class: 'm5-lp-fb', hidden: true }, verdict, why, nextBtn);
+    // (30 Dec 2026: the kit's feedback card; Next round stands inside it)
+    let told = null, more = false;
+    const tell = () => { if (told) zones.setFeedback({ ...told, actions: more ? [{ id: 'nextRound', label: ui.buttons.nextRound, onClick: () => onward() }] : [] }); };
+    const showNext = (on, focus = false) => { more = on; tell(); if (on && focus) zones.band.querySelector('[data-action="nextRound"]')?.focus({ preventScroll: true }); };
+    const fb = h('div', { class: 'm5-lp-fb', hidden: true }, zones.band);
     // (the end: the result takes the lead's place under the h1, the routine being over; the key line closes the card)
     const keyLine = h('p', { class: 'm5-lp-key' }, screen.keyLine || '');
     const end = h('div', { class: 'm5-lp-end', hidden: true }, screen.keyLine ? keyLine : null);
-    const card = h('section', { class: 'm5-lp-card', 'aria-live': 'polite' }, rText, fb, end);
+    const card = h('section', { class: 'm5-lp-card', }, rText, end, fb);
 
     /* ---- the screen: two pages (each a button), the lines, the chooser ---- */
     const wins = [0, 1].map((i) => {
@@ -198,7 +200,7 @@ export const linkPages = {
       if (!ctx.revisit) ctx.flags.set('r', [...picks]);
       show(r, code, right, true);
       if (picks.length >= N) finish(true);
-      else { nextBtn.hidden = false; nextBtn.focus({ preventScroll: true }); }
+      else showNext(true, true);
     }
     // a played round as it stands after its pick (also on a revisit)
     function show(r, code, right, fresh) {
@@ -213,10 +215,8 @@ export const linkPages = {
         link(anchor(0), anchor(1), { heads: 2, state: 'right', anim: fresh && !right });
         r.pages.forEach((p, i) => { wins[i].code.textContent = fmt(L.relHreflang, { code: r.codes[p.id] }); wins[i].code.hidden = false; });
       }
-      verdict.textContent = right ? ui.feedback.correctPrefix : ui.feedback.revealed;
-      verdict.dataset.right = String(right);
-      why.textContent = right ? r.feedback.right : r.feedback[code] || r.feedback.wrong || '';
-      fb.hidden = false; nextBtn.hidden = true;
+      told = right ? { state: 'correct', text: r.feedback.right } : { state: 'wrong', verdict: ui.feedback.revealed, text: r.feedback[code] || r.feedback.wrong || '' };
+      fb.hidden = false; showNext(false);
       dots.forEach((d, i) => { d.dataset.on = String(i < picks.length); });
     }
     // after the last round: the result, the key line, Next (the one answer goes out here, once)
@@ -226,7 +226,7 @@ export const linkPages = {
       const act = ctx.zones.main.querySelector('.w-head-action');
       if (act) { act.textContent = line; act.dataset.result = 'true'; }
       live.textContent = line;
-      end.hidden = false; nextBtn.hidden = true; setPhase('done');
+      end.hidden = false; showNext(false); setPhase('done');
       dots.forEach((d) => { d.dataset.now = 'false'; });
       if (send && !ctx.revisit && !ctx.firstAnswer(trackingId)) {
         ctx.answer({ trackingId, response: picks.map((c, i) => `${rounds[i].n}.${c}`).join(','), result: x === N ? 'correct' : 'wrong' });
@@ -238,14 +238,14 @@ export const linkPages = {
     function again(focus) {
       const last = ri === N - 1;
       paintRound(); show(rounds[ri], picks[ri], picks[ri] === keyOf(rounds[ri]), false); finish(focus && last);
-      if (!last) { end.hidden = true; nextBtn.hidden = false; if (focus) nextBtn.focus({ preventScroll: true }); }
+      if (!last) { end.hidden = true; showNext(true, focus); }
     }
-    nextBtn.addEventListener('click', () => {
+    function onward() {
       if (ctx.revisit) { ri += 1; again(true); return; }
       if (phase !== 'shown' || picks.length >= N) return;
       ri = picks.length; paintRound(); setPhase('idle');
       wins[0].el.focus({ preventScroll: true });
-    });
+    }
     btnC.addEventListener('click', () => { if (phase === 'choose') decide('canonical'); });
     btnH.addEventListener('click', () => { if (phase === 'choose') askCodes(); });
     redo.addEventListener('click', () => { if (phase === 'choose' || phase === 'codes') drawAgain(); });
@@ -306,7 +306,7 @@ export const linkPages = {
     }
     // (the screen's size changed: the drawn link follows the pages)
     const ro = new ResizeObserver(() => {
-      if ((phase === 'shown' || phase === 'done') && picks[ri]) { const was = phase; show(rounds[ri], picks[ri], picks[ri] === keyOf(rounds[ri]), false); if (was === 'done') { setPhase('done'); nextBtn.hidden = !(ctx.revisit && ri < N - 1); } else nextBtn.hidden = picks.length >= N; }
+      if ((phase === 'shown' || phase === 'done') && picks[ri]) { const was = phase; show(rounds[ri], picks[ri], picks[ri] === keyOf(rounds[ri]), false); if (was === 'done') { setPhase('done'); showNext(ctx.revisit && ri < N - 1); } else showNext(picks.length < N); }
       else if (phase === 'choose' || phase === 'codes') link(anchor(src), anchor(dst), { state: 'set', stem: chooser.offsetTop });
     });
     ro.observe(scr);

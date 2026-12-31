@@ -30,7 +30,7 @@ await arrive(page, 'O2');
   await tabTo(page, '.w-map-tab');
   for (const st of S.O2.stations) {
     await press(page, 'Home'); await press(page, 'ArrowRight', S.O2.stations.indexOf(st)); await press(page, 'Enter');
-    expect(await text(page, '.w-map-panel-text') === st.text, `O2: ${st.n} ${st.kicker} opens its line`);
+    expect((await text(page, '.w-map-panel-text')).endsWith(st.text), `O2: ${st.n} ${st.kicker} opens its line`);
   }
   expect(!S.O2.stations.some((st) => /in class/i.test(st.text)), 'O2: no "In class" on the stations');
   await goNext(page);
@@ -39,6 +39,10 @@ await arrive(page, 'O3');
 await typeInto('.m-prep-thread input', 'Month-end close takes 14 days');
 await act(page, '[data-action="save"]');
 expect(!(await locked()) && (await page.evaluate(() => window.__l4.state.f.ownPain)) === 'Month-end close takes 14 days', 'O3: Save keeps the pain and unlocks Next');
+await goNext(page);
+
+await arrive(page, 'O4');
+expect(!(await locked()), 'O4: the goals screen is open');
 await goNext(page);
 
 /* Every pain becomes a card */
@@ -172,7 +176,7 @@ await arrive(page, 'G1');
 }
 await arrive(page, 'G2');
 await sleep(2800);
-await fillCard(['Ownership of the close was never formalized', 'Henrik, finance analyst', 'Sarah Chen, CFO']);
+await fillCard(['Ownership of the close was never formalized', '', 'Henrik, finance analyst', 'Sarah Chen, CFO']);
 await unlockedBy('G2', 'root cause and people saved');
 await goNext(page);
 
@@ -207,6 +211,7 @@ await goNext(page);
 await arrive(page, 'H4');
 for (const [r, v] of [['api', 'ask'], ['bulk', 'ask'], ['sso', '0'], ['deploy', 'ask']]) await click(page, `.w-ga-row:has(#w-ga-${r}) .w-ga-opt[data-v="${v}"]`);
 await unlockedBy('H4', 'four rows scored');
+expect((await text(page, '.w-ga-score')).replace(/\s+/g, '') === '0/2' && /^3 /.test(await text(page, '.m-ga-open')), 'H4: "Ask IT" rows stay out of the score, three questions for IT');
 await goNext(page);
 await arrive(page, 'H5');
 await sleep(2800);

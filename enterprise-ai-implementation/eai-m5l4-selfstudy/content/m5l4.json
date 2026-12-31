@@ -702,17 +702,11 @@
    },
    "hint": "Open a lesson to see what it adds.",
    "tracking": [],
-   "ghost": {
-    "type": "tabs",
-    "target": "l5",
-    "delay": 1200
-   },
    "ground": {
     "kind": "dots"
    },
    "photo": false,
    "presentation": true,
-   "eyebrow": "Where you are",
    "instruction": "Today you test the two solutions you built",
    "line": "Click a lesson to see what it adds.",
    "cue": false,
@@ -794,8 +788,7 @@
    "hint": "Read the reply, then see what the Service Desk did before it sent it.",
    "tracking": [],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "scoreLine": false,
    "ground": {
@@ -856,51 +849,60 @@
   {
    "id": "O4",
    "chapter": "ch0",
-   "template": "deliverable",
+   "template": "goals",
    "step": {
     "verb": "Read",
     "icon": "learn"
    },
+   "presentation": true,
    "coach": {
     "kind": "idea",
-    "tip": "The report is about your own two solutions."
+    "tip": "Open each point to see what you will be able to do."
    },
-   "hint": "The report is about your own two solutions.",
+   "hint": "Open each point to see what you will be able to do.",
    "tracking": [],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   },
    "ground": {
-    "kind": "darkblur"
+    "kind": "dots"
    },
-   "photo": {
-    "src": "assets/img/ch6.jpg",
-    "position": "80% 50%",
-    "temp": false,
-    "alt": "",
-    "source": "New, prompts and seeds in planning/PHOTOS.md",
-    "place": "left-middle"
-   },
-   "presentation": true,
-   "label": "What you make",
-   "instruction": "You leave with a report and ten test cases",
-   "parts": [
+   "photo": false,
+   "styles": [
+    "four-goals"
+   ],
+   "instruction": "By the end of today you can",
+   "goals": [
     {
-     "id": "report",
-     "icon": "chart-line",
-     "title": "An improvement report",
-     "text": "Before and after, on your own two solutions."
+     "id": "measure",
+     "label": "Measure today",
+     "text": "Measure how long the work takes now, and how often it is right."
     },
     {
-     "id": "cases",
-     "icon": "file-check",
-     "title": "Ten test cases of your own",
-     "text": "You write the first two here."
+     "id": "expect",
+     "label": "Expect first",
+     "text": "Write the expected result before you run anything."
+    },
+    {
+     "id": "path",
+     "label": "Check the path",
+     "text": "Check the result, the tools, the sources and every must-pass check."
+    },
+    {
+     "id": "prove",
+     "label": "Prove it",
+     "text": "Score your own solutions, and report before and after."
     }
    ],
-   "foot": {
-    "icon": "folder",
-    "text": "You need both for your personal submission."
+   "deliverable": {
+    "label": "You leave with",
+    "icon": "write",
+    "text": "You leave with an improvement report and ten test cases of your own. You need both for your personal submission."
    },
    "sources": [
-    "M5 L4 deck slides 4, 23, 27"
+    "M5 L4 deck slide 4 (the four goals)",
+    "M5 L4 deck slides 23, 27 (what the learner hands in)"
    ]
   },
   {
@@ -961,8 +963,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "scoreLine": false,
    "ground": {
@@ -1246,8 +1247,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -1354,7 +1354,9 @@
       }
      ]
     }
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "W2",
@@ -1395,8 +1397,8 @@
    "chapter": "ch2",
    "template": "askSide",
    "step": {
-    "verb": "Reflect",
-    "icon": "lightbulb"
+    "verb": "Choose",
+    "icon": "pointer"
    },
    "coach": {
     "kind": "idea",
@@ -1414,8 +1416,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "scoreLine": false,
    "ground": {
@@ -1501,7 +1502,7 @@
    "title": "One answer, two roads",
    "showTitle": false,
    "media": {
-    "src": "assets/video/m5l4-two-roads.mp4",
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258941454/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=5fb583dbd351cee07f8361c2184eb03bf431f1cad55f6c09c3dcee2fa551c13b",
     "poster": "assets/video/m5l4-two-roads-poster.jpg",
     "captions": [
      {
@@ -1525,8 +1526,8 @@
    "chapter": "ch2",
    "template": "readRun",
    "step": {
-    "verb": "Spot",
-    "icon": "search"
+    "verb": "Mark",
+    "icon": "flag"
    },
    "coach": {
     "kind": "practice",
@@ -1560,8 +1561,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -1751,7 +1751,9 @@
       }
      ]
     }
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "B4",
@@ -1882,8 +1884,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -1948,7 +1949,9 @@
       }
      ]
     }
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "W3",
@@ -1989,7 +1992,7 @@
    "chapter": "ch3",
    "template": "lastDesk",
    "step": {
-    "verb": "Practice",
+    "verb": "Try",
     "icon": "hand"
    },
    "coach": {
@@ -2412,7 +2415,7 @@
    "chapter": "ch3",
    "template": "sortDeck",
    "step": {
-    "verb": "Match",
+    "verb": "Sort",
     "icon": "arrows"
    },
    "coach": {
@@ -2530,6 +2533,9 @@
    },
    "sources": [
     "M5 L4 deck slides 6, 8"
+   ],
+   "styles": [
+    "lead-line"
    ]
   },
   {
@@ -2556,8 +2562,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "scoreLine": false,
    "ground": {
@@ -2702,8 +2707,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "darkblur"
@@ -2873,7 +2877,9 @@
       }
      ]
     }
-   ]
+   ],
+   "rightTag": "Right answer",
+   "yoursTag": "Your answer"
   },
   {
    "id": "W4",
@@ -2914,8 +2920,8 @@
    "chapter": "ch4",
    "template": "pickRows",
    "step": {
-    "verb": "Build",
-    "icon": "check-circle"
+    "verb": "Try",
+    "icon": "hand"
    },
    "coach": {
     "kind": "practice",
@@ -3040,8 +3046,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "scoreLine": false,
    "ground": {
@@ -3239,7 +3244,7 @@
    "title": "Change one thing",
    "showTitle": false,
    "media": {
-    "src": "assets/video/m5l4-one-change.mp4",
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258941451/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=40fe812e0d8bf3e5b328d3beafaf63f150535c58c571f39df693bf65894e2e49",
     "poster": "assets/video/m5l4-one-change-poster.jpg",
     "captions": [
      {
@@ -3293,12 +3298,9 @@
    "instruction": "Drag each failure to the place that broke",
    "lead": "Drag a failure to its place, or click it and then the place.",
    "pickLead": "Now click the place that broke.",
-   "checkLead": "Click Check.",
+   "checkLead": "All four are placed. Click Check.",
    "done": "Four failures. Only one of them is a prompt problem.",
    "drop": "Drop here",
-   "check": "Check",
-   "ready": "All four are placed.",
-   "lastLine": "All four are placed.",
    "backLine": "{n} of 4 are right. Place the others again.",
    "rightLine": "Each failure is where it broke.",
    "shownLine": "Here is where each one broke.",
@@ -3364,14 +3366,15 @@
     "M5 L4 deck slide 21",
     "The four failures: written for the lesson"
    ],
-   "variant": "fields"
+   "variant": "fields",
+   "whyCheck": "Place all four first"
   },
   {
    "id": "E3",
    "chapter": "ch5",
    "template": "testBench",
    "step": {
-    "verb": "Practice",
+    "verb": "Try",
     "icon": "hand"
    },
    "coach": {
@@ -3630,8 +3633,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "ground": {
     "kind": "dots"
@@ -3640,7 +3642,7 @@
    "scoreTries": 2,
    "instruction": "Flag three claims the tests do not support",
    "lead": "Click a line to flag it. Flagged: {n} of 3.",
-   "checkLead": "Three lines are flagged. Click Check.",
+   "checkLead": "Three lines are flagged. Click Check, or click a flag to take it back.",
    "done": "Claim only what a run can show.",
    "title": "Improvement report, written by an AI",
    "example": "Example",
@@ -3648,9 +3650,6 @@
    "proof": "Five cases, one run each",
    "side": "Does that prove what the line says?",
    "whyTitle": "Why these three",
-   "check": "Check",
-   "ready": "Changed your mind? Click a flag to take it back.",
-   "lastLine": "Changed your mind? Click a flag to take it back.",
    "retry": "{n} of 3 are right, and they stay flagged. Find the rest.",
    "rightLine": "The five runs do not prove those three.",
    "shownLine": "These are the three that the five runs do not prove.",
@@ -3695,7 +3694,8 @@
    "sources": [
     "M5 L4 deck slides 10, 23, 24, 26",
     "The report: an example written for the lesson"
-   ]
+   ],
+   "whyCheck": "Flag three lines first"
   },
   {
    "id": "F2",
@@ -3783,8 +3783,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "scoreLine": false,
    "ground": {
@@ -3911,8 +3910,7 @@
     }
    ],
    "ghost": {
-    "type": "open",
-    "auto": true
+    "obvious": true
    },
    "scoreLine": false,
    "ground": {
@@ -4143,9 +4141,16 @@
    "hint": "Your score comes from the scored questions along the lesson. Review any chapter listed here.",
    "tracking": [],
    "ground": {
-    "kind": "dots"
+    "kind": "darkblur"
    },
-   "photo": false,
+   "photo": {
+    "src": "assets/img/ch6.jpg",
+    "position": "80% 50%",
+    "temp": false,
+    "alt": "",
+    "source": "New, prompts and seeds in planning/PHOTOS.md",
+    "place": "left-middle"
+   },
    "presentation": true,
    "instruction": "You got {x} of {n} right",
    "passNote": "Your score: {p} of 100. Pass mark: {pass}.",
@@ -4157,7 +4162,7 @@
    },
    "notPassed": {
     "chip": "Not passed",
-    "text": "Review what you missed. For a new score, choose Start over in the menu."
+    "text": "Look again at what you missed before you write your report."
    },
    "sources": [
     "SCO-01 to SCO-03"

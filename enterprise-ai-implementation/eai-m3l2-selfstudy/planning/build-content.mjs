@@ -1,4 +1,5 @@
-// Builds content/m3l2.json for EAI M3 L2 (the board, planning/BOARD.md, approved 21 Dec 2026; the refresh round of
+// NOT RUN ANY MORE (29 Dec 2026): content/m3l2.json is the source since the uniformity round; running this would undo it.
+// Built content/m3l2.json for EAI M3 L2 (the board, planning/BOARD.md, approved 21 Dec 2026; the refresh round of
 // planning/NOTES-NOY-22DEC.md, approved 22 Dec 2026).
 // The ui strings start from EAI M3 L1's content (the same course, the same kit); everything else is this lesson's.
 // Run from the lesson folder: node planning/build-content.mjs

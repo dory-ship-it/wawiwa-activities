@@ -4,8 +4,8 @@
 // with its one-word verdict. All three seen: the key line, Next. Not tracked.
 // Content: ways [{ id, n, name, tag, tone (slow | ok | best), text, url, code [lines] | image { src, alt }, note { title,
 // text } }], keyLine, needLabel. In a code line, *...* marks the faulty part. Look: lesson.css, m5-cw.
-import { h, reducedMotion } from '../src/util.js?v=a09eeb57';
-import { spot } from './hand.js?v=a09eeb57';
+import { h, reducedMotion } from '../src/util.js?v=067b144d';
+import { spot } from './hand.js?v=067b144d';
 
 export const codeWays = {
   mount(ctx) {
@@ -49,7 +49,7 @@ export const codeWays = {
       const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return;
       e.preventDefault(); const i = tabs.indexOf(document.activeElement), k = (i + d + ways.length) % ways.length; tabs[k].focus(); show(ways[k], true);
     });
-    const g = !ctx.revisit ? ctx.ghost({ type: 'ways', delay: 3000, steps: () => [spot(tabs[1], 0.85)] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'ways', delay: 3000, steps: () => [spot(tabs[1], 0.85)] }) : null;
     ctx.shell({ name: 'codeWays', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm5-cw', dataset: { interaction: '' } }, list, win), key], feedback: false });
     ctx.zones.setHintVisible?.(false);
     show(ways[0], !ctx.revisit);

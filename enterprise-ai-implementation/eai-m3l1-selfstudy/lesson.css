@@ -365,13 +365,25 @@
 .w-main[data-score-tight="true"] :is(.w-head, .w-head-row) .w-instruction { max-width: calc(100% - var(--score-w, 0px)); }
 /* the check: the line stands on the row of the six dots, to their left */
 .w-stage[data-template="check"] .w-main > .w-score-line { margin: 6px 134px 0 0; }
+/* uniformity round, 30 Dec 2026: nothing above a heading; the case stands under it, as one plain line */
+.w-stage[data-styles~="case-line"] :is(.w-head-text, .w-sheet:has(> .w-context)) { display: flex; flex-direction: column; }
+.w-stage[data-styles~="case-line"][data-styles] .w-main :is(.w-head, .w-sheet) .w-context { order: 1; display: block; width: auto; margin: 0 0 var(--wl-head-gap); padding: 0; border-radius: 0; background: none; font: 400 19.2px/1.45 var(--wl-font-ui); color: var(--wl-text-2); }
+.w-stage[data-styles~="case-line"] .w-main .w-sheet:has(> .w-context) > .w-head-row:not(:last-child) { margin: 0 0 8px; }
+.w-stage[data-styles~="case-line"] .w-sheet:has(> .w-context) > .w-context ~ :not(.w-instruction, .w-head-row) { order: 2; }
+/* the learner's card: its line stands under the heading too */
+.w-main[data-layout="case-card"] .w-oc-head { display: flex; flex-direction: column; }
+.w-main[data-layout="case-card"] .w-oc-head .w-oc-back { order: 1; margin: 8px 0 8px; padding-left: 27px; font: 400 19.2px/1.4 var(--wl-font-ui); color: var(--wl-glass-text); }
+/* O3: the goals before the gate */
+.m-bl-row { grid-template-columns: minmax(0, 1fr) 34px 180px 34px 276px; }
+.m-bl-goals { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.m-bl-goal { display: grid; grid-template-columns: 34px minmax(0, 1fr); justify-content: start; align-items: center; gap: 14px; padding: 8px 16px 8px 10px; border: 1px solid rgba(90, 179, 170, .45); border-radius: 12px; background: var(--wl-warm-glass); font: 600 18px/1.3 var(--wl-font-ui); }
+.m-bl-goal:last-child { border-bottom: 1px solid rgba(90, 179, 170, .45); }
+.m-bl-goal i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--wl-turquoise); color: var(--wl-ink); font: 800 17px/1 var(--wl-font-ui); }
+.m-bl-goal span { font: inherit; color: var(--wl-white); white-space: normal; }
+.m-bl[data-still="false"] [data-side="bring"] .m-bl-item:nth-child(5) { animation-delay: .8s; }
 
-/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple. The kit version of this lesson is unchanged; delete this block when a later kit carries these values. */
-:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-ga-mid: #A9C0CF; }
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple in what is left of the interface. The markers keep the colours Noy chose (kit 0.3.47). Delete this block once the lesson is on kit 0.3.48, which carries these values. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-ga-mid: #4F86A8; }
 .w-ga-right[data-level="mid"] .w-ga-fill { stroke: var(--wl-ga-mid); }
-.w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 200, 222, 236; --mks: rgb(37, 87, 119); }
-.w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 150, 210, 204; --mks: rgb(46, 118, 124); }
-.w-hl [data-tone="3"], .w-hl-hand[data-tone="3"] { --mk: 206, 211, 220; --mks: rgb(84, 98, 118); }
-.w-hl [data-tone="4"], .w-hl-hand[data-tone="4"] { --mk: 138, 190, 222; --mks: rgb(24, 82, 128); }
-.w-hl [data-tone="5"], .w-hl-hand[data-tone="5"] { --mk: 196, 230, 214; --mks: rgb(56, 118, 88); }
-.w-hl [data-tone="6"], .w-hl-hand[data-tone="6"] { --mk: 222, 217, 205; --mks: rgb(108, 98, 82); }
+/* the keyboard focus ring: white with a dark edge (over 12:1), because turquoise on turquoise cards could not be seen */
+.w-rg-key:focus-visible, .w-mp-card:focus-visible { outline: 3px solid var(--wl-white); box-shadow: 0 0 0 7px var(--wl-o1-ground); }

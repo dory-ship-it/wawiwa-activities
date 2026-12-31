@@ -1,17 +1,17 @@
 // voices: "a scene, not a form" (first built for EAI M2 L3 G1, kit 0.2.9). Choose it when the learner sorts people or
 // what they say (roles, stakeholders, objections): the decision happens inside a scene of the case. The real photo
 // fills the stage, a name tag over each person; one person speaks at a time (their bubble lights with the line and a
-// play button when it has audio, a ring sits on their face, the room dims). The learner sorts what is said into one
+// play / stop button when it has audio, a ring sits on their face, the room dims). The learner sorts what is said into one
 // of the roles (screen.roles: any two, or more); one try per line, the feedback card says why. Repeat with variety and
 // one twist (the same person in two roles: the role follows what is said). After the lines, a sentence with two
 // blanks uses the answers (pitch). Tracking: [0] the lines' roles, one graded matching ("1.pain,2.funds,..."); [1]
 // the sentence, graded.
-// Content: people [{ id, name, role, tag: [x, y], head: [x, y] }] (stage px), lines [{ who, text, audio, role,
+// Content: people [{ id, name, role, tag: [x, y], head: [x, y] }] (stage px), sound { play, stop } (the button's name, optional), lines [{ who, text, audio, role,
 // bubble: [x, y], tail, feedback: { correct, wrong } }], roles { <roleId>: label } (two or more; lines[].role names one), nextVoice, pitch { before, mid, after,
 // blanks: [{ id, answer, label }], check, feedback: { correct, wrong } }.
-import { h, reducedMotion } from '../util.js?v=9dac9cf2';
-import { layout } from '../templates/stage.js?v=9dac9cf2';
-import { checkButton } from '../templates/decision.js?v=9dac9cf2';
+import { h, reducedMotion } from '../util.js?v=afa95082';
+import { layout } from '../templates/stage.js?v=afa95082';
+import { checkButton } from '../templates/decision.js?v=afa95082';
 
 // The content positions are points on the meeting photo, measured in a 1280 x 720 window where the photo covers the
 // whole stage. (Noy, 30 Nov 2026: "the ring does not find the speaker again") In a window that is not 16:9 the photo
@@ -46,9 +46,12 @@ export const voices = {
     const sound = h('span', { class: 'w-vc-sound' }, play, wave);
     const said = h('p', { class: 'w-vc-line' });
     const bubble = h('div', { class: 'w-vc-bubble', role: 'group', 'aria-live': 'polite' }, who, sound, said);
-    play.addEventListener('click', () => { audio.currentTime = 0; audio.play().catch(() => {}); });
-    audio.addEventListener('play', () => { sound.dataset.playing = 'true'; });
-    ['pause', 'ended'].forEach((e) => audio.addEventListener(e, () => { sound.dataset.playing = 'false'; }));
+    // kit 0.3.36 (Noy on EAI M4 L3 B4, 27 Dec 2026): one button, a play or a stop icon, no word on it; the words
+    // (screen.sound.play / .stop, or the kit's) are its name for a screen reader
+    const W = { play: screen.sound?.play || ui.buttons.play, stop: screen.sound?.stop || ui.voices.stop };
+    const paintPlay = () => { const on = !audio.paused && !audio.ended; sound.dataset.playing = String(on); play.dataset.on = String(on); play.setAttribute('aria-label', on ? W.stop : W.play); };
+    play.addEventListener('click', () => { if (audio.paused || audio.ended) { audio.currentTime = 0; audio.play().catch(() => {}); } else { audio.pause(); audio.currentTime = 0; } });
+    ['play', 'pause', 'ended', 'emptied'].forEach((e) => audio.addEventListener(e, paintPlay));
     // the roles to sort each line into: every key of screen.roles is a role id, its value the button's label
     const roleBtns = Object.entries(screen.roles).map(([id, label]) => h('button', { class: 'w-vc-role-btn', type: 'button', dataset: { role: id } }, label));
     const roles = h('div', { class: 'w-vc-roles', role: 'group', 'aria-labelledby': 'w-instruction' }, roleBtns);
@@ -126,6 +129,7 @@ export const voices = {
       i = screen.lines.length; paintDots();
       bubble.hidden = true; ring.hidden = true; roles.hidden = true; dots.hidden = true;
       const pc = screen.pitch;
+      if (screen.tracking[1]) ctx.scoreOf?.(screen.tracking[1].id); // (the sentence may be a practice when the lines count)
       const sel = (b) => h('select', { class: 'w-vc-select', 'aria-label': b.label, dataset: { blank: b.id } }, h('option', { value: '' }, b.label), screen.people.map((p) => h('option', { value: p.id }, p.name)));
       const s1 = sel(pc.blanks[0]), s2 = sel(pc.blanks[1]);
       const sentence = h('p', { class: 'w-vc-pitch' }, pc.before, ' ', s1, ' ', pc.mid, ' ', s2, pc.after);
@@ -153,12 +157,13 @@ export const voices = {
       }
       if (ctx.revisit) {
         const a = String(ctx.firstAnswer?.(screen.tracking[1]?.id)?.response || '').split(',');
-        s1.value = a[0] || pc.blanks[0].answer; s2.value = a[1] || pc.blanks[1].answer; commit(false);
+        s1.value = a[0] || pc.blanks[0].answer; s2.value = a[1] || pc.blanks[1].answer; commit(true); // (reached by its button: the focus moves on to Next)
       } else s1.focus();
     }
 
     // the hand, on arrival: it points at the two choices (it presses nothing)
     if (!ctx.revisit) ctx.ghost({ type: 'choice', steps: () => [{ el: roles, hold: 900 }] });
+    ctx.scoreOf?.(screen.tracking[0].id);
     if (ctx.revisit) { speak(); again(false); ctx.unlockNext({ focus: false }); }
     else { speak(); ctx.need(ui.footer.need.voices); }
     return { unmount() { audio.pause(); window.removeEventListener('resize', measure); placed.clear(); photoBox = null; } };

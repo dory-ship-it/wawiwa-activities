@@ -2,7 +2,7 @@
 // a thin black edge with side buttons, round corners, the status bar with the camera pill, the home line at the bottom.
 // iphone(cls, kids, { tone }): tone 'light' (black status bar on a white app) or 'dark' (white, over a photo or a Reel).
 // svg(name, size): the app's own outline icons, which the kit does not have. Look: lesson.css, m7-phone.
-import { h } from '../src/util.js?v=7f12b552';
+import { h } from '../src/util.js?v=1284f404';
 
 const NS = 'http://www.w3.org/2000/svg';
 const D = {

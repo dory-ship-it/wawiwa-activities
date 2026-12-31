@@ -99,7 +99,7 @@ Practice notes name the concept and what must not be revealed. No answer keys ar
 - S15 (present): Nine channels, one line each on what the channel does for the plan. The channels are taught in later modules; here the point is continuing synergy between them. No need to memorise.
 - S15B (practice): Pick the channel that fits a description. Concept: each channel does a different job. Do not name the channel.
 - S16 (present): The methodology in four stages (define goals; analyse competitors' activity; characterise market, competition and demand; formulate the strategy) and managing expectations: nobody analyses all the data.
-- S17 (practice): Fill the example work plan column by column: area, current status, goal, gap, required action, budget. Concept: each column comes from a component already researched; the budget comes last. The figures are the lesson's example only.
+- S17 (practice): Fill the example work plan column by column: area, current status, goal, gap, required action, budget. Concept: each column comes from a component already researched; the budget comes last. The total leaves out managing the plan, monitoring, optimisation, vendor management, graphics, design, hosting and security. The figures are the lesson's example only.
 - S17C (practice): Three client questions about the plan; the learner chooses a reply. Concept: every figure names the evidence that produced it. Do not name the reply.
 - WB4 (workbook): Workbook part 4 of 4: the learner's own work plan. Price each row from their own data and say what the total does not include. Never suggest a figure.
 
@@ -116,7 +116,7 @@ Practice notes name the concept and what must not be revealed. No answer keys ar
 - W7 (present): Chapter opener. Every source has a cost and a value, and both are measured per source.
 - V2 (present, video with two question stops): The funnel and what a sale costs. At a stop, do not answer the stop question and do not do the arithmetic; explain how the funnel is read.
 - S28 (practice): A funnel calculator: set the sales needed and read the funnel backwards. The rates are illustrative. Concept: every extra step loses people, so a step has to earn its place. No right answer.
-- S30 (practice): A weekly report table; the learner clicks a row to answer three questions. Concept: cost per lead against cost per sale; a cheap lead is not yet a cheap sale. Do not name a row or read a figure for them.
+- S30 (practice): A weekly report table; the learner clicks a row to answer three questions. Concept: cost per lead against cost per sale; a cheap lead is not yet a cheap sale. A dot in a cell means no media cost. Do not name a row or read a figure for them.
 - S32 (present): Seven elements of the plan, each traced back to the research that produced it. If an element cannot be traced to evidence, it comes out.
 - S32B (practice): Choose where each element of the plan comes from. Concept: which research produced the evidence. Do not match an element to a source.
 - S33 (present, poll): What are our goals, first and foremost. No clean answer; whichever is chosen, data collection starts today.

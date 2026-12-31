@@ -5,10 +5,11 @@
 // keyboard, a hoop's key button throws at it. Registered with registerMechanic, so no kit file changes (PRC-22).
 // Also registers the card media kind "arch": the HR assistant's architecture, small, with the card's arrow lit
 // (kit 0.3.6: check knows the media kinds a lesson's templates register).
-import { h } from '../src/util.js?v=392c9d6e';
-import { registerMechanic } from '../src/templates/revealGame.js?v=392c9d6e';
-import { icon } from '../src/icons.js?v=392c9d6e';
-import { registerMedia } from '../src/media.js?v=392c9d6e';
+import { h } from '../src/util.js?v=74812668';
+import { registerMechanic } from '../src/templates/revealGame.js?v=74812668';
+import { icon } from '../src/icons.js?v=74812668';
+import { createGhost } from '../src/ghost.js?v=74812668';
+import { registerMedia } from '../src/media.js?v=74812668';
 
 const W = 1232, H = 552;
 const REST = { x: 616, y: 482, r: 40 };
@@ -149,7 +150,14 @@ export const hoops = {
     }
     function miss() { const start = performance.now(), y0 = ball.y; const fall = (now) => { if (!api.alive()) return; const t = Math.min(1, (now - start) / 380); ball.y = y0 + (440 - ball.r - y0) * t * t; if (t < 1) requestAnimationFrame(fall); else { api.say(api.ui.miss); resetBall(350); } }; requestAnimationFrame(fall); }
     function resetBall(delay) { setTimeout(() => { ball = { x: REST.x, y: REST.y, r: REST.r, state: 'rest', front: true }; }, delay); }
-    return { draw, down, move, up, cancel, activate, destroy() {} };
+    // the hand shows the one move once: from the ball up to a hoop (it throws nothing)
+    let hand = null;
+    if (!items.some((it) => it.open)) requestAnimationFrame(() => {
+      const stage = game.closest('.w-stage'), cv = game.querySelector('canvas'); if (!stage || !api.alive()) return;
+      const at = (x, y) => () => { const r = cv.getBoundingClientRect(); return { x: r.left + (x / W) * r.width, y: r.top + (y / H) * r.height }; };
+      hand = createGhost(stage, { ui: { buttons: { showMe: '' } }, pointOnly: true, steps: () => [{ point: at(REST.x, REST.y), hold: 300 }, { point: at(items[0].x, RIM.y), sweep: true, hold: 900 }] });
+    });
+    return { draw, down, move, up, cancel, activate, destroy: () => hand?.cancel() };
   },
 };
 registerMechanic('hoops', hoops);

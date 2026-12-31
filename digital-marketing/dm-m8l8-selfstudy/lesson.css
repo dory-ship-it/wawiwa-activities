@@ -247,11 +247,10 @@
 .l8-fo-page > .l8-fo-lead { margin: 8px 0 0; min-height: 36px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 20px; } .l8-fo-lead img { width: 34px; height: 34px; }
 @media (prefers-reduced-motion: reduce) { .l8-ob-page, .l8-gc-now[data-on="true"] { animation: none; } .l8-bp-plot i, .l8-gc-card { transition: none; } }
 
-/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple. The kit version of this lesson is unchanged; delete this block when a later kit carries these values. */
+/* B2, 30 Dec 2026: the try is said when the scored question opens, and the hand is only for the free part */
+.w-main:has(.l8-ob-flow:not([data-ask])) .w-score-line { visibility: hidden; }
+/* B4: the case line keeps clear of the try, also when it moves up after Check */
+.w-main:has(.w-dfig[data-kind="people"]) .w-sheet .w-context { margin-right: 84px; }
+
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple in what is left of the interface. The markers keep the colours Noy chose (kit 0.3.47). Delete this block once the lesson is on kit 0.3.48, which carries these values. */
 :root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-acc-amber: #255777; --wl-acc-purple: #636363; }
-.w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 200, 222, 236; --mks: rgb(37, 87, 119); }
-.w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 150, 210, 204; --mks: rgb(46, 118, 124); }
-.w-hl [data-tone="3"], .w-hl-hand[data-tone="3"] { --mk: 206, 211, 220; --mks: rgb(84, 98, 118); }
-.w-hl [data-tone="4"], .w-hl-hand[data-tone="4"] { --mk: 138, 190, 222; --mks: rgb(24, 82, 128); }
-.w-hl [data-tone="5"], .w-hl-hand[data-tone="5"] { --mk: 196, 230, 214; --mks: rgb(56, 118, 88); }
-.w-hl [data-tone="6"], .w-hl-hand[data-tone="6"] { --mk: 222, 217, 205; --mks: rgb(108, 98, 82); }

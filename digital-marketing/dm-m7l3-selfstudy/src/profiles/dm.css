@@ -15,7 +15,7 @@
   /* DM M2 L2 (S11): slide 11's five goal colours. Teal and blue map to --wl-teal and --wl-navy; these three
      muted accents stand for the deck's green, amber and purple (a card's top strip: 3:1 on white, checked) */
   --wl-acc-green: #3F7D5C;
-  --wl-acc-amber: #B07A1E;
+  --wl-acc-amber: #255777; /* kit 0.3.43: no yellow in lessons; the name stays for the contents that use it */
   --wl-acc-purple: #6A5599;
 }
 
@@ -533,6 +533,13 @@
 .d2-dt-src { margin: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 2px 10px 2px 6px; border: 0; border-radius: 9px; background: transparent; font: 700 16.5px/1.2 var(--wl-font-ui); color: var(--wl-ink); cursor: pointer; }
 .d2-dt-radio { width: 18px; height: 18px; border: 1.92px solid var(--wl-line-strong); border-radius: 50%; }
 .d2-dt-src[aria-checked="true"] .d2-dt-radio { border: 5.5px solid var(--wl-navy); }
+.d2-dt-name { display: grid; justify-items: start; } /* kit 0.3.43: the row's state in words, under its name */
+.d2-dt-tag { font: 700 14px/1.1 var(--wl-font-ui); }
+.d2-dt-tag:empty { display: none; }
+.d2-dt-src[data-state="right"] .d2-dt-tag { color: var(--wl-correct-head); }
+.d2-dt-src[data-state="wrong"] .d2-dt-tag { color: var(--wl-error-head); }
+.d2-dt-src:is([data-state="right"], [data-state="wrong"]) .d2-dt-radio { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border: 0; background: var(--wl-teal); color: var(--wl-white); }
+.d2-dt-src[data-state="wrong"] .d2-dt-radio { background: var(--wl-error); }
 .d2-dt tr[data-picked="true"] > * { background: var(--wl-chip-bg); }
 .d2-dt tr[data-state="right"] > * { background: var(--wl-correct-bg); }
 .d2-dt tr[data-state="wrong"] > * { background: var(--wl-error-bg); }
@@ -1109,7 +1116,7 @@
 .w-hl-after { margin: 12px 0 0; padding: 2px 0 2px 14px; border-left: 4px solid var(--wl-turquoise); font: 700 17px/1.4 var(--wl-font-ui); color: var(--wl-ink); }
 .w-hl-after[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .w-hl-s[data-mark] { transition: none; } .w-hl-pen:hover .w-hl-svg { transform: none; } .w-hl-s[data-flash], .w-hl-s[data-pulse] { animation: none; } }
-/* the marker tints, by place (data-tone): the course's colours, light under ink text; the solid stroke in the colour itself */
+/* the marker tints, by place (data-tone): the course's colours, light under ink text; the solid stroke in the colour itself (kit 0.3.47, Noy: a marker may be yellow) */
 .w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 132, 203, 196; --mks: rgb(62, 134, 143); }
 .w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 242, 203, 112; --mks: rgb(176, 122, 30); }
 .w-hl [data-tone="3"], .w-hl-hand[data-tone="3"] { --mk: 196, 182, 232; --mks: rgb(106, 85, 153); }

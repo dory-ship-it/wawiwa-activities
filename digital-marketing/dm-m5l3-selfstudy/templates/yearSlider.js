@@ -3,9 +3,9 @@
 // types Google stopped fall out of the page, each stamped with its year. At the last stop: the key line, Next. Not tracked.
 // Content: years [{ id, label, say }], types [{ name, icon, gone (index of the stop it is gone from, or none) }],
 // labels { slider, url, gone ("Stopped {when}") }, keyLine, needLabel. Look: lesson.css, m5-ys.
-import { h, fmt } from '../src/util.js?v=a09eeb57';
-import { slide } from './hand.js?v=a09eeb57';
-import { icon } from '../src/icons.js?v=a09eeb57';
+import { h, fmt } from '../src/util.js?v=067b144d';
+import { slide } from './hand.js?v=067b144d';
+import { icon } from '../src/icons.js?v=067b144d';
 
 export const yearSlider = {
   mount(ctx) {
@@ -29,7 +29,7 @@ export const yearSlider = {
       if (v === last && key.hidden) { key.hidden = false; if (!ctx.revisit) ctx.complete(); ctx.unlockNext({ focus: false }); }
     }
     range.addEventListener('input', paint);
-    const g = !ctx.revisit ? ctx.ghost({ type: 'year', steps: () => slide(range) }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'year', steps: () => slide(range) }) : null;
     ctx.shell({ name: 'yearSlider', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm5-ys', dataset: { interaction: '' } },
         h('div', { class: 'm5-ys-line' }, range, h('div', { class: 'm5-ys-stops' }, labels)),

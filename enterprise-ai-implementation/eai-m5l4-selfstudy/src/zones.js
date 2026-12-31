@@ -11,8 +11,8 @@
 // every new screen) and the band: the hint row (hint text, the band's tool such as Check or Resume)
 // and the feedback strip (aria-live polite) flush to the bottom edges of the panel it sits in.
 // No learner-facing text here: every string arrives from the content JSON.
-import { h, fmt, reducedMotion } from './util.js?v=07e824a4';
-import { glyph, icon } from './icons.js?v=07e824a4';
+import { h, fmt, reducedMotion } from './util.js?v=1b4d9d2f';
+import { glyph, icon } from './icons.js?v=1b4d9d2f';
 
 const TONE = { correct: 'correct', neutral: 'neutral', wrong: 'wrong', notice: 'neutral', guess: 'neutral', partial: 'neutral', pause: 'neutral' };
 const LEAD = { correct: 'g-ok-disc', wrong: 'g-no-disc', neutral: 'guess' };
@@ -178,6 +178,7 @@ export function createZones(stage, content, { onMenu, onPrev, onNext, onWrong = 
       hintText.textContent = t;
       hintLink.hidden = !t || open || !hintText.hidden;
       band.dataset.strip = 'off';
+      watch(false);
       bSr.textContent = ''; bVerdict.textContent = ''; bText.textContent = '';
       bActions.replaceChildren();
       refresh();
@@ -207,9 +208,10 @@ export function createZones(stage, content, { onMenu, onPrev, onNext, onWrong = 
     bActions.replaceChildren(...actions.map((a) => h('button', { class: 'w-btn w-btn-ghost', type: 'button', onclick: a.onClick, dataset: { action: a.id || '' } }, a.label)));
     band.dataset.strip = 'on';
     refresh();
-    placeCard();
     // the strip slides up 8 px in 320 ms, each time it changes (none with reduced motion)
     strip.classList.remove('w-strip-in');
+    placeCard();
+    watch(true);
     if (!reducedMotion()) { void strip.offsetWidth; strip.classList.add('w-strip-in'); }
     return bActions.querySelector('button');
   }
@@ -221,6 +223,93 @@ export function createZones(stage, content, { onMenu, onPrev, onNext, onWrong = 
     const on = band.dataset.strip === 'on';
     sheet.dataset.fb = on ? 'on' : 'off';
     sheet.style.setProperty('--fb-shift', on ? (strip.offsetHeight + 15.36) / 2 + 'px' : '0px');
+  }
+  // kit 0.3.43 (Noy, 29 Dec 2026, on sketches: one look for the feedback after an answer): the grey card with its round
+  // icon, the title, the reason under it. When the answers are inside a white card the feedback is the FOOT of that card:
+  // edge to edge, a line over it, no corners or pointer of its own (as a separate card there it looked like one more
+  // answer). Where the answers stand free it stays a separate card. Chosen here, by what the band sits in:
+  //   the nearest light card with round corners around the band -> foot; none -> card
+  //   something of the card sits under or beside the strip -> card, with no pointer ("inset")
+  //   screen.feedbackLook 'foot' | 'card' overrides; data-fb-foot on an element of a lesson's own template names the card
+  let wanted = null;
+  const setLook = (v) => { wanted = v || null; };
+  const seen = (el) => { const s = getComputedStyle(el); return s.display !== 'none' && s.visibility !== 'hidden' && el.getClientRects().length > 0; };
+  function isLightCard(el) {
+    const s = getComputedStyle(el), m = /^rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)$/.exec(s.backgroundColor);
+    if (!m || (m[4] !== undefined && Number(m[4]) < 0.9)) return false;
+    return Math.min(m[1], m[2], m[3]) > 232 && parseFloat(s.borderTopLeftRadius) >= 6;
+  }
+  function whiteCard() {
+    for (let el = band.parentElement; el && el !== main && el !== stage; el = el.parentElement) {
+      if (el.dataset.fbFoot === 'off') return null;
+      if ('fbFoot' in el.dataset) return el;
+      // (a light bar that holds nothing but the feedback is not the answers' card)
+      if (isLightCard(el) && [...el.querySelectorAll('*')].some((x) => !band.contains(x) && !x.contains(band) && seen(x))) return el;
+    }
+    return null;
+  }
+  function placeLook() {
+    ['--ft-l', '--ft-r', '--ft-b', '--ft-t', '--ft-rad', '--ft-pl', '--ft-pr'].forEach((p) => strip.style.removeProperty(p));
+    delete strip.dataset.narrow;
+    delete strip.dataset.tight;
+    const card = band.isConnected && wanted !== 'card' ? whiteCard() : null;
+    strip.dataset.look = 'card';
+    if (!card || !strip.getClientRects().length) return card;
+    const k = card.getBoundingClientRect().width / card.offsetWidth || 1;
+    const cs = getComputedStyle(card);
+    // the card's inner box, in stage px
+    const box = () => { const r = card.getBoundingClientRect(); return { l: r.left / k + card.clientLeft, r: r.right / k - parseFloat(cs.borderRightWidth), b: r.bottom / k - parseFloat(cs.borderBottomWidth) }; };
+    const at = () => { const r = strip.getBoundingClientRect(); return { l: r.left / k, r: r.right / k, t: r.top / k, b: r.bottom / k }; };
+    strip.dataset.look = 'inset';
+    // the paddings between the strip and the card's foot; a wrapper that clips keeps the feedback a card
+    let pad = 0;
+    for (let el = strip.parentElement; el; el = el.parentElement) {
+      const s = getComputedStyle(el);
+      pad += parseFloat(s.paddingBottom) || 0;
+      if (el === card) break;
+      if (s.overflowX !== 'visible' || s.overflowY !== 'visible') return card;
+      const top = at().t;
+      for (const x of el.parentElement.children) {
+        if (x === el || !seen(x) || x.classList.contains('w-sr-only')) continue;
+        if (getComputedStyle(x).position === 'absolute' && x.getAttribute('aria-hidden') === 'true') continue;
+        if (x.getBoundingClientRect().bottom / k > top + 4 && x.getBoundingClientRect().height > 2) return card;
+      }
+    }
+    strip.dataset.look = 'foot';
+    const b = box(), a = at(), px = (n) => Math.round(n * 100) / 100 + 'px';
+    const left = a.l - b.l, right = b.r - a.r;
+    strip.style.setProperty('--ft-l', px(-left));
+    strip.style.setProperty('--ft-r', px(-right));
+    strip.style.setProperty('--ft-b', px(-pad));
+    strip.style.setProperty('--ft-pl', px(Math.max(16, left)));
+    strip.style.setProperty('--ft-pr', px(Math.max(16, right)));
+    strip.style.setProperty('--ft-rad', px(Math.max(0, parseFloat(cs.borderBottomLeftRadius) - card.clientLeft)));
+    if (b.r - b.l < 560 && bActions.children.length) strip.dataset.narrow = 'true';
+    // a card taller than its content (a kept height): the foot goes down to the card's own foot
+    // a card already at its full height: a closer foot
+    let push = 0;
+    if (box().b - at().b < -0.75) strip.dataset.tight = 'true';
+    for (let i = 0; i < 8; i++) {
+      const gap = box().b - at().b;
+      if (gap < 0.75) break;
+      push += gap;
+      strip.style.setProperty('--ft-t', px((strip.dataset.tight ? 8 : 16) + push));
+    }
+    const end = Math.abs(box().b - at().b);
+    if (end > 2 && wanted !== 'foot') { strip.dataset.look = 'inset'; delete strip.dataset.narrow; delete strip.dataset.tight; }
+    return card;
+  }
+  // the strip is often set before its screen is in the page, and a card grows or shrinks under it: placed again then
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { if (band.dataset.strip === 'on') watch(true); }) : null;
+  let watched = null;
+  function watch(on) {
+    if (!on) { ro?.disconnect(); watched = null; strip.dataset.look = 'card'; return; }
+    const card = placeLook();
+    if (!ro || (watched && watched.card === card)) return;
+    ro.disconnect();
+    watched = { card };
+    ro.observe(strip);
+    if (card) ro.observe(card);
   }
   // the band's persistent tool (Check, Resume, Skip): stays through state changes until the screen goes
   // (a Check with a reason line brings it along, just before the button)
@@ -328,5 +417,5 @@ export function createZones(stage, content, { onMenu, onPrev, onNext, onWrong = 
     setFeedback({ state: 'hint', text: '' });
   }
 
-  return { scene, bar, main, footer, logo, instruction, band, attempts: bTries, menuBtn, nextBtn, nextWhy, prevBtn, setScene, setFeedback, setTool, setHintVisible, setAttempts, setNext, setNeed, setPrev, setBack, setBar, setSaved, setSound, soundBtn, clearScreen };
+  return { scene, bar, main, footer, logo, instruction, band, attempts: bTries, menuBtn, nextBtn, nextWhy, prevBtn, setScene, setFeedback, setLook, setTool, setHintVisible, setAttempts, setNext, setNeed, setPrev, setBack, setBar, setSaved, setSound, soundBtn, clearScreen };
 }

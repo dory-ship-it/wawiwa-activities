@@ -8,9 +8,9 @@
 //                    "Permitted? Not asked yet"; when all are lit the sentence lands.
 //   doors (D1)       the four levels as four doors; opening each shows the level and who must sign (see below).
 // Words: every string is in the content (screen fields); motion stops with prefers-reduced-motion and on a revisit.
-import { h, reducedMotion } from '../src/util.js?v=392c9d6e';
-import { icon } from '../src/icons.js?v=392c9d6e';
-import { frame } from '../src/templates/stage.js?v=392c9d6e';
+import { h, reducedMotion } from '../src/util.js?v=74812668';
+import { icon } from '../src/icons.js?v=74812668';
+import { frame } from '../src/templates/stage.js?v=74812668';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 
@@ -18,7 +18,7 @@ const still = (ctx) => reducedMotion() || ctx.revisit;
 export const bringLeave = {
   scene: () => 'focus',
   ground: () => ({ kind: 'darkblur' }),
-  words: (screen, { opt }) => [screen.instruction, screen.bring.title, ...screen.bring.items.map((x) => x.label), screen.gate.reachable,
+  words: (screen, { opt }) => [screen.instruction, ...screen.goals, screen.gate.reachable,
     screen.gate.permitted, screen.leave.title, ...screen.leave.items.map((x) => x.label), screen.question.text,
     ...opt(screen.question.options.map((o) => o.label))].filter(Boolean),
   mount(ctx) {
@@ -26,8 +26,10 @@ export const bringLeave = {
     const col = (side, part) => h('section', { class: 'm-bl-col', dataset: { side } },
       h('h2', { class: 'm-bl-title' }, part.title),
       h('ul', { class: 'm-bl-list' }, part.items.map((x, i) => h('li', { class: 'm-bl-item', dataset: { lit: String(!!x.lit), dim: String(!!x.dim) } },
-        h('b', {}, x.label), h('span', {}, x.tag)))));
-    const bring = col('bring', S.bring), leave = col('leave', S.leave);
+        h('b', {}, x.label), x.tag ? h('span', {}, x.tag) : null))));
+    // 30 Dec 2026: the goals of the day stand before the gate (what the learner brings is said on O5)
+    const goals = h('ol', { class: 'm-bl-goals', dataset: { side: 'bring' } }, S.goals.map((g, i) => h('li', { class: 'm-bl-item m-bl-goal' }, h('i', { 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, g))));
+    const leave = col('leave', S.leave);
     const gate = h('div', { class: 'm-bl-gate' },
       h('div', { class: 'm-bl-doors', 'aria-hidden': 'true' }, h('span', { class: 'm-bl-door', dataset: { side: 'l' } }), h('span', { class: 'm-bl-door', dataset: { side: 'r' } })),
       h('p', { class: 'm-bl-check' }, h('span', {}, S.gate.reachable, ' ', h('i', { class: 'm-bl-ok' }, '✓')), h('span', { class: 'm-bl-q' }, S.gate.permitted, ' ?')));
@@ -40,7 +42,7 @@ export const bringLeave = {
       ctx.answer({ trackingId: S.question.trackingId, response: b.dataset.id, result: 'neutral' });
     }));
     const ask = h('div', { class: 'm-bl-ask' }, h('p', { id: 'm-bl-q' }, S.question.text), h('div', { class: 'm-bl-opts', role: 'radiogroup', 'aria-labelledby': 'm-bl-q' }, opts));
-    const root = h('div', { class: 'm-bl', dataset: { still: String(still(ctx)) } }, h('div', { class: 'm-bl-row' }, bring, arrow(), gate, arrow(), leave), ask);
+    const root = h('div', { class: 'm-bl', dataset: { still: String(still(ctx)) } }, h('div', { class: 'm-bl-row' }, goals, arrow(), gate, arrow(), leave), ask);
     frame(ctx, 'bring', { kind: 'stage', head: {}, body: root });
     // the moment plays by itself; Next opens when it has played (at once when still)
     setTimeout(() => { ctx.complete(); ctx.unlockNext({ focus: false }); }, still(ctx) ? 0 : 2600);
@@ -76,7 +78,7 @@ export const torch = {
     drive.append(beam, ...files);
     drive.append(counter);
     drive.append(sentence);
-    frame(ctx, 'torch', { kind: 'stage', head: { context: S.context }, body: drive });
+    frame(ctx, 'torch', { kind: 'stage', head: { action: S.context }, body: drive });
 
     let pos = { x: 0.5, y: 0.5 };
     const place = () => { beam.style.setProperty('--bx', pos.x * 100 + '%'); beam.style.setProperty('--by', pos.y * 100 + '%'); };
@@ -108,6 +110,11 @@ export const torch = {
     drive.dataset.still = String(still(ctx));
     if (lit.size === S.files.length) { sentence.hidden = false; drive.dataset.done = 'true'; ctx.complete(); ctx.unlockNext({ focus: false }); }
     else ctx.need(S.need);
+    // the hand moves the light over two files; nothing is counted, and the drive is dark again after it
+    if (!ctx.revisit && lit.size === 0) {
+      const show = (b) => () => { pos = { x: (b.offsetLeft + b.offsetWidth / 2) / drive.offsetWidth, y: (b.offsetTop + b.offsetHeight / 2) / drive.offsetHeight }; place(); b.dataset.lit = 'true'; };
+      ctx.ghost({ type: 'open', steps: () => [files[0], files[2]].map((b) => ({ el: b, tap: show(b), hold: 900 })), restore: () => { files.forEach((b, i) => { b.dataset.lit = String(lit.has(S.files[i].id)); }); pos = { x: 0.5, y: 0.5 }; place(); } });
+    }
   },
 };
 
@@ -157,7 +164,7 @@ export const doors = {
       return { d, el, btn };
     });
     const row = h('div', { class: 'm-doors', dataset: { still: String(still(ctx)) } }, items.map((x) => x.el));
-    frame(ctx, 'doors', { kind: 'stage', head: { context: S.context, action: S.lead }, body: row });
+    frame(ctx, 'doors', { kind: 'stage', head: { action: S.lead }, body: row });
     if (!ctx.revisit && open.size === 0) ctx.ghost({ type: 'open', steps: () => [{ el: items[0].btn, tap: () => {}, hold: 900 }], restore: () => {} });
     function check() {
       if (open.size < S.doors.length) { ctx.need(S.need); return; }
@@ -179,7 +186,7 @@ export const keyNote = {
     const fig = h('figure', { class: 'm-kn-photo' }, h('img', { src: S.figure.src, alt: S.figure.alt || '', style: null }));
     fig.querySelector('img').style.objectPosition = S.figure.position || '50% 50%';
     const body = h('div', { class: 'm-kn' }, h('p', { class: 'm-kn-key' }, S.keyLine), S.line ? h('p', { class: 'm-kn-line' }, S.line) : null);
-    frame(ctx, 'keyNote', { kind: 'focus', head: { eyebrow: S.label || null }, body, aside: fig });
+    frame(ctx, 'keyNote', { kind: 'focus', head: {}, body, aside: fig });
     ctx.complete(); ctx.unlockNext({ focus: false });
   },
 };
@@ -233,7 +240,7 @@ export const approverMap = {
       if (seen.size === S.roles.length) { ctx.complete(); ctx.unlockNext({ focus: false }); } else ctx.need(S.need);
     };
     const body = h('div', { class: 'm-am', dataset: { still: String(still(ctx)) } }, hub, h('div', { class: 'm-am-side' }, card, h('p', { class: 'm-am-empty', hidden: false }, S.empty)));
-    frame(ctx, 'approverMap', { kind: 'stage', head: { context: S.context, action: S.lead, tools: [count] }, body });
+    frame(ctx, 'approverMap', { kind: 'stage', head: { action: S.lead, tools: [count] }, body });
     const empty = body.querySelector('.m-am-empty');
     new MutationObserver(() => { empty.hidden = !card.hidden; }).observe(card, { attributes: true, attributeFilter: ['hidden'] });
     if (!ctx.revisit && seen.size === 0) ctx.ghost({ type: 'open', steps: () => [{ el: btns[0].b, tap: () => {}, hold: 900 }], restore: () => {} });
@@ -247,7 +254,7 @@ export const approverMap = {
 // the lesson, what is still to add, and a box to write in; then the checklist before submitting (slide 40). Word opens
 // this HTML as a document in Print Layout; the learner edits it, saves it, and hands it in (or saves it as a PDF).
 // downloadCard(ctx) is used by H2 (the card's "Download my card", through the kit's registerCardFile) and by H3.
-import { registerCardFile } from '../src/templates/caseCard.js?v=392c9d6e';
+import { registerCardFile } from '../src/templates/caseCard.js?v=74812668';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function downloadCard(ctx) {
   const C = ctx.content.card, F = ctx.content.cardFile || {};
@@ -282,16 +289,16 @@ registerCardFile(downloadCard);
 export const homeworkFile = {
   scene: () => 'focus',
   ground: () => ({ kind: 'darkblur' }),
-  words: (screen) => [screen.instruction, screen.eyebrow, ...screen.steps.map((s) => s.text), screen.button, screen.done, screen.note].filter(Boolean),
+  words: (screen) => [screen.instruction, ...screen.steps.map((s) => s.text), screen.button, screen.done, screen.note].filter(Boolean),
   mount(ctx) {
     const S = ctx.screen;
     const steps = h('ol', { class: 'm-hw-steps' }, S.steps.map((s, i) => h('li', {}, h('b', { 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, s.text))));
     const got = h('p', { class: 'm-hw-got', 'aria-live': 'polite' }, ctx.flags.get('dl') ? S.done : '');
-    const btn = h('button', { class: 'm-hw-download', type: 'button', dataset: { action: 'download' } }, icon('file-check', { size: 22 }), h('span', {}, S.button));
+    const btn = h('button', { class: 'w-btn w-btn-ghost m-hw-again', type: 'button', dataset: { action: 'download' } }, icon('file-check', { size: 20 }), h('span', {}, S.button));
     btn.addEventListener('click', () => { downloadCard(ctx); got.textContent = S.done; if (!ctx.revisit) ctx.flags.set('dl', 1); });
     const fig = h('figure', { class: 'm-hw-shot' }, h('img', { src: S.image.src, alt: S.image.alt || '' }));
     const body = h('div', { class: 'm-hw' }, h('div', { class: 'm-hw-left' }, steps, h('div', { class: 'm-hw-row' }, btn), got, S.note ? h('p', { class: 'm-hw-note' }, S.note) : null), fig);
-    frame(ctx, 'homeworkFile', { kind: 'panel', panel: 'light', head: { eyebrow: S.eyebrow || null }, body });
+    frame(ctx, 'homeworkFile', { kind: 'panel', panel: 'light', head: {}, body });
     ctx.complete(); ctx.unlockNext({ focus: false });
   },
 };

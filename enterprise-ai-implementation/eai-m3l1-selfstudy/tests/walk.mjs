@@ -194,7 +194,8 @@ await unlockedBy('H1', 'the three mistakes checked');
 await goNext(page);
 await present('H3', 600);
 await present('H4', 600);
-await arrive(page, 'CHK');
+S.CHK.instruction = S.CHK.items[0].stem; // (the knowledge check's heading is the question itself)
+  await arrive(page, 'CHK');
 for (const [k, it] of S.CHK.items.entries()) { await click(page, `.w-kc-opt[data-id="${it.options.find((o) => o.correct).id}"]`); await click(page, k < S.CHK.items.length - 1 ? '[data-action="nextQuestion"]' : '[data-action="check"]'); await sleep(300); }
 await sleep(800);
 {

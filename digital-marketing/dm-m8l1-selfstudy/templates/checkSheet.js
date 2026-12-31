@@ -8,7 +8,7 @@
 // the learner's own sheet.
 // Content: sheet { file, tab, download { href, label } (the same rows as a file to keep), cols: [item, how, status] }, rows [{ n, item, how }], statuses { done, gap }, closing { keyLine,
 // ifGap ("{rows}" = the Not yet row numbers) }, context, instruction, lead, needLabel. Look: lesson.css, m5-cs.
-import { h, fmt } from '../src/util.js?v=bcdbe650';
+import { h, fmt } from '../src/util.js?v=98a0c775';
 
 export const checkSheet = {
   mount(ctx) {
@@ -65,7 +65,7 @@ export const checkSheet = {
     function set(n, v) { st[n] = v; ctx.flags.set('r' + n, v); paint(true); }
 
     // the hand points to the first row's status chips; it sets nothing (INT-19)
-    const g = !ctx.revisit ? ctx.ghost({ type: 'sheet', steps: () => [{ el: lines[0].grp, sweep: true }] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'sheet', steps: () => [{ el: lines[0].grp, sweep: true }] }) : null;
     ctx.shell({ name: 'checkSheet', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm5-cs-wrap' }, sheet, close)], feedback: false });
     ctx.zones.setHintVisible?.(false);

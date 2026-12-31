@@ -5,14 +5,13 @@
 // something an earlier screen taught (CRK-05). Next when every row is complete; then the key line. Not tracked.
 // Content: file, sheetName, head [], rows [{ n, cells [], blank (index), options [3], why }], instruction, lead, keyLine,
 // countLabel ('{i} of {n}'). Look: lesson.css, m4-mf.
-import { h, fmt } from '../src/util.js?v=c168f41a';
-import { glyph } from '../src/icons.js?v=c168f41a';
+import { h, fmt } from '../src/util.js?v=43c5a2ea';
+import { glyph } from '../src/icons.js?v=43c5a2ea';
 
 export const mapFill = {
   mount(ctx) {
-    const { screen, ui } = ctx;
+    const { screen, ui, zones } = ctx;
     const saved = new Set((ctx.flags.get('f') || '').split(',').filter(Boolean));
-    const note = h('p', { class: 'm4-mf-note', 'aria-live': 'polite' });
     const count = h('span', { class: 'm4-mf-count' });
     const key = screen.keyLine ? h('p', { class: 'm4-mf-key', hidden: true }, screen.keyLine) : null;
     let menu = null, done = false;
@@ -46,7 +45,7 @@ export const mapFill = {
       });
       const el = h('div', { class: 'm4-mf-menu', role: 'listbox', 'aria-label': cell.getAttribute('aria-label') }, h('span', { class: 'm4-mf-for' }, fmt(screen.forLabel || 'Row {n}, {col}:', { n: r.n, col: screen.head[r.blank] })), opts);
       el.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); cell.focus(); } });
-      note.textContent = ''; tray.append(el); cell.setAttribute('aria-expanded', 'true'); cell.dataset.open = 'true';
+      zones.setFeedback({ state: 'idle' }); tray.append(el); cell.setAttribute('aria-expanded', 'true'); cell.dataset.open = 'true';
       menu = { el, cell };
       opts[0].focus({ preventScroll: true });
     }
@@ -54,20 +53,20 @@ export const mapFill = {
       const x = rows.find((y) => y.r === r);
       close();
       if (o === r.cells[r.blank]) {
-        fill(x); note.textContent = '';
+        fill(x); zones.setFeedback({ state: 'idle' });
         ctx.flags.set('f', [...saved].join(','));
         paint();
         const next = rows.find((y) => !saved.has(String(y.r.n)));
         if (next) next.cell.focus({ preventScroll: true });
       } else {
         x.cell.dataset.wrong = 'true'; setTimeout(() => { delete x.cell.dataset.wrong; }, 700);
-        note.textContent = r.why; x.cell.focus({ preventScroll: true });
+        zones.setFeedback({ state: 'wrong', text: r.why }); x.cell.focus({ preventScroll: true });
       }
     }
     function paint() {
       count.textContent = fmt(screen.countLabel || '{i} of {n}', { i: saved.size, n: rows.length });
       if (saved.size === rows.length && !done) {
-        done = true; if (key) key.hidden = false; note.textContent = '';
+        done = true; if (key) key.hidden = false;
         ctx.complete(); ctx.unlockNext({ focus: false });
       } else if (!done) ctx.need(screen.needLabel || ui.footer.need?.default);
     }
@@ -76,7 +75,7 @@ export const mapFill = {
       h('tbody', {}, rows.map((x) => x.tr)));
     const sheet = h('div', { class: 'm4-mf-sheet', dataset: { interaction: '' } },
       h('div', { class: 'm4-mf-ribbon' }, h('b', {}, screen.file), h('span', {}, screen.sheetName), count), table);
-    ctx.shell({ name: 'mapFill', head: { context: screen.context || null, action: screen.lead || null }, body: [sheet, tray, note, key], feedback: false });
+    ctx.shell({ name: 'mapFill', head: { action: screen.lead || null }, body: [sheet, tray, h('div', { class: 'm4-mf-fb' }, zones.band), key], feedback: false });
     ctx.zones.setHintVisible?.(false);
     document.addEventListener('click', close);
     if (ctx.revisit) rows.forEach((x) => saved.add(String(x.r.n)));

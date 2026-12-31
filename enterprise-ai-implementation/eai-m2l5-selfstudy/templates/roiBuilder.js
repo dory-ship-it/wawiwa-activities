@@ -12,11 +12,11 @@
 // Content: part, label, context, instruction, show { label, store } (payback), inputs [{ id, label, store, prefix,
 // suffix, placeholder, demo }], fields [{ label, store, trackingId }], text { formula, savings, invest, month, worst,
 // changeZero, afterTooHigh, empty }, chart (labels), buffer, feedback { saved }.
-import { h } from '../src/util.js?v=523ede43';
-import { glyph } from '../src/icons.js?v=523ede43';
-import { layout, sheet } from '../src/templates/stage.js?v=523ede43';
-import { scaleOf } from '../src/ghost.js?v=523ede43';
-import { roiChart, money, breakEvenMonth } from './roiChart.js?v=523ede43';
+import { h } from '../src/util.js?v=69cce039';
+import { glyph } from '../src/icons.js?v=69cce039';
+import { layout, sheet } from '../src/templates/stage.js?v=69cce039';
+import { scaleOf } from '../src/ghost.js?v=69cce039';
+import { roiChart, money, breakEvenMonth } from './roiChart.js?v=69cce039';
 
 const num = (s) => { const v = parseFloat(String(s ?? '').replace(/[$,%\s]/g, '')); return isFinite(v) ? v : NaN; };
 const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ''));
@@ -63,7 +63,7 @@ export const roiBuilder = {
     // at its foot); the payback's baseline line is the head's context tag
     const ctxLine = screen.context || (top ? top.textContent.replace(/(is)(\S)/, '$1 $2') : null);
     const sh = ctx.shell({ name: 'roiBuilder', panel: 'light', feedback: true,
-      head: { eyebrow: screen.label || null, icon: 'write', context: ctxLine, tools: g ? [g.button] : null }, body });
+      head: { action: ctxLine, tools: g ? [g.button] : null }, body });
     sh.panel.classList.add('m-rb-sheet');
     zones.setHintVisible(false);
 

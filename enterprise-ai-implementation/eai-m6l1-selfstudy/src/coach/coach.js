@@ -25,16 +25,16 @@
 // iframe (src/coach/live.js), kept mounted across screens and hidden on S21; it gets the screen's
 // context on every screen change. If the page does not answer, the offline tips above for the launch.
 // No learner-facing text here: every string arrives from content ui.coach.
-import { h, reducedMotion } from '../util.js?v=18e05823';
-import { glyph } from '../icons.js?v=18e05823';
-import { ask } from './transport.js?v=18e05823';
-import { createLiveFrame, buildContext, caseLabels } from './live.js?v=18e05823';
+import { h, reducedMotion } from '../util.js?v=adf873a2';
+import { glyph } from '../icons.js?v=adf873a2';
+import { ask } from './transport.js?v=adf873a2';
+import { createLiveFrame, buildContext, caseLabels } from './live.js?v=adf873a2';
 
 const HINT_CODE = 'a';
 const TOP = 96, BOTTOM = 632; // the panel's box in stage px
 const DEMO = { wait: 900, pulse: 1100, shown: 2600 }; // ms: before the pulse, pulse to open, open to close
 
-export function createCoach(stage, content, { zones, review = false, thumb = false, preview = null, demoScreen = null, live: liveOn = false, getState }) {
+export function createCoach(stage, content, { zones, review = false, thumb = false, preview = null, demoScreen = null, live: liveOn = false, getState, handBusy = () => false }) {
   const ui = content.ui.coach;
   let screen = null;
   let open = false;
@@ -225,10 +225,14 @@ export function createCoach(stage, content, { zones, review = false, thumb = fal
 
   /* ---- "Stuck? Ask me." and the demo ---- */
   function showHint() {
-    hint.style.left = launcher.offsetLeft + 'px';
+    hint.style.left = launcher.offsetLeft + launcher.offsetWidth + 14 + 'px'; // (kit 0.3.44: in the bar, never on the screen's heading)
     hint.hidden = false;
+    // a chapter with many steps: a step the bubble would lie on fades out whole until the bubble goes
+    const end = hint.getBoundingClientRect().right;
+    for (const s of steps()) s.style.opacity = (s.querySelector('.w-step-disc') || s).getBoundingClientRect().left < end ? '0' : '';
   }
-  function hideHint() { hint.hidden = true; }
+  const steps = () => zones.bar.querySelectorAll('.w-step');
+  function hideHint() { hint.hidden = true; for (const s of steps()) s.style.opacity = ''; }
 
   // the goals screen, once: pulse, the panel opens by itself with one line, closes; then the hint stays.
   // The learner's first key or click ends it at once (the hint stays).
@@ -246,6 +250,9 @@ export function createCoach(stage, content, { zones, review = false, thumb = fal
     demo = { timers, stop };
     document.addEventListener('keydown', stop, true);
     document.addEventListener('pointerdown', stop, true);
+    // kit 0.3.43: the window opened over the demo hand; it waits until the hand is done, then its own beat
+    const start = () => {
+      if (handBusy()) { at(250, start); return; }
     at(DEMO.wait, () => { launcher.dataset.demo = 'pulse'; });
     at(DEMO.wait + DEMO.pulse, () => {
       delete launcher.dataset.demo;
@@ -256,6 +263,8 @@ export function createCoach(stage, content, { zones, review = false, thumb = fal
       fill('demo');
     });
     at(DEMO.wait + DEMO.pulse + DEMO.shown, () => { stopDemo(); close(false); showHint(); });
+    };
+    start();
   }
   function stopDemo() {
     if (!demo) return;

@@ -31,7 +31,7 @@ const film = async (id) => {
   await fast(p, () => document.querySelector('.w-next').dataset.locked === 'false', `${id} end`);
 };
 const DO = {
-  O3: state('O3', 'done, no gap'), O4: state('O4', 'all built'), A1: state('A1', 'all open'), A2: state('A2', 'all fixed'),
+  O3: state('O3', 'done, no gap'), O4: state('O4', 'all built'), P1: state('P1', 'all three'), A1: state('A1', 'all open'), A2: state('A2', 'all fixed'),
   A4: state('A4', 'review 2 right, done'), B1: state('B1', 'complete'), B2: revealAll,
   B2P: async () => { for (const [i, c] of S.B2P.cards.entries()) { if (i) { await click(p, '.w-band-actions button'); await sleep(200); } await pick(p, c.column); await sleep(150); } },
   B3a: state('B3a', 'all three'), B3: state('B3', 'right'), V1: () => film('V1'), B4: state('B4', 'May 2026'), B5: state('B5', 'right'),

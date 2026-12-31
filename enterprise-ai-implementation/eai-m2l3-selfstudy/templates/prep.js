@@ -8,11 +8,11 @@
 // Tracking: one neutral fill-in (the pain, trimmed), kept under screen.field.store for later screens and the coach.
 // Content: people { title, items: [{ initials, name, role }], link: { label, href } }, have [{ icon, label, from }],
 // field { label, store, trackingId, maxLength, placeholder }, save (a ui.buttons key), feedback { saved, empty }.
-import { h } from '../src/util.js?v=787663c7';
-import { glyph, icon } from '../src/icons.js?v=787663c7';
-import { art } from './art.js?v=787663c7';
-import { layout, focusHead } from '../src/templates/stage.js?v=787663c7';
-import { field } from '../src/templates/input.js?v=787663c7';
+import { h } from '../src/util.js?v=d1a32f82';
+import { glyph, icon } from '../src/icons.js?v=d1a32f82';
+import { art } from './art.js?v=d1a32f82';
+import { layout, focusHead } from '../src/templates/stage.js?v=d1a32f82';
+import { field } from '../src/templates/input.js?v=d1a32f82';
 
 export const prep = {
   scene: () => 'focus',
@@ -52,7 +52,7 @@ export const prep = {
       h('div', { class: 'm-prep-thread' }, f.el, help),
       zones.band);
 
-    layout(ctx, 'prep', focusHead(screen.eyebrow, 'overview', zones.instruction), h('div', { class: 'm-prep' }, people, have), announcer);
+    layout(ctx, 'prep', focusHead('', 'overview', zones.instruction), h('div', { class: 'm-prep' }, people, have), announcer);
     zones.setHintVisible(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 

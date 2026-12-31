@@ -25,10 +25,10 @@
 //     becomes card.done, `after` shows under the notes, Next opens.
 //   card.code: true: the card's keys and values in monospace (a code block: the values carry their own quotes);
 //   a row's note: a small tag under its value; card.foot: a monospace line under the rows, with its own note.
-import { h, fmt, reducedMotion } from '../util.js?v=c727cc56';
-import { glyph } from '../icons.js?v=c727cc56';
-import { frame } from '../templates/stage.js?v=c727cc56';
-import { checkButton } from '../templates/decision.js?v=c727cc56';
+import { h, fmt, reducedMotion } from '../util.js?v=7f8685bf';
+import { glyph } from '../icons.js?v=7f8685bf';
+import { frame } from '../templates/stage.js?v=7f8685bf';
+import { checkButton } from '../templates/decision.js?v=7f8685bf';
 
 const NS = 'http://www.w3.org/2000/svg';
 // the highlighter, drawn: a coloured cap, the navy body with a coloured band, the chisel tip (colours from CSS)
@@ -308,6 +308,7 @@ export const highlight = {
       });
       hand = wrong[0].id;
       const redo = fmt(HL.again, { names: names(wrong.map((m) => m.id)) });
+      ctx.secondTry?.();
       zones.setFeedback({ state: 'wrong', text: right.length ? `${fmt(HL.kept, { n: right.length })} ${redo}` : redo });
       sync();
       pens.find((p) => p.dataset.mk === hand)?.focus();

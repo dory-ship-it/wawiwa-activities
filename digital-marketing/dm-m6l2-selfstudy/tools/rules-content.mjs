@@ -6,6 +6,12 @@
 //   BRD-14 more than 2 screens in a row with no photo, film or podcast (warn)
 //   BRD-15 two choice screens in a row (warn)
 //   BRD-13 two screens of the same type in a row (warn)
+//   INT-23 a scored screen on the lesson's own type that does not say how many tries it gives, or a sentence that says it twice (warn)
+//   INT-25 the answer gives itself away: over the scored one-answer questions the right option is clearly the longest, or
+//          in the same place, in more than half; a wrong option with no reason of its own; a sort card's hint that names
+//          the pile (warn, kit 0.3.36)
+//   INT-26 an endless animation in the lesson's own CSS: the hand shows the press (warn, kit 0.3.37)
+//   LAY-21 a hand-off to the class workbook or the home practice on a type of the lesson's own (warn, kit 0.3.37)
 //   INT-16 no adaptive screens and no written reason, lesson.personalPath (warn, kit 0.3.34)
 //   BRD-07 the module map tags a trainer lesson (fail), or its heading names the lesson's format (warn, kit 0.3.34)
 //   BRD-25 the flat blue ground, and more than two "read the boxes" screens in a lesson (warn, kit 0.3.25)
@@ -27,6 +33,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { createHash } from 'node:crypto';
+import { saysItself } from '../src/scoreline.js';
 
 // types that only present (CATALOG "presenting types", plus the kit's media and frame types)
 export const PRESENTING = new Set(['title', 'moduleMap', 'goals', 'opener', 'deliverable', 'concept', 'keyParts', 'keyColumns', 'video',
@@ -42,14 +49,35 @@ const OWN_SCENE = new Set(['title', 'end', 'opener', 'video', 'podcastStage', 'w
 // kit 0.3.1 (LAY-33, CATALOG "Profiles:"): the types styled by one profile only; every other type is styled by the base
 export const PROFILE_ONLY = {
   eai: ['voices', 'gauge'], // (kit 0.3.19: highlight and spotCard have a dm look too)
-  dm: ['bring', 'workbookStop', 'questionTiles', 'questionCards', 'dimensionMap', 'goalCards', 'closing', 'checklist', 'revealTable', 'quiz',
-    'client', 'stages', 'builder', 'caseFile', 'twoCols', 'podcast', 'poll', 'funnelCalc', 'dataTable', 'infographic', 'homeStop', 'call'],
+  dm: ['bring', 'questionTiles', 'questionCards', 'dimensionMap', 'goalCards', 'closing', 'checklist', 'revealTable', 'quiz',
+    'client', 'stages', 'builder', 'caseFile', 'twoCols', 'podcast', 'poll', 'funnelCalc', 'dataTable', 'infographic', 'call'], // (kit 0.3.37: workbookStop and homeStop are in the base, for every course)
 };
 
 const typeOf = (s) => s.template + (s.variant ? '.' + s.variant : '');
 const strip = (t) => String(t || '').replace(/<[^>]+>/g, '').replace(/\*\*/g, '').trim();
 const wordsIn = (t) => strip(t).split(/\s+/).filter(Boolean).length;
 const hashFile = (p) => createHash('sha1').update(readFileSync(p)).digest('hex');
+
+// kit 0.3.37 (INT-26): the selectors of a stylesheet that carry an endless animation. Left out, only where the CSS itself is
+// sure: a spinner (its keyframes only turn it), a writing caret (at most 3 px wide), and a loading, waiting, typing or
+// playing-sound sign (its selector says so and its keyframes draw no outline, shadow or filter). Everything else is listed.
+export function endlessGlow(css) {
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const frames = new Map([...text.matchAll(/@(?:-webkit-)?keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)].map((m) => [m[1], m[2]]));
+  const found = [];
+  for (const [, sel, body] of text.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
+    const anim = body.match(/animation(?:-iteration-count)?\s*:[^;]*\binfinite\b[^;]*/g);
+    if (!anim) continue;
+    const name = [...frames.keys()].find((n) => (body.match(/animation(?:-name)?\s*:[^;]*/g) || []).some((a) => a.split(/[\s,:]+/).includes(n)));
+    const steps = name ? [...frames.get(name).matchAll(/\{([^{}]*)\}/g)].flatMap((m) => m[1].split(';')).map((d) => d.trim()).filter(Boolean) : [];
+    const turns = steps.length > 0 && steps.every((d) => /^(?:transform\s*:\s*rotate\([^)]*\)|rotate\s*:.*)$/.test(d));
+    const caret = /(?:^|[;\s])width\s*:\s*[123](?:\.\d+)?px/.test(body);
+    const status = steps.length > 0 && !steps.some((d) => /^(?:outline|box-shadow|filter|border)/.test(d))
+      && /\[data-playing="true"\]|\[data-loading|\[aria-busy="true"\]|[-_.](?:wait|waiting|load|loading|loader|typing|spin|spinner|caret|cursor)(?![\w])/.test(sel);
+    if (!turns && !caret && !status) found.push(sel.trim().replace(/\s+/g, ' '));
+  }
+  return [...new Set(found)];
+}
 
 // the team hub: self-study-hub/hub.json, found by walking up from the lesson (wawiwa-activities/<course>/<lesson>)
 export function findHub(root) {
@@ -73,6 +101,25 @@ export function shownPhoto(s, chapters) {
 const hasFilm = (s) => FILM.has(s.template) || !!s.media?.src || !!s.call?.media;
 const isChoice = (s) => (s.tracking || []).some((t) => t.type === 'choice') && !PLACEMENT.has(s.template) && s.template !== 'check';
 const isScored = (s) => (s.tracking || []).some((t) => t.scored) || (s.stops || []).some((st) => st.tracking?.scored);
+// every scored one-answer question of a screen: { at, options: [{ label, correct, reason }], sorts }. sorts: the same options
+// in every round (sorting into kinds), where neither the length nor the place says anything
+export function oneAnswer(s) {
+  const T = new Map([...(s.tracking || []), ...(s.stops || []).map((x) => x.tracking)].filter(Boolean).map((t) => [t.id, t]));
+  const scored = (id) => { const t = T.get(id); return !!t && t.scored === true && t.type === 'choice' && t.result !== 'neutral'; };
+  const read = (at, options, right, reasons) => {
+    const list = (options || []).filter((o) => o && typeof o === 'object').map((o) => {
+      const why = reasons?.[o.id] ?? o.feedback;
+      return { label: strip(o.label ?? o.text), correct: right !== undefined ? String(o.id) === String(right) : o.correct === true, reason: strip(typeof why === 'string' ? why : why?.wrong) };
+    });
+    return list.length > 1 && list.filter((o) => o.correct).length === 1 && list.every((o) => o.label) ? { at, options: list } : null;
+  };
+  const out = [s.situations, s.items, s.rounds].filter(Array.isArray).flat().filter((x) => x && scored(x.trackingId))
+    .map((x) => read(`${s.id} ${x.id || x.trackingId}`, x.options || s.options, x.correct, x.feedback)).filter(Boolean);
+  if (out.length > 1 && new Set(out.map((q) => q.options.map((o) => o.label).join('|'))).size === 1) out.forEach((q) => { q.sorts = true; });
+  for (const st of s.stops || []) { const q = scored(st.tracking?.id) && read(`${s.id} ${st.id}`, st.options); if (q) out.push(q); }
+  if (!out.length && s.tracking?.length === 1 && scored(s.tracking[0].id) && !s.select) { const q = read(s.id, s.options); if (q) out.push(q); }
+  return out;
+}
 export const isInteractive = (s) => !s.presentation && !PRESENTING.has(s.template);
 // the line that sets the task's scene: any of these content fields (CATALOG: context, lead, intro, stage.top, band,
 // a situation's or case's own text, a case file's facts)
@@ -190,6 +237,25 @@ export function lintContent({ ROOT, KIT, content }) {
   if (noTaught.length) add('warn', 'INT-11', `${noTaught.length} of ${scoredScreens.length} scored screens name no taughtBy (the earlier screen that taught it): ${noTaught.join(', ')}. New field: a warning until the lessons carry it`);
   if (badTaught.length) add('warn', 'INT-11', `taughtBy must name an earlier screen of the slice: ${badTaught.join('; ')}`);
 
+  /* INT-25 (six student reports, 27 Dec 2026): who knows nothing must not find the right answer by its look */
+  const asked = slice.flatMap(oneAnswer), free = asked.filter((q) => !q.sorts);
+  if (free.length >= 4) {
+    const long = free.filter((q) => {
+      const n = q.options.find((o) => o.correct).label.length, m = Math.max(...q.options.filter((o) => !o.correct).map((o) => o.label.length));
+      return n >= m * 1.2 && n - m >= 6;
+    });
+    if (long.length * 2 > free.length) add('warn', 'INT-25', `the right answer is clearly the longest in ${long.length} of ${free.length} scored questions: ${long.map((q) => q.at).join(', ')}: shorten it, or give the wrong ones the same detail`);
+    const place = new Map();
+    for (const q of free) { const i = q.options.findIndex((o) => o.correct); place.set(i, [...(place.get(i) || []), q.at]); }
+    for (const [i, at] of place) if (at.length * 2 > free.length) add('warn', 'INT-25', `the right answer is option ${i + 1} in ${at.length} of ${free.length} scored questions: ${at.join(', ')}: move it in some of them`);
+  }
+  const mute = asked.map((q) => [q.at, q.options.filter((o) => !o.correct && (!o.reason || q.options.some((p) => p !== o && p.reason === o.reason))).length]).filter(([, n]) => n);
+  if (mute.length) add('warn', 'INT-25', `wrong options with no reason of their own (none, or another option's line): ${mute.map(([at, n]) => `${at} (${n})`).join(', ')}`);
+  const told = slice.filter((s) => s.template === 'sortDeck').flatMap((s) => (s.cards || [])
+    .filter((c) => c.hint && (s.columns || []).some((p) => p.label && strip(c.hint).toLowerCase().includes(strip(p.label).toLowerCase())))
+    .map((c) => `${s.id} "${strip(c.text).slice(0, 40)}"`));
+  if (told.length) add('warn', 'INT-25', `a sort card's hint names a pile, before the last try: ${told.join(', ')}: say what to look at, not where it goes`);
+
   /* INT-16 (Noy, 27 Dec 2026: "make sure every lesson checks whether a personal path fits it"; EAI M4 L5 had never decided) */
   if (!JSON.stringify(content.screens).includes('"variants":') && !content.lesson.personalPath)
     add('warn', 'INT-16', 'no personal path, and no reason written: decide it on the board, then lesson.personalPath "none: <why>"');
@@ -238,6 +304,10 @@ export function lintContent({ ROOT, KIT, content }) {
     const why = !m ? `does not start with "${podcast ? 'Listen' : 'Watch'}: "` : /\?/.test(h) ? 'is a question' : wordsIn(m[1]) > 8 ? `topic of ${wordsIn(m[1])} words (a short topic: 2 to 8)` : wordsIn(m[1]) < 2 ? 'topic under 2 words' : /\.\s*$/.test(h) ? 'ends with a full stop' : '';
     if (why) add('fail', 'CPY-27', `${s.id}: film heading "${h}" ${why}; the form is "${podcast ? 'Listen' : 'Watch'}: <short topic>"`);
   }
+
+  /* SCO-02 (kit 0.3.40; Noy, 29 Dec 2026: the score is final): no text sends the learner to Start over or to a new score */
+  const again = content.screens.filter((s) => /start over in the menu|choose start over|for a new score/i.test(JSON.stringify(s))).map((s) => s.id);
+  if (again.length) add('fail', 'SCO-02', `${again.join(', ')}: the text offers a new score or Start over; the score is final and the menu has no Start over (SCO-02)`);
 
   /* CPY-03: a task screen sets its scene in one context line before the task */
   // (a task: a screen the learner answers or fills in, its tracking; explore screens and the final check excepted)
@@ -291,6 +361,37 @@ export function lintContent({ ROOT, KIT, content }) {
     const src = existsSync(join(ROOT, rel)) ? readFileSync(join(ROOT, rel), 'utf8') : '';
     for (const part of src.split(/^export /m)) { const n = part.match(/^(?:const|function) (\w+)/)?.[1]; if (n && /ghost/i.test(part)) codeWithHand.add(n); }
   }
+  /* INT-23 (kit 0.3.36, 0.3.37): the kit's types say by themselves which try the learner is on (src/scoreline.js); a type of the
+     lesson's own says in the content how many it gives: scoreTries. No sentence of the lesson says it a second time */
+  const quiet = ownScreens.filter((s) => isScored(s) && !s.scoreTries).map((s) => `${s.id} (${s.template})`);
+  if (quiet.length) add('warn', 'INT-23', `${quiet.length} scored screen(s) on the lesson's own types do not say how many tries they give: ${quiet.join(', ')}: give each scoreTries (1, 2, "each" or "first"), and the kit draws "Try 1 of 2"; a type with two calls ctx.secondTry() in its first wrong Check`);
+  const NOT_SHOWN = ['coach', 'sources', 'tracking', 'words', 'note', 'hint', 'alt', 'prompt'];
+  const told = (v) => (typeof v === 'string' ? saysItself(v) : !!v && typeof v === 'object' && Object.entries(v).some(([k, x]) => !NOT_SHOWN.includes(k) && told(x)));
+  const twice = slice.filter((s) => isScored(s) && told(s)).map((s) => s.id);
+  if (twice.length) add('warn', 'INT-23', `the text of ${twice.join(', ')} speaks of the score or the tries: the line at the top right says it (src/scoreline.js); take the sentence out`);
+  /* LAY-21 (kit 0.3.37; Noy, 28 Dec 2026): the general screens are the same in every course. The screen that sends the learner to the
+     class workbook or the home practice is workbookStop / homeStop, never a type of the lesson's own. Found by the lesson's links:
+     in the screen's content ("@links.homework", its address, or link: "homework"), or in the type's own code (links.homework) */
+  const outKeys = Object.entries(content.links || {}).filter(([k, v]) => v && /^(?:workbook|homework|practice)/.test(k));
+  const codeOut = new Set();
+  for (const p of KIT.templates || []) {
+    const src = existsSync(join(ROOT, p)) ? readFileSync(join(ROOT, p), 'utf8') : '';
+    for (const part of src.split(/^export /m)) { const n = part.match(/^(?:const|function) (\w+)/)?.[1]; if (n && outKeys.some(([k]) => new RegExp('links\\??\\.' + k + '\\b').test(part))) codeOut.add(n); }
+  }
+  const sendsOut = (v, key = '') => (typeof v === 'string' ? outKeys.some(([k, url]) => v === '@links.' + k || v === url || (key === 'link' && v === k))
+    : !!v && typeof v === 'object' && Object.entries(v).some(([k, x]) => !['coach', 'sources', 'tracking', 'photo'].includes(k) && sendsOut(x, k)));
+  // (a closing summary that also carries a home link, as END does, is not a hand-off: it only presents and its step is another one)
+  const sums = (s) => s.presentation && !/^(?:Practice|Workbook|Homework)$/.test(s.step?.verb || '');
+  const ownOut = ownScreens.filter((s) => !sums(s) && (codeOut.has(s.template) || sendsOut(s))).map((s) => `${s.id} (${s.template})`);
+  if (ownOut.length) add('warn', 'LAY-21', `${ownOut.length} screen(s) of the lesson's own types send the learner to the class workbook or the home practice: ${ownOut.join(', ')}: use workbookStop / homeStop (LAY-21)`);
+  // several Implementor lessons have ui.buttons.openWorkbook = "Open the home practice": on workbookStop the button would lie
+  const B = content.ui?.buttons || {}, wrongName = B.openWorkbook && B.openWorkbook === B.openHomework ? slice.filter((s) => s.template === 'workbookStop' && !s.openLabel).map((s) => s.id) : [];
+  if (wrongName.length) add('warn', 'LAY-21', `the button on ${wrongName.join(', ')} (workbookStop) says "${B.openWorkbook}": give ui.buttons.openWorkbook its own words, or the screen an openLabel`);
+  /* INT-26 (kit 0.3.37; Noy, 28 Dec 2026, on EAI M5 L4 and L5: a blinking mark around whatever must be clicked) */
+  const endless = endlessGlow(readFileSync(cssPath, 'utf8'));
+  if (endless.length) add('warn', 'INT-26', `${endless.length} endless animation(s) in lesson.css: ${endless.map((x) => `"${x.length > 90 ? x.slice(0, 89) + '…' : x}"`).join(', ')}: the hand shows the press; no endless glow (INT-26)`);
+  /* LAY-21 (kit 0.3.39; Noy, 29 Dec 2026, on EAI M6 L1 and L2: a small V beside the line under the heading, copied from lesson to lesson) */
+  if (/\.w-head-action[^{},]*\[data-done[^{},]*::(?:before|after)/.test(readFileSync(cssPath, 'utf8'))) add('warn', 'LAY-21', 'lesson.css draws a mark beside the line under the heading when a screen is done: no other lesson has it, take it out (LAY-21)');
   const noHand = ownScreens.filter((s) => isInteractive(s) && !s.ghost && !codeWithHand.has(s.template)).map((s) => `${s.id} (${s.template})`);
   if (noHand.length) add('fail', 'INT-08', `${noHand.length} working screen(s) on the lesson's own types have no demo hand: ${noHand.join(', ')}: give each a ghost, or ghost.obvious true where the first move is plain at a glance`);
     const loadedTemplates = new Set([...(KIT.templates || []).map((p) => basename(p).replace(/\.m?js$/, '')), ...files(join(ROOT, 'templates')),

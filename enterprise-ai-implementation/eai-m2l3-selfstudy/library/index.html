@@ -75,7 +75,7 @@
 
   <h2 style="font:800 26px/1.2 var(--wl-font-ui);margin:28px 0 12px">3 · Spotlights: how deep a card goes</h2>
   <div id="spots"></div>
-  <p class="src">Source: EAI-M02-L03 deck, slides 7 to 11 and their notes. The tags in brackets are the deck's own.</p>
+  <p class="src">The words in brackets say what kind of tool each case used.</p>
 </div>
 <script>
 // [department, list title, case, the deck's tag, categories]
@@ -117,17 +117,17 @@ const NOTES = {
   'CS, Ops, Legal & Product': 'Legal is the most data-sensitive function: check the sensitivity tier early.',
 };
 const SPOTS = [
-  { title: 'Sales: the lead-prospecting agent (slide 8)', rows: [
+  { title: 'Sales: the lead-prospecting agent', rows: [
     ['Problem', 'BDRs spend 30 to 50 percent of their week scanning LinkedIn, news sites and directories for leads that match the ICP.'],
     ['Solution', 'An agent monitors defined sources on a schedule, scores matches against an ICP rubric, and alerts the team when a profile crosses the threshold.'],
     ['Stack', 'Claude or GPT-4 for the scoring, n8n or Zapier for the orchestration, the CRM for the alert.'],
     ['ROI', 'About $10K in year one (build plus license); about $16K a year of recovered time. Break-even about month 8. Calibrate to the client.'],
     ['Watch-out', 'The ICP rubric drifts. Build in a monthly retraining loop with the BDR team.']] },
-  { title: 'Finance: authority and tax payment workflows (slide 10)', rows: [
+  { title: 'Finance: authority and tax payment workflows', rows: [
     ['What', 'Automated submission, tracking and reconciliation against tax authority portals.'], ['Effort / value', 'Medium effort. High value in regulated environments.']] },
-  { title: 'Finance: bank reconciliation (slide 10)', rows: [
+  { title: 'Finance: bank reconciliation', rows: [
     ['What', 'Match incoming bank transactions to invoices and payments automatically; surface the exceptions for human review.'], ['Effort / value', 'Medium effort. High value: a standard finance pain.']] },
-  { title: 'HR: policy and guideline RAG bot (slide 10)', rows: [
+  { title: 'HR: policy and guideline RAG bot', rows: [
     ['What', 'A chatbot on top of HR policies, handbooks and guidelines that answers recurring questions with citations.'], ['Effort / value', 'Low to medium effort. High value: HR time back, faster answers.'],
     ['Watch-out', 'Classify the data before launch. Some policies are confidential: tier the bot\'s access by role.']] },
 ];

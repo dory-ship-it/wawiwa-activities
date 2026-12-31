@@ -3,10 +3,10 @@
 // the card that fits you (no right answer; not tracked).
 // Content: cards [{ id, name, photo { src, position }, lines [{ lead, text }], reply }], labels { turn }, keyLine,
 // pick { ask, need, button, kept }, needLabel. Look: lesson.css, m7-tc.
-import { h } from '../src/util.js?v=7f12b552';
-import { glyph } from '../src/icons.js?v=7f12b552';
-import { img } from './phoneViews.js?v=7f12b552';
-import { spot } from './hand.js?v=7f12b552';
+import { h } from '../src/util.js?v=1284f404';
+import { glyph } from '../src/icons.js?v=1284f404';
+import { img } from './phoneViews.js?v=1284f404';
+import { spot } from './hand.js?v=1284f404';
 
 export const turnCards = {
   mount(ctx) {
@@ -45,7 +45,7 @@ export const turnCards = {
       if (all) { refresh(); if (!screen.pick) finish(); else ctx.need(screen.pick.need); } else ctx.need(screen.needLabel || ui.footer.need?.default);
       const x = cards.find((y) => y.c === c); x.paint(true); x.el.querySelector('h2').focus({ preventScroll: true });
     }
-    const g = !ctx.revisit ? ctx.ghost({ type: 'turn', steps: () => [spot(cards[0].el, 0.5, 0.8)] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'turn', steps: () => [spot(cards[0].el, 0.5, 0.8)] }) : null;
     ctx.shell({ name: 'turnCards', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm7-tc', role: 'group', 'aria-labelledby': 'w-instruction', dataset: { interaction: '', n: String(cards.length) } }, cards.map((x) => x.el)), say], feedback: false });
     ctx.zones.setHintVisible?.(false);

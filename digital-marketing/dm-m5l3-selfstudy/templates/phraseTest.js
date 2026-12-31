@@ -4,8 +4,8 @@
 // The phrase stays in this page's memory only: it is never saved, tracked or sent to the coach (CRS-12, no free text stored).
 // Content: labels { phrase, placeholder, kind, sponsored, url, adLine, empty, private, first }, options [{ id, label, feedback }],
 // card { title, rows [{ label, text }] }, keyLine, needLabel. Look: lesson.css, m5-pt.
-import { h } from '../src/util.js?v=a09eeb57';
-import { spot } from './hand.js?v=a09eeb57';
+import { h } from '../src/util.js?v=067b144d';
+import { spot } from './hand.js?v=067b144d';
 
 export const phraseTest = {
   mount(ctx) {
@@ -29,7 +29,7 @@ export const phraseTest = {
       if (!done && !input.value.trim()) { say.textContent = L.first; say.hidden = false; input.focus(); return; }
       pick(screen.options[i], true);
     }));
-    const g = !ctx.revisit ? ctx.ghost({ type: 'phrase', steps: () => [spot(input, 0.6, 0.5, { hold: 700 }), spot(btns[0].parentElement, 0.5, 0.5, { slow: true })] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'phrase', steps: () => [spot(input, 0.6, 0.5, { hold: 700 }), spot(btns[0].parentElement, 0.5, 0.5, { slow: true })] }) : null;
     ctx.shell({ name: 'phraseTest', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm5-pt', dataset: { interaction: '' } },
       h('section', { class: 'm5-pt-form' }, h('label', { for: 'm5-pt-phrase' }, L.phrase), input, h('small', {}, L.private),
         h('p', { class: 'm5-pt-q', id: 'm5-pt-q' }, L.kind), h('div', { class: 'm5-pt-kinds', role: 'group', 'aria-labelledby': 'm5-pt-q' }, btns), say),

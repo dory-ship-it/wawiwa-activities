@@ -2,9 +2,9 @@
 // square that never changes; the learner drags what one customer is worth and its square grows beside it, to scale by area.
 // Content: lead1 { label, value }, customer { label }, slider { label }, worths [{ value, text, who, line, ok }], keyLine, needLabel.
 // Next at the last stop. Look: lesson.css, l8-ws.
-import { h } from '../src/util.js?v=9224b7ed';
-import { stage8, key8, btn8 } from './stage8.js?v=9224b7ed';
-import { slide } from './hand.js?v=9224b7ed';
+import { h } from '../src/util.js?v=94a85a0a';
+import { stage8, key8, btn8 } from './stage8.js?v=94a85a0a';
+import { slide } from './hand.js?v=94a85a0a';
 
 export const worthSlider = {
   mount(ctx) {

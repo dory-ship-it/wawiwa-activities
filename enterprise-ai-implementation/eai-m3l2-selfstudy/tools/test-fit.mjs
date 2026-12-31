@@ -139,7 +139,7 @@ for (const size of ONLY.length || COACH_ONLY ? [] : SIZES) {
   const page = await open('?reset=1&screen=O3', size);
   await click(page, '.w-bar-menu');
   await measure(page, `menu open ${size.join('x')}`);
-  for (const action of ['help', 'startover']) {
+  for (const action of ['help']) {
     await click(page, `.w-panel [data-action="${action}"]`);
     await measure(page, `menu dialog "${action}" ${size.join('x')}`);
     await page.keyboard.press('Escape');

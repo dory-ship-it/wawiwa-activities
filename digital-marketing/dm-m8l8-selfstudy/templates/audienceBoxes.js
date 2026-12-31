@@ -3,9 +3,9 @@
 // (fewer are); who is in, how many, and which box stopped the others are worked out from the boxes, never written by hand. Not scored.
 // Content: boxes [{ name, values }], people [{ img, name, note, has: { box name: value } }], moves [{ id, box, value, add, label }],
 // lines { "size": line, "size,software": line } (by the order of presses), labels, keyLine. Look: lesson.css, l8-ab.
-import { h, reducedMotion } from '../src/util.js?v=9224b7ed';
-import { stage8, key8 } from './stage8.js?v=9224b7ed';
-import { spot } from './hand.js?v=9224b7ed';
+import { h, reducedMotion } from '../src/util.js?v=94a85a0a';
+import { stage8, key8 } from './stage8.js?v=94a85a0a';
+import { spot } from './hand.js?v=94a85a0a';
 
 export const audienceBoxes = {
   mount(ctx) {

@@ -10,10 +10,10 @@
 // meterLabel, progress ("Question {i} of {n}"), rounds [{ ask, audio, options [{ id, label, correct }], reply { correct
 // { text, audio }, wrong { text, audio } }, feedback { correct, wrong }, trackingId }], close { high, low } (her last line,
 // by score: high when at least two are right), nextQuestion.
-import { h, reducedMotion } from '../src/util.js?v=523ede43';
-import { glyph } from '../src/icons.js?v=523ede43';
-import { layout, arrowNav } from '../src/templates/stage.js?v=523ede43';
-import { checkButton } from '../src/templates/decision.js?v=523ede43';
+import { h, reducedMotion } from '../src/util.js?v=69cce039';
+import { glyph } from '../src/icons.js?v=69cce039';
+import { layout, arrowNav } from '../src/templates/stage.js?v=69cce039';
+import { checkButton } from '../src/templates/decision.js?v=69cce039';
 
 export const cfoRoom = {
   scene: () => 'focus',
@@ -54,14 +54,16 @@ export const cfoRoom = {
     const prog = h('p', { class: 'm-cr-prog' });
     const askLine = h('p', { class: 'm-cr-ask' });
     const opts = h('div', { class: 'm-cr-opts', role: 'radiogroup', 'aria-labelledby': 'w-instruction' });
-    const nextQ = h('button', { class: 'm-rt-next m-cr-nextq', type: 'button', hidden: true, dataset: { action: 'nextRound' } }, screen.nextQuestion || ui.buttons.nextQuestion || 'Next question');
+    // Next question stands inside the feedback, at the card's foot (one feedback look for all, 30 Dec 2026)
+    const nextQ = () => ({ id: 'nextRound', label: screen.nextQuestion || ui.buttons.nextQuestion || 'Next question', onClick: () => { i += 1; if (ctx.revisit) replay(true); else showRound(true, true); } });
+    const nextBtn = () => zones.band.querySelector('[data-action="nextRound"]');
     const check = checkButton(ui, ui.buttons.check, () => commit(), ui.checkWhy?.one);
     // kit 0.3.5 frame (13 Dec 2026): one light panel (the head, the answers, Check, the feedback card at its foot) with the
-    // room beside it as the aside; Sarah's question line sits above the h1 in the panel's head
+    // room beside it as the aside; Sarah's question line sits under the h1 in the panel's head
     const sh = ctx.shell({ name: 'cfoRoom', panel: 'light', aside: room, feedback: true,
-      head: { context: screen.context || null },
-      body: [h('div', { class: 'm-cr-top' }, prog, meter, meterSr), opts, h('div', { class: 'm-cr-actions' }, check, nextQ)] });
-    sh.head.querySelector('.w-head-text').insertBefore(askLine, zones.instruction);
+      head: {},
+      body: [h('div', { class: 'm-cr-top' }, prog, meter, meterSr), opts, h('div', { class: 'm-cr-actions' }, check)] });
+    sh.head.querySelector('.w-head-text').insertBefore(askLine, zones.instruction.nextSibling);
     sh.panel.classList.add('m-cr-panel');
     zones.setHintVisible(false);
 
@@ -79,7 +81,7 @@ export const cfoRoom = {
       });
       opts.replaceChildren(...btns);
       arrowNav(opts, { selector: '.m-cr-opt' });
-      check.hidden = false; nextQ.hidden = true;
+      check.hidden = false;
       zones.setFeedback({ state: 'hint', text: screen.hint });
       askLine.textContent = screen.askPrefix ? screen.askPrefix + ' ' + r.ask : r.ask;
       say(r.ask, r.audio, autoplay);
@@ -95,14 +97,14 @@ export const cfoRoom = {
     function settle(live) {
       const r = R[i], right = !!r.options[pick].correct;
       answered = true; results.push(right);
-      btns.forEach((b, k) => { b.disabled = true; if (r.options[k].correct) b.dataset.state = 'correct'; else if (k === pick) b.dataset.state = 'wrong'; });
+      btns.forEach((b, k) => { b.disabled = true; const t = (x) => b.append(h('small', { class: 'm-rt-tag' }, x)); if (r.options[k].correct) { b.dataset.state = 'correct'; t(ui.answerTags?.right || 'Right answer'); } else if (k === pick) { b.dataset.state = 'wrong'; t(ui.answerTags?.yours || 'Your answer'); } });
       lights[i].dataset.state = right ? 'up' : 'down';
       meterSr.textContent = `${screen.meterLabel}: ${results.filter(Boolean).length} / ${R.length}`;
-      zones.setFeedback({ state: right ? 'correct' : 'wrong', text: right ? r.feedback.correct : r.feedback.wrong });
+      zones.setFeedback({ state: right ? 'correct' : 'wrong', ...(right ? {} : { verdict: ui.feedback.revealed }), text: right ? r.feedback.correct : r.feedback.wrong, actions: i < R.length - 1 ? [nextQ()] : [] });
       const rep = right ? r.reply.correct : r.reply.wrong;
       say(rep.text, rep.audio, true);
       check.hidden = true; paint();
-      if (i < R.length - 1) { nextQ.hidden = false; if (live) nextQ.focus({ preventScroll: true }); }
+      if (i < R.length - 1) { if (live) nextBtn()?.focus({ preventScroll: true }); }
       else finish(live);
     }
     function replay(focus) {
@@ -110,9 +112,8 @@ export const cfoRoom = {
       const r = R[i], k = r.options.findIndex((o) => o.id === ctx.firstAnswer?.(r.trackingId)?.response);
       pick = k >= 0 ? k : r.options.findIndex((o) => o.correct);
       settle(false);
-      if (focus) { if (nextQ.hidden) ctx.unlockNext({ focus: true }); else nextQ.focus({ preventScroll: true }); }
+      if (focus) { if (nextBtn()) nextBtn().focus({ preventScroll: true }); else ctx.unlockNext({ focus: true }); }
     }
-    nextQ.addEventListener('click', () => { i += 1; if (ctx.revisit) replay(true); else showRound(true, true); });
     function finish(focus) {
       const good = results.filter(Boolean).length >= 2;
       const c = good ? screen.close.high : screen.close.low;

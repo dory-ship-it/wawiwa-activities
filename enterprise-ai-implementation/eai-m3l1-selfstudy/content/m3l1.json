@@ -62,7 +62,8 @@
   },
   "lmsReport": {
    "skip": []
-  }
+  },
+  "ownTypesSeen": "Noy, 24 Dec 2026"
  },
  "ui": {
   "score": {
@@ -98,7 +99,7 @@
    "finishCheck": "Finish the check",
    "nextAnswer": "Next answer",
    "retake": "Retake now",
-   "backToCheck": "Back to the check",
+   "backToCheck": "Back to my result",
    "openHomework": "Open the home practice",
    "nextRound": "Next round",
    "nextStage": "Show the next stage",
@@ -156,6 +157,7 @@
    "next": "Next",
    "locked": {
     "single": "Next, locked until you check your answer",
+    "revealGame": "Next, locked until you open every piece",
     "sortDeck": "Next, locked until every card is placed",
     "video": "Next, locked until the video ends and every stop is answered",
     "openWorkbook": "Next, locked until you open the workbook",
@@ -577,7 +579,7 @@
     "store": "M3L1_OPEN"
    }
   ],
-  "saveNote": "Your card is saved through the lesson. At the end you open it as one page, the start of your homework."
+  "saveNote": "Your card is saved through the lesson. At the end you open it as one page, the start of your home practice."
  },
  "cardFile": {
   "fileName": "readiness-document-part-a.doc",
@@ -682,7 +684,7 @@
   {
    "id": "ch2",
    "n": 1,
-   "title": "Reachable, not allowed",
+   "title": "Access is not permission",
    "photo": {
     "src": "assets/img/ch1-shield.jpg",
     "position": "40% 50%",
@@ -702,7 +704,7 @@
   {
    "id": "ch3",
    "n": 2,
-   "title": "Every arrow",
+   "title": "Follow the data",
    "photo": {
     "src": "assets/img/ch2-typing-question.jpg",
     "position": "62% 50%",
@@ -724,7 +726,7 @@
   {
    "id": "ch4",
    "n": 3,
-   "title": "Four levels",
+   "title": "Four levels of sensitive data",
    "photo": {
     "src": "assets/img/ch3-levels.jpg",
     "position": "40% 45%",
@@ -788,7 +790,7 @@
   {
    "id": "ch7",
    "n": 6,
-   "title": "The HR case",
+   "title": "One full example",
    "photo": {
     "src": "assets/img/ch7-hr-demo.jpg",
     "position": "55% 45%",
@@ -809,7 +811,7 @@
   {
    "id": "ch8",
    "n": 7,
-   "title": "Hand it in",
+   "title": "Your data card",
    "photo": {
     "src": "assets/img/ch8-gate.jpg",
     "position": "60% 50%",
@@ -880,15 +882,9 @@
     "tip": "Open the next lesson to see where this one leads."
    },
    "hint": "Open the next lesson to see where this one leads.",
-   "eyebrow": "Where you are",
-   "instruction": "The stop before the build",
-   "line": "Module 3 has two lessons, both self-study: a stop to check, before the build.",
+   "instruction": "Today you check that your data is safe to use",
+   "line": "Module 3 has two lessons, and both come before the build.",
    "cue": false,
-   "ghost": {
-    "type": "tabs",
-    "target": "l2",
-    "delay": 1200
-   },
    "ground": {
     "kind": "dots"
    },
@@ -904,7 +900,7 @@
      "status": "today",
      "open": true,
      "format": "Self-study",
-     "text": "Today: is your case safe enough to build?"
+     "text": "Is your case safe enough to build?"
     },
     {
      "id": "l2",
@@ -912,7 +908,7 @@
      "kicker": "Prompt security",
      "status": "next",
      "format": "Self-study",
-     "text": "Next: prompt safety, injection and guardrails. Then the build, in Module 4."
+     "text": "Prompt safety, injection and guardrails. Then the build, in Module 4."
     }
    ],
    "tracking": [],
@@ -933,61 +929,31 @@
    "presentation": true,
    "coach": {
     "kind": "idea",
-    "tip": "Watch what goes in and what comes out. Then answer the question below."
+    "tip": "Read what today gives you. The question below is only for you: you can skip it."
    },
-   "hint": "Watch what goes in and what comes out. Then answer the question below.",
-   "instruction": "What you bring, what you leave with",
-   "bring": {
-    "title": "You bring",
-    "items": [
-     {
-      "label": "Your Canvas",
-      "tag": "Module 1"
-     },
-     {
-      "label": "Sources, owners, sensitivity",
-      "tag": "M1 L4",
-      "lit": true
-     },
-     {
-      "label": "AI architecture",
-      "tag": "M1 L5"
-     },
-     {
-      "label": "Stakeholders",
-      "tag": "Module 2"
-     }
-    ]
-   },
+   "hint": "Read what today gives you. The question below is only for you: you can skip it.",
+   "instruction": "By the end of today you can",
    "gate": {
     "reachable": "Reachable",
     "permitted": "Permitted"
    },
    "leave": {
-    "title": "You leave with: Part A",
+    "title": "You leave with Part A",
     "items": [
      {
-      "label": "Classification",
-      "tag": "Tool 1"
+      "label": "Classification"
      },
      {
-      "label": "Who approves",
-      "tag": "Tool 2"
+      "label": "Who approves"
      },
      {
-      "label": "Controls",
-      "tag": "Tool 3"
-     },
-     {
-      "label": "Part B",
-      "tag": "next lesson",
-      "dim": true
+      "label": "Controls"
      }
     ]
    },
    "question": {
     "trackingId": "M3L1_O3_1",
-    "text": "Does your process touch more sensitive data than you thought?",
+    "text": "Optional: does your process touch more sensitive data than you thought?",
     "options": [
      {
       "id": "a",
@@ -1027,15 +993,27 @@
     "M3 L1 deck slides 3 and 4 (Module 1 and 2 deliverables; slide 4 question to the room)",
     "Slides 39, 41, 44 (Part A, the gate, the three tools), slide 42 (Part B next)",
     "M1 L4 process frame fields 5 and 6 (sources, owners, sensitivity)",
-    "Noy approved the simpler sketch, 13 Dec 2026 (planning/sketches/sketch-opening.html)"
-   ]
+    "Noy approved the simpler sketch, 13 Dec 2026 (planning/sketches/sketch-opening.html)",
+    "Uniformity round, 30 Dec 2026: the goals from the lesson's own screens (A2, B1 to B3, D1 to D4, G1, G2, F1 to F4, G3 to G5); Noy: a good drawn object stays, the goals go into it"
+   ],
+   "goals": [
+    "Tell reachable data from permitted data.",
+    "Give every source one of four levels.",
+    "Keep sensitive data out of public AI tools.",
+    "Name who must approve your data.",
+    "Check your case against ten controls."
+   ],
+   "words": {
+    "max": 66,
+    "why": "The goals of the day stand beside the drawn gate Noy likes (30 Dec 2026), and its optional question stays for the reports"
+   }
   },
   {
    "id": "O4",
    "chapter": "ch1",
    "template": "keyParts",
    "step": {
-    "verb": "Learn",
+    "verb": "Read",
     "icon": "learn"
    },
    "presentation": true,
@@ -1044,7 +1022,6 @@
     "tip": "The case you mapped in Module 1. Today it gets a security check."
    },
    "hint": "The case you mapped in Module 1. Today it gets a security check.",
-   "label": "The HR case",
    "instruction": "The HR case from Module 1",
    "parts": [
     {
@@ -1094,7 +1071,8 @@
     "icon": "write"
    },
    "styles": [
-    "wide-field"
+    "wide-field",
+    "case-line"
    ],
    "coach": {
     "kind": "own",
@@ -1149,7 +1127,10 @@
     "M3 L1 deck slide 3 (\"Please take out your Canvas... You will use it throughout this lesson.\")",
     "Slide 4 (Module 2 deliverables)",
     "Slide 39 part 1 (case reminder)"
-   ]
+   ],
+   "ghost": {
+    "obvious": true
+   }
   },
   {
    "id": "W1",
@@ -1165,8 +1146,7 @@
     "tip": "Being able to open a file is one thing. Being allowed to use it is another."
    },
    "hint": "Being able to open a file is one thing. Being allowed to use it is another.",
-   "instruction": "Reachable, not allowed",
-   "label": "Zero Trust",
+   "instruction": "Access is not permission",
    "number": "2",
    "lead": "Being able to reach data is not the same as being allowed to use it.",
    "points": [
@@ -1204,9 +1184,6 @@
    },
    "hint": "Any answer is fine.",
    "instruction": "Have you ever pasted something from your case into a public AI tool without thinking twice?",
-   "panel": {
-    "title": "Be honest"
-   },
    "options": [
     {
      "id": "a",
@@ -1258,7 +1235,8 @@
    ],
    "sources": [
     "Lesson plan, slide 1 notes (the opening question to the room)"
-   ]
+   ],
+   "panel": {}
   },
   {
    "id": "A2",
@@ -1273,8 +1251,8 @@
     "tip": "Move the light over the drive. Everything it touches, the assistant can reach."
    },
    "hint": "Move the light over the drive. Everything it touches, the assistant can reach.",
-   "instruction": "What can the assistant reach?",
-   "context": "The HR case.",
+   "instruction": "What can the HR assistant reach?",
+   "context": "Light every file.",
    "driveLabel": "The HR company's shared drive. Use the arrow keys, or Tab to each file.",
    "radius": 150,
    "labels": {
@@ -1346,7 +1324,11 @@
     "M3 L1 deck slide 5 and its note (\"Reachable is not the same as permitted. Accessibility is a technical fact; permission is an organizational decision.\")",
     "The files: the deck's own HR sources (slide 7: user input, internal documents, customer/employee data; slide 33: leave policy, pension policy, general employee question, specific employee record, published FAQ; lesson plan section 8: the chat log)",
     "Published FAQ = Public (slide 33): the only one permitted"
-   ]
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   }
   },
   {
    "id": "A3",
@@ -1429,8 +1411,7 @@
     "tip": "The question someone types and the answer the model gives are data too."
    },
    "hint": "The question someone types and the answer the model gives are data too.",
-   "instruction": "Every arrow",
-   "label": "Your architecture",
+   "instruction": "Follow the data",
    "number": "3",
    "lead": "The question you type and the answer you get are data too.",
    "points": [
@@ -1620,7 +1601,10 @@
     "M3 L1 deck slide 8 (the four arrows and their questions) and its note (use the HR assistant: the retrieval step pulls HR policy docs; the answer step: where is it logged?)",
     "Slide 7 (five data types: user input, internal documents, process data, customer/employee data, model output)",
     "Noy approved the hoops sketch, 13 Dec 2026 (progress moved to the top right)"
-   ]
+   ],
+   "ghost": {
+    "obvious": true
+   }
   },
   {
    "id": "B2",
@@ -1714,7 +1698,10 @@
    "sources": [
     "M3 L1 deck slide 8 (the four arrows) and slide 37 step 01 (data-source inventory)",
     "Class practice task 01"
-   ]
+   ],
+   "ghost": {
+    "obvious": true
+   }
   },
   {
    "id": "B3",
@@ -1736,7 +1723,6 @@
    },
    "hint": "Open all six. Notice which ones are about the request, and which about the damage.",
    "instruction": "Six Zero Trust principles",
-   "context": "Never trust a request because it comes from inside. Verify identity, purpose and context every time.",
    "ghost": {
     "type": "open"
    },
@@ -1811,7 +1797,8 @@
     "M3 L1 deck slide 9 (the founding idea; NIST SP 800-207 as a mindset)",
     "Slide 10 (six principles) and its note (anchor on #4 and #6)",
     "FACTS: principle 6 follows the deck (\"Assume breach\"), not the plan"
-   ]
+   ],
+   "lead": "Never trust a request because it comes from inside. Verify identity, purpose and context every time."
   },
   {
    "id": "B4",
@@ -1886,7 +1873,10 @@
     "M3 L1 deck slide 10 (six principles) and its note (anchor on #4: \"not 'he is from HR, so he is allowed', but 'what does this task need?'\")",
     "Was B3's question (Noy, 14 Dec 2026: the question on the tiles did not look like the template; the last tile moved on before it could be read)"
    ],
-   "taughtBy": "B3"
+   "taughtBy": "B3",
+   "styles": [
+    "case-line"
+   ]
   },
   {
    "id": "W3",
@@ -1902,8 +1892,7 @@
     "tip": "One level for every source of your case, and one sentence of why."
    },
    "hint": "One level for every source of your case, and one sentence of why.",
-   "instruction": "Four levels",
-   "label": "Practical tool 1",
+   "instruction": "Four levels of sensitive data",
    "number": "4",
    "lead": "One level for every source, and one sentence of why.",
    "points": [
@@ -1941,8 +1930,7 @@
    },
    "hint": "Open each door. Watch the line under it: the heavier the door, the more people must sign.",
    "instruction": "Four levels: what does it take to pass?",
-   "context": "Most of the HR case sits behind door 2.",
-   "lead": "Open each door. Heavier doors need more signatures.",
+   "lead": "Open each door. Heavier doors need more signatures. Most of the HR case sits behind door 2.",
    "labels": {
     "tool": "Public AI tool?",
     "controls": "Controls",
@@ -2015,7 +2003,11 @@
     "Slide 13: \"This is where most of the HR case sits\" (Internal)",
     "Slide 15: \"If your case needs it, that is itself an escalation signal\"",
     "Noy approved the doors sketch, 13 Dec 2026 (planning/sketches/sketch-doors.html)"
-   ]
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   }
   },
   {
    "id": "D2",
@@ -2177,14 +2169,17 @@
    "sources": [
     "The Archive (eai-m3l1-archive-game, course game for this lesson, CRS-08): 8 documents onto the four levels of slide 16",
     "Board C9, Noy approved placing it in the lesson (13 Dec 2026)"
-   ]
+   ],
+   "ghost": {
+    "obvious": true
+   }
   },
   {
    "id": "G1",
    "chapter": "ch4",
    "template": "keyColumns",
    "step": {
-    "verb": "Learn",
+    "verb": "Read",
     "icon": "learn"
    },
    "styles": [
@@ -2289,8 +2284,7 @@
    },
    "hint": "Read each line as if you were about to paste it. Which ones must not go in?",
    "instruction": "Flag what must not go in",
-   "lead": "Someone in HR is about to paste this into a public AI tool. Four lines must not go in: click each one.",
-   "context": "In Module 2 an AI scanned your notes. Now you do the scanning.",
+   "lead": "Someone in HR is about to paste this into a public AI tool. Click the four lines that must not go in.",
    "layout": "flags",
    "dragHelp": "helpFields",
    "flagLabel": "Stop",
@@ -2411,7 +2405,7 @@
    },
    "hint": "Start from field 5 of your Module 1 process frame. One level per source, and one reason.",
    "instruction": "Give each of your sources a level",
-   "intro": "Your sources from Every arrow: a level, why, and may it go into a public AI tool?",
+   "intro": "Your sources from chapter 3: a level, why, and may it go into a public AI tool?",
    "fill": [
     {
      "row": "levels",
@@ -2457,7 +2451,10 @@
    "sources": [
     "M3 L1 deck slide 37 step 02 (a level and one sentence of reasoning per source); class practice task 02",
     "M1 L4 process frame field 5 (sources, owner, sensitivity)"
-   ]
+   ],
+   "ghost": {
+    "obvious": true
+   }
   },
   {
    "id": "W4",
@@ -2745,14 +2742,17 @@
     "M3 L1 deck slide 18 (Controller: sets purposes and means, usually the organization; Processor: processes on its behalf, often the AI vendor) and its note (Controller vs Processor is the one distinction worth landing)",
     "Slide 23 (the data owner)"
    ],
-   "taughtBy": "E1"
+   "taughtBy": "E1",
+   "styles": [
+    "case-line"
+   ]
   },
   {
    "id": "E3",
    "chapter": "ch5",
    "template": "keyNote",
    "step": {
-    "verb": "Learn",
+    "verb": "Read",
     "icon": "learn"
    },
    "presentation": true,
@@ -2761,7 +2761,6 @@
     "tip": "Your job is to recognize when, and to whom, a question goes. Not to answer it."
    },
    "hint": "Your job is to recognize when, and to whom, a question goes. Not to answer it.",
-   "label": "Key idea",
    "instruction": "This lesson is not legal advice",
    "keyLine": "You learn to recognize when, and to whom, a question must be escalated.",
    "line": "Decisions are approved with your organization's stakeholders. Later: the NIST AI RMF.",
@@ -2796,7 +2795,6 @@
    },
    "hint": "Not \"is it worth it?\" but \"who must approve it?\".",
    "instruction": "Who approves",
-   "label": "Practical tool 2",
    "number": "6",
    "lead": "Not \"is it worth it?\" but \"who must approve that this data is used at all?\"",
    "points": [
@@ -2834,7 +2832,6 @@
    },
    "hint": "Open each role. Watch the line \"must not decide alone\": that is why you need more than one signature.",
    "instruction": "Who must approve your data?",
-   "context": "Practical tool 2",
    "lead": "Click each role around your data.",
    "core": "Your data",
    "labels": {
@@ -2957,7 +2954,11 @@
     "Slides 23 to 27 (process owner vs data owner; IT; InfoSec/CISO; Privacy/DPO; Legal; Procurement: cares about, ask, must not decide alone, the HR link)",
     "Slide 28 (situational: HR, Customer Service, Finance, Senior management; \"this completes the eleven-role map\")",
     "Noy approved the sketch, 14 Dec 2026"
-   ]
+   ],
+   "ghost": {
+    "type": "open",
+    "auto": true
+   }
   },
   {
    "id": "F2",
@@ -2978,8 +2979,7 @@
    "stage": {
     "top": {
      "kind": "line",
-     "eyebrow": "The HR manager, the day after the interview",
-     "text": "\"I own this process. Go ahead and connect the employee records.\"",
+     "text": "The HR manager, after the interview: \"I own this process. Go ahead and connect the employee records.\"",
      "highlight": "connect the employee records"
     },
     "bottom": {
@@ -3033,7 +3033,10 @@
     "Slide 24 (IT must not decide alone)",
     "Board C15: the HR manager's line is an addition Noy approved (12 Dec 2026)"
    ],
-   "taughtBy": "W5"
+   "taughtBy": "W5",
+   "styles": [
+    "case-line"
+   ]
   },
   {
    "id": "F3",
@@ -3206,7 +3209,10 @@
    ],
    "sources": [
     "M3 L1 deck slide 37 step 03 (stakeholders: whom to consult and the concrete question); step 02 (a data owner, not just a process owner)"
-   ]
+   ],
+   "ghost": {
+    "obvious": true
+   }
   },
   {
    "id": "W6",
@@ -3222,7 +3228,7 @@
     "tip": "Watch the whole path once on the HR case, then take it to your own."
    },
    "hint": "Watch the whole path once on the HR case, then take it to your own.",
-   "instruction": "The HR case",
+   "instruction": "One full example",
    "number": "7",
    "lead": "From the Canvas to data readiness, step by step.",
    "points": [
@@ -3383,7 +3389,8 @@
    "template": "decision",
    "variant": "selfcheck",
    "styles": [
-    "quiet-check"
+    "quiet-check",
+    "case-line"
    ],
    "step": {
     "verb": "Review",
@@ -3701,7 +3708,10 @@
     "M3 L1 deck slide 37 step 04 (at least five control items, in place vs open)",
     "Slide 39 part 6 (at least three open questions)",
     "Slide 35 (\"No need to reinvent: identify what already exists, and document it\")"
-   ]
+   ],
+   "ghost": {
+    "obvious": true
+   }
   },
   {
    "id": "W7",
@@ -3717,7 +3727,7 @@
     "tip": "Check your card, file it, and take it home."
    },
    "hint": "Check your card, file it, and take it home.",
-   "instruction": "Hand it in",
+   "instruction": "Your data card",
    "number": "8",
    "lead": "Three tools, one gate.",
    "points": [
@@ -3782,7 +3792,7 @@
     },
     "folder": "Readiness",
     "title": "Your readiness card is ready",
-    "line": "Download it: your homework continues in this Word file.",
+    "line": "Download it: your home practice continues in this Word file.",
     "button": "Download my card",
     "open": "Download again",
     "done": "Downloaded. Find it in your downloads folder.",
@@ -3805,7 +3815,10 @@
     "M3 L1 deck slide 39 part 6 (at least three open questions)",
     "Slide 40 (NO real identifying data, a graded item)",
     "Slide 35 (open questions on the HR case)"
-   ]
+   ],
+   "ghost": {
+    "obvious": true
+   }
   },
   {
    "id": "H1",
@@ -3861,7 +3874,7 @@
      }
     }
    ],
-   "fixLine": "Each Not yet: fix it in your Word file.",
+   "fixLine": "Each Not yet: fix it in the Word file you downloaded.",
    "advance": "after-all-answered",
    "ground": {
     "kind": "darkblur"
@@ -3914,14 +3927,13 @@
    "presentation": true,
    "coach": {
     "kind": "idea",
-    "tip": "Your answers from the lesson are already in the file."
+    "tip": "Your answers from the lesson are already in the Word file you downloaded."
    },
-   "hint": "Your answers from the lesson are already in the file.",
-   "eyebrow": "Homework",
+   "hint": "Your answers from the lesson are already in the Word file you downloaded.",
    "instruction": "Finish your Readiness Document",
    "steps": [
     {
-     "text": "Download your card."
+     "text": "Open the card you downloaded."
     },
     {
      "text": "Complete the six parts."
@@ -3933,7 +3945,7 @@
      "text": "Hand it in on the course site."
     }
    ],
-   "button": "Download my card",
+   "button": "Download it again",
    "done": "Downloaded. Find it in your downloads folder.",
    "image": {
     "src": "assets/img/h3-word-file.png",
@@ -4321,7 +4333,6 @@
    "hint": "Take it home, and run it on your own case today.",
    "instruction": "Lesson complete",
    "accent": "complete",
-   "sub": "Three tools: classify, map who approves, set controls. Take them home, and run them on your own case today.",
    "passed": {
     "chip": "Passed"
    },
@@ -4330,7 +4341,6 @@
    },
    "advance": "none",
    "tracking": [],
-   "next": "Your homework: the Readiness Document, Part A, from your card.",
    "photo": {
     "src": "assets/img/o1-course-cover.jpg",
     "position": "70% 40%",

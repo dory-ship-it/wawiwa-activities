@@ -3,6 +3,7 @@
 // (eai-m1l4-selfstudy-kit). Styles: src/dm.css. All text comes from content/m2l2.json.
 //   bring          (O3)  slide 3's table: "What you bring" | "What it becomes today". The right cell of each
 //                        row is hidden until the row is clicked; Next after all three.
+//                  (kit 0.3.37: workbookStop is for every course, its look in src/base.css; openLabel: the button's own words)
 //   workbookStop   (WB0 to WB3) the same panel every time: the workbook picture, the heading, one line naming
 //                        what to fill, "Open the workbook" (new tab). Next after the button was pressed
 //                        (honour system: the lesson cannot see the workbook).
@@ -19,9 +20,9 @@
 // Shared parts: keyLine() (one sentence of the trainer's, in the quote style: a turquoise rule and larger
 // type; at most one per screen) and boardEl() (the four components).
 // Nothing here is graded or sent to the LMS: answers live in the screen's flags (suspend data) only.
-import { h, fmt, resolveLink, reducedMotion } from '../util.js?v=9dac9cf2';
-import { glyph, icon } from '../icons.js?v=9dac9cf2';
-import { layout, sheet, picture, arrowNav, head, frame, placedSide } from './stage.js?v=9dac9cf2';
+import { h, fmt, resolveLink, reducedMotion } from '../util.js?v=afa95082';
+import { glyph, icon } from '../icons.js?v=afa95082';
+import { layout, sheet, picture, arrowNav, head, frame, placedSide } from './stage.js?v=afa95082';
 
 /* ---------- shared parts ---------- */
 // fill(el, ...children): replaceChildren without the empty ones (replaceChildren(null) would print "null")
@@ -129,7 +130,7 @@ export const workbookStop = {
     // there as a small button, with its own short line, for a learner whose tab is closed.
     const back = !!screen.presentation;
     const open = h('a', { class: back ? 'w-btn w-btn-ghost d-wb-open d-wb-open-s' : 'w-btn w-btn-primary d-wb-open', href: resolveLink(content, screen.handoff.href), target: '_blank', rel: screen.handoff.rel, dataset: { action: 'open' } },
-      h('span', {}, ui.buttons.openWorkbook), icon('external-link', { size: back ? 17 : 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')'));
+      h('span', {}, screen.openLabel || ui.buttons.openWorkbook), icon('external-link', { size: back ? 17 : 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')'));
     layout(ctx, 'focus', sheet('focus wb',
       h('div', { class: 'd-wb-grid', dataset: { interaction: '' } },
         h('figure', { class: 'd-wb-shot' }, picture(screen.image, 'd-wb-img')),

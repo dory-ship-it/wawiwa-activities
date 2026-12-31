@@ -8,10 +8,10 @@
 // player (the large Play disc on the picture, then the bar under it: play / pause, time, seek, speed, sound, full
 // screen), the same classes and speeds as the films (src/templates/video.js, src/speeds.js). No captions: it is silent.
 // Content: eyebrow, lead, steps [text], video { src, poster, label, alt, duration }, open { label, href }, delay (ms).
-import { h, fmt, reducedMotion } from '../src/util.js?v=787663c7';
-import { glyph, icon } from '../src/icons.js?v=787663c7';
-import { layout, focusHead } from '../src/templates/stage.js?v=787663c7';
-import { SPEEDS, readRate, keepRate } from '../src/speeds.js?v=787663c7';
+import { h, fmt, reducedMotion } from '../src/util.js?v=d1a32f82';
+import { glyph, icon } from '../src/icons.js?v=d1a32f82';
+import { layout, focusHead } from '../src/templates/stage.js?v=d1a32f82';
+import { SPEEDS, readRate, keepRate } from '../src/speeds.js?v=d1a32f82';
 
 const mmss = (t) => { const s = Math.max(0, Math.floor(t || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
@@ -102,7 +102,7 @@ export const guide = {
     const v = screen.video;
     const p = player(ctx, v);
     const right = later(h('figure', { class: 'm-lib-right' }, h('figcaption', {}, v.label), p.el, open), delay);
-    layout(ctx, 'libguide', h('div', { class: 'm-lib-left' }, focusHead(screen.eyebrow, 'overview', zones.instruction), lead, steps), right);
+    layout(ctx, 'libguide', h('div', { class: 'm-lib-left' }, focusHead('', 'overview', zones.instruction), lead, steps), right);
     zones.setHintVisible(false);
     return { unmount() { p.stop(); } };
   },

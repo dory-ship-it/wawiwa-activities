@@ -16,7 +16,7 @@
      muted accents stand for the deck's green, amber and purple (a card's top strip: 3:1 on white, checked) */
   --wl-acc-green: #3F7D5C;
   --wl-acc-amber: #255777; /* kit 0.3.43: no yellow in lessons; the name stays for the contents that use it */
-  --wl-acc-purple: #6A5599;
+  --wl-acc-purple: #636363; /* kit 0.3.48: brand colours only; the name stays for the contents that use it */
 }
 
 /* ---------- shared: the head, the key line, the band ---------- */
@@ -1116,13 +1116,13 @@
 .w-hl-after { margin: 12px 0 0; padding: 2px 0 2px 14px; border-left: 4px solid var(--wl-turquoise); font: 700 17px/1.4 var(--wl-font-ui); color: var(--wl-ink); }
 .w-hl-after[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .w-hl-s[data-mark] { transition: none; } .w-hl-pen:hover .w-hl-svg { transform: none; } .w-hl-s[data-flash], .w-hl-s[data-pulse] { animation: none; } }
-/* the marker tints, by place (data-tone): the course's colours, light under ink text; the solid stroke in the colour itself */
-.w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 200, 222, 236; --mks: rgb(37, 87, 119); }
-.w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 150, 210, 204; --mks: rgb(46, 118, 124); }
-.w-hl [data-tone="3"], .w-hl-hand[data-tone="3"] { --mk: 206, 211, 220; --mks: rgb(84, 98, 118); }
-.w-hl [data-tone="4"], .w-hl-hand[data-tone="4"] { --mk: 138, 190, 222; --mks: rgb(24, 82, 128); }
-.w-hl [data-tone="5"], .w-hl-hand[data-tone="5"] { --mk: 196, 230, 214; --mks: rgb(56, 118, 88); }
-.w-hl [data-tone="6"], .w-hl-hand[data-tone="6"] { --mk: 222, 217, 205; --mks: rgb(108, 98, 82); }
+/* the marker tints, by place (data-tone): the course's colours, light under ink text; the solid stroke in the colour itself (kit 0.3.47, Noy: a marker may be yellow) */
+.w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 132, 203, 196; --mks: rgb(62, 134, 143); }
+.w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 242, 203, 112; --mks: rgb(176, 122, 30); }
+.w-hl [data-tone="3"], .w-hl-hand[data-tone="3"] { --mk: 196, 182, 232; --mks: rgb(106, 85, 153); }
+.w-hl [data-tone="4"], .w-hl-hand[data-tone="4"] { --mk: 156, 194, 226; --mks: rgb(37, 87, 119); }
+.w-hl [data-tone="5"], .w-hl-hand[data-tone="5"] { --mk: 160, 208, 178; --mks: rgb(63, 125, 92); }
+.w-hl [data-tone="6"], .w-hl-hand[data-tone="6"] { --mk: 216, 208, 192; --mks: rgb(120, 110, 95); }
 
 /* ---- spotCard ---- */
 /* the cards centred between the heading and the nav row; the feedback's place kept under them, so nothing jumps */

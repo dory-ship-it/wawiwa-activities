@@ -25,10 +25,10 @@
 .w-main:has(.u) .w-head-action.w-head-action { position: relative; max-width: none; padding-left: 0; font: 700 22px/1.3 var(--wl-font-ui); color: var(--wl-ink); white-space: nowrap; }
 .w-stage:is([data-ground="darkblur"], [data-ground="full"]) .w-main:has(.u):is([data-frame]) > .w-head :is(.w-head-action, .w-instruction) { color: var(--wl-white); }
 .u:focus { outline: 0; }
-.u-res { display: flex; align-items: center; justify-content: space-between; gap: 20px; box-sizing: border-box; min-height: 56px; margin-top: 16px; padding: 5px 6px 5px 20px; border-radius: 10px; border-left: 7px solid var(--wl-teal); background: var(--wl-white); box-shadow: var(--u-shadow); color: var(--wl-ink); font: 600 19px/1.3 var(--wl-font-ui); } .u-res[data-on="false"] { visibility: hidden; }
+.u-res { display: flex; align-items: center; gap: 13px; box-sizing: border-box; min-height: 56px; margin-top: 16px; padding: 5px 6px 5px 14px; border-radius: 16px; background: var(--wl-neutral-bg); color: var(--wl-ink); font: 500 18px/1.35 var(--wl-font-ui); } .u-res[data-on="false"] { visibility: hidden; } .u-res p { flex: 1 1 auto; } .u-res p b { font-weight: 800; } .u-res-i { flex: none; display: grid; color: var(--wl-grey-ink); }
 .u-res[data-k="count"] { min-height: 0; margin-top: 12px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--wl-text-2); font: 500 16px/1.3 var(--wl-font-ui); }
 .w-main:has(.u) .w-head-action.u-quiet { font-weight: 400; }
-.u-res[data-k="right"], .u-res[data-k="yes"] { background: var(--wl-correct-bg); border-color: var(--wl-teal-ink); } .u-res[data-k="right"] b { color: var(--wl-teal-ink); } .u-res[data-k="wrong"] { border-color: var(--wl-error); } .u-res[data-k="wrong"] b { color: var(--wl-error); } .u-res[data-k="no"] { border-color: var(--wl-navy); }
+.u-res[data-k="right"] .u-res-i { color: var(--wl-teal-ink); } .u-res[data-k="right"] b { color: var(--wl-correct-head); } .u-res:is([data-k="wrong"], [data-k="wrong2"]) .u-res-i { color: var(--wl-error); } .u-res[data-k="wrong"] b { color: var(--wl-error-head); }
 
 .w-stage[data-styles~="calm"] :is(.w-build, .w-build-line, .w-pulse-once) { animation: none !important; opacity: 1 !important; }
 
@@ -36,7 +36,6 @@
 @media (prefers-reduced-motion: reduce) { .u * { animation: none !important; } }
 
 /* the shared way of working, this lesson's own additions */
-.u-res[data-k="wrong2"] { border-color: var(--wl-error); background: var(--wl-error-bg); }
 .u-card { box-sizing: border-box; border-radius: 14px; background: var(--wl-white); box-shadow: var(--u-deep); }
 
 /* a scene of the screen's own: one size on every window, the dark of the room on both sides */
@@ -179,12 +178,6 @@
 .sb-c [data-miss="true"] { color: var(--wl-error) !important; }
 .cm-copy { position: fixed; left: -9999px; }
 
-/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple. The kit version of this lesson is unchanged; delete this block when a later kit carries these values. */
-:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-ga-mid: #A9C0CF; }
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple in what is left of the interface. The markers keep the colours Noy chose (kit 0.3.47). Delete this block once the lesson is on kit 0.3.48, which carries these values. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-ga-mid: #4F86A8; }
 .w-ga-right[data-level="mid"] .w-ga-fill { stroke: var(--wl-ga-mid); }
-.w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 200, 222, 236; --mks: rgb(37, 87, 119); }
-.w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 150, 210, 204; --mks: rgb(46, 118, 124); }
-.w-hl [data-tone="3"], .w-hl-hand[data-tone="3"] { --mk: 206, 211, 220; --mks: rgb(84, 98, 118); }
-.w-hl [data-tone="4"], .w-hl-hand[data-tone="4"] { --mk: 138, 190, 222; --mks: rgb(24, 82, 128); }
-.w-hl [data-tone="5"], .w-hl-hand[data-tone="5"] { --mk: 196, 230, 214; --mks: rgb(56, 118, 88); }
-.w-hl [data-tone="6"], .w-hl-hand[data-tone="6"] { --mk: 222, 217, 205; --mks: rgb(108, 98, 82); }

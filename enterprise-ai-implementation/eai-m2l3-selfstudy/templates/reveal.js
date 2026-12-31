@@ -3,10 +3,10 @@
 // dark ground. Each part is a row: its label, then its line. "Next part" sits where the next row will open; after the
 // last one the key line shows and Next unlocks. Not tracked.
 // Content: label (the key pill), parts [{ label, text }], button (a ui.buttons key), keyLine.
-import { h, reducedMotion } from '../src/util.js?v=787663c7';
-import { glyph } from '../src/icons.js?v=787663c7';
-import { art } from './art.js?v=787663c7';
-import { layout } from '../src/templates/stage.js?v=787663c7';
+import { h, reducedMotion } from '../src/util.js?v=d1a32f82';
+import { glyph } from '../src/icons.js?v=d1a32f82';
+import { art } from './art.js?v=d1a32f82';
+import { layout } from '../src/templates/stage.js?v=d1a32f82';
 
 export const reveal = {
   scene: () => 'focus',
@@ -28,8 +28,7 @@ export const reveal = {
     const list = h('ol', { class: 'm-parts-list', 'aria-label': screen.label }, rows, slot);
     // round 3 (25 Nov 2026): a context line ties the example to the library; screen.context
     const head = h('div', { class: 'w-focus-head' },
-      h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)),
-      screen.context ? h('p', { class: 'm-context-line m-context-dark' }, screen.context) : null, zones.instruction);
+      zones.instruction, screen.context ? h('p', { class: 'w-head-action' }, screen.context) : null);
     // round 9 (29 Nov 2026, Noy): a photo beside the parts, small, only where the text calls for one (screen.sidePhoto)
     const side = screen.sidePhoto ? h('img', { class: 'm-parts-photo', src: screen.sidePhoto.src, alt: screen.sidePhoto.alt || '' }) : null;
     if (side && screen.sidePhoto.position) side.style.objectPosition = screen.sidePhoto.position;

@@ -145,7 +145,7 @@
     "review": "Review Chapter {n}",
     "notPassed": "Not passed",
     "passed": "Passed",
-    "andMore": "and {n} more"
+    "finalScore": "This score is final."
   },
   "highlight": {
     "kept": "{n} right and kept.",
@@ -162,7 +162,8 @@
     "openWorkbook": "Open the workbook",
     "openHomework": "Open the home practice",
     "save": "Save",
-    "nextCase": "Next case"
+    "nextCase": "Next case",
+    "backToCheck": "Back to my result"
   },
   "caseCard": "Your case",
   "copyKeys": "Ctrl+C",
@@ -176,5 +177,25 @@
   },
   "progress": {
     "caseOf": "Case {i} of {n}"
+  },
+  "ghost": {
+    "how": {
+      "choice": "Click an answer, then press Check.",
+      "check": "Choose your answers, then press Check.",
+      "drag": "Drag the card to its place. Or click the card, then click its place.",
+      "flag": "Click a flag, then click the place it belongs to.",
+      "label": "Click a label, then click the place it belongs to.",
+      "open": "Click each one to open it.",
+      "rows": "Click each row to open it.",
+      "tiles": "Click each tile to open it.",
+      "cards": "Click each card to open it.",
+      "goals": "Click each card to open it.",
+      "elements": "Click each part to open it.",
+      "columns": "Click each heading to open it.",
+      "pairs": "Click two cards that belong together.",
+      "copy": "Click Copy, then paste the text where you need it.",
+      "input": "Click the field and type.",
+      "tabs": "Click each station to open it."
+    }
   }
 }

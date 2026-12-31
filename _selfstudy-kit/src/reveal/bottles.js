@@ -139,7 +139,7 @@ export const bottles = {
       cx.strokeStyle = 'rgba(255,255,255,.8)'; cx.lineWidth = Math.max(1.5, r * 0.07);
       cx.beginPath(); cx.arc(x, y, r * 0.8, -2.4, -0.7); cx.stroke(); cx.beginPath(); cx.arc(x, y, r * 0.8, 0.74, 2.4); cx.stroke();
       cx.fillStyle = 'rgba(255,255,255,.55)'; cx.beginPath(); cx.ellipse(x - r * 0.38, y - r * 0.45, r * 0.22, r * 0.12, -0.6, 0, 7); cx.fill();
-      if (ball.state === 'rest' && !aim && !api.allOpen()) { const p = reduce ? 0.5 : (Math.sin(now / 350) + 1) / 2; cx.strokeStyle = `rgba(244,180,26,${0.35 + p * 0.5})`; cx.lineWidth = 3; cx.beginPath(); cx.arc(x, y, r + 8 + p * 6, 0, 7); cx.stroke(); }
+      if (ball.state === 'rest' && !aim && !api.allOpen()) { const p = reduce ? 0.5 : (Math.sin(now / 350) + 1) / 2; cx.strokeStyle = `rgba(90,179,170,${0.35 + p * 0.5})`; cx.lineWidth = 3; cx.beginPath(); cx.arc(x, y, r + 8 + p * 6, 0, 7); cx.stroke(); }
     }
     function draw(now) {
       items.forEach(drawTag); items.forEach((b) => drawBottle(b, now));

@@ -29,7 +29,7 @@ export function scoreInfo(s, { counts, own = false }) {
   if (!s || s.scoreLine === false) return null;
   const ids = [...(s.tracking || []), ...(s.stops || []).map((x) => x.tracking)].filter((t) => t && t.result !== 'neutral').map((t) => t.id);
   if (!ids.length && s.notScored !== true) return null;
-  return { ids, on: ids.filter((id) => counts(id)), tries: own ? (Array.isArray(s.scoreTries) ? Math.max(...s.scoreTries) : s.scoreTries === 2 ? 2 : s.scoreTries ? 1 : 0) : triesOf(s), each: own && Array.isArray(s.scoreTries) ? s.scoreTries : null, firstOnly: own && s.scoreTries === 'first' };
+  return { ids, on: ids.filter((id) => counts(id)), tries: own ? (s.scoreTries === 2 ? 2 : s.scoreTries ? 1 : 0) : triesOf(s), firstOnly: own && s.scoreTries === 'first' };
 }
 
 // the small labels of a head (kicker, context tag, chip): what says "practice", "scored" or the tries goes out of them.
@@ -76,7 +76,7 @@ export function showScore({ zones, screen, ui, counts, own, revisit = false, ite
   const words = () => {
     if (now === null || (now && !counts(now)) || (film && main.dataset.side !== 'stop')) return '';
     if (info.firstOnly && (now ? [now] : info.on).every((id) => first(id))) return '';
-    if ((info.each?.[Math.max(0, info.ids.indexOf(now))] ?? info.tries) === 1) return ui.score.one; // (each: this lesson's E2, 2 then 1)
+    if (info.tries === 1) return ui.score.one;
     const i = tryOf();
     return i ? ui.score.of.replace('{i}', i).replace('{n}', info.tries) : '';
   };
@@ -166,7 +166,8 @@ export function showScore({ zones, screen, ui, counts, own, revisit = false, ite
     second,
     item(id) { now = id; place(); },
     answered() { if (info.firstOnly) place(); },
-    finish() { if (over) return; over = true; if (info.tries > 1) save(used.join('')); },
+    // (kit 0.3.43: "Show me how" goes when the screen is answered: the line takes its corner)
+    finish() { if (over) return; over = true; if (info.tries > 1) save(used.join('')); requestAnimationFrame(() => { if (el.isConnected) place(); }); },
     done() { ro.disconnect(); mo.disconnect(); main.removeEventListener('transitionend', onEnd); delete main.dataset.scoreTight; instruction.removeAttribute('aria-describedby'); el.remove(); },
   };
 }

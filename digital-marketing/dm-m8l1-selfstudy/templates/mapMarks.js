@@ -4,9 +4,9 @@
 // One graded multiple choice (letters in content order; screen.options mirror the spots for the check's key).
 // Content: lead, map { src, alt, width, height }, spots [{ id, name, x, y (pin, map units), correct, why }], card { title, lines },
 // pick, countLabel, lockedLabel, retry, feedbackCorrect. Look: lesson.css, m8-mm.
-import { h, fmt } from '../src/util.js?v=bcdbe650';
-import { checkButton } from '../src/templates/decision.js?v=bcdbe650';
-import { spot } from './hand.js?v=bcdbe650';
+import { h, fmt } from '../src/util.js?v=98a0c775';
+import { checkButton } from '../src/templates/decision.js?v=98a0c775';
+import { groupSteps } from '../src/ghost.js?v=98a0c775';
 
 export const mapMarks = {
   mount(ctx) {
@@ -25,9 +25,9 @@ export const mapMarks = {
     });
     const map = h('div', { class: 'm8-mm-map', dataset: { interaction: '' } }, h('img', { src: M.src, alt: M.alt }), spots.map((x) => x.b));
     const side = h('aside', { class: 'm8-mm-side' }, h('section', { class: 'm8-mm-card' }, h('h2', {}, screen.card.title), screen.card.lines.map((l) => h('p', {}, l))),
-      h('div', { class: 'm8-mm-act' }, count, check), h('div', { class: 'm8-mm-fb' }, zones.band));
-    const g = !ctx.revisit ? ctx.ghost({ type: 'mark', steps: () => [spot(spots[1].b, 0.5, 0.6)] }) : null;
-    ctx.shell({ name: 'mapMarks', head: { action: screen.lead, tools: [g ? g.button : null] }, body: [h('div', { class: 'm8-mm' }, map, side)], feedback: false });
+      h('div', { class: 'm8-mm-act' }, count), h('div', { class: 'm8-mm-fb' }, zones.band));
+    const g = !ctx.revisit ? ctx.ghost({ type: 'mark', steps: () => groupSteps(spots.map((x) => x.b)) }) : null;
+    ctx.shell({ name: 'mapMarks', head: { action: screen.lead, tools: [g ? g.button : null] }, body: [h('div', { class: 'm8-mm' }, map, side)], feedback: false, extra: h('div', { class: 'w-check-dock' }, check) });
     zones.setHintVisible?.(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
     function paint() {
@@ -58,7 +58,7 @@ export const mapMarks = {
       spots.forEach((x) => { const ok = x.s.correct; x.b.dataset.state = ok ? (picked.includes(x.s.id) ? 'right' : 'shown') : 'plain'; const bad = !ok && picked.includes(x.s.id); if (bad) x.b.dataset.state = 'missed'; x.b.disabled = true; x.mark.textContent = ok ? '✓' : bad ? '✕' : ''; x.why.hidden = !ok && !bad; });
       check.hidden = true; count.hidden = true;
       if (live) ctx.answer({ trackingId: tid, response: [...picked].map(letterOf).sort().join(','), result: clean ? 'correct' : 'wrong' });
-      zones.setFeedback(clean ? { state: 'correct', text: screen.feedbackCorrect } : { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: screen.feedbackCorrect });
+      zones.setFeedback(clean ? { state: 'correct', text: screen.feedbackCorrect } : { state: 'wrong', verdict: ui.feedback.revealed, text: screen.feedbackCorrect });
       ctx.complete(); ctx.unlockNext({ focus: live });
     }
     paint();

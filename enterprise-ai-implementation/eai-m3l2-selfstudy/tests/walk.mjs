@@ -175,7 +175,7 @@ await arrive(page, 'F4');
   const cards = (S.F4.variants[level]?.cards || S.F4.cards);
   const rounds = [...S.F4.hr.cases.map((c) => c.gate), ...cards.map((c) => c.column)];
   for (const [i, g] of rounds.entries()) {
-    if (i === 1) { await click(page, '.m-gt-gate[data-id="out"]'); await page.waitForSelector('.m-gt-fb[data-state="try"]', { timeout: 6000 }); }
+    if (i === 1) { await click(page, '.m-gt-gate[data-id="out"]'); await page.waitForSelector('.m-gt-fb[data-state="wrong"]', { timeout: 6000 }); }
     await click(page, `.m-gt-gate[data-id="${g}"]`);
     await page.waitForSelector('.m-gt-fb[data-state="right"]', { timeout: 6000 });
     if (i < rounds.length - 1) { await sleep(200); await click(page, '[data-action="nextAttempt"]'); await sleep(200); }

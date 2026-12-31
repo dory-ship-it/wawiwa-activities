@@ -3,9 +3,9 @@
 // plain dark ground: the prompt as a document on the left, the open note on the right. Next after every part was opened.
 // Not tracked. Content: label, instruction, context, prompt [string | { id, text }] (a string is plain text, an object
 // an underlined part), notes { <id>: { title, text, change } }, changeLabel, foot.
-import { h } from '../src/util.js?v=523ede43';
-import { glyph } from '../src/icons.js?v=523ede43';
-import { layout } from '../src/templates/stage.js?v=523ede43';
+import { h } from '../src/util.js?v=69cce039';
+import { glyph } from '../src/icons.js?v=69cce039';
+import { layout } from '../src/templates/stage.js?v=69cce039';
 
 export const promptNotes = {
   scene: () => 'focus',
@@ -36,8 +36,7 @@ export const promptNotes = {
       if (seen.size === ids.length) { ctx.complete(); ctx.unlockNext({ focus: false }); }
     }
     layout(ctx, 'promptNotes',
-      h('div', { class: 'w-focus-head' }, h('p', { class: 'w-key-label' }, glyph('learn', { size: 23.04 }), h('span', {}, screen.label)),
-        screen.context ? h('p', { class: 'm-context-line m-context-dark' }, screen.context) : null, zones.instruction),
+      h('div', { class: 'w-focus-head' }, zones.instruction, screen.context ? h('p', { class: 'w-head-action' }, screen.context) : null),
       h('div', { class: 'm-pn-wrap' }, h('figure', { class: 'm-pn-doc' }, h('figcaption', { class: 'm-pn-cap' }, screen.promptLabel), text),
         h('div', { class: 'm-pn-side' }, empty, note, screen.foot ? h('p', { class: 'm-pn-foot' }, screen.foot) : null)));
     zones.setHintVisible(false);

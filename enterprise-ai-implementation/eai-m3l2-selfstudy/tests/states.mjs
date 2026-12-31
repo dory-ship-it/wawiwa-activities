@@ -81,7 +81,7 @@ const RIGHT = ['hier', 'tools', 'human', 'hier', 'tools', 'human', 'out'];
 const gate = async (p, n, wrong, from = 0) => {
   const next = () => click(p, '[data-action="nextAttempt"]');
   for (let i = from; i < n; i++) { if (i > from) await next(); await click(p, `.m-gt-gate[data-id="${RIGHT[i]}"]`); await sleep(400); }
-  if (wrong) { if (n || from) await next(); await click(p, `.m-gt-gate[data-id="${wrong}"]`); await p.waitForSelector('.m-gt-fb[data-state="try"]', { timeout: 6000 }); }
+  if (wrong) { if (n || from) await next(); await click(p, `.m-gt-gate[data-id="${wrong}"]`); await p.waitForSelector('.m-gt-fb[data-state="wrong"]', { timeout: 6000 }); }
   await sleep(300);
 };
 // F5: the first n sentences, each to its person

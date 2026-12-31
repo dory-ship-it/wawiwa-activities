@@ -1,9 +1,9 @@
 // DM M8 L8's own screen type thirdDraft (O3; follows DM M5 L3's siteGrow, approved there): three campaign drafts on a desk. Two are
 // filled, LinkedIn is an outline; one press fills it with what the learner already has, the next shows where all three go.
 // Content: drafts [{ id, name, lesson, lines [] }], fill, send, plan, sayFilled, saySent, needLabel. Look: lesson.css, l8-td.
-import { h } from '../src/util.js?v=9224b7ed';
-import { stage8, key8, btn8 } from './stage8.js?v=9224b7ed';
-import { spot } from './hand.js?v=9224b7ed';
+import { h } from '../src/util.js?v=94a85a0a';
+import { stage8, key8, btn8 } from './stage8.js?v=94a85a0a';
+import { spot } from './hand.js?v=94a85a0a';
 
 export const thirdDraft = {
   mount(ctx) {

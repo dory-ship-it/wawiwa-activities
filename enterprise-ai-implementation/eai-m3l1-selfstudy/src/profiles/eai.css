@@ -215,8 +215,11 @@
 .w-vc-who b { font-weight: 800; color: var(--wl-ink); }
 .w-vc-sound { display: flex; align-items: center; gap: 12px; }
 .w-vc-sound[hidden] { display: none; }
-.w-vc-play { flex: none; position: relative; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--wl-o1-ground); cursor: pointer; }
-.w-vc-play::after { content: ""; position: absolute; left: 17px; top: 13px; border: 9px solid transparent; border-left: 14px solid var(--wl-white); border-right: 0; }
+.w-vc-play { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--wl-o1-ground); cursor: pointer; }
+.w-vc-play::after { content: ""; margin-left: 4px; border: 9px solid transparent; border-left: 14px solid var(--wl-white); border-right: 0; }
+/* kit 0.3.36 (Noy, EAI M4 L3 B4): the same button stops the line: a square while it plays */
+.w-vc-play[data-on="true"] { background: var(--wl-teal-ink); }
+.w-vc-play[data-on="true"]::after { width: 16px; height: 16px; margin: 0; border: 0; border-radius: 2px; background: var(--wl-white); }
 .w-vc-wave { flex: 1; height: 26px; background: repeating-linear-gradient(90deg, var(--wl-turquoise) 0 3px, transparent 3px 7px); clip-path: polygon(0 40%, 6% 20%, 12% 55%, 18% 10%, 24% 60%, 30% 25%, 36% 70%, 42% 15%, 48% 50%, 54% 30%, 60% 65%, 66% 20%, 72% 55%, 78% 35%, 84% 60%, 90% 25%, 100% 45%, 100% 100%, 0 100%); }
 .w-vc-line { margin: 0; font: 600 18px/1.35 var(--wl-font-ui); color: var(--wl-ink); }
 @media (prefers-reduced-motion: no-preference) { .w-vc-pop { animation: w-vc-pop .4s var(--wl-ease-enter) both; } }
@@ -326,13 +329,14 @@
 .w-main[data-frame][data-layout="gauge"] .w-ga-act { margin-top: 6px; }
 .w-main[data-frame][data-layout="gauge"] .w-ga-left { gap: 8px; }
 .w-main[data-frame][data-layout="gauge"] .w-ga-scale { margin-top: 4px; }
+/* kit 0.3.43 (Noy, 29 Dec 2026: no yellow in lessons): the first marker is the kit's light blue, no yellow, orange or pink */
 /* the marker tints, by the marker's place in the list (data-tone); light tints under ink text, the ink's contrast kept */
-.w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 249, 214, 92; --mks: rgb(214, 166, 24); }
-.w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 120, 214, 198; --mks: rgb(52, 160, 146); }
-.w-hl [data-tone="3"], .w-hl-hand[data-tone="3"] { --mk: 140, 196, 245; --mks: rgb(64, 138, 204); }
-.w-hl [data-tone="4"], .w-hl-hand[data-tone="4"] { --mk: 245, 160, 190; --mks: rgb(204, 92, 132); }
-.w-hl [data-tone="5"], .w-hl-hand[data-tone="5"] { --mk: 196, 170, 240; --mks: rgb(128, 96, 196); }
-.w-hl [data-tone="6"], .w-hl-hand[data-tone="6"] { --mk: 250, 180, 120; --mks: rgb(208, 120, 48); }
+.w-hl [data-tone="1"], .w-hl-hand[data-tone="1"] { --mk: 200, 222, 236; --mks: rgb(37, 87, 119); }
+.w-hl [data-tone="2"], .w-hl-hand[data-tone="2"] { --mk: 150, 210, 204; --mks: rgb(46, 118, 124); }
+.w-hl [data-tone="3"], .w-hl-hand[data-tone="3"] { --mk: 206, 211, 220; --mks: rgb(84, 98, 118); }
+.w-hl [data-tone="4"], .w-hl-hand[data-tone="4"] { --mk: 138, 190, 222; --mks: rgb(24, 82, 128); }
+.w-hl [data-tone="5"], .w-hl-hand[data-tone="5"] { --mk: 196, 230, 214; --mks: rgb(56, 118, 88); }
+.w-hl [data-tone="6"], .w-hl-hand[data-tone="6"] { --mk: 222, 217, 205; --mks: rgb(108, 98, 82); }
 .w-hl-context { margin: 10px 0 0; max-width: 860px; font: 400 19px/1.5 var(--wl-font-ui); color: var(--wl-text-2); }
 .w-hl-context b { color: var(--wl-ink); }
 

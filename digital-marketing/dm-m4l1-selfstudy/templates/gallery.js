@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=c168f41a';
-import { glyph, icon } from '../src/icons.js?v=c168f41a';
-import { dragDrop } from '../src/drag.js?v=c168f41a';
-import { checkButton } from '../src/templates/decision.js?v=c168f41a';
+import { h, fmt } from '../src/util.js?v=43c5a2ea';
+import { glyph, icon } from '../src/icons.js?v=43c5a2ea';
+import { dragDrop } from '../src/drag.js?v=43c5a2ea';
+import { checkButton } from '../src/templates/decision.js?v=43c5a2ea';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -81,7 +81,7 @@ function exitCards(ctx) {
     } else body = [h('ul', {}, c.lines.map((l) => h('li', {}, l)))];
     return h('section', { class: 'm4-g4-card' }, ph, h('div', { class: 'm4-g4-bd' }, h('h2', {}, c.title), body));
   });
-  const scene = h('div', { class: 'm4-g4', dataset: { interaction: '' } }, bg, h('div', { class: 'm4-g4-head' }, screen.eyebrow ? h('p', { class: 'm4-g4-eye' }, screen.eyebrow) : null, h('h1', { class: 'm4-g4-key', id: 'w-instruction' }, screen.keyLine)), h('div', { class: 'm4-g4-cards' }, cards));
+  const scene = h('div', { class: 'm4-g4', dataset: { interaction: '' } }, bg, h('div', { class: 'm4-g4-head' }, h('h1', { class: 'm4-g4-key', id: 'w-instruction' }, screen.keyLine), screen.eyebrow ? h('p', { class: 'm4-g4-eye' }, screen.eyebrow) : null), h('div', { class: 'm4-g4-cards' }, cards));
   ctx.shell({ name: 'gallery', head: false, body: [], feedback: false, extra: [scene] });
   ctx.zones.setHintVisible?.(false);
   if (picked != null || ctx.revisit) { const c = screen.columns.find((x) => x.ask); if (picked != null && c) note.textContent = c.after || ''; ctx.complete(); ctx.unlockNext({ focus: false }); }
@@ -96,6 +96,10 @@ export const gallery = {
     if (screen.variant === 'entry') { entryWall(ctx); return { unmount() {} }; }
     const live = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });
     const say = (t) => { live.textContent = ''; live.textContent = t; };
+    // the tries line belongs to the open person: "Try 1 of 2" with each of the nine (Noy, 28 Dec 2026); none on the floor. The
+    // kit's own line counts a whole screen, so this one is the gallery's (content: scoreLine false, scoreTries 2)
+    const triesLine = h('p', { class: 'w-score-line', hidden: true, 'aria-live': 'polite' });
+    const tryIs = (k) => { triesLine.hidden = !k; triesLine.textContent = k ? fmt(ui.score.of, { i: k, n: 2 }) : ''; };
     const saved = (() => { try { return JSON.parse(ctx.flags.get('g') || '{}'); } catch { return {}; } })();
     const done = new Set(saved.done || []);
     const rightAt = { ...(saved.right || {}) }; // answer id -> true when it was on its label at the frame's deciding Check
@@ -163,7 +167,7 @@ export const gallery = {
     const ext = floor ? h('div', { class: 'm4-gal-ext', 'aria-hidden': 'true' }) : extOf();
     if (floor) ext.style.backgroundImage = `url(${SRC})`;
     const scene = h('div', { class: 'm4-gal', dataset: { view: 'room', room: String(n), kind: floor ? 'floor' : 'museum' } }, ext, photo, blur, roomView, closeView);
-    ctx.shell({ name: 'gallery', head: false, body: [], feedback: false, extra: [scene, dock, live] });
+    ctx.shell({ name: 'gallery', head: false, body: [], feedback: false, extra: [scene, dock, live, triesLine] });
     ctx.zones.setHintVisible?.(false);
 
     let cur = -1, checks = 0, targets = [], chips = [], dd = null, at = {}, lastDrop = 0;
@@ -177,7 +181,7 @@ export const gallery = {
     }
     function showRoom() {
       stopCall(); callSheet?.remove(); callSheet = null; delete closeView.dataset.calling;
-      scene.dataset.view = 'room'; dock.hidden = true; cur = -1; ctx.tryIs(0);
+      scene.dataset.view = 'room'; dock.hidden = true; cur = -1; tryIs(0); ctx.zones.setFeedback({ state: 'idle' });
       paintRoom();
       const next = frameBtns.find((b) => b.dataset.state !== 'done') || frameBtns[0];
       next.focus({ preventScroll: true });
@@ -251,7 +255,8 @@ export const gallery = {
     function openFrame(i) {
       cur = i; checks = 0; at = {};
       const f = frameOf(i);
-      ctx.tryIs(done.has(f.id) ? Number(usedOf()[i]) || 0 : 1); // (the tries line belongs to the open person)
+      ctx.zones.setFeedback({ state: 'idle' });
+      tryIs(done.has(f.id) ? Number(usedOf()[i]) || 0 : 1); // (the tries line belongs to the open person)
       scene.dataset.view = 'close';
       // (coming back: the desk says how the learner's own answers were, from the saved ones)
       if (done.has(f.id)) { showReveal(f, ctx.revisit && f.answers.every((a) => a.id in rightAt) ? f.answers.every((a) => rightAt[a.id]) : null); return; }
@@ -374,11 +379,10 @@ export const gallery = {
         const row = h('div', { class: 'm4-dk-row', dataset: { id: a.id } }, h('p', {}, a.text), h('div', { class: 'm4-dk-seg', role: 'group', 'aria-label': a.text }, seg));
         return { a, row, seg };
       });
-      const msg = h('p', { class: 'm4-gal-msg', hidden: true });
       side.replaceChildren(h('div', { class: 'm4-dk-pan' }, h('span', { class: 'm4-dk-k2' }, screen.tasksLabel),
         (c.short || c.tasks).map((t, j) => h('div', { class: 'm4-gal-task' }, h('i', {}, String(j + 1)), h('span', {}, t))),
         f.call ? floorCall(f.call) : c.note ? h('p', { class: 'm4-dk-note' }, c.note) : null,
-        h('span', { class: 'm4-dk-k2 m4-dk-who' }, screen.sortLabel), rows.map((r) => r.row), msg));
+        h('span', { class: 'm4-dk-k2 m4-dk-who' }, screen.sortLabel), rows.map((r) => r.row), h('div', { class: 'm4-dk-fb' }, ctx.zones.band)));
       dock.hidden = false; sync(); paintRows();
       rows[0].seg[0].focus({ preventScroll: true });
     }
@@ -407,7 +411,6 @@ export const gallery = {
         h('div', { class: 'm4-gal-card m4-gal-limit' }, h('span', { class: 'm4-gal-k' }, screen.limitLabel), h('p', {}, r.limit)),
         h('div', { class: 'm4-gal-card m4-gal-check' }, h('span', { class: 'm4-gal-k' }, screen.checkLabel), h('p', {}, r.check))));
       mat.replaceChildren(pic);
-      const line = clean === null ? null : h('p', { class: 'm4-gal-ok m4-dk-ok', dataset: { clean: String(clean) } }, h('span', { class: 'm4-gal-okdisc', 'aria-hidden': 'true' }, glyph(clean ? 'g-check' : 'g-arrow', { size: 16 })), clean ? screen.matchLine : screen.shownLine);
       const answers = clean === false ? h('ol', { class: 'm4-dk-keyans' }, screen.questions.map((q) => h('li', {}, h('b', {}, (q.short || q.label) + ': '), f.answers.find((a) => a.q === q.id).text))) : null;
       const art = revealArt(f);
       art.querySelectorAll('img').forEach((img) => {
@@ -415,8 +418,10 @@ export const gallery = {
         img.replaceWith(b); b.append(img, h('span', { class: 'm4-dk-zoomhint', 'aria-hidden': 'true' }, screen.zoomLabel));
         b.addEventListener('click', () => zoom(img));
       });
-      side.replaceChildren(h('div', { class: 'm4-dk-pan m4-dk-rev' }, line, answers, art));
-      say([clean === null ? '' : clean ? screen.matchLine : screen.shownLine, r.limit].join(' '));
+      // (30 Dec 2026: the kit's feedback card, the foot of the panel)
+      side.replaceChildren(h('div', { class: 'm4-dk-pan m4-dk-rev' }, answers, art, h('div', { class: 'm4-dk-fb' }, ctx.zones.band)));
+      ctx.zones.setFeedback(clean === null ? { state: 'idle' } : clean ? { state: 'correct', text: screen.matchLine } : { state: 'wrong', verdict: ui.feedback.revealed, text: screen.shownLine });
+      say(r.limit);
       if (done.size === screen.frames.length && !saved.answered && !ctx.revisit) {
         saved.answered = true;
         const isRight = (o) => frameOf(screen.frames.findIndex((x) => x.id === o.id)).answers.every((a) => rightAt[a.id]);
@@ -442,11 +447,10 @@ export const gallery = {
       checks += 1;
       const wrong = f.answers.filter((a) => at[a.id] !== a.q);
       rows.forEach((r) => { if (!wrong.includes(r.a)) { r.row.dataset.state = 'right'; r.seg.forEach((b) => { b.disabled = true; }); } });
-      const msg = side.querySelector('.m4-gal-msg');
       if (wrong.length && checks < 2) {
         wrong.forEach((a) => delete at[a.id]);
         paintRows(); sync();
-        msg.hidden = false; msg.textContent = screen.retry; say(screen.retry); ctx.tryIs(2);
+        ctx.zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.retry }); tryIs(2);
         rows.find((r) => wrong.includes(r.a))?.seg[0].focus({ preventScroll: true });
         return;
       }
@@ -465,7 +469,7 @@ export const gallery = {
       const msg = side.querySelector('.m4-gal-msg');
       if (wrong.length && checks < 2) {
         wrong.forEach((a) => unplace(a.id));
-        msg.hidden = false; msg.textContent = screen.retry; say(screen.retry); ctx.tryIs(2);
+        msg.hidden = false; msg.textContent = screen.retry; say(screen.retry); tryIs(2);
         sync(); chips.find((c) => !c.hidden)?.focus({ preventScroll: true });
         return;
       }
@@ -500,7 +504,7 @@ export const gallery = {
       backBtn.focus({ preventScroll: true });
     }
     if (ctx.revisit) screen.frames.forEach((f) => done.add(f.id));
-    paintRoom(); ctx.tryIs(0);
+    paintRoom(); tryIs(0);
     return { unmount() { stopCall(); } };
   },
 };

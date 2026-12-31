@@ -2,10 +2,11 @@
 // One way for every interaction, taken from M4 L5: guide() below. At every moment one line says what to do now, the demo hand
 // shows it on arrival (no glow: Noy, 28 Dec 2026; the class u-live only names the target for the code and the tests), and the strip at the foot says what happened and holds the one button that goes on.
 // Every word comes from content/m5l4.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=07e824a4';
-import { frame } from '../src/templates/stage.js?v=07e824a4';
-import { dragDrop } from '../src/drag.js?v=07e824a4';
-import { icon } from '../src/icons.js?v=07e824a4';
+import { h, reducedMotion } from '../src/util.js?v=1b4d9d2f';
+import { frame } from '../src/templates/stage.js?v=1b4d9d2f';
+import { checkButton } from '../src/templates/decision.js?v=1b4d9d2f';
+import { dragDrop } from '../src/drag.js?v=1b4d9d2f';
+import { icon, glyph } from '../src/icons.js?v=1b4d9d2f';
 
 /* ---------------------------------------------------------------- small helpers (as in M4 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -16,8 +17,9 @@ const fmt = (t, o) => Object.entries(o).reduce((s, [k, v]) => s.replaceAll(`{${k
 const finish = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
 const ground = (screen) => ({ kind: screen?.ground?.kind || 'dots' });
 const base = (words, mount) => ({ scene: () => 'focus', ground, words: (s, tools) => words(s, tools).flat(3).filter((x) => typeof x === 'string' && x), mount });
-const stage = (ctx, name, body) => {
-  const f = frame(ctx, name, { kind: 'stage', head: { action: ctx.screen.lead || ' ' }, body, feedback: null });
+// dock: the Check button, in the bottom bar like on every screen of the kit
+const stage = (ctx, name, body, { dock = null } = {}) => {
+  const f = frame(ctx, name, { kind: 'stage', head: { action: ctx.screen.lead || ' ' }, body, feedback: null, extra: dock ? h('div', { class: 'w-check-dock' }, dock) : [] });
   return f;
 };
 const ic = (name, size = 24, cls = '') => icon(name, { size, className: cls }).outerHTML; // the kit's own icons
@@ -45,14 +47,15 @@ function guide(ctx, body) {
     // point: the element the hand shows on arrival, when it is not the one that glows
     now(text, on = null, point = null) {
       dim(); lead(text, false); const els = [].concat(on || []).filter(Boolean); if (ctx.revisit) return; els.forEach((e) => e.classList.add('u-live'));
-      if (hand && !first) { hand.cancel(); hand.button.remove(); hand = null; } if (first && (point || els[0]) && !reducedMotion()) show(point || els[0]);
+      if (hand && !first) { hand.cancel(); hand.button.remove(); hand = null; } if (first && (point || els[0]) && !reducedMotion() && !ctx.screen.ghost?.obvious) show(point || els[0]);
       first = false; ctx.need(ctx.screen.need);
     },
     wait(text) { dim(); hand?.cancel(); hand?.button.remove(); hand = null; lead(text, false); first = false; },
     say(text, kind = '', next = null) {
       strip.dataset.on = String(!!text); strip.dataset.k = kind;
-      const v = kind === 'right' ? ctx.ui.feedback.correctPrefix : kind === 'wrong' ? ctx.ui.feedback.wrongPrefix : '';
-      strip.replaceChildren(h('p', {}, v ? h('b', {}, `${v} `) : null, text || ''), next ? h('button', { type: 'button', class: 'u-btn u-main', dataset: { do: 'on' }, onclick: next[1] }, next[0]) : '');
+      // the kit's feedback: a grey card, its round icon, what it is in words. wrong: the right answer is on the screen; again: the learner chooses again
+      const F = ctx.ui.feedback, v = !text ? '' : kind === 'right' ? F.correctPrefix : kind === 'wrong' ? F.revealed : kind === 'again' ? F.wrongPrefix : '';
+      strip.replaceChildren(v ? h('span', { class: 'u-res-i' }, glyph(kind === 'right' ? 'g-ok-disc' : 'g-no-disc', { size: 28 })) : '', h('p', {}, v ? h('b', {}, `${v} `) : null, text || ''), next ? h('button', { type: 'button', class: 'u-btn u-on', dataset: { do: 'on' }, onclick: next[1] }, next[0]) : '');
       return $(strip, 'button');
     },
     end(text) { hand?.cancel(); hand?.button.remove(); hand = null; dim(); lead(text, true); first = false; finish(ctx); },
@@ -62,6 +65,8 @@ function guide(ctx, body) {
 // one listener for a screen's own buttons: data-do names the action, data-v its value
 const acts = (body, map) => body.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true' || !map[b.dataset.do]) return; map[b.dataset.do](b.dataset.v, b); });
 const b = (act, v, inner, cls = '', o = {}) => `<button type="button" class="${cls}" data-do="${act}" data-v="${esc(v)}"${o.off ? ' aria-disabled="true"' : ''}${o.on == null ? '' : ` aria-pressed="${o.on}"`}${o.r ? ` data-result="${o.r}"` : ''}${o.label ? ` aria-label="${esc(o.label)}"` : ''}>${inner}</button>`;
+// the words on a marked answer, as in the kit: the learner's own, and the right one
+const tagOf = (S, a, v, right) => (a == null || a === '' || (v !== a && v !== right) ? '' : `<em class="u-tag" data-k="${v === right ? 'right' : 'yours'}">${esc(v === right ? S.rightTag : S.yoursTag)}</em>`);
 // coming back shows the learner's own answers, kept in the flags; `end` = the finished state when nothing was kept
 const state = (ctx, init, end) => { const kept = ctx.flags.get('st'), st = { ...init, ...(ctx.revisit && !kept ? end : {}), ...(kept ? JSON.parse(JSON.stringify(kept)) : {}) }; return [st, () => ctx.flags.set('st', JSON.parse(JSON.stringify(st)))]; };
 const EG = (t) => `<span class="u-eg">${esc(t)}</span>`;
@@ -120,7 +125,7 @@ export const sealedCase = base((s, { opt }) => [s.caseTitle, s.rows.map((r) => r
     reply(!!st.v); const e = E[st.e], n = N[st.n];
     R.innerHTML = `<section class="u-sheet en-op${fresh ? ' in' : ''}"><p class="en-as">${ic('lock', 20)}${esc(S.asWritten)}</p>${line(e, S.expTitle)}${line(n, S.notTitle)}<div class="en-v">${['pass', 'fail'].map((v) => b('v', v, `${v === 'pass' ? TICK : CROSS}${esc(S.verdicts[v])}`, 'en-vb', { off: !!st.v, on: st.v === v })).join('')}</div></section>`;
     if (!st.v) { G.say(''); G.now(S.judgeLead, $(R, '.en-v')); return; }
-    const ok = st.v === 'fail', weak = !e.right && !n.right; G.say(weak ? (ok ? S.weakFail : S.weakPass) : ok ? S.rightLine : S.wrongLine, ok ? 'right' : 'wrong'); G.end(ok && !weak ? S.done : S.compare);
+    const ok = st.v === 'fail', weak = !e.right && !n.right; G.say(weak ? (ok ? S.weakFail : S.weakPass) : ok ? S.rightLine : S.wrongLine, ok ? 'right' : 'again'); G.end(ok && !weak ? S.done : S.compare);
   };
   const open = () => { if (st.step !== 2) return; st.step = 3; save(); if (still(ctx)) { opened(false); return; } const e = $(R, '.ev'); e.dataset.play = 'open'; G.say(''); G.wait(S.openLead); later(body, 950, () => opened(true)); };
   acts(body, {
@@ -191,9 +196,9 @@ export const testBench = base((s, { opt }) => [s.lamps, s.runLine, opt(s.parts[0
   };
   const result = () => { // what the rerun showed
     const f = F()[st.pick]; fixes();
-    if (!f.right) { G.say(f.line, 'no'); G.now(S.again, $(body, '.be-f')); return; }
-    if (st.r < R.length - 1) { const on = G.say(f.line, 'no', [S.nextRound, () => { st.r += 1; st.pick = null; save(); fixes(); G.say(''); G.now(R[st.r].lead, $(body, '.be-f')); }]); G.now(S.readLead, on); return; }
-    G.say(f.line, 'yes'); G.end(S.done);
+    if (!f.right) { G.say(f.line, 'again'); G.now(S.again, $(body, '.be-f')); return; }
+    if (st.r < R.length - 1) { const on = G.say(f.line, 'right', [S.nextRound, () => { st.r += 1; st.pick = null; save(); fixes(); G.say(''); G.now(R[st.r].lead, $(body, '.be-f')); }]); G.now(S.readLead, on); return; }
+    G.say(f.line, 'right'); G.end(S.done);
   };
   const pick = (v) => {
     if (busy || ctx.revisit) return; st.pick = +v; const f = F()[st.pick]; if (!isTried(st.pick)) st.tried.push(`${st.r}.${v}`); save();
@@ -243,7 +248,7 @@ export const askSide = base((s, { opt }) => [s.side.q, s.side.reply, s.side.titl
   const paint = (fresh) => {
     const on = st.a != null, o = O[st.a];
     $(body, '.as-l').innerHTML = SIDE[S.side.kind](S.side, on); if (fresh) rise($(body, '.as-rule'));
-    $(body, '.as-o').innerHTML = `${S.ask ? `<h2>${esc(S.ask)}</h2>` : ''}<div class="as-os">${O.map((x, i) => b('p', i, `<i></i><span>${esc(x.label)}</span>`, 'as-b', { off: on, on: st.a === i, r: !on || key < 0 ? '' : i === key ? 'correct' : i === st.a ? 'wrong' : 'off' })).join('')}</div>`;
+    $(body, '.as-o').innerHTML = `${S.ask ? `<h2>${esc(S.ask)}</h2>` : ''}<div class="as-os">${O.map((x, i) => b('p', i, `<i></i><span>${esc(x.label)}</span>${key < 0 ? '' : tagOf(S, st.a, i, key)}`, 'as-b', { off: on, on: st.a === i, r: !on || key < 0 ? '' : i === key ? 'correct' : i === st.a ? 'wrong' : 'off' })).join('')}</div>`;
     if (!on) { G.say(''); G.now(S.lead, $(body, '.as-os')); return; }
     G.say([o.why, S.after].filter(Boolean).join(' '), key < 0 ? '' : st.a === key ? 'right' : 'wrong'); G.end(S.done);
   };
@@ -259,7 +264,7 @@ export const verdicts = base((s, { opt }) => [s.bar?.map((x) => x.text), s.sets[
   const paint = (fresh) => {
     const c = C[st.i], a = st.a[st.i], last = st.i === C.length - 1, P = $(body, '.ve-c');
     P.innerHTML = `<small>${esc(fmt(S.count, { n: st.i + 1, total: C.length }))}</small>${c.cells ? `<h2>${esc(c.name)}</h2><dl>${c.cells.map(([k, v], i) => `<div data-bad="${!!a && c.bad === i}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : `<p class="ve-q">${esc(c.ask)}</p><b>${esc(S.expTitle)}</b><p class="ve-t">${esc(c.text)}</p>`}${a ? `<em class="ve-s" data-v="${c.right}" aria-hidden="true">${esc(S.answers.find((x) => x.id === c.right).label)}</em>` : ''}`; if (fresh) rise(P); else if (a && !ctx.revisit && !reducedMotion()) $(P, '.ve-s').animate([{ transform: 'rotate(-7deg) scale(2.2)', opacity: 0 }, { transform: 'rotate(-7deg) scale(.94)', opacity: 1, offset: 0.7 }, { transform: 'rotate(-7deg)' }], { duration: 340, easing: 'ease-in' });
-    $(body, '.ve-b').innerHTML = S.answers.map((x) => b('p', x.id, `${ic(x.icon, 28)}<b>${esc(x.label)}</b>`, 've-o', { off: !!a, on: a === x.id, r: !a ? '' : x.id === c.right ? 'correct' : x.id === a ? 'wrong' : 'off' })).join('');
+    $(body, '.ve-b').innerHTML = S.answers.map((x) => b('p', x.id, `${ic(x.icon, 28)}<b>${esc(x.label)}</b>${tagOf(S, a, x.id, c.right)}`, 've-o', { off: !!a, on: a === x.id, r: !a ? '' : x.id === c.right ? 'correct' : x.id === a ? 'wrong' : 'off' })).join('');
     if (!a) { G.say(''); G.now(S.lead, $(body, '.ve-b')); return; }
     const on = G.say(c.why[a], a === c.right ? 'right' : 'wrong', last ? null : [S.next, () => { st.i += 1; if (!ctx.revisit) save(); paint(true); }]);
     if (last) G.end(S.done); else G.now(S.onLead, on);
@@ -275,7 +280,7 @@ export const readRun = base((s, { opt }) => [s.title, opt(s.log.map((l) => `${l.
   stage(ctx, 'readRun', body); const G = guide(ctx, body);
   const paint = (fresh) => {
     const q = Q[st.i], a = st.a[st.i], on = a != null, last = st.i === Q.length - 1;
-    $(body, '.rn-l').innerHTML = S.log.map((l, i) => b('p', i, `<i>${ic(l.icon, 18)}</i><span>${esc(l.k)}</span><b>${esc(l.v)}</b>`, 'rn-b', { off: on, r: !on ? '' : i === q.right ? 'correct' : i === a ? 'wrong' : '' })).join('');
+    $(body, '.rn-l').innerHTML = S.log.map((l, i) => b('p', i, `<i>${ic(l.icon, 18)}</i><span>${esc(l.k)}</span><b>${esc(l.v)}</b>${tagOf(S, a, i, q.right)}`, 'rn-b', { off: on, r: !on ? '' : i === q.right ? 'correct' : i === a ? 'wrong' : '' })).join('');
     $(body, '.rn-q').innerHTML = `<img src="${esc(S.pic)}" alt=""><small>${esc(fmt(S.count, { n: st.i + 1, total: Q.length }))}</small><h2>${esc(q.ask)}</h2>${on ? `<p>${esc(q.why)}</p>` : ''}`; if (fresh) rise($(body, '.rn-q h2'));
     if (!on) { G.say(''); G.now(S.lead, $(body, '.rn-l')); return; }
     const go = G.say(a === q.right ? S.rightLine : S.log[a].what, a === q.right ? 'right' : 'wrong', last ? null : [S.next, () => { st.i += 1; if (!ctx.revisit) save(); paint(true); }]);
@@ -302,8 +307,8 @@ export const openFour = base((s) => [s.tiles.map((t) => t.name), s.openWord], (c
     $(body, '.fo-g').innerHTML = T.map((t, i) => { const on = st.on.includes(i), wrong = st.tried.includes(i); return b('p', i, `<svg class="fo-i" viewBox="0 0 230 142" aria-hidden="true">${SHOT[t.shot]}</svg><span class="fo-t"><b>${esc(t.name)}</b><span>${on ? esc(t.text) : esc(S.openWord)}</span></span>`, 'fo-b', { off: fin || (on && !all()) || wrong, on, r: fin && i === key ? 'correct' : wrong ? 'wrong' : '' }); }).join('');
     if (fresh >= 0) { rise($(body, `[data-v="${fresh}"] .fo-t`)); $(body, `[data-v="${fresh}"]`).focus({ preventScroll: true }); }
     if (!all()) { G.say(''); G.now(S.lead, $(body, '.fo-b[aria-pressed="false"]')); return; }
-    if (!fin) { G.say(st.tried.length ? T[st.tried.at(-1)].no : '', st.tried.length ? 'no' : ''); G.now(S.askLead, $(body, '.fo-g')); return; }
-    G.say(S.point, 'yes'); G.end(S.done);
+    if (!fin) { G.say(st.tried.length ? T[st.tried.at(-1)].no : '', st.tried.length ? 'again' : ''); G.now(S.askLead, $(body, '.fo-g')); return; }
+    G.say(S.point, 'right'); G.end(S.done);
   };
   acts(body, { p: (v) => {
     if (ctx.revisit) return; const i = +v;
@@ -343,7 +348,7 @@ export const pickRows = base((s) => [s.cols, s.sets.map((r) => r.join(' ')), s.t
     const v = avg.toFixed(1); $(body, '.pr-s').innerHTML = `<h2>${esc(S.title)}</h2><div class="pr-w">${WATCH}<p>${esc(S.avg)}<strong>${v}</strong></p></div><p>${esc(S.right)}<strong>${esc(fmt(S.score, { n: ok, total: on.length }))}</strong></p><div class="pr-k">${on.map((r) => `<i data-ok="${r[3] === S.yes}">${r[3] === S.yes ? TICK : CROSS}</i>`).join('')}</div>`; const H = $(body, '.pr-hand'), deg = (x) => `rotate(${x * 12}deg)`; H.style.transform = deg(avg); if (old && !reducedMotion()) H.animate([{ transform: deg(+old) }, { transform: deg(avg) }], { duration: 620, easing: 'cubic-bezier(.3,1.500,.5,1)' }); $(body, '.pr-s').dataset.done = String(fin);
     if (old && old !== v && !reducedMotion()) $(body, '.pr-s strong').animate([{ transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 380, easing: 'ease-out' }); old = v;
     if (fin) { G.say(S.point, 'right'); G.end(S.done); return; }
-    const lost = need.filter((x) => !st.on.includes(x)); G.say(lost.length ? fmt(S.back, { list: lost.join(', ') }) : '', 'no'); G.now(S.lead, $(body, '.pr-t'));
+    const lost = need.filter((x) => !st.on.includes(x)); G.say(lost.length ? fmt(S.back, { list: lost.join(', ') }) : '', 'again'); G.now(S.lead, $(body, '.pr-t'));
   };
   acts(body, { p: (v) => { if (ctx.revisit) return; st.on = st.on.includes(v) ? st.on.filter((x) => x !== v) : [...st.on, v]; save(); paint(); $(body, `[data-v="${v}"]`).focus({ preventScroll: true }); } });
   paint();
@@ -353,7 +358,8 @@ export const pickRows = base((s) => [s.cols, s.sets.map((r) => r.join(' ')), s.t
 export const placeFlow = base((s, { opt }) => [s.places.flatMap((p) => [p.name, p.sub]), opt(s.cards.map((c) => c.text))], (ctx) => {
   const S = ctx.screen, P = S.places, C = S.cards, [st, save] = state(ctx, { at: {}, n: 0, fin: 0, ok: 0, lock: [] }, { at: Object.fromEntries(C.map((c) => [c.n, c.column])), fin: 1, ok: 1 });
   const body = el(`<div class="u u-flow"><div class="pf-p">${P.map((p) => `<section data-id="${p.id}"><i class="pf-l"></i><h2>${ic(p.icon, 28)}${esc(p.name)}</h2><p>${esc(p.sub)}</p><div class="pf-s"><span>${esc(S.drop)}</span></div></section>`).join('')}</div><div class="pf-b"></div><span class="w-sr-only" aria-live="polite"></span></div>`);
-  stage(ctx, 'placeFlow', body); const G = guide(ctx, body), spots = $$(body, '.pf-p section'), bank = $(body, '.pf-b');
+  const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => doCheck(), S.whyCheck);
+  stage(ctx, 'placeFlow', body, { dock: check }); const G = guide(ctx, body), spots = $$(body, '.pf-p section'), bank = $(body, '.pf-b');
   const cards = C.map((c) => { const e = h('button', { type: 'button', class: 'pf-c', dataset: { n: String(c.n) } }, h('i', { 'aria-hidden': 'true' }), c.text); e.addEventListener('click', (x) => { if (e.parentElement !== bank) x.stopPropagation(); }); return e; });
   const dd = dragDrop({ ui: ctx.ui, live: $(body, '.w-sr-only'), targets: P.map((p, i) => ({ id: p.id, el: spots[i], name: p.name })), nameOf: (e) => e.textContent, picked: ctx.ui.drag.pickedPlace || ctx.ui.drag.picked, onDrop: (e, id) => {
     if (st.fin || ctx.revisit) return 'returned'; const was = Object.keys(st.at).find((n) => st.at[n] === id); if (was && st.lock.includes(+was)) return 'returned';
@@ -362,11 +368,11 @@ export const placeFlow = base((s, { opt }) => [s.places.flatMap((p) => [p.name, 
   bank.addEventListener('click', () => { if (st.fin || ctx.revisit || Object.keys(st.at).length === C.length) return; const held = $(bank, '[aria-pressed="true"]'); G.now(held ? S.pickLead : S.lead, held ? $(body, '.pf-p') : bank); });
   const paint = (what = '') => {
     C.forEach((c, i) => { const e = cards[i], id = st.at[c.n], to = id ? $(spots[P.findIndex((p) => p.id === id)], '.pf-s') : bank; if (e.parentElement !== to) to.append(e); const lock = !!st.fin || st.lock.includes(c.n); e.setAttribute('aria-disabled', String(lock)); e.dataset.result = lock ? 'correct' : ''; });
-    spots.forEach((s) => { const c = $(s, '.pf-c'); s.dataset.full = String(!!c); s.dataset.ok = String(c?.dataset.result === 'correct'); }); body.dataset.fin = String(!!st.fin);
+    spots.forEach((s) => { const c = $(s, '.pf-c'); s.dataset.full = String(!!c); s.dataset.ok = String(c?.dataset.result === 'correct'); }); body.dataset.fin = String(!!st.fin); check.hidden = !!st.fin; check.disabled = Object.keys(st.at).length < C.length;
     if (st.fin) { bank.innerHTML = `<ul>${P.map((p) => `<li>${esc(C.find((c) => c.column === p.id).why)}</li>`).join('')}</ul>`; G.say(st.ok ? S.rightLine : S.shownLine, st.ok ? 'right' : 'wrong'); G.end(S.done); return; }
-    if (Object.keys(st.at).length === C.length) { const on = G.say(st.n ? S.lastLine : S.ready, '', [S.check, check]); G.now(S.checkLead, on); } else { G.say(what, 'no'); G.now(S.lead, bank); }
+    if (Object.keys(st.at).length === C.length) { G.say(''); G.now(S.checkLead, check); } else { G.say(what, 'again'); G.now(S.lead, bank); }
   };
-  const check = () => {
+  const doCheck = () => {
     const right = C.filter((c) => st.at[c.n] === c.column).map((c) => c.n); st.n += 1; st.ok = right.length === C.length ? 1 : 0;
     if (st.ok || st.n >= 2) { ctx.answer({ trackingId: S.tracking[0].id, response: C.map((c) => `${c.n}.${st.at[c.n]}`).join(','), result: st.ok ? 'correct' : 'wrong' }); st.fin = 1; st.at = Object.fromEntries(C.map((c) => [c.n, c.column])); } else { ctx.secondTry?.(); st.lock = right; st.at = Object.fromEntries(right.map((n) => [n, st.at[n]])); }
     save(); paint(fmt(S.backLine, { n: right.length }));
@@ -377,15 +383,16 @@ export const placeFlow = base((s, { opt }) => [s.places.flatMap((p) => [p.name, 
 /* ---------------------------------------------------------------- F1 flagClaims (scored, two checks) ----------------- */
 export const flagClaims = base((s, { opt }) => [s.title, opt(s.options.map((o) => o.label)), s.sideTitle, s.side], (ctx) => {
   const S = ctx.screen, O = S.options, key = O.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0), [st, save] = state(ctx, { m: [], n: 0, fin: 0, ok: 0, own: [] }, { m: key, fin: 1, ok: 1 });
-  const body = el('<div class="u u-claims"><section class="u-sheet cl-r"></section><section class="cl-s"></section></div>'); stage(ctx, 'flagClaims', body); const G = guide(ctx, body);
+  const body = el('<div class="u u-claims"><section class="u-sheet cl-r"></section><section class="cl-s"></section></div>'); const check = checkButton(ctx.ui, ctx.ui.buttons.check, () => doCheck(), S.whyCheck); stage(ctx, 'flagClaims', body, { dock: check }); const G = guide(ctx, body);
   const paint = (hit = -1) => {
+    check.hidden = !!st.fin; check.disabled = st.m.length < 3;
     $(body, '.cl-r').innerHTML = `${EG(S.example)}<h2>${esc(S.title)}</h2>${O.map((o, i) => b('p', i, `<span>${esc(o.label)}</span>${st.fin && st.own.includes(i) ? `<small>${esc(o.why)}</small>` : ''}<i>${ic('flag', 24)}</i>`, 'cl-b', { on: st.m.includes(i), off: !!st.fin, r: st.fin && o.correct ? 'flag' : st.own.includes(i) ? 'wrong' : '' })).join('')}`;
     $(body, '.cl-s').innerHTML = st.fin ? `<h2>${esc(S.whyTitle)}</h2><ul>${O.filter((o) => o.correct).map((o) => `<li>${ic('flag', 22)}<span>${esc(o.why)}</span></li>`).join('')}</ul>` : `<h2>${esc(S.sideTitle)}</h2><p>${esc(S.side)}</p>`; if (!st.fin) $(body, '.cl-s h2').insertAdjacentHTML('afterend', `<div class="cl-p"><div aria-hidden="true">${[1, 2, 3, 4, 5].map((n) => `<i>${n}</i>`).join('')}</div><b>${esc(S.proof)}</b></div>`);
     if (st.fin) { G.say(st.ok ? S.rightLine : S.shownLine, st.ok ? 'right' : 'wrong'); G.end(S.done); return; }
-    if (st.m.length === 3) { const on = G.say(st.n ? S.lastLine : S.ready, '', [S.check, check]); G.now(S.checkLead, on); return; }
-    G.say(hit >= 0 ? fmt(S.retry, { n: hit }) : '', 'no'); G.now(fmt(S.lead, { n: st.m.length }), $(body, '.cl-r'));
+    if (st.m.length === 3) { G.say(''); G.now(S.checkLead, check); return; }
+    G.say(hit >= 0 ? fmt(S.retry, { n: hit }) : '', 'again'); G.now(fmt(S.lead, { n: st.m.length }), $(body, '.cl-r'));
   };
-  const check = () => {
+  const doCheck = () => {
     const hit = st.m.filter((i) => O[i].correct).length; st.n += 1; st.ok = hit === 3 ? 1 : 0;
     if (st.ok || st.n >= 2) { ctx.answer({ trackingId: S.tracking[0].id, response: st.m.slice().sort().map(abc).join(','), result: st.ok ? 'correct' : 'wrong' }); st.fin = 1; st.own = st.m.filter((i) => !O[i].correct); st.m = key; } else { ctx.secondTry?.(); st.m = st.m.filter((i) => O[i].correct); }
     save(); paint(hit);
