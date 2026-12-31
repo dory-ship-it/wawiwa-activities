@@ -272,3 +272,6 @@ Each line: what happens, where it was seen, what the lesson did meanwhile.
 13. At 200% browser zoom the whole lesson shrinks to fit, so text does not grow (all lessons).
 14. test:review: the review page opens every film at once and Vimeo closes the connections past the first two, so a lesson with three films or more fails on "no console errors" (M2 L2, M6 L2). The films load one at a time. The test could ignore film requests, or the thumbnails could use the poster only.
 15. test:fit and check-overflow name things that are right on the screen: absolute text on a sibling panel read against the page's ground (M5 L3 D2), a lens over the page (M5 L3 B2), a picture clipped by its frame (M7 L3 B4, M4 L1 E3), the film's speed menu over the play button (M2 L2 V1). A lesson has no way to mark a known one.
+
+## Films left in the repo (31 Dec 2026)
+- check: warn when a finished film (`temp` not true) plays from a local mp4 (MED, stage 6 section 6). Today it only checks the shape of a Vimeo link, so six EAI lessons were finished with eleven films still in the repo.
