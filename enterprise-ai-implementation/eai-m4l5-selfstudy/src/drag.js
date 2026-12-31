@@ -13,7 +13,7 @@
 //   target[data-over]    under the pointer  target[data-chosen]  chosen by key
 // onDrop(card, target) -> 'placed' (the template has moved the card), 'returned' (slide back, put
 // down) or 'kept' (slide back, still picked up).
-import { fmt, reducedMotion } from './util.js?v=2d0469a0';
+import { fmt, reducedMotion } from './util.js?v=3441392f';
 
 const SLOP = 4; // window px before a press becomes a drag
 const BACK_MS = 300;
