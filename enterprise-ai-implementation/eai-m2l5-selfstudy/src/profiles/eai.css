@@ -209,7 +209,7 @@
 .w-vc-tag[data-speaking="true"] { opacity: 0; }
 .w-vc-ring { position: absolute; z-index: 1; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 3px var(--wl-turquoise), 0 0 40px rgba(90, 179, 170, .6); transition: left .45s var(--wl-ease-enter), top .45s var(--wl-ease-enter); }
 .w-vc-bubble { position: absolute; z-index: 3; width: 360px; padding: 14px 16px 16px; border-radius: 18px; background: var(--wl-white); display: grid; gap: 8px;
-  box-shadow: 0 20px 40px rgba(15, 42, 61, .22), 0 0 0 2px var(--wl-turquoise), 0 0 30px rgba(90, 179, 170, .45); transition: left .45s var(--wl-ease-enter), top .45s var(--wl-ease-enter); }
+  box-shadow: 0 20px 40px rgba(15, 42, 61, .22), 0 0 0 2px var(--wl-teal), 0 0 30px rgba(90, 179, 170, .45); transition: left .45s var(--wl-ease-enter), top .45s var(--wl-ease-enter); }
 .w-vc-bubble::after { content: ""; position: absolute; left: var(--tail, 40px); bottom: -14px; margin-left: -14px; border: 14px solid transparent; border-top-color: var(--wl-white); border-bottom: 0; }
 .w-vc-who { font: 600 15px/1.2 var(--wl-font-ui); color: var(--wl-muted); }
 .w-vc-who b { font-weight: 800; color: var(--wl-ink); }

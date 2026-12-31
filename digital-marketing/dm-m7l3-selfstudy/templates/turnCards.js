@@ -3,10 +3,10 @@
 // the card that fits you (no right answer; not tracked).
 // Content: cards [{ id, name, photo { src, position }, lines [{ lead, text }], reply }], labels { turn }, keyLine,
 // pick { ask, need, button, kept }, needLabel. Look: lesson.css, m7-tc.
-import { h } from '../src/util.js?v=1284f404';
-import { glyph } from '../src/icons.js?v=1284f404';
-import { img } from './phoneViews.js?v=1284f404';
-import { spot } from './hand.js?v=1284f404';
+import { h } from '../src/util.js?v=3e5b393c';
+import { glyph } from '../src/icons.js?v=3e5b393c';
+import { img } from './phoneViews.js?v=3e5b393c';
+import { spot } from './hand.js?v=3e5b393c';
 
 export const turnCards = {
   mount(ctx) {
@@ -26,7 +26,7 @@ export const turnCards = {
           b.addEventListener('click', () => turn(c)); el.replaceChildren(b); return;
         }
         const mine = kept === c.id;
-        const k = keep ? h('button', { class: 'm7-tc-keep', type: 'button', 'aria-pressed': String(mine), 'aria-label': `${screen.pick.button}: ${c.name}` }, mine ? glyph('g-check', { size: 16 }) : null, mine ? screen.pick.kept : screen.pick.button) : null;
+        const k = keep ? h('button', { class: 'm7-tc-keep', type: 'button', 'aria-pressed': String(mine), 'aria-label': `${mine ? screen.pick.kept : screen.pick.button}: ${c.name}` }, mine ? glyph('g-check', { size: 16 }) : null, mine ? screen.pick.kept : screen.pick.button) : null;
         k?.addEventListener('click', () => { kept = c.id; ctx.flags.set('kept', kept); refresh(); el.querySelector('.m7-tc-keep').focus({ preventScroll: true }); finish(); });
         el.replaceChildren(...[photo, h('h2', { class: 'm7-tc-name', tabindex: '-1' }, c.name), h('div', { class: 'm7-tc-back' }, c.lines.map((l) => h('p', {}, h('b', {}, l.lead), l.text))), k].filter(Boolean));
         if (live) { el.classList.remove('m7-tc-in'); void el.offsetWidth; el.classList.add('m7-tc-in'); }

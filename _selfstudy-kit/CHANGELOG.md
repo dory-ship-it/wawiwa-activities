@@ -1,5 +1,13 @@
 # Kit changelog
 
+## 0.3.49, 31 Dec 2026: the accessibility points that were there before the colours (Dor: "fix them")
+
+What the check of 0.3.48 found, fixed here and in the 18 lessons. No layout and no behaviour changes.
+
+1. **Frames and rings that carry meaning are #3E868F (`--wl-teal`), not #5AB3AA**, where they lie on a light ground: 2.5:1 on white before, 4.2:1 now. In the kit: the current step in the top bar, today's disc on the map, the current dot, the places and "Drop here" chips of a labelling screen, the speech bubbles. Bars that only decorate a card stay turquoise.
+2. **Screen readers.** A guess (`guessFlow`) says `aria-checked` only, no `aria-pressed` beside it. The captions button is called "Captions, CC". A field or a step that takes a flag is called by the words written on it. A figure card with no `alt` is no longer an image without a name: its text is read. The transcript list can be reached and scrolled with the keyboard.
+3. **The lessons were not synced.** The same lines were changed in each lesson's own copy of the kit files and `kit.lock.json` holds their new hashes; `kit.json` still names the version each lesson was on. A sync to 0.3.49 or later brings the same lines, so nothing has to be done by hand.
+
 ## 0.3.48, 31 Dec 2026: brand colours only, the last gold and purple (Dor, for Noy)
 
 Dor, 31 Dec 2026. It goes on from 0.3.43's "No yellow". Colours only: no layout, no behaviour, no text.

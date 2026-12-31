@@ -21,11 +21,11 @@
 //   matching (line)  the flag's one-character code and its step ("s.1,e.5"), SCORM 1.2 matching
 // screen.mode "instant" (0.1.0): every drop judged at once, a flag wrong twice moved to a right place; tracking
 // each flag's FIRST drop, one retry with the final places.
-import { h, fmt, reducedMotion } from '../util.js?v=2c99f4f5';
-import { glyph, icon } from '../icons.js?v=2c99f4f5';
-import { frame } from './stage.js?v=2c99f4f5';
-import { dragDrop } from '../drag.js?v=2c99f4f5';
-import { checkButton } from './decision.js?v=2c99f4f5'; // (kit 0.2.0: Check is back, the two-check flow)
+import { h, fmt, reducedMotion } from '../util.js?v=42efdc9b';
+import { glyph, icon } from '../icons.js?v=42efdc9b';
+import { frame } from './stage.js?v=42efdc9b';
+import { dragDrop } from '../drag.js?v=42efdc9b';
+import { checkButton } from './decision.js?v=42efdc9b'; // (kit 0.2.0: Check is back, the two-check flow)
 
 export const flags = {
   mount(ctx) {
@@ -72,10 +72,12 @@ export const flags = {
     // field or a step places the next flag there; each target is a button for the keyboard (Enter, Space).
     // S12 shows how many flags are placed ("1 of 2 flags"); S13's heading moves on to the end once the
     // start is marked (screen.instructionEnd). The flag cards stay, hidden, as the drag module's items.
+    // the button's name says what is written on it (WCAG 2.5.3): its number, its words, and the flag once it is there
+    const said = (e) => (e.nodeType === 3 ? e.textContent.trim() : [...e.childNodes].map(said).filter(Boolean).join(' '));
     targets.forEach((t) => {
       t.el.tabIndex = 0;
       t.el.setAttribute('role', 'button');
-      t.el.setAttribute('aria-label', t.name);
+      t.el.setAttribute('aria-label', said(t.el));
       t.el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.el.click(); } });
     });
 
@@ -159,7 +161,7 @@ export const flags = {
       t.home = t.home || (t.chip && t.chip.classList.contains('w-target-chip') ? t.chip : null);
       t.chip = chip;
       // (kit 0.2.2) the button's name says which flag is there, and when it is red (the name hid both before)
-      t.el.setAttribute('aria-label', t.name + ': ' + (f.text || screen.flagLabel) + (state === 'wrong' ? ' ' + ui.feedback.wrongPrefix : ''));
+      t.el.setAttribute('aria-label', said(t.el) + (state === 'wrong' ? '. ' + ui.feedback.wrongPrefix : ''));
       cards[screen.flags.indexOf(f)].hidden = true;
       at[f.id] = t.id;
       markActive();
@@ -169,7 +171,7 @@ export const flags = {
       delete t.el.dataset.placed;
       t.el.inert = false;
       if (t.home) { t.chip.replaceWith(t.home); t.chip = t.home; } else { t.chip.remove(); t.chip = null; }
-      t.el.setAttribute('aria-label', t.name);
+      t.el.setAttribute('aria-label', said(t.el));
       cards[screen.flags.indexOf(f)].hidden = false;
       delete at[f.id];
       markActive();

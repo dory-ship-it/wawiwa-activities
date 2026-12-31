@@ -1,8 +1,8 @@
 // EAI M6 L2: this lesson's own screen types, part three (Chapter 4, and the scored rounds). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion, resolveLink } from '../src/util.js?v=2c99f4f5';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, guide, acts, b, state, place, rise, pop, abc, PATH } from './m6l2.js?v=2c99f4f5';
-import { BELL } from './m6l2d.js?v=2c99f4f5';
+import { reducedMotion, resolveLink } from '../src/util.js?v=42efdc9b';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, guide, acts, b, state, place, rise, pop, abc, PATH } from './m6l2.js?v=42efdc9b';
+import { BELL } from './m6l2d.js?v=42efdc9b';
 
 const ROBOT = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3.500" fill="currentColor"/><path d="M12 8V4M1.800 12v4M22.200 12v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3.200" r="1.900" fill="currentColor"/><circle class="e" cx="9" cy="13.500" r="1.700"/><circle class="e" cx="15" cy="13.500" r="1.700"/></svg>';
 

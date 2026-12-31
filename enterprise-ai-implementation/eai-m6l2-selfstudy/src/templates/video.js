@@ -19,13 +19,13 @@
 // media.duration, stops[].t. Swapping the real film in is a change of those paths and times only.
 // Seeking forward never passes the part already watched or the next unanswered stop (the slider
 // clamps, a polite note says why).
-import { h, fmt, nextId } from '../util.js?v=2c99f4f5';
-import { glyph, icon } from '../icons.js?v=2c99f4f5';
-import { letter } from '../tracking/index.js?v=2c99f4f5';
-import { layout, sheet, glassKicker, arrowNav, paintAnswer } from './stage.js?v=2c99f4f5';
-import { targetSteps } from '../ghost.js?v=2c99f4f5';
-import { checkButton } from './decision.js?v=2c99f4f5';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=2c99f4f5';
+import { h, fmt, nextId } from '../util.js?v=42efdc9b';
+import { glyph, icon } from '../icons.js?v=42efdc9b';
+import { letter } from '../tracking/index.js?v=42efdc9b';
+import { layout, sheet, glassKicker, arrowNav, paintAnswer } from './stage.js?v=42efdc9b';
+import { targetSteps } from '../ghost.js?v=42efdc9b';
+import { checkButton } from './decision.js?v=42efdc9b';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=42efdc9b';
 
 const SEEK_STEP = 5, SEEK_PAGE = 15, AT_STOP = 0.05, AT_END = 0.3;
 // FX4 (Dor): playback speed in the player bar, kept for the session (src/speeds.js: 0.5 to 2, Noy 23 Nov
@@ -94,7 +94,7 @@ export const video = {
     const seek = h('div', { class: 'w-seek', role: 'slider', tabindex: '0', 'aria-label': v.seek, 'aria-valuemin': '0', 'aria-valuemax': String(duration) },
       h('span', { class: 'w-seek-track' }, fill, markers));
     const tool = (cls, label, child, pressed) => h('button', { class: 'w-tool ' + cls, type: 'button', 'aria-label': label, 'aria-pressed': String(pressed) }, child);
-    const ccBtn = tool('w-cc', v.captions, h('span', { class: 'w-cc-chip', 'aria-hidden': 'true' }, v.ccChip), true);
+    const ccBtn = tool('w-cc', `${v.captions}, ${v.ccChip}`, h('span', { class: 'w-cc-chip', 'aria-hidden': 'true' }, v.ccChip), true);
     const muteBtn = tool('w-mute', v.mute, glyph('g-volume', { size: 25.6 }), false);
     const trBtn = tool('w-tr', v.transcript, glyph('learn', { size: 25.6 }), false); // closed until the learner opens it
     const limitNote = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });
@@ -148,7 +148,7 @@ export const video = {
     }
 
     /* ---- transcript (the light panel, right) ---- */
-    const trList = h('div', { class: 'w-transcript-list' });
+    const trList = h('div', { class: 'w-transcript-list', role: 'group', 'aria-label': v.transcript, tabindex: '0' });
     const transcript = h('aside', { class: 'w-transcript', 'aria-label': v.transcript, hidden: true }, h('h2', { class: 'w-transcript-head' }, v.transcript), trList);
 
     /* ---- stop panel (right, in the transcript's place) ---- */

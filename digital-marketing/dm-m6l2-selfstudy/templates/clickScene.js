@@ -6,8 +6,8 @@
 // Content: context, instruction, lead, people [{ id, name, tag: [x, y], head: [x, y], ring, search, pay, pass, worth }],
 // card: [x, y], labels { pay, pass, next, finish, sentence }, closing { text, options [{ id, label }], keyLine }. The
 // points are shares of a 1280 x 720 frame. Look: lesson.css, m6-cs.
-import { h, reducedMotion } from '../src/util.js?v=7f8685bf';
-import { icon } from '../src/icons.js?v=7f8685bf';
+import { h, reducedMotion } from '../src/util.js?v=0d37469f';
+import { icon } from '../src/icons.js?v=0d37469f';
 
 const REF_W = 1280, REF_H = 720;
 

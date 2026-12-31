@@ -8,9 +8,9 @@
 // Content: page { src, width, height, url, tab, alt }, spots [{ id, label, box [x, y, w, h] (page px), correct, name }],
 // ads { kicker, lines [] }, pick, checkLabel, lockedLabel, countLabel, retry, feedbackCorrect, shownLabel, note.
 // Look: lesson.css, m4-pm.
-import { h, fmt } from '../src/util.js?v=43c5a2ea';
-import { checkButton } from '../src/templates/decision.js?v=43c5a2ea';
-import { groupSteps } from '../src/ghost.js?v=43c5a2ea';
+import { h, fmt } from '../src/util.js?v=8c3c0268';
+import { checkButton } from '../src/templates/decision.js?v=8c3c0268';
+import { groupSteps } from '../src/ghost.js?v=8c3c0268';
 
 export const pageMarks = {
   mount(ctx) {
@@ -56,6 +56,7 @@ export const pageMarks = {
         x.b.setAttribute('aria-pressed', String(i >= 0));
         x.b.dataset.marked = String(i >= 0);
         x.pin.textContent = i >= 0 ? String(i + 1) : '';
+        x.b.setAttribute('aria-label', i >= 0 ? `${i + 1} ${x.s.name}` : x.s.name); // the number on the pin is said too
       });
       count.textContent = fmt(screen.countLabel, { n: marked.length, of: pick });
       check.disabled = over || marked.length !== pick;
@@ -88,7 +89,7 @@ export const pageMarks = {
     function finish(picked, clean) {
       over = true;
       spots.forEach((x) => {
-        if (x.s.correct) { x.b.dataset.state = picked && picked.includes(x.s.id) ? 'right' : 'shown'; x.tag.hidden = false; x.b.dataset.marked = 'true'; x.pin.textContent = x.s.n || ''; }
+        if (x.s.correct) { x.b.dataset.state = picked && picked.includes(x.s.id) ? 'right' : 'shown'; x.tag.hidden = false; x.b.dataset.marked = 'true'; x.pin.textContent = x.s.n || ''; x.b.setAttribute('aria-label', [x.s.n, x.s.label, x.s.name].filter(Boolean).join(' ')); }
         else { x.b.dataset.state = 'plain'; x.b.dataset.marked = 'false'; x.pin.textContent = ''; }
         x.b.disabled = true;
       });

@@ -5,10 +5,10 @@
 // Content: lead, library { url, name, results, status }, ads [{ img, text, since, kind, play }], versions (the line on an ad with several
 // versions), file, head [], rows [{ cells [] }], open { name, cells [{ options [3], correct (index) }] }, pickLabel, lockedLabel, retry,
 // feedbackCorrect, keyLine. Look: lesson.css, m8-rf.
-import { h, fmt } from '../src/util.js?v=98a0c775';
-import { icon } from '../src/icons.js?v=98a0c775';
-import { checkButton } from '../src/templates/decision.js?v=98a0c775';
-import { spot } from './hand.js?v=98a0c775';
+import { h, fmt } from '../src/util.js?v=76c1da86';
+import { icon } from '../src/icons.js?v=76c1da86';
+import { checkButton } from '../src/templates/decision.js?v=76c1da86';
+import { spot } from './hand.js?v=76c1da86';
 
 export const rowFill = {
   mount(ctx) {
@@ -35,7 +35,7 @@ export const rowFill = {
       paint();
     }
     function paint() {
-      cells.forEach((b, i) => { b.textContent = pick[i] < 0 ? screen.pickLabel : O[i].options[pick[i]]; b.dataset.state = over ? (locked[i] ? 'right' : 'shown') : locked[i] ? 'right' : pick[i] < 0 ? 'open' : 'filled'; b.dataset.now = String(i === cur); b.disabled = over || locked[i]; });
+      cells.forEach((b, i) => { b.textContent = pick[i] < 0 ? screen.pickLabel : O[i].options[pick[i]]; b.setAttribute('aria-label', `${screen.head[i + 1]}: ${b.textContent}`); b.dataset.state = over ? (locked[i] ? 'right' : 'shown') : locked[i] ? 'right' : pick[i] < 0 ? 'open' : 'filled'; b.dataset.now = String(i === cur); b.disabled = over || locked[i]; });
       check.disabled = over || pick.some((p) => p < 0); check.hidden = over;
     }
     const response = () => pick.map((p, i) => `${i + 1}.${String.fromCharCode(97 + p)}`).join(',');

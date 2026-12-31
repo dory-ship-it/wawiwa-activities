@@ -15,10 +15,10 @@
 // challenge { kicker, situation, tasks [2], note }, answers [{ id, text, q }], reveal { images [{ src, alt }],
 // cards [{ label, text }], caption, limit, check, next } }], lockedLabel, retry, matchLine, shownLine, backLabel,
 // openLabel, answersLabel, dropLabel; exit: keyLine, columns [{ title, tone, lines [] }]. Look: lesson.css, m4-gal.
-import { h, fmt } from '../src/util.js?v=43c5a2ea';
-import { glyph, icon } from '../src/icons.js?v=43c5a2ea';
-import { dragDrop } from '../src/drag.js?v=43c5a2ea';
-import { checkButton } from '../src/templates/decision.js?v=43c5a2ea';
+import { h, fmt } from '../src/util.js?v=8c3c0268';
+import { glyph, icon } from '../src/icons.js?v=8c3c0268';
+import { dragDrop } from '../src/drag.js?v=8c3c0268';
+import { checkButton } from '../src/templates/decision.js?v=8c3c0268';
 
 const ROOM = 'assets/img/m4l1/gallery/museum-room.jpg';
 const VELVET = 'assets/img/m4l1/gallery/velvet.jpg';
@@ -118,7 +118,7 @@ export const gallery = {
     let roomView, frameBtns, dots = [];
     if (floor) {
       frameBtns = screen.frames.map((f, i) => {
-        const b = h('button', { class: 'm4-fl-pin', type: 'button', dataset: { n: String(i), id: f.id }, 'aria-label': `${f.role}, ${f.business}` },
+        const b = h('button', { class: 'm4-fl-pin', type: 'button', dataset: { n: String(i), id: f.id }, 'aria-label': `${i + 1} ${f.short && f.short !== f.role ? f.short + ', ' : ''}${f.role}, ${f.business}` },
           h('span', { class: 'm4-fl-num', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'm4-fl-tag', 'aria-hidden': 'true' }, f.short || f.role),
           h('span', { class: 'm4-gal-seen', 'aria-hidden': 'true' }, glyph('g-check', { size: 13 })));
         b.style.left = f.pin.x + 'px'; b.style.top = f.pin.y + 'px'; if (f.pin.tag) b.dataset.tag = f.pin.tag;
@@ -335,7 +335,7 @@ export const gallery = {
       const time = h('span', { class: 'm4-dk-calltime', 'aria-hidden': 'true' }, cl.length || '');
       const label = h('span', {}, cl.play);
       const play = h('button', { class: 'm4-gal-callbtn', type: 'button', 'aria-pressed': 'false' }, icon('play', { size: 18 }), label);
-      const list = h('ol', { class: 'm4-dk-calllist' });
+      const list = h('ol', { class: 'm4-dk-calllist', tabindex: '0', 'aria-label': cl.title });
       const back = h('button', { class: 'm4-dk-callback', type: 'button' }, screen.callBackLabel);
       const page = h('div', { class: 'm4-dk-callsheet', hidden: true, role: 'region', 'aria-label': cl.title },
         h('div', { class: 'm4-dk-callhead' }, h('div', {}, h('b', {}, cl.title), cl.prompt ? h('span', {}, cl.prompt) : null), back),

@@ -13,10 +13,10 @@
 // Words: every string is in the content (screen fields and content.page / content.app); motion stops with
 // prefers-reduced-motion and on a revisit. The ground is the screen's own (content): light dots or the chapter photo, dark and blurred.
 
-import { h, reducedMotion } from '../src/util.js?v=2e50e879';
-import { icon } from '../src/icons.js?v=2e50e879';
-import { frame } from '../src/templates/stage.js?v=2e50e879';
-import { voices as kitVoices } from '../src/templates/voices.js?v=2e50e879';
+import { h, reducedMotion } from '../src/util.js?v=e440b070';
+import { icon } from '../src/icons.js?v=e440b070';
+import { frame } from '../src/templates/stage.js?v=e440b070';
+import { voices as kitVoices } from '../src/templates/voices.js?v=e440b070';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
@@ -93,7 +93,7 @@ export const briefBuild = {
     const prompt = h('div', { class: 'm-bb-prompt' }, h('b', {}, S.promptLabel), h('p', {}, S.brief), send);
     const app = tracker(ctx, { cols: ['subject', 'category', 'due', 'status'], off: S.built.off });
     const dots = S.points.map((t, i) => {
-      const b = h('button', { class: 'm-bb-dot', type: 'button', dataset: { at: t.at, open: String(open.has(t.id)) }, 'aria-label': t.name }, String(i + 1));
+      const b = h('button', { class: 'm-bb-dot', type: 'button', dataset: { at: t.at, open: String(open.has(t.id)) }, 'aria-label': `${i + 1}. ${t.name}` }, String(i + 1));
       b.addEventListener('click', () => { open.add(t.id); now = t.id; if (!ctx.revisit) ctx.flags.set('open', [...open]); paint(); });
       return b;
     });

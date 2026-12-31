@@ -2,9 +2,9 @@
 // learner's seven drafts, one at a time: the brief, one way to build it as audience boxes with the must marked, and one question about
 // their own draft. At the end the screen lists what is left to fix. Not scored, nothing is stored.
 // Content: briefs [{ name, brief, forecast, boxes [{ name, values [], not, must }], ask }], labels, keyLine, needLabel. Look: lesson.css, l8-dc.
-import { h, reducedMotion } from '../src/util.js?v=94a85a0a';
-import { glyph } from '../src/icons.js?v=94a85a0a';
-import { stage8, btn8 } from './stage8.js?v=94a85a0a';
+import { h, reducedMotion } from '../src/util.js?v=86810be0';
+import { glyph } from '../src/icons.js?v=86810be0';
+import { stage8, btn8 } from './stage8.js?v=86810be0';
 
 export const draftCheck = {
   mount(ctx) {

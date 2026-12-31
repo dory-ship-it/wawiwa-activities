@@ -83,7 +83,7 @@ em, i, cite, address, dfn, var { font-style: normal; } /* no italics anywhere */
 .w-step-disc { width: var(--wl-step-d); height: var(--wl-step-d); border-radius: 50%; display: grid; place-items: center;
   background: var(--wl-white); border: 1px solid var(--wl-line-strong); color: var(--wl-idle-ink); }
 .w-step[data-state="done"] .w-step-disc { border: 0; background: var(--wl-navy); color: var(--wl-white); }
-.w-step[data-state="current"] .w-step-disc { border: 0; box-shadow: 0 0 0 3.2px var(--wl-turquoise), 0 0 0 7.68px var(--wl-halo); color: var(--wl-teal-ink); }
+.w-step[data-state="current"] .w-step-disc { border: 0; box-shadow: 0 0 0 3.2px var(--wl-teal), 0 0 0 7.68px var(--wl-halo); color: var(--wl-teal-ink); }
 .w-step-label { font: 500 14.08px/normal var(--wl-font-ui); color: var(--wl-muted); white-space: nowrap; }
 .w-step[data-state="current"] .w-step-label { font-weight: 700; color: var(--wl-ink); }
 .w-step-link { flex: 1; min-width: 17.92px; height: 2.56px; margin-top: 16px; background: var(--wl-line-mid); }
@@ -303,7 +303,7 @@ em, i, cite, address, dfn, var { font-style: normal; } /* no italics anywhere */
 .w-map-disc { width: 81.92px; height: 81.92px; border-radius: 50%; display: grid; place-items: center; background: var(--wl-white); border: 1px solid var(--wl-line-strong);
   font: 600 30.72px/normal var(--wl-font-ui); color: var(--wl-idle-ink); }
 .w-map-tab[data-status="done"] .w-map-disc { border: 0; background: var(--wl-navy); color: var(--wl-white); }
-.w-map-tab[data-status="today"] .w-map-disc { border: 0; box-shadow: 0 0 0 7.68px var(--wl-turquoise), 0 0 0 17.92px var(--wl-halo); font-weight: 800; color: var(--wl-teal-ink); }
+.w-map-tab[data-status="today"] .w-map-disc { border: 0; box-shadow: 0 0 0 7.68px var(--wl-teal), 0 0 0 17.92px var(--wl-halo); font-weight: 800; color: var(--wl-teal-ink); }
 .w-map-tab:hover .w-map-disc { outline: 2px solid var(--wl-navy); outline-offset: 3px; }
 .w-map-today { position: absolute; top: -43.52px; padding: 3.2px 10.24px; border-radius: 5.12px; background: var(--wl-chip-bg); font: 600 14.72px/normal var(--wl-font-label); color: var(--wl-correct-head); }
 .w-map-labels { display: grid; gap: 2.56px; }
@@ -563,7 +563,7 @@ textarea.w-input { height: 115.2px; min-height: 115.2px; }
 /* progress dots (S04 cards, S08 rounds, S21 items) */
 .w-dots { display: flex; gap: 8px; }
 .w-dot-s { width: 12.8px; height: 12.8px; border-radius: 50%; border: 1px solid var(--wl-line-strong); background: var(--wl-white); }
-.w-dot-s[data-state="current"] { border: 0; box-shadow: 0 0 0 2.56px var(--wl-turquoise); }
+.w-dot-s[data-state="current"] { border: 0; box-shadow: 0 0 0 2.56px var(--wl-teal); }
 .w-dot-s[data-state="done"] { border: 0; background: var(--wl-navy); }
 
 /* S06 one situation at a time (NL2 frames): the hint line, the raised situation card, the done card */
@@ -1078,8 +1078,8 @@ a.w-btn { text-decoration: none; }
 .w-bpmn-zoom { width: calc(768px * var(--z)); height: calc(325.12px * var(--z)); }
 .w-bpmn-zoom > .w-bpmn { transform: scale(var(--z)); transform-origin: 0 0; }
 .w-board-label .w-label-tray, .w-board-label .w-float-tray { left: calc(768px * var(--z) + 25.6px); }
-.w-board-label .w-target:not([data-placed]) { border-color: var(--wl-turquoise); }
-.w-board-label .w-target-chip { border-color: var(--wl-turquoise); color: var(--wl-teal-ink); pointer-events: auto; } /* the chip takes a click-to-drop too (src/drag.js) */
+.w-board-label .w-target:not([data-placed]) { border-color: var(--wl-teal); }
+.w-board-label .w-target-chip { border-color: var(--wl-teal); color: var(--wl-teal-ink); pointer-events: auto; } /* the chip takes a click-to-drop too (src/drag.js) */
 .w-board-label .w-target[data-armed="true"] ~ .w-target-chip { cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   .w-board-label .w-target[data-armed="true"]:not([data-placed]) { animation: w-drop-pulse 1.6s ease-in-out infinite; }

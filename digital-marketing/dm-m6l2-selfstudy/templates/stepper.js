@@ -7,9 +7,9 @@
 // DM M6 L2 (A1): the meter only when labels.machine names it; a node with today: true says labels.today over its name.
 // Content: nodes [{ id, n, name, short, icon, question (what the machine does), insight (what it left for you) }], instruction,
 // keyLine, labels { left, you, machine, next }. Look: lesson.css, m4-sp.
-import { h } from '../src/util.js?v=7f8685bf';
-import { icon } from '../src/icons.js?v=7f8685bf';
-import { glyph } from '../src/icons.js?v=7f8685bf';
+import { h } from '../src/util.js?v=0d37469f';
+import { icon } from '../src/icons.js?v=0d37469f';
+import { glyph } from '../src/icons.js?v=0d37469f';
 
 export const stepper = {
   mount(ctx) {
@@ -18,7 +18,7 @@ export const stepper = {
     const nodes = screen.nodes;
     let cur = 0, reached = 0;
     const segs = nodes.map((nd, i) => {
-      const b = h('button', { class: 'm4-sp-seg', type: 'button', dataset: { i: String(i) }, 'aria-label': `${nd.n} ${nd.name}` }, h('i', { 'aria-hidden': 'true' }), h('span', {}, nd.short || nd.name, nd.today ? h('em', {}, L.today) : null));
+      const b = h('button', { class: 'm4-sp-seg', type: 'button', dataset: { i: String(i) }, 'aria-label': `${nd.n} ${nd.short || nd.name}${nd.today ? ' ' + L.today : ''}` }, h('i', { 'aria-hidden': 'true' }), h('span', {}, nd.short || nd.name, nd.today ? ' ' : null, nd.today ? h('em', {}, L.today) : null));
       b.addEventListener('click', () => { if (i <= reached) show(i); });
       return b;
     });

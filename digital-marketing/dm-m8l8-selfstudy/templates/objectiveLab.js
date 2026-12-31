@@ -4,11 +4,11 @@
 // Content: families [{ name, items [n] }], tiles [{ n, icon, title, wish, back, feedback, correct }], scene { by, promoted, text, img,
 // button, site, home, formTitle, fields [], send, inside, job, apply, social [] }, wishTitle, namesTitle, nameLabel, result, empty,
 // counts, toQuestion, question, questionLead, ask { site, title, fields [], send }, verdictWrong, needLabel, tracking. Look: l8-ob.
-import { h } from '../src/util.js?v=94a85a0a';
-import { icon, glyph } from '../src/icons.js?v=94a85a0a';
-import { checkButton } from '../src/templates/decision.js?v=94a85a0a';
-import { stage8 } from './stage8.js?v=94a85a0a';
-import { spot } from './hand.js?v=94a85a0a';
+import { h } from '../src/util.js?v=86810be0';
+import { icon, glyph } from '../src/icons.js?v=86810be0';
+import { checkButton } from '../src/templates/decision.js?v=86810be0';
+import { stage8 } from './stage8.js?v=86810be0';
+import { spot } from './hand.js?v=86810be0';
 
 export const objectiveLab = {
   mount(ctx) {

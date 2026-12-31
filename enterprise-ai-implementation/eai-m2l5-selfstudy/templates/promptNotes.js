@@ -3,9 +3,9 @@
 // plain dark ground: the prompt as a document on the left, the open note on the right. Next after every part was opened.
 // Not tracked. Content: label, instruction, context, prompt [string | { id, text }] (a string is plain text, an object
 // an underlined part), notes { <id>: { title, text, change } }, changeLabel, foot.
-import { h } from '../src/util.js?v=69cce039';
-import { glyph } from '../src/icons.js?v=69cce039';
-import { layout } from '../src/templates/stage.js?v=69cce039';
+import { h } from '../src/util.js?v=c97c2dd7';
+import { glyph } from '../src/icons.js?v=c97c2dd7';
+import { layout } from '../src/templates/stage.js?v=c97c2dd7';
 
 export const promptNotes = {
   scene: () => 'focus',

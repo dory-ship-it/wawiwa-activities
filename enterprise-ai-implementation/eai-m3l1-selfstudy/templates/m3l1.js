@@ -8,9 +8,9 @@
 //                    "Permitted? Not asked yet"; when all are lit the sentence lands.
 //   doors (D1)       the four levels as four doors; opening each shows the level and who must sign (see below).
 // Words: every string is in the content (screen fields); motion stops with prefers-reduced-motion and on a revisit.
-import { h, reducedMotion } from '../src/util.js?v=74812668';
-import { icon } from '../src/icons.js?v=74812668';
-import { frame } from '../src/templates/stage.js?v=74812668';
+import { h, reducedMotion } from '../src/util.js?v=b8f11eaf';
+import { icon } from '../src/icons.js?v=b8f11eaf';
+import { frame } from '../src/templates/stage.js?v=b8f11eaf';
 
 const still = (ctx) => reducedMotion() || ctx.revisit;
 
@@ -150,7 +150,7 @@ export const doors = {
         lvl > 1 ? h('span', { class: 'm-door-keyhole' }) : null,
         lvl === 4 ? h('span', { class: 'm-door-hazard' }) : null,
         h('span', { class: 'm-door-cta' }, icon(lvl > 1 ? 'lock' : 'arrow-right', { size: 18 }), h('span', {}, S.labels.open)));
-      const btn = h('button', { class: 'm-door-btn', type: 'button', 'aria-expanded': String(open.has(d.id)), 'aria-controls': `m-door-${d.id}`, 'aria-label': `${S.labels.open}: ${d.name}` }, leaf);
+      const btn = h('button', { class: 'm-door-btn', type: 'button', 'aria-expanded': String(open.has(d.id)), 'aria-controls': `m-door-${d.id}`, 'aria-label': `${d.name} ${S.labels.open}` }, leaf);
       const el = h('div', { class: 'm-door', dataset: { id: d.id, lvl: String(lvl), open: String(open.has(d.id)) } },
         h('span', { class: 'm-door-light', 'aria-hidden': 'true' }), card, btn);
       btn.addEventListener('click', () => {
@@ -254,7 +254,7 @@ export const approverMap = {
 // the lesson, what is still to add, and a box to write in; then the checklist before submitting (slide 40). Word opens
 // this HTML as a document in Print Layout; the learner edits it, saves it, and hands it in (or saves it as a PDF).
 // downloadCard(ctx) is used by H2 (the card's "Download my card", through the kit's registerCardFile) and by H3.
-import { registerCardFile } from '../src/templates/caseCard.js?v=74812668';
+import { registerCardFile } from '../src/templates/caseCard.js?v=b8f11eaf';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function downloadCard(ctx) {
   const C = ctx.content.card, F = ctx.content.cardFile || {};

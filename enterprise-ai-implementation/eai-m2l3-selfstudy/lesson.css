@@ -226,7 +226,9 @@
 .m-fish-card { min-height: 44px; max-width: 240px; padding: 8px 14px; border-radius: var(--wl-radius-card); border: 1px solid var(--wl-card-line); background: var(--wl-white);
   box-shadow: var(--wl-card-shadow); cursor: pointer; text-align: left; font: 600 15px/1.25 var(--wl-font-ui); color: var(--wl-body-ink); }
 .m-fish-card[aria-pressed="true"] { border: 2px solid var(--wl-navy); box-shadow: 0 0 0 3px var(--wl-press-ring); }
-.m-fish-card:focus-visible, .m-fish-target:focus-visible { outline: 3px solid var(--wl-navy); outline-offset: 2px; }
+.m-fish-name { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: inherit; }
+.m-fish-name:focus-visible { outline: none; }
+.m-fish-card:focus-visible, .m-fish-target:has(.m-fish-name:focus-visible) { outline: 3px solid var(--wl-navy); outline-offset: 2px; }
 .m-fish-band { position: absolute; right: 64px; bottom: 92px; width: 520px; }
 .m-fish-sort .m-fish { height: 280px; }
 

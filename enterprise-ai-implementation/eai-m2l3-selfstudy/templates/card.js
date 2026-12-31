@@ -11,10 +11,10 @@
 // rows [{ id, label, store }], library { label } }. A screen: variant "build", cardStep (the current step id), intro
 // (the line over the card), fill [{ row, kind: text|select, options, placeholder, maxLength, trackingId, library }],
 // save, feedback. cardDoc() is also used by tenCards (B3), with no current step: the card as it starts.
-import { h, reducedMotion } from '../src/util.js?v=d1a32f82';
-import { glyph, icon } from '../src/icons.js?v=d1a32f82';
-import { downloadCards } from './cardsPdf.js?v=d1a32f82';
-import { layout } from '../src/templates/stage.js?v=d1a32f82';
+import { h, reducedMotion } from '../src/util.js?v=1ec258ef';
+import { glyph, icon } from '../src/icons.js?v=1ec258ef';
+import { downloadCards } from './cardsPdf.js?v=1ec258ef';
+import { layout } from '../src/templates/stage.js?v=1ec258ef';
 
 export function cardDoc(ctx, { current = null, head = null, body = [], filling = [] } = {}) {
   const C = ctx.content.card;

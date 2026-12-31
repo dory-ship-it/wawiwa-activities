@@ -4,9 +4,9 @@
 // it and the check is named. Another part answers "this part is fine" and stays open. Not scored, not tracked.
 // Content: instruction, lead, label (the window's title), jobs [{ id, name, pic, ask, lines [text | { src, position, name }], flag (index), check,
 // why }], labels { you, fine, next, last }, keyLine, more (the tools and the rule on AI footage), needLabel. Look: lesson.css, m7-dc.
-import { h, reducedMotion } from '../src/util.js?v=1284f404';
-import { glyph, icon } from '../src/icons.js?v=1284f404';
-import { barIcon, img } from './phoneViews.js?v=1284f404';
+import { h, reducedMotion } from '../src/util.js?v=3e5b393c';
+import { glyph, icon } from '../src/icons.js?v=3e5b393c';
+import { barIcon, img } from './phoneViews.js?v=3e5b393c';
 
 export const draftCheck = {
   mount(ctx) {

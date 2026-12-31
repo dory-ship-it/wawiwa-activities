@@ -5,9 +5,9 @@
 // Model: EAI M3 L1 G2 (flags, map). One matching interaction, once, with the final places ("1.b,2.d,...").
 // Content: context, instruction, lead, variant "fields", cards [{ n, text, flag (its short name on the row), column (row id), why }],
 // targets [{ id, text }], hint, copy { head, left, left1, back, need }. A row may take two facts. Look: lesson.css, m6-ff.
-import { h, fmt } from '../src/util.js?v=7f8685bf';
-import { dragDrop } from '../src/drag.js?v=7f8685bf';
-import { checkButton } from '../src/templates/decision.js?v=7f8685bf';
+import { h, fmt } from '../src/util.js?v=0d37469f';
+import { dragDrop } from '../src/drag.js?v=0d37469f';
+import { checkButton } from '../src/templates/decision.js?v=0d37469f';
 
 export const factFlags = {
   mount(ctx) {

@@ -5,10 +5,10 @@
 // and why (Noy, 28 Dec 2026: "I did not understand if there is feedback"). Not scored, not tracked.
 // Content: instruction, lead, sides [two: { id, pic (iphone.js svg), name, line, like, fits }], photos [{ id, src, position, title,
 // replies { side id: line } }], labels { good, next, last, count ({i} of {n}) }, keyLine, needLabel. Look: lesson.css, m7-ws.
-import { h, fmt, reducedMotion } from '../src/util.js?v=1284f404';
-import { glyph, icon } from '../src/icons.js?v=1284f404';
-import { img } from './phoneViews.js?v=1284f404';
-import { svg } from './iphone.js?v=1284f404';
+import { h, fmt, reducedMotion } from '../src/util.js?v=3e5b393c';
+import { glyph, icon } from '../src/icons.js?v=3e5b393c';
+import { img } from './phoneViews.js?v=3e5b393c';
+import { svg } from './iphone.js?v=3e5b393c';
 
 export const whoShoots = {
   mount(ctx) {

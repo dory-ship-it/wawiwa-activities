@@ -2,11 +2,11 @@
 // One way for every interaction (Noy, 27 Dec 2026, "very intuitive"): guide() below. At every moment one line says what to
 // do now, one thing glows, and the strip at the foot says what happened and holds the one button that goes on.
 // Every word comes from content/m4l5.json. The product (the orders app) has its own look: Roboto, in the course colours.
-import { h, reducedMotion } from '../src/util.js?v=3436c2a5';
-import { frame } from '../src/templates/stage.js?v=3436c2a5';
-import { checkButton } from '../src/templates/decision.js?v=3436c2a5';
-import { dragDrop } from '../src/drag.js?v=3436c2a5';
-import { icon, glyph } from '../src/icons.js?v=3436c2a5';
+import { h, reducedMotion } from '../src/util.js?v=efc45255';
+import { frame } from '../src/templates/stage.js?v=efc45255';
+import { checkButton } from '../src/templates/decision.js?v=efc45255';
+import { dragDrop } from '../src/drag.js?v=efc45255';
+import { icon, glyph } from '../src/icons.js?v=efc45255';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -182,7 +182,7 @@ export const twoWeeks = base((s) => [s.faults.map((f) => f.name), s.days], (ctx)
   const paint = (fresh = false) => {
     const now = st.g.findIndex((x) => x == null); body.dataset.run = String(st.run); body.dataset.fresh = String(fresh);
     $(body, '.wk-f').innerHTML = S.faults.map((f, i) => `<div data-f="${i}" data-now="${i === now}"><i>${i + 1}</i>${ic(['forms', 'speech'][i], 34)}<b>${esc(f.name)}</b><p>${esc(st.run ? f.real : '')}</p></div>`).join('');
-    $(body, '.wk-c').innerHTML = [0, 1].map((w) => `<b class="wk-w">${esc(S.weeks[w])}</b>${S.days.map((d, i) => { const k = w * 5 + i; return b('d', k, `<span>${esc(d)}</span><em>${S.faults.map((f, n) => `${st.g[n] === k ? `<i class="wk-p" data-f="${n}">${n + 1}</i>` : ''}`).join('')}</em>${st.run ? S.faults.map((f, n) => (f.at === k ? `<strong data-f="${n}">${esc(f.mark)}</strong>` : '')).join('') : ''}`, 'wk-d', { off: st.run || now < 0, label: `${S.weeks[w]}, ${d}` }); }).join('')}`).join('');
+    $(body, '.wk-c').innerHTML = [0, 1].map((w) => `<b class="wk-w">${esc(S.weeks[w])}</b>${S.days.map((d, i) => { const k = w * 5 + i; return b('d', k, `<span>${esc(d)}</span><em>${S.faults.map((f, n) => `${st.g[n] === k ? `<i class="wk-p" data-f="${n}">${n + 1}</i>` : ''}`).join('')}</em>${st.run ? S.faults.map((f, n) => (f.at === k ? `<strong data-f="${n}">${esc(f.mark)}</strong>` : '')).join('') : ''}`, 'wk-d', { off: st.run || now < 0, label: [`${S.weeks[w]}, ${d}`, ...S.faults.map((f, n) => (st.g[n] === k ? n + 1 : '')), ...S.faults.map((f) => (st.run && f.at === k ? f.mark : ''))].filter(Boolean).join(' ') }); }).join('')}`).join('');
     $$(body, '.wk-d').forEach((x, i) => x.style.setProperty('--n', i));
     if (st.run) { G.say(S.keyLine); G.end(S.done); return; }
     if (now >= 0) { G.say(''); G.now(S.faults[now].lead, $(body, '.wk-c')); return; }
@@ -536,7 +536,7 @@ export const weekPick = base((s) => [s.lines.map((l) => l.name), s.week], (ctx) 
   const body = el(`<div class="u u-week"><div class="we-c"><svg viewBox="0 0 860 320" role="img" aria-label="${esc(S.alt)}"><path class="we-base" d="M40 270H744"/>${S.lines.map((l, k) => `<polyline data-l="${k}" points="${l.v.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>${l.v.map((v, i) => `<circle data-l="${k}" cx="${x(i)}" cy="${y(v)}" r="6"/>`).join('')}<text data-l="${k}" x="${x(n - 1) + 18}" y="${y(l.v[n - 1]) + 6}">${esc(l.name)}</text>`).join('')}${S.lines[0].v.map((_, i) => `<text class="we-n" x="${x(i)}" y="300">${i + 1}</text>`).join('')}<text class="we-n" x="${x(n - 1) + 52}" y="300">${esc(S.weeksName)}</text></svg><div class="we-b"></div></div><aside class="we-a"></aside></div>`);
   stage(ctx, 'weekPick', body); const G = guide(ctx, body);
   const paint = () => {
-    const a = st.a; $(body, '.we-b').innerHTML = S.lines[0].v.map((_, i) => b('w', i + 1, tagOf(S, a, i + 1, S.right), 'we-w', { off: a != null, r: a == null ? '' : i + 1 === S.right ? 'correct' : i + 1 === a ? 'wrong' : 'off', label: `${S.week} ${i + 1}: ${S.lines.map((l) => `${l.name} ${l.v[i]}`).join(', ')}` })).join('');
+    const a = st.a; $(body, '.we-b').innerHTML = S.lines[0].v.map((_, i) => b('w', i + 1, tagOf(S, a, i + 1, S.right), 'we-w', { off: a != null, r: a == null ? '' : i + 1 === S.right ? 'correct' : i + 1 === a ? 'wrong' : 'off', label: `${S.week} ${i + 1}: ${S.lines.map((l) => `${l.name} ${l.v[i]}`).join(', ')}${tagOf(S, a, i + 1, S.right).replace(/<[^>]*>/g, (t) => (t[1] === '/' ? '' : '. '))}` })).join('');
     $(body, '.we-a').innerHTML = a == null ? `<b>${esc(S.howTitle)}</b>${S.how.map((t) => `<p>${esc(t)}</p>`).join('')}` : `<b>${esc(S.whyTitle)}</b>${S.whys.map((t) => `<p>${esc(t)}</p>`).join('')}`;
     if (a == null) { G.now(S.lead, $(body, '.we-c')); return; } G.say(a === S.right ? S.yes : `${fmt(S.chose, { m: a })} ${S.no}`, a === S.right ? 'right' : 'wrong'); G.end(S.done);
   };

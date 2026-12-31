@@ -14,10 +14,10 @@
 //   coachAsks   F3  the coach as the partner                      packHome   F4  the way to the home practice
 //   cycleLine   F5  the five steps on the learner's own page   firstDay   E4  write the empty screen, a colleague reacts (scored)
 // Every word comes from content/m4l4.json. The product (the tracker) has its own look: Roboto, green, warm white.
-import { icon } from '../src/icons.js?v=48579414';
-import { h, reducedMotion } from '../src/util.js?v=48579414';
-import { frame } from '../src/templates/stage.js?v=48579414';
-import { checkButton } from '../src/templates/decision.js?v=48579414';
+import { icon } from '../src/icons.js?v=2e5f4b26';
+import { h, reducedMotion } from '../src/util.js?v=2e5f4b26';
+import { frame } from '../src/templates/stage.js?v=2e5f4b26';
+import { checkButton } from '../src/templates/decision.js?v=2e5f4b26';
 
 /* ---------------------------------------------------------------- small helpers ------------------------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -741,7 +741,7 @@ export const turnApp = base((s, { opt }) => [s.lead, opt(s.options.map((o) => o.
   const st = ctx.revisit && !ctx.flags.get('st') ? { on: right, checks: 1, ok: true } : { on: [], checks: 0, ok: false, ...(ctx.flags.get('st') || {}) };
   const isFin = () => st.ok || st.checks >= 2;
   const ar = (t, c = '') => `<span class="${c}" lang="ar" dir="rtl">${esc(t)}</span>`;
-  const spot = (id, html) => `<button type="button" class="tn-s is-${id}" data-id="${id}" aria-pressed="false" aria-label="${esc(D.find((d) => d.id === id).label)}"><span class="tn-in">${html}</span><em class="tn-l">${esc(D.find((d) => d.id === id).label)}</em></button>`;
+  const spot = (id, html) => `<button type="button" class="tn-s is-${id}" data-id="${id}" aria-pressed="false"><span class="tn-in">${html}</span><em class="tn-l">${esc(D.find((d) => d.id === id).label)}</em></button>`;
   const body = el(`<div class="u u-turn"><div class="tn-app">
     ${spot('back', `${I.arrow}${ar(T.back)}`)}${spot('logo', `${I.logo}<b>Request tracker</b>`)}
     ${spot('menu', T.menu.map((m, i) => ar(m, i ? '' : 'is-on')).join(''))}

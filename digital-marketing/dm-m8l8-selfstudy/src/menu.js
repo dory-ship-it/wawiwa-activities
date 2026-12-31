@@ -1,7 +1,7 @@
 // The chapters menu (createMenu, below) and the in-page dialog used for Help (never window.confirm).
 // Kit 0.3.40 (Noy, 29 Dec 2026: the score is final): no Start over, in the menu or anywhere else.
-import { h, trapTab, focusables } from './util.js?v=94a85a0a';
-import { glyph } from './icons.js?v=94a85a0a';
+import { h, trapTab, focusables } from './util.js?v=86810be0';
+import { glyph } from './icons.js?v=86810be0';
 
 // In-page modal dialog. actions: [{ id, label, primary, cancel, onClick(close) }].
 // body: optional extra node under the text. inert: elements made inert while open. Returns { close, root }.

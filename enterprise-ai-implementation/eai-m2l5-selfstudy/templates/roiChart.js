@@ -19,7 +19,7 @@ export const breakEvenMonth = (invest, monthly, build) => (monthly > 0 ? Math.ce
 const W = 560, H = 300, L = 64, R = 20, T = 24, B = 44;
 
 export function roiChart({ months = 6, labels }) {
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'm-rc', role: 'img' });
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'm-rc', role: 'img', 'aria-label': [labels.save, labels.invest, labels.worst].filter(Boolean).join(', ') });
   const title = el('title'); svg.append(title);
   const grid = el('g', { class: 'm-rc-grid' });
   const axis = el('g', { class: 'm-rc-axis' });

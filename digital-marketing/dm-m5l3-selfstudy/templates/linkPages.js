@@ -17,8 +17,8 @@
 // feedback { right, c, r, h, w } }], lead, keyLine, strings { page, fromSet, screen, choose, canonical, hreflang, codes,
 // redo, relCanonical, relHreflang, result, need } (named strings, not labels: the kit's LMS report, src/tracking/
 // describe.js, reads screen.labels as a list for a matching answer). Look: lesson.css, the linkPages (G1) block (m5-lp-).
-import { h, fmt, reducedMotion } from '../src/util.js?v=067b144d';
-import { icon } from '../src/icons.js?v=067b144d';
+import { h, fmt, reducedMotion } from '../src/util.js?v=a8e3672e';
+import { icon } from '../src/icons.js?v=a8e3672e';
 
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (tag, attrs = {}) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v)); return el; };
@@ -135,7 +135,7 @@ export const linkPages = {
         const w = wins[i];
         w.host.textContent = p.host; w.path.textContent = p.path;
         w.el.dataset.page = p.id;
-        w.el.setAttribute('aria-label', fmt(L.page, { i: i + 1, url: p.host + p.path }));
+        w.el.setAttribute('aria-label', fmt(L.page, { i: i + 1, url: p.host + p.path }) + ' ' + [p.title, ...(p.lines || []), p.tag].filter(Boolean).join(' '));
         w.body.replaceChildren(
           ...(p.art ? [h('span', { class: 'm5-lp-pic', dataset: { art: p.art } })] : []),
           h('span', { class: 'm5-lp-ptext' }, h('span', { class: 'm5-lp-ptitle' }, p.title), (p.lines || []).map((t) => h('span', { class: 'm5-lp-pline' }, t)), p.tag ? h('span', { class: 'm5-lp-ptag' }, p.tag) : null));
