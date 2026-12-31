@@ -131,7 +131,7 @@
     "moduleMap": {
       "today": "Today",
       "clickToOpen": "Click to open",
-      "label": "The two lessons of Module 3",
+      "label": "The lessons of Module 4",
       "status": {
         "done": "done",
         "today": "today, current",
@@ -560,7 +560,7 @@
         "Settings"
       ],
       "search": "Search",
-      "banner": "Spring update is here. See what is new, change your colours and invite your team.",
+      "banner": "Spring update is here. See what is new, change your colors and invite your team.",
       "buttons": [
         "Add request",
         "Export",
@@ -693,7 +693,7 @@
     {
       "id": "ch1",
       "n": 1,
-      "title": "Name the fault",
+      "title": "What is wrong with a screen",
       "photo": {
         "src": "assets/img/ch1-screen.jpg",
         "position": "80% 50%",
@@ -715,7 +715,7 @@
     {
       "id": "ch2",
       "n": 2,
-      "title": "Three paths",
+      "title": "How people really use it",
       "photo": {
         "src": "assets/img/ch2-aisle.jpg",
         "position": "80% 50%",
@@ -737,7 +737,7 @@
     {
       "id": "ch3",
       "n": 3,
-      "title": "Report first",
+      "title": "Ask the AI for a report",
       "photo": {
         "src": "assets/img/ch3-cabinet.jpg",
         "position": "80% 50%",
@@ -761,7 +761,7 @@
     {
       "id": "ch4",
       "n": 4,
-      "title": "One button",
+      "title": "Same button everywhere",
       "photo": {
         "src": "assets/img/ch4-doors.jpg",
         "position": "80% 50%",
@@ -782,7 +782,7 @@
     {
       "id": "ch5",
       "n": 5,
-      "title": "Off the happy path",
+      "title": "Phone, language, first day",
       "photo": {
         "src": "assets/img/ch5-corridor.jpg",
         "position": "80% 50%",
@@ -875,15 +875,9 @@
         "tip": "Open a station to see what each lesson of the module adds."
       },
       "hint": "Open a station to see what each lesson of the module adds.",
-      "eyebrow": "Where you are",
       "instruction": "Today you make your tool easy to use",
       "line": "Click a lesson to see what it adds.",
       "cue": false,
-      "ghost": {
-        "type": "tabs",
-        "target": "l5",
-        "delay": 1200
-      },
       "ground": {
         "kind": "dots"
       },
@@ -897,14 +891,14 @@
           "n": "01",
           "kicker": "The ground",
           "status": "done",
-          "text": "Done: what Vibe Coding is, and the four stages from need to tested version."
+          "text": "What Vibe Coding is, and the four stages from need to tested version."
         },
         {
           "id": "l2",
           "n": "02",
           "kicker": "The first app",
           "status": "done",
-          "text": "Done: the request tracker, built from a finished brief, tested and published."
+          "text": "The request tracker, built from a finished brief, tested and published."
         },
         {
           "id": "l3",
@@ -912,7 +906,7 @@
           "kicker": "Specification",
           "status": "done",
           "format": "Self-study",
-          "text": "Done: one page that says what to build, and how you will check it."
+          "text": "One page that says what to build, and how you will check it."
         },
         {
           "id": "l4",
@@ -921,7 +915,7 @@
           "status": "today",
           "open": true,
           "format": "Self-study",
-          "text": "Today: find what slows your colleagues down, and choose what to fix."
+          "text": "Find what slows your colleagues down, and choose what to fix."
         },
         {
           "id": "l5",
@@ -929,7 +923,21 @@
           "kicker": "Behind the dashboard",
           "status": "next",
           "format": "Self-study",
-          "text": "Next: the data and layers under the screens."
+          "text": "The data and layers under the screens."
+        },
+        {
+          "id": "l6",
+          "n": "06",
+          "kicker": "Connections",
+          "status": "later",
+          "text": "Your system starts to talk to other systems."
+        },
+        {
+          "id": "l7",
+          "n": "07",
+          "kicker": "Permissions",
+          "status": "later",
+          "text": "Who may come in, and what each person may do."
         }
       ],
       "tracking": [],
@@ -1013,8 +1021,7 @@
         "M4 L4 deck slides 1, 2, 10 (a save with no sign; working is not usable)"
       ],
       "ghost": {
-        "type": "open",
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -1041,8 +1048,8 @@
         "tip": "Everything you write in this lesson goes onto this one page."
       },
       "hint": "Everything you write in this lesson goes onto this one page.",
-      "instruction": "Today you write a handover note",
-      "lead": "One page: what to fix first, and why. It fills up as you work.",
+      "instruction": "By the end of today you can",
+      "lead": "You leave with a handover note. It fills up as you work.",
       "cols": [
         "Problem",
         "Where",
@@ -1052,23 +1059,32 @@
       ],
       "parts": [
         {
-          "name": "The tool",
-          "text": "And the one thing it is there to do."
+          "name": "Name the problem",
+          "text": "Say what is wrong on a screen."
         },
         {
-          "name": "The findings",
-          "text": "What is wrong, and how much it hurts."
+          "name": "Ask for a report",
+          "text": "The AI reports before it changes anything."
         },
         {
-          "name": "Four sentences",
-          "text": "Why one of your fixes matters."
+          "name": "Choose what to fix",
+          "text": "Three problems first, and why the rest can wait."
+        },
+        {
+          "name": "Check it for everyone",
+          "text": "On a computer, on a phone, and in your language."
         }
       ],
       "tracking": [],
       "sources": [
         "M4 L4 deck slide 3 (the objectives and the deliverable)",
-        "Class and home practice pages (the handover note)"
-      ]
+        "Class and home practice pages (the handover note)",
+        "Uniformity round, 30 Dec 2026: the goals, from deck slide 3 (the objectives) and the lesson's own screens (A4, C5, F1, F2, E1, E2)"
+      ],
+      "words": {
+        "max": 66,
+        "why": "The goals stand beside the drawn note the learner leaves with (uniformity round, 30 Dec 2026): four short points and the note's own column names."
+      }
     },
     {
       "id": "O5",
@@ -1255,7 +1271,7 @@
         "tip": "\"It feels off\" cannot be fixed. A named fault can."
       },
       "hint": "\"It feels off\" cannot be fixed. A named fault can.",
-      "instruction": "Name the fault",
+      "instruction": "What is wrong with a screen",
       "number": "2",
       "lead": "\"It feels off\" cannot be fixed. A named fault can.",
       "points": [],
@@ -1388,8 +1404,8 @@
           "column": "look",
           "tag": "What the eye sees",
           "feedback": {
-            "correct": "Colour is something you see. That is the look.",
-            "wrong": "Colour is something you see. That is the look."
+            "correct": "Color is something you see. That is the look.",
+            "wrong": "Color is something you see. That is the look."
           }
         },
         {
@@ -1533,8 +1549,7 @@
         "M4 L4 deck slide 6 (the five words and their questions; look for two seconds)"
       ],
       "ghost": {
-        "type": "open",
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -1557,7 +1572,7 @@
       },
       "hint": "Ask what the colleague could not do: find, compare, or take it all in.",
       "instruction": "What is wrong with this screen?",
-      "lead": "Read what a colleague says, then click the word that names the problem.",
+      "lead": "Read what a colleague says, then click the word that names the problem. Your first click counts.",
       "question": "Choose one word",
       "options": [
         {
@@ -1589,7 +1604,7 @@
           "correct": "primary",
           "ask": "I looked for the button for a minute.",
           "feedback": {
-            "primary": "Six buttons, six colours. The one important button has nothing that sets it apart, so finding it takes a minute.",
+            "primary": "Six buttons, six colors. The one important button has nothing that sets it apart, so finding it takes a minute.",
             "consistency": "The buttons do differ, but the complaint is about finding one of them. That is the primary action.",
             "load": "There is a lot here, but the complaint is about finding one button. That is the primary action.",
             "states": "States are about an empty, slow or failed screen. This one is about finding the button: the primary action."
@@ -1648,7 +1663,7 @@
         "tip": "People use a tool as planned, in another way, or when something fails."
       },
       "hint": "People use a tool as planned, in another way, or when something fails.",
-      "instruction": "Three paths",
+      "instruction": "How people really use it",
       "number": "3",
       "lead": "People use a tool as planned, in another way, or when something fails.",
       "points": [],
@@ -1883,8 +1898,7 @@
         "M4 L4 deck slide 9 (four questions; \"go back to the specification\")"
       ],
       "ghost": {
-        "type": "open",
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -1999,7 +2013,7 @@
         "tip": "Ask the AI for a report before it changes anything."
       },
       "hint": "Ask the AI for a report before it changes anything.",
-      "instruction": "Report first",
+      "instruction": "Ask the AI for a report",
       "number": "4",
       "lead": "Ask the AI for a report before it changes anything.",
       "points": [],
@@ -2033,9 +2047,9 @@
       "photo": false,
       "coach": {
         "kind": "idea",
-        "tip": "Compare the button, the words, the colours and the rows."
+        "tip": "Compare the button, the words, the colors and the rows."
       },
-      "hint": "Compare the button, the words, the colours and the rows.",
+      "hint": "Compare the button, the words, the colors and the rows.",
       "instruction": "Find six things the AI changed without being asked",
       "lead": "One is marked. Click five more on the right. Something is gone? Click the empty place.",
       "first": "colour",
@@ -2193,7 +2207,7 @@
               "41 lines added"
             ],
             [
-              "Colours",
+              "Colors",
               "22 lines added"
             ]
           ],
@@ -2201,7 +2215,7 @@
         },
         "table": {
           "say": "Overall the screen feels a bit busy.",
-          "text": "The form could be friendlier and the colours could work together better. Consider a more modern layout, clearer buttons and more space.",
+          "text": "The form could be friendlier and the colors could work together better. Consider a more modern layout, clearer buttons and more space.",
           "line": "An opinion. Nothing here to choose from."
         },
         "severity": {
@@ -2238,7 +2252,7 @@
               ""
             ],
             [
-              "Choose a new set of colours",
+              "Choose a new set of colors",
               ""
             ]
           ],
@@ -2682,8 +2696,7 @@
         "M4 L4 deck slide 15 (the prompt, word for word), slide 28 notes (the prompt goes in unchanged)"
       ],
       "ghost": {
-        "type": "open",
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -2738,7 +2751,7 @@
           "q": "We built five screens, and each has its own blue.",
           "correct": "system",
           "right": "Each screen chose its own blue. This card compares all five.",
-          "wrong": "The {card} card does not compare the colours of five screens. Try another card.",
+          "wrong": "The {card} card does not compare the colors of five screens. Try another card.",
           "wrongLast": "Final polish comes last, before handover. Five blues need fixing first. Try another card."
         }
       ],
@@ -2815,7 +2828,7 @@
           "when": "After several rounds of building.",
           "prompt": [
             "Scan the project. Do not change any code.",
-            "Check: colours, typography, spacing, corner radius, shadows, buttons and components.",
+            "Check: colors, typography, spacing, corner radius, shadows, buttons and components.",
             "- For each one, show every value in use and how many times it appears.\n- Mark values that are almost the same, and exceptions to the main pattern.\n- Propose a minimal design system from the most common values.",
             "Show a table: existing value, recommended value, impact, risk. Stop and wait for my approval."
           ]
@@ -2836,7 +2849,7 @@
           "name": "Language",
           "when": "Before people use the tool in another language.",
           "prompt": [
-            "Check that the tool fully supports the language your organisation uses, and its direction. Do not change any code.",
+            "Check that the tool fully supports the language your organization uses, and its direction. Do not change any code.",
             "Check: side menu, navigation, tables, forms, dialogs and breadcrumbs.",
             "1. Are the language and the direction set correctly?\n2. Find everything fixed to left or right, and propose settings that follow the language.\n3. Check icons that point: which must be mirrored, and which must not.\n4. Check numbers, dates and text that mixes two languages.\n5. Mark the fields that always run left to right: email, web address, phone and password.",
             "Show a table: blocking / damaging / cosmetic. Stop and wait for my approval."
@@ -2870,7 +2883,7 @@
           "when": "Last, before handover.",
           "prompt": [
             "Run a final audit of the whole product. Do not change any code.",
-            "Check: design system, buttons, components, icons, typography, responsive behaviour, language and direction, states, forms, microcopy, page title, link preview, favicon, error page, first-run experience, accessibility, performance and privacy signals.",
+            "Check: design system, buttons, components, icons, typography, responsive behavior, language and direction, states, forms, microcopy, page title, link preview, favicon, error page, first-run experience, accessibility, performance and privacy signals.",
             "For each category report a score out of five, the three most serious findings, and the effort to fix each one.",
             "Then list the ten actions with the highest impact for the effort involved. Mark which must be fixed before handover and which can wait.",
             "Stop and wait for my approval."
@@ -2922,7 +2935,7 @@
         "tip": "The same job needs the same button on every screen."
       },
       "hint": "The same job needs the same button on every screen.",
-      "instruction": "One button",
+      "instruction": "Same button everywhere",
       "number": "5",
       "lead": "The same job needs the same button on every screen.",
       "points": [],
@@ -3041,7 +3054,7 @@
           ]
         }
       ],
-      "endLead": "One job: three names, three colours, three places.",
+      "endLead": "One job: three names, three colors, three places.",
       "was": "Now",
       "will": "One button",
       "one": [
@@ -3198,11 +3211,11 @@
           "id": "a",
           "label": "Use it now, and ask about it later",
           "correct": false,
-          "feedback": "By then it is on every screen. Check the licence first, and write down where it came from."
+          "feedback": "By then it is on every screen. Check the license first, and write down where it came from."
         },
         {
           "id": "b",
-          "label": "Check its licence before it goes near the tool",
+          "label": "Check its license before it goes near the tool",
           "correct": true,
           "feedback": "Fonts are the usual trap. Check it, adapt it, and write down where it came from."
         },
@@ -3243,7 +3256,7 @@
         "tip": "On a phone, in another language, on the first day: does your tool still work?"
       },
       "hint": "On a phone, in another language, on the first day: does your tool still work?",
-      "instruction": "Off the happy path",
+      "instruction": "Phone, language, first day",
       "number": "6",
       "lead": "On a phone, in another language, on the first day: does your tool still work?",
       "points": [],
@@ -3747,7 +3760,7 @@
         },
         {
           "icon": "write",
-          "text": "Fonts with a licence"
+          "text": "Fonts with a license"
         },
         {
           "icon": "help-circle",
@@ -3882,8 +3895,7 @@
         "Example requests: written for the lesson"
       ],
       "ghost": {
-        "type": "open",
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -3974,7 +3986,7 @@
         },
         {
           "label": "What changes",
-          "placeholder": "One behaviour",
+          "placeholder": "One behavior",
           "store": "M4L4_Q3",
           "trackingId": "M4L4_F2_6",
           "example": "The form will say \"Request saved\", with a link to it."
@@ -4053,8 +4065,7 @@
         "M4 L4 deck slides 28, 29 (the finding left with its reason; four sentences)"
       ],
       "ghost": {
-        "type": "open",
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -4102,7 +4113,7 @@
         },
         {
           "id": "q3",
-          "text": "Does each request change one behaviour only?",
+          "text": "Does each request change one behavior only?",
           "trackingId": "M4L4_F3_3"
         },
         {
@@ -4210,7 +4221,7 @@
       "note": "Take a screenshot before the first fix and after the last. Bring your home practice page to the next lesson.",
       "polish": [
         "Run a final audit of the whole product. Do not change any code.",
-        "Check: design system, buttons, components, icons, typography, responsive behaviour, language and direction, states, forms, microcopy, page title, link preview, favicon, error page, first-run experience, accessibility, performance and privacy signals.",
+        "Check: design system, buttons, components, icons, typography, responsive behavior, language and direction, states, forms, microcopy, page title, link preview, favicon, error page, first-run experience, accessibility, performance and privacy signals.",
         "For each category report a score out of five, the three most serious findings, and the effort to fix each one.",
         "Then list the ten actions with the highest impact for the effort involved. Mark which must be fixed before handover and which can wait.",
         "Stop and wait for my approval."
@@ -4235,8 +4246,7 @@
         "Home practice page eai-m4l4-home"
       ],
       "ghost": {
-        "type": "open",
-        "auto": true
+        "obvious": true
       }
     },
     {
@@ -4356,9 +4366,15 @@
         "icon": "finish"
       },
       "ground": {
-        "kind": "dots"
+        "kind": "darkblur"
       },
-      "photo": false,
+      "photo": {
+        "src": "assets/img/o1-course-cover.jpg",
+        "position": "70% 40%",
+        "temp": false,
+        "alt": "",
+        "source": "Implementor course cover, copied from EAI M4 L3 (its O1)"
+      },
       "coach": {
         "kind": "idea",
         "tip": "Your score comes from the scored questions along the lesson. Review any chapter listed here."

@@ -37,7 +37,7 @@ for (const [name, move] of Object.entries(MOVES)) {
 const dir = (process.argv.find((a) => a.startsWith('--shots=')) || '').split('=')[1]; if (dir) (await import('node:fs')).mkdirSync(dir, { recursive: true });
 for (const name of ['A4', 'B2', 'C3', 'C4', 'C6', 'D2', 'E2', 'E4']) {
   await go(page, name); await sleep(600); if (dir) await page.screenshot({ path: `${dir}/${name}.png` });
-  const said = await page.evaluate(() => [...document.querySelectorAll('.w-main .u-fb, .w-main .u-fbline, .w-main [class*="-fb"]')].filter((e) => e.checkVisibility({ checkVisibilityCSS: true })).map((e) => e.innerText).join(' | '));
+  const said = await page.evaluate(() => [...document.querySelectorAll('.w-main .u-fb, .w-main .u-said, .w-main [class*="-fb"]')].filter((e) => e.checkVisibility({ checkVisibilityCSS: true })).map((e) => e.innerText).join(' | '));
   expect(/Not quite/.test(said) && !/Correct\b/.test(said), `${name}: back again, the miss still shows (${said.slice(0, 60)})`);
 }
 const sc = await page.evaluate(() => window.__l4.score());
