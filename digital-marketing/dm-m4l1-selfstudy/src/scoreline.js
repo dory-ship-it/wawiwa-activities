@@ -64,12 +64,10 @@ export function showScore({ zones, screen, ui, counts, own, revisit = false, ite
   const used = info.ids.map(() => 1); // the try each interaction is on, this visit
   let now = item; // the interaction on screen
   let over = revisit; // the screen is answered: nothing changes any more
-  let told = null; // a screen of many small tasks says itself which try the open one is on (ctx.tryIs; 0 = none open)
   const film = screen.template === 'video';
   // the try to show: on a revisit the one that was used. A visit saved before the kit kept it: a wrong answer took both
   // Checks; a right one cannot be told, and the line stays away
   const tryOf = () => {
-    if (told !== null) return told;
     const i = Math.max(0, info.ids.indexOf(now));
     if (!revisit) return used[i];
     if (Number(saved[i])) return Number(saved[i]);
@@ -167,9 +165,9 @@ export function showScore({ zones, screen, ui, counts, own, revisit = false, ite
   return {
     second,
     item(id) { now = id; place(); },
-    at(k) { told = k; place(); },
     answered() { if (info.firstOnly) place(); },
-    finish() { if (over) return; over = true; if (info.tries > 1) save(used.join('')); },
+    // (kit 0.3.43: "Show me how" goes when the screen is answered: the line takes its corner)
+    finish() { if (over) return; over = true; if (info.tries > 1) save(used.join('')); requestAnimationFrame(() => { if (el.isConnected) place(); }); },
     done() { ro.disconnect(); mo.disconnect(); main.removeEventListener('transitionend', onEnd); delete main.dataset.scoreTight; instruction.removeAttribute('aria-describedby'); el.remove(); },
   };
 }

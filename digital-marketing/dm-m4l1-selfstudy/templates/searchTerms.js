@@ -7,8 +7,8 @@
 // rows for the check's key), correct only if they are exactly the right rows.
 // Content: report { tab, crumb, title, menu [], on, columns [] }, rows [{ n, term, match, clicks, booked, cost, correct,
 // feedback }], pick, checkLabel, lockedLabel, retry, feedbackCorrect, excludedLabel, note. Look: lesson.css, m4-st.
-import { h, fmt } from '../src/util.js?v=8f4c1f3a';
-import { checkButton } from '../src/templates/decision.js?v=8f4c1f3a';
+import { h, fmt } from '../src/util.js?v=eda56e03';
+import { checkButton } from '../src/templates/decision.js?v=eda56e03';
 
 export const searchTerms = {
   mount(ctx) {
@@ -19,8 +19,7 @@ export const searchTerms = {
     let checks = 0, over = false;
     const live = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });
     const selCount = h('b', { class: 'm4-st-count' });
-    const check = checkButton(ui, screen.checkLabel, () => doCheck(), screen.lockedLabel);
-    check.classList.add('m4-st-apply');
+    const check = checkButton(ui, ui.buttons.check, () => doCheck(), screen.lockedLabel);
     const rows = screen.rows.map((x) => {
       const box = h('input', { type: 'checkbox', class: 'm4-st-cb', 'aria-label': x.term });
       const tag = h('span', { class: 'm4-st-tag', hidden: true }, screen.excludedLabel);
@@ -47,8 +46,8 @@ export const searchTerms = {
         h('nav', { class: 'm4-st-side', 'aria-hidden': 'true' }, r.menu.map((m) => h('span', { class: m === r.on ? 'on' : '' }, m))),
         h('div', { class: 'm4-st-main' },
           h('p', { class: 'm4-st-crumb' }, r.crumb), h('p', { class: 'm4-st-title' }, r.title, screen.note ? h('span', { class: 'm4-st-note' }, screen.note) : null),
-          h('div', { class: 'm4-st-selbar' }, selCount, check), table)));
-    ctx.shell({ name: 'searchTerms', head: { context: screen.context || null }, body: [win], extra: [live] });
+          h('div', { class: 'm4-st-selbar' }, selCount), table)));
+    ctx.shell({ name: 'searchTerms', head: { context: screen.context || null }, body: [win], extra: [live, h('div', { class: 'w-check-dock' }, check)] });
     zones.setHintVisible?.(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 
@@ -81,7 +80,7 @@ export const searchTerms = {
       check.hidden = true;
       selCount.textContent = screen.doneLabel || '';
       if (!ctx.revisit && picked) ctx.answer({ trackingId, response: [...picked].sort((a, b) => a - b).map((n) => String.fromCharCode(96 + screen.rows.findIndex((x) => x.n === n) + 1)).join(','), result: clean ? 'correct' : 'wrong' });
-      zones.setFeedback(clean ? { state: 'correct', verdict: '', text: screen.feedbackCorrect } : { state: 'neutral', verdict: screen.shownLabel || ui.feedback.revealedPlaces, text: screen.feedbackCorrect });
+      zones.setFeedback(clean ? { state: 'correct', text: screen.feedbackCorrect } : { state: 'wrong', verdict: ui.feedback.revealed, text: screen.feedbackCorrect });
       ctx.complete();
       ctx.unlockNext({ focus: !ctx.revisit });
     }

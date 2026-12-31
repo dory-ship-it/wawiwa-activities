@@ -18,15 +18,16 @@
 //   funnelCalc   (S28)  the slide's four-stage funnel, counted backwards from the sales the learner sets.
 //   dataTable    (S30)  the slide's report table; three rounds answered by clicking a row.
 //   infographic  (S32)  research blocks left, plan elements right, connector lines between them.
-//   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab).
+//   homeStop     (S36)  the home practice: the slide's five instructions and the link (new tab). For every course
+//                       (kit 0.3.37, its look in src/base.css).
 //   call         (CALL) a phone rings; the learner answers; the client's recorded call plays, its lines shown as said.
 // Graded answers go out once (ctx.answer); everything else lives in the screen's flags (suspend data).
-import { h, fmt, resolveLink } from '../util.js?v=8f4c1f3a';
-import { glyph, icon } from '../icons.js?v=8f4c1f3a';
-import { letter } from '../tracking/index.js?v=8f4c1f3a';
-import { layout, picture, arrowNav, placedSide } from './stage.js?v=8f4c1f3a';
-import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=8f4c1f3a';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=8f4c1f3a';
+import { h, fmt, resolveLink } from '../util.js?v=eda56e03';
+import { glyph, icon } from '../icons.js?v=eda56e03';
+import { letter } from '../tracking/index.js?v=eda56e03';
+import { layout, picture, arrowNav, placedSide } from './stage.js?v=eda56e03';
+import { keyLine, boardEl, fill, floatBand, needLeft, beside, dmFrame } from './dm.js?v=eda56e03';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=eda56e03';
 
 /* ---------- shared parts ---------- */
 const SVG = 'http://www.w3.org/2000/svg';
@@ -78,6 +79,7 @@ function optionList(ctx, options, name) {
 //   list: an option list (optionList's shape); text(o, right): the feedback line; onAnswer(i): the learner's answer
 function graded(ctx, { options, trackingId, list, was = null, text = (o) => o.feedback, onAnswer = () => {}, next = null }) {
   const { ui, zones } = ctx;
+  ctx.scoreOf?.(trackingId);
   const label = h('span', {});
   const check = btn('w-btn w-btn-action d2-check', 'check', glyph('g-lock', { size: 20.48, className: 'w-btn-lock' }), label);
   const foot = h('div', { class: 'd2-foot' }, check);
@@ -704,7 +706,7 @@ export const dataTable = {
     const note = h('p', { class: 'd2-dt-note', 'aria-live': 'polite', hidden: true }, screen.dotNote);
     const rowBtns = [];
     const rows = screen.rows.map((r, k) => {
-      const b = h('button', { class: 'd2-dt-src', type: 'button', role: 'radio', 'aria-checked': 'false', dataset: { id: letter(k) } }, h('span', { class: 'd2-dt-radio', 'aria-hidden': 'true' }), h('span', {}, r[0]), h('span', { class: 'w-sr-only' }));
+      const b = h('button', { class: 'd2-dt-src', type: 'button', role: 'radio', 'aria-checked': 'false', dataset: { id: letter(k) } }, h('span', { class: 'd2-dt-radio', 'aria-hidden': 'true' }), h('span', { class: 'd2-dt-name' }, h('span', {}, r[0]), h('span', { class: 'd2-dt-tag', 'aria-hidden': 'true' })), h('span', { class: 'w-sr-only' }));
       rowBtns.push(b);
       const tr = h('tr', { dataset: { row: letter(k) } }, h('th', { scope: 'row' }, b), r.slice(1).map((t, i) => {
         if (t !== '·') return h('td', { dataset: { col: String(i + 1) } }, t);
@@ -723,7 +725,7 @@ export const dataTable = {
     function rowList(options) {
       let sel = -1, locked = false, onChange = () => {};
       rowBtns.forEach((b, i) => {
-        b.setAttribute('aria-checked', 'false'); b.removeAttribute('aria-disabled'); delete b.dataset.state; b.lastChild.textContent = ''; b.closest('tr').dataset.state = '';
+        b.setAttribute('aria-checked', 'false'); b.removeAttribute('aria-disabled'); delete b.dataset.state; b.lastChild.textContent = ''; b.firstChild.replaceChildren(); b.querySelector('.d2-dt-tag').textContent = ''; b.closest('tr').dataset.state = '';
         b.onclick = () => { if (locked) return; sel = i; rowBtns.forEach((x, k) => { x.setAttribute('aria-checked', String(k === i)); x.closest('tr').dataset.picked = String(k === i); }); onChange(i); };
         b.closest('tr').dataset.picked = 'false';
       });
@@ -733,6 +735,9 @@ export const dataTable = {
           rowBtns.forEach((b, k) => {
             const st = options[k].correct ? 'right' : k === i ? 'wrong' : '';
             b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-checked', String(k === i)); b.dataset.state = st; b.closest('tr').dataset.state = st; b.closest('tr').dataset.picked = 'false';
+            // kit 0.3.43: the icon and the words on the row, as on every other question
+            b.firstChild.replaceChildren(st ? glyph(st === 'right' ? 'g-check-b' : 'g-cross', { size: st === 'right' ? 14 : 13 }) : '');
+            b.querySelector('.d2-dt-tag').textContent = st ? (st === 'right' ? ui.marks?.right : ui.marks?.yours) || '' : '';
             if (st) b.lastChild.textContent = ', ' + (st === 'right' ? ui.feedback.correctPrefix : ui.feedback.wrongPrefix);
           });
         } };
@@ -833,13 +838,13 @@ export const homeStop = {
   mount(ctx) {
     const { screen, ui, zones, content } = ctx;
     const open = h('a', { class: 'w-btn w-btn-primary d-wb-open', href: resolveLink(content, screen.handoff.href), target: '_blank', rel: screen.handoff.rel, dataset: { action: 'open' } },
-      h('span', {}, ui.buttons.openHomework), icon('external-link', { size: 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')'));
+      h('span', {}, screen.openLabel || ui.buttons.openHomework), icon('external-link', { size: 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')'));
     const steps = screen.steps.map((s, i) => h('li', {}, h('span', { class: 'd2-home-n', 'aria-hidden': 'true' }, String(i + 1)), h('span', {}, s)));
     dmFrame(ctx, 'dm2-home', { head: false, band: false, body: body('home', h('section', { class: 'd2-panel d2-home' },
       h('figure', { class: 'd2-home-shot' }, picture(screen.image, 'd-wb-img')),
-      h('div', { class: 'd2-home-body' }, h('p', { class: 'd-eyebrow' }, screen.eyebrow), zones.instruction, h('ol', { class: 'd2-home-steps' }, steps), screen.keyLine ? keyLine(screen.keyLine, 'd-keyline-s') : null, // (kit 0.3.18: no key line, no stray turquoise rule; Noy, DM M4 L1 HS)
+      h('div', { class: 'd2-home-body' }, screen.eyebrow ? h('p', { class: 'd-eyebrow' }, screen.eyebrow) : null, zones.instruction, h('ol', { class: 'd2-home-steps' }, steps), screen.keyLine ? keyLine(screen.keyLine, 'd-keyline-s') : null, // (kit 0.3.18: no key line, no stray turquoise rule; Noy, DM M4 L1 HS)
         // (kit 0.3.1: the notice after Open sits in the foot row, in place of the line beside the button: the panel keeps its height)
-        h('div', { class: 'd2-home-foot' }, open, h('p', { class: 'd2-small' }, screen.line), bandIn(ctx))))) });
+        h('div', { class: 'd2-home-foot' }, open, screen.line ? h('p', { class: 'd2-small' }, screen.line) : null, bandIn(ctx))))) });
     zones.setFeedback({ state: 'hint', text: '' });
     const opened = (live) => { finish(ctx, false); if (live) zones.setFeedback({ state: 'notice', text: screen.openFeedback }); };
     open.addEventListener('click', () => { ctx.flags.set('o', 1); opened(true); });

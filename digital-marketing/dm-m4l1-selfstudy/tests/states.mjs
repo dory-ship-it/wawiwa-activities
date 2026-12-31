@@ -13,6 +13,10 @@ const back = (p) => click(p, '[data-action="revealBack"]');
 // B1: the six right answers
 const B1 = ['b', 'a', 'c', 'c', 'b', 'a'];
 
+// E3: the places on the page
+const spots = async (p, ids) => { for (const id of ids) await click(p, `.m4-pm-spot[data-id="${id}"]`); };
+const E3_RIGHT = ['headline', 'guarantee', 'form', 'footer'], E3_WRONG = ['headline', 'guarantee', 'intro', 'photo'];
+
 export const STATES = [
   /* Opening */
   ['O1', 'title', async () => {}],
@@ -111,6 +115,12 @@ export const STATES = [
   ['G4', 'limit picked', async (p) => { await shift(p); await click(p, '.m4-g4-pick:nth-child(2)'); await sleep(300); }],
   /* Your map */
   ['W6', 'opener', async () => {}],
+  /* E3: mark four places on the page */
+  ['E3', 'arrival', shift],
+  ['E3', 'four marked', async (p) => { await shift(p); await spots(p, E3_WRONG); }],
+  ['E3', 'first Check, two wrong', async (p) => { await shift(p); await spots(p, E3_WRONG); await check(p); await sleep(400); }],
+  ['E3', 'right', async (p) => { await shift(p); await spots(p, E3_RIGHT); await check(p); await sleep(400); }],
+  ['E3', 'second Check, shown', async (p) => { await shift(p); await spots(p, E3_WRONG); await check(p); await sleep(400); await spots(p, ['why', 'pack']); await check(p); await sleep(400); }],
   ['F0', 'brief', async () => {}],
   ['WB1', 'arrival', async () => {}],
   ['F1', 'arrival', shift],

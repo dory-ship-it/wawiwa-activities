@@ -8,8 +8,9 @@
 // Content: page { src, width, height, url, tab, alt }, spots [{ id, label, box [x, y, w, h] (page px), correct, name }],
 // ads { kicker, lines [] }, pick, checkLabel, lockedLabel, countLabel, retry, feedbackCorrect, shownLabel, note.
 // Look: lesson.css, m4-pm.
-import { h, fmt } from '../src/util.js?v=8f4c1f3a';
-import { checkButton } from '../src/templates/decision.js?v=8f4c1f3a';
+import { h, fmt } from '../src/util.js?v=eda56e03';
+import { checkButton } from '../src/templates/decision.js?v=eda56e03';
+import { groupSteps } from '../src/ghost.js?v=eda56e03';
 
 export const pageMarks = {
   mount(ctx) {
@@ -38,11 +39,13 @@ export const pageMarks = {
       h('div', { class: 'm4-pm-url', 'aria-hidden': 'true' }, h('span', {}, P.url)), view);
     const side = h('aside', { class: 'm4-pm-side' },
       h('div', { class: 'm4-pm-ads' }, h('span', { class: 'm4-pm-k' }, screen.ads.kicker), screen.ads.lines.map((l) => h('p', {}, l))),
-      h('div', { class: 'm4-pm-act' }, count, check),
+      h('div', { class: 'm4-pm-act' }, count),
       screen.note ? h('p', { class: 'm4-pm-note' }, screen.note) : null);
     // (Noy, 14 Dec 2026: "a longer scroll window, to see more of it") the feedback card sits in the side column
     side.append(h('div', { class: 'm4-pm-fb' }, zones.band));
-    ctx.shell({ name: 'pageMarks', head: { context: screen.context || null }, body: [h('div', { class: 'm4-pm-board' }, win, side)], feedback: false, extra: [live] });
+    // (the hand passes over the places in view and points at none)
+    const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => groupSteps(spots.slice(0, 5).map((x) => x.b)) }) : null;
+    ctx.shell({ name: 'pageMarks', head: { action: screen.lead || null, tools: [g ? g.button : null] }, body: [h('div', { class: 'm4-pm-board' }, win, side)], feedback: false, extra: [live, h('div', { class: 'w-check-dock' }, check)] });
     zones.setHintVisible?.(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
 
@@ -89,12 +92,12 @@ export const pageMarks = {
         else { x.b.dataset.state = 'plain'; x.b.dataset.marked = 'false'; x.pin.textContent = ''; }
         x.b.disabled = true;
       });
-      check.hidden = true; count.textContent = screen.doneLabel || '';
+      check.hidden = true; count.textContent = (clean ? screen.doneLabel : screen.shownDone) || '';
       if (!ctx.revisit && picked) {
         const letters = screen.options.map((o, k) => (picked.includes(o.id) ? String.fromCharCode(97 + k) : null)).filter(Boolean).join(',');
         ctx.answer({ trackingId: screen.tracking[0].id, response: letters, result: clean ? 'correct' : 'wrong' });
       }
-      zones.setFeedback(clean ? { state: 'correct', verdict: '', text: screen.feedbackCorrect } : { state: 'neutral', verdict: screen.shownLabel || ui.feedback.revealedPlaces, text: screen.feedbackCorrect });
+      zones.setFeedback(clean ? { state: 'correct', text: screen.feedbackCorrect } : { state: 'wrong', verdict: ui.feedback.revealed, text: screen.feedbackCorrect });
       ctx.complete();
       ctx.unlockNext({ focus: !ctx.revisit });
     }

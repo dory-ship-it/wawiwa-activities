@@ -5,8 +5,8 @@
 // size, position }, tabs [], sponsored, site, place, headline, description, sitelinks [], label }, deciders [{ id, name,
 // icon, kicker, lines [], lights ['hl','ds','sl','spon'], side: 'left'|'right', top }], context, instruction.
 // Drawn through the kit frame (ctx.shell); the scene is one 1280 x 720 layer under the head. Look: lesson.css, m4-ad.
-import { h } from '../src/util.js?v=8f4c1f3a';
-import { glyph, icon as lineIcon, isGlyph } from '../src/icons.js?v=8f4c1f3a';
+import { h } from '../src/util.js?v=eda56e03';
+import { glyph, icon as lineIcon, isGlyph } from '../src/icons.js?v=eda56e03';
 
 const ic = (name, size) => (isGlyph(name) ? glyph(name, { size }) : lineIcon(name, { size }));
 
@@ -59,7 +59,7 @@ export const adDeciders = {
     // (Noy, 20 Dec 2026: "add a demo hand"; on C1 the same day: it shows where to click, it does not click) the hand moves
     // to the first decider and points; nothing opens
     const g = !ctx.revisit ? ctx.ghost({ type: 'choice', steps: () => [{ el: cards[0].btn, sweep: true }] }) : null;
-    ctx.shell({ name: 'adDeciders', head: { context: screen.context || null, tools: [g ? g.button : null] }, body: [], feedback: false, extra: [scene] });
+    ctx.shell({ name: 'adDeciders', head: { action: screen.lead || null, tools: [g ? g.button : null] }, body: [], feedback: false, extra: [scene] });
     ctx.zones.setHintVisible?.(false);
     if (ctx.revisit) { cards.forEach((x) => opened.add(x.d.id)); cards.forEach((x) => { x.btn.dataset.state = 'done'; }); done = true; ctx.unlockNext({ focus: false }); }
     else ctx.need(ui.footer.need.adDeciders || ui.footer.need.default);
