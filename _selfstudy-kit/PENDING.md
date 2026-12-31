@@ -253,3 +253,22 @@ CHANGELOG 0.3.1.)
 - the tries line takes one number for a whole screen (EAI M4 L5 E2, DM M4 L1 G1).
 - flags `map`: a right answer gets an empty title, so no "Correct." (EAI M3 L1 G2).
 - check-overflow, false alarms: the tries line over an empty corner of a sheet; CPY-08 on a line under the heading that CSS order places; an answer tag that sits on its card's edge.
+
+## From the uniformity round, Digital Marketing (31 Dec 2026)
+Each line: what happens, where it was seen, what the lesson did meanwhile.
+
+1. `ghost: { obvious: true }` is not honoured by the kit's own types: "Show me how" still appears. M2 L2 (O3, CALL, S05, S06, S11, S15, S17, S32), M7 L3 G1. Lesson: `auto: false` plus CSS that hides the button (M2 L2).
+2. revealGame charts take yellow from `--wl-md-gold`. M2 L2 K1. Lesson: overridden on `:root`.
+3. revealGame buttons are under 44 px. M2 L2 K1. Lesson: CSS.
+4. openTable: the marks are 42 px and ochre (`--wl-ot-mark`), and the callout pushes under the bottom bar. M4 L1 D4. Lesson: colour and spacing overridden; the 42 px stays.
+5. revealTable cuts a three-line text once there is a line under the heading. M2 L2 S15. Lesson: CSS.
+6. sortDeck keeps "Here are the right places." after the second miss.
+7. No restart of the tries line for each item. M4 L1 G1 draws its own.
+8. `cases` takes one line for every wrong pick. M5 L3 B2P. Its Check stands under the answers, not in the bottom bar. The line under the heading was dark on a dark ground (lesson CSS), and the sheet's box runs under the tries line.
+9. The tries line leaves an empty place when "Show me how" goes.
+10. The builder's hand points at the column title, not at the button. M2 L2 S17 (hand turned off).
+11. The fields variant does not show the learner's own pick after the second miss. M2 L2 S32B.
+12. Feedback "inset" in a narrow card does not wrap its button. M5 L3 G1 collapsed until the card was made taller.
+13. At 200% browser zoom the whole lesson shrinks to fit, so text does not grow (all lessons).
+14. test:review: the review page opens every film at once and Vimeo closes the connections past the first two, so a lesson with three films or more fails on "no console errors" (M2 L2, M6 L2). The films load one at a time. The test could ignore film requests, or the thumbnails could use the poster only.
+15. test:fit and check-overflow name things that are right on the screen: absolute text on a sibling panel read against the page's ground (M5 L3 D2), a lens over the page (M5 L3 B2), a picture clipped by its frame (M7 L3 B4, M4 L1 E3), the film's speed menu over the play button (M2 L2 V1). A lesson has no way to mark a known one.
