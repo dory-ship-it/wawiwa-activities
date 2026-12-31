@@ -248,3 +248,8 @@ CHANGELOG 0.3.1.)
 
 ## Idea from EAI M6 L2, 30 Dec 2026 (ask Noy first)
 - `takeAway` (`templates/m6l2e.js`, screen TK, between the last practice and the homework): what the learner wrote in the lesson, with Copy, and save as PDF. It answers Noy's "where does everything they wrote go?" and fits every lesson with writing.
+
+## From the uniformity round, Implementor (31 Dec 2026)
+- the tries line takes one number for a whole screen (EAI M4 L5 E2, DM M4 L1 G1).
+- flags `map`: a right answer gets an empty title, so no "Correct." (EAI M3 L1 G2).
+- check-overflow, false alarms: the tries line over an empty corner of a sheet; CPY-08 on a line under the heading that CSS order places; an answer tag that sits on its card's edge.
