@@ -1,5 +1,16 @@
 # Kit changelog
 
+## 0.3.48, 31 Dec 2026: brand colours only, the last gold and purple (Dor, for Noy)
+
+Dor, 31 Dec 2026. It goes on from 0.3.43's "No yellow". Colours only: no layout, no behaviour, no text.
+
+1. **The markers stay as 0.3.47 left them, yellow included** (Noy and Dor: a yellow marker helps the learner).
+2. **Gold is gone from the interface**, the token names stay: `--wl-rg-gold` (the bottles' glow and aim) is turquoise #5AB3AA, `--wl-md-gold` (one series of the card charts) is light blue #C8DEEC.
+3. **The "!" mark** of openTable is navy #255777, with its ring and its callout title: white on the mark 3.7:1 before, 7.7:1 now.
+4. **dm profile**: `--wl-acc-purple` is grey #636363. **eai profile**: the middle arc of the gauge is `--wl-ga-mid` #4F86A8, 1.9:1 on its track before, 3.6:1 now.
+5. **The keyboard focus ring** on the reveal games' keys and the memory cards is white with a dark edge (over 12:1). It was gold; turquoise could not be seen on turquoise cards. A lesson with its own ring there (DM M5 L3 `.m5-lz-key`) should add `box-shadow: none` when it is synced.
+6. **No lesson was synced.** 18 lessons carry the same values in a small block at the end of their own `lesson.css` ("Brand colours only"). When a lesson moves to 0.3.48 or later, delete that block.
+
 ## 0.3.47, 30 Dec 2026: the markers have their own colours again
 - Noy: the markers may stay yellow. The six marker tints of `highlight` are the ones from before 0.3.43, in both courses. Only lessons with a `highlight` screen change.
 - The interface still has no yellow: `--wl-acc-amber` stays #255777.

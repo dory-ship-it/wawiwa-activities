@@ -16,7 +16,7 @@
      muted accents stand for the deck's green, amber and purple (a card's top strip: 3:1 on white, checked) */
   --wl-acc-green: #3F7D5C;
   --wl-acc-amber: #255777; /* kit 0.3.43: no yellow in lessons; the name stays for the contents that use it */
-  --wl-acc-purple: #6A5599;
+  --wl-acc-purple: #636363; /* kit 0.3.48: brand colours only; the name stays for the contents that use it */
 }
 
 /* ---------- shared: the head, the key line, the band ---------- */

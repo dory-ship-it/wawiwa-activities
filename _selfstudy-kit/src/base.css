@@ -2290,7 +2290,7 @@ a.w-btn { text-decoration: none; }
 /* one key button over every item: focusable for the keyboard, not in the way of the mouse (placed by the mechanic's keyBox) */
 .w-rg-keys { position: absolute; inset: 0; pointer-events: none; }
 .w-rg-key { position: absolute; margin: 0; padding: 0; border: 0; background: none; border-radius: 30px; pointer-events: none; }
-.w-rg-key:focus-visible { outline: 3px dashed var(--wl-rg-gold); outline-offset: 2px; }
+.w-rg-key:focus-visible { outline: 3px solid var(--wl-white); outline-offset: 2px; box-shadow: 0 0 0 7px var(--wl-o1-ground); }
 /* the card: a dialog over the game (Escape closes it) */
 .w-rg-scrim { position: absolute; inset: 0; background: var(--wl-rg-scrim); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; }
 .w-rg-scrim[hidden] { display: none; }
@@ -2351,7 +2351,7 @@ a.w-btn { text-decoration: none; }
 .w-mp-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(var(--mp-cols, 5), minmax(0, 170px)); grid-auto-rows: minmax(96px, 135px);
   gap: 16px 20px; justify-content: center; align-content: center; }
 .w-mp-card { position: relative; margin: 0; padding: 0; border: 0; background: none; border-radius: 12px; cursor: pointer; perspective: 900px; font: inherit; }
-.w-mp-card:focus-visible { outline: 3px solid var(--wl-rg-gold); outline-offset: 3px; }
+.w-mp-card:focus-visible { outline: 3px solid var(--wl-white); outline-offset: 3px; box-shadow: 0 0 0 8px var(--wl-o1-ground); }
 .w-mp-flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.3, .7, .3, 1); }
 .w-mp-card:not([data-state="back"]) .w-mp-flip { transform: rotateY(180deg); }
 .w-mp-back, .w-mp-face { position: absolute; inset: 0; border-radius: 12px; backface-visibility: hidden; display: grid; place-items: center; }
