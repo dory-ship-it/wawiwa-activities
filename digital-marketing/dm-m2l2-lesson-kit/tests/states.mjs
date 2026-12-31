@@ -44,11 +44,12 @@ export const STATES = [
   /* Opening */
   ['O1', 'title', async () => {}],
   ['O2', 'today open', shift],
-  ['O2', 'component 1 open', async (p) => { await shift(p); await click(p, '.w-map-tab[data-station="c1"]'); }],
-  ['O2', 'component 4 open', async (p) => { await shift(p); await click(p, '.w-map-tab[data-station="c4"]'); }],
+  ['O2', 'lesson 1 open', async (p) => { await shift(p); await click(p, '.w-map-tab[data-station="l1"]'); }],
   ['O3', 'rows closed', shift],
   ['O3', 'one row open', async (p) => { await shift(p); await click(p, '.d-bring-btn[data-row="map"]'); }],
   ['O3', 'all rows open', async (p) => { await shift(p); for (const r of ['map', 'sheet', 'agent']) await click(p, `.d-bring-btn[data-row="${r}"]`); }],
+  ['O4', 'arrival', shift],
+  ['O4', 'goal 5 open', async (p) => { await shift(p); await click(p, '.w-goal[data-goal="g5"]'); }],
   ['WB0', 'before', async () => {}],
   ['WB0', 'opened', openWorkbook],
   /* Where are we? */

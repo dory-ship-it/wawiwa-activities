@@ -166,7 +166,8 @@ export function showScore({ zones, screen, ui, counts, own, revisit = false, ite
     second,
     item(id) { now = id; place(); },
     answered() { if (info.firstOnly) place(); },
-    finish() { if (over) return; over = true; if (info.tries > 1) save(used.join('')); },
+    // (kit 0.3.43: "Show me how" goes when the screen is answered: the line takes its corner)
+    finish() { if (over) return; over = true; if (info.tries > 1) save(used.join('')); requestAnimationFrame(() => { if (el.isConnected) place(); }); },
     done() { ro.disconnect(); mo.disconnect(); main.removeEventListener('transitionend', onEnd); delete main.dataset.scoreTight; instruction.removeAttribute('aria-describedby'); el.remove(); },
   };
 }

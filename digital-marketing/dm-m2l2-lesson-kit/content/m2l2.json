@@ -15,6 +15,7 @@
       "O1",
       "O2",
       "O3",
+      "O4",
       "WB0",
       "W3",
       "CALL",
@@ -70,7 +71,8 @@
     },
     "lmsReport": {
       "skip": []
-    }
+    },
+    "ownTypesSeen": "Noy, 24 Dec 2026"
   },
   "ui": {
     "score": {
@@ -107,7 +109,7 @@
       "finishCheck": "Finish the check",
       "nextAnswer": "Next answer",
       "retake": "Retake now",
-      "backToCheck": "Back to the check",
+      "backToCheck": "Back to my result",
       "openHomework": "Open the home practice",
       "nextRound": "Next round",
       "nextStage": "Show the next stage",
@@ -126,11 +128,11 @@
     "moduleMap": {
       "today": "Today",
       "clickToOpen": "Click to open",
-      "label": "The four components",
+      "label": "Module 2",
       "status": {
         "done": "done",
         "today": "today, current",
-        "next": "today, to come"
+        "next": "to come"
       }
     },
     "feedback": {
@@ -451,6 +453,7 @@
         "O1",
         "O2",
         "O3",
+        "O4",
         "WB0"
       ],
       "inSlice": true,
@@ -639,57 +642,38 @@
       "chapter": "ch1",
       "template": "moduleMap",
       "step": {
-        "verb": "Where you are",
+        "verb": "Map",
         "icon": "map"
       },
       "minutes": 1,
       "presentation": true,
       "coach": {
         "kind": "idea",
-        "tip": "Two components are done. This lesson covers the other two.",
+        "tip": "Lesson 1 covered competition and demand. Today covers where you stand and your goals.",
         "tipDrafted": true
       },
-      "eyebrow": "Where you are",
-      "instruction": "Two components done, two to go",
+      "instruction": "Today you turn research into a work plan",
       "cue": false,
-      "ghost": {
-        "type": "tabs",
-        "target": "c1",
-        "delay": 2400
-      },
       "ground": {
         "kind": "dots"
       },
       "layout": "wide",
       "stations": [
         {
-          "id": "c1",
-          "kicker": "Competition",
+          "id": "l1",
+          "n": "01",
+          "kicker": "Lesson 1",
           "status": "done",
-          "text": "Done in Lesson 1. You have a market map.",
-          "n": "01"
+          "text": "Competition and demand. You have a market map and a keyword spreadsheet."
         },
         {
-          "id": "c2",
-          "kicker": "Demand",
-          "status": "done",
-          "text": "Done in Lesson 1. You have a spreadsheet.",
-          "n": "02"
-        },
-        {
-          "id": "c3",
-          "kicker": "Where we are",
+          "id": "l2",
+          "n": "02",
+          "kicker": "Lesson 2",
           "status": "today",
-          "n": "03",
           "open": true,
-          "text": "Today. Your assets, honestly measured."
-        },
-        {
-          "id": "c4",
-          "kicker": "Our goals",
-          "status": "next",
-          "n": "04",
-          "text": "Today. With a number and a date on them."
+          "text": "Where your business stands, its goals, and a work plan with a budget.",
+          "format": "Self-study"
         }
       ],
       "tracking": [],
@@ -697,7 +681,12 @@
         "s2",
         "s2 notes (the board, first two ticked)"
       ],
-      "r2": "Noy, 15 Nov 2026: the number is in the disc only (a done component shows its check there); the name alone sits under it"
+      "line": "Click a lesson to see what it adds.",
+      "pilotCopy": [
+        "instruction",
+        "line",
+        "station texts (from s2: components one and two in Lesson 1, three and four today)"
+      ]
     },
     {
       "id": "O3",
@@ -714,7 +703,6 @@
         "tip": "Open your two files from Lesson 1 before you go on.",
         "tipDrafted": true
       },
-      "eyebrow": "Before you start",
       "instruction": "This lesson builds on what you made in Lesson 1. Click each row to see how",
       "pilotCopy": [
         "instruction",
@@ -747,7 +735,8 @@
         }
       ],
       "ghost": {
-        "type": "rows"
+        "obvious": true,
+        "auto": false
       },
       "words": {
         "max": 75,
@@ -763,6 +752,66 @@
       ],
       "styles": [
         "bring-lesson"
+      ]
+    },
+    {
+      "id": "O4",
+      "chapter": "ch1",
+      "template": "goals",
+      "step": {
+        "verb": "Read",
+        "icon": "learn"
+      },
+      "minutes": 1,
+      "presentation": true,
+      "coach": {
+        "kind": "idea",
+        "tip": "The third goal is your deliverable: a work plan where every line names its evidence.",
+        "tipDrafted": true
+      },
+      "instruction": "By the end of today you can",
+      "ground": {
+        "kind": "darkblur"
+      },
+      "deliverable": {
+        "label": "Your deliverable",
+        "icon": "write",
+        "text": "You leave with a work plan for your own business: a budget line for each channel, and a total. 24 answers are scored, 70 of 100 to pass."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "label": "Insights",
+          "text": "Produce an insight table for your own business, with a required insight for each of eight dimensions."
+        },
+        {
+          "id": "g2",
+          "label": "A goal",
+          "text": "Write a goal with a number and a date on it, and name how you will measure it."
+        },
+        {
+          "id": "g3",
+          "label": "Work plan",
+          "text": "Build a work plan in the shape of the example, with a budget line per channel and a total."
+        },
+        {
+          "id": "g4",
+          "label": "Three cases",
+          "text": "Argue three cases, and say why the same question gets three different answers."
+        },
+        {
+          "id": "g5",
+          "label": "The report",
+          "text": "Read a weekly report on cost per sale, not on cost per lead."
+        }
+      ],
+      "pilotCopy": [
+        "deliverable.text",
+        "goals[].label (short names of the five outcomes)"
+      ],
+      "tracking": [],
+      "sources": [
+        "trainer guide, Expected Outcomes (the five points)"
       ]
     },
     {
@@ -838,8 +887,7 @@
         "tip": "A short block, and the one learners most want to skip. Stay with it.",
         "tipDrafted": true
       },
-      "number": "3",
-      "label": "Component three",
+      "number": "2",
       "instruction": "Where are we?",
       "lead": "Your own assets, your own numbers, and an honest position against everything you just found.",
       "points": [
@@ -936,7 +984,11 @@
       "sources": [
         "s5 (the questions about our own assets, which the client asks in his words)",
         "s6 (the questions about the market, which the client asks in his words)"
-      ]
+      ],
+      "ghost": {
+        "obvious": true,
+        "auto": false
+      }
     },
     {
       "id": "S05",
@@ -953,7 +1005,7 @@
         "tip": "Answer for your own business. On your own website you can know almost everything.",
         "tipDrafted": true
       },
-      "eyebrow": "From the client's call",
+      "eyebrow": "From your client’s call",
       "instruction": "Open each question and answer it for your business",
       "pilotCopy": [
         "instruction",
@@ -966,7 +1018,8 @@
         "kind": "dots"
       },
       "ghost": {
-        "type": "tiles"
+        "obvious": true,
+        "auto": false
       },
       "tiles": [
         {
@@ -1067,6 +1120,9 @@
       "sources": [
         "s5",
         "s5 notes (the key line and the action item)"
+      ],
+      "styles": [
+        "case-line"
       ]
     },
     {
@@ -1084,9 +1140,8 @@
         "tip": "A gap is not a failure. Naming what your research cannot answer yet is the point.",
         "tipDrafted": true
       },
-      "eyebrow": "From the client's call",
       "instruction": "Can you answer each question from your Lesson 1 files?",
-      "band": "This shows where your business stands today. Take one question at a time.",
+      "band": "Your client asked about the market too. Take one question at a time.",
       "pilotCopy": [
         "instruction",
         "the two buttons",
@@ -1098,7 +1153,8 @@
         "kind": "dots"
       },
       "ghost": {
-        "type": "cards"
+        "obvious": true,
+        "auto": false
       },
       "cards": [
         {
@@ -1226,7 +1282,7 @@
         "tip": "Watch how one dimension goes from a question to a decision. The next screen has all eight.",
         "tipDrafted": true
       },
-      "instruction": "Watch: from a question to an insight",
+      "instruction": "Watch: From a question to an insight",
       "pilotCopy": [
         "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the film's opening line, its title and its closing line (the rest is dimension 01 of slides 7 to 9, with joining words)"
@@ -1660,8 +1716,7 @@
       ],
       "advance": "after-all-placed",
       "ghost": {
-        "type": "drag",
-        "showMe": false
+        "type": "drag"
       },
       "tracking": [
         {
@@ -1756,7 +1811,7 @@
         "tip": "Say the five questions out loud for your own business before you move on.",
         "tipDrafted": true
       },
-      "instruction": "Five questions to close Where are we",
+      "instruction": "Five questions before you go on",
       "pilotCopy": [
         "instruction",
         "line"
@@ -1825,8 +1880,7 @@
         "tip": "Short and non-negotiable. Nothing in the work plan is legitimate until this block is done.",
         "tipDrafted": true
       },
-      "number": "4",
-      "label": "Component four",
+      "number": "3",
       "instruction": "Our goals",
       "lead": "What the organisation is actually trying to buy, and how you will know whether you bought it.",
       "points": [
@@ -1872,8 +1926,8 @@
         "tip": "All five are legitimate goals, including collecting information.",
         "tipDrafted": true
       },
-      "eyebrow": "Our goals",
-      "instruction": "Open the five things an organisation buys online",
+      "eyebrow": "Click each of the five cards.",
+      "instruction": "What does an organisation buy online?",
       "hint": "Open all five cards.",
       "pilotCopy": [
         "hint",
@@ -1883,7 +1937,8 @@
         "kind": "dots"
       },
       "ghost": {
-        "type": "goals"
+        "obvious": true,
+        "auto": false
       },
       "goals": [
         {
@@ -1930,6 +1985,9 @@
       "sources": [
         "s11",
         "s11 notes"
+      ],
+      "styles": [
+        "case-line"
       ]
     },
     {
@@ -2032,7 +2090,7 @@
         "tip": "Watch for the moment measurement has to start.",
         "tipDrafted": true
       },
-      "instruction": "Watch: four principles of measurement",
+      "instruction": "Watch: Four principles of measurement",
       "pilotCopy": [
         "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the two stop questions and their answers (built from s12 and its notes)"
@@ -2380,7 +2438,6 @@
         "tip": "Four components are researched. This is where they turn into something a client can sign.",
         "tipDrafted": true
       },
-      "squareIcon": "forms",
       "instruction": "From analysis to a work plan",
       "lead": "The challenges, the channels, the methodology, and a plan with a budget on the bottom row.",
       "points": [
@@ -2411,7 +2468,8 @@
       "sources": [
         "s13",
         "s13 notes"
-      ]
+      ],
+      "number": "4"
     },
     {
       "id": "S14",
@@ -2498,7 +2556,10 @@
       "words": {
         "max": 119,
         "why": "slide 14's eight challenges stay on screen word for word"
-      }
+      },
+      "styles": [
+        "case-line"
+      ]
     },
     {
       "id": "S15",
@@ -2526,7 +2587,8 @@
         "kind": "dots"
       },
       "ghost": {
-        "type": "rows"
+        "obvious": true,
+        "auto": false
       },
       "head": [
         "Channel",
@@ -2703,7 +2765,10 @@
       "words": {
         "max": 149,
         "why": "slide 15's table, nine rows and three columns, word for word"
-      }
+      },
+      "styles": [
+        "case-line"
+      ]
     },
     {
       "id": "S15B",
@@ -2860,7 +2925,7 @@
         "tip": "Admitting the limits of your research makes you more useful to a client, not less.",
         "tipDrafted": true
       },
-      "instruction": "Watch: from research to a work plan",
+      "instruction": "Watch: From research to a work plan",
       "pilotCopy": [
         "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the film's opening line, its title line and its closing line (the rest is slide 16 with joining words)"
@@ -2926,7 +2991,8 @@
         "kind": "dots"
       },
       "ghost": {
-        "type": "builder"
+        "obvious": true,
+        "auto": false
       },
       "columns": [
         {
@@ -3026,7 +3092,10 @@
         "max": 153,
         "why": "slide 17's work plan table, six columns and six rows, word for word; the PPC budget shows its arithmetic (Nofar, 7 Dec 2026)"
       },
-      "cta": "Add the next column: {name}"
+      "cta": "Add the next column: {name}",
+      "styles": [
+        "case-line"
+      ]
     },
     {
       "id": "S17C",
@@ -3250,8 +3319,7 @@
         "tip": "Commit to an answer before you see it. The commitment is what makes the answer stick.",
         "tipDrafted": true
       },
-      "squareIcon": "route",
-      "instruction": "Simulations and scenarios",
+      "instruction": "Simulations",
       "lead": "Three real situations. Commit to an answer before the answer appears.",
       "points": [
         {
@@ -3281,6 +3349,10 @@
       "sources": [
         "s19",
         "s19 notes"
+      ],
+      "number": "5",
+      "pilotCopy": [
+        "instruction (one name in the menu and on the opener, 30 Dec 2026)"
       ]
     },
     {
@@ -3308,12 +3380,12 @@
         "Initial keyword research shows high demand on technological keywords, with a long tail."
       ],
       "instruction": "What is the optimal strategy?",
-      "second": "What are the correct courses of action?",
       "pilotCopy": [
         "the three answer buttons SEO, PPC, Social (the three answers of the source lecture)",
         "hint",
         "eyebrow (Noy, 20 Nov 2026: which simulation of the three)",
-        "factTags (an icon and a two-word label in front of each fact of the slide; the facts stay word for word)"
+        "factTags (an icon and a two-word label in front of each fact of the slide; the facts stay word for word)",
+        "the feedback of the two wrong picks (30 Dec 2026, from the case's own facts)"
       ],
       "hint": "Commit to one answer, then press Check.",
       "photo": {
@@ -3337,13 +3409,13 @@
           "id": "ppc",
           "label": "PPC",
           "correct": false,
-          "feedback": "The demand already exists and has a long tail."
+          "feedback": "Paid traffic stops with the budget, and the rivals here have budgets too."
         },
         {
           "id": "social",
           "label": "Social",
           "correct": false,
-          "feedback": "The demand already exists and has a long tail."
+          "feedback": "Social creates demand. Here people already search for the technology."
         }
       ],
       "answer": {
@@ -3423,12 +3495,12 @@
         "The product is ongoing: a single purchase guarantees additional revenue over an extended period."
       ],
       "instruction": "What is the optimal strategy?",
-      "second": "What does the recurring revenue change about the answer?",
       "pilotCopy": [
         "the three answer buttons SEO, PPC, Social (the three answers of the source lecture)",
         "hint",
         "eyebrow (Noy, 20 Nov 2026: which simulation of the three)",
-        "factTags (an icon and a two-word label in front of each fact of the slide; the facts stay word for word)"
+        "factTags (an icon and a two-word label in front of each fact of the slide; the facts stay word for word)",
+        "the feedback of the two wrong picks (30 Dec 2026, from the case's own facts)"
       ],
       "hint": "Commit to one answer, then press Check.",
       "photo": {
@@ -3446,7 +3518,7 @@
           "id": "seo",
           "label": "SEO",
           "correct": false,
-          "feedback": "The demand is focused, and the recurring revenue pays for the click many times over."
+          "feedback": "SEO takes months. Here the demand is focused, and each sale keeps paying."
         },
         {
           "id": "ppc",
@@ -3458,7 +3530,7 @@
           "id": "social",
           "label": "Social",
           "correct": false,
-          "feedback": "The demand is focused, and the recurring revenue pays for the click many times over."
+          "feedback": "Social creates demand. Here people already search, about 10,000 times a month."
         }
       ],
       "answer": {
@@ -3545,12 +3617,12 @@
         "There are no meaningful search volumes on focused keywords."
       ],
       "instruction": "Where do you go when there is nothing to capture?",
-      "second": "What would you refuse to spend money on here?",
       "pilotCopy": [
         "the three answer buttons SEO, PPC, Social (the three answers of the source lecture)",
         "hint",
         "eyebrow (Noy, 20 Nov 2026: which simulation of the three)",
-        "factTags (an icon and a two-word label in front of each fact of the slide; the facts stay word for word)"
+        "factTags (an icon and a two-word label in front of each fact of the slide; the facts stay word for word)",
+        "the feedback of the two wrong picks (30 Dec 2026, from the case's own facts)"
       ],
       "hint": "Commit to one answer, then press Check.",
       "photo": {
@@ -3568,13 +3640,13 @@
           "id": "seo",
           "label": "SEO",
           "correct": false,
-          "feedback": "Every tool taught today measures existing demand, and here there is none."
+          "feedback": "There are no meaningful searches, so there is nothing to rank for."
         },
         {
           "id": "ppc",
           "label": "PPC",
           "correct": false,
-          "feedback": "Every tool taught today measures existing demand, and here there is none."
+          "feedback": "There are no meaningful searches, so there is nothing to bid on."
         },
         {
           "id": "social",
@@ -3695,7 +3767,7 @@
         "tip": "Listen for the one you disagree with. The argument is the value.",
         "tipDrafted": true
       },
-      "instruction": "Watch: things worth arguing about",
+      "instruction": "Watch: Things worth arguing about",
       "pilotCopy": [
         "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)"
       ],
@@ -3786,6 +3858,9 @@
         "s26",
         "s26 notes",
         "s33 (the argument is the value)"
+      ],
+      "styles": [
+        "case-line"
       ]
     },
     {
@@ -3803,7 +3878,6 @@
         "tip": "This is what turns a work plan into something that can be optimised rather than just spent.",
         "tipDrafted": true
       },
-      "squareIcon": "filter",
       "instruction": "The marketing funnel",
       "lead": "Every source has a cost, every source has a value, and both have to be measurable per source.",
       "points": [
@@ -3834,7 +3908,8 @@
       "sources": [
         "s27",
         "s27 notes"
-      ]
+      ],
+      "number": "6"
     },
     {
       "id": "V2",
@@ -3850,7 +3925,7 @@
         "tip": "Follow one number through the funnel, then ask what a sale costs.",
         "tipDrafted": true
       },
-      "instruction": "Watch: the funnel, and what a sale costs",
+      "instruction": "Watch: The funnel, and what a sale costs",
       "pilotCopy": [
         "instruction (Noy, 2 Dec 2026: every film heading is \"Watch:\" in bold and a short topic in regular type, background only)",
         "the two stop questions and their answers (built from s28, s29 and their notes)"
@@ -3978,7 +4053,6 @@
         "tip": "Change the number of sales and watch how many impressions it takes to get there.",
         "tipDrafted": true
       },
-      "eyebrow": "What the funnel is",
       "instruction": "Set the sales you need, and read the funnel backwards",
       "pilotCopy": [
         "instruction",
@@ -4352,7 +4426,10 @@
       "words": {
         "max": 105,
         "why": "slide 30's table, eight columns and eight rows, word for word"
-      }
+      },
+      "styles": [
+        "case-line"
+      ]
     },
     {
       "id": "S32",
@@ -4382,7 +4459,8 @@
         "kind": "dots"
       },
       "ghost": {
-        "type": "elements"
+        "obvious": true,
+        "auto": false
       },
       "strip": {
         "label": "The research defines:",
@@ -4502,7 +4580,10 @@
       "words": {
         "max": 104,
         "why": "slide 32's seven elements word for word, joined to the five research blocks, under the slide 31 strip"
-      }
+      },
+      "styles": [
+        "case-line"
+      ]
     },
     {
       "id": "S32B",
@@ -4627,8 +4708,7 @@
         "tip": "There is no clean answer. Whichever you choose, start collecting data today.",
         "tipDrafted": true
       },
-      "eyebrow": "What are your goals, first and foremost?",
-      "instruction": "Which comes first for you?",
+      "instruction": "What are your goals, first and foremost?",
       "pilotCopy": [
         "the two answers (the two halves of the third slide line)",
         "the feedback for \"immediate goals\"",
@@ -4736,7 +4816,6 @@
         "tip": "Five questions. Then your score for the whole lesson.",
         "tipDrafted": true
       },
-      "squareIcon": "flag",
       "instruction": "Wrap-up",
       "lead": "A short check with one try, the summary, and your home practice.",
       "points": [
@@ -4767,7 +4846,8 @@
       "pilotCopy": [
         "instruction",
         "lead"
-      ]
+      ],
+      "number": "7"
     },
     {
       "id": "CHK",
@@ -5063,7 +5143,6 @@
         "tip": "Read the four sentences as they are. Each one is a block of the lesson.",
         "tipDrafted": true
       },
-      "eyebrow": "Summary",
       "instruction": "Four sentences that carry the whole lesson",
       "pilotCopy": [
         "the button"
@@ -5134,7 +5213,6 @@
         "tip": "The fourth instruction is the standard: every line names its evidence.",
         "tipDrafted": true
       },
-      "eyebrow": "Home practice · Due before Module 3",
       "instruction": "Open the home practice",
       "pilotCopy": [
         "instruction",
@@ -5148,7 +5226,7 @@
         "Every line of it names the evidence from your own research that produced it.",
         "Draw your weekly report table with your own traffic sources in the first column, even though it is empty. You will fill it in from Module 6 onward."
       ],
-      "line": "Upload steps 1, 2, 3 and 5 to the course: four files.",
+      "line": "Before Module 3, upload steps 1, 2, 3 and 5 to the course: four files.",
       "image": {
         "src": "assets/img/m2l2/home-practice-page.png",
         "alt": "The home practice page, Home practice: finish the plan.",

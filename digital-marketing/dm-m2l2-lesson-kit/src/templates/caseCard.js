@@ -16,9 +16,9 @@
 // registerCardFile(fn: ctx -> object URL)). cardDoc() and folder() are exported for a lesson's own screens (EAI M2 L3's
 // tenCards). Look: base.css, the w-oc- block (kit 0.3.10): the head in the flow and the card 32 px under it (CPY-08),
 // whatever the heading's length; the step column carries no block of its own (LAY-36, Noy 13 Dec 2026).
-import { h, reducedMotion } from '../util.js?v=7d675aa6';
-import { glyph, icon } from '../icons.js?v=7d675aa6';
-import { layout } from './stage.js?v=7d675aa6';
+import { h, fmt, reducedMotion } from '../util.js?v=40cadf3d';
+import { glyph, icon } from '../icons.js?v=40cadf3d';
+import { layout } from './stage.js?v=40cadf3d';
 
 let cardFile = null;
 // a lesson's own module hands the kit its file maker (EAI M2 L3: templates/cardsPdf.js downloadCards)
@@ -74,7 +74,15 @@ export const caseCard = {
       controls.push({ r: R[f.row], f, input });
       const lib = f.library && C.library ? h('a', { class: 'w-oc-lib', href: ctx.content.links?.library || 'library/', target: '_blank', rel: 'noopener' },
         icon('external-link', { size: 18 }), h('span', {}, C.library.label)) : null;
-      return h('div', { class: 'w-oc-field' }, h('label', { for: id }, R[f.row].label), lib ? h('div', { class: 'w-oc-inrow' }, input, lib) : input);
+      // kit 0.3.36 (EAI M4 L3): the long box shows how much room is left, beside its label (ui.counter, as in input)
+      const count = f.kind === 'long' && ui.counter ? h('span', { class: 'w-oc-count', id: id + '-n' }) : null;
+      if (count) {
+        const paint = () => { count.textContent = fmt(ui.counter, { n: input.value.length, max: input.maxLength }); };
+        input.setAttribute('aria-describedby', count.id);
+        input.addEventListener('input', paint);
+        paint();
+      }
+      return h('div', { class: 'w-oc-field' }, h('label', { for: id }, R[f.row].label), count, lib ? h('div', { class: 'w-oc-inrow' }, input, lib) : input);
     });
     const save = h('button', { class: 'w-oc-save', type: 'button', dataset: { action: 'save' } }, ui.buttons[screen.save] || ui.buttons.save || 'Save');
     const doc = cardDoc(ctx, { current: screen.cardStep,

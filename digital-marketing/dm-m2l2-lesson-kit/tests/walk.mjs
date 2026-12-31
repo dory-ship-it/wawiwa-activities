@@ -26,7 +26,7 @@ await arrive(page, 'O1');
 }
 await arrive(page, 'O2');
 {
-  // the four components as tabs: arrows move, Enter opens; today's (03) is open on arrival
+  // the module's lessons as tabs: arrows move, Enter opens; today's (02) is open on arrival
   await tabTo(page, '.w-map-tab');
   const open0 = await page.evaluate(() => document.querySelector('.w-map-tab[aria-selected="true"]').dataset.station);
   for (const st of S.O2.stations) {
@@ -36,12 +36,12 @@ await arrive(page, 'O2');
     const t = await text(page, '.w-map-panel-text');
     expect(t === st.text, `O2: ${st.n} ${st.kicker} opens "${t}"`);
   }
-  // (Noy, 15 Nov 2026) the number shows once, in the disc; under it the name only
-  const twice = await page.evaluate(() => [...document.querySelectorAll('.w-map-labels')].some((l) => /\d/.test(l.textContent)));
-  expect(!twice, 'O2: no number under a disc (the number is in the disc only)');
+  // (the round of 30 Dec 2026: under each disc its lesson's name, as in every lesson's "Where you are")
+  const names = await page.evaluate(() => [...document.querySelectorAll('.w-map-labels')].map((l) => l.textContent.trim()).join(', '));
+  expect(S.O2.stations.every((st) => names.includes(st.kicker)), `O2: under the discs "${names}"`);
   const marks = await page.evaluate(() => [...document.querySelectorAll('.w-map-tab')].map((b) => b.dataset.status).join());
-  expect(open0 === 'c3' && marks === 'done,done,today,next' && !(await page.$('.w-map-cue')), `O2: 03 open on arrival, statuses ${marks}, no "later" chip`);
-  await expectLayout(page, 'O2 04 open');
+  expect(open0 === 'l2' && marks === 'done,today' && !(await page.$('.w-map-cue')), `O2: 02 open on arrival, statuses ${marks}, no "later" chip`);
+  await expectLayout(page, 'O2 02 open');
   await goNext(page);
 }
 await arrive(page, 'O3');
@@ -58,6 +58,14 @@ await arrive(page, 'O3');
   await expectLayout(page, 'O3 all rows open');
   await goNext(page);
 }
+await arrive(page, 'O4');
+{
+  // (30 Dec 2026) what the learner will be able to do: the five points of the trainer guide, open from the start
+  const g = await page.evaluate(() => ({ n: document.querySelectorAll('.w-goal').length, locked: document.querySelector('.w-next').dataset.locked }));
+  expect(g.n === S.O4.goals.length && g.locked === 'false', `O4: ${g.n} goals, Next open`);
+  await expectLayout(page, 'O4');
+  await goNext(page);
+}
 await workbookStop(page, 'WB0');
 
 /* Where are we? */
@@ -65,7 +73,7 @@ await arrive(page, 'W3');
 {
   const o = await page.evaluate(() => ({ num: document.querySelector('.d-opener-num')?.textContent, label: document.querySelector('.d-opener-label')?.textContent, points: [...document.querySelectorAll('.w-stop-body b')].map((b) => b.textContent).join(' · '), mins: /\bmin/i.test(document.querySelector('.w-main').textContent) }));
   const icons = await page.evaluate(() => document.querySelectorAll('.w-stops[data-icons="true"] .w-stop-icon svg').length);
-  expect(o.num === '3' && o.points === '' && icons === S.W3.points.length && !o.mins, `W3: the number ${o.num}, "${o.label}", ${icons} icons without words, no minutes`);
+  expect(o.num === S.W3.number && !o.label && o.points === '' && icons === S.W3.points.length && !o.mins, `W3: the number ${o.num}, no label over the name, ${icons} icons without words, no minutes`);
   await goNext(page);
 }
 await arrive(page, 'CALL');
@@ -263,7 +271,7 @@ await arrive(page, 'K2');
 await arrive(page, 'W4');
 {
   const num = await text(page, '.d-opener-num');
-  expect(num === '4', 'W4: the number 4');
+  expect(num === S.W4.number, `W4: the number ${num}`);
   await goNext(page);
 }
 await arrive(page, 'S11');
@@ -337,7 +345,7 @@ async function answer2(p, what, options, id, { sel = '.d2-opt', wrongText = null
   await expectBand(p, what, o.correct ? { state: 'correct', text: o.feedback, verdict: UI.feedback.correctPrefix } : { state: 'wrong', text: wrongText ?? o.feedback, verdict: UI.feedback.revealed });
   await expectLayout(p, what);
 }
-const opener = async (p, id) => { await arrive(p, id); expect(await p.evaluate(() => !!document.querySelector('.d-opener-num svg') && document.querySelectorAll('.w-stop').length > 0), `${id}: the opener with its icon in the square and the icons under the line`); await goNext(p); };
+const opener = async (p, id) => { await arrive(p, id); expect((await text(p, '.d-opener-num')) === S[id].number && await p.evaluate(() => document.querySelectorAll('.w-stop').length > 0), `${id}: the opener with its chapter's number and the icons under the line`); await goNext(p); };
 
 /* From analysis to a work plan */
 await opener(page, 'W5');
@@ -427,7 +435,7 @@ await opener(page, 'W6');
 for (const [id, pickId] of [['S20', 'ppc'], ['S22', 'ppc'], ['S24', 'social']]) {
   const s = S[id];
   await arrive(page, id);
-  expect((await page.$$('.d2-file .d2-facts .d2-fact-text')).length === s.facts.length && (await text(page, '.d2-case-second')) === s.second, `${id}: the case file (${s.facts.length} lines), the two questions of the slide`);
+  expect((await page.$$('.d2-file .d2-facts .d2-fact-text')).length === s.facts.length && !(await page.evaluate(() => document.querySelector('.d2-case-second')?.textContent)), `${id}: the case file (${s.facts.length} lines), one question`);
   await answer2(page, `${id} answer`, s.options, pickId, { marked: false });
   expect((await page.evaluate(() => document.querySelector('.d2-yours').dataset.state)) === (s.options.find((o) => o.id === pickId).correct ? 'right' : 'wrong'), `${id}: one try, the learner's answer marked beside the answer`);
   const a = await page.evaluate(() => ({ title: document.querySelector('.d2-answer-title').textContent, bullets: [...document.querySelectorAll('.d2-answer .d2-bullets li')].map((x) => x.textContent), key: document.querySelector('.d2-answer .d-keyline p').textContent, options: !!document.querySelector('.d2-opts') }));
@@ -683,9 +691,8 @@ console.log('\nresume');
   await page.evaluate(() => window.__l4.go('K1'));
   const r = await open('');
   const b = await r.evaluate(() => ({ at: window.__l4.current, dialog: document.querySelector('.w-dialog-text')?.textContent, visited: document.querySelectorAll('.w-rg-key[data-open="true"]').length }));
-  expect(b.at === 'K1' && b.dialog === UI.resumePrompt && b.visited === 8, `reload: back on ${b.at} with "${b.dialog}", the eight broken bottles kept`);
-  await press(r, 'Enter');
-  expect(!(await r.$('.w-dialog')) && !r.errors.length, 'resume: Enter on Resume closes the prompt, no console errors');
+  expect(b.at === 'K1' && !b.dialog && b.visited === 8, `reload: back on ${b.at} at once, no question first (the kit), the eight broken bottles kept`);
+  expect(!r.errors.length, 'resume: no console errors');
   await r.close();
 }
 

@@ -3,6 +3,7 @@
 // (eai-m1l4-selfstudy-kit). Styles: src/dm.css. All text comes from content/m2l2.json.
 //   bring          (O3)  slide 3's table: "What you bring" | "What it becomes today". The right cell of each
 //                        row is hidden until the row is clicked; Next after all three.
+//                  (kit 0.3.37: workbookStop is for every course, its look in src/base.css; openLabel: the button's own words)
 //   workbookStop   (WB0 to WB3) the same panel every time: the workbook picture, the heading, one line naming
 //                        what to fill, "Open the workbook" (new tab). Next after the button was pressed
 //                        (honour system: the lesson cannot see the workbook).
@@ -19,9 +20,9 @@
 // Shared parts: keyLine() (one sentence of the trainer's, in the quote style: a turquoise rule and larger
 // type; at most one per screen) and boardEl() (the four components).
 // Nothing here is graded or sent to the LMS: answers live in the screen's flags (suspend data) only.
-import { h, fmt, resolveLink, reducedMotion } from '../util.js?v=7d675aa6';
-import { glyph, icon } from '../icons.js?v=7d675aa6';
-import { layout, sheet, picture, arrowNav, head, frame, placedSide } from './stage.js?v=7d675aa6';
+import { h, fmt, resolveLink, reducedMotion } from '../util.js?v=40cadf3d';
+import { glyph, icon } from '../icons.js?v=40cadf3d';
+import { layout, sheet, picture, arrowNav, head, frame, placedSide } from './stage.js?v=40cadf3d';
 
 /* ---------- shared parts ---------- */
 // fill(el, ...children): replaceChildren without the empty ones (replaceChildren(null) would print "null")
@@ -129,7 +130,7 @@ export const workbookStop = {
     // there as a small button, with its own short line, for a learner whose tab is closed.
     const back = !!screen.presentation;
     const open = h('a', { class: back ? 'w-btn w-btn-ghost d-wb-open d-wb-open-s' : 'w-btn w-btn-primary d-wb-open', href: resolveLink(content, screen.handoff.href), target: '_blank', rel: screen.handoff.rel, dataset: { action: 'open' } },
-      h('span', {}, ui.buttons.openWorkbook), icon('external-link', { size: back ? 17 : 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')'));
+      h('span', {}, screen.openLabel || ui.buttons.openWorkbook), icon('external-link', { size: back ? 17 : 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')'));
     layout(ctx, 'focus', sheet('focus wb',
       h('div', { class: 'd-wb-grid', dataset: { interaction: '' } },
         h('figure', { class: 'd-wb-shot' }, picture(screen.image, 'd-wb-img')),
@@ -156,6 +157,18 @@ export const questionTiles = {
     const grid = h('div', { class: 'd-qt', role: 'group', 'aria-labelledby': 'w-instruction', dataset: { interaction: '', open: '', done: 'false' } });
     const closing = h('section', { class: 'd-closing', 'aria-live': 'polite', hidden: true });
     let openN = null;
+    // kit 0.3.24 (DM M5 L3 E2: the learner judges an AI article that was not on the screen): screen.figure { src, alt, caption }
+    // stands large at the left while the tiles, one column at the right, ask about it; an open tile's own image takes its place
+    const F = screen.figure || null;
+    const figImg = h('div', { class: 'd-qt-img' }), figCap = h('figcaption', {});
+    const fig = F ? h('figure', { class: 'd-qt-figure' }, figImg, figCap) : null;
+    let figNow = null;
+    const showFig = (im) => {
+      if (!fig || figNow === im) return;
+      figNow = im;
+      figImg.replaceChildren(picture(im, 'd-qt-pic'));
+      figCap.textContent = im.caption || ''; figCap.hidden = !im.caption;
+    };
 
     const summaryOf = (t, v) => (t.kind === 'yesno' ? (v === 'y' ? ui.buttons.yes : ui.buttons.no)
       : t.kind === 'chips' ? t.options.filter((o) => v.includes(o.id)).map((o) => o.label).join(', ') : ui.dm.tileLater);
@@ -201,13 +214,18 @@ export const questionTiles = {
             ready(draft.length > 0);
           }));
           area = h('div', { class: 'd-chips', role: 'group', 'aria-label': t.question }, btns);
+          // (kit 0.3.24, DM M5 L3 E2) the answer to compare with, shown once the learner has chosen (it was never drawn)
+          if (t.text) {
+            extra = h('p', { class: 'd-tile-answer', 'aria-live': 'polite', hidden: !draft.length }, t.text);
+            btns.forEach((b) => b.addEventListener('click', () => { extra.hidden = !draft.length; }));
+          }
         } else {
           draft = 1;
           area = h('p', { class: 'd-tile-note' }, t.text);
         }
         // (Noy, 15 Nov 2026: an open tile without a picture looked empty) the tile's own large icon beside the
         // answers; on tile 1 the screenshot takes its place once Yes or No is chosen
-        const art = t.icon ? h('span', { class: 'd-tile-art', 'aria-hidden': 'true', hidden: t.kind === 'yesno' && !!draft }, icon(t.icon, { size: 76 })) : null;
+        const art = t.icon && !fig ? h('span', { class: 'd-tile-art', 'aria-hidden': 'true', hidden: t.kind === 'yesno' && !!draft }, icon(t.icon, { size: 76 })) : null;
         if (art && t.kind === 'yesno') area.addEventListener('click', () => { if (draft) art.hidden = true; });
         fill(body, h('div', { class: 'd-tile-main' }, h('div', { class: 'd-tile-ask' }, area, extra), art), h('div', { class: 'd-tile-foot' }, doneBtn));
         ready(t.kind === 'text' || (Array.isArray(draft) ? draft.length > 0 : !!draft));
@@ -246,6 +264,7 @@ export const questionTiles = {
         if (on) x.build(); else x.body.replaceChildren();
       });
       closing.hidden = n !== null || grid.dataset.done !== 'true';
+      if (fig) showFig(tiles.find((x) => x.t.n === n)?.t.image || F);
     }
     function update(focus) {
       const left = tiles.filter((x) => saved[x.t.n] === undefined).length;
@@ -260,7 +279,8 @@ export const questionTiles = {
     }
 
     grid.append(...tiles.map((x) => x.el));
-    dmFrame(ctx, 'dm-tiles', { eyebrow: screen.eyebrow, body: [grid, closing] });
+    if (fig) showFig(F);
+    dmFrame(ctx, 'dm-tiles', { eyebrow: screen.eyebrow, body: fig ? [h('div', { class: 'd-qt-fig' }, fig, h('div', { class: 'd-qt-col' }, grid, closing))] : [grid, closing] });
     zones.setFeedback({ state: 'hint', text: screen.hint });
     if (!ctx.revisit && !Object.keys(saved).length) ctx.ghost({ type: screen.ghost?.type || 'tiles', steps: () => [{ point: beside(tiles[0].headBtn, 0.9, 0.78), hold: 1100 }] });
     update(false);
