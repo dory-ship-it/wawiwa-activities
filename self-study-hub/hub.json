@@ -151,10 +151,10 @@
             ["Syllabus match and changes v2.2 (Hebrew)", "file", "18fcGTv1I7CYiebHyc7dod_8bNHNpF3e4"],
             ["Module 6 folder", "folder", "1e-uXTdBw1f4-Lb650dVClz67PxsEZ6VE"]
           ] },
-        { "id": "m6l2", "module": 6, "lesson": 2, "title": "Operational Stability: Monitoring, Incident Basics & Maintenance", "status": "ongoing",
+        { "id": "m6l2", "module": 6, "lesson": 2, "title": "Operational Stability: Monitoring, Incident Basics & Maintenance", "status": "done",
           "path": "../enterprise-ai-implementation/eai-m6l2-selfstudy/", "content": "content/m6l2.json",
           "materials": [
-            ["Deck", "slides", "12lnk4DS8DWKJFp2rYJQlqttdR2K8dkCIbGssz8ORNqM"],
+            ["Deck", "slides", "1F1uH_Ix69Eb8g2h1kIxmp4OICly_tCtwDl9hwZgGZQA"],
             ["Source deck v2.2 (Hebrew)", "file", "1GN0FLE6BYU3kDvDdU19dByUWW7Eq6ctA"],
             ["Learner practice pack v1.2 (whole module, Hebrew)", "file", "1CQ9Cj_aG8APNSO9jrYai6XyysVsKLsBc", "students"],
             ["Trainer practice pack v1.2 (whole module, Hebrew)", "file", "1wcHDBWlLli31ZjIcaPMo6_GVjb20lkcW"],
