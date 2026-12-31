@@ -1502,7 +1502,7 @@
    "title": "One answer, two roads",
    "showTitle": false,
    "media": {
-    "src": "assets/video/m5l4-two-roads.mp4",
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258941454/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=5fb583dbd351cee07f8361c2184eb03bf431f1cad55f6c09c3dcee2fa551c13b",
     "poster": "assets/video/m5l4-two-roads-poster.jpg",
     "captions": [
      {
@@ -3244,7 +3244,7 @@
    "title": "Change one thing",
    "showTitle": false,
    "media": {
-    "src": "assets/video/m5l4-one-change.mp4",
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258941451/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=40fe812e0d8bf3e5b328d3beafaf63f150535c58c571f39df693bf65894e2e49",
     "poster": "assets/video/m5l4-one-change-poster.jpg",
     "captions": [
      {

@@ -1712,7 +1712,7 @@
       "showTitle": false,
       "ghost": null,
       "media": {
-        "src": "assets/video/m4l4-three-paths-v2.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1258941378/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=8a0aa09dfdab66a8815351b9c111fd09a37bdfb4b8b120d60b42c40666b5c747",
         "poster": "assets/video/m4l4-three-paths-v2-poster.jpg",
         "captions": [
           {
@@ -3482,7 +3482,7 @@
       "showTitle": false,
       "ghost": null,
       "media": {
-        "src": "assets/video/m4l4-first-morning-v3.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1258941380/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=efaabd7a85666a898876b4a21a8fec7e348cef262be9c82c2d76598fbd43d4bc",
         "poster": "assets/video/m4l4-first-morning-v3-poster.jpg",
         "captions": [
           {

@@ -1471,7 +1471,7 @@
    "title": "Where an invoice goes",
    "showTitle": false,
    "media": {
-    "src": "assets/video/m4l5-invoice.mp4",
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258941381/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=d39e9d9788b185f61e97ecae2630c075fe81e990f2d4775fb28c45fe1f064249",
     "poster": "assets/video/m4l5-invoice-poster.jpg",
     "captions": [
      {
@@ -3970,7 +3970,7 @@
    "title": "From \"it does not work\" to one useful sentence",
    "showTitle": false,
    "media": {
-    "src": "assets/video/m4l5-sentence.mp4",
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258941382/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=7216c7787a9a326248734370c642324cb41eba30e62d09a299812168111d9de7",
     "poster": "assets/video/m4l5-sentence-poster.jpg",
     "captions": [
      {

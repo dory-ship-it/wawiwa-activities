@@ -1024,7 +1024,7 @@
    "title": "Nine seconds",
    "showTitle": false,
    "media": {
-    "src": "assets/video/m6l1-nine-seconds.mp4",
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258941452/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=af4e9a68018085fe888b46b4f5fb4ce1a8512cf73e582db384834728bbcb9406",
     "poster": "assets/video/m6l1-nine-seconds-poster.jpg",
     "captions": [
      {
@@ -2318,7 +2318,7 @@
     "kind": "darkblur"
    },
    "media": {
-    "src": "assets/video/m6l1-podcast.mp4",
+    "src": "https://player.vimeo.com/progressive_redirect/playback/1258941526/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=d65e21973ec8d0710027a5e6253bb93451da2579379f8324896a6b0517c196b6",
     "poster": "assets/video/m6l1-podcast-poster.jpg",
     "captions": [
      {

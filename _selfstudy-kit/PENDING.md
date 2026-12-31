@@ -275,3 +275,8 @@ Each line: what happens, where it was seen, what the lesson did meanwhile.
 
 ## Films left in the repo (31 Dec 2026)
 - check: warn when a finished film (`temp` not true) plays from a local mp4 (MED, stage 6 section 6). Today it only checks the shape of a Vimeo link, so six EAI lessons were finished with eleven films still in the repo.
+- The lessons' own walks: a film from Vimeo loses the test's fast speed when it loads (the player sets it back to 1), so the walk times out. EAI M5 L5 and M6 L1 now set it again every 300 ms; the kit's fast() already does.
+
+## From the student agent on the two oldest lessons (31 Dec 2026; student-reviews\eai-m2l3-2026-12-31.md, dm-m2l2-2026-12-31.md)
+- client (pair): the wrong option's reason reads like the right answer (DM M2 L2 S15B); decision fields: no reason after either miss (S32B); the demo hand stays on the locked button for a second after Check (S32B).
+- sortDeck / cause sorting: with four or more wrong cards the button covers the feedback line (EAI M2 L3 F5).

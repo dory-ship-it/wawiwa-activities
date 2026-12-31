@@ -1823,7 +1823,7 @@
       "hint": "Keep the library open in its own tab. You will use it on the next screens.",
       "instruction": "Start from a pattern, not a blank page",
       "video": {
-        "src": "assets/video/e1-library-demo.mp4",
+        "src": "https://player.vimeo.com/progressive_redirect/playback/1258941257/rendition/720p/file.mp4%20%28720p%29.mp4?loc=external&signature=41f2d918011fb8ac45a08f1205b6379507446b04997a8eb8a7d4a31f86185737",
         "poster": "assets/video/e1-library-demo-poster.jpg",
         "label": "How to search it",
         "alt": "A silent demo of the library page: filters by department and category, the cases, the spotlights and the download.",
