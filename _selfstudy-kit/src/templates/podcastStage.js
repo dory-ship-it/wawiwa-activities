@@ -75,7 +75,7 @@ export const podcastStage = {
     // (Noy, 6 Dec 2026: no marks on the seek line; the time as in the films, "0:35 / 2:09")
     const seek = h('div', { class: 'w-ps-seek', role: 'slider', tabindex: '0', 'aria-label': u.seek, 'aria-valuemin': '0' }, h('span', { class: 'w-ps-track' }, fill));
     const speedBtn = h('button', { class: 'w-ps-btn w-ps-speed', type: 'button', dataset: { action: 'speed' } });
-    const ccBtn = h('button', { class: 'w-ps-btn w-ps-cc', type: 'button', 'aria-pressed': 'true', 'aria-label': u.captions }, h('span', { 'aria-hidden': 'true' }, u.ccChip));
+    const ccBtn = h('button', { class: 'w-ps-btn w-ps-cc', type: 'button', 'aria-pressed': 'true', 'aria-label': `${u.captions}, ${u.ccChip}` }, h('span', { 'aria-hidden': 'true' }, u.ccChip));
     const trId = nextId('w-ps-tr');
     const trBtn = h('button', { class: 'w-ps-btn w-ps-trbtn', type: 'button', 'aria-pressed': 'false', 'aria-controls': trId, dataset: { action: 'transcript' } }, u.transcript);
     const limitNote = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });
