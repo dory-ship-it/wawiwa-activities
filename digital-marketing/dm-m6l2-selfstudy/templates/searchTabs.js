@@ -6,14 +6,15 @@
 // screen.free opens Next on arrival.
 // screen.look 'tiles' (B1, Noy 27 Dec 2026): the sources are icon tiles beside a search window, tabs[].icon, and marks [5] is
 // the word in each example that gives the source away. tabs[].photo { src, position, alt } (E4): the exercise's business.
+// screen.handoff (E4): the workbook's button stands on this screen, which is kept open beside it.
 // Content: tabs [{ n, tab, title, line, examples [5] }], instruction, lead, context. Keyboard: a tablist (arrows, Home,
 // End). No motion on a revisit or with prefers-reduced-motion. Look: lesson.css, m6-st.
-import { h, reducedMotion } from '../src/util.js?v=71a93d50';
-import { glyph, icon } from '../src/icons.js?v=71a93d50';
+import { h, reducedMotion, resolveLink } from '../src/util.js?v=997ac832';
+import { glyph, icon } from '../src/icons.js?v=997ac832';
 
 export const searchTabs = {
   mount(ctx) {
-    const { screen, ui } = ctx;
+    const { screen, ui, content } = ctx;
     const seen = new Set();
     let timer = 0, done = false;
     const tiles = screen.look === 'tiles';
@@ -77,7 +78,9 @@ export const searchTabs = {
     }
     const win = h('div', { class: 'm6-st', dataset: { interaction: '', look: tiles ? 'tiles' : shot ? 'photo' : '' } }, h('div', { class: 'm6-st-tabs', role: 'tablist', 'aria-labelledby': 'w-instruction' }, tabs), panel);
     const g = !ctx.revisit && !plain ? ctx.ghost({ type: 'choice', steps: () => [{ el: tabs[1], sweep: true }] }) : null;
-    ctx.shell({ name: 'searchTabs', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [win], feedback: false });
+    const book = screen.handoff ? h('a', { class: 'w-btn w-btn-primary m6-st-book', href: resolveLink(content, screen.handoff.href), target: '_blank', rel: screen.handoff.rel, dataset: { action: 'open' } },
+      h('span', {}, ui.buttons.openWorkbook), icon('external-link', { size: 20 }), h('span', { class: 'w-sr-only' }, ' (' + ui.newTabNote + ')')) : null;
+    ctx.shell({ name: 'searchTabs', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null, book] }, body: [win], feedback: false });
     ctx.zones.setHintVisible?.(false);
     if (ctx.revisit) { screen.tabs.forEach((t, i) => { seen.add(t.n); tabs[i].dataset.seen = 'true'; }); done = true; open(0, false); ctx.unlockNext({ focus: false }); }
     else open(0, true);

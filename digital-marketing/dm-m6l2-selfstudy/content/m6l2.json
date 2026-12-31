@@ -146,7 +146,7 @@
       "finishCheck": "Finish the check",
       "nextAnswer": "Next answer",
       "retake": "Retake now",
-      "backToCheck": "Back to where you were",
+      "backToCheck": "Back to my result",
       "openHomework": "Open the home practice",
       "nextRound": "Next round",
       "nextStage": "Show the next stage",
@@ -545,7 +545,7 @@
     {
       "id": "ch5",
       "n": 4,
-      "title": "The one-ad test",
+      "title": "One ad for the group",
       "photo": {
         "src": "assets/img/m6l2/w4-showroom-soft.jpg",
         "position": "100% 50%",
@@ -566,7 +566,7 @@
     {
       "id": "ch6",
       "n": 5,
-      "title": "Does it fit?",
+      "title": "Which searches fit",
       "photo": {
         "src": "assets/img/m6l2/w5-shop-soft.jpg",
         "position": "0% 50%",
@@ -588,7 +588,7 @@
     {
       "id": "ch7",
       "n": 6,
-      "title": "Meet Sam",
+      "title": "Sam’s cooking workshop",
       "photo": {
         "src": "assets/img/m6l2/w6-madrid-soft.jpg",
         "position": "100% 50%",
@@ -607,7 +607,7 @@
     {
       "id": "ch8",
       "n": 7,
-      "title": "Keyword Planner",
+      "title": "The Keyword Planner",
       "photo": {
         "src": "assets/img/m6l2/w7-sam-soft.jpg",
         "position": "100% 50%",
@@ -660,10 +660,10 @@
       "chapter": "ch1",
       "template": "moduleMap",
       "step": {
-        "verb": "Start"
+        "verb": "Map",
+        "icon": "map"
       },
       "presentation": true,
-      "eyebrow": "Where you are",
       "instruction": "Today you choose which searches to pay for",
       "layout": "wide",
       "stations": [
@@ -723,7 +723,8 @@
       },
       "ground": {
         "kind": "dots"
-      }
+      },
+      "line": "Click a lesson to see what it adds."
     },
     {
       "id": "O3",
@@ -859,15 +860,15 @@
         "six-goals"
       ],
       "step": {
-        "verb": "Read"
+        "verb": "Read",
+        "icon": "learn"
       },
       "presentation": true,
-      "eyebrow": "What you leave with",
       "instruction": "By the end of today you can",
       "deliverable": {
         "label": "You leave with",
         "icon": "write",
-        "text": "A plan for your first campaign. Keywords in ad groups, Sam’s research and a budget. 18 answers are scored, 70 of 100 to pass."
+        "text": "You leave with a plan for your first campaign. Keywords in ad groups, Sam’s research and a budget. 18 answers are scored, 70 of 100 to pass."
       },
       "goals": [
         {
@@ -958,7 +959,6 @@
       "step": {
         "verb": "Learn"
       },
-      "context": "The life cycle of a Search campaign",
       "instruction": "Today you are at stage two: research",
       "nodes": [
         {
@@ -1041,7 +1041,8 @@
         "temp": false,
         "place": "left-middle",
         "source": "Generated for this lesson (Z-Image Turbo, seed 612201); planning/PHOTOS.md"
-      }
+      },
+      "lead": "The life cycle of a Search campaign has five stages."
     },
     {
       "id": "A2",
@@ -1052,9 +1053,8 @@
         "icon": "decide"
       },
       "minutes": 2,
-      "context": "You run the ads for an appliance repair business",
       "instruction": "Which of these clicks would you pay for?",
-      "lead": "Four people have just typed a search. Each click on your ad costs you money.",
+      "lead": "You run the ads for an appliance repair business. Four people have just typed a search, and each click costs you money.",
       "people": [
         {
           "id": "p1",
@@ -1199,9 +1199,8 @@
       "step": {
         "verb": "Compare"
       },
-      "context": "Your Module 2 keyword sheet",
       "instruction": "In paid search, you ask new questions about each keyword",
-      "lead": "Click each column.",
+      "lead": "This is your Module 2 keyword sheet. Click each column.",
       "columns": [
         {
           "id": "organic",
@@ -1300,7 +1299,7 @@
       },
       "presentation": true,
       "number": "3",
-      "instruction": "Eight places to look",
+      "instruction": "Keyword sources",
       "lead": "Eight sources for the words your customers type, and names to sort the ones you already have.",
       "points": [
         {
@@ -1531,8 +1530,8 @@
       "template": "decision",
       "variant": "rounds",
       "step": {
-        "verb": "Sort",
-        "icon": "sort"
+        "verb": "Decide",
+        "icon": "decide"
       },
       "minutes": 2,
       "instruction": "Which category is this keyword?",
@@ -1947,7 +1946,10 @@
       },
       "ground": {
         "kind": "darkblur"
-      }
+      },
+      "styles": [
+        "case-line"
+      ]
     },
     {
       "id": "WB1",
@@ -2010,7 +2012,7 @@
       },
       "presentation": true,
       "number": "5",
-      "instruction": "The one-ad test",
+      "instruction": "One ad for the group",
       "lead": "Can one ad answer every keyword in an ad group? If it cannot, the group is really two.",
       "points": [
         {
@@ -2112,8 +2114,6 @@
         "icon": "flag"
       },
       "minutes": 5,
-      "label": "Game",
-      "context": "Karen’s online furniture store",
       "instruction": "Six searches, one vague ad. Lead each to a better one",
       "play": "Play Follow the Ad",
       "game": {
@@ -2158,7 +2158,8 @@
       },
       "ground": {
         "kind": "darkblur"
-      }
+      },
+      "lead": "The ads of Karen’s online furniture store."
     },
     {
       "id": "D2",
@@ -2215,7 +2216,10 @@
       },
       "ground": {
         "kind": "darkblur"
-      }
+      },
+      "styles": [
+        "case-line"
+      ]
     },
     {
       "id": "WB2",
@@ -2278,7 +2282,7 @@
       },
       "presentation": true,
       "number": "6",
-      "instruction": "Does it fit?",
+      "instruction": "Which searches fit",
       "lead": "A phrase fits this ad group, fits another one, or stays out. The reason matters most.",
       "points": [
         {
@@ -2313,7 +2317,6 @@
         "icon": "learn"
       },
       "presentation": true,
-      "label": "A nutrition consultancy · Ad group: General Vegan Diet Plans",
       "instruction": "Each phrase gets one of three answers",
       "parts": [
         {
@@ -2352,7 +2355,8 @@
       },
       "ground": {
         "kind": "darkblur"
-      }
+      },
+      "text": "A nutrition consultancy, ad group General Vegan Diet Plans."
     },
     {
       "id": "E2",
@@ -2363,7 +2367,6 @@
         "icon": "sort"
       },
       "minutes": 3,
-      "context": "A high-end sports shop, online. Ad group: Running Shoes",
       "instruction": "Where does each search belong?",
       "columns": [
         {
@@ -2670,7 +2673,8 @@
             }
           ]
         }
-      }
+      },
+      "band": "A high-end online sports shop, ad group Running Shoes. Drag each search to its place."
     },
     {
       "id": "E3",
@@ -2969,9 +2973,8 @@
       },
       "presentation": true,
       "free": true,
-      "context": "For Part 3 of the workbook",
       "instruction": "The phrases for your exercises",
-      "lead": "Keep this screen open beside the workbook. Each tab is one exercise.",
+      "lead": "For Part 3 of the workbook. Open it and keep this screen beside it: each tab is one exercise.",
       "tabs": [
         {
           "n": 1,
@@ -3133,6 +3136,12 @@
       },
       "ground": {
         "kind": "dots"
+      },
+      "handoff": {
+        "activity": "dm-m6l2-class",
+        "href": "@links.workbook",
+        "newTab": true,
+        "rel": "noopener noreferrer"
       }
     },
     {
@@ -3196,8 +3205,8 @@
       },
       "presentation": true,
       "number": "7",
-      "instruction": "Meet Sam",
-      "lead": "A professional cook in central Madrid. Each fact about the business decides which keywords stay.",
+      "instruction": "Sam’s cooking workshop",
+      "lead": "Sam is a professional cook in central Madrid. Each fact about the business decides which keywords stay.",
       "points": [
         {
           "icon": "person"
@@ -3226,8 +3235,7 @@
         "verb": "Read"
       },
       "presentation": true,
-      "pill": "The case",
-      "instruction": "Sam’s cooking workshop",
+      "instruction": "The facts about Sam’s business",
       "note": "A workshop school in the heart of Madrid: baking, vegan cooking, sushi.",
       "facts": [
         {
@@ -3282,9 +3290,8 @@
         "icon": "flag"
       },
       "minutes": 3,
-      "context": "Sam’s cooking workshop, central Madrid",
       "instruction": "Which keyword does each fact rule out or move?",
-      "lead": "Place each fact on one keyword.",
+      "lead": "Sam’s cooking workshop, central Madrid. Drag each fact to one keyword.",
       "variant": "fields",
       "cards": [
         {
@@ -3425,7 +3432,7 @@
           ]
         },
         "stretch": {
-          "lead": "Place each fact on one keyword. One keyword breaks two facts.",
+          "lead": "Sam’s cooking workshop, central Madrid. Drag each fact to one keyword. One keyword breaks two facts.",
           "cards": [
             {
               "n": 1,
@@ -3626,9 +3633,8 @@
       "step": {
         "verb": "Learn"
       },
-      "context": "Read it correctly",
       "instruction": "What the planner tells you, and what it does not",
-      "lead": "Open each row.",
+      "lead": "Open each row to read it correctly.",
       "rows": [
         {
           "id": "searches",
@@ -3751,14 +3757,13 @@
         }
       ],
       "step": {
-        "verb": "Read",
-        "icon": "chart"
+        "verb": "Decide",
+        "icon": "decide"
       },
       "minutes": 3,
-      "context": "Keyword ideas in an account that runs campaigns",
       "label": "Three keyword ideas with their planner columns",
       "instruction": "Read three rows of the planner",
-      "lead": "Click a row to answer each question.",
+      "lead": "Keyword ideas in an account that runs campaigns. Click a row to answer each question.",
       "hint": "Read the keyword first, then the numbers beside it.",
       "head": [
         "Keyword",
@@ -3994,7 +3999,6 @@
         "icon": "decide"
       },
       "minutes": 3,
-      "context": "Two questions",
       "instruction": "From the planner to a budget",
       "labels": {
         "progress": "Question {i} of {n}"
@@ -4257,7 +4261,6 @@
         "verb": "Homework"
       },
       "minutes": 2,
-      "eyebrow": "Home practice · Before Lesson 3",
       "instruction": "Research your own business",
       "steps": [
         "Add your trainer’s comments to Sam’s sheet, and more groups.",
@@ -4300,7 +4303,8 @@
         "temp": false,
         "place": "left-middle",
         "source": "Generated for this lesson (Z-Image Turbo, seed 612311); planning/PHOTOS.md"
-      }
+      },
+      "line": "Before Lesson 3, hand in both sheets and the budget."
     },
     {
       "id": "R",

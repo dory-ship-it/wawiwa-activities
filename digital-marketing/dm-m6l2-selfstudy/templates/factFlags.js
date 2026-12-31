@@ -5,9 +5,9 @@
 // Model: EAI M3 L1 G2 (flags, map). One matching interaction, once, with the final places ("1.b,2.d,...").
 // Content: context, instruction, lead, variant "fields", cards [{ n, text, flag (its short name on the row), column (row id), why }],
 // targets [{ id, text }], hint, copy { head, left, left1, back, need }. A row may take two facts. Look: lesson.css, m6-ff.
-import { h, fmt } from '../src/util.js?v=71a93d50';
-import { dragDrop } from '../src/drag.js?v=71a93d50';
-import { checkButton } from '../src/templates/decision.js?v=71a93d50';
+import { h, fmt } from '../src/util.js?v=997ac832';
+import { dragDrop } from '../src/drag.js?v=997ac832';
+import { checkButton } from '../src/templates/decision.js?v=997ac832';
 
 export const factFlags = {
   mount(ctx) {
@@ -46,7 +46,7 @@ export const factFlags = {
         c.setAttribute('aria-disabled', String(over || fixed.has(f.n)));
       });
       const left = F.filter((f) => !(f.n in at)).length;
-      check.disabled = over || left > 0;
+      check.disabled = over || left > 0; check.hidden = over;
       if (!over) ctx.need(left ? (left === 1 ? screen.copy.left1 : fmt(screen.copy.left, { n: left })) : '');
     }
     function judge() {
@@ -71,8 +71,7 @@ export const factFlags = {
       over = true;
       F.forEach((f) => { at[f.n] = f.column; fixed.add(f.n); });
       paint(wrong);
-      zones.setTool();
-      zones.setFeedback(wrong.length ? { state: 'neutral', verdict: ui.feedback.revealedPlaces, text: wrong.slice(0, 2).map((f) => f.why).join(' ') } : { state: 'correct', text: screen.feedbackCorrect });
+      zones.setFeedback(wrong.length ? { state: 'wrong', verdict: ui.feedback.revealed, text: wrong.slice(0, 2).map((f) => f.why).join(' ') } : { state: 'correct', text: screen.feedbackCorrect });
       ctx.complete(); ctx.unlockNext({ focus });
     }
 
@@ -83,11 +82,11 @@ export const factFlags = {
     const body = h('div', { class: 'm6-ff', dataset: { interaction: '' } },
       h('div', { class: 'm6-ff-left' }, h('div', { class: 'm6-ff-facts' }, cards), h('div', { class: 'w-float m6-ff-fb' }, zones.band)),
       h('div', { class: 'm6-ff-list' }, h('p', { class: 'm6-ff-head' }, screen.copy.head), h('ul', {}, rows.map((r) => r.el))));
-    ctx.shell({ name: 'factFlags', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [body], feedback: false, extra: [live] });
+    ctx.shell({ name: 'factFlags', kind: 'stage', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] }, body: [body], feedback: false, extra: [h('div', { class: 'w-check-dock' }, check), live] });
     zones.setHintVisible?.(false);
     zones.setFeedback({ state: 'hint', text: screen.hint });
     if (ctx.revisit) { const w = ctx.flags.get('w') || []; end(F.filter((f) => w.includes(f.n)), false); }
-    else { zones.setTool(check); paint(); }
+    else paint();
     return { unmount() { over = true; } };
   },
   words(screen, { opt = (l) => l } = {}) { return [['all', [screen.context, screen.lead, ...screen.cards.map((f) => f.text), ...opt(screen.targets.map((k) => k.text))]]]; },
