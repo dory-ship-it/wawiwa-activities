@@ -280,3 +280,12 @@ Each line: what happens, where it was seen, what the lesson did meanwhile.
 ## From the student agent on the two oldest lessons (31 Dec 2026; student-reviews\eai-m2l3-2026-12-31.md, dm-m2l2-2026-12-31.md)
 - client (pair): the wrong option's reason reads like the right answer (DM M2 L2 S15B); decision fields: no reason after either miss (S32B); the demo hand stays on the locked button for a second after Check (S32B).
 - sortDeck / cause sorting: with four or more wrong cards the button covers the feedback line (EAI M2 L3 F5).
+
+## From the accessibility check of the brand colours (31 Dec 2026; Noy's question, 18 lessons, 2,642 screen states)
+Measured before and after the colour change: every text on a plain ground and on photos, axe-core (WCAG 2.1 A and AA), and right / wrong screens in grey.
+Text passes AA (4.5:1, 3:1 for large text) except the three faded places below. The colour change made one problem, the focus ring, fixed in 0.3.48. The points below were there before it.
+1. Turquoise #5AB3AA as a frame or a ring on white is 2.5:1, and a part of the interface needs 3:1 (selected cards, the ring on the map's disc). Where the frame alone says "selected", use #3E868F (4.2:1) or add a mark.
+2. Faded text under 4.5:1: the waiting cards of EAI M3 L2 E1 (3.3 to 4.3), the cut part of the form in EAI M4 L4 E1 (2.1 to 2.8), the rows that step back in EAI M4 L5 B5 (1.6 to 1.9).
+3. Meaning told by colour in the words: DM M8 L8 E3 "The green one is the answer." (say "Good is the answer."), DM M8 L1 C1 "In turquoise: people who already know this coffee" (they glow too; a small mark would help).
+4. For screen readers: buttons with role="radio" also carry aria-pressed (6 lessons; keep aria-checked only); the spoken name leaves out words that are on the button (all lessons); a scrolling list that the keyboard cannot reach (DM M4 L1 G1, EAI M1 L4 transcript, EAI M4 L3 B1); a drawing with no name (EAI M2 L5 G2, EAI M3 L1 A1); a button inside a button (EAI M2 L3 F5).
+Not checked: the question screens inside films, a real screen reader, a real phone, the packages in Blossom.
