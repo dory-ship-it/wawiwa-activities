@@ -1,3 +1,4 @@
+// NOT RUN ANY MORE (30 Dec 2026): content/m3l1.json is the source since the uniformity round; running this would undo it.
 // Builds eai-m3l1-selfstudy/content/m3l1.json: the shared ui strings come from EAI M2 L5 (same course, same kit),
 // every screen is this lesson's own (BOARD.md, approved 10 Dec 2026). Opening + chapters 1 and 2, without the
 // heavy screens that wait for a sketch (O2 gate, A2 torch, B1 hoop game).

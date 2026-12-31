@@ -37,12 +37,12 @@
 //                     steps: three takeaway cards (any one), then the homework line with Open homework
 //                     (new tab), Download my lesson record and Finish lesson.
 // State is never colour alone: a check or cross mark with a label, the verdict word in the strip.
-import { h, fmt, resolveLink } from '../util.js?v=65ffac8d';
-import { glyph, icon } from '../icons.js?v=65ffac8d';
-import { attachTip } from '../tooltip.js?v=65ffac8d';
-import { letter } from '../tracking/index.js?v=65ffac8d';
-import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=65ffac8d';
-import { targetSteps } from '../ghost.js?v=65ffac8d';
+import { h, fmt, resolveLink } from '../util.js?v=3034417e';
+import { glyph, icon } from '../icons.js?v=3034417e';
+import { attachTip } from '../tooltip.js?v=3034417e';
+import { letter } from '../tracking/index.js?v=3034417e';
+import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=3034417e';
+import { targetSteps } from '../ghost.js?v=3034417e';
 
 const isStage = (screen) => screen.variant === 'single' && screen.stage?.top?.kind === 'character';
 const isCase = (screen) => screen.variant === 'single' && screen.scene === 'stage' && !isStage(screen);
@@ -696,7 +696,10 @@ function cases(ctx) {
   const dots = progressDots(list.length, (i, n) => fmt(ui.progress.caseOf, { i, n }));
   const text = h('p', { class: 'w-case-now-text' });
   const card = h('div', { class: 'w-case-now' }, h('div', { class: 'w-sit-head' }, kicker, dots.el), text);
-  layout(ctx, 'focus', sheet('focus w-sheet-cases', headRow(ctx, choiceGhost(ctx)), card, group, zones.band));
+  // kit 0.3.25 (Noy, 22 Dec 2026, EAI M3 L2 F4 and DM M5 L3 B2P: "the structure is really bad", "not centred"): the heading and
+  // its context line (stage.top) stand over the whole screen; under them the case and the answers, side by side, one height
+  const top = screen.stage?.top?.text ? contextLine(screen.stage.top.text) : null;
+  layout(ctx, 'focus', sheet('focus w-sheet-cases', h('div', { class: 'w-cases-head' }, top, headRow(ctx, choiceGhost(ctx))), card, group, zones.band));
   zones.setHintVisible(true);
   const first = {}, last = {};
   let r = 0, tries = 0, solved = false, chosen = -1;
@@ -864,6 +867,7 @@ function fields(ctx) {
       return;
     }
     zones.setAttempts(tries + 1, max);
+    ctx.secondTry?.();
     // kit 0.2.3 (Noy, 30 Nov 2026: "the right answers stay, the mistakes go back to their place"): the right rows
     // stay and lock; the wrong rows are emptied, with no red mark left (FX4 kept it); Check locks until each has a
     // card again, and the strip says what to do (nothing says which card belongs where)
