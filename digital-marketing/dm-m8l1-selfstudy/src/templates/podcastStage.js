@@ -15,11 +15,11 @@
 // heard until the film was heard once. Next when the film ends. The film never plays by itself.
 // Motion: the film moves and scales in 0.6 s, a card in 0.45 s, ease-out (FLIP with the Web Animations API); with
 // prefers-reduced-motion a crossfade. Styles: base.css, the w-ps- block. Strings: ui.podcastStage (src/ui-defaults.json).
-import { h, fmt, nextId, reducedMotion } from '../util.js?v=98a0c775';
-import { glyph } from '../icons.js?v=98a0c775';
-import { layout, arrowNav } from './stage.js?v=98a0c775';
-import { parseVTT } from './video.js?v=98a0c775';
-import { SPEEDS, readRate, keepRate } from '../speeds.js?v=98a0c775';
+import { h, fmt, nextId, reducedMotion } from '../util.js?v=76c1da86';
+import { glyph } from '../icons.js?v=76c1da86';
+import { layout, arrowNav } from './stage.js?v=76c1da86';
+import { parseVTT } from './video.js?v=76c1da86';
+import { SPEEDS, readRate, keepRate } from '../speeds.js?v=76c1da86';
 
 const SEEK_STEP = 5, SEEK_PAGE = 15, AT_END = 0.3, SLACK = 0.05;
 const FILM_MS = 600, CARD_MS = 450, FADE_MS = 220;
@@ -75,7 +75,7 @@ export const podcastStage = {
     // (Noy, 6 Dec 2026: no marks on the seek line; the time as in the films, "0:35 / 2:09")
     const seek = h('div', { class: 'w-ps-seek', role: 'slider', tabindex: '0', 'aria-label': u.seek, 'aria-valuemin': '0' }, h('span', { class: 'w-ps-track' }, fill));
     const speedBtn = h('button', { class: 'w-ps-btn w-ps-speed', type: 'button', dataset: { action: 'speed' } });
-    const ccBtn = h('button', { class: 'w-ps-btn w-ps-cc', type: 'button', 'aria-pressed': 'true', 'aria-label': u.captions }, h('span', { 'aria-hidden': 'true' }, u.ccChip));
+    const ccBtn = h('button', { class: 'w-ps-btn w-ps-cc', type: 'button', 'aria-pressed': 'true', 'aria-label': `${u.captions}, ${u.ccChip}` }, h('span', { 'aria-hidden': 'true' }, u.ccChip));
     const trId = nextId('w-ps-tr');
     const trBtn = h('button', { class: 'w-ps-btn w-ps-trbtn', type: 'button', 'aria-pressed': 'false', 'aria-controls': trId, dataset: { action: 'transcript' } }, u.transcript);
     const limitNote = h('span', { class: 'w-sr-only', 'aria-live': 'polite' });

@@ -18,7 +18,7 @@
 .m-key[hidden], .m-side-key[hidden] { display: none; }
 .m-side-key p { margin: 0 0 4px; font: 600 18px/1.3 var(--wl-font-ui); color: var(--wl-text-2); }
 .m-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid var(--wl-line-strong); border-radius: 10px; background: var(--wl-white); color: var(--wl-ink); font: 700 17px/1.2 var(--wl-font-ui); text-align: left; cursor: pointer; }
-.m-btn-main { justify-self: start; border-color: var(--wl-turquoise); background: var(--wl-turquoise); }
+.m-btn-main { justify-self: start; border-color: var(--wl-teal); background: var(--wl-turquoise); }
 .m-btn:disabled { cursor: default; opacity: .6; }
 .m-btn[hidden] { display: none; }
 :is(.m-btn, .m-bb-send, .m-bb-dot, .m-tt-tog, .m-tf-type, .m-pd-cta, .m-app-add):focus-visible { outline: var(--wl-focus); outline-offset: 3px; }

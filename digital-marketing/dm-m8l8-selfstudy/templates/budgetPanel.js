@@ -2,10 +2,10 @@
 // a few choices each; every choice changes one picture of the campaign's month. Next opens once every setting has a choice. Not scored.
 // Content: rows [{ id (much, long, pay), name, start, options [{ id, label, line, icon, what }] }], labels, keyLine, sayDone, needLabel.
 // Look: lesson.css, l8-bp.
-import { h } from '../src/util.js?v=94a85a0a';
-import { icon } from '../src/icons.js?v=94a85a0a';
-import { stage8, key8 } from './stage8.js?v=94a85a0a';
-import { spot } from './hand.js?v=94a85a0a';
+import { h } from '../src/util.js?v=86810be0';
+import { icon } from '../src/icons.js?v=86810be0';
+import { stage8, key8 } from './stage8.js?v=86810be0';
+import { spot } from './hand.js?v=86810be0';
 
 const DAYS = 28, WAVE = [62, 88, 40, 96, 55, 30, 74, 92, 48, 70, 36, 84, 60, 98], CUT = 60;
 

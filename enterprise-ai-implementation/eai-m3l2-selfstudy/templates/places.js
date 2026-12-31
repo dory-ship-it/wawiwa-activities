@@ -12,9 +12,9 @@
 //   signForm (F1)     the approval form that stops a lone signature.
 // They stand on the shared parts of templates/scenes.js (the heading, the photo points, the picture in a card). Every drag has a key and a click way.
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h } from '../src/util.js?v=afa95082';
-import { icon } from '../src/icons.js?v=afa95082';
-import { scene, button, fbCard, still_, still, wait, goOn, sweepSteps, ghostSweep, svg as s } from './scenes.js?v=afa95082';
+import { h } from '../src/util.js?v=996492cb';
+import { icon } from '../src/icons.js?v=996492cb';
+import { scene, button, fbCard, still_, still, wait, goOn, sweepSteps, ghostSweep, svg as s } from './scenes.js?v=996492cb';
 
 const letter = (i) => 'abcdefgh'[i];
 const later = (ctx, user, ms, fn) => setTimeout(fn, user ? wait(ctx, ms) : 0);
@@ -340,7 +340,7 @@ export const signForm = {
     const signed = new Set(ctx.revisit ? S.rows.map((r) => r.id) : ctx.flags.get('s') || []);
     const rows = S.rows.map((r) => {
       const pen = s('svg', { class: 'm-sf-pen', viewBox: '0 0 128 44', 'aria-hidden': 'true' }); pen.append(s('path', { d: SIGNATURE, pathLength: '100' }));
-      const b = h('button', { class: 'm-sf-line', type: 'button', 'aria-label': `${S.sign}: ${r.text}` }, h('span', { class: 'm-sf-ink' }, h('i', {}, icon('write', { size: 18 }), S.sign), pen), h('small', {}, S.you));
+      const b = h('button', { class: 'm-sf-line', type: 'button', 'aria-label': `${S.sign} ${S.you}: ${r.text}` }, h('span', { class: 'm-sf-ink' }, h('i', {}, icon('write', { size: 18 }), S.sign), pen), h('small', {}, S.you));
       const other = h('p', { class: 'm-sf-other' }, h('span', { class: 'm-sf-ink' }), h('small', {}, S.other));
       const li = h('li', { class: 'm-sf-row', dataset: { id: r.id } }, h('p', {}, r.text), h('div', {}, b, other));
       b.addEventListener('click', () => { if (signed.has(r.id)) return; signed.add(r.id); if (!ctx.revisit) ctx.flags.set('s', [...signed]); paint(r.id); });

@@ -1754,7 +1754,7 @@
               "keep": 14,
               "correct": true,
               "line": "People who engaged with the page",
-              "reply": "Now you add people, in turquoise. They wrote to the page, so they already know you.",
+              "reply": "Now you add people, marked with a plus. They wrote to the page, so they already know you.",
               "own": 4
             },
             {
@@ -1800,7 +1800,7 @@
       },
       "final": {
         "title": "This is an audience",
-        "text": "In turquoise: people who already know this coffee, from the page and the lists.",
+        "text": "With a plus: people who already know this coffee, from the page and the lists.",
         "next": "You build one like it in Lesson 3."
       },
       "needLabel": "Choose all six settings first",

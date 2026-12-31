@@ -3,10 +3,10 @@
 // marked as wrong, and only those ads come back; at the end each ad shows what the reader says. One graded matching.
 // Content: cards [{ n, by, tone, text, push (the words that push), img, at, column: good or pushy, reply }], promoted, ask, says, retry,
 // final { title, lead, leadShown }, reader, needLabel. Look: lesson.css, l8-tf.
-import { h, reducedMotion } from '../src/util.js?v=94a85a0a';
-import { glyph } from '../src/icons.js?v=94a85a0a';
-import { checkButton } from '../src/templates/decision.js?v=94a85a0a';
-import { stage8 } from './stage8.js?v=94a85a0a';
+import { h, reducedMotion } from '../src/util.js?v=86810be0';
+import { glyph } from '../src/icons.js?v=86810be0';
+import { checkButton } from '../src/templates/decision.js?v=86810be0';
+import { stage8 } from './stage8.js?v=86810be0';
 
 const NS = 'http://www.w3.org/2000/svg';
 const thumb = () => {
@@ -35,7 +35,7 @@ export const toneAds = {
       text.replaceChildren(...(k < 0 ? [p.text] : [p.text.slice(0, k), h('mark', {}, p.push), p.text.slice(k + p.push.length)]));
       chips.forEach((b) => { const v = b.dataset.v; b.setAttribute('aria-pressed', String(!locked && set[p.n] === v)); b.dataset.state = locked && v === p.column ? 'yes' : !good && w === v && (over || !set[p.n]) ? 'no' : ''; b.disabled = locked; });
       const back = !over && w && !set[p.n];
-      mark.hidden = !(locked || back); mark.dataset.ok = String(good); mark.textContent = good ? L.right : over ? L.shown.replace('{x}', L[w]) : back ? L.wrong.replace('{x}', L[w]) : '';
+      mark.hidden = !(locked || back); mark.dataset.ok = String(good); mark.textContent = good ? L.right : over ? L.shown.replace('{x}', L[w]).replace('{y}', L[p.column]) : back ? L.wrong.replace('{x}', L[w]) : '';
       reply.hidden = !over; reply.lastChild.textContent = p.reply;
       check.disabled = over || !P.every((x) => done[x.n] || set[x.n]);
     }

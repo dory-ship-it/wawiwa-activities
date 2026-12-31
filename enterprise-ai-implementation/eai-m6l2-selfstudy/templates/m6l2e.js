@@ -1,9 +1,9 @@
 // EAI M6 L2: this lesson's own screen types, part five (Chapters 3 to 6). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion, resolveLink } from '../src/util.js?v=2c99f4f5';
-import { cfg } from '../src/config.js?v=2c99f4f5';
-import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, pathOf } from './m6l2.js?v=2c99f4f5';
-import { copy } from './m6l2d.js?v=2c99f4f5';
+import { reducedMotion, resolveLink } from '../src/util.js?v=42efdc9b';
+import { cfg } from '../src/config.js?v=42efdc9b';
+import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, pathOf } from './m6l2.js?v=42efdc9b';
+import { copy } from './m6l2d.js?v=42efdc9b';
 
 /* ---------------------------------------------------------------- C1 stopStory: one story, three places to stop it ---- */
 export const stopStory = base((s, { opt }) => [s.start, opt(s.points.map((p) => [p.text, s.stop]))], (ctx) => {

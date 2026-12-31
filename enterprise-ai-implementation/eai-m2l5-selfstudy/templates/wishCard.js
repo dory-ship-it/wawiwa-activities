@@ -5,9 +5,9 @@
 // the last line fills, the note turns into a card: the stamp becomes "ROI hypothesis", the note's edge lights, the key
 // line shows, Next unlocks. Any order. Coming back: the finished card at once, no motion. Not tracked.
 // Content: label, instruction, wish { text, stamp, done }, parts [{ id, title, text }], keyLine.
-import { h, reducedMotion } from '../src/util.js?v=69cce039';
-import { glyph, icon } from '../src/icons.js?v=69cce039';
-import { layout } from '../src/templates/stage.js?v=69cce039';
+import { h, reducedMotion } from '../src/util.js?v=c97c2dd7';
+import { glyph, icon } from '../src/icons.js?v=c97c2dd7';
+import { layout } from '../src/templates/stage.js?v=c97c2dd7';
 
 export const wishCard = {
   scene: () => 'focus',

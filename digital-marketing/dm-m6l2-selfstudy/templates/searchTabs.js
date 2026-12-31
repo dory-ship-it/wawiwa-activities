@@ -9,8 +9,8 @@
 // screen.handoff (E4): the workbook's button stands on this screen, which is kept open beside it.
 // Content: tabs [{ n, tab, title, line, examples [5] }], instruction, lead, context. Keyboard: a tablist (arrows, Home,
 // End). No motion on a revisit or with prefers-reduced-motion. Look: lesson.css, m6-st.
-import { h, reducedMotion, resolveLink } from '../src/util.js?v=7f8685bf';
-import { glyph, icon } from '../src/icons.js?v=7f8685bf';
+import { h, reducedMotion, resolveLink } from '../src/util.js?v=0d37469f';
+import { glyph, icon } from '../src/icons.js?v=0d37469f';
 
 export const searchTabs = {
   mount(ctx) {

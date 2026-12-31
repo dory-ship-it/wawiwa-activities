@@ -37,12 +37,12 @@
 //                     steps: three takeaway cards (any one), then the homework line with Open homework
 //                     (new tab), Download my lesson record and Finish lesson.
 // State is never colour alone: a check or cross mark with a label, the verdict word in the strip.
-import { h, fmt, resolveLink } from '../util.js?v=3436c2a5';
-import { glyph, icon } from '../icons.js?v=3436c2a5';
-import { attachTip } from '../tooltip.js?v=3436c2a5';
-import { letter } from '../tracking/index.js?v=3436c2a5';
-import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=3436c2a5';
-import { targetSteps } from '../ghost.js?v=3436c2a5';
+import { h, fmt, resolveLink } from '../util.js?v=efc45255';
+import { glyph, icon } from '../icons.js?v=efc45255';
+import { attachTip } from '../tooltip.js?v=efc45255';
+import { letter } from '../tracking/index.js?v=efc45255';
+import { layout, sheet, contextLine, ruleLabel, arrowNav, privacyLine, paintAnswer, explainBand, buildUp, picture, progressDots } from './stage.js?v=efc45255';
+import { targetSteps } from '../ghost.js?v=efc45255';
 
 const isStage = (screen) => screen.variant === 'single' && screen.stage?.top?.kind === 'character';
 const isCase = (screen) => screen.variant === 'single' && screen.scene === 'stage' && !isStage(screen);
@@ -1074,7 +1074,7 @@ export function figureCard(f) {
       art.append(g);
     }
   }
-  const el = h('figure', { class: 'w-glass w-dfig', role: 'img', 'aria-label': f.alt || f.label || f.title || '', dataset: { kind, state: 'before' } },
+  const el = h('figure', { class: 'w-glass w-dfig', role: f.alt || f.label || f.title ? 'img' : null, 'aria-label': f.alt || f.label || f.title || null, dataset: { kind, state: 'before' } },
     f.kicker ? h('p', { class: 'w-dfig-kicker' }, f.kicker) : null, title, art, caption);
   const reveal = (animate) => {
     if (el.dataset.state === 'after') return;
@@ -1103,7 +1103,7 @@ export function guessFlow(ctx, btns, { list = ctx.screen.options, onPick = () =>
   const trackingId = screen.tracking[0].id;
   btns.forEach((b) => { b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.removeAttribute('aria-pressed'); });
   const show = (i, focus, animate) => {
-    btns.forEach((b, j) => { b.setAttribute('aria-checked', String(i === j)); b.setAttribute('aria-pressed', String(i === j)); });
+    btns.forEach((b, j) => { b.setAttribute('aria-checked', String(i === j)); });
     const fb = screen.feedback || {};
     zones.setFeedback({ state: 'guess', verdict: fb.verdict, text: list[i].feedback || fb.text });
     onPick(i, animate);

@@ -4725,7 +4725,7 @@
         "ad": "Ad {n}",
         "right": "You were right",
         "wrong": "Not “{x}”. Read it again.",
-        "shown": "You chose “{x}”. The green one is the answer."
+        "shown": "You chose “{x}”. “{y}” is the answer."
       },
       "cards": [
         {

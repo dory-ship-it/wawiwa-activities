@@ -102,7 +102,7 @@
 .m4-sp-seg:focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 4px; }
 .m4-sp-panel { padding: 30px 36px 22px; border-radius: 18px; background: rgba(9, 27, 40, .78); border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 70px rgba(0, 0, 0, .4); }
 .m4-sp-step { display: flex; gap: 34px; align-items: center; }
-.m4-sp-ring { flex: none; width: 116px; height: 116px; border-radius: 50%; border: 2px solid var(--wl-turquoise); display: grid; place-items: center; color: var(--wl-aqua-text); }
+.m4-sp-ring { flex: none; width: 116px; height: 116px; border-radius: 50%; border: 2px solid var(--wl-teal); display: grid; place-items: center; color: var(--wl-aqua-text); }
 .m4-sp-n { font: 700 14.5px var(--wl-font-ui); color: var(--wl-aqua-text); letter-spacing: .06em; text-transform: uppercase; }
 .m4-sp-name { margin: 4px 0 6px; font: 800 44px/1.05 var(--wl-font-ui); color: var(--m4-w-white); }
 .m4-sp-does { margin: 0 0 16px; font: 400 23px/1.35 var(--wl-font-ui); color: var(--m4-w-white); }
@@ -196,9 +196,9 @@
 .m6-cs-two { display: grid; gap: 10px; margin-top: 16px; }
 .m6-cs-btn { min-height: 48px; padding: 8px 18px; border: 2px solid var(--wl-navy); border-radius: 10px; background: var(--wl-navy); color: var(--m6-white); font: 800 18px/1.25 var(--wl-font-ui); cursor: pointer; }
 .m6-cs-alt { background: var(--m6-white); color: var(--wl-navy); }
-.m6-cs-btn:hover { box-shadow: 0 0 0 3px var(--wl-turquoise); }
+.m6-cs-btn:hover { box-shadow: 0 0 0 3px var(--wl-teal); }
 .m6-cs-btn[aria-pressed="true"] { background: var(--m6-tint); border-color: var(--wl-teal-ink); color: var(--wl-ink); }
-.m6-cs-btn:focus-visible { outline: 3px solid var(--wl-turquoise); outline-offset: 3px; }
+.m6-cs-btn:focus-visible { outline: 3px solid var(--wl-teal); outline-offset: 3px; }
 .m6-cs-verdict { margin: 14px 0 0; padding: 12px 15px; border-radius: 12px; font: 700 18px/1.35 var(--wl-font-ui); background: var(--m6-warn); color: var(--m6-warn-ink); }
 .m6-cs-verdict[data-good="true"] { background: var(--m6-ok); color: var(--m6-ok-ink); }
 .m6-cs-go { display: block; margin: 14px 0 0 auto; }
@@ -212,7 +212,7 @@
 .m6-st-tabs { flex: none; display: flex; gap: 3px; height: 56px; padding: 8px 8px 0; background: var(--m6-chrome); }
 .m6-st-tab { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; border: 0; border-radius: 10px 10px 0 0; background: transparent; font: 700 17px var(--wl-font-ui); color: var(--wl-text-2); white-space: nowrap; cursor: pointer; }
 .m6-st-tab:hover { background: rgba(255, 255, 255, .55); }
-.m6-st-tab[aria-selected="true"] { background: var(--m6-white); color: var(--wl-ink); box-shadow: inset 0 4px 0 var(--wl-turquoise); }
+.m6-st-tab[aria-selected="true"] { background: var(--m6-white); color: var(--wl-ink); box-shadow: inset 0 4px 0 var(--wl-teal); }
 .m6-st-tab:focus-visible { outline: var(--wl-focus); outline-offset: -3px; }
 .m6-st-check { display: none; color: var(--m6-ok-ink); }
 .m6-st-tab[data-seen="true"] .m6-st-check { display: grid; }
@@ -235,7 +235,7 @@
 .m6-ff-facts { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 8px; }
 .m6-ff-fact { position: relative; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 2px 16px; border: 0; border-radius: 12px; background: var(--m6-white); box-shadow: var(--m6-shade); text-align: left; font: 700 19px/1.25 var(--wl-font-ui); color: var(--wl-ink); cursor: grab; }
 .m6-ff-fact i, .m6-ff-flag i { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--wl-navy); color: var(--m6-white); font: 800 17px var(--wl-font-ui); }
-.m6-ff-fact[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--wl-turquoise); }
+.m6-ff-fact[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--wl-teal); }
 .m6-ff-fact.w-dragging { z-index: 9; cursor: grabbing; }
 .m6-ff-fact[data-used="true"] { background: var(--m6-tint); box-shadow: none; }
 .m6-ff-fact[data-state="right"] { background: var(--m6-ok); color: var(--m6-ok-ink); cursor: default; } .m6-ff-fact[data-state="right"] i { background: var(--m6-ok-ink); }

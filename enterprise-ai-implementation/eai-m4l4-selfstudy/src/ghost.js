@@ -34,8 +34,8 @@
 //     template that shows a group of answers uses groupSteps(el): from over the first to under the last.
 //   - prefers-reduced-motion: no hand at all (it stood still on an answer or on the logo); "Show me how" then opens one line
 //     of text (screen.ghost.how, or ui.ghost.how by type; no words: no button).
-import { h, reducedMotion } from './util.js?v=48579414';
-import { glyph } from './icons.js?v=48579414';
+import { h, reducedMotion } from './util.js?v=2e5f4b26';
+import { glyph } from './icons.js?v=2e5f4b26';
 
 const SETTLE = 600, IDLE = 8000;
 const MOVE = 450, TAP = 140, HOLD = 260, IN = 150, OUT = 200;

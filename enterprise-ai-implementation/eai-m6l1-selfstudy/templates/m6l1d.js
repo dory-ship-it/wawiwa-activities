@@ -1,8 +1,8 @@
 // EAI M6 L1: this lesson's own screen types, part four (Chapters 4 and 5). Helpers and the shared way of working are in m6l1.js.
 // Every word comes from content/m6l1.json (planning/build-content.mjs).
-import { reducedMotion } from '../src/util.js?v=adf873a2';
-import { dragDrop } from '../src/drag.js?v=adf873a2';
-import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, photoLayer, pathOf } from './m6l1.js?v=adf873a2';
+import { reducedMotion } from '../src/util.js?v=94b93a2d';
+import { dragDrop } from '../src/drag.js?v=94b93a2d';
+import { esc, el, $, $$, fmt, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, voice, photoLayer, pathOf } from './m6l1.js?v=94b93a2d';
 
 /* ---------------------------------------------------------------- D1 vendorDocs: a question, a document, does it answer? (not scored) --- */
 export const vendorDocs = base((s, { opt }) => [s.docs[0].ask, s.docs[0].doc, s.docs[0].say, opt([s.yes, s.no])], (ctx) => {

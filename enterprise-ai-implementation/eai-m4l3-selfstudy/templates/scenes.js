@@ -7,8 +7,8 @@
 //              text, points [[lead, text]], pic, light [[cx, cy, rx, ry]], screen, asks [[label, node id]], then, thenLabel }.
 //              An ask that was used leaves its list; when none is left, `then` opens. A node with no asks and no `then` ends.
 // Noy approved the first three as sketches (24 and 27 Dec 2026). Words are all in the content. Look: lesson.css, prefix q-.
-import { h, reducedMotion } from '../src/util.js?v=2e50e879';
-import { layout } from '../src/templates/stage.js?v=2e50e879';
+import { h, reducedMotion } from '../src/util.js?v=e440b070';
+import { layout } from '../src/templates/stage.js?v=e440b070';
 
 const done = (ctx) => { ctx.complete(); ctx.unlockNext({ focus: false }); };
 const need = (ctx) => { if (ctx.revisit) ctx.unlockNext({ focus: false }); else ctx.need(ctx.screen.need); }; // (a second visit plays again with Next open)
@@ -55,7 +55,7 @@ export const talk = {
   words: (S) => [S.endTitle, S.endText],
   mount(ctx) {
     const S = ctx.screen; let at = 'start', timer = 0;
-    const feed = h('div', { class: 'q-feed', 'aria-live': 'polite' }, h('p', { class: 'q-day' }, S.day));
+    const feed = h('div', { class: 'q-feed', role: 'log', 'aria-live': 'polite', 'aria-label': S.day, tabindex: '0' }, h('p', { class: 'q-day' }, S.day));
     const phone = h('div', { class: 'q-phone' }, h('div', { class: 'q-chathd' }, img('', S.face), h('p', {}, h('b', {}, S.name), S.status)), feed);
     const text = h('p', { class: 'q-note' }), opts = h('div', { class: 'q-asks', tabindex: '-1' });
     const col = h('div', { class: 'q-col' }, ctx.zones.instruction, text, opts);

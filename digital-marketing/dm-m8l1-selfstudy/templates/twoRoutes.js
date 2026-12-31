@@ -3,8 +3,8 @@
 // choice, not tracked, not scored. With reduced motion both lanes show finished at once.
 // Content: slow, fast { title, sub, unit, count, values [], done (fast only), lines [] }, choose (the button on each lane), right
 // ('slow' | 'fast'), replies { right, wrong }, keyLine, needLabel. Look: lesson.css, m5-tr.
-import { h, reducedMotion } from '../src/util.js?v=98a0c775';
-import { spot } from './hand.js?v=98a0c775';
+import { h, reducedMotion } from '../src/util.js?v=76c1da86';
+import { spot } from './hand.js?v=76c1da86';
 
 export const twoRoutes = {
   mount(ctx) {

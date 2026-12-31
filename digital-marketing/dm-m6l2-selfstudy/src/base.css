@@ -83,7 +83,7 @@ em, i, cite, address, dfn, var { font-style: normal; } /* no italics anywhere */
 .w-step-disc { width: var(--wl-step-d); height: var(--wl-step-d); border-radius: 50%; display: grid; place-items: center;
   background: var(--wl-white); border: 1px solid var(--wl-line-strong); color: var(--wl-idle-ink); }
 .w-step[data-state="done"] .w-step-disc { border: 0; background: var(--wl-navy); color: var(--wl-white); }
-.w-step[data-state="current"] .w-step-disc { border: 0; box-shadow: 0 0 0 3.2px var(--wl-turquoise), 0 0 0 7.68px var(--wl-halo); color: var(--wl-teal-ink); }
+.w-step[data-state="current"] .w-step-disc { border: 0; box-shadow: 0 0 0 3.2px var(--wl-teal), 0 0 0 7.68px var(--wl-halo); color: var(--wl-teal-ink); }
 .w-step-label { font: 500 14.08px/normal var(--wl-font-ui); color: var(--wl-muted); white-space: nowrap; }
 .w-step[data-state="current"] .w-step-label { font-weight: 700; color: var(--wl-ink); }
 .w-step-link { flex: 1; min-width: 17.92px; height: 2.56px; margin-top: 16px; background: var(--wl-line-mid); }
@@ -303,7 +303,7 @@ em, i, cite, address, dfn, var { font-style: normal; } /* no italics anywhere */
 .w-map-disc { width: 81.92px; height: 81.92px; border-radius: 50%; display: grid; place-items: center; background: var(--wl-white); border: 1px solid var(--wl-line-strong);
   font: 600 30.72px/normal var(--wl-font-ui); color: var(--wl-idle-ink); }
 .w-map-tab[data-status="done"] .w-map-disc { border: 0; background: var(--wl-navy); color: var(--wl-white); }
-.w-map-tab[data-status="today"] .w-map-disc { border: 0; box-shadow: 0 0 0 7.68px var(--wl-turquoise), 0 0 0 17.92px var(--wl-halo); font-weight: 800; color: var(--wl-teal-ink); }
+.w-map-tab[data-status="today"] .w-map-disc { border: 0; box-shadow: 0 0 0 7.68px var(--wl-teal), 0 0 0 17.92px var(--wl-halo); font-weight: 800; color: var(--wl-teal-ink); }
 .w-map-tab:hover .w-map-disc { outline: 2px solid var(--wl-navy); outline-offset: 3px; }
 .w-map-today { position: absolute; top: -43.52px; padding: 3.2px 10.24px; border-radius: 5.12px; background: var(--wl-chip-bg); font: 600 14.72px/normal var(--wl-font-label); color: var(--wl-correct-head); }
 .w-map-labels { display: grid; gap: 2.56px; }

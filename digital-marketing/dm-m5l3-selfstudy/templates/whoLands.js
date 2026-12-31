@@ -3,9 +3,9 @@
 // All four seen: the pair rule (the versions name each other) and the key line, Next. Not tracked.
 // Content: visitors [{ id, city, speaks, code, means, page { url, title, line, button, note } }], pair { title, text },
 // keyLine, needLabel, labels { page, tag }; visitors[].tag: the real hreflang line of that version (24 Dec 2026). Look: lesson.css, m5-wl.
-import { h } from '../src/util.js?v=067b144d';
-import { spot } from './hand.js?v=067b144d';
-import { icon } from '../src/icons.js?v=067b144d';
+import { h } from '../src/util.js?v=a8e3672e';
+import { spot } from './hand.js?v=a8e3672e';
+import { icon } from '../src/icons.js?v=a8e3672e';
 
 export const whoLands = {
   mount(ctx) {

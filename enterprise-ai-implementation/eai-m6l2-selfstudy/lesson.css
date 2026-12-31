@@ -11,7 +11,7 @@
 .u [hidden] { display: none !important; }
 .u button { font: inherit; color: inherit; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
 .u button:focus-visible, .u :is(input, textarea):focus-visible { outline: 3px solid var(--wl-ink); outline-offset: 3px; }
-.w-stage:is([data-ground="darkblur"], [data-ground="full"]) .u button:focus-visible { outline-color: var(--wl-turquoise); }
+.w-stage:is([data-ground="darkblur"], [data-ground="full"]) .u button:focus-visible { outline-color: var(--wl-teal); }
 .u button:is([aria-disabled="true"], :disabled) { cursor: default; }
 .u svg { display: block; flex: none; }
 .u :is(p, ul, ol, dl, dd, h2, h3, figure, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; } .u :is(ul, ol) { list-style: none; } .u :is(em, i) { font-style: normal; }
