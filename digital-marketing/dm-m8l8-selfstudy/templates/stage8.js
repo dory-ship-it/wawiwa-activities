@@ -1,6 +1,6 @@
 // What this lesson's own screens share: the frame with one line under the heading (say() changes it and tells a screen reader),
 // the key line, a button. A screen with a hand gets "Show me how".
-import { h } from '../src/util.js?v=5df64289';
+import { h } from '../src/util.js?v=94a85a0a';
 
 export const key8 = (text) => h('p', { class: 'l8-key', dataset: { on: 'false' } }, text);
 export const btn8 = (label, cls = '', data = {}) => h('button', { class: ('l8-btn ' + cls).trim(), type: 'button', dataset: data }, label);

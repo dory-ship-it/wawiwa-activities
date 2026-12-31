@@ -6,8 +6,8 @@
 // Content: instruction, lead, people (count), customer { img, alt, label }, crowd (the line under the count, {n}), today,
 // kinds [{ id, name, says, question, options [{ id, label, keep, own, correct, line, reply }], today }], labels { step, next, finish },
 // final { title, text, next }. Look: lesson.css, m8-cc.
-import { h, fmt } from '../src/util.js?v=212a853e';
-import { spot } from './hand.js?v=212a853e';
+import { h, fmt } from '../src/util.js?v=98a0c775';
+import { spot } from './hand.js?v=98a0c775';
 
 // a filled figure: the kit's user icon is an outline, too thin for a crowd on a photo
 const person = () => { const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path'); s.setAttribute('viewBox', '0 0 32 38'); s.setAttribute('width', '29'); s.setAttribute('height', '34'); p.setAttribute('fill', 'currentColor'); p.setAttribute('d', 'M16 1a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM2 37c0-11 5-17 14-17s14 6 14 17z'); s.append(p); return s; };

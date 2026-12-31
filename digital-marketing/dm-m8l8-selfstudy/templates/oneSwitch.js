@@ -4,9 +4,9 @@
 // 2026: it was not clear what changed). Next after both were tried.
 // Content: ads { a, b { img, alt, headline, button } }, parts [{ id, name }], labels { a, b, change, run, won, again }, says { start, one
 // ({x}), two ({x}, {y}, {z}?), nextOne, nextTwo }, keyLine, needLabel. Look: lesson.css, l8-os. Not scored.
-import { h } from '../src/util.js?v=5df64289';
-import { stage8, key8, btn8 } from './stage8.js?v=5df64289';
-import { spot } from './hand.js?v=5df64289';
+import { h } from '../src/util.js?v=94a85a0a';
+import { stage8, key8, btn8 } from './stage8.js?v=94a85a0a';
+import { spot } from './hand.js?v=94a85a0a';
 
 export const oneSwitch = {
   mount(ctx) {

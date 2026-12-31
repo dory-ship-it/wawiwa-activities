@@ -12,9 +12,9 @@
 //   signForm (F1)     the approval form that stops a lone signature.
 // They stand on the shared parts of templates/scenes.js (the heading, the photo points, the picture in a card). Every drag has a key and a click way.
 // Words: every string is in the content. Motion stops with prefers-reduced-motion and on a revisit.
-import { h } from '../src/util.js?v=a72ee42f';
-import { icon } from '../src/icons.js?v=a72ee42f';
-import { scene, button, fbCard, still_, still, wait, goOn, sweepSteps, ghostSweep, svg as s } from './scenes.js?v=a72ee42f';
+import { h } from '../src/util.js?v=afa95082';
+import { icon } from '../src/icons.js?v=afa95082';
+import { scene, button, fbCard, still_, still, wait, goOn, sweepSteps, ghostSweep, svg as s } from './scenes.js?v=afa95082';
 
 const letter = (i) => 'abcdefgh'[i];
 const later = (ctx, user, ms, fn) => setTimeout(fn, user ? wait(ctx, ms) : 0);

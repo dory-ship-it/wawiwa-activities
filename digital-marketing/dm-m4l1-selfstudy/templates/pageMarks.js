@@ -8,9 +8,9 @@
 // Content: page { src, width, height, url, tab, alt }, spots [{ id, label, box [x, y, w, h] (page px), correct, name }],
 // ads { kicker, lines [] }, pick, checkLabel, lockedLabel, countLabel, retry, feedbackCorrect, shownLabel, note.
 // Look: lesson.css, m4-pm.
-import { h, fmt } from '../src/util.js?v=eda56e03';
-import { checkButton } from '../src/templates/decision.js?v=eda56e03';
-import { groupSteps } from '../src/ghost.js?v=eda56e03';
+import { h, fmt } from '../src/util.js?v=43c5a2ea';
+import { checkButton } from '../src/templates/decision.js?v=43c5a2ea';
+import { groupSteps } from '../src/ghost.js?v=43c5a2ea';
 
 export const pageMarks = {
   mount(ctx) {

@@ -177,3 +177,7 @@
 .u .vd-p p { margin: 0 0 14px; font: 600 20px/1.35 var(--wl-font-ui); }
 .sb-c [data-miss="true"] { color: var(--wl-error) !important; }
 .cm-copy { position: fixed; left: -9999px; }
+
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple in what is left of the interface. The markers keep the colours Noy chose (kit 0.3.47). Delete this block once the lesson is on kit 0.3.48, which carries these values. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-ga-mid: #4F86A8; }
+.w-ga-right[data-level="mid"] .w-ga-fill { stroke: var(--wl-ga-mid); }

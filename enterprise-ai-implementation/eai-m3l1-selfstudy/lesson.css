@@ -23,7 +23,7 @@
 .m-torch-file { position: absolute; left: var(--fx); top: var(--fy); transform: translate(-50%, -50%); width: 176px; min-height: 92px; display: grid; gap: 4px; align-content: start; justify-items: start; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, .06); border-radius: 10px; background: rgba(14, 26, 34, .9); color: rgba(255, 255, 255, .58); font: 700 16px/1.25 var(--wl-font-ui); text-align: left; cursor: pointer; transition: background .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease; }
 .m-torch-file .m-torch-tag { visibility: hidden; font: 700 14px var(--wl-font-ui); padding: 3px 9px; border-radius: 999px; }
 .m-torch-file[data-lit="true"] { background: var(--wl-warm-glass); border-color: var(--wl-aqua-text); color: var(--wl-white); box-shadow: 0 0 22px rgba(143, 224, 214, .3); }
-.m-torch-file[data-lit="true"] .m-torch-tag { visibility: visible; background: rgba(255, 212, 121, .16); color: var(--wl-glass-text); }
+.m-torch-file[data-lit="true"] .m-torch-tag { visibility: visible; background: rgba(200, 222, 236, .16); color: var(--wl-glass-text); }
 .m-torch-file[data-lit="true"][data-ok="true"] .m-torch-tag { background: rgba(90, 179, 170, .25); color: var(--wl-aqua-text); }
 .m-torch-count { display: flex; gap: 10px; }
 .m-torch-c { display: grid; justify-items: center; min-width: 96px; padding: 8px 14px; border: 1px solid rgba(90, 179, 170, .45); border-radius: 12px; background: var(--wl-warm-glass); font: 700 14px var(--wl-font-ui); color: var(--wl-aqua-text); }
@@ -381,3 +381,9 @@
 .m-bl-goal i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--wl-turquoise); color: var(--wl-ink); font: 800 17px/1 var(--wl-font-ui); }
 .m-bl-goal span { font: inherit; color: var(--wl-white); white-space: normal; }
 .m-bl[data-still="false"] [data-side="bring"] .m-bl-item:nth-child(5) { animation-delay: .8s; }
+
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple in what is left of the interface. The markers keep the colours Noy chose (kit 0.3.47). Delete this block once the lesson is on kit 0.3.48, which carries these values. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-ga-mid: #4F86A8; }
+.w-ga-right[data-level="mid"] .w-ga-fill { stroke: var(--wl-ga-mid); }
+/* the keyboard focus ring: white with a dark edge (over 12:1), because turquoise on turquoise cards could not be seen */
+.w-rg-key:focus-visible, .w-mp-card:focus-visible { outline: 3px solid var(--wl-white); box-shadow: 0 0 0 7px var(--wl-o1-ground); }

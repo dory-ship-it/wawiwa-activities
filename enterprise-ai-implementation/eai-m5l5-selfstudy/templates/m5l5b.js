@@ -1,8 +1,8 @@
 // EAI M5 L5: the rest of the lesson's own screens (plan approved by Noy, 27 Dec 2026). One way for every interaction: guide() in m5l5.js.
 // Every word comes from content/m5l5.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=df4ee3c8';
-import { checkButton } from '../src/templates/decision.js?v=df4ee3c8';
-import { tagOf, esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=df4ee3c8';
+import { h, reducedMotion } from '../src/util.js?v=cbdca122';
+import { checkButton } from '../src/templates/decision.js?v=cbdca122';
+import { tagOf, esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, still, guide, acts, b, state, place, rise, alt, pathOf, PATH } from './m5l5.js?v=cbdca122';
 
 const got = (ctx, k) => (ctx.store.get(k) || '').trim();
 const abc = (i) => 'abcdefghij'[i];

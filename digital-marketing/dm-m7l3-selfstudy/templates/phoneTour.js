@@ -6,11 +6,11 @@
 // Next opens when every stop was seen. Not tracked.
 // Content: places [{ id, name, line, more, icon, view | sticker | at { x, y } }], phone (around, spots), start (spots),
 // needLabel, needPlus (bar: when only the + is left, where it is). Look: lesson.css, m7-pt, m7-pv, m7-st.
-import { h, reducedMotion } from '../src/util.js?v=34a369fe';
-import { icon, glyph } from '../src/icons.js?v=34a369fe';
-import { spot } from './hand.js?v=34a369fe';
-import { iphone, svg } from './iphone.js?v=34a369fe';
-import { barIcon, img, phoneView, sticker } from './phoneViews.js?v=34a369fe';
+import { h, reducedMotion } from '../src/util.js?v=1284f404';
+import { icon, glyph } from '../src/icons.js?v=1284f404';
+import { spot } from './hand.js?v=1284f404';
+import { iphone, svg } from './iphone.js?v=1284f404';
+import { barIcon, img, phoneView, sticker } from './phoneViews.js?v=1284f404';
 
 export const phoneTour = {
   mount(ctx) {

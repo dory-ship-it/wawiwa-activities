@@ -3,9 +3,9 @@
 // goes next (the places that show it). Each stage still to come is a dashed outline with its name: a click builds it.
 // Content: stages [{ id, title, kind (site | shop | feeds), url, name, photo { src, alt }, lines [{ lead, text } | text] }],
 // needLabel. Look: lesson.css, m5-sg. Not tracked.
-import { h } from '../src/util.js?v=29cc3d27';
-import { spot } from './hand.js?v=29cc3d27';
-import { icon } from '../src/icons.js?v=29cc3d27';
+import { h } from '../src/util.js?v=067b144d';
+import { spot } from './hand.js?v=067b144d';
+import { icon } from '../src/icons.js?v=067b144d';
 
 const line = (l) => (typeof l === 'string' ? h('li', {}, l) : h('li', {}, h('b', {}, l.lead + ' '), l.text));
 

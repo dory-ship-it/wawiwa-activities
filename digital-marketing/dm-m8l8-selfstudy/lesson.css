@@ -251,3 +251,6 @@
 .w-main:has(.l8-ob-flow:not([data-ask])) .w-score-line { visibility: hidden; }
 /* B4: the case line keeps clear of the try, also when it moves up after Check */
 .w-main:has(.w-dfig[data-kind="people"]) .w-sheet .w-context { margin-right: 84px; }
+
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple in what is left of the interface. The markers keep the colours Noy chose (kit 0.3.47). Delete this block once the lesson is on kit 0.3.48, which carries these values. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-acc-amber: #255777; --wl-acc-purple: #636363; }

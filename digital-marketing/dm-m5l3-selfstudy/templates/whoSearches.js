@@ -4,9 +4,9 @@
 // the key line, Next. Not tracked.
 // Content: kinds [{ id, name, query, say, people (how many are lit), meters [3 numbers 0 to 100], words [3] }] (two), meters
 // [3 labels], labels { slider }, keyLine, needLabel. Look: lesson.css, m5-ws.
-import { h, reducedMotion } from '../src/util.js?v=29cc3d27';
-import { slide } from './hand.js?v=29cc3d27';
-import { icon } from '../src/icons.js?v=29cc3d27';
+import { h, reducedMotion } from '../src/util.js?v=067b144d';
+import { slide } from './hand.js?v=067b144d';
+import { icon } from '../src/icons.js?v=067b144d';
 
 const NS = 'http://www.w3.org/2000/svg';
 const N = 40;

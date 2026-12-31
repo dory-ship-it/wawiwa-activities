@@ -790,7 +790,7 @@
    Round 3 (25 Nov 2026): Noy's notes on every screen, approved as a plan and prototypes (planning/prototypes).
    ===================================================================================================== */
 :root { --m-side-a: rgb(29, 74, 107); --m-side-b: rgb(22, 58, 84); --m-side-c: rgb(18, 70, 90); --m-funds-bg: rgb(227, 237, 245);
-  --m-bone-people: rgb(37, 87, 119); --m-bone-process: rgb(47, 106, 114); --m-bone-tools: rgb(92, 74, 160); --m-bone-data: rgb(28, 104, 152); --m-bone-policy: rgb(140, 92, 18); --m-bone-external: rgb(92, 96, 100); }
+  --m-bone-people: rgb(37, 87, 119); --m-bone-process: rgb(47, 106, 114); --m-bone-tools: rgb(84, 98, 118); --m-bone-data: rgb(28, 104, 152); --m-bone-policy: rgb(30, 78, 85); --m-bone-external: rgb(92, 96, 100); }
 
 /* ---------- O3: the people as a contacts list ---------- */
 .m-contacts { list-style: none; margin: 0; padding: 0; border: 1px solid var(--wl-line); border-radius: 14px; overflow: hidden; background: var(--wl-white); }
@@ -2344,3 +2344,7 @@
 .w-main[data-layout="rowTable"] > .w-focus-head { right: auto; max-width: 860px; }
 .m-gs-head.w-focus-head { padding-bottom: 24px; }
 .m-cr-ask { margin-top: 8px; }
+
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple in what is left of the interface. The markers keep the colours Noy chose (kit 0.3.47). Delete this block once the lesson is on kit 0.3.48, which carries these values. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-ga-mid: #4F86A8; }
+.w-ga-right[data-level="mid"] .w-ga-fill { stroke: var(--wl-ga-mid); }

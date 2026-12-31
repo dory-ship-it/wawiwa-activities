@@ -2,9 +2,9 @@
 // One way for every interaction, the family of M5 L4 and M5 L5: guide() below. At every moment one line says what to do now,
 // and the strip at the foot says what happened and holds the button that goes on.
 // Every word comes from content/m6l1.json (planning/build-content.mjs).
-import { h, reducedMotion } from '../src/util.js?v=4cdf5bb5';
-import { frame } from '../src/templates/stage.js?v=4cdf5bb5';
-import { icon, glyph } from '../src/icons.js?v=4cdf5bb5';
+import { h, reducedMotion } from '../src/util.js?v=adf873a2';
+import { frame } from '../src/templates/stage.js?v=adf873a2';
+import { icon, glyph } from '../src/icons.js?v=adf873a2';
 
 /* ---------------------------------------------------------------- small helpers (as in M5 L5) ----------------------- */
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

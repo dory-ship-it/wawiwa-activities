@@ -4,9 +4,9 @@
 // One graded multiple choice (letters in content order; screen.options mirror the spots for the check's key).
 // Content: lead, map { src, alt, width, height }, spots [{ id, name, x, y (pin, map units), correct, why }], card { title, lines },
 // pick, countLabel, lockedLabel, retry, feedbackCorrect. Look: lesson.css, m8-mm.
-import { h, fmt } from '../src/util.js?v=212a853e';
-import { checkButton } from '../src/templates/decision.js?v=212a853e';
-import { groupSteps } from '../src/ghost.js?v=212a853e';
+import { h, fmt } from '../src/util.js?v=98a0c775';
+import { checkButton } from '../src/templates/decision.js?v=98a0c775';
+import { groupSteps } from '../src/ghost.js?v=98a0c775';
 
 export const mapMarks = {
   mount(ctx) {

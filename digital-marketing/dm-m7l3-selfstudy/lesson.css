@@ -4,9 +4,9 @@
 
 :root {
   --m7-white: #fff; --m7-mk: 156, 194, 226; --m7-mks: rgb(37, 87, 119); --m7-black: #000; --m7-tint: #E1EFEE; --m7-line: #DCE3E7; --m7-aqua: #9FD3CD; --m7-night: #0B1D2B; --m7-off: #C3CED5; --m7-muted: #55626C;
-  --m7-ok: #E6F2EE; --m7-ok-ink: #14603C; --m7-warn: #FBEDEA; --m7-warn-ink: #8E2F1C; --m7-coral: #D9654B; --m7-rose: #B8506F;
+  --m7-ok: #E6F2EE; --m7-ok-ink: #14603C; --m7-warn: #FBEDEA; --m7-warn-ink: #8E2F1C; --m7-coral: #D9654B; --m7-rose: #255777;
   --m7-shade: 0 10px 28px rgba(15, 42, 61, .14); --m7-glass: rgba(11, 29, 43, .72);
- --m7-pink-a: #D98AA0; --m7-pink-b: #FBE3E9; --m7-mint-a: #7DB0A8; --m7-mint-b: #E2F1EE; --m7-sand-a: #C0A088; --m7-sand-b: #F5EBE1; --m7-blue-a: #86A4C2; --m7-blue-b: #E3ECF5; --m7-brown: #6E4B3A; --m7-slate: #1E2B38; --m7-green: #3D8B5A; --m7-violet: #6A5AA0; --m7-day: #E8EDF0; --m7-paper: #F3EEE8; --m7-mist: #F1F4F6; --m7-field: #EEF2F4; --m7-dash: #7F94A1; --m7-bezel: #0A0A0C; --m7-metal: #5D656C; --m7-metal-2: #A9B0B5; --m7-app: #0F1419; --m7-heart: #E0245E; --m7-ring-a: #D6336C; --m7-ring-b: #7B3FC4; --m7-pen: #BFE3EE; --m7-ai: #EAF3F8;
+ --m7-pink-a: #E0877F; --m7-pink-b: #FBE9E7; --m7-mint-a: #7DB0A8; --m7-mint-b: #E2F1EE; --m7-sand-a: #A5A5A5; --m7-sand-b: #F2F2F2; --m7-blue-a: #86A4C2; --m7-blue-b: #E3ECF5; --m7-brown: #2F6A72; --m7-slate: #1E2B38; --m7-green: #3D8B5A; --m7-violet: #636363; --m7-day: #E8EDF0; --m7-paper: #F3EEE8; --m7-mist: #F1F4F6; --m7-field: #EEF2F4; --m7-dash: #7F94A1; --m7-bezel: #0A0A0C; --m7-metal: #5D656C; --m7-metal-2: #A9B0B5; --m7-app: #0F1419; --m7-heart: #E0245E; --m7-ring-a: #D6336C; --m7-ring-b: #7B3FC4; --m7-pen: #BFE3EE; --m7-ai: #EAF3F8;
 }
 
 /* ---------- photoGrid: tiles, and one shade over a photo ---------- */
@@ -308,3 +308,6 @@
 .m7-ac { gap: 12px; } .m7-ac-ask { min-height: 128px; }
 /* the two marks stand on the option's upper edge, between its words and the line above */
 .m7-sf-opt .m7-tag { top: -18px; right: 10px; padding: 3px 10px; font-size: 14px; } .m7-sf:has(.m7-tag) { gap: 8px; } .m7-sf-part:has(.m7-tag) { gap: 15px; }
+
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple in what is left of the interface. The markers keep the colours Noy chose (kit 0.3.47). Delete this block once the lesson is on kit 0.3.48, which carries these values. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-acc-amber: #255777; --wl-acc-purple: #636363; }

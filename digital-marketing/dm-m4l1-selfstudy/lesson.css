@@ -47,7 +47,7 @@
   --m4-w-negink: #A50E0E;
   --m4-w-note: #9FB3BF;
   --m4-w-hi: #1E7A4B;
-  --m4-w-lo: #8A6A2A;
+  --m4-w-lo: #546276;
   --m4-fav-1: #7B61FF; --m4-fav-2: #1A73E8; --m4-fav-3: #E37400; --m4-fav-4: #00C4CC; --m4-fav-5: #202124;
   /* the gallery (G1 to G4) */
   --m4-gal-dark: #222222; --m4-gal-ink: #2B3138; --m4-gal-ink2: #3D444B; --m4-gal-paper: #FBFAF7; --m4-gal-frame: #141414;
@@ -635,3 +635,8 @@
 .m4-dk-pan { padding-top: 16px; gap: 8px; } .m4-dk-who { margin-top: 2px; padding-top: 10px; } .m4-dk-row { padding: 4px 0; min-height: 46px; } .m4-dk-row p { line-height: 1.22; }
 /* the names of E3's marks stand beside their place, on the empty page, not on its words (the footer's name stays on its edge: it is as wide as the page) */
 .m4-pm-spot:not([data-id="footer"]) > .m4-pm-tag { right: auto; left: calc(100% + 6px); top: 0; white-space: nowrap; }
+
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple in what is left of the interface. The markers keep the colours Noy chose (kit 0.3.47). Delete this block once the lesson is on kit 0.3.48, which carries these values. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-acc-amber: #255777; --wl-acc-purple: #636363; }
+/* the keyboard focus ring: white with a dark edge (over 12:1), because turquoise on turquoise cards could not be seen */
+.w-mp-card:focus-visible { outline: 3px solid var(--wl-white); box-shadow: 0 0 0 7px var(--wl-o1-ground); }

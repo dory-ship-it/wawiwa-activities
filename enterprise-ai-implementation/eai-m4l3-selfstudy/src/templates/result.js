@@ -11,9 +11,9 @@
 // Passed = the score at or over the pass mark (or passed for good already: state.k.p, sticky).
 // Next is open either way (a presentation screen). Nothing is tracked here.
 // ("Retake now" only when the content still sets completion.retake: the EAI pilot's older rule.)
-import { h, fmt, chapterNo } from '../util.js?v=8a1254be';
-import { glyph, icon } from '../icons.js?v=8a1254be';
-import { layout, sheet } from './stage.js?v=8a1254be';
+import { h, fmt, chapterNo } from '../util.js?v=2e50e879';
+import { glyph, icon } from '../icons.js?v=2e50e879';
+import { layout, sheet } from './stage.js?v=2e50e879';
 
 const R = 64, C = 2 * Math.PI * R; // the ring, in its 160 x 160 box
 

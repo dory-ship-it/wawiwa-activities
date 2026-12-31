@@ -8,9 +8,9 @@
 // Content: label (the spoken name of the list), context (the line under the heading), surface
 // { label, text }, whys [text], root { label, text }, button (a ui.buttons key).
 // Kit candidate: written for this lesson's templates/; noted in _selfstudy-kit/REPORT.md for the catalog.
-import { h, reducedMotion } from '../src/util.js?v=d45328e2';
-import { glyph } from '../src/icons.js?v=d45328e2';
-import { layout } from '../src/templates/stage.js?v=d45328e2';
+import { h, reducedMotion } from '../src/util.js?v=d1a32f82';
+import { glyph } from '../src/icons.js?v=d1a32f82';
+import { layout } from '../src/templates/stage.js?v=d1a32f82';
 
 export const whys = {
   scene: () => 'focus',

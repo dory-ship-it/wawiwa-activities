@@ -7,9 +7,9 @@
 // Content: label, instruction, hint, game { src, title, poster, files [] (every file of the export, for the SCORM
 // package) }, play (button text), store, feedback { done, started }, unlockOnPlay (student-agent review, 10 Dec 2026,
 // Noy approved: the game is not scored, so Next opens when the learner presses Play; the end message still says so).
-import { h } from '../src/util.js?v=8bd7276e';
-import { glyph, icon } from '../src/icons.js?v=8bd7276e';
-import { layout } from '../src/templates/stage.js?v=8bd7276e';
+import { h } from '../src/util.js?v=69cce039';
+import { glyph, icon } from '../src/icons.js?v=69cce039';
+import { layout } from '../src/templates/stage.js?v=69cce039';
 
 export const gameStage = {
   scene: () => 'focus',

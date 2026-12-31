@@ -3,7 +3,7 @@
 //   on-screen words per screen view at most 45; every hint, feedback line and pause marker at most 25;
 //   the instruction line (h1), buttons and the memo's header label are excluded.
 // Pure functions over the content JSON: no DOM, no Node.
-import { stationLine } from '../util.js?v=3034417e';
+import { stationLine } from '../util.js?v=74812668';
 export const MAX_SCREEN_WORDS = 45, MAX_FEEDBACK_WORDS = 25;
 // FX4 (Dor's pilot, 5 Nov 2026): a practice screen (anything the learner answers or fills in) has at most
 // 35 words, its answer options NOT counted (choice labels and their lines, cards to sort, labels and flags

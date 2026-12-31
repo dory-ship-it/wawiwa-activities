@@ -161,12 +161,12 @@
   --m5-lz-desk-a: #D8C4A4;
   --m5-lz-desk-b: #C7AD86;
   --m5-lz-xr: #0E2A3B;
-  --m5-lz-str: #F3D98B;
+  --m5-lz-str: #9FD3CD;
   --m5-lz-shoe: #E26D4F;
   --m5-lz-shoe-a: #F3F5F6;
   --m5-lz-shoe-b: #D5DDE2;
   --m5-lz-stage-a: #253A55;
-  --m5-lz-stage-b: #5A3E6B;
+  --m5-lz-stage-b: #2F6A72;
   --m5-lz-media: #F2F4F5;
   --m5-lz-chip: #F3F4F1;
 }
@@ -509,10 +509,10 @@
 :root {
   --m5-warm-a: rgba(22, 14, 10, .8); --m5-warm-b: rgba(22, 14, 10, .68); --m5-warm-c: rgba(22, 14, 10, .62);
   --m5-cream: #FFFBF4; --m5-cream-a: rgba(255, 251, 244, .93); --m5-cream-b: rgba(255, 251, 244, .74); --m5-cream-c: rgba(255, 251, 244, .64);
-  --m5-sand-a: #F8EBDC; --m5-sand-b: #EFD3B8; --m5-sand-c: #EFE4D8; --m5-coral: #BC4B33; --m5-coral-soft: #FCE7E0; --m5-amber: #255777; --m5-amber-soft: #E3EEF5; --m5-green-soft: #E3F3EA; --m5-mint: #E4F2F1;
+  --m5-sand-a: #EEF3F5; --m5-sand-b: #C9D6DC; --m5-sand-c: #E3EAED; --m5-coral: #BC4B33; --m5-coral-soft: #FCE7E0; --m5-amber: #255777; --m5-amber-soft: #E3EEF5; --m5-green-soft: #E3F3EA; --m5-mint: #E4F2F1;
   --m5-code-bg: #1B1613; --m5-code-ink: #F2E9E1; --m5-shade: 0 16px 38px rgba(20, 10, 4, .34);
   --m5-link: #1A0DAB; --m5-chat-light: #F7F9FF; --m5-chat-dark: #24201F; --m5-chat-ink: #F4EFEA; --m5-chat-line: #4A4340; --m5-spark: #4B6FE0; --m5-clicks: #3B6FD8; --m5-clicks-tab: #2F5FC4; --m5-desk-a: #33424C; --m5-desk-b: #1A2228;
-  --m5-teal-a: #2F6F76; --m5-blue-a: #255777; --m5-green-a: #37713F; --m5-amber-a: #8F560A; --m5-purple-a: #5D4391;
+  --m5-teal-a: #2F6F76; --m5-blue-a: #255777; --m5-green-a: #37713F; --m5-amber-a: #546276; --m5-purple-a: #1E4E55;
 }
 
 /* shared parts */
@@ -739,3 +739,6 @@
 .w-stage .m5-lp-fb { border: 0; padding: 0; margin-top: auto; } .m5-lp-fb > * { width: 100% !important; margin: 0 !important; box-sizing: border-box; }
 /* B2P: the line under the heading stands on the dark photo, and the head starts under the tries */
 .w-stage[data-styles~="case-line"]:is([data-ground="darkblur"], [data-ground="deep"])[data-styles] .w-main .w-sheet .w-cases-head .w-context { color: var(--wl-glass-text); } .w-stage[data-styles~="case-line"] .w-main > .w-sheet-cases.w-sheet-focus { top: 60px; padding-top: 0; }
+
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple in what is left of the interface. The markers keep the colours Noy chose (kit 0.3.47). Delete this block once the lesson is on kit 0.3.48, which carries these values. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-acc-amber: #255777; --wl-acc-purple: #636363; }

@@ -4,8 +4,8 @@
 // reduced motion both lanes show finished at once. Not tracked.
 // Content: slow { title, sub, unit, count, lines [] }, fast { title, sub, unit, count, done, lines [] }, start, keyLine,
 // needLabel. Look: lesson.css, m5-tr.
-import { h, reducedMotion } from '../src/util.js?v=29cc3d27';
-import { spot } from './hand.js?v=29cc3d27';
+import { h, reducedMotion } from '../src/util.js?v=067b144d';
+import { spot } from './hand.js?v=067b144d';
 
 export const twoRoutes = {
   mount(ctx) {

@@ -6,8 +6,8 @@
 //   the time    solid up to the best case, striped up to the worst: an open row is a range, not a bad or a good score
 // Content: the kit's, plus askLine, guessLine ({n} with a one and a many form), rangeLine, feedback.fact (a wrong score
 // on a row whose fact the case gives).
-import { h, fmt, reducedMotion } from '../src/util.js?v=d45328e2';
-import { frame } from '../src/templates/stage.js?v=d45328e2';
+import { h, fmt, reducedMotion } from '../src/util.js?v=d1a32f82';
+import { frame } from '../src/templates/stage.js?v=d1a32f82';
 
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); return e; };

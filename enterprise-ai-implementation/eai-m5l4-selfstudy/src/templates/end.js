@@ -6,9 +6,9 @@
 //           homework link (the content's, as S22's)
 //   footer  Previous only: no Next
 // A presentation screen: nothing is tracked, completion and status stay S22's (Finish).
-import { h, resolveLink } from '../util.js?v=64393537';
-import { glyph, icon } from '../icons.js?v=64393537';
-import { layout } from './stage.js?v=64393537';
+import { h, resolveLink } from '../util.js?v=1b4d9d2f';
+import { glyph, icon } from '../icons.js?v=1b4d9d2f';
+import { layout } from './stage.js?v=1b4d9d2f';
 
 export const end = {
   scene: () => 'end',

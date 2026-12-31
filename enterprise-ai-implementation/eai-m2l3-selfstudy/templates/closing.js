@@ -8,10 +8,10 @@
 //   bridge (K3, deck slide 23)  the learner's cards come out of the folder and land on the Value / Effort map of Lesson 4,
 //                card 1 with the learner's own pain on it; Quick Wins lights. The slide's point: bring every card,
 //                the weak ones too, with Effort and Value. Presentation. Motion once; none with reduced motion.
-import { h, fmt, reducedMotion } from '../src/util.js?v=d45328e2';
-import { glyph, icon } from '../src/icons.js?v=d45328e2';
-import { layout } from '../src/templates/stage.js?v=d45328e2';
-import { downloadCards } from './cardsPdf.js?v=d45328e2';
+import { h, fmt, reducedMotion } from '../src/util.js?v=d1a32f82';
+import { glyph, icon } from '../src/icons.js?v=d1a32f82';
+import { layout } from '../src/templates/stage.js?v=d1a32f82';
+import { downloadCards } from './cardsPdf.js?v=d1a32f82';
 
 const headOf = (ctx, iconName) => h('div', { class: 'w-focus-head m-cl-head' }, ctx.zones.instruction,
   ctx.screen.context ? h('p', { class: 'm-cl-context' }, h('b', {}, ctx.screen.context.lead), ' ', ctx.screen.context.rest) : null);

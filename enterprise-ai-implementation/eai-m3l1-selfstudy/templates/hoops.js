@@ -5,18 +5,18 @@
 // keyboard, a hoop's key button throws at it. Registered with registerMechanic, so no kit file changes (PRC-22).
 // Also registers the card media kind "arch": the HR assistant's architecture, small, with the card's arrow lit
 // (kit 0.3.6: check knows the media kinds a lesson's templates register).
-import { h } from '../src/util.js?v=3034417e';
-import { registerMechanic } from '../src/templates/revealGame.js?v=3034417e';
-import { icon } from '../src/icons.js?v=3034417e';
-import { createGhost } from '../src/ghost.js?v=3034417e';
-import { registerMedia } from '../src/media.js?v=3034417e';
+import { h } from '../src/util.js?v=74812668';
+import { registerMechanic } from '../src/templates/revealGame.js?v=74812668';
+import { icon } from '../src/icons.js?v=74812668';
+import { createGhost } from '../src/ghost.js?v=74812668';
+import { registerMedia } from '../src/media.js?v=74812668';
 
 const W = 1232, H = 552;
 const REST = { x: 616, y: 482, r: 40 };
 const BOARD = { w: 204, h: 126, top: 118 };      // (Noy, 21 Dec 2026: "still stretched to the sides": bigger hoops, closer)         // the backboard, its top edge at y 100 (clear of the task box)
 const RIM = { y: 268, rx: 64, ry: 12 };             // the rim under the board
 // a real basketball's orange (Noy, 13 Dec 2026), light to shadow
-const BALL = ['rgb(255,178,94)', 'rgb(240,128,30)', 'rgb(212,98,14)', 'rgb(128,54,6)'];
+const BALL = ['rgb(255,138,126)', 'rgb(238,49,36)', 'rgb(196,34,22)', 'rgb(110,18,11)'];
 const NET = 58;                                       // the net's depth under the rim
 const TOKENS = { tq: '--wl-turquoise', teal: '--wl-teal', aqua: '--wl-aqua-text', white: '--wl-white', glass: '--wl-glass-text',
   ground: '--wl-o1-ground', stage: '--wl-stage-ground', ball1: '--wl-rg-ball-1', ball2: '--wl-rg-ball-2', ball3: '--wl-rg-ball-3', ball4: '--wl-rg-ball-4' };

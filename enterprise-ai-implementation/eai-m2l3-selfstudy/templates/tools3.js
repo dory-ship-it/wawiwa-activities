@@ -5,9 +5,9 @@
 // one does" opens each column's case line under a short rule. Presentation; not tracked.
 // Content (as keyParts): label, instruction, parts [{ id, title, text, case }], caseToggle, caseLabel; parts[i].draw
 // names the drawing ('chain' | 'fish' | 'bars').
-import { h } from '../src/util.js?v=d45328e2';
-import { glyph } from '../src/icons.js?v=d45328e2';
-import { layout } from '../src/templates/stage.js?v=d45328e2';
+import { h } from '../src/util.js?v=d1a32f82';
+import { glyph } from '../src/icons.js?v=d1a32f82';
+import { layout } from '../src/templates/stage.js?v=d1a32f82';
 
 const NS = 'http://www.w3.org/2000/svg';
 // round 3 (25 Nov 2026, Noy: "F0 should show the three graphics; if the Fishbone changed, change it here too"): each

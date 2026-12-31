@@ -5,10 +5,10 @@
 // Content: instruction, lead, profile { initials, name }, posts [{ img, date }], grids [two: { id, name, cells (nine), tones [one per
 // post], say [one verdict per step, step 0 first] }] , labels { next, post }, lines [one per step], keyLine, needLabel. A row
 // is broken when its three shades differ, for a grid with rows: true. Look: lesson.css, m7-gp.
-import { h, reducedMotion } from '../src/util.js?v=34a369fe';
-import { glyph } from '../src/icons.js?v=34a369fe';
-import { tile } from './photoGrid.js?v=34a369fe';
-import { iphone } from './iphone.js?v=34a369fe';
+import { h, reducedMotion } from '../src/util.js?v=1284f404';
+import { glyph } from '../src/icons.js?v=1284f404';
+import { tile } from './photoGrid.js?v=1284f404';
+import { iphone } from './iphone.js?v=1284f404';
 
 export const gridPost = {
   mount(ctx) {

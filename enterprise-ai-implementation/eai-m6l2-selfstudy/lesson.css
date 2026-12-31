@@ -265,3 +265,7 @@
 
 /* ---------- TK takeAway ---------- */
 .u-take ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; } .u-take li { display: flex; flex-direction: column; align-items: flex-start; height: 306px; padding: 26px 28px; } .u-take li > i { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--m6-hi); color: var(--wl-navy); } .u.u-take h2 { margin: 18px 0 8px; font: 800 25px/1.2 var(--wl-font-ui); } .u-take p { font: 500 20px/1.35 var(--wl-font-ui); } .u.u-take .u-btn { gap: 10px; margin-top: auto; color: var(--wl-ink); text-decoration: none; }
+
+/* Brand colours only (Dor, 30 Dec 2026): no yellow, orange or purple in what is left of the interface. The markers keep the colours Noy chose (kit 0.3.47). Delete this block once the lesson is on kit 0.3.48, which carries these values. */
+:root { --wl-rg-gold: #5AB3AA; --wl-md-gold: #C8DEEC; --wl-ot-mark: #255777; --wl-ot-mark-ring: rgba(37, 87, 119, .22); --wl-ot-mark-ink: #255777; --wl-ga-mid: #4F86A8; }
+.w-ga-right[data-level="mid"] .w-ga-fill { stroke: var(--wl-ga-mid); }
