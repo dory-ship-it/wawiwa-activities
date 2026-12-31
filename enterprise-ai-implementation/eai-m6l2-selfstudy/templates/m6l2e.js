@@ -1,9 +1,9 @@
 // EAI M6 L2: this lesson's own screen types, part five (Chapters 3 to 6). Helpers and the shared way of working are in m6l2.js.
 // Every word comes from content/m6l2.json (planning/build-content.mjs).
-import { reducedMotion, resolveLink } from '../src/util.js?v=0af0ed89';
-import { cfg } from '../src/config.js?v=0af0ed89';
-import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, pathOf } from './m6l2.js?v=0af0ed89';
-import { copy } from './m6l2d.js?v=0af0ed89';
+import { reducedMotion, resolveLink } from '../src/util.js?v=af3b8446';
+import { cfg } from '../src/config.js?v=af3b8446';
+import { esc, el, $, $$, fmt, finish, base, stage, ic, TICK, CROSS, later, guide, acts, b, state, rise, pop, abc, pathOf } from './m6l2.js?v=af3b8446';
+import { copy } from './m6l2d.js?v=af3b8446';
 
 /* ---------------------------------------------------------------- C1 stopStory: one story, three places to stop it ---- */
 export const stopStory = base((s, { opt }) => [s.start, opt(s.points.map((p) => [p.text, s.stop]))], (ctx) => {
@@ -131,13 +131,14 @@ export const whenToTest = base((s) => [s.months.map((m) => m.name), s.marks.map(
 export const opsFile = base((s, { opt }) => [s.asks[0].text, opt(s.rows.map((r) => r.name))], (ctx) => {
   const S = ctx.screen, Q = S.asks, P = S.rows, last = Q.length - 1, [st, save] = state(ctx, { i: 0, a: [] }, { i: 0, a: Q.map((q) => q.at) }); if (ctx.revisit) st.i = 0;
   const body = el('<div class="u u-ops"><section class="of-q" aria-live="polite"></section><div class="of-g"></div></div>'); stage(ctx, 'opsFile', body); const G = guide(ctx, body), C = $(body, '.of-q'), W = $(body, '.of-g');
+  let all = false; // after the last question the learner can open all eight parts
   const why = (q, a) => (a === q.at ? q.why : fmt(S.wrong, { about: P[a].about, n: q.at + 1, name: P[q.at].name }));
   const paint = (fresh) => {
     const q = Q[st.i], a = st.a[st.i], did = a != null;
-    C.innerHTML = `<b class="of-c">${esc(S.clock)}</b><div><small>${esc(fmt(S.count, { n: st.i + 1, total: Q.length }))}</small><h2>${esc(q.text)}</h2></div>`; if (fresh) rise($(C, 'div'));
-    W.innerHTML = P.map((p, i) => b('p', i, `<b><small>${i + 1}</small>${esc(p.name)}</b>${did && i === q.at ? `<span>${esc(p.text)}</span>` : ic(p.icon, 40)}<i>${did && (i === q.at || i === a) ? (i === q.at ? TICK : CROSS) : ''}</i>`, 'of-b', { off: did, on: did ? i === a : null, r: !did ? '' : i === q.at ? 'correct' : i === a ? 'wrong' : 'off' })).join('');
+    C.innerHTML = `<b class="of-c">${esc(S.clock)}</b><div>${all ? '' : `<small>${esc(fmt(S.count, { n: st.i + 1, total: Q.length }))}</small>`}<h2>${esc(all ? S.allTitle : q.text)}</h2></div>`; if (fresh) rise($(C, 'div'));
+    W.innerHTML = P.map((p, i) => b('p', i, `<b><small>${i + 1}</small>${esc(p.name)}</b>${all || (did && i === q.at) ? `<span>${esc(p.text)}</span>` : ic(p.icon, 40)}<i>${did && !all && (i === q.at || i === a) ? (i === q.at ? TICK : CROSS) : ''}</i>`, 'of-b', { off: did, on: did ? i === a : null, r: !did || all ? '' : i === q.at ? 'correct' : i === a ? 'wrong' : 'off' })).join('');
     if (!did) { G.say(''); G.now(S.lead, st.i ? null : W); return; }
-    const on = G.say(why(q, a), a === q.at ? 'right' : 'wrong', st.i === last ? null : [S.next, () => { st.i += 1; if (!ctx.revisit) save(); paint(true); $(W, 'button')?.focus({ preventScroll: true }); }]);
+    const on = G.say(all ? S.allPoint : why(q, a), all ? 'yes' : a === q.at ? 'right' : 'wrong', st.i === last ? (all ? null : [S.all, () => { all = true; paint(); body.focus({ preventScroll: true }); }]) : [S.next, () => { st.i += 1; if (!ctx.revisit) save(); paint(true); $(W, 'button')?.focus({ preventScroll: true }); }]);
     if (st.i === last) G.end(S.done); else G.now(S.onLead, on);
   };
   acts(body, { p: (v) => { if (ctx.revisit || st.a[st.i] != null) return; st.a[st.i] = +v; save(); ctx.answer({ trackingId: S.tracking[st.i].id, response: abc(+v), result: +v === Q[st.i].at ? 'correct' : 'wrong' }); paint(); $(G.strip, 'button')?.focus({ preventScroll: true }); } });

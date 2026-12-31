@@ -587,7 +587,7 @@
    ],
    "inSlice": true,
    "pauseMarker": null,
-   "minutes": 40
+   "minutes": 60
   },
   {
    "id": "ch5",
@@ -1181,7 +1181,7 @@
    "next": "",
    "lead": "Click your answer.",
    "onLead": "",
-   "done": "Reportedly, this happened at Cursor, a coding tool, in April 2025. Clear, polite, and wrong.",
+   "done": "Reportedly, something like this happened at Cursor, a coding tool, in April 2025. Clear, polite, and wrong.",
    "path": "A",
    "taughtBy": [
     "A1"
@@ -2339,9 +2339,9 @@
    },
    "coach": {
     "kind": "practice",
-    "tip": "Who was hurt by the time the story stopped?"
+    "tip": "Was anyone hurt at this moment?"
    },
-   "hint": "Who was hurt by the time the story stopped?",
+   "hint": "Was anyone hurt at this moment?",
    "tracking": [],
    "ghost": {
     "type": "open",
@@ -2358,13 +2358,13 @@
     "source": "New, made for this lesson; originals in planning/img",
     "place": "left-middle"
    },
-   "instruction": "The same story, stopped in three places",
-   "lead": "A shop’s customer bot has an old policy. Stop the story at each point.",
-   "moreLead": "What if you stop it at another point?",
+   "instruction": "One story, three moments. What is each one called?",
+   "lead": "A shop’s customer bot has an old policy. Click each moment.",
+   "moreLead": "Now click another moment.",
    "done": "It has three names, and the name tells you how fast to act.",
    "startLabel": "The story:",
    "start": "Refunds changed from 60 days to 30.",
-   "stop": "Stop it here",
+   "stop": "What is this called?",
    "points": [
     {
      "k": "hazard",
@@ -2385,11 +2385,11 @@
      "pic": "assets/img/story-incident.jpg",
      "text": "A customer gets the reply, is refused, and cancels.",
      "name": "Incident",
-     "why": "The harm happened. Stop it now."
+     "why": "The harm happened. Act at once."
     }
    ],
    "point": "A hazard you close today never becomes an incident.",
-   "need": "Stop the story at all three points",
+   "need": "Click all three moments",
    "words": {
     "max": 60,
     "why": "one story in three steps"
@@ -3349,7 +3349,7 @@
    "join": "Join the call",
    "pick": "Click the person who should lead.",
    "again": "Click someone else.",
-   "you": "And you? You are the scribe.",
+   "you": "And you? You are the recorder.",
    "youDo": "You write what happened, who decided it, and when.",
    "people": [
     {
@@ -4627,8 +4627,8 @@
    ],
    "targets": [
     {
-     "name": "Time down (RTO)",
-     "max": "Allowed: up to 6 hours",
+     "name": "Time down",
+     "max": "Allowed (RTO): up to 6 hours",
      "got": "7 h 15",
      "said": "Too long",
      "ok": false,
@@ -4646,8 +4646,8 @@
      }
     },
     {
-     "name": "Work lost (RPO)",
-     "max": "Allowed: up to 4 hours",
+     "name": "Work lost",
+     "max": "Allowed (RPO): up to 4 hours",
      "got": "2 h 30",
      "said": "Within the limit",
      "ok": true,
@@ -4864,9 +4864,9 @@
    },
    "openLabel": "Open the practice page",
    "again": "Closed the tab?",
-   "minutes": 20,
-   "instruction": "Workbook time · Part 1 of 2",
-   "line": "Now you run a whole incident. Six messages come here. On the page you write your step for each one, so keep it open. About 20 minutes.",
+   "minutes": 40,
+   "instruction": "Workbook time · The incident",
+   "line": "Now you run a whole incident. Six messages come here. You write each step on the page, so keep it open. About 40 minutes, with the log.",
    "openFeedback": "The page is open in a new tab. Your answers stay in this browser until you save them.",
    "sources": [
     "M6 L2 deck slides 32 to 39",
@@ -5331,18 +5331,18 @@
      "lead": "Your file has a line for the model. Choose what goes there.",
      "answers": [
       {
-       "text": "The latest version",
-       "no": "“The latest” changes one night, and nobody tests it."
+       "text": "The exact version you tested"
       },
       {
-       "text": "The exact version you tested"
+       "text": "The latest version",
+       "no": "“The latest” changes one night, and nobody tests it."
       },
       {
        "text": "The name of the vendor",
        "no": "One vendor has many models. Which one did you test?"
       }
      ],
-     "yes": "Now it changes only when you decide, and after a test."
+     "yes": "Now you know what you tested. The vendor can still retire it, so keep reading its emails."
     }
    ],
    "point": "You did three things: you saved, you tested, and you wrote the version down.",
@@ -5970,7 +5970,10 @@
    "next": "Next question",
    "lead": "Which part of the file has the answer? Click it.",
    "onLead": "Read why. Then go on.",
-   "done": "A stranger found every answer in seconds. That is a good file.",
+   "all": "See the whole file",
+   "allTitle": "The whole file",
+   "allPoint": "You write four parts on the practice page: 1, 3, 4 and 5. The other four are for home.",
+   "done": "A stranger can find every answer in seconds. That is a good file.",
    "wrong": "{about} The answer is in part {n}, {name}.",
    "taughtBy": [
     "B3",
@@ -5994,7 +5997,7 @@
     {
      "name": "Thresholds",
      "text": "Corrections: alert above 8, stop above 15. No approval: stop at once",
-     "about": "This part has the two lines.",
+     "about": "This part says when to warn and when to stop.",
      "icon": "ruler"
     },
     {
@@ -6069,7 +6072,7 @@
       {
        "label": "Thresholds",
        "correct": false,
-       "feedback": "This part has the two lines."
+       "feedback": "This part says when to warn and when to stop."
       },
       {
        "label": "Stop and fallback",
@@ -6114,7 +6117,7 @@
       {
        "label": "Thresholds",
        "correct": true,
-       "feedback": "This part has the two lines."
+       "feedback": "This part says when to warn and when to stop."
       },
       {
        "label": "Stop and fallback",
@@ -6159,7 +6162,7 @@
       {
        "label": "Thresholds",
        "correct": false,
-       "feedback": "This part has the two lines."
+       "feedback": "This part says when to warn and when to stop."
       },
       {
        "label": "Stop and fallback",
@@ -6204,7 +6207,7 @@
       {
        "label": "Thresholds",
        "correct": false,
-       "feedback": "This part has the two lines."
+       "feedback": "This part says when to warn and when to stop."
       },
       {
        "label": "Stop and fallback",
@@ -6283,9 +6286,9 @@
    "again": "Is the page closed?",
    "minutes": 18,
    "presentation": true,
-   "instruction": "Workbook time · Part 2 of 2",
-   "line": "Write your agent’s operations file: the four parts someone needs in an emergency (owners, thresholds, stop and fallback, backup). The other four are for home. About 18 minutes.",
-   "openFeedback": "It is the same page, below the incident. Use your three numbers from “Numbers that act”.",
+   "instruction": "Workbook time · Your file",
+   "line": "On the same page, go down to Part 4. Write the four parts someone needs in an emergency: owners, thresholds, stop and fallback, backup. Use your three numbers from “Numbers that act”. About 18 minutes.",
+   "openFeedback": "It is the same page. Go down to Part 4, below the incident. The other four parts are for home.",
    "sources": [
     "M6 L2 deck slides 49, 51",
     "Class practice page eai-m6l2-class"
@@ -6342,7 +6345,7 @@
    "askLead": "Look in your text. Is the answer there?",
    "moreLead": "And this one? Look in your text again.",
    "addLead": "Add one line. Your colleague is waiting.",
-   "done": "Now someone else can stop it. Copy it back to your file.",
+   "done": "Now someone else can stop it without you.",
    "store": "M6L2_STOP",
    "face": "assets/img/p5.jpg",
    "caseLabels": [
@@ -6430,34 +6433,34 @@
    "photo": false,
    "presentation": true,
    "instruction": "Take your work with you",
-   "lead": "The PDF is your copy of everything you wrote. Go from left to right.",
+   "lead": "Three steps, from left to right.",
    "steps": [
     {
      "name": "Your stop text",
      "icon": "route",
      "store": "M6L2_STOP",
      "act": "Copy the text",
-     "to": "Paste it on the practice page, in part 4 of the file: Stop and fallback."
+     "to": "On the practice page, paste it over your old line “4 Stop and fallback”."
     },
     {
      "name": "The practice page",
      "icon": "file-check",
      "href": "@links.practice",
      "act": "Open the page",
-     "to": "Click “Save as PDF” on the page. Your incident and your file are in it."
+     "to": "Your text goes there. Then click “Save as PDF” at the bottom of the page."
     },
     {
      "name": "Your three numbers",
      "icon": "chart-line",
      "store": "M6L2_METRICS",
      "act": "Copy the numbers",
-     "to": "Paste them in the home practice, in part 2 of the file: Metrics."
+     "to": "Paste them in the home practice, on the next screen, at “2 Metrics”."
     }
    ],
    "none": "You didn’t write this one yet. Go back to it in the menu, or write it at home.",
    "copied": "Copied",
    "copyFail": "Select the text and copy it",
-   "point": "The lesson doesn’t send your writing to anyone. Bring the PDF to class.",
+   "point": "The lesson doesn’t send your writing to anyone.",
    "words": {
     "max": 85,
     "why": "three things to take, and where each one goes"
@@ -6500,11 +6503,11 @@
    "minutes": 2,
    "instruction": "Finish your Module 6 file",
    "steps": [
-    "Complete the eight parts, and add your incident log.",
+    "Copy your four parts and your incident log from the practice page. Then write the other four parts.",
     "Put the approval card, the register row and the file together.",
     "Build one alert on a made-up workflow, or describe it exactly."
    ],
-   "keyLine": "Bring two PDFs to the next class: today’s and the last lesson’s.",
+   "keyLine": "Bring two PDFs to the next class: the home practice and the last lesson’s.",
    "image": {
     "src": "assets/img/home-practice-page.png",
     "alt": "The home practice page of this lesson.",

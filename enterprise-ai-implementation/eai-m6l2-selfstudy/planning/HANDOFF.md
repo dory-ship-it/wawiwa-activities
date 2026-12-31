@@ -25,3 +25,5 @@
 - Rebuilt: B5 key board with a real key photo; C1 three photo cards; D1 one picture of the agent, seven switches in four groups, five requests that move; D2 photo and a wall of rockers; D4 is now `twoClocks`, two questions on one timeline (it was a stop clock); D6 read here, write there; E1 two photo doors; E2 three decisions (six things to sort, when to switch, what goes in the file).
 - Changed: O1 short title; O4 without the small line; A1 question and message; B6 photos; C3 less text, one slim track; C4 the bottom line tells what to do; E6 Correct / Not quite, untested days marked; F1 names and icons only, the right part opens; WB1 and WB2 "Workbook time · Part N of 2", closer pictures.
 - New pictures: Z-Image Turbo, seeds 602101 to 602133.
+
+31 Dec 2026: second student agent run, after the round and the film: 0 blockers, 6 important, all fixed (report: Self-Study Standard\student-reviews\eai-m6l2-2026-12-31.md). Kit 0.3.47. F1 has a button "See the whole file" after the last question. Next: Noy's word to mark it done; the lessons manager sets hub.json.

@@ -27,7 +27,7 @@ Status: Noy approved the plan on 28 Dec 2026 with one note, in: O2 is the full s
 
 ## 4. Contain first
 - **W3** opener (model: kit) | opener | ground: full, ch3
-- **C1** stop the story (model: DM M5 L3 B4 (yearSlider)) | The same story, stopped in three places | ground: darkblur, ch3
+- **C1** stop the story (model: DM M5 L3 B4 (yearSlider)) | One story, three moments. What is each one called? | ground: darkblur, ch3
 - **C2** sortDeck (model: kit) | Hazard, near miss or incident? | ground: dots | scored 5, taught by C1
 - **C3** special: the service desk game (model: special) | 09:18. The board is green | ground: sharp photo scene, sd | personal path: weak and strong forms
 - **C4** special: the video call (model: special) | Six people join, and all of them talk. Who leads? | ground: dots
@@ -99,7 +99,7 @@ Press and watch a diagram: D1, A1 (2). Question beside white panels: D3, D5 (2, 
 - 29, 30: from D4
 - 32 עד 41: from WB1
 - 42, 58: from E1
-- 44, 46: from E2
+- 44, 46: from E2 (left out on purpose: the 60 days' notice example, since the real email gives the dates June 3 to November 30)
 - 47: from E3
 - 45, 59: from E4
 - 43: from E6
