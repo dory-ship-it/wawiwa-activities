@@ -1,3 +1,4 @@
+// NOT RUN ANY MORE (30 Dec 2026): content/m4l3.json is the source since the uniformity round; running this would undo it.
 // Builds content/m4l3.json for EAI M4 L3 (the board, planning/BOARD.md, STOP 1 of 22 Dec 2026).
 // The ui strings start from EAI M3 L2's content (the same course, the same kit); everything else is this lesson's.
 // Run from the lesson folder: node planning/build-content.mjs

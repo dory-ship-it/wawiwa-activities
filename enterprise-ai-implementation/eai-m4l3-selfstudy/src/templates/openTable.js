@@ -14,9 +14,9 @@
 // A line is a string, or { lead, text } (the lead in bold). Flags: 'c' the opened ids, 'm' the opened marks.
 // Strings: ui.openTable (src/ui-defaults.json). Look: base.css, the w-ot- block. Works on the light ground and on the
 // dark grounds (deep, plain, darkblur).
-import { h, fmt, reducedMotion } from '../util.js?v=d2f96a4b';
-import { icon } from '../icons.js?v=d2f96a4b';
-import { frame, arrowNav } from './stage.js?v=d2f96a4b';
+import { h, fmt, reducedMotion } from '../util.js?v=8a1254be';
+import { icon } from '../icons.js?v=8a1254be';
+import { frame, arrowNav } from './stage.js?v=8a1254be';
 
 const lineEl = (l) => h('li', {}, typeof l === 'string' ? l : [l.lead ? h('b', {}, l.lead + ' ') : null, l.text]);
 
