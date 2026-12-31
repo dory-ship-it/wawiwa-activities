@@ -230,7 +230,7 @@ await arrive(page, 'S07');
   await press(page, 'Enter');
   // the first Check (kit 0.2.3): the right cards stay, the wrong one goes back on the deck by itself; nothing says
   // where it belongs; Check locked until it is placed again; focus on the deck's card
-  await expectBand(page, 'S07 first Check', { state: 'wrong', text: UI.feedback.wrongBack || DEFAULTS.feedback.wrongBack, verdict: UI.feedback.tryAgain || DEFAULTS.feedback.tryAgain });
+  await expectBand(page, 'S07 first Check', { state: 'wrong', text: S.S07.cards[0].hint, verdict: UI.feedback.tryAgain || DEFAULTS.feedback.tryAgain });
   const back = await page.evaluate((k) => ({ deck: document.querySelector('.w-deck-text')?.textContent, inPile: !!document.querySelector(`.w-placed[data-card="${k}"]`), red: document.querySelectorAll('.w-placed[data-state="wrong"]').length, locked: !!document.querySelector('[data-action="check"]')?.disabled }), String(c1.n));
   expect(back.deck === c1.text && !back.inPile && back.red === 0 && back.locked, `S07: the wrong card back on the deck, no red card left, Check locked (${JSON.stringify(back)})`);
   expect(await isActive(page, '[data-action="card"]'), 'S07: focus on the card back on the deck');
@@ -296,7 +296,7 @@ await arrive(page, 'S11B');
   await act(page, '.w-opt[data-id="a"]');
   await act(page, '[data-action="check"]');
   const marks = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.w-opt')].map((b) => [b.dataset.id, b.dataset.result || ''])));
-  expect(!hand && marks.a === 'wrong' && marks.c === 'correct' && marks.b === '', `S11B: one try; "More sales" marked wrong, the right answer marked (${JSON.stringify(marks)}), no ghost hand`);
+  expect(!hand && marks.a === 'wrong' && marks.c === 'correct' && marks.b === '', `S11B: one try; a goal with no number marked wrong, the right answer marked (${JSON.stringify(marks)}), no ghost hand`);
   await expectBand(page, 'S11B wrong', { state: 'wrong', text: s.options[0].feedback, verdict: UI.feedback.revealed });
   await expectOpen(page, 'S11B', { focused: true });
   await expectLayout(page, 'S11B wrong');
@@ -410,6 +410,7 @@ await arrive(page, 'S17');
   }
   const t = await page.evaluate(() => ({ cells: [...document.querySelectorAll('.d2-b tbody tr:not(.d2-b-total)')].map((tr) => [...tr.children].map((c) => c.textContent)), total: document.querySelector('.d2-b-total td:last-child').textContent, chips: [...document.querySelectorAll('.d2-b-chip')].map((c) => c.textContent) }));
   expect(JSON.stringify(t.cells) === JSON.stringify(s.rows) && t.total === s.total.value && t.chips.join('|') === s.columns.slice(1).map((c) => c.chip).join('|'), `S17: the table as on the slide, total ${t.total}, a source chip under each header`);
+  expect((await text(page, '.m2-b-note')) === s.total.note, 'S17: the total row says what it leaves out');
   await expectLayout(page, 'S17 all columns');
   await goNext(page);
 }
@@ -528,15 +529,15 @@ await arrive(page, 'S30');
 await arrive(page, 'S32');
 {
   const s = S.S32;
-  for (const [i, id] of ['channels', 'ads', 'geo', 'measure'].entries()) {
+  for (const [i, id] of ['channels', 'ads', 'content', 'geo', 'messages', 'audience', 'measure'].entries()) {
     await act(page, `.d2-ig-el[data-el="${id}"]`);
     const r = s.right.find((x) => x.id === id);
     const v = await page.evaluate(() => ({ cap: document.querySelector('.d2-ig-cap-text').textContent, lit: [...document.querySelectorAll('.d2-ig-src[data-lit="true"]')].map((x) => x.dataset.src).sort().join(), lines: document.querySelectorAll('.d2-ig-lines path[data-lit="true"]').length }));
     expect(v.cap === r.text && v.lit === [...r.from].sort().join() && v.lines === r.from.length, `S32 ${r.title}: "${v.cap}", from ${v.lit} (${v.lines} line${v.lines > 1 ? 's' : ''} lit)`);
     const n = await nextState(page);
-    if (i >= 2) expect(n.locked === (i < 3), `S32: Next ${i < 3 ? 'still locked' : 'unlocked'} after ${i + 1} elements`);
+    if (i >= 5) expect(n.locked === (i < 6), `S32: Next ${i < 6 ? 'still locked' : 'unlocked'} after ${i + 1} elements`);
   }
-  await expectLayout(page, 'S32 four open');
+  await expectLayout(page, 'S32 all open');
   await goNext(page);
 }
 await arrive(page, 'S32B');

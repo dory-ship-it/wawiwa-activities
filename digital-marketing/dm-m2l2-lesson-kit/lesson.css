@@ -42,3 +42,8 @@
 /* S15: three lines and a drawing fit in each card */
 .w-main[data-frame][data-layout="dm2-table"] > .w-head { margin-top: -26px; } .w-main[data-frame][data-layout="dm2-table"] .d2-rt-row { row-gap: 2px; padding-bottom: 4px; }
 .w-main[data-frame][data-layout="dm2-table"] > .w-body > .d2-rt-foot { width: 100%; justify-content: center; } .w-main[data-frame][data-layout="dm2-table"] .d2-rt-chart { height: 62px; } .w-main[data-frame][data-layout="dm2-table"] .d2-rt-img { height: 62px; }
+/* S17: what the total leaves out, in the total row, once the table is full */
+.d2-b tr.d2-b-total td[data-filled] { background: var(--wl-ivory); } .d2-b-total .m2-b-note { font-weight: 400; color: var(--wl-text-2); } .d2-b-total[data-filled="false"] .m2-b-note span { visibility: hidden; }
+/* S30: the note about a dot stays above Next */
+.d2-dt-side:has(.d2-dt-note:not([hidden])) { gap: 6px; padding-top: 12px; padding-bottom: 12px; } .d2-dt-side .d2-dt-note { padding: 5px 14px; }
+.d2-dt-side:has(.d2-dt-note:not([hidden])) .d2-slot:not(:has(> .d2-foot:not(:empty))) { display: none; }

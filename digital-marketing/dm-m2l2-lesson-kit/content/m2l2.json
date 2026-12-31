@@ -147,7 +147,8 @@
       "srCorrect": "Correct answer.",
       "srWrong": "Incorrect answer.",
       "srWrongFinal": "Incorrect answer.",
-      "srNeutral": "Answer recorded."
+      "srNeutral": "Answer recorded.",
+      "wrongCleared": "The wrong ones were cleared. Ask what each part needs: a price, a place, a message or a method."
     },
     "footer": {
       "previous": "Previous",
@@ -174,7 +175,7 @@
         "poll": "Next, locked until you choose",
         "funnelCalc": "Next, locked until you change the number of sales once",
         "dataTable": "Next, locked until all three rounds are answered",
-        "infographic": "Next, locked until you open four elements of the plan",
+        "infographic": "Next, locked until you open all seven elements of the plan",
         "fields": "Next, locked until every row has its card and is checked",
         "check": "Next, locked until you finish the check",
         "homeStop": "Next, locked until you open the home practice",
@@ -205,7 +206,7 @@
         "poll": "Choose one to continue.",
         "funnelCalc": "Change the number of sales once to continue.",
         "dataTable": "Answer all three rounds to continue.",
-        "infographic": "Open four elements to continue.",
+        "infographic": "Open all seven elements to continue.",
         "fields": "Choose a card for every row, then Check.",
         "check": "Finish the check to continue.",
         "homeStop": "Open the home practice to continue.",
@@ -664,7 +665,7 @@
           "n": "01",
           "kicker": "Lesson 1",
           "status": "done",
-          "text": "Competition and demand. You have a market map and a keyword spreadsheet."
+          "text": "Components 1 and 2: competition and demand. You have a market map and a keyword spreadsheet."
         },
         {
           "id": "l2",
@@ -672,7 +673,7 @@
           "kicker": "Lesson 2",
           "status": "today",
           "open": true,
-          "text": "Where your business stands, its goals, and a work plan with a budget.",
+          "text": "Components 3 and 4: where your business stands, and its goals. Then a work plan with a budget.",
           "format": "Self-study"
         }
       ],
@@ -681,7 +682,7 @@
         "s2",
         "s2 notes (the board, first two ticked)"
       ],
-      "line": "Click a lesson to see what it adds.",
+      "line": "A market strategy has four components. Click a lesson to see which it covers.",
       "pilotCopy": [
         "instruction",
         "line",
@@ -889,7 +890,7 @@
       },
       "number": "2",
       "instruction": "Where are we?",
-      "lead": "Your own assets, your own numbers, and an honest position against everything you just found.",
+      "lead": "Your own assets, your own numbers, and an honest position against everything you found.",
       "points": [
         {
           "icon": "folder"
@@ -1026,7 +1027,7 @@
           "n": 1,
           "question": "Do we have a website?",
           "kind": "yesno",
-          "note": "On our own website we can know almost everything. Google Analytics.",
+          "note": "A website of our own can tell us almost everything, through Google Analytics.",
           "image": {
             "src": "assets/img/m2l2/s05-google-analytics-deck-slide5.png",
             "alt": "A Google Analytics home report: users, sessions, bounce rate and session duration over the last 30 days, with a line chart.",
@@ -1043,19 +1044,19 @@
           "options": [
             {
               "id": "web",
-              "label": "Website"
+              "label": "Updating the website"
             },
             {
               "id": "social",
-              "label": "Social pages"
+              "label": "Posting on social pages"
             },
             {
               "id": "mail",
-              "label": "Mailing list"
+              "label": "Emailing our list"
             },
             {
               "id": "ads",
-              "label": "Ads"
+              "label": "Running ads"
             },
             {
               "id": "none",
@@ -1190,7 +1191,7 @@
       ],
       "closing": {
         "keyLine": "Every one of these is answerable from Lesson 1's work.",
-        "ifGap": "That is the gap in your research. Naming it is the point."
+        "ifGap": "The cards you marked Gap are your next research task."
       },
       "words": {
         "max": 135,
@@ -1633,7 +1634,8 @@
       "band": "Possible value: what you read off the data, like a traffic level from very high to zero. Required insight: what you decide from it.",
       "pilotCopy": [
         "band",
-        "the three tags"
+        "the three tags",
+        "the six clues after the first Check (31 Dec 2026, from the student review)"
       ],
       "hint": "A value is what you see. An insight is what you decide.",
       "ground": {
@@ -1661,7 +1663,8 @@
           "feedback": {
             "correct": "The countries and regions your data covers: a value you read off it. Nobody acts on it yet.",
             "wrong": "The countries and regions your data covers: a value you read off it. Nobody acts on it yet."
-          }
+          },
+          "hint": "Could somebody act on this as it stands?"
         },
         {
           "n": 2,
@@ -1671,7 +1674,8 @@
           "feedback": {
             "correct": "Short, but it is a decision: what you will build.",
             "wrong": "Short, but it is a decision: what you will build."
-          }
+          },
+          "hint": "Do you read this in a report, or does somebody have to do it?"
         },
         {
           "n": 3,
@@ -1681,7 +1685,8 @@
           "feedback": {
             "correct": "How much traffic the market gets, rated from very high to zero: a value you read off the data.",
             "wrong": "How much traffic the market gets, rated from very high to zero: a value you read off the data."
-          }
+          },
+          "hint": "This is a rating. Where does a rating come from?"
         },
         {
           "n": 4,
@@ -1691,7 +1696,8 @@
           "feedback": {
             "correct": "A decision you take from the data. This is the third column.",
             "wrong": "A decision you take from the data. This is the third column."
-          }
+          },
+          "hint": "Look at the word \"should\". Who answers that?"
         },
         {
           "n": 5,
@@ -1701,7 +1707,8 @@
           "feedback": {
             "correct": "A value you read off the data. Nobody acts on it yet.",
             "wrong": "A value you read off the data. Nobody acts on it yet."
-          }
+          },
+          "hint": "All of these can be counted on a page. What is a count?"
         },
         {
           "n": 6,
@@ -1711,7 +1718,8 @@
           "feedback": {
             "correct": "A decision you take from the data. This is the third column.",
             "wrong": "A decision you take from the data. This is the third column."
-          }
+          },
+          "hint": "Can the data answer this alone, or does somebody have to?"
         }
       ],
       "advance": "after-all-placed",
@@ -2010,14 +2018,15 @@
       "instruction": "Pick the one that is a goal",
       "pilotCopy": [
         "instruction",
-        "context line (from the slide 11 text: we have to clearly grasp and state the objectives of the organisation)"
+        "context line (from the slide 11 text: we have to clearly grasp and state the objectives of the organisation)",
+        "context line and options a and b (31 Dec 2026, from the student review: the rule stands before the question, and each wrong answer misses one half of it)"
       ],
       "hint": "A goal can be checked later.",
       "layout": "stage-decision",
       "stage": {
         "top": {
           "kind": "line",
-          "text": "Knowing what the organisation buys is not enough. You have to state it as a goal."
+          "text": "Knowing what the organisation buys is not enough. A goal has a number and a date."
         },
         "bottom": {
           "kind": "options",
@@ -2027,15 +2036,15 @@
       "options": [
         {
           "id": "a",
-          "label": "More sales",
+          "label": "More sales by March",
           "correct": false,
-          "feedback": "Without a number and a date it is an aspiration, not a goal."
+          "feedback": "It has a date but no number, so nobody can say how much is enough."
         },
         {
           "id": "b",
-          "label": "Increase leads",
+          "label": "15% more leads for the business",
           "correct": false,
-          "feedback": "That is an intention. A goal names a number and a date."
+          "feedback": "It has a number but no date, so nobody can say when to check it."
         },
         {
           "id": "c",
@@ -2161,19 +2170,19 @@
           "cueId": "stop2",
           "storyboardTime": "1:22",
           "t": 81.94,
-          "question": "When does the tracking go in?",
+          "question": "The tracking starts a month after the campaign. What happens to that month?",
           "options": [
             {
               "id": "a",
-              "label": "After the campaign shows results",
+              "label": "You fill in its data later",
               "correct": false,
-              "feedback": "Too late: data you did not collect cannot be analysed."
+              "feedback": "You cannot fill it in: data you did not collect cannot be analysed."
             },
             {
               "id": "b",
-              "label": "Before the campaign starts",
+              "label": "Its data is lost for good",
               "correct": true,
-              "feedback": "Nobody sets up tracking retroactively."
+              "feedback": "Data you do not collect today cannot be analysed in the future."
             }
           ],
           "tracking": {
@@ -2499,7 +2508,7 @@
         "kind": "dots"
       },
       "closing": {
-        "line": "'Everything is urgent' and 'following the buzz' get the most hands, every time.",
+        "line": "'Everything is urgent' and 'following the buzz' are the two most people mark.",
         "keyLine": "Short sales cycles against long ones is the one nobody expects."
       },
       "tracking": [],
@@ -2814,7 +2823,7 @@
               "id": "a",
               "label": "Search engine optimisation",
               "correct": false,
-              "feedback": "Slow to start, compounds, keeps working unpaid."
+              "feedback": "SEO keeps working unpaid, so it does not stop with the budget. Paid traffic does."
             },
             {
               "id": "b",
@@ -2826,7 +2835,7 @@
               "id": "c",
               "label": "Forums and blogs",
               "correct": false,
-              "feedback": "Where the market already talks. Cheap, slow, high trust."
+              "feedback": "Forums and blogs are cheap and slow, not bought by the day. Paid traffic is."
             }
           ]
         },
@@ -2845,13 +2854,13 @@
               "id": "b",
               "label": "Media buying",
               "correct": false,
-              "feedback": "Placements bought directly. Reach without an auction."
+              "feedback": "Media buying is placements you pay for each time. SEO keeps working unpaid."
             },
             {
               "id": "c",
               "label": "Competitions",
               "correct": false,
-              "feedback": "A spike in list growth, rarely a spike in customers."
+              "feedback": "A competition gives one spike in list growth. SEO is the one that compounds."
             }
           ]
         },
@@ -2864,13 +2873,13 @@
               "id": "a",
               "label": "Affiliation",
               "correct": false,
-              "feedback": "Someone else sells for you and takes a cut. Pay on result."
+              "feedback": "An affiliate sells for you and takes a cut. Social media creates the demand."
             },
             {
               "id": "b",
               "label": "PR",
               "correct": false,
-              "feedback": "Third-party credibility. Hard to buy, hard to measure."
+              "feedback": "PR lends you credibility from a third party. Social media creates the demand."
             },
             {
               "id": "c",
@@ -2984,7 +2993,8 @@
         "instruction",
         "hint",
         "the label \"Example\"",
-        "cta (Noy, 20 Nov 2026: one button that names the next move)"
+        "cta (Noy, 20 Nov 2026: one button that names the next move)",
+        "total.note (31 Dec 2026, from the student review: from the s17 notes, taught before S17C question 2)"
       ],
       "hint": "Press the button under the table to add each column, left to right.",
       "ground": {
@@ -3040,7 +3050,7 @@
           "1,000 visits per month",
           "1,000 visits",
           "Creating and managing the campaigns",
-          "$8,000 = 1,000 × $8"
+          "$8,000"
         ],
         [
           "Social networks",
@@ -3077,6 +3087,7 @@
       ],
       "total": {
         "label": "TOTAL",
+        "note": "Not in it: managing the plan, monitoring, optimisation, vendor management, graphics, design, hosting or security.",
         "value": "$24,000"
       },
       "tracking": [],
@@ -3089,13 +3100,14 @@
         "trainer guide block 5"
       ],
       "words": {
-        "max": 153,
-        "why": "slide 17's work plan table, six columns and six rows, word for word; the PPC budget shows its arithmetic (Nofar, 7 Dec 2026)"
+        "max": 170,
+        "why": "slide 17's work plan table, six columns and six rows, word for word, and what the total leaves out (s17 notes)"
       },
       "cta": "Add the next column: {name}",
       "styles": [
         "case-line"
-      ]
+      ],
+      "sourceIssue": "The slide gives $8,000 for PPC and does not say whether it pays for a month or a year. The formula \"= 1,000 × $8\" (7 Dec 2026) is out: it paid for one month. For the SME."
     },
     {
       "id": "S17C",
@@ -3167,19 +3179,19 @@
           "options": [
             {
               "id": "a",
-              "label": "Yes, everything is included",
+              "label": "Yes: it covers the whole year of work",
               "correct": false,
               "feedback": "The total never includes management time. Say it before the client asks."
             },
             {
               "id": "b",
-              "label": "No: managing the plan, monitoring, optimisation, vendor management, graphics, design, hosting and security are outside it",
+              "label": "No: managing the plan, design and hosting are extra",
               "correct": true,
               "feedback": "Management, design and hosting sit outside the total, and the client hears it from you first."
             },
             {
               "id": "c",
-              "label": "Only the design is missing",
+              "label": "Almost: only the graphics and design are extra",
               "correct": false,
               "feedback": "The total never includes management time. Say it before the client asks."
             }
@@ -3490,7 +3502,7 @@
       "facts": [
         "A company is launching a new product into a competitive domestic market. The product is genuinely valuable and offers significant advantages.",
         "There is no customer awareness of the new product in the domestic market.",
-        "Direct competitors receive thousands of organic users per month, while offering an inferior product at a higher price. No budgets are allocated to marketing.",
+        "Direct competitors receive thousands of organic users per month, while offering an inferior product at a higher price. They allocate no budget to marketing.",
         "The product has focused keywords with search volumes of about 10,000 per month in the domestic market.",
         "The product is ongoing: a single purchase guarantees additional revenue over an extended period."
       ],
@@ -3500,7 +3512,8 @@
         "hint",
         "eyebrow (Noy, 20 Nov 2026: which simulation of the three)",
         "factTags (an icon and a two-word label in front of each fact of the slide; the facts stay word for word)",
-        "the feedback of the two wrong picks (30 Dec 2026, from the case's own facts)"
+        "the feedback of the two wrong picks (30 Dec 2026, from the case's own facts)",
+        "the last sentence of the third fact (31 Dec 2026, from the student review: whose budget, as the s23 notes say)"
       ],
       "hint": "Commit to one answer, then press Check.",
       "photo": {
@@ -3661,7 +3674,8 @@
           "If the solution is genuinely that beneficial to people, let them tell the world about it.",
           "Market education is expensive. This is the situation where you have no alternative."
         ],
-        "keyLine": "Without demand, SEO and PPC have nothing to capture."
+        "keyLine": "Without demand, SEO and PPC have nothing to capture.",
+        "small": "With no money and no demand it is the one affordable route, and not a reliable one."
       },
       "tracking": [
         {
@@ -3680,7 +3694,7 @@
         "s25 notes"
       ],
       "words": {
-        "max": 103,
+        "max": 120,
         "why": "slides 24 and 25: the case and its answer word for word (+2, 20 Nov 2026: the tag says which simulation of the three)"
       },
       "factTags": [
@@ -3836,7 +3850,7 @@
         }
       ],
       "feedback": {
-        "any": "The author's view is in the podcast you heard. The argument is the value."
+        "any": "The podcast gave its view. What counts is how you argue yours."
       },
       "photo": {
         "src": "assets/img/m2l2/s26b.jpg",
@@ -4131,7 +4145,7 @@
         "tip": "Read two rows against each other. A cheap lead is not yet a cheap sale.",
         "tipDrafted": true
       },
-      "eyebrow": "The weekly report: one table, every source, every week",
+      "eyebrow": "The weekly report: one table, every source, every week. A dot means no media cost.",
       "instruction": "Click a row of the table to answer",
       "pilotCopy": [
         "instruction",
@@ -4391,7 +4405,7 @@
           ]
         }
       ],
-      "sourceIssue": "The s30 speaker notes and the trainer guide say Facebook leads has the cheapest cost per lead and the most expensive cost per sale. The table shows Instagram on both ($10.90 against $15.00 a lead; $350 against $300 a sale). The screen is built from the table. For the SME.",
+      "sourceIssue": "The s30 speaker notes and the trainer guide say Facebook leads has the cheapest cost per lead and the most expensive cost per sale. The table shows Instagram on both ($10.90 against $15.00 a lead; $350 against $300 a sale). The screen is built from the table. For the SME. Also for the SME: the $121 a sale counts 19 sales that had no media cost; on the paid sources alone it is about $231 ($4,850 for 21 sales).",
       "tracking": [
         {
           "id": "M2L2_S30_1",
@@ -4424,7 +4438,7 @@
       ],
       "keyLineWhy": "slide 30's own bottom line, word for word (16 words; the key line rule is 15)",
       "words": {
-        "max": 105,
+        "max": 111,
         "why": "slide 30's table, eight columns and eight rows, word for word"
       },
       "styles": [
@@ -4446,7 +4460,7 @@
         "tip": "Every element of the plan goes back to evidence you produced. If it cannot, it comes out.",
         "tipDrafted": true
       },
-      "eyebrow": "From research to a work plan",
+      "eyebrow": "From research to a work plan. Open all seven elements.",
       "instruction": "Click an element of the plan to see where it comes from",
       "pilotCopy": [
         "instruction",
@@ -4454,7 +4468,7 @@
         "the short names of the five research blocks",
         "the strip (slide 31 in six words)"
       ],
-      "hint": "Open at least four elements.",
+      "hint": "Open all seven elements.",
       "ground": {
         "kind": "dots"
       },
@@ -4565,7 +4579,7 @@
           "text": "The four measurement principles, decided up front"
         }
       ],
-      "min": 4,
+      "min": 7,
       "keyLine": "If you cannot fill the right column, the line comes out.",
       "tracking": [],
       "suspend": [
@@ -4578,8 +4592,8 @@
         "s32 notes"
       ],
       "words": {
-        "max": 104,
-        "why": "slide 32's seven elements word for word, joined to the five research blocks, under the slide 31 strip"
+        "max": 108,
+        "why": "slide 32's seven elements word for word, joined to the five research blocks, under the slide 31 strip; the line says how many to open (31 Dec 2026)"
       },
       "styles": [
         "case-line"
@@ -4642,7 +4656,7 @@
           "text": "The gap the market map showed",
           "column": "c",
           "feedback": {
-            "correct": "Placed: this is the evidence that element comes from.",
+            "correct": "The gap is what no competitor says yet, so it gives you your message.",
             "wrong": "Ask which part of your research produced this evidence."
           }
         },
@@ -4651,7 +4665,7 @@
           "text": "Bid data from the Keyword Planner, and competitor spend",
           "column": "a",
           "feedback": {
-            "correct": "Placed: this is the evidence that element comes from.",
+            "correct": "Bid data tells you what a click costs, and competitor spend what you are up against.",
             "wrong": "Ask which part of your research produced this evidence."
           }
         },
@@ -4660,7 +4674,7 @@
           "text": "The four measurement principles, decided up front",
           "column": "d",
           "feedback": {
-            "correct": "Placed: this is the evidence that element comes from.",
+            "correct": "The principles say what to measure and when to set it up.",
             "wrong": "Ask which part of your research produced this evidence."
           }
         },
@@ -4669,7 +4683,7 @@
           "text": "The country data from the demand research",
           "column": "b",
           "feedback": {
-            "correct": "Placed: this is the evidence that element comes from.",
+            "correct": "The demand research counts searches by country, so it says where to advertise.",
             "wrong": "Ask which part of your research produced this evidence."
           }
         }
@@ -4865,7 +4879,8 @@
       "reviewInstruction": "Your answers, with feedback",
       "pilotCopy": [
         "the five questions and their answers (work order)",
-        "the feedback line of every answer (written from the deck, the notes and the practice PDF)"
+        "the feedback line of every answer (written from the deck, the notes and the practice PDF)",
+        "questions 2 and 3 (31 Dec 2026, from the student review: new cases, S17C and V1 already asked the old ones)"
       ],
       "layout": "wide",
       "items": [
@@ -4903,62 +4918,62 @@
         {
           "id": "i2",
           "trackingId": "M2L2_CHK_2",
-          "stem": "A line in your work plan cannot name the evidence that produced it. What happens to it?",
+          "stem": "Four lines of a plan say where they come from. Which line comes out?",
           "options": [
             {
               "id": "a",
-              "label": "Keep it and mark it as a guess",
+              "label": "PPC budget: bid data from the Keyword Planner",
               "correct": false,
-              "feedback": "A guess is still a line with no evidence. It comes out."
+              "feedback": "Bid data is evidence, from your demand research. This line stays."
             },
             {
               "id": "b",
-              "label": "It comes out of the plan",
+              "label": "Social networks: everybody is talking about them now",
               "correct": true,
-              "feedback": "A row with no evidence comes out of the plan."
+              "feedback": "Following the buzz is not evidence, so this line comes out."
             },
             {
               "id": "c",
-              "label": "Move it to the end",
+              "label": "Content budget: the volume the competitors produce",
               "correct": false,
-              "feedback": "Its place in the plan does not give it evidence."
+              "feedback": "That is evidence, from your competitor research. This line stays."
             },
             {
               "id": "d",
-              "label": "Halve its budget",
+              "label": "Geography: the country data from the demand research",
               "correct": false,
-              "feedback": "A smaller budget is still a budget nobody can defend."
+              "feedback": "Country data is evidence, from your demand research. This line stays."
             }
           ]
         },
         {
           "id": "i3",
           "trackingId": "M2L2_CHK_3",
-          "stem": "When does the tracking go in?",
+          "stem": "A client wants the campaign live today, and the tracking once there are results. What do you answer?",
           "options": [
             {
               "id": "a",
-              "label": "After the first results",
+              "label": "Fine: with no results there is nothing to track",
               "correct": false,
-              "feedback": "Data you did not collect before the results cannot be analysed."
+              "feedback": "The first results come from the first day, and data you did not collect cannot be analysed."
             },
             {
               "id": "b",
-              "label": "When the budget is approved",
+              "label": "Fine, as long as the budget is approved",
               "correct": false,
-              "feedback": "Approval is not the moment. The tracking goes in before the campaign."
+              "feedback": "Approval changes nothing: the data from before the tracking is gone."
             },
             {
               "id": "c",
-              "label": "Before the campaign starts",
+              "label": "The tracking goes in first, then the campaign",
               "correct": true,
               "feedback": "Nobody sets up tracking retroactively."
             },
             {
               "id": "d",
-              "label": "At the end of the quarter",
+              "label": "We can count the sales at the end instead",
               "correct": false,
-              "feedback": "By then the data you did not collect is gone."
+              "feedback": "A count at the end does not say which campaign worked and which failed."
             }
           ]
         },
@@ -5074,7 +5089,7 @@
       ],
       "sources": [
         "s8, s9 (item 1)",
-        "s32 notes, hands-on practice step 9 (item 2)",
+        "s32, s32 notes, s14 \"following the buzz\" (item 2)",
         "s12, s12 notes (item 3)",
         "s25, s25 notes (item 4)",
         "s29 (item 5; the numbers are new, the method is the slide's)"
@@ -5226,7 +5241,7 @@
         "Every line of it names the evidence from your own research that produced it.",
         "Draw your weekly report table with your own traffic sources in the first column, even though it is empty. You will fill it in from Module 6 onward."
       ],
-      "line": "Before Module 3, upload steps 1, 2, 3 and 5 to the course: four files.",
+      "line": "Before Module 3, upload steps 1, 2, 3 and 5 to the course: four files, each a document or a spreadsheet.",
       "image": {
         "src": "assets/img/m2l2/home-practice-page.png",
         "alt": "The home practice page, Home practice: finish the plan.",
@@ -5263,7 +5278,7 @@
         "L2 home practice"
       ],
       "words": {
-        "max": 126,
+        "max": 133,
         "why": "slide 36's five instructions word for word; the upload line names the steps that make the four files (Nofar, 7 Dec 2026)"
       },
       "keyLine": "A line with no evidence comes out.",

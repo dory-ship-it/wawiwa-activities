@@ -49,3 +49,10 @@ Last pushed commit: ac2bc43 (21 Nov). Everything below is on the computer only, 
 4. SCORM: `test:scorm` passed; the zip in `dist\` is from 16 Nov: `npm run package` after the push.
 5. Ideas Noy liked or has open: natural stopping points for a three-hour lesson (no chapter has a `pauseMarker`), the text-heavy screens (S22 answer 169 words, S15, S17, S20, S06), a third option on the two-option questions, S38 (is it needed?), S11B heading sizes. Personal path: checked and not recommended for this lesson (too few graded answers before its middle, and no room for variants in the SME's cases).
 6. Outside this lesson: the slide's speaker notes for slides 7 and 16 were not on this computer; the films use the slide text as it stands in the content.
+
+## 31 Dec 2026: the student review of the finished lesson
+Noy approved fixing what the student agent found (`Self-Study Standard\student-reviews\dm-m2l2-2026-12-31.md`). Design, screens, points and tracking ids are unchanged.
+- S17: the PPC budget is the slide's "$8,000" again (the formula of 7 Dec paid for one month only), and the total row says what the total leaves out (`templates\builderNote.js`, a wrap of the kit's builder).
+- New questions on the same ids: V1 stop 2, S17C question 2 (answers of one length), S11B options a and b, CHK 2 and 3.
+- The word "component" is explained on O2; S32 opens after all seven elements; S15B, S07 and S32B say why a wrong answer is wrong.
+- For the head of field: what the $8,000 covers; three "insights" on the slides that are not decisions; $121 a sale with 19 unpaid sales in it; the S30 notes against its table; visits, clicks and users mixed in S17; the format of the four uploads (the lesson now says "a document or a spreadsheet").
