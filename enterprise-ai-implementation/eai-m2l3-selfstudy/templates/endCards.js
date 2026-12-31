@@ -2,10 +2,10 @@
 // practice place). The kit's end screen as it is; when the content says homework { action: "cards" }, its home
 // practice button downloads the learner's cards file (cards 11 to 15 and the two AI checks are in it) instead of
 // opening a page, and says so. Overrides the kit's `end` by name (a lesson template wins over the kit's).
-import { h } from '../src/util.js?v=744d92f8';
-import { glyph } from '../src/icons.js?v=744d92f8';
-import { end as kitEnd } from '../src/templates/end.js?v=744d92f8';
-import { downloadCards } from './cardsPdf.js?v=744d92f8';
+import { h } from '../src/util.js?v=d45328e2';
+import { glyph } from '../src/icons.js?v=d45328e2';
+import { end as kitEnd } from '../src/templates/end.js?v=d45328e2';
+import { downloadCards } from './cardsPdf.js?v=d45328e2';
 
 export const end = {
   scene: kitEnd.scene,

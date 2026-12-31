@@ -7,11 +7,11 @@
 //          interaction, the final placements ("1.people,2.process").
 // Content: head, bones [{ id, name, hint }] (top three first), cards [{ n, text, bone, feedback: { correct, wrong } }],
 // closing (the line after the last card), label (the key pill).
-import { h, reducedMotion } from '../src/util.js?v=744d92f8';
-import { glyph } from '../src/icons.js?v=744d92f8';
-import { layout } from '../src/templates/stage.js?v=744d92f8';
-import { dragDrop } from '../src/drag.js?v=744d92f8';
-import { checkButton } from '../src/templates/decision.js?v=744d92f8';
+import { h, reducedMotion } from '../src/util.js?v=d45328e2';
+import { glyph } from '../src/icons.js?v=d45328e2';
+import { layout } from '../src/templates/stage.js?v=d45328e2';
+import { dragDrop } from '../src/drag.js?v=d45328e2';
+import { checkButton } from '../src/templates/decision.js?v=d45328e2';
 
 const W = 1000, H = 300, SPINE = 150;
 // the bones' outer ends (label boxes) and where they meet the spine
@@ -88,6 +88,9 @@ export const fishbone = {
       if (!check || finished) return;
       const all = cards.every((y) => at[y.c.n]);
       check.disabled = !all || red.size > 0;
+      // 31 Dec 2026 (student agent): with four or more causes back in the tray, the locked Check lay over the feedback;
+      // after the first Check it comes back when every cause is placed again
+      checkRow.hidden = checks > 0 && !all;
       check.setWhy(red.size ? ui.checkWhy.red : (ui.checkWhy.fishbone || ui.checkWhy.place));
     };
     // a placed cause on its bone: a button that sends it back to the tray (until the lesson judges it)
@@ -119,6 +122,7 @@ export const fishbone = {
     };
     const finish = (focus) => {
       finished = true;
+      delete fish.parentElement.dataset.crowded;
       const response = screen.cards.map((c) => `${c.n}.${at[c.n]}`).join(',');
       const right = screen.cards.every((c) => at[c.n] === c.bone);
       if (!ctx.revisit) ctx.answer({ trackingId, response, result: right ? 'correct' : 'wrong' });
@@ -138,8 +142,9 @@ export const fishbone = {
       cards.forEach((y) => { if (at[y.c.n] === y.c.bone) put(y, at[y.c.n], 'correct'); });
       // Noy, 30 Nov 2026: the right ones stay on their bones, the wrong ones go back to the tray (marked, without their bone)
       wrong.forEach((y) => { takeBack(y); y.b.dataset.back = 'true'; y.b.setAttribute('aria-label', `${y.c.text}. ${ui.feedback.wrongPrefix}`); });
-      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
+      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.retry || ui.feedback.wrongBack });
       ctx.secondTry();
+      fish.parentElement.dataset.crowded = String(wrong.length > 3); // two rows of causes and the feedback, above the nav row
       sync();
       wrong[0].b.focus(); // the first cause that went back, for the keyboard
     }

@@ -47,6 +47,7 @@
     "templates/tiers.js",
     "templates/aiFlags.js",
     "templates/closing.js",
-    "templates/endCards.js"
+    "templates/endCards.js",
+    "templates/gaugeOpen.js"
   ]
 }

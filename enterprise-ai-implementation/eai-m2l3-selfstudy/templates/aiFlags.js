@@ -9,11 +9,11 @@
 // One graded matching interaction, the final flags; correct only when exactly the three fields are flagged.
 // Content: label, instruction, context { lead, rest }, promptLabel, prompt, draftLabel, flag, flagsLabel, draft [{ id,
 // label, value, fix (why it needs a fix) | ok (why it is fine) }], conclusion { big, small }, hint.
-import { h, reducedMotion } from '../src/util.js?v=744d92f8';
-import { glyph } from '../src/icons.js?v=744d92f8';
-import { layout } from '../src/templates/stage.js?v=744d92f8';
-import { dragDrop } from '../src/drag.js?v=744d92f8';
-import { checkButton } from '../src/templates/decision.js?v=744d92f8';
+import { h, reducedMotion } from '../src/util.js?v=d45328e2';
+import { glyph } from '../src/icons.js?v=d45328e2';
+import { layout } from '../src/templates/stage.js?v=d45328e2';
+import { dragDrop } from '../src/drag.js?v=d45328e2';
+import { checkButton } from '../src/templates/decision.js?v=d45328e2';
 
 export const aiFlags = {
   scene: () => 'focus',
@@ -102,7 +102,7 @@ export const aiFlags = {
       wrong.forEach((r) => unflag(r));
       // the prompt has been read: it steps aside for the second try, so the feedback has room above Previous
       tray.closest('.m-af-left')?.querySelector('.m-af-prompt')?.setAttribute('hidden', '');
-      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: ui.feedback.wrongBack });
+      zones.setFeedback({ state: 'wrong', verdict: ui.feedback.tryAgain, text: screen.retry || ui.feedback.wrongBack });
       ctx.secondTry();
       sync();
       tray.querySelector('button:not([hidden])')?.focus(); // a flag that came back, for the keyboard

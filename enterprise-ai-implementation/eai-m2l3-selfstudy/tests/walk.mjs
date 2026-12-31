@@ -176,7 +176,7 @@ await arrive(page, 'G1');
 }
 await arrive(page, 'G2');
 await sleep(2800);
-await fillCard(['Ownership of the close was never formalized', 'Henrik, finance analyst', 'Sarah Chen, CFO']);
+await fillCard(['Ownership of the close was never formalized', '', 'Henrik, finance analyst', 'Sarah Chen, CFO']);
 await unlockedBy('G2', 'root cause and people saved');
 await goNext(page);
 
@@ -211,6 +211,7 @@ await goNext(page);
 await arrive(page, 'H4');
 for (const [r, v] of [['api', 'ask'], ['bulk', 'ask'], ['sso', '0'], ['deploy', 'ask']]) await click(page, `.w-ga-row:has(#w-ga-${r}) .w-ga-opt[data-v="${v}"]`);
 await unlockedBy('H4', 'four rows scored');
+expect((await text(page, '.w-ga-score')).replace(/\s+/g, '') === '0/2' && /^3 /.test(await text(page, '.m-ga-open')), 'H4: "Ask IT" rows stay out of the score, three questions for IT');
 await goNext(page);
 await arrive(page, 'H5');
 await sleep(2800);
