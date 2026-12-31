@@ -6,7 +6,7 @@
 // Content: habits [{ n, short, title, text, button, part (name | details | photos | reviews), field { keep, strike, after } }],
 // listing { label, rating, count, address, buttons, category, hoursBefore, hoursAfter, reviewsBefore, reviewsAfter, photos,
 // photosBefore }, labels { address, hours, reviews, mark, open }, keyLine, doneTitle, needLabel. Look: lesson.css, m5-hf.
-import { h, fmt, reducedMotion } from '../src/util.js?v=3577f646';
+import { h, fmt, reducedMotion } from '../src/util.js?v=29cc3d27';
 
 export const habitFix = {
   mount(ctx) {
@@ -76,9 +76,9 @@ export const habitFix = {
       }, reducedMotion() ? 0 : 1100);
     });
 
-    const g = !ctx.revisit ? ctx.ghost({ type: 'fix', steps: () => [{ el: fixBtn, sweep: true }] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'fix', steps: () => [{ el: fixBtn, sweep: true }] }) : null;
     ctx.shell({ name: 'habitFix', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null, count] },
-      body: [scene, h('p', { class: 'm5-mark' }, L.mark)], feedback: false });
+      body: [scene, L.mark ? h('p', { class: 'm5-mark' }, L.mark) : null], feedback: false });
     ctx.zones.setHintVisible?.(false);
     paint();
     if (ctx.revisit) ctx.unlockNext({ focus: false }); else ctx.need(screen.needLabel || ui.footer.need?.default);

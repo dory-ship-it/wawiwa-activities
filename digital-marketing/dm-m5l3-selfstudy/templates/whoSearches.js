@@ -4,9 +4,9 @@
 // the key line, Next. Not tracked.
 // Content: kinds [{ id, name, query, say, people (how many are lit), meters [3 numbers 0 to 100], words [3] }] (two), meters
 // [3 labels], labels { slider }, keyLine, needLabel. Look: lesson.css, m5-ws.
-import { h, reducedMotion } from '../src/util.js?v=3577f646';
-import { slide } from './hand.js?v=3577f646';
-import { icon } from '../src/icons.js?v=3577f646';
+import { h, reducedMotion } from '../src/util.js?v=29cc3d27';
+import { slide } from './hand.js?v=29cc3d27';
+import { icon } from '../src/icons.js?v=29cc3d27';
 
 const NS = 'http://www.w3.org/2000/svg';
 const N = 40;
@@ -49,7 +49,7 @@ export const whoSearches = {
       if (seen.size === K.length && key.hidden) { key.hidden = false; if (!ctx.revisit) ctx.complete(); ctx.unlockNext({ focus: false }); }
     }
     range.addEventListener('input', () => paint(true));
-    const g = !ctx.revisit ? ctx.ghost({ type: 'people', steps: () => slide(range) }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'people', steps: () => slide(range) }) : null;
     ctx.shell({ name: 'whoSearches', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm5-ws', dataset: { interaction: '' } },
         h('div', { class: 'm5-ws-box' }, icon('search', { size: 26 }), query), say, crowd,

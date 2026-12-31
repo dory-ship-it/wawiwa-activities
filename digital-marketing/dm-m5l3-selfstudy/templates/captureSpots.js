@@ -6,8 +6,8 @@
 // Near kit types (CRK-03): explorer tiles cut the capture into thumbnails on flip cards (her note); openTable has no picture.
 // Content: capture { src, alt, url, ratio }, spots [{ n, x, y (percent of the capture), title, text, crop { src, alt } }],
 // intro (the card before any point is open: one line), context, instruction, lead, needLabel. Look: lesson.css, m5-cp.
-import { h } from '../src/util.js?v=3577f646';
-import { glyph } from '../src/icons.js?v=3577f646';
+import { h } from '../src/util.js?v=29cc3d27';
+import { glyph } from '../src/icons.js?v=29cc3d27';
 
 export const captureSpots = {
   mount(ctx) {
@@ -50,7 +50,7 @@ export const captureSpots = {
     }
 
     // the hand points to point 1; it opens nothing (INT-19)
-    const g = !ctx.revisit ? ctx.ghost({ type: 'spots', steps: () => [{ el: btns[0], sweep: true }] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'spots', steps: () => [{ el: btns[0], sweep: true }] }) : null;
     ctx.shell({ name: 'captureSpots', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm5-cp' }, win, card)], feedback: false });
     ctx.zones.setHintVisible?.(false);

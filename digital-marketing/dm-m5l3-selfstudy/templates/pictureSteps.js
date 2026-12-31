@@ -8,7 +8,7 @@
 // Content: steps [{ n, text, image { src, alt, position, size } | chat { app, ask, lead, head, chips [], groups [] } }],
 // layout ("chat"), mark (the window's Illustration line), keyLine, more (a ui.buttons key), eyebrow, instruction.
 // Look: lesson.css, m5-ps.
-import { h, reducedMotion } from '../src/util.js?v=3577f646';
+import { h, reducedMotion } from '../src/util.js?v=29cc3d27';
 
 function chatBody(c) {
   return [
@@ -55,15 +55,15 @@ export const pictureSteps = {
       }
       const all = shown >= cards.length;
       key.dataset.on = String(all); more.hidden = all;
-      if (all) { ctx.complete(); ctx.unlockNext({ focus: user }); }
+      if (all) { ctx.complete(); ctx.unlockNext({ focus: user }); } else ctx.need(ui.footer.need?.stages || ui.footer.need?.default);
     }
     more.addEventListener('click', () => { shown += 1; paint(true); });
     const foot = h('div', { class: 'm5-ps-foot' }, more, key);
     const inner = chat ? [win, h('div', { class: 'm5-ps-side' }, list, foot)] : [list, foot];
-    ctx.shell({ name: 'pictureSteps', kind: 'stage', head: { eyebrow: screen.eyebrow || null, icon: 'learn' }, body: [h('div', { class: 'm5-ps', dataset: { layout: chat ? 'chat' : 'row' } }, inner)], feedback: false });
+    ctx.shell({ name: 'pictureSteps', kind: 'stage', head: { action: screen.lead || null }, body: [h('div', { class: 'm5-ps', dataset: { layout: chat ? 'chat' : 'row' } }, inner)], feedback: false });
     ctx.zones.setHintVisible?.(false);
     paint(false);
     return { unmount() {} };
   },
-  words(screen) { return [['steps', screen.steps.map((s) => s.text)], ['key', [screen.keyLine]]]; },
+  words(screen) { return [['steps', [screen.lead, ...screen.steps.map((s) => s.text)]], ['key', [screen.keyLine]]]; },
 };

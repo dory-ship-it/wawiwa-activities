@@ -3,9 +3,9 @@
 // All four seen: the pair rule (the versions name each other) and the key line, Next. Not tracked.
 // Content: visitors [{ id, city, speaks, code, means, page { url, title, line, button, note } }], pair { title, text },
 // keyLine, needLabel, labels { page, tag }; visitors[].tag: the real hreflang line of that version (24 Dec 2026). Look: lesson.css, m5-wl.
-import { h } from '../src/util.js?v=3577f646';
-import { spot } from './hand.js?v=3577f646';
-import { icon } from '../src/icons.js?v=3577f646';
+import { h } from '../src/util.js?v=29cc3d27';
+import { spot } from './hand.js?v=29cc3d27';
+import { icon } from '../src/icons.js?v=29cc3d27';
 
 export const whoLands = {
   mount(ctx) {
@@ -36,7 +36,7 @@ export const whoLands = {
       seen.add(v.id);
       if (seen.size === V.length && key.hidden) { done(); if (!ctx.revisit) ctx.complete(); ctx.unlockNext({ focus: false }); }
     }
-    const g = !ctx.revisit ? ctx.ghost({ type: 'who', steps: () => [spot(btns[0], 0.8)] }) : null;
+    const g = !ctx.revisit && !ctx.screen.ghost?.obvious ? ctx.ghost({ type: 'who', steps: () => [spot(btns[0], 0.8)] }) : null;
     ctx.shell({ name: 'whoLands', head: { context: screen.context || null, action: screen.lead || null, tools: [g ? g.button : null] },
       body: [h('div', { class: 'm5-wl', dataset: { interaction: '' } }, h('div', { class: 'm5-wl-list', role: 'group', 'aria-labelledby': 'w-instruction' }, btns), stage), h('div', { class: 'm5-wl-foot' }, pair, key)], feedback: false });
     ctx.zones.setHintVisible?.(false);
